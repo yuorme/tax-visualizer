@@ -1,0 +1,2116 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-AL",
+  "sources": {
+    "p4-sc-al-population": {
+      "label": "2025 Census county and place-part populations",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_1.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sc-local-method": {
+      "label": "Selected $75,000 model benchmark and weighting method",
+      "publisher": "Tax Visualizer",
+      "url": "https://raw.githubusercontent.com/yuorme/tax-visualizer/main/docs/us-scoping.md",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sc-al-local-league": {
+      "label": "Uncertified municipal occupational-tax survey; secondary fallback",
+      "publisher": "Alabama League of Municipalities",
+      "url": "https://www.almonline.org/TaxRates.aspx",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sc-al-opelika": {
+      "label": "Official quarterly return: rate reduced to 1% April 2025",
+      "publisher": "City of Opelika",
+      "url": "https://www.opelika-al.gov/DocumentCenter/View/290/Occupational-Quarterly-Return-PDF",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sc-al-macon": {
+      "label": "Enrolled SB418 official text via Bama Politics mirror: Macon levy",
+      "publisher": "Alabama Legislature",
+      "url": "https://www.bamapolitics.com/wp-content/uploads/2019/05/20190529_enrolled-12.pdf",
+      "vintage": "2019",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sc-al-local-law": {
+      "label": "Municipal new occupational-tax restrictions",
+      "publisher": "Alabama Legislature",
+      "url": "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2020RS/PrintFiles/204606-1.pdf",
+      "vintage": "2020",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sc-al-irondale": {
+      "label": "Ordinance 2024-12: occupational fee reduced to 0.5%",
+      "publisher": "City of Irondale",
+      "url": "https://cityofirondaleal.gov/wp-content/uploads/Ordinance-2024-12-Reducing-Occupational-License-Fees.pdf",
+      "vintage": "2024",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-sc-al-population",
+      "path": "../../../../docs/verification/2026/sources/p4-sc-al-population.txt",
+      "sha256": "011b1ee7f30ab0bc806831c3daa4086ab5bf79818b5299e7359215fbbb2b8539"
+    },
+    {
+      "source": "p4-sc-local-method",
+      "path": "../../../../docs/verification/2026/sources/p4-sc-local-method.txt",
+      "sha256": "041cf60fb821472c312bc0d4e3f4617124b4d36b01ef98f44bdee593b68ced32"
+    },
+    {
+      "source": "p4-sc-al-local-league",
+      "path": "../../../../docs/verification/2026/sources/p4-sc-al-local-league.txt",
+      "sha256": "9de0c42d98b819eec6014f64ec9d749aa497f16c1d4b997c276c8737ab0874dd"
+    },
+    {
+      "source": "p4-sc-al-opelika",
+      "path": "../../../../docs/verification/2026/sources/p4-sc-al-opelika.txt",
+      "sha256": "bfe783e03f8ac55448f9184d66c654bd568ce516e9a515a620ee855fc193bb97"
+    },
+    {
+      "source": "p4-sc-al-macon",
+      "path": "../../../../docs/verification/2026/sources/p4-sc-al-macon.txt",
+      "sha256": "cc84048a04e37b7a434efb7d8b7a41585fb8da9b48450ff2f94033c9be6e1a78"
+    },
+    {
+      "source": "p4-sc-al-local-law",
+      "path": "../../../../docs/verification/2026/sources/p4-sc-al-local-law.txt",
+      "sha256": "d37ccba78a90cdfb79c2cbd96454ea5f9d07210d9be307ec5dba48f1d8c0c393"
+    },
+    {
+      "source": "p4-sc-al-irondale",
+      "path": "../../../../docs/verification/2026/sources/p4-sc-al-irondale.txt",
+      "sha256": "cf322a27bc935d5410809884978abf3f42b12e3125166078d116f930c80b02fa"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-sc-local-method"
+  },
+  "populationSource": "p4-sc-al-population",
+  "statePopulation": 5193088,
+  "counties": [
+    {
+      "id": "al-county-001",
+      "residents": 61920,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-001-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-003",
+      "residents": 267761,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-003-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-005",
+      "residents": 24607,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-005-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-007",
+      "residents": 22262,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-007-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-009",
+      "residents": 60156,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-009-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-011",
+      "residents": 9780,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-011-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-013",
+      "residents": 18100,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-013-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-015",
+      "residents": 115834,
+      "places": [
+        {
+          "id": "al-place-29992",
+          "source": "p4-sc-al-population",
+          "residents": 18,
+          "areaIds": ["al-county-015-place-29992"]
+        },
+        {
+          "id": "al-place-71832",
+          "source": "p4-sc-al-population",
+          "residents": 196,
+          "areaIds": ["al-county-015-place-71832"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "al-county-015-place-29992",
+          "levyKeys": ["al-city-29992"]
+        },
+        {
+          "id": "al-county-015-place-71832",
+          "levyKeys": ["al-city-71832"]
+        },
+        {
+          "id": "al-county-015-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-017",
+      "residents": 34253,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-017-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-019",
+      "residents": 26413,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-019-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-021",
+      "residents": 47708,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-021-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-023",
+      "residents": 11904,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-023-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-025",
+      "residents": 22014,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-025-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-027",
+      "residents": 14207,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-027-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-029",
+      "residents": 15970,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-029-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-031",
+      "residents": 56953,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-031-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-033",
+      "residents": 59474,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-033-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-035",
+      "residents": 10899,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-035-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-037",
+      "residents": 10161,
+      "places": [
+        {
+          "id": "al-place-30640",
+          "source": "p4-sc-al-population",
+          "residents": 1256,
+          "areaIds": ["al-county-037-place-30640"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "al-county-037-place-30640",
+          "levyKeys": ["al-city-30640"]
+        },
+        {
+          "id": "al-county-037-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-039",
+      "residents": 37947,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-039-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-041",
+      "residents": 13175,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-041-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-043",
+      "residents": 94009,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-043-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-045",
+      "residents": 49912,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-045-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-047",
+      "residents": 35140,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-047-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-049",
+      "residents": 74085,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-049-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-051",
+      "residents": 91577,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-051-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-053",
+      "residents": 36665,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-053-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-055",
+      "residents": 103886,
+      "places": [
+        {
+          "id": "al-place-03028",
+          "source": "p4-sc-al-population",
+          "residents": 5807,
+          "areaIds": ["al-county-055-place-03028"]
+        },
+        {
+          "id": "al-place-28696",
+          "source": "p4-sc-al-population",
+          "residents": 33367,
+          "areaIds": ["al-county-055-place-28696"]
+        },
+        {
+          "id": "al-place-29992",
+          "source": "p4-sc-al-population",
+          "residents": 5408,
+          "areaIds": ["al-county-055-place-29992"]
+        },
+        {
+          "id": "al-place-63288",
+          "source": "p4-sc-al-population",
+          "residents": 10406,
+          "areaIds": ["al-county-055-place-63288"]
+        },
+        {
+          "id": "al-place-71832",
+          "source": "p4-sc-al-population",
+          "residents": 9522,
+          "areaIds": ["al-county-055-place-71832"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "al-county-055-place-03028",
+          "levyKeys": ["al-city-03028"]
+        },
+        {
+          "id": "al-county-055-place-28696",
+          "levyKeys": ["al-city-28696"]
+        },
+        {
+          "id": "al-county-055-place-29992",
+          "levyKeys": ["al-city-29992"]
+        },
+        {
+          "id": "al-county-055-place-63288",
+          "levyKeys": ["al-city-63288"]
+        },
+        {
+          "id": "al-county-055-place-71832",
+          "levyKeys": ["al-city-71832"]
+        },
+        {
+          "id": "al-county-055-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-057",
+      "residents": 15872,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-057-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-059",
+      "residents": 32449,
+      "places": [
+        {
+          "id": "al-place-63576",
+          "source": "p4-sc-al-population",
+          "residents": 3196,
+          "areaIds": ["al-county-059-place-63576"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "al-county-059-place-63576",
+          "levyKeys": ["al-city-63576"]
+        },
+        {
+          "id": "al-county-059-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-061",
+      "residents": 27554,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-061-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-063",
+      "residents": 7067,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-063-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-065",
+      "residents": 15194,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-065-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-067",
+      "residents": 18394,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-067-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-069",
+      "residents": 110318,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-069-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-071",
+      "residents": 54281,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-071-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-073",
+      "residents": 665742,
+      "places": [
+        {
+          "id": "al-place-05980",
+          "source": "p4-sc-al-population",
+          "residents": 24984,
+          "areaIds": ["al-county-073-place-05980"]
+        },
+        {
+          "id": "al-place-07000",
+          "source": "p4-sc-al-population",
+          "residents": 193944,
+          "areaIds": ["al-county-073-place-07000"]
+        },
+        {
+          "id": "al-place-25120",
+          "source": "p4-sc-al-population",
+          "residents": 9483,
+          "areaIds": ["al-county-073-place-25120"]
+        },
+        {
+          "id": "al-place-37864",
+          "source": "p4-sc-al-population",
+          "residents": 13545,
+          "areaIds": ["al-county-073-place-37864"]
+        },
+        {
+          "id": "al-place-41968",
+          "source": "p4-sc-al-population",
+          "residents": 10537,
+          "areaIds": ["al-county-073-place-41968"]
+        },
+        {
+          "id": "al-place-48376",
+          "source": "p4-sc-al-population",
+          "residents": 4906,
+          "areaIds": ["al-county-073-place-48376"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "al-county-073-place-05980",
+          "levyKeys": ["al-city-05980"]
+        },
+        {
+          "id": "al-county-073-place-07000",
+          "levyKeys": ["al-city-07000"]
+        },
+        {
+          "id": "al-county-073-place-25120",
+          "levyKeys": ["al-city-25120"]
+        },
+        {
+          "id": "al-county-073-place-37864",
+          "levyKeys": ["al-city-37864"]
+        },
+        {
+          "id": "al-county-073-place-41968",
+          "levyKeys": ["al-city-41968"]
+        },
+        {
+          "id": "al-county-073-place-48376",
+          "levyKeys": ["al-city-48376"]
+        },
+        {
+          "id": "al-county-073-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-075",
+      "residents": 13587,
+      "places": [
+        {
+          "id": "al-place-04948",
+          "source": "p4-sc-al-population",
+          "residents": 181,
+          "areaIds": ["al-county-075-place-04948"]
+        },
+        {
+          "id": "al-place-73728",
+          "source": "p4-sc-al-population",
+          "residents": 1812,
+          "areaIds": ["al-county-075-place-73728"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "al-county-075-place-04948",
+          "levyKeys": ["al-city-04948"]
+        },
+        {
+          "id": "al-county-075-place-73728",
+          "levyKeys": ["al-city-73728"]
+        },
+        {
+          "id": "al-county-075-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-077",
+      "residents": 97135,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-077-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-079",
+      "residents": 33843,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-079-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-081",
+      "residents": 189881,
+      "places": [
+        {
+          "id": "al-place-03076",
+          "source": "p4-sc-al-population",
+          "residents": 85113,
+          "areaIds": ["al-county-081-place-03076"]
+        },
+        {
+          "id": "al-place-55440",
+          "source": "p4-sc-al-population",
+          "residents": 52,
+          "areaIds": ["al-county-081-place-55440"]
+        },
+        {
+          "id": "al-place-57048",
+          "source": "p4-sc-al-population",
+          "residents": 35765,
+          "areaIds": ["al-county-081-place-57048"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "al-county-081-place-03076",
+          "levyKeys": ["al-city-03076"]
+        },
+        {
+          "id": "al-county-081-place-55440",
+          "levyKeys": ["al-city-55440"]
+        },
+        {
+          "id": "al-county-081-place-57048",
+          "levyKeys": ["al-city-57048"]
+        },
+        {
+          "id": "al-county-081-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-083",
+      "residents": 122928,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-083-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-085",
+      "residents": 9359,
+      "places": [
+        {
+          "id": "al-place-51520",
+          "source": "p4-sc-al-population",
+          "residents": 748,
+          "areaIds": ["al-county-085-place-51520"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "al-county-085-place-51520",
+          "levyKeys": ["al-city-51520"]
+        },
+        {
+          "id": "al-county-085-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-087",
+      "residents": 18132,
+      "places": [
+        {
+          "id": "al-place-55440",
+          "source": "p4-sc-al-population",
+          "residents": 824,
+          "areaIds": ["al-county-087-place-55440"]
+        },
+        {
+          "id": "al-place-70128",
+          "source": "p4-sc-al-population",
+          "residents": 356,
+          "areaIds": ["al-county-087-place-70128"]
+        },
+        {
+          "id": "al-place-77304",
+          "source": "p4-sc-al-population",
+          "residents": 8644,
+          "areaIds": ["al-county-087-place-77304"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "al-county-087-place-55440",
+          "levyKeys": ["al-city-55440"]
+        },
+        {
+          "id": "al-county-087-place-70128",
+          "levyKeys": ["al-city-70128"]
+        },
+        {
+          "id": "al-county-087-place-77304",
+          "levyKeys": ["al-city-77304"]
+        },
+        {
+          "id": "al-county-087-remainder",
+          "levyKeys": ["al-county-087"]
+        }
+      ]
+    },
+    {
+      "id": "al-county-089",
+      "residents": 433516,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-089-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-091",
+      "residents": 18311,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-091-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-093",
+      "residents": 29097,
+      "places": [
+        {
+          "id": "al-place-04852",
+          "source": "p4-sc-al-population",
+          "residents": 1054,
+          "areaIds": ["al-county-093-place-04852"]
+        },
+        {
+          "id": "al-place-09424",
+          "source": "p4-sc-al-population",
+          "residents": 838,
+          "areaIds": ["al-county-093-place-09424"]
+        },
+        {
+          "id": "al-place-32224",
+          "source": "p4-sc-al-population",
+          "residents": 2136,
+          "areaIds": ["al-county-093-place-32224"]
+        },
+        {
+          "id": "al-place-32560",
+          "source": "p4-sc-al-population",
+          "residents": 1465,
+          "areaIds": ["al-county-093-place-32560"]
+        },
+        {
+          "id": "al-place-32704",
+          "source": "p4-sc-al-population",
+          "residents": 54,
+          "areaIds": ["al-county-093-place-32704"]
+        },
+        {
+          "id": "al-place-32848",
+          "source": "p4-sc-al-population",
+          "residents": 6769,
+          "areaIds": ["al-county-093-place-32848"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "al-county-093-place-04852",
+          "levyKeys": ["al-city-04852"]
+        },
+        {
+          "id": "al-county-093-place-09424",
+          "levyKeys": ["al-city-09424"]
+        },
+        {
+          "id": "al-county-093-place-32224",
+          "levyKeys": ["al-city-32224"]
+        },
+        {
+          "id": "al-county-093-place-32560",
+          "levyKeys": ["al-city-32560"]
+        },
+        {
+          "id": "al-county-093-place-32704",
+          "levyKeys": ["al-city-32704"]
+        },
+        {
+          "id": "al-county-093-place-32848",
+          "levyKeys": ["al-city-32848"]
+        },
+        {
+          "id": "al-county-093-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-095",
+      "residents": 103537,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-095-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-097",
+      "residents": 411658,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-097-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-099",
+      "residents": 18965,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-099-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-101",
+      "residents": 225891,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-101-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-103",
+      "residents": 126483,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-103-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-105",
+      "residents": 7425,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-105-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-107",
+      "residents": 18221,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-107-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-109",
+      "residents": 33688,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-109-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-111",
+      "residents": 23163,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-111-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-113",
+      "residents": 58898,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-113-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-115",
+      "residents": 98206,
+      "places": [
+        {
+          "id": "al-place-41968",
+          "source": "p4-sc-al-population",
+          "residents": 2185,
+          "areaIds": ["al-county-115-place-41968"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "al-county-115-place-41968",
+          "levyKeys": ["al-city-41968"]
+        },
+        {
+          "id": "al-county-115-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-117",
+      "residents": 238552,
+      "places": [
+        {
+          "id": "al-place-07000",
+          "source": "p4-sc-al-population",
+          "residents": 1949,
+          "areaIds": ["al-county-117-place-07000"]
+        },
+        {
+          "id": "al-place-41968",
+          "source": "p4-sc-al-population",
+          "residents": 109,
+          "areaIds": ["al-county-117-place-41968"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "al-county-117-place-07000",
+          "levyKeys": ["al-city-07000"]
+        },
+        {
+          "id": "al-county-117-place-41968",
+          "levyKeys": ["al-city-41968"]
+        },
+        {
+          "id": "al-county-117-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-119",
+      "residents": 11588,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-119-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-121",
+      "residents": 81603,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-121-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-123",
+      "residents": 40953,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-123-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-125",
+      "residents": 241368,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-125-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-127",
+      "residents": 65140,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-127-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-129",
+      "residents": 14822,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-129-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-131",
+      "residents": 9666,
+      "places": [],
+      "areas": [
+        {
+          "id": "al-county-131-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    },
+    {
+      "id": "al-county-133",
+      "residents": 23829,
+      "places": [
+        {
+          "id": "al-place-32704",
+          "source": "p4-sc-al-population",
+          "residents": 4249,
+          "areaIds": ["al-county-133-place-32704"]
+        },
+        {
+          "id": "al-place-44800",
+          "source": "p4-sc-al-population",
+          "residents": 636,
+          "areaIds": ["al-county-133-place-44800"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "al-county-133-place-32704",
+          "levyKeys": ["al-city-32704"]
+        },
+        {
+          "id": "al-county-133-place-44800",
+          "levyKeys": ["al-city-44800"]
+        },
+        {
+          "id": "al-county-133-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-sc-al-local-league"
+        }
+      ]
+    }
+  ],
+  "levies": [
+    {
+      "key": "al-city-29992",
+      "id": "al-city-29992",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.02
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-71832",
+      "id": "al-city-71832",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.02
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-30640",
+      "id": "al-city-30640",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0075
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-03028",
+      "id": "al-city-03028",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.02
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-28696",
+      "id": "al-city-28696",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.02
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-63288",
+      "id": "al-city-63288",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.02
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-63576",
+      "id": "al-city-63576",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.005
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-05980",
+      "id": "al-city-05980",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-07000",
+      "id": "al-city-07000",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-25120",
+      "id": "al-city-25120",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-37864",
+      "id": "al-city-37864",
+      "component": "city",
+      "source": "p4-sc-al-irondale",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.005
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-41968",
+      "id": "al-city-41968",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-48376",
+      "id": "al-city-48376",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-04948",
+      "id": "al-city-04948",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-73728",
+      "id": "al-city-73728",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-03076",
+      "id": "al-city-03076",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-55440",
+      "id": "al-city-55440",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-57048",
+      "id": "al-city-57048",
+      "component": "city",
+      "source": "p4-sc-al-opelika",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-51520",
+      "id": "al-city-51520",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-county-087",
+      "id": "al-county-087",
+      "component": "county",
+      "source": "p4-sc-al-macon",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-70128",
+      "id": "al-city-70128",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-77304",
+      "id": "al-city-77304",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.02
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-04852",
+      "id": "al-city-04852",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-09424",
+      "id": "al-city-09424",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-32224",
+      "id": "al-city-32224",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-32560",
+      "id": "al-city-32560",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-32704",
+      "id": "al-city-32704",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-32848",
+      "id": "al-city-32848",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-44800",
+      "id": "al-city-44800",
+      "component": "city",
+      "source": "p4-sc-al-local-league",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    }
+  ]
+}

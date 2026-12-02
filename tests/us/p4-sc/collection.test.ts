@@ -7,6 +7,7 @@ import { parse } from "yaml";
 import { deriveDriving } from "../../../scripts/us/derive/driving.ts";
 import { deriveHousing } from "../../../scripts/us/derive/housing.ts";
 import { deriveIrsSpending } from "../../../scripts/us/derive/irs-spending.ts";
+import { deriveLocalIncome } from "../../../scripts/us/derive/local-income.ts";
 import { readPinned } from "../../../scripts/us/derive/shared.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 
@@ -50,6 +51,16 @@ for (const [code, reference] of Object.entries(references) as [string, Record<st
     assert.deepEqual(column.sales.spending, deriveIrsSpending(packet("spending")).sales.spending);
     const { gasoline, ...driving } = column.driving;
     assert.deepEqual(driving, deriveDriving(packet("driving")).driving);
+    if (fs.existsSync(path.join(import.meta.dirname, "packets", `${code}-local.json`))) {
+      assert.deepEqual(column.localIncome, deriveLocalIncome(packet("local")).localIncome);
+      assert.equal(
+        column.localIncome.population.areas.reduce(
+          (sum: number, area: { residents: { value: number } }) => sum + area.residents.value,
+          0,
+        ),
+        column.localIncome.population.stateTotal.value,
+      );
+    }
     assert.equal(column.sales.spending.rows.length, 114);
     assert.equal(column.sales.spending.rows[0].value, reference.irsFirstCell);
     assert.equal(column.sales.spending.headingRate.value, reference.irsHeadingRate);

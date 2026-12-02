@@ -1,0 +1,1706 @@
+Title: Office of Revenue
+URL: https://alison.legislature.state.al.us/files/pdf/eopa/audit_reports/26-269_26-269-Macon%20Revenue%20Commissioner.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: f284d4544381fc6ff1ab28cb70e69e30686b2e82486ac4c1fdb9d84f4740db14
+Publication date modified: 2026-05-26
+PDF pages: all 61
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 61 ---
+
+Office of Revenue
+Commissioner
+Macon County, Alabama
+October 1, 2017 through September 30, 2023
+Filed: May 29, 2026
+
+--- PDF page 2 of 61 ---
+
+
+
+--- PDF page 3 of 61 ---
+
+26-269
+State of Alabama
+Department of
+Examiners of Public Accounts
+P.O. Box 302251, Montgomery, AL 36130-2251
+401 Adams Avenue, Suite 280
+Montgomery, Alabama 36104-4338
+Rachel Laurie Riddle Telephone (334) 777-0500
+Chief Examiner FAX (334) 242-1775
+Honorable Rachel Laurie Riddle
+Chief Examiner of Public Accounts
+Montgomery, Alabama 36130
+Dear Madam:
+An examination was conducted on the Office of Revenue Commissioner, Macon County,
+Alabama, on ad valorem tax assessments for the period October 1, 2017 through
+September 30, 2023; ad valorem tax collections for the period of July 10, 2018 through
+July 22, 2024; and other collections for the period June 1, 2018 through May 31, 2024,
+by Examiners Lynn K. Harris and Monica Wendling. I, Lynn K. Harris, served as
+Examiner-in-Charge on the engagement, and under the authority of the Code of Alabama
+1975, Section 41-5A-19, I hereby swear to and submit this report to you on the results of the
+examination.
+Respectfully submitted,
+Lynn K. Harris
+Examiner of Public Accounts
+rb
+
+--- PDF page 4 of 61 ---
+
+
+
+--- PDF page 5 of 61 ---
+
+Table of Contents
+Page
+Office of Revenue Commissioner
+Macon County
+Examiner’s Summary A
+Contains items pertaining to the purpose, scope and results of the examination.
+Agency Overview C
+Contains information pertaining to the organization and operation of the
+Office of Revenue Commissioner.
+Schedule of State and Local Compliance and Other Findings D
+Contains detailed information about findings pertaining to state and local
+legal compliance and other findings.
+Financial Information 1
+Summary of Amounts Due and/or Amounts Overpaid 2
+2022 – 2023 Tax Year
+Exhibit #1 Summary of Ad Valorem Taxes, Acreage Assessment Taxes
+and Distributions 6
+Exhibit #2 State Ad Valorem Tax Collections and Distribution 7
+Exhibit #3 County Ad Valorem Tax Collections and Distribution 8
+Exhibit #4 County School Ad Valorem Tax Collections and Distribution 9
+Exhibit #5 Municipal Ad Valorem Tax Collections and Distribution 10
+Exhibit #6 Distribution of Fees and Other Collections 11
+
+--- PDF page 6 of 61 ---
+
+
+
+--- PDF page 7 of 61 ---
+
+Table of Contents
+Page
+Office of Revenue Commissioner
+Macon County
+2021 – 2022 Tax Year
+Exhibit #7 Summary of Ad Valorem Taxes, Acreage Assessment Taxes
+and Distributions 12
+Exhibit #8 State Ad Valorem Tax Collections and Distribution 13
+Exhibit #9 County Ad Valorem Tax Collections and Distribution 14
+Exhibit #10 County School Ad Valorem Tax Collections and Distribution 15
+Exhibit #11 Municipal Ad Valorem Tax Collections and Distribution 16
+Exhibit #12 Distribution of Fees and Other Collections 17
+2020 – 2021 Tax Year
+Exhibit #13 Summary of Ad Valorem Taxes, Acreage Assessment Taxes
+and Distributions 18
+Exhibit #14 State Ad Valorem Tax Collections and Distribution 19
+Exhibit #15 County Ad Valorem Tax Collections and Distribution 20
+Exhibit #16 County School Ad Valorem Tax Collections and Distribution 21
+Exhibit #17 Municipal Ad Valorem Tax Collections and Distribution 22
+Exhibit #18 Distribution of Fees and Other Collections 23
+2019 – 2020 Tax Year
+Exhibit #19 Summary of Ad Valorem Taxes, Acreage Assessment Taxes
+and Distributions 24
+Exhibit #20 State Ad Valorem Tax Collections and Distribution 25
+Exhibit #21 County Ad Valorem Tax Collections and Distribution 26
+Exhibit #22 County School Ad Valorem Tax Collections and Distribution 27
+Exhibit #23 Municipal Ad Valorem Tax Collections and Distribution 28
+Exhibit #24 Distribution of Fees and Other Collections 29
+
+--- PDF page 8 of 61 ---
+
+
+
+--- PDF page 9 of 61 ---
+
+Table of Contents
+Page
+Office of Revenue Commissioner
+Macon County
+2018 – 2019 Tax Year
+Exhibit #25 Summary of Ad Valorem Taxes, Acreage Assessment Taxes
+and Distributions 30
+Exhibit #26 State Ad Valorem Tax Collections and Distribution 31
+Exhibit #27 County Ad Valorem Tax Collections and Distribution 32
+Exhibit #28 County School Ad Valorem Tax Collections and Distribution 33
+Exhibit #29 Municipal Ad Valorem Tax Collections and Distribution 34
+Exhibit #30 Distribution of Fees and Other Collections 35
+2017 – 2018 Tax Year
+Exhibit #31 Summary of Ad Valorem Taxes, Acreage Assessment Taxes
+and Distributions 36
+Exhibit #32 State Ad Valorem Tax Collections and Distribution 37
+Exhibit #33 County Ad Valorem Tax Collections and Distribution 38
+Exhibit #34 County School Ad Valorem Tax Collections and Distribution 39
+Exhibit #35 Municipal Ad Valorem Tax Collections and Distribution 40
+Exhibit #36 Distribution of Fees and Other Collections 41
+Exhibit #37 Rates of Taxation 42
+Exhibit #38 Special Funds of the Revenue Commissioner
+Summary of Receipts, Disbursements and Balances
+June 1, 2018 through May 31, 2024 43
+_______________________________________
+
+--- PDF page 10 of 61 ---
+
+
+
+--- PDF page 11 of 61 ---
+
+26-269 A
+Department of
+Examiners of Public Accounts
+EXAMINER’S SUMMARY
+Office of Revenue Commissioner
+Macon County, Alabama
+Regular Assessments: October 1, 2017 through September 30, 2023
+Regular Collections: July 10, 2018 through July 22, 2024
+Other Collections: June 1, 2018 through May 31, 2024
+PURPOSE AND SCOPE OF THE EXAMINATION
+This report presents the results of an examination of the Office of Revenue Commissioner,
+Macon County, Alabama (hereinafter referred to as the “Revenue Commissioner”) and a
+review of the Revenue Commissioner’s compliance with applicable laws and regulations of
+the State of Alabama in accordance with the requirements of the Department of Examiners of
+Public Accounts under the authority of the Code of Alabama 1975, Section 41-5A-12.
+The Agency Overview contained in this report provides information on the Revenue
+Commissioner’s operating authority. Honorable Iverson Gandy, Jr. served as Revenue
+Commissioner during the examination period.
+Exhibits 1 through 36 provide information on the taxes that were assessed and collected by
+the Revenue Commissioner during the examination period. Taxes were assessed based on the
+rates shown on Exhibit 37 for the State, County, Board of Education, and the various
+municipalities. Exhibit 38 provides information on the receipts, disbursements and balances
+of the Special Funds of the Revenue Commissioner, respectively.
+RESULTS OF THE EXAMINATION
+Instances of noncompliance with state and local laws and regulations and other matters were
+found during the examination as shown on the Schedule of State and Local Compliance and
+Other Findings and they are summarized below.
+Findings
+♦ 2023-001: The Revenue Commissioner failed to ensure all money collected was deposited
+in a timely manner.
+
+--- PDF page 12 of 61 ---
+
+26-269 B
+♦ 2023-002: The Revenue Commissioner failed to maintain proper current use applications
+for all property assessed at current use values.
+♦ 2023-003: The Revenue Commissioner failed to provide an analysis of bank
+account balances on hand. This finding was previously reported as Finding 2017-001 and
+Finding 2015-001.
+♦ 2023-004: The Revenue Commissioner failed to properly calculate and withhold the
+amounts for salaries, reappraisal budget and operating expenses budget from ad valorem
+taxes.
+SUMMARY OF AMOUNTS DUE AND/OR AMOUNTS OVERPAID
+Amounts due include amounts at the examination ending date which should have previously
+been remitted to the proper agencies. These amounts result from errors in the distribution of
+collections or from calculation errors in the distribution reports. Amounts overpaid include
+amounts remitted to an agency by the Revenue Commissioner in excess of amounts the
+agency was entitled to receive.
+The Summary of Amounts Due and/or Amounts Overpaid summarizes the amounts due and
+overpaid by the Revenue Commissioner for the examination period. These amounts resulted
+from the delay by the Macon County Commission in providing information regarding
+amounts to be withheld and errors in those amounts for the Revenue Commissioner’s
+operating budget, reappraisal budget, and the official’s salary, in addition to remittance errors
+for the sale of maps and advertising collections. Amounts due were settled at the conclusion
+of the examination except for the Macon County Road and Bridge Fund and the Macon
+County Board of Education. Refund petitions were furnished to the Revenue Commissioner
+for amounts overpaid. An agreement between the Macon County Commission, Macon
+County Board of Education, and the Revenue Commissioner was obtained for the future
+settlement of amounts due to these agencies.
+EXIT CONFERENCE
+The Official was invited to and attended an exit conference to discuss the results of
+the examination. Representing the Department of Examiners of Public Accounts were
+Jana White, Audit Manager; Lynn Harris, Examiner; and Monica Wendling, Examiner.
+
+--- PDF page 13 of 61 ---
+
+26-269 C
+Department of
+Examiners of Public Accounts
+AGENCY OVERVIEW
+Office of Revenue Commissioner
+Macon County, Alabama
+Regular Assessments: October 1, 2017 through September 30, 2023
+Regular Collections: July 10, 2018 through July 22, 2024
+Other Collections: June 1, 2018 through May 31, 2024
+The Office of Revenue Commissioner, Macon County, Alabama, (hereinafter referred
+to as the “Revenue Commissioner”) was created by the Code of Alabama 1975,
+Section 45-44-240.20. The Revenue Commissioner is responsible for the fair assessment of
+property, as required by the Code of Alabama 1975, Section 40-7-1, and the collection of ad
+valorem tax as required by the Code of Alabama 1975, Sections 40-5-1 through 40-5-48. The
+Revenue Commissioner annually assesses all real estate, together with improvements thereon,
+and all personal property. Based on these assessments, the Revenue Commissioner is
+responsible for collecting all ad valorem taxes. The Revenue Commissioner is also
+responsible for issuing manufactured home registration decals.
+The Code of Alabama 1975, Section 40-3-2, provides for the establishment of a
+three-member Board of Equalization to review the tax assessments that have been prepared by
+the Revenue Commissioner. Taxpayers that are dissatisfied with their property tax
+assessments can appeal to the County Board of Equalization as provided in the Code of
+Alabama 1975, Section 40-3-19.
+The Code of Alabama 1975, Section 45-44-84.60, transfer of functions. All duties,
+responsibilities, and liabilities regarding motor vehicle ad valorem tax assessment and
+collection heretofore performed by the Revenue Commissioner of Macon County shall be
+transferred to and shall be performed by the Judge of Probate of Macon County.
+Additionally, the Code of Alabama 1975, Sections 45-44-244.30 through 45-44-244.40,
+provides for an occupational tax to be charged and collected by the Revenue Commissioner.
+The Macon County Commission contracted with a company for the collection of this tax, but
+the Revenue Commissioner is responsible for the disbursement of these collections.
+
+--- PDF page 14 of 61 ---
+
+This Page Intentionally Blank
+
+--- PDF page 15 of 61 ---
+
+D
+Schedule of State and Local
+Compliance and Other Findings
+
+--- PDF page 16 of 61 ---
+
+Schedule of State and Local Compliance and Other Findings
+Regular Assessments: October 1, 2017 through September 30, 2023
+Regular Collections: July 10, 2018 through July 22, 2024
+Other Collections: June 1, 2018 through May 31, 2024
+Office of Revenue Commissioner
+Macon County
+E
+Ref.
+No. Finding/Noncompliance
+2023-001 Finding:
+The Minimum Accounting Requirements for the Office of Tax Officials,
+prescribed by the Chief Examiner of Public Accounts, pursuant to the Code of
+Alabama 1975, Section 41-5A-21, require the Revenue Commissioner to
+establish procedures to include a control environment that provides reasonable
+assurance the statutorily required functions of the office are met. These
+controls include the timely deposits of all money collected. Testing revealed
+fifty-nine (59) instances where the Revenue Commissioner failed to make
+deposits in a timely manner. The Revenue Commissioner failed to ensure all
+money collected was deposited in a timely manner. As a result, money not
+deposited timely into the bank account was at risk of loss or theft.
+Recommendation:
+The Revenue Commissioner should ensure all money is deposited timely.
+2023-002 Finding:
+The Code of Alabama 1975, Section 40-7-25.2(a) allows that any owner of
+eligible taxable property may apply to have such property assessed for purposes
+of ad valorem taxation at the appropriate ratio of assessed value to the current use
+value of such property by filing a written application, as prescribed by the
+Department of Revenue, with the tax assessor of the county in which the property
+is located. The Code of Alabama 1975, Section 40-7-25.2(e) states, "following
+the sale or other disposition of such property, the new owner thereof shall be
+notified in writing by the revenue commissioner that the new owner is required to
+make application for current use valuation of the property and the new owner
+may then apply for current use valuation for such property as provided;
+otherwise, such property shall be assessed at its fair market value." Testing of
+fifteen parcels revealed six instances where the Revenue Commissioner failed to
+maintain current use applications for all property assessed at current use values.
+Additionally, current use values were granted to new property owners, without an
+application, if the previous property owners were assessed at current use values.
+The Revenue Commissioner failed to ensure compliance with laws governing
+current use valuations. As a result, current use values were granted without the
+proper documentation.
+Recommendation:
+Current use values should be granted on property assessments in accordance with
+the Code of Alabama 1975, Section 40-7-25.2.
+
+--- PDF page 17 of 61 ---
+
+Schedule of State and Local Compliance and Other Findings
+Regular Assessments: October 1, 2017 through September 30, 2023
+Regular Collections: July 10, 2018 through July 22, 2024
+Other Collections: June 1, 2018 through May 31, 2024
+Office of Revenue Commissioner
+Macon County
+F
+Ref.
+No. Finding/Noncompliance
+2023-003 Finding:
+The Minimum Accounting Requirements for the Office of Tax Officials,
+prescribed by the Chief Examiner of Public Accounts, pursuant to the Code of
+Alabama 1975, Section 41-5A-21, require all bank accounts to be reconciled to
+the cashbook balances monthly and an analysis of bank account balances on hand
+to be maintained, noting any differences or reconciling items and investigating
+those items in a timely manner. Bank accounts were reconciled; however, an
+analysis of balances on hand was not properly maintained during the examination
+period. The Revenue Commissioner failed to ensure differences in the reconciled
+bank balances and amounts due to be on hand were investigated or resolved.
+As a result, differences occurred that were not investigated and resolved in a
+timely manner. This finding was previously reported as Finding 2017-001 and
+Finding 2015-001.
+Recommendation:
+The Revenue Commissioner should ensure an analysis of remaining amounts on
+hand is prepared, noting any differences or reconciling items and investigating
+and resolving them in a timely manner.
+2023-004 Finding:
+The Minimum Accounting Requirements for the Office of Tax Officials,
+prescribed by the Chief Examiner of Public Accounts, under the authority of
+Code of Alabama 1975, Section 41-5A-21, require the Revenue Commissioner to
+establish a control environment to provide reasonable assurance the requirements
+of the office are being achieved. This includes having procedures in place to
+ensure the amounts deducted from ad valorem collections and the subsequent
+distributions are made in accordance with applicable laws as follows:
+♦ The Code of Alabama 1975, Section 40-6A-2 and Section 40-6-3, requires
+the amounts for the salary of the Revenue Commissioner and supernumerary
+official to be withheld from collections of ad valorem taxes on a pro-rata basis
+using each agency’s percentage of the prior year net taxes collected.
+Municipalities are excluded from the calculation for the salary of the
+supernumerary official and are only required to participate in the greater of
+the pro-rata share of the official’s salary or commissions on assessments and
+collections.
+♦ The Code of Alabama 1975, Section 40-7-68, requires the cost of the
+reappraisal budget to be withheld from collections of ad valorem taxes on a
+pro rata basis using the proportion of the money received by each agency in
+the county to the total amount received by all agencies of such county.
+
+--- PDF page 18 of 61 ---
+
+Schedule of State and Local Compliance and Other Findings
+Regular Assessments: October 1, 2017 through September 30, 2023
+Regular Collections: July 10, 2018 through July 22, 2024
+Other Collections: June 1, 2018 through May 31, 2024
+Office of Revenue Commissioner
+Macon County
+G
+Ref.
+No. Finding/Noncompliance
+Finding Continued:
+♦ The Code of Alabama 1975, Section 45-44-240.28, requires expenses of the
+Office of Revenue Commissioner to be financed on a pro rata basis from the
+proceeds of county, municipal, and any other ad valorem taxes collected in
+the county.
+During the examination period, the deductions listed above were not accurately
+calculated and properly deducted from ad valorem taxes. The Revenue
+Commissioner failed to ensure these deductions and distributions were made
+properly. As a result, the Macon County Commission General Fund and
+Reappraisal Fund were overpaid $349,979.10 and $139,348.33 respectively.
+Corresponding amounts were due to various agencies. At the conclusion of the
+examination, amounts were settled with the various agencies except for the
+Macon County Road and Bridge Fund and the Macon County Board of
+Education. An agreement between the Macon County Commission, Macon
+County Board of Education, and the Revenue Commissioner was obtained for the
+future settlement of amounts due to these agencies.
+Recommendation:
+The Revenue Commissioner should ensure all deductions and distributions of ad
+valorem taxes are calculated properly.
+
+--- PDF page 19 of 61 ---
+
+1
+Financial Information
+
+--- PDF page 20 of 61 ---
+
+Summary of Amounts Due and/or Amounts Overpaid
+Regular Assessments: October 1, 2017 through September 30, 2023
+Regular Collections: July 10, 2018 through July 22, 2024
+Other Collections: June 1, 2018 through May 31, 2024
+Amounts Amounts Amounts Amounts Amounts Amounts Amounts Amounts
+Due Overpaid Due Overpaid Due Overpaid Due Overpaid
+State of Alabama
+General Ad Valorem Tax 7,687.39$ $ 28,909.06$ $ $ (12,224.58)$ 12,108.84$ $
+Soldier Ad Valorem Tax 3,821.24 14,032.94 (3,747.99) 4,728.70
+School Ad Valorem Tax 12,597.32 46,855.85 (10,040.48) 14,485.98
+Total State of Alabama 24,105.95 89,797.85 (26,013.05) 31,323.52
+Macon County
+General Ad Valorem Tax (2,999.37) 38,339.88 (7,831.28) 20,930.76
+Road and Bridge Ad Valorem Tax (2,781.01) 17,842.87 (6,223.46) 9,078.09
+Special County Ad Valorem Tax (11,480.80) 31,054.01 (17,886.37) 18,156.45
+Sub-Total Ad Valorem Tax (17,261.18) 87,236.76 (31,941.11) 48,165.30
+Provision for Salary - Revenue Commissioner (7,697.38) (8,296.19) (6,141.72) (7,345.39)
+Provision for Supernumerary Official
+Provision for Reappraisal Fund 136,441.72 (328,704.27) 316,438.00 (262,123.78)
+Provision for Operating Budget (74,736.43) (61,156.86) (144,765.50) 65,363.04
+Map and Copy 440.00 676.00 199.00 84.00
+Advertising 5,445.00
+General Fund - Occupational Tax 2,451.66 1,204.37 46.01 170.44
+Jail Fund - Occupational Tax 2,451.66 1,204.32 46.01 170.44
+Total Macon County 141,785.04 (99,694.99) 90,321.45 (398,157.32) 316,729.02 (182,848.33) 119,398.22 (269,469.17)
+Macon County Schools
+Macon County Board of Education
+County-Wide Ad Valorem Tax (23,498.74) 89,117.62 (49,597.74) 48,203.39
+District 1 Ad Valorem Tax (5,572.39) 17,551.12 (7,675.03) 10,927.76
+District 2 Ad Valorem Tax (389.60) (523.50) 3,081.02 (596.08)
+Special County-Wide 5 Mill Ad Valorem Tax (8,392.57) 31,771.91 (15,820.71) 17,215.71
+Special County-Wide 10 Mill Ad Valorem Tax (16,784.90) 63,387.53 (31,641.42) 34,431.27
+Total Macon County Board of Education (54,638.20) 201,828.18 (523.50) 3,081.02 (104,734.90) 110,778.13 (596.08)
+Sub-Total Forward 165,890.99$ (154,333.19)$ 381,947.48$ (398,680.82)$ 319,810.04$ (313,596.28)$ 261,499.87$ (270,065.25)$
+2021-2022 2019-20202022-2023 2020-2021
+Office of Revenue Commissioner
+Macon County 2
+
+--- PDF page 21 of 61 ---
+
+Summary of Amounts Due and/or Amounts Overpaid
+Regular Assessments: October 1, 2017 through September 30, 2023
+Regular Collections: July 10, 2018 through July 22, 2024
+Other Collections: June 1, 2018 through May 31, 2024
+Amounts Amounts Amounts Amounts Amounts Amounts Amounts Amounts
+Due Overpaid Due Overpaid Due Overpaid Due Overpaid
+Sub-Total Brought Forward 165,890.99$ (154,333.19)$ 381,947.48$ (398,680.82)$ 319,810.04$ (313,596.28)$ 261,499.87$ (270,065.25)$
+Municipal
+Tuskegee
+Ad Valorem Taxes (4,133.24) 16,921.82 639.69 10,315.42
+Total Tuskegee (4,133.24) 16,921.82 639.69 10,315.42
+Notasulga
+Ad Valorem Taxes (32.35) 1,935.32 (870.01) 1,204.77
+Total Notasulga (32.35) 1,935.32 (870.01) 1,204.77
+Franklin
+Ad Valorem Taxes 139.83 2,060.67 175.64 521.24
+Total Franklin 139.83 2,060.67 175.64 521.24
+Shorter
+Ad Valorem Taxes (2,155.96) (1,099.78) (5,868.06) 2,393.83
+Total Shorter (2,155.96) (1,099.78) (5,868.06) 2,393.83
+Total Municipal 139.83 (6,321.55) 20,917.81 (1,099.78) 815.33 (6,738.07) 14,435.26
+Officials and Individuals
+Revenue Commissioner's Occupational
+Tax Commission Fund (9,806.60) (6,704.02) (184.03) (681.75)
+Macon County Health Care Authority 4,903.28 2,408.67 92.01 340.87
+Total Officials and Individuals 4,903.28 (9,806.60) 2,408.67 (6,704.02) 92.01 (184.03) 340.87 (681.75)
+Totals 170,934.10$ (170,461.34)$ 405,273.96$ (406,484.62)$ 320,717.38$ (320,518.38)$ 276,276.00$ (270,747.00)$
+2022-2023 2021-2022 2020-2021 2019-2020
+Office of Revenue Commissioner
+Macon County 3
+
+--- PDF page 22 of 61 ---
+
+Summary of Amounts Due and/or Amounts Overpaid
+Regular Assessments: October 1, 2017 through September 30, 2023
+Regular Collections: July 10, 2018 through July 22, 2024
+Other Collections: June 1, 2018 through May 31, 2024
+Combined Combined
+Amounts Amounts Amounts Amounts Amounts Amounts Amounts Amounts
+Due Overpaid Due Overpaid Due Overpaid Due Overpaid
+State of Alabama
+General Ad Valorem Tax 731.65$ $ 191.78$ $ 49,628.72$ (12,224.58)$ 37,404.14$ $
+Soldier Ad Valorem Tax 289.87 76.20 22,948.95 (3,747.99) 19,200.96
+School Ad Valorem Tax 991.94 269.02 75,200.11 (10,040.48) 65,159.63
+Total State of Alabama 2,013.46 537.00 147,777.78 (26,013.05) 121,764.73
+Macon County
+General Ad Valorem Tax 57,254.14 7,096.08 123,620.86 (10,830.65) 112,790.21
+Road and Bridge Ad Valorem Tax 943.90 1,147.95 29,012.81 (9,004.47) 20,008.34
+Special County Ad Valorem Tax 1,880.55 2,295.97 53,386.98 (29,367.17) 24,019.81
+Sub-Total Ad Valorem Tax 60,078.59 10,540.00 206,020.65 (49,202.29) 156,818.36
+Provision for Salary - Revenue Commissioner (2,907.83) (6,995.70) (39,384.21) (39,384.21)
+Provision for Supernumerary Official (172.83) (218.19) (391.02) (391.02)
+Provision for Reappraisal Fund (1,400.00) 452,879.72 (592,228.05) (139,348.33)
+Provision for Operating Budget (71,828.80) (23,079.32) 65,363.04 (375,566.91) (310,203.87)
+Map and Copy 408.00 1,807.00 1,807.00
+Advertising 5,550.40 10,995.40 10,995.40
+General Fund - Occupational Tax 52.94 3,925.42 3,925.42
+Jail Fund - Occupational Tax 52.94 3,925.37 3,925.37
+Total Macon County 60,592.47 (74,909.46) 16,090.40 (31,693.21) 744,916.60 (1,056,772.48) 177,471.55 (489,327.43)
+Macon County Schools
+Macon County Board of Education
+County-Wide Ad Valorem Tax 5,700.73 7,702.10 150,723.84 (73,096.48) 77,627.36
+District 1 Ad Valorem Tax 1,645.66 1,257.60 31,382.14 (13,247.42) 18,134.72
+District 2 Ad Valorem Tax (447.35) 392.60 3,473.62 (1,956.53) 1,517.09
+Special County-Wide 5 Mill Ad Valorem Tax 2,052.30 2,739.82 53,779.74 (24,213.28) 29,566.46
+Special County-Wide 10 Mill Ad Valorem Tax 4,104.53 5,501.52 107,424.85 (48,426.32) 58,998.53
+Total Macon County Board of Education 13,503.22 (447.35) 17,593.64 346,784.19 (160,940.03) 185,844.16
+Sub-Total Forward 76,109.15$ (75,356.81)$ 34,221.04$ (31,693.21)$ 1,239,478.57$ (1,243,725.56)$ 485,080.44$ (489,327.43)$
+Net Settlement2018-2019 2017-2018
+Office of Revenue Commissioner
+Macon County 4
+
+--- PDF page 23 of 61 ---
+
+Summary of Amounts Due and/or Amounts Overpaid
+Regular Assessments: October 1, 2017 through September 30, 2023
+Regular Collections: July 10, 2018 through July 22, 2024
+Other Collections: June 1, 2018 through May 31, 2024
+Combined Combined
+Amounts Amounts Amounts Amounts Amounts Amounts Amounts Amounts
+Due Overpaid Due Overpaid Due Overpaid Due Overpaid
+Sub-Total Brought Forward 76,109.15$ (75,356.81)$ 34,221.04$ (31,693.21)$ 1,239,478.57$ (1,243,725.56)$ 485,080.44$ (489,327.43)$
+Municipal
+Tuskegee
+Ad Valorem Taxes 3,485.35 1,194.21 32,556.49 (4,133.24) 28,423.25
+Total Tuskegee 3,485.35 1,194.21 32,556.49 (4,133.24) 28,423.25
+Notasulga
+Ad Valorem Taxes 304.44 95.54 3,540.07 (902.36) 2,637.71
+Total Notasulga 304.44 95.54 3,540.07 (902.36) 2,637.71
+Franklin
+Ad Valorem Taxes 183.53 86.42 3,167.33 3,167.33
+Total Franklin 183.53 86.42 3,167.33 3,167.33
+Shorter
+Ad Valorem Taxes (4,211.77) 1,646.42 4,040.25 (13,335.57) (9,295.32)
+Total Shorter (4,211.77) 1,646.42 4,040.25 (13,335.57) (9,295.32)
+Total Municipal 3,973.32 (4,211.77) 3,022.59 43,304.14 (18,371.17) 34,228.29 (9,295.32)
+Officials and Individuals
+Revenue Commissioner's Occupational
+Tax Commission Fund (211.76) (17,588.16) (17,588.16)
+Macon County Health Care Authority 105.88 7,850.71 7,850.71
+Total Officials and Individuals 105.88 (211.76) 7,850.71 (17,588.16) 7,850.71 (17,588.16)
+Totals 80,188.35$ (79,780.34)$ 37,243.63$ (31,693.21)$ 1,290,633.42$ (1,279,684.89)$ 527,159.44$ (516,210.91)$
+2018-2019 2017-2018 Net Settlement
+Office of Revenue Commissioner
+Macon County 5
+
+--- PDF page 24 of 61 ---
+
+Summary of Ad Valorem Taxes, Acreage Assessment Taxes and Distributions
+Regular Assessments: October 1, 2022 through September 30, 2023
+Regular Collections: July 11, 2023 through July 22, 2024
+Total Amounts Amounts
+Net Taxes Other Commissions Taxes Due Remitted To Due and/or
+Collected Additions and Deductions Agencies Agencies (Amounts Overpaid)
+Distribution
+State
+Ad Valorem Taxes 1,024,448.77$ $ (85,009.45)$ 939,439.32$ (915,333.37)$ 24,105.95$
+Macon County
+Ad Valorem Taxes 2,070,589.83 538.49 (219,432.97) 1,851,695.35 (1,868,956.53) (17,261.18)
+Macon County Schools
+Ad Valorem Taxes 5,651,547.44 1,378.59 (643,085.91) 5,009,840.12 (5,064,478.32) (54,638.20)
+Municipal
+Ad Valorem Taxes 569,978.00 (55,603.30) 514,374.70 (520,556.42) (6,181.72)
+Sub-Total Ad Valorem Taxes 9,316,564.04 1,917.08 (1,003,131.63) 8,315,349.49 (8,369,324.64) (53,975.15)
+Other
+Acreage Assessments 24,054.83 (962.20) 23,092.63 (23,092.63)
+Fire Tax 20,799.67 (831.98) 19,967.69 (19,967.69)
+Totals 9,361,418.54$ 1,917.08$ (1,004,925.81)$ 8,358,409.81$ (8,412,384.96)$ (53,975.15)$
+Office of Revenue Commissioner
+Macon County 6 Exhibit #1
+
+--- PDF page 25 of 61 ---
+
+State Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2022 through September 30, 2023
+Regular Collections: July 11, 2023 through July 22, 2024
+Total
+State
+General Soldier School Taxes
+Millage Rates 2.5 Mills 1.0 Mill 3.0 Mills
+Net Valuations 155,048,200 155,026,670 160,600,530
+Net Taxes Collected 387,620.51$ 155,026.67$ 481,801.59$ 1,024,448.77$
+Amount for Disbursements 387,620.51 155,026.67 481,801.59 1,024,448.77
+Disbursements
+Commissions on Assessments 4,591.21 3,100.53 9,636.03 17,327.77
+Commissions on Collections 4,591.21 3,100.53 9,636.03 17,327.77
+Salary - Revenue Commissioner 3,979.87 1,591.90 4,971.66 10,543.43
+Salary - Supernumerary Official 2,528.21 1,011.26 3,158.25 6,697.72
+Reappraisal Budget 11,803.70 4,537.52 14,050.25 30,391.47
+Bond Premium 25.66 25.66
+Legal Fees 1,037.88 403.75 1,254.00 2,695.63
+Sub-Total 28,532.08 13,771.15 42,706.22 85,009.45
+Remittances 351,401.04 137,434.28 426,498.05 915,333.37
+Sub-Total 379,933.12 151,205.43 469,204.27 1,000,342.82
+Amounts Due 7,687.39 3,821.24 12,597.32 24,105.95
+Total 387,620.51$ 155,026.67$ 481,801.59$ 1,024,448.77$
+Office of Revenue Commissioner
+Macon County 7 Exhibit #2
+
+--- PDF page 26 of 61 ---
+
+County Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2022 through September 30, 2023
+Regular Collections: July 11, 2023 through July 22, 2024
+Total
+Road and County
+General Bridge Special Taxes
+Millage Rates 5.0 Mills 2.5 Mills 5.0 Mills
+Net Valuations 165,648,060 165,648,130 165,645,840
+Net Taxes Collected 828,240.30$ 414,120.33$ 828,229.20$ 2,070,589.83$
+Other Additions 215.39 107.71 215.39 538.49
+Amount for Disbursements 828,455.69 414,228.04 828,444.59 2,071,128.32
+Disbursements
+Commissions on Assessments 8,997.40 8,282.41 16,564.58 33,844.39
+Commissions on Collections 8,997.40 8,282.41 16,564.58 33,844.39
+Salary - Revenue Commissioner 8,548.26 4,274.13 8,548.15 21,370.54
+Salary - Supernumerary Official 5,430.29 2,715.15 5,430.22 13,575.66
+Reappraisal Budget 25,540.86 12,557.61 25,342.07 63,440.54
+Operating Budget 19,150.47 9,575.23 19,150.21 47,875.91
+Bond Premium 137.76 68.88 137.77 344.41
+Legal Fees 1,961.75 1,059.25 2,116.13 5,137.13
+Sub-Total 78,764.19 46,815.07 93,853.71 219,432.97
+Remittances 752,690.87 370,193.98 746,071.68 1,868,956.53
+Sub-Total 831,455.06 417,009.05 839,925.39 2,088,389.50
+Amounts Overpaid (2,999.37) (2,781.01) (11,480.80) (17,261.18)
+Total 828,455.69$ 414,228.04$ 828,444.59$ 2,071,128.32$
+Office of Revenue Commissioner
+Macon County 8 Exhibit #3
+
+--- PDF page 27 of 61 ---
+
+County School Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2022 through September 30, 2023
+Regular Collections: July 11, 2023 through July 22, 2024
+Total
+Special Special County School
+County-Wide District 1 District 2 County-Wide County-Wide Taxes
+Millage Rates 14.0 Mills 3.0 Mills 3.0 Mills 5.0 Mills 10.0 Mills
+Net Valuations 176,610,860 173,772,430 2,838,410 176,610,860 176,610,860
+Net Taxes Collected 2,472,552.03$ 521,317.29$ 8,515.22$ 883,054.30$ 1,766,108.60$ 5,651,547.44$
+Other Additions 603.13 129.25 215.41 430.80 1,378.59
+Amount for Disbursements 2,473,155.16 521,446.54 8,515.22 883,269.71 1,766,539.40 5,652,926.03
+Disbursements
+Commissions on Assessments 49,451.04 10,426.35 170.30 17,661.09 35,322.17 113,030.95
+Commissions on Collections 49,451.04 10,426.35 170.30 17,661.09 35,322.17 113,030.95
+Salary - Revenue Commissioner 25,731.78 5,413.43 100.53 9,189.93 18,379.86 58,815.53
+Salary - Supernumerary Official 16,346.14 3,438.89 63.86 5,837.91 11,675.82 37,362.62
+Reappraisal Budget 76,375.96 16,428.29 27,277.27 54,554.26 174,635.78
+Operating Budget 57,646.26 12,127.57 225.21 20,587.97 41,175.94 131,762.95
+Legal Fees 6,319.79 1,356.13 2,257.07 4,514.14 14,447.13
+Sub-Total 281,322.01 59,617.01 730.20 100,472.33 200,944.36 643,085.91
+Remittances 2,215,331.89 467,401.92 8,174.62 791,189.95 1,582,379.94 5,064,478.32
+Sub-Total 2,496,653.90 527,018.93 8,904.82 891,662.28 1,783,324.30 5,707,564.23
+Amounts Overpaid (23,498.74) (5,572.39) (389.60) (8,392.57) (16,784.90) (54,638.20)
+Total 2,473,155.16$ 521,446.54$ 8,515.22$ 883,269.71$ 1,766,539.40$ 5,652,926.03$
+Office of Revenue Commissioner
+Macon County 9 Exhibit #4
+
+--- PDF page 28 of 61 ---
+
+Municipal Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2022 through September 30, 2023
+Regular Collections: July 11, 2023 through July 22, 2024
+Total
+Municipal
+Tuskegee Notasulga Franklin Shorter Taxes
+Millage Rates 10.0 Mills 5.0 Mills 5.0 Mills 5.0 Mills
+Net Valuations 42,414,870 7,334,930 4,316,030 17,514,910
+Net Taxes Collected 424,148.68$ 36,674.64$ 21,580.14$ 87,574.54$ 569,978.00$
+Amount for Disbursements 424,148.68 36,674.64 21,580.14 87,574.54 569,978.00
+Disbursements
+Commissions on Assessments 6,258.51 540.63 313.83 1,326.07 8,439.04
+Commissions on Collections 6,258.51 540.63 313.83 1,326.07 8,439.04
+Salary - Revenue Commissioner 4,448.93 385.72 235.54 850.83 5,921.02
+Reappraisal Budget 13,426.10 1,142.90 664.83 2,740.10 17,973.93
+Operating Budget 9,966.82 864.12 527.68 1,906.09 13,264.71
+Bond Premium 71.70 6.22 3.80 13.71 95.43
+Legal Fees 1,090.13 114.00 57.00 209.00 1,470.13
+Sub-Total 41,520.70 3,594.22 2,116.51 8,371.87 55,603.30
+Remittances 386,761.22 33,112.77 19,323.80 81,358.63 520,556.42
+Sub-Total 428,281.92 36,706.99 21,440.31 89,730.50 576,159.72
+Amounts Due 139.83 139.83
+Sub-Total 428,281.92 36,706.99 21,580.14 89,730.50 576,299.55
+Amounts Overpaid (4,133.24) (32.35) (2,155.96) (6,321.55)
+Total 424,148.68$ 36,674.64$ 21,580.14$ 87,574.54$ 569,978.00$
+Office of Revenue Commissioner
+Macon County 10 Exhibit #5
+
+--- PDF page 29 of 61 ---
+
+Distribution of Fees and Other Collections
+Regular Assessments: October 1, 2022 through September 30, 2023
+Regular Collections: July 11, 2023 through July 22, 2024
+Other Collections: June 1, 2023 through May 31, 2024
+Board of Officials
+State County Education Municipal and Other Total
+Deductions from Ad Valorem Taxes
+Commissions on Assessing $ 173,539.24$ $ $ $ 173,539.24$
+Commissions on Collecting 173,539.24 173,539.24
+Provision for Salary - Revenue Commissioner 96,650.52 96,650.52
+Provision for Supernumerary Official 57,636.00 57,636.00
+Provision for Reappraisal Maintenance 286,441.72 286,441.72
+Provision for Operating Budget 192,903.57 192,903.57
+Provision for Bond Premium 465.50 465.50
+Provision for Legal Fees 23,750.02 23,750.02
+Sub-Total Deductions from Ad Valorem Taxes 1,004,925.81 1,004,925.81
+Other Fees and Collections
+Fees on Assessments 525.00 525.00
+Fees on Collections 29,810.00 29,810.00
+Citations and Mail Fees 436.49 436.49
+Advertising 54,194.72 54,194.72
+Lien Auction Fee 15,480.00 15,480.00
+Lien Certification Fee 3,870.00 3,870.00
+Tax Lien Fee 15,480.00 15,480.00
+Lien Interest Fee 161.05 161.05
+Lien Redemption Fee 1,720.00 1,720.00
+Lien Reissue Fee 700.00 700.00
+Tax Sale Fee 45.00 45.00
+Return Check Fee 660.00 660.00
+Board of Equalization Fees 6.54 6.54
+Alabama Firefighter's Annuity Fund 297.00 297.00
+Association of Alabama Rescue Squads 337.00 337.00
+Redemptions from Individuals 76,010.34 76,010.34
+Manufactured Home Registrations 1,852.00 3,550.00 3,524.50 169.50 9,096.00
+Sale of Maps and Copy Fees 440.00 440.00
+Occupational Tax 214,052.50 236,584.32 450,636.82
+Amount for Disbursements 1,852.00 1,346,057.11 3,524.50 169.50 313,228.66 1,664,831.77
+Disbursements
+Remittances 1,852.00 1,286,705.88 3,524.50 169.50 318,131.98 1,610,383.86
+Amount Due 59,351.23 4,903.28 64,254.51
+Sub-Total 1,852.00 1,346,057.11 3,524.50 169.50 323,035.26 1,674,638.37
+Amounts Overpaid (9,806.60) (9,806.60)
+Total 1,852.00$ 1,346,057.11$ 3,524.50$ 169.50$ 313,228.66$ 1,664,831.77$
+Office of Revenue Commissioner
+Macon County 11 Exhibit #6
+
+--- PDF page 30 of 61 ---
+
+Summary of Ad Valorem Taxes, Acreage Assessment Taxes and Distributions
+Regular Assessments: October 1, 2021 through September 30, 2022
+Regular Collections: July 7, 2022 through July 10, 2023
+Total Amounts Amounts
+Net Taxes Other Commissions Taxes Due Remitted To Due and/or
+Collected Additions and Deductions Agencies Agencies (Overpaid)
+Distribution
+State
+Ad Valorem Taxes 929,260.39$ $ (73,401.30)$ 855,859.09$ (766,061.24)$ 89,797.85$
+Macon County
+Ad Valorem Taxes 1,883,522.88 127.46 (197,199.47) 1,686,450.87 (1,599,214.11) 87,236.76
+Macon County Schools
+Ad Valorem Taxes 5,183,787.18 326.31 (580,650.55) 4,603,462.94 (4,402,158.26) 201,304.68
+Municipal
+Ad Valorem Taxes 521,856.44 (49,053.12) 472,803.32 (452,985.29) 19,818.03
+Sub-Total Ad Valorem Taxes 8,518,426.89 453.77 (900,304.44) 7,618,576.22 (7,220,418.90) 398,157.32
+Other
+Acreage Assessments 23,926.80 (957.08) 22,969.72 (22,969.72)
+Fire Tax 18,936.57 (757.46) 18,179.11 (18,179.11)
+Totals 8,561,290.26$ 453.77$ (902,018.98)$ 7,659,725.05$ (7,261,567.73)$ 398,157.32$
+Office of Revenue Commissioner
+Macon County 12 Exhibit #7
+
+--- PDF page 31 of 61 ---
+
+State Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2021 through September 30, 2022
+Regular Collections: July 7, 2022 through July 10, 2023
+Total
+State
+General Soldier School Taxes
+Millage Rates 2.5 Mills 1.0 Mill 3.0 Mills
+Net Valuations 140,308,520 140,304,690 146,061,470
+Net Taxes Collected 350,771.29$ 140,304.69$ 438,184.41$ 929,260.39$
+Amount for Disbursements 350,771.29 140,304.69 438,184.41 929,260.39
+Disbursements
+Commissions on Assessments 4,222.71 2,806.09 8,763.69 15,792.49
+Commissions on Collections 4,222.71 2,806.09 8,763.69 15,792.49
+Salary - Revenue Commissioner 3,984.88 1,593.90 5,006.03 10,584.81
+Salary - Supernumerary Official 2,548.22 1,019.25 3,201.21 6,768.68
+Reappraisal Budget 9,354.51 3,647.15 11,435.26 24,436.92
+Bond Premium 25.91 25.91
+Sub-Total 24,333.03 11,898.39 37,169.88 73,401.30
+Remittances 297,529.20 114,373.36 354,158.68 766,061.24
+Sub-Total 321,862.23 126,271.75 391,328.56 839,462.54
+Amounts Due 28,909.06 14,032.94 46,855.85 89,797.85
+Total 350,771.29$ 140,304.69$ 438,184.41$ 929,260.39$
+Office of Revenue Commissioner
+Macon County 13 Exhibit #8
+
+--- PDF page 32 of 61 ---
+
+County Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2021 through September 30, 2022
+Regular Collections: July 7, 2022 through July 10, 2023
+Total
+Road and County
+General Bridge Special Taxes
+Millage Rates 5.0 Mills 2.5 Mills 5.0 Mills
+Net Valuations 150,682,600 150,682,630 150,680,660
+Net Taxes Collected 753,412.99$ 376,706.57$ 753,403.32$ 1,883,522.88$
+Other Additions 50.99 25.49 50.98 127.46
+Amount for Disbursements 753,463.98 376,732.06 753,454.30 1,883,650.34
+Disbursements
+Commissions on Assessments 8,249.13 7,534.13 15,068.07 30,851.33
+Commissions on Collections 8,249.13 7,534.13 15,068.07 30,851.33
+Salary - Revenue Commissioner 8,528.43 4,264.21 8,337.28 21,129.92
+Salary - Supernumerary Official 5,453.69 2,726.84 5,331.45 13,511.98
+Reappraisal Budget 19,274.18 9,514.50 18,720.91 47,509.59
+Operating Budget 21,392.54 10,696.24 20,913.03 53,001.81
+Bond Premium 138.65 69.32 135.54 343.51
+Sub-Total 71,285.75 42,339.37 83,574.35 197,199.47
+Remittances 643,838.35 316,549.82 638,825.94 1,599,214.11
+Sub-Total 715,124.10 358,889.19 722,400.29 1,796,413.58
+Amounts Due 38,339.88 17,842.87 31,054.01 87,236.76
+Total 753,463.98$ 376,732.06$ 753,454.30$ 1,883,650.34$
+Office of Revenue Commissioner
+Macon County 14 Exhibit #9
+
+--- PDF page 33 of 61 ---
+
+County School Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2021 through September 30, 2022
+Regular Collections: July 7, 2022 through July 10, 2023
+Total
+Special Special County School
+County-Wide District 1 District 2 County-Wide County-Wide Taxes
+Millage Rates 14.0 Mills 3.0 Mills 3.0 Mills 5.0 Mills 10.0 Mills
+Net Valuations 161,993,350 159,039,990 2,953,420 161,993,340 161,993,340
+Net Taxes Collected 2,267,906.85$ 477,119.98$ 8,860.25$ 809,966.70$ 1,619,933.40$ 5,183,787.18$
+Other Additions 142.76 30.59 50.99 101.97 326.31
+Amount for Disbursements 2,268,049.61 477,150.57 8,860.25 810,017.69 1,620,035.37 5,184,113.49
+Disbursements
+Commissions on Assessments 45,358.14 9,542.40 177.21 16,199.33 32,398.67 103,675.75
+Commissions on Collections 45,358.14 9,542.40 177.21 16,199.33 32,398.67 103,675.75
+Salary - Revenue Commissioner 25,526.61 5,413.22 126.21 9,116.64 18,233.28 58,415.96
+Salary - Supernumerary Official 16,323.54 3,461.60 80.71 5,829.83 11,659.66 37,355.34
+Reappraisal Budget 57,075.54 12,446.88 20,439.95 41,036.21 130,998.58
+Operating Budget 64,030.33 13,578.39 316.58 22,867.96 45,735.91 146,529.17
+Sub-Total 253,672.30 53,984.89 877.92 90,653.04 181,462.40 580,650.55
+Remittances 1,925,259.69 405,614.56 8,505.83 687,592.74 1,375,185.44 4,402,158.26
+Sub-Total 2,178,931.99 459,599.45 9,383.75 778,245.78 1,556,647.84 4,982,808.81
+Amounts Due 89,117.62 17,551.12 31,771.91 63,387.53 201,828.18
+Sub-Total 2,268,049.61 477,150.57 9,383.75 810,017.69 1,620,035.37 5,184,636.99
+Amounts Overpaid (523.50) (523.50)
+Total 2,268,049.61$ 477,150.57$ 8,860.25$ 810,017.69$ 1,620,035.37$ 5,184,113.49$
+Office of Revenue Commissioner
+Macon County 15 Exhibit #10
+
+--- PDF page 34 of 61 ---
+
+Municipal Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2021 through September 30, 2022
+Regular Collections: July 7, 2022 through July 10, 2023
+Total
+Municipal
+Tuskegee Notasulga Franklin Shorter Taxes
+Millage Rates 10.0 Mills 5.0 Mills 5.0 Mills 5.0 Mills
+Net Valuations 39,211,170 6,799,190 4,151,980 14,997,770
+Net Taxes Collected 392,111.72$ 33,995.95$ 20,759.92$ 74,988.85$ 521,856.44$
+Amount for Disbursements 392,111.72 33,995.95 20,759.92 74,988.85 521,856.44
+Disbursements
+Commissions on Assessments 5,605.89 484.02 298.79 1,093.63 7,482.33
+Commissions on Collections 5,605.89 484.02 298.79 1,093.63 7,482.33
+Salary - Revenue Commissioner 4,472.69 391.81 232.83 812.31 5,909.64
+Reappraisal Budget 9,847.02 911.30 523.43 1,977.40 13,259.15
+Operating Budget 11,219.18 982.80 584.02 2,037.59 14,823.59
+Bond Premium 72.71 6.37 3.79 13.21 96.08
+Sub-Total 36,823.38 3,260.32 1,941.65 7,027.77 49,053.12
+Remittances 338,366.52 28,800.31 16,757.60 69,060.86 452,985.29
+Sub-Total 375,189.90 32,060.63 18,699.25 76,088.63 502,038.41
+Amounts Due 16,921.82 1,935.32 2,060.67 20,917.81
+Sub-Total 392,111.72 33,995.95 20,759.92 76,088.63 522,956.22
+Amounts Overpaid (1,099.78) (1,099.78)
+Total 392,111.72$ 33,995.95$ 20,759.92$ 74,988.85$ 521,856.44$
+Office of Revenue Commissioner
+Macon County 16 Exhibit #11
+
+--- PDF page 35 of 61 ---
+
+Distribution of Fees and Other Collections
+Regular Assessments: October 1, 2021 through September 30, 2022
+Regular Collections: July 7, 2022 through July 10, 2023
+Other Collections: June 1, 2022 through May 31, 2023
+Board of Officials
+State County Education Municipal and Other Total
+Deductions from Ad Valorem Taxes
+Commissions on Assessing $ 158,659.17$ $ $ $ 158,659.17$
+Commissions on Collecting 158,659.17 158,659.17
+Provision for Salary - Revenue Commissioner 96,040.33 96,040.33
+Provision for Supernumerary Official 57,636.00 57,636.00
+Provision for Reappraisal Maintenance 216,204.24 216,204.24
+Provision for Operating Budget 214,354.57 214,354.57
+Provision for Bond Premium 465.50 465.50
+Sub-Total Deductions from Ad Valorem Taxes 902,018.98 902,018.98
+Other Fees and Collections
+Board of Equalization Fees 5,124.56 5,124.56
+Fees on Assessments 610.00 610.00
+Fees on Collections 25,157.50 25,157.50
+Citation/Mail Fees 10,937.95 10,937.95
+Probate Court Fees 34.50 34.50
+Advertising 19,216.80 19,216.80
+Tax Lien Auction Fee 11,060.00 11,060.00
+Tax Lien Fee 11,060.00 11,060.00
+Tax Lien Certificate Fee 2,760.00 2,760.00
+Lien Redemption Fees 1,145.00 1,145.00
+Lien Interest Fee 4.78 4.78
+Land Redemption Fees 222.50 222.50
+Returned Check Fees 330.00 330.00
+Alabama Firefighter's Annuity Fund 286.00 286.00
+Alabama Rescue Squads 356.00 356.00
+Redemptions from Individuals 68,917.07 68,917.07
+Manufactured Home Registrations 1,388.00 2,588.00 2,616.00 150.00 6,742.00
+Sale of Maps and Copy Fees 676.00 676.00
+Occupational Tax 276,935.90 306,087.04 583,022.94
+Amount for Disbursements 1,388.00 1,269,882.47 2,616.00 150.00 375,646.11 1,649,682.58
+Disbursements
+Remittances 1,388.00 1,664,955.10 2,616.00 150.00 379,941.46 2,049,050.56
+Amounts Due 1,204.32 2,408.67 3,612.99
+Sub-Total 1,388.00 1,666,159.42 2,616.00 150.00 382,350.13 2,052,663.55
+Amount Overpaid (396,276.95) (6,704.02) (402,980.97)
+Total 1,388.00$ 1,269,882.47$ 2,616.00$ 150.00$ 375,646.11$ 1,649,682.58$
+Office of Revenue Commissioner
+Macon County 17 Exhibit #12
+
+--- PDF page 36 of 61 ---
+
+Summary of Ad Valorem Taxes, Acreage Assessment Taxes and Distributions
+Regular Assessments: October 1, 2020 through September 30, 2021
+Regular Collections: July 14, 2021 through July 6, 2022
+Total Amounts Amounts
+Net Taxes Other Commissions Taxes Due Remitted To Due and/or
+Collected Additions and Deductions Agencies Agencies (Overpaid)
+Distribution
+State
+Ad Valorem Taxes 908,081.03$ $ (111,358.19)$ 796,722.84$ (822,735.89)$ (26,013.05)$
+Macon County
+Ad Valorem Taxes 1,812,759.02 65.00 (245,295.47) 1,567,528.55 (1,599,469.66) (31,941.11)
+Macon County Schools
+Ad Valorem Taxes 5,011,565.17 166.41 (705,437.91) 4,306,293.67 (4,407,947.55) (101,653.88)
+Municipal
+Ad Valorem Taxes 506,994.09 (63,388.57) 443,605.52 (449,528.26) (5,922.74)
+Sub-Total Ad Valorem Taxes 8,239,399.31 231.41 (1,125,480.14) 7,114,150.58 (7,279,681.36) (165,530.78)
+Other
+Acreage Assessments 23,981.38 (959.26) 23,022.12 (23,022.12)
+Fire Tax 18,354.91 (734.20) 17,620.71 (17,620.71)
+Totals 8,281,735.60$ 231.41$ (1,127,173.60)$ 7,154,793.41$ (7,320,324.19)$ (165,530.78)$
+Office of Revenue Commissioner
+Macon County 18 Exhibit #13
+
+--- PDF page 37 of 61 ---
+
+State Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2020 through September 30, 2021
+Regular Collections: July 14, 2021 through July 6, 2022
+Total
+State
+General Soldier School Taxes
+Millage Rates 2.5 Mills 1.0 Mill 3.0 Mills
+Net Valuations 136,746,710 136,742,120 143,157,380
+Net Taxes Collected 341,866.78$ 136,742.12$ 429,472.13$ 908,081.03$
+Amount for Disbursements 341,866.78 136,742.12 429,472.13 908,081.03
+Disbursements
+Commissions on Assessments 4,133.67 2,734.84 8,589.44 15,457.95
+Commissions on Collections 4,133.67 2,734.84 8,589.44 15,457.95
+Salary - Revenue Commissioner 4,172.20 1,668.88 5,101.62 10,942.70
+Salary - Supernumerary Official 2,605.72 1,042.29 3,186.18 6,834.19
+Reappraisal Budget 22,861.50 9,002.76 27,650.49 59,514.75
+Bond Premium 26.90 26.90
+Legal Fees 1,201.78 468.79 1,453.18 3,123.75
+Sub-Total 39,108.54 17,679.30 54,570.35 111,358.19
+Remittances 314,982.82 122,810.81 384,942.26 822,735.89
+Sub-Total 354,091.36 140,490.11 439,512.61 934,094.08
+Amounts Overpaid (12,224.58) (3,747.99) (10,040.48) (26,013.05)
+Total 341,866.78$ 136,742.12$ 429,472.13$ 908,081.03$
+Office of Revenue Commissioner
+Macon County 19 Exhibit #14
+
+--- PDF page 38 of 61 ---
+
+County Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2020 through September 30, 2021
+Regular Collections: July 14, 2021 through July 6, 2022
+Total
+Road and County
+General Bridge Special Taxes
+Millage Rates 5.0 Mills 2.5 Mills 5.0 Mills
+Net Valuations 146,332,840 146,332,380 143,052,770
+Net Taxes Collected 731,664.22$ 365,830.94$ 715,263.86$ 1,812,759.02$
+Other Additions 26.00 13.00 26.00 65.00
+Amount for Disbursements 731,690.22 365,843.94 715,289.86 1,812,824.02
+Disbursements
+Commissions on Assessments 8,031.64 7,316.62 14,305.28 29,653.54
+Commissions on Collections 8,031.64 7,316.62 14,305.28 29,653.54
+Salary - Revenue Commissioner 8,803.63 4,401.80 8,803.59 22,009.02
+Salary - Supernumerary Official 5,498.22 2,749.11 5,498.22 13,745.55
+Reappraisal Budget 47,183.41 23,349.54 46,699.61 117,232.56
+Operating Budget 10,679.77 5,339.86 10,679.72 26,699.35
+Bond Premium 141.89 70.95 141.89 354.73
+Legal Fees 2,269.99 1,225.73 2,451.46 5,947.18
+Sub-Total 90,640.19 51,770.23 102,885.05 245,295.47
+Remittances 648,881.31 320,297.17 630,291.18 1,599,469.66
+Sub-Total 739,521.50 372,067.40 733,176.23 1,844,765.13
+Amounts Overpaid (7,831.28) (6,223.46) (17,886.37) (31,941.11)
+Total 731,690.22$ 365,843.94$ 715,289.86$ 1,812,824.02$
+Office of Revenue Commissioner
+Macon County 20 Exhibit #15
+
+--- PDF page 39 of 61 ---
+
+County School Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2020 through September 30, 2021
+Regular Collections: July 14, 2021 through July 6, 2022
+Total
+Special Special County School
+County-Wide District 1 District 2 County-Wide County-Wide Taxes
+Millage Rates 14.0 Mills 3.0 Mills 3.0 Mills 5.0 Mills 10.0 Mills
+Net Valuations 156,425,310 154,801,870 3,609,180 156,425,180 156,425,180
+Net Taxes Collected 2,189,954.32$ 464,405.60$ 10,827.55$ 782,125.91$ 1,564,251.79$ 5,011,565.17$
+Other Additions 72.81 15.60 26.00 52.00 166.41
+Amount for Disbursements 2,190,027.13 464,421.20 10,827.55 782,151.91 1,564,303.79 5,011,731.58
+Disbursements
+Commissions on Assessments 43,799.09 9,288.11 216.55 15,642.52 31,285.04 100,231.31
+Commissions on Collections 43,799.09 9,288.11 216.55 15,642.52 31,285.04 100,231.31
+Salary - Revenue Commissioner 25,958.38 5,453.49 109.02 9,270.85 18,541.70 59,333.44
+Salary - Supernumerary Official 16,212.11 3,405.94 68.09 5,790.04 11,580.08 37,056.26
+Reappraisal Budget 139,947.86 29,988.64 49,981.41 99,962.83 319,880.74
+Operating Budget 31,490.36 6,615.68 132.25 11,246.56 22,493.12 71,977.97
+Legal Fees 7,317.89 1,568.33 2,613.57 5,227.09 16,726.88
+Sub-Total 308,524.78 65,608.30 742.46 110,187.47 220,374.90 705,437.91
+Remittances 1,931,100.09 406,487.93 7,004.07 687,785.15 1,375,570.31 4,407,947.55
+Sub-Total 2,239,624.87 472,096.23 7,746.53 797,972.62 1,595,945.21 5,113,385.46
+Amounts Due 3,081.02 3,081.02
+Sub-Total 2,239,624.87 472,096.23 10,827.55 797,972.62 1,595,945.21 5,116,466.48
+Amounts Overpaid (49,597.74) (7,675.03) (15,820.71) (31,641.42) (104,734.90)
+Total 2,190,027.13$ 464,421.20$ 10,827.55$ 782,151.91$ 1,564,303.79$ 5,011,731.58$
+Office of Revenue Commissioner
+Macon County 21 Exhibit #16
+
+--- PDF page 40 of 61 ---
+
+Municipal Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2020 through September 30, 2021
+Regular Collections: July 14, 2021 through July 6, 2022
+Total
+Municipal
+Tuskegee Notasulga Franklin Shorter Taxes
+Millage Rates 10.0 Mills 5.0 Mills 5.0 Mills 5.0 Mills
+Net Valuations 38,371,660 6,722,710 3,994,920 13,937,860
+Net Taxes Collected 383,716.61$ 33,613.57$ 19,974.60$ 69,689.31$ 506,994.09$
+Amount for Disbursements 383,716.61 33,613.57 19,974.60 69,689.31 506,994.09
+Disbursements
+Commissions on Assessments 5,740.08 512.44 309.81 975.64 7,537.97
+Commissions on Collections 5,740.08 512.44 309.81 975.64 7,537.97
+Salary - Revenue Commissioner 3,868.50 319.66 179.36 836.30 5,203.82
+Reappraisal Budget 26,303.85 2,135.59 1,207.88 5,362.63 35,009.95
+Operating Budget 4,692.92 387.78 217.58 1,014.52 6,312.80
+Bond Premium 62.35 5.15 2.89 13.48 83.87
+Legal Fees 1,262.69 132.08 66.11 241.31 1,702.19
+Sub-Total 47,670.47 4,005.14 2,293.44 9,419.52 63,388.57
+Remittances 335,406.45 30,478.44 17,505.52 66,137.85 449,528.26
+Sub-Total 383,076.92 34,483.58 19,798.96 75,557.37 512,916.83
+Amounts Due 639.69 175.64 815.33
+Sub-Total 383,716.61 34,483.58 19,974.60 75,557.37 513,732.16
+Amounts Overpaid (870.01) (5,868.06) (6,738.07)
+Total 383,716.61$ 33,613.57$ 19,974.60$ 69,689.31$ 506,994.09$
+Office of Revenue Commissioner
+Macon County 22 Exhibit #17
+
+--- PDF page 41 of 61 ---
+
+Distribution of Fees and Other Collections
+Regular Assessments: October 1, 2020 through September 30, 2021
+Regular Collections: July 14, 2021 through July 6, 2022
+Other Collections: June 1, 2021 through May 31, 2022
+Board of Officials
+State County Education Municipal and Other Total
+Deductions from Ad Valorem Taxes
+Commissions on Assessing $ 153,727.50$ $ $ $ 153,727.50$
+Commissions on Collecting 153,727.50 153,727.50
+Provision for Salary - Revenue Commissioner 97,488.98 97,488.98
+Provision for Supernumerary Official 57,636.00 57,636.00
+Provision for Reappraisal Maintenance 531,638.00 531,638.00
+Provision for Operating Budget 104,990.12 104,990.12
+Provision for Bond Premium 465.50 465.50
+Provision for Legal Fees 27,500.00 27,500.00
+Sub-Total Deductions from Ad Valorem Taxes 1,099,673.60 27,500.00 1,127,173.60
+Other Fees and Collections
+Board of Equalization Fees 316.50 316.50
+Fees on Assessments 5.00 5.00
+Fees on Collections 25,115.00 25,115.00
+Citations and Probate Fees 5,005.00 5,005.00
+Mail Fees 45.00 45.00
+Advertising 322.75 11,076.84 11,399.59
+Tax Lien Fee 9,815.00 9,815.00
+Lien Certificate Fee 9,890.00 9,890.00
+Lien Auction Fee 2,450.00 2,450.00
+Tax Deed Fee 165.00 165.00
+Land Redemptions 637.50 71,329.76 71,967.26
+Returned Check Fee 70.00 70.00
+Alabama Firefighter's Annuity Fund 306.65 306.65
+Alabama Rescue Squads 408.00 408.00
+Manufactured Home Registrations 1,374.25 2,612.00 2,623.25 102.50 6,712.00
+Sale of Maps and Copy Fees 199.00 199.00
+Occupational Tax 354,977.24 392,343.23 747,320.47
+Amount for Disbursements 1,697.00 1,522,052.68 2,623.25 102.50 491,887.64 2,018,363.07
+Disbursements
+Remittances 1,697.00 1,356,230.88 2,623.25 102.50 491,979.66 1,852,633.29
+Amounts Due 165,821.80 92.01 165,913.81
+Sub-Total 1,697.00 1,522,052.68 2,623.25 102.50 492,071.67 2,018,547.10
+Amounts Overpaid (184.03) (184.03)
+Total 1,697.00$ 1,522,052.68$ 2,623.25$ 102.50$ 491,887.64$ 2,018,363.07$
+Office of Revenue Commissioner
+Macon County 23 Exhibit #18
+
+--- PDF page 42 of 61 ---
+
+Summary of Ad Valorem Taxes, Acreage Assessment Taxes and Distributions
+Regular Assessments: October 1, 2019 through September 30, 2020
+Regular Collections: August 22, 2020 through July 13, 2021
+Total Amounts Amounts
+Net Taxes Other Commissions Taxes Due Remitted To Due and/or
+Collected Additions and Deductions Agencies Agencies (Overpaid)
+Distribution
+State
+Ad Valorem Taxes 1,036,106.66$ $ (95,636.26)$ 940,470.40$ (909,146.88)$ 31,323.52$
+Macon County
+Ad Valorem Taxes 2,083,917.31 300.84 (248,564.09) 1,835,654.06 (1,787,488.76) 48,165.30
+Macon County Schools
+Ad Valorem Taxes 5,617,969.61 770.10 (723,742.17) 4,894,997.54 (4,784,815.49) 110,182.05
+Municipal
+Ad Valorem Taxes 492,721.93 (60,595.10) 432,126.83 (417,691.57) 14,435.26
+Sub-Total Ad Valorem Taxes 9,230,715.51 1,070.94 (1,128,537.62) 8,103,248.83 (7,899,142.70) 204,106.13
+Other
+Acreage Assessments 23,819.22 (952.76) 22,866.46 (22,866.46)
+Fire Tax 16,022.73 (640.90) 15,381.83 (15,381.83)
+Totals 9,270,557.46$ 1,070.94$ (1,130,131.28)$ 8,141,497.12$ (7,937,390.99)$ 204,106.13$
+Office of Revenue Commissioner
+Macon County 24 Exhibit #19
+
+--- PDF page 43 of 61 ---
+
+State Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2019 through September 30, 2020
+Regular Collections: August 22, 2020 through July 13, 2021
+Total
+State
+General Soldier School Taxes
+Millage Rates 2.5 Mills 1.0 Mill 3.0 Mills
+Net Valuations 158,017,540 158,017,540 161,015,090
+Net Taxes Collected 395,043.86$ 158,017.54$ 483,045.26$ 1,036,106.66$
+Amount for Disbursements 395,043.86 158,017.54 483,045.26 1,036,106.66
+Disbursements
+Commissions on Assessments 4,665.44 3,160.35 9,660.91 17,486.70
+Commissions on Collections 4,665.44 3,160.35 9,660.91 17,486.70
+Salary - Revenue Commissioner 4,039.43 1,615.77 4,972.68 10,627.88
+Salary - Supernumerary Official 2,556.13 1,022.45 3,146.69 6,725.27
+Reappraisal Budget 16,652.26 6,495.76 20,135.82 43,283.84
+Bond Premium 25.87 25.87
+Sub-Total 32,578.70 15,480.55 47,577.01 95,636.26
+Remittances 350,356.32 137,808.29 420,982.27 909,146.88
+Sub-Total 382,935.02 153,288.84 468,559.28 1,004,783.14
+Amounts Due 12,108.84 4,728.70 14,485.98 31,323.52
+Total 395,043.86$ 158,017.54$ 483,045.26$ 1,036,106.66$
+Office of Revenue Commissioner
+Macon County 25 Exhibit #20
+
+--- PDF page 44 of 61 ---
+
+County Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2019 through September 30, 2020
+Regular Collections: August 22, 2020 through July 13, 2021
+Total
+Road and County
+General Bridge Special Taxes
+Millage Rates 5.0 Mills 2.5 Mills 5.0 Mills
+Net Valuations 166,713,870 166,713,080 166,713,060
+Net Taxes Collected 833,569.34$ 416,782.69$ 833,565.28$ 2,083,917.31$
+Other Additions 120.34 60.17 120.33 300.84
+Amount for Disbursements 833,689.68 416,842.86 833,685.61 2,084,218.15
+Disbursements
+Commissions on Assessments 9,050.69 8,335.65 16,671.31 34,057.65
+Commissions on Collections 9,050.69 8,335.65 16,671.31 34,057.65
+Salary - Revenue Commissioner 8,615.12 4,307.53 8,615.06 21,537.71
+Salary - Supernumerary Official 5,451.63 2,725.79 5,451.58 13,629.00
+Reappraisal Budget 31,453.78 16,984.16 33,968.31 82,406.25
+Operating Budget 25,012.52 12,506.18 25,012.36 62,531.06
+Bond Premium 137.91 68.95 137.91 344.77
+Sub-Total 88,772.34 53,263.91 106,527.84 248,564.09
+Remittances 723,986.58 354,500.86 709,001.32 1,787,488.76
+Sub-Total 812,758.92 407,764.77 815,529.16 2,036,052.85
+Amounts Due 20,930.76 9,078.09 18,156.45 48,165.30
+Total 833,689.68$ 416,842.86$ 833,685.61$ 2,084,218.15$
+Office of Revenue Commissioner
+Macon County 26 Exhibit #21
+
+--- PDF page 45 of 61 ---
+
+County School Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2019 through September 30, 2020
+Regular Collections: August 22, 2020 through July 13, 2021
+Total
+Special Special County School
+County-Wide District 1 District 2 County-Wide County-Wide Taxes
+Millage Rates 14.0 Mills 3.0 Mills 3.0 Mills 5.0 Mills 10.0 Mills
+Net Valuations 175,561,550 172,120,680 3,440,870 175,561,550 175,561,550
+Net Taxes Collected 2,457,861.70$ 516,362.05$ 10,322.61$ 877,807.73$ 1,755,615.52$ 5,617,969.61$
+Other Additions 336.92 72.20 120.33 240.65 770.10
+Amount for Disbursements 2,458,198.62 516,434.25 10,322.61 877,928.06 1,755,856.17 5,618,739.71
+Disbursements
+Commissions on Assessments 49,157.23 10,327.24 206.45 17,556.15 35,112.31 112,359.38
+Commissions on Collections 49,157.23 10,327.24 206.45 17,556.15 35,112.31 112,359.38
+Salary - Revenue Commissioner 25,775.70 5,391.96 131.41 9,205.61 18,411.22 58,915.90
+Salary - Supernumerary Official 16,310.76 3,412.01 83.15 5,825.27 11,650.54 37,281.73
+Reappraisal Budget 101,399.29 21,731.28 36,214.60 72,428.45 231,773.62
+Operating Budget 74,835.32 15,654.62 381.52 26,726.90 53,453.80 171,052.16
+Sub-Total 316,635.53 66,844.35 1,008.98 113,084.68 226,168.63 723,742.17
+Remittances 2,093,359.70 438,662.14 9,909.71 747,627.67 1,495,256.27 4,784,815.49
+Sub-Total 2,409,995.23 505,506.49 10,918.69 860,712.35 1,721,424.90 5,508,557.66
+Amounts Due 48,203.39 10,927.76 17,215.71 34,431.27 110,778.13
+Sub-Total 2,458,198.62 516,434.25 10,918.69 877,928.06 1,755,856.17 5,619,335.79
+Amounts Overpaid (596.08) (596.08)
+Total 2,458,198.62$ 516,434.25$ 10,322.61$ 877,928.06$ 1,755,856.17$ 5,618,739.71$
+Office of Revenue Commissioner
+Macon County 27 Exhibit #22
+
+--- PDF page 46 of 61 ---
+
+Municipal Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2019 through September 30, 2020
+Regular Collections: August 22, 2020 through July 13, 2021
+Total
+Municipal
+Tuskegee Notasulga Franklin Shorter Taxes
+Millage Rates 10.0 Mills 5.0 Mills 5.0 Mills 5.0 Mills
+Net Valuations 36,628,810 6,053,400 3,396,480 15,836,880
+Net Taxes Collected 366,288.13$ 30,267.00$ 16,982.42$ 79,184.38$ 492,721.93$
+Amount for Disbursements 366,288.13 30,267.00 16,982.42 79,184.38 492,721.93
+Disbursements
+Commissions on Assessments 5,060.50 451.50 227.25 1,152.20 6,891.45
+Commissions on Collections 5,060.50 451.50 227.25 1,152.20 6,891.45
+Salary - Revenue Commissioner 4,530.53 307.68 224.81 862.98 5,926.00
+Reappraisal Budget 17,496.29 1,830.18 916.04 3,343.71 23,586.22
+Operating Budget 13,153.62 893.31 652.69 2,505.50 17,205.12
+Bond Premium 72.52 4.93 3.60 13.81 94.86
+Sub-Total 45,373.96 3,939.10 2,251.64 9,030.40 60,595.10
+Remittances 310,598.75 25,123.13 14,209.54 67,760.15 417,691.57
+Sub-Total 355,972.71 29,062.23 16,461.18 76,790.55 478,286.67
+Amounts Due 10,315.42 1,204.77 521.24 2,393.83 14,435.26
+Total 366,288.13$ 30,267.00$ 16,982.42$ 79,184.38$ 492,721.93$
+Office of Revenue Commissioner
+Macon County 28 Exhibit #23
+
+--- PDF page 47 of 61 ---
+
+Distribution of Fees and Other Collections
+Regular Assessments: October 1, 2019 through September 30, 2020
+Regular Collections: August 22, 2020 through July 13, 2021
+Other Collections: June 1, 2020 through May 31, 2021
+Board of Officials
+State County Education Municipal and Other Total
+Deductions from Ad Valorem Taxes
+Commissions on Assessing $ 171,592.01$ $ $ $ 171,592.01$
+Commissions on Collecting 171,592.01 171,592.01
+Provision for Salary - Revenue Commissioner 97,007.49 97,007.49
+Provision for Supernumerary Official 57,636.00 57,636.00
+Provision for Reappraisal Maintenance 381,049.93 381,049.93
+Provision for Operating Budget 250,788.34 250,788.34
+Provision for Bond Premium 465.50 465.50
+Sub-Total Deductions from Ad Valorem Taxes 1,130,131.28 1,130,131.28
+Other Fees and Collections
+Board of Equalization Fees 1,218.00 1,218.00
+Fees on Assessments 225.00 225.00
+Fees on Collections 17,805.00 17,805.00
+Citations and Probate Fees 30.00 30.00
+Mail Fees 130.00 130.00
+Advertising 717.90 22,519.80 23,237.70
+Tax Lien Fee 2,465.00 2,465.00
+Tax Auction Fee 2,465.00 2,465.00
+Tax Certificate Fee 515.00 515.00
+Land Redemptions 195.00 65,128.65 65,323.65
+Alabama Firefighter's Annuity Fund 190.00 190.00
+Alabama Rescue Squads 9.00 9.00
+Manufactured Home Registrations 1,502.38 4,082.74 1,502.38 57.00 7,144.50
+Sale of Maps and Copy Fees 84.00 84.00
+Occupational Tax 363,125.80 401,349.64 764,475.44
+Amount for Disbursements 2,220.28 1,544,991.62 1,502.38 57.00 466,677.29 2,015,448.57
+Disbursements
+Remittances 2,220.28 1,743,227.87 1,502.38 57.00 467,018.17 2,214,025.70
+Amounts Due 170.44 340.87 511.31
+Sub-Total 2,220.28 1,743,398.31 1,502.38 57.00 467,359.04 2,214,537.01
+Amounts Overpaid (198,406.69) (681.75) (199,088.44)
+Total 2,220.28$ 1,544,991.62$ 1,502.38$ 57.00$ 466,677.29$ 2,015,448.57$
+Office of Revenue Commissioner
+Macon County 29 Exhibit #24
+
+--- PDF page 48 of 61 ---
+
+Summary of Ad Valorem Taxes, Acreage Assessment Taxes and Distributions
+Regular Assessments: October 1, 2018 through September 30, 2019
+Regular Collections: July 11, 2019 through August 21, 2020
+Total Amounts Amounts
+Net Taxes Other Commissions Taxes Due Remitted To Due and/or
+Collected Additions and Deductions Agencies Agencies (Overpaid)
+Distribution
+State
+Ad Valorem Taxes 807,239.58$ 22,411.37$ (99,982.68)$ 729,668.27$ (727,654.81)$ 2,013.46$
+Macon County
+Ad Valorem Taxes 1,635,895.20 45,424.27 (237,028.94) 1,444,290.53 (1,384,211.94) 60,078.59
+Macon County Schools
+Ad Valorem Taxes 4,474,951.17 127,783.48 (696,525.81) 3,906,208.84 (3,893,152.97) 13,055.87
+Municipal
+Ad Valorem Taxes 450,108.69 13,076.78 (64,841.45) 398,344.02 (398,582.47) (238.45)
+Sub-Total Ad Valorem Taxes 7,368,194.64 208,695.90 (1,098,378.88) 6,478,511.66 (6,403,602.19) 74,909.47
+Other
+Acreage Assessments 23,629.74 (945.18) 22,684.56 (22,684.56)
+Fire Tax 15,190.31 (607.62) 14,582.69 (14,582.69)
+Totals 7,407,014.69$ 208,695.90$ (1,099,931.68)$ 6,515,778.91$ (6,440,869.44)$ 74,909.47$
+Office of Revenue Commissioner
+Macon County 30 Exhibit #25
+
+--- PDF page 49 of 61 ---
+
+State Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2018 through September 30, 2019
+Regular Collections: July 11, 2019 through August 21, 2020
+Total
+State
+General Soldier School Taxes
+Millage Rates 2.5 Mills 1.0 Mill 3.0 Mills
+Net Valuations 122,725,730 122,725,720 125,899,840
+Net Taxes Collected 306,814.33$ 122,725.72$ 377,699.53$ 807,239.58$
+Other Additions 8,481.55 3,339.51 10,590.31 22,411.37
+Amount for Disbursements 315,295.88 126,065.23 388,289.84 829,650.95
+Disbursements
+Commissions on Assessments 3,783.14 2,454.51 7,553.99 13,791.64
+Commissions on Collections 3,783.14 2,454.51 7,553.99 13,791.64
+Salary - Revenue Commissioner 4,146.11 1,658.44 5,221.38 11,025.93
+Salary - Supernumerary Official 2,494.25 997.70 3,141.13 6,633.08
+Reappraisal Budget 20,774.15 8,207.52 25,733.43 54,715.10
+Bond Premium 25.29 25.29
+Sub-Total 34,980.79 15,797.97 49,203.92 99,982.68
+Remittances 279,583.44 109,977.39 338,093.98 727,654.81
+Sub-Total 314,564.23 125,775.36 387,297.90 827,637.49
+Amounts Due 731.65 289.87 991.94 2,013.46
+Total 315,295.88$ 126,065.23$ 388,289.84$ 829,650.95$
+Office of Revenue Commissioner
+Macon County 31 Exhibit #26
+
+--- PDF page 50 of 61 ---
+
+County Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2018 through September 30, 2019
+Regular Collections: July 11, 2019 through August 21, 2020
+Total
+Road and County
+General Bridge Special Taxes
+Millage Rates 5.0 Mills 2.5 Mills 5.0 Mills
+Net Valuations 130,872,140 130,871,260 130,871,270
+Net Taxes Collected 654,360.68$ 327,178.16$ 654,356.36$ 1,635,895.20$
+Other Additions 18,249.27 9,058.41 18,116.59 45,424.27
+Amount for Disbursements 672,609.95 336,236.57 672,472.95 1,681,319.47
+Disbursements
+Commissions on Assessments 7,258.61 6,543.56 13,087.13 26,889.30
+Commissions on Collections 7,258.61 6,543.56 13,087.13 26,889.30
+Salary - Revenue Commissioner 8,890.81 4,445.38 8,889.74 22,225.93
+Salary - Supernumerary Official 5,348.61 2,674.29 5,347.96 13,370.86
+Reappraisal Budget 42,670.37 22,002.91 44,010.91 108,684.19
+Operating Budget 15,452.91 7,726.42 15,451.06 38,630.39
+Bond Premium 135.59 67.80 135.58 338.97
+Sub-Total 87,015.51 50,003.92 100,009.51 237,028.94
+Remittances 528,340.30 285,288.75 570,582.89 1,384,211.94
+Sub-Total 615,355.81 335,292.67 670,592.40 1,621,240.88
+Amounts Due 57,254.14 943.90 1,880.55 60,078.59
+Total 672,609.95$ 336,236.57$ 672,472.95$ 1,681,319.47$
+Office of Revenue Commissioner
+Macon County 32 Exhibit #27
+
+--- PDF page 51 of 61 ---
+
+County School Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2018 through September 30, 2019
+Regular Collections: July 11, 2019 through August 21, 2020
+Total
+Special Special County School
+County-Wide District 1 District 2 County-Wide County-Wide Taxes
+Millage Rates 14.0 Mills 3.0 Mills 3.0 Mills 5.0 Mills 10.0 Mills
+Net Valuations 139,842,220 136,515,190 3,327,040 139,842,220 139,842,230
+Net Taxes Collected 1,957,791.12$ 409,545.57$ 9,981.11$ 699,211.11$ 1,398,422.26$ 4,474,951.17$
+Other Additions 55,902.51 11,979.79 19,969.88 39,931.30 127,783.48
+Amount for Disbursements 2,013,693.63 421,525.36 9,981.11 719,180.99 1,438,353.56 4,602,734.65
+Disbursements
+Commissions on Assessments 39,155.82 8,190.91 199.62 13,984.22 27,968.45 89,499.02
+Commissions on Collections 39,155.82 8,190.91 199.62 13,984.22 27,968.45 89,499.02
+Salary - Revenue Commissioner 27,242.47 5,703.50 133.95 9,729.09 19,458.18 62,267.19
+Salary - Supernumerary Official 16,388.76 3,431.16 80.58 5,852.91 11,705.82 37,459.23
+Reappraisal Budget 135,473.09 29,006.57 48,365.47 96,730.91 309,576.04
+Operating Budget 47,349.57 9,913.14 232.82 16,909.93 33,819.85 108,225.31
+Sub-Total 304,765.53 64,436.19 846.59 108,825.84 217,651.66 696,525.81
+Remittances 1,703,227.37 355,443.51 9,581.87 608,302.85 1,216,597.37 3,893,152.97
+Sub-Total 2,007,992.90 419,879.70 10,428.46 717,128.69 1,434,249.03 4,589,678.78
+Amounts Due 5,700.73 1,645.66 2,052.30 4,104.53 13,503.22
+Sub-Total 2,013,693.63 421,525.36 10,428.46 719,180.99 1,438,353.56 4,603,182.00
+Amounts Overpaid (447.35) (447.35)
+Total 2,013,693.63$ 421,525.36$ 9,981.11$ 719,180.99$ 1,438,353.56$ 4,602,734.65$
+Office of Revenue Commissioner
+Macon County 33 Exhibit #28
+
+--- PDF page 52 of 61 ---
+
+Municipal Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2018 through September 30, 2019
+Regular Collections: July 11, 2019 through August 21, 2020
+Total
+Municipal
+Tuskegee Notasulga Franklin Shorter Taxes
+Millage Rates 10.0 Mills 5.0 Mills 5.0 Mills 5.0 Mills
+Net Valuations 34,411,600 4,674,030 3,415,070 13,109,440
+Net Taxes Collected 344,115.99$ 23,370.16$ 17,075.33$ 65,547.21$ 450,108.69$
+Other Additions 452.80 10,718.16 657.35 1,248.47 13,076.78
+Amount for Disbursements 344,568.79 34,088.32 17,732.68 66,795.68 463,185.47
+Disbursements
+Commissions on Assessments 4,300.21 299.67 226.36 856.98 5,683.22
+Commissions on Collections 4,300.21 299.67 226.36 856.98 5,683.22
+Salary - Revenue Commissioner 5,164.22 335.46 230.30 907.92 6,637.90
+Reappraisal Budget 24,454.34 1,517.92 1,069.20 8,157.21 35,198.67
+Operating Budget 8,975.80 583.07 400.28 1,578.05 11,537.20
+Bond Premium 78.76 5.12 3.51 13.85 101.24
+Sub-Total 47,273.54 3,040.91 2,156.01 12,370.99 64,841.45
+Remittances 293,809.90 30,742.97 15,393.14 58,636.46 398,582.47
+Sub-Total 341,083.44 33,783.88 17,549.15 71,007.45 463,423.92
+Amounts Due 3,485.35 304.44 183.53 3,973.32
+Sub-Total 344,568.79 34,088.32 17,732.68 71,007.45 467,397.24
+Amounts Overpaid (4,211.77) (4,211.77)
+Total 344,568.79$ 34,088.32$ 17,732.68$ 66,795.68$ 463,185.47$
+Office of Revenue Commissioner
+Macon County 34 Exhibit #29
+
+--- PDF page 53 of 61 ---
+
+Distribution of Fees and Other Collections
+Regular Assessments: October 1, 2018 through September 30, 2019
+Regular Collections: July 11, 2019 through August 21, 2020
+Other Collections: June 1, 2019 through May 31, 2020
+Board of Officials
+State County Education Municipal and Other Total
+Deductions from Ad Valorem Taxes
+Commissions on Assessing $ 136,639.58$ $ $ $ 136,639.58$
+Commissions on Collecting 136,639.58 136,639.58
+Provision for Salary - Revenue Commissioner 102,156.95 102,156.95
+Provision for Supernumerary Official 57,463.17 57,463.17
+Provision for Reappraisal Maintenance 508,174.00 508,174.00
+Provision for Operating Budget 158,392.90 158,392.90
+Provision for Bond Premium 465.50 465.50
+Sub-Total Deductions from Ad Valorem Taxes 1,099,931.68 1,099,931.68
+Other Fees and Collections
+Board of Equalization Fees 1,077.00 1,077.00
+Fees on Assessments 310.50 310.50
+Fees on Collections 20,706.00 20,706.00
+Citations and Probate Fees 12,710.00 12,710.00
+Mail Fees 12,801.00 12,801.00
+Advertising 681.00 28,302.10 28,983.10
+Excess Land Sales 111,597.23 111,597.23
+Alabama Firefighter's Annuity Fund 142.00 142.00
+Alabama Rescue Squads 3.00 3.00
+Land Redemptions 290.00 101,103.53 101,393.53
+Manufactured Home Registrations 1,405.25 3,761.00 1,405.25 85.00 6,656.50
+Sale of Maps and Copy Fees 408.00 408.00
+Occupational Tax 362,138.48 400,258.35 762,396.83
+Amount for Disbursements 2,086.25 1,654,032.99 1,405.25 85.00 501,506.88 2,159,116.37
+Disbursements
+Remittances 2,086.25 1,728,428.57 1,405.25 85.00 501,612.76 2,233,617.83
+Amounts Due 52.94 105.88 158.82
+Sub-Total 2,086.25 1,728,481.51 1,405.25 85.00 501,718.64 2,233,776.65
+Amounts Overpaid (74,448.52) (211.76) (74,660.28)
+Total 2,086.25$ 1,654,032.99$ 1,405.25$ 85.00$ 501,506.88$ 2,159,116.37$
+Office of Revenue Commissioner
+Macon County 35 Exhibit #30
+
+--- PDF page 54 of 61 ---
+
+Summary of Ad Valorem Taxes, Acreage Assessment Taxes and Distributions
+Regular Assessments: October 1, 2017 through September 30, 2018
+Regular Collections: July 10, 2018 through July 10, 2019
+Total Amounts Amounts
+Net Taxes Other Commissions Taxes Due Remitted To Due and/or
+Collected Additions and Deductions Agencies Agencies (Overpaid)
+Distribution
+State
+Ad Valorem Taxes 755,007.93$ 18,279.08$ (100,727.54)$ 672,559.47$ (672,022.47)$ 537.00$
+Macon County
+Ad Valorem Taxes 1,521,933.90 38,758.18 (246,869.93) 1,313,822.15 (1,303,282.15) 10,540.00
+Macon County Schools
+Ad Valorem Taxes 4,263,786.36 107,360.17 (723,694.08) 3,647,452.45 (3,629,858.81) 17,593.64
+Municipal
+Ad Valorem Taxes 454,534.68 11,087.42 (66,902.40) 398,719.70 (395,697.11) 3,022.59
+Sub-Total Ad Valorem Taxes 6,995,262.87 175,484.85 (1,138,193.95) 6,032,553.77 (6,000,860.54) 31,693.23
+Other
+Acreage Assessments 23,436.28 (937.46) 22,498.82 (22,498.82)
+Fire Tax 14,985.65 (599.44) 14,386.21 (14,386.21)
+Totals 7,033,684.80$ 175,484.85$ (1,139,730.85)$ 6,069,438.80$ (6,037,745.57)$ 31,693.23$
+Office of Revenue Commissioner
+Macon County 36 Exhibit #31
+
+--- PDF page 55 of 61 ---
+
+State Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2017 through September 30, 2018
+Regular Collections: July 10, 2018 through July 10, 2019
+Total
+State
+General Soldier School Taxes
+Millage Rates 2.5 Mills 1.0 Mill 3.0 Mills
+Net Valuations 113,562,920 113,562,940 119,179,230
+Net Taxes Collected 283,907.31$ 113,562.94$ 357,537.68$ 755,007.93$
+Other Additions 6,921.28 2,722.16 8,635.64 18,279.08
+Amount for Disbursements 290,828.59 116,285.10 366,173.32 773,287.01
+Disbursements
+Commissions on Assessments 3,554.06 2,279.14 7,150.76 12,983.96
+Commissions on Collections 3,554.06 2,279.14 7,150.76 12,983.96
+Salary - Revenue Commissioner 3,952.62 1,581.05 5,000.32 10,533.99
+Salary - Supernumerary Official 2,484.17 993.67 3,142.63 6,620.47
+Reappraisal Budget 21,771.28 8,572.18 27,184.25 57,527.71
+Bond Premium 25.25 25.25
+Final Settlement Mileage 20.08 8.03 24.09 52.20
+Sub-Total 35,336.27 15,738.46 49,652.81 100,727.54
+Remittances 255,300.54 100,470.44 316,251.49 672,022.47
+Sub-Total 290,636.81 116,208.90 365,904.30 772,750.01
+Amounts Due 191.78 76.20 269.02 537.00
+Total 290,828.59$ 116,285.10$ 366,173.32$ 773,287.01$
+Office of Revenue Commissioner
+Macon County 37 Exhibit #32
+
+--- PDF page 56 of 61 ---
+
+County Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2017 through September 30, 2018
+Regular Collections: July 10, 2018 through July 10, 2019
+Total
+Road and County
+General Bridge Special Taxes
+Millage Rates 5.0 Mills 2.5 Mills 5.0 Mills
+Net Valuations 121,760,690 121,760,020 121,746,070
+Net Taxes Collected 608,803.47$ 304,400.06$ 608,730.37$ 1,521,933.90$
+Other Additions 15,726.88 7,676.47 15,354.83 38,758.18
+Amount for Disbursements 624,530.35 312,076.53 624,085.20 1,560,692.08
+Disbursements
+Commissions on Assessments 6,803.04 6,088.00 12,174.60 25,065.64
+Commissions on Collections 6,803.04 6,088.00 12,174.60 25,065.64
+Salary - Revenue Commissioner 8,484.21 4,242.08 8,484.17 21,210.46
+Salary - Supernumerary Official 5,332.19 2,666.09 5,332.18 13,330.46
+Reappraisal Budget 44,801.46 22,230.71 44,460.91 111,493.08
+Operating Budget 20,146.35 10,073.10 20,146.24 50,365.69
+Bond Premium 135.60 67.79 135.57 338.96
+Sub-Total 92,505.89 51,455.77 102,908.27 246,869.93
+Remittances 524,928.38 259,472.81 518,880.96 1,303,282.15
+Sub-Total 617,434.27 310,928.58 621,789.23 1,550,152.08
+Amounts Due 7,096.08 1,147.95 2,295.97 10,540.00
+Total 624,530.35$ 312,076.53$ 624,085.20$ 1,560,692.08$
+Office of Revenue Commissioner
+Macon County 38 Exhibit #33
+
+--- PDF page 57 of 61 ---
+
+County School Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2017 through September 30, 2018
+Regular Collections: July 10, 2018 through July 10, 2019
+Total
+Special Special County School
+County-Wide District 1 District 2 County-Wide County-Wide Taxes
+Millage Rates 14.0 Mills 3.0 Mills 3.0 Mills 5.0 Mills 10.0 Mills
+Net Valuations 133,246,130 130,183,650 3,057,500 133,241,150 133,241,140
+Net Taxes Collected 1,865,445.76$ 390,550.94$ 9,172.51$ 666,205.74$ 1,332,411.41$ 4,263,786.36$
+Other Additions 46,981.34 10,059.87 16,773.37 33,545.59 107,360.17
+Amount for Disbursements 1,912,427.10 400,610.81 9,172.51 682,979.11 1,365,957.00 4,371,146.53
+Disbursements
+Commissions on Assessments 37,308.92 7,811.02 183.46 13,324.12 26,648.24 85,275.76
+Commissions on Collections 37,308.92 7,811.02 183.46 13,324.12 26,648.24 85,275.76
+Salary - Revenue Commissioner 26,112.93 5,595.65 9,326.05 18,652.10 59,686.73
+Salary - Supernumerary Official 16,411.60 3,516.79 5,861.28 11,722.57 37,512.24
+Reappraisal Budget 137,461.31 29,457.66 49,105.40 98,189.09 314,213.46
+Operating Budget 62,006.90 13,287.25 22,145.32 44,290.66 141,730.13
+Sub-Total 316,610.58 67,479.39 366.92 113,086.29 226,150.90 723,694.08
+Remittances 1,588,114.42 331,873.82 8,412.99 567,153.00 1,134,304.58 3,629,858.81
+Sub-Total 1,904,725.00 399,353.21 8,779.91 680,239.29 1,360,455.48 4,353,552.89
+Amounts Due 7,702.10 1,257.60 392.60 2,739.82 5,501.52 17,593.64
+Total 1,912,427.10$ 400,610.81$ 9,172.51$ 682,979.11$ 1,365,957.00$ 4,371,146.53$
+Office of Revenue Commissioner
+Macon County 39 Exhibit #34
+
+--- PDF page 58 of 61 ---
+
+Municipal Ad Valorem Tax Collections and Distribution
+Regular Assessments: October 1, 2017 through September 30, 2018
+Regular Collections: July 10, 2018 through July 10, 2019
+Total
+Municipal
+Tuskegee Notasulga Franklin Shorter Taxes
+Millage Rates 10.0 Mills 5.0 Mills 5.0 Mills 5.0 Mills
+Net Valuations 35,362,260 4,594,260 3,153,980 12,434,180
+Net Taxes Collected 353,622.55$ 22,971.31$ 15,769.90$ 62,170.92$ 454,534.68$
+Other Additions 7,892.05 487.17 343.13 2,365.07 11,087.42
+Amount for Disbursements 361,514.60 23,458.48 16,113.03 64,535.99 465,622.10
+Disbursements
+Commissions on Assessments 4,483.81 292.81 209.04 935.40 5,921.06
+Commissions on Collections 4,483.81 292.81 209.04 935.40 5,921.06
+Salary - Revenue Commissioner 5,177.28 333.22 212.72 616.04 6,339.26
+Reappraisal Budget 27,512.42 1,687.36 1,162.29 3,204.68 33,566.75
+Operating Budget 12,293.80 791.24 505.11 1,462.83 15,052.98
+Bond Premium 82.73 5.32 3.40 9.84 101.29
+Sub-Total 54,033.85 3,402.76 2,301.60 7,164.19 66,902.40
+Remittances 306,286.54 19,960.18 13,725.01 55,725.38 395,697.11
+Sub-Total 360,320.39 23,362.94 16,026.61 62,889.57 462,599.51
+Amounts Due 1,194.21 95.54 86.42 1,646.42 3,022.59
+Total 361,514.60$ 23,458.48$ 16,113.03$ 64,535.99$ 465,622.10$
+Office of Revenue Commissioner
+Macon County 40 Exhibit #35
+
+--- PDF page 59 of 61 ---
+
+Distribution of Fees and Other Collections
+Regular Assessments: October 1, 2017 through September 30, 2018
+Regular Collections: July 10, 2018 through July 10, 2019
+Other Collections: June 1, 2018 through May 31, 2019
+Board of Officials
+State County Education Municipal and Other Total
+Deductions from Ad Valorem Taxes
+Commissions on Assessing $ 130,014.87$ $ $ $ 130,014.87$
+Commissions on Collecting 130,014.87 130,014.87
+Provision for Salary - Revenue Commissioner 97,770.44 97,770.44
+Provision for Supernumerary Official 57,463.17 57,463.17
+Provision for Reappraisal Maintenance 516,801.00 516,801.00
+Provision for Operating Budget 207,148.80 207,148.80
+Provision for Bond Premium 465.50 465.50
+Final Settlement Mileage 52.20 52.20
+Sub-Total Deductions from Ad Valorem Taxes 1,139,678.65 52.20 1,139,730.85
+Other Fees and Collections
+Board of Equalization Fees 572.00 572.00
+Fees on Assessments 445.00 445.00
+Fees on Collections 18,545.00 18,545.00
+Citations and Probate Fees 10,271.00 10,271.00
+Mail Fees 10,270.00 10,270.00
+Advertising 163.50 27,948.00 28,111.50
+Land Redemptions 290.00 59,149.72 59,439.72
+Excess Land Sales 183,203.14 183,203.14
+Alabama Firefighter's Annuity Fund 94.00 94.00
+Manufactured Home Registrations 2,031.63 5,176.24 2,031.63 122.00 9,361.50
+Occupational Tax 391,188.89 432,363.75 823,552.64
+Amount for Disbursements 2,195.13 1,787,587.92 2,031.63 122.00 491,659.67 2,283,596.35
+Disbursements
+Remittances 2,195.13 1,813,730.73 2,031.63 122.00 491,659.67 2,309,739.16
+Amount Overpaid (26,142.81) (26,142.81)
+Total 2,195.13$ 1,787,587.92$ 2,031.63$ 122.00$ 491,659.67$ 2,283,596.35$
+Office of Revenue Commissioner
+Macon County 41 Exhibit #36
+
+--- PDF page 60 of 61 ---
+
+Rates of Taxation
+October 1, 2017 through September 30, 2023
+Office of Revenue Commissioner Exhibit #37
+Macon County
+42
+State Taxes
+State taxes were assessed as provided by the Code of Alabama 1975, Section 40-8-3, as follows:
+General 2.5 Mills
+Soldier 1.0 Mill
+School 3.0 Mills
+County Taxes
+The County Commission levied taxes for county purposes as follows:
+General 5.0 Mills
+Road and Bridge 2.5 Mills
+County Special 5.0 Mills
+County-Wide School 14.0 Mills
+School District 1 3.0 Mills
+School District 2 3.0 Mills
+County-Wide School Special 5.0 Mills
+County-Wide School Special 10.0 Mills
+Municipal Taxes
+Municipal taxes were assessed at the previous year’s rates as follows:
+Tuskegee 10.0 Mills
+Notasulga 5.0 Mills
+Franklin 5.0 Mills
+Shorter 5.0 Mills
+Timber Tax
+Timber taxes were assessed at 10 cents per acre of forestland as provided by the Code of
+Alabama 1975, Section 9-13-193.
+
+--- PDF page 61 of 61 ---
+
+Special Funds of the Revenue Commissioner
+Summary of Receipts, Disbursements and Balances
+June 1, 2018 through May 31, 2024
+Special Fund Manufactured Occupational Tax
+of the Revenue Home Commissions
+Commissioner Trust Fund Fund
+Receipts
+Manufactured Home Issuance Fees $ 1,441.00$ $
+Occupational Tax Commissions 131,269.26
+Miscellaneous 10,382.64
+Interest Earned on Bank Account 0.77
+Total Receipts 1,441.77 141,651.90
+Disbursements
+Contractual Audit Fees 29,241.42
+Salaries 102,783.92
+Office Expense 969.08 5,559.04
+Travel 3,805.03
+Miscellaneous 705.80
+Total Disbursements 1,674.88 141,389.41
+Excess of Receipts Over/(Under)
+Disbursements (233.11) 262.49
+Balances - June 1, 2018 2,169.96 3,707.86 7,391.45
+Balances - May 31, 2024 2,169.96$ 3,474.75$ 7,653.94$
+Office of Revenue Commissioner
+Macon County 43 Exhibit #38

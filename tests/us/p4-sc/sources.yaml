@@ -335,3 +335,101 @@ p4-sc-ar-sales:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-sc-al-rates:
+  label: Individual income tax rates
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/faqs/what-is-alabamas-individual-income-tax-rate/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-full-return:
+  label: 2025 Form 40 annual instructions, tables and federal deduction
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-estimated:
+  label: 2026 Form 40ES liability worksheet
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/26f40esblk.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-withholding:
+  label: "2026 employer booklet: standard deduction schedule"
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/whbooklet_0126.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-overtime-law:
+  label: "HB527 enrolled: $1,000 overtime deduction for 2026–2028"
+  publisher: Alabama Legislature
+  url: https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2026RS/HB527-enr.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-sales:
+  label: General sales tax
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/tax-types/sales-tax/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-gas:
+  label: Motor-fuel tax rates
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/business-license/motor-fuels-tax-rates/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-population:
+  label: 2025 Census county and place-part populations
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_1.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-local-method:
+  label: Selected $75,000 model benchmark and weighting method
+  publisher: Tax Visualizer
+  url: https://raw.githubusercontent.com/yuorme/tax-visualizer/main/docs/us-scoping.md
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-local-league:
+  label: Uncertified municipal occupational-tax survey; secondary fallback
+  publisher: Alabama League of Municipalities
+  url: https://www.almonline.org/TaxRates.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-opelika:
+  label: "Official quarterly return: rate reduced to 1% April 2025"
+  publisher: City of Opelika
+  url: https://www.opelika-al.gov/DocumentCenter/View/290/Occupational-Quarterly-Return-PDF
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-macon:
+  label: "Enrolled SB418 official text via Bama Politics mirror: Macon levy"
+  publisher: Alabama Legislature
+  url: https://www.bamapolitics.com/wp-content/uploads/2019/05/20190529_enrolled-12.pdf
+  vintage: "2019"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-local-law:
+  label: Municipal new occupational-tax restrictions
+  publisher: Alabama Legislature
+  url: https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2020RS/PrintFiles/204606-1.pdf
+  vintage: "2020"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-irondale:
+  label: "Ordinance 2024-12: occupational fee reduced to 0.5%"
+  publisher: City of Irondale
+  url: https://cityofirondaleal.gov/wp-content/uploads/Ordinance-2024-12-Reducing-Occupational-License-Fees.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

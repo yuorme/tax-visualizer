@@ -1,0 +1,137 @@
+Title: Motor Fuels Tax Rates - Alabama Department of Revenue
+URL: https://www.revenue.alabama.gov/business-license/motor-fuels-tax-rates/
+Fetched: 2026-12-02
+SHA-256 of the original: 2ab597faf9eb5197b02c54c21d41a8f05ee012cf7762852ede7994e407fc8f33
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip to content
+
+An official website of the Alabama State government.
+Here's how you know
+
+### The .gov means it's official
+
+Government websites often end in .gov or .mil. Before sharing sensitive information, make sure you’re on an official government site.
+
+### The site is secure
+
+The https:// ensures that you are connecting to the official website and that any information you provide is encrypted and transmitted securely.
+
+MyAlabamaTaxes
+MyDMV
+
+Services
+
+## Services
+
+[image: 10Asset 411]
+
+## Audit and Appeals
+
+[image: Asset 612]
+
+## Business and License
+
+[image: 10Asset 411]
+
+## Collections
+
+[image: Asset 212]
+
+## Entity Registration
+
+[image: Asset 212]
+
+## Human Resources
+
+[image: Asset 812]
+
+## Income Tax
+
+[image: Asset 712]
+
+## Legal
+
+[image: 10Asset 1112]
+
+## Motor Vehicle
+
+[image: I7xCE512]
+
+## Property Tax
+
+[image: Asset 712]
+
+## Sales and Use
+
+[image: Asset 112]
+
+## Tax Incentives
+
+[image: Asset 312]
+
+## Tax Policy
+
+## Motor Fuels Tax Rates
+
+Business and License >
+
+- Motor Fuels Tax Rates
+
+More In Business and License
+County Taxes Administered
+Tobacco Tax Rates
+Business Privilege License
+Wholesale Oil/Import License Fee
+Motor Fuel Excise Tax E-Filing
+Uniform Natural Minerals Tax
+Local Solid Minerals Taxes
+Forest Products Severance Tax
+Coal Severance Tax
+Severance Taxes Administered and Tax Rates
+Back To Business and License Home
+
+## Tax Levy
+
+Tax Type | Tax Rate | Code Section
+Gasoline | $0.30 per gallon (effective July 1, 2025) | 40-17-325 40-17-370
+Diesel Fuel | $0.31 per gallon (effective July 1, 2025) | 40-17-325 40-17-370
+Aviation Gasoline | $0.095 per gallon | 40-17-325
+Jet Fuel | $0.035 per gallon | 40-17-325
+Compressed Natural Gas | $0.13 per GGE (effective October 1, 2023) | 40-17-168.2
+Liquified Natural Gas | $0.13 per DGE (effective October 1, 2023) | 40-17-168.2
+Lubricating Oil | $0.02 per gallon $0.04 per gallon $0.06 total per gallon | 40-17-171 40-17-220
+Wholesale Oil License | $0.0075 per gallon on all diesel fuel sold across a rack at a terminal in Alabama or upon import into Alabama for resale. | 40-17-174
+Motor Carrier Mileage | With seating capacity not less than nine nor more than 16: $0.025 per mile With seating capacity 17-21: $0.005 per mile With seating capacity 22-25): $0.075 per mile With seating capacity greater than 25: $0.01 per mile | 40-19-3
+Inspection Fee: Gasoline | $0.02 per gallon for sales by a supplier to an exempt entity other than the federal government at the rack | 8-17-87
+Inspection Fee: Undyed Diesel | $0.02 per gallon for sales by a supplier to an exempt entity other than the federal government at the rack | 8-17-87
+Inspection Fee: Dyed Diesel | $0.02 per gallon (Reduced Rate $.00025 for vessels, railroad locomotives, tractors used for agricultural purposes & wood preservation) | 8-17-87
+Inspection Fee: Dyed Kerosene | $0.01 per gallon (Reduced Rate $.00025 for vessels, railroad locomotives, tractors used for agricultural purposes & wood preservation) | 8-17-87
+Inspection Fee: Lubricating Oil | $0.15 per gallon | 8-17-87
+
+### Employment
+
+- Careers at aldor
+- human resources
+- state job application
+- state personnel
+- internship
+
+### Legal
+
+- Legal Division
+- Public Records Request
+
+To report a criminal tax violation,
+please call 251-344-4737
+
+### Contact
+
+- 375 South Ripley Street
+Montgomery, AL 36104
+- Contact Us
+
+THE CODE OF ALABAMA 1975
+[image: MainLogo]
+Facebook-f X-twitter Instagram Youtube

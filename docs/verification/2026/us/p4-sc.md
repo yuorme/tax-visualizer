@@ -190,3 +190,28 @@ Assume no care expenses, political contributions, adoption or certified disabili
 Gasoline is 24.7 cents plus 0.3 cent environmental fee; the statewide non-border rate is used, and the
 October continuation is estimated. General sales is 6.5%, January combined default 9.46%.
 The three derivation CLIs and production loader passed at this jurisdiction checkpoint.
+
+### Alabama
+
+The 2026 estimated-tax worksheet confirms 2%, 4%, 5% brackets. Joint thresholds double; head of family uses
+single thresholds. The January 2026 employer booklet corroborates sliding standard deductions and exemptions;
+the separate-filer deduction falls by $88 per $250 income band, not $87.50. Annual state itemization and the
+federal-liability deduction are carried from 2025 and estimated. Federal subtraction uses net liability after
+the listed refundable credits, floors at zero, and excludes withholding and payroll tax. Medical itemization
+has a 4% state-AGI floor. Assume no qualified overtime, vehicle-loan interest or narrow credit entitlement.
+The enacted 2026–2028 overtime deduction cap is retained as unused; ordinary gross wage input does not identify it.
+
+The local script uses all 67 Census counties and current place parts. The League's uncertified survey is a
+secondary fallback because no official comprehensive rate inventory was found. Official Opelika 1% and
+Irondale 0.5% supersede old survey information. The scan of Irondale ordinance 2024-12 was visually checked;
+its source extract contains a manual transcription. Beaverton/Notasulga rates could not be sourced: impute
+the survey's common 1% rate, explicitly estimated. The remainder is inferred untaxed, not legally verified zero.
+Macon's 1% county tax applies outside the already taxed municipalities; assume current Tuskegee, Shorter and
+Notasulga boundaries approximate the 2019 exclusion. Annexation overlaps are a documented geographic estimate.
+Official SB418 text was obtained through a Bama Politics PDF mirror after the legislature's old URLs failed.
+The 2026 state audit corroborates that Macon still collects this levy. Countywide income-tax zeros elsewhere
+are inventory assumptions. These estimates require local review before treating the default as comprehensive.
+
+General sales is 4%, January combined default 9.46%. Gasoline is 30 cents excise plus a one-cent storage fee;
+the two-cent inspection fee only applies to excise-exempt sales and is not added a second time.
+The four derivation CLIs and production loader passed. No Canadian golden changed.
