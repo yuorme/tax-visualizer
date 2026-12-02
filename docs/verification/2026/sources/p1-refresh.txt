@@ -1,0 +1,23 @@
+2026-12-02 state source refresh, serial curl -fsSL downloads.
+HTML text via BeautifulSoup, PDFs via PyMuPDF, CSV decoded as text.
+State, check, anchor, original bytes, URL. Time covers the full group.
+
+TX OK net incomes of individuals 119844 https://tcss.legis.texas.gov/Docs/CN/htm/CN.8.htm
+TX OK 6.25 79565 https://comptroller.texas.gov/taxes/sales/faq/local.php
+TX OK 20 cents 404237 https://tcss.legis.texas.gov/Docs/TX/htm/TX.162.htm
+TX seconds 1.52
+CA OK 11,800 63537 https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html
+CA OK 4,590.24 49997 https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf
+CA OK 45,651 628998 https://www.ftb.ca.gov/forms/2026/2026-540-taxtable.pdf
+CA OK 26,751 369292 https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html
+CA OK 1.3% 205880 https://edd.ca.gov/en/disability/Contribution_Rates_and_Benefit_Amounts/
+CA OK 0.634 541383 https://cdtfa.ca.gov/formspubs/l1025.pdf
+CA seconds 1.28
+NY OK 107,650 393296 https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf
+NY OK 0.228% 290451 https://www.tax.ny.gov/forms/current-forms/it/it201i.htm
+NY OK 26,820 147719 https://www.tax.ny.gov/data/stats/ter/fiscal-year27/personal-income-tax.htm
+NY OK 411.91 141426 https://www.wcb.ny.gov/content/main/forms/PFLDocs/pfl-pay-deduction-notice-2026.pdf
+NY OK 60 cents 91589 https://www.wcb.ny.gov/content/main/DisabilityBenefits/employee-disability-benefits.jsp
+NY OK 0.2385 234145 https://www.tax.ny.gov/pdf/2026/petrol/pt101_126.pdf
+NY OK 212603 323004 https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_36.csv
+NY seconds 6.99

@@ -1,0 +1,80 @@
+P1 numerical extracts, checked 2026-12-02. State order below is TX, CA, NY.
+Data in scripts/us/pilot/parameters.ts contain the full 19-cell family-of-two
+series for each state and the part of the childless CA credit table used by P1.
+
+ACS 2025 one-year summary files
+https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+Read acsdt1y2025-b25077.dat, -b25090.dat, -b25082.dat, first estimate (E001,
+not the margin of error). Same state and owner universe for both aggregates.
+GEO_ID       median USD     aggregate real estate tax USD     aggregate value USD
+0400000US48   318100              36455740200                  2927719252700
+0400000US06   770700              54829879700                  7787652183800
+0400000US36   470900              33388878200                  2737130199700
+Derived owner rate = aggregate taxes / aggregate value. Apply to shared value.
+
+FHWA Highway Statistics 2024
+https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm2.cfm
+https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm4.cfm
+https://www.fhwa.dot.gov/policyinformation/statistics/2024/dl201.cfm
+Each triplet is interstate, other arterials (freeway + other principal +
+minor arterial), other roads (both collector classes + local). Separate rural
+and urban. Sum displayed class cells; displayed subtotals can differ by 1M.
+VM-2 millions of miles              VM-4 % passenger cars + light trucks
+TX rural  20267  40398 22032         64.40 79.45 85.19
+TX urban  58820 120779 46164         87.89 92.29 93.79
+CA rural  16918  26719 17504         74.84 83.56 87.48
+CA urban  68441 158860 37516         88.97 86.76 87.99
+NY rural   6074   8411 11075         76.17 87.53 90.03
+NY urban  21228  52196 21885         87.27 93.75 92.94
+DL-201 licensed drivers in 2024: 19543658, 27815343, 12439380.
+Sum six products times 1000000 / 100 / drivers. Round once to annual miles
+per adult: 13835, 10139, 8824. Nonresident travel and shared vehicles are
+sources of uncertainty. Canadian 2026 federal.yaml Driving efficiency is 9.0
+L/100 km (NRCan 2023). Use 1.609344 km/mile and 3.785411784 L/US gallon.
+
+IRS 2025 Schedule A optional state table / 2026 shopping rates
+https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf
+https://taxfoundation.org/data/all/state/sales-tax-rates/
+IRS heading rates: .0625, .0725 (includes uniform 1.25%), .04.
+Family size two, AGI $50k–59,999: 839, 866, 511 dollars of tax.
+Family size two, AGI $20k–29,999: 624, 650, 379.
+2026-01-01 Tax Foundation state/local/combined in percent:
+TX 6.25/1.95/8.20    CA 7.25/1.74/8.99    NY 4.00/4.54/8.54.
+The IRS cells and their heading rates must roll forward as a pair.
+
+EIA gasoline USD per gallon, revised January and July 2026 sheets
+https://www.eia.gov/petroleum/marketing/monthly/xls/fueltaxes.xlsx
+                      January state/other       July state/other
+TX                         .20 / 0                  .20 / 0
+CA                        .612 / .0972             .634 / .1024
+NY                         .08 / .161774            .08 / .161774
+Federal .183 + .001 LUST in both. Footnote 2 permits sales/use taxes in
+other taxes. CA uses the identified excise and .02 UST fee only. Excluded
+residual is .0772 and .0824 per gallon respectively. CDTFA dates L-1025's
+excise change to July 1. NY PT-101 gives .2385 incl. testing fee; the oil
+spill charge .1375/barrel / 42 = .003274 (rounded). This reconciles .241774
+without adding general sales taxes. TX Comptroller rate .20 throughout.
+
+NY local income benchmark, same-work-and-residence, single, no children
+https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_36.csv
+2025 last column, summary level 040 for state and 162 for incorporated places.
+New York State 20002427 = NYC 8584629 + Yonkers 212603 + elsewhere 11205195.
+Never add place parts (157) to place totals. Ordinary single worker, $75000
+gross, $1672 qualifying premium, $8000 NY standard deduction, no itemizable
+expenses. NY and NYC taxable wages 65328. NYS = round(586+.054*(65328-13900))
+= 3363. NYC = round(1813+.03876*(65328-50000)) - 63 fixed school credit -
+round(21+.00228*(65328-12000)) = 2201. Yonkers = round(3363*.1675) = 563.
+Gross-wage city percent = 100*(8584629*2201+212603*563)/(20002427*75000)
+= 1.2674771195. County component zero. Zero for the rest of the population.
+This estimate carries the 2025 school-credit worksheet forward. Different
+income, city residency or eligibility can materially change local liability.
+
+SHA-256 of publisher files retrieved on 2026-12-02
+IRS 2026 draft Pub 1040  407bc35ab09aaf034689341d7469b9b082cd2ceaa652e38ca5874c1dd1c3f12e
+IRS 2025 Schedule A      b0999b12d9dc4b13868501a9c1879011c00d2fc035f13a1391251d355a6242c8
+FTB 2026 rate schedules  17d22dcf30285cc45c692f6c7ad2805593d95d5c264887da14156d4b992643b3
+FTB 2026 tax table       14a48183b32bd4b78a7a8e99b43d80436e1d7c5b883f41ff23787c76c950f570
+NY 2026 IT-2105-I        c5476fba20126277bb3556def5655293b3dfa42f7d8ee04c92732b51bbf1823f
+FTB 2025 3514 HTML       4a0c5ad4304c79e0128b2ed455296d9608b2aadf7fc5743ab4a4d04ee2acb776
+EIA workbook             c67fa0d3ab9e86448164ffd1f995b1afc1f337d1de34d6e446a160706e0b310e
+Census NY population     29b57993b8ddadd786825930702b05cc15a26f6c1c7f000d32734580ffe464fb
