@@ -73,11 +73,22 @@ export function product<U extends Unit>(
     : { status: "available", value, unit, origin: "User-entered", estimated: false };
 }
 
+/** Round each nonnegative decimal money component to cents, with half cents upward, before any arithmetic. */
+function moneyCents(value: number): bigint {
+  const [coefficient, exponent = "0"] = String(value).split("e");
+  const [whole, fraction = ""] = coefficient.split(".");
+  const digits = BigInt(whole + fraction);
+  const shift = Number(exponent) + 2 - fraction.length;
+  if (shift >= 0) return digits * 10n ** BigInt(shift);
+  const divisor = 10n ** BigInt(-shift);
+  return (digits + divisor / 2n) / divisor;
+}
+
 function spending(
   home: JurisdictionData | undefined,
   workers: SharedHouseholdQuantities["workers"],
   familySize: number,
-  grossAnnualWages: number,
+  grossAnnualWagesCents: bigint,
 ): ResolvedInput<"USD/year"> {
   const grid = home?.sales.spending;
   if (!grid || grid.method === "missing") return missing("USD/year", grid?.reason ?? "Home jurisdiction data missing");
@@ -85,20 +96,26 @@ function spending(
     return missing("USD/year", "Wage bases needed for IRS table income are missing");
   }
   // BLS uses income before taxes: gross household wages in the wage-only launch, without P5 reductions.
-  // IRS and weighted-IRS grids instead use AGI (P5 income wages); no additional nontaxable income is modelled.
-  // Printed inclusive dollar bounds denote whole-dollar bands (e.g. 19,999 includes income below 20,000).
-  const tableIncome =
+  // IRS grids use P5's accepted gross less accepted reductions, each rounded before integer-cent arithmetic.
+  // No additional AGI adjustment or nontaxable income is modelled. P5's floating wage subtotal stays unchanged.
+  const incomeCents =
     grid.method === "bls-alaska"
-      ? grossAnnualWages
+      ? grossAnnualWagesCents
       : workers.status === "complete"
-        ? workers.value.reduce((sum, w) => sum + w.federalIncomeWages, 0)
-        : 0;
-  // Correct binary arithmetic noise at whole-dollar cutoffs without rounding fractional-cent income.
-  const income = Math.floor(tableIncome + Number.EPSILON * Math.max(1, Math.abs(tableIncome)));
+        ? workers.value.reduce(
+            (sum, w) =>
+              sum +
+              moneyCents(w.grossAnnualWages) -
+              moneyCents(w.section125Reduction) -
+              moneyCents(w.traditional401kReduction),
+            0n,
+          )
+        : 0n;
+  // A printed inclusive whole-dollar upper bound includes its cents up to the next whole dollar.
   const row = grid.rows.find(
     r =>
-      income >= r.incomeFrom &&
-      (r.incomeThrough === null || income <= r.incomeThrough) &&
+      incomeCents >= moneyCents(r.incomeFrom) &&
+      (r.incomeThrough === null || incomeCents < moneyCents(r.incomeThrough) + 100n) &&
       familySize >= r.familySizeFrom &&
       (r.familySizeThrough === null || familySize <= r.familySizeThrough),
   );
@@ -114,7 +131,7 @@ function spending(
     origin: "Default",
     evidence: derivedEvidence(
       [grid, grid.headingRate],
-      `Home IRS cell ${row.value} / source-edition heading rate ${grid.headingRate.value}; table income ${income}, family size ${familySize}. Shopper spending only, not a Schedule A deduction.`,
+      `Home IRS cell ${row.value} / source-edition heading rate ${grid.headingRate.value}; table income cents ${incomeCents}, family size ${familySize}. Shopper spending only, not a Schedule A deduction.`,
     ),
   };
 }
@@ -200,7 +217,7 @@ export function createHouseholdDefaultsResolver(calculateWageBases: WageBaseCalc
               home,
               workers,
               filingUnit.adults.length + filingUnit.dependents.length,
-              filingUnit.adults.reduce((sum, worker) => sum + worker.grossAnnualWages, 0),
+              filingUnit.adults.reduce((sum, worker) => sum + moneyCents(worker.grossAnnualWages), 0n),
             )
           : entered(entries.annualTaxableSpending, "USD/year"),
       homeValue: resolveInput(

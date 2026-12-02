@@ -268,10 +268,73 @@ for (const expected of golden.round3.caSubtractedIncomeBoundaries) {
   });
 }
 
-test("IRS table uses P5 income wages, not gross or FICA wages", () => {
+/** Accepted P5 components are the input; the noisy subtotal deliberately uses ordinary floating arithmetic. */
+function acceptedWorkers(s: UsScenario, components: (typeof golden.round5.componentCases)[number]["workers"]) {
+  const incomeWages = components.map(w => w.grossWages - w.section125Reduction - w.traditional401kReduction);
+  return workerFixtures(
+    s,
+    incomeWages,
+    components.map(w => w.section125Reduction),
+  ).map((w, i) => ({
+    ...w,
+    section125Reduction: components[i].section125Reduction,
+    traditional401kReduction: components[i].traditional401kReduction,
+    socialSecurityWages: components[i].grossWages - components[i].section125Reduction,
+    medicareWages: components[i].grossWages - components[i].section125Reduction,
+  }));
+}
+
+for (const expected of golden.round5.componentCases) {
+  test(`integer-cent IRS components: ${expected.home}, ${expected.name}`, () => {
+    const s = scenario(
+      expected.home as Jurisdiction,
+      expected.workers.map(w => w.grossWages),
+    );
+    for (const [i, worker] of s.filingUnit.adults.entries()) {
+      worker.annualHealthPremium = expected.workers[i].section125Reduction;
+      worker.traditional401kAnnual = expected.workers[i].traditional401kReduction;
+    }
+    const workers = acceptedWorkers(s, expected.workers);
+    const q = createHouseholdDefaultsResolver(() => ({ status: "complete", value: workers }))(s, data);
+    assert.ok(q.workers.status === "complete" && q.workers.value === workers);
+    const spending = q.annualTaxableSpending;
+    near(available(spending), expected.spending);
+    assert.ok(spending.status === "available" && spending.origin === "Default");
+    assert.match(spending.evidence.derivation ?? "", new RegExp(`table income cents ${expected.incomeCents},`));
+    near(bar(s, q, s.home).lines[0].amount ?? assert.fail(), expected.salesTax);
+  });
+}
+
+for (const [home, boundaries] of Object.entries(golden.round5.directWageCutoffs)) {
+  for (const expected of boundaries) {
+    test(`direct wage one cent below ${home} cutoff ${expected.cutoff} stays in lower row`, () => {
+      const s = scenario(home as Jurisdiction, [expected.income]);
+      s.filingUnit.adults[0].annualHealthPremium = 0;
+      s.filingUnit.adults[0].traditional401kAnnual = 0;
+      const q = resolve(s, [expected.income], [0]);
+      near(available(q.annualTaxableSpending), expected.spending);
+      near(bar(s, q, s.home).lines[0].amount ?? assert.fail(), expected.salesTax);
+    });
+  }
+}
+
+test("IRS band selection uses accepted P5 deductions rather than requested retirement entries", () => {
+  const expected = golden.round5.componentCases[0];
+  const s = scenario(
+    expected.home as Jurisdiction,
+    expected.workers.map(w => w.grossWages),
+  );
+  s.filingUnit.adults[0].traditional401kAnnual = 20000.01;
+  const workers = acceptedWorkers(s, expected.workers);
+  const q = createHouseholdDefaultsResolver(() => ({ status: "complete", value: workers }))(s, data);
+  near(available(q.annualTaxableSpending), expected.spending);
+});
+
+test("IRS table uses P5 accepted income reductions, not gross or FICA wages", () => {
   const s = scenario("US-CA", [30000]);
   const workers = workerFixtures(s, [19999], [0]).map(w => ({
     ...w,
+    section125Reduction: 0,
     socialSecurityWages: 30000,
     medicareWages: 30000,
     traditional401kReduction: 10001,
@@ -548,6 +611,29 @@ function alaskaBoundaryData() {
   };
   return validateYear(year);
 }
+
+test("Alaska rounds each adult's gross wages to cents independently of missing P5 results", () => {
+  const expected = golden.round5.alaskaRoundedGross;
+  const s = scenario("US-AK", expected.grossWages);
+  const q = createHouseholdDefaultsResolver(() => ({
+    status: "incomplete",
+    gaps: [{ path: "workers", reason: "P5 unavailable" }],
+  }))(s, alaskaBoundaryData());
+  assert.equal(available(q.annualTaxableSpending), expected.spending);
+});
+
+test("weighted IRS spending uses accepted deduction components at the cutoff", () => {
+  const year = alaskaBoundaryData();
+  const j = year.jurisdictions[0];
+  assert.ok(j.sales.spending.method === "bls-alaska");
+  j.jurisdiction = "US-NH";
+  j.sales.spending = { ...j.sales.spending, method: "population-weighted-irs" };
+  const checked = validateYear(year);
+  const s = scenario("US-NH", [35000.02]);
+  const workers = acceptedWorkers(s, golden.round5.componentCases[0].workers);
+  const q = createHouseholdDefaultsResolver(() => ({ status: "complete", value: workers }))(s, checked);
+  assert.equal(available(q.annualTaxableSpending), golden.round5.weightedIrsAcceptedDeductions.spending);
+});
 
 for (const expected of golden.round2.alaskaSpendingBoundaries) {
   test(`Alaska BLS boundary uses household gross wages ${expected.grossWages.join(" + ")}`, () => {

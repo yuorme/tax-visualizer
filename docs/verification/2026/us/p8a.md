@@ -110,13 +110,15 @@ The targeted suite additionally maps home transitions,
 component clearing, missing home/worker/rate/cell/conversion data, dated fuel gaps and DC inapplicability.
 
 The model assumes full-year residence/work, adults under 65, and only ordinary covered wages. IRS table income
-is the sum of P5 federal income wages: there is no other AGI adjustment or specified nontaxable income in this
-launch household. Printed whole-dollar upper bounds include fractional dollars below the next band; selection adds
-an income-scaled floating-point epsilon, then floors to whole dollars without interpolation. This removes binary
-subtraction/summation noise while keeping fractional-cent income below a cutoff in the lower band. Alaska's BLS grid
-uses gross household wages before deductions, while both IRS-derived methods retain P5 income wages. Family size
-counts all listed dependents plus the adults. Missing cells stay missing; an entered spending amount can supply
-the missing base.
+uses P5's accepted gross wages less its accepted Section 125 and traditional 401(k) reductions. Each component
+is rounded to integer cents before addition/subtraction; the reported floating wage subtotal stays unchanged.
+There is no other AGI adjustment or specified nontaxable income in this launch household. Cutoffs are compared
+in cents, without an epsilon or interpolation; a printed inclusive whole-dollar upper bound includes all cents
+up to the next dollar. Money inputs are in cents as a coverage assumption. Schema-valid sub-cent components
+are rounded individually to the nearest cent, with an exact half cent rounded upward; they are not preserved
+as fractional cents or rounded only after netting. Alaska instead sums individually rounded saved gross wages,
+independently of P5 availability. Family size counts all listed dependents plus the adults. Missing cells stay
+missing; an entered spending amount can supply the missing base.
 
 Rent defaults to all 12 calendar months under full-year residence and uses the ACS gross-rent proxy unless
 actual qualifying rent is entered. Subsidy status remains unknown unless supplied. This module does not evaluate
@@ -269,6 +271,81 @@ This adds one CA case and three numeric expectations: 32 total cases and 107 num
 Before the resolver change, the new regression failed with $8,786.206896551725 spending while the other
 48 targeted tests passed. Full validation runs after the final edits; the round-four PR comment records the result.
 
+## Review fix round five
+
+Addresses the [round-four review at 7567567](https://github.com/yuorme/tax-visualizer/pull/455#issuecomment-7359509468)
+and the orchestrator's decision to replace float tolerances. Coder: Codex Sol (`gpt-6.1-sol`), effort `xhigh`.
+This rule supersedes the aggregate cent rounding and epsilon described in the historical sections above.
+
+**Exact component arithmetic.** Define `Q(x) = round-half-up(100 × decimal(x))` in cents for each accepted
+nonnegative money component. Table income is the sum over workers of
+`Q(grossAnnualWages) - Q(section125Reduction) - Q(traditional401kReduction)`. Components come from P5's
+returned payroll results, after its caps and treatment decisions; requested contributions and the already-netted
+floating `federalIncomeWages` do not determine the band. Decimal digits are converted to `bigint` cents before
+arithmetic, so neither multiplication by 100 in binary floating point nor an epsilon determines rounding.
+Money inputs are in cents as a coverage assumption; sub-cent inputs are rounded per component as stated above.
+P5's returned workers, subtotal, accepted payments and deductions are passed through unchanged.
+
+The row's lower cutoff is converted to cents; its printed inclusive whole-dollar upper bound becomes the
+exclusive cutoff one dollar later. The resolver compares these integers directly. IRS-state-cell and weighted-IRS
+methods share this accepted-component rule. BLS retains its gross-income basis and P5 independence while
+rounding each adult's gross component before summation. No tax amounts, rates or collected data change.
+
+**Independent expectations.** Python Decimal calculations use the published one-person cells in the pinned
+[2025 IRS tables](https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf), pages 13 (CA), 15 (NY) and 16 (TX),
+not engine outputs. The heading rates are .0725, .04 and .0625 respectively; unchanged pilot combined rates
+are .0899, .0854 and .082. For every case, spending is the selected published cell divided by its heading rate;
+sales tax is that unrounded quotient times the pilot combined rate. All new expectations and the existing
+$30,000 cases were independently recomputed with these equations.
+
+- Two deductions: 3,500,002 gross cents - 500,001 Section 125 cents - 1,000,001 retirement cents
+  = exactly 2,000,000 cents. The selected cells are CA $564, NY $339 and TX $535. Spending/tax are respectively
+  $7,779.310344827586/$699.36, $8,475/$723.765 and $8,560/$701.92. CA previously selected $412 and $510.88
+  tax, a $188.48 understatement. Three new goldens cover the same accepted components across all pilots.
+- Retirement only: 3,276,802 gross cents - 276,802 accepted retirement cents = 3,000,000 cents. The upper-row
+  cells CA $637, NY $386 and TX $607 give spending/tax of $8,786.206896551724/$789.88,
+  $9,650/$824.11 and $9,712/$796.384. Three new goldens prevent a Section-125-only correction.
+- Prior $30,000 probes: rounding $32,768.01/.02/.03 gross and the $2,768.02 Section 125 component separately
+  gives 2,999,999 / 3,000,000 / 3,000,001 cents. CA selects $564 / $637 / $637, retaining the prior
+  $7,779.310344827586 / $8,786.206896551724 / $8,786.206896551724 spending and $699.36 / $789.88 / $789.88
+  tax expectations. The older $19,999.99/$20,000 and Alaska/weighted-IRS expectations also remain unchanged.
+- Direct wages: for each of the 18 positive published cutoffs in each pilot, from $20,000 through $300,000,
+  the entered wage is exactly one cent below the cutoff with zero deductions. Its integer income is exactly
+  one cent below the cutoff, selecting the preceding published row. The 54 new goldens independently use that
+  row's one-person cell and the same quotient/product above; none derives its expectation from resolver output.
+- Per-component rounding: $30,000.004 rounds to 3,000,000 cents and $.006 to 1 cent, leaving 2,999,999 cents.
+  Also, $30,001.004 rounds to 3,000,100 cents and $1.005 to 101 cents, again leaving 2,999,999 cents. Both select
+  CA's $564 cell and the $7,779.310344827586/$699.36 result. Rounding the net subtotal or multiplying $1.005
+  by 100 in binary before rounding can incorrectly select the upper row; these two new goldens distinguish them.
+- Per-adult rounding: two $14,999.996 wages become 1,500,000 cents apiece, totaling 3,000,000. The two-person
+  CA cell is $734, giving $10,124.137931034483 spending and $910.16 tax. A direct $29,999.9996 wage also rounds
+  to 3,000,000 cents and selects the single-person $637 cell. These are two separate new goldens.
+- Fallbacks: synthetic AK gross wages $14,999.996 and $4,999.996 round to $15,000 and $5,000, reaching the
+  existing synthetic $20,000 cutoff and $12,000 spending even without P5. The synthetic weighted-IRS grid reaches
+  the same cutoff using the two accepted deductions above and also selects $12,000. These two new goldens
+  preserve the different income definitions; they do not establish new AK/NH publication coverage.
+
+**Required expectation change.** The existing $29,999.996 direct-wage case now rounds its sole gross component
+to 3,000,000 cents before band selection. It therefore selects CA's $637 upper-row cell: spending changes
+from $7,779.310344827586 to $8,786.206896551725 and tax from $699.36 to $789.88. The raw input and raw P5
+subtotal expectation remain $29,999.996. Those are the only two changed numeric expectations, in one 2026 CA
+case. They follow the newly mandated per-component cents assumption, rather than an assertion that fractional
+cents retain separate tax meaning. All other existing golden values and pinned publisher bytes are preserved.
+
+The targeted accepted-request test holds the returned retirement reduction at $10,000.01 while changing the
+scenario's requested contribution to $20,000.01; table spending remains the two-deduction golden. This is a
+synthetic P5 contract test, not a validation of P5's cap calculations. The preexisting gross/FICA distinction
+fixture now explicitly has zero Section 125 reduction alongside its $10,001 accepted retirement reduction,
+removing its duplicated deduction while preserving its $19,999 wage base and every assertion/expectation.
+
+`round5` adds 66 golden cases and 140 numeric expected outputs: 54 direct cutoff cases, ten component cases,
+and two synthetic fallback cases. Totals are 98 cases and 247 numeric expectations: CA 43, NY 24, TX 23,
+AK 5 and NH 3. The targeted suite grows from 49 to 116 tests. Its initial run against the epsilon engine
+reported 102 passes and 14 failures, including the reported $20,000 error in every pilot. With integer cents,
+all 116 pass. The suite killed five isolated mutations: subtotal rounding, omitted retirement, requested rather
+than accepted retirement, binary multiply-then-round conversion and an inclusive next-band cutoff. Each failed
+an assertion rather than setup or compilation. No debug instrumentation or mutated production source remains.
+
 ## Validation
 
 Dependencies installed with `fnm exec --using=26 npm ci`. All 24 targeted P8a tests pass. The first full
@@ -283,3 +360,7 @@ The round-two PR comment records its final result, head and the finding-to-fix m
 Round three: `node_modules` was already present, so no dependency installation was required. The full
 `fnm exec --using=26 npm run check` runs after the final edits; the round-three PR comment records its final
 result, commit and finding-to-fix mapping. Pinned-input hashes and every preexisting golden expectation are preserved.
+
+Round five: dependencies were already installed. The required full `fnm exec --using=26 npm run check` runs
+after the final edits; the round-five PR comment records the final result, commit and finding-to-fix mapping.
+The independent baseline diff permits only the two documented sub-cent expectations to change.

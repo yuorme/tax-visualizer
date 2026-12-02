@@ -87,8 +87,8 @@
         "grossWages": 29999.996,
         "premium": 0,
         "income": 29999.996,
-        "spending": 7779.310344827586,
-        "salesTax": 699.36
+        "spending": 8786.206896551725,
+        "salesTax": 789.88
       },
       {
         "grossWages": 32768.01,
@@ -113,5 +113,493 @@
       }
     ],
     "unknownMileageExemptYear": { "federalStatus": "missing", "stateStatus": "inapplicable" }
+  },
+  "round5": {
+    "componentCases": [
+      {
+        "name": "two accepted deductions at 20000",
+        "home": "US-CA",
+        "workers": [
+          {
+            "grossWages": 35000.02,
+            "section125Reduction": 5000.01,
+            "traditional401kReduction": 10000.01
+          }
+        ],
+        "incomeCents": 2000000,
+        "spending": 7779.310344827586,
+        "salesTax": 699.36
+      },
+      {
+        "name": "retirement only at 30000",
+        "home": "US-CA",
+        "workers": [
+          {
+            "grossWages": 32768.02,
+            "section125Reduction": 0,
+            "traditional401kReduction": 2768.02
+          }
+        ],
+        "incomeCents": 3000000,
+        "spending": 8786.206896551725,
+        "salesTax": 789.88
+      },
+      {
+        "name": "two accepted deductions at 20000",
+        "home": "US-NY",
+        "workers": [
+          {
+            "grossWages": 35000.02,
+            "section125Reduction": 5000.01,
+            "traditional401kReduction": 10000.01
+          }
+        ],
+        "incomeCents": 2000000,
+        "spending": 8475.0,
+        "salesTax": 723.765
+      },
+      {
+        "name": "retirement only at 30000",
+        "home": "US-NY",
+        "workers": [
+          {
+            "grossWages": 32768.02,
+            "section125Reduction": 0,
+            "traditional401kReduction": 2768.02
+          }
+        ],
+        "incomeCents": 3000000,
+        "spending": 9650.0,
+        "salesTax": 824.11
+      },
+      {
+        "name": "two accepted deductions at 20000",
+        "home": "US-TX",
+        "workers": [
+          {
+            "grossWages": 35000.02,
+            "section125Reduction": 5000.01,
+            "traditional401kReduction": 10000.01
+          }
+        ],
+        "incomeCents": 2000000,
+        "spending": 8560.0,
+        "salesTax": 701.92
+      },
+      {
+        "name": "retirement only at 30000",
+        "home": "US-TX",
+        "workers": [
+          {
+            "grossWages": 32768.02,
+            "section125Reduction": 0,
+            "traditional401kReduction": 2768.02
+          }
+        ],
+        "incomeCents": 3000000,
+        "spending": 9712.0,
+        "salesTax": 796.384
+      },
+      {
+        "name": "components round below 30000",
+        "home": "US-CA",
+        "workers": [
+          {
+            "grossWages": 30000.004,
+            "section125Reduction": 0.006,
+            "traditional401kReduction": 0
+          }
+        ],
+        "incomeCents": 2999999,
+        "spending": 7779.310344827586,
+        "salesTax": 699.36
+      },
+      {
+        "name": "half-cent deduction rounds upward",
+        "home": "US-CA",
+        "workers": [
+          {
+            "grossWages": 30001.004,
+            "section125Reduction": 1.005,
+            "traditional401kReduction": 0
+          }
+        ],
+        "incomeCents": 2999999,
+        "spending": 7779.310344827586,
+        "salesTax": 699.36
+      },
+      {
+        "name": "each adult rounds before household sum",
+        "home": "US-CA",
+        "workers": [
+          {
+            "grossWages": 14999.996,
+            "section125Reduction": 0,
+            "traditional401kReduction": 0
+          },
+          {
+            "grossWages": 14999.996,
+            "section125Reduction": 0,
+            "traditional401kReduction": 0
+          }
+        ],
+        "incomeCents": 3000000,
+        "spending": 10124.137931034482,
+        "salesTax": 910.16
+      },
+      {
+        "name": "direct sub-cent wage rounds upward",
+        "home": "US-CA",
+        "workers": [
+          {
+            "grossWages": 29999.9996,
+            "section125Reduction": 0,
+            "traditional401kReduction": 0
+          }
+        ],
+        "incomeCents": 3000000,
+        "spending": 8786.206896551725,
+        "salesTax": 789.88
+      }
+    ],
+    "directWageCutoffs": {
+      "US-CA": [
+        {
+          "cutoff": 20000,
+          "income": 19999.99,
+          "spending": 5682.758620689655,
+          "salesTax": 510.88
+        },
+        {
+          "cutoff": 30000,
+          "income": 29999.99,
+          "spending": 7779.310344827586,
+          "salesTax": 699.36
+        },
+        {
+          "cutoff": 40000,
+          "income": 39999.99,
+          "spending": 8786.206896551725,
+          "salesTax": 789.88
+        },
+        {
+          "cutoff": 50000,
+          "income": 49999.99,
+          "spending": 9627.586206896553,
+          "salesTax": 865.52
+        },
+        {
+          "cutoff": 60000,
+          "income": 59999.99,
+          "spending": 10372.413793103447,
+          "salesTax": 932.48
+        },
+        {
+          "cutoff": 70000,
+          "income": 69999.99,
+          "spending": 11006.896551724138,
+          "salesTax": 989.52
+        },
+        {
+          "cutoff": 80000,
+          "income": 79999.99,
+          "spending": 11600.0,
+          "salesTax": 1042.84
+        },
+        {
+          "cutoff": 90000,
+          "income": 89999.99,
+          "spending": 12124.137931034482,
+          "salesTax": 1089.96
+        },
+        {
+          "cutoff": 100000,
+          "income": 99999.99,
+          "spending": 12620.689655172413,
+          "salesTax": 1134.6
+        },
+        {
+          "cutoff": 120000,
+          "income": 119999.99,
+          "spending": 13282.758620689656,
+          "salesTax": 1194.12
+        },
+        {
+          "cutoff": 140000,
+          "income": 139999.99,
+          "spending": 14110.344827586207,
+          "salesTax": 1268.52
+        },
+        {
+          "cutoff": 160000,
+          "income": 159999.99,
+          "spending": 14882.758620689656,
+          "salesTax": 1337.96
+        },
+        {
+          "cutoff": 180000,
+          "income": 179999.99,
+          "spending": 15558.620689655172,
+          "salesTax": 1398.72
+        },
+        {
+          "cutoff": 200000,
+          "income": 199999.99,
+          "spending": 16206.896551724138,
+          "salesTax": 1457.0
+        },
+        {
+          "cutoff": 225000,
+          "income": 224999.99,
+          "spending": 16868.96551724138,
+          "salesTax": 1516.52
+        },
+        {
+          "cutoff": 250000,
+          "income": 249999.99,
+          "spending": 17572.41379310345,
+          "salesTax": 1579.76
+        },
+        {
+          "cutoff": 275000,
+          "income": 274999.99,
+          "spending": 18206.896551724138,
+          "salesTax": 1636.8
+        },
+        {
+          "cutoff": 300000,
+          "income": 299999.99,
+          "spending": 18827.58620689655,
+          "salesTax": 1692.6
+        }
+      ],
+      "US-NY": [
+        {
+          "cutoff": 20000,
+          "income": 19999.99,
+          "spending": 6150.0,
+          "salesTax": 525.21
+        },
+        {
+          "cutoff": 30000,
+          "income": 29999.99,
+          "spending": 8475.0,
+          "salesTax": 723.765
+        },
+        {
+          "cutoff": 40000,
+          "income": 39999.99,
+          "spending": 9650.0,
+          "salesTax": 824.11
+        },
+        {
+          "cutoff": 50000,
+          "income": 49999.99,
+          "spending": 10625.0,
+          "salesTax": 907.375
+        },
+        {
+          "cutoff": 60000,
+          "income": 59999.99,
+          "spending": 11450.0,
+          "salesTax": 977.83
+        },
+        {
+          "cutoff": 70000,
+          "income": 69999.99,
+          "spending": 12175.0,
+          "salesTax": 1039.745
+        },
+        {
+          "cutoff": 80000,
+          "income": 79999.99,
+          "spending": 12875.0,
+          "salesTax": 1099.525
+        },
+        {
+          "cutoff": 90000,
+          "income": 89999.99,
+          "spending": 13475.0,
+          "salesTax": 1150.765
+        },
+        {
+          "cutoff": 100000,
+          "income": 99999.99,
+          "spending": 14075.0,
+          "salesTax": 1202.005
+        },
+        {
+          "cutoff": 120000,
+          "income": 119999.99,
+          "spending": 14800.0,
+          "salesTax": 1263.92
+        },
+        {
+          "cutoff": 140000,
+          "income": 139999.99,
+          "spending": 15775.0,
+          "salesTax": 1347.185
+        },
+        {
+          "cutoff": 160000,
+          "income": 159999.99,
+          "spending": 16650.0,
+          "salesTax": 1421.91
+        },
+        {
+          "cutoff": 180000,
+          "income": 179999.99,
+          "spending": 17475.0,
+          "salesTax": 1492.365
+        },
+        {
+          "cutoff": 200000,
+          "income": 199999.99,
+          "spending": 18225.0,
+          "salesTax": 1556.415
+        },
+        {
+          "cutoff": 225000,
+          "income": 224999.99,
+          "spending": 19000.0,
+          "salesTax": 1622.6
+        },
+        {
+          "cutoff": 250000,
+          "income": 249999.99,
+          "spending": 19800.0,
+          "salesTax": 1690.92
+        },
+        {
+          "cutoff": 275000,
+          "income": 274999.99,
+          "spending": 20575.0,
+          "salesTax": 1757.105
+        },
+        {
+          "cutoff": 300000,
+          "income": 299999.99,
+          "spending": 21300.0,
+          "salesTax": 1819.02
+        }
+      ],
+      "US-TX": [
+        {
+          "cutoff": 20000,
+          "income": 19999.99,
+          "spending": 6208.0,
+          "salesTax": 509.056
+        },
+        {
+          "cutoff": 30000,
+          "income": 29999.99,
+          "spending": 8560.0,
+          "salesTax": 701.92
+        },
+        {
+          "cutoff": 40000,
+          "income": 39999.99,
+          "spending": 9712.0,
+          "salesTax": 796.384
+        },
+        {
+          "cutoff": 50000,
+          "income": 49999.99,
+          "spending": 10688.0,
+          "salesTax": 876.416
+        },
+        {
+          "cutoff": 60000,
+          "income": 59999.99,
+          "spending": 11536.0,
+          "salesTax": 945.952
+        },
+        {
+          "cutoff": 70000,
+          "income": 69999.99,
+          "spending": 12288.0,
+          "salesTax": 1007.616
+        },
+        {
+          "cutoff": 80000,
+          "income": 79999.99,
+          "spending": 12944.0,
+          "salesTax": 1061.408
+        },
+        {
+          "cutoff": 90000,
+          "income": 89999.99,
+          "spending": 13584.0,
+          "salesTax": 1113.888
+        },
+        {
+          "cutoff": 100000,
+          "income": 99999.99,
+          "spending": 14160.0,
+          "salesTax": 1161.12
+        },
+        {
+          "cutoff": 120000,
+          "income": 119999.99,
+          "spending": 14896.0,
+          "salesTax": 1221.472
+        },
+        {
+          "cutoff": 140000,
+          "income": 139999.99,
+          "spending": 15872.0,
+          "salesTax": 1301.504
+        },
+        {
+          "cutoff": 160000,
+          "income": 159999.99,
+          "spending": 16752.0,
+          "salesTax": 1373.664
+        },
+        {
+          "cutoff": 180000,
+          "income": 179999.99,
+          "spending": 17568.0,
+          "salesTax": 1440.576
+        },
+        {
+          "cutoff": 200000,
+          "income": 199999.99,
+          "spending": 18320.0,
+          "salesTax": 1502.24
+        },
+        {
+          "cutoff": 225000,
+          "income": 224999.99,
+          "spending": 19088.0,
+          "salesTax": 1565.216
+        },
+        {
+          "cutoff": 250000,
+          "income": 249999.99,
+          "spending": 19904.0,
+          "salesTax": 1632.128
+        },
+        {
+          "cutoff": 275000,
+          "income": 274999.99,
+          "spending": 20672.0,
+          "salesTax": 1695.104
+        },
+        {
+          "cutoff": 300000,
+          "income": 299999.99,
+          "spending": 21376.0,
+          "salesTax": 1752.832
+        }
+      ]
+    },
+    "alaskaRoundedGross": {
+      "grossWages": [14999.996, 4999.996],
+      "spending": 12000
+    },
+    "weightedIrsAcceptedDeductions": {
+      "spending": 12000
+    }
   }
 }
