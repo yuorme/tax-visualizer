@@ -1,0 +1,82 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-AK",
+  "sources": {
+    "fixture": {
+      "label": "Synthetic hand-worked P3a fixture; not production data",
+      "publisher": "Repository test authors",
+      "url": "https://example.invalid/p3a-fixture",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "fixture",
+      "path": "publisher.txt",
+      "sha256": "36baa694e20d6869cd10738fe96845d18d1d479e891b2c8292e79dc48027d9fd"
+    }
+  ],
+  "ceSource": "fixture",
+  "normalization": "Synthetic independent survey samples: quarterly interview factor 4 and weekly diary factor 52; calendar weights 1,3 and 2.",
+  "categories": [
+    {
+      "id": "clothing",
+      "survey": "interview",
+      "taxabilitySource": "fixture",
+      "taxableFraction": 1,
+      "includedSalesTaxRateFraction": 0.05
+    },
+    {
+      "id": "food",
+      "survey": "diary",
+      "taxabilitySource": "fixture",
+      "taxableFraction": 0.5,
+      "includedSalesTaxRateFraction": 0.05
+    }
+  ],
+  "records": [
+    {
+      "id": "i-one",
+      "survey": "interview",
+      "incomeBeforeTaxes": 10000,
+      "familySize": 1,
+      "calendarWeight": 1,
+      "annualizationFactor": 4,
+      "expenditures": {
+        "clothing": 105
+      }
+    },
+    {
+      "id": "i-two",
+      "survey": "interview",
+      "incomeBeforeTaxes": 20000,
+      "familySize": 2,
+      "calendarWeight": 3,
+      "annualizationFactor": 4,
+      "expenditures": {
+        "clothing": 315
+      }
+    },
+    {
+      "id": "d-one",
+      "survey": "diary",
+      "incomeBeforeTaxes": 10000,
+      "familySize": 1,
+      "calendarWeight": 2,
+      "annualizationFactor": 52,
+      "expenditures": {
+        "food": 21
+      }
+    }
+  ],
+  "cells": [
+    {
+      "incomeFrom": 0,
+      "incomeThrough": null,
+      "familySizeFrom": 1,
+      "familySizeThrough": null
+    }
+  ]
+}

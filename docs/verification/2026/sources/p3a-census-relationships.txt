@@ -1,0 +1,281 @@
+Title: Relationship Files
+Publisher: US Census Bureau
+URL: https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.2020.html
+Vintage: 2020 boundaries
+Retrieved: 2026-12-02
+Publisher response SHA-256: 52471ae2b203dca0aa56206413b5bb2ef669ad14bf71817da9dc289e38e540b3
+Extraction: repository htmlToText; selected relevant text (not a complete publication)
+
+2020 Census Redistricting Data (P.L. 94-171) Block Relationship files are provided as a tool to help users compare the universe of 2010 Census tabulation blocks to the universe of 2020 Census tabulation blocks. The Block Relationship files are created for each of the 50 states, the District of Columbia, and the Commonwealth of Puerto Rico.
+
+2010 Census Tabulation Block to 2020 Census Tabulation Block Relationship Files
+
+Technical Documentation
+2020 Census Block Relationship Files Record Layouts
+Record layouts for the 2020 Census Block Relationship Files.
+
+Back to Top
+
+### Block Group Relationship Files
+
+The 2020 block group relationship files provide simple relationships between 2020 block group entities and 2010 block group entities.
+
+##### Download the 2020 Block Group Relationship Files
+
+[image: txt.svg]
+Download the National 2020 Block Group to 2010 Block Group Relationship File
+
+[image: pdf.svg]
+Explanation of the 2020 Block Group to 2010 Block Group Relationship File
+
+State-level 2020 Block Group to 2010 Block Group Relationship Files
+
+Technical Documentation
+2020 Comparability Relationship File Record Layouts
+The record layouts for the 2020 comparability relationship files.
+
+Back to Top
+
+### Census Tract Relationship Files
+
+The 2020 census tract relationship files provide simple relationships between 2020 census tract entities and 2010 census tract entities.
+
+##### Download the 2020 Census Tract Relationship Files
+
+[image: txt.svg]
+Download the National 2020 Census Tract to 2010 Census Tract Relationship File
+
+[image: pdf.svg]
+Explanation of the 2020 Census Tract to 2010 Census Tract Relationship File
+
+State-level 2020 Census Tract to 2010 Census Tract Relationship Files
+
+Technical Documentation
+2020 Comparability Relationship File Record Layouts
+The record layouts for the 2020 comparability relationship files.
+
+Back to Top
+
+### County Subdivision Relationship Files
+
+The 2020 county subdivision relationship files provide simple relationships between 2020 county subdivision entities and 2010 county subdivision entities.
+
+##### Download the 2020 County Subdivision Relationship Files
+
+[image: txt.svg]
+Download the National 2020 County Subdivision to 2010 County Subdivision Relationship File
+
+[image: pdf.svg]
+Explanation of the 2020 County Subdivision to 2010 County Subdivision Relationship File
+
+State-level 2020 County Subdivision to 2010 County Subdivision Relationship Files
+
+Technical Documentation
+2020 Comparability Relationship File Record Layouts
+The record layouts for the 2020 comparability relationship files.
+
+Back to Top
+
+### Place Relationship Files
+
+The 2020 place relationship files provide simple relationships between 2020 place/census designated place (CDP) entities and 2010 place/CDP entities.
+
+##### Download the 2020 Place Relationship Files
+
+[image: txt.svg]
+Download the National 2020 Place to 2010 Place Relationship File
+
+[image: pdf.svg]
+Explanation of the 2020 Place to 2010 Place Relationship File
+
+State-level 2020 Place to 2010 Place Relationship Files
+
+Technical Documentation
+2020 Comparability Relationship File Record Layouts
+The record layouts for the 2020 comparability relationship files.
+
+Back to Top
+
+### 2020 to 2010 Public Use Microdata Area (PUMA) Relationship File
+
+The 2020 to 2010 Public Use Microdata Area (PUMA) relationship file provides simple relationships between 2020 Public Use Microdata Area (PUMA) entities and 2010 Public Use Microdata Area (PUMA) entities.
+
+##### Download the 2020 Public Use Microdata Areas (PUMA) Relationship Files
+
+[image: txt.svg]
+Download the National 2020 PUMA to 2010 PUMA Relationship File
+
+[image: pdf.svg]
+Explanation of the 2020 PUMA to 2010 PUMA Relationship File
+
+Technical Documentation
+2020 Comparability Relationship File Record Layouts
+The record layouts for the 2020 comparability relationship files.
+
+Back to Top
+
+### 2010 to 2020 Urban Areas Relationship Files
+
+The 2010 to 2020 urban area relationship file provides relationships between the 2010 Census urban area entities and updated 2020 Census urban area entities.
+
+##### Download the 2010 to 2020 Urban Area Relationship File
+
+[image: txt.svg]
+Download the National 2010 Urban Area to 2020 Urban Area Relationship File
+
+Technical Documentation
+2020 Comparability Relationship File Record Layouts
+The record layouts for the 2020 comparability relationship files.
+
+Back to Top
+
+### ZIP Code Tabulation Areas (ZCTAs) Relationship Files
+
+The 2020 Census ZIP Code Tabulation Areas (ZCTAs) Relationship file is provided as a tool to help users compare the universe of 2010 Census ZCTAs to the universe of 2020 Census ZCTAs.
+
+[image: txt.svg]
+Download the 2020 ZCTAs to 2010 ZCTAs Relationship File
+
+[image: pdf.svg]
+Explanation of the 2020 ZCTAs to 2010 ZCTAs Relationship File
+
+Technical Documentation
+2020 ZIP Code Tabulation Area (ZCTA) Relationship File Record Layouts
+The record layouts for the 6 types of 2020 ZIP Code Tabulation Area (ZCTA) relationship files.
+
+Back to Top
+
+## Geographic Relationships Between Entity Types
+
+These files show the relationship between different types of geography for the same time period (e.g., the relationships between congressional districts and places).
+
+### 118th Congressional District Relationship Files
+
+The 118 th Congressional District relationship files provide simple relationships between the 118 th Congressional Districts entities and other 2020 Census tabulation geography.
+
+##### Download the 118th Congressional District Relationship Files
+
+[image: txt.svg]
+National 118th Congressional District to 2020 AIANNH Relationship File
+
+[image: txt.svg]
+National 118th Congressional District to 2020 Census Tract Relationship File
+
+[image: txt.svg]
+National 118th Congressional District to 2020 County Relationship File
+
+[image: txt.svg]
+National 118th Congressional District to 2020 County Subdivision Relationship File
+
+[image: txt.svg]
+National 118th Congressional District to Land Area Relationship File
+
+[image: txt.svg]
+National 118th Congressional District to 2020 Place Relationship File
+
+[image: txt.svg]
+National 118th Congressional District to 2020 School District Relationship File
+
+[image: txt.svg]
+National 118th Congressional District to 2020 Urban and Rural Population and Land Area Relationship File
+
+[image: txt.svg]
+National 118th Congressional District to 2020 Zip Code Tabulation Area (ZCTA) Relationship File
+
+State level 118 th Congressional District To 2020 AIANNH Relationship Files
+
+State level 118 th Congressional District To 2020 Census Tract Relationship Files
+
+State level 118 th Congressional District To 2020 County Relationship Files
+
+State level 118 th Congressional District To 2020 County Subdivision Relationship Files
+
+State level 118 th Congressional District To 2020 Place Relationship Files
+
+State level 118 th Congressional District To 2020 School District Relationship Files
+
+State level 118 th Congressional District To 2020 Zip Code Tabulation Area (ZCTA) Relationship Files
+
+Technical Documentation
+Congressional District and State Legislative District Relationship File Record Layouts
+The Record Layouts for Congressional District and State Legislative District Relationship Files.
+
+Back to Top
+
+### 119 th Congressional District Relationship Files
+
+The 119 th Congressional District relationship files provide simple relationships between the 119 th Congressional Districts entities and other 2020 Census tabulation geography.
+
+##### Download the 119th Congressional District Relationship Files
+
+[image: txt.svg]
+National 119th Congressional District to 2020 AIANNH Relationship File
+
+[image: txt.svg]
+National 119th Congressional District to 2020 Census Tract Relationship File
+
+[image: txt.svg]
+National 119th Congressional District to 2020 County Relationship File
+
+[image: txt.svg]
+National 119th Congressional District to 2020 County Subdivision Relationship File
+
+[image: txt.svg]
+National 119th Congressional District to Land Area Relationship File
+
+[image: txt.svg]
+National 119th Congressional District to 2020 Place Relationship File
+
+[image: txt.svg]
+National 119th Congressional District to 2020 School District Relationship File
+
+[image: txt.svg]
+National 119th Congressional District to 2020 Urban and Rural Population and Land Area Relationship File
+
+[image: txt.svg]
+National 119th Congressional District to 2020 Zip Code Tabulation Area (ZCTA) Relationship File
+
+State level 119 th Congressional District To 2020 AIANNH Relationship Files
+
+State level 119 th Congressional District To 2020 Census Tract Relationship Files
+
+State level 119 th Congressional District To 2020 County Relationship Files
+
+State level 119 th Congressional District To 2020 County Subdivision Relationship Files
+
+State level 119 th Congressional District To 2020 Place Relationship Files
+
+State level 119 th Congressional District To 2020 School District Relationship Files
+
+State level 119 th Congressional District To 2020 Zip Code Tabulation Area (ZCTA) Relationship Files
+
+Technical Documentation
+Congressional District and State Legislative District Relationship File Record Layouts
+The Record Layouts for Congressional District and State Legislative District Relationship Files.
+
+Back to Top
+
+### American Indian/Alaska Native/Native Hawaiian Area (AIANNH) Relationship Files
+
+The 2020 American Indian/Alaska Native/Native Hawaiian Area (AIANNH) relationship files provide simple relationships between the 2020 AIANNH entities and other 2020 Census tabulation geography.
+
+##### Download the National 2020 AIANNH Relationship Files
+
+[image: txt.svg]
+2020 AIANNH to County Relationship File
+
+[image: txt.svg]
+2020 AIANNH to County Subdivision Relationship File
+
+[image: txt.svg]
+2020 AIANNH to Census Tract Relationship File
+
+Technical Documentation
+2020 AIANNH Relationship File Record Layouts
+The record layouts for the 2020 American Indian/Alaska Native/Native Hawaiian Areas (AIANNH) relationship files.
+
+Back to Top
+
+### 2020 Public Use Microdata Area (PUMA) Relationship Files
+
+The 2020 PUMA Relationship

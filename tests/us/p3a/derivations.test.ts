@@ -1,0 +1,329 @@
+import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import type { z } from "zod";
+import { alaskaInput, deriveAlaskaSpending } from "../../../scripts/us/derive/alaska-spending.ts";
+import { deriveDriving, drivingInput } from "../../../scripts/us/derive/driving.ts";
+import { deriveHousing, housingInput } from "../../../scripts/us/derive/housing.ts";
+import { deriveIrsSpending, irsInput } from "../../../scripts/us/derive/irs-spending.ts";
+import { deriveLocalIncome, localInput } from "../../../scripts/us/derive/local-income.ts";
+import { readPinned, serialize } from "../../../scripts/us/derive/shared.ts";
+import type { Datum } from "../../../src/us/contracts/values.ts";
+import { loadYear, validateYear } from "../../../src/us/data/load.ts";
+import { jurisdictionDataSchema, localIncomeSchema, spendingSchema } from "../../../src/us/data/schema.ts";
+
+const directory = path.join(import.meta.dirname, "fixtures");
+const root = path.resolve(import.meta.dirname, "../../..");
+const read = (name: string) => JSON.parse(fs.readFileSync(path.join(directory, `${name}.json`), "utf8"));
+const local = () => localInput.parse(read("local-income"));
+const alaska = () => alaskaInput.parse(read("alaska-spending"));
+const irs = () => irsInput.parse(read("irs-spending"));
+const housing = () => housingInput.parse(read("housing"));
+const driving = () => drivingInput.parse(read("driving"));
+// Independently calculated constants, not captured from these scripts. Arithmetic is in the verification note.
+const golden = read("golden");
+const value = (d: Datum) => {
+  assert.equal(d.status, "available");
+  if (d.status !== "available") throw new Error("missing fixture value");
+  return d.value;
+};
+const localResult = (input: z.infer<typeof localInput>) => {
+  const result = localIncomeSchema.parse(deriveLocalIncome(input).localIncome);
+  assert.equal(result.status, "available");
+  if (result.status !== "available" || !result.population) throw new Error("missing local output");
+  return { ...result, population: result.population };
+};
+const spendingResult = (result: ReturnType<typeof deriveIrsSpending>) => {
+  const sales = result.sales as { spending: unknown };
+  const spending = spendingSchema.parse(sales.spending);
+  assert.notEqual(spending.method, "missing");
+  if (spending.method === "missing") throw new Error("missing spending");
+  return spending;
+};
+
+test("local benchmark dollars, untaxed denominator, exact population allocation and county/city reconciliation", () => {
+  const r = localResult(local());
+  assert.deepEqual(
+    r.population.areas.map(a => value(a.residents)),
+    golden.localIncome.populations,
+  );
+  assert.equal(value(r.population.stateTotal), 100);
+  assert.equal(value(r.population.areas[0].countyAnnualTaxAtBenchmark), golden.localIncome.countyAreaTax);
+  assert.equal(value(r.population.areas[0].cityAnnualTaxAtBenchmark), golden.localIncome.cityAreaTax);
+  const district = r.population.areas[0].levies.find(l => l.id === "district");
+  assert.ok(district);
+  assert.equal(value(district.annualTaxAtBenchmark), 200); // 10% of $2,000 state tax, not 10% of wages.
+  assert.equal(value(r.countyEffectivePercentOfGross), golden.localIncome.countyPercent);
+  assert.equal(value(r.cityEffectivePercentOfGross), golden.localIncome.cityPercent);
+  assert.equal(value(r.basicEffectivePercentOfGross), golden.localIncome.basicPercent);
+  assert.equal(
+    value(r.basicEffectivePercentOfGross),
+    value(r.countyEffectivePercentOfGross) + value(r.cityEffectivePercentOfGross),
+  );
+  assert.equal(r.population.areas[0].levies.find(l => l.id === "above")?.onlyAboveBenchmark, true);
+  assert.deepEqual(r.population.areas[2].levies, []);
+});
+
+test("local allocation is independent of input order; all counts and every block are checked", () => {
+  const original = local();
+  const shuffled = structuredClone(original);
+  shuffled.counties[0].areas.reverse();
+  shuffled.counties[0].blocks.reverse();
+  shuffled.levies.reverse();
+  assert.equal(serialize(deriveLocalIncome(shuffled)), serialize(deriveLocalIncome(original)));
+  const badTotal = local();
+  badTotal.statePopulation++;
+  assert.throws(() => deriveLocalIncome(badTotal), /reconcile/);
+  const overlap = local();
+  overlap.counties[0].areas[1].blockIds.push("0");
+  assert.throws(() => deriveLocalIncome(overlap), /duplicate block allocation/);
+  const omitted = local();
+  omitted.counties[0].areas.pop();
+  assert.throws(() => deriveLocalIncome(omitted), /every Census block/);
+  const unverifiedZero = local();
+  delete unverifiedZero.counties[0].areas[2].noLevySource;
+  assert.throws(() => deriveLocalIncome(unverifiedZero), /source verifying no employee levy/);
+});
+
+test("local periods, bracket boundaries, fees, credits, above-benchmark levies and worksheets", () => {
+  const threshold = local();
+  const levy = threshold.levies[0];
+  assert.equal(levy.calculation.kind, "schedule");
+  if (levy.calculation.kind !== "schedule") throw new Error("bad fixture");
+  levy.calculation.baseAtBenchmark = 30_000;
+  assert.equal(value(localResult(threshold).population.areas[0].countyAnnualTaxAtBenchmark), 300);
+  levy.calculation.baseAtBenchmark = 0;
+  assert.equal(value(localResult(threshold).population.areas[0].countyAnnualTaxAtBenchmark), 0);
+  const period = local();
+  period.levies[0].effective.through = "2026-06-30";
+  assert.equal(value(localResult(period).population.areas[0].countyAnnualTaxAtBenchmark), (900 * 181) / 365);
+  const worksheet = local();
+  worksheet.levies[0].calculation = {
+    kind: "worksheet",
+    taxForEffectivePeriod: 123,
+    derivation: "Independent cross-levy-credit and rounding worksheet in the pinned extract.",
+  };
+  assert.equal(value(localResult(worksheet).population.areas[0].countyAnnualTaxAtBenchmark), 123);
+  const double = local();
+  double.levies.push({ ...structuredClone(double.levies[2]), key: "district-copy", component: "county" });
+  double.counties[0].areas[0].levyKeys.push("district-copy");
+  assert.throws(() => deriveLocalIncome(double), /one component only/);
+  const above = local();
+  above.levies[0].onlyAboveBenchmark = true;
+  assert.throws(() => deriveLocalIncome(above), /zero at benchmark/);
+  const outside = local();
+  outside.levies[0].effective.from = "2025-12-31";
+  assert.throws(() => deriveLocalIncome(outside), /tax year/);
+  const dc = local();
+  dc.jurisdiction = "US-DC";
+  assert.throws(() => deriveLocalIncome(dc), /inapplicable/);
+});
+
+test("Alaska weights independent CE surveys, annualizes, removes included tax and sums taxable categories", () => {
+  const s = spendingResult(deriveAlaskaSpending(alaska()));
+  assert.equal(s.method, "bls-alaska");
+  assert.equal(s.rows[0].value, golden.alaska.total);
+  assert.equal(golden.alaska.clothing + golden.alaska.food, s.rows[0].value);
+  assert.equal(s.evidence.estimated, true);
+  assert.match(s.evidence.derivation ?? "", /within its own survey/);
+  const zero = alaska();
+  zero.categories.forEach(c => {
+    c.taxableFraction = 0;
+  });
+  assert.equal(spendingResult(deriveAlaskaSpending(zero)).rows[0].value, 0);
+});
+
+test("Alaska empty or overlapping cells cannot silently invent spending; pooling is explicit", () => {
+  const empty = alaska();
+  empty.cells[0].incomeFrom = 50_000;
+  assert.throws(() => deriveAlaskaSpending(empty), /empty CE/);
+  empty.cells[0].sampleBounds = { incomeFrom: 0, incomeThrough: null, familySizeFrom: 1, familySizeThrough: null };
+  assert.throws(() => deriveAlaskaSpending(empty), /pooling needs a reason/);
+  empty.cells[0].poolingReason = "Sparse high-income cell pooled across all synthetic incomes and family sizes.";
+  assert.equal(spendingResult(deriveAlaskaSpending(empty)).rows[0].value, 1520);
+  assert.match(spendingResult(deriveAlaskaSpending(empty)).evidence.derivation ?? "", /Sparse high-income/);
+  const overlap = alaska();
+  overlap.cells.push(structuredClone(overlap.cells[0]));
+  assert.throws(() => deriveAlaskaSpending(overlap), /overlap/);
+  const missingCategory = alaska();
+  delete missingCategory.records[0].expenditures.clothing;
+  assert.throws(() => deriveAlaskaSpending(missingCategory), /every selected category/);
+});
+
+test("IRS fallback averages implied spending, preserving source-edition rates and prior-year flags", () => {
+  const s = spendingResult(deriveIrsSpending(irs()));
+  assert.equal(s.method, "population-weighted-irs");
+  assert.equal(s.rows[0].value, golden.irs.fallback);
+  const direct = irs();
+  direct.mode = "state-cell";
+  direct.jurisdiction = "US-AL";
+  direct.tables = [direct.tables[0]];
+  delete direct.population;
+  const d = spendingResult(deriveIrsSpending(direct));
+  assert.equal(d.method, "irs-state-cell");
+  if (d.method !== "irs-state-cell") throw new Error("wrong method");
+  assert.equal(d.rows[0].value / value(d.headingRate), golden.irs.firstDonorSpending);
+  assert.equal(d.evidence.vintage, "2025");
+  assert.equal(d.evidence.basis, "carry-forward");
+  assert.equal(d.evidence.estimated, true);
+  assert.equal(d.headingRate.status, "available");
+  if (d.headingRate.status === "available") assert.equal(d.headingRate.evidence.vintage, "2025");
+});
+
+test("IRS rejects zero rates, missing donor populations, mismatched bounds and Alaska fallback", () => {
+  const rate = irs();
+  rate.tables[0].headingRateFraction = 0;
+  assert.throws(() => deriveIrsSpending(rate));
+  const weights = irs();
+  weights.population?.residents.pop();
+  assert.throws(() => deriveIrsSpending(weights), /donor sets/);
+  const grids = irs();
+  grids.tables[1].rows[0].incomeFrom = 1;
+  assert.throws(() => deriveIrsSpending(grids), /identical/);
+  const ak = irs();
+  ak.jurisdiction = "US-AK";
+  assert.throws(() => deriveIrsSpending(ak), /BLS/);
+});
+
+test("pinned IRS publisher extract gives $306 / 4% = $7,650, with the exclusive $20,000 bound normalized", () => {
+  const packet = readPinned(path.join(directory, "irs-publisher.json"));
+  const s = spendingResult(deriveIrsSpending(packet));
+  assert.equal(s.method, "irs-state-cell");
+  if (s.method !== "irs-state-cell") throw new Error("wrong method");
+  assert.equal(s.rows[0].value, 306);
+  assert.equal(value(s.headingRate), 0.04);
+  assert.equal(s.rows[0].value / value(s.headingRate), 7650);
+  assert.equal(s.rows[0].incomeThrough, 19999);
+});
+
+test("committed publisher method/table extracts match their recorded SHA-256 pins", () => {
+  const folder = path.join(root, "docs/verification/2026/sources");
+  const pins: Record<string, { path: string; sha256: string }> = JSON.parse(
+    fs.readFileSync(path.join(folder, "p3a-publisher-pins.json"), "utf8"),
+  );
+  for (const pin of Object.values(pins)) {
+    assert.equal(
+      createHash("sha256")
+        .update(fs.readFileSync(path.join(folder, pin.path)))
+        .digest("hex"),
+      pin.sha256,
+    );
+  }
+});
+
+test("ACS keeps matching aggregate numerator/denominator, median value and monthly rent distinct", () => {
+  const h = jurisdictionDataSchema.shape.housing.parse(deriveHousing(housing()).housing);
+  assert.equal(value(h.ownerEffectiveRate), golden.housing.rate);
+  assert.equal(value(h.aggregateOwnerTaxes), golden.housing.taxes);
+  assert.equal(value(h.aggregateOwnerValue), golden.housing.value);
+  assert.equal(value(h.medianOwnerValue), golden.housing.median);
+  assert.equal(value(h.monthlyGrossRent), golden.housing.rent);
+  const zero = housing();
+  zero.acs.B25090_001E = 0;
+  assert.equal(value(jurisdictionDataSchema.shape.housing.parse(deriveHousing(zero).housing).ownerEffectiveRate), 0);
+  zero.acs.B25082_001E = 0;
+  assert.equal(
+    jurisdictionDataSchema.shape.housing.parse(deriveHousing(zero).housing).ownerEffectiveRate.status,
+    "missing",
+  );
+  zero.acs.B25090_001E = null;
+  zero.acs.B25064_001E = null;
+  const suppressed = jurisdictionDataSchema.shape.housing.parse(deriveHousing(zero).housing);
+  assert.equal(suppressed.aggregateOwnerTaxes.status, "missing");
+  assert.equal(suppressed.monthlyGrossRent.status, "missing");
+  const sentinel = housing();
+  sentinel.acs.B25077_001E = -666666666;
+  assert.throws(() => deriveHousing(sentinel));
+});
+
+test("FHWA applies matching road-class shares, converts millions and divides by licensed drivers", () => {
+  const d = jurisdictionDataSchema.shape.driving.omit({ gasoline: true }).parse(deriveDriving(driving()).driving);
+  assert.equal(value(d.lightDutyMiles), golden.driving.miles);
+  assert.equal(value(d.milesPerDriver), golden.driving.perDriver);
+  assert.equal(value(d.licensedDrivers), 100);
+  const zero = driving();
+  zero.roads.forEach(r => {
+    r.millionVehicleMiles = 0;
+  });
+  assert.equal(
+    value(
+      jurisdictionDataSchema.shape.driving.omit({ gasoline: true }).parse(deriveDriving(zero).driving).milesPerDriver,
+    ),
+    0,
+  );
+  const missing = driving();
+  missing.roads[0].carPercent = null;
+  assert.throws(() => deriveDriving(missing), /missing VM-4/);
+  const mixed = driving();
+  mixed.sources.other = { ...mixed.sources.fixture, vintage: "2023" };
+  mixed.pins.push({ ...mixed.pins[0], source: "other" });
+  mixed.driversSource = "other";
+  assert.throws(() => deriveDriving(mixed), /common vintage/);
+  const duplicates = driving();
+  duplicates.roads[1] = structuredClone(duplicates.roads[0]);
+  assert.throws(() => deriveDriving(duplicates), /duplicate road/);
+});
+
+const scripts = [
+  { name: "local-income", derive: deriveLocalIncome },
+  { name: "alaska-spending", derive: deriveAlaskaSpending },
+  { name: "irs-spending", derive: deriveIrsSpending },
+  { name: "housing", derive: deriveHousing },
+  { name: "driving", derive: deriveDriving },
+];
+for (const script of scripts) {
+  test(`${script.name}: CLI reruns are byte-identical and merge into the unchanged P3 year contract`, () => {
+    const args = [
+      "--import",
+      "tsx",
+      `scripts/us/derive/${script.name}.ts`,
+      path.join(directory, `${script.name}.json`),
+    ];
+    const first = execFileSync(process.execPath, args, { cwd: root, encoding: "utf8" });
+    const second = execFileSync(process.execPath, args, {
+      cwd: root,
+      encoding: "utf8",
+      env: { ...process.env, TZ: "Pacific/Auckland" },
+    });
+    assert.equal(first, second);
+    assert.equal(first, serialize(script.derive(read(script.name))));
+    const result = JSON.parse(first);
+    const data = loadYear(2026, path.join(root, "tests/us/p3/inputs"));
+    const original = data.jurisdictions[0];
+    data.sources = { ...data.sources, ...result.sources };
+    data.jurisdictions[0] = {
+      ...original,
+      jurisdiction: result.jurisdiction,
+      localIncome: result.localIncome ?? original.localIncome,
+      housing: result.housing ?? original.housing,
+      sales: { ...original.sales, ...result.sales },
+      driving: { ...original.driving, ...result.driving },
+    };
+    assert.doesNotThrow(() => validateYear(data));
+  });
+}
+
+test("CLI refuses changed publisher bytes, absent pins and unknown source IDs", t => {
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "p3a-pins-"));
+  t.after(() => fs.rmSync(temporary, { force: true, recursive: true }));
+  fs.cpSync(directory, temporary, { recursive: true });
+  fs.appendFileSync(path.join(temporary, "publisher.txt"), "changed\n");
+  const result = spawnSync(
+    process.execPath,
+    ["--import", "tsx", "scripts/us/derive/housing.ts", path.join(temporary, "housing.json")],
+    { cwd: root, encoding: "utf8" },
+  );
+  assert.equal(result.status, 1);
+  assert.equal(result.stdout, "");
+  assert.match(result.stderr, /SHA-256 mismatch/);
+  const noPin = housing();
+  noPin.pins = [];
+  assert.throws(() => deriveHousing(noPin));
+  const unknown = housing();
+  unknown.acs.source = "unknown";
+  assert.throws(() => deriveHousing(unknown), /unknown source/);
+});
