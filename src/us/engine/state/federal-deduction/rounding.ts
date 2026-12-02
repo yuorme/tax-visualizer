@@ -24,6 +24,14 @@ export function roundProduct(amount: number, rate: number): number {
   return halfUp(a * b, aScale * bScale);
 }
 
+/** Keep the allocation ratio exact until the separately entered worksheet amount is rounded. */
+export function roundShare(amount: number, numerator: number, denominator: number): number {
+  const [a, aScale] = fraction(amount);
+  const [b, bScale] = fraction(numerator);
+  const [c, cScale] = fraction(denominator);
+  return halfUp(a * b * cScale, aScale * bScale * c);
+}
+
 /** Whole percent is a unit conversion, independent of any statutory tax rate. */
 export function roundPercent(numerator: number, denominator: number): number {
   const [a, aScale] = fraction(numerator);

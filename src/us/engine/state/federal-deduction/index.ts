@@ -10,7 +10,7 @@ import {
   rows,
   validateWorkerIds,
 } from "../../federal/parameters.ts";
-import { roundPercent, roundProduct } from "./rounding.ts";
+import { roundPercent, roundProduct, roundShare } from "./rounding.ts";
 
 /** P8b must surface these limits alongside the carried-forward state data evidence. */
 export const federalSubtractionCoverage = {
@@ -37,10 +37,14 @@ function afterNonrefundableCredits(federal: FederalReturnLines): number {
 function missouriAgi(input: StateContext & { federal: FederalReturnLines }): number {
   validateWorkerIds(input.filingUnit, input.workers);
   // Form 5695: no Social Security income; only accepted, qualified after-tax workplace premiums.
-  const afterTaxPremiums = input.workers
-    .filter(worker => worker.healthPremiumTreatment === "after-tax")
-    .map(worker => amount(worker.healthPremium, `${worker.workerId}.healthPremium`));
-  const premiums = afterTaxPremiums.reduce((sum, premium) => sum + Math.round(premium), 0);
+  const afterTaxPremiums = input.workers.map(worker =>
+    worker.healthPremiumTreatment === "after-tax"
+      ? amount(worker.healthPremium, `${worker.workerId}.healthPremium`)
+      : 0,
+  );
+  // Lines 6Y/6S and 7Y/7S are separately rounded dollar entries, summed on line 8.
+  const premiumEntries = afterTaxPremiums.map(premium => Math.round(premium));
+  const premiums = premiumEntries.reduce((sum, premium) => sum + premium, 0);
   if (premiums === 0) return input.federal.adjustedGrossIncome;
 
   let eligible = premiums;
@@ -60,8 +64,10 @@ function missouriAgi(input: StateContext & { federal: FederalReturnLines }): num
     }
     eligible -= roundProduct(premiums, deductedPercent / 100);
   }
-  // Line 16 caps premiums by federal taxable income; this is an AGI modification, before state deductions.
-  return input.federal.adjustedGrossIncome - Math.min(eligible, Math.round(input.federal.taxableIncome));
+  const allowed = Math.min(eligible, Math.round(input.federal.taxableIncome)); // Line 16.
+  // Line 9 shares are exact ratios; round each line 17Y/17S entry independently before summing MO-A line 13.
+  const adjustment = premiumEntries.reduce((sum, premium) => sum + roundShare(allowed, premium, premiums), 0);
+  return input.federal.adjustedGrossIncome - adjustment;
 }
 
 function missouri(input: StateContext & { federal: FederalReturnLines }, params: Fields): number {

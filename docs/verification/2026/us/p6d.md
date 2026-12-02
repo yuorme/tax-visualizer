@@ -30,6 +30,7 @@ Independent expectations were calculated from these official publications, not e
   page 31, federal income tax deduction worksheet.
 - [Missouri 2025 MO-1040 instructions](https://dor.mo.gov/forms/MO-1040%20Instructions_2025.pdf),
   pages 7–8, lines 9–13; page 4 whole-dollar rounding; page 42 Form 5695 premium worksheet.
+  [Standalone Form 5695](https://dor.mo.gov/forms/5695.pdf), revised December 2025, confirms lines 6Y through 17S.
   [RSMo 143.171](https://revisor.mo.gov/main/OneSection.aspx?section=143.171), subsection 2, retains the bands/caps.
   [RSMo 143.121.7](https://revisor.mo.gov/main/OneSection.aspx?section=143.121) defines the premium AGI subtraction.
   [2026 MO-1040ES](https://dor.mo.gov/forms/MO-1040ES_2026.pdf), page 2, corroborates whole-dollar rounding;
@@ -60,7 +61,8 @@ second CTC subtraction. $1,500 less $800 EITC gives $700. $800 less $801 EITC fl
 liability stays $150,000: there is no cap or high-income phaseout. Synthetic AMT witnesses test inclusion once.
 
 **Missouri.** Use combined Missouri AGI after MO-A's qualified-premium adjustment, before state deductions,
-including for two earners. Start from P5 federal AGI, subtract Form 5695's eligible after-tax health premiums,
+including for two earners. Start from P5 federal AGI, subtract the sum of Form 5695's separately rounded
+line 17Y/17S premium entries,
 and round AGI to whole dollars. Select 35% through $25,000; 25% through $50,000; 15% through
 $100,000; 5% through $125,000; otherwise zero. Multiply the rounded eligible federal-tax line by the percentage,
 round the result and cap at $5,000, or $10,000 combined. $10,000 eligible liability yields $3,500/$2,500/$1,500/$500
@@ -89,12 +91,14 @@ three statuses. L22 $1,500 with $800 EITC deducts $1,500; tax $5,000 less $2,200
 | OR all status-specific AGI edges, cap binding, EITC exception, AMT, rounding | `or-*` (43 scalar cases) |
 | Both passes with actual P5 standard/itemized, joint CTC and HOH AMT lines | Four integration inputs × three states |
 | MO Form 5695, decimal ties, federal/state AGI distinction and deferrals | `review-round2.json` |
+| MO line 17 spouse entries, positive cap, both payers and line-sequence audit | `review-round3.json` |
 | Missing/unknown/duplicate/partial programs, unsupported credit aggregates, bad parameters | Targeted coverage tests |
 
 The original golden's 84 isolated cases and four P5 integration inputs remain unchanged, preserving all 96
 subtraction expectations. `review-round2.json` adds five isolated cases and eight P5 inputs, with **15 additional
-subtraction expectations** for 2026: MO 13 and OR 2. Final totals are **111 subtraction expectations**: AL 14,
-MO 48, OR 49. No existing case or expectation changed. Isolated cases intentionally hold federal lines fixed to
+subtraction expectations** for 2026: MO 13 and OR 2. Round 3 adds two isolated cases and five P5 inputs, with
+seven additional MO subtraction expectations. Final totals are **118 subtraction expectations**: AL 14,
+MO 55, OR 49. No existing case or expectation changed. Isolated cases intentionally hold federal lines fixed to
 distinguish formulas; they are not assertions that every combination is a full return.
 
 The integration calculations independently use the IRS $50 lookup row's midpoint below $100,000 taxable income:
@@ -129,7 +133,9 @@ are already excluded in P5. Federal standard filers use the premium total, limit
 For federal itemizers, Schedule A line 1 is other eligible medical expenses plus those after-tax premiums;
 P5's `additionalLines.medicalDeduction` supplies Schedule A line 4. Form 5695 line 12 rounds their ratio to a
 whole percent, then line 13 removes that percentage of premiums. Line 16 caps the remainder at federal taxable
-income. The federal election controls this adjustment even if the state election differs. Whole-dollar
+income. Lines 17Y/17S allocate that amount using each spouse's exact line 9 premium share and round each dollar
+entry separately; their sum is the Missouri AGI modification. The federal election controls this adjustment
+even if the state election differs. Whole-dollar
 worksheet lines and percentage products use half-up rounding; the percentage ratio also uses exact arithmetic.
 
 Independent arithmetic for the new P5 cases:
@@ -168,6 +174,67 @@ ordinary complete federal returns.
 Missing worker/premium facts, other medical expenses or the required P5 medical line return incomplete coverage.
 Unused medical facts do not suppress a standard-filer calculation or an itemizer with no after-tax premiums.
 All three spending-gap descriptions now identify P6d; rule projections, source hashes and numeric data are intact.
+
+## Review round 3: complete Form 5695 through line 17
+
+The [Astra verdict on d66c541](https://github.com/yuorme/tax-visualizer/pull/468#issuecomment-7361261896)
+identified that the implementation stopped at line 16. The new joint-itemizer regression reproduced $325
+instead of $974 before the fix. Form 5695 line 17 allocates line 16 to Y and S using their respective line 9
+premium shares. Round each entry independently, transfer each to MO-A line 13Y/13S, then sum those adjustments
+before selecting the combined Missouri AGI band. Do not reconcile the rounded entries back to line 16:
+two half-dollar entries can make the sum one dollar larger. Federal-tax deduction allocation still belongs to P6a;
+this internal premium allocation is needed to choose P6d's percentage.
+
+The rest of the wage-only Form 5695 sequence was checked against the standalone form and MO-1040's rounding
+instructions. No other separately rounded Form 5695 dollar columns were omitted within the stated scope:
+
+| Lines | Treatment and regression |
+| --- | --- |
+| 1–5 | Social Security benefits/premiums remain outside scope; skip to line 6 with zero benefits. |
+| 6Y/6S, 7Y/7S | Round each payer's accepted after-tax premium separately; with no line 5 amount, line 7 equals line 6. |
+| 8 | Add both rounded line 7 entries; the two-payer standard golden distinguishes counting only one. |
+| 9Y/9S | Keep exact ratios of each rounded line 7 entry to line 8; the form does not request whole-percent rounding. |
+| 10/11 | Round the single Schedule A expense/deduction entries once, as before. |
+| 12 | Round to whole percent, as expressly required; prior half-percent coverage is retained. |
+| 13/14 | Round the single premium product, then subtract it from line 8; retain decimal-safe arithmetic. |
+| 15/16 | Round federal taxable income and take the lesser positive amount; do not discard premiums above the cap. |
+| 17Y/17S | Multiply line 16 by each exact line 9 ratio; round each result half up, then sum without another cap. |
+
+New independent calculations in `review-round3.json`:
+
+- **Joint itemizer, $974:** wages $50,376 each give federal AGI $100,752. Premiums $501 each plus $9,073 other
+  medical expenses give Schedule A line 1 $10,075. The medical floor is $7,556.40; line 4 is $2,518.60, entered
+  as $2,519 on Form 5695 line 11. $40,000 interest gives federal deduction $42,518.60 and taxable $58,233.40;
+  the $58,225 tax-table midpoint gives $2,480 + ($58,225 − $24,800) × 12% = **$6,491** federal tax.
+  The medical ratio rounds to 25%; line 13 is round($1,002 × 25%) = $251; line 16 is $751.
+  Lines 17Y/17S are round($751 ÷ 2) = $376 each, summing to $752. Missouri AGI $100,000 selects 15%:
+  round($6,491 × 15%) = **$974**. Stopping at $751 instead selects 5% and gives $325.
+- **Positive cap, $348:** single wages $26,000 less the $16,100 standard deduction give $9,900 federal taxable
+  income. The $9,925 midpoint gives $993 tax. Paid premiums $10,000 are capped to $9,900 on line 16 and allocated
+  entirely to the sole payer on line 17. Missouri AGI $16,100 selects 35%: round($993 × 35%) = **$348**.
+  Discarding all premiums because they exceed taxable income would leave the 25% band and incorrectly give $248.
+- **Joint standard, $1,173:** wages $50,750 each give AGI $101,500. The $32,200 standard deduction gives
+  $69,300 taxable income; the $69,325 midpoint gives $7,823 federal tax. Premiums $1,000 each give line 8/16
+  $2,000, line 17Y/17S $1,000 each and Missouri AGI $99,500. Round($7,823 × 15%) = **$1,173**.
+  Counting just one payer would leave AGI $100,500 and give $391 at 5%.
+- **Exact unequal shares:** replace the first case's premiums with $500/$502, leaving federal results and line 16
+  unchanged. Lines 17Y/17S are round($751 × $500/$1,002) = $375 and round($751 × $502/$1,002) = $376.
+  Their $751 sum leaves Missouri AGI $100,001 and deducts **$325**. Prematurely rounding both line 9 shares to
+  50% would wrongly produce $974. A $1,002/$0 payer split likewise enters $751/$0, giving **$325**;
+  it detects dividing by adult count rather than using the actual premium shares.
+- **Separate line 6 rounding:** held-line premiums $500.50 each enter as $501/$501, line 8 $1,002.
+  With Schedule A lines 1/4 entered as $1,001/$501, line 12 is 50%, line 13 $501 and line 16 $501.
+  Line 17 enters $251/$251, summing to $502. At held federal AGI $100,502 and $10,000 tax, the subtraction
+  is **$1,500** at 15%; aggregating raw premiums before rounding instead gives $500 at 5%.
+- **Exact line 17 half-dollars:** held premiums $42/$78 give line 8 $120. A 25% medical share leaves line 16
+  $90. Lines 17Y/17S are exactly $31.50/$58.50, rounded $32/$59, summing to $91. At held AGI $100,091 and
+  $10,000 federal tax this selects 15%, giving **$1,500**. Binary division/multiplication can round the first
+  entry down, leave AGI $100,001, and incorrectly give $500. These last two cases isolate form arithmetic;
+  they do not claim to be complete federal wage returns.
+
+All 111 pre-round-3 subtraction expectations remain unchanged and continue to run. The added cases supply
+seven 2026 MO expectations, mapped to line 17 allocation/rounding, cap retention, both payers, exact shares
+and the line 6/7 column sequence. No pinned numeric fixture data, source entries, other states or other years change.
 
 ## Assumptions and limits
 
@@ -219,3 +286,12 @@ and full smoke. Smoke passed in **290.0 seconds** with **40 pages, 323 states, 2
 axe scans**, including light/dark and 375/430 px. The 134-test targeted suite was rerun after preserving the
 original fixtures' default-versus-entered provenance. Final lint/Markdown validation and whitespace checks passed
 after recording these results. All eight modified/added files remain inside the original owned paths.
+
+Round 3 targeted verification: **141 tests passed**. Seven deliberate mutations were detected: stopping at line 16,
+discarding above-cap premiums, counting only the first payer, skipping separate line 6 rounding, prematurely rounding
+line 9 shares, binary line 17 multiplication and equal allocation regardless of actual payer shares. Each failed its
+intended new regression; the implementation was restored byte-for-byte and the targeted suite rerun successfully.
+Round 3 `fnm exec --using=26 npm run check` passed: lint, typecheck, **13,325 tests**, build, browser inventory
+and full smoke. Smoke passed in **316.4 seconds** with **40 pages, 323 states, 28 contrast scans and four full
+axe scans**, including light/dark and 375/430 px. Final lint/Markdown validation and whitespace checks passed after
+recording these results. All five modified/added files remain inside the original owned paths.

@@ -32,6 +32,7 @@ interface Fixture extends Benefits {
   id: string;
   jurisdiction: Jurisdiction;
   filingStatus?: FilingStatus;
+  wages?: number[];
   federal: Partial<FederalReturnLines> & { adjustedGrossIncome: number };
   alternativeMinimumTax?: number;
   childTaxCredit?: number;
@@ -49,6 +50,8 @@ interface Integration extends Benefits {
   mortgage?: number;
   federalAdjustedGrossIncome?: number;
   federalMedicalDeduction?: number;
+  federalMedicalDeductionRounded?: number;
+  federalTaxableIncomeRounded?: number;
   alternativeMinimumTax?: number;
   federalTaxBeforeCredits: number;
   federalNonrefundableCredits: number;
@@ -62,10 +65,11 @@ interface Golden {
 }
 const originalGolden: Golden = read("golden.json");
 const reviewGolden: Golden = read("review-round2.json");
+const round3Golden: Golden = read("review-round3.json");
 const golden: Golden = {
   year: originalGolden.year,
-  cases: [...originalGolden.cases, ...reviewGolden.cases],
-  integrations: [...originalGolden.integrations, ...reviewGolden.integrations],
+  cases: [...originalGolden.cases, ...reviewGolden.cases, ...round3Golden.cases],
+  integrations: [...originalGolden.integrations, ...reviewGolden.integrations, ...round3Golden.integrations],
 };
 const inputs = path.join(import.meta.dirname, "inputs");
 const data = loadYear(golden.year, inputs);
@@ -185,7 +189,7 @@ function federal(f: Fixture): FederalReturnLines {
 }
 function input(f = golden.cases[0]) {
   const agi = f.federal.adjustedGrossIncome;
-  const wages = f.filingStatus === "married-filing-jointly" ? [agi / 2, agi / 2] : [agi];
+  const wages = f.wages ?? (f.filingStatus === "married-filing-jointly" ? [agi / 2, agi / 2] : [agi]);
   const s = scenario(f.jurisdiction, wages, f.filingStatus);
   applyBenefits(s, f);
   return { ...context(s, f.election), pass: "final" as const, federal: federal(f) };
@@ -270,6 +274,12 @@ for (const f of golden.integrations) {
       }
       if (f.federalMedicalDeduction !== undefined) {
         assert.equal(lines.additionalLines.medicalDeduction, f.federalMedicalDeduction);
+      }
+      if (f.federalMedicalDeductionRounded !== undefined) {
+        assert.equal(Math.round(lines.additionalLines.medicalDeduction), f.federalMedicalDeductionRounded);
+      }
+      if (f.federalTaxableIncomeRounded !== undefined) {
+        assert.equal(Math.round(lines.taxableIncome), f.federalTaxableIncomeRounded);
       }
       assert.equal(complete(calculator({ ...c, pass: "final", federal: lines })), expected);
       assert.equal(complete(calculator({ ...c, pass: "preliminary" })), 0);
