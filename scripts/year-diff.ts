@@ -21,28 +21,69 @@ import { isMap, isPair, isScalar, isSeq, LineCounter, type Node, Parser, parseDo
 
 /** A comment containing this phrase opts the values it covers out of the "suspiciously unchanged" check. */
 export const NOT_INDEXED = /\bnot indexed\b/i;
-// Match whole keys or camel-case suffixes. A bare offset can be a dollar amount.
-const NON_MONETARY_KEYS = [
-  [/^(?:order|bracketsFrozenSince)$/, "bookkeeping"],
-  [/^latestBirthMonthAtMinimumAge$|(?:^months?|Months?)$/, "month"],
-  [/^ageAtPriorYearEnd$|(?:^ages?|Ages?)$/, "age"],
-  [/(?:^years?|Years?)$/, "year"],
-  [/(?:^monthOffset|^yearOffset|MonthOffset|YearOffset)$/, "time offset"],
-  [/(?:^(?:rounding|precision)|Rounding|Precision)$/, "rounding or precision"],
-  [/(?:^(?:numerator|denominator|divisor)|Numerator|Denominator|Divisor)$/, "ratio component"],
-  [/(?:^multiplier|Multiplier)$/, "multiplier"],
-  [/^contributionShares$/, "share count"],
-  [/^(?:maxChildren|daysInYear)$|(?:^counts?|^days|Counts?|Days)$/, "count"],
-] as const;
+// These exact scalar keys have non-monetary units in the year data.
+const NON_MONETARY_KEYS = new Map([
+  ["order", "bookkeeping"],
+  ["bracketsFrozenSince", "bookkeeping"],
+  ["ageAtPriorYearEnd", "age"],
+  ["allowanceAge", "age"],
+  ["allowanceEndAge", "age"],
+  ["allowanceMinimumAge", "age"],
+  ["claimantAge", "age"],
+  ["contributionStartAge", "age"],
+  ["cppStopAge", "age"],
+  ["electionFromAge", "age"],
+  ["firstHalfAge", "age"],
+  ["increasedAge", "age"],
+  ["mandatoryStopAge", "age"],
+  ["minimumAge", "age"],
+  ["minimumRrifAge", "age"],
+  ["minimumTransferorAge", "age"],
+  ["minimumYearEndAge", "age"],
+  ["olderAge", "age"],
+  ["qppStopAge", "age"],
+  ["secondHalfAge", "age"],
+  ["seniorAge", "age"],
+  ["survivorAge", "age"],
+  ["eligibilityMonth", "month"],
+  ["fromMonth", "month"],
+  ["latestBirthMonthAtMinimumAge", "month"],
+  ["electionsFromYear", "year"],
+  ["ownershipYears", "year"],
+  ["restartAfterCalendarYears", "year"],
+  ["effectiveMonthOffset", "time offset"],
+  ["electionEffectiveMonthOffset", "time offset"],
+  ["gisAgeYearOffset", "time offset"],
+  ["earnedNumerator", "ratio component"],
+  ["earnedDenominator", "ratio component"],
+  ["coupleMultiplier", "multiplier"],
+  ["excessDividendCreditMultiplier", "multiplier"],
+  ["multiplier", "multiplier"],
+  ["neitherMultiplier", "multiplier"],
+  ["retirementMultiplier", "multiplier"],
+  ["singleMultiplier", "multiplier"],
+  ["contributionShares", "share count"],
+  ["maxChildren", "count"],
+  ["daysInYear", "day count"],
+  ["residenceDays", "day count"],
+]);
 
 // These keys get their units from the surrounding object. For example, `from` can also be an income floor.
-const NON_MONETARY_PATHS = [
-  [/^childcare\.params\.(?:youngUnder|eligibleThrough|benefitChildUnder|benefitYoungUnder)$/, "age"],
-  [/^childcareCredit\.params\.youngUnder$/, "age"],
-  [/^(?:familyTaxBenefit|seniorSupplements\[mb-senior-personal-credit\])\.params\.childThrough$/, "age"],
-  [/(?:^|\.)periods\[[^\]]+\]\.from$/, "month"],
-  [/^driving\.(?:distance|efficiency)$/, "driving input"],
-] as const;
+const NON_MONETARY_PATHS = new Map([
+  ["childcare.params.youngUnder", "age"],
+  ["childcare.params.eligibleThrough", "age"],
+  ["childcare.params.benefitChildUnder", "age"],
+  ["childcare.params.benefitYoungUnder", "age"],
+  ["childcareCredit.params.youngUnder", "age"],
+  ["familyTaxBenefit.params.childThrough", "age"],
+  ["seniorSupplements[mb-senior-personal-credit].params.childThrough", "age"],
+  ["seniorSupplements[ab-seniors-benefit].params.periods[].from", "month"],
+  ["seniorSupplements[bc-senior-supplement-periods].params.periods[].from", "month"],
+  ["seniorSupplements[sk-seniors-income-plan-periods].params.periods[].from", "month"],
+  ["seniorSupplements[ab-seniors-benefit].params.precision", "precision"],
+  ["driving.distance", "driving input"],
+  ["driving.efficiency", "driving input"],
+]);
 /** Named keys that hold rates even when the value is 1 or more (a dividend gross-up of 1.38). */
 const RATE_KEY = /rate|grossup|inclusion/i;
 const SKIP_KEYS = new Set(["sources"]);
@@ -177,15 +218,14 @@ export function splitPath(segs: Seg[]): { group: string; field: string } {
 /** Whether an unchanged value should be flagged, ignored, or listed with an opt-out reason. */
 export function classify(segs: Seg[], value: unknown): "amount" | "rate" | "other" | { optOut: string } {
   if (typeof value !== "number" || !Number.isFinite(value)) return "other";
-  const named = segs.filter((s): s is string => typeof s === "string" && !s.startsWith("["));
-  const leaf = named.at(-1) ?? "";
-  const field = formatPath(segs);
+  const leaf = segs.at(-1);
   const fixed =
-    NON_MONETARY_KEYS.find(([pattern]) => pattern.test(leaf)) ??
-    NON_MONETARY_PATHS.find(([pattern]) => pattern.test(field));
-  if (fixed) return { optOut: `non-monetary key (${fixed[1]})` };
+    (typeof leaf === "string" ? NON_MONETARY_KEYS.get(leaf) : undefined) ??
+    NON_MONETARY_PATHS.get(formatPath(segs.map(s => (typeof s === "number" ? "[]" : s))));
+  if (fixed) return { optOut: `non-monetary key (${fixed})` };
   if (value === 0) return "other";
   if (Math.abs(value) < 1) return "rate";
+  const named = segs.filter((s): s is string => typeof s === "string" && !s.startsWith("["));
   if (named.slice(-2).some(k => RATE_KEY.test(k))) return "rate";
   return "amount";
 }
