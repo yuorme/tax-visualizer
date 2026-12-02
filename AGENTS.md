@@ -33,32 +33,7 @@ includes local edits and untracked files. Any other path, mixed change, empty di
 and deployment for Markdown-only PRs and pushes. Independent review and human-merge conditions still apply.
 
 ## Toolchain
-- **Node 26** (Active LTS from Oct 2026, supported to Apr 2029), pinned by major in `.node-version`; CI reads the
-  same file. `.npmrc` sets `engine-strict`, so the wrong Node fails `npm ci` instead of warning. Locally, fnm
-  switches versions on `cd`. In agent shells, run commands as `fnm exec --using=26 <cmd>` (sandboxes refuse
-  `eval "$(fnm env)"`) — the system `node` on this machine is v16.
-- **Dependencies are pinned exactly** in `package.json` and `package-lock.json` is committed. Install with
-  `npm ci`; use `npm install -E <pkg>@<version>` only to add or upgrade, and commit the lockfile with it.
-  `@types/node` tracks the Node major.
-- **npm 11 runs install scripts only for packages listed in `allowScripts`** (esbuild, fsevents), keyed by
-  version. After upgrading one of them, run `npm install-scripts approve <pkg>` (or the install warns), then
-  `npm install-scripts prune` to drop the old version's entry.
-- **TypeScript (7) only typechecks.** `tsx` and esbuild strip types without checking them, so a compiler upgrade
-  can't change the built page. Upgrades that touch output (esbuild, zod, yaml) should leave `dist/index.html`
-  byte-identical, or explain why not.
-- **Biome formats and lints** `src/`, `tests/` and `scripts/` (2 spaces, 120 columns; it doesn't format HTML or
-  YAML, but does lint `index.html`). Run `npm run format` before committing. The whole codebase was reformatted in
-  one commit listed in `.git-blame-ignore-revs`; run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once
-  so `git blame` skips it.
-- **New lint findings** (Biome minor releases add recommended rules, and warnings fail CI): fix the code if the rule
-  makes sense here. If a few lines need the flagged pattern on purpose, suppress it for those lines with a comment
-  saying why (`biome-ignore`, as in `tests/e2e/smoke.mjs`). Switch a rule off in `biome.json` only if it never
-  fits this codebase.
-- **zod 4 rejects `Infinity` in `z.number()`.** Bracket limits use `.inf` in YAML, so the schema allows
-  `z.literal(Infinity)` explicitly.
-- Python is fine for verification and analysis tooling; the engine stays TypeScript.
-- Upgrade on a dedicated branch, not mid-feature. Move to the next Node major when it reaches Active LTS (each
-  October; from v27 every major becomes LTS).
+For Node commands, dependencies, lint, and upgrades, see [Toolchain](docs/toolchain.md).
 
 ## Rules that keep the numbers trustworthy
 - **Numbers live in data, formulas in code.** No amounts, rates or thresholds in `src/engine/` or `src/ui/`.
@@ -141,28 +116,10 @@ worktree under `.claude/worktrees/` (ignored by git), branched from `origin/main
 another session may be using. Every branch gets a reviewer pass before it merges; give the reviewer the pull
 request number from the agent's report.
 
-The orchestrator locks and cleans up worktrees (`docs/agents/orchestrator.md`).
-When one issue needs another's unmerged work, branch from that branch (stacked), open the pull request against it
-(GitHub retargets it to `main` when the parent merges), and say so in "Blocked by".
-
-A data year can be split across parallel data-collectors by region (federal; BC, AB, SK, MB; ON, QC; Atlantic;
-territories), each owning its own `data/years/<year>/` files on its own branch. One of them, usually federal, is
-told to merge the others' branches when they finish, then writes the reference tests, captures the golden
-results and opens the one pull request that gets reviewed. Collectors cache what they read with
-`npm run fetch-source` in `docs/verification/<year>/sources/`, so reviewers check figures against the same text.
+See [Running agents](docs/agents/orchestrator.md#running-agents) for worktrees, stacked branches, and data splits.
 
 ## Milestone retros
-When a milestone's last pull request merges, the orchestrator writes `docs/retros/<milestone>.md`: per issue, the
-agent, model, effort and tokens, review rounds to approval and what the extra rounds fixed; defects found
-after merge; and time lost to blocking or interruptions. For non-docs PRs, report the median and slowest required
-`check` times, the change from the previous retro's median when available, and the job with the longest median duration.
-
-It proposes at most three process changes, each tied to a number in the retro, in one pull request for the user.
-Each change should also remove or merge a rule where it can. Drop a rule that a later retro shows had no effect.
-
-Aim for 200 lines across the always-loaded `AGENTS.md` and `CLAUDE.md` and under about 100 per `docs/agents/` role file.
-If adding a rule would exceed a budget, move a section to its role file, skill or `docs/` and preserve its wording.
-Rules can cite their retro for reasoning. See [Claude Code's guidance](https://code.claude.com/docs/en/memory.md).
+See [Milestone retros](docs/agents/orchestrator.md#milestone-retros) for retro procedures and documentation budgets.
 
 ## Merging
 `main` only changes through pull requests, and the `check` CI job must pass first (an admin can bypass in an
@@ -172,21 +129,12 @@ findings to fix back to the same agent. Use merge commits, not squash or rebase,
 (`.git-blame-ignore-revs` lists formatting commits by hash).
 Every pull request body, comment and review states the writer's model and effort.
 
-Once the pull request is final (reviewer approved, no open should-fix findings, no more commits planned), the
-orchestrator says so and queues it with `gh pr merge N --auto --merge`; GitHub merges it once CI passes (at once if
-it already has) and the repo deletes the branch. Engine and rule changes follow this path once the reviewer verifies
-the golden-test requirements above; the reviewer's model alone does not require human review or human merge.
+For queueing and updating pull requests, see [Merge queue](docs/agents/orchestrator.md#merge-queue).
+
 The user merges instead, and the orchestrator labels the pull request `needs-human` and says so, when:
 - its issue is labelled `needs-human`, or
 - it makes significant layout changes, or
 - it changes this merge process, `AGENTS.md`, `CLAUDE.md`, `docs/agents/`, `.claude/` or `.codex/`.
-
-After queueing, push nothing except `gh pr update-branch N`: extra commits would merge unreviewed once CI passes, so
-to add some, cancel first with `gh pr merge N --disable-auto`. The "branches must be up to date" rule on `main`
-stays (the user prefers testing every combination; a merge queue would need a GitHub organization), so a queued pull
-request stalls when another merges first; `gh pr update-branch N` brings it current and it merges after CI. A failed
-check leaves it open. Dependabot opens monthly update pull requests; each gets a reviewer pass and is then queued
-the same way, treated like an upgrade branch (see Toolchain).
 
 The user may merge while an agent is still working. Before every push, check that
 `gh pr view N --json state --jq .state` prints `OPEN`, then run `git push` as a separate command; pass the same
