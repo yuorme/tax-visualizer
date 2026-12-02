@@ -82,9 +82,10 @@ calculated results.
 
 ## Source cache handoff
 
-Existing caches are linked where available. The Yukon Income Tax Act was readable online, but direct downloads
-of the PDF with `fetch-source` and curl returned HTTP 403 on December 1, 2026. The Nunavut official consolidation
-was downloaded with curl and processed with the repository's `fetch-source` extract helpers.
+The Yukon Income Tax Act [cache][yt-act] records the operative provisions from the Legislative Counsel Office PDF
+in the web reader. Direct downloads returned HTTP 403 on December 1, 2026, so the original SHA-256 is unavailable.
+The Nunavut official consolidation was downloaded with curl and processed with the repository's
+`fetch-source` extract helpers.
 
 | Index year | Name | Title | URL | Fetched | SHA-256 of the original |
 | --- | --- | --- | --- | --- | --- |
@@ -96,7 +97,7 @@ was downloaded with curl and processed with the repository's `fetch-source` extr
 | 2026 | [343-yt-federal-indexation](../2026/sources/343-yt-federal-indexation.txt) | Federal Income Tax Act, s. 117.1 (annual indexation list) | https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-117.1.html | 2026-12-01 | `ed8c6391a9472a97f22fd6fb8cee2ca974d802ebad155ec8ae9b2132715c5d22` |
 | 2026 | [343-yt-federal-pension-cap](../2026/sources/343-yt-federal-pension-cap.txt) | Federal Income Tax Act, s. 118 (pension amount) | https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-118.html | 2026-12-01 | `aa3d0b95e6e1341e70dacd275e8fe8d3b8d9ae5c13bfc55933eaa92a41c44cd0` |
 
-[yt-act]: https://laws.yukon.ca/cms/images/LEGISLATION/PRINCIPAL/2002/2002-0118/2002-0118.pdf
+[yt-act]: ../2026/sources/343-yt-income-tax-act.txt
 [federal-business]: ../2026/sources/343-yt-federal-business-limit.txt
 [federal-pension]: ../2026/sources/343-yt-federal-pension-cap.txt
 [federal-indexation]: ../2026/sources/343-yt-federal-indexation.txt

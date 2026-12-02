@@ -39,13 +39,22 @@ to the same program data as before the audit, with source-list additions and rev
   income limits at $30,000 and $32,000 after 2011, and s. 18 sets the $25 floor. Section 11(2)–(3) fixes the
   $3,000 deductions for a shared-income partner, each senior and each dependent child. The child amount is
   reduced by half the relevant child-care deduction up to $3,000. [Home Owner Grant Regulation][bc-hog-reg].
-- **Senior's Supplement, five amounts explained.** The July 2025 and October 2026 rate tables keep the
-  provincial $99.30 single, $110.25 per pensioner in a couple and $99.83 Allowance-recipient maxima. The
-  income-by-marital-status table shows the last positive single payment of $1, the same minimum reported by
-  B.C. in May 2025. The $500 reporting exemption follows the T5007 annual slip exception, and the province's
-  client guidance confirms the return treatment. [May 2025 payment range][bc-senior-min],
-  [2025 rate table](../2025/sources/seniors-bc-supplement.txt), [2026 rate table][bc-senior-2026],
-  [2026 income table][bc-income-table], [B.C. T5007 guidance][bc-t5007], [CRA T5007 guide][cra-t5007].
+- **Senior's Supplement, four amounts.** The Office of the Seniors Advocate reports that the provincial
+  supplement has no inflation indexation. The province's Rates policy sets the $99.30 single and $220.50
+  couple maxima and directs readers to its rate tables for the calculation. The July 2025 and October 2026
+  tables both specify $110.25 per pensioner in a couple and $99.83 for an Allowance recipient. The May 2025
+  release and the 2026 program page give a $1 single minimum, and the 2026 income table shows that floor in
+  the last positive single payment band. B.C. Reg. 108/2021, Appendix 1, s. 3 repealed the former supplement
+  provision in the Employment and Assistance Regulation effective May 1, 2021.
+  [Office of the Seniors Advocate, printed p. 56][bc-senior-indexation],
+  [B.C. Rates policy][bc-senior-policy], [2025 rate table](../2025/sources/seniors-bc-supplement.txt),
+  [2026 rate table][bc-senior-2026],
+  [May 2025 payment range][bc-senior-min], [2026 program rates][bc-senior-rates],
+  [2026 income table][bc-income-table], [B.C. Reg. 108/2021][bc-senior-repeal],
+  [Employment and Assistance Regulation][bc-assistance-reg].
+- **Senior’s Supplement reporting exemption, one amount.** The $500 exemption follows the T5007 annual slip
+  exception, and the province's client guidance confirms the return treatment. [B.C. T5007 guidance][bc-t5007],
+  [CRA T5007 guide][cra-t5007].
 - **Open, `seniorSupplements[bc-senior-supplement].params.allowanceProtection` ($100).** Table 2 and Table 4
   in the October 2026 income schedule give $9.25 for a pensioner in a both-pensioner couple and $109.25
   for the pensioner in a mixed couple at $4,576–$4,607.99. The $100 difference supports the model's existing
@@ -123,7 +132,7 @@ to the same program data as before the audit, with source-list additions and rev
   rounding wording without changing the amounts. The previous audit explains the omitted lines in the current
   senior consolidation and the junior eligibility cutoff discrepancy. [Enacted senior grids][mb-senior-grid],
   [Enacted junior grids][mb-junior-grid], [Junior regulation][mb-junior-reg],
-  [M.R. 115/2025 s. 113](https://web2.gov.mb.ca/laws/regs/annual/2025/115.php?lang=en),
+  [M.R. 115/2025 s. 113](../2026/sources/343-mb-55plus-amendment.txt),
   [Earlier evidence](../21-provincial-supplements/evidence-mb-phase2.md).
 - **Senior personal tax credit and added `seniorSupplements[mb-senior-personal-credit].estimated`, four amounts.**
   Section 5.7(2)(a), (b), (d) and (e) fixes the $195 adult, $113 senior, $195 eligible dependant and $26 child
@@ -168,21 +177,26 @@ The dates and SHA-256 hashes refer to the cached publications. The Saskatchewan 
 [ab-rates-25]: ../21-provincial-supplements/sources/ab-january-2025.txt
 [ab-rates-26]: ../21-provincial-supplements/sources/ab-july-2026.txt
 [ab-reg]: ../2019/sources/196-ab-general-regulation.txt
+[bc-assistance-reg]: https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/263_2002
 [bc-carbon-credit]: ../2025/sources/carbon-bc-rebates.txt
 [bc-carbon-rates]: ../2025/sources/carbon-bc-2024-rates.txt
 [bc-hog-reg]: ../22-property-tax-relief/sources/bc-hog-regulation.txt
 [bc-income-table]: ../21-provincial-supplements/sources/bc-income-tables.txt
 [bc-ita]: ../2026/sources/343-bc-income-tax-act.txt
 [bc-senior-2026]: ../21-provincial-supplements/sources/bc-rate-2026.txt
+[bc-senior-indexation]: ../2026/sources/343-bc-seniors-indexation.txt
 [bc-senior-min]: ../2025/sources/343-bc-seniors-payment-range.txt
+[bc-senior-policy]: ../21-provincial-supplements/sources/bc-policy.txt
+[bc-senior-rates]: ../2026/sources/343-bc-seniors-program-rates.txt
+[bc-senior-repeal]: https://www.bclaws.gov.bc.ca/civix/document/id/lc/bcgaz2/v64n08_108-2021
 [bc-t5007]: ../21-provincial-supplements/sources/bc-tax-slip.txt
 [cra-t5007]: ../21-provincial-supplements/sources/atlantic-phase2-cra-t5007-guide.txt
 [federal-carbon-credit]: ../2025/sources/carbon-federal-rebates.txt
 [federal-carbon-rates]: ../2025/sources/carbon-federal-rates.txt
-[mb-2025-budget-law]: https://web2.gov.mb.ca/laws/statutes/2025/c04825.php?lang=en
+[mb-2025-budget-law]: ../2026/sources/343-mb-budget-amendments.txt
 [mb-479]: ../21-provincial-supplements/sources/mbqc-mb-479-2025.txt
 [mb-guide]: https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/manitoba/5007-pc.html
-[mb-ita]: https://web2.gov.mb.ca/laws/statutes/ccsm/i010.php?lang=en
+[mb-ita]: ../2026/sources/343-mb-income-tax-act.txt
 [mb-junior-grid]: ../21-provincial-supplements/sources/mbqc-phase2-junior-original-129-2008.txt
 [mb-junior-reg]: ../21-provincial-supplements/sources/mbqc-mb-junior-regulation.txt
 [mb-senior-grid]: ../21-provincial-supplements/sources/mbqc-phase2-senior-original-128-2008.txt

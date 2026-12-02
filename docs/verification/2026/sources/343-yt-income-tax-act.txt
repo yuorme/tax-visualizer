@@ -1,0 +1,17 @@
+Title: Yukon Income Tax Act, RSY 2002, c. 118, ss. 6(2)(b) and 6(26)
+URL: https://laws.yukon.ca/cms/images/LEGISLATION/PRINCIPAL/2002/2002-0118/2002-0118.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: unavailable (HTTP 403 on direct download)
+PDF pages: 16 and 20 of 87 (printed pages 10 and 14)
+Selected provisions recorded manually from the Yukon Legislative Counsel Office consolidation in the web reader.
+This consolidation lists amendments through S.Y. 2026, c. 10.
+================================================================================
+
+Section 6(2)(b), PDF page 16.
+For Yukon personal income tax, substitute for the dollar amount in federal Income Tax Act paragraph 117(2)(e)
+and the corresponding amount in paragraph 117(2)(d) “the maximum business limit in subsection 125(2) of the
+federal Act.”
+
+Section 6(26), PDF page 20.
+The pension deduction from individual tax under Part 1 is A × B. A is the applicable percentage for the year.
+B uses the federal pension amount determined as B under federal Income Tax Act subsection 118(3).

@@ -8,6 +8,11 @@ amounts against legislation or official tables, cited fixed values beside the af
 and structural changes against published schedules. Existing exemptions from #77 were retained. Source index entries
 for all 48 new extracts were checked against the cached URL, fetch date and SHA-256 before insertion.
 
+Review follow-up confirmed the four B.C. Senior's Supplement exemptions through the administering ministry's
+rates and the Seniors Advocate's report on indexation. It also cached the Manitoba, Yukon and QPP provisions
+and corrected the federal GIS statutory references. [West audit](west.md#british-columbia),
+[Territorial audit](territories.md#yukon), [Federal audit](federal.md#fixed-amounts).
+
 | Region | Explained by comment | Corrected | Still open in unchanged report |
 | --- | ---: | ---: | ---: |
 | [Federal](federal.md) | 21 | 0 | 8 |
@@ -60,8 +65,8 @@ tax and FTC, 15% withholding, and the applicable CCB taper. The two original sin
 applicable CGEB and Workers Benefit tapers.
 
 The four failing non-fixture tests now verify the repeal while retaining the historical case checks and the
-independent return-line comparisons. The actual household retains its children. The independent worksheet receives
-zero eligible children for the repealed credit and still calculates every other line from the original inputs.
+independent return-line comparisons. The worksheet applies a zero PEI young-child credit base in 2026 using the
+actual under-six count. The 2019–2025 footers state the Bill 23 repeal date, and the 2026 footer omits the credit.
 
 ## Still open
 
@@ -87,6 +92,3 @@ zero eligible children for the repealed credit and still calculates every other 
 - **PEI Child Benefit endpoint.** Section 36.3.1(2) includes exactly $80,000 in its second band. The engine uses a
   strict upper bound, so the endpoint needs an engine change. The cutoff itself is sourced.
   [Atlantic findings](atlantic.md#prince-edward-island).
-- **PEI historical footer wording.** The 2026 footer omits the repealed credit. The 2019–2025 footers still describe
-  2026 coverage as provisional. Updating that sentence needs a change in `src/ui/notes.ts`.
-  [Atlantic findings](atlantic.md#pei-result-impact).

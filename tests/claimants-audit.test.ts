@@ -15,9 +15,7 @@ function verify(
   result: ReturnType<typeof household>,
   label: string,
 ) {
-  // Bill 23 removes PE428 line 58230 for 2026. The worksheet uses under6 only for the provincial child amount.
-  const formInput = year === 2026 && code === "PE" ? { ...hh, under6: 0 } : hh;
-  const legalReturns = formReturns(year, code, formInput);
+  const legalReturns = formReturns(year, code, hh);
   const expectedTax = legalReturns[0].reduce((sum, r) => sum + r.prov, 0);
   assert.ok(Math.abs(result.prov - expectedTax) < 1e-7, `${label} provincial tax: ${result.prov} != ${expectedTax}`);
   const actual = result.list.map(r => ({

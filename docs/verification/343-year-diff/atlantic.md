@@ -142,10 +142,9 @@ income tax from $14,419.8333 to $14,533.8333 and net total from $9,830.8443 to $
 `npm test` reported 12,696 passes and 32 failures, all from the repeal. The three fixtures above account for
 28 failed tests. The annual and original other-income checks each stop at their first difference. Three further
 assertions in `tests/pei-young-children.test.ts` expect the amount, claimant and footer text to continue in 2026.
-The fourth is `tests/claimants-audit.test.ts`, whose independent worksheet in `tests/claimants-forms.ts` still
-assigns PE $1,200 in 2026. The data-driven 2026 footer drops the credit. The historical footer's coverage sentence
-in `src/ui/notes.ts` still describes 2026 as provisional. Those tests and the historical footer need updates
-outside this collector's files.
+The fourth was `tests/claimants-audit.test.ts`, whose independent worksheet in `tests/claimants-forms.ts` then
+assigned PE $1,200 in 2026. The merged follow-up recalculated the affected goldens and updated the worksheet,
+assertions and historical footers. [Combined audit and repeal verification](README.md#pei-young-child-credit-repeal).
 
 ## Source index rows
 

@@ -16,12 +16,13 @@ preserve the calculator's inputs and results.
 
 ## Fixed amounts
 
-- The Old Age Security Act fixes the 12 GIS and Allowance inputs. Its definition of income excludes the first
-  $5,000 of earnings and 50% of the next $10,000. The second exclusion is capped at $5,000, so its income range
-  is twice that cap. Subsections 12(5)–(6) round monthly base income down by $2. Dividing annual income by 12
-  or combined annual income by 24 gives $24 and $48 annual steps. For the Allowance, $4 monthly joint-income
-  bands also give $48 annual steps. Sections 12.1 and 22.1 fix the $2,000/$4,000 top-up thresholds and round the
-  excess down by $4 after dividing by 12 or 24, giving $48/$96 steps. Regular GIS falls by $1 in each band
+- The Old Age Security Act fixes the 12 GIS and Allowance inputs. Paragraphs (b.1)(i)–(ii) of the definition of
+  income in s. 2 exclude the first $5,000 of earnings and 50% of the next $10,000. The second exclusion is capped
+  at $5,000, so its income range is twice that cap. Subsections 12(5)–(6) round monthly base income down by $2.
+  Dividing annual income by 12 or combined annual income by 24 gives $24 and $48 annual steps. The Allowance's
+  $4 monthly joint-income bands also give $48 annual steps. Sections 12.1 and 22.1 fix the $2,000/$4,000
+  top-up thresholds and round the excess down by $4 after dividing by 12 or 24, giving $48/$96 steps.
+  Regular GIS falls by $1 in each band
   ($2 ÷ 2 or $4 ÷ 4), as do the top-ups ($4 ÷ 4). The Act rounds the pension up in $4 increments under
   s. 12(6)(b) and the Allowance pension equivalent up in $3 increments under s. 22(1). The Allowance's pension
   portion falls by $3 per band under s. 22(3)(b), or three quarters of $4.
@@ -40,7 +41,7 @@ preserve the calculator's inputs and results.
   [Current QPIP statute](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/A-29.011.pdf#page=23),
   [Schedule R](../2025/sources/qc-schedule-r-2025.txt),
   [CPP statute](../2026/sources/343-federal-cpp-exemption.txt),
-  [QPP statute](https://www.legisquebec.gouv.qc.ca/en/pdf/cs/R-9.pdf#page=17),
+  [QPP statute, s. 42(c)](../2026/sources/343-federal-qpp-basic-exemption.txt),
   [2025 Schedule U](../2025/sources/qc-schedule-u-2025.txt),
   [2026 payroll example](../2026/sources/343-federal-cra-t4032-qc.txt).
 - The standard Canada Workers Benefit uses a $3,000 floor for both cases under Income Tax Act s. 122.7(2),
@@ -91,8 +92,9 @@ applicable agreement terms were unavailable at verification, so the 2026 regiona
 | `fuelTax.gasoline` | The 2025 10¢/L scalar becomes a 2026 schedule with 10¢/L through April 19 and 0¢/L from April 20. The Canadian Fuel Affordability Act received assent October 29 and extends the suspension through January 31, 2027, covering the rest of 2026. [NRCan federal gasoline excise](../2025/sources/nrcan-fuel-consumption-levies.txt), [April suspension](../2026/sources/finance-fuel-excise-suspension.txt), [Extension statute](../2026/sources/343-federal-fuel-excise-act.txt) |
 
 The direct Québec legislation PDF downloads returned HTTP 403 on December 1, 2026. The linked publications were
-verified through the indexed official text. The cache also contains the gazetted $2,000 QPIP rule and Schedule U
-and the 2026 payroll guide for the $3,500 QPP exemption. The superseded CRA RC4210 and T4127 URLs returned
+verified through the indexed official text. The cache includes the gazetted $2,000 QPIP rule and the $3,500
+QPP exemption in s. 42(c), using the statutory attachment in a Retraite Québec disclosure. Schedule U and the
+2026 payroll guide also give the QPP exemption. The superseded CRA RC4210 and T4127 URLs returned
 HTTP 404. The CRA payment table, rename notice and T4032 payroll guides provide the current references.
 
 ## Source index rows for the merge

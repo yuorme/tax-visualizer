@@ -15,8 +15,8 @@ gisAllowance:
     allowanceMinimumAge: 60
     allowanceEndAge: 65
     effectiveMonthOffset: 1
-    earningsExemption: 5000     # not indexed — Old Age Security Act, s. 2, income (a)(i)
-    partialExemptionRange: 10000 # not indexed — s. 2, income (a)(ii), caps the 50% exemption at $5,000
+    earningsExemption: 5000     # not indexed — Old Age Security Act, s. 2, definition of income, (b.1)(i)
+    partialExemptionRange: 10000 # not indexed — s. 2, definition of income, (b.1)(ii), half of the next $10,000
     partialExemptionRate: 0.5
     excessDividendCreditMultiplier: 3
     singleIncomeStep: 24        # not indexed — Old Age Security Act, s. 12(5)–(6), $2 monthly × 12

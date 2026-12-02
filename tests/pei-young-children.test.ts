@@ -59,14 +59,11 @@ for (const c of fixture.cases) {
     }
     // The independent return worksheet has no childcare algorithm. These verified claims enter line 21400
     // as deductions; ages supply the existing annual child counts, not monthly eligibility.
-    // Bill 23 repeals the 2026 PE child amount. Under-six counts enter the worksheet only for that amount.
-    const eligibleForChildAmount =
-      c.year === 2026 ? 0 : (hh.childcare?.children?.filter(c => c.age < 6).length ?? hh.under6);
     const formInput = {
       ...hh,
       childcare: undefined,
       kids: hh.childcare?.children?.filter(c => c.age < 18).length ?? hh.kids,
-      under6: eligibleForChildAmount,
+      under6: hh.childcare?.children?.filter(c => c.age < 6).length ?? hh.under6,
       people: hh.people.map((person, i) => ({ ...person, ded: person.ded + (c.childcareClaims?.[i] ?? 0) })),
     };
     const legal = formReturns(c.year, "PE", formInput);
@@ -149,7 +146,10 @@ test("PE notes describe the historical credit and omit it for 2026", () => {
   assert.match(notes2025, /worth up to \$114 in tax savings per child/);
   assert.match(notes2025, /Unused amounts do not transfer/);
   assert.match(notes2025, /does not prorate for births, birthdays or residence changes/);
-  assert.match(notes2025, /Claimant coverage spans 2019–2026; 2019–2025 is verified and 2026 remains provisional\./);
+  assert.match(
+    notes2025,
+    /Claimant coverage is verified for 2019–2025\. Bill 23 repealed the credit effective January 1, 2026\./,
+  );
   assert.doesNotMatch(notes2025, /legacy claimant calculation|claimant-coverage step at 2025/);
   assert.doesNotMatch(notes2025, /amount and rules provisionally continue/);
   const p = y2025.provinces.find(p => p.code === "PE");
@@ -163,7 +163,10 @@ test("PE notes describe the historical credit and omit it for 2026", () => {
   );
   for (let year = 2019; year <= 2024; year++) {
     const notes = footerNotes(loadYear(year), page);
-    assert.match(notes, /Claimant coverage spans 2019–2026; 2019–2025 is verified and 2026 remains provisional\./);
+    assert.match(
+      notes,
+      /Claimant coverage is verified for 2019–2025\. Bill 23 repealed the credit effective January 1, 2026\./,
+    );
     assert.doesNotMatch(notes, /legacy claimant calculation|claimant-coverage step at 2025/);
     const p = loadYear(year).provinces.find(p => p.code === "PE");
     assert.deepEqual(p?.childAmount, { perChild: 1200, ages: "under6" }, `${year}: existing amount retained`);

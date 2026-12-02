@@ -1,0 +1,1262 @@
+Title: Manitoba Income Tax Act, ss. 4.6, 5.5.1 and 5.7
+URL: https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=I10
+Fetched: 2026-12-01
+SHA-256 of the original: 7b100c30cf4a06e247d69f6355a5561ae6d71b04eea70ef848471bfa09e1fae9
+Publication date modified: 2026-12-02
+PDF pages: 34-38,52-54,80-82,89-93 of 333
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 34 of 333 ---
+
+Income Tax, C.C.S.M. c. I10
+Part I: Income Tax
+Impôt sur le revenu, c. I10 de la C.P.L.M.
+Partie I : Impôt sur le revenu
+(a) all amounts, each of which is 10.8% of an amount
+claimed for the year under any of subsections (3)
+to (17) and (19);
+(b) the individual's donations tax credit for the year
+determined under subsection (18);
+(c) the individual's dividend tax credit for the year
+determined under section 4.7;
+(d) the individual's overseas employment tax credit
+for the year determined under section 4.8; and
+(e) the individual's minimum tax carry-over credit for
+the year determined under section 4.9.
+a) les montants dont chacun représente 10,8 % d'un
+montant demandé pour l'année en vertu de l'un
+quelconque des paragraphes (3) à (17) et (19);
+b) le crédit d'impôt pour dons du particulier pour
+l'année déterminé en vertu du paragraphe (18);
+c) le crédit d'impôt pour dividendes du particulier
+pour l'année déterminé en vertu de l'article 4.7;
+d) le crédit d'impôt pour emploi à l'étranger du
+particulier pour l'année déterminé en vertu de
+l'article 4.8;
+e) le crédit d'impôt relatif au report de l'impôt
+minimum du particulier pour l'année déterminé en
+vertu de l'article 4.9.
+Basic personal amount
+4.6(3) Subject to subsection (3.0.1), an individual
+may claim a basic personal amount of
+(a) subject to subsection (3.1), $9,134 for a taxation
+year ending after 2013 and before 2023;
+(b) $15,000 for the 2023 taxation year; and
+(c) $15,780 for a taxation year ending after 2023.
+Montant personnel de base
+4.6(3) Sous réserve du paragraphe (3.0.1), il est
+permis à un particulier de demander un montant
+personnel de base de :
+a) sous réserve du paragraphe (3.1), 9 134 $ pour une
+année d'imposition se terminant après 2013 mais
+avant 2023;
+b) 15 000 $ pour l'année d'imposition 2023;
+c) 15 780 $ pour une année d'imposition se terminant
+après 2023.
+Reduced amount if income exceeds $200,000
+4.6(3.0.1) The amount that an individual may claim as
+their basic personal amount is reduced by the amount, if
+any, determined by the following formula:
+A × (B/$200,000)
+In this formula,
+A is the basic personal amount for the year determined
+under clause (3)(c); and
+Montant réduit — revenu supérieur à 200 000 $
+4.6(3.0.1) Le montant qu'un particulier peut demander
+à titre de montant personnel de base est réduit du
+montant, le cas échéant, calculé selon la formule
+suivante :
+A × (B/200 000 $)
+Dans la présente formule :
+A représente le montant personnel de base pour l'année
+déterminé conformément à l'alinéa (3)c);
+20
+Accessed: 2 Dec. 2026 at 12:45 am CST
+Current from 1 July 2026 to 30 Nov. 2026
+Date de consultation : le 2 déc. 2026 à 00 h 45
+À jour du 1er juill. 2026 au 30 nov. 2026
+
+--- PDF page 35 of 333 ---
+
+Income Tax, C.C.S.M. c. I10
+Part I: Income Tax
+Impôt sur le revenu, c. I10 de la C.P.L.M.
+Partie I : Impôt sur le revenu
+B is the lesser of
+(a) $200,000; and
+(b) the amount by which the individual's income
+for the year exceeds $200,000.
+B correspond au moins élevé des montants suivants :
+a) 200 000 $;
+b) l'excédent du revenu du particulier pour l'année
+sur 200 000 $.
+Indexing of basic personal amount
+4.6(3.1) For the 2017 to 2022 taxation years, the basic
+personal amount specified in clause (3)(a) is to be
+indexed according to subsection 4(3).
+Indexation du montant personnel de base
+4.6(3.1) Pour les années d'imposition 2017 à 2022, le
+montant personnel de base précisé à l'alinéa (3)a) est
+indexé conformément au paragraphe 4(3).
+Age amount
+4.6(4) An individual who is at least 65 years old at
+the end of the taxation year may claim the amount
+determined by the following formula:
+$3,728. ! .15A
+In this formula, A is the amount, if any, by which the
+individual's income for the year would exceed $27,749.
+if no amount were included in respect of a gain from a
+disposition of property to which section 79 of the federal
+Act applies in computing that income and no amount
+were deducted under paragraph 20(1)(ww) of the federal
+Act.
+Montant pour personnes âgées
+4.6(4) Le particulier qui est âgé d'au moins 65 ans à
+la fin de l'année d'imposition peut demander le montant
+calculé selon la formule suivante :
+3 728 $ ! 0,15A
+Dans la présente formule, A représente l'excédent
+éventuel du revenu du particulier pour l'année
+sur 27 749 $ si aucun montant n'était inclus dans le calcul
+de ce revenu au titre d'un gain provenant d'une
+disposition de biens à laquelle s'applique l'article 79 de la
+loi fédérale et si aucun montant n'était déduit en vertu de
+l'alinéa 20(1)ww) de la loi fédérale.
+Claim re spouse or common-law partner
+4.6(5) An individual who at any time in the taxation
+year is
+(a) married, supporting his or her spouse and not
+living separate and apart from the spouse because of
+a breakdown of their marriage; or
+(b) in a common-law partnership, supporting his or
+her common-law partner, and not living separate and
+apart from the common-law partner because of a
+breakdown of their common-law partnership;
+may claim the amount determined by the following
+formula for the taxation year:
+$9,134 ! A
+Montant à l'égard du conjoint ou du conjoint de fait
+4.6(5) Le particulier qui, à un moment de l'année
+d'imposition :
+a) est marié et subvient aux besoins de son conjoint
+dont il ne vit pas séparé pour cause d'échec de leur
+mariage;
+b) se trouve dans une union de fait et subvient aux
+besoins de son conjoint de fait dont il ne vit pas
+séparé pour cause d'échec de leur union de fait,
+peut demander pour l'année d'imposition le montant
+calculé selon la formule suivante :
+9 134 $ ! A
+21
+Accessed: 2 Dec. 2026 at 12:45 am CST
+Current from 1 July 2026 to 30 Nov. 2026
+Date de consultation : le 2 déc. 2026 à 00 h 45
+À jour du 1er juill. 2026 au 30 nov. 2026
+
+--- PDF page 36 of 333 ---
+
+Income Tax, C.C.S.M. c. I10
+Part I: Income Tax
+Impôt sur le revenu, c. I10 de la C.P.L.M.
+Partie I : Impôt sur le revenu
+In this formula, A is the amount that would be the
+spouse's or partner's income for the year if no amount
+were deducted under paragraph 20(1)(ww) of the federal
+Act, or if the individual and the spouse or partner are
+living separate and apart at the end of the year because of
+a breakdown of their marriage or partnership, the amount
+that would be the spouse's or partner's income for the
+year while married or in the common-law partnership and
+not so separated if no amount were deducted under that
+paragraph.
+Dans la présente formule, A représente le montant qui
+correspondrait au revenu du conjoint ou du conjoint de
+fait pour l'année si aucun montant n'était déduit en vertu
+de l'alinéa 20(1)ww) de la loi fédérale ou, si le particulier
+et le conjoint ou le conjoint de fait vivent séparés à la fin
+de l'année pour cause d'échec du mariage ou de l'union de
+fait, le montant qui correspondrait au revenu du conjoint
+ou du conjoint de fait pour l'année pendant le mariage ou
+l'union de fait et alors qu'ils ne vivaient pas séparés si
+aucun montant n'était déduit en vertu de cet alinéa.
+Eligible dependant amount
+4.6(6) An individual to whom subsection (5) does not
+apply for the taxation year and who, at any time in the
+year,
+(a) is unmarried and not in a common-law
+partnership, or is married or in a common-law
+partnership but neither supports nor lives with his or
+her spouse or common-law partner and is not
+supported by the spouse or common-law partner; and
+(b) alone or jointly with one or more other persons,
+maintains a self-contained domestic establishment
+which is the individual's ordinary place of residence
+and actually supports in that establishment a person
+who, at that time, is
+(i) except in the case of a child of the individual,
+resident in Canada,
+(ii) wholly dependent for support on the
+individual, or the individual and the other person
+or persons, as the case may be,
+(iii) related to the individual, and
+(iv) except in the case of a parent or grandparent
+of the individual, either less than 18 years old or
+dependent on that support because of mental or
+physical infirmity;
+may claim the amount determined by the following
+formula for the taxation year:
+$9,134 ! A
+Montant pour personne à charge admissible
+4.6(6) Le particulier auquel le paragraphe (5) ne
+s'applique pas au cours de l'année d'imposition et qui, à
+un moment de l'année :
+a) d'une part, n'est pas marié et ne se trouve pas dans
+une union de fait, ou est marié ou se trouve dans une
+union de fait mais ne vit pas avec son conjoint ou son
+conjoint de fait ni ne subvient aux besoins de ce
+conjoint, pas plus que celui-ci ne subvient à ses
+besoins;
+b) d'autre part, tient et habite, seul ou avec une ou
+plusieurs autres personnes, un établissement
+domestique autonome qui est son lieu habituel de
+résidence et dans lequel il subvient réellement aux
+besoins d'une personne qui, à ce moment, remplit les
+conditions suivantes :
+(i) elle réside au Canada, sauf s'il s'agit d'un
+enfant du particulier,
+(ii) elle est entièrement à la charge soit du
+particulier, soit du particulier et d'une ou de
+plusieurs de ces autres personnes,
+(iii) elle est liée au particulier,
+(iv) sauf s'il s'agit du père, de la mère, du
+grand-père ou de la grand-mère du particulier, elle
+est soit âgée de moins de 18 ans, soit à charge en
+raison d'une infirmité mentale ou physique,
+peut demander pour l'année d'imposition le montant
+calculé selon la formule suivante :
+9 134 $ ! A
+22
+Accessed: 2 Dec. 2026 at 12:45 am CST
+Current from 1 July 2026 to 30 Nov. 2026
+Date de consultation : le 2 déc. 2026 à 00 h 45
+À jour du 1er juill. 2026 au 30 nov. 2026
+
+--- PDF page 37 of 333 ---
+
+Income Tax, C.C.S.M. c. I10
+Part I: Income Tax
+Impôt sur le revenu, c. I10 de la C.P.L.M.
+Partie I : Impôt sur le revenu
+In this formula, A is the amount that would be the
+dependant's income for the year if no amount were
+deducted under paragraph 20(1)(ww) of the federal Act.
+Dans la présente formule, A représente le montant qui
+correspondrait au revenu de la personne à charge pour
+l'année si aucun montant n'était déduit en vertu de
+l'alinéa 20(1)ww) de la loi fédérale.
+Infirm dependant amounts
+4.6(7) An individual may claim, for each dependant
+of the individual who
+(a) was at least 18 years old at the end of the taxation
+year; and
+(b) was dependent in the year on the individual
+because of mental or physical infirmity;
+the amount determined by the following formula:
+$3,605. ! (A ! $5,115.) ! B
+In this formula,
+A is the greater of $5,115. and the amount that would be
+the dependant's income for the year if no amount
+were deducted under paragraph 20(1)(ww) of the
+federal Act; and
+B is the amount, if any, that the individual may claim
+under subsection (6).
+Montants pour personnes à charge infirmes
+4.6(7) Un particulier peut demander le montant
+calculé selon la formule figurant ci-dessous pour chaque
+personne à sa charge qui :
+a) d'une part, était âgée d'au moins 18 ans à la fin de
+l'année d'imposition;
+b) d'autre part, était à la charge du particulier pour
+l'année d'imposition en raison d'une infirmité mentale
+ou physique.
+3 605 $ ! (A ! 5 115 $) ! B
+Dans la présente formule :
+A représente 5 115 $ ou, s'il est supérieur, le montant
+qui correspondrait au revenu de la personne à charge
+pour l'année si aucun montant n'était déduit en vertu
+de l'alinéa 20(1)ww) de la loi fédérale;
+B représente le montant éventuel que le particulier peut
+demander en vertu du paragraphe (6).
+Caregiver amount
+4.6(8) An individual who, at any time in the taxation
+year, alone or jointly with one or more persons, maintains
+a self-contained domestic establishment which is the
+ordinary place of residence of the individual and of
+another person
+(a) who is at least 18 years old at that time;
+(b) who is
+(i) the individual's child or grandchild, or
+(ii) resident in Canada and is the parent,
+grandparent, brother, sister, aunt, uncle, nephew
+or niece of the individual or the individual's
+spouse or common-law partner; and
+Montant pour soins à domicile
+4.6(8) Peut demander le montant calculé selon la
+formule figurant ci-dessous le particulier qui tient et
+habite, à un moment de l'année d'imposition, seul ou avec
+une ou plusieurs personnes, un établissement domestique
+autonome qui est son lieu habituel de résidence et celui
+d'une autre personne qui remplit les conditions
+suivantes :
+a) elle a au moins 18 ans à ce moment;
+b) elle est :
+(i) soit l'enfant ou le petit-enfant du particulier,
+(ii) soit le père, la mère, le grand-père, la
+grand-mère, le frère, la sœur, l'oncle, la tante, le
+neveu ou la nièce du particulier ou de son conjoint
+ou conjoint de fait et réside au Canada;
+23
+Accessed: 2 Dec. 2026 at 12:45 am CST
+Current from 1 July 2026 to 30 Nov. 2026
+Date de consultation : le 2 déc. 2026 à 00 h 45
+À jour du 1er juill. 2026 au 30 nov. 2026
+
+--- PDF page 38 of 333 ---
+
+Income Tax, C.C.S.M. c. I10
+Part I: Income Tax
+Impôt sur le revenu, c. I10 de la C.P.L.M.
+Partie I : Impôt sur le revenu
+(c) who is
+(i) at least 65 years old at that time, if he or she is
+the individual's parent or grandparent, or
+(ii) dependent on the individual because of mental
+or physical infirmity;
+may claim the amount determined by the following
+formula:
+$15,917. ! A ! B
+In this formula,
+A is the greater of $12,312. and the amount that would
+be the other person's income for the year if no amount
+were deducted under paragraph 20(1)(ww) of the
+federal Act; and
+B is the amount, if any, that the individual may claim
+under subsection (6).
+c) elle est :
+(i) soit le père, la mère, le grand-père ou la
+grand-mère du particulier et a au moins 65 ans à
+ce moment,
+(ii) soit à la charge du particulier en raison d'une
+infirmité mentale ou physique.
+15 917 $ ! A ! B
+Dans la présente formule :
+A représente 12 312 $ ou, s'il est supérieur, le montant
+qui correspondrait au revenu de l'autre personne pour
+l'année si aucun montant n'était déduit en vertu de
+l'alinéa 20(1)ww) de la loi fédérale;
+B représente le montant éventuel que le particulier peut
+demander en vertu du paragraphe (6).
+Pension contributions and EI premiums
+4.6(9) An individual who is entitled to deduct an
+amount under section 118.7 of the federal Act for the
+taxation year may claim the amount determined for B in
+the formula under that section.
+Cotisations à un régime de pensions et à
+l'assurance-emploi
+4.6(9) Le particulier qui a le droit de déduire un
+montant en vertu de l'article 118.7 de la loi fédérale pour
+l'année d'imposition peut demander le montant déterminé
+pour l'élément B de la formule qui figure à cet article.
+Pension income amount
+4.6(10) An individual who was resident in Manitoba
+on the last day of the taxation year may claim an amount
+equal to the lesser of
+(a) $1,000; and
+(b) the amount determined for that year for B in the
+formula in subsection 118(3) of the federal Act.
+Montant pour revenu de pension
+4.6(10) Le particulier qui était résident du Manitoba le
+dernier jour de l'année d'imposition peut demander le
+moins élevé des montants suivants :
+a) 1 000 $;
+b) le montant déterminé pour l'année en question pour
+l'application de l'élément B de la formule figurant au
+paragraphe 118(3) de la loi fédérale.
+24
+Accessed: 2 Dec. 2026 at 12:45 am CST
+Current from 1 July 2026 to 30 Nov. 2026
+Date de consultation : le 2 déc. 2026 à 00 h 45
+À jour du 1er juill. 2026 au 30 nov. 2026
+
+--- PDF page 52 of 333 ---
+
+Income Tax, C.C.S.M. c. I10
+Part I: Income Tax
+Impôt sur le revenu, c. I10 de la C.P.L.M.
+Partie I : Impôt sur le revenu
+In this formula,
+A is the tuition and education amount, if any, transferred
+to the individual for the year by his or her spouse or
+common-law partner;
+B is the total of the spouse's or common-law partner's
+(a) age amount for the year determined under
+subsection (4),
+(b) pension income amount for the year
+determined under subsection (10), and
+(c) disability amount for the year determined
+under subsection (11);
+C is the amount determined by the following formula:
+(D ! E)/.108
+In this formula,
+D is the amount that would be the spouse's or
+common-law partner's tax payable under this
+Act for the year if the only amounts claimed by
+him or her under this section were the amounts
+claimable under subsections (3), (9), (13)
+and (15.3),
+E is the lesser of
+(a) the spouse's or common-law partner's
+tuition and education amount for the year
+determined under subsection (14) multiplied
+by .108, and
+(b) the amount that would be the spouse's or
+common-law partner's tax payable under this
+Act for the year if the only amounts claimed
+by him or her under this section were the
+amounts claimable under subsections (3)
+to (13) and (15.3).
+Dans la présente formule :
+A représente le montant pour frais de scolarité et pour
+études, le cas échéant, transféré au particulier, pour
+l'année, par son conjoint ou conjoint de fait;
+B représente le total des montants suivants pour le
+conjoint ou le conjoint de fait :
+a) le montant pour personnes âgées, pour l'année,
+calculé en vertu du paragraphe (4);
+b) le montant pour revenu de pension, pour
+l'année, calculé en vertu du paragraphe (10);
+c) le montant pour personne déficiente, pour
+l'année, calculé en vertu du paragraphe (11);
+C représente le montant calculé selon la formule
+suivante :
+(D ! E)/0,108
+Dans la présente formule :
+D représente l'impôt qui serait payable en vertu de
+la présente loi par le conjoint ou le conjoint de
+fait, pour l'année, si les seuls montants
+demandés par lui en vertu du présent article
+étaient ceux qui peuvent l'être sous le régime des
+paragraphes (3), (9), (13) et (15.3);
+E représente le moins élevé des montants
+suivants :
+a) le montant pour frais de scolarité et pour
+études du conjoint ou du conjoint de fait, pour
+l'année, déterminé en vertu du paragraphe (14)
+puis multiplié par 0,108;
+b) l'impôt qui serait payable en vertu de la
+présente loi par le conjoint ou le conjoint de
+fait, pour l'année, si les seuls montants
+demandés par lui en vertu du présent article
+étaient ceux qui peuvent l'être sous le régime
+des paragraphes (3) à (13) et (15.3).
+38
+Accessed: 2 Dec. 2026 at 12:45 am CST
+Current from 1 July 2026 to 30 Nov. 2026
+Date de consultation : le 2 déc. 2026 à 00 h 45
+À jour du 1er juill. 2026 au 30 nov. 2026
+
+--- PDF page 53 of 333 ---
+
+Income Tax, C.C.S.M. c. I10
+Part I: Income Tax
+Impôt sur le revenu, c. I10 de la C.P.L.M.
+Partie I : Impôt sur le revenu
+Family tax benefit
+4.6(16.1) Subject to subsection (16.2), an individual may
+claim for a taxation year the amount, if any, by which 9%
+of the individual's income for the year is exceeded by the
+total of $2,065 and the following amounts that apply:
+(a) $2,065, if the individual has claimed an amount
+for the year under subsection (5) (claim re spouse or
+common-law partner) or under subsection (6)
+(eligible dependant amount);
+(b) $2,752 for each dependant in relation to whom
+the individual or the individual's spouse or
+common-law partner was, at any time in the year, an
+eligible individual (as defined in section 122.6 of the
+federal Act), other than a dependant in respect of
+whom an individual has claimed an amount for the
+year under subsection (6) (eligible dependant amount)
+or (7) (infirm dependant amount);
+(c) $2,752 for each dependant in respect of whom the
+individual has claimed an amount for the year under
+subsection (7) (infirm dependant amount);
+(d) $2,065, if the individual was at least 65 years old
+at the end of the year;
+(e) $2,752, if the individual has claimed an amount
+for the year under subsection (11) (disability amount);
+(f) $2,752 for each individual in respect of whom the
+individual has claimed an amount for the year under
+subsection (12) (dependant disability amount);
+(g) $2,752, if the individual has claimed an amount
+for the year under subsection (16) in relation to
+a physical or mental impairment of the individual's
+spouse or common-law partner;
+(h) $2,065, if the individual claimed an amount for
+the year under subsection (16) in relation to an age
+credit deductible under subsection (4) by the
+individual's spouse or common-law partner.
+Prestation fiscale pour les familles
+4.6(16.1) Sous réserve du paragraphe (16.2), le
+particulier peut, pour une année d'imposition, demander
+un montant correspondant à l'excédent éventuel du total
+de 2 065 $ et des montants applicables indiqués
+ci-dessous sur 9 % de son revenu pour l'année :
+a) 2 065 $, s'il a demandé un montant pour l'année en
+vertu du paragraphe (5) ou (6);
+b) 2 752 $, pour chaque personne à charge
+relativement à laquelle lui-même ou son conjoint ou
+conjoint de fait était, à un moment de l'année, un
+particulier admissible au sens de l'article 122.6 de la
+loi fédérale, à l'exclusion d'une personne à charge
+à l'égard de laquelle il a demandé un montant pour
+l'année en vertu du paragraphe (6) ou (7);
+c) 2 752 $, pour chaque personne à charge à l'égard
+de laquelle il a demandé un montant pour l'année en
+vertu du paragraphe (7);
+d) 2 065 $, s'il était âgé d'au moins 65 ans à la fin de
+l'année;
+e) 2 752 $, s'il a demandé un montant pour l'année en
+vertu du paragraphe (11);
+f) 2 752 $, pour chaque particulier à l'égard duquel il
+a demandé un montant pour l'année en vertu du
+paragraphe (12);
+g) 2 752 $, s'il a demandé un montant pour l'année en
+vertu du paragraphe (16) relativement à une
+déficience physique ou mentale de son conjoint ou de
+son conjoint de fait;
+h) 2 065 $, s'il a demandé un montant pour l'année en
+vertu du paragraphe (16) relativement au crédit pour
+personnes âgées déductible en vertu du
+paragraphe (4) par son conjoint ou par son conjoint
+de fait.
+39
+Accessed: 2 Dec. 2026 at 12:45 am CST
+Current from 1 July 2026 to 30 Nov. 2026
+Date de consultation : le 2 déc. 2026 à 00 h 45
+À jour du 1er juill. 2026 au 30 nov. 2026
+
+--- PDF page 54 of 333 ---
+
+Income Tax, C.C.S.M. c. I10
+Part I: Income Tax
+Impôt sur le revenu, c. I10 de la C.P.L.M.
+Partie I : Impôt sur le revenu
+Limitation
+4.6(16.2) In determining the amounts that may be
+included in computing the amount that may be claimed
+under subsection (16.1),
+(a) if two individuals who are spouses or
+common-law partners of each other may otherwise
+include an amount in respect of the same dependant
+for a taxation year, only the individual with the
+greater income for the year may include it;
+(b) if two or more individuals who are not spouses or
+common-law partners of each other may otherwise
+include an amount in respect of the same dependant
+for a taxation year, only one of them may include the
+amount and, if they cannot agree as to who will
+include it, only the individual with the greater income
+for the year may include it;
+(c) if an individual becomes bankrupt in a calendar
+year, the total of the amounts that may be included
+under any provision of subsection (16.1) for the
+individual's taxation years ending in the calendar year
+shall not exceed the total of the amounts that would
+have been included under that provision for the
+calendar year if the individual had not become
+bankrupt; and
+(d) the amount determined for C in the formula in
+subsection (16) shall be applied to reduce the
+amounts included in A and B in that formula in the
+same order in which those amounts must be deducted
+in computing the tax payable under this Act by the
+individual's spouse or common-law partner.
+Restriction
+4.6(16.2) Les règles suivantes sont utilisées aux fins de
+la détermination des montants qui peuvent être demandés
+en vertu du paragraphe (16.1) :
+a) si deux particuliers qui sont des conjoints ou des
+conjoints de fait l'un par rapport à l'autre peuvent par
+ailleurs inclure un montant à l'égard de la même
+personne à charge pour une année d'imposition, seul
+le particulier ayant le revenu le plus élevé pour
+l'année peut l'inclure;
+b) si au moins deux particuliers qui ne sont pas des
+conjoints ni des conjoints de fait l'un par rapport à
+l'autre peuvent par ailleurs inclure un montant à
+l'égard de la même personne à charge pour une année
+d'imposition, seul l'un d'eux peut inclure ce montant
+et, s'ils ne peuvent s'entendre sur celui qui devrait le
+faire, seul le particulier ayant le revenu le plus élevé
+pour l'année peut l'inclure;
+c) si un particulier devient failli au cours d'une année
+civile, le total des montants qui peuvent être inclus en
+vertu du paragraphe (16.1) pour les années
+d'imposition du particulier qui se terminent au cours
+de l'année civile ne peut excéder le total des montants
+qui auraient été inclus en vertu de ce paragraphe pour
+l'année civile si le particulier n'était pas devenu failli;
+d) le montant déterminé pour l'élément C de la
+formule figurant au paragraphe (16) est appliqué à la
+réduction des montants inclus dans les éléments A
+et B de cette formule dans l'ordre dans lequel ces
+montants doivent être déduits aux fins du calcul de
+l'impôt que le conjoint ou le conjoint de fait du
+particulier doit payer en vertu de la présente loi.
+Medical expense amount
+4.6(17) An individual who is entitled to deduct an
+amount under subsection 118.2(1) of the federal Act for
+the taxation year may claim the amount determined by
+the following formula:
+A/P
+Montant pour frais médicaux
+4.6(17) Le particulier qui a le droit de déduire un
+montant en vertu du paragraphe 118.2(1) de la loi
+fédérale pour l'année d'imposition peut demander le
+montant calculé selon la formule suivante :
+A/P
+40
+Accessed: 2 Dec. 2026 at 12:45 am CST
+Current from 1 July 2026 to 30 Nov. 2026
+Date de consultation : le 2 déc. 2026 à 00 h 45
+À jour du 1er juill. 2026 au 30 nov. 2026
+
+--- PDF page 80 of 333 ---
+
+Income Tax, C.C.S.M. c. I10
+Part I: Income Tax
+Impôt sur le revenu, c. I10 de la C.P.L.M.
+Partie I : Impôt sur le revenu
+2. An individual is not eligible for the credit for the
+taxation year if at any time in the year
+(a) they are exempt from tax under
+paragraph 149(1)(a) or (b) of the federal Act
+(employee of a country other than Canada); or
+(b) they are not a Canadian citizen and are on
+active military service as a member of the
+armed forces of a country other than Canada,
+or are a member of the family of such an
+individual and reside with that individual.
+3. An individual is not eligible for the credit for the
+year if they were, throughout the taxation year, the
+cohabiting spouse or common-law partner of
+another individual who claimed the credit for the
+year or any part of the year.
+4. An individual is not eligible for the credit for a
+residential dwelling unit for any period for which
+any other individual claims a homeowners
+affordability tax credit for that dwelling unit.
+5. An individual is not eligible for the credit for any
+period during which neither the individual nor their
+spouse or common-law partner owns the
+individual's principal residence.
+2. Il n'y est pas admissible s'il répond, à tout moment
+au cours de l'année d'imposition, à un des critères
+suivants :
+a) il est exempté de l'impôt en vertu de
+l'alinéa 149(1)a) ou b) de la loi fédérale;
+b) il n'est pas citoyen canadien et est en
+service militaire actif à titre de membre des
+forces armées d'un autre pays que le Canada,
+ou est membre de la famille d'un tel particulier
+et réside avec lui.
+3. Il n'y est pas admissible pour l'année d'imposition
+s'il était, pendant toute l'année, le conjoint ou
+conjoint de fait visé d'un autre particulier qui a
+demandé le crédit à l'égard de la totalité ou d'une
+partie de l'année.
+4. Il n'y est pas admissible à l'égard d'une unité
+résidentielle pour toute période visée par la
+demande de crédit d'impôt pour l'abordabilité
+visant les propriétaires de leur habitation d'un autre
+particulier concernant la même unité.
+5. Il n'y est pas admissible pour toute période pendant
+laquelle sa résidence principale n'appartient ni à lui
+ni à son conjoint ou conjoint de fait.
+Homeowners affordability tax credit
+5.4(2) An individual's homeowners affordability tax
+credit for a taxation year is the amount, if any, by which
+(a) the lesser of the individual's eligible school taxes
+for the taxation year and the amount determined by
+the following formula:
+$1,600 × De/Dy
+In this formula,
+De is the number of days in the taxation year during
+which the individual is eligible for the credit,
+Dy is the number of days in the taxation year;
+exceeds
+Crédit d'impôt pour l'abordabilité visant les
+propriétaires de leur habitation
+5.4(2) Le crédit d'impôt pour l'abordabilité visant les
+propriétaires de leur habitation d'un particulier pour une
+année d'imposition représente l'excédent éventuel :
+a) des taxes scolaires admissibles du particulier pour
+l'année d'imposition ou, si elle est inférieure, de la
+somme calculée au moyen de la formule suivante :
+1 600 $ × De/Dy
+Dans la présente formule :
+De représente le nombre de jours dans l'année
+d'imposition pendant lesquels le particulier est
+admissible au crédit,
+66
+Accessed: 2 Dec. 2026 at 12:45 am CST
+Current from 1 July 2026 to 30 Nov. 2026
+Date de consultation : le 2 déc. 2026 à 00 h 45
+À jour du 1er juill. 2026 au 30 nov. 2026
+
+--- PDF page 81 of 333 ---
+
+Income Tax, C.C.S.M. c. I10
+Part I: Income Tax
+Impôt sur le revenu, c. I10 de la C.P.L.M.
+Partie I : Impôt sur le revenu
+(b) the total of all amounts each of which is the
+school tax reduction given in respect of a principal
+residence of the individual for the taxation year or a
+part of the taxation year.
+S.M. 2000, c. 39, s. 29; S.M. 2001, c. 41, s. 21; S.M. 2002, c. 19, s. 23;
+S.M. 2003, c. 4, s. 41; S.M. 2007, c. 6, s. 34; S.M. 2008, c. 3, s. 23;
+S.M. 2009, c. 26, s. 20; S.M. 2011, c. 41, s. 16; S.M. 2012, c. 1, s. 23;
+S.M. 2014, c. 35, s. 36; S.M. 2015, c. 40, s. 10; S.M. 2017, c. 40, s. 27;
+S.M. 2018, c. 34, s. 6; S.M. 2021, c. 55, s. 10; S.M. 2022, c. 45, s. 11;
+S.M. 2024, c. 35, s. 18; S.M. 2025, c. 48, s. 18; S.M. 2026, c. 44, s. 3.
+Dy représente le nombre de jours dans l'année
+d'imposition;
+b) sur le total des sommes correspondant à la
+réduction des taxes scolaires à l'égard de la résidence
+principale du particulier pour l'année d'imposition ou
+toute partie de l'année d'imposition.
+L.M. 2000, c. 39, art. 29; L.M. 2001, c. 41, art. 21; L.M. 2003, c. 4,
+art. 41; L.M. 2006, c. 24, art. 36; L.M. 2007, c. 6, art. 34; L.M. 2008, c. 3,
+art. 23; L.M. 2009, c. 26, art. 20; L.M. 2011, c. 41, art. 16; L.M. 2014,
+c. 35, art. 36; L.M. 2015, c. 40, art. 10; L.M. 2017, c. 40, art. 27;
+L.M. 2018, c. 34, art. 6; L.M. 2021, c. 55, art. 10; L.M. 2022, c. 45,
+art. 11; L.M. 2024, c. 35, art. 18; L.M. 2025, c. 48, art. 18; L.M. 2026,
+c. 44, art. 3.
+5.5 [Repealed]
+S.M. 2000, c. 39, s. 29; S.M. 2012, c. 1, s. 24; S.M. 2014, c. 35, s. 37;
+S.M. 2015, c. 40, s. 11; S.M. 2016, c. 10, s. 12; S.M. 2021, c. 55, s. 11;
+S.M. 2022, c. 45, s. 12; S.M. 2024, c. 35, s. 19.
+5.5 [Abrogé]
+L.M. 2000, c. 39, art. 29; L.M. 2012, c. 1, art. 24; L.M. 2014, c. 35,
+art. 37; L.M. 2015, c. 40, art. 11; L.M. 2016, c. 10, art. 12; L.M. 2017,
+c. 40, art. 28; L.M. 2021, c. 55, art. 11; L.M. 2022, c. 45, art. 12;
+L.M. 2024, c. 35, art. 19.
+Eligibility for seniors school tax rebate
+5.5.1(1) An individual whose principal residence is
+owned by them or their spouse or common-law partner is
+eligible for the seniors school tax rebate for a taxation
+year if
+(a) the individual is eligible for the homeowners
+affordability tax credit under section 5.4 in relation to
+the residence for any part of the taxation year; and
+(b) the individual or their cohabiting spouse or
+common-law partner is at least 65 years of age at the
+end of the taxation year.
+Admissibilité au remboursement de l'impôt sur le
+revenu aux personnes âgées au titre de la taxe scolaire
+5.5.1(1) Le particulier dont la résidence principale lui
+appartient ou appartient à son conjoint ou conjoint de fait
+est admissible au remboursement de l'impôt sur le revenu
+aux personnes âgées au titre de la taxe scolaire pour une
+année d'imposition dans le cas suivant :
+a) le particulier est admissible au crédit d'impôt pour
+l'abordabilité visant les propriétaires de leur
+habitation sous le régime de l'article 5.4 relativement
+à la résidence pour toute partie de l'année
+d'imposition;
+b) le particulier ou son conjoint ou conjoint de fait
+visé est âgé d'au moins 65 ans à la fin de l'année
+d'imposition.
+Seniors school tax rebate
+5.5.1(2) An individual's seniors school tax rebate for a
+taxation year is the amount determined by the following
+formula:
+(A ! .01B) × De/Dy
+Remboursement
+5.5.1(2) Le remboursement de l'impôt sur le revenu aux
+personnes âgées au titre de la taxe scolaire auquel a droit
+un particulier correspond au montant calculé au moyen
+de la formule suivante :
+(A ! 0,01B) × De/Dy
+67
+Accessed: 2 Dec. 2026 at 12:45 am CST
+Current from 1 July 2026 to 30 Nov. 2026
+Date de consultation : le 2 déc. 2026 à 00 h 45
+À jour du 1er juill. 2026 au 30 nov. 2026
+
+--- PDF page 82 of 333 ---
+
+Income Tax, C.C.S.M. c. I10
+Part I: Income Tax
+Impôt sur le revenu, c. I10 de la C.P.L.M.
+Partie I : Impôt sur le revenu
+In this formula,
+A is the lesser of
+(a) $235, and
+(b) the amount, if any, by which
+(i) the individual's eligible school taxes for the
+year,
+exceeds the total of
+(ii) the homeowners affordability tax credit
+that could be claimed for that taxation year by
+the individual or the individual's cohabiting
+spouse or common-law partner in respect of
+the individual's principal residence, and
+(iii) the school tax reduction given in respect
+of a principal residence of the individual for
+the year or part of the year;
+B is the amount, if any, by which the individual's family
+income for the taxation year exceeds $40,000;
+De is the number of days in the taxation year during
+which the individual is eligible for the homeowners
+affordability tax credit; and
+Dy is the number of days in the taxation year.
+S.M. 2016, c. 10, s. 13; S.M. 2017, c. 40, s. 29; S.M. 2018, c. 34, s. 7;
+S.M. 2020, c. 21, s. 20; S.M. 2021, c. 55, s. 12; S.M. 2022, c. 45, s. 13;
+S.M. 2024, c. 35, s. 20; S.M. 2025, c. 48, s. 19.
+Dans la présente formule :
+A représente le moins élevé des montants suivants :
+a) 235 $;
+b) l'excédent, le cas échéant :
+(i) des taxes scolaires admissibles du
+particulier pour l'année d'imposition,
+sur la somme des éléments suivants :
+(ii) le crédit d'impôt pour l'abordabilité visant
+les propriétaires de leur habitation que le
+particulier ou son conjoint ou conjoint de fait
+visé pourrait demander pour l'année
+d'imposition en question à l'égard de la
+résidence principale du particulier,
+(iii) la réduction des taxes scolaires à l'égard
+de la résidence principale du particulier pour la
+totalité ou une partie de l'année;
+B représente l'excédent, le cas échant, du revenu
+familial du particulier pour l'année d'imposition
+sur 40 000 $;
+De représente le nombre de jours dans l'année
+d'imposition pendant lesquels le particulier est
+admissible au crédit d'impôt pour l'abordabilité visant
+les propriétaires de leur habitation;
+Dy représente le nombre de jours dans l'année
+d'imposition.
+L.M. 2016, c. 10, art. 13; L.M. 2017, c. 40, art. 29; L.M. 2018, c. 34,
+art. 7; L.M. 2020, c. 21, art. 20; L.M. 2021, c. 55, art. 12; L.M. 2024,
+c. 35, art. 20; L.M. 2025, c. 48, art. 19.
+School tax reduction
+5.6(1) Subject to subsection (1.1), the school taxes
+imposed for a calendar year in respect of the principal
+residence of an individual who is, or whose spouse or
+common-law partner is, its assessed owner are to be
+reduced by the lesser of
+(a) $1,600; and
+Réduction des taxes scolaires
+5.6(1) Sous réserve du paragraphe (1.1), les taxes
+scolaires imposées pour une année civile à l'égard de la
+résidence principale d'un particulier qui est le propriétaire
+à qui les taxes ont été imposées, ou dont le conjoint ou le
+conjoint de fait l'est, sont réduites du moins élevé des
+montants suivants :
+a) 1 600 $;
+68
+Accessed: 2 Dec. 2026 at 12:45 am CST
+Current from 1 July 2026 to 30 Nov. 2026
+Date de consultation : le 2 déc. 2026 à 00 h 45
+À jour du 1er juill. 2026 au 30 nov. 2026
+
+--- PDF page 89 of 333 ---
+
+Income Tax, C.C.S.M. c. I10
+Part I: Income Tax
+Impôt sur le revenu, c. I10 de la C.P.L.M.
+Partie I : Impôt sur le revenu
+4. An individual is not eligible for the credit for any
+period during which the individual does not have
+a rented residence.
+4. Il n'y est pas admissible pour toute période pendant
+laquelle il n'a aucune résidence louée.
+Renters affordability tax credit
+5.6.1(3) Subject to subsection (4), an individual's
+renters affordability tax credit for a taxation year is the
+lesser of
+(a) the individual's eligible rental cost for the year;
+and
+(b) the amount determined by the following formula:
+$625 × M/12
+In this formula, M is the number of months in the
+year that the individual is eligible for the credit.
+Crédit d'impôt pour l'abordabilité visant les
+locataires
+5.6.1(3) Sous réserve du paragraphe (4), le crédit
+d'impôt pour l'abordabilité visant les locataires d'un
+particulier à l'égard d'une année d'imposition correspond
+à la moins élevée des sommes suivantes :
+a) ses frais de loyer admissibles pour l'année;
+b) la somme calculée au moyen de la formule
+suivante :
+625 $ × M/12
+Dans la présente formule, M représente le nombre de
+mois dans l'année pendant lesquels le particulier est
+admissible au crédit.
+Renters affordability tax credit for seniors
+5.6.1(4) If an individual or their cohabiting spouse or
+common-law partner is at least 65 years of age at the end
+of a taxation year, the individual's renters affordability
+tax credit for the taxation year is the lesser of the
+individual's eligible rental cost for the year and the
+amount determined by the following formula:
+($982.14 ! A) × M/12
+In this formula,
+A is the lesser of $357.14 and 0.8929% of the
+individual's family income for the year;
+M is the number of months in the year that the individual
+is eligible for the credit.
+Crédit d'impôt pour l'abordabilité visant les
+locataires à l'intention des personnes âgées
+5.6.1(4) Le crédit d'impôt pour l'abordabilité visant les
+locataires auquel a droit pour une année d'imposition un
+particulier âgé d'au moins 65 ans, ou dont le conjoint ou
+conjoint de fait visé a atteint cet âge, à la fin de l'année
+d'imposition correspond aux frais de loyer admissibles du
+particulier ou, si elle est inférieure, à la somme calculée
+au moyen de la formule suivante :
+(982,14 $ ! A) × M/12
+Dans la présente formule :
+A représente 357,14 $ ou, si elle est inférieure, la
+somme correspondant à 0,8929 % du revenu familial
+du particulier pour l'année;
+M représente le nombre de mois dans l'année pendant
+lesquels le particulier est admissible au crédit.
+75
+Accessed: 2 Dec. 2026 at 12:45 am CST
+Current from 1 July 2026 to 30 Nov. 2026
+Date de consultation : le 2 déc. 2026 à 00 h 45
+À jour du 1er juill. 2026 au 30 nov. 2026
+
+--- PDF page 90 of 333 ---
+
+Income Tax, C.C.S.M. c. I10
+Part I: Income Tax
+Impôt sur le revenu, c. I10 de la C.P.L.M.
+Partie I : Impôt sur le revenu
+Interpretation of "month"
+5.6.1(5) For the purpose of subsections (3) and (4), a
+month means a calendar month more than half of the
+days of which the individual is eligible to claim the
+renters affordability tax credit with respect to a residence.
+S.M. 2022, c. 45, s. 14; S.M. 2024, c. 35, s. 23; S.M. 2025, c. 48, s. 21;
+S.M. 2026, c. 44, s. 5.
+Sens de « mois »
+5.6.1(5) Tout mois civil au cours duquel le particulier
+a été admissible au crédit d'impôt pour l'abordabilité
+visant les locataires à l'égard d'une résidence pendant
+plus de la moitié des jours constitue un mois aux fins des
+paragraphes (3) et (4).
+L.M. 2022, c. 45, art. 14; L.M. 2024, c. 35, art. 23; L.M. 2025, c. 48,
+art. 21; L.M. 2026, c. 44, art. 5.
+Personal Tax Credit Crédit d'impôt personnel
+Eligibility for personal tax credit
+5.7(1) An individual who resides in Manitoba on the
+last day of a taxation year is eligible for a personal tax
+credit for the year unless
+(a) the individual is
+(i) less than 16 years old at the end of the year,
+(ii) exempt from tax under paragraph 149(1)(a)
+or (b) of the federal Act (employee of a country
+other than Canada), or
+(iii) not a Canadian citizen and is on active
+military service as a member of the armed forces
+of a country other than Canada, or a member of
+the family of such an individual and reside with
+that individual;
+(b) another taxpayer claims an amount for the year in
+respect of the individual under subsection 4.6(5), (6),
+(7), (11), (12) or (16);
+(c) the individual is an inmate of a correctional
+facility or penitentiary on the last day of the year and
+has been an inmate of one or more such institutions
+for a total of at least six months during the year; or
+(d) the individual is less than 19 years old at the
+end of the year and is not a parent, does not have
+a spouse or common-law partner and is not eligible
+for a homeowners affordability tax credit under
+section 5.4 for the year.
+Admissibilité au crédit d'impôt personnel
+5.7(1) Le particulier qui réside au Manitoba le dernier
+jour d'une année d'imposition est admissible à un crédit
+d'impôt personnel pour l'année, sauf si, selon le cas :
+a) il répond à un des critères suivants :
+(i) il est âgé de moins de 16 ans à la fin de l'année,
+(ii) il est exempté de l'impôt en vertu de
+l'alinéa 149(1)a) ou b) de la loi fédérale,
+(iii) il n'est pas citoyen canadien et est en service
+militaire actif à titre de membre des forces armées
+d'un autre pays que le Canada, ou est membre de
+la famille d'un tel particulier et réside avec lui;
+b) un autre contribuable demande un montant pour
+l'année à l'égard du particulier en vertu du
+paragraphe 4.6(5), (6), (7), (11), (12) ou (16);
+c) il est un détenu d'un établissement correctionnel ou
+d'un pénitencier le dernier jour de l'année et a été un
+détenu d'au moins un de ces établissements pendant
+un total d'au moins six mois au cours de l'année;
+d) il a moins de 19 ans à la fin de l'année, n'a pas
+d'enfant ou de conjoint ou de conjoint de fait et n'est
+pas admissible à un crédit d'impôt pour l'abordabilité
+visant les propriétaires de leur habitation pour l'année
+sous le régime de l'article 5.4.
+76
+Accessed: 2 Dec. 2026 at 12:45 am CST
+Current from 1 July 2026 to 30 Nov. 2026
+Date de consultation : le 2 déc. 2026 à 00 h 45
+À jour du 1er juill. 2026 au 30 nov. 2026
+
+--- PDF page 91 of 333 ---
+
+Income Tax, C.C.S.M. c. I10
+Part I: Income Tax
+Impôt sur le revenu, c. I10 de la C.P.L.M.
+Partie I : Impôt sur le revenu
+Personal tax credit
+5.7(2) Subject to subsection (5), an individual's
+personal tax credit for a taxation year is the amount
+determined by the following formula:
+A ! B
+In this formula,
+A is the total of the following amounts that apply:
+(a) $195;
+(b) $195, if the individual has claimed an amount
+for the year
+(i) in respect of a spouse or common-law
+partner under subsection 4.6(5), or
+(ii) in respect of a dependant under
+subsection 4.6(6);
+(c) $62 for each dependant in respect of whom the
+individual has claimed an amount for the year
+under subsection 4.6(7);
+(d) $26 for each qualified dependant, other than a
+dependant in relation to whom the individual has
+claimed an amount under clause (b) or (c), in
+relation to whom the individual is an eligible
+individual (as defined in section 122.6 of the
+federal Act) at any time in the year;
+(e) $113 in each of the following cases:
+(i) the individual is at least 65 years old at the
+end of the year,
+(ii) the individual has claimed an amount for
+the year under subsection 4.6(11),
+(iii) the individual has claimed an amount for
+the year under subsection 4.6(12) in relation to
+a dependant's impairment,
+(iv) the individual has claimed an amount for
+the year under subsection 4.6(16) in relation to
+a physical or mental impairment of the
+individual's spouse or common-law partner,
+Crédit d'impôt personnel
+5.7(2) Sous réserve du paragraphe (5), le crédit
+d'impôt personnel d'un particulier pour une année
+d'imposition correspond au montant calculé selon la
+formule suivante :
+A ! B
+Dans la présente formule :
+A représente le total de ceux des montants suivants qui
+s'appliquent :
+a) 195 $;
+b) 195 $, si le particulier a demandé un montant
+pour l'année :
+(i) soit à l'égard d'un conjoint ou d'un conjoint
+de fait en vertu du paragraphe 4.6(5),
+(ii) soit à l'égard d'une personne à charge en
+vertu du paragraphe 4.6(6);
+c) 62 $, pour chaque personne à charge à l'égard
+de laquelle le particulier a demandé un montant
+pour l'année en vertu du paragraphe 4.6(7);
+d) 26 $, pour chaque personne à charge
+admissible, à l'exclusion d'une personne à charge
+à l'égard de laquelle le particulier a demandé un
+montant en vertu de l'alinéa b) ou c), et
+relativement à laquelle le particulier est un
+particulier admissible au sens de l'article 122.6 de
+la loi fédérale à un moment donné de l'année;
+e) 113 $, dans chacun des cas suivants :
+(i) le particulier a au moins 65 ans à la fin de
+l'année,
+(ii) le particulier a demandé un montant pour
+l'année en vertu du paragraphe 4.6(11),
+(iii) le particulier a demandé un montant pour
+l'année en vertu du paragraphe 4.6(12)
+relativement à la déficience d'une personne à
+charge,
+77
+Accessed: 2 Dec. 2026 at 12:45 am CST
+Current from 1 July 2026 to 30 Nov. 2026
+Date de consultation : le 2 déc. 2026 à 00 h 45
+À jour du 1er juill. 2026 au 30 nov. 2026
+
+--- PDF page 92 of 333 ---
+
+Income Tax, C.C.S.M. c. I10
+Part I: Income Tax
+Impôt sur le revenu, c. I10 de la C.P.L.M.
+Partie I : Impôt sur le revenu
+(v) the individual has claimed an amount for
+the year under subsection 4.6(16) in relation to
+an age credit deductible under
+subsection 4.6(4) by the individual's spouse or
+common-law partner; and
+B is 1% of the individual's family income for the year.
+(iv) le particulier a demandé un montant pour
+l'année en vertu du paragraphe 4.6(16)
+relativement à une déficience physique ou
+mentale de son conjoint ou de son conjoint de
+fait,
+(v) le particulier a demandé un montant pour
+l'année en vertu du paragraphe 4.6(16)
+relativement au crédit pour personnes âgées
+déductible en vertu du paragraphe 4.6(4) par
+son conjoint ou par son conjoint de fait;
+B représente 1 % du revenu familial du particulier pour
+l'année.
+5.7(2.1) [Repealed] S.M. 2024, c. 35, s. 24. 5.7(2.1) [Abrogé] L.M. 2024, c. 35, art. 24.
+Limitation
+5.7(3) In determining the amounts that may be
+included in the total for A in the formula under
+subsection (2),
+(a) if two or more individuals could, but for
+subsection 4.6(16.2), claim an amount for the year
+under subsection 4.6(16.1) in respect of the same
+dependant, only the individual who claims an amount
+under subsection 4.6(16.1) in respect of the
+dependant may include an amount in respect of the
+dependant; and
+(b) the amount determined for C in the formula in
+subsection 4.6(16) shall be applied to reduce the
+amounts included in A and B in that formula in the
+same order in which those amounts must be deducted
+in computing the tax payable under this Act by the
+individual's spouse or common-law partner.
+Restriction
+5.7(3) Les règles suivantes sont utilisées aux fins de
+la détermination des montants qui peuvent être inclus
+dans le total de l'élément A de la formule figurant au
+paragraphe (2) :
+a) dans le cas où au moins deux particuliers
+pourraient, sans le paragraphe 4.6(16.2), demander un
+montant en vertu du paragraphe 4.6(16.1) à l'égard de
+la même personne à charge, seul le particulier qui
+demande un montant en vertu de ce paragraphe à
+l'égard de la personne à charge peut inclure un
+montant à l'égard de celle-ci;
+b) le montant déterminé pour l'élément C de la
+formule figurant au paragraphe 4.6(16) est appliqué
+à la réduction des montants inclus dans les
+éléments A et B de cette formule dans l'ordre dans
+lequel ces montants doivent être déduits aux fins du
+calcul de l'impôt que le conjoint ou le conjoint de fait
+du particulier doit payer en vertu de la présente loi.
+Further limitation re certain dependants
+5.7(4) No amount may be included in subsection (2)
+for a taxation year in respect of a dependant who
+(a) has received, or whose cohabiting spouse or
+common-law partner has received, during the year a
+social assistance payment referred to in
+paragraph 56(1)(u) of the federal Act; or
+Restriction supplémentaire s'appliquant à certaines
+personnes à charge
+5.7(4) Il est interdit d'inclure un montant en vertu du
+paragraphe (2) pour une année d'imposition à l'égard
+d'une personne à charge qui :
+78
+Accessed: 2 Dec. 2026 at 12:45 am CST
+Current from 1 July 2026 to 30 Nov. 2026
+Date de consultation : le 2 déc. 2026 à 00 h 45
+À jour du 1er juill. 2026 au 30 nov. 2026
+
+--- PDF page 93 of 333 ---
+
+Income Tax, C.C.S.M. c. I10
+Part I: Income Tax
+Impôt sur le revenu, c. I10 de la C.P.L.M.
+Partie I : Impôt sur le revenu
+(b) is an inmate referred to in clause (1)(c). a) a reçu au cours de l'année une prestation
+d'assistance sociale que vise l'alinéa 56(1)u) de la loi
+fédérale ou dont le conjoint ou conjoint de fait visé a
+reçu une telle prestation au cours de l'année;
+b) est un détenu que vise l'alinéa (1)c).
+Alternate personal tax credit claimable by only one
+spouse or partner
+5.7(5) If on the last day of a taxation year an
+individual is married to, or in a common-law partnership
+with, another individual who, though entitled to do so,
+claims neither a homeowners affordability tax credit nor
+a personal tax credit for the year under subsection 5(1),
+the individual's personal tax credit for the year is the
+amount determined by the following formula:
+B + C ! D
+In this formula,
+B is the amount that would be determined for the
+individual for A in the formula under subsection (2)
+if the description of A were read without reference to
+subclauses (b)(i) and (e)(iv) and (v);
+C is the amount that would be determined for the
+individual's spouse or common-law partner for A in
+the formula under subsection (2) if the description
+of A were read without reference to subclauses (b)(i)
+and (e)(iv) and (v); and
+D is 1% of the individual's family income for the year.
+S.M. 2000, c. 39, s. 29; S.M. 2001, c. 41, s. 23; S.M. 2002, c. 19, s. 24;
+S.M. 2003, c. 4, s. 42; S.M. 2006, c. 24, s. 37; S.M. 2008, c. 3, s. 24;
+S.M. 2010, c. 29, s. 17; S.M. 2022, c. 45, s. 15; S.M. 2024, c. 35, s. 24;
+S.M. 2026, c. 44, s. 6.
+Crédit d'impôt personnel ne pouvant être demandé
+que par un des conjoints ou conjoints de fait
+5.7(5) Le crédit d'impôt personnel du particulier qui,
+le dernier jour d'une année d'imposition, est marié ou se
+trouve dans une union de fait avec un autre particulier
+qui, même s'il y a droit, ne demande aucun crédit d'impôt
+pour l'abordabilité visant les propriétaires de leur
+habitation ni aucun crédit d'impôt personnel pour l'année
+sous le régime du paragraphe 5(1) correspond au montant
+calculé selon la formule suivante :
+B + C ! D
+Dans la présente formule :
+B représente le montant qui serait calculé pour le
+particulier à l'égard de l'élément A de la formule
+figurant au paragraphe (2) si étaient supprimés les
+sous-alinéas b)(i) ainsi que e)(iv) et (v) dans la
+description de cet élément;
+C représente le montant qui serait calculé pour le
+conjoint ou le conjoint de fait du particulier à l'égard
+de l'élément A de la formule figurant au
+paragraphe (2) si étaient supprimés les
+sous-alinéas b)(i) ainsi que e)(iv) et (v) dans la
+description de cet élément;
+D représente 1 % du revenu familial du particulier pour
+l'année.
+L.M. 2000, c. 39, art. 29; L.M. 2001, c. 41, art. 23; L.M. 2002, c. 19,
+art. 24; L.M. 2003, c. 4, art. 42; L.M. 2006, c. 24, art. 37; L.M. 2007, c. 6,
+art. 36; L.M. 2008, c. 3, art. 24; L.M. 2010, c. 29, art. 17; L.M. 2017,
+c. 40, art. 31; L.M. 2022, c. 45, art. 15; L.M. 2024, c. 35, art. 24;
+L.M. 2026, c. 44, art. 6.
+5.8 [Repealed]
+S.M. 2000, c. 39, s. 29; S.M. 2001, c. 41, s. 24; S.M. 2002, c. 19, s. 25.
+5.8 [Abrogé]
+L.M. 2000, c. 39, art. 29; L.M. 2001, c. 41, art. 24; L.M. 2002, c. 19,
+art. 25.
+79
+Accessed: 2 Dec. 2026 at 12:45 am CST
+Current from 1 July 2026 to 30 Nov. 2026
+Date de consultation : le 2 déc. 2026 à 00 h 45
+À jour du 1er juill. 2026 au 30 nov. 2026
