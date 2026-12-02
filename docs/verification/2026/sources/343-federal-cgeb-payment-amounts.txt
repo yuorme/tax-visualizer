@@ -1,0 +1,15 @@
+Title: CRA Canada Groceries and Essentials Benefit payment amounts
+URL: https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/how-much/payment-amounts.html
+Fetched: 2026-12-01
+SHA-256 of the original: a4a30f8572eee164c4ad602521cd53d7e15ba5e67c5ba84b153b31c53a7c7922
+Publication date modified: 2026-06-08
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Payment amounts
+
+Base year | Amount for an eligible individual | Amount for an eligible spouse | Amount for each eligible child under 19 | Amount for the first eligible child in a single parent family | Additional amount for single individual | Phase-in threshold for the additional amount for single individual without children | Phase-out threshold
+2025 (July 2026 - June 2027) | $445 | $445 | $234 | $445 | $234 | $11,564 | $46,432
+2024 (July 2025 - June 2026) | $349 | $349 | $184 | $349 | $184 | $11,337 | $45,521
+2023 (July 2024 - June 2025) | $340 | $340 | $179 | $340 | $179 | $11,039 | $44,324
+2022 (July 2023 - June 2024) | $325 | $325 | $171 | $325 | $171 | $10,544 | $42,335

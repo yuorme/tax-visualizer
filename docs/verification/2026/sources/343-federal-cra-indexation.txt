@@ -1,0 +1,207 @@
+Title: CRA federal indexation and tax and benefit amounts, 2024–2027
+URL: https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html
+Fetched: 2026-12-01
+SHA-256 of the original: c587bb62eefa0f4dd80a3109c3bc87a73f01c32572dba7fb2ac2a5c83c8df2fc
+Publication date modified: 2026-11-26
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Indexation adjustment for personal income tax and benefit amounts
+
+Each year, certain personal income tax and benefit amounts are indexed to inflation using the Consumer Price Index data as reported by Statistics Canada.
+
+Increases to tax bracket thresholds, amounts relating to non-refundable credits, and most other amounts below take effect on January 1 of the applicable year.
+
+Increases in amounts for certain income-tested benefits like the Canada Groceries and Essentials Benefit (formerly goods and services tax/harmonized sales tax credit), the Canada child benefit and Child disability benefit, take effect on July 1 to coincide with the beginning of the program year for payments of these benefits. For more information on the benefit years and benefit or credit payments see Tax credits and benefits for individuals - Canada.ca.
+
+The following chart provides the indexed amounts for four tax years based on the announced personal income tax and benefit commitments to date.
+
+Indexation increase per year
+Description | 2027 | 2026 | 2025 | 2024
+Indexation increase | 2.6 % | 2.0 % | 2.7% | 4.7%
+
+Tax bracket thresholds
+Description | 2027 | 2026 | 2025 | 2024
+Taxable income above which the 20.5% bracket begins | $60,044 | $58,523 | $57,375 | $55,867
+Taxable income above which the 26% bracket begins | $120,088 | $117,045 | $114,750 | $111,733
+Taxable income above which the 29% bracket begins | $186,157 | $181,440 | $177,882 | $173,205
+Taxable income above which the 33% bracket begins | $265,203 | $258,482 | $253,414 | $246,752
+
+Amounts relating to non-refundable tax credits
+Description | 2027 | 2026 | 2025 | 2024
+Basic personal amount for individuals whose net income for the year is greater than or equal to the amount at which the 33% tax bracket begins | $15,214 | $14,829 | $14,538 | $14,156
+Maximum enhanced amount of the basic personal amount for individuals whose net income for the year is less than the amount at which the 33% tax bracket begins | $1,665 | $1,623 | $1,591 | $1,549
+Basic personal amount (maximum) for individuals whose net income for the year is less than or equal to the amount at which the 29% tax bracket begins | $16,879 | $16,452 | $16,129 | $15,705
+Spouse or common-law partner amount (maximum) for individuals whose net income for the year is greater than the amount at which the 33% tax bracket begins | $15,214 | $14,829 | $14,538 | $14,156
+Spouse or common-law partner amount (maximum) for individuals whose net income for the year is less than or equal to the amount at which the 29% tax bracket begins | $16,879 | $16,452 | $16,129 | $15,705
+Spouse or common-law partner amount for individuals whose net income for the year is greater than or equal to the amount at which the 33% tax bracket begins (maximum if eligible for the Canada caregiver amount for a dependent spouse or common-law partner) | $18,026 | $17,569 | $17,225 | $16,772
+Spouse or common-law partner amount for individuals whose net income for the year is less than or equal to the amount at which the 29% tax bracket begins (maximum if eligible for the Canada caregiver amount for a dependent spouse or common-law partner) | $19,691 | $19,192 | $18,816 | $18,321
+Amount for an eligible dependant (maximum) for individuals whose net income for the year is greater than or equal to the amount at which the 33% tax bracket begins | $15,214 | $14,829 | $14,538 | $14,156
+Amount for an eligible dependant (maximum) for individuals whose net income for the year is less than or equal to the amount at which the 29% tax bracket begins | $16,879 | $16,452 | $16,129 | $15,705
+Amount for an eligible dependant for individuals whose net income for the year is greater than or equal to the amount at which the 33% tax bracket begins (maximum if eligible for the Canada caregiver amount for a dependant) | $18,026 | $17,569 | $17,225 | $16,772
+Amount for an eligible dependant for individuals whose net income for the year is less than or equal to the amount at which the 29% tax bracket begins (maximum if eligible for the Canada caregiver amount for a dependant) | $19,691 | $19,192 | $18,816 | $18,321
+Canada caregiver amount for children under age 18, a dependant spouse or common-law partner, an eligible dependant | $2,812 | $2,740 | $2,687 | $2,616
+Age amount | $9,448 | $9,208 | $9,028 | $8,790
+Net income threshold for age amount | $47,639 | $46,432 | $45,522 | $44,325
+Canada employment amount (maximum) | $1,540 | $1,501 | $1,471 | $1,433
+Canada caregiver amount for other infirm dependants age 18 or older (maximum amount) | $9,001 | $8,773 | $8,601 | $8,375
+Net income threshold for Canada caregiver amount | $21,136 | $20,601 | $20,197 | $19,666
+Disability amount | $10,610 | $10,341 | $10,138 | $9,872
+Supplement for children with disabilities (maximum) | $6,189 | $6,032 | $5,914 | $5,758
+Threshold relating to allowable child care and attendant care expenses | $3,625 | $3,533 | $3,464 | $3,373
+Adoption expenses (maximum per adoption) | $20,491 | $19,972 | $19,580 | $19,066
+Medical expense tax credit (3% of net income ceiling) | $2,966 | $2,890 | $2,834 | $2,759
+
+Refundable medical expense supplement
+Description | 2027 | 2026 | 2025 | 2024
+Maximum supplement | $1,574 | $1,534 | $1,504 | $1,464
+Minimum earnings threshold | $4,595 | $4,478 | $4,390 | $4,275
+Family net income threshold | $34,843 | $33,960 | $33,294 | $32,419
+
+Old age security repayment
+Description | 2027 | 2026 | 2025 | 2024
+Old age security repayment threshold | $97,801 | $95,323 | $93,454 | $90,997
+
+Certain board and lodging allowances paid to players on sports teams or members of recreation programs
+Description | 2027 | 2026 | 2025 | 2024
+Income exclusion (maximum per month) | $462 | $450 | $441 | $430
+
+Tradesperson’s tools deduction
+Description | 2027 | 2026 | 2025 | 2024
+Threshold amount relating to cost of eligible tools | $1,540 | $1,501 | $1,471 | $1,433
+
+Labour mobility deduction Footnote 1
+Description | 2027 | 2026 | 2025 | 2024
+Maximum per-year deduction | $10,260 | $10,000 | $4,000 | $4,000
+
+Advanced life deferred annuities (ALDA) Footnote 2
+Description | 2027 | 2026 | 2025 | 2024
+Lifetime dollar limit | $190,000 | $180,000 | $180,000 | $170,000
+
+Canada training credit (CTC) Footnote 3
+Description | 2027 | 2026 | 2025 | 2024
+Minimum working income threshold | $12,371 | $12,058 | $11,821 | $11,511
+Maximum net income | $181,440 | $177,882 | $173,205 | $165,430
+
+Canada Groceries and Essentials Benefit (formerly Goods and services tax/harmonized sales tax credit) Footnote 4
+Description | 2027 | 2026 | 2025 | 2024
+Adult maximum | $457 | $445 | $349 | $340
+Child maximum | $240 | $234 | $184 | $179
+Single supplement | $240 | $234 | $184 | $179
+Phase-in threshold for the single supplement | $11,865 | $11,564 | $11,337 | $11,039
+Family net income at which credit begins to phase out | $47,639 | $46,432 | $45,521 | $44,324
+
+Tax-free savings account (TFSA)
+Description | 2027 | 2026 | 2025 | 2024
+Annual TFSA dollar limit Footnote 5 | $7,500 | $7,000 | $7,000 | $7,000
+
+Lifetime capital gains exemption for qualified farm or fishing property and qualified small business corporation shares Footnote 6
+Description | 2027 | 2026 | 2025 | 2024
+Exemption limit | $1,308,150 | $1,275,000 | $1,250,000 | Footnote 6
+Exemption limit – before June 25, 2024 | NA | NA | NA | $1,016,836
+Exemption limit – after June 24, 2024 | NA | NA | NA | $1,250,000
+Additional exemption amount for qualified farm or fishing property | NA | NA | NA | NA
+Additional deduction amount for qualified farm or fishing property (since ½ of the capital gain is taxable) | NA | NA | NA | NA
+Deduction limit (since ½ of the capital gain is taxable) | $654,075 | $637,500 | $625,000 | Footnote 6
+Deduction limit before June 25, 2024 (since ½ of the capital gain is taxable) | NA | NA | NA | $508,418
+Deduction limit after June 24, 2024 (since ½ of the capital gain is taxable) | NA | NA | NA | $625,000
+
+Canada child benefit (CCB) Footnote 7
+Description | 2027 | 2026 | 2025 | 2024
+CCB (base benefit, child under age 6) | $8,369 | $8,157 | $7,997 | $7,787
+CCB (base benefit, child aged 6 to 17) | $7,062 | $6,883 | $6,748 | $6,570
+Adjusted family net income at which phase out begins | $39,231 | $38,237 | $37,487 | $36,502
+Second phase out threshold | $85,001 | $82,847 | $81,222 | $79,087
+Base phase out amount for one eligible child | $3,204 | $3,123 | $3,061 | $2,981
+Base phase out amount for two eligible children | $6,179 | $6,022 | $5,904 | $5,749
+Base phase out amount for three eligible children | $8,696 | $8,476 | $8,310 | $8,091
+Base phase out amount for four or more eligible children | $10,527 | $10,260 | $10,059 | $9,795
+
+Child disability benefit (CDB)
+Description | 2027 | 2026 | 2025 | 2024
+Maximum benefit | $3,570 | $3,480 | $3,411 | $3,322
+Family net income threshold for phase out | $85,001 | $82,847 | $81,222 | $79,087
+
+Children’s special allowance (CSA)
+Description | 2024-2027
+CSA base amount | Footnote 7
+
+Federal Canada Workers Benefit (CWB) Footnote 8
+Description | 2027 | 2026 | 2025 | 2024
+Minimum working income threshold | $3,000 | $3,000 | $3,000 | $3,000
+Maximum benefit for single individuals with no children | $1,709 | $1,665 | $1,633 | $1,590
+Maximum benefit for families | $2,943 | $2,869 | $2,813 | $2,739
+Adjusted net income at which the benefit begins to phase out for single individuals with no children | $28,104 | $27,392 | $26,855 | $26,149
+Adjusted family net income at which the benefit begins to phase out for families | $32,064 | $31,251 | $30,639 | $29,833
+Secondary earner exemption | $17,148 | $16,714 | $16,386 | $15,955
+
+CWB disability supplement
+Description | 2027 | 2026 | 2025 | 2024
+Minimum working income threshold | $1,150 | $1,150 | $1,150 | $1,150
+Maximum supplement | $882 | $860 | $843 | $821
+Adjusted net income at which the supplement begins to phase out for single individuals with no children | $39,495 | $38,495 | $37,740 | $36,748
+Adjusted family net income at which the supplement begins to phase out for families | $51,687 | $50,377 | $49,389 | $48,091
+
+## Footnotes
+
+Footnote 1
+
+The increase in the Labour mobility deduction was legislated for 2026, pausing indexation until after the 2026 taxation year.
+
+Return to footnote1 referrer
+
+Footnote 2
+
+An individual is subject to a lifetime advanced life deferred annuity (ALDA) limit equal to 25% of a specified amount in relation to a particular qualifying plan. An individual is also subject to a comprehensive lifetime ALDA dollar limit of $150,000 from all qualifying plans. The lifetime ALDA dollar limit is indexed for inflation for taxation years after 2020, rounded to the nearest $10,000.
+
+Return to footnote2 referrer
+
+Footnote 3
+
+The 2019 Federal Budget announced the Canada training credit (CTC) which started in 2020. Individuals can accumulate $250 towards their Canada training credit limit each year if, in the preceding year, they met all eligibility conditions. An individual’s Canada training credit limit for a year represents the maximum credit they can claim in that year, and will be reduced in the subsequent year by the amount of any CTC claimed. Eligibility conditions include a minimum working income threshold and a maximum net income threshold in respect of the preceding year. For example, the accumulation of a $250 Canada training credit limit for 2020 was dependent on income in 2019; for 2020 the minimum working income threshold of $10,000 and the maximum net income threshold (the amount at which the 29% tax bracket begins for the 2019 year – $147,667) was applied to a taxpayer’s income earned in 2019.
+
+Return to footnote3 referrer
+
+Footnote 4
+
+The Government of Canada increased the Canada Groceries and Essentials Benefit (formerly the Goods and services tax/harmonized sales tax credit) by 25% for five years starting in July 2026 to the amounts listed in the chart. Indexation will resume in 2027.
+
+Return to footnote4 referrer
+
+Footnote 5
+
+Under changes announced by the Government in a Department of Finance news release on December 7, 2015, for 2016 and each subsequent year, the annual TFSA dollar limit is fixed at 5,000, indexed to inflation for each year after 2009, and rounded to the nearest $500.
+
+Return to footnote5 referrer
+
+Footnote 6
+
+Under changes announced in the 2015 Federal Budget, the lifetime capital gains exemption applicable to capital gains realized on the disposition of qualified farm or fishing property, disposed of after April 20, 2015, is the greater of (1) $1 million and (2) the indexed lifetime capital gains exemption applicable to capital gains realized on the disposition of qualified small business corporation shares.
+
+On September 23, 2024, the Government tabled a Notice of Ways and Means Motion that proposes to amend the Income Tax Act to increase the LCGE limit to $1.25 million of eligible capital gains. This measure would apply to dispositions that occur on or after June 25, 2024. Indexation of the LCGE would resume in 2026.
+
+Return to footnote6 referrer
+
+Footnote 7
+
+The Children's special allowance is the same amount as the Canada child benefit plus the Child disability benefit (where applicable). However, there is no phase out for the Children’s special allowance. See the Canada child benefit amounts for the two age groups.
+
+Return to footnote7 referrer
+
+Footnote 8
+
+The CWB amounts may differ for residents of provinces or territories that sign reconfiguration agreements with the federal government to make specific changes to the design of the benefit. Currently, reconfiguration agreements exist with Alberta, Quebec and Nunavut.
+
+For the 2027 and subsequent taxation years, Budget 2026 proposes to rename the CWB to the Build Canada Workers Benefit (BCWB) and to enhance the benefit by:
+
+- reducing the phase-in threshold (the minimum working income threshold) from $3,000 to $500
+- increasing the maximum benefit amounts from $1,709 to $1,859 for single individuals without children and from $2,943 to $3,143 for families (couples and single parents)
+- adjusting the phase-out thresholds from $28,104 to $27,104 for single individuals without children and from $32,064 to $30,731 for families
+
+Budget 2026 also proposes to retain the supplement for individuals eligible for the Disability Tax Credit and reduce the phase-in threshold of the supplement from $1,150 to $200.
+
+The BCWB parameters would be indexed in the same manner as the CWB parameters for years after 2027.
+
+These proposed changes come into force on Royal Assent.
+
+Return to footnote8 referrer

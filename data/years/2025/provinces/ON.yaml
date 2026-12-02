@@ -4,8 +4,8 @@ order: 7
 brackets:
   - [52886, 0.0505]
   - [105775, 0.0915]
-  - [150000, 0.1116]
-  - [220000, 0.1216]
+  - [150000, 0.1116]   # not indexed (Taxation Act, 2007, ss. 6(1) and 23(1), paras. 1–1.1)
+  - [220000, 0.1216]   # not indexed (Taxation Act, 2007, ss. 6(1) and 23(1), paras. 1–1.1)
   - [.inf, 0.1316]
 basicPersonalAmount: 12747
 dividendTaxCredit: {eligible: 0.10, nonEligible: 0.029863}
@@ -41,7 +41,7 @@ credits:
 childcareCredit:
   name: Ontario CARE tax credit
   program: ontario-care
-  # ON479-A: each income step or part thereof reduces the credit rate.
+  # not indexed (Taxation Act, 2007, s. 103.0.2(3); CRA ON479-A)
   params: {fullThrough: 20000, maxRate: 0.75, decrement: 0.02, steps: [[40000, 2500], [60000, 5000], [150000, 3600]]}
 fuelTax: {gasoline: 0.09}   # $ per litre; unchanged since July 1, 2022; Toronto has no municipal fuel tax
 
@@ -52,11 +52,11 @@ propertyRelief:
     estimated: true   # the 2025 benefit uses 2024 income and property tax paid; this year's stand in for them
     params:
       ageAtPriorYearEnd: 64          # 64 on December 31, 2024, so 65 on December 31, 2025
-      maximum: 500
-      minimum: {amount: 25, payableAbove: 0.50}   # Taxation Act, 2007, s.104.1(7)-(8), before rounding
+      maximum: 500   # not indexed (Taxation Act, 2007, s. 104.1(3))
+      minimum: {amount: 25, payableAbove: 0.50}   # not indexed (Taxation Act, 2007, s. 104.1(7)–(8), before rounding)
       rate: 0.0333                   # of adjusted family net income over the threshold
-      threshold: {single: 35000, couple: 45000}
-      cutoff: {single: 50000, couple: 60000}   # no entitlement at or above these
+      threshold: {single: 35000, couple: 45000}   # not indexed (Taxation Act, 2007, s. 104.1(3))
+      cutoff: {single: 50000, couple: 60000}   # not indexed (s. 104.1(3), (8); CRA grant questions and answers)
   - name: Ontario energy and property tax credit
     program: ontario-energy-property-tax-credit-senior-overlap
     scope: provincial
@@ -80,12 +80,14 @@ propertyRelief:
       seniorAge: 65
       allowanceAge: 60               # 60-64 qualifies with an OAS Allowance; the disability route is not modelled
       incomeLimit: 60000             # combined household gross income for the 2025 cancellation
-      assessmentLimit: 975000        # assessed value at most this
-      minimum: 10                    # the cancellation must be at least this (Code 767-5.4 B(1))
+      assessmentLimit: 975000        # not indexed (Toronto Municipal Code § 767-5.4 A, eligible property (1)(d))
+      minimum: 10                    # not indexed (Toronto Municipal Code § 767-5.4 B(1))
       firstTimeIncreaseRate: 0.069   # City's 2025 residential increase; levy x 0.069/1.069 for a first-time claimant
 
 sources:
-  - {label: "Ontario Taxation Act, 2007, s.104.1(7)-(8): $25 minimum above $0.50; nothing at $0.50 or less", url: "https://www.ontario.ca/laws/statute/07t11#BK205"}
+  - {label: "Ontario Taxation Amendment Act, 2014, ss. 2–3: bracket limits and indexation", url: "https://www.ola.org/en/legislative-business/bills/parliament-41/session-1/bill-26"}
+  - {label: "Ontario Taxation Act, 2007, s. 104.1: senior homeowners' property tax grant", url: "https://www.ontario.ca/laws/statute/07t11#BK205"}
+  - {label: "Ontario Guaranteed Annual Income Act, ss. 1.1 and 2(4)–(4.1): GAINS indexation and fixed income bands", url: "https://www.ontario.ca/laws/statute/90o17"}
   - {label: "Application for the 2025 Ontario Trillium Benefit and Ontario Senior Homeowners' Property Tax Grant", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tg/5006-tg-24e.pdf"}
   - {label: "2025 Ontario energy and property tax credit (OEPTC) - Calculation sheet for single seniors who have no children", url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-energy-property-tax-credit-oeptc-calculation-sheets/2025-ontario-energy-property-tax-credit-calculation-sheets/2025-ontario-energy-property-tax-credit-calculation-sheet-single-senior-no-children.html"}
   - {label: "2025 Ontario energy and property tax credit (OEPTC) - Calculation sheet for married or common law seniors who have or do not have children", url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-energy-property-tax-credit-oeptc-calculation-sheets/2025-ontario-energy-property-tax-credit-calculation-sheets/2025-ontario-energy-property-tax-credit-married-common-law-seniors-no-children.html"}
@@ -238,6 +240,7 @@ sources:
   - {label: "Ontario, Gasoline tax (unleaded gasoline 9.0¢ a litre)", url: "https://www.ontario.ca/document/gasoline-tax"}
   - {label: "Ontario Open Data, Gasoline tax rates (last changed July 1, 2022; archived October 11, 2025)", url: "http://web.archive.org/web/20251011160549/https://data.ontario.ca/en/dataset/gasoline-tax-rates"}
   - {label: "CRA ON479-A, Ontario CARE rate and income calculation", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-25e.pdf"}
+  - {label: "Ontario Taxation Act, 2007, s. 103.0.2: fixed Ontario CARE income schedule", url: "https://www.ola.org/en/legislative-business/bills/parliament-42/session-1/bill-100"}
   - {label: "CRA, Form ON428 for 2025 (brackets, basic and spouse amounts, surtax, tax reduction, health premium)", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.pdf"}
   - {label: "CRA, Ontario tax information for 2025", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html"}
   - {label: "CRA, T4114 (Ontario child benefit, July 2025 to June 2026)", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4114/t4114-25e.pdf"}
@@ -254,6 +257,8 @@ sources:
     url: https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/fcrates/fuel-charge-rates.html
   - label: "Carbon history: Closed - Canada Carbon Rebate (CCR) for individuals"
     url: https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-carbon-rebate/how-much.html
+  - label: "CRA: final Canada Carbon Rebate and end of quarterly payments"
+    url: https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-carbon-rebate/when-expect-payments.html
   - label: "Carbon history: Lowering energy bills for Canadians across the country"
     url: https://www.canada.ca/en/department-finance/news/2023/10/lowering-energy-bills-for-canadians-across-the-country.html
 
@@ -309,8 +314,8 @@ seniorSupplements:
     name: Ontario GAINS
     params:
       reduction: 0.5
-      singleStep: 24
-      coupleStep: 48
+      singleStep: 24   # not indexed (Ontario Guaranteed Annual Income Act, s. 2(4)(a))
+      coupleStep: 48   # not indexed (Ontario Guaranteed Annual Income Act, s. 2(4)(b)–(c))
       olderAge: 75
       quarterly:
         - maximum: 87

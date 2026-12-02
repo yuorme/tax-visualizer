@@ -923,13 +923,13 @@
         ]
       },
       "expected": {
-        "prov": 2736,
+        "prov": 2850,
         "list.0.ti": 30000,
-        "list.0.kidAmt": 1200,
-        "list.0.pKid": 114,
+        "list.0.kidAmt": 0,
+        "list.0.pKid": 0,
         "list.0.lowRed": 0,
         "list.0.pFtc": 0,
-        "list.0.prov": 1311,
+        "list.0.prov": 1425,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 30000,
         "list.1.kidAmt": 0,
@@ -954,7 +954,7 @@
         ]
       },
       "expected": {
-        "prov": 3927.0584,
+        "prov": 4041.0584,
         "list.0.ti": 40000,
         "list.0.kidAmt": 0,
         "list.0.pKid": 0,
@@ -963,11 +963,11 @@
         "list.0.prov": 2616.0584,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 30000,
-        "list.1.kidAmt": 1200,
-        "list.1.pKid": 114,
+        "list.1.kidAmt": 0,
+        "list.1.pKid": 0,
         "list.1.lowRed": 0,
         "list.1.pFtc": 0,
-        "list.1.prov": 1311,
+        "list.1.prov": 1425,
         "list.1.breakdown.childTransfer.base": 0
       }
     },
@@ -992,7 +992,7 @@
         "list.0.prov": 4099.7584,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 0,
-        "list.1.kidAmt": 1200,
+        "list.1.kidAmt": 0,
         "list.1.pKid": 0,
         "list.1.lowRed": 0,
         "list.1.pFtc": 0,
@@ -1020,7 +1020,7 @@
         "list.0.prov": 4099.7584,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 0,
-        "list.1.kidAmt": 1200,
+        "list.1.kidAmt": 0,
         "list.1.pKid": 0,
         "list.1.lowRed": 0,
         "list.1.pFtc": 0,
@@ -1051,7 +1051,7 @@
         "list.0.prov": 5310.0584,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 14999,
-        "list.1.kidAmt": 1200,
+        "list.1.kidAmt": 0,
         "list.1.pKid": 0,
         "list.1.lowRed": 0,
         "list.1.pFtc": 0,
@@ -1082,7 +1082,7 @@
         "list.0.prov": 5310.0584,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 15000,
-        "list.1.kidAmt": 1200,
+        "list.1.kidAmt": 0,
         "list.1.pKid": 0,
         "list.1.lowRed": 0,
         "list.1.pFtc": 0,
@@ -1104,7 +1104,7 @@
         ]
       },
       "expected": {
-        "prov": 5310.0584,
+        "prov": 5310.1534,
         "list.0.ti": 60000,
         "list.0.kidAmt": 0,
         "list.0.pKid": 0,
@@ -1113,11 +1113,11 @@
         "list.0.prov": 5310.0584,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 15001,
-        "list.1.kidAmt": 1200,
-        "list.1.pKid": 0.09500000000002728,
+        "list.1.kidAmt": 0,
+        "list.1.pKid": 0,
         "list.1.lowRed": 0,
         "list.1.pFtc": 0,
-        "list.1.prov": 0,
+        "list.1.prov": 0.095,
         "list.1.breakdown.childTransfer.base": 0
       }
     },
@@ -1135,7 +1135,7 @@
         ]
       },
       "expected": {
-        "prov": 5310.0584,
+        "prov": 5367.0584,
         "list.0.ti": 60000,
         "list.0.kidAmt": 0,
         "list.0.pKid": 0,
@@ -1144,11 +1144,11 @@
         "list.0.prov": 5310.0584,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 15600,
-        "list.1.kidAmt": 1200,
-        "list.1.pKid": 57,
+        "list.1.kidAmt": 0,
+        "list.1.pKid": 0,
         "list.1.lowRed": 0,
         "list.1.pFtc": 0,
-        "list.1.prov": 0,
+        "list.1.prov": 57,
         "list.1.breakdown.childTransfer.base": 0
       }
     },
@@ -1166,7 +1166,7 @@
         ]
       },
       "expected": {
-        "prov": 5310.0584,
+        "prov": 5423.9634,
         "list.0.ti": 60000,
         "list.0.kidAmt": 0,
         "list.0.pKid": 0,
@@ -1175,11 +1175,11 @@
         "list.0.prov": 5310.0584,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 16199,
-        "list.1.kidAmt": 1200,
-        "list.1.pKid": 113.90499999999997,
+        "list.1.kidAmt": 0,
+        "list.1.pKid": 0,
         "list.1.lowRed": 0,
         "list.1.pFtc": 0,
-        "list.1.prov": 0,
+        "list.1.prov": 113.905,
         "list.1.breakdown.childTransfer.base": 0
       }
     },
@@ -1197,7 +1197,7 @@
         ]
       },
       "expected": {
-        "prov": 5310.0584,
+        "prov": 5424.0584,
         "list.0.ti": 60000,
         "list.0.kidAmt": 0,
         "list.0.pKid": 0,
@@ -1206,11 +1206,11 @@
         "list.0.prov": 5310.0584,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 16200,
-        "list.1.kidAmt": 1200,
-        "list.1.pKid": 114,
+        "list.1.kidAmt": 0,
+        "list.1.pKid": 0,
         "list.1.lowRed": 0,
         "list.1.pFtc": 0,
-        "list.1.prov": 0,
+        "list.1.prov": 114,
         "list.1.breakdown.childTransfer.base": 0
       }
     },
@@ -1228,7 +1228,7 @@
         ]
       },
       "expected": {
-        "prov": 5310.1534,
+        "prov": 5424.1534,
         "list.0.ti": 60000,
         "list.0.kidAmt": 0,
         "list.0.pKid": 0,
@@ -1237,11 +1237,11 @@
         "list.0.prov": 5310.0584,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 16201,
-        "list.1.kidAmt": 1200,
-        "list.1.pKid": 114,
+        "list.1.kidAmt": 0,
+        "list.1.pKid": 0,
         "list.1.lowRed": 0,
         "list.1.pFtc": 0,
-        "list.1.prov": 0.09500000000002728,
+        "list.1.prov": 114.095,
         "list.1.breakdown.childTransfer.base": 0
       }
     },
@@ -1260,13 +1260,13 @@
         ]
       },
       "expected": {
-        "prov": 2546,
+        "prov": 2660,
         "list.0.ti": 28000,
-        "list.0.kidAmt": 1200,
-        "list.0.pKid": 114,
+        "list.0.kidAmt": 0,
+        "list.0.pKid": 0,
         "list.0.lowRed": 0,
         "list.0.pFtc": 0,
-        "list.0.prov": 1121,
+        "list.0.prov": 1235,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 30000,
         "list.1.kidAmt": 0,
@@ -1291,13 +1291,13 @@
         ]
       },
       "expected": {
-        "prov": 2530.25375,
+        "prov": 2644.25375,
         "list.0.ti": 29735,
-        "list.0.kidAmt": 1200,
-        "list.0.pKid": 114,
+        "list.0.kidAmt": 0,
+        "list.0.pKid": 0,
         "list.0.lowRed": 0,
         "list.0.pFtc": 0,
-        "list.0.prov": 1114.7537499999999,
+        "list.0.prov": 1228.75375,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 29900,
         "list.1.kidAmt": 0,
@@ -1322,7 +1322,7 @@
         ]
       },
       "expected": {
-        "prov": 1311,
+        "prov": 1425,
         "list.0.ti": 30359.999999999996,
         "list.0.kidAmt": 0,
         "list.0.pKid": 0,
@@ -1331,11 +1331,11 @@
         "list.0.prov": 0,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 30000,
-        "list.1.kidAmt": 1200,
-        "list.1.pKid": 114,
+        "list.1.kidAmt": 0,
+        "list.1.pKid": 0,
         "list.1.lowRed": 0,
         "list.1.pFtc": 0,
-        "list.1.prov": 1311,
+        "list.1.prov": 1425,
         "list.1.breakdown.childTransfer.base": 0
       }
     },
@@ -1353,7 +1353,7 @@
         ]
       },
       "expected": {
-        "prov": 1083,
+        "prov": 1197,
         "list.0.ti": 27599.999999999996,
         "list.0.kidAmt": 0,
         "list.0.pKid": 0,
@@ -1362,11 +1362,11 @@
         "list.0.prov": 0,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 27600,
-        "list.1.kidAmt": 1200,
-        "list.1.pKid": 114,
+        "list.1.kidAmt": 0,
+        "list.1.pKid": 0,
         "list.1.lowRed": 0,
         "list.1.pFtc": 0,
-        "list.1.prov": 1083,
+        "list.1.prov": 1197,
         "list.1.breakdown.childTransfer.base": 0
       }
     },
@@ -1385,7 +1385,7 @@
         ]
       },
       "expected": {
-        "prov": 1311,
+        "prov": 1425,
         "list.0.ti": 30000,
         "list.0.kidAmt": 0,
         "list.0.pKid": 0,
@@ -1394,11 +1394,11 @@
         "list.0.prov": 0,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 30000,
-        "list.1.kidAmt": 1200,
-        "list.1.pKid": 114,
+        "list.1.kidAmt": 0,
+        "list.1.pKid": 0,
         "list.1.lowRed": 0,
         "list.1.pFtc": 0,
-        "list.1.prov": 1311,
+        "list.1.prov": 1425,
         "list.1.breakdown.childTransfer.base": 0
       }
     },
@@ -1415,13 +1415,13 @@
         ]
       },
       "expected": {
-        "prov": 2638.7583999999997,
+        "prov": 2752.7584,
         "list.0.ti": 50000,
-        "list.0.kidAmt": 1200,
-        "list.0.pKid": 114,
+        "list.0.kidAmt": 0,
+        "list.0.pKid": 0,
         "list.0.lowRed": 0,
         "list.0.pFtc": 0,
-        "list.0.prov": 2638.7583999999997,
+        "list.0.prov": 2752.7584,
         "list.0.breakdown.childTransfer.base": 0
       }
     },
@@ -1440,9 +1440,9 @@
       "expected": {
         "prov": 0,
         "list.0.ti": 30000,
-        "list.0.kidAmt": 1200,
-        "list.0.pKid": 114,
-        "list.0.lowRed": 100.70000000000005,
+        "list.0.kidAmt": 0,
+        "list.0.pKid": 0,
+        "list.0.lowRed": 214.7,
         "list.0.pFtc": 0,
         "list.0.prov": 0,
         "list.0.breakdown.childTransfer.base": 0
@@ -1471,7 +1471,7 @@
         "list.0.prov": 893.6700000000001,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 10000,
-        "list.1.kidAmt": 1200,
+        "list.1.kidAmt": 0,
         "list.1.pKid": 0,
         "list.1.lowRed": 0,
         "list.1.pFtc": 0,
@@ -1495,13 +1495,13 @@
         ]
       },
       "expected": {
-        "prov": 543,
+        "prov": 600,
         "list.0.ti": 20000,
-        "list.0.kidAmt": 1200,
-        "list.0.pKid": 114,
+        "list.0.kidAmt": 0,
+        "list.0.pKid": 0,
         "list.0.lowRed": 700,
-        "list.0.pFtc": 543,
-        "list.0.prov": 543,
+        "list.0.pFtc": 600,
+        "list.0.prov": 600,
         "list.0.breakdown.childTransfer.base": 0
       }
     },
@@ -1521,7 +1521,7 @@
         ]
       },
       "expected": {
-        "prov": 3699.0584,
+        "prov": 4041.0584,
         "list.0.ti": 40000,
         "list.0.kidAmt": 0,
         "list.0.pKid": 0,
@@ -1530,11 +1530,11 @@
         "list.0.prov": 2616.0584,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 30000,
-        "list.1.kidAmt": 3600,
-        "list.1.pKid": 342,
+        "list.1.kidAmt": 0,
+        "list.1.pKid": 0,
         "list.1.lowRed": 0,
         "list.1.pFtc": 0,
-        "list.1.prov": 1083,
+        "list.1.prov": 1425,
         "list.1.breakdown.childTransfer.base": 0
       }
     },
@@ -1619,7 +1619,7 @@
         ]
       },
       "expected": {
-        "prov": 6777.0584,
+        "prov": 6891.0584,
         "list.0.ti": 40000,
         "list.0.kidAmt": 0,
         "list.0.pKid": 0,
@@ -1628,11 +1628,11 @@
         "list.0.prov": 4041.0584,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 30000,
-        "list.1.kidAmt": 1200,
-        "list.1.pKid": 114,
+        "list.1.kidAmt": 0,
+        "list.1.pKid": 0,
         "list.1.lowRed": 0,
         "list.1.pFtc": 0,
-        "list.1.prov": 2736,
+        "list.1.prov": 2850,
         "list.1.breakdown.childTransfer.base": 0
       }
     },
@@ -1661,7 +1661,7 @@
         ]
       },
       "expected": {
-        "prov": 3927.0584,
+        "prov": 4041.0584,
         "list.0.ti": 40000,
         "list.0.kidAmt": 0,
         "list.0.pKid": 0,
@@ -1670,11 +1670,11 @@
         "list.0.prov": 2616.0584,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 30000,
-        "list.1.kidAmt": 1200,
-        "list.1.pKid": 114,
+        "list.1.kidAmt": 0,
+        "list.1.pKid": 0,
         "list.1.lowRed": 0,
         "list.1.pFtc": 0,
-        "list.1.prov": 1311,
+        "list.1.prov": 1425,
         "list.1.breakdown.childTransfer.base": 0
       }
     },
@@ -1703,7 +1703,7 @@
         ]
       },
       "expected": {
-        "prov": 3927.0584,
+        "prov": 4041.0584,
         "list.0.ti": 40000,
         "list.0.kidAmt": 0,
         "list.0.pKid": 0,
@@ -1712,11 +1712,11 @@
         "list.0.prov": 2616.0584,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 30000,
-        "list.1.kidAmt": 1200,
-        "list.1.pKid": 114,
+        "list.1.kidAmt": 0,
+        "list.1.pKid": 0,
         "list.1.lowRed": 0,
         "list.1.pFtc": 0,
-        "list.1.prov": 1311,
+        "list.1.prov": 1425,
         "list.1.breakdown.childTransfer.base": 0
       }
     },
@@ -1787,13 +1787,13 @@
       },
       "childcareClaims": [4000, 0],
       "expected": {
-        "prov": 2546,
+        "prov": 2660,
         "list.0.ti": 28000,
-        "list.0.kidAmt": 1200,
-        "list.0.pKid": 114,
+        "list.0.kidAmt": 0,
+        "list.0.pKid": 0,
         "list.0.lowRed": 0,
         "list.0.pFtc": 0,
-        "list.0.prov": 1121,
+        "list.0.prov": 1235,
         "list.0.breakdown.childTransfer.base": 0,
         "list.1.ti": 30000,
         "list.1.kidAmt": 0,
@@ -1853,7 +1853,7 @@
         ]
       },
       "expected": {
-        "prov": 347.5,
+        "prov": 461.5,
         "list.0.ti": 20700,
         "list.0.kidAmt": 0,
         "list.0.pKid": 0,
@@ -1864,11 +1864,11 @@
         "list.0.breakdown.lowIncomeReduction.calculated": 80,
         "list.0.breakdown.lowIncomeReduction.unused": 80,
         "list.1.ti": 20700,
-        "list.1.kidAmt": 1200,
-        "list.1.pKid": 114,
+        "list.1.kidAmt": 0,
+        "list.1.pKid": 0,
         "list.1.lowRed": 80,
         "list.1.pFtc": 0,
-        "list.1.prov": 347.5,
+        "list.1.prov": 461.5,
         "list.1.breakdown.childTransfer.base": 0,
         "list.1.breakdown.lowIncomeReduction.calculated": 80,
         "list.1.breakdown.lowIncomeReduction.unused": 0

@@ -185,7 +185,7 @@ const forms: Record<number, Record<AuditedProvince, Form>> = {
       spouse: 12740,
       disregard: 1274,
       dividends: [0.105, 0.013],
-      child: 1200,
+      child: 0, // Bill 23, ss. 2 and 10(1), repeals the PEI credit from January 1, 2026.
     },
   },
 };

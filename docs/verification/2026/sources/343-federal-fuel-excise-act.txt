@@ -1,0 +1,60 @@
+Title: Canadian Fuel Affordability Act, S.C. 2026, c. 25
+URL: https://laws-lois.justice.gc.ca/eng/AnnualStatutes/2026_25/FullText.html
+Fetched: 2026-12-01
+SHA-256 of the original: 47e73e824029d58974e0790f3abae8c3a1b70771977c8c2c51a1328141288b2f
+Publication date modified: 2026-11-13
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+This Web page has been archived on the Web.
+
+# Canadian Fuel Affordability Act (S.C. 2026, c. 25)
+
+Full Document:
+
+- HTMLFull Document: Canadian Fuel Affordability Act (Accessibility Buttons available)
+- PDFFull Document: Canadian Fuel Affordability Act [247 KB]
+
+Assented to 2026-10-29
+
+Table of Contents
+
+## Canadian Fuel Affordability Act
+
+S.C. 2026, c. 25
+
+Assented to 2026-10-29
+
+An Act to amend the Excise Tax Act (extension of the federal fuel excise tax relief)
+
+## SUMMARY
+
+This enactment amends the Excise Tax Act to extend the temporary suspension of the federal fuel excise tax until January 31, 2027 and to temporarily set the excise tax rates on fuels to 50% of the regular rates for the period beginning on February 1, 2027 and ending on March 31, 2027.
+
+His Majesty, by and with the advice and consent of the Senate and House of Commons of Canada, enacts as follows:
+
+## Short Title
+
+Marginal note:Short title
+
+1 This Act may be cited as the Canadian Fuel Affordability Act.
+
+## R.S., c. E-15Excise Tax Act
+
+2 (1) The portion of section 9.2 of Schedule I to the Excise Tax Act before paragraph (a) is replaced by the following:
+
+9.2 If excise tax imposed under section 23 of the Act in respect of a quantity of unleaded gasoline, unleaded aviation gasoline, leaded aviation gasoline, diesel fuel or aviation fuel becomes payable at a time that is after April 19, 2026 and before February 2027, the following rules apply in determining the amount of that tax:
+
+(2) Subsection (1) is deemed to have come into force on September 8, 2026.
+
+3 (1) Schedule I to the Act is amended by adding the following after section 9.2:
+
+9.3 If excise tax imposed under section 23 of the Act in respect of a quantity of unleaded gasoline, unleaded aviation gasoline, leaded aviation gasoline, diesel fuel or aviation fuel becomes payable at a time that is after January 2027 and before April 2027, the following rules apply in determining the amount of that tax:
+
+(a) the reference to “$0.‍10” in paragraph 9(a) is to be read as a reference to “$0.‍05”;
+
+(b) the reference to “$0.‍11” in paragraph 9(b) is to be read as a reference to “$0.‍055”; and
+
+(c) the reference to “$0.‍04” in section 9.‍1 is to be read as a reference to “$0.‍02”.
+
+(2) Subsection (1) comes into force or is deemed to have come into force on February 1, 2027.

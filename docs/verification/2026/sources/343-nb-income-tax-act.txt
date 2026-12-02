@@ -1,0 +1,853 @@
+Title: New Brunswick Income Tax Act, indexation and audited provisions
+URL: https://laws.gnb.ca/en/pdf/cs/N-6.001.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: e8658fc9237437ccec4974dedd9f0058a26d5af1216d83337c5d0f1f0d15e624
+Publication date modified: 2026-06-26
+PDF pages: 23-24,31,52-54,60-61,74-76 of 144
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 23 of 144 ---
+
+pressed in dollars in a relevant provision shall be ad‐
+justed so that the amount to be used under the relevant
+provision for the year is the total of
+sommes exprimée en dollars dans une disposition appli‐
+cable est rajustée de façon à ce que la somme qui doit
+être utilisée en vertu de la disposition applicable pour
+l’année soit égale au total
+(a) the amount that would, but for subsection (4), be
+the amount to be used under the relevant provision for
+the immediately preceding taxation year, and
+a) de la somme qui serait, si ce n’était du paragra‐
+phe (4), la somme à utiliser en vertu de la disposition
+applicable pour l’année d’imposition qui précède im‐
+médiatement, et
+(b) the product obtained by multiplying b) du produit
+(i) the amount referred to in paragraph (a), (i) de la somme visée à l’alinéa a),
+by par
+(ii) the amount, adjusted in the prescribed man‐
+ner and rounded to the nearest one-thousandth, or,
+if the result obtained is equidistant from two con‐
+secutive one-thousandths, to the higher one-
+thousandth, that is determined by the formula
+(ii) le montant, rajusté de la manière prescrite et
+arrêtée à la troisième décimale, ou, les résultats
+ayant au moins cinq en quatrième décimale, étant
+arrondis à la troisième décimale supérieure, calculé
+selon la formule suivante :
+A – 1
+B
+A – 1
+B
+where où
+A is the Consumer Price Index for Canada for the
+12 month period that ended on September 30 next be‐
+fore that year, and
+A représente l’indice des prix à la consommation du
+Canada pour la période de 12 mois se terminant le
+30 septembre précédant immédiatement cette année,
+et
+B is the Consumer Price Index for Canada for the
+12 month period immediately preceding the period
+mentioned in the description of A.
+B représente l’indice des prix à la consommation du
+Canada pour la période de 12 mois qui précède immé‐
+diatement la période visée à la description A.
+16.1(2.1) For the purpose of calculating an adjusted
+amount under subsection (2) that is to be used under the
+relevant provisions for the 2010, 2011 or 2012 taxation
+year, if the formula in subparagraph (2)(b)(ii) produces a
+percentage that is less than 2% for the applicable taxa‐
+tion year, then the percentage to be used under that sub‐
+paragraph shall be read as 2% for the applicable taxation
+year.
+16.1(2.1) Pour le calcul d’une somme rajustée selon le
+paragraphe (2) qui doit être utilisée en vertu des disposi‐
+tions applicables pour l’année d’imposition 2010,
+2011 ou 2012, si le résultat du calcul prévu au sous-
+alinéa (2)b)(ii) est un pourcentage inférieur à 2 % pour
+l’année d’imposition applicable, alors le pourcentage à
+utiliser en vertu de ce sous-alinéa est de 2 % pour l’an‐
+née d’imposition applicable.
+16.1(3) For the purpose of paragraph (2)(a), the
+amount to be used under the relevant provision for the
+2001 taxation year shall be deemed to be:
+16.1(3) Aux fins de l’alinéa (2)a), la somme qui doit
+être utilisée en vertu de la disposition applicable pour
+l’année d’imposition 2001, est réputée être :
+(a) $7,411.60485 with respect to paragraph (a) of
+the description of B in subsections 17(2) and 18(2);
+a) 7 411,60485 $ relativement à l’alinéa a) de la
+description de B aux paragraphes 17(2) et 18(2);
+New Brunswick Income Tax Act Chap. N-6.001
+23
+
+--- PDF page 24 of 144 ---
+
+(b) $6,293.26425 and $629.8461, respectively, with
+respect to paragraph (b) of the description of B in sub‐
+sections 17(2) and 18(2);
+b) 6 293,26425 $ et 629,8461 $ de façon respective,
+relativement à l’alinéa b) de la description de B aux
+paragraphes 17(2) et 18(2);
+(c) $629.8461 with respect to the description of C in
+subsections 17(2) and 18(2);
+c) 629,8461 $ relativement à la description de C aux
+paragraphes 17(2) et 18(2);
+(d) $7,411.60485 with respect to the description of
+B in section 19;
+d) 7 411,60485 $ relativement à la description de B
+à l’article 19;
+(e) $3,618.956263 with respect to the amount in
+section 23;
+e) 3 618,956263 $ relativement à la somme à l’arti‐
+cle 23;
+(f) $26,940.99135 with respect to the threshold
+amount in the description of B in section 23; and
+f) 26 940,99135 $ relativement au montant détermi‐
+nant dans la description de B à l’article 23; et
+(g) $1,677.5109 with respect to the description of C
+in subsection 26(1).
+g) 1 677,5109 $ relativement à la description de C
+au paragraphe 26(1).
+16.1(4) If an amount to which subsection (2) applies is
+not a multiple of one dollar when adjusted as provided in
+this section, it shall be rounded to the nearest multiple of
+one dollar or, if it is equidistant from two such consecu‐
+tive multiples, to the higher multiple.
+16.1(4) Si une somme à laquelle le paragraphe (2)
+s’applique n’est pas un multiple d’un dollar lorsqu’elle
+est rajustée conformément au présent article, les résultats
+sont arrêtés à l’unité, ceux qui sont au moins cinq en pre‐
+mière décimale étant arrondis à l’unité supérieure.
+16.1(5) In this section, the Consumer Price Index for
+Canada for any 12 month period is the result arrived at
+by
+16.1(5) Au présent article, l’indice des prix à la con‐
+sommation du Canada pour une période de 12 mois est
+obtenu par :
+(a) aggregating the Consumer Price Index for Can‐
+ada, as published by Statistics Canada under the au‐
+thority of the Statistics Act (Canada), adjusted in the
+prescribed manner, for each month in that period,
+a) l’addition des indices mensuels, des prix à la con‐
+sommation de la période pour le Canada, publiés par
+Statistique Canada en application de la Loi sur la sta‐
+tistique (Canada), rajustés de la manière prescrite,
+(b) dividing the aggregate obtained under para‐
+graph (a) by 12, and
+b) la division du total obtenu en vertu de l’alinéa a)
+par 12, et
+(c) rounding the result obtained under paragraph (b)
+to the nearest one-thousandth or, if the result obtained
+is equidistant from two consecutive one-thousandths,
+to the higher one-thousandth.
+2001, c.25, s.2; 2004, c.29, s.2; 2005, c.23, s.1; 2006,
+c.29, s.1; 2007, c.65, s.2; 2009, c.16, s.2; 2013, c.18, s.2;
+2015, c.25, s.2; 2016, c.30, s.2; 2021, c.20, s.2; 2022,
+c.24, s.1; 2022, c.50, s.2; 2024, c.8, s.1
+c) l’arrêt du quotient obtenu en vertu de l’alinéa b) à
+la troisième décimale, les résultats ayant au moins
+cinq en quatrième décimale étant arrondis à la troisiè‐
+me décimale supérieure.
+2001, ch. 25, art. 2; 2004, ch. 29, art. 2; 2005, ch. 23,
+art. 1; 2006, ch. 29, art. 1; 2007, ch. 65, art. 2; 2009,
+ch. 16, art. 2; 2013, ch. 18, art. 2; 2015, ch. 25, art. 2;
+2016, ch. 30, art. 2; 2021, ch. 20, art. 2; 2022, ch. 24,
+art. 1; 2022, ch. 50, art. 2; 2024, ch. 8, art. 1
+Ch. N-6.001 Loi de l’impôt sur le revenu du Nouveau-Brunswick
+24
+
+--- PDF page 31 of 144 ---
+
+applies in computing that income and no amount were
+deductible under paragraph 20(1)(ww) of the Federal
+Act.
+2001, c.25, s.8; 2004, c.29, s.8; 2021, c.9, s.4
+tion d’un bien à laquelle s’applique l’article 79 de la loi
+fédérale et aucun montant n’était déductible en applica‐
+tion de l’alinéa 20(1)ww) de cette loi.
+2001, ch. 25, art. 8; 2004, ch. 29, art. 8; 2021, ch. 9,
+art. 4
+Pension credit Crédit pour pension
+24(1) For the purpose of computing the tax payable
+under this Part for a taxation year by an individual who
+was resident in New Brunswick on the last day of the
+taxation year, there may be deducted an amount deter‐
+mined by the formula
+24(1) Aux fins du calcul de l’impôt payable sous le ré‐
+gime de la présente partie pour une année d’imposition
+par un particulier qui était résident du Nouveau-
+Brunswick le dernier jour de l’année d’imposition, le
+montant qui est le résultat du calcul ci-dessous peut être
+déduit :
+A × B A × B
+where où
+A is the appropriate percentage for the year; and A représente le taux de base pour l’année;
+B is the lesser of B représente le moins élevé de ce qui suit :
+(a) $1000, and a) 1 000 $;
+(b) the amount determined for that year for para‐
+graph (b) of variable B in the formula in subsection
+118(3) of the Federal Act.
+b) le montant de la somme calculée pour l’année en
+question pour l’application de l’alinéa b) de l’élément
+« B » de la formule figurant au paragraphe 118(3) de
+la loi fédérale.
+24(2) Subsections 118(7) and (8) of the Federal Act
+apply for the purposes of this section.
+2004, c.29, s.9; 2021, c.9, s.5
+24(2) Les paragraphes 118(7) et (8) de la loi fédérale
+s’appliquent aux fins du présent article.
+2004, ch. 29, art. 9; 2021, ch. 9, art. 5
+Charitable gifts credit Crédit pour dons de bienfaisance
+25 For the purpose of computing the tax payable under
+this Part by an individual for the 2016 taxation year and
+for any subsequent taxation year, if the individual is enti‐
+tled to a deduction under subsection 118.1(3) of the Fed‐
+eral Act for the year, there may be deducted an amount
+that the individual claims not exceeding the amount de‐
+termined by the formula
+25 Aux fins du calcul de l’impôt payable en vertu de la
+présente partie par un particulier pour l’année d’imposi‐
+tion 2016 et pour toute année d’imposition subséquente,
+si le particulier a droit à une déduction en vertu du para‐
+graphe 118.1(3) de la loi fédérale pour l’année, un mon‐
+tant peut être déduit de sa demande si ce montant
+n’excède pas celui qui résulte du calcul suivant :
+(A × B) + [C × (D – B)] (A × B) + [C × (D – B)]
+where où
+A is the appropriate percentage for the year; A représente le taux de base pour l’année;
+B is the lesser of $200 and the amount determined for D; B représente le moindre de 200 $ et du montant détermi‐
+né pour D;
+New Brunswick Income Tax Act Chap. N-6.001
+31
+
+--- PDF page 52 of 144 ---
+
+Canada, la partie en question est réputée provenir
+d’une source distincte située dans le pays donné;
+(b.1) if, in computing a taxpayer’s income for a tax‐
+ation year from a business carried on by the taxpayer
+in New Brunswick, an amount is included in respect
+of interest paid or payable to the taxpayer by a person
+resident in a country other than Canada, and the tax‐
+payer has paid to the government of that other country
+a non-business income tax for the year with respect to
+the amount, the amount is, in applying the definition
+“qualifying incomes” referred to in paragraph (c) for
+the purpose of subsection (1), deemed to be income
+from a source in that other country; and
+b.1) si une somme est incluse, dans le calcul du re‐
+venu d’un contribuable pour une année d’imposition
+tiré d’une entreprise qu’il exploite au Nouveau-
+Brunswick, au titre des intérêts payés ou à payer au
+contribuable par une personne résidant dans un pays
+étranger et que le contribuable a payé au gouverne‐
+ment de ce pays pour l’année, relativement à cette
+somme, un impôt sur le revenu ne provenant pas
+d’une entreprise, la somme est réputée, pour l’applica‐
+tion dans le cadre de l’alinéa c) de la définition « re‐
+venus admissibles » au paragraphe (1), être un revenu
+provenant d’une source située dans le pays étranger.
+(c) the definitions of “qualifying incomes”, “quali‐
+fying losses” and “tax-exempt income” in subsec‐
+tion 126(7) of the Federal Act apply.
+2004, c.29, s.15; 2015, c.25, s.4
+c) les définitions « pertes admissibles », « revenu
+exonéré d’impôt » et « revenus admissibles » au para‐
+graphe 126(7) de la loi fédérale s’appliquent.
+2004, ch. 29, art. 15; 2015, ch. 25, art. 4
+Subdivision h.1
+2001, c.25, s.14
+Low-income Tax Reduction
+2001, c.25, s.14
+Sous-section h.1
+2001, ch. 25, art. 14
+Réduction d’impôt applicable aux faibles revenus
+2001, ch. 25, art. 14
+Low-income tax reduction
+2001, c.25, s.14
+Réduction d’impôt applicable aux faibles revenus
+2001, ch. 25, art. 14
+49.1(1) In this section 49.1(1) Dans le présent article
+“adjusted income” means adjusted income as defined
+in section 122.5 of the Federal Act; (revenu rajusté)
+“eligible individual”, for a taxation year, means an in‐
+dividual, other than a trust, who is resident in New
+Brunswick on December 31 of the taxation year and in‐
+cludes an individual who died in the taxation year and
+was a resident of New Brunswick on the day of death;
+(particulier admissible)
+“qualified dependant” means qualified dependant as
+defined in section 122.5 of the Federal Act; (personne à
+charge admissible)
+“qualified relation” means qualified relation as de‐
+fined in section 122.5 of the Federal Act; (proche admis‐
+sible)
+« impôt payable par ailleurs » désigne le montant qui
+serait, si ce n’était du présent article et des articles 50,
+50.01 et 61.1, l’impôt autrement payable prévu en vertu
+de la présente loi; (tax otherwise payable)
+« particulier admissible » à l’égard d’une année d’im‐
+position donnée, désigne un particulier, sauf une fiducie,
+qui réside au Nouveau-Brunswick le 31 décembre de
+l’année d’imposition et comprend un particulier qui est
+décédé au cours de l’année d’imposition et qui était un
+résident du Nouveau-Brunswick le jour de son décès;
+(eligible individual)
+« personne à charge admissible » désigne une per‐
+sonne à charge admissible au sens de la définition à l’ar‐
+ticle 122.5 de la loi fédérale; (qualified dependant)
+Ch. N-6.001 Loi de l’impôt sur le revenu du Nouveau-Brunswick
+52
+
+--- PDF page 53 of 144 ---
+
+“tax otherwise payable” means the amount that
+would, but for this section and sections 50, 50.01 and
+61.1, be the tax otherwise payable under this Act. (impôt
+payable par ailleurs)
+« proche admissible » désigne le proche admissible au
+sens de la définition à l’article 122.5 de la loi fédérale;
+(qualified relation)
+« revenu rajusté » désigne le revenu rajusté au sens de
+la définition à l’article 122.5 de la loi fédérale. (adjusted
+income)
+49.1(2) Where an eligible individual applies on a pre‐
+scribed form for a deduction under this section in respect
+of a taxation year and files the application with the indi‐
+vidual’s return of income for the taxation year, there
+may be deducted from the tax otherwise payable for the
+taxation year by the eligible individual the amount, if
+any, by which the total of
+49.1(2) Lorsqu’un particulier admissible fait une de‐
+mande, au moyen d’une formule prescrite, de réduction
+prévue au présent article à l’égard d’une année d’imposi‐
+tion et dépose la demande avec sa déclaration de revenu
+pour l’année d’imposition, le particulier admissible peut
+déduire de l’impôt payable par ailleurs pour l’année
+d’imposition le montant, s’il y a lieu, par lequel le total
+(a) the amount, rounded up to the next dollar, deter‐
+mined by the formula
+a) du montant, arrondi au prochain dollar, qui est le
+résultat du calcul suivant :
+A × ($19,177 – B) A × (19 177 $ – B)
+where où
+A is the appropriate percentage for the taxation year,
+and
+A représente le taux de base pour l’année d’imposi‐
+tion, et
+B is the amount prescribed for B in section 19, B représente le montant prescrit pour B à l’article 19,
+(b) the amount determined under paragraph (a) for a
+person who is the qualified relation of the eligible in‐
+dividual for the taxation year, and
+b) du montant calculé en vertu de l’alinéa a) pour
+une personne qui est le proche admissible du particu‐
+lier admissible pour l’année d’imposition, et
+(c) the amount determined under paragraph (a),
+where the eligible individual has no qualified relation
+for the taxation year and is entitled to deduct an
+amount for the taxation year under para‐
+graph 118(1)(b) of the Federal Act in respect of a
+qualified dependant of the eligible individual for the
+taxation year,
+c) du montant calculé en vertu de l’alinéa a), lors‐
+que le particulier admissible n’a pas de proche admis‐
+sible pour l’année d’imposition et qu’il a droit de
+déduire une somme pour l’année d’imposition en ver‐
+tu de l’alinéa 118(1)b) de la loi fédérale à l’égard
+d’une personne à charge admissible du particulier ad‐
+missible pour l’année d’imposition,
+exceeds excède
+(d) 4% of the amount, if any, by which d) 4 % du montant, s’il y a lieu, par lequel
+(i) the eligible individual’s adjusted income for
+the taxation year,
+(i) le revenu rajusté du particulier admissible
+pour l’année d’imposition,
+exceeds excède
+(ii) $19,177. (ii) 19 177 $.
+New Brunswick Income Tax Act Chap. N-6.001
+53
+
+--- PDF page 54 of 144 ---
+
+49.1(2.01) Effective January 1, 2010, the reference to
+“4%” in subsection (2) shall be read as a reference to
+“3%”.
+49.1(2.01) À partir du 1er janvier 2010, le renvoi à
+« 4 % » au paragraphe (2) doit être interprété comme un
+renvoi à « 3 % ».
+49.1(2.1) Repealed: 2009, c.16, s.4 49.1(2.1) Abrogé : 2009, ch. 16, art. 4
+49.1(2.2) Repealed: 2009, c.16, s.4 49.1(2.2) Abrogé : 2009, ch. 16, art. 4
+49.1(3) Notwithstanding subsection (2), where an indi‐
+vidual is a qualified relation of another individual for a
+taxation year, only one of those individuals may apply
+under subsection (2) for the taxation year.
+49.1(3) Nonobstant le paragraphe (2), lorsqu’un parti‐
+culier est un proche admissible d’un autre particulier
+pour une année d’imposition donnée, seulement un de
+ces particuliers peut faire une demande en vertu du para‐
+graphe (2) pour l’année d’imposition.
+49.1(4) Notwithstanding subsection (3), where an eli‐
+gible individual, in this subsection referred to as the “ap‐
+plying eligible individual”, has applied under subsec‐
+tion (2) in respect of a taxation year, a qualified relation
+of the applying eligible individual, if the qualified rela‐
+tion is also an eligible individual, may deduct from the
+qualified relation’s tax otherwise payable for the taxation
+year an amount determined by the formula
+49.1(4) Nonobstant le paragraphe (3), lorsqu’un parti‐
+culier admissible, appelé au présent paragraphe le « par‐
+ticulier admissible qui fait la demande », a fait une
+demande prévue au paragraphe (2) à l’égard d’une année
+d’imposition donnée, un proche admissible du particulier
+admissible qui fait la demande, si le proche admissible
+est aussi un particulier admissible, peut déduire de l’im‐
+pôt payable par ailleurs du proche admissible pour l’an‐
+née d’imposition un montant qui est le résultat du calcul
+suivant :
+A – B A – B
+where où
+A is the amount determined under subsection (2) which
+the applying eligible individual may deduct from the ap‐
+plying eligible individual’s tax otherwise payable for the
+taxation year; and
+A représente le montant déterminé en vertu du paragra‐
+phe (2) que le particulier admissible qui fait la demande
+peut déduire de l’impôt payable par ailleurs du particu‐
+lier admissible qui fait la demande pour l’année d’impo‐
+sition; et
+B is the lesser of B est le moindre
+(a) the amount that is the applying eligible individ‐
+ual’s tax otherwise payable for the taxation year, and
+a) du montant qui représente l’impôt payable par
+ailleurs du particulier admissible pour l’année d’im‐
+position, et
+(b) the amount deducted under subsection (2) by the
+applying eligible individual from the applying eligible
+individual’s tax otherwise payable for the taxation
+year.
+2001, c.25, s.14; 2002, c.36, s.6; 2003, c.S-9.05, s.40;
+2006, c.29, s.2; 2009, c.16, s.4; 2014, c.20, s.16; 2017,
+c.57, s.5; 2021, c.20, s.3; 2022, c.24, s.5
+b) du montant déduit en vertu du paragraphe (2) par
+le particulier admissible qui fait la demande de l’im‐
+pôt payable par ailleurs du particulier admissible qui
+fait la demande pour l’année d’imposition.
+2001, ch. 25, art. 14; 2002, ch. 36, art. 6; 2003,
+ch. S-9.05, art. 40; 2006, ch. 29, art. 2; 2009, ch. 16,
+art. 4; 2014, ch. 20, art. 16; 2017, ch. 57, art. 5; 2021,
+ch. 20, art. 3; 2022, ch. 24, art. 5
+Ch. N-6.001 Loi de l’impôt sur le revenu du Nouveau-Brunswick
+54
+
+--- PDF page 60 of 144 ---
+
+Subdivision j
+Child Tax Benefit and
+Working Income Supplement
+Sous-section j
+Prestation fiscale pour enfants et
+supplément du revenu gagné
+Child tax benefit and working income supplement Prestation fiscale pour enfants et supplément du
+revenu gagné
+51(1) In this section 51(1) Dans le présent article
+“adjusted earned income”, of an individual for a taxa‐
+tion year, means the total of all amounts each of which is
+the earned income for the year of the individual or of the
+person who was the individual’s cohabiting spouse or
+common-law partner at the end of the year; (revenu
+gagné modifié)
+“adjusted income” means adjusted income as defined
+in section 122.6 of the Federal Act; (revenu modifié)
+“base taxation year” means base taxation year as de‐
+fined in section 122.6 of the Federal Act; (année de
+base)
+“cohabiting spouse or common-law partner” means
+cohabiting spouse or common-law partner as defined in
+section 122.6 of the Federal Act; (époux ou conjoint de
+fait visé)
+“earned income”, of an individual for a taxation year,
+means earned income as defined in subsection 63(3) of
+the Federal Act; (revenu gagné)
+“eligible individual” means eligible individual as de‐
+fined in section 122.6 of the Federal Act; (particulier ad‐
+missible)
+“qualified dependant” means qualified dependant as
+defined in section 122.6 of the Federal Act; (personne à
+charge admissible)
+“return of income” means return of income as defined
+in section 122.6 of the Federal Act. (déclaration de re‐
+venu)
+« année de base » désigne l’année d’imposition de
+base selon la définition de l’article 122.6 de la loi fédéra‐
+le; (base taxation year)
+« déclaration de revenu » désigne une déclaration de
+revenu selon la définition de l’article 122.6 de la loi fé‐
+dérale; (return of income)
+« époux ou conjoint de fait visé » désigne l’époux ou
+le conjoint de fait qui ne vit pas séparé selon la défini‐
+tion de l’article 122.6 de la loi fédérale; (cohabiting
+spouse or common-law partner)
+« particulier admissible » désigne un particulier ad‐
+missible selon la définition à l’article 122.6 de la loi fé‐
+dérale; (eligible individual)
+« personne à charge admissible » désigne une per‐
+sonne à charge admissible selon la définition de l’arti‐
+cle 122.6 de la loi fédérale; (qualified dependent)
+« revenu gagné », d’un particulier pour une année
+d’imposition, désigne le revenu gagné selon la définition
+du paragraphe 63(3) de la loi fédérale; (earned income)
+« revenu gagné modifié », d’un particulier pour une
+année d’imposition, désigne le total de tous les montants
+dont chacun est le revenu gagné pour l’année du particu‐
+lier ou de la personne qui était l’époux ou le conjoint de
+fait qui ne vit pas séparé du particulier à la fin de l’an‐
+née; (adjusted earned income)
+« revenu modifié » désigne le revenu modifié selon la
+définition de l’article 122.6 de la loi fédérale. (adjusted
+income)
+51(1.1) Subsection 63(3.1) of the Federal Act applies
+to this section for the 2020 and 2021 taxation years.
+51(1.1) Le paragraphe 63(3.1) de la loi fédérale s’ap‐
+plique au présent article pour les années d’imposi‐
+tion 2020 et 2021.
+51(2) Paragraph 7(i) does not change a reference to
+Canada in the definitions “eligible individual” and “re‐
+turn of income” or in subsection 122.61(3) of the Federal
+Act, as those provisions apply for the purposes of this
+section, to a reference to New Brunswick.
+51(2) L’alinéa 7i) ne change pas le renvoi au Canada
+aux définitions « particulier admissible » et « déclaration
+de revenu » ni au paragraphe 122.61(3) de la loi fédéra‐
+le, puisque ces dispositions s’appliquent aux fins du pré‐
+sent article, à un renvoi au Nouveau-Brunswick.
+Ch. N-6.001 Loi de l’impôt sur le revenu du Nouveau-Brunswick
+60
+
+--- PDF page 61 of 144 ---
+
+51(3) An overpayment on account of an individual’s
+liability under this Part for a taxation year is deemed to
+have arisen during a month in relation to which the year
+is the base taxation year where
+51(3) Un paiement en trop au titre des sommes dont un
+particulier est redevable en vertu de la présente partie
+pour une année d’imposition est réputé se produire au
+cours d’un mois par rapport auquel l’année est l’année
+de base lorsque
+(a) the individual, and if the Minister of Finance
+and Treasury Board so demands, the individual’s co‐
+habiting spouse or common-law partner at the end of
+the taxation year have filed a return of income for that
+year, and
+a) le particulier, et sur demande du ministre des Fi‐
+nances et du Conseil du Trésor, son époux ou son
+conjoint de fait qui ne vit pas séparé à la fin d’une an‐
+née d’imposition produisent une déclaration de revenu
+pour l’année, et
+(b) the individual was resident in New Brunswick
+for a period that commenced before the first day of
+the month and that included that day.
+b) le particulier a résidé au Nouveau-Brunswick
+pendant une période qui a commencé avant le premier
+jour du mois et qui comprenait ce jour.
+51(4) The overpayment deemed under subsection (3)
+to have arisen during a month on account of the individ‐
+ual’s liability under this Part for a taxation year is equal
+to the amount determined by the formula
+51(4) Le paiement en trop qui est réputé en vertu du
+paragraphe (3) s’être produit au cours d’un mois au titre
+des sommes dont le particulier est redevable en vertu de
+la présente partie pour une année d’imposition corres‐
+pond au calcul suivant :
+1/12[(A-B)+(C-D)] 1/12[(A-B)+(C-D)]
+where où :
+A is the product obtained by multiplying $250 by the
+number of qualified dependants in respect of whom the
+individual was an eligible individual at the beginning of
+the month;
+A représente le produit de 250 $ par le nombre de per‐
+sonnes à charge admissibles à l’égard desquelles le parti‐
+culier était un particulier admissible au début du mois;
+B is 5% (or where the individual is an eligible individ‐
+ual of only one qualified dependant at the beginning of
+the month, 2 ½%) of the amount, if any, by which the in‐
+dividual’s adjusted income for the year exceeds $20,000;
+B représente 5 % (ou 2 ½ % si le particulier est un parti‐
+culier admissible à l’égard d’une seule personne à charge
+admissible au début du mois) de l’excédent éventuel, sur
+20 000 $, du revenu modifié du particulier pour l’année;
+C is the lesser of $250 and 4% of the amount, if any, by
+which the individual’s adjusted earned income for the
+year exceeds $3,750; and
+C représente le moins élevé de 250 $ et de 4 % de l’ex‐
+cédent éventuel, sur 3 750 $; du revenu gagné modifié
+du particulier pour l’année; et
+D is 5% of the amount, if any, by which the individual’s
+adjusted income for the year exceeds $20,921.
+D représente 5 % de l’excédent éventuel, sur 20 921 $,
+du revenu modifié du particulier pour l’année.
+51(5) Notwithstanding subsections (3) and (4), subsec‐
+tions 122.61(2) and (3) of the Federal Act apply for the
+purposes of this section.
+51(5) Par dérogation aux paragraphes (3) et (4), les pa‐
+ragraphes 122.61(2) et (3) de la loi fédérale s’appliquent
+aux fins du présent article.
+51(6) Subsections 122.62(1), (2) and (4) of the Federal
+Act apply for the purposes of this section.
+51(6) Les paragraphes 122.62(1), (2) et (4) de la loi fé‐
+dérale s’appliquent aux fins du présent article.
+51(7) For the purposes of determining the amount
+deemed under this section to be an overpayment on ac‐
+count of an individual’s liability under this Part, subsec‐
+51(7) Pour déterminer le montant réputé être un paie‐
+ment en trop en vertu du présent article au titre des
+sommes dont un particulier est redevable en vertu de la
+New Brunswick Income Tax Act Chap. N-6.001
+61
+
+--- PDF page 74 of 144 ---
+
+Subdivision k.01
+Harmonized Sales Tax Credit
+2016, c.30, s.4
+Sous-section k.01
+Crédit pour la taxe de vente harmonisée
+2016, ch. 30, art. 4
+Harmonized sales tax credit
+2016, c.30, s.4
+Crédit pour la taxe de vente harmonisée
+2016, ch. 30, art. 4
+52.02(1) The following definitions apply in this sec‐
+tion.
+52.02(1) Les définitions qui suivent s’appliquent au
+présent article.
+“adjusted income”, in respect of an individual for a
+taxation year, means the individual’s adjusted income as
+defined in subsection 122.5(1) of the Federal Act. (re‐
+venu rajusté)
+“cohabiting spouse or common-law partner” means a
+cohabiting spouse or common-law partner as defined in
+subsection 122.5(1) of the Federal Act. (époux ou con‐
+joint de fait)
+“eligible individual”, in relation to a month specified
+for a taxation year, means an individual who is resident
+in New Brunswick before the specified month, is an eli‐
+gible individual as defined in subsection 122.5(1) of the
+Federal Act and is not excluded from that definition by
+subsection 122.5(2) of the Federal Act. (particulier ad‐
+missible)
+“Minister” means the Minister of National Revenue
+for Canada. (ministre)
+“qualified dependant” means a qualified dependant as
+defined in subsection 122.5(1) of the Federal Act who is
+not excluded from that definition by subsection 122.5(2)
+of the Federal Act. (personne à charge admissible)
+“qualified relation”, of an individual, means a quali‐
+fied relation as defined in subsection 122.5(1) of the
+Federal Act who is not excluded from that definition by
+subsection 122.5(2) of the Federal Act. (proche admissi‐
+ble)
+“return of income”, in respect of a person for a taxa‐
+tion year, means
+(a) for a person who is resident in New Brunswick
+at the end of the taxation year, the person’s return of
+income (other than a return of income under subsec‐
+tion 70(2) or 104(23), paragraph 128(2)(e) or subsec‐
+tion 150(4) of the Federal Act) that is required to be
+filed for the taxation year or that would be required to
+« déclaration de revenu » Relativement à une per‐
+sonne pour une année d’imposition :
+a) si la personne réside au Nouveau-Brunswick à la
+fin de l’année, sa déclaration de revenu (sauf celle
+prévue aux paragraphes 70(2) ou 104(23), à l’ali‐
+néa 128(2)e) ou au paragraphe 150(4) de la loi fédéra‐
+le) qu’elle est tenue de produire pour l’année ou
+qu’elle serait tenue de produire si elle avait un impôt
+payable en vertu de la loi fédérale pour l’année;
+b) dans les autres cas, le formulaire prescrit conte‐
+nant les renseignements prescrits qui est présenté au
+ministre pour l’année. (return of income )
+« époux ou conjoint de fait » Époux ou conjoint de
+fait selon la définition du paragraphe 122.5(1) de la loi
+fédérale. (cohabiting spouse or common-law partner)
+« ministre » Le ministre du Revenu national du
+Canada. (Minister)
+« mois déterminé » Mois déterminé au paragraphe (5).
+(specified month)
+« parent ayant la garde partagée » Parent ayant la
+garde partagée selon la définition de l’article 122.6 de la
+loi fédérale, mais, étant associé à la définition de « per‐
+sonne à charge admissible » dans cet article, a le sens
+que lui attribue le paragraphe 122.5(1) de cette loi.
+(shared-custody parent)
+« particulier admissible » Par rapport à un mois déter‐
+miné d’une année d’imposition, particulier résidant au
+Nouveau-Brunswick avant ce mois qui est un particulier
+admissible selon la définition du paragraphe 122.5(1) de
+la loi fédérale et que n’exclut pas de cette définition le
+paragraphe 122.5(2) de cette loi. (eligible individual)
+« personne à charge admissible » Personne à charge
+admissible selon la définition du paragraphe 122.5(1) de
+Ch. N-6.001 Loi de l’impôt sur le revenu du Nouveau-Brunswick
+74
+
+--- PDF page 75 of 144 ---
+
+be filed if the person had tax payable under the Fed‐
+eral Act for the taxation year; and
+(b) in any other case, a prescribed form containing
+prescribed information that is filed for the taxation
+year with the Minister. (déclaration de revenu)
+“shared-custody parent” means a shared-custody pa‐
+rent as defined in section 122.6 of the Federal Act, but
+with “qualified dependant” in that section having the
+meaning assigned by subsection 122.5(1) of the Federal
+Act. (parent ayant la garde partagée)
+“specified month” means a month specified in subsec‐
+tion (5). (mois déterminé)
+la loi fédérale et que n’exclut pas de cette définition le
+paragraphe 122.5(2) de cette loi. (qualified dependent)
+« proche admissible » Proche admissible d’un particu‐
+lier selon la définition du paragraphe 122.5(1) de la loi
+fédérale et que n’exclut pas de cette définition le para‐
+graphe 122.5(2) de cette loi. (qualified relation)
+« revenu rajusté » Relativement à un particulier pour
+une année d’imposition, s’entend de son revenu rajusté
+selon la définition du paragraphe 122.5(1) de la loi fédé‐
+rale. (adjusted income)
+52.02(2) If an eligible individual in relation to a month
+specified for a taxation year has filed a return of income
+for the taxation year, the eligible individual for the taxa‐
+tion year is deemed to have paid during the specified
+month on account of his or her tax payable under this
+Act for the taxation year an amount equal to ¼ of the
+amount, if any, determined by the formula
+52.02(2) Si le particulier admissible par rapport à un
+mois déterminé d’une année d’imposition a produit une
+déclaration de revenu pour l’année, il est réputé avoir
+payé au cours de ce mois, au titre de son impôt payable
+en vertu de la présente loi pour l’année, un montant égal
+au quart du montant, le cas échéant, obtenu par la for‐
+mule suivante :
+A - B A - B
+where où
+A is the total of A représente la somme des montants suivants :
+(a) $300, a) 300 $,
+(b) $300 for the qualified relation, if any, of the in‐
+dividual in relation to the specified month,
+b) 300 $, pour son proche admissible, s’il en est, par
+rapport à ce mois,
+(c) $300 if the individual has no qualified relation in
+relation to the specified month and is entitled to de‐
+duct an amount for the taxation year under subsection
+118(1) of the Federal Act because of paragraph (b) of
+the description of B in that subsection in respect of a
+qualified dependant of the individual in relation to the
+specified month, and
+c) 300 $, s’il n’a pas de proche admissible par rap‐
+port à ce mois, mais peut déduire un montant pour
+l’année en application du paragraphe 118(1) de la loi
+fédérale par l’effet de l’alinéa b) de ce paragraphe
+pour une de ses personnes à charge admissibles par
+rapport à ce mois,
+(d) $100 times the number of qualified dependants
+of the individual in relation to the specified month,
+other than a qualified dependant in respect of whom
+an amount is included under paragraph (c) in comput‐
+ing the total for the specified month;
+d) le produit de la multiplication de 100 $ par le
+nombre de ses personnes à charge admissibles par
+rapport à ce mois, à l’exclusion d’une telle personne
+pour laquelle un montant est inclus par application de
+l’alinéa c) dans le calcul du total obtenu pour le mois
+déterminé;
+B is 2% of the amount, if any, by which the eligible
+individual’s adjusted income for the taxation year in re‐
+lation to the specified month exceeds $35,000.
+B 2 % de l’excédent éventuel de son revenu rajusté
+pour l’année par rapport à ce mois sur 35 000 $.
+New Brunswick Income Tax Act Chap. N-6.001
+75
+
+--- PDF page 76 of 144 ---
+
+52.02(3) If an eligible individual is a shared-custody
+parent in respect of one or more qualified dependants at
+the beginning of a month specified for a taxation year,
+the amount deemed by subsection (2) to have been paid
+during the specified month is equal to the amount deter‐
+mined by the formula
+52.02(3) Si un particulier admissible est un parent
+ayant la garde partagée à l’égard d’une ou de plusieurs
+personnes à charge admissibles au début d’un mois dé‐
+terminé pour une année d’imposition, le montant qui est
+réputé, en vertu du paragraphe (2), avoir été payé au
+cours du mois déterminé correspond à la somme obtenue
+par la formule suivante :
+½ × (A + B) ½ × (A + B)
+where où
+A is the amount determined by the formula in subsec‐
+tion (2), calculated without reference to this subsection;
+and
+A représente la somme obtenue par la formule figurant
+au paragraphe (2), compte non tenu du présent paragra‐
+phe;
+B is the amount determined by the formula in subsec‐
+tion (2), calculated without reference to this subsection
+and subparagraph (b)(ii) of the definition of “eligible in‐
+dividual” in section 122.6 of the Federal Act.
+B la somme obtenue par la formule figurant au paragra‐
+phe (2), compte non tenu du présent paragraphe ni du
+sous-alinéa b)(ii) de la définition de « particulier admis‐
+sible » à l’article 122.6. de la loi fédérale.
+52.02(4) Subsections 122.5(3.1) and (3.2) of the Fed‐
+eral Act apply for the purposes of this section.
+52.02(4) Les paragraphes 122.5(3.1) et (3.2) de la loi
+fédérale s’appliquent aux fins d’application du présent
+article.
+52.02(5) For the purpose of this section, the months
+specified for a taxation year are July and October of the
+immediately following taxation year and January and
+April of the second immediately following taxation year.
+52.02(5) Pour l’application du présent article, les mois
+déterminés d’une année d’imposition sont juillet et octo‐
+bre de l’année d’imposition suivante et janvier et avril de
+la deuxième année d’imposition suivante.
+52.02(6) If an individual is a qualified relation of an‐
+other individual in relation to a month specified for a
+taxation year and both those individuals would be, but
+for this subsection, eligible individuals in relation to the
+specified month, only the individual that the Minister
+designates is the eligible individual in relation to the
+specified month.
+52.02(6) Si un particulier est le proche admissible d’un
+autre particulier par rapport à un mois déterminé d’une
+année d’imposition et que les deux particuliers seraient,
+en l’absence du présent paragraphe, des particuliers ad‐
+missibles par rapport à ce mois, seul le particulier dési‐
+gné par le ministre est le particulier admissible par
+rapport à ce mois.
+52.02(7) An individual shall notify the Minister of the
+occurrence of any of the following events before the end
+of the month following the month in which the event oc‐
+curs:
+52.02(7) Un particulier est tenu d’aviser le ministre
+des événements ci-après avant la fin du mois suivant ce‐
+lui où l’événement se produit :
+(a) the individual ceases to be an eligible individual; a) le particulier cesse d’être un particulier admis‐
+sible;
+(b) a person becomes or ceases to be the individ‐
+ual’s qualified relation; and
+b) une personne devient le proche admissible du
+particulier ou cesse de l’être;
+(c) a person ceases to be a qualified dependant of
+the individual, otherwise than because of attaining the
+age of 19 years.
+c) une personne cesse d’être une personne à charge
+admissible du particulier pour une autre raison que
+celle d’avoir atteint l’âge de 19 ans.
+Ch. N-6.001 Loi de l’impôt sur le revenu du Nouveau-Brunswick
+76

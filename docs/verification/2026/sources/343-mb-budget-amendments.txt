@@ -1,0 +1,351 @@
+Title: Manitoba Budget Implementation and Tax Statutes Amendment Act, 2025, ss. 14, 18, 21 and 52
+URL: https://web2.gov.mb.ca/laws/statutes/2025/pdf/c04825.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: 23a0ff9c471db5b5417d15f66d3c0f7da71085c173717d64d45619ab67d9df36
+Publication date modified: 2025-11-18
+PDF pages: 14,17-19,38-39 of 39
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 14 of 39 ---
+
+Budget Implementation and Tax Statutes, S.M. 2025, c. 48 Exécution du budget et loi fiscales, L.M. 2025, c. 48
+PART 3
+THE INCOME TAX ACT
+PARTIE 3
+LOI DE L'IMPÔT SUR LE REVENU
+C.C.S.M. c. I10 amended
+12 The Income Tax Act is amended by this Part.
+Modification du c. I10 de la C.P.L.M.
+12 La présente partie modifie la Loi de l'impôt
+sur le revenu.
+13 Subsection 1(1) is amended by replacing the
+definition "individual" with the following:
+"individual" means a person other than
+a corporation and, except in the following
+provisions, includes a trust or estate:
+(a) subsections 4.6(3) to (8), (10) and (16.1)
+(non-refundable tax credits),
+(b) section 5 (refundable tax credits),
+(c) sections 6.1 to 6.5 (relief tax credits);
+(« particulier »)
+13 La définition de « particulier » figurant au
+paragraphe 1(1) est remplacée par ce qui suit :
+« particulier » Personne autre qu'une corporation.
+La présente définition vise également une fiducie ou
+une succession, sauf aux dispositions suivantes :
+a) les paragraphes 4.6(3) à (8), (10) et (16.1);
+b) l'article 5;
+c) les articles 6.1 à 6.5. ("individual")
+14(1) Subsection 4.1(2) is amended by striking out
+"Subject to subsection (3), an" and substituting "An".
+14(1) Le paragraphe 4.1(2) est modifié par
+substitution, à « Sous réserve du paragraphe (3),
+l'impôt », de « L'impôt ».
+14(2) Subsection 4.1(3) is replaced with the
+following:
+14(2) Le paragraphe 4.1(3) est remplacé par ce qui
+suit :
+Indexing of tax bracket amounts
+4.1(3) For the 2017 to 2023 taxation years, the dollar
+amounts specified in clauses (1)(b) and (c) are to be
+indexed according to subsection 4(3).
+Indexation des tranches d'imposition
+4.1(3) Pour les années d'imposition 2017 à 2023, les
+montants exprimés en dollars précisés aux
+alinéas (1)b) et c) sont indexés conformément au
+paragraphe 4(3).
+15(1) Subsection 4.6(3) is amended by replacing
+clause (c) with the following:
+(c) $15,780 for a taxation year ending after 2023.
+15(1) L'alinéa 4.6(3)c) est remplacé par ce qui
+suit :
+c) 15 780 $ pour une année d'imposition se
+terminant après 2023.
+6
+
+--- PDF page 17 of 39 ---
+
+Budget Implementation and Tax Statutes, S.M. 2025, c. 48 Exécution du budget et loi fiscales, L.M. 2025, c. 48
+18 Subsection 5.4(2) is amended, in the formula
+in clause (a), by striking out "$1,500" and
+substituting "$1,600".
+18 La formule figurant à l'alinéa a) du
+paragraphe 5.4(2) est modifiée par substitution, à
+« 1 500 $ », de « 1 600 $ ».
+19 Section 5.5.1 is replaced with the following: 19 L'article 5.5.1 est remplacé par ce qui suit :
+Eligibility for seniors school tax rebate
+5.5.1(1) An individual whose principal residence is
+owned by them or their spouse or common-law partner
+is eligible for the seniors school tax rebate for a taxation
+year if
+(a) the individual is eligible for the homeowners
+affordability tax credit under section 5.4 in relation
+to the residence for any part of the taxation year; and
+(b) the individual or their cohabiting spouse or
+common-law partner is at least 65 years of age at the
+end of the taxation year.
+Admissibilité au remboursement de l'impôt sur le
+revenu aux personnes âgées au titre de la taxe
+scolaire
+5.5.1(1) Le particulier dont la résidence principale lui
+appartient ou appartient à son conjoint ou conjoint de
+fait est admissible au remboursement de l'impôt sur le
+revenu aux personnes âgées au titre de la taxe scolaire
+pour une année d'imposition dans le cas suivant :
+a) le particulier est admissible au crédit d'impôt pour
+l'abordabilité visant les propriétaires de leur
+habitation sous le régime de l'article 5.4 relativement
+à la résidence pour toute partie de l'année
+d'imposition;
+b) le particulier ou son conjoint ou conjoint de fait
+visé est âgé d'au moins 65 ans à la fin de l'année
+d'imposition.
+Seniors school tax rebate
+5.5.1(2) An individual's seniors school tax rebate for
+a taxation year is the amount determined by the
+following formula:
+(A ! .01B) × De/Dy
+In this formula,
+A is the lesser of
+(a) $235, and
+(b) the amount, if any, by which
+(i) the individual's eligible school taxes for
+the year,
+exceeds the total of
+Remboursement
+5.5.1(2) Le remboursement de l'impôt sur le revenu
+aux personnes âgées au titre de la taxe scolaire auquel
+a droit un particulier correspond au montant calculé au
+moyen de la formule suivante :
+(A ! 0,01B) × De/Dy
+Dans la présente formule :
+A représente le moins élevé des montants suivants :
+a) 235 $;
+b) l'excédent, le cas échéant :
+(i) des taxes scolaires admissibles du
+particulier pour l'année d'imposition,
+sur la somme des éléments suivants :
+9
+
+--- PDF page 18 of 39 ---
+
+Budget Implementation and Tax Statutes, S.M. 2025, c. 48 Exécution du budget et loi fiscales, L.M. 2025, c. 48
+(ii) the homeowners affordability tax credit
+that could be claimed for that taxation year by
+the individual or the individual's cohabiting
+spouse or common-law partner in respect of
+the individual's principal residence, and
+(iii) the school tax reduction given in respect
+of a principal residence of the individual for
+the year or part of the year;
+B is the amount, if any, by which the individual's
+family income for the taxation year
+exceeds $40,000;
+De is the number of days in the taxation year during
+which the individual is eligible for the homeowners
+affordability tax credit; and
+Dy is the number of days in the taxation year.
+(ii) le crédit d'impôt pour l'abordabilité visant
+les propriétaires de leur habitation que le
+particulier ou son conjoint ou conjoint de fait
+visé pourrait demander pour l'année
+d'imposition en question à l'égard de la
+résidence principale du particulier,
+(iii) la réduction des taxes scolaires à l'égard
+de la résidence principale du particulier pour
+la totalité ou une partie de l'année;
+B représente l'excédent, le cas échant, du revenu
+familial du particulier pour l'année d'imposition
+sur 40 000 $;
+De représente le nombre de jours dans l'année
+d'imposition pendant lesquels le particulier est
+admissible au crédit d'impôt pour l'abordabilité
+visant les propriétaires de leur habitation;
+Dy représente le nombre de jours dans l'année
+d'imposition.
+20 Clause 5.6(1)(a) is amended by striking
+out "$1,500" and substituting "$1,600".
+20 L'alinéa 5.6(1)a) est modifié par substitution,
+à « 1 500 $ », de « 1 600 $ ».
+21(1) Clause 5.6.1(3)(b) is amended, in the
+f or mul a, by s tr ik i ng out "$575" and
+substituting "$625".
+21(1) La formule de l'alinéa 5.6.1(3)b) est modifiée
+par substitution, à « 575 $ », de « 625 $ ».
+21(2) Subsection 5.6.1(4) is amended
+(a) in the formula, by striking out "$903.57" and
+substituting "$982.14"; and
+(b) in the description of A in the formula, by
+striking out "$328.57 and 0.8214%" and
+substituting "$357.14 and 0.8929%".
+21(2) Le paragraphe 5.6.1(4) est modifié par
+substitution :
+a) dans la formule, à « 903,57 $ », de « 982,14 $ »;
+b) dans la description de l'élément A de la formule,
+à « 328,57 $ ou, si elle est inférieure, la somme
+correspondant à 0,8214 % », de « 357,14 $ ou, si
+elle est inférieure, la somme correspondant
+à 0,8929 % ».
+10
+
+--- PDF page 19 of 39 ---
+
+Budget Implementation and Tax Statutes, S.M. 2025, c. 48 Exécution du budget et loi fiscales, L.M. 2025, c. 48
+22 Subclause 5.13(b)(ii) of the English version is
+amended by striking out "infertility treatment services"
+and substituting "fertility treatment services".
+22 Le sous-alinéa 5.13b)(ii) de la version
+anglaise est modifié par substitution, à « infertility
+treatment services », de « fertility treatment services ».
+23(1) Subsection 10.7(1) is amended, in the
+definition "rental housing project",
+(a) by replacing clause (b) with the following:
+(b) is situated on land owned or leased by the
+entity or land that meets the requirements
+prescribed by regulation;
+(b) in clause (h) of the English version, by striking
+out "a hotel, hostel or a facility" and substituting
+"a hotel or hostel or a facility".
+23(1) La définition de « projet de logements
+locatifs » figurant au paragraphe 10.7(1) est modifiée
+par substitution :
+a) à l'alinéa b), de ce qui suit :
+b) ils sont situés sur des terrains dont l'entité est
+propriétaire ou locataire ou qui répondent aux
+exigences réglementaires;
+b) dans l'alinéa h) de la version anglaise, à
+« a hotel, hostel or a facility », de « a hotel or hostel
+or a facility ».
+23(2) Clause 10.7(13)(d) is replaced with the
+following:
+(d) for the purpose of the definition "rental housing
+project",
+(i) prescribing requirements in relation to land
+for the purpose of clause (b) of the definition,
+(ii) prescribing the number of residential rental
+units for the purpose of clause (g) of the
+definition, and
+(iii) prescribing ineligible facilities for the
+purpose of clause (h) of the definition;
+23(2) L'alinéa 10.7(13)d) est remplacé par ce qui
+suit :
+d) pour l'application de la définition de « projet de
+logements locatifs » :
+(i) prescrire des exigences relativement aux
+terrains pour l'application de l'alinéa b) de la
+définition,
+(ii) fixer le nombre d'unités locatives
+résidentielles pour l'application de l'alinéa g) de
+la définition,
+(iii) désigner des établissements inadmissibles
+pour l'application de l'alinéa h) de la définition;
+11
+
+--- PDF page 38 of 39 ---
+
+Budget Implementation and Tax Statutes, S.M. 2025, c. 48 Exécution du budget et loi fiscales, L.M. 2025, c. 48
+PART 9
+COMING INTO FORCE
+PARTIE 9
+ENTRÉE EN VIGUEUR
+Coming into force
+52(1) Except as otherwise provided in this section,
+this Act comes into force on the day it receives royal
+assent.
+Entrée en vigueur
+52(1) Sauf disposition contraire du présent article,
+la présente loi entre en vigueur le jour de sa sanction.
+Part 1 — Corporation Capital Tax
+52(2) Part 1 is deemed to have come into force on
+April 1, 2025, and applies to fiscal years that begin on
+or after that day. The Corporation Capital Tax Act as
+it read on March 31, 2025, continues to apply to fiscal
+years that began on or after April 1, 2024, and before
+March 31, 2025.
+Partie 1 — Loi de l'impôt sur le capital des
+corporations
+52(2) La partie 1 est réputée être entrée en vigueur
+le 1er avril 2025 et s'applique aux exercices
+commençant à compter de cette date. La Loi de l'impôt
+sur le capital des corporations, dans sa version
+du 31 mars 2025, continue à s'appliquer aux exercices
+ayant commencé à compter du 1er avril 2024 mais avant
+le 31 mars 2025.
+Part 2 — Health and Post Secondary Education Tax
+Levy
+52(3) Part 2 comes into force on January 1, 2026.
+Partie 2 — Loi sur l'impôt destiné aux services de
+santé et à l'enseignement postsecondaire
+52(3) La partie 2 entre en vigueur
+le 1er janvier 2026.
+Part 3 — Income Tax
+52(4) Sections 13 to 15 and 17 are deemed to have
+come into force on January 1, 2025.
+Partie 3 — Loi de l'impôt sur le revenu
+52(4) Les articles 13 à 15 et 17 sont réputés être
+entrés en vigueur le 1er janvier 2025.
+52(5) Section 18 comes into force on
+January 1, 2026.
+52(5) L'article 18 entre en vigueur
+le 1er janvier 2026.
+52(6) Section 19 is deemed to have come into force
+on January 1, 2025.
+52(6) L'article 19 est réputé être entré en
+vigueur le 1er janvier 2025.
+52(7) Sections 20 and 21 come into force on
+January 1, 2026.
+52(7) Les articles 20 et 21 entrent en vigueur
+le 1er janvier 2026.
+30
+
+--- PDF page 39 of 39 ---
+
+Budget Implementation and Tax Statutes, S.M. 2025, c. 48 Exécution du budget et loi fiscales, L.M. 2025, c. 48
+52(8) Section 23 is deemed to have come into force
+on January 1, 2024.
+52(8) L'article 23 est réputé être entré en
+vigueur le 1er janvier 2024.
+Part 4 — Mining Tax
+52(9) Part 4 is deemed to have come into force on
+January 1, 2025, and applies to fiscal years ending on
+or after that day.
+Partie 4 — Loi sur la taxe minière
+52(9) La partie 4 est réputée être entrée en vigueur
+le 1er janvier 2025 et s'applique aux exercices se
+terminant à compter de cette date.
+Part 5 — Property Tax and Insulation Assistance
+52(10) Section 33 is deemed to have come into force
+on January 1, 2025.
+Partie 5 — Loi sur l'aide en matière de taxes foncières
+et d'isolation thermique des résidences
+52(10) L'article 33 est réputé être entré en vigueur
+le 1er janvier 2025.
+Part 6 — Retail Sales Tax
+52(11) Section 37 comes into force on
+January 1, 2026.
+Partie 6 — Loi de la taxe sur les ventes au détail
+52(11) L'article 37 entre en vigueur
+le 1er janvier 2026.
+52(12) Subsection 39(1) is deemed to have come into
+force on December 1, 2021.
+52(12) Le paragraphe 39(1) est réputé être entré en
+vigueur le 1er décembre 2021.
+52(13) Subsection 39(2) comes into force on
+January 1, 2026.
+52(13) Le paragraphe 39(2) entre en vigueur
+le 1er janvier 2026.
+Part 7 — Tax Administration and Miscellaneous Taxes
+52(14) Sections 41 and 42 come into force on
+January 1, 2026.
+Partie 7 — Loi sur l'administration des impôts et des
+taxes et divers impôts et taxes
+52(14) Les articles 41 et 42 entrent en vigueur
+le 1er janvier 2026.
+Part 8 — Other Amendments
+52(15) Sections 48 to 50 are deemed to have come
+into force on April 1, 2025.
+Partie 8 — Autres modifications
+52(15) Les articles 48 à 50 sont réputés être entrés
+en vigueur le 1er avril 2025.
+31

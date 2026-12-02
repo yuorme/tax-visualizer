@@ -12,7 +12,7 @@ dividendTaxCredit: {eligible: 0.0551, nonEligible: 0.0261}
 spouseAmount: {max: 19274, threshold: 0}
 claimants:
   childAmount: {claimant: lower-net-income, transfer: schedule-2}
-childAmount: {perChild: 1200, ages: under6}
+childAmount: {perChild: 1200, ages: under6}   # not indexed (Nunavut Income Tax Act, ss. 2.13(1) and 2.211(1)(b))
 payroll: {employeeTax: 0.02}
 salesTax: {rate: 0.05, label: "5% GST"}
 # Iqaluit By-law 1008, residential classification 7/8 at 15.73 mills; assumes the home value approximates
@@ -22,8 +22,9 @@ childBenefit:
   name: Nunavut Child Benefit
   program: per-child-reduced
   params: {perChild: 348, threshold: 22065, rateOneChild: 0.03, rateMoreChildren: 0.05}     # $29 a month (T4114-25); $58 from July 2026
-  rateSource: its 2026 Bill 4 (no 2025 source gives them)   # rates carried back from 2026
-  estimated: true   # the 3% / 5% reduction rates come from Nunavut's 2026 Bill 4, not a 2025 publication
+  # The #343 audit verified the pre-amendment taper. Updating this footer text requires tests/notes.test.ts.
+  rateSource: its 2026 Bill 4 (no 2025 source gives them)
+  estimated: true
 fuelTax: {gasoline: 0.064}   # NWT Budget 2025-2026, B22; Nunavut gasoline 6.4 cents per litre
 
 propertyRelief:
@@ -53,6 +54,8 @@ sources:
   - {label: "CRA, 2025 tax rates and income brackets", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/last-year.html"}
   - {label: "CRA, T4114 (Nunavut child benefit, July 2025 to June 2026)", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4114/t4114-25e.pdf"}
   - {label: "Legislative Assembly of Nunavut, Bill 4 (2026), Income Tax Act amendments (child benefit reduction rates)", url: "https://assembly.nu.ca/sites/default/files/2026-05/Bill_4_AATA_Income_Tax_Act_EF.pdf"}
+  - {label: "Nunavut Income Tax Act, ss. 2.13, 2.21, 2.211, 2.3 and 3.2 (official consolidation to September 18, 2025)", url: "https://www.nunavutlegislation.ca/en/file-download/download/public/9014"}
+  - {label: "Federal Income Tax Act, s. 118(3) (pension amount)", url: "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-118.html"}
   - label: "Carbon history: Statistics Canada, Canadian Vehicle Survey: Annual 2009 (53-223-X)"
     url: https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf
   - label: "Carbon history: Lowering energy bills for Canadians across the country"
@@ -118,7 +121,7 @@ seniorCredits:
   age:
     program: age-net-income
     params: {minimumAge: 65, maximum: 12303, threshold: 45522, reductionRate: 0.15}
-  pension: {program: federal-pension-capped, params: {maximum: 2000}}
+  pension: {program: federal-pension-capped, params: {maximum: 2000}}   # not indexed (Nunavut Income Tax Act, s. 2.21(1), uses federal s. 118(3))
   transfer: schedule2-unused-base
 
 # 2025/2026 senior supplements: current income proxies historical income; ordinary residence assumed.

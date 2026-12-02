@@ -14,7 +14,7 @@ spouseAmount: {max: 11932, threshold: 888}
 claimants:
   childAmount: {claimant: lower-net-income, transfer: none, estimated: true}
   lowIncomeReduction: {claimant: minimum-household-tax, transferUnused: false, order: after-foreign-tax-credit, estimated: true}
-childAmount: {perChild: 1200, ages: under6}
+childAmount: {perChild: 1200, ages: under6}  # not indexed: NS Income Tax Act s. 10I(2) sets $100 per eligible month.
 lowIncomeReduction:
   program: family-low-income-reduction
   # Not indexed under s. 22A of the Nova Scotia Income Tax Act. The amounts are in s. 35(4).
@@ -37,7 +37,10 @@ propertyRelief:
         # orderFloor: AO10 s.6.1, 1% of band midpoint rounded to $10; conflicts with the published tableFloor.
         # Where the two awards differ the engine qualifies both and credits neither as an exact entitlement.
         bands:
-          - {through: 39000, share: 1, tableFloor: 170, orderFloor: 200}
+          - through: 39000
+            share: 1  # not indexed: AO10 s. 4.4(a)–(d) gives the lowest income band the full maximum.
+            tableFloor: 170
+            orderFloor: 200
           - {through: 44000, share: 0.8, tableFloor: 350, orderFloor: 420}
           - {through: 49000, share: 0.6, tableFloor: 390, orderFloor: 470}
           - {through: 54000, share: 0.4, tableFloor: 430, orderFloor: 520}
@@ -49,7 +52,10 @@ propertyRelief:
       preceding:
         # 2025/26 table: the exemption applicable to the 2025 bill refunded by NS in program year 2026.
         bands:
-          - {through: 33000, share: 1, tableFloor: 170, orderFloor: 170}
+          - through: 33000
+            share: 1  # not indexed: AO10 s. 4.4(a)–(d) gives the lowest income band the full maximum.
+            tableFloor: 170
+            orderFloor: 170
           - {through: 37000, share: 0.8, tableFloor: 350, orderFloor: 350}
           - {through: 41000, share: 0.6, tableFloor: 390, orderFloor: 390}
           - {through: 45000, share: 0.4, tableFloor: 430, orderFloor: 430}
@@ -64,6 +70,7 @@ propertyRelief:
     # Prior paid residential tax is stated or proxied from this bill; federal GIS/Allowance uses #19's proxy.
     estimated: true
     # Regulations ss.2, 3(ba), 7: GIS age in the preceding rebate year; minimum PAYMENT on eligible paid tax.
+    # not indexed: Senior Citizens' Property Tax Rebate Regulations s. 7 sets the $15 minimum and $800 maximum.
     params: {seniorAge: 65, gisAgeYearOffset: 1, allowanceAge: 60, rate: 0.5, minimum: 15, maximum: 800}
 # NRCan also lists a Provincial Clean Fuels Adjuster here (3.74¢ a litre on gasoline): an allowance that
 # the Utility and Review Board builds into the regulated pump price to pass on suppliers' cost of the federal
@@ -75,13 +82,17 @@ driving: {distance: 17400, estimated: true}
 childBenefit:
   name: Nova Scotia Child Benefit
   program: nova-scotia-child-benefit
+  # not indexed: Nova Scotia Child Benefit Regulations ss. 3–4 prescribe the amounts and both income thresholds.
   params: {perChild: 1525, fullBelow: 26000, partialBelow: 34000, partialOtherChildren: 762.5}
 credits:
   - name: Nova Scotia affordable living tax credit
     program: ns-affordable-living-tax-credit
+    # not indexed: Nova Scotia Affordable Living Tax Credit Regulations s. 3 sets the amounts for 2011 onward.
     params: {base: 255, child: 60, rate: 0.05, threshold: 30000}
 sources:
-  - {label: "Nova Scotia Income Tax Act, ss. 22A and 35(4) (low-income tax reduction outside general indexation)", url: "https://nslegislature.ca/sites/default/files/legc/statutes/income%20tax.pdf"}
+  - {label: "Nova Scotia Income Tax Act, ss. 10G–10I, 22A, 35 and 36B (indexation and fixed credits)", url: "https://nslegislature.ca/sites/default/files/legc/statutes/income%20tax.pdf"}
+  - {label: "Nova Scotia Child Benefit Regulations, ss. 3–4", url: "https://novascotia.ca/just/REGULATIONS/regs/incchild.htm"}
+  - {label: "Nova Scotia Affordable Living Tax Credit Regulations, s. 3", url: "https://novascotia.ca/JUST/REGULATIONS/regs/incaffordable.htm"}
   - {label: "NS Senior Citizens' Property Tax Rebate Regulations, ss.2, 3(ba), 7 (age year and minimum payment)", url: "https://novascotia.ca/just/regulations/regs/scproptaxrebate.htm"}
   - {label: "Nova Scotia, Property Tax Rebate for Seniors (2026 benefit / 2025 paid taxes)", url: "https://beta.novascotia.ca/apply-property-tax-rebate-property-tax-rebate-seniors"}
   - {label: "Halifax, Affordable Access 2026/27 guide, Table T (minimum-payable row conflicts with AO10)", url: "https://cdn.halifax.ca/sites/default/files/documents/about-halifax/cc_affordable-access-program_2026-guidebook.pdf"}
@@ -110,9 +121,14 @@ seniorCredits:
   provisionalRules: true
   age:
     program: age-net-income
-    params: {minimumAge: 65, maximum: 5826, threshold: 30828, reductionRate: 0.15}
-  pension: {program: federal-pension-capped, params: {maximum: 1173}}
+    params:
+      minimumAge: 65
+      maximum: 5826
+      threshold: 30828  # not indexed: NS Income Tax Act s. 22A(4) excludes this threshold from indexation.
+      reductionRate: 0.15
+  pension: {program: federal-pension-capped, params: {maximum: 1173}}  # not indexed: NS Income Tax Act ss. 10H and 22A.
   transfer: schedule2-unused-base
+  # not indexed: NS Income Tax Act s. 36B sets the $24,000 ceiling and $1,000 credit.
   ageTaxCredit: {program: age-taxable-income-credit, params: {minimumAge: 65, threshold: 24000, amount: 1000}}
 
 # 2025/2026 senior supplements: current income proxies historical income; ordinary residence assumed.
@@ -122,8 +138,8 @@ seniorSupplements:
     name: Nova Scotia GIS tax refund
     params:
       minimumAge: 65
-      minimum: 50
-      maximum: 10000
+      minimum: 50  # not indexed: Tax Refund for Seniors Receiving the GIS Regulations s. 6(3)–(4).
+      maximum: 10000  # not indexed: Tax Refund for Seniors Receiving the GIS Regulations s. 6(5).
     # No T5007 inclusion inferred from statutory tax-overpayment status; amount uses final assessed provincial tax.
     estimated: true
     reporting:

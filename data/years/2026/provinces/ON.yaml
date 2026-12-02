@@ -4,8 +4,8 @@ order: 7
 brackets:
   - [53891, 0.0505]
   - [107785, 0.0915]
-  - [150000, 0.1116]
-  - [220000, 0.1216]
+  - [150000, 0.1116]   # not indexed (Taxation Act, 2007, ss. 6(1) and 23(1), paras. 1–1.1)
+  - [220000, 0.1216]   # not indexed (Taxation Act, 2007, ss. 6(1) and 23(1), paras. 1–1.1)
   - [.inf, 0.1316]
 basicPersonalAmount: 12989
 dividendTaxCredit: {eligible: 0.10, nonEligible: 0.029863}
@@ -48,11 +48,11 @@ propertyRelief:
     estimated: true   # the 2026 benefit uses 2025 income and property tax paid; this year's stand in for them
     params:
       ageAtPriorYearEnd: 64          # 64 on December 31, 2025, so 65 on December 31, 2026
-      maximum: 500
-      minimum: {amount: 25, payableAbove: 0.50}   # Taxation Act, 2007, s.104.1(7)-(8), before rounding
+      maximum: 500   # not indexed (Taxation Act, 2007, s. 104.1(3))
+      minimum: {amount: 25, payableAbove: 0.50}   # not indexed (Taxation Act, 2007, s. 104.1(7)–(8), before rounding)
       rate: 0.0333                   # of adjusted family net income over the threshold
-      threshold: {single: 35000, couple: 45000}
-      cutoff: {single: 50000, couple: 60000}   # no entitlement at or above these
+      threshold: {single: 35000, couple: 45000}   # not indexed (Taxation Act, 2007, s. 104.1(3))
+      cutoff: {single: 50000, couple: 60000}   # not indexed (s. 104.1(3), (8); CRA grant questions and answers)
   - name: Ontario energy and property tax credit
     program: ontario-energy-property-tax-credit-senior-overlap
     scope: provincial
@@ -76,17 +76,20 @@ propertyRelief:
       seniorAge: 65
       allowanceAge: 60               # 60-64 qualifies with an OAS Allowance; the disability route is not modelled
       incomeLimit: 62000             # combined household gross income, 2026 (2025: 60,000)
-      assessmentLimit: 975000        # assessed value at most this
-      minimum: 10                    # the cancellation must be at least this (Code 767-5.4 B(1))
+      assessmentLimit: 975000        # not indexed (Toronto Municipal Code § 767-5.4 A, eligible property (1)(d))
+      minimum: 10                    # not indexed (Toronto Municipal Code § 767-5.4 B(1))
       firstTimeIncreaseRate: 0.022   # the City's 2026 residential tax increase: 4,252 x 0.022/1.022 = 91.53, the budget's example
 childcareCredit:
   name: Ontario CARE tax credit
   program: ontario-care
   # 2026 continuation of Taxation Act s.103.0.2; 2026 budget confirms CARE, return form not yet available.
   estimated: true
+  # not indexed (Taxation Act, 2007, s. 103.0.2(3); CRA ON479-A)
   params: {fullThrough: 20000, maxRate: 0.75, decrement: 0.02, steps: [[40000, 2500], [60000, 5000], [150000, 3600]]}
 sources:
-  - {label: "Ontario Taxation Act, 2007, s.104.1(7)-(8): $25 minimum above $0.50; nothing at $0.50 or less", url: "https://www.ontario.ca/laws/statute/07t11#BK205"}
+  - {label: "Ontario Taxation Amendment Act, 2014, ss. 2–3: bracket limits and indexation", url: "https://www.ola.org/en/legislative-business/bills/parliament-41/session-1/bill-26"}
+  - {label: "Ontario Taxation Act, 2007, s. 104.1: senior homeowners' property tax grant", url: "https://www.ontario.ca/laws/statute/07t11#BK205"}
+  - {label: "Ontario Guaranteed Annual Income Act, ss. 1.1 and 2(4)–(4.1): GAINS indexation and fixed income bands", url: "https://www.ontario.ca/laws/statute/90o17"}
   - {label: "CRA, Ontario senior homeowners' property tax grant (OSHPTG) questions and answers", url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-senior-homeowners-property-tax-grant-oshptg-questions-answers.html"}
   - {label: "City of Toronto, Municipal Code chapter 767, art. 5.4 (cancellation of a property tax increase)", url: "https://www.toronto.ca/legdocs/municode/1184_767.pdf"}
   - {label: "City of Toronto, 2026 Property Tax, Water & Solid Waste Relief Programs application for low-income seniors", url: "https://www.toronto.ca/wp-content/uploads/2026/05/9047-2026PropertyTaxWater-ReliefApplication.pdf"}
@@ -238,6 +241,7 @@ sources:
   - {"label": "2026 Ontario Personal Tax Credits Return", "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1on/td1on-26e.pdf"}
   - {label: "Ontario 2026 budget, continuing CARE support", url: "https://budget.ontario.ca/2026/chapter-1b-costs.html"}
   - {label: "Ontario Taxation Act amendment s.103.0.2, continuing CARE formula", url: "https://www.ola.org/en/legislative-business/bills/parliament-42/session-1/bill-100"}
+  - {label: "CRA, Schedule ON479-A: published filing forms for the Ontario CARE credit", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-tca.html"}
   - {label: "City of Toronto, property tax rates: 2026 residential total 0.767311%", url: "https://www.toronto.ca/services-payments/property-taxes-utilities/property-tax/property-tax-rates-and-fees/"}
   - {label: "Natural Resources Canada, Fuel Consumption Levies in Canada (provincial gasoline tax, rates as of September 2, 2026)", url: "https://natural-resources.canada.ca/domestic-international-markets/fuel-consumption-levies-canada"}
   - {label: "Statistics Canada, Canadian Vehicle Survey: Annual 2009, Tables 3-1 and 4-1 (distance per light vehicle)", url: "https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf"}
@@ -258,8 +262,8 @@ seniorSupplements:
     name: Ontario GAINS
     params:
       reduction: 0.5
-      singleStep: 24
-      coupleStep: 48
+      singleStep: 24   # not indexed (Ontario Guaranteed Annual Income Act, s. 2(4)(a))
+      coupleStep: 48   # not indexed (Ontario Guaranteed Annual Income Act, s. 2(4)(b)–(c))
       olderAge: 75
       quarterly:
         - maximum: 90
