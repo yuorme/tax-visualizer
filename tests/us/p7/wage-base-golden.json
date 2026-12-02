@@ -1,0 +1,366 @@
+{
+  "year": 2026,
+  "expectations": "Independent hand calculations and official wage definitions documented in docs/verification/2026/us/p7.md; no engine output or snapshots.",
+  "cases": [
+    {
+      "id": "ak-after-tax-plan-premium",
+      "jurisdiction": "US-AK",
+      "workers": [
+        {
+          "grossAnnualWages": 50000,
+          "afterTaxPremium": 10000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ak-unemployment-employee",
+          "status": "estimated",
+          "amount": 200.0
+        },
+        {
+          "id": "ak-other-employee-programs-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ak-after-tax-plan-premium-estimated",
+      "jurisdiction": "US-AK",
+      "workers": [
+        {
+          "grossAnnualWages": 50000,
+          "afterTaxPremium": 10000,
+          "estimatedPremium": true
+        }
+      ],
+      "expected": [
+        {
+          "id": "ak-unemployment-employee",
+          "status": "estimated",
+          "amount": 200.0
+        },
+        {
+          "id": "ak-other-employee-programs-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ri-after-tax-plan-premium",
+      "jurisdiction": "US-RI",
+      "workers": [
+        {
+          "grossAnnualWages": 50000,
+          "afterTaxPremium": 10000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ri-tdi-tci",
+          "status": "calculated",
+          "amount": 440.0
+        },
+        {
+          "id": "ri-ui-worker-zero",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ri-after-tax-plan-premium-estimated",
+      "jurisdiction": "US-RI",
+      "workers": [
+        {
+          "grossAnnualWages": 50000,
+          "afterTaxPremium": 10000,
+          "estimatedPremium": true
+        }
+      ],
+      "expected": [
+        {
+          "id": "ri-tdi-tci",
+          "status": "estimated",
+          "amount": 440.0
+        },
+        {
+          "id": "ri-ui-worker-zero",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ak-estimated-plan-premium-above-cap",
+      "jurisdiction": "US-AK",
+      "workers": [
+        {
+          "grossAnnualWages": 100000,
+          "afterTaxPremium": 10000,
+          "estimatedPremium": true
+        }
+      ],
+      "expected": [
+        {
+          "id": "ak-unemployment-employee",
+          "status": "estimated",
+          "amount": 271.0
+        },
+        {
+          "id": "ak-other-employee-programs-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ri-roth-reduction-below-cap-crossing",
+      "jurisdiction": "US-RI",
+      "workers": [
+        {
+          "grossAnnualWages": 105000,
+          "roth401kPayment": 4999
+        }
+      ],
+      "expected": [
+        {
+          "id": "ri-tdi-tci",
+          "status": "calculated",
+          "amount": 1100.0
+        },
+        {
+          "id": "ri-ui-worker-zero",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ri-roth-reduction-at-cap-crossing",
+      "jurisdiction": "US-RI",
+      "workers": [
+        {
+          "grossAnnualWages": 105000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ri-tdi-tci",
+          "status": "calculated",
+          "amount": 1100.0
+        },
+        {
+          "id": "ri-ui-worker-zero",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ri-roth-reduction-above-cap-crossing",
+      "jurisdiction": "US-RI",
+      "workers": [
+        {
+          "grossAnnualWages": 105000,
+          "roth401kPayment": 5001
+        }
+      ],
+      "expected": [
+        {
+          "id": "ri-tdi-tci",
+          "status": "calculated",
+          "amount": 1099.989
+        },
+        {
+          "id": "ri-ui-worker-zero",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ri-estimated-premium-binding-cap",
+      "jurisdiction": "US-RI",
+      "workers": [
+        {
+          "grossAnnualWages": 120000,
+          "section125Reduction": 10000,
+          "estimatedPremium": true
+        }
+      ],
+      "expected": [
+        {
+          "id": "ri-tdi-tci",
+          "status": "calculated",
+          "amount": 1100.0
+        },
+        {
+          "id": "ri-ui-worker-zero",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ri-estimated-premium-below-cap",
+      "jurisdiction": "US-RI",
+      "workers": [
+        {
+          "grossAnnualWages": 105000,
+          "section125Reduction": 10000,
+          "estimatedPremium": true
+        }
+      ],
+      "expected": [
+        {
+          "id": "ri-tdi-tci",
+          "status": "estimated",
+          "amount": 1045.0
+        },
+        {
+          "id": "ri-ui-worker-zero",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ca-after-tax-retirement-audit",
+      "jurisdiction": "US-CA",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "afterTaxPremium": 10000,
+          "estimatedPremium": true,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ca-state-disability",
+          "status": "calculated",
+          "amount": 1040.0
+        },
+        {
+          "id": "ca-other-employee-payroll-zero",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ct-after-tax-retirement-audit",
+      "jurisdiction": "US-CT",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "afterTaxPremium": 10000,
+          "estimatedPremium": true,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ct-paid-leave",
+          "status": "estimated",
+          "amount": 400.0
+        }
+      ]
+    },
+    {
+      "id": "de-after-tax-retirement-audit",
+      "jurisdiction": "US-DE",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "afterTaxPremium": 10000,
+          "estimatedPremium": true,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "de-full-coverage-state-plan",
+          "status": "estimated",
+          "amount": 320.0
+        }
+      ]
+    },
+    {
+      "id": "me-after-tax-retirement-audit",
+      "jurisdiction": "US-ME",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "afterTaxPremium": 10000,
+          "estimatedPremium": true,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "me-pfml",
+          "status": "estimated",
+          "amount": 400.0
+        }
+      ]
+    },
+    {
+      "id": "or-after-tax-retirement-audit",
+      "jurisdiction": "US-OR",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "afterTaxPremium": 10000,
+          "estimatedPremium": true,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "or-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 480.0
+        },
+        {
+          "id": "or-statewide-transit",
+          "status": "calculated",
+          "amount": 60.0
+        },
+        {
+          "id": "or-workers-benefit-fund",
+          "status": "estimated",
+          "amount": 18.72
+        }
+      ]
+    },
+    {
+      "id": "vt-after-tax-retirement-audit",
+      "jurisdiction": "US-VT",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "afterTaxPremium": 10000,
+          "estimatedPremium": true,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "vt-child-care-contribution",
+          "status": "estimated",
+          "amount": 66.0
+        }
+      ]
+    }
+  ]
+}

@@ -22,7 +22,13 @@ function unlimited(program: Program, key: string): void {
     throw new PayrollGap(`${key}: this rule requires explicit unlimited coverage`);
 }
 
-type Exclusion = "health" | "traditional" | "roth";
+type Exclusion = "section125-health" | "employer-plan-health" | "traditional" | "roth";
+
+function employerPlanPremium(worker: WorkerWageBases): number {
+  const premium = worker.healthPremium;
+  if (premium.status === "missing") throw new PayrollGap(`healthPremium: ${premium.reason}`);
+  return premium.status === "available" ? premium.value : 0;
+}
 
 /** Apply caps to each worker after the program's own exclusions, never to household combined wages. */
 function wageContribution(
@@ -34,7 +40,11 @@ function wageContribution(
 ): number {
   return workers.reduce((sum, worker) => {
     const reductions = {
-      health: { amount: worker.section125Reduction, input: worker.healthPremium },
+      "section125-health": { amount: worker.section125Reduction, input: worker.healthPremium },
+      "employer-plan-health": {
+        amount: exclusions.includes("employer-plan-health") ? employerPlanPremium(worker) : 0,
+        input: worker.healthPremium,
+      },
       traditional: { amount: worker.traditional401kReduction, input: worker.traditional401k },
       roth: { amount: worker.roth401kPayment, input: worker.roth401k },
     };
@@ -42,12 +52,12 @@ function wageContribution(
     const subject = Math.min(cap, Math.max(0, base));
     for (const key of exclusions) {
       const { amount, input } = reductions[key];
-      // An unused zero premium, after-tax premium or reduction above a binding cap cannot taint this line.
+      // Only reductions that change subject wages can contribute Default evidence.
       if (
         rate > 0 &&
         amount > 0 &&
         Math.min(cap, Math.max(0, base + amount)) !== subject &&
-        (key !== "health" || worker.healthPremiumTreatment === "section125") &&
+        (key !== "section125-health" || worker.healthPremiumTreatment === "section125") &&
         input.status === "available" &&
         input.origin === "Default"
       ) {
@@ -106,7 +116,7 @@ function contribution(program: Program, workers: readonly WorkerWageBases[], evi
       unlimited(program, "wage-ceiling");
       unlimited(program, "annual-contribution-cap");
       // Ordinary covered wages: qualifying cafeteria health premiums are exempt; retirement deferrals are not.
-      return wageContribution(workers, rate * share, Infinity, evidence, ["health"]);
+      return wageContribution(workers, rate * share, Infinity, evidence, ["section125-health"]);
     }
     case "ny-paid-family-leave": {
       const rate = datum(program, "rate", "percent", evidence) / 100;
@@ -134,7 +144,7 @@ function contribution(program: Program, workers: readonly WorkerWageBases[], evi
     case "ak-unemployment-employee": {
       const rate = datum(program, "rate", "fraction", evidence);
       const cap = datum(program, "wage-base-cap", "USD/year", evidence);
-      return wageContribution(workers, rate, cap, evidence, ["health", "traditional", "roth"]);
+      return wageContribution(workers, rate, cap, evidence, ["employer-plan-health", "traditional", "roth"]);
     }
     case "co-famli": {
       const total = datum(program, "total-rate", "fraction", evidence);
@@ -153,13 +163,13 @@ function contribution(program: Program, workers: readonly WorkerWageBases[], evi
         0,
       );
       const cap = datum(program, "per-worker-wage-cap", "USD/year", evidence);
-      return wageContribution(workers, rate, cap, evidence, ["health"]);
+      return wageContribution(workers, rate, cap, evidence, ["section125-health"]);
     }
     case "or-paid-family-medical-leave": {
       const total = datum(program, "total-rate", "fraction", evidence);
       const share = datum(program, "employee-share", "fraction", evidence);
       const cap = datum(program, "wage-cap", "USD/year", evidence);
-      return wageContribution(workers, total * share, cap, evidence, ["health"]);
+      return wageContribution(workers, total * share, cap, evidence, ["section125-health"]);
     }
     case "ct-paid-leave":
     case "me-pfml":
@@ -174,9 +184,9 @@ function contribution(program: Program, workers: readonly WorkerWageBases[], evi
       const cap = datum(program, "annual-wage-cap", "USD/year", evidence);
       const exclusions: Exclusion[] =
         program.program === "ri-tdi-tci"
-          ? ["health", "traditional"]
+          ? ["employer-plan-health", "traditional", "roth"]
           : program.program === "ct-paid-leave" || program.program === "me-pfml"
-            ? ["health"]
+            ? ["section125-health"]
             : [];
       return wageContribution(workers, rate, cap, evidence, exclusions);
     }
@@ -188,13 +198,13 @@ function contribution(program: Program, workers: readonly WorkerWageBases[], evi
         rate,
         Infinity,
         evidence,
-        program.program === "vt-child-care-contribution" ? ["health", "traditional"] : [],
+        program.program === "vt-child-care-contribution" ? ["section125-health", "traditional"] : [],
       );
     }
     case "or-statewide-transit": {
       const rate = datum(program, "rate", "fraction", evidence);
       unlimited(program, "wage-ceiling");
-      return wageContribution(workers, rate, Infinity, evidence, ["health", "traditional"]);
+      return wageContribution(workers, rate, Infinity, evidence, ["section125-health", "traditional"]);
     }
     case "hi-temporary-disability": {
       const rate = datum(program, "rate", "fraction", evidence);

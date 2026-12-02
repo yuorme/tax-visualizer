@@ -41,7 +41,11 @@ interface Fixture {
 const read = (file: string) => JSON.parse(fs.readFileSync(path.join(import.meta.dirname, file), "utf8"));
 const originalGolden: { year: 2026; cases: Fixture[] } = read("golden.json");
 const regionalGolden: { year: 2026; cases: Fixture[] } = read("regional-golden.json");
-const golden = { year: originalGolden.year, cases: [...originalGolden.cases, ...regionalGolden.cases] };
+const wageBaseGolden: { year: 2026; cases: Fixture[] } = read("wage-base-golden.json");
+const golden = {
+  year: originalGolden.year,
+  cases: [...originalGolden.cases, ...regionalGolden.cases, ...wageBaseGolden.cases],
+};
 const inputs = path.join(import.meta.dirname, "inputs");
 const data = loadYear(2026, inputs);
 const calculator: EmployeePayrollCalculator = calculateEmployeePayroll;
@@ -131,7 +135,7 @@ function inputFor(f: Fixture): Parameters<EmployeePayrollCalculator>[0] {
       eligibleForFilingStatus: true,
       adults: f.workers.map((worker, index) => ({
         id: `worker-${index}`,
-        age: 40,
+        age: 50,
         eligibleSsn: true,
         grossAnnualWages: worker.grossAnnualWages,
       })),
@@ -247,6 +251,7 @@ test("P7 golden cases have unique IDs and independently authored expectations", 
   assert.equal(new Set(golden.cases.map(f => f.id)).size, golden.cases.length);
   assert.equal(golden.year, data.year);
   assert.equal(originalGolden.year, regionalGolden.year);
+  assert.equal(originalGolden.year, wageBaseGolden.year);
 });
 for (const f of golden.cases) {
   test(`P7 golden: ${f.id}`, () => {
@@ -499,6 +504,75 @@ test("irrelevant Default premium evidence stays out of SDI while a contributing 
   const premium = input.workers[0].healthPremium;
   assert.ok(premium.status === "available" && premium.origin === "Default");
   assert.ok(line.status === "estimated" && line.evidence.includes(premium.evidence));
+});
+
+test("AK and RI exclude resolved employer-plan premiums even when paid after tax", () => {
+  for (const [state, amount] of [
+    ["ak", 200],
+    ["ri", 440],
+  ] as const) {
+    const input = inputFor(fixture(`${state}-after-tax-plan-premium-estimated`));
+    const worker = input.workers[0];
+    assert.equal(worker.section125Reduction, 0);
+    assert.equal(worker.healthPremiumTreatment, "after-tax");
+    const premium = worker.healthPremium;
+    assert.ok(premium.status === "available" && premium.origin === "Default");
+    const line = calculator(input)[0];
+    assert.equal(line.status, "estimated");
+    assertAmount(numeric(line), amount);
+    assert.ok(line.status === "estimated" && line.evidence.includes(premium.evidence));
+
+    const known = calculator(input);
+    worker.healthPremium = { status: "missing", unit: "USD/year", reason: "Unresolved employer-plan premium" };
+    assertKnownPreserved(calculator(input), known);
+  }
+});
+
+test("RI premium evidence depends on whether the resolved reduction changes capped wages", () => {
+  for (const [id, amount, contributes] of [
+    ["ri-estimated-premium-binding-cap", 1100, false],
+    ["ri-estimated-premium-below-cap", 1045, true],
+  ] as const) {
+    const input = inputFor(fixture(id));
+    const premium = input.workers[0].healthPremium;
+    assert.ok(premium.status === "available" && premium.origin === "Default");
+    const [line, zero] = calculator(input);
+    assertAmount(numeric(line), amount);
+    assert.equal(line.status, contributes ? "estimated" : "calculated");
+    assert.ok(line.status === "calculated" || line.status === "estimated");
+    assert.equal(line.evidence.includes(premium.evidence), contributes);
+    assert.ok(zero.status === "calculated" && !zero.evidence.includes(premium.evidence));
+  }
+  const input = inputFor(fixture("ak-estimated-plan-premium-above-cap"));
+  const premium = input.workers[0].healthPremium;
+  assert.ok(premium.status === "available" && premium.origin === "Default");
+  const line = calculator(input)[0];
+  assert.ok(line.status === "estimated");
+  assertAmount(line.amount, 271);
+  assert.equal(line.evidence.includes(premium.evidence), false);
+});
+
+test("other regional exclusions retain after-tax premiums and Roth without consuming premium evidence", () => {
+  for (const state of ["ca", "ct", "de", "me", "or", "vt"]) {
+    const input = inputFor(fixture(`${state}-after-tax-retirement-audit`));
+    const premium = input.workers[0].healthPremium;
+    assert.ok(premium.status === "available" && premium.origin === "Default");
+    for (const line of calculator(input)) {
+      assert.ok(line.status === "calculated" || line.status === "estimated");
+      assert.equal(line.evidence.includes(premium.evidence), false, line.id);
+    }
+  }
+});
+
+test("resolved retirement deduction fixtures use a catch-up-eligible adult", () => {
+  for (const f of golden.cases) {
+    const input = inputFor(f);
+    for (const [index, worker] of input.workers.entries()) {
+      if (worker.traditional401kReduction + worker.roth401kPayment > 24500) {
+        assert.equal(input.filingUnit.adults[index].age, 50, f.id);
+      }
+    }
+  }
 });
 
 test("the HI prepaid-health rule never becomes an extra payroll tax", () => {
