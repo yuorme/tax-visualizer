@@ -1,4 +1,4 @@
-// Focused browser assertions for #145, run by smoke.mjs at every viewport/theme pair.
+// Focused browser assertions for #145, run by smoke.mjs at 375px in light mode.
 import assert from "node:assert/strict";
 import { settle } from "./page.mjs";
 import { openTopic } from "./topics.mjs";

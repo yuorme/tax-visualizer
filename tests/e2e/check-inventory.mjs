@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const smoke = fileURLToPath(new URL("./smoke.mjs", import.meta.url));
@@ -12,8 +13,118 @@ const combined = ["features", "desktop", "responsive"].flatMap(shard => {
   assert.ok(pages.length > 0, `${shard} must run at least one browser sequence`);
   return pages;
 });
-assert.deepEqual(combined, serial, "shards must preserve the serial sequences, viewports, themes and contrast scans");
+assert.deepEqual(combined, serial, "shards must preserve the serial sequences, viewports, themes and axe scans");
 
-const states = serial.flatMap(page => page.states);
-const scans = states.filter(state => state.contrast).length;
-console.log(`e2e inventory matches: ${serial.length} sequences, ${states.length} states, ${scans} contrast scans`);
+const stateCounts = new Map();
+const scans = [];
+for (const { page, width, colorScheme, states } of serial) {
+  const viewport = `${width} ${colorScheme}`;
+  const key = `${page} ${viewport}`;
+  stateCounts.set(key, (stateCounts.get(key) ?? 0) + states.length);
+  for (const state of states) for (const { name, kind } of state.scans) scans.push(`${viewport}: ${kind} ${name}`);
+}
+assert.equal(serial.length, 37, "browser sequences");
+assert.deepEqual(Object.fromEntries(stateCounts), {
+  "built 1000 light": 170,
+  "built 1000 dark": 1,
+  "built 430 light": 11,
+  "built 430 dark": 1,
+  "built 375 light": 70,
+  "built 375 dark": 12,
+  "legacy 1000 light": 6,
+  "legacy 430 light": 6,
+  "legacy 375 light": 13,
+});
+const statesAt = (plan, width, theme) =>
+  plan
+    .filter(page => page.page === "built" && page.width === width && page.colorScheme === theme)
+    .flatMap(page => page.states);
+const longLedger = "layout: all income tax ledger columns fit without scrolling";
+const negativeChart = "chart labels: single GIS senior";
+const focusRing = "layout: every segmented button shows its whole focus ring";
+const freshBasic = "layout: a new visit opens Other income at Basic, with no accessibility violations";
+const show = "layout: hidden advanced values are named for both adults, and Show opens the level, adult and field";
+const payableFrom =
+  "layout: the pension payable-from date shows only with a QPP stop, and #270's example shows $1,376 of QPP";
+const payableFromScan = { kind: "contrast", name: "QPP payable-from date and tooltip" };
+
+function assertRequiredCheckpoints(plan) {
+  const expect = (width, theme, name, scan) => {
+    const matches = statesAt(plan, width, theme).filter(state => state.name === name);
+    assert.equal(matches.length, 1, `${width}px ${theme} must run ${name} exactly once`);
+    if (scan)
+      assert.deepEqual(
+        matches[0].scans.find(entry => entry.name === scan.name),
+        scan,
+        name,
+      );
+  };
+  const namesAt = (width, theme) => statesAt(plan, width, theme).map(state => state.name);
+  assert.deepEqual(namesAt(1000, "dark"), [negativeChart]);
+  assert.deepEqual(namesAt(430, "dark"), [longLedger]);
+  // The first six states are frozen-page comparisons. Keep all five focused 430px light checks after them.
+  assert.deepEqual(namesAt(430, "light").slice(6), [
+    "layout: flags fit selectors and heading, with chart flags only on wide screens",
+    "layout: scenario link can be copied with the clipboard unavailable",
+    longLedger,
+    "layout: on phones the chart stays in view above the field being edited, and is released on short screens",
+    negativeChart,
+  ]);
+  expect(375, "dark", focusRing);
+  expect(1000, "light", show);
+  expect(
+    1000,
+    "light",
+    "municipal rates round consistently after editing, restoring a local save and opening a share link",
+  );
+  expect(1000, "light", payableFrom);
+  expect(375, "light", payableFrom, payableFromScan);
+  expect(375, "dark", "layout: retirement-age inputs fit with every field showing", payableFromScan);
+  for (const theme of ["light", "dark"]) {
+    expect(375, theme, freshBasic, { kind: "axe", name: "fresh Basic page" });
+    const notice = theme === "light" ? show : "layout: the Advanced notice with a Show action is accessible";
+    expect(375, theme, notice, { kind: "axe", name: "notice with Show" });
+  }
+}
+
+assertRequiredCheckpoints(serial);
+test("inventory rejects replacing the dark focus-ring checkpoint with a ledger check", () => {
+  const swapped = structuredClone(serial);
+  const focus = statesAt(swapped, 375, "dark").find(state => state.name === focusRing);
+  const ledger = statesAt(swapped, 430, "dark").find(state => state.name === longLedger);
+  assert.ok(focus && ledger);
+  assert.deepEqual(focus.scans, ledger.scans, "replacement preserves scan counts");
+  Object.assign(focus, ledger);
+  assert.throws(() => assertRequiredCheckpoints(swapped), /375px dark must run layout: every segmented button/);
+});
+
+const mobileScans = [
+  "axe fresh Basic page",
+  "axe notice with Show",
+  "contrast failed calculation",
+  "contrast flagged portfolio allocation",
+  "contrast history omission",
+  "contrast invalid childcare",
+  "contrast net owner bill",
+  "contrast open comparison tooltip",
+  "contrast pending results",
+  "contrast QPP payable-from date and tooltip",
+  "contrast retirement elections",
+  "contrast stacked negative chart",
+  "contrast unmodelled ledger cell",
+];
+assert.deepEqual(
+  scans.toSorted(),
+  ["dark", "light"]
+    .flatMap(theme => [
+      `1000 ${theme}: contrast stacked negative chart`,
+      ...mobileScans.map(scan => `375 ${theme}: ${scan}`),
+    ])
+    .toSorted(),
+);
+const states = [...stateCounts.values()].reduce((sum, count) => sum + count, 0);
+const full = scans.filter(scan => scan.includes(": axe ")).length;
+console.log(
+  `e2e inventory matches: ${serial.length} sequences, ${states} states, ` +
+    `${scans.length - full} contrast scans, ${full} full axe scans`,
+);
