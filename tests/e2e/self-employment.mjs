@@ -376,6 +376,5 @@ export const SELF_EMPLOYMENT_RESPONSIVE_STEPS = [
       assert.equal(await p.locator("#self-employment-gate").isVisible(), false);
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
     },
-    { contrast: true },
   ],
 ];

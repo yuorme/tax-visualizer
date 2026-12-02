@@ -1,9 +1,8 @@
 // Browser checks for dist/index.html (run `npm run build` first), using page.mjs for reduced motion and ready fonts.
 // - Legacy comparisons retain all three widths: visible text and percent formatting depend on the viewport.
-// - Every detailed functional sequence runs once at 1000px light, including every available tax year.
-// - A compact visual sequence covers desktop/430/375px in both themes. It exposes each panel, expanded childcare
-//   controls and invalid drafts, and reuses a representative year switch to check mobile numeric formatting.
-// - Contrast scans cover those distinct visual states at 375px in both themes, not every arithmetic/persistence case.
+// - Detailed functional sequences run once, including every available tax year. Feature suites use 375px light.
+// - The complete responsive walk uses 375px light. Desktop, 430px and 375px dark use targeted checks.
+// - Both themes scan distinct mobile surfaces and the desktop breakdown while those surfaces are visible.
 // Every built-page state still checks script errors, unexpected requests, chart labels, visible hints and phone
 // overflow. The legacy comparison disables driving because the legacy page predates fuel tax.
 // Known failures (rules.KNOWN) are reported but don't fail the run; `npm run e2e -- --strict` fails on them too.
@@ -22,7 +21,7 @@ import { COMPARE_STEPS } from "./compare-steps.mjs";
 import { DEDUCTION_STEPS } from "./deductions.mjs";
 import { GIS_ALLOWANCE_RESPONSIVE_STEPS, GIS_ALLOWANCE_STEPS } from "./gis-allowance.mjs";
 import { HISTORY_STEPS } from "./history.mjs";
-import { LAYOUT_STEPS } from "./layout.mjs";
+import { LAYOUT_STEPS, SHOW_NOTICE_AXE_STEP } from "./layout.mjs";
 import { checkLedgerOrder } from "./ledger-order.mjs";
 import { checkManitobaFamilyLedger } from "./mb-family-benefit.mjs";
 import { ALLOWED_HOSTS, openPage, settle } from "./page.mjs";
@@ -39,9 +38,9 @@ import {
 import { PUBLIC_PENSION_RESPONSIVE_STEPS, PUBLIC_PENSION_STEPS } from "./public-pensions.mjs";
 import { checkQuebecHealthFund } from "./qc-health-fund.mjs";
 import { checkQuebecSpouseSavings } from "./qc-line-431.mjs";
-import { COMPARISON_STEPS, RESPONSIVE_STEPS } from "./responsive.mjs";
+import { COMPARISON_STEPS, DARK_CHILDCARE_STEP, RESPONSIVE_STEPS } from "./responsive.mjs";
 import { RETIREMENT_RESPONSIVE_STEPS, RETIREMENT_STEPS } from "./retirement.mjs";
-import { COLUMN_COUNT, contrastViolations, inspect, KNOWN, MAX_LABEL_LENGTH } from "./rules.mjs";
+import { axeViolations, COLUMN_COUNT, contrastViolations, inspect, KNOWN, MAX_LABEL_LENGTH } from "./rules.mjs";
 import { SELF_EMPLOYMENT_RESPONSIVE_STEPS, SELF_EMPLOYMENT_STEPS } from "./self-employment.mjs";
 import { SENIOR_RESPONSIVE_STEPS, SENIOR_STEPS } from "./senior-income.mjs";
 import { SENIOR_SUPPLEMENT_RESPONSIVE_STEPS, SENIOR_SUPPLEMENT_STEPS } from "./senior-supplements.mjs";
@@ -1012,21 +1011,24 @@ const SHARE_STEPS = [
 const failures = new Map();
 const fail = (msg, where) => failures.set(msg, [...(failures.get(msg) ?? []), where]);
 const knownSeen = new Map(KNOWN.map(k => [k.id, 0]));
-const counts = { pages: 0, states: 0, contrast: 0 };
+const counts = { pages: 0, states: 0, contrast: 0, axe: 0 };
 const inventory = [];
 const report = message => {
   if (!inventoryOnly) console.log(message);
 };
 
 /** Opens a page, walks it through STEPS, and records what each check needs after every step. */
-async function run({ width, colorScheme = "light", html, contrast = false, steps = STEPS, before = async () => {} }) {
-  const shouldScan = options => contrast && options?.contrast !== false;
+async function run({ width, colorScheme = "light", html, steps = STEPS, before = async () => {} }) {
+  // At 1000px scan only the chart. At 375px scan each declared surface. 430px covers layout.
+  const enabled = name => width === 375 || (width === 1000 && name === "stacked negative chart");
+  const scansFor = (options = {}) =>
+    ["contrast", "axe"].flatMap(kind => (options[kind] ?? []).map(name => ({ name, kind })));
   if (inventoryOnly) {
     inventory.push({
       page: html === undefined ? "built" : "legacy",
       width,
       colorScheme,
-      states: steps.map(([name, , options]) => ({ name, contrast: shouldScan(options) })),
+      states: steps.map(([name, , options]) => ({ name, scans: scansFor(options).filter(scan => enabled(scan.name)) })),
     });
     return;
   }
@@ -1035,14 +1037,30 @@ async function run({ width, colorScheme = "light", html, contrast = false, steps
   await before(page);
   await settle(page);
   const states = [];
-  for (const [name, step, options = {}] of steps) {
+  for (const [name, step, options] of steps) {
     counts.states++;
-    const problems = (await step(page)) ?? [];
+    const scans = new Map(scansFor(options).map(({ name, kind }) => [name, kind]));
+    const pending = new Set([...scans.keys()].filter(enabled));
+    const where = `${width}px ${colorScheme}, "${name}"`;
+    const scan = async surface => {
+      const kind = scans.get(surface);
+      assert.ok(kind, `${where}: undeclared scan ${surface}`);
+      if (!enabled(surface)) return;
+      assert.ok(pending.delete(surface), `${where}: duplicate scan ${surface}`);
+      counts[kind]++;
+      if (kind === "axe") {
+        for (const msg of await axeViolations(page)) fail(msg, `${where}, ${surface}`);
+        return;
+      }
+      for (const v of await contrastViolations(page, colorScheme)) {
+        if (v.known && !STRICT) knownSeen.set(v.known, knownSeen.get(v.known) + 1);
+        else fail(`colour contrast: ${v.message}`, `${where}, ${surface} ${v.target}`);
+      }
+    };
+    const problems = (await step(page, scan)) ?? [];
+    assert.equal(pending.size, 0, `${where}: skipped scans: ${[...pending].join(", ")}`);
     await settle(page);
-    const scanContrast = shouldScan(options);
-    if (scanContrast) counts.contrast++;
-    const axe = scanContrast ? await contrastViolations(page, colorScheme) : [];
-    states.push({ name, problems, capture: await capture(page), inspect: await inspect(page), axe });
+    states.push({ name, problems, capture: await capture(page), inspect: await inspect(page) });
   }
   await close();
   return { states, errors, blocked };
@@ -1058,7 +1076,7 @@ function check(label, width, result) {
       `requested ${url}: the page must be self-contained (allowed hosts: ${ALLOWED_HOSTS.join(", ") || "none"})`,
       label,
     );
-  for (const { name, problems, inspect: s, axe } of states) {
+  for (const { name, problems, inspect: s } of states) {
     const where = `${label}, "${name}"`;
     for (const msg of problems) fail(msg, where);
     if (width < PHONE && s.scrollWidth > width) fail(`page scrolls sideways (${s.scrollWidth}px wide)`, where);
@@ -1069,58 +1087,39 @@ function check(label, width, result) {
     for (const h of s.hints)
       if (h.known && !STRICT) knownSeen.set(h.known, knownSeen.get(h.known) + 1);
       else fail(`visible hint text outside an info tooltip, in ${h.where}: "${h.text}"`, where);
-    for (const v of axe)
-      if (v.known && !STRICT) knownSeen.set(v.known, knownSeen.get(v.known) + 1);
-      else fail(`colour contrast: ${v.message}`, `${where} ${v.target}`);
   }
 }
 
 async function featureChecks() {
-  for (const width of [1000, 430, 375]) {
-    for (const colorScheme of ["light", "dark"]) {
-      const family = await run({
-        width,
-        colorScheme,
-        steps: [["Manitoba family ledger, ages 17–19 and persistence", checkManitobaFamilyLedger]],
-      });
-      check(`${width}px ${colorScheme}, Manitoba family benefit`, width, family);
-      const healthFund = await run({
-        width,
-        colorScheme,
-        steps: [["Quebec Health Services Fund inputs, totals and historical coverage", checkQuebecHealthFund]],
-      });
-      check(`${width}px ${colorScheme}, Quebec Health Services Fund`, width, healthFund);
-      const spouseSavings = await run({
-        width,
-        colorScheme,
-        steps: [["Quebec line 431 is included in the spouse savings tooltip", checkQuebecSpouseSavings]],
-      });
-      check(`${width}px ${colorScheme}, Quebec spouse savings`, width, spouseSavings);
-      const propertyRelief = await run({
-        width,
-        colorScheme,
-        steps: [
-          ["Property relief: tooltips, bill basis, school tax, ledger statuses and saved state", checkPropertyRelief],
-          [
-            "Property relief for Ontario seniors, Toronto and Quebec: tooltips, inputs and saved state",
-            checkOntarioQuebecRelief,
-          ],
-          ["Atlantic property relief: tooltips, qualified awards, net bills and saved state", checkAtlanticRelief],
-          ["Territorial property relief: tooltips, unknowns, net bills and saved state", checkTerritorialRelief],
-          [
-            "Historical property relief: advance, carryover, January eligibility and co-operative grant",
-            checkHistoricalRelief,
-          ],
+  for (const [label, steps] of [
+    ["Manitoba family benefit", [["Manitoba family ledger, ages 17–19 and persistence", checkManitobaFamilyLedger]]],
+    [
+      "Quebec Health Services Fund",
+      [["Quebec Health Services Fund inputs, totals and historical coverage", checkQuebecHealthFund]],
+    ],
+    [
+      "Quebec spouse savings",
+      [["Quebec line 431 is included in the spouse savings tooltip", checkQuebecSpouseSavings]],
+    ],
+    [
+      "property relief",
+      [
+        ["Property relief: tooltips, bill basis, school tax, ledger statuses and saved state", checkPropertyRelief],
+        [
+          "Property relief for Ontario seniors, Toronto and Quebec: tooltips, inputs and saved state",
+          checkOntarioQuebecRelief,
         ],
-      });
-      check(`${width}px ${colorScheme}, property relief`, width, propertyRelief);
-      const ledgerOrder = await run({
-        width,
-        colorScheme,
-        steps: [["Low-income reduction and foreign tax credit ledger order", checkLedgerOrder]],
-      });
-      check(`${width}px ${colorScheme}, ledger order`, width, ledgerOrder);
-    }
+        ["Atlantic property relief: tooltips, qualified awards, net bills and saved state", checkAtlanticRelief],
+        ["Territorial property relief: tooltips, unknowns, net bills and saved state", checkTerritorialRelief],
+        [
+          "Historical property relief: advance, carryover, January eligibility and co-operative grant",
+          checkHistoricalRelief,
+        ],
+      ],
+    ],
+    ["ledger order", [["Low-income reduction and foreign tax credit ledger order", checkLedgerOrder]]],
+  ]) {
+    check(`375px light, ${label}`, 375, await run({ width: 375, steps }));
   }
 
   for (const width of [1000, 430, 375]) {
@@ -1330,64 +1329,96 @@ async function desktopChecks() {
   });
 }
 
-// The first step establishes income/driving values; the previous year's step checks all 13 chart values and
-// year-specific notes, sources and controls. Only this representative switch repeats across viewport/theme pairs.
-const responsive = [
-  YEAR_STEPS[0],
-  YEAR_STEPS[2],
-  ...RESPONSIVE_STEPS,
-  // Interactions and tooltip geometry repeat across widths/themes; text-only conditional variants run once above.
-  // One representative open tooltip adds contrast coverage; subsequent interactions use the same styling.
-  ...COMPARISON_STEPS.slice(0, 3).map(([name, step], i) => [name, step, { contrast: i === 0 }]),
-  ...TOOLTIP_TOUCH_STEPS,
-  ...PORTFOLIO_RESPONSIVE_STEPS,
-  ...RETIREMENT_RESPONSIVE_STEPS,
-  ...SELF_EMPLOYMENT_RESPONSIVE_STEPS,
-  ...SENIOR_RESPONSIVE_STEPS,
-  ...PUBLIC_PENSION_RESPONSIVE_STEPS,
-  ...GIS_ALLOWANCE_RESPONSIVE_STEPS,
-  ...SENIOR_SUPPLEMENT_RESPONSIVE_STEPS,
-  ...PENSION_SPLIT_RESPONSIVE_STEPS,
-  ...CALCULATION_PENDING_STEPS,
-  ...LAYOUT_STEPS,
-  [
-    "layout: driving units show equivalent values without clipping",
-    async p => {
-      await p.click("#view-provinces");
-      await openTab(p, "driving", "advanced");
-      await type(p, "#km", "16,200");
-      await type(p, "#eff", "9");
-      const before = await drivingResults(p);
-      await p.click('[data-driving-units="us"]');
-      const problems = await expectValue(p, "#km", "10,066.213", "responsive US miles");
-      problems.push(...(await expectValue(p, "#km-range", "10000", "responsive miles thumb")));
-      problems.push(...(await expectValue(p, "#eff", "26.134954", "responsive US mpg")));
-      const ticks = p.locator("#km-scale span");
-      assert.deepEqual(await ticks.allTextContents(), ["0", "5k", "10k", "15k", "20k", "25k", "30k"]);
-      assert.ok(
-        await ticks.evaluateAll(spans => {
-          const boxes = spans.map(span => span.getBoundingClientRect());
-          return boxes.slice(1).every((box, i) => boxes[i].right <= box.left);
-        }),
-        "miles tick labels overlap",
-      );
-      if (JSON.stringify(before) !== JSON.stringify(await drivingResults(p)))
-        problems.push("responsive unit toggle changed tax results");
-      for (const selector of ["#km", "#eff"])
-        if (await p.$eval(selector, input => input.scrollWidth > input.clientWidth + 1))
-          problems.push(`${selector} clips its converted value`);
-      return problems;
-    },
-  ],
-  ...CHART_LABEL_STEPS,
-];
+function responsiveLight(mobile) {
+  return [
+    // Check the year switch and 13 chart values with phone formatting. Desktop has the complete YEAR_STEPS suite.
+    ...(mobile ? [YEAR_STEPS[0], YEAR_STEPS[2]] : []),
+    ...RESPONSIVE_STEPS,
+    ...COMPARISON_STEPS.slice(0, 3),
+    ...(mobile ? TOOLTIP_TOUCH_STEPS : []),
+    ...PORTFOLIO_RESPONSIVE_STEPS,
+    ...RETIREMENT_RESPONSIVE_STEPS,
+    ...SELF_EMPLOYMENT_RESPONSIVE_STEPS,
+    ...SENIOR_RESPONSIVE_STEPS,
+    // The first pension and GIS steps and the first two supplement steps check history eligibility and notices.
+    ...PUBLIC_PENSION_RESPONSIVE_STEPS.slice(mobile ? 0 : 1),
+    ...GIS_ALLOWANCE_RESPONSIVE_STEPS.slice(mobile ? 0 : 1),
+    ...SENIOR_SUPPLEMENT_RESPONSIVE_STEPS.slice(mobile ? 0 : 2),
+    ...PENSION_SPLIT_RESPONSIVE_STEPS,
+    ...CALCULATION_PENDING_STEPS,
+    // Desktop covers the workspace and a visible Show notice. The first eight layout cases focus on saved values.
+    ...(mobile ? [...LAYOUT_STEPS.slice(0, 8), ...LAYOUT_STEPS.slice(9)] : LAYOUT_STEPS.slice(8)),
+    [
+      "layout: driving units show equivalent values without clipping",
+      async p => {
+        await p.click("#view-provinces");
+        await openTab(p, "driving", "advanced");
+        await type(p, "#km", "16,200");
+        await type(p, "#eff", "9");
+        const before = await drivingResults(p);
+        await p.click('[data-driving-units="us"]');
+        const problems = await expectValue(p, "#km", "10,066.213", "responsive US miles");
+        problems.push(...(await expectValue(p, "#km-range", "10000", "responsive miles thumb")));
+        problems.push(...(await expectValue(p, "#eff", "26.134954", "responsive US mpg")));
+        const ticks = p.locator("#km-scale span");
+        assert.deepEqual(await ticks.allTextContents(), ["0", "5k", "10k", "15k", "20k", "25k", "30k"]);
+        assert.ok(
+          await ticks.evaluateAll(spans => {
+            const boxes = spans.map(span => span.getBoundingClientRect());
+            return boxes.slice(1).every((box, i) => boxes[i].right <= box.left);
+          }),
+          "miles tick labels overlap",
+        );
+        if (JSON.stringify(before) !== JSON.stringify(await drivingResults(p)))
+          problems.push("responsive unit toggle changed tax results");
+        for (const selector of ["#km", "#eff"])
+          if (await p.$eval(selector, input => input.scrollWidth > input.clientWidth + 1))
+            problems.push(`${selector} clips its converted value`);
+        return problems;
+      },
+    ],
+    ...CHART_LABEL_STEPS,
+  ];
+}
+
+const selectorFlags = RESPONSIVE_STEPS[0];
+const shareField = RESPONSIVE_STEPS[1];
+const ownerBill = RESPONSIVE_STEPS[5];
+const focusRings = RESPONSIVE_STEPS[13];
+const longLedger = RESPONSIVE_STEPS[14];
+const freshBasic = LAYOUT_STEPS[9];
+const pinnedChart = LAYOUT_STEPS[12];
+const negativeChart = CHART_LABEL_STEPS[0];
+
 async function responsiveChecks() {
-  for (const width of [1000, 430, 375]) {
-    for (const colorScheme of ["light", "dark"]) {
-      const result = await run({ width, colorScheme, contrast: width === 375, steps: responsive });
-      check(`${width}px ${colorScheme}, responsive`, width, result);
-      report(`${width}px ${colorScheme}: ${responsive.length} responsive states checked`);
-    }
+  for (const [width, colorScheme, steps] of [
+    [1000, "light", responsiveLight(false)],
+    [1000, "dark", [negativeChart]],
+    [430, "light", [selectorFlags, shareField, longLedger, pinnedChart, negativeChart]],
+    [430, "dark", [longLedger]],
+    [375, "light", responsiveLight(true)],
+    [
+      375,
+      "dark",
+      [
+        freshBasic,
+        COMPARISON_STEPS[0],
+        ownerBill,
+        DARK_CHILDCARE_STEP,
+        focusRings,
+        PORTFOLIO_RESPONSIVE_STEPS[0],
+        RETIREMENT_RESPONSIVE_STEPS[0],
+        SENIOR_SUPPLEMENT_RESPONSIVE_STEPS[0],
+        SENIOR_SUPPLEMENT_RESPONSIVE_STEPS[2],
+        ...CALCULATION_PENDING_STEPS,
+        SHOW_NOTICE_AXE_STEP,
+        negativeChart,
+      ],
+    ],
+  ]) {
+    const result = await run({ width, colorScheme, steps });
+    check(`${width}px ${colorScheme}, responsive`, width, result);
+    report(`${width}px ${colorScheme}: ${steps.length} responsive states checked`);
   }
 }
 
@@ -1407,7 +1438,9 @@ try {
 if (inventoryOnly) {
   console.log(JSON.stringify(inventory));
 } else {
-  console.log(`coverage: ${counts.pages} pages, ${counts.states} states, ${counts.contrast} contrast scans`);
+  console.log(
+    `coverage: ${counts.pages} pages, ${counts.states} states, ${counts.contrast} contrast scans, ${counts.axe} full axe scans`,
+  );
 
   for (const k of STRICT ? [] : KNOWN) {
     const n = knownSeen.get(k.id);

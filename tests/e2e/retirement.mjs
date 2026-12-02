@@ -426,7 +426,7 @@ export const RETIREMENT_STEPS = [
 export const RETIREMENT_RESPONSIVE_STEPS = [
   [
     "layout: retirement-age inputs fit with every field showing",
-    async p => {
+    async (p, scan) => {
       await load(p, { dest: "QC" });
       await open(p);
       await setBirth(p, 1956, 12);
@@ -461,8 +461,9 @@ export const RETIREMENT_RESPONSIVE_STEPS = [
       assert.ok(box.y >= 0 && box.y + box.height <= p.viewportSize().height, "tooltip fits height");
       await p.keyboard.press("Escape");
       await tip.blur();
+      await scan("retirement elections");
     },
-    { contrast: true },
+    { contrast: ["retirement elections"] },
   ],
   [
     "layout: the contribution-entry notice fits beside the results",
@@ -471,7 +472,6 @@ export const RETIREMENT_RESPONSIVE_STEPS = [
       assert.equal(await p.locator("#retirement-gate").isVisible(), true);
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
     },
-    { contrast: true },
   ],
   [
     "layout: retirement history shows its supported rows and tooltip",

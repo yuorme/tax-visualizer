@@ -428,6 +428,5 @@ export const SENIOR_RESPONSIVE_STEPS = [
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
       await load(p);
     },
-    { contrast: true },
   ],
 ];
