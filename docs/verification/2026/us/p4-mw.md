@@ -73,3 +73,14 @@ October rate for January–September as a conservative estimate, explicitly reco
 Other rates are unmarked in the October table and therefore unchanged since January.
 Gasoline excluding its general-sales-equivalent use tax is 37 cents January–June and 38 cents July–December,
 including the 1-cent inspection fee. EIA snapshot rates are applied to the half-years as an estimate.
+
+## Ohio
+
+Enacted 2026 schedule: zero through $26,050 taxable nonbusiness income; above that, $332 plus 2.75% of excess.
+Exemption amounts are $2,400/$2,150/$1,900 by MAGI tier, disallowed at $500,000 MAGI; 2026 draft table evidence
+is estimated. Credits include $20 per exemption below $30,000 taxable income; the two-earner joint credit
+(20%/15%/10%/5% tiers, $650 cap, each earner at least $500, MAGI below $500,000); and nonrefundable EITC at
+30% of federal credit. Ordering follows the cited statutes. Eligible unreimbursed medical expenses retain the
+7.5% Ohio-AGI floor; pre-tax payroll premiums are excluded. Local income stays explicitly missing for #420.
+Gasoline is 38.5 cents per gallon in both EIA snapshots, excluding gross-receipts and local taxes.
+The draft publisher's worked exemption case is $75,000 MAGI, joint couple plus one dependent: $6,450 exemptions.

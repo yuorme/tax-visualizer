@@ -201,3 +201,59 @@ p4-mw-county-2025:
   vintage: "2025"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-mw-oh-law:
+  label: Section 5747.02 | Tax rates.
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-5747.02/9-30-2025
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-exemption-law:
+  label: Section 5747.025 | Personal exemptions.
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-5747.025
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-credit-law:
+  label: Section 5747.022 | Tax credits for exemptions.
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-5747.022
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-joint-credit:
+  label: Section 5747.05 | Tax credits.
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-5747.05
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-eitc:
+  label: Section 5747.71 | Earned income tax credit.
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-5747.71
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-sales:
+  label: Section 5739.02 | Levy of sales tax - purpose - rate - exemptions.
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-5739.02
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-book:
+  label: "Instructions for Filing Original and Amended:"
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/ohio_individual/individual/2025/it1040-booklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-draft:
+  label: Tax Year 2026
+  publisher: Ohio Department of Taxation / Legislative Service Commission
+  url: https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft

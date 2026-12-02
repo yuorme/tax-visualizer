@@ -1,0 +1,1237 @@
+# Tax year 2026 only. Program params are inputs for P6/P7, not implemented tax formulas.
+jurisdiction: US-OH
+name: Ohio
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: oh-base
+        program: agi-less-income-tiered-exemptions-and-medical
+        stage: state-base
+        effective: &a1
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses: &a2
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence:
+          sources:
+            - p4-mw-oh-exemption-law
+            - p4-mw-oh-draft
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: 2026 draft resident instructions publish frozen exemption amounts; enacted law disallows the
+            allowance at MAGI of $500,000 or more. Draft table marked estimated.
+        params:
+          starting-point: federal-adjusted-gross-income
+          section125: follows-federal-w2
+          traditional401k: follows-federal-w2
+          standard-deduction:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-oh-exemption-law
+                - p4-mw-oh-draft
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: 2026 draft resident instructions publish frozen exemption amounts; enacted law disallows the
+                allowance at MAGI of $500,000 or more. Draft table marked estimated.
+          itemized-allowed: false
+          exemption-tiers:
+            - fields:
+                income-through:
+                  status: available
+                  value: 40000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-oh-exemption-law
+                      - p4-mw-oh-draft
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: 2026 draft resident instructions publish frozen exemption amounts; enacted law disallows the
+                      allowance at MAGI of $500,000 or more. Draft table marked estimated.
+                per-person:
+                  status: available
+                  value: 2400
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-oh-exemption-law
+                      - p4-mw-oh-draft
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: 2026 draft resident instructions publish frozen exemption amounts; enacted law disallows the
+                      allowance at MAGI of $500,000 or more. Draft table marked estimated.
+            - fields:
+                income-through:
+                  status: available
+                  value: 80000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-oh-exemption-law
+                      - p4-mw-oh-draft
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: 2026 draft resident instructions publish frozen exemption amounts; enacted law disallows the
+                      allowance at MAGI of $500,000 or more. Draft table marked estimated.
+                per-person:
+                  status: available
+                  value: 2150
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-oh-exemption-law
+                      - p4-mw-oh-draft
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: 2026 draft resident instructions publish frozen exemption amounts; enacted law disallows the
+                      allowance at MAGI of $500,000 or more. Draft table marked estimated.
+            - fields:
+                income-below:
+                  status: available
+                  value: 500000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-oh-exemption-law
+                      - p4-mw-oh-draft
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: 2026 draft resident instructions publish frozen exemption amounts; enacted law disallows the
+                      allowance at MAGI of $500,000 or more. Draft table marked estimated.
+                per-person:
+                  status: available
+                  value: 1900
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-oh-exemption-law
+                      - p4-mw-oh-draft
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: 2026 draft resident instructions publish frozen exemption amounts; enacted law disallows the
+                      allowance at MAGI of $500,000 or more. Draft table marked estimated.
+          exemption-disallowed-at:
+            status: available
+            value: 500000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-oh-exemption-law
+                - p4-mw-oh-draft
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: 2026 draft resident instructions publish frozen exemption amounts; enacted law disallows the
+                allowance at MAGI of $500,000 or more. Draft table marked estimated.
+          count: Taxpayer, spouse on joint return, and federal dependents.
+          medical-floor:
+            status: available
+            value: 0.075
+            unit: fraction
+            evidence:
+              sources:
+                - p4-mw-oh-book
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Final 2025 eligible unreimbursed-medical deduction rules carried to 2026; excludes amounts paid
+                with pretax payroll reductions.
+          medical-rule: Subtract supported unreimbursed eligible medical expenses above Ohio-AGI floor; no after-tax
+            health-premium fact beyond supported household entries.
+  schedule:
+    status: available
+    programs:
+      - id: oh-schedule
+        program: zero-band-with-base-tax
+        stage: state-schedule
+        effective: *a1
+        filingStatuses: *a2
+        evidence:
+          sources:
+            - p4-mw-oh-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          zero-through:
+            status: available
+            value: 26050
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-oh-law
+              vintage: "2026"
+              basis: published
+              estimated: false
+          base-tax:
+            status: available
+            value: 332
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-oh-law
+              vintage: "2026"
+              basis: published
+              estimated: false
+          excess-rate:
+            status: available
+            value: 0.0275
+            unit: fraction
+            evidence:
+              sources:
+                - p4-mw-oh-law
+              vintage: "2026"
+              basis: published
+              estimated: false
+          tax-rule: Zero at or below threshold; above threshold add base tax and rate times excess. Do not smooth the
+            discontinuity.
+  credits:
+    status: available
+    programs:
+      - id: oh-exemption-credit
+        program: per-exemption-credit-below-income-limit
+        stage: state-credit
+        effective: *a1
+        filingStatuses: *a2
+        evidence:
+          sources:
+            - p4-mw-oh-credit-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          per-person:
+            status: available
+            value: 20
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-oh-credit-law
+              vintage: "2026"
+              basis: published
+              estimated: false
+          taxable-income-below:
+            status: available
+            value: 30000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-oh-credit-law
+              vintage: "2026"
+              basis: published
+              estimated: false
+          refundable: false
+          ordering: Before joint filing credit and EITC.
+      - id: oh-joint-credit
+        program: joint-earned-income-percentage-credit
+        stage: state-credit
+        effective: *a1
+        filingStatuses:
+          - married-filing-jointly
+        evidence:
+          sources:
+            - p4-mw-oh-joint-credit
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          minimum-earned-income-each:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-oh-joint-credit
+              vintage: "2026"
+              basis: published
+              estimated: false
+          magi-below:
+            status: available
+            value: 500000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-oh-joint-credit
+              vintage: "2026"
+              basis: published
+              estimated: false
+          cap:
+            status: available
+            value: 650
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-oh-joint-credit
+              vintage: "2026"
+              basis: published
+              estimated: false
+          refundable: false
+          tiers:
+            - fields:
+                income-through:
+                  status: available
+                  value: 25000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-oh-joint-credit
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.2
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-oh-joint-credit
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                income-through:
+                  status: available
+                  value: 50000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-oh-joint-credit
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.15
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-oh-joint-credit
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                income-through:
+                  status: available
+                  value: 75000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-oh-joint-credit
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.1
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-oh-joint-credit
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                income-above:
+                  status: available
+                  value: 75000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-oh-joint-credit
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.05
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-oh-joint-credit
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+          base: MAGI less exemptions; percentage of remaining state tax after earlier credits; earned income excludes
+            investment and rental income.
+      - id: oh-eitc
+        program: federal-eitc-match
+        stage: state-credit
+        effective: *a1
+        filingStatuses: *a2
+        evidence:
+          sources:
+            - p4-mw-oh-eitc
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          rate:
+            status: available
+            value: 0.3
+            unit: fraction
+            evidence:
+              sources:
+                - p4-mw-oh-eitc
+              vintage: "2026"
+              basis: published
+              estimated: false
+          refundable: false
+          ordering: After exemption and joint filing credits; capped at remaining state liability.
+  federalSubtraction:
+    status: available
+    programs:
+      - id: oh-federal-subtraction
+        program: verified-zero
+        stage: state-federal-subtraction
+        effective: *a1
+        filingStatuses: *a2
+        evidence:
+          sources:
+            - p4-mw-oh-book
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Final resident return starts at AGI with no federal-income-tax subtraction; carried wage-household
+            rule to 2026.
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-oh-book
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Final resident return starts at AGI with no federal-income-tax subtraction; carried wage-household
+                rule to 2026.
+employeePayroll:
+  status: available
+  programs:
+    - id: oh-other-worker-payroll
+      program: verified-zero
+      stage: employee-payroll
+      effective: *a1
+      filingStatuses: *a2
+      evidence:
+        sources:
+          - p4-mw-ui-financing
+          - p4-mw-ui-2026
+          - p4-mw-leave-inventory
+        vintage: 2025; 2026; undated
+        basis: carry-forward
+        estimated: true
+        derivation: DOL employee-UI inventory and CRS mandatory PFML/TDI inventory identify no worker-paid program in
+          OH. Carry the leave inventory to 2026. Employer UI, voluntary plans and paid-time-off benefits
+          excluded.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-mw-ui-financing
+              - p4-mw-ui-2026
+              - p4-mw-leave-inventory
+            vintage: 2025; 2026; undated
+            basis: carry-forward
+            estimated: true
+            derivation: DOL employee-UI inventory and CRS mandatory PFML/TDI inventory identify no worker-paid program in
+              OH. Carry the leave inventory to 2026. Employer UI, voluntary plans and paid-time-off benefits
+              excluded.
+housingCredits:
+  status: available
+  programs:
+    - id: oh-working-age-housing-credit
+      program: verified-zero
+      stage: housing-credit
+      effective: *a1
+      filingStatuses: *a2
+      evidence:
+        sources:
+          - p4-mw-oh-book
+        vintage: "2025"
+        basis: carry-forward
+        estimated: true
+        derivation: "Under-65 nondisabled ordinary wage household: age/disability homestead programs and business
+          credits do not apply. Carry final inventory to 2026."
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-mw-oh-book
+            vintage: "2025"
+            basis: carry-forward
+            estimated: true
+            derivation: "Under-65 nondisabled ordinary wage household: age/disability homestead programs and business
+              credits do not apply. Carry final inventory to 2026."
+localIncome:
+  status: missing
+  reason: "Ohio local income is owned by #420; merge its local supplement."
+sales:
+  stateRate:
+    status: available
+    value: 5.75
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-oh-sales
+      vintage: "2026"
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 1.54
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-sales-2026
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January 1, 2026 population-weighted local component, as printed; precision retained.
+  combinedRate:
+    status: available
+    value: 7.29
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-sales-2026
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Published January 1, 2026 combined rate used as the annual Basic sales default; locality changes
+        during 2026 are not reweighted. Published rounding can differ from state plus printed local.
+  spending:
+    evidence:
+      basis: carry-forward
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.0575. No current combined-rate substitution.
+      estimated: true
+      sources:
+        - p4-mw-irs-2025
+      vintage: "2025"
+    familySizeUnit: count
+    headingRate:
+      evidence:
+        basis: carry-forward
+        derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+          = cell / 0.0575. No current combined-rate substitution.
+        estimated: true
+        sources:
+          - p4-mw-irs-2025
+        vintage: "2025"
+      status: available
+      unit: fraction
+      value: 0.0575
+    incomeUnit: USD/year
+    method: irs-state-cell
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 372
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 420
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 452
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 476
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 497
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 525
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 513
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 580
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 625
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 658
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 686
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 724
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 583
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 659
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 709
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 747
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 779
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 823
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 641
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 724
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 780
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 822
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 856
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 905
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 692
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 782
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 841
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 887
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 924
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 976
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 736
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 832
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 896
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 944
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 984
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1039
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 777
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 878
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 945
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 996
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1038
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1097
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 814
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 920
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 990
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1044
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1088
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1150
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 849
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 960
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1033
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1089
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1134
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1198
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 894
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1010
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1088
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1147
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1195
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1262
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 953
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1077
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1159
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1221
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1273
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1345
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1005
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1136
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1223
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1290
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1344
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1420
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1054
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1191
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1282
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1352
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1409
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1488
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1099
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1242
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1336
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1410
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1469
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1552
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1146
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1295
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1393
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1469
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1530
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1617
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1194
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1351
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1453
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1531
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1596
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1686
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1240
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1403
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1509
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1590
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1657
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1751
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1284
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1451
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1562
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1646
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1715
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1812
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1532
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1733
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1864
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1965
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2047
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2163
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 12713631600
+  aggregateOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 1020371330700
+  medianOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 254100
+  monthlyGrossRent:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: USD/month
+    value: 1155
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 12713631600 / 1020371330700; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.012459808716183875
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 8580551
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 104436996300 miles/year."
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+        - p4-mw-fhwa-vm2-2024
+        - p4-mw-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 104436996300
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 104436996300 miles/year. Divide 104436996300 by 8580551
+        licensed drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+        - p4-mw-fhwa-vm2-2024
+        - p4-mw-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 12171.362456793277
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective: *a1
+        rate:
+          status: available
+          value: 0.385
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-mw-eia-2026-1
+              - p4-mw-eia-2026-2
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Both 2026 EIA snapshots show 38.5 cents per gallon. No general sales component included;
+              gross-receipts petroleum activity tax and local taxes are excluded by EIA methodology.
