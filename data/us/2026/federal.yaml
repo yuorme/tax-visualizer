@@ -1,0 +1,789 @@
+# 2026 only. Published statutory parameters are not projections.
+# Every numeric parameter carries units and evidence; source extracts are pinned in tests/us/p4-fed/sources.json.
+# New formula IDs describe the collected rule shapes; P5 must implement and validate them before publication.
+# Draft table metadata, KFF/NRCan proxies and zero model defaults are explicitly estimated.
+# See docs/verification/2026/us/p4-fed.md for source sections, assumptions and independent arithmetic.
+
+year: 2026
+incomeTax:
+  status: available
+  programs:
+    - id: federal-ordinary-income
+      program: us-federal-ordinary-income-v1
+      stage: federal-income
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a1
+        sources:
+          - p4-fed-irs-inflation
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: &a2
+        - single
+        - head-of-household
+        - married-filing-jointly
+      params:
+        schedules:
+          fields:
+            single:
+              fields:
+                standard-deduction: { status: available, value: 16100, unit: USD/year, evidence: *a1 }
+                brackets:
+                  - fields:
+                      income-from: { status: available, value: 0, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.1, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 0, unit: USD/year, evidence: *a1 }
+                  - fields:
+                      income-from: { status: available, value: 12400, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.12, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 1240, unit: USD/year, evidence: *a1 }
+                  - fields:
+                      income-from: { status: available, value: 50400, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.22, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 5800, unit: USD/year, evidence: *a1 }
+                  - fields:
+                      income-from: { status: available, value: 105700, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.24, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 17966, unit: USD/year, evidence: *a1 }
+                  - fields:
+                      income-from: { status: available, value: 201775, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.32, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 41024, unit: USD/year, evidence: *a1 }
+                  - fields:
+                      income-from: { status: available, value: 256225, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.35, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 58448, unit: USD/year, evidence: *a1 }
+                  - fields:
+                      income-from: { status: available, value: 640600, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.37, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 192979.25, unit: USD/year, evidence: *a1 }
+            head-of-household:
+              fields:
+                standard-deduction: { status: available, value: 24150, unit: USD/year, evidence: *a1 }
+                brackets:
+                  - fields:
+                      income-from: { status: available, value: 0, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.1, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 0, unit: USD/year, evidence: *a1 }
+                  - fields:
+                      income-from: { status: available, value: 17700, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.12, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 1770, unit: USD/year, evidence: *a1 }
+                  - fields:
+                      income-from: { status: available, value: 67450, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.22, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 7740, unit: USD/year, evidence: *a1 }
+                  - fields:
+                      income-from: { status: available, value: 105700, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.24, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 16155, unit: USD/year, evidence: *a1 }
+                  - fields:
+                      income-from: { status: available, value: 201750, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.32, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 39207, unit: USD/year, evidence: *a1 }
+                  - fields:
+                      income-from: { status: available, value: 256200, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.35, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 56631, unit: USD/year, evidence: *a1 }
+                  - fields:
+                      income-from: { status: available, value: 640600, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.37, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 191171, unit: USD/year, evidence: *a1 }
+            married-filing-jointly:
+              fields:
+                standard-deduction: { status: available, value: 32200, unit: USD/year, evidence: *a1 }
+                brackets:
+                  - fields:
+                      income-from: { status: available, value: 0, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.1, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 0, unit: USD/year, evidence: *a1 }
+                  - fields:
+                      income-from: { status: available, value: 24800, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.12, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 2480, unit: USD/year, evidence: *a1 }
+                  - fields:
+                      income-from: { status: available, value: 100800, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.22, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 11600, unit: USD/year, evidence: *a1 }
+                  - fields:
+                      income-from: { status: available, value: 211400, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.24, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 35932, unit: USD/year, evidence: *a1 }
+                  - fields:
+                      income-from: { status: available, value: 403550, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.32, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 82048, unit: USD/year, evidence: *a1 }
+                  - fields:
+                      income-from: { status: available, value: 512450, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.35, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 116896, unit: USD/year, evidence: *a1 }
+                  - fields:
+                      income-from: { status: available, value: 768700, unit: USD/year, evidence: *a1 }
+                      rate: { status: available, value: 0.37, unit: fraction, evidence: *a1 }
+                      tax-at-lower-bound: { status: available, value: 206583.5, unit: USD/year, evidence: *a1 }
+        bracket-boundary-convention: Each income-from is a marginal lower bound; the final row is unbounded.
+          Tax-at-lower-bound is the published cumulative tax, not an additional levy.
+    - id: federal-eitc
+      program: us-federal-eitc-v1
+      stage: federal-income
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-fed-irs-inflation
+          - p4-fed-usc-32
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a2
+      params:
+        investment-income-ceiling: { status: available, value: 12200, unit: USD/year, evidence: *a1 }
+        childless-minimum-age:
+          {
+            status: available,
+            value: 25,
+            unit: years,
+            evidence: { sources: [ p4-fed-usc-32 ], vintage: "2026", basis: published, estimated: false }
+          }
+        childless-maximum-age-exclusive:
+          {
+            status: available,
+            value: 65,
+            unit: years,
+            evidence: { sources: [ p4-fed-usc-32 ], vintage: "2026", basis: published, estimated: false }
+          }
+        joint-childless-age-test: At least one spouse meets the age requirement.
+        income-test: Apply both AGI and earned-income tests; credit uses the greater amount in the phaseout.
+        earned-income-base: Income-tax wages after qualifying Section 125 premiums and traditional 401(k) deferrals;
+          designated Roth deferrals remain included.
+        refundability: refundable
+        categories:
+          - fields:
+              qualifying-children:
+                {
+                  status: available,
+                  value: 0,
+                  unit: count,
+                  evidence: { sources: [ p4-fed-usc-32 ], vintage: "2026", basis: published, estimated: false }
+                }
+              children-comparison: equal
+              phase-in-rate:
+                {
+                  status: available,
+                  value: 0.0765,
+                  unit: fraction,
+                  evidence: { sources: [ p4-fed-usc-32 ], vintage: "2026", basis: published, estimated: false }
+                }
+              phase-out-rate:
+                {
+                  status: available,
+                  value: 0.0765,
+                  unit: fraction,
+                  evidence: { sources: [ p4-fed-usc-32 ], vintage: "2026", basis: published, estimated: false }
+                }
+              earned-income-at-maximum: { status: available, value: 8680, unit: USD/year, evidence: *a1 }
+              maximum-credit: { status: available, value: 664, unit: USD/year, evidence: *a1 }
+              phaseout-start:
+                fields:
+                  single: { status: available, value: 10860, unit: USD/year, evidence: *a1 }
+                  head-of-household: { status: available, value: 10860, unit: USD/year, evidence: *a1 }
+                  married-filing-jointly: { status: available, value: 18140, unit: USD/year, evidence: *a1 }
+              phaseout-complete:
+                fields:
+                  single: { status: available, value: 19540, unit: USD/year, evidence: *a1 }
+                  head-of-household: { status: available, value: 19540, unit: USD/year, evidence: *a1 }
+                  married-filing-jointly: { status: available, value: 26820, unit: USD/year, evidence: *a1 }
+          - fields:
+              qualifying-children:
+                {
+                  status: available,
+                  value: 1,
+                  unit: count,
+                  evidence: { sources: [ p4-fed-usc-32 ], vintage: "2026", basis: published, estimated: false }
+                }
+              children-comparison: equal
+              phase-in-rate:
+                {
+                  status: available,
+                  value: 0.34,
+                  unit: fraction,
+                  evidence: { sources: [ p4-fed-usc-32 ], vintage: "2026", basis: published, estimated: false }
+                }
+              phase-out-rate:
+                {
+                  status: available,
+                  value: 0.1598,
+                  unit: fraction,
+                  evidence: { sources: [ p4-fed-usc-32 ], vintage: "2026", basis: published, estimated: false }
+                }
+              earned-income-at-maximum: { status: available, value: 13020, unit: USD/year, evidence: *a1 }
+              maximum-credit: { status: available, value: 4427, unit: USD/year, evidence: *a1 }
+              phaseout-start:
+                fields:
+                  single: { status: available, value: 23890, unit: USD/year, evidence: *a1 }
+                  head-of-household: { status: available, value: 23890, unit: USD/year, evidence: *a1 }
+                  married-filing-jointly: { status: available, value: 31160, unit: USD/year, evidence: *a1 }
+              phaseout-complete:
+                fields:
+                  single: { status: available, value: 51593, unit: USD/year, evidence: *a1 }
+                  head-of-household: { status: available, value: 51593, unit: USD/year, evidence: *a1 }
+                  married-filing-jointly: { status: available, value: 58863, unit: USD/year, evidence: *a1 }
+          - fields:
+              qualifying-children:
+                {
+                  status: available,
+                  value: 2,
+                  unit: count,
+                  evidence: { sources: [ p4-fed-usc-32 ], vintage: "2026", basis: published, estimated: false }
+                }
+              children-comparison: equal
+              phase-in-rate:
+                {
+                  status: available,
+                  value: 0.4,
+                  unit: fraction,
+                  evidence: { sources: [ p4-fed-usc-32 ], vintage: "2026", basis: published, estimated: false }
+                }
+              phase-out-rate:
+                {
+                  status: available,
+                  value: 0.2106,
+                  unit: fraction,
+                  evidence: { sources: [ p4-fed-usc-32 ], vintage: "2026", basis: published, estimated: false }
+                }
+              earned-income-at-maximum: { status: available, value: 18290, unit: USD/year, evidence: *a1 }
+              maximum-credit: { status: available, value: 7316, unit: USD/year, evidence: *a1 }
+              phaseout-start:
+                fields:
+                  single: { status: available, value: 23890, unit: USD/year, evidence: *a1 }
+                  head-of-household: { status: available, value: 23890, unit: USD/year, evidence: *a1 }
+                  married-filing-jointly: { status: available, value: 31160, unit: USD/year, evidence: *a1 }
+              phaseout-complete:
+                fields:
+                  single: { status: available, value: 58629, unit: USD/year, evidence: *a1 }
+                  head-of-household: { status: available, value: 58629, unit: USD/year, evidence: *a1 }
+                  married-filing-jointly: { status: available, value: 65899, unit: USD/year, evidence: *a1 }
+          - fields:
+              qualifying-children:
+                {
+                  status: available,
+                  value: 3,
+                  unit: count,
+                  evidence: { sources: [ p4-fed-usc-32 ], vintage: "2026", basis: published, estimated: false }
+                }
+              children-comparison: at-least
+              phase-in-rate:
+                {
+                  status: available,
+                  value: 0.45,
+                  unit: fraction,
+                  evidence: { sources: [ p4-fed-usc-32 ], vintage: "2026", basis: published, estimated: false }
+                }
+              phase-out-rate:
+                {
+                  status: available,
+                  value: 0.2106,
+                  unit: fraction,
+                  evidence: { sources: [ p4-fed-usc-32 ], vintage: "2026", basis: published, estimated: false }
+                }
+              earned-income-at-maximum: { status: available, value: 18290, unit: USD/year, evidence: *a1 }
+              maximum-credit: { status: available, value: 8231, unit: USD/year, evidence: *a1 }
+              phaseout-start:
+                fields:
+                  single: { status: available, value: 23890, unit: USD/year, evidence: *a1 }
+                  head-of-household: { status: available, value: 23890, unit: USD/year, evidence: *a1 }
+                  married-filing-jointly: { status: available, value: 31160, unit: USD/year, evidence: *a1 }
+              phaseout-complete:
+                fields:
+                  single: { status: available, value: 62974, unit: USD/year, evidence: *a1 }
+                  head-of-household: { status: available, value: 62974, unit: USD/year, evidence: *a1 }
+                  married-filing-jointly: { status: available, value: 70244, unit: USD/year, evidence: *a1 }
+    - id: federal-child-credits
+      program: us-federal-child-credits-v1
+      stage: federal-income
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a3
+        sources:
+          - p4-fed-irs-ctc
+          - p4-fed-irs-inflation
+          - p4-fed-usc-24
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a2
+      params:
+        child-credit: { status: available, value: 2200, unit: USD/year, evidence: *a3 }
+        other-dependent-credit: { status: available, value: 500, unit: USD/year, evidence: *a3 }
+        child-age-exclusive: { status: available, value: 17, unit: years, evidence: *a3 }
+        phaseout-start:
+          fields:
+            single: { status: available, value: 200000, unit: USD/year, evidence: *a3 }
+            head-of-household: { status: available, value: 200000, unit: USD/year, evidence: *a3 }
+            married-filing-jointly: { status: available, value: 400000, unit: USD/year, evidence: *a3 }
+        phaseout-income-step: { status: available, value: 1000, unit: USD/year, evidence: *a3 }
+        phaseout-reduction-per-step: { status: available, value: 50, unit: USD/year, evidence: *a3 }
+        phaseout-rounding: Round positive excess MAGI up to the next full income step.
+        refundable-child-ceiling: { status: available, value: 1700, unit: USD/year, evidence: *a3 }
+        refundable-earned-income-floor: { status: available, value: 2500, unit: USD/year, evidence: *a3 }
+        refundable-earned-income-rate: { status: available, value: 0.15, unit: fraction, evidence: *a3 }
+        payroll-alternative-minimum-children: { status: available, value: 3, unit: count, evidence: *a3 }
+        payroll-alternative: For three or more qualifying children, compare the earned-income route with eligible employee
+          Social Security/Medicare contributions less EITC; cap ACTC by unused phased credit and the refundable
+          per-child ceiling. Other-dependent credit is not refundable.
+        adult-ssn-rule: Taxpayer must have required SSN; for a joint return at least one spouse must have required SSN and
+          the other an SSN or ITIN.
+    - id: federal-savers-credit
+      program: us-federal-savers-credit-v1
+      stage: federal-income
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a4
+        sources:
+          - p4-fed-irs-savers
+          - p4-fed-irs-retirement
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a2
+      params:
+        minimum-age: { status: available, value: 18, unit: years, evidence: *a4 }
+        contribution-cap-per-adult: { status: available, value: 2000, unit: USD/year, evidence: *a4 }
+        eligible-contributions: Traditional and designated Roth elective employee 401(k) deferrals, reduced by qualifying
+          distributions; no rollover contributions.
+        eligibility: Not a full-time student and not claimed as another taxpayer's dependent.
+        distribution-lookback-start: 2024-01-01
+        distribution-lookback-end: 2026-return-due-date-including-extensions
+        refundability: nonrefundable
+        credit-order: "Form 8880 Credit Limit Worksheet: limit by remaining regular tax and AMT after listed Schedule 3
+          credits; coordinate Schedule 8812 credit-limit worksheet to avoid using the same liability twice."
+        schedules:
+          fields:
+            single:
+              - fields:
+                  agi-through: { status: available, value: 24250, unit: USD/year, evidence: *a4 }
+                  credit-rate: { status: available, value: 0.5, unit: fraction, evidence: *a4 }
+              - fields:
+                  agi-through: { status: available, value: 26250, unit: USD/year, evidence: *a4 }
+                  credit-rate: { status: available, value: 0.2, unit: fraction, evidence: *a4 }
+              - fields:
+                  agi-through: { status: available, value: 40250, unit: USD/year, evidence: *a4 }
+                  credit-rate: { status: available, value: 0.1, unit: fraction, evidence: *a4 }
+            head-of-household:
+              - fields:
+                  agi-through: { status: available, value: 36375, unit: USD/year, evidence: *a4 }
+                  credit-rate: { status: available, value: 0.5, unit: fraction, evidence: *a4 }
+              - fields:
+                  agi-through: { status: available, value: 39375, unit: USD/year, evidence: *a4 }
+                  credit-rate: { status: available, value: 0.2, unit: fraction, evidence: *a4 }
+              - fields:
+                  agi-through: { status: available, value: 60375, unit: USD/year, evidence: *a4 }
+                  credit-rate: { status: available, value: 0.1, unit: fraction, evidence: *a4 }
+            married-filing-jointly:
+              - fields:
+                  agi-through: { status: available, value: 48500, unit: USD/year, evidence: *a4 }
+                  credit-rate: { status: available, value: 0.5, unit: fraction, evidence: *a4 }
+              - fields:
+                  agi-through: { status: available, value: 52500, unit: USD/year, evidence: *a4 }
+                  credit-rate: { status: available, value: 0.2, unit: fraction, evidence: *a4 }
+              - fields:
+                  agi-through: { status: available, value: 80500, unit: USD/year, evidence: *a4 }
+                  credit-rate: { status: available, value: 0.1, unit: fraction, evidence: *a4 }
+        above-last-band: zero-credit
+    - id: federal-amt
+      program: us-federal-amt-v1
+      stage: federal-income
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a5
+        sources:
+          - p4-fed-irs-inflation
+          - p4-fed-usc-55
+          - p4-fed-usc-56
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a2
+      params:
+        exemption:
+          fields:
+            single: { status: available, value: 90100, unit: USD/year, evidence: *a5 }
+            head-of-household: { status: available, value: 90100, unit: USD/year, evidence: *a5 }
+            married-filing-jointly: { status: available, value: 140200, unit: USD/year, evidence: *a5 }
+        exemption-phaseout-start:
+          fields:
+            single: { status: available, value: 500000, unit: USD/year, evidence: *a5 }
+            head-of-household: { status: available, value: 500000, unit: USD/year, evidence: *a5 }
+            married-filing-jointly: { status: available, value: 1000000, unit: USD/year, evidence: *a5 }
+        exemption-phaseout-complete:
+          fields:
+            single: { status: available, value: 680200, unit: USD/year, evidence: *a5 }
+            head-of-household: { status: available, value: 680200, unit: USD/year, evidence: *a5 }
+            married-filing-jointly: { status: available, value: 1280400, unit: USD/year, evidence: *a5 }
+        exemption-phaseout-rate:
+          {
+            status: available,
+            value: 0.5,
+            unit: fraction,
+            evidence: { sources: [ p4-fed-usc-55 ], vintage: "2026", basis: published, estimated: false }
+          }
+        lower-rate:
+          {
+            status: available,
+            value: 0.26,
+            unit: fraction,
+            evidence: { sources: [ p4-fed-usc-55 ], vintage: "2026", basis: published, estimated: false }
+          }
+        upper-rate:
+          {
+            status: available,
+            value: 0.28,
+            unit: fraction,
+            evidence: { sources: [ p4-fed-usc-55 ], vintage: "2026", basis: published, estimated: false }
+          }
+        upper-rate-start: { status: available, value: 244500, unit: USD/year, evidence: *a5 }
+        standard-deduction-allowed: false
+        salt-deduction-allowed: false
+        section68-limitation-applies: false
+        tax-base: AMTI after AMT-specific deductions less the remaining exemption; the upper-rate threshold applies to that
+          taxable excess, not gross AMTI.
+    - id: federal-itemized-deductions
+      program: us-federal-itemized-deductions-v1
+      stage: federal-income
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-fed-usc-164
+          - p4-fed-usc-170
+          - p4-fed-usc-213
+          - p4-fed-usc-68
+          - p4-fed-usc-163
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a2
+      params:
+        salt:
+          fields:
+            maximum-deduction:
+              {
+                status: available,
+                value: 40400,
+                unit: USD/year,
+                evidence: &a6 { sources: [ p4-fed-usc-164, p4-fed-irs-salt-correction ], vintage: "2026", basis: published, estimated: false }
+              }
+            minimum-cap: { status: available, value: 10000, unit: USD/year, evidence: *a6 }
+            magi-phase-down-start: { status: available, value: 505000, unit: USD/year, evidence: *a6 }
+            phase-down-rate: { status: available, value: 0.3, unit: fraction, evidence: *a6 }
+            tax-election: Deduct eligible income OR eligible general sales taxes, plus eligible real property taxes. P8b fixes
+              preliminary income-tax payment estimates for the candidate.
+        medical:
+          fields:
+            agi-floor-rate:
+              {
+                status: available,
+                value: 0.075,
+                unit: fraction,
+                evidence: { sources: [ p4-fed-usc-213 ], vintage: "2026", basis: published, estimated: false }
+              }
+            exclude-section125-premiums: true
+        charity:
+          fields:
+            cash-agi-ceiling-rate:
+              {
+                status: available,
+                value: 0.6,
+                unit: fraction,
+                evidence: &a7 { sources: [ p4-fed-usc-170, p4-fed-irs-p505 ], vintage: "2026", basis: published, estimated: false }
+              }
+            itemized-agi-floor-rate: { status: available, value: 0.005, unit: fraction, evidence: *a7 }
+            nonitemizer-cash-limit:
+              fields:
+                single: { status: available, value: 1000, unit: USD/year, evidence: *a7 }
+                head-of-household: { status: available, value: 1000, unit: USD/year, evidence: *a7 }
+                married-filing-jointly: { status: available, value: 2000, unit: USD/year, evidence: *a7 }
+            supported-gifts: Current-year eligible cash gifts to qualifying public charities; no prior-year carryovers, noncash
+              valuations or special organizations.
+            floor-order: Apply the statutory contribution limits, then the 0.5% contribution-base floor, then section 68.
+        high-income-limitation:
+          fields:
+            numerator:
+              {
+                status: available,
+                value: 2,
+                unit: count,
+                evidence: &a8 { sources: [ p4-fed-usc-68, p4-fed-irs-inflation ], vintage: "2026", basis: published, estimated: false }
+              }
+            denominator: { status: available, value: 37, unit: count, evidence: *a8 }
+            taxable-income-threshold:
+              fields:
+                single: { status: available, value: 640600, unit: USD/year, evidence: *a8 }
+                head-of-household: { status: available, value: 640600, unit: USD/year, evidence: *a8 }
+                married-filing-jointly: { status: available, value: 768700, unit: USD/year, evidence: *a8 }
+            base: Lesser of otherwise allowed itemized deductions and excess taxable income computed without section 68 and
+              increased by those deductions; apply after other itemized limits.
+        mortgage:
+          fields:
+            acquisition-debt-limit:
+              {
+                status: available,
+                value: 750000,
+                unit: USD,
+                evidence: { sources: [ p4-fed-usc-163 ], vintage: "2026", basis: published, estimated: false }
+              }
+            grandfathered-acquisition-debt-limit:
+              {
+                status: available,
+                value: 1000000,
+                unit: USD,
+                evidence: { sources: [ p4-fed-usc-163 ], vintage: "2026", basis: published, estimated: false }
+              }
+            grandfathered-debt-through: 2017-12-15
+            input-semantics: annualMortgageInterest is already eligible deductible interest; principal caps are qualification
+              limits, never dollar caps on entered interest.
+    - id: federal-table-layout
+      program: us-federal-table-layout-v1
+      stage: federal-income
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a9
+        sources:
+          - p4-fed-irs-draft-tables
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Provisional layout transcribed from the November 24, 2026 draft Form 1040 instructions, printed pages
+          53 and 72-73; replace or verify against final 2026 instructions. This is layout metadata, not a full
+          lookup-table transcription.
+      filingStatuses: *a2
+      params:
+        regular-tax-table-income-ceiling-exclusive: { status: available, value: 100000, unit: USD/year, evidence: *a9 }
+        regular-tax-table-low-rows:
+          - fields:
+              income-from: { status: available, value: 0, unit: USD/year, evidence: *a9 }
+              income-through-exclusive: { status: available, value: 5, unit: USD/year, evidence: *a9 }
+              tax: { status: available, value: 0, unit: USD/year, evidence: *a9 }
+          - fields:
+              income-from: { status: available, value: 5, unit: USD/year, evidence: *a9 }
+              income-through-exclusive: { status: available, value: 15, unit: USD/year, evidence: *a9 }
+              tax: { status: available, value: 1, unit: USD/year, evidence: *a9 }
+          - fields:
+              income-from: { status: available, value: 15, unit: USD/year, evidence: *a9 }
+              income-through-exclusive: { status: available, value: 25, unit: USD/year, evidence: *a9 }
+              tax: { status: available, value: 2, unit: USD/year, evidence: *a9 }
+        regular-tax-table-bands:
+          - fields:
+              income-from: { status: available, value: 25, unit: USD/year, evidence: *a9 }
+              income-through-exclusive: { status: available, value: 3000, unit: USD/year, evidence: *a9 }
+              band-width: { status: available, value: 25, unit: USD/year, evidence: *a9 }
+          - fields:
+              income-from: { status: available, value: 3000, unit: USD/year, evidence: *a9 }
+              income-through-exclusive: { status: available, value: 100000, unit: USD/year, evidence: *a9 }
+              band-width: { status: available, value: 50, unit: USD/year, evidence: *a9 }
+        eitc-table-band-width: { status: available, value: 50, unit: USD/year, evidence: *a9 }
+        implementation-note: Layout only. Use the actual IRS table values or independently verify any table-generation
+          formula, including the final partial EITC rows and bracket-crossing rows; continuous schedules alone do
+          not equal filed-return lookup amounts.
+    - id: federal-retirement-deferrals
+      program: us-federal-retirement-deferrals-v1
+      stage: federal-income
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a10
+        sources:
+          - p4-fed-irs-retirement
+          - p4-fed-irs-catchup
+          - p4-fed-irs-401k-treatment
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a2
+      params:
+        elective-deferral-limit: { status: available, value: 24500, unit: USD/year, evidence: *a10 }
+        catch-up-minimum-age: { status: available, value: 50, unit: years, evidence: *a10 }
+        catch-up-limit: { status: available, value: 8000, unit: USD/year, evidence: *a10 }
+        higher-catch-up-minimum-age: { status: available, value: 60, unit: years, evidence: *a10 }
+        higher-catch-up-maximum-age: { status: available, value: 63, unit: years, evidence: *a10 }
+        higher-catch-up-limit: { status: available, value: 11250, unit: USD/year, evidence: *a10 }
+        roth-catch-up-wage-threshold: { status: available, value: 150000, unit: USD/year, evidence: *a10 }
+        roth-catch-up-test: "Prior-calendar-year FICA wages from the plan sponsor strictly exceed the threshold;
+          current-year wages proxy this fact in P5 by orchestrator decision on #422."
+        combined-limit: Traditional plus Roth elective deferrals share the limit; catch-up is additional and cannot exceed
+          remaining compensation.
+        traditional-income-wage-treatment: excluded
+        traditional-fica-wage-treatment: included
+        roth-income-wage-treatment: included
+        roth-fica-wage-treatment: included
+    - id: federal-section125
+      program: us-federal-section125-v1
+      stage: federal-income
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a11
+        sources:
+          - p4-fed-irs-fringe
+          - p4-fed-irs-inflation
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a2
+      params:
+        qualifying-health-premium-income-wages: excluded
+        qualifying-health-premium-social-security-wages: excluded
+        qualifying-health-premium-medicare-wages: excluded
+        after-tax-health-premium-wages: included
+        premium-limit: Qualifying employee health insurance salary reductions limited to pay; the health FSA limit is not a
+          premium cap.
+        health-fsa-salary-reduction-limit: { status: available, value: 3400, unit: USD/year, evidence: *a11 }
+        health-fsa-maximum-carryover: { status: available, value: 680, unit: USD/year, evidence: *a11 }
+payroll:
+  status: available
+  programs:
+    - id: federal-social-security
+      program: us-federal-social-security-v1
+      stage: federal-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a12
+        sources:
+          - p4-fed-irs-p15
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a2
+      params:
+        employee-rate: { status: available, value: 0.062, unit: fraction, evidence: *a12 }
+        wage-base-per-worker: { status: available, value: 184500, unit: USD/year, evidence: *a12 }
+        base-unit: each-worker
+        employer-share-included: false
+    - id: federal-medicare
+      program: us-federal-medicare-v1
+      stage: federal-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-fed-irs-p15
+          - p4-fed-irs-medicare
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a2
+      params:
+        employee-rate: { status: available, value: 0.0145, unit: fraction, evidence: *a12 }
+        wage-cap: none
+        additional-rate:
+          {
+            status: available,
+            value: 0.009,
+            unit: fraction,
+            evidence: &a13 { sources: [ p4-fed-irs-medicare ], vintage: "2026", basis: published, estimated: false }
+          }
+        additional-threshold:
+          fields:
+            single: { status: available, value: 200000, unit: USD/year, evidence: *a13 }
+            head-of-household: { status: available, value: 200000, unit: USD/year, evidence: *a13 }
+            married-filing-jointly: { status: available, value: 250000, unit: USD/year, evidence: *a13 }
+        employer-additional-withholding-threshold: { status: available, value: 200000, unit: USD/year, evidence: *a13 }
+        additional-base-unit: filing-unit
+        employer-share-included: false
+gasoline:
+  status: available
+  salesTaxExcluded: true
+  periods:
+    - effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      rate:
+        {
+          status: available,
+          value: 0.184,
+          unit: USD/US-gallon,
+          evidence: { sources: [ p4-fed-eia-gasoline ], vintage: "2026", basis: published, estimated: false }
+        }
+defaults:
+  health:
+    singleAnnualPremium:
+      {
+        status: available,
+        value: 1672,
+        unit: USD/year,
+        evidence:
+          &a14 {
+            sources: [ p4-fed-kff ],
+            vintage: "2026",
+            basis: survey-proxy,
+            estimated: true,
+            derivation: "Use the KFF 2026 national mean annual worker contribution once per household: single for one person,
+              family for two or more. These are employee contributions, not total premiums; assign to the
+              higher-gross-wage worker and cap reductions at that worker's pay."
+          }
+      }
+    familyAnnualPremium: { status: available, value: 7471, unit: USD/year, evidence: *a14 }
+    payer: higher-gross-wages
+    treatment: section125
+    noWages: no-workplace-contribution
+  traditional401kAnnual:
+    {
+      status: available,
+      value: 0,
+      unit: USD/year,
+      evidence:
+        &a15 {
+          sources: [ p4-fed-model-defaults ],
+          vintage: "2026",
+          basis: derived,
+          estimated: true,
+          derivation: "Approved US launch assumption: initialize voluntary traditional/Roth deferrals, eligible mortgage
+            interest, charitable gifts and unreimbursed medical expenses at zero; zero is a user-editable model
+            starting value, not a statutory limit or survey finding."
+        }
+    }
+  roth401kAnnual: { status: available, value: 0, unit: USD/year, evidence: *a15 }
+  annualMortgageInterest: { status: available, value: 0, unit: USD/year, evidence: *a15 }
+  annualCharitableGifts: { status: available, value: 0, unit: USD/year, evidence: *a15 }
+  annualUnreimbursedMedical: { status: available, value: 0, unit: USD/year, evidence: *a15 }
+  drivingEfficiency:
+    {
+      status: available,
+      value: 9,
+      unit: L/100km,
+      evidence:
+        {
+          sources: [ p4-fed-nrcan ],
+          vintage: "2023",
+          basis: survey-proxy,
+          estimated: true,
+          derivation: "Canadian 2026 driving default reused as a US fleet proxy. NRCan 2023 gasoline cars 7.7 L/100km and
+            light trucks 10.0, weighted by stock times annual distance: (7.7*9.871*13261 +
+            10.0*11.506*15180)/(9.871*13261 + 11.506*15180) = 9.014700692688884, rounded to 9.0 L/100km. No US
+            fleet calibration or 2026 projection."
+        }
+    }
+  kmPerMile:
+    {
+      status: available,
+      value: 1.609344,
+      unit: km/mile,
+      evidence: { sources: [ p4-fed-nist-units ], vintage: "2023", basis: published, estimated: false }
+    }
+  litresPerUsGallon:
+    {
+      status: available,
+      value: 3.785411784,
+      unit: L/US-gallon,
+      evidence: { sources: [ p4-fed-nist-units ], vintage: "2023", basis: published, estimated: false }
+    }

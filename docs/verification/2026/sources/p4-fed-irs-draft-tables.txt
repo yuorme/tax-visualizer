@@ -1,0 +1,1492 @@
+Title: 2026 Instruction 1040
+URL: https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+Publication date modified: 2026-11-24
+PDF pages: 1-2,49-54,65-66,73-74,85 of 134
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 134 ---
+
+Note: The draft you are looking for begins on the next page.
+Caution: DRAFT—NOT FOR FILING
+This is an early release draft of an IRS tax form, instructions, or publication, which the IRS is
+providing for your information. Do not file draft forms. We incorporate all significant changes to
+forms posted with this coversheet.
+However, unexpected issues occasionally arise, or legislation is passed—in this case, we will post a
+new draft of the form to alert users that changes were made to the previously posted draft. Thus, there
+are never any changes to the last posted draft of the form and the final revision of the form. Forms and
+instructions are subject to OMB approval before they can be officially released, so we post drafts of
+them until they are approved. Drafts of instructions and publications usually have some additional
+changes before their final release. Early release drafts are posted at IRS.gov/DraftForms and remain
+there after the final release is posted at IRS.gov/LatestForms. Also see IRS.gov/Forms.
+Most forms and publications have a page on IRS.gov: IRS.gov/Form1040 for Form 1040;
+IRS.gov/Pub501 for Pub. 501; IRS.gov/W4 for Form W-4; and IRS.gov/ScheduleA for Schedule A
+(Form 1040), for example, and similarly for other forms, publications, and schedules for Form 1040.
+When typing in a link, type it into the address bar of your browser, not a Search box on IRS.gov.
+If you wish, you can submit comments to the IRS about draft or final forms, instructions, or
+publications at IRS.gov/FormsComments. Include "NTF" followed by the form or publication number
+(for example, "NTF1040", "NTFW4", "NTF501", etc.) in the body of the message to route your
+message properly. We cannot respond to all comments due to the high volume we receive and may
+not be able to consider many suggestions until the subsequent revision of the product, but we will
+review each "NTF" message.
+If you have comments on reducing paperwork and respondent (filer) burden, with respect to draft or
+final forms, please respond to the relevant information collection through the Federal Register
+process; for more information, click here.
+
+--- PDF page 2 of 134 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFTInstructions for Form 1040 (2026) Catalog Number 24811V
+Nov 24, 2026 Department of the Treasury Internal Revenue Service www.irs.govFuture Developments
+2026 Changes
+R
+INSTRUCTIONS
+See What’s New in these instructions.
+See IRS.gov and IRS.gov/Forms, and for the latest information about developments related to Forms 1040 and
+1040-SR and their instructions, such as legislation enacted after they were published, go to IRS.gov/Form1040.
+Free File is the fast, safe, and free way to prepare and e-file your taxes. See IRS.gov/FFForm.
+Pay Online. It’s fast, simple, and secure. Go to IRS.gov/Payments.
+Including the instructions for
+Schedules 1 through 3-A
+2026
+TAX YEAR R
+1040(and
+1040-SR)
+
+--- PDF page 49 of 134 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFTagency. A school includes a technical, trade, or mechanical
+school. It doesn’t include an on-the-job training course, corre
+spondence school, or school offering courses only through the
+Internet.
+Main home. Your main home may be your house, apartment,
+mobile home, shelter, temporary lodging, or other location and
+doesn’t need to be the same physical location throughout 2026.
+You don’t need a permanent address.
+Married child. A child who was married at the end of 2026 is
+a qualifying child only if (a) you can claim the child as your
+dependent, or (b) you could have claimed the child as your
+dependent except for the special rule for Children of divorced
+or separated parents under Who Qualifies as Your Dependent,
+earlier.
+Members of the military. If you were on extended active duty
+outside the United States, your main home is considered to be in
+the United States during that duty period. Extended active duty
+is military duty ordered for an indefinite period or for a period
+of more than 90 days. Once you begin serving extended active
+duty, you are considered to be on extended active duty even if
+you don’t serve more than 90 days.
+Nonresident aliens. If you checked the box in the Other Infor
+mation section to treat a nonresident alien or dual-status alien
+spouse as a U.S. resident for the entire year, go to Step 2. Other
+wise, stop; you can’t take the EIC. Check the box on line 27c.
+See Nonresident aliens and dual-status aliens and Election To
+Treat Nonresident Alien or Dual-Status Alien Spouse as a U.S.
+Resident, earlier.
+Permanently and totally disabled. A person is permanently
+and totally disabled if, at any time in 2026, the person couldn’t
+engage in any substantial gainful activity because of a physical
+or mental condition and a doctor has determined that this condi
+tion (a) has lasted or can be expected to last continuously for at
+least a year, or (b) can be expected to lead to death.
+Qualifying child of more than one person. Even if a child
+meets the conditions to be the qualifying child of more than one
+person, only one person can claim the child as a qualifying child
+for all of the following tax benefits, unless the special rule for
+Children of divorced or separated parents under Who Qualifies
+as Your Dependent, earlier, applies.
+1. Child tax credit, credit for other dependents, and addi
+tional child tax credit (lines 19 and 28).
+2. Head of household filing status.
+3. Credit for child and dependent care expenses (Schedule
+3, line 2).
+4. Exclusion for dependent care benefits (Form 2441, Part
+III).
+5. Earned income credit (line 27a).
+No other person can take any of the five tax benefits just listed
+based on the qualifying child. If you and any other person
+can claim the child as a qualifying child, the following rules
+apply. For purposes of these rules, the term “parent” means a
+biological or adoptive parent of an individual. It doesn’t include
+a stepparent or foster parent unless that person has adopted the
+individual.
+• If only one of the persons is the child’s parent, the child is
+treated as the qualifying child of the parent.
+• If the parents file a joint return together and can claim the
+child as a qualifying child, the child is treated as the qualifying
+child of the parents.
+• If the parents don’t file a joint return together but both
+parents claim the child as a qualifying child, the IRS will treat
+the child as the qualifying child of the parent with whom the
+child lived for the longer period of time in 2026. If the child
+lived with each parent for the same amount of time, the IRS will
+treat the child as the qualifying child of the parent who had the
+higher adjusted gross income (AGI) for 2026.
+• If no parent can claim the child as a qualifying child, the
+child is treated as the qualifying child of the person who had the
+highest AGI for 2026.
+• If a parent can claim the child as a qualifying child but
+no parent does so claim the child, the child is treated as the
+qualifying child of the person who had the highest AGI for
+2026, but only if that person’s AGI is higher than the highest
+AGI of any parent of the child who can claim the child.
+If, under these rules, you can’t claim a child as a qual
+ifying child for the EIC, you may be able to claim the
+EIC under the rules for a taxpayer without a qualifying
+child. For more information, see Pub. 596.
+Example. Your child, Lee, meets the conditions to be a qual
+ifying child for both you and your parent. Lee doesn’t meet
+the conditions to be a qualifying child of any other person,
+including Lee’s other parent. Under the rules just described,
+you can claim Lee as a qualifying child for all of the five tax
+benefits listed here for which you otherwise qualify. Your parent
+can’t claim any of the five tax benefits listed here based on Lee.
+However, if your parent’s AGI is higher than yours and you
+don’t claim Lee as a qualifying child, Lee is the qualifying child
+of your parent.
+For more details and examples, see Pub. 596.
+Social security number (SSN). For the EIC, a valid SSN is
+a number issued by the Social Security Administration unless
+“Not Valid for Employment” is printed on the social security
+card and the number was issued solely to allow the recipient
+of the SSN to apply for or receive a federally funded benefit.
+If “Not Valid for Employment” is printed on the social security
+card and the cardholder’s immigration status has changed so
+that they are now a U.S. citizen or permanent resident, ask the
+SSA for a new social security card without the legend. Howev
+er, if “Valid for Work Only With DHS Authorization” is printed
+on your social security card, your SSN is valid for EIC purposes
+only as long as the DHS authorization is still valid.
+To find out how to get an SSN, see Social Security Number
+(SSN) near the beginning of these instructions. If you won’t
+have an SSN by the date your return is due, see What if You
+Can’t File on Time, earlier.
+If you didn’t have an SSN issued on or before the due date
+of your 2026 return (including extensions), you can’t claim the
+EIC on your original or an amended 2026 return. If a childTIP
+48 Need more information or forms? Visit IRS.gov.
+
+--- PDF page 50 of 134 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFTdidn’t have an SSN issued on or before the due date of your
+return (including extensions), you can’t count that child as a
+qualifying child in figuring the amount of the EIC on your
+original or an amended 2026 return.
+Special rule for separated spouses. If you are married, but not
+filing a joint return, had a qualifying child who lived with you
+in the United States for more than half of 2026, and either of the
+following apply, you can claim the EIC if:
+• You lived apart from your spouse for the last 6 months of
+2026, or
+• You are legally separated according to your state law
+under a written separation agreement or a decree of separate
+maintenance and you didn’t live in the same household as your
+spouse at the end of 2026.
+If you meet these requirements, make sure you check the box
+in the Dependents section that discusses the special rule for
+separated spouses on page 1 of Form 1040 or 1040-SR.
+United States. The United States means the 50 states and the
+District of Columbia. It doesn’t include Puerto Rico or U.S.
+territories. If you are a member of the military stationed outside
+the United States, see Members of the military, earlier.
+Welfare benefits, effect of credit on. Any refund you receive
+as a result of taking the EIC can’t be counted as income when
+determining if you or anyone else is eligible for benefits or
+assistance, or how much you or anyone else can receive, un
+der any federal program or under any state or local program
+financed in whole or in part with federal funds. These programs
+include Temporary Assistance for Needy Families (TANF),
+Medicaid, Supplemental Security Income (SSI), and Supple
+mental Nutrition Assistance Program (formerly food stamps).
+In addition, when determining eligibility, the refund can’t be
+counted as a resource for at least 12 months after you receive
+it. Check with your local benefit coordinator to find out if your
+refund will affect your benefits.
+Need more information or forms? Visit IRS.gov. 49
+
+--- PDF page 51 of 134 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFTAWorksheet —2026 EIC—Line 27a
+1040
+1040-SR
+or
+Yes. Skip line 5; enter the amount from line 2 on line 6.
+STOP
+Keep for Your Records
+Before you begin:
+1.
+3.
+4.
+5.
+1Enter your earned income from Step 5.
+Enter the amount from Form 1040 or 1040-SR, line 11b.
+Are the amounts on lines 3 and 1 the same?
+No. Go to line 5.
+If you have:
+Yes. Leave line 5 blank; enter the amount from line 2 on line 6.
+No. Look up the amount on line 3 in the EIC Table to find the
+credit. Be sure you use the correct column for your filing
+status and the number of qualifying children you have who
+have valid SSNs. Enter the credit here.
+Enter this amount on
+Form 1040 or 1040-SR,
+line 27a.
+3
+6
+Part 3
+Part 1
+Part 2
+All Filers Using
+Worksheet A
+Filers Who
+Answered
+“No” on
+Line 4
+Your Earned
+Income Credit
+2
+● No qualifying children who have valid SSNs, is the amount on line
+3 less than $10,860 ($18,140 if married filing jointly)?
+● 1 or more qualifying children who have valid SSNs, is the amount
+on line 3 less than $23,890 ($31,160 if married filing jointly)?
+Look at the amounts on lines 5 and 2.
+Then, enter the smaller amount on line 6.
+5
+6. This is your earned income credit.
+Reminder—
+If you have a qualifying child, complete and attach Schedule EIC.
+If your EIC for a year after 1996 was reduced or disallowed, see
+Form 8862, who must file, earlier, to find out if you must file Form 8862 to take
+the credit for 2026.
+EIC
+1040 or
+1040-SR
+CAUTION
+Be sure you are using the correct worksheet. Use this worksheet only if you
+answered “No” to Step 5, question 2. Otherwise, use Worksheet B.
+2. Look up the amount on line 1 above in the EIC Table (right after
+Worksheet B) to find the credit. Be sure you use the correct column
+for your filing status and the number of qualifying children you have who
+have valid SSNs as defined earlier. Enter the credit here.
+If line 2 is zero, You can’t take the credit.
+Check the box on Form 1040 or 1040-SR, line 27c.50 Need more information or forms? Visit IRS.gov.
+
+--- PDF page 52 of 134 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFTBWorksheet —2026 EIC—Line 27a
+STOP
+Keep for Your Records
+Use this worksheet if you answered “Yes” to Step 5, question 2.
+Complete the parts below (Parts 1 through 3) that apply to you. Then, continue to Part 4.
+1a.
+2.
+3.
+1aEnter the amount from Schedule SE, Part I, line 3.
+Subtract line 1d from line 1c.
+Don’t include on these lines any statutory employee income, any net profit from services performed as a
+notary public, any amount exempt from self-employment tax as the result of the filing and approval of Form
+4029 or Form 4361, or any other amounts exempt from self-employment tax.
+Yes. If you want the IRS to figure your credit, see Credit figured by the IRS, earlier. If you want to
+figure the credit yourself, enter the amount from line 4b on line 6 of this worksheet.
+Part 3
+Part 1
+Part 2
+Self-Employed,
+Members of the
+Clergy, and
+People With
+Church Employee
+Income Filing
+Schedule SE
+Self-Employed
+NOT Required
+To File
+Schedule SE
+Statutory Employees
+Filing Schedule C
+If you are married filing a joint return, include your spouse’s amounts, if any, with yours to figure the amounts to
+enter in Parts 1 through 3.
+1e
+c.
+d.
+e.
+1c
+Enter any amount from Schedule SE, Part I, line 4b and line 5a.
+1d
+Combine lines 1a and 1b.
+Enter the amount from Schedule SE, Part I, line 13.
+=
+=
+For example, your
+net earnings from
+self-employment
+were less than $400.
+a. 2a
+Enter any net farm profit or (loss) from Schedule F, line 34; and
+from farm partnerships, Schedule K-1 (Form 1065), box 14, code A*.
+b. 2b
+Enter any net profit or (loss) from Schedule C, line 31; and Schedule
+K-1 (Form 1065), box 14, code A (other than farming)*. +
+Combine lines 2a and 2b. 2cc. =
+Enter the amount from Schedule C, line 1, that you are filing as a
+statutory employee. 3
+Part 4
+All Filers Using
+Worksheet B
+Note. If line 4b
+includes income on
+which you should
+have paid self-
+employment tax but
+didn’t, we may
+reduce your credit by
+the amount of
+self-employment tax
+not paid.
+4a. Enter your earned income from Step 5.
+4b
+b. Combine lines 1e, 2c, 3, and 4a. This is your total earned income.
+5. If you have:
+No. You can’t take the credit. Check the box on Form 1040 or 1040-SR, line 27c.
+* If you have any Schedule K-1 amounts, complete the appropriate line(s) of Schedule SE, Part I.
+Reduce the Schedule K-1 amounts as described in the Partner’s Instructions for Schedule K-1. Enter
+your name and social security number on Schedule SE and attach it to your return.
+If line 4b is zero or less, You can’t take the credit. Check the box on Form 1040 or 1040-SR, line
+27c.
+4a
+STOP
+b. 1b+
+–
+3 or more qualifying children who have valid SSNs, is line 4b less than $62,974 ($70,244 if married
+filing jointly)?
+●
+2 qualifying children who have valid SSNs, is line 4b less than $58,629 ($65,899 if married filing jointly)?●
+1 qualifying child who has a valid SSN, is line 4b less than $51,593 ($58,863 if married filing jointly)?●
+No qualifying children who have valid SSNs, is line 4b less than $19,540 ($26,820 if married filing jointly)?●Need more information or forms? Visit IRS.gov. 51
+
+--- PDF page 53 of 134 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFTBWorksheet —2026 EIC—Line 27a—Continued
+Skip line 10; enter the amount from line 7 on line 11.Yes.
+STOP
+6.
+7.
+8.
+9.
+10.
+6Enter your total earned income from Part 4, line 4b.
+Look up the amount on line 6 above in the EIC Table to find
+the credit. Be sure you use the correct column for your filing status and
+the number of qualifying children you have who have valid SSNs. Enter
+the credit here.
+Enter the amount from Form 1040 or 1040-SR,
+line 11b.
+Are the amounts on lines 8 and 6 the same?
+Go to line 10.No.
+If you have:
+Leave line 10 blank; enter the amount from line 7 on line 11.Yes.
+No. Look up the amount on line 8 in the EIC Table to find the
+credit. Be sure you use the correct column for your filing status
+and the number of qualifying children you have who have valid
+SSNs. Enter the credit here.
+8
+11
+Part 5
+Part 7
+All Filers Using
+Worksheet B
+Your Earned
+Income Credit
+7
+If line 7 is zero, You can’t take the credit.
+Check the box on Form 1040 or 1040-SR, line 27c.
+No qualifying children who have valid SSNs, is the amount on line 8
+less than $10,860 ($18,140 if married filing jointly)?
+1 or more qualifying children who have valid SSNs, is the amount on
+line 8 less than $23,890 ($31,160 if married filing jointly)?
+Look at the amounts on lines 10 and 7.
+Then, enter the smaller amount on line 11.
+10
+This is your earned income credit.
+Reminder—
+If you have a qualifying child, complete and attach Schedule EIC.
+If your EIC for a year after 1996 was reduced or disallowed, see
+Form 8862, who must file, earlier, to find out if you must file Form
+8862 to take the credit for 2026.
+Part 6
+Filers Who
+Answered
+“No” on
+Line 9
+CAUTION
+11.
+●
+●
+1040
+1040-SR
+or
+Enter this amount on
+Form 1040 or 1040-SR,
+line 27a.
+EIC
+1040 or
+1040-SR
+Keep for Your Records52 Need more information or forms? Visit IRS.gov.
+
+--- PDF page 54 of 134 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFT2026 Earned Income Credit (EIC) Table
+Caution. This is not a tax table.At least
+2
+Your credit is—
+1
+And your filing status is—
+0
+If the amount you are
+looking up from the
+worksheet is—
+Single, head of household, or
+qualifying surviving spouse and
+the number of children you have is—
+2,400
+2,450
+2,450
+2,500
+3
+1,091
+1,114
+But less
+than
+186 825 970
+189 842 990
+1. To find your credit, read down
+the “At least - But less than”
+columns and find the line that
+includes the amount you were
+told to look up from your EIC
+Worksheet.
+2. Then, go to the column that
+includes your filing status and the
+number of qualifying children you
+have who have valid SSNs as
+defined earlier. Enter the credit from
+that column on your EIC Worksheet.
+Example. If your filing status is
+single, you have one qualifying
+child who has a valid SSN, and the
+amount you are looking up from
+your EIC Worksheet is $2,455, you
+would enter $842.
+And your filing status is–
+If the amount you
+are looking up from
+the worksheet is–
+Single, head of household,
+or qualifying surviving
+spouse★ and you have–
+Married filing jointly and you
+have–
+0 1 2 3 0 1 2 3
+At least But less
+than
+Your credit is– Your credit is–
+1 50 2 9 10 11 2 9 10 11
+50 100 6 26 30 34 6 26 30 34
+100 150 10 43 50 56 10 43 50 56
+150 200 13 60 70 79 13 60 70 79
+200 250 17 77 90 101 17 77 90 101
+250 300 21 94 110 124 21 94 110 124
+300 350 25 111 130 146 25 111 130 146
+350 400 29 128 150 169 29 128 150 169
+400 450 33 145 170 191 33 145 170 191
+450 500 36 162 190 214 36 162 190 214
+500 550 40 179 210 236 40 179 210 236
+550 600 44 196 230 259 44 196 230 259
+600 650 48 213 250 281 48 213 250 281
+650 700 52 230 270 304 52 230 270 304
+700 750 55 247 290 326 55 247 290 326
+750 800 59 264 310 349 59 264 310 349
+800 850 63 281 330 371 63 281 330 371
+850 900 67 298 350 394 67 298 350 394
+900 950 71 315 370 416 71 315 370 416
+950 1,000 75 332 390 439 75 332 390 439
+1,000 1,050 78 349 410 461 78 349 410 461
+1,050 1,100 82 366 430 484 82 366 430 484
+1,100 1,150 86 383 450 506 86 383 450 506
+1,150 1,200 90 400 470 529 90 400 470 529
+1,200 1,250 94 417 490 551 94 417 490 551
+1,250 1,300 98 434 510 574 98 434 510 574
+1,300 1,350 101 451 530 596 101 451 530 596
+1,350 1,400 105 468 550 619 105 468 550 619
+1,400 1,450 109 485 570 641 109 485 570 641
+1,450 1,500 113 502 590 664 113 502 590 664
+1,500 1,550 117 519 610 686 117 519 610 686
+1,550 1,600 120 536 630 709 120 536 630 709
+1,600 1,650 124 553 650 731 124 553 650 731
+1,650 1,700 128 570 670 754 128 570 670 754
+1,700 1,750 132 587 690 776 132 587 690 776
+1,750 1,800 136 604 710 799 136 604 710 799
+1,800 1,850 140 621 730 821 140 621 730 821
+1,850 1,900 143 638 750 844 143 638 750 844
+1,900 1,950 147 655 770 866 147 655 770 866
+1,950 2,000 151 672 790 889 151 672 790 889
+2,000 2,050 155 689 810 911 155 689 810 911
+2,050 2,100 159 706 830 934 159 706 830 934
+2,100 2,150 163 723 850 956 163 723 850 956
+2,150 2,200 166 740 870 979 166 740 870 979
+2,200 2,250 170 757 890 1,001 170 757 890 1,001
+2,250 2,300 174 774 910 1,024 174 774 910 1,024
+2,300 2,350 178 791 930 1,046 178 791 930 1,046
+2,350 2,400 182 808 950 1,069 182 808 950 1,069
+2,400 2,450 186 825 970 1,091 186 825 970 1,091
+2,450 2,500 189 842 990 1,114 189 842 990 1,114
+2,500 2,550 193 859 1,010 1,136 193 859 1,010 1,136
+2,550 2,600 197 876 1,030 1,159 197 876 1,030 1,159
+2,600 2,650 201 893 1,050 1,181 201 893 1,050 1,181
+2,650 2,700 205 910 1,070 1,204 205 910 1,070 1,204
+2,700 2,750 208 927 1,090 1,226 208 927 1,090 1,226
+2,750 2,800 212 944 1,110 1,249 212 944 1,110 1,249
+And your filing status is–
+If the amount you
+are looking up from
+the worksheet is–
+Single, head of household,
+or qualifying surviving
+spouse★ and you have–
+Married filing jointly and you
+have–
+0 1 2 3 0 1 2 3
+At least But less
+than
+Your credit is– Your credit is–
+2,800 2,850 216 961 1,130 1,271 216 961 1,130 1,271
+2,850 2,900 220 978 1,150 1,294 220 978 1,150 1,294
+2,900 2,950 224 995 1,170 1,316 224 995 1,170 1,316
+2,950 3,000 228 1,012 1,190 1,339 228 1,012 1,190 1,339
+3,000 3,050 231 1,029 1,210 1,361 231 1,029 1,210 1,361
+3,050 3,100 235 1,046 1,230 1,384 235 1,046 1,230 1,384
+3,100 3,150 239 1,063 1,250 1,406 239 1,063 1,250 1,406
+3,150 3,200 243 1,080 1,270 1,429 243 1,080 1,270 1,429
+3,200 3,250 247 1,097 1,290 1,451 247 1,097 1,290 1,451
+3,250 3,300 251 1,114 1,310 1,474 251 1,114 1,310 1,474
+3,300 3,350 254 1,131 1,330 1,496 254 1,131 1,330 1,496
+3,350 3,400 258 1,148 1,350 1,519 258 1,148 1,350 1,519
+3,400 3,450 262 1,165 1,370 1,541 262 1,165 1,370 1,541
+3,450 3,500 266 1,182 1,390 1,564 266 1,182 1,390 1,564
+3,500 3,550 270 1,199 1,410 1,586 270 1,199 1,410 1,586
+3,550 3,600 273 1,216 1,430 1,609 273 1,216 1,430 1,609
+3,600 3,650 277 1,233 1,450 1,631 277 1,233 1,450 1,631
+3,650 3,700 281 1,250 1,470 1,654 281 1,250 1,470 1,654
+3,700 3,750 285 1,267 1,490 1,676 285 1,267 1,490 1,676
+3,750 3,800 289 1,284 1,510 1,699 289 1,284 1,510 1,699
+3,800 3,850 293 1,301 1,530 1,721 293 1,301 1,530 1,721
+3,850 3,900 296 1,318 1,550 1,744 296 1,318 1,550 1,744
+3,900 3,950 300 1,335 1,570 1,766 300 1,335 1,570 1,766
+3,950 4,000 304 1,352 1,590 1,789 304 1,352 1,590 1,789
+4,000 4,050 308 1,369 1,610 1,811 308 1,369 1,610 1,811
+4,050 4,100 312 1,386 1,630 1,834 312 1,386 1,630 1,834
+4,100 4,150 316 1,403 1,650 1,856 316 1,403 1,650 1,856
+4,150 4,200 319 1,420 1,670 1,879 319 1,420 1,670 1,879
+4,200 4,250 323 1,437 1,690 1,901 323 1,437 1,690 1,901
+4,250 4,300 327 1,454 1,710 1,924 327 1,454 1,710 1,924
+4,300 4,350 331 1,471 1,730 1,946 331 1,471 1,730 1,946
+4,350 4,400 335 1,488 1,750 1,969 335 1,488 1,750 1,969
+4,400 4,450 339 1,505 1,770 1,991 339 1,505 1,770 1,991
+4,450 4,500 342 1,522 1,790 2,014 342 1,522 1,790 2,014
+4,500 4,550 346 1,539 1,810 2,036 346 1,539 1,810 2,036
+4,550 4,600 350 1,556 1,830 2,059 350 1,556 1,830 2,059
+4,600 4,650 354 1,573 1,850 2,081 354 1,573 1,850 2,081
+4,650 4,700 358 1,590 1,870 2,104 358 1,590 1,870 2,104
+4,700 4,750 361 1,607 1,890 2,126 361 1,607 1,890 2,126
+4,750 4,800 365 1,624 1,910 2,149 365 1,624 1,910 2,149
+4,800 4,850 369 1,641 1,930 2,171 369 1,641 1,930 2,171
+4,850 4,900 373 1,658 1,950 2,194 373 1,658 1,950 2,194
+4,900 4,950 377 1,675 1,970 2,216 377 1,675 1,970 2,216
+4,950 5,000 381 1,692 1,990 2,239 381 1,692 1,990 2,239
+5,000 5,050 384 1,709 2,010 2,261 384 1,709 2,010 2,261
+5,050 5,100 388 1,726 2,030 2,284 388 1,726 2,030 2,284
+5,100 5,150 392 1,743 2,050 2,306 392 1,743 2,050 2,306
+5,150 5,200 396 1,760 2,070 2,329 396 1,760 2,070 2,329
+5,200 5,250 400 1,777 2,090 2,351 400 1,777 2,090 2,351
+5,250 5,300 404 1,794 2,110 2,374 404 1,794 2,110 2,374
+5,300 5,350 407 1,811 2,130 2,396 407 1,811 2,130 2,396
+5,350 5,400 411 1,828 2,150 2,419 411 1,828 2,150 2,419
+5,400 5,450 415 1,845 2,170 2,441 415 1,845 2,170 2,441
+5,450 5,500 419 1,862 2,190 2,464 419 1,862 2,190 2,464
+5,500 5,550 423 1,879 2,210 2,486 423 1,879 2,210 2,486
+5,550 5,600 426 1,896 2,230 2,509 426 1,896 2,230 2,509
+★ Use this column if your filing status is married filing separately and you qualify to claim the EIC. See the instructions for line 27a.
+(Continued)
+Need more information or forms? Visit IRS.gov. 53
+
+--- PDF page 65 of 134 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFTAnd your filing status is–
+If the amount you
+are looking up from
+the worksheet is–
+Single, head of household,
+or qualifying surviving
+spouse★ and you have–
+Married filing jointly and you
+have–
+0 1 2 3 0 1 2 3
+At least But less
+than
+Your credit is– Your credit is–
+68,000 68,050 0 0 0 0 0 0 0 467
+68,050 68,100 0 0 0 0 0 0 0 457
+68,100 68,150 0 0 0 0 0 0 0 446
+68,150 68,200 0 0 0 0 0 0 0 436
+68,200 68,250 0 0 0 0 0 0 0 425
+68,250 68,300 0 0 0 0 0 0 0 415
+68,300 68,350 0 0 0 0 0 0 0 404
+68,350 68,400 0 0 0 0 0 0 0 394
+68,400 68,450 0 0 0 0 0 0 0 383
+68,450 68,500 0 0 0 0 0 0 0 372
+68,500 68,550 0 0 0 0 0 0 0 362
+68,550 68,600 0 0 0 0 0 0 0 351
+68,600 68,650 0 0 0 0 0 0 0 341
+68,650 68,700 0 0 0 0 0 0 0 330
+68,700 68,750 0 0 0 0 0 0 0 320
+68,750 68,800 0 0 0 0 0 0 0 309
+68,800 68,850 0 0 0 0 0 0 0 299
+68,850 68,900 0 0 0 0 0 0 0 288
+68,900 68,950 0 0 0 0 0 0 0 278
+68,950 69,000 0 0 0 0 0 0 0 267
+69,000 69,050 0 0 0 0 0 0 0 257
+69,050 69,100 0 0 0 0 0 0 0 246
+69,100 69,150 0 0 0 0 0 0 0 236
+69,150 69,200 0 0 0 0 0 0 0 225
+And your filing status is–
+If the amount you
+are looking up from
+the worksheet is–
+Single, head of household,
+or qualifying surviving
+spouse★ and you have–
+Married filing jointly and you
+have–
+0 1 2 3 0 1 2 3
+At least But less
+than
+Your credit is– Your credit is–
+69,200 69,250 0 0 0 0 0 0 0 215
+69,250 69,300 0 0 0 0 0 0 0 204
+69,300 69,350 0 0 0 0 0 0 0 193
+69,350 69,400 0 0 0 0 0 0 0 183
+69,400 69,450 0 0 0 0 0 0 0 172
+69,450 69,500 0 0 0 0 0 0 0 162
+69,500 69,550 0 0 0 0 0 0 0 151
+69,550 69,600 0 0 0 0 0 0 0 141
+69,600 69,650 0 0 0 0 0 0 0 130
+69,650 69,700 0 0 0 0 0 0 0 120
+69,700 69,750 0 0 0 0 0 0 0 109
+69,750 69,800 0 0 0 0 0 0 0 99
+69,800 69,850 0 0 0 0 0 0 0 88
+69,850 69,900 0 0 0 0 0 0 0 78
+69,900 69,950 0 0 0 0 0 0 0 67
+69,950 70,000 0 0 0 0 0 0 0 57
+70,000 70,050 0 0 0 0 0 0 0 46
+70,050 70,100 0 0 0 0 0 0 0 36
+70,100 70,150 0 0 0 0 0 0 0 25
+70,150 70,200 0 0 0 0 0 0 0 14
+70,200 70,250 0 0 0 0 0 0 0 *
+★ Use this column if your filing status is married filing separately and you qualify to claim the EIC. See the instructions for line 27a.
+* If the amount you are looking up from the worksheet is at least $70,200 but less than $70,244, and you have three qualifying children who have valid
+SSNs, your credit is $5.
+If the amount you are looking up from the worksheet is $70,244 or more, and you have three qualifying children who have valid SSNs, you can’t take
+the credit.
+Earned Income Credit (EIC) Table - Continued (Caution. This is not a tax table.)
+64 Need more information or forms? Visit IRS.gov.
+
+--- PDF page 66 of 134 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFTLine 28
+Additional Child Tax Credit
+If you claim the additional
+child tax credit, you must com
+plete Schedule 3-A. See the in
+structions for Schedule 3-A, later.
+To claim the additional child
+tax credit, you must have a val
+id SSN, which means it must be
+valid for employment and issued before
+the due date of your return (including
+extensions). If you are filing a joint re
+turn, only one spouse is required to have
+a valid SSN in order to be eligible for
+the credit. The other spouse must have
+either an SSN or ITIN, and it must have
+been issued on or before the due date of
+the return.
+See Schedule 8812 and its instruc
+tions for information on figuring and
+claiming any additional child tax credit
+that you may qualify to claim. If you are
+claiming the additional child tax credit,
+complete Schedule 8812 and attach it to
+your Form 1040 or 1040-SR.
+If you do not want to re
+ceive the refunded portion of
+the additional child tax credit
+(ACTC), you can opt out by checking
+“No” on line 7 of Schedule 3-A. This
+choice applies to the refunded portion of
+all affected credits you claim, which in
+cludes the ACTC, earned income credit,
+refundable American opportunity credit,
+and refundable adoption credit. You can
+still use these credits to reduce your in
+come tax liability.
+Form 8862, who must file. You must
+file Form 8862 to claim the additional
+child tax credit if your child tax credit
+(refundable or nonrefundable depending
+on the tax year), additional child tax
+credit, or credit for other dependents for
+a year after 2015 was denied or reduced
+for any reason other than a math or cleri
+cal error. Attach a completed Form 8862
+to your 2026 return to claim the credit
+for 2026. Don’t file Form 8862 if you
+filed Form 8862 for 2025 and the child
+tax credit, additional child tax credit, or
+credit for other dependents was allowed
+for that year. See Form 8862 and its in
+structions for details.CAUTION
+!CAUTION
+!TIP
+If you claim the additional
+child tax credit even though
+you aren’t eligible and it is de
+termined that your error is due to reck
+less or intentional disregard of the addi
+tional child tax credit rules, you won’t
+be allowed to take the child tax credit,
+the credit for other dependents, or the
+additional child tax credit for 2 years
+even if you’re otherwise eligible to do
+so. If you claim the additional child tax
+credit even though you aren’t eligible
+and it is later determined that you frau
+dulently claimed the credit, you won’t
+be allowed to take the child tax credit,
+the credit for other dependents, or the
+additional child tax credit for 10 years.
+You may also have to pay penalties.
+Refunds for returns claiming
+the additional child tax credit
+can’t be issued before mid-Feb
+ruary 2027. This delay applies to the
+entire refund, not just the portion associ
+ated with the additional child tax credit.
+Line 29
+American Opportunity
+Credit
+If you claim the American op
+portunity credit on Form 8863,
+line 8, you must complete
+Schedule 3-A. See the instructions for
+Schedule 3-A, later.
+You can claim the American
+opportunity credit only if you,
+or your spouse if filing jointly,
+have a valid SSN. If you, or your spouse
+if filing jointly, are not the student, the
+student must also have a valid SSN. A
+valid SSN means it is valid for employ
+ment and was issued before the due date
+of your return (including extensions).
+If you meet the requirements to claim
+an education credit (see the instructions
+for Schedule 3, line 3), enter on line 29
+the amount, if any, from Form 8863,
+line 8. You may be able to increase an
+education credit and reduce your total
+tax or increase your tax refund if the
+student chooses to include all or part of
+a Pell grant or certain other scholarships
+or fellowships in income. See Pub. 970
+and the Instructions for Form 8863 for
+more information.CAUTION
+!TIPCAUTION
+!CAUTION
+!
+If you do not want to receive
+the refunded portion of the re
+fundable American opportunity
+credit, you can opt out by checking
+“No” on line 7 of Schedule 3-A. This
+choice applies to the refunded portion of
+all affected credits you claim, which in
+cludes the ACTC, earned income credit,
+refundable American opportunity credit,
+and refundable adoption credit. You can
+still use these credits to reduce your in
+come tax liability.
+Form 8862 required. You must file
+Form 8862 to claim the American op
+portunity credit if your American oppor
+tunity credit for a year after 2015 was
+denied or reduced for any reason other
+than a math or clerical error. Attach a
+completed Form 8862 to your 2026 re
+turn to claim the credit for 2026. Don’t
+file Form 8862 if you filed Form 8862
+for 2025 and the American opportunity
+credit was allowed for that year. See
+Form 8862 and its instructions for de
+tails.
+If you claim the American op
+portunity credit even though
+you aren’t eligible and it is
+determined that your error is due to
+reckless or intentional disregard of the
+American opportunity credit rules, you
+won’t be allowed to take the credit for 2
+years even if you’re otherwise eligible to
+do so. If you claim the American oppor
+tunity credit even though you aren’t eli
+gible and it is determined that you frau
+dulently claimed the credit, you won’t be
+allowed to take the credit for 10 years.
+You may also have to pay penalties.
+Line 30
+Refundable Adoption Credit
+If you claim the refundable
+adoption credit, you must com
+plete Schedule 3-A. See the in
+structions for Schedule 3-A, later.
+See Form 8839 and its instructions
+for information on figuring any refund
+able adoption credit that you may be
+eligible to claim. If you are eligible
+to claim the refundable portion of the
+adoption credit, enter on line 30 the
+amount from Form 8839, line 13. You
+may also be eligible to claim a nonreTIPCAUTION
+!CAUTION
+!
+Need more information or forms? Visit IRS.gov. 65
+
+--- PDF page 73 of 134 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFT2026
+Tax TableCAUTION
+!
+See the instructions for line 16 to see if you must use the
+Tax Table below to figure your tax.At
+Least
+But
+Less
+Than
+Single Married
+filing
+jointly*
+Married
+filing
+sepa-
+rately
+Head
+of a
+house-
+hold
+Your tax is—
+25,200
+25,250
+25,300
+25,350
+2,779
+2,785
+2,791
+2,797
+Sample Table
+25,250
+25,300
+25,350
+25,400
+2,531
+2,537
+2,549
+2,779
+2,785
+2,791
+2,797
+2,673
+2,679
+2,685
+2,691
+2,543
+Example. A married couple is filing a joint return. Their taxable
+income on Form 1040, line 15, is $25,300. First, they find the
+$25,300-25,350 taxable income line. Next, they find the column
+for married filing jointly and read down the column. The amount
+shown where the taxable income line and filing status column meet
+is $2,543. This is the tax amount they should enter in the entry
+space on Form 1040, line 16.
+If line 15
+(taxable
+income) is—
+And you are—
+At
+least
+But
+less
+than
+Single Married
+filing
+jointly*
+Married
+filing
+sepa-
+rately
+Head of
+house-
+hold
+Your tax is—
+0 5 0 0 0 0
+5 15 1 1 1 1
+15 25 2 2 2 2
+25 50 4 4 4 4
+50 75 6 6 6 6
+75 100 9 9 9 9
+100 125 11 11 11 11
+125 150 14 14 14 14
+150 175 16 16 16 16
+175 200 19 19 19 19
+200 225 21 21 21 21
+225 250 24 24 24 24
+250 275 26 26 26 26
+275 300 29 29 29 29
+300 325 31 31 31 31
+325 350 34 34 34 34
+350 375 36 36 36 36
+375 400 39 39 39 39
+400 425 41 41 41 41
+425 450 44 44 44 44
+450 475 46 46 46 46
+475 500 49 49 49 49
+500 525 51 51 51 51
+525 550 54 54 54 54
+550 575 56 56 56 56
+575 600 59 59 59 59
+600 625 61 61 61 61
+625 650 64 64 64 64
+650 675 66 66 66 66
+675 700 69 69 69 69
+700 725 71 71 71 71
+725 750 74 74 74 74
+750 775 76 76 76 76
+775 800 79 79 79 79
+800 825 81 81 81 81
+825 850 84 84 84 84
+850 875 86 86 86 86
+875 900 89 89 89 89
+900 925 91 91 91 91
+925 950 94 94 94 94
+950 975 96 96 96 96
+975 1,000 99 99 99 99
+If line 15
+(taxable
+income) is—
+And you are—
+At
+least
+But
+less
+than
+Single Married
+filing
+jointly*
+Married
+filing
+sepa-
+rately
+Head of
+house-
+hold
+Your tax is—
+1,000
+1,000 1,025 101 101 101 101
+1,025 1,050 104 104 104 104
+1,050 1,075 106 106 106 106
+1,075 1,100 109 109 109 109
+1,100 1,125 111 111 111 111
+1,125 1,150 114 114 114 114
+1,150 1,175 116 116 116 116
+1,175 1,200 119 119 119 119
+1,200 1,225 121 121 121 121
+1,225 1,250 124 124 124 124
+1,250 1,275 126 126 126 126
+1,275 1,300 129 129 129 129
+1,300 1,325 131 131 131 131
+1,325 1,350 134 134 134 134
+1,350 1,375 136 136 136 136
+1,375 1,400 139 139 139 139
+1,400 1,425 141 141 141 141
+1,425 1,450 144 144 144 144
+1,450 1,475 146 146 146 146
+1,475 1,500 149 149 149 149
+1,500 1,525 151 151 151 151
+1,525 1,550 154 154 154 154
+1,550 1,575 156 156 156 156
+1,575 1,600 159 159 159 159
+1,600 1,625 161 161 161 161
+1,625 1,650 164 164 164 164
+1,650 1,675 166 166 166 166
+1,675 1,700 169 169 169 169
+1,700 1,725 171 171 171 171
+1,725 1,750 174 174 174 174
+1,750 1,775 176 176 176 176
+1,775 1,800 179 179 179 179
+1,800 1,825 181 181 181 181
+1,825 1,850 184 184 184 184
+1,850 1,875 186 186 186 186
+1,875 1,900 189 189 189 189
+1,900 1,925 191 191 191 191
+1,925 1,950 194 194 194 194
+1,950 1,975 196 196 196 196
+1,975 2,000 199 199 199 199
+If line 15
+(taxable
+income) is—
+And you are—
+At
+least
+But
+less
+than
+Single Married
+filing
+jointly*
+Married
+filing
+sepa-
+rately
+Head of
+house-
+hold
+Your tax is—
+2,000
+2,000 2,025 201 201 201 201
+2,025 2,050 204 204 204 204
+2,050 2,075 206 206 206 206
+2,075 2,100 209 209 209 209
+2,100 2,125 211 211 211 211
+2,125 2,150 214 214 214 214
+2,150 2,175 216 216 216 216
+2,175 2,200 219 219 219 219
+2,200 2,225 221 221 221 221
+2,225 2,250 224 224 224 224
+2,250 2,275 226 226 226 226
+2,275 2,300 229 229 229 229
+2,300 2,325 231 231 231 231
+2,325 2,350 234 234 234 234
+2,350 2,375 236 236 236 236
+2,375 2,400 239 239 239 239
+2,400 2,425 241 241 241 241
+2,425 2,450 244 244 244 244
+2,450 2,475 246 246 246 246
+2,475 2,500 249 249 249 249
+2,500 2,525 251 251 251 251
+2,525 2,550 254 254 254 254
+2,550 2,575 256 256 256 256
+2,575 2,600 259 259 259 259
+2,600 2,625 261 261 261 261
+2,625 2,650 264 264 264 264
+2,650 2,675 266 266 266 266
+2,675 2,700 269 269 269 269
+2,700 2,725 271 271 271 271
+2,725 2,750 274 274 274 274
+2,750 2,775 276 276 276 276
+2,775 2,800 279 279 279 279
+2,800 2,825 281 281 281 281
+2,825 2,850 284 284 284 284
+2,850 2,875 286 286 286 286
+2,875 2,900 289 289 289 289
+2,900 2,925 291 291 291 291
+2,925 2,950 294 294 294 294
+2,950 2,975 296 296 296 296
+2,975 3,000 299 299 299 299
+(Continued)
+* This column must also be used by a qualifying surviving spouse.
+72 Need more information or forms? Visit IRS.gov.
+
+--- PDF page 74 of 134 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFT2026 Tax Table — Continued
+If line 15
+(taxable
+income) is—
+And you are—
+At
+least
+But
+less
+than
+Single Married
+filing
+jointly*
+Married
+filing
+sepa-
+rately
+Head of
+house-
+hold
+Your tax is—
+3,000
+3,000 3,050 303 303 303 303
+3,050 3,100 308 308 308 308
+3,100 3,150 313 313 313 313
+3,150 3,200 318 318 318 318
+3,200 3,250 323 323 323 323
+3,250 3,300 328 328 328 328
+3,300 3,350 333 333 333 333
+3,350 3,400 338 338 338 338
+3,400 3,450 343 343 343 343
+3,450 3,500 348 348 348 348
+3,500 3,550 353 353 353 353
+3,550 3,600 358 358 358 358
+3,600 3,650 363 363 363 363
+3,650 3,700 368 368 368 368
+3,700 3,750 373 373 373 373
+3,750 3,800 378 378 378 378
+3,800 3,850 383 383 383 383
+3,850 3,900 388 388 388 388
+3,900 3,950 393 393 393 393
+3,950 4,000 398 398 398 398
+4,000
+4,000 4,050 403 403 403 403
+4,050 4,100 408 408 408 408
+4,100 4,150 413 413 413 413
+4,150 4,200 418 418 418 418
+4,200 4,250 423 423 423 423
+4,250 4,300 428 428 428 428
+4,300 4,350 433 433 433 433
+4,350 4,400 438 438 438 438
+4,400 4,450 443 443 443 443
+4,450 4,500 448 448 448 448
+4,500 4,550 453 453 453 453
+4,550 4,600 458 458 458 458
+4,600 4,650 463 463 463 463
+4,650 4,700 468 468 468 468
+4,700 4,750 473 473 473 473
+4,750 4,800 478 478 478 478
+4,800 4,850 483 483 483 483
+4,850 4,900 488 488 488 488
+4,900 4,950 493 493 493 493
+4,950 5,000 498 498 498 498
+5,000
+5,000 5,050 503 503 503 503
+5,050 5,100 508 508 508 508
+5,100 5,150 513 513 513 513
+5,150 5,200 518 518 518 518
+5,200 5,250 523 523 523 523
+5,250 5,300 528 528 528 528
+5,300 5,350 533 533 533 533
+5,350 5,400 538 538 538 538
+5,400 5,450 543 543 543 543
+5,450 5,500 548 548 548 548
+5,500 5,550 553 553 553 553
+5,550 5,600 558 558 558 558
+5,600 5,650 563 563 563 563
+5,650 5,700 568 568 568 568
+5,700 5,750 573 573 573 573
+5,750 5,800 578 578 578 578
+5,800 5,850 583 583 583 583
+5,850 5,900 588 588 588 588
+5,900 5,950 593 593 593 593
+5,950 6,000 598 598 598 598
+If line 15
+(taxable
+income) is—
+And you are—
+At
+least
+But
+less
+than
+Single Married
+filing
+jointly*
+Married
+filing
+sepa-
+rately
+Head of
+house-
+hold
+Your tax is—
+6,000
+6,000 6,050 603 603 603 603
+6,050 6,100 608 608 608 608
+6,100 6,150 613 613 613 613
+6,150 6,200 618 618 618 618
+6,200 6,250 623 623 623 623
+6,250 6,300 628 628 628 628
+6,300 6,350 633 633 633 633
+6,350 6,400 638 638 638 638
+6,400 6,450 643 643 643 643
+6,450 6,500 648 648 648 648
+6,500 6,550 653 653 653 653
+6,550 6,600 658 658 658 658
+6,600 6,650 663 663 663 663
+6,650 6,700 668 668 668 668
+6,700 6,750 673 673 673 673
+6,750 6,800 678 678 678 678
+6,800 6,850 683 683 683 683
+6,850 6,900 688 688 688 688
+6,900 6,950 693 693 693 693
+6,950 7,000 698 698 698 698
+7,000
+7,000 7,050 703 703 703 703
+7,050 7,100 708 708 708 708
+7,100 7,150 713 713 713 713
+7,150 7,200 718 718 718 718
+7,200 7,250 723 723 723 723
+7,250 7,300 728 728 728 728
+7,300 7,350 733 733 733 733
+7,350 7,400 738 738 738 738
+7,400 7,450 743 743 743 743
+7,450 7,500 748 748 748 748
+7,500 7,550 753 753 753 753
+7,550 7,600 758 758 758 758
+7,600 7,650 763 763 763 763
+7,650 7,700 768 768 768 768
+7,700 7,750 773 773 773 773
+7,750 7,800 778 778 778 778
+7,800 7,850 783 783 783 783
+7,850 7,900 788 788 788 788
+7,900 7,950 793 793 793 793
+7,950 8,000 798 798 798 798
+8,000
+8,000 8,050 803 803 803 803
+8,050 8,100 808 808 808 808
+8,100 8,150 813 813 813 813
+8,150 8,200 818 818 818 818
+8,200 8,250 823 823 823 823
+8,250 8,300 828 828 828 828
+8,300 8,350 833 833 833 833
+8,350 8,400 838 838 838 838
+8,400 8,450 843 843 843 843
+8,450 8,500 848 848 848 848
+8,500 8,550 853 853 853 853
+8,550 8,600 858 858 858 858
+8,600 8,650 863 863 863 863
+8,650 8,700 868 868 868 868
+8,700 8,750 873 873 873 873
+8,750 8,800 878 878 878 878
+8,800 8,850 883 883 883 883
+8,850 8,900 888 888 888 888
+8,900 8,950 893 893 893 893
+8,950 9,000 898 898 898 898
+If line 15
+(taxable
+income) is—
+And you are—
+At
+least
+But
+less
+than
+Single Married
+filing
+jointly*
+Married
+filing
+sepa-
+rately
+Head of
+house-
+hold
+Your tax is—
+9,000
+9,000 9,050 903 903 903 903
+9,050 9,100 908 908 908 908
+9,100 9,150 913 913 913 913
+9,150 9,200 918 918 918 918
+9,200 9,250 923 923 923 923
+9,250 9,300 928 928 928 928
+9,300 9,350 933 933 933 933
+9,350 9,400 938 938 938 938
+9,400 9,450 943 943 943 943
+9,450 9,500 948 948 948 948
+9,500 9,550 953 953 953 953
+9,550 9,600 958 958 958 958
+9,600 9,650 963 963 963 963
+9,650 9,700 968 968 968 968
+9,700 9,750 973 973 973 973
+9,750 9,800 978 978 978 978
+9,800 9,850 983 983 983 983
+9,850 9,900 988 988 988 988
+9,900 9,950 993 993 993 993
+9,950 10,000 998 998 998 998
+10,000
+10,000 10,050 1,003 1,003 1,003 1,003
+10,050 10,100 1,008 1,008 1,008 1,008
+10,100 10,150 1,013 1,013 1,013 1,013
+10,150 10,200 1,018 1,018 1,018 1,018
+10,200 10,250 1,023 1,023 1,023 1,023
+10,250 10,300 1,028 1,028 1,028 1,028
+10,300 10,350 1,033 1,033 1,033 1,033
+10,350 10,400 1,038 1,038 1,038 1,038
+10,400 10,450 1,043 1,043 1,043 1,043
+10,450 10,500 1,048 1,048 1,048 1,048
+10,500 10,550 1,053 1,053 1,053 1,053
+10,550 10,600 1,058 1,058 1,058 1,058
+10,600 10,650 1,063 1,063 1,063 1,063
+10,650 10,700 1,068 1,068 1,068 1,068
+10,700 10,750 1,073 1,073 1,073 1,073
+10,750 10,800 1,078 1,078 1,078 1,078
+10,800 10,850 1,083 1,083 1,083 1,083
+10,850 10,900 1,088 1,088 1,088 1,088
+10,900 10,950 1,093 1,093 1,093 1,093
+10,950 11,000 1,098 1,098 1,098 1,098
+11,000
+11,000 11,050 1,103 1,103 1,103 1,103
+11,050 11,100 1,108 1,108 1,108 1,108
+11,100 11,150 1,113 1,113 1,113 1,113
+11,150 11,200 1,118 1,118 1,118 1,118
+11,200 11,250 1,123 1,123 1,123 1,123
+11,250 11,300 1,128 1,128 1,128 1,128
+11,300 11,350 1,133 1,133 1,133 1,133
+11,350 11,400 1,138 1,138 1,138 1,138
+11,400 11,450 1,143 1,143 1,143 1,143
+11,450 11,500 1,148 1,148 1,148 1,148
+11,500 11,550 1,153 1,153 1,153 1,153
+11,550 11,600 1,158 1,158 1,158 1,158
+11,600 11,650 1,163 1,163 1,163 1,163
+11,650 11,700 1,168 1,168 1,168 1,168
+11,700 11,750 1,173 1,173 1,173 1,173
+11,750 11,800 1,178 1,178 1,178 1,178
+11,800 11,850 1,183 1,183 1,183 1,183
+11,850 11,900 1,188 1,188 1,188 1,188
+11,900 11,950 1,193 1,193 1,193 1,193
+11,950 12,000 1,198 1,198 1,198 1,198
+(Continued)
+* This column must also be used by a qualifying surviving spouse.
+Need more information or forms? Visit IRS.gov. 73
+
+--- PDF page 85 of 134 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFT2026 Tax Computation Worksheet—Line 16CAUTION
+!
+See the instructions for line 16 to see if you must use the worksheet below to figure your tax.
+Note: If you are required to use this worksheet to figure the tax on an amount from another form or worksheet, such as the Qualified Dividends
+and Capital Gain Tax Worksheet, the Schedule D Tax Worksheet, Schedule J, Form 8615, or the Foreign Earned Income Tax Worksheet, enter
+the amount from that form or worksheet in column (a) of the row that applies to the amount you are looking up. Enter the result on the
+appropriate line of the form or worksheet that you are completing.
+Section A—Use if your filing status is Single. Complete the row below that applies to you.
+Taxable income.
+If line 15 is—
+(a)
+Enter the amount from line 15.
+(b)
+Multiplication amount.
+(c)
+Multiply
+(a) by (b).
+(d)
+Subtraction amount.
+Tax.
+Subtract (d) from (c). Enter
+the result here and on the entry
+space on line 16.
+At least $100,000 but not over $105,700 $ × 22% (0.22) $ $ 5,288.00 $
+Over $105,700 but not over $201,775 $ × 24% (0.24) $ $ 7,402.00 $
+Over $201,775 but not over $256,225 $ × 32% (0.32) $ $ 23,544.00 $
+Over $256,225 but not over $640,600 $ × 35% (0.35) $ $ 31,230.75 $
+Over $640,600 $ × 37% (0.37) $ $ 44,042.75 $
+Section B—Use if your filing status is Married filing jointly or Qualifying surviving spouse. Complete the row below
+that applies to you.
+Taxable income.
+If line 15 is—
+(a)
+Enter the amount from line 15.
+(b)
+Multiplication amount.
+(c)
+Multiply
+(a) by (b).
+(d)
+Subtraction amount.
+Tax.
+Subtract (d) from (c). Enter the
+result here and on the entry
+space on line 16.
+At least $100,000 but not over $100,800 $ × 12% (0.12) $ $ 496.00 $
+Over $100,800 but not over $211,400 $ × 22% (0.22) $ $ 10,576.00 $
+Over $211,400 but not over $403,550 $ × 24% (0.24) $ $ 14,804.00 $
+Over $403,550 but not over $512,450 $ × 32% (0.32) $ $ 47,088.00 $
+Over $512,450 but not over $768,700 $ × 35% (0.35) $ $ 62,461.50 $
+Over $768,700 $ × 37% (0.37) $ $ 77,835.50 $
+Section C—Use if your filing status is Married filing separately. Complete the row below that applies to you.
+Taxable income.
+If line 15 is—
+(a)
+Enter the amount from line 15.
+(b)
+Multiplication amount.
+(c)
+Multiply
+(a) by (b).
+(d)
+Subtraction amount.
+Tax.
+Subtract (d) from (c). Enter
+the result here and on the entry
+space on line 16.
+At least $100,000 but not over $105,700 $ × 22% (0.22) $ $ 5,288.00 $
+Over $105,700 but not over $201,775 $ × 24% (0.24) $ $ 7,402.00 $
+Over $201,775 but not over $256,225 $ × 32% (0.32) $ $ 23,544.00 $
+Over $256,225 but not over $384,350 $ × 35% (0.35) $ $ 31,230.75 $
+Over $384,350 $ × 37% (0.37) $ $ 38,917.75 $
+Section D—Use if your filing status is Head of household. Complete the row below that applies to you.
+Taxable income.
+If line 15 is—
+(a)
+Enter the amount from line 15.
+(b)
+Multiplication amount.
+(c)
+Multiply
+(a) by (b).
+(d)
+Subtraction amount.
+Tax.
+Subtract (d) from (c). Enter
+the result here and on the
+entry space on line 16.
+At least $100,000 but not over $105,700 $ × 22% (0.22) $ $ 7,099.00 $
+Over $105,700 but not over $201,750 $ × 24% (0.24) $ $ 9,213.00 $
+Over $201,750 but not over $256,200 $ × 32% (0.32) $ $ 25,353.00 $
+Over $256,200 but not over $640,600 $ × 35% (0.35) $ $ 33,039.00 $
+Over $640,600 $ × 37% (0.37) $ $ 45,851.00 $
+84 Need more information or forms? Visit IRS.gov.
