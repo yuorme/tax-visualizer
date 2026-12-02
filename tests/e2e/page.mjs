@@ -15,6 +15,7 @@
 //
 // The page uses system fonts only. The helper still waits for document.fonts.ready after loading, and `settle` after
 // each interaction, so text is measured once the fonts it needs are ready.
+import assert from "node:assert/strict";
 import fs from "node:fs";
 
 export const BUILT_HTML = fs.readFileSync(new URL("../../dist/index.html", import.meta.url), "utf8");
@@ -102,4 +103,19 @@ export async function settle(page) {
     document.body.getBoundingClientRect(); // force layout, so font loads for new text have started
     await document.fonts.ready;
   });
+}
+
+/** Opens a keyboard tooltip after the trigger's scroll has reached the browser's rendering frame. */
+export async function focusTooltip(page, trigger) {
+  // Scrolling can move another tooltip trigger under the mouse and replace the keyboard tooltip.
+  await page.mouse.move(0, 0);
+  await settle(page);
+  await trigger.scrollIntoViewIfNeeded();
+  await trigger.evaluate(async el => {
+    // Scroll events run before frame callbacks. Focus without starting a second scroll.
+    await new Promise(resolve => requestAnimationFrame(resolve));
+    el.blur();
+    el.focus({ preventScroll: true });
+  });
+  assert.equal(await trigger.getAttribute("aria-describedby"), "tip", "the focused trigger owns the tooltip");
 }

@@ -6,7 +6,7 @@ import { listYears, loadCpi, loadYear } from "../../src/data/load.ts";
 import { historyComparison } from "../../src/engine/history.ts";
 import { blank, compute } from "../../src/engine/index.ts";
 import { money, rate } from "../../src/ui/notes.ts";
-import { settle } from "./page.mjs";
+import { focusTooltip, settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
 import { openTopic } from "./topics.mjs";
 
@@ -85,9 +85,7 @@ const expectedRate = (year, code, person) => {
 const historyRows = p =>
   p.locator("#history-rows tr").evaluateAll(rows => rows.map(r => [...r.cells].map(c => c.textContent)));
 async function historyTip(p) {
-  await p.locator("#history-info").scrollIntoViewIfNeeded();
-  await settle(p);
-  await p.locator("#history-info").focus();
+  await focusTooltip(p, p.locator("#history-info"));
   const text = await p.textContent("#tip");
   const box = await p.locator("#tip").boundingBox();
   assert.ok(box.x >= 0 && box.x + box.width <= p.viewportSize().width, "history tooltip fits the viewport");
@@ -452,9 +450,7 @@ export const RETIREMENT_RESPONSIVE_STEPS = [
       assert.deepEqual(clipped, []);
       assert.equal((await inspect(p)).scrollWidth <= width, true);
       const tip = p.getByRole("button", { name: "About QPP stop and restart forms", exact: true });
-      await tip.scrollIntoViewIfNeeded();
-      await settle(p);
-      await tip.focus();
+      await focusTooltip(p, tip);
       assert.equal(await p.locator("#tip").isVisible(), true);
       const box = await p.locator("#tip").boundingBox();
       assert.ok(box.x >= 0 && box.x + box.width <= width, "tooltip fits width");

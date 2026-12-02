@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { settle } from "./page.mjs";
+import { focusTooltip, settle } from "./page.mjs";
 
 // Literal expectations from TP-1 and the federal spouse credit; no engine-derived expected savings.
 export async function checkQuebecSpouseSavings(page) {
@@ -30,10 +30,7 @@ export async function checkQuebecSpouseSavings(page) {
     await page.reload();
     await settle(page);
     const button = page.getByRole("button", { name: "About spouse and dependant amounts", exact: true });
-    await button.scrollIntoViewIfNeeded();
-    await settle(page);
-    await button.focus();
-    await settle(page);
+    await focusTooltip(page, button);
     assert.equal(await page.locator("#tip").isVisible(), true);
     const text = await page.textContent("#tip");
     assert.match(text, /^The spouse amount saves your household /);

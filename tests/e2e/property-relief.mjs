@@ -5,7 +5,7 @@
 // checkAtlanticRelief adds #225's qualified awards, Survivor receipt and municipal net-bill controls.
 // checkTerritorialRelief adds #226's Yukon, Yellowknife and unresolved Nunavut paths.
 import assert from "node:assert/strict";
-import { settle, waitForResults } from "./page.mjs";
+import { focusTooltip, settle, waitForResults } from "./page.mjs";
 import { openTopic } from "./topics.mjs";
 
 /** #226: territorial schedules, explicit unknowns, unresolved NU awards, net bills and persistence. */
@@ -171,10 +171,7 @@ async function openHome(p, ready = settle) {
 /** Opens one info button by keyboard focus, as the responsive checks do, and checks the text and that it fits. */
 async function expectTip(p, selector, ...snippets) {
   const button = p.locator(selector);
-  await button.scrollIntoViewIfNeeded();
-  await settle(p);
-  await button.evaluate(el => el.blur()); // focusing an already focused button would not reopen its tooltip
-  await button.focus();
+  await focusTooltip(p, button);
   assert.equal(await p.locator("#tip").isVisible(), true, `${selector}: focus opens the tooltip`);
   const text = await p.textContent("#tip");
   for (const snippet of snippets)

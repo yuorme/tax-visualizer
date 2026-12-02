@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { listYears } from "../../src/data/load.ts";
 import { expectChildcareFits } from "./childcare.mjs";
-import { settle } from "./page.mjs";
+import { focusTooltip, settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
 import { chartOption, openCredits, openTopic, setLevel, showBreakdown } from "./topics.mjs";
 
@@ -59,11 +59,8 @@ async function expectComparisonTip(p, name, pattern) {
     await p.locator("#detail-body").evaluate(el => el.textContent.includes("Includes payroll contributions")),
     false,
   );
-  await button.scrollIntoViewIfNeeded();
-  await settle(p);
-  await button.focus();
+  await focusTooltip(p, button);
   assert.equal(await p.locator("#tip").isVisible(), true, "keyboard focus opens tooltip");
-  assert.equal(await button.getAttribute("aria-describedby"), "tip");
   assert.equal(await p.textContent("#tip"), text, "all explanatory text survives attribute escaping");
   const box = await p.locator("#tip").boundingBox();
   assert.ok(box.x >= 0 && box.x + box.width <= p.viewportSize().width, "tooltip fits width");
@@ -202,9 +199,7 @@ export const COMPARISON_STEPS = [
       await p.locator("#hint-rule-probe").evaluate(el => el.remove());
       // Scan after focusing and before a later edit can close the tooltip.
       const taxable = p.getByRole("button", { name: "About taxable income", exact: true });
-      await taxable.scrollIntoViewIfNeeded();
-      await settle(p);
-      await taxable.focus();
+      await focusTooltip(p, taxable);
       assert.equal(await p.locator("#tip").isVisible(), true);
       await scan("open comparison tooltip");
     },

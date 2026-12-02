@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { loadYear } from "../../src/data/load.ts";
 import { blank, compute } from "../../src/engine/index.ts";
 import { money } from "../../src/ui/notes.ts";
-import { settle } from "./page.mjs";
+import { focusTooltip, settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
 import { chart, household, load, open, tip } from "./senior-income.mjs";
 import { openCredits } from "./topics.mjs";
@@ -178,8 +178,7 @@ export const SENIOR_SUPPLEMENT_STEPS = [
       await p.setViewportSize(size);
       assert.match(await tip(p, '[data-note="seniorBenefitTax"]'), /Provincial seniors. supplements are separate/);
       await p.click("#view-history");
-      await p.locator("#history-info").scrollIntoViewIfNeeded();
-      await p.locator("#history-info").focus();
+      await focusTooltip(p, p.locator("#history-info"));
       assert.match(
         await p.textContent("#tip"),
         /Provincial seniors. supplements \(2019–2026 only\) are included in the figures where a program applies/,
