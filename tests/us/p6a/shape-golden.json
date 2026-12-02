@@ -1,0 +1,50 @@
+[
+  {
+    "id": "agi-conform",
+    "startingPoint": "federal-agi",
+    "exclusions": { "section125": true, "traditional401k": true, "roth401k": false },
+    "expected": [{ "adjustedGrossIncome": 70000, "additions": 0, "subtractions": 0, "taxableIncome": 70000 }]
+  },
+  {
+    "id": "health-addition",
+    "startingPoint": "federal-agi",
+    "exclusions": { "section125": false, "traditional401k": true, "roth401k": false },
+    "expected": [{ "adjustedGrossIncome": 80000, "additions": 10000, "subtractions": 0, "taxableIncome": 80000 }]
+  },
+  {
+    "id": "retirement-addition",
+    "startingPoint": "federal-agi",
+    "exclusions": { "section125": true, "traditional401k": false, "roth401k": false },
+    "expected": [{ "adjustedGrossIncome": 90000, "additions": 20000, "subtractions": 0, "taxableIncome": 90000 }]
+  },
+  {
+    "id": "both-additions",
+    "startingPoint": "federal-agi",
+    "exclusions": { "section125": false, "traditional401k": false, "roth401k": false },
+    "expected": [{ "adjustedGrossIncome": 100000, "additions": 30000, "subtractions": 0, "taxableIncome": 100000 }]
+  },
+  {
+    "id": "roth-subtraction",
+    "startingPoint": "federal-agi",
+    "exclusions": { "section125": true, "traditional401k": true, "roth401k": true },
+    "expected": [{ "adjustedGrossIncome": 66000, "additions": 0, "subtractions": 4000, "taxableIncome": 66000 }]
+  },
+  {
+    "id": "gross-exclusions",
+    "startingPoint": "gross-wages",
+    "exclusions": { "section125": true, "traditional401k": true, "roth401k": false },
+    "expected": [{ "adjustedGrossIncome": 70000, "additions": 0, "subtractions": 30000, "taxableIncome": 70000 }]
+  },
+  {
+    "id": "gross-no-exclusions",
+    "startingPoint": "gross-wages",
+    "exclusions": { "section125": false, "traditional401k": false, "roth401k": false },
+    "expected": [{ "adjustedGrossIncome": 100000, "additions": 0, "subtractions": 0, "taxableIncome": 100000 }]
+  },
+  {
+    "id": "federal-taxable-keeps-state-agi",
+    "startingPoint": "federal-taxable",
+    "exclusions": { "section125": true, "traditional401k": true, "roth401k": false },
+    "expected": [{ "adjustedGrossIncome": 70000, "additions": 0, "subtractions": 0, "taxableIncome": 53900 }]
+  }
+]

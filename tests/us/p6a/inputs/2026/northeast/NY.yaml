@@ -1,0 +1,469 @@
+# P6a projection; only state-base and required identity fields retained. See imports.json.
+jurisdiction: US-NY
+name: New York
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: ny-wage-base
+        program: ny-wage-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ny-estimated-2026
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          starting-point: Federal AGI; private-sector Section 125 premiums and traditional
+            401(k) excluded; Roth included. NYC public employee cafeteria
+            add-back outside private-sector scope.
+          wage-conformity-source: p4-ne-ny-wage-exclusions
+          standard-single:
+            status: available
+            value: 8000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          standard-head-of-household:
+            status: available
+            value: 11200
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          standard-joint:
+            status: available
+            value: 16050
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          standard-separate:
+            status: available
+            value: 8000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          dependent-exemption:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          personal-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          election: Larger allowed NY standard or NY itemized independently of federal
+            election.
+      - id: ny-itemized
+        program: ny-itemized
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ny-itemized-2025
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry final2025 IT196 lines40-42 and line41 Worksheet2 to2026
+            pending final2026 instructions. Calculate line40 reduction first,
+            prorate designated subtraction adjustments, then apply line46
+            separately.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          medical-floor:
+            status: available
+            value: 10
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+                - p4-ne-fix-ny-itemized-form
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 to 2026 pending final resident form. Line 40
+                limitation precedes NY adjustments and line 46.
+          income-tax-deduction: false
+          real-property-tax-cap: No federal TCJA SALT cap. Exclude state/local income or
+            general sales tax using IT196 line41 Worksheet2 proration after
+            line40; mortgage interest and gifts follow pre-TCJA federal rules
+            and NY adjustments.
+          phaseout-start-single:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 itemized-deduction rules to 2026 pending
+                final form; independently allowed NY election.
+          phaseout-start-head:
+            status: available
+            value: 150000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 itemized-deduction rules to 2026 pending
+                final form; independently allowed NY election.
+          phaseout-start-joint:
+            status: available
+            value: 200000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 itemized-deduction rules to 2026 pending
+                final form; independently allowed NY election.
+          phaseout-width:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 itemized-deduction rules to 2026 pending
+                final form; independently allowed NY election.
+          first-reduction:
+            status: available
+            value: 25
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 itemized-deduction rules to 2026 pending
+                final form; independently allowed NY election.
+          second-phase-start:
+            status: available
+            value: 475000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 itemized-deduction rules to 2026 pending
+                final form; independently allowed NY election.
+          second-phase-end:
+            status: available
+            value: 525000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 itemized-deduction rules to 2026 pending
+                final form; independently allowed NY election.
+          maximum-regular-reduction:
+            status: available
+            value: 50
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 itemized-deduction rules to 2026 pending
+                final form; independently allowed NY election.
+          charity-only-over:
+            status: available
+            value: 1000000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 itemized-deduction rules to 2026 pending
+                final form; independently allowed NY election.
+          charity-allowed-first:
+            status: available
+            value: 50
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 itemized-deduction rules to 2026 pending
+                final form; independently allowed NY election.
+          charity-second-over:
+            status: available
+            value: 10000000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 itemized-deduction rules to 2026 pending
+                final form; independently allowed NY election.
+          charity-allowed-second:
+            status: available
+            value: 25
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 itemized-deduction rules to 2026 pending
+                final form; independently allowed NY election.
+          fraction-decimals:
+            status: available
+            value: 4
+            unit: count
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 itemized-deduction rules to 2026 pending
+                final form; independently allowed NY election.
+          line-40-threshold-single:
+            status: available
+            value: 340700
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+                - p4-ne-fix-ny-itemized-form
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 to 2026 pending final resident form. Line 40
+                limitation precedes NY adjustments and line 46.
+          line-40-threshold-head:
+            status: available
+            value: 374800
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+                - p4-ne-fix-ny-itemized-form
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 to 2026 pending final resident form. Line 40
+                limitation precedes NY adjustments and line 46.
+          line-40-threshold-joint:
+            status: available
+            value: 408850
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+                - p4-ne-fix-ny-itemized-form
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 to 2026 pending final resident form. Line 40
+                limitation precedes NY adjustments and line 46.
+          line-40-threshold-separate:
+            status: available
+            value: 204400
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+                - p4-ne-fix-ny-itemized-form
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 to 2026 pending final resident form. Line 40
+                limitation precedes NY adjustments and line 46.
+          line-40-agi-reduction-rate:
+            status: available
+            value: 3
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+                - p4-ne-fix-ny-itemized-form
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 to 2026 pending final resident form. Line 40
+                limitation precedes NY adjustments and line 46.
+          line-40-subject-deductions-cap:
+            status: available
+            value: 80
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+                - p4-ne-fix-ny-itemized-form
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 to 2026 pending final resident form. Line 40
+                limitation precedes NY adjustments and line 46.
+          line-40-excluded-deductions: IT-196 lines 4 (medical), 14 (investment interest),
+            16a (qualified contributions), 20 (casualty/theft), 29 (gambling),
+            30 (income-producing property casualty/theft), 37 (federal qualified
+            disaster loss).
+          line-40-calculation: "Before lines41-49: total itemized deductions less min(80%
+            of positive total less excluded deductions,3% of positive federal
+            AGI less filing-status threshold). If excluded deductions
+            equal/exceed total,no reduction. Next calculate line41 Worksheet2,
+            including proration of state-tax subtraction; line42=line40-line41.
+            Apply line46 separately after the intervening adjustments."
+          line-41-prorate-adjustment-a: true
+          line-41-ratio-decimals:
+            status: available
+            value: 4
+            unit: count
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 IT196 lines40-42 and line41 Worksheet2 to2026
+                pending final2026 instructions. Calculate line40 reduction
+                first, prorate designated subtraction adjustments, then apply
+                line46 separately.
+          line-41-ratio-numerator: "Line40 worksheet line9: the actual high-income deduction reduction."
+          line-41-ratio-denominator: "Line40 worksheet line3: total deductions less line40
+            excluded deductions, not total deductions."
+          line-41-prorated-adjustments: AdjustmentA (state/local income or general sales
+            tax and foreign income tax), plus B,C and the E portion included in
+            IT196 lines19,28,39; Worksheet2 lines4-6.
+          line-41-unprorated-adjustments: D and the E portion excluded from Worksheet2
+            line5, plus long-term-care adjustmentF from Worksheet1 line5;
+            Worksheet2 lines9-10.
+          line-41-calculation: "If federalAGI does not exceed the same filing-status
+            threshold as line40,subtract adjustments in full. Otherwise use
+            Worksheet2: round(line40 reduction / subject deductions,4 decimal
+            places); subtract that fraction of the prorated adjustment pool from
+            that pool,then add unprorated adjustments. With no positive subject
+            deductions or no reduction,the disallowed fraction is0. Do not
+            subtract the full state income tax after line40 has reduced subject
+            deductions."
+          line-42-calculation: Line40 minus line41; continue lines43-49,including separate
+            line46 limitation.
+  schedule: &a1
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a1
+  federalSubtraction: *a1
+employeePayroll: *a1
+housingCredits: *a1
+localIncome: *a1
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a1

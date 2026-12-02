@@ -1,0 +1,36 @@
+{
+  "branch": "us/p4-pilot",
+  "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+  "files": [
+    {
+      "sourcePath": "data/us/2026/federal.yaml",
+      "path": "2026/federal.yaml.gz",
+      "sha256": "6d255e82b24cd887024b0e50d4e079276cbe63961ef6a4f7b7499a67448922d1",
+      "encoding": "gzip"
+    },
+    {
+      "sourcePath": "data/us/2026/sources.yaml",
+      "path": "2026/sources.yaml.gz",
+      "sha256": "4a0357f24cee25a6ea131ac266bcc042538545eefb7320725fd640252b1a7483",
+      "encoding": "gzip"
+    },
+    {
+      "sourcePath": "data/us/2026/west/CA.yaml",
+      "path": "2026/west/CA.yaml.gz",
+      "sha256": "a687c05de11fc7c773c46cf04b0667c72b41ba32e019e5f62de1e602c322921d",
+      "encoding": "gzip"
+    },
+    {
+      "sourcePath": "data/us/2026/south-central/TX.yaml",
+      "path": "2026/south-central/TX.yaml.gz",
+      "sha256": "eb972b8dea3679016d25d2aa89560227548f98184ab54e97f25dd434456ca6bc",
+      "encoding": "gzip"
+    },
+    {
+      "sourcePath": "data/us/2026/northeast/NY.yaml",
+      "path": "2026/northeast/NY.yaml.gz",
+      "sha256": "ecef98331480df637b49d40214d497cc7b507facb895fec50025b8e0ce52bbf6",
+      "encoding": "gzip"
+    }
+  ]
+}
