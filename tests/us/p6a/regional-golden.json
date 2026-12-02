@@ -1,0 +1,102 @@
+[
+  {
+    "id": "ky-fixed-standard-example",
+    "program": "example-ky-fixed-standard",
+    "jurisdiction": "US-KY",
+    "wages": [90000, 30000],
+    "stateElection": "standard",
+    "evidence": {
+      "sources": [
+        "https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2026-Standard-Deduction.aspx",
+        "https://revenue.ky.gov/Forms/740%20%282025%29.pdf"
+      ],
+      "vintage": "2025; 2026",
+      "basis": "derived",
+      "estimated": true,
+      "derivation": "Test-only shape: published 2026 standard amount, with the 2025 joint versus separate-on-one-return election carried forward as in the South Central collector."
+    },
+    "params": {
+      "standard-deduction-per-return": {
+        "status": "available",
+        "value": 3360,
+        "unit": "USD/year",
+        "evidence": {
+          "sources": ["https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2026-Standard-Deduction.aspx"],
+          "vintage": "2026",
+          "basis": "published",
+          "estimated": false
+        }
+      },
+      "separate-combined-standard-per-spouse": {
+        "status": "available",
+        "value": 3360,
+        "unit": "USD/year",
+        "evidence": {
+          "sources": ["https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2026-Standard-Deduction.aspx"],
+          "vintage": "2026",
+          "basis": "published",
+          "estimated": false
+        }
+      }
+    },
+    "expectedCandidates": [
+      [{ "deduction": 3360, "taxableIncome": 116640 }],
+      [
+        { "adjustedGrossIncome": 90000, "deduction": 3360, "taxableIncome": 86640 },
+        { "adjustedGrossIncome": 30000, "deduction": 3360, "taxableIncome": 26640 }
+      ]
+    ]
+  },
+  {
+    "id": "ar-agi-prorated-example",
+    "program": "example-ar-agi-prorated",
+    "jurisdiction": "US-AR",
+    "wages": [90000, 60000],
+    "premiums": [0, 10000],
+    "traditional": [0, 20000],
+    "stateElection": "itemized",
+    "evidence": {
+      "sources": ["https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf"],
+      "vintage": "2025",
+      "basis": "carry-forward",
+      "estimated": true,
+      "derivation": "Test-only AR3 mortgage/property-tax and spouse-AGI proration slice carried from 2025; not a full 2026 Arkansas implementation."
+    },
+    "mortgage": 10000,
+    "ownerTax": 20000,
+    "params": {},
+    "expectedCandidates": [
+      [{ "deduction": 30000, "taxableIncome": 90000 }],
+      [
+        { "adjustedGrossIncome": 90000, "deduction": 22500, "taxableIncome": 67500 },
+        { "adjustedGrossIncome": 30000, "deduction": 7500, "taxableIncome": 22500 }
+      ]
+    ]
+  },
+  {
+    "id": "ar-fractional-agi-share-example",
+    "program": "example-ar-agi-prorated",
+    "jurisdiction": "US-AR",
+    "wages": [80000, 60000],
+    "premiums": [0, 10000],
+    "traditional": [0, 20000],
+    "stateElection": "itemized",
+    "evidence": {
+      "sources": ["https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf"],
+      "vintage": "2025",
+      "basis": "carry-forward",
+      "estimated": true,
+      "derivation": "Test-only AR3 mortgage/property-tax and spouse-AGI proration slice carried from 2025; whole-percent rounding precedes allocation. Not a full 2026 Arkansas implementation."
+    },
+    "mortgage": 10000,
+    "ownerTax": 20000,
+    "params": {},
+    "expectedCandidates": [
+      [{ "deduction": 30000, "taxableIncome": 80000 }],
+      [
+        { "adjustedGrossIncome": 80000, "deduction": 21900, "taxableIncome": 58100 },
+        { "adjustedGrossIncome": 30000, "deduction": 8100, "taxableIncome": 21900 }
+      ]
+    ]
+  }
+]

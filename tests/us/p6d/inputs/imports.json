@@ -1,0 +1,92 @@
+{
+  "method": "Unmodified federal pilot plus parsed federalSubtraction projections only; all unused jurisdiction fields are missing scaffolding. Source registry contains only referenced entries.",
+  "files": [
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "branch": "us/p4-pilot",
+      "sourcePath": "data/us/2026/federal.yaml",
+      "fixturePath": "2026/federal.yaml",
+      "sha256": "6d255e82b24cd887024b0e50d4e079276cbe63961ef6a4f7b7499a67448922d1"
+    }
+  ],
+  "projections": [
+    {
+      "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+      "branch": "feat/418-us-data-south-central",
+      "sourcePath": "data/us/2026/south-central/AL.yaml",
+      "sourceSha256": "ce0896b16e0f56c1508d3dd354ca91f34b4a4dd485c5d28b2b13f8032a1edcbe",
+      "selection": "incomeTax.federalSubtraction",
+      "selectionSha256": "27e7806b00484030f68597b1faa6babab5049c20282cb3d36552eb6ddfd5442b",
+      "fixturePath": "2026/south-central/AL.yaml",
+      "sourceIndexPath": "tests/us/p4-sc/sources.yaml",
+      "sourceIndexSha256": "02886a2560e94d8718c984979278ed01aad2e1177583a75200c8c23a97ca7df2"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "branch": "feat/416-us-data-midwest",
+      "sourcePath": "data/us/2026/midwest/MO.yaml",
+      "sourceSha256": "14fd2784043f673769b663c3a659ed9a2a39a36ec81f0d64c8985ed1e6ad9f34",
+      "selection": "incomeTax.federalSubtraction",
+      "selectionSha256": "69f1fbd9b16d1f78079be8e7fddbe576586ff60da720f2fa6bd9b71f075c44ec",
+      "fixturePath": "2026/midwest/MO.yaml",
+      "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
+      "sourceIndexSha256": "df27089d85f4dca75d985b039117a0f3ce6ca4c51451107e8ce7931811d245e0"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "branch": "feat/419-us-data-west",
+      "sourcePath": "data/us/2026/west/OR.yaml",
+      "sourceSha256": "6c638a90e9020f5f221b97e4954e2956b6d3be7eaa5eab2f89c744dcc134f890",
+      "selection": "incomeTax.federalSubtraction",
+      "selectionSha256": "dea74c5ac8045978971171b5d335bc4890802b111a1ee8e6e6a707dfb4f718f5",
+      "fixturePath": "2026/west/OR.yaml",
+      "sourceIndexPath": "tests/us/p4-w/sources.yaml",
+      "sourceIndexSha256": "8ae5a185aa8ba0dfa0e4df1b68093bf94d5683acf7418fe241d496a1ea1fd41a"
+    }
+  ],
+  "sources": {
+    "method": "Exact referenced source entries from the pinned pilot and regional indices above.",
+    "pilotIndexPath": "data/us/2026/sources.yaml",
+    "pilotIndexCommit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+    "ids": [
+      "p4-fed-eia-gasoline",
+      "p4-fed-irs-401k-treatment",
+      "p4-fed-irs-8812-instructions",
+      "p4-fed-irs-catchup",
+      "p4-fed-irs-ctc",
+      "p4-fed-irs-draft-tables",
+      "p4-fed-irs-eitc-eligibility",
+      "p4-fed-irs-fringe",
+      "p4-fed-irs-inflation",
+      "p4-fed-irs-medicare",
+      "p4-fed-irs-p15",
+      "p4-fed-irs-p505",
+      "p4-fed-irs-retirement",
+      "p4-fed-irs-salt-correction",
+      "p4-fed-irs-savers",
+      "p4-fed-kff",
+      "p4-fed-model-defaults",
+      "p4-fed-nist-units",
+      "p4-fed-nrcan",
+      "p4-fed-usc-129",
+      "p4-fed-usc-163",
+      "p4-fed-usc-164",
+      "p4-fed-usc-170",
+      "p4-fed-usc-21",
+      "p4-fed-usc-213",
+      "p4-fed-usc-24",
+      "p4-fed-usc-32",
+      "p4-fed-usc-55",
+      "p4-fed-usc-56",
+      "p4-fed-usc-68",
+      "p4-mw-mo-book",
+      "p4-mw-mo-withholding",
+      "p4-sc-al-full-return",
+      "p4-sc-al-withholding",
+      "p4-w-or-2025",
+      "p4-w-or-estimate",
+      "p4-w-or-withholding"
+    ],
+    "sha256": "c5e0fc5c2e029d6854124d130c945e5ed490bdc91483484dc5152ea8e5666295"
+  }
+}

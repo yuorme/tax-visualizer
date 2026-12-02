@@ -1,0 +1,165 @@
+# Federal-subtraction projection only. See imports.json for pinned provenance.
+jurisdiction: US-MO
+name: Missouri
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+  schedule:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+  credits:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+  federalSubtraction:
+    status: available
+    programs:
+      - id: mo-federal-deduction
+        program: mo-federal-income-tax-deduction
+        stage: state-federal-subtraction
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a1
+          sources:
+            - p4-mw-mo-book
+            - p4-mw-mo-withholding
+          vintage: 2025; 2026
+          basis: carry-forward
+          estimated: true
+          derivation: 2026 official withholding standard amounts with final 2025 nonindexed annual-return rules carried
+            forward. No pension, investment, special employment or prior-year credit facts assumed.
+        params:
+          agi-bands:
+            - fields:
+                through:
+                  status: available
+                  value: 25000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.35
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                through:
+                  status: available
+                  value: 50000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.25
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                through:
+                  status: available
+                  value: 100000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.15
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                through:
+                  status: available
+                  value: 125000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.05
+                  unit: fraction
+                  evidence: *a1
+          rate-above-bands:
+            status: available
+            value: 0
+            unit: fraction
+            evidence: *a1
+          maximum:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a1
+          joint-maximum:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a1
+          federal-liability: Federal income tax after nonrefundable credits, less refundable EITC and ACTC, floored at
+            zero; excludes FICA. Supported wages have no other federal recapture taxes.
+          calculation: Use total combined Missouri AGI for percentage, same bands for all statuses. Multiply eligible
+            federal tax by percentage then cap; allocate with other deductions by spouse AGI share on combined
+            returns.
+employeePayroll:
+  status: missing
+  reason: Outside this P6d subtraction fixture
+housingCredits:
+  status: missing
+  reason: Outside this P6d subtraction fixture
+localIncome:
+  status: missing
+  reason: Outside this P6d subtraction fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6d subtraction fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6d subtraction fixture
