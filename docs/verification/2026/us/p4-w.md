@@ -98,11 +98,34 @@ There is no production engine change or engine snapshot recapture.
 
 ## Validation and remaining collection
 
-Targeted loader, derivation and publisher-reference tests and type checking are run before the California push.
-Full `npm run check` results will be recorded in PR #442 after the regional collection is complete.
-The prior evidence-only checkpoint passed all 12,832 tests and browser smoke after the permitted browser rerun.
-US year-diff has no prior-year pair: these are 2026-only inputs, while the existing command compares Canadian data.
-AZ, CO, ID, MT, NV, NM, UT, WY, AK, HI, OR and WA remain to be collected in that order or as source availability fits.
+All thirteen West jurisdictions are collected, each with a separate pushed checkpoint. California pilot
+commit 435b8c2 was announced on PR #442 before collecting the other states. The earlier contract blocker is
+resolved by the orchestrator's common-case decision; no whole core rule requires a contract change.
+
+Final `fnm exec --using=26 npm run check` passed: lint, type checking, all **12,840 tests**, build,
+inventory and browser smoke. Smoke passed in 347.2 seconds: **38 pages, 321 states, 28 contrast scans,
+four full axe scans**. Browser execution used the permitted escalation for macOS IPC access.
+The eight regional tests validate all 13 production columns, replay all 52 SHA-256-pinned packets through
+the unchanged derivation CLIs, check published top rates including verified zeros and verify reference cases.
+The isolated federal fixture is synthetic P3 data; this validates West contracts without claiming completed
+federal collection or US-engine correctness. Final Markdown and `git diff --check` also pass.
+
+The input-local Biome configuration retains all formatting/lint rules and raises the size limit to 12 MB,
+so the 8.8 MB BLS packet is checked rather than skipped. The provenance scan found no missing data envelopes
+or unestimated nonpublished numeric envelopes; unavailable publication values use explicit estimates below.
+
+Year-diff was run against the US root:
+
+```text
+npm run year-diff -- 2026 --data data/us
+no other year to compare 2026 with
+```
+
+There is no prior US year; the launch intentionally covers 2026 only. No existing golden, source contract,
+engine or derivation script is changed. All branch changes lie in the dispatched owned paths.
+Independent Astra review and production source-registry integration remain with the orchestrator/#414.
+Source gaps and model assumptions are listed per jurisdiction; Alaska's unavailable 2025 CE vintage is the
+largest remaining source refresh. This draft remains review-only and does not close #419.
 
 ## Arizona
 
@@ -143,177 +166,183 @@ Fuel is 32¢ excise plus 1¢ transfer fee. No official annual worked example loc
 
 ## Montana
 
-Final 2026 ordinary brackets: 4.7% through $47,500 single/$71,250 HOH/$95,000 joint, then 5.65%;
-2027 changes excluded. Federal taxable base and election apply; state-income-tax addback cannot reduce the
-remaining deduction below federal standard. No personal exemptions or federal-income-tax deduction. EITC is20%.
-Age62–64 households remain in scope: retain full nonindexed Schedule2EC formula, 15% rent equivalent and $1,150 cap.
-Prior-year cash refundable credits are proxied by current modeled income credits; prior housing refund/other
-co-resident income assumed zero. PTAP uses final2026 bands, current-AGI proxy for required2024AGI, timely
-enrollment and first$418,000 value share of effective owner tax; all assumptions estimated. Current PDFfilename
-serves2027, so a retained official indexed2026 extract pins the actual2026 bands pending archive confirmation.
-2026 assessment/homestead classification changes are documented but ACS2025 effective rate remains a proxy.
-No general sales tax; IRS spending fallback uses all46 positive-heading table jurisdictions and Census2025 weights.
-No city income tax is carried from explicit official2022 statement. Fuel is33¢ +0.75¢ cleanup. Publication1
-worked case is only an installment illustration ($675+$175=$850), not independent schedule liability.
+Final 2026 rates are 4.7% through $47,500 single/$71,250 HOH/$95,000 joint, then 5.65%.
+Federal taxable income and deduction election apply. The state-income-tax addback cannot reduce the remaining
+deduction below federal standard. EITC is 20%; no personal exemption or federal-income-tax deduction.
+
+Age 62–64 owners/renters remain eligible for the recorded nonindexed Schedule 2EC formula, including 15% of
+rent and the $1,150 cap. Current modeled credits proxy prior-year cash refundable credits; prior housing refunds
+and other co-resident income are assumed zero. PTAP uses 2026 income bands, current AGI for required 2024 AGI,
+timely enrollment and the first $418,000 of value's share of owner tax. These assumptions are estimated.
+The live PDF now serves 2027; the retained official 2026 extract still needs archive confirmation.
+ACS 2025 remains a proxy despite 2026 assessment/homestead changes.
+
+No general sales tax. Spending uses all 46 positive IRS donors and Census 2025 weights. Local zero continues
+the explicit official 2022 statement, estimated. Fuel is 33¢ + 0.75¢ cleanup. Publication 1's $675 + $175 = $850
+case illustrates installments rather than independently establishing annual schedule liability.
 
 ## Nevada
 
-Constitution Article10 section1(9) and Department verify zero natural-person wage income tax, including
-local income tax. Employer UI/CEP and Modified Business Tax are excluded from worker contributions; absence of
-other ordinary employee programs is a documented continuity estimate. Ordinary special housing relief is absent;
-historical owner abatements remain embedded in the ACS proxy. Statewide sales minimum6.85% comprises2% state,
-2.6% school,0.5% basic and1.75% supplemental county relief. Carry officialFY2025 components into2026, corroborated
-by January2026 TaxFoundation; retain discretionary weightedlocal1.39% and publishedcombined8.24% separately.
-Gasoline is23¢ +0.75¢ cleanup +0.055¢ inspection=23.805¢ throughout2026, state-only consistent with EIA;
-county fuel options/index charges are outside that state component. No nonzero wage-liability example applies.
+Constitution Article 10 section 1(9) and the department verify zero natural-person wage income tax,
+including local tax. Employer UI/CEP and Modified Business Tax are excluded; absence of other employee programs
+is a continuity estimate. Special housing relief is assumed absent; historical abatements remain in ACS.
+
+The 6.85% statewide sales minimum comprises 2% state, 2.6% school, 0.5% basic and 1.75% supplemental county
+relief. Carry the official FY2025 composition into 2026, corroborated by January 2026 Tax Foundation rates.
+Retain weighted discretionary local 1.39% and published combined 8.24% separately. Fuel is 23¢ + 0.75¢ cleanup
++ 0.055¢ inspection = 23.805¢ throughout 2026. County fuel options are outside the EIA state component.
+No nonzero annual wage-liability case applies.
 
 ## New Mexico
 
-Enacted2024 HB252 schedule applies2025 onward: six rates1.5–5.9%; joint/HOH thresholds differ from single.
-2026 proposed HB93 standard-deduction doubling, HB264 replacement EITC and HB296 50% match all died. Chapter31
-reviewed; ordinary wage schedule/credits retained. Deduction follows federal election and federal2026 standard.
-Income-tax addback is proportional to cappedSALT and cannot exceed itemized advantage over standard.
-HOH/joint dependent deduction is$4,000 for each dependent AFTER the first; low-middle exemption is$2,500/person
-with published AGI taper. WFTC remains25%, including notional federal credit for qualifyingITIN/age18–24 workers.
-2026 child amounts 656/437/218/109/82/54/27 are projected with324.800/296.808 and statutory floor; LICTR table uses
-324.800/274.310, also floored. Original statutory bases avoid compounding2025 rounding; final2026 tables pending.
-MGI uses gross cash wages conservatively; no outside assistance/gifts/co-resident income assumed.
-Four-county owner rebate is population-weighted because household county is absent; max$350 and income bands
-carried2025. Published case:$800×45%=$360, capped$350 before statewide weighting. No duplicate property relief.
-Employee workers-comp fee is$2.25/quarter (not older$2/$2.30 employer figure); assume all4quarters=$9/earner.
-Local income zero is inferred, not an exhaustive official2026 certification. GRTstate4.875%, TaxFoundation
-combined default retained. Fuel17¢+1.875¢loading. Narrow care/adoption/foster/certification credits assumed absent.
+Enacted 2024 HB 252 supplies the six-rate 1.5–5.9% schedule from 2025 onward. Joint/HOH thresholds differ
+from single. Proposed 2026 HB 93 deduction doubling, HB 264 replacement EITC and HB 296's 50% match all died.
+Chapter 31 was reviewed; ordinary wage rules remain. Federal deduction/election applies. State-income-tax
+addback is proportional to capped SALT and limited to itemized advantage over standard.
+
+Joint/HOH deduct $4,000 for each dependent after the first. The low/middle exemption is $2,500/person with
+the published taper. WFTC is 25%, including qualifying ITIN/age 18–24 notional federal eligibility.
+Project child amounts 656/437/218/109/82/54/27 using statutory bases × 324.800/296.808, floored to dollars;
+LICTR uses 324.800/274.310, also floored. Original bases avoid compounding 2025 rounding. Final tables remain open.
+Modified gross income conservatively uses gross cash wages; outside assistance/gifts/co-resident income are zero.
+
+The four-county owner rebate is population-weighted after each county rule, with the prior-year $350 cap and
+bands carried forward. Publisher case: $800 × 45% = $360, capped at $350 before statewide weighting.
+Worker compensation is $2.25/quarter, estimated at four quarters = $9/earner. Local-income zero is inferred.
+State GRT is 4.875%; retain the TF combined default. Fuel is 17¢ + 1.875¢ loading. Narrow paid-care,
+adoption/foster and certification-dependent credits are assumed absent.
 
 ## Utah
 
-Enacted SB60 supplies4.45% for2026. Official September2026 legislative review publishes dependent
-exemption2167 and taxpayer-credit phaseouts18696/28045/37392 at6%, reduced1.3% of excess income. Its
-examples retain a stale31500 federal deduction: preserve those as explicit publisher scenarios and use final
-IRS2026 deductions16100/24150/32200 in model data. December1 TC40 instructions are drafts, registered as
-such and procedures estimated. Standard/itemized deduction reduces the credit, not the AGI tax base;
-AGI at/below federal standard deduction is exempt. HB290 child credit1000 age0–5,10% phaseout above
-49000single/HOH or61000joint. EITC20% nonrefundable. At-home-parent100/infant uses income caps3000/50000;
-assume full-time care for qualifying low-wage parent and conservatively include integer age0 only. Health-plan
-and narrow credits assumed absent. Pub36 under65 housing relief requires uncarried special status, assumed
-absent. UI explicitly employer-funded; other-program absence and local-income zero are estimates, the latter
-not independently certified. Sales minimum6.10% includes uniform1.25% local/county components; weighted
-discretionary1.32% gives TFcombined7.42%. Bulletin12-26 overrides stale EIAJuly: fuel38.55¢ JanJune,32.55¢
-JulyDecember including.65¢ environmental fee. Final instructions and local-zero certification remain open.
+Enacted SB 60 gives 4.45% for 2026. The September legislative review publishes dependent exemption $2,167
+and taxpayer-credit phaseout starts $18,696/$28,045/$37,392. Credit is 6% of supported deductions/exemptions,
+reduced by 1.3% of excess income. The publisher's examples retain a stale $31,500 federal deduction; preserve
+those explicit scenarios, but use final IRS 2026 $16,100/$24,150/$32,200 in defaults.
+
+December 1 TC-40 instructions are draft and registered accordingly; procedures are estimated. Standard/itemized
+deductions reduce the credit rather than the AGI base; AGI no greater than federal standard is exempt.
+HB 290 child credit is $1,000 for ages 0–5, with 10% phaseout above $49,000 single/HOH or $61,000 joint.
+EITC is 20% nonrefundable. At-home-parent $100/infant uses $3,000/$50,000 income limits; assume qualifying
+full-time care and conservatively use integer age zero. Narrow health/care and special housing facts are absent.
+
+UI is explicitly employer-funded. Other employee-program absence and local zero are inferred estimates.
+Sales minimum 6.10% includes uniform 1.25% local/county components; TF local 1.32% gives combined 7.42%.
+Bulletin 12-26 overrides stale July EIA: fuel 38.55¢ January–June, 32.55¢ July–December, including 0.65¢ fee.
+Final instructions and exhaustive local-zero certification remain open.
 
 ## Wyoming
 
-Auditor verifies no income or earnings tax; local absence is an inferred continuation, not exhaustive
-2026 municipal certification. UI published employer rate inventory and federal TDI list support estimated
-other-employee-program zero. Gasoline23¢license+1¢additional=24¢ throughout2026. State sales4%,
-TF weightedlocal/combined retained. Property refund uses official2026 application covering2025 tax bills:
-asset169866/adult overrides stale156900 overview. Official county income and median-tax tables plus Census
-county populations produce separate per-county rules weighted after calculation: min(75%bill,half median
-county tax) through greater of county/state125%median income, then65% of that refund through145%, else0.
-Use published rounded thresholds/caps, current gross cash wages for total household income, and assume
-ordinary established residency5years, ownership9months, assets below limit, timely payment/application.
-No unentered county supplement; no renter credit. This housing proxy is estimated and uses2025 bills/tables
-until2026 bill tables are available. No nonzero annual wage-liability worked example applies.
+The auditor verifies no income/earnings tax. Local absence is inferred rather than exhaustively certified.
+Employer UI and the federal TDI inventory support estimated other-employee-program zero. Sales is 4%, with
+TF weighted local/combined defaults. Fuel is 23¢ license + 1¢ additional = 24¢ throughout 2026.
+
+Housing uses the official 2026 application for 2025 tax bills: the $169,866/adult asset limit overrides the
+stale $156,900 overview. Apply each official county rule before weighting by Census population:
+min(75% of bill, half county median tax) through the greater county/state 125%-median-income threshold;
+then 65% of that refund through the 145% threshold, otherwise zero. Use published rounded limits/caps.
+Current gross cash wages proxy all household income. Assume five-year residency, nine-month ownership,
+assets below the limit and timely filing/payment. Optional county supplements are absent; renters receive zero.
+Prior-year tables and eligibility assumptions are estimated. Final 2026 bill tables remain open.
 
 ## Hawaii
 
-Act46 enacts2026 standard8000/12000/16000 and unchanged2025 brackets (top11%);
-2026outline13% applies2027 and is excluded. Preserve2000 published50dollar tax rows below100000 and
-rounded base taxes above; Brown joint taxable23275 ->399. Exemption1144/person. Act35signedMay26
-conforms IRC throughDec2025 while preserving Hawaii SALT/Pease exceptions: state independent deduction
-election, no SALT dollar cap, income/sales-tax deduction only below100k/150k/200k,3%itemized reduction
-over166800 capped80%nonprotected deductions, medical7.5%floor. Infer2026 charity60%cap/.5%floor and
-nonitemizer1000/2000 under Act35; final return implementation remains estimated. EITC40%refundable;2022
-carryover expires. Food credit220/200/170/140/110/90/70 perqualifiedperson at AGI thresholds15k/20k/25k/
-30k/40k/50k/60k (single stops40k), carriednonindexed. Renter50/person,AGI<30k,rent>1000; ordinary
-taxable property assumed. Other narrow credits/paidcare0 assumed; owner special relief inside ACS or absent.
-TDImaximum.5%weeklywages,base1500.21,cap7.50; actualemployee cost also cappedhalfplanpremium. Default
-upperbound390/year assumes52uniformpaidweeks, explicitlyestimated. Official300/week+2.40premiumexample
-requires1.20employee. PHCrecord caps existing healthpremium atmin(halfplanpremium,1.5%wages); it must
-not become an additional tax. Infer fulltime from annualwage>=16644; KFFpremium comes from#414. Local
-wage-tax absence inferred from officialoutline, not certified. SalesGET4%+TF.5%=4.5% default. Fuel
-16¢+1.05/42=18.5¢stateonly; countyfuel/GETexcluded. FinalN11 and actualTDIplanpremium remain open.
+Act 46 enacts 2026 standard deductions $8,000/$12,000/$16,000 and keeps 2025 brackets (top 11%).
+The outline's 13% top starts in 2027. Retain all 2,000 published $50 tax-table rows below $100,000 and rounded
+schedule bases above. Brown joint taxable income $23,275 gives $399. Personal exemption is $1,144/person.
+
+Act 35, signed May 26, connects through December 2025 IRC while preserving state SALT/Pease exceptions.
+The deduction election is independent; no SALT dollar cap; income/sales-tax deduction only below
+$100,000/$150,000/$200,000; 3% reduction above $166,800 capped at 80% of nonprotected deductions;
+medical floor 7.5%. Infer 2026 charity's 60% cap/0.5% floor and $1,000/$2,000 nonitemizer allowance.
+Final N-11 implementation remains estimated. EITC is 40% refundable; 2022 carryover expires.
+Nonindexed food-credit bands and renter $50/person (AGI below $30,000, rent above $1,000) carry from 2025.
+Assume ordinary taxable rental property; paid-care and narrow eligibility facts are absent.
+
+TDI is at most 0.5% of weekly wages, wage base $1,500.21 and $7.50 weekly cap, also limited to half actual
+plan premium. The estimated $390 annual maximum assumes 52 uniform weeks. Official example: $300 wages and
+$2.40 premium require $1.20 employee payment. PHC caps the existing health payment at the lesser of half plan
+premium or 1.5% wages; it is not an additional tax. Full-time eligibility is inferred from annual wages
+of at least $16,644. KFF premiums remain with #414. Local wage zero is inferred. GET 4% + TF 0.5% = 4.5%.
+Fuel is 16¢ + $1.05/42 = 18.5¢, excluding county fuel and GET. Actual TDI premium/final N-11 remain open.
 
 ## Oregon
 
-LRO2026 annualparameters2910/4685/5820 standard,263exemption and bracketbase679/10619 override
-earlier OR-ESTIMATE260/2900/4650/5800 and withholding678/10618. Top9.9%; finalbelow50000tax-table
-unavailable, published schedule is an estimated proxy.8750federal tax subtraction with AGIphaseout
-caps7000/5250/3500/1750/0; bandstarts125/130/135/140/145k single,250/260/270/280/290k jointHOH.
-Deductionelection independent; remove stateincome tax itemization. SB1507enacted2026 increasesEIC
-to14%/17%youngestdependent<3; no old9/12%. KidsstatutoryCPI12monthsSep24–Aug25 overQ2_2022
-factor1.091030583924641: credit1050,fullthrough27250,fixed5000phaseout,age0–5,max5children.
-Projection estimated pendingfinalcard. Kicker0taxyear2026;2025refund paid2026 excluded. Narrowcontribution,
-paidcare anddisability credits absent. Noordinary housingcredit; seniorpropertydeferral is repayableloan.
-PaidLeaveemployee.6%gross beforepretax deductions,cap184500,max1107; statewide transit.1% afterpretax
-wages, Measure120failed so proposed.2%excluded. WBF.9¢employee/hour,2080hoursperactiveworker=18.72
-estimated. LocalCLIruns2025Census county/placepart counts: Portland635109, Eugene178618. Arts2026
-50single/100joint,20k/40ktaxablethreshold; benchmark50. Eugeneemployee.44%=330benchmark, employer
-locatedcity/common residence=workplace. PFA1.5%+1.5% retained with2028increaseexcluded; Metro1%above
-128k/205k has explicitwholethreecounty geographicproxy, harmless tozero-at75000basicdefault but
-requiresborderreplacement before interpretingcoverage. Otherslocalzero inferred. ORIRSfallback46donors
-uses unchangedCLI; sales0computes0. Fuel40¢all2026; proposed46¢neveroperative.10USDperloadfee omitted
-withoutloadvolume (conservative), countyfueloutsideEIAstatecomponent. PublisherAllanLouise68000taxable
-case5312less1300less100=3912 retained withits earlierestimatedparameters, not a final263case.
+LRO final 2026 standard amounts $2,910/$4,685/$5,820, exemption $263 and bracket bases $679/$10,619
+supersede earlier estimates/withholding values. Top rate is 9.9%. The final tax table below $50,000 was not
+located; published schedule use there is explicitly estimated. Federal tax subtraction starts at $8,750 and
+phases through $7,000/$5,250/$3,500/$1,750/zero at the published AGI bands. Deduction election is independent;
+state income tax is excluded from itemization.
+
+Enacted SB 1507 raises EITC to 14%, or 17% with a dependent under three; older 9%/12% pages are superseded.
+Kids uses the statutory CPI ratio: mean September 2024–August 2025 / mean Q2 2022 = 1.091030583924641.
+Add the increase to statutory $1,000/$25,000 bases, rounding each increase down to $50: $1,050 credit and
+$27,250 full-credit ceiling. The fixed $5,000 phaseout, ages 0–5 and five-child cap remain. Final card is open.
+Kicker is zero for tax year 2026; the 2025 refund paid in 2026 is excluded. Narrow paid-care/disability facts
+are absent; senior property deferral is a loan rather than tax forgiveness.
+
+Paid Leave employee 0.6% uses gross wages before pretax deductions, capped at $184,500 ($1,107 maximum).
+Transit is 0.1% after pretax wages; Measure 120 failed, so the proposed 0.2% never applied. WBF employee
+0.9¢/hour × assumed 2,080 hours = $18.72 per active worker, estimated.
+
+Local CLI uses Census 2025 county/place portions: Portland 635,109 and Eugene 178,618. Arts Tax is $50 single/
+$100 joint above $20,000/$40,000 state taxable income; benchmark is $50. Eugene 0.44% yields $330 at benchmark.
+PFA's 1.5% + 1.5% is retained; the increase starts 2028. Metro 1% above $128,000/$205,000 uses all three
+counties as an explicit footprint proxy; it contributes zero at $75,000, but its population coverage is approximate.
+Other local zeros are inferred. IRS fallback uses all 46 donors. Sales zero has explicit DOR evidence.
+Fuel is 40¢ all year; the proposed 46¢ never applied. Omit the $10/load fee conservatively because load volume
+is absent. Publisher Allan/Louise: $5,312 − $1,300 − $100 = $3,912 retains the older example's parameters.
 
 ## Washington
 
-DOR verifies2026 ordinary wage tax0; the new9.9% millionaire tax begins2028. RCW1.90.100
-prohibits local personal-income tax. PFML1.13% ×71.43% employee share =.807159%, cap184500,
-annual maximum 1489.208355; WA Cares.58% unlimited, both before health/401(k).
-Assume no exemption or employer pickup. Workers compensation includes the employee share: class4904
-2026 published .10070/hour =half(.0099 medical+.0003 Stay-at-Work+.1912 pension), excluding accident
-fund. Unknown job/hours/experience use clerical1.0×2080hours=209.456/active worker, estimated.
+DOR verifies zero wage income tax in 2026; the new 9.9% millionaire tax begins in 2028. RCW 1.90.100
+prohibits local personal-income tax. PFML 1.13% × 71.43% employee share = 0.807159%, capped at $184,500
+($1,489.208355 before paycheck rounding). WA Cares is 0.58% without a cap. Both use wages before health/401(k).
+Assume no exemption or employer pickup. Workers' compensation class 4904 publishes $0.10070/hour:
+half of $0.0099 medical + $0.0003 Stay-at-Work + $0.1912 pension. Accident fund is employer-only.
+Unknown occupation/hours/experience use clerical factor 1.0 and 2,080 hours = $209.456 per active worker, estimated.
 
-Tax2026 WFTC card unavailable; tax2025 ETA3240.2026 is explicitly not a2026 tax-year table. Project
-[335,660,995,1330] ×official Seattle CPI-W Sep2024-Aug2025 / Sep2023-Aug2024 =1.0260636392677709,
-nearest5 ->[345,675,1020,1365], minimum50. October2025 CPI is missing because of the shutdown; use the
-last complete twelve-month window of six bimonthly observations, flagged estimated. Reduction rates
-are maximum divided by2500 childless or5000 with children, matching ETA2025, with50 minimum while
-eligible and0 at federal2026 EITC ceiling. Retain age25-64 childless and ordinary EITC/ITIN eligibility;
-2029 expanded rules excluded. WAC historical2022 John/Mary example independently verifies
-600-(44700-44622)×.12=590.64 ->591; it is a method case, not a2026 amount.
+Final tax-year 2026 WFTC card is unavailable. ETA 3240.2026 actually publishes tax-year 2025 amounts.
+Project [335,660,995,1330] by official Seattle CPI-W September 2024–August 2025 / September 2023–August 2024
+= 1.0260636392677709, nearest $5: [345,675,1020,1365], minimum $50. October 2025 CPI is missing due to
+the shutdown; use the last complete twelve-month window's six bimonthly observations, explicitly estimated.
+Reduction rates are maximum/2,500 childless or maximum/5,000 with children, matching the published method.
+The $50 floor applies while eligible; zero at the federal 2026 EITC ceiling. Retain childless age 25–64;
+2029 expansion is excluded. Historical WAC John/Mary verifies $600 − ($44,700 − $44,622) × 12% = $590.64 → $591.
 
-Housing covers age61-64 owners: published2024-26 county thresholds and2025 Census weights apply
-each county rule before averaging. Common new qualification, current gross cash wage income for
-prior-year disposable income, timely filing and no historical freeze. Missing local levy composition
-uses conservative omitted local relief; Mason2026 state Part1.0015067096/Part2.0008119179 are
-component proxies. Exempt Part2 on whole value throughIT3; additionally Part1 on greater60%/60000
-throughIT1, or greater35%/50000 capped70000 throughIT2. Refund capped by bill. This is explicitly
-estimated and understates local relief. Expanded2027 rules, disability/survivor facts and loans excluded.
-
-Fuel Jan-Jun55.4¢ +(1.48+.04+.01)/42; Jul-Dec56.5¢ +(1.49+.04+.01)/42. HST dates official;
-spill fees EIA. Exclude general sales, bordercounty1¢ and unentered .3% wholesale Petroleum Products
-Tax as conservative zero; the latter is an explicit unsourced per-gallon component, not verified zero.
+Age 61–64 owner housing uses 2024–26 county thresholds and Census 2025 weights, applying each rule before
+averaging. Assume new qualification, timely filing and current gross cash wages for prior disposable income.
+Unknown local relief is conservatively omitted. Mason's 2026 state Part 1 rate 0.0015067096 and Part 2 rate
+0.0008119179 proxy state components. Through IT3 exempt Part 2 on the full value; additionally exempt Part 1
+on greater 60%/$60,000 through IT1, or greater 35%/$50,000 capped $70,000 through IT2. Cap relief by bill.
+No historical assessment freeze; enlarged 2027 rules and disability/survivor facts are excluded. This estimate
+understates omitted local relief. Fuel: January–June 55.4¢ + (1.48 + .04 + .01)/42; July–December
+56.5¢ + (1.49 + .04 + .01)/42. Omit unobserved 0.3% wholesale PPT conservatively, not as verified zero.
 
 ## Alaska
 
-Official DCRA November4,2026 Tax Facts verifies state income0 and sales0; local wage absence is an
-inference from the municipal inventory, estimated. Employee UI is published.50% on54200, max271,
-per earner. Current FAQ and official handbook exclude both qualifying401(k) and Section125 health
-from UI wages; do not apply the ordinary federal FICA base. Other employee program absence inferred.
-Mandatory owner exemption starts65; under65 disability/surviving spouse and optional local exemptions
-assumed absent, estimated. PFD cash transfer is outside launch scope. Fuel8¢+.95¢ surcharge=8.95¢ all year.
+DCRA's November 4, 2026 Tax Facts verifies state income and sales zero. Local wage zero is inferred from
+the municipal inventory. Published employee UI is 0.50% on $54,200, maximum $271 per earner. The current FAQ/
+handbook exclude both qualifying 401(k) and Section 125 health from UI wages. Other employee-program absence
+is inferred. Mandatory owner exemption starts at 65; special under-65 disability/survivor/municipal relief is
+assumed absent. PFD is outside launch scope. Fuel is 8¢ + 0.95¢ surcharge = 8.95¢ throughout 2026.
 
-BLS2025 ZIPs return403 and the official mirror has no2025 ZIP. Use official mirror2024 complete
-Interview/Diary microdata as explicitly estimated nominal carryforward under the orchestrator fallback.
-Do not claim the requested2025 vintage; refreshing it remains open. All original ZIP/source-selection
-XLSX hashes and289 selected UCCs are retained in the manifest. The normalized packet has
-21558 Interview and12507 Diary observations, explicit zeros for nonpurchasers, all signed costs,
-and25 income/family cells (0-24999/25000-49999/50000-74999/75000-99999/100000+, family1/2/3/4/5+).
-Every cell contains at least33 records from each survey; no pooling or invented observations.
+The 2025 CE ZIPs return HTTP 403; the official mirror has no 2025 ZIP. Use official 2024 national Interview/
+Diary data as a nominal 2026 carryforward under the authorized fallback. Refreshing to the requested 2025 vintage
+remains open. The manifest retains original ZIP/XLSX hashes and all 289 source-selected UCCs. The packet contains
+21,558 Interview and 12,507 Diary observations, including explicit nonpurchaser zeros and signed costs.
+There are 25 cells: five income bands ($0–24,999/$25,000–49,999/$50,000–74,999/$75,000–99,999/$100,000+)
+by family size 1/2/3/4/5+. Every cell has at least 33 observations from each survey; no pooling.
 
-Interview uses FINCBTXM/FAM_SIZE/FINLWT21 and MTBI REF_YR2024 from all five collection quarters.
-MO_SCOPE first-year Jan0/Feb1/Mar2/rest3, fifth-quarter Jan3/Feb2/Mar1. Calendar weight=FINLWT21
-×scope/3; annualization12/scope; exclude scope0. Diary uses FINCBEFM and all source-selected EXPD
-costs in four2024 cohort quarters, retaining imputed rows whose expense dates are blank, weightFINLWT21
-and factor52. Each survey has its own denominator; never join independent survey households.
+Interview uses FINCBTXM/FAM_SIZE/FINLWT21 and MTBI REF_YR 2024 from five collection quarters.
+MO_SCOPE in the reference year is January 0/February 1/March 2/rest 3; following year January 3/February 2/March 1.
+Calendar weight = FINLWT21 × scope/3; annualization = 12/scope; exclude scope zero. Diary uses FINCBEFM and
+source-selected EXPD costs in four 2024 cohort quarters, retaining imputed costs with blank expense dates;
+weight FINLWT21 and factor 52. Surveys retain separate denominators and households.
 
-Include ordinary groceries/local meals/alcohol, household/apparel/personal/recreation goods and
-selected repair/personal services. Exclude rent/utilities, health/premiums, tuition/finance/cash,
-mortgage/property bills, gasoline, registration/tolls and out-of-town spending. These are conservative
-municipal-taxability assumptions, because Alaska local bases/caps vary. Remove source-period
-general sales using uniform 0.07479120784589662, derived from unrounded TFJuly2024
-combined rates and Census2024 populations for50states+DC. It over-removes tax on exempt purchases
-including much food, conservatively reducing spending. No inflation or Alaska price-level adjustment.
-No2025 shutdown weight correction applies to complete2024 reference data. The unchanged
-alaska-spending.ts computes the grid; inputs pin the manifest, guide, taxability and rate evidence.
+Include ordinary goods, groceries/local meals and selected repair/personal services. Exclude rent/utilities,
+health/premiums, tuition/finance/cash, mortgage/property bills, gasoline, registration/tolls and out-of-town costs.
+Municipal taxability/caps vary, so these are conservative assumptions. Remove included sales at uniform
+0.07479120784589662, derived from unrounded TF July 2024 combined rates weighted by Census 2024 populations
+for all 50 states and DC. It over-removes tax on exempt source purchases, including much food. No inflation or
+Alaska price-level adjustment; no 2025 shutdown correction applies to complete 2024 data. The unchanged Alaska
+CLI computes the grid from pinned normalization, taxability and rate evidence.

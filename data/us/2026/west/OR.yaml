@@ -101,7 +101,15 @@ incomeTax:
           through: 2026-12-31
         filingStatuses:
           - single
-        evidence: *a1
+        evidence: &a3
+          sources:
+            - p4-w-or-basic-facts
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Published2026 LRO rates, thresholds and rounded base taxes retained. Final tax table below50000
+            not located; use schedule as conservative annual proxy. This procedural substitution is estimated,
+            although each published bracket datum remains final.
         params:
           brackets:
             - fields:
@@ -184,7 +192,7 @@ incomeTax:
           through: 2026-12-31
         filingStatuses:
           - head-of-household
-        evidence: *a1
+        evidence: *a3
         params:
           brackets:
             - fields:
@@ -202,65 +210,65 @@ incomeTax:
                   status: available
                   value: 0
                   unit: USD/year
-                  evidence: &a3
-                    sources:
-                      - p4-w-or-basic-facts
-                    vintage: "2026"
-                    basis: published
-                    estimated: false
+                  evidence: *a1
             - fields:
                 from:
                   status: available
                   value: 9100
                   unit: USD/year
-                  evidence: *a3
+                  evidence: *a1
                 rate:
                   status: available
                   value: 0.0675
                   unit: fraction
-                  evidence: *a3
+                  evidence: &a4
+                    sources:
+                      - p4-w-or-basic-facts
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
                 base-tax:
                   status: available
                   value: 432
                   unit: USD/year
-                  evidence: *a3
+                  evidence: *a4
             - fields:
                 from:
                   status: available
                   value: 22800
                   unit: USD/year
-                  evidence: *a3
+                  evidence: *a4
                 rate:
                   status: available
                   value: 0.0875
                   unit: fraction
-                  evidence: *a3
+                  evidence: *a4
                 base-tax:
                   status: available
                   value: 1357
                   unit: USD/year
-                  evidence: *a3
+                  evidence: *a4
             - fields:
                 from:
                   status: available
                   value: 250000
                   unit: USD/year
-                  evidence: *a3
+                  evidence: *a4
                 rate:
                   status: available
                   value: 0.099
                   unit: fraction
-                  evidence: *a3
+                  evidence: *a4
                 base-tax:
                   status: available
                   value: 21237
                   unit: USD/year
-                  evidence: *a3
+                  evidence: *a4
           published-top-wage-rate:
             status: available
             value: 9.9
             unit: percent
-            evidence: *a3
+            evidence: *a4
           rule: 2026 LRO published rounded annual-return base taxes, not withholding formulas that embed allowance
             offsets. Final tax table below50000 unavailable; use schedule as conservative annual proxy,
             whole-dollar tax.
@@ -280,54 +288,49 @@ incomeTax:
                   status: available
                   value: 0
                   unit: USD/year
-                  evidence: *a3
+                  evidence: *a4
                 rate:
                   status: available
                   value: 0.0475
                   unit: fraction
-                  evidence: *a3
+                  evidence: *a4
                 base-tax:
                   status: available
                   value: 0
                   unit: USD/year
-                  evidence: *a3
+                  evidence: *a4
             - fields:
                 from:
                   status: available
                   value: 9100
                   unit: USD/year
-                  evidence: *a3
+                  evidence: *a4
                 rate:
                   status: available
                   value: 0.0675
                   unit: fraction
-                  evidence: *a3
+                  evidence: *a4
                 base-tax:
                   status: available
                   value: 432
                   unit: USD/year
-                  evidence: *a3
+                  evidence: *a4
             - fields:
                 from:
                   status: available
                   value: 22800
                   unit: USD/year
-                  evidence: *a3
+                  evidence: *a4
                 rate:
                   status: available
                   value: 0.0875
                   unit: fraction
-                  evidence: *a3
+                  evidence: *a4
                 base-tax:
                   status: available
                   value: 1357
                   unit: USD/year
-                  evidence: &a4
-                    sources:
-                      - p4-w-or-basic-facts
-                    vintage: "2026"
-                    basis: published
-                    estimated: false
+                  evidence: *a4
             - fields:
                 from:
                   status: available
@@ -343,12 +346,17 @@ incomeTax:
                   status: available
                   value: 21237
                   unit: USD/year
-                  evidence: *a4
+                  evidence: &a5
+                    sources:
+                      - p4-w-or-basic-facts
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
           published-top-wage-rate:
             status: available
             value: 9.9
             unit: percent
-            evidence: *a4
+            evidence: *a5
           rule: 2026 LRO published rounded annual-return base taxes, not withholding formulas that embed allowance
             offsets. Final tax table below50000 unavailable; use schedule as conservative annual proxy,
             whole-dollar tax.
@@ -365,13 +373,13 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence: *a4
+        evidence: *a5
         params:
           per-person:
             status: available
             value: 263
             unit: USD/year
-            evidence: *a4
+            evidence: *a5
           agi-maximum:
             fields:
               single:
@@ -402,7 +410,7 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence: &a5
+        evidence: &a6
           sources:
             - p4-w-or-sb1507
           vintage: "2026"
@@ -413,12 +421,12 @@ incomeTax:
             status: available
             value: 0.14
             unit: fraction
-            evidence: *a5
+            evidence: *a6
           youngest-dependent-under3-fraction:
             status: available
             value: 0.17
             unit: fraction
-            evidence: *a5
+            evidence: *a6
           refundable: true
           rule: Enacted SB1507 section3/10 applies2026:14%federalEITC,17%when anydependent<3; ITIN notional
             federaleligibility allowed.
@@ -432,7 +440,7 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence: &a6
+        evidence: &a7
           sources:
             - p4-w-or-kids-law
             - p4-w-or-cpi
@@ -449,27 +457,27 @@ incomeTax:
             status: available
             value: 1050
             unit: USD/year
-            evidence: *a6
+            evidence: *a7
           full-credit-income-through:
             status: available
             value: 27250
             unit: USD/year
-            evidence: *a6
+            evidence: *a7
           phaseout-width:
             status: available
             value: 5000
             unit: USD/year
-            evidence: *a6
+            evidence: *a7
           maximum-children:
             status: available
             value: 5
             unit: count
-            evidence: *a6
+            evidence: *a7
           maximum-age:
             status: available
             value: 5
             unit: years
-            evidence: *a6
+            evidence: *a7
           refundable: true
           rule: max(0,1-max(0,qualifyingincome-fullthrough)/5000)×amount×min(5,qualifyingdependentsage0–5). Round
             phaseout ratio to2decimals per published worksheet; qualifyingincome=income after Oregon
@@ -513,7 +521,7 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence: &a7
+        evidence: &a8
           sources:
             - p4-w-or-withholding
             - p4-w-or-2025
@@ -538,77 +546,77 @@ incomeTax:
             - status: available
               value: 0
               unit: USD/year
-              evidence: *a7
+              evidence: *a8
             - status: available
               value: 125000
               unit: USD/year
-              evidence: *a7
+              evidence: *a8
             - status: available
               value: 130000
               unit: USD/year
-              evidence: *a7
+              evidence: *a8
             - status: available
               value: 135000
               unit: USD/year
-              evidence: *a7
+              evidence: *a8
             - status: available
               value: 140000
               unit: USD/year
-              evidence: *a7
+              evidence: *a8
             - status: available
               value: 145000
               unit: USD/year
-              evidence: *a7
+              evidence: *a8
           joint-hoh-band-from:
             - status: available
               value: 0
               unit: USD/year
-              evidence: *a7
+              evidence: *a8
             - status: available
               value: 250000
               unit: USD/year
-              evidence: *a7
+              evidence: *a8
             - status: available
               value: 260000
               unit: USD/year
-              evidence: *a7
+              evidence: *a8
             - status: available
               value: 270000
               unit: USD/year
-              evidence: *a7
+              evidence: *a8
             - status: available
               value: 280000
               unit: USD/year
-              evidence: *a7
+              evidence: *a8
             - status: available
               value: 290000
               unit: USD/year
-              evidence: *a7
+              evidence: *a8
           band-maximum:
             - status: available
               value: 8750
               unit: USD/year
-              evidence: *a7
+              evidence: *a8
             - status: available
               value: 7000
               unit: USD/year
-              evidence: *a7
+              evidence: *a8
             - status: available
               value: 5250
               unit: USD/year
-              evidence: *a7
+              evidence: *a8
             - status: available
               value: 3500
               unit: USD/year
-              evidence: *a7
+              evidence: *a8
             - status: available
               value: 1750
               unit: USD/year
-              evidence: *a7
+              evidence: *a8
             - status: available
               value: 0
               unit: USD/year
-              evidence: *a7
+              evidence: *a8
           rule: Subtract min(max(0,federalincome tax after nonrefundable credits minus applicable refundableincome
             credits except EITC), AGIbandmaximum). No FICA/NIIT/Medicare/selfemploymenttax/penalties. Follow
             OR40 subtractionworksheet; ordinary wage case noAOTC/adoption/PTC adjustments. Carry2025AGIbands,
@@ -626,7 +634,7 @@ employeePayroll:
         - single
         - head-of-household
         - married-filing-jointly
-      evidence: &a8
+      evidence: &a9
         sources:
           - p4-w-or-paidleave
         vintage: "2026"
@@ -637,22 +645,22 @@ employeePayroll:
           status: available
           value: 0.006
           unit: fraction
-          evidence: *a8
+          evidence: *a9
         total-rate:
           status: available
           value: 0.01
           unit: fraction
-          evidence: *a8
+          evidence: *a9
         employee-share:
           status: available
           value: 0.6
           unit: fraction
-          evidence: *a8
+          evidence: *a9
         wage-cap:
           status: available
           value: 184500
           unit: USD/year
-          evidence: *a8
+          evidence: *a9
         maximum-annual-contribution:
           status: available
           value: 1107
@@ -676,7 +684,7 @@ employeePayroll:
         - single
         - head-of-household
         - married-filing-jointly
-      evidence: &a9
+      evidence: &a10
         sources:
           - p4-w-or-transit
         vintage: "2026"
@@ -687,7 +695,7 @@ employeePayroll:
           status: available
           value: 0.001
           unit: fraction
-          evidence: *a9
+          evidence: *a10
         wage-ceiling: unlimited
         wage-base: Wages underORS316.162, after125/traditional401(k)exclusions. Measure120 rejectedMay19; do not apply
           proposed.2%.
@@ -746,7 +754,7 @@ housingCredits:
         - single
         - head-of-household
         - married-filing-jointly
-      evidence: &a10
+      evidence: &a11
         sources:
           - p4-w-or-2025
         vintage: "2026"
@@ -760,27 +768,26 @@ housingCredits:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a10
+          evidence: *a11
         reason: No ordinary refundable renter/property credit identified; deferral not treated as tax forgiveness.
 localIncome:
   basicEffectivePercentOfGross:
-    evidence: &a11
-      basis: derived
-      derivation: Within each county, preserve current place resident counts and assign county residents minus place
-        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
-        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
-        untaxed areas. Area residents reconcile to county counts and state total 4273586. At single-worker
-        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
-        gross × 100 by residents / state total. County and city each include their assigned district levies
-        once; Basic is their sum.
-      estimated: true
+    evidence:
       sources:
+        - p4-w-or-local
         - p4-w-or-arts
         - p4-w-or-eugene
-        - p4-w-or-local
+        - p4-w-or-eugene-guide
         - p4-w-or-places
         - p4-w-population-west
-      vintage: 2019; 2025; 2026
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: "Run unchanged local-income CLI using2025 Census county/place counts,2026 Portland Arts50
+        benchmark and Eugene.44%×75000=330. PFA/Metro above-benchmark levies contribute0 at75000. Metro exact
+        footprint unavailable: all three metropolitan counties proxy its extent; this does not affect zero
+        benchmark liability. Other local income absence inferred from official DOR inventory, not exhaustive
+        certification."
     status: available
     unit: percent
     value: 0.02829766851538731
@@ -800,65 +807,81 @@ localIncome:
       value: 75000
     residenceAndWork: same-locality
   cityEffectivePercentOfGross:
-    evidence: *a11
+    evidence: &a12
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 4273586. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
+      sources:
+        - p4-w-or-arts
+        - p4-w-or-eugene
+        - p4-w-or-local
+        - p4-w-or-places
+        - p4-w-population-west
+      vintage: 2019; 2025; 2026
     status: available
     unit: percent
     value: 0.02829766851538731
   countyEffectivePercentOfGross:
-    evidence: *a11
+    evidence: *a12
     status: available
     unit: percent
     value: 0
   population:
     areas:
       - cityAnnualTaxAtBenchmark:
-          evidence: *a11
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a11
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         id: remainder-001
         levies: []
         residents:
-          evidence: *a11
+          evidence: *a12
           status: available
           unit: count
           value: 16658
       - cityAnnualTaxAtBenchmark:
-          evidence: *a11
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a11
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         id: remainder-003
         levies: []
         residents:
-          evidence: *a11
+          evidence: *a12
           status: available
           unit: count
           value: 97728
       - cityAnnualTaxAtBenchmark:
-          evidence: *a11
+          evidence: *a12
           status: available
           unit: USD/year
           value: 50
         countyAnnualTaxAtBenchmark:
-          evidence: *a11
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         id: place-59000-005
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a12
+              evidence: &a13
                 basis: derived
                 derivation: 2026Metro1%above128ksingle/205kjointHOH. ExactMetroborders unavailable;
                   wholeClackamas/Multnomah/Washingtoncountyextent proxy for zero-at-benchmark highincomelevy.
@@ -875,7 +898,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a14
+              evidence: &a15
                 basis: derived
                 derivation: 2026Metro1%above128ksingle/205kjointHOH. ExactMetroborders unavailable;
                   wholeClackamas/Multnomah/Washingtoncountyextent proxy for zero-at-benchmark highincomelevy.
@@ -887,7 +910,7 @@ localIncome:
               status: available
               unit: percent
               value: 0
-            evidence: *a12
+            evidence: *a13
             id: metro-shs
             onlyAboveBenchmark: true
             statutoryBase:
@@ -896,7 +919,7 @@ localIncome:
                 This does not alter basicdefault.
               kind: local-taxable-income
           - annualTaxAtBenchmark:
-              evidence: &a13
+              evidence: &a14
                 basis: derived
                 derivation: 2026Arts50single/100joint; Oregon taxableincome above20ksingle/40kjointHOH, dependent
                   deductions/exempt income adjustments. Benchmarksingle75kwage passes; newordinance192185
@@ -914,7 +937,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a21
+              evidence: &a22
                 basis: derived
                 derivation: 2026Arts50single/100joint; Oregon taxableincome above20ksingle/40kjointHOH, dependent
                   deductions/exempt income adjustments. Benchmarksingle75kwage passes; newordinance192185
@@ -927,7 +950,7 @@ localIncome:
               status: available
               unit: percent
               value: 0.06666666666666667
-            evidence: *a13
+            evidence: *a14
             id: portland-arts
             onlyAboveBenchmark: false
             statutoryBase:
@@ -936,24 +959,24 @@ localIncome:
                 replaces35peradult.
               kind: state-taxable-income
         residents:
-          evidence: *a11
+          evidence: *a12
           status: available
           unit: count
           value: 850
       - cityAnnualTaxAtBenchmark:
-          evidence: *a11
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a11
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         id: remainder-005
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a12
+              evidence: *a13
               status: available
               unit: USD/year
               value: 0
@@ -962,11 +985,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a14
+              evidence: *a15
               status: available
               unit: percent
               value: 0
-            evidence: *a12
+            evidence: *a13
             id: metro-shs
             onlyAboveBenchmark: true
             statutoryBase:
@@ -975,168 +998,45 @@ localIncome:
                 This does not alter basicdefault.
               kind: local-taxable-income
         residents:
-          evidence: *a11
+          evidence: *a12
           status: available
           unit: count
           value: 425430
       - cityAnnualTaxAtBenchmark:
-          evidence: *a11
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a11
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         id: remainder-007
         levies: []
         residents:
-          evidence: *a11
+          evidence: *a12
           status: available
           unit: count
           value: 40926
       - cityAnnualTaxAtBenchmark:
-          evidence: *a11
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a11
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         id: remainder-009
         levies: []
         residents:
-          evidence: &a15
-            basis: derived
-            derivation: Within each county, preserve current place resident counts and assign county residents minus place
-              residents to the non-place remainder. Use older Census block shares only to split taxing-area
-              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
-              Include verified untaxed areas. Area residents reconcile to county counts and state total
-              4273586. At single-worker gross 75000, no dependents, same residence/work locality, weight each
-              area's period local dollars / gross × 100 by residents / state total. County and city each
-              include their assigned district levies once; Basic is their sum.
-            estimated: true
-            sources:
-              - p4-w-or-arts
-              - p4-w-or-eugene
-              - p4-w-or-local
-              - p4-w-or-places
-              - p4-w-population-west
-            vintage: 2019; 2025; 2026
+          evidence: *a12
           status: available
           unit: count
           value: 54091
       - cityAnnualTaxAtBenchmark:
-          evidence: *a15
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a15
-          status: available
-          unit: USD/year
-          value: 0
-        id: remainder-011
-        levies: []
-        residents:
-          evidence: *a15
-          status: available
-          unit: count
-          value: 63992
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a15
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a15
-          status: available
-          unit: USD/year
-          value: 0
-        id: remainder-013
-        levies: []
-        residents:
-          evidence: *a15
-          status: available
-          unit: count
-          value: 27564
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a15
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a15
-          status: available
-          unit: USD/year
-          value: 0
-        id: remainder-015
-        levies: []
-        residents:
-          evidence: *a15
-          status: available
-          unit: count
-          value: 22621
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a15
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a15
-          status: available
-          unit: USD/year
-          value: 0
-        id: remainder-017
-        levies: []
-        residents:
-          evidence: *a15
-          status: available
-          unit: count
-          value: 213072
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a15
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a15
-          status: available
-          unit: USD/year
-          value: 0
-        id: remainder-019
-        levies: []
-        residents:
-          evidence: *a15
-          status: available
-          unit: count
-          value: 111951
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a15
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a15
-          status: available
-          unit: USD/year
-          value: 0
-        id: remainder-021
-        levies: []
-        residents:
-          evidence: *a15
-          status: available
-          unit: count
-          value: 1971
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a15
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
           evidence: &a16
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -1157,13 +1057,18 @@ localIncome:
           status: available
           unit: USD/year
           value: 0
-        id: remainder-023
+        countyAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        id: remainder-011
         levies: []
         residents:
           evidence: *a16
           status: available
           unit: count
-          value: 7075
+          value: 63992
       - cityAnnualTaxAtBenchmark:
           evidence: *a16
           status: available
@@ -1171,103 +1076,226 @@ localIncome:
           value: 0
         countyAnnualTaxAtBenchmark:
           evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        id: remainder-013
+        levies: []
+        residents:
+          evidence: *a16
+          status: available
+          unit: count
+          value: 27564
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        id: remainder-015
+        levies: []
+        residents:
+          evidence: *a16
+          status: available
+          unit: count
+          value: 22621
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        id: remainder-017
+        levies: []
+        residents:
+          evidence: *a16
+          status: available
+          unit: count
+          value: 213072
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        id: remainder-019
+        levies: []
+        residents:
+          evidence: *a16
+          status: available
+          unit: count
+          value: 111951
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        id: remainder-021
+        levies: []
+        residents:
+          evidence: *a16
+          status: available
+          unit: count
+          value: 1971
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        id: remainder-023
+        levies: []
+        residents:
+          evidence: &a17
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              4273586. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-w-or-arts
+              - p4-w-or-eugene
+              - p4-w-or-local
+              - p4-w-or-places
+              - p4-w-population-west
+            vintage: 2019; 2025; 2026
+          status: available
+          unit: count
+          value: 7075
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a17
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a17
           status: available
           unit: USD/year
           value: 0
         id: remainder-025
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a17
           status: available
           unit: count
           value: 7380
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a17
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a17
           status: available
           unit: USD/year
           value: 0
         id: remainder-027
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a17
           status: available
           unit: count
           value: 23720
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a17
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a17
           status: available
           unit: USD/year
           value: 0
         id: remainder-029
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a17
           status: available
           unit: count
           value: 221795
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a17
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a17
           status: available
           unit: USD/year
           value: 0
         id: remainder-031
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a17
           status: available
           unit: count
           value: 25740
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a17
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a17
           status: available
           unit: USD/year
           value: 0
         id: remainder-033
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a17
           status: available
           unit: count
           value: 87867
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a17
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a17
           status: available
           unit: USD/year
           value: 0
         id: remainder-035
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a17
           status: available
           unit: count
           value: 70274
       - cityAnnualTaxAtBenchmark:
-          evidence: &a17
+          evidence: *a17
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: &a18
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
               residents to the non-place remainder. Use older Census block shares only to split taxing-area
@@ -1287,32 +1315,27 @@ localIncome:
           status: available
           unit: USD/year
           value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a17
-          status: available
-          unit: USD/year
-          value: 0
         id: remainder-037
         levies: []
         residents:
-          evidence: *a17
+          evidence: *a18
           status: available
           unit: count
           value: 8187
       - cityAnnualTaxAtBenchmark:
-          evidence: *a17
+          evidence: *a18
           status: available
           unit: USD/year
           value: 330
         countyAnnualTaxAtBenchmark:
-          evidence: *a17
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         id: place-23850-039
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a18
+              evidence: &a19
                 basis: derived
                 derivation: Employee wages afterpretax deductions, employed atEugenephysicalbusiness.0.44% above applicable
                   wagefloor, benchmark75000/2080 exceedsfloor. Workerresidence=workplace benchmark; noemployer
@@ -1343,7 +1366,7 @@ localIncome:
               status: available
               unit: percent
               value: 0.44
-            evidence: *a18
+            evidence: *a19
             id: eugene-employee
             onlyAboveBenchmark: false
             statutoryBase:
@@ -1352,92 +1375,97 @@ localIncome:
                 tax.
               kind: state-adjusted-gross-income
         residents:
-          evidence: *a17
+          evidence: *a18
           status: available
           unit: count
           value: 178618
       - cityAnnualTaxAtBenchmark:
-          evidence: *a17
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a17
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         id: remainder-039
         levies: []
         residents:
-          evidence: *a17
+          evidence: *a18
           status: available
           unit: count
           value: 202966
       - cityAnnualTaxAtBenchmark:
-          evidence: *a17
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a17
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         id: remainder-041
         levies: []
         residents:
-          evidence: *a17
+          evidence: *a18
           status: available
           unit: count
           value: 50636
       - cityAnnualTaxAtBenchmark:
-          evidence: *a17
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a17
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         id: remainder-043
         levies: []
         residents:
-          evidence: *a17
+          evidence: *a18
           status: available
           unit: count
           value: 132843
       - cityAnnualTaxAtBenchmark:
-          evidence: *a17
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a17
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         id: remainder-045
         levies: []
         residents:
-          evidence: *a17
+          evidence: *a18
           status: available
           unit: count
           value: 32261
       - cityAnnualTaxAtBenchmark:
-          evidence: *a17
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a17
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         id: remainder-047
         levies: []
         residents:
-          evidence: &a19
+          evidence: *a18
+          status: available
+          unit: count
+          value: 355777
+      - cityAnnualTaxAtBenchmark:
+          evidence: &a20
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
               residents to the non-place remainder. Use older Census block shares only to split taxing-area
@@ -1455,39 +1483,34 @@ localIncome:
               - p4-w-population-west
             vintage: 2019; 2025; 2026
           status: available
-          unit: count
-          value: 355777
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a19
-          status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a20
           status: available
           unit: USD/year
           value: 0
         id: remainder-049
         levies: []
         residents:
-          evidence: *a19
+          evidence: *a20
           status: available
           unit: count
           value: 12602
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a20
           status: available
           unit: USD/year
           value: 50
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a20
           status: available
           unit: USD/year
           value: 0
         id: place-59000-051
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a12
+              evidence: *a13
               status: available
               unit: USD/year
               value: 0
@@ -1496,11 +1519,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a14
+              evidence: *a15
               status: available
               unit: percent
               value: 0
-            evidence: *a12
+            evidence: *a13
             id: metro-shs
             onlyAboveBenchmark: true
             statutoryBase:
@@ -1509,7 +1532,7 @@ localIncome:
                 This does not alter basicdefault.
               kind: local-taxable-income
           - annualTaxAtBenchmark:
-              evidence: &a20
+              evidence: &a21
                 basis: derived
                 derivation: 2026PFA1.5%above125ksingle/200kjointHOH +1.5%above250k/400k. Increase.8point delayed2028.
                   Benchmark75000belowthreshold.
@@ -1525,7 +1548,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a22
+              evidence: &a23
                 basis: derived
                 derivation: 2026PFA1.5%above125ksingle/200kjointHOH +1.5%above250k/400k. Increase.8point delayed2028.
                   Benchmark75000belowthreshold. Period liability 0 / gross 75000 × 100.
@@ -1536,7 +1559,7 @@ localIncome:
               status: available
               unit: percent
               value: 0
-            evidence: *a20
+            evidence: *a21
             id: multnomah-pfa
             onlyAboveBenchmark: true
             statutoryBase:
@@ -1544,72 +1567,11 @@ localIncome:
                 Benchmark75000belowthreshold.
               kind: local-taxable-income
           - annualTaxAtBenchmark:
-              evidence: *a13
+              evidence: *a14
               status: available
               unit: USD/year
               value: 50
             component: city
-            effective:
-              from: 2026-01-01
-              through: 2026-12-31
-            effectivePercentOfGross:
-              evidence: *a21
-              status: available
-              unit: percent
-              value: 0.06666666666666667
-            evidence: *a13
-            id: portland-arts
-            onlyAboveBenchmark: false
-            statutoryBase:
-              definition: 2026Arts50single/100joint; Oregon taxableincome above20ksingle/40kjointHOH, dependent
-                deductions/exempt income adjustments. Benchmarksingle75kwage passes; newordinance192185
-                replaces35peradult.
-              kind: state-taxable-income
-        residents:
-          evidence: *a19
-          status: available
-          unit: count
-          value: 632627
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a19
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a19
-          status: available
-          unit: USD/year
-          value: 0
-        id: remainder-051
-        levies:
-          - annualTaxAtBenchmark:
-              evidence: *a12
-              status: available
-              unit: USD/year
-              value: 0
-            component: county
-            effective:
-              from: 2026-01-01
-              through: 2026-12-31
-            effectivePercentOfGross:
-              evidence: *a14
-              status: available
-              unit: percent
-              value: 0
-            evidence: *a12
-            id: metro-shs
-            onlyAboveBenchmark: true
-            statutoryBase:
-              definition: 2026Metro1%above128ksingle/205kjointHOH. ExactMetroborders unavailable;
-                wholeClackamas/Multnomah/Washingtoncountyextent proxy for zero-at-benchmark highincomelevy.
-                This does not alter basicdefault.
-              kind: local-taxable-income
-          - annualTaxAtBenchmark:
-              evidence: *a20
-              status: available
-              unit: USD/year
-              value: 0
-            component: county
             effective:
               from: 2026-01-01
               through: 2026-12-31
@@ -1617,203 +1579,8 @@ localIncome:
               evidence: *a22
               status: available
               unit: percent
-              value: 0
-            evidence: *a20
-            id: multnomah-pfa
-            onlyAboveBenchmark: true
-            statutoryBase:
-              definition: 2026PFA1.5%above125ksingle/200kjointHOH +1.5%above250k/400k. Increase.8point delayed2028.
-                Benchmark75000belowthreshold.
-              kind: local-taxable-income
-        residents:
-          evidence: *a19
-          status: available
-          unit: count
-          value: 162764
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a19
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a19
-          status: available
-          unit: USD/year
-          value: 0
-        id: remainder-053
-        levies: []
-        residents:
-          evidence: *a19
-          status: available
-          unit: count
-          value: 90037
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a19
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a19
-          status: available
-          unit: USD/year
-          value: 0
-        id: remainder-055
-        levies: []
-        residents:
-          evidence: *a19
-          status: available
-          unit: count
-          value: 2051
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a19
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a19
-          status: available
-          unit: USD/year
-          value: 0
-        id: remainder-057
-        levies: []
-        residents:
-          evidence: *a19
-          status: available
-          unit: count
-          value: 27384
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a19
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: &a23
-            basis: derived
-            derivation: Within each county, preserve current place resident counts and assign county residents minus place
-              residents to the non-place remainder. Use older Census block shares only to split taxing-area
-              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
-              Include verified untaxed areas. Area residents reconcile to county counts and state total
-              4273586. At single-worker gross 75000, no dependents, same residence/work locality, weight each
-              area's period local dollars / gross × 100 by residents / state total. County and city each
-              include their assigned district levies once; Basic is their sum.
-            estimated: true
-            sources:
-              - p4-w-or-arts
-              - p4-w-or-eugene
-              - p4-w-or-local
-              - p4-w-or-places
-              - p4-w-population-west
-            vintage: 2019; 2025; 2026
-          status: available
-          unit: USD/year
-          value: 0
-        id: remainder-059
-        levies: []
-        residents:
-          evidence: *a23
-          status: available
-          unit: count
-          value: 81119
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a23
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a23
-          status: available
-          unit: USD/year
-          value: 0
-        id: remainder-061
-        levies: []
-        residents:
-          evidence: *a23
-          status: available
-          unit: count
-          value: 25900
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a23
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a23
-          status: available
-          unit: USD/year
-          value: 0
-        id: remainder-063
-        levies: []
-        residents:
-          evidence: *a23
-          status: available
-          unit: count
-          value: 7595
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a23
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a23
-          status: available
-          unit: USD/year
-          value: 0
-        id: remainder-065
-        levies: []
-        residents:
-          evidence: *a23
-          status: available
-          unit: count
-          value: 26310
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a23
-          status: available
-          unit: USD/year
-          value: 50
-        countyAnnualTaxAtBenchmark:
-          evidence: *a23
-          status: available
-          unit: USD/year
-          value: 0
-        id: place-59000-067
-        levies:
-          - annualTaxAtBenchmark:
-              evidence: *a12
-              status: available
-              unit: USD/year
-              value: 0
-            component: county
-            effective:
-              from: 2026-01-01
-              through: 2026-12-31
-            effectivePercentOfGross:
-              evidence: *a14
-              status: available
-              unit: percent
-              value: 0
-            evidence: *a12
-            id: metro-shs
-            onlyAboveBenchmark: true
-            statutoryBase:
-              definition: 2026Metro1%above128ksingle/205kjointHOH. ExactMetroborders unavailable;
-                wholeClackamas/Multnomah/Washingtoncountyextent proxy for zero-at-benchmark highincomelevy.
-                This does not alter basicdefault.
-              kind: local-taxable-income
-          - annualTaxAtBenchmark:
-              evidence: *a13
-              status: available
-              unit: USD/year
-              value: 50
-            component: city
-            effective:
-              from: 2026-01-01
-              through: 2026-12-31
-            effectivePercentOfGross:
-              evidence: *a21
-              status: available
-              unit: percent
               value: 0.06666666666666667
-            evidence: *a13
+            evidence: *a14
             id: portland-arts
             onlyAboveBenchmark: false
             statutoryBase:
@@ -1822,24 +1589,24 @@ localIncome:
                 replaces35peradult.
               kind: state-taxable-income
         residents:
-          evidence: *a23
+          evidence: *a20
           status: available
           unit: count
-          value: 1632
+          value: 632627
       - cityAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a20
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a20
           status: available
           unit: USD/year
           value: 0
-        id: remainder-067
+        id: remainder-051
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a12
+              evidence: *a13
               status: available
               unit: USD/year
               value: 0
@@ -1848,11 +1615,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a14
+              evidence: *a15
               status: available
               unit: percent
               value: 0
-            evidence: *a12
+            evidence: *a13
             id: metro-shs
             onlyAboveBenchmark: true
             statutoryBase:
@@ -1860,29 +1627,96 @@ localIncome:
                 wholeClackamas/Multnomah/Washingtoncountyextent proxy for zero-at-benchmark highincomelevy.
                 This does not alter basicdefault.
               kind: local-taxable-income
+          - annualTaxAtBenchmark:
+              evidence: *a21
+              status: available
+              unit: USD/year
+              value: 0
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *a23
+              status: available
+              unit: percent
+              value: 0
+            evidence: *a21
+            id: multnomah-pfa
+            onlyAboveBenchmark: true
+            statutoryBase:
+              definition: 2026PFA1.5%above125ksingle/200kjointHOH +1.5%above250k/400k. Increase.8point delayed2028.
+                Benchmark75000belowthreshold.
+              kind: local-taxable-income
         residents:
-          evidence: *a23
+          evidence: *a20
           status: available
           unit: count
-          value: 610076
+          value: 162764
       - cityAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a20
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a20
           status: available
           unit: USD/year
           value: 0
-        id: remainder-069
+        id: remainder-053
         levies: []
         residents:
-          evidence: *a23
+          evidence: *a20
           status: available
           unit: count
-          value: 1472
+          value: 90037
       - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: remainder-055
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 2051
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: remainder-057
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 27384
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: remainder-059
+        levies: []
+        residents:
           evidence: &a24
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -1901,6 +1735,11 @@ localIncome:
               - p4-w-population-west
             vintage: 2019; 2025; 2026
           status: available
+          unit: count
+          value: 81119
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
@@ -1908,10 +1747,194 @@ localIncome:
           status: available
           unit: USD/year
           value: 0
-        id: remainder-071
+        id: remainder-061
         levies: []
         residents:
           evidence: *a24
+          status: available
+          unit: count
+          value: 25900
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        id: remainder-063
+        levies: []
+        residents:
+          evidence: *a24
+          status: available
+          unit: count
+          value: 7595
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        id: remainder-065
+        levies: []
+        residents:
+          evidence: *a24
+          status: available
+          unit: count
+          value: 26310
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 50
+        countyAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        id: place-59000-067
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *a13
+              status: available
+              unit: USD/year
+              value: 0
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *a15
+              status: available
+              unit: percent
+              value: 0
+            evidence: *a13
+            id: metro-shs
+            onlyAboveBenchmark: true
+            statutoryBase:
+              definition: 2026Metro1%above128ksingle/205kjointHOH. ExactMetroborders unavailable;
+                wholeClackamas/Multnomah/Washingtoncountyextent proxy for zero-at-benchmark highincomelevy.
+                This does not alter basicdefault.
+              kind: local-taxable-income
+          - annualTaxAtBenchmark:
+              evidence: *a14
+              status: available
+              unit: USD/year
+              value: 50
+            component: city
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *a22
+              status: available
+              unit: percent
+              value: 0.06666666666666667
+            evidence: *a14
+            id: portland-arts
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: 2026Arts50single/100joint; Oregon taxableincome above20ksingle/40kjointHOH, dependent
+                deductions/exempt income adjustments. Benchmarksingle75kwage passes; newordinance192185
+                replaces35peradult.
+              kind: state-taxable-income
+        residents:
+          evidence: *a24
+          status: available
+          unit: count
+          value: 1632
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        id: remainder-067
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *a13
+              status: available
+              unit: USD/year
+              value: 0
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *a15
+              status: available
+              unit: percent
+              value: 0
+            evidence: *a13
+            id: metro-shs
+            onlyAboveBenchmark: true
+            statutoryBase:
+              definition: 2026Metro1%above128ksingle/205kjointHOH. ExactMetroborders unavailable;
+                wholeClackamas/Multnomah/Washingtoncountyextent proxy for zero-at-benchmark highincomelevy.
+                This does not alter basicdefault.
+              kind: local-taxable-income
+        residents:
+          evidence: *a24
+          status: available
+          unit: count
+          value: 610076
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        id: remainder-069
+        levies: []
+        residents:
+          evidence: *a24
+          status: available
+          unit: count
+          value: 1472
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: &a25
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              4273586. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-w-or-arts
+              - p4-w-or-eugene
+              - p4-w-or-local
+              - p4-w-or-places
+              - p4-w-population-west
+            vintage: 2019; 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: remainder-071
+        levies: []
+        residents:
+          evidence: *a25
           status: available
           unit: count
           value: 110024
@@ -1932,7 +1955,12 @@ sales:
     status: available
     value: 0
     unit: percent
-    evidence: *a4
+    evidence:
+      sources:
+        - p4-w-or-sales-zero
+      vintage: "2026"
+      basis: published
+      estimated: false
   weightedLocalRate:
     status: available
     value: 0
@@ -2547,7 +2575,7 @@ sales:
     valueUnit: USD/year
 housing:
   aggregateOwnerTaxes:
-    evidence: &a25
+    evidence: &a26
       basis: survey-proxy
       derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
       estimated: true
@@ -2558,17 +2586,17 @@ housing:
     unit: USD/year
     value: 4950964800
   aggregateOwnerValue:
-    evidence: *a25
+    evidence: *a26
     status: available
     unit: USD
     value: 619524101000
   medianOwnerValue:
-    evidence: *a25
+    evidence: *a26
     status: available
     unit: USD
     value: 507900
   monthlyGrossRent:
-    evidence: *a25
+    evidence: *a26
     status: available
     unit: USD/month
     value: 1629

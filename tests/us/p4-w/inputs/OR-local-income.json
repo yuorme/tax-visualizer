@@ -41,6 +41,14 @@
       "vintage": "2026",
       "retrievedOn": "2026-12-02",
       "publicationStatus": "final"
+    },
+    "p4-w-or-eugene-guide": {
+      "label": "Eugene employee payroll calculation guide",
+      "publisher": "City of Eugene",
+      "url": "https://www.eugene-or.gov/DocumentCenter/View/77194/Guide-to-calculating-Employee-Payroll-Tax",
+      "vintage": "2022",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
     }
   },
   "pins": [
@@ -68,6 +76,11 @@
       "source": "p4-w-or-local",
       "path": "../../../../docs/verification/2026/sources/p4-w-or-local.txt",
       "sha256": "71ab01fcd4302cbb1e6d94a535d3c00cbbe644b0491633727d010d1c92e3cf2e"
+    },
+    {
+      "source": "p4-w-or-eugene-guide",
+      "path": "../../../../docs/verification/2026/sources/p4-w-or-eugene-guide.txt",
+      "sha256": "dde02d247ab9c38c9efbe896cbc94dcfca29556bac5bd7b9535d9fadf566403c"
     }
   ],
   "benchmark": {
