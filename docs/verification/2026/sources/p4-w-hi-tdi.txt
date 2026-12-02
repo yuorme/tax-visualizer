@@ -1,0 +1,52 @@
+Title: 2026 Maximum Weekly Wage Base and Maximum Weekly Benefit Amount
+URL: https://labor.hawaii.gov/dcd/files/2025/12/2026-Maximum-Weekly-Wage-Base.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 91303976983f33164d0c3a823d6f577a1d42e4ce46ab2c38f40d7563b23814d2
+Publication date modified: 2025-12-10
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+State of Hawaii
+Department of Labor and Industrial Relations
+DISABILITY COMPENSATION DIVISION
+December 10, 2025
+2026 MAXIMUM WEEKLY WAGE BASE AND MAXIMUM WEEKLY BENEFIT AMOUNT
+The following information is provided to assist you in complying with the contribution withholding
+requirements and payment provisions of the Temporary Disability Insurance (TDI), Workers’ Compensation
+(WC), and Prepaid Health Care (PHC) laws for 2026. If you have any questions, call the Disability
+Compensation Division at 808-586-9188, or the nearest district office.
+TDI WC PHC
+1. The 2026 Maximum Weekly Wage Base......................... $ 1,500.21 $ 1,859.911 -
+Computation: State Average Annual Wage ...................... 64,471.82 64,471.82
+Divided by 52 ............................................. 1,239.84 1,240.00 -
+Multiplied by 1.21 ....................................... 1,500.21
+2. The 2026 Maximum Weekly Benefit Amount ................. 871.002 1,240.00 -
+Computation: Maximum Weekly Wage Base .................... 1,500.21 - -
+Multiplied by 58% ....................................... 870.12 - -
+Rounded to next higher dollar..................... 871.00 - -
+3. The 2026 Maximum Weekly Deduction .......................... 7.503 - 4
+Computation: Maximum Weekly Wage Base .................... 1,500.21 - -
+Multiplied by .5% ........................................ 7.50 - -
+4. Mandatory Coverage Under Prepaid Health Care
+Regular Employee:
+One who works 20 or more hours a week and earns at least 86.67 times the prevailing minimum wage.
+Minimum Monthly Wage:
+86.67 x State Prevailing Minimum Wage ........................... $1,387.00
+1 The WC maximum weekly wage base is determined by dividing the WC maximum weekly benefit
+amount by 0.6667.
+2 If an employee’s average weekly wage is less than $26, the weekly benefit amount is equal to the
+average weekly wage but not more than $14. If it is $26 or more, the weekly benefit amount is 58% of
+the average weekly wage rounded to the next higher dollar up to a maximum of $871.00. Wages in
+excess of $1,500.21 need not be included in the computation of the weekly benefit amount.
+3 An employer may withhold TDI contributions of one-half the premium cost but not more than .5% of the
+employee’s weekly wage, with the maximum not to exceed $7.50. An employer may not deduct premium
+cost from an employee who does not meet the eligibility requirements of Section 392-25, HRS.
+4 An employer may withhold one-half the PHC premium cost but not to exceed 1.5% of an employee’s
+wages. If the employee’s allowable share is less than one-half of the premium, the employer is liable for
+the entire remaining portion.
+Equal Opportunity Employer/Program
+Auxiliary aids and services are available upon request to individuals with disabilities.
+TDD/TTY Dial 711 then ask for (808) 586-9188

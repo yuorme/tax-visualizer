@@ -1,0 +1,533 @@
+Title: Outline of the Hawaii Tax System as of July 1, 2026
+URL: https://files.hawaii.gov/tax/news/pubs/26outline.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 4cd7a84166b8dcf179bda955661c2d9eb7f4c3df9a3a355ee1782ebaf0cedc1e
+Publication date modified: 2026-11-19
+PDF pages: all 6
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 6 ---
+
+TAX TYPE
+& LEGAL REFERENCES
+(HAWAII REVISED STATUTES) MEASURE AND RATE OF TAX TAX REPORTING DUE DATES TAX PAYMENT DUE DATESOUTLINE OF THE HAWAII TAX SYSTEM AS OF JULY 1, 2026
+Issued by the Department of Taxation
+(1) Net Income
+Chapter 235 — Section
+235-1 to 235-130
+For taxable years beginning after December 31, 2026, the tax rates for
+individuals range from 1.4% to 13% of taxable income.
+For taxable years beginning after December 31, 2025, the standard de-
+duction amounts are as follows: married filing joint return or surviving
+spouse with dependent child is $16,000; single or married filing sepa-
+rately is $8,000; and head of household is $12,000.
+The personal exemption amount is $1,144.
+The tax rates for estates and trusts range from 1.4% to 8.25%.
+The tax rates for corporations are 4.4% up to $25,000, 5.4% over
+$25,000 but not over $100,000, and 6.4% over $100,000 of taxable in-
+come.
+Hawaii recognizes civil unions. Therefore, the Internal Revenue Code
+provisions referred to in this chapter that apply to a husband and wife,
+spouses, or person in a legal marital relationship applies to partners in a
+civil union with the same force and effect as if they were “husband and
+wife,” “spouses,” or other terms that describe persons in a legal marital
+relationship.
+Hawaii recognizes same-sex marriages. Therefore, all same-sex cou-
+ples that are legally married in Hawaii or any other jurisdiction where
+such marriages are valid are married for all tax purposes.
+Pass-through entity (PTE) taxation allows partnerships and S corpora-
+tions to elect to pay Hawaii’s income tax at the entity level. The electing
+PTE will be liable for Hawaii state income tax on the sum of all qualified
+members’ distributive shares and guaranteed payments of Hawaii tax-
+able income. The PTE elective rate is 9% and there is no separate rate
+for capital gains.
+Returns are due 20th day of 4th month follow-
+ing the close of taxable year. Withholding re-
+turns (Form HW-14) are due quarterly on or
+before the 15th day of the following calendar
+month. An annual employer’s transmittal of Ha-
+waii income tax withheld, Form HW-30, must
+be filed together with a hard copy of each em-
+ployee’s tax statement, Form HW-2 (or Form
+W-2), on or before the last day of January fol-
+lowing the close of the calendar year. Esti-
+mates of income of individuals not subject to
+withholding, estates, trusts, and corporations
+are due April 20th.
+For mandatory electronic filing requirements,
+see Tax Announcement Nos. 2025-05 and
+2022-07.
+For PTE taxation information, see Tax Informa-
+tion Release Nos. 2023-03 and 2024-01 or visit
+our PTE website at tax.hawaii.gov/pte.
+In general, at time of filing re-
+turns. Estimates of individuals,
+estates, trusts, and corpora-
+tions, one-quarter, April 20th;
+June 20th; September 20th;
+and January 20th. Submit pay-
+ments with Form N-200V or N-
+201V, whichever is applicable.
+See Booklet A, Employer’s Tax
+Guide, for the withholding re-
+quirements for employers who
+are required to pay the taxes
+withheld by electronic funds
+transfer (EFT).
+(2) Estate and Genera-
+tion-Skipping Transfer
+Tax
+(for decedents dying after
+1/25/12)
+Chapter 236E — Section
+236E-1 to 236E-26
+The Estate and Generation-Skipping Transfer Tax is effective for dece-
+dents dying after January 25, 2012.
+“Hawaii taxable estate” means the federal taxable estate, but without
+regard for the deduction for state death taxes paid, with adjustments for
+nonresidents.
+The Hawaii exclusion amount is $5,490,000, reduced by the amount of
+taxable gifts made by the decedent that reduces the amount of the fed-
+eral exclusion amount, or the exemption equivalent of the unified credit
+on the decedent’s federal estate tax return, with adjustments for non-
+residents.
+Hawaii recognizes civil unions. Therefore, the Internal Revenue Code
+provisions referred to in this chapter that apply to a husband and wife,
+spouses, or person in a legal marital relationship applies to partners in a
+civil union with the same force and effect as if they were “husband and
+wife,” “spouses,” or other terms that describe persons in a legal marital
+relationship.
+Hawaii also recognizes same-sex marriages. Therefore, all same-sex
+couples that are legally married in Hawaii or any other jurisdiction where
+such marriages are valid are married for all tax purposes.
+Returns due 9 months from the decedent’s
+date of death. If the date for filing the federal
+return is extended by the Internal Revenue
+Service, the filing of the Hawaii return shall be
+due on the date specified by the Internal Reve-
+nue Service.
+If no federal return is required, any request for
+extension for the Hawaii return must be filed
+with the Hawaii Department of Taxation.
+For mandatory electronic filing requirements,
+see Tax Announcement Nos. 2019-14 Amend-
+ed and 2021-07.
+At time of filing returns.
+
+--- PDF page 2 of 6 ---
+
+Outline of the Hawaii Tax System as of July 1, 2026 Page 2TAX TYPE
+& LEGAL REFERENCES
+(HAWAII REVISED STATUTES) MEASURE AND RATE OF TAX REPORTING OF TAXES TAX PAYMENT DUE DATES
+(3) General Excise
+(Gross Income)
+Chapter 237 — Section
+237-1 to 237-49
+This is a business privilege tax measured by gross proceeds of sales or
+gross income. The tax rate is 0.5% on wholesaling and wholesale ser-
+vices, producing, sugar processing and pineapple canning; all other ac-
+tivities (retailing business and professional services, contracting, the-
+atre, amusement, radio, interest, commissions, rentals, intangibles) are
+taxed at 4%, except insurance commissions received by general
+agents, subagents and solicitors who are taxed at 0.15%. The licensing
+fee for general excise tax licensees and nonprofit organizations is a
+one-time fee of $20.
+A county surcharge is added for activities subject to general excise tax
+at 4%.
+Monthly returns are due on or before the 20th
+day of the following month. When the total tax
+liability does not exceed $4,000 for the calen-
+dar or fiscal year, returns may be filed quarterly
+on or before the 20th day of the month after
+the close of each quarter. When the total tax li-
+ability does not exceed $2,000 for the calendar
+or fiscal year, returns may be filed semiannual-
+ly on or before the 20th day of the month after
+the close of each semiannual period. If the to-
+tal tax liability for the year does not exceed
+$100, the taxpayer is not required to file peri-
+odic returns (Form G-45) beginning after De-
+cember 31, 2022. An annual summary and rec-
+onciliation return must be filed on or before the
+20th day of the 4th month following the close of
+the taxable year.
+For mandatory electronic filing requirements,
+see Tax Announcement No. 2019-16.
+At time of filing returns.
+(4) Transient Accommo-
+dations Tax
+Chapter 237D — Section
+237D-1 to 237D-16
+This is a tax levied on the furnishing of a room, apartment, suite, single
+family dwelling, or the like to a transient for less than 180 consecutive
+days for each letting by a hotel, apartment, motel, horizontal property
+regime or cooperative apartment, dwelling unit, rooming house, or other
+place in which lodgings are regularly furnished to transients. Effective
+January 1, 2026, “gross rental” or “gross rental proceeds” includes the
+gross receipts derived from cruise fares. An operator of a cruise ship
+will be subject to the transient accommodations tax at 11% on all gross
+rental proceeds from cruise fares prorated by the percentage of days
+docked at any port in Hawaii to the total number of days of the voyage.
+The transient accommodations tax rate is 11%.
+The registration fee for transient accommodations operators is a one-
+time fee of $5 for each registration consisting of 1 to 5 units and $15 for
+6 or more units.
+Plan managers are liable for and pay to the State the transient accom-
+modations tax of 11% that is imposed on the fair market rental value of
+time share vacation units.
+Each county may establish a county transient accommodations tax not
+to exceed three per cent of the gross rental, gross rental proceeds, and
+fair market rental value. The county transient accommodations tax shall
+be in addition to the state transient accommodations tax of 11%. A
+county electing to establish a transient accommodations tax shall do so
+by ordinance.
+Monthly returns are due on or before the 20th
+day of the following month. When the total tax
+liability does not exceed $4,000 for the calen-
+dar or fiscal year, returns may be filed quarterly
+on or before the 20th day of the month after
+the close of each quarter. When the total tax li-
+ability does not exceed $2,000 for the calendar
+or fiscal year, returns may be filed semiannual-
+ly on or before the 20th day of the month after
+the close of each semiannual period. An annu-
+al summary and reconciliation return must be
+filed on or before the 20th day of the 4th month
+following the close of the taxable year.
+For mandatory electronic filing requirements,
+see Tax Announcement No. 2019-17.
+At time of filing returns.
+
+--- PDF page 3 of 6 ---
+
+Outline of the Hawaii Tax System as of July 1, 2026 Page 3TAX TYPE
+& LEGAL REFERENCES
+(HAWAII REVISED STATUTES) MEASURE AND RATE OF TAX REPORTING OF TAXES TAX PAYMENT DUE DATES
+(5) Use
+Chapter 238 — Section
+238-1 to 238-16
+This is an excise tax levied on tangible personal property which is im-
+ported or purchased from an unlicensed seller for use in the State. The
+tax is based upon the purchase price or value of the tangible personal
+property purchased or imported, whichever is applicable. Rates: 0.5%,
+if for resale at retail; 4%, if for use or consumption. For exceptions, see
+sections 238-3 and 238-4, Hawaii Revised Statutes (HRS).
+The use tax is imposed on the value of services or contracting that are
+performed by an unlicensed seller at a point outside the State and im-
+ported or purchased for use in the State.
+The use tax is also imposed on intangible property acquired from an un-
+licensed seller and imported or used in the State.
+A county surcharge is added to the use tax for imports subject to use
+tax at 4%.
+Monthly returns are due on or before the 20th
+day of the following month. When the total tax
+liability does not exceed $4,000 for the calen-
+dar or fiscal year, returns may be filed quarterly
+on or before the 20th day of the month after
+the close of each quarter. When the total tax li-
+ability does not exceed $2,000 for the calendar
+or fiscal year, returns may be filed semiannual-
+ly on or before the 20th day of the month after
+the close of each semiannual period. If the to-
+tal tax liability for the year does not exceed
+$100, the taxpayer is not required to file peri-
+odic returns (Form G-45) beginning after De-
+cember 31, 2022. An annual summary and rec-
+onciliation return must be filed on or before the
+20th day of the 4th month following the close of
+the taxable year. These returns have been
+consolidated with the general excise (gross in-
+come) tax returns and are filed simultaneously
+At time of filing returns.
+(6) Public Service Com-
+pany
+Chapter 239 — Section
+239-1 to 239-25
+Nature of Tax—Public service company tax is in lieu of general excise
+tax.
+(a) Measurement of assessment—general rule: Gross income from
+public utility business of public utilities for preceding calendar year. For
+exception, see section 239-9, HRS.
+(b) Rates:
+(i) Gross income from passenger fares for transportation between
+points on a scheduled route by a carrier of passengers, 5.35%.
+(ii) Sale of its products or services to another public utility which resells
+such products or services, 0.5%.
+(iii) Sale of telecommunications services by a public utility to an inter-
+state or foreign telecommunications services provider that is subject to
+the general excise tax and that resells the services to retail customers,
+0.5%.
+(iv) All other revenues: 4% of gross income.
+Returns filed on or before the 20th day of the
+4th month following the close of the taxable
+year, based upon operations of the preceding
+taxable year.
+For mandatory electronic filing requirements,
+see Tax Announcement No. 2019-13 Amend-
+ed.
+First installment at the time of
+filing return, or, on or before the
+20th day of the 4th month. Oth-
+er installments due on the 20th
+day of the 2nd, 5th, and 8th
+month thereafter. If the total tax
+liability for the taxable year ex-
+ceeds $100,000, 1st installment
+on or before the 10th day of the
+1st month. Remaining install-
+ments due on or before the
+10th day of each calendar
+month thereafter.
+(7) Banks, Building and
+Loan, Financial Services
+Loan Companies and
+Certain Other Financial
+Corporations
+Chapter 241 — Section
+241-1 to 241-7
+The franchise tax is in lieu of net income and general excise taxes and
+is imposed on banks, building and loan associations, development com-
+panies, financial corporations, financial services loan companies, trust
+companies, mortgage loan companies, financial holding companies,
+small business investment companies, and subsidiaries not subject to
+the tax imposed by chapter 235, HRS. The tax is based on net income
+for the preceding year from all sources as defined by chapter 235, HRS,
+with modifications, at the rate of 7.92%.
+Returns filed on or before the 20th day of the
+4th month following the close of the taxable
+year, based upon operations of the preceding
+taxable year.
+For mandatory electronic filing requirements,
+see Tax Announcement No. 2019-12 Amend-
+ed.
+First installment at the time of
+filing return, or, on or before the
+20th day of the 4th month. Oth-
+er installments due on the 20th
+day of the 2nd, 5th and 8th
+month thereafter. If the total tax
+liability for the taxable year ex-
+ceeds $100,000, 1st installment
+on or before the 10th day of the
+1st month. Remaining install-
+ments due on or before the
+10th day of each calendar
+month thereafter.
+
+--- PDF page 4 of 6 ---
+
+Outline of the Hawaii Tax System as of July 1, 2026 Page 4TAX TYPE
+& LEGAL REFERENCES
+(HAWAII REVISED STATUTES) MEASURE AND RATE OF TAX REPORTING OF TAXES TAX PAYMENT DUE DATES
+(8) Fuel
+Chapter 243 — Section
+243-1 to 243-16
+Distributors, as defined, are required to pay: 1¢ per gallon on aviation
+fuel, an initial 1¢ per gallon on diesel oil, 2¢ per gallon on naphtha fuel
+sold for use in a power-generating facility, as defined, 0.25¢ per gallon
+on alternative fuels for operation of an internal combustion engine and
+at the rates specified below per gallon on alternative fuels, and from
+32.5¢ to 40¢ per gallon on liquid fuels other than the foregoing; also,
+pay additional taxes from 31.5¢ to 39¢ per gallon on diesel oil used to
+operate motor vehicles upon the public highways, however, they are not
+required to pay the additional tax on diesel oil and the tax on alternative
+fuels if purchasers furnish Exemption Certificates, Form M-38. Refunds
+of liquid fuel used for agricultural equipment not operated upon the pub-
+lic highways, diesel oil used for motor vehicles not operated upon the
+public highways, and alternative fuels used for motor vehicles and inter-
+nal combustion engines not operated upon the public highways may be
+claimed on Form M-36. Distributors are required to register and be li-
+censed. Licenses are valid until revoked.
+An Environmental Response, Energy, and Food Security Tax of $1.05
+per barrel or a fractional part of a barrel of petroleum product that is not
+aviation fuel sold by a distributor to a retail dealer or end user is also im-
+posed.
+The fuel tax is adjusted to reflect the energy content of alternative fuels
+as follows: ethanol- 0.145 times the rate for diesel; methanol- 0.11 times
+the rate for diesel; biodiesel- 0.25 times the rate for diesel; liquefied pe-
+troleum gas- 0.33 times the rate for diesel; and for other alternative fu-
+els, the rate is based on the energy content of the fuels as compared to
+diesel fuel, using a lower heating value of 130,000 BTUs per gallon as a
+standard for diesel, so that the tax rate, on an energy content basis, is
+equal to one-quarter the rate for diesel fuel.
+The Environmental Response, Energy, and Food Security tax is also
+imposed on fossil fuel at the rate of 19¢ on each 1,000,000 BTUs. Maui
+County created a new alternative fuel tax category for biodiesel blends
+that are less than 100% biodiesel to 6¢ per gallon.
+Returns are due monthly on or before the 20th
+day of the following month.
+For mandatory electronic filing requirements,
+see Tax Announcement No. 2019-02.
+At time of filing returns
+(9) Liquor
+Chapter 244D — Section
+244D-1 to 244D-17
+This is a gallonage tax imposed upon “dealers” as defined in the law
+and certain others who sell or use liquor. A $2.50 liquor tax permit is re-
+quired and must be renewed before July 1st of each year. See section
+244D-4, HRS, for exemption from tax.
+The tax rates per wine gallon are $5.98 on distilled spirits, $2.12 on
+sparkling wine, $1.38 on still wine, $.85 on cooler beverages, $.93 on
+beer other than draft beer, and $.54 on draft beer.
+Returns are due monthly on or before the 20th
+day of the following month.
+For mandatory electronic filing requirements,
+see Tax Announcement No. 2019-02.
+At time of filing returns.
+
+--- PDF page 5 of 6 ---
+
+Outline of the Hawaii Tax System as of July 1, 2026 Page 5TAX TYPE
+& LEGAL REFERENCES
+(HAWAII REVISED STATUTES) MEASURE AND RATE OF TAX REPORTING OF TAXES TAX PAYMENT DUE DATES
+(10) Cigarette and Tobac-
+co
+Chapter 245 — Section
+245-1 to 245-63
+“Wholesalers” and “dealers” as defined in the law must pay an excise
+tax on the sale or use of tobacco products and on each cigarette sold,
+used, or possessed. The tax on cigarettes and little cigars increases to
+18¢ per cigarette or little cigar sold on and after January 1, 2026.
+The tobacco tax is imposed as follows: (1) Tobacco products (other than
+large cigars), 70% of the wholesale price. (2) Large cigars, 50% of the
+wholesale price. (3) Little cigars, 16¢ for each little cigar. Effective Janu-
+ary 1, 2026, the tax on little cigars increases to 18¢ for each little cigar.
+A $250.00 tobacco tax license is required and must be renewed before
+July 1st of each year.
+Cigarette and tobacco wholesalers and dealers are required to affix
+stamps to individual cigarette packages as proof of payment of cigarette
+taxes.
+Every retailer engaged in the retail sale of cigarettes and other tobacco
+products is required to obtain a $50.00 retail tobacco permit that must
+be renewed before December 1st of each year.
+Tobacco products (other than large cigars) includes electronic smoking
+devices and e-liquids.
+Returns are due monthly on or before the 20th
+day of the following month.
+For mandatory electronic filing requirements,
+see Tax Announcement No. 2019-02.
+At time of filing returns.
+Cigarette tax paid through the
+purchase of cigarette tax
+stamps by licensees.
+(11) Conveyance
+Chapter 247 — Section
+247-1 to 247-13
+This tax is imposed on all documents transferring ownership or interest
+in real property and is based on the actual and full consideration paid or
+to be paid. Minimum $1 tax for each taxable transaction.
+The conveyance tax rate ranges from 10¢ per $100 for properties with a
+value of less than $600,000 to $1 per $100 for properties with a value of
+$10,000,000, or greater.
+For the sale of a condominium or single family residence for which the
+purchaser is ineligible for a county homeowner’s exemption on property
+tax, the conveyance tax rate ranges from 15¢ per $100 for properties
+with a value of less than $600,000 to $1.25 per $100 for properties with
+a value of $10,000,000, or greater.
+Documents of certain conveyances are exempted.
+A certificate of conveyance must be filed with
+the document at the Bureau of Conveyances
+within 90 days after a taxable transaction; a
+claim for exemption from the conveyance tax
+must be filed for certain exempt conveyances.
+At time of filing the certificate,
+but no later than 90 days after
+the taxable transaction.
+
+--- PDF page 6 of 6 ---
+
+Outline of the Hawaii Tax System as of July 1, 2026 Page 6TAX TYPE
+& LEGAL REFERENCES
+(HAWAII REVISED STATUTES) MEASURE AND RATE OF TAX REPORTING OF TAXES TAX PAYMENT DUE DATES
+(12) Rental Motor Vehi-
+cle, Tour Vehicle, and
+Car-Sharing Vehicle Sur-
+charge Tax
+Chapter 251 — Section
+251-1 to 251-15
+The rental motor vehicle surcharge tax is $7.50 a day or any portion of
+a day that a rental motor vehicle is rented or leased. Beginning January
+1, 2027, the rental motor vehicle surcharge tax is $8.00 a day or any
+portion of a day that a rental motor vehicle is rented or leased. The tax
+is levied on the lessor. There is also a tour vehicle surcharge tax of $66
+per month for each tour vehicle in the 25 passenger seat and over cate-
+gory and $16 per month for each tour vehicle in the 8 to 25 passenger
+seat category. The tax is levied on the tour vehicle operator.
+There is a one-time $20 registration fee.
+The car-sharing vehicle surcharge tax is 25¢ per half-hour, or any por-
+tion of a half-hour, that a rental motor vehicle is rented or leased by a
+car-sharing organization, provided that for each rental of 6 hours or
+more, the tax is $7.50 a day, or any portion of a day, that a rental motor
+vehicle is rented or leased. Beginning January 1, 2027, provided that
+for each car-sharing rental of 6 hours or more, the tax is $8.00 a day, or
+any portion of a day, that a rental motor vehicle is rented or leased. The
+tax is levied on the car-sharing organization.
+Monthly returns are due on or before the 20th
+day of the following month. When the total tax
+liability does not exceed $4,000 for the calen-
+dar or fiscal year, returns may be filed quarterly
+on or before the 20th day of the month after
+the close of each quarter. When the total tax li-
+ability does not exceed $2,000 for the calendar
+or fiscal year, returns may be filed semiannual-
+ly on or before the 20th day of the month after
+the close of each semiannual period. An annu-
+al summary and reconciliation return must be
+filed on or before the 20th day of the 4th month
+following the close of the taxable year.
+For mandatory electronic filing requirements,
+see Tax Announcement No. 2019-06.
+At time of filing returns.
+(13) Unemployment In-
+surance
+Chapter 383 — Section
+383-1 to 383-176
+This is a tax on wages paid by employing units with one or more em-
+ployees with certain exemptions. The unemployment tax rate is deter-
+mined according to a multi-schedule contribution rate system. Each cal-
+endar year, one of eight contribution rate schedules (A-H) is applicable
+depending on the condition of the UI Trust Fund. An employer’s contri-
+bution rate ranges from 0.00% to 6.60%. For 2026, schedule “C” is in
+effect. On schedule “C,” employer contribution rates are not less than
+0.00% or greater than 5.60%.
+There is also an additional employment and training (E&T) fund assess-
+ment on taxable wages paid to an employee. The E&T assessment is
+applicable to all employing units with unemployment insurance contribu-
+tion rates greater than 0.00% or less than the maximum rate on the ef-
+fective contribution schedule. For 2026, the percentage rate for this ad-
+ditional tax is 0.01%.
+There is a limitation of the tax on wages paid to an employee called the
+“tax base.” The tax base represents 100% of the state’s average annual
+wages reported by employers contributing to the unemployment trust
+fund. For 2026, the tax base has been set at $64,500.00.
+On a quarterly basis, employers submit online
+Form UC-B6, “Quarterly Wage, Contribution
+and Employment and Training Assessment Re-
+port.” The report must be filed on or before the
+last day of the month following the report quar-
+ter.
+At time of filing returns.
+(14) Insurance Premiums
+Chapter 431 — Section
+431:7-201 to 431:7-209
+and 431:8-300 to 431:8-
+317
+Tax on insurance companies (Underwriters) based on premiums written
+in Hawaii and is in lieu of all taxes except property tax and taxes on the
+purchase, use or ownership of tangible personal property. Tax Rates:
+Life Insurance, 2.75%; Surplus Lines, 4.68%; Ocean Marine, .8775%
+on gross underwriting profit; and Other Insurance, 4.265%. To insurers
+who qualify, there is a 1% tax credit to facilitate regulatory oversight.
+This law is administered and the tax collected by the Insurance Com-
+missioner, who is required to report to the Director of Taxation all
+amounts of taxes collected under this chapter.
+Monthly tax statement is due on or before the
+20th day of the calendar month following the
+month in which the taxes accrue. Annual Tax
+Statement is due on or before March 1 with the
+Insurance Commissioner.
+Quarterly surplus lines tax statement is due
+within forty-five days after the end of each cal-
+endar quarter.
+At time of filing statements.

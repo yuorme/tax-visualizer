@@ -213,3 +213,22 @@ Use published rounded thresholds/caps, current gross cash wages for total househ
 ordinary established residency5years, ownership9months, assets below limit, timely payment/application.
 No unentered county supplement; no renter credit. This housing proxy is estimated and uses2025 bills/tables
 until2026 bill tables are available. No nonzero annual wage-liability worked example applies.
+
+## Hawaii
+
+Act46 enacts2026 standard8000/12000/16000 and unchanged2025 brackets (top11%);
+2026outline13% applies2027 and is excluded. Preserve2000 published50dollar tax rows below100000 and
+rounded base taxes above; Brown joint taxable23275 ->399. Exemption1144/person. Act35signedMay26
+conforms IRC throughDec2025 while preserving Hawaii SALT/Pease exceptions: state independent deduction
+election, no SALT dollar cap, income/sales-tax deduction only below100k/150k/200k,3%itemized reduction
+over166800 capped80%nonprotected deductions, medical7.5%floor. Infer2026 charity60%cap/.5%floor and
+nonitemizer1000/2000 under Act35; final return implementation remains estimated. EITC40%refundable;2022
+carryover expires. Food credit220/200/170/140/110/90/70 perqualifiedperson at AGI thresholds15k/20k/25k/
+30k/40k/50k/60k (single stops40k), carriednonindexed. Renter50/person,AGI<30k,rent>1000; ordinary
+taxable property assumed. Other narrow credits/paidcare0 assumed; owner special relief inside ACS or absent.
+TDImaximum.5%weeklywages,base1500.21,cap7.50; actualemployee cost also cappedhalfplanpremium. Default
+upperbound390/year assumes52uniformpaidweeks, explicitlyestimated. Official300/week+2.40premiumexample
+requires1.20employee. PHCrecord caps existing healthpremium atmin(halfplanpremium,1.5%wages); it must
+not become an additional tax. Infer fulltime from annualwage>=16644; KFFpremium comes from#414. Local
+wage-tax absence inferred from officialoutline, not certified. SalesGET4%+TF.5%=4.5% default. Fuel
+16¢+1.05/42=18.5¢stateonly; countyfuel/GETexcluded. FinalN11 and actualTDIplanpremium remain open.

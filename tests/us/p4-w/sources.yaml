@@ -1018,3 +1018,87 @@ p4-w-acs-wy:
   vintage: "2025"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-w-hi-act46:
+  label: Department of Taxation Announcement No. 2024-03
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/news/announce/ann24-03.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-2026:
+  label: Outline of the Hawaii Tax System as of July 1, 2026
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/news/pubs/26outline.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-tdi:
+  label: 2026 Maximum Weekly Wage Base and Maximum Weekly Benefit Amount
+  publisher: Hawaii Department of Labor and Industrial Relations
+  url: https://labor.hawaii.gov/dcd/files/2025/12/2026-Maximum-Weekly-Wage-Base.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-tdi-wages:
+  label: Frequently asked questions about Temporary Disability Insurance
+  publisher: Hawaii Department of Labor and Industrial Relations
+  url: https://labor.hawaii.gov/dcd/frequently-asked-questions/tdi/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-rates:
+  label: Tax Rate Schedules For Taxable Years Beginning After December 31, 2024
+  publisher: Hawaii Department of Taxation
+  url: https://tax.hawaii.gov/forms/d_25table-on/d_25table-on_p13/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-2025:
+  label: Instructions for Form N-11 Rev 2025
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/forms/current/n11ins.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-2025-tables:
+  label: Instructions for Form N-11 Rev 2025
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/forms/current/n11ins.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-food:
+  label: Form N-311, Rev. 2025, Refundable Food/Excise Tax Credit
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/forms/current/n311_i.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-eitc:
+  label: N-356, Rev. 2025, Earned Income Tax Credit
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/forms/current/n356_i.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-fuel:
+  label: Tax Facts 99-1, Hawaii's Fuel Tax
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/legal/taxfacts/tf99-1.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-conform:
+  label: JOSH GREEN, M.D.
+  publisher: Hawaii Legislature
+  url: https://data.capitol.hawaii.gov/sessions/session2026/bills/GM1135_.PDF
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-hi:
+  label: ACS 2025 one-year Hawaii housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

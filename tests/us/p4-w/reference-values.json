@@ -154,5 +154,28 @@
     "unsourced": [
       "No annual wage-income worked case applicable; no final2026 bill refund tables; county supplemental housing refunds assumed absent."
     ]
+  },
+  "HI": {
+    "topWageRatePercent": 11,
+    "topRateSources": ["p4-w-hi-act46", "p4-w-hi-rates"],
+    "workedCases": [
+      {
+        "source": "p4-w-hi-2025-tables",
+        "description": "Brown joint taxable23275, mandatory tax-table band23250–23300",
+        "taxableIncome": 23275,
+        "tax": 399
+      },
+      {
+        "source": "p4-w-hi-tdi-wages",
+        "description": "Official TDI example weeklywage300, planpremium2.40: halfpremium1.20 below.5%wage1.50",
+        "weeklyWages": 300,
+        "weeklyPremium": 2.4,
+        "employeeWeekly": 1.2
+      }
+    ],
+    "estimates": [
+      "2025 nonindexed credit/itemization carryforward; Act35-derived2026 charity implementation; localzero inference; TDI statutorymaximum/52weeks; PHChours/monthlyassumption; taxable rental/commoncase; shared defaults."
+    ],
+    "unsourced": ["Final2026N11 not located; actual employer TDIpremium unknown; localzero not exhaustive."]
   }
 }

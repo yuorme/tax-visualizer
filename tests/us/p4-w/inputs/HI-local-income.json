@@ -1,0 +1,103 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-HI",
+  "sources": {
+    "p4-w-population-west": {
+      "label": "population-west",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-hi-2026": {
+      "label": "Outline of the Hawaii Tax System as of July 1, 2026",
+      "publisher": "Hawaii Department of Taxation",
+      "url": "https://files.hawaii.gov/tax/news/pubs/26outline.pdf",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-w-population-west",
+      "path": "../../../../docs/verification/2026/sources/p4-w-population-west.txt",
+      "sha256": "1d740bdac79d24cc975d54acaacc30c0d0ed22c9f53088795d6996ea2b86a855"
+    },
+    {
+      "source": "p4-w-hi-2026",
+      "path": "../../../../docs/verification/2026/sources/p4-w-hi-2026.txt",
+      "sha256": "9a810433cc9aea94aac7c300ac74cc3714479d2c3fc4e668975aaeff9bfca0dd"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-w-hi-2026"
+  },
+  "populationSource": "p4-w-population-west",
+  "statePopulation": 1432820,
+  "counties": [
+    {
+      "id": "county-001",
+      "residents": 210043,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-001",
+          "levyKeys": [],
+          "noLevySource": "p4-w-hi-2026"
+        }
+      ]
+    },
+    {
+      "id": "county-003",
+      "residents": 988703,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-003",
+          "levyKeys": [],
+          "noLevySource": "p4-w-hi-2026"
+        }
+      ]
+    },
+    {
+      "id": "county-005",
+      "residents": 82,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-005",
+          "levyKeys": [],
+          "noLevySource": "p4-w-hi-2026"
+        }
+      ]
+    },
+    {
+      "id": "county-007",
+      "residents": 73400,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-007",
+          "levyKeys": [],
+          "noLevySource": "p4-w-hi-2026"
+        }
+      ]
+    },
+    {
+      "id": "county-009",
+      "residents": 160592,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-009",
+          "levyKeys": [],
+          "noLevySource": "p4-w-hi-2026"
+        }
+      ]
+    }
+  ],
+  "levies": []
+}
