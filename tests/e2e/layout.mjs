@@ -1,5 +1,5 @@
-// The workspace layout (#347), at every width and theme: results beside or pinned above the editor, one topic open
-// at a Basic or Advanced level, advanced values named wherever they're hidden, and a keyboard path through the chart.
+// The workspace layout (#347): desktop and 375px light cover the workspace, topic levels, notices and keyboard paths.
+// The 430px light run also checks the pinned chart, and both 375px themes scan the fresh page and the Show notice.
 import assert from "node:assert/strict";
 import { settle } from "./page.mjs";
 import { load } from "./senior-income.mjs";

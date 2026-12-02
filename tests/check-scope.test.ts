@@ -214,53 +214,105 @@ test("local scope checks the whole repository when called from a subdirectory", 
   assert.equal(f.run([f.base, "HEAD"], undefined, undefined, path.join(f.repo, "docs")), false);
 });
 
-const deploymentScenarios = [
+type Push = "app" | "docs" | "undo docs" | "reverted docs" | "reverted app with docs";
+const deploymentScenarios: { name: string; pushes: Push[]; completion: number[]; published: number[] }[] = [
   { name: "app push followed by a docs push", pushes: ["app", "docs"], completion: [0, 1], published: [0] },
   { name: "two app pushes", pushes: ["app", "app"], completion: [0, 1], published: [1] },
   { name: "app, docs, then app pushes", pushes: ["app", "docs", "app"], completion: [0, 1, 2], published: [2] },
   { name: "out-of-order completion", pushes: ["app", "docs", "app"], completion: [2, 1, 0], published: [2] },
+  {
+    name: "separate docs pushes with an empty combined diff",
+    pushes: ["app", "docs", "undo docs"],
+    completion: [2, 1, 0],
+    published: [0],
+  },
+  { name: "a newer push with an empty net diff", pushes: ["app", "reverted docs"], completion: [1, 0], published: [1] },
+  {
+    name: "a newer push with a reverted app edit and a net docs change",
+    pushes: ["app", "reverted app with docs"],
+    completion: [1, 0],
+    published: [0],
+  },
 ];
 
-function pushedRevisions(f: ReturnType<typeof fixture>, pushes: string[]) {
+function pushedRevisions(f: ReturnType<typeof fixture>, pushes: Push[]) {
   let before = f.base;
   return pushes.map((kind, index) => {
-    f.write(kind === "app" ? "src/app.ts" : "docs/updates.md", `Change ${index}\n`);
+    const content = `Change ${index}\n`;
+    if (kind === "app") f.write("src/app.ts", content);
+    if (kind === "docs") f.write("docs/updates.md", content);
+    if (kind === "undo docs") f.git("restore", "--source", f.base, "docs/updates.md");
+    if (kind === "reverted docs" || kind === "reverted app with docs") {
+      const file = kind === "reverted docs" ? "README.md" : "src/app.ts";
+      f.write(file, content);
+      f.commit();
+      f.git("restore", "--source", before, file);
+      if (kind === "reverted app with docs") f.write("docs/updates.md", content);
+    }
     const sha = f.commit();
     const docs = f.push(before, sha);
-    assert.equal(docs, kind === "docs");
+    assert.equal(docs, kind === "docs" || kind === "undo docs" || kind === "reverted app with docs");
+    const revision = { before, sha, docs };
     before = sha;
-    return { sha, docs };
+    return revision;
   });
 }
 
-const eligibility = (f: ReturnType<typeof fixture>, base: string, head: string) =>
-  execFileSync(process.execPath, [script, "--deploy", base, head], { cwd: f.repo, encoding: "utf8" });
+function pushApi(f: ReturnType<typeof fixture>, revisions: { before: string; sha: string }[]) {
+  const bin = path.resolve(f.repo, "../bin");
+  fs.mkdirSync(bin);
+  const mock = path.join(bin, "github.mjs");
+  fs.writeFileSync(path.join(bin, "gh"), '#!/bin/sh\nexec "$TEST_NODE" "$TEST_GITHUB" "$@"\n', { mode: 0o755 });
+  fs.writeFileSync(
+    mock,
+    `import assert from "node:assert/strict";
+const [command, endpoint] = process.argv.slice(2);
+assert.equal(command, "api");
+const url = new URL(endpoint, "https://api.github.com/");
+const revisions = JSON.parse(process.env.TEST_PUSHES);
+const repo = "/repos/owner/repo";
+if (url.pathname === repo + "/actions/workflows/ci.yml/runs") {
+  assert.equal(url.searchParams.get("branch"), "main");
+  assert.equal(url.searchParams.get("event"), "push");
+  const index = revisions.findIndex(push => push.sha === url.searchParams.get("head_sha"));
+  assert.ok(index >= 0, "expected a recorded push head");
+  console.log(JSON.stringify({ workflow_runs: [{ check_suite_id: index + 1 }] }));
+} else {
+  assert.ok(url.pathname.startsWith(repo + "/check-suites/"));
+  const { before, sha } = revisions[Number(url.pathname.split("/").at(-1)) - 1];
+  console.log(JSON.stringify({ before, after: sha, head_branch: "main" }));
+}`,
+  );
+  return {
+    PATH: `${bin}${path.delimiter}${process.env.PATH}`,
+    GITHUB_REPOSITORY: "owner/repo",
+    TEST_NODE: process.execPath,
+    TEST_GITHUB: mock,
+    TEST_PUSHES: JSON.stringify(revisions),
+  };
+}
+
+const eligibility = (f: ReturnType<typeof fixture>, base: string, head: string, api: NodeJS.ProcessEnv) =>
+  execFileSync(process.execPath, [script, "--deploy", base, head], {
+    cwd: f.repo,
+    encoding: "utf8",
+    env: { ...process.env, ...api },
+  });
 
 for (const { name, pushes, completion, published } of deploymentScenarios) {
   test(`deploy scope handles ${name}`, t => {
     const f = fixture(t);
     const revisions = pushedRevisions(f, pushes);
+    const api = pushApi(f, revisions);
     const live = revisions.at(-1)?.sha ?? f.base;
     for (const index of completion) {
       const { sha, docs } = revisions[index];
-      if (!docs) assert.equal(eligibility(f, sha, live), `deploy=${published.includes(index)}\n`);
+      if (!docs) assert.equal(eligibility(f, sha, live, api), `deploy=${published.includes(index)}\n`);
     }
   });
 }
 
-test("deploy scope checks each main commit and distinguishes a revert from docs-only history", t => {
-  const f = fixture(t);
-  const [{ sha: app }] = pushedRevisions(f, ["app"]);
-  f.write("src/app.ts", "Changed again\n");
-  f.commit();
-  f.git("restore", "--source", app, "src/app.ts");
-  f.write("docs/revert.md");
-  const head = f.commit();
-  assert.equal(f.push(app, head), true, "endpoint diff alone sees only Markdown");
-  assert.equal(eligibility(f, app, head), "deploy=false\n");
-});
-
-test("deploy scope checks docs merges against their first parent on main", t => {
+test("deploy scope uses the main push range for a docs merge", t => {
   const f = fixture(t);
   const [{ sha: app }] = pushedRevisions(f, ["app"]);
   f.git("checkout", "-b", "docs", f.base);
@@ -268,8 +320,9 @@ test("deploy scope checks docs merges against their first parent on main", t => 
   const docs = f.commit();
   f.git("checkout", "main");
   f.git("merge", "--no-ff", "docs", "-m", "Merge docs");
-  assert.equal(eligibility(f, app, "main"), "deploy=true\n");
-  assert.equal(eligibility(f, docs, "main"), "deploy=false\n", "only a main revision can publish");
+  const api = pushApi(f, [{ before: app, sha: f.git("rev-parse", "main") }]);
+  assert.equal(eligibility(f, app, "main", api), "deploy=true\n");
+  assert.equal(eligibility(f, docs, "main", api), "deploy=false\n", "only a main push head can publish");
 });
 
 interface Step {
@@ -457,6 +510,8 @@ const [checkout, setup, current, deployment] = deploy.steps;
 test("Pages deploys one at a time and checks main after checking out the artifact revision", () => {
   assert.deepEqual(deploy.concurrency, { group: "pages-deploy", queue: "max" });
   assert.equal(deploy.permissions?.contents, "read");
+  assert.equal(deploy.permissions?.actions, "read");
+  assert.equal(deploy.permissions?.checks, "read");
   assert.ok(checkout.uses?.startsWith("actions/checkout@"));
   assert.deepEqual(checkout.with, { "fetch-depth": 0 });
   assert.ok(setup.uses?.startsWith("actions/setup-node@"));
@@ -468,7 +523,7 @@ test("Pages deploys one at a time and checks main after checking out the artifac
   assert.equal(deployment.if, "steps.current.outputs.deploy == 'true'");
 });
 
-function runDeployGuard(f: ReturnType<typeof fixture>, sha: string) {
+function runDeployGuard(f: ReturnType<typeof fixture>, sha: string, api: NodeJS.ProcessEnv = {}) {
   assert.ok(current.run);
   f.git("checkout", "--detach", sha);
   f.write("scripts/check-scope.mjs", fs.readFileSync(script, "utf8"));
@@ -476,7 +531,7 @@ function runDeployGuard(f: ReturnType<typeof fixture>, sha: string) {
   fs.writeFileSync(output, "");
   const result: SpawnSyncReturns<string> = spawnSync("bash", ["-e", "-c", `node() { "$NODE" "$@"; }\n${current.run}`], {
     cwd: f.repo,
-    env: { ...process.env, NODE: process.execPath, GITHUB_SHA: sha, GITHUB_OUTPUT: output },
+    env: { ...process.env, ...api, NODE: process.execPath, GITHUB_SHA: sha, GITHUB_OUTPUT: output },
     encoding: "utf8",
   });
   assert.ifError(result.error);
@@ -487,13 +542,14 @@ for (const { name, pushes, completion, published } of deploymentScenarios) {
   test(`Pages workflow handles ${name}`, t => {
     const f = fixture(t);
     const revisions = pushedRevisions(f, pushes);
+    const api = pushApi(f, revisions);
     f.git("remote", "add", "origin", ".");
     const deployments = [];
     for (const index of completion) {
       const { sha, docs } = revisions[index];
       f.git("update-ref", "refs/remotes/origin/main", f.base); // stale checkout before the locked fetch
       if (!active(deploy.if, { docs: String(docs) })) continue;
-      const { result, output } = runDeployGuard(f, sha);
+      const { result, output } = runDeployGuard(f, sha, api);
       assert.equal(result.status, 0, result.stderr);
       assert.match(output, /^deploy=(true|false)\n$/);
       if (active(deployment.if, { docs: String(docs), publish: output.trim().split("=")[1] })) deployments.push(index);
@@ -506,6 +562,17 @@ test("Pages workflow fails before publication when the live main fetch fails", t
   const f = fixture(t);
   const { result, output } = runDeployGuard(f, f.base);
   assert.notEqual(result.status, 0);
+  assert.equal(output, "");
+});
+
+test("Pages workflow fails before publication when a push boundary is invalid", t => {
+  const f = fixture(t);
+  const [app, docs] = pushedRevisions(f, ["app", "docs"]);
+  f.git("remote", "add", "origin", ".");
+  const api = pushApi(f, [{ before: docs.sha, sha: docs.sha }]);
+  const { result, output } = runDeployGuard(f, app.sha, api);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /Invalid main push range/);
   assert.equal(output, "");
 });
 

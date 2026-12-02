@@ -157,6 +157,8 @@ jobs:
       group: pages-deploy
       queue: max
     permissions:
+      actions: read
+      checks: read
       contents: read
       pages: write
       id-token: write
@@ -172,6 +174,8 @@ jobs:
           node-version-file: .node-version
       # Check main after acquiring the deploy slot. Validation can finish out of commit order.
       - id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git fetch --no-tags origin refs/heads/main
           node scripts/check-scope.mjs --deploy "$GITHUB_SHA" FETCH_HEAD >> "$GITHUB_OUTPUT"
