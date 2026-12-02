@@ -841,6 +841,22 @@
       "vintage": "undated; retrieved2026",
       "retrievedOn": "2026-12-02",
       "publicationStatus": "final"
+    },
+    "p4-sc-ky-clark-credit": {
+      "label": "Clark County section 110.04, Winchester occupational tax credit",
+      "publisher": "Clark County via American Legal Publishing",
+      "url": "https://codelibrary.amlegal.com/codes/clarkcoky/latest/clarkco_ky/0-0-0-2967",
+      "vintage": "2024; 2025 code",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sc-ky-owensboro-return": {
+      "label": "Owensboro/Daviess Form E-1, county wage exclusion within Owensboro",
+      "publisher": "City of Owensboro and Daviess County Fiscal Court",
+      "url": "https://cms2.revize.com/revize/owensboroky/Documents/Departments/Finance/Occupational%20Net%20Profit%20License%20Fee%20Forms/E-1_Employer_Return_of_License_Fee_Withheld_2022.pdf",
+      "vintage": "2022; current form",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
     }
   },
   "pins": [
@@ -1368,6 +1384,16 @@
       "source": "p4-sc-ky-city-wilmore",
       "path": "../../../../docs/verification/2026/sources/p4-sc-ky-city-wilmore.txt",
       "sha256": "3ef85626e87505fe5db027aec3fbee55eaeef233edf51fa2b7c0b93439a92b49"
+    },
+    {
+      "path": "../../../../docs/verification/2026/sources/p4-sc-ky-clark-credit.txt",
+      "sha256": "fe65cc7d94670753c6acd5b257f54fd3459da2e76c3e76cd53153934b51a8624",
+      "source": "p4-sc-ky-clark-credit"
+    },
+    {
+      "path": "../../../../docs/verification/2026/sources/p4-sc-ky-owensboro-return.txt",
+      "sha256": "b7d5c19c9e58c6e43a8aebcb7ef1a5bbb027bb6282316daf9d79aaaa93acaf99",
+      "source": "p4-sc-ky-owensboro-return"
     }
   ],
   "benchmark": {
@@ -1612,8 +1638,7 @@
       "areas": [
         {
           "id": "ky-county-013-place-51924",
-          "levyKeys": [],
-          "noLevySource": "p4-sc-ky-county-rates"
+          "levyKeys": ["ky-city-51924"]
         },
         {
           "id": "ky-county-013-place-61248",
@@ -7175,7 +7200,7 @@
       "areas": [
         {
           "id": "ky-county-049-place-83676",
-          "levyKeys": ["ky-county-049", "ky-city-83676"]
+          "levyKeys": ["ky-clark-winchester-credit", "ky-city-83676"]
         },
         {
           "id": "ky-county-049-remainder",
@@ -7291,7 +7316,7 @@
       "areas": [
         {
           "id": "ky-county-059-place-58620",
-          "levyKeys": ["ky-county-059", "ky-city-58620"]
+          "levyKeys": ["ky-daviess-owensboro-exclusion", "ky-city-58620"]
         },
         {
           "id": "ky-county-059-place-82830",
@@ -28998,6 +29023,84 @@
           {
             "from": 0,
             "rateFraction": 0.015
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "ky-city-51924",
+      "id": "ky-city-51924",
+      "component": "city",
+      "source": "p4-sc-ky-city-middlesboro",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wages with no deductions; Census place 51924 is Middlesborough, named Middlesboro in the municipal audit. Published 2% fixed rate carried to 2026 as an estimate.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.02
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "ky-clark-winchester-credit",
+      "id": "ky-county-049",
+      "component": "county",
+      "source": "p4-sc-ky-clark-credit",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 0,
+        "derivation": "Clark County section 110.04 credits Winchester occupational fees. At $75,000 wages earned wholly in Winchester, county preliminary tax = 75000 x 1.5% = $1125; city fee = 75000 x 2.15% = $1612.50; credit is limited to county liability, leaving max(0,1125-1612.50) = $0. Mixed city/unincorporated work requires a separate allocation outside this benchmark."
+      }
+    },
+    {
+      "key": "ky-daviess-owensboro-exclusion",
+      "id": "ky-county-059",
+      "component": "county",
+      "source": "p4-sc-ky-owensboro-return",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Daviess County wages earned outside Owensboro corporate limits; exclude wages earned within Owensboro."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 0,
+        "baseSource": "p4-sc-ky-owensboro-return",
+        "baseDerivation": "Form E-1 instructions, page 2, Column B line 2: subtract compensation earned in Owensboro. Benchmark wages are wholly earned within Owensboro, so county base = $75000 - $75000 = $0; 1% county tax is $0. City remains $75000 x 1.78% = $1335.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
           }
         ],
         "fixedAnnualAmount": 0,

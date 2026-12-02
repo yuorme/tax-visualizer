@@ -1420,3 +1420,66 @@ p4-sc-ok-adoption-law:
   vintage: "2025"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-sc-irs-salt-worksheet:
+  label: IRS Schedule A state and local tax deduction worksheet, lines 7-10
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/instructions/i1040sca
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-irs-filing-chart-a:
+  label: Publication 4012 Chart A, 2026 federal filing requirements
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-pdf/p4012.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-sgo-law:
+  label: Alabama Act 2023-418, section 16-6D-9, scholarship donation limits
+  publisher: Alabama Legislature
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2024/10/Act2023-418.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-pathways-2026:
+  label: Louisiana Pathways published 2026 teacher and director credit levels
+  publisher: Northwestern State University of Louisiana
+  url: https://www.nsula.edu/pathways/louisiana-workforce-child-care-tax-credit/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-firearm-law:
+  label: Louisiana RS 47:297.24, firearm safety device credit
+  publisher: Louisiana Legislature
+  url: https://www.legis.la.gov/legis/LawPrint.aspx?d=1336833
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-roof-law:
+  label: Louisiana RS 47:6044, nonrefundable fortified roof credit
+  publisher: Louisiana Legislature
+  url: https://www.legis.la.gov/legis/Law.aspx?d=1430356
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ms-pregnancy-law:
+  label: Mississippi SB 3124, 2026 individual pregnancy-resource credit eligibility
+  publisher: Mississippi Legislature
+  url: https://billstatus.ls.state.ms.us/documents/2026/pdf/SB/3100-3199/SB3124SG.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-clark-credit:
+  label: Clark County section 110.04, Winchester occupational tax credit
+  publisher: Clark County via American Legal Publishing
+  url: https://codelibrary.amlegal.com/codes/clarkcoky/latest/clarkco_ky/0-0-0-2967
+  vintage: 2024; 2025 code
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-owensboro-return:
+  label: Owensboro/Daviess Form E-1, county wage exclusion within Owensboro
+  publisher: City of Owensboro and Daviess County Fiscal Court
+  url: https://cms2.revize.com/revize/owensboroky/Documents/Departments/Finance/Occupational%20Net%20Profit%20License%20Fee%20Forms/E-1_Employer_Return_of_License_Fee_Withheld_2022.pdf
+  vintage: 2022; current form
+  retrievedOn: 2026-12-02
+  publicationStatus: final

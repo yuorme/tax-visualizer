@@ -488,7 +488,7 @@ localIncome:
   status: available
   countyEffectivePercentOfGross:
     status: available
-    value: 1.1771697731110216
+    value: 1.1575983249415076
     unit: percent
     evidence: &a8
       sources:
@@ -541,6 +541,7 @@ localIncome:
         - p4-sc-ky-city-marion
         - p4-sc-ky-city-mayfield
         - p4-sc-ky-city-mckee
+        - p4-sc-ky-city-middlesboro
         - p4-sc-ky-city-middletown
         - p4-sc-ky-city-midway
         - p4-sc-ky-city-millersburg
@@ -572,6 +573,7 @@ localIncome:
         - p4-sc-ky-city-west-point
         - p4-sc-ky-city-whitesville
         - p4-sc-ky-city-wilmore
+        - p4-sc-ky-clark-credit
         - p4-sc-ky-county-rates
         - p4-sc-ky-elizabethtown
         - p4-sc-ky-elsmere
@@ -582,6 +584,7 @@ localIncome:
         - p4-sc-ky-murray
         - p4-sc-ky-nfc-cities
         - p4-sc-ky-nfc-counties
+        - p4-sc-ky-owensboro-return
         - p4-sc-ky-population
         - p4-sc-ky-school-2025
         - p4-sc-ky-school-2026
@@ -589,7 +592,8 @@ localIncome:
         - p4-sc-ky-university-payroll
         - p4-sc-ky-winchester
         - p4-sc-local-method
-      vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+      vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+        retrieved2026
       basis: derived
       estimated: true
       derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -601,12 +605,12 @@ localIncome:
         once; Basic is their sum.
   cityEffectivePercentOfGross:
     status: available
-    value: 0.48423479710763456
+    value: 0.4880447641481202
     unit: percent
     evidence: *a8
   basicEffectivePercentOfGross:
     status: available
-    value: 1.6614045702186562
+    value: 1.6456430890896279
     unit: percent
     evidence: *a8
   benchmark:
@@ -1032,6 +1036,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -1063,6 +1068,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -1073,6 +1079,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -1080,7 +1087,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -1405,6 +1413,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -1436,6 +1445,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -1446,6 +1456,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -1453,7 +1464,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -1840,6 +1852,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -1871,6 +1884,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -1881,6 +1895,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -1888,7 +1903,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -1942,10 +1958,63 @@ localIncome:
           evidence: *a24
         cityAnnualTaxAtBenchmark:
           status: available
-          value: 0
+          value: 1500
           unit: USD/year
           evidence: *a24
-        levies: []
+        levies:
+          - id: ky-city-51924
+            component: city
+            onlyAboveBenchmark: false
+            statutoryBase:
+              kind: gross-wages
+              definition: Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions.
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            evidence:
+              sources:
+                - p4-sc-ky-city-middlesboro
+                - p4-sc-local-method
+              vintage: 2026; undated; retrieved2026
+              basis: derived
+              estimated: true
+              derivation: Selected $75,000 gross wages with no deductions; Census place 51924 is Middlesborough, named
+                Middlesboro in the municipal audit. Published 2% fixed rate carried to 2026 as an estimate.
+                Base 75000; marginal brackets [{"from":0,"rateFraction":0.02}]; add annual fixed 0, subtract
+                nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
+                worksheet for other timing or statutory rounding.
+            annualTaxAtBenchmark:
+              status: available
+              value: 1500
+              unit: USD/year
+              evidence:
+                sources:
+                  - p4-sc-ky-city-middlesboro
+                  - p4-sc-local-method
+                vintage: 2026; undated; retrieved2026
+                basis: derived
+                estimated: true
+                derivation: Selected $75,000 gross wages with no deductions; Census place 51924 is Middlesborough, named
+                  Middlesboro in the municipal audit. Published 2% fixed rate carried to 2026 as an estimate.
+                  Base 75000; marginal brackets [{"from":0,"rateFraction":0.02}]; add annual fixed 0, subtract
+                  nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
+                  worksheet for other timing or statutory rounding.
+            effectivePercentOfGross:
+              status: available
+              value: 2
+              unit: percent
+              evidence:
+                sources:
+                  - p4-sc-ky-city-middlesboro
+                  - p4-sc-local-method
+                vintage: 2026; undated; retrieved2026
+                basis: derived
+                estimated: true
+                derivation: Selected $75,000 gross wages with no deductions; Census place 51924 is Middlesborough, named
+                  Middlesboro in the municipal audit. Published 2% fixed rate carried to 2026 as an estimate.
+                  Base 75000; marginal brackets [{"from":0,"rateFraction":0.02}]; add annual fixed 0, subtract
+                  nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
+                  worksheet for other timing or statutory rounding. Period liability 1500 / gross 75000 × 100.
       - id: ky-county-013-place-61248
         residents:
           status: available
@@ -2350,6 +2419,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -2381,6 +2451,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -2391,6 +2462,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -2398,7 +2470,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -2956,6 +3029,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -2987,6 +3061,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -2997,6 +3072,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -3004,7 +3080,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -3511,6 +3588,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -3542,6 +3620,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -3552,6 +3631,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -3559,7 +3639,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -3924,6 +4005,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -3955,6 +4037,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -3965,6 +4048,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -3972,7 +4056,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -4237,6 +4322,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -4268,6 +4354,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -4278,6 +4365,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -4285,7 +4373,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -4592,6 +4681,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -4623,6 +4713,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -4633,6 +4724,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -4640,7 +4732,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -5003,6 +5096,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -5034,6 +5128,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -5044,6 +5139,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -5051,7 +5147,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -5535,6 +5632,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -5566,6 +5664,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -5576,6 +5675,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -5583,7 +5683,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -6070,6 +6171,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -6101,6 +6203,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -6111,6 +6214,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -6118,7 +6222,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -6596,6 +6701,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -6627,6 +6733,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -6637,6 +6744,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -6644,7 +6752,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -6964,6 +7073,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -6995,6 +7105,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -7005,6 +7116,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -7012,7 +7124,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -7361,6 +7474,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -7392,6 +7506,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -7402,6 +7517,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -7409,7 +7525,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -7683,6 +7800,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -7714,6 +7832,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -7724,6 +7843,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -7731,7 +7851,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -7750,7 +7871,7 @@ localIncome:
           evidence: *a79
         countyAnnualTaxAtBenchmark:
           status: available
-          value: 1125
+          value: 0
           unit: USD/year
           evidence: *a79
         cityAnnualTaxAtBenchmark:
@@ -7819,17 +7940,38 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a73
+            evidence: &kyFix1
+              sources:
+                - p4-sc-ky-clark-credit
+                - p4-sc-local-method
+              vintage: 2024; 2025 code; 2026
+              basis: derived
+              estimated: true
+              derivation: Clark County section 110.04 credits Winchester occupational fees. At $75,000 wages earned wholly
+                in Winchester, county preliminary tax = 75000 x 1.5% = $1125; city fee = 75000 x 2.15% =
+                $1612.50; credit is limited to county liability, leaving max(0,1125-1612.50) = $0. Mixed
+                city/unincorporated work requires a separate allocation outside this benchmark.
             annualTaxAtBenchmark:
               status: available
-              value: 1125
+              value: 0
               unit: USD/year
-              evidence: *a73
+              evidence: *kyFix1
             effectivePercentOfGross:
               status: available
-              value: 1.5
+              value: 0
               unit: percent
-              evidence: *a17
+              evidence:
+                sources:
+                  - p4-sc-ky-clark-credit
+                  - p4-sc-local-method
+                vintage: 2024; 2025 code; 2026
+                basis: derived
+                estimated: true
+                derivation: Clark County section 110.04 credits Winchester occupational fees. At $75,000 wages earned wholly
+                  in Winchester, county preliminary tax = 75000 x 1.5% = $1125; city fee = 75000 x 2.15% =
+                  $1612.50; credit is limited to county liability, leaving max(0,1125-1612.50) = $0. Mixed
+                  city/unincorporated work requires a separate allocation outside this benchmark. Period
+                  liability 0 / gross 75000 × 100.
       - id: ky-county-049-remainder
         residents:
           status: available
@@ -8076,6 +8218,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -8107,6 +8250,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -8117,6 +8261,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -8124,7 +8269,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -8467,7 +8613,7 @@ localIncome:
           evidence: *a81
         countyAnnualTaxAtBenchmark:
           status: available
-          value: 750
+          value: 0
           unit: USD/year
           evidence: *a81
         cityAnnualTaxAtBenchmark:
@@ -8531,22 +8677,47 @@ localIncome:
             component: county
             onlyAboveBenchmark: false
             statutoryBase:
-              kind: gross-wages
-              definition: Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions.
+              kind: local-taxable-income
+              definition: Daviess County wages earned outside Owensboro corporate limits; exclude wages earned within
+                Owensboro.
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a75
+            evidence: &kyFix2
+              sources:
+                - p4-sc-ky-owensboro-return
+                - p4-sc-local-method
+              vintage: 2022; current form; 2026
+              basis: derived
+              estimated: true
+              derivation: 'Form E-1 instructions, page 2, Column B line 2: subtract compensation earned in Owensboro.
+                Benchmark wages are wholly earned within Owensboro, so county base = $75000 - $75000 = $0; 1%
+                county tax is $0. City remains $75000 x 1.78% = $1335. Base 0; marginal brackets
+                [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                statutory rounding.'
             annualTaxAtBenchmark:
               status: available
-              value: 750
+              value: 0
               unit: USD/year
-              evidence: *a75
+              evidence: *kyFix2
             effectivePercentOfGross:
               status: available
-              value: 1
+              value: 0
               unit: percent
-              evidence: *a14
+              evidence:
+                sources:
+                  - p4-sc-ky-owensboro-return
+                  - p4-sc-local-method
+                vintage: 2022; current form; 2026
+                basis: derived
+                estimated: true
+                derivation: 'Form E-1 instructions, page 2, Column B line 2: subtract compensation earned in Owensboro.
+                  Benchmark wages are wholly earned within Owensboro, so county base = $75000 - $75000 = $0;
+                  1% county tax is $0. City remains $75000 x 1.78% = $1335. Base 0; marginal brackets
+                  [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                  at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                  statutory rounding. Period liability 0 / gross 75000 × 100.'
       - id: ky-county-059-place-82830
         residents:
           status: available
@@ -8728,6 +8899,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -8759,6 +8931,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -8769,6 +8942,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -8776,7 +8950,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -9079,6 +9254,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -9110,6 +9286,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -9120,6 +9297,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -9127,7 +9305,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -9514,6 +9693,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -9545,6 +9725,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -9555,6 +9736,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -9562,7 +9744,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -9929,6 +10112,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -9960,6 +10144,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -9970,6 +10155,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -9977,7 +10163,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -10331,6 +10518,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -10362,6 +10550,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -10372,6 +10561,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -10379,7 +10569,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -10810,6 +11001,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -10841,6 +11033,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -10851,6 +11044,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -10858,7 +11052,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -11325,6 +11520,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -11356,6 +11552,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -11366,6 +11563,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -11373,7 +11571,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -11636,6 +11835,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -11667,6 +11867,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -11677,6 +11878,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -11684,7 +11886,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -12031,6 +12234,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -12062,6 +12266,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -12072,6 +12277,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -12079,7 +12285,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -12415,6 +12622,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -12446,6 +12654,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -12456,6 +12665,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -12463,7 +12673,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -12757,6 +12968,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -12788,6 +13000,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -12798,6 +13011,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -12805,7 +13019,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -13121,6 +13336,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -13152,6 +13368,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -13162,6 +13379,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -13169,7 +13387,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -13651,6 +13870,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -13682,6 +13902,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -13692,6 +13913,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -13699,7 +13921,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -13942,6 +14165,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -13973,6 +14197,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -13983,6 +14208,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -13990,7 +14216,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -14344,6 +14571,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -14375,6 +14603,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -14385,6 +14614,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -14392,7 +14622,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -14792,6 +15023,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -14823,6 +15055,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -14833,6 +15066,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -14840,7 +15074,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -15249,6 +15484,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -15280,6 +15516,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -15290,6 +15527,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -15297,7 +15535,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -15627,6 +15866,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -15658,6 +15898,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -15668,6 +15909,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -15675,7 +15917,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -15989,6 +16232,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -16020,6 +16264,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -16030,6 +16275,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -16037,7 +16283,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -16362,6 +16609,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -16393,6 +16641,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -16403,6 +16652,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -16410,7 +16660,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -16740,6 +16991,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -16771,6 +17023,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -16781,6 +17034,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -16788,7 +17042,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -17153,6 +17408,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -17184,6 +17440,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -17194,6 +17451,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -17201,7 +17459,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -17577,6 +17836,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -17608,6 +17868,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -17618,6 +17879,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -17625,7 +17887,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -18006,6 +18269,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -18037,6 +18301,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -18047,6 +18312,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -18054,7 +18320,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -18368,6 +18635,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -18399,6 +18667,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -18409,6 +18678,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -18416,7 +18686,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -18761,6 +19032,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -18792,6 +19064,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -18802,6 +19075,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -18809,7 +19083,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -19190,6 +19465,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -19221,6 +19497,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -19231,6 +19508,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -19238,7 +19516,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -19603,6 +19882,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -19634,6 +19914,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -19644,6 +19925,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -19651,7 +19933,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -19976,6 +20259,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -20007,6 +20291,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -20017,6 +20302,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -20024,7 +20310,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -20460,6 +20747,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -20491,6 +20779,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -20501,6 +20790,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -20508,7 +20798,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -21149,6 +21440,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -21180,6 +21472,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -21190,6 +21483,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -21197,7 +21491,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -21648,6 +21943,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -21679,6 +21975,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -21689,6 +21986,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -21696,7 +21994,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -22181,6 +22480,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -22212,6 +22512,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -22222,6 +22523,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -22229,7 +22531,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -22597,6 +22900,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -22628,6 +22932,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -22638,6 +22943,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -22645,7 +22951,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -22917,6 +23224,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -22948,6 +23256,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -22958,6 +23267,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -22965,7 +23275,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -23230,6 +23541,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -23261,6 +23573,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -23271,6 +23584,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -23278,7 +23592,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -23578,6 +23893,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -23609,6 +23925,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -23619,6 +23936,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -23626,7 +23944,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -24019,6 +24338,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -24050,6 +24370,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -24060,6 +24381,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -24067,7 +24389,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -24514,6 +24837,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -24545,6 +24869,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -24555,6 +24880,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -24562,7 +24888,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -24989,6 +25316,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -25020,6 +25348,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -25030,6 +25359,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -25037,7 +25367,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -25360,6 +25691,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -25391,6 +25723,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -25401,6 +25734,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -25408,7 +25742,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -25742,6 +26077,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -25773,6 +26109,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -25783,6 +26120,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -25790,7 +26128,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -26170,6 +26509,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -26201,6 +26541,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -26211,6 +26552,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -26218,7 +26560,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -26692,6 +27035,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -26723,6 +27067,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -26733,6 +27078,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -26740,7 +27086,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -27167,6 +27514,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -27198,6 +27546,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -27208,6 +27557,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -27215,7 +27565,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -27540,6 +27891,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -27571,6 +27923,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -27581,6 +27934,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -27588,7 +27942,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -28006,6 +28361,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -28037,6 +28393,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -28047,6 +28404,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -28054,7 +28412,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -28510,6 +28869,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -28541,6 +28901,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -28551,6 +28912,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -28558,7 +28920,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -28732,6 +29095,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -28763,6 +29127,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -28773,6 +29138,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -28780,7 +29146,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -29205,6 +29572,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -29236,6 +29604,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -29246,6 +29615,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -29253,7 +29623,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -29689,6 +30060,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -29720,6 +30092,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -29730,6 +30103,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -29737,7 +30111,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -30033,6 +30408,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -30064,6 +30440,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -30074,6 +30451,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -30081,7 +30459,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -30273,6 +30652,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -30304,6 +30684,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -30314,6 +30695,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -30321,7 +30703,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -30657,6 +31040,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -30688,6 +31072,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -30698,6 +31083,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -30705,7 +31091,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -31141,6 +31528,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -31172,6 +31560,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -31182,6 +31571,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -31189,7 +31579,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -31572,6 +31963,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -31603,6 +31995,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -31613,6 +32006,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -31620,7 +32014,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -32035,6 +32430,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -32066,6 +32462,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -32076,6 +32473,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -32083,7 +32481,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -32534,6 +32933,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -32565,6 +32965,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -32575,6 +32976,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -32582,7 +32984,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -33036,6 +33439,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -33067,6 +33471,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -33077,6 +33482,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -33084,7 +33490,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -33575,6 +33982,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -33606,6 +34014,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -33616,6 +34025,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -33623,7 +34033,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -34110,6 +34521,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -34141,6 +34553,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -34151,6 +34564,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -34158,7 +34572,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -34476,6 +34891,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -34507,6 +34923,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -34517,6 +34934,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -34524,7 +34942,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -34798,6 +35217,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -34829,6 +35249,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -34839,6 +35260,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -34846,7 +35268,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -35300,6 +35723,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -35331,6 +35755,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -35341,6 +35766,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -35348,7 +35774,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -35723,6 +36150,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -35754,6 +36182,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -35764,6 +36193,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -35771,7 +36201,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -35945,6 +36376,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -35976,6 +36408,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -35986,6 +36419,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -35993,7 +36427,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
@@ -36429,6 +36864,7 @@ localIncome:
               - p4-sc-ky-city-marion
               - p4-sc-ky-city-mayfield
               - p4-sc-ky-city-mckee
+              - p4-sc-ky-city-middlesboro
               - p4-sc-ky-city-middletown
               - p4-sc-ky-city-midway
               - p4-sc-ky-city-millersburg
@@ -36460,6 +36896,7 @@ localIncome:
               - p4-sc-ky-city-west-point
               - p4-sc-ky-city-whitesville
               - p4-sc-ky-city-wilmore
+              - p4-sc-ky-clark-credit
               - p4-sc-ky-county-rates
               - p4-sc-ky-elizabethtown
               - p4-sc-ky-elsmere
@@ -36470,6 +36907,7 @@ localIncome:
               - p4-sc-ky-murray
               - p4-sc-ky-nfc-cities
               - p4-sc-ky-nfc-counties
+              - p4-sc-ky-owensboro-return
               - p4-sc-ky-population
               - p4-sc-ky-school-2025
               - p4-sc-ky-school-2026
@@ -36477,7 +36915,8 @@ localIncome:
               - p4-sc-ky-university-payroll
               - p4-sc-ky-winchester
               - p4-sc-local-method
-            vintage: 2020; 2021; 2023; 2025; 2025; operative2026; 2026; undated; retrieved2026
+            vintage: 2020; 2021; 2022; current form; 2023; 2024; 2025 code; 2025; 2025; operative2026; 2026; undated;
+              retrieved2026
             basis: derived
             estimated: true
             derivation: Within each county, preserve current place resident counts and assign county residents minus place

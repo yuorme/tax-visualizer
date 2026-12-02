@@ -1,6 +1,7 @@
 [
   {
     "name": "Adairville",
+    "placeId": "00298",
     "rate": 1.5,
     "source": "p4-sc-ky-city-adairville",
     "url": "https://web.sos.ky.gov/occupationaltaxes/8-16.pdf",
@@ -9,6 +10,7 @@
   },
   {
     "name": "Alexandria",
+    "placeId": "00802",
     "rate": 1.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -17,6 +19,7 @@
   },
   {
     "name": "Ashland",
+    "placeId": "02368",
     "rate": 2.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -25,6 +28,7 @@
   },
   {
     "name": "Auburn",
+    "placeId": "02638",
     "rate": 1.5,
     "source": "p4-sc-ky-city-auburn",
     "url": "https://auburn.ky.gov/forms/",
@@ -33,6 +37,7 @@
   },
   {
     "name": "Augusta",
+    "placeId": "02674",
     "rate": 1.25,
     "source": "p4-sc-ky-city-augusta",
     "url": "https://web.sos.ky.gov/occupationaltaxes/220-724.pdf",
@@ -41,6 +46,7 @@
   },
   {
     "name": "Barbourville",
+    "placeId": "03574",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -49,6 +55,7 @@
   },
   {
     "name": "Bardstown",
+    "placeId": "03628",
     "rate": 1,
     "source": "p4-sc-ky-city-bardstown",
     "url": "https://www.cityofbardstown.org/document_center/Licensing%20and%20Permits/Occupational%20License%20Fee%20Form.pdf",
@@ -57,6 +64,7 @@
   },
   {
     "name": "Bardwell",
+    "placeId": "03664",
     "rate": 0.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -65,6 +73,7 @@
   },
   {
     "name": "Beattyville",
+    "placeId": "04546",
     "rate": 1.0,
     "source": "p4-sc-ky-city-beattyville",
     "url": "https://web.sos.ky.gov/occupationaltaxes/214-860.pdf",
@@ -73,6 +82,7 @@
   },
   {
     "name": "Bellevue",
+    "placeId": "05446",
     "rate": 2.5,
     "source": "p4-sc-ky-city-bellevue",
     "url": "https://web.sos.ky.gov/occupationaltaxes/12-27.pdf",
@@ -81,6 +91,7 @@
   },
   {
     "name": "Benton",
+    "placeId": "05824",
     "rate": 0.6,
     "source": "p4-sc-ky-city-benton-current",
     "url": "https://benton.ky.gov/Forms1/Earnings%20Tax%20Application.pdf",
@@ -89,6 +100,7 @@
   },
   {
     "name": "Berea",
+    "placeId": "05842",
     "rate": 2.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -97,6 +109,7 @@
   },
   {
     "name": "Bowling Green",
+    "placeId": "08902",
     "rate": 1.85,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -105,6 +118,7 @@
   },
   {
     "name": "Brandenburg",
+    "placeId": "09226",
     "rate": 0.333,
     "source": "p4-sc-ky-city-brandenburg",
     "url": "https://web.sos.ky.gov/occupationaltaxes/244-1328.pdf",
@@ -113,6 +127,7 @@
   },
   {
     "name": "Brodhead",
+    "placeId": "09838",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -121,6 +136,7 @@
   },
   {
     "name": "Bromley",
+    "placeId": "09856",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -129,6 +145,7 @@
   },
   {
     "name": "Brooksville",
+    "placeId": "10000",
     "rate": 1.75,
     "source": "p4-sc-ky-city-brooksville",
     "url": "https://web.sos.ky.gov/occupationaltaxes/23-59.pdf",
@@ -137,6 +154,7 @@
   },
   {
     "name": "Brownsville",
+    "placeId": "10324",
     "rate": 1.0,
     "source": "p4-sc-ky-city-brownsville",
     "url": "https://web.sos.ky.gov/occupationaltaxes/22-56.pdf",
@@ -145,6 +163,7 @@
   },
   {
     "name": "Burkesville",
+    "placeId": "11098",
     "rate": 2.0,
     "source": "p4-sc-ky-city-burkesville",
     "url": "https://web.sos.ky.gov/occupationaltaxes/176-565.pdf",
@@ -153,6 +172,7 @@
   },
   {
     "name": "Cadiz",
+    "placeId": "11692",
     "rate": 1.9,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -161,6 +181,7 @@
   },
   {
     "name": "Calvert City",
+    "placeId": "12016",
     "rate": 0.5,
     "source": "p4-sc-ky-city-calvert-city",
     "url": "https://web.sos.ky.gov/occupationaltaxes/27-72.pdf",
@@ -169,6 +190,7 @@
   },
   {
     "name": "Camargo",
+    "placeId": "12052",
     "rate": 2,
     "source": "p4-sc-ky-city-camargo",
     "url": "https://camargo.ky.gov/Documents/camargo-quarterly-tax-return.pdf",
@@ -177,6 +199,7 @@
   },
   {
     "name": "Campbellsville",
+    "placeId": "12160",
     "rate": 1.5,
     "source": "p4-sc-ky-city-campbellsville",
     "url": "https://web.sos.ky.gov/occupationaltaxes/32-1394.pdf",
@@ -185,6 +208,7 @@
   },
   {
     "name": "Carlisle",
+    "placeId": "12898",
     "rate": 1.0,
     "source": "p4-sc-ky-city-carlisle",
     "url": "https://web.sos.ky.gov/occupationaltaxes/187-519.pdf",
@@ -193,6 +217,7 @@
   },
   {
     "name": "Catlettsburg",
+    "placeId": "13420",
     "rate": 1.5,
     "source": "p4-sc-ky-city-catlettsburg",
     "url": "https://web.sos.ky.gov/occupationaltaxes/34-1063.pdf",
@@ -201,6 +226,7 @@
   },
   {
     "name": "Cave City",
+    "placeId": "13492",
     "rate": 2.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -209,6 +235,7 @@
   },
   {
     "name": "Clarkson",
+    "placeId": "15148",
     "rate": 1.2,
     "source": "p4-sc-ky-city-clarkson",
     "url": "https://web.sos.ky.gov/occupationaltaxes/216-690.pdf",
@@ -217,6 +244,7 @@
   },
   {
     "name": "Clay City",
+    "placeId": "15238",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -225,6 +253,7 @@
   },
   {
     "name": "Clinton",
+    "placeId": "15742",
     "rate": 0.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -233,6 +262,7 @@
   },
   {
     "name": "Coal Run Village",
+    "placeId": "16110",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -241,6 +271,7 @@
   },
   {
     "name": "Cold Spring",
+    "placeId": "16372",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -249,6 +280,7 @@
   },
   {
     "name": "Columbia",
+    "placeId": "16750",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -257,6 +289,7 @@
   },
   {
     "name": "Corbin",
+    "placeId": "17362",
     "rate": 1.0,
     "source": "p4-sc-ky-city-corbin",
     "url": "https://web.sos.ky.gov/occupationaltaxes/203-616.pdf",
@@ -265,6 +298,7 @@
   },
   {
     "name": "Covington",
+    "placeId": "17848",
     "rate": 2.45,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -273,6 +307,7 @@
   },
   {
     "name": "Crab Orchard",
+    "placeId": "17956",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -281,6 +316,7 @@
   },
   {
     "name": "Crescent Springs",
+    "placeId": "18352",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -289,6 +325,7 @@
   },
   {
     "name": "Crestview Hills",
+    "placeId": "18442",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -297,6 +334,7 @@
   },
   {
     "name": "Cynthiana",
+    "placeId": "19432",
     "rate": 1.5,
     "source": "p4-sc-ky-city-cynthiana",
     "url": "https://web.sos.ky.gov/occupationaltaxes/188-520.pdf",
@@ -305,6 +343,7 @@
   },
   {
     "name": "Danville",
+    "placeId": "19882",
     "rate": 1.9,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -313,6 +352,7 @@
   },
   {
     "name": "Dawson Springs",
+    "placeId": "20224",
     "rate": 1.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -321,6 +361,7 @@
   },
   {
     "name": "Dayton",
+    "placeId": "20350",
     "rate": 2.5,
     "source": "p4-sc-ky-city-dayton",
     "url": "https://daytonky.com/licenses/",
@@ -329,6 +370,7 @@
   },
   {
     "name": "Dry Ridge",
+    "placeId": "22582",
     "rate": 1.25,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -337,6 +379,7 @@
   },
   {
     "name": "Earlington",
+    "placeId": "23230",
     "rate": 1.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -345,6 +388,7 @@
   },
   {
     "name": "Eddyville",
+    "placeId": "23824",
     "rate": 1.5,
     "source": "p4-sc-ky-city-eddyville",
     "url": "https://web.sos.ky.gov/occupationaltaxes/48-129.pdf",
@@ -353,6 +397,7 @@
   },
   {
     "name": "Edgewood",
+    "placeId": "23932",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -361,6 +406,7 @@
   },
   {
     "name": "Edmonton",
+    "placeId": "23968",
     "rate": 1.5,
     "source": "p4-sc-ky-city-edmonton",
     "url": "https://web.sos.ky.gov/occupationaltaxes/51-601.pdf",
@@ -369,6 +415,7 @@
   },
   {
     "name": "Elizabethtown",
+    "placeId": "24274",
     "rate": 1.35,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -377,6 +424,7 @@
   },
   {
     "name": "Elkhorn City",
+    "placeId": "24382",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -385,6 +433,7 @@
   },
   {
     "name": "Elkton",
+    "placeId": "24400",
     "rate": 2.0,
     "source": "p4-sc-ky-city-elkton",
     "url": "https://web.sos.ky.gov/occupationaltaxes/53-1148.pdf",
@@ -393,6 +442,7 @@
   },
   {
     "name": "Elsmere",
+    "placeId": "24778",
     "rate": 1.25,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -401,6 +451,7 @@
   },
   {
     "name": "Eminence",
+    "placeId": "24904",
     "rate": 0.75,
     "source": "p4-sc-ky-city-eminence",
     "url": "https://web.sos.ky.gov/occupationaltaxes/58-163.pdf",
@@ -409,6 +460,7 @@
   },
   {
     "name": "Erlanger",
+    "placeId": "25300",
     "rate": 1.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -417,6 +469,7 @@
   },
   {
     "name": "Falmouth",
+    "placeId": "26434",
     "rate": 1.5,
     "source": "p4-sc-ky-city-falmouth",
     "url": "https://cityoffalmouth.com/occupational-and-payroll-tax/",
@@ -437,6 +490,7 @@
   },
   {
     "name": "Flemingsburg",
+    "placeId": "27856",
     "rate": 1.0,
     "source": "p4-sc-ky-city-flemingsburg",
     "url": "https://web.sos.ky.gov/occupationaltaxes/61-174.pdf",
@@ -445,6 +499,7 @@
   },
   {
     "name": "Florence",
+    "placeId": "27982",
     "rate": 2.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -453,6 +508,7 @@
   },
   {
     "name": "Fordsville",
+    "placeId": "28270",
     "rate": 1.25,
     "source": "p4-sc-ky-city-fordsville",
     "url": "https://web.sos.ky.gov/occupationaltaxes/233-1101.pdf",
@@ -461,6 +517,7 @@
   },
   {
     "name": "Fort Mitchell",
+    "placeId": "28558",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -469,6 +526,7 @@
   },
   {
     "name": "Fort Thomas",
+    "placeId": "28594",
     "rate": 1.25,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -477,6 +535,7 @@
   },
   {
     "name": "Fort Wright",
+    "placeId": "28612",
     "rate": 0.99,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -485,6 +544,7 @@
   },
   {
     "name": "Fountain Run",
+    "placeId": "28666",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -493,6 +553,7 @@
   },
   {
     "name": "Frankfort",
+    "placeId": "28900",
     "rate": 1.95,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -501,6 +562,7 @@
   },
   {
     "name": "Franklin",
+    "placeId": "28918",
     "rate": 1.0,
     "source": "p4-sc-ky-city-franklin",
     "url": "https://web.sos.ky.gov/occupationaltaxes/64-1352.pdf",
@@ -509,6 +571,7 @@
   },
   {
     "name": "Fulton",
+    "placeId": "29566",
     "rate": 2.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -517,6 +580,7 @@
   },
   {
     "name": "Gamaliel",
+    "placeId": "29872",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -525,6 +589,7 @@
   },
   {
     "name": "Georgetown",
+    "placeId": "30700",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -533,6 +598,7 @@
   },
   {
     "name": "Glasgow",
+    "placeId": "31114",
     "rate": 1.75,
     "source": "p4-sc-ky-city-glasgow",
     "url": "https://web.sos.ky.gov/occupationaltaxes/71-1228.pdf",
@@ -541,6 +607,7 @@
   },
   {
     "name": "Grayson",
+    "placeId": "32572",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -549,6 +616,7 @@
   },
   {
     "name": "Greensburg",
+    "placeId": "32968",
     "rate": 1.5,
     "source": "p4-sc-ky-city-greensburg",
     "url": "https://web.sos.ky.gov/occupationaltaxes/184-669.pdf",
@@ -557,6 +625,7 @@
   },
   {
     "name": "Greenup",
+    "placeId": "33004",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -565,6 +634,7 @@
   },
   {
     "name": "Guthrie",
+    "placeId": "33562",
     "rate": 2.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -573,6 +643,7 @@
   },
   {
     "name": "Harrodsburg",
+    "placeId": "34966",
     "rate": 1.5,
     "source": "p4-sc-ky-city-harrodsburg",
     "url": "https://web.sos.ky.gov/occupationaltaxes/73-1217.pdf",
@@ -581,6 +652,7 @@
   },
   {
     "name": "Hartford",
+    "placeId": "35020",
     "rate": 1.0,
     "source": "p4-sc-ky-city-hartford",
     "url": "https://web.sos.ky.gov/occupationaltaxes/193-548.pdf",
@@ -589,6 +661,7 @@
   },
   {
     "name": "Hazard",
+    "placeId": "35362",
     "rate": 1.25,
     "source": "p4-sc-ky-city-hazard",
     "url": "https://web.sos.ky.gov/occupationaltaxes/75-1205.pdf",
@@ -597,6 +670,7 @@
   },
   {
     "name": "Hebron Estates",
+    "placeId": "35545",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -605,6 +679,7 @@
   },
   {
     "name": "Henderson",
+    "placeId": "35866",
     "rate": 1.65,
     "source": "p4-sc-ky-city-henderson",
     "url": "https://web.sos.ky.gov/occupationaltaxes/76-1410.pdf",
@@ -613,6 +688,7 @@
   },
   {
     "name": "Hickman",
+    "placeId": "36298",
     "rate": 1.75,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -621,6 +697,7 @@
   },
   {
     "name": "Highland Heights",
+    "placeId": "36604",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -629,6 +706,7 @@
   },
   {
     "name": "Hillview",
+    "placeId": "36982",
     "rate": 1.8,
     "source": "p4-sc-ky-city-hillview",
     "url": "https://web.sos.ky.gov/occupationaltaxes/79-642.pdf",
@@ -637,6 +715,7 @@
   },
   {
     "name": "Hodgenville",
+    "placeId": "37396",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -645,6 +724,7 @@
   },
   {
     "name": "Hopkinsville",
+    "placeId": "37918",
     "rate": 1.95,
     "source": "p4-sc-ky-city-hopkinsville",
     "url": "https://web.sos.ky.gov/occupationaltaxes/81-1335.pdf",
@@ -653,6 +733,7 @@
   },
   {
     "name": "Horse Cave",
+    "placeId": "38008",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -661,6 +742,7 @@
   },
   {
     "name": "Independence",
+    "placeId": "39142",
     "rate": 1.25,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -669,6 +751,7 @@
   },
   {
     "name": "Irvington",
+    "placeId": "39664",
     "rate": 0.25,
     "source": "p4-sc-ky-city-irvington",
     "url": "https://web.sos.ky.gov/occupationaltaxes/242-1334.pdf",
@@ -677,6 +760,7 @@
   },
   {
     "name": "Jackson",
+    "placeId": "39952",
     "rate": 2.0,
     "source": "p4-sc-ky-city-jackson",
     "url": "https://web.sos.ky.gov/occupationaltaxes/182-506.pdf",
@@ -685,6 +769,7 @@
   },
   {
     "name": "Jamestown",
+    "placeId": "40114",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -693,6 +778,7 @@
   },
   {
     "name": "Jeffersontown",
+    "placeId": "40222",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -701,6 +787,7 @@
   },
   {
     "name": "Jeffersonville",
+    "placeId": "40240",
     "rate": 2.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -709,6 +796,7 @@
   },
   {
     "name": "Jenkins",
+    "placeId": "40312",
     "rate": 1.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -717,6 +805,7 @@
   },
   {
     "name": "Junction City",
+    "placeId": "41338",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -725,6 +814,7 @@
   },
   {
     "name": "La Grange",
+    "placeId": "43480",
     "rate": 1,
     "source": "p4-sc-ky-city-la-grange",
     "url": "https://www.lagrangeky.gov/codeenforcement",
@@ -734,6 +824,7 @@
   },
   {
     "name": "Lakeside Park",
+    "placeId": "43606",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -742,6 +833,7 @@
   },
   {
     "name": "Lancaster",
+    "placeId": "43840",
     "rate": 0.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -750,6 +842,7 @@
   },
   {
     "name": "Lebanon",
+    "placeId": "44344",
     "rate": 1.0,
     "source": "p4-sc-ky-city-lebanon",
     "url": "https://web.sos.ky.gov/occupationaltaxes/96-279.pdf",
@@ -758,6 +851,7 @@
   },
   {
     "name": "Lebanon Junction",
+    "placeId": "44362",
     "rate": 1.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -766,6 +860,7 @@
   },
   {
     "name": "Leitchfield",
+    "placeId": "44686",
     "rate": 1.2,
     "source": "p4-sc-ky-city-leitchfield",
     "url": "https://web.sos.ky.gov/occupationaltaxes/92-268.pdf",
@@ -774,6 +869,7 @@
   },
   {
     "name": "Lewisburg",
+    "placeId": "45064",
     "rate": 1.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -782,6 +878,7 @@
   },
   {
     "name": "Ludlow",
+    "placeId": "48378",
     "rate": 2.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -790,6 +887,7 @@
   },
   {
     "name": "Lyndon",
+    "placeId": "48558",
     "rate": 1.0,
     "source": "p4-sc-ky-city-lyndon",
     "url": "https://web.sos.ky.gov/occupationaltaxes/238-1161.pdf",
@@ -798,6 +896,7 @@
   },
   {
     "name": "Lynnview",
+    "placeId": "48648",
     "rate": 0,
     "source": "p4-sc-ky-city-lynnview",
     "url": "https://web.sos.ky.gov/occupationaltaxes/192-849.pdf",
@@ -807,6 +906,7 @@
   },
   {
     "name": "Madisonville",
+    "placeId": "49368",
     "rate": 2.5,
     "source": "p4-sc-ky-city-madisonville",
     "url": "https://web.sos.ky.gov/occupationaltaxes/103-1125.pdf",
@@ -815,6 +915,7 @@
   },
   {
     "name": "Marion",
+    "placeId": "50034",
     "rate": 1.5,
     "source": "p4-sc-ky-city-marion",
     "url": "https://web.sos.ky.gov/occupationaltaxes/104-1288.pdf",
@@ -823,6 +924,7 @@
   },
   {
     "name": "Martin",
+    "placeId": "50286",
     "rate": 1.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -831,6 +933,7 @@
   },
   {
     "name": "Mayfield",
+    "placeId": "50898",
     "rate": 1.9,
     "source": "p4-sc-ky-city-mayfield",
     "url": "https://web.sos.ky.gov/occupationaltaxes/108-791.pdf",
@@ -839,6 +942,7 @@
   },
   {
     "name": "Maysville",
+    "placeId": "51024",
     "rate": 1.99,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -847,6 +951,7 @@
   },
   {
     "name": "McKee",
+    "placeId": "49116",
     "rate": 1.0,
     "source": "p4-sc-ky-city-mckee",
     "url": "https://web.sos.ky.gov/occupationaltaxes/112-320.pdf",
@@ -855,6 +960,7 @@
   },
   {
     "name": "Middlesboro",
+    "placeId": "51924",
     "rate": 2.0,
     "source": "p4-sc-ky-city-middlesboro",
     "url": "https://web.sos.ky.gov/occupationaltaxes/117-332.pdf",
@@ -863,6 +969,7 @@
   },
   {
     "name": "Middletown",
+    "placeId": "51978",
     "rate": 1.0,
     "source": "p4-sc-ky-city-middletown",
     "url": "https://web.sos.ky.gov/occupationaltaxes/237-1157.pdf",
@@ -871,6 +978,7 @@
   },
   {
     "name": "Midway",
+    "placeId": "52140",
     "rate": 2.0,
     "source": "p4-sc-ky-city-midway",
     "url": "https://web.sos.ky.gov/occupationaltaxes/116-330.pdf",
@@ -879,6 +987,7 @@
   },
   {
     "name": "Millersburg",
+    "placeId": "52302",
     "rate": 1.0,
     "source": "p4-sc-ky-city-millersburg",
     "url": "https://web.sos.ky.gov/occupationaltaxes/118-335.pdf",
@@ -887,6 +996,7 @@
   },
   {
     "name": "Morehead",
+    "placeId": "53418",
     "rate": 1.5,
     "source": "p4-sc-ky-city-morehead",
     "url": "https://web.sos.ky.gov/occupationaltaxes/121-677.pdf",
@@ -895,6 +1005,7 @@
   },
   {
     "name": "Morgantown",
+    "placeId": "53490",
     "rate": 2.0,
     "source": "p4-sc-ky-city-morgantown",
     "url": "https://web.sos.ky.gov/occupationaltaxes/122-344.pdf",
@@ -903,6 +1014,7 @@
   },
   {
     "name": "Mount Olivet",
+    "placeId": "53976",
     "rate": 2.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -911,6 +1023,7 @@
   },
   {
     "name": "Mount Sterling",
+    "placeId": "54084",
     "rate": 2.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -919,6 +1032,7 @@
   },
   {
     "name": "Mount Vernon",
+    "placeId": "54174",
     "rate": 1.0,
     "source": "p4-sc-ky-city-mount-vernon",
     "url": "https://web.sos.ky.gov/occupationaltaxes/123-346.pdf",
@@ -927,6 +1041,7 @@
   },
   {
     "name": "Mount Washington",
+    "placeId": "54228",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -935,6 +1050,7 @@
   },
   {
     "name": "Muldraugh",
+    "placeId": "54480",
     "rate": 1.75,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -943,6 +1059,7 @@
   },
   {
     "name": "Munfordville",
+    "placeId": "54570",
     "rate": 0.75,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -951,6 +1068,7 @@
   },
   {
     "name": "Murray",
+    "placeId": "54642",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -959,6 +1077,7 @@
   },
   {
     "name": "Newport",
+    "placeId": "55884",
     "rate": 2.5,
     "source": "p4-sc-ky-city-newport",
     "url": "https://web.sos.ky.gov/occupationaltaxes/126-707.pdf",
@@ -967,6 +1086,7 @@
   },
   {
     "name": "Nicholasville",
+    "placeId": "56136",
     "rate": 1.5,
     "source": "p4-sc-ky-city-nicholasville",
     "url": "https://web.sos.ky.gov/occupationaltaxes/128-362.pdf",
@@ -975,6 +1095,7 @@
   },
   {
     "name": "Nortonville",
+    "placeId": "56910",
     "rate": 1.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -983,6 +1104,7 @@
   },
   {
     "name": "Oak Grove",
+    "placeId": "57090",
     "rate": 1.5,
     "source": "p4-sc-ky-city-oak-grove",
     "url": "https://web.sos.ky.gov/occupationaltaxes/129-1145.pdf",
@@ -991,6 +1113,7 @@
   },
   {
     "name": "Olive Hill",
+    "placeId": "57918",
     "rate": 2.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -999,6 +1122,7 @@
   },
   {
     "name": "Owensboro",
+    "placeId": "58620",
     "rate": 1.78,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1007,6 +1131,7 @@
   },
   {
     "name": "Owenton",
+    "placeId": "58692",
     "rate": 1.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1015,6 +1140,7 @@
   },
   {
     "name": "Paducah",
+    "placeId": "58836",
     "rate": 2.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1023,6 +1149,7 @@
   },
   {
     "name": "Paintsville",
+    "placeId": "58962",
     "rate": 1.25,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1031,6 +1158,7 @@
   },
   {
     "name": "Paris",
+    "placeId": "59196",
     "rate": 1.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1039,6 +1167,7 @@
   },
   {
     "name": "Park City",
+    "placeId": "59232",
     "rate": 2.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1047,6 +1176,7 @@
   },
   {
     "name": "Park Hills",
+    "placeId": "59255",
     "rate": 1.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1055,6 +1185,7 @@
   },
   {
     "name": "Perryville",
+    "placeId": "60258",
     "rate": 1.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1063,6 +1194,7 @@
   },
   {
     "name": "Pikeville",
+    "placeId": "60852",
     "rate": 2.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1071,6 +1203,7 @@
   },
   {
     "name": "Pineville",
+    "placeId": "61248",
     "rate": 1.5,
     "source": "p4-sc-ky-city-pineville",
     "url": "https://web.sos.ky.gov/occupationaltaxes/137-991.pdf",
@@ -1079,6 +1212,7 @@
   },
   {
     "name": "Pioneer Village",
+    "placeId": "61356",
     "rate": 1.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1087,6 +1221,7 @@
   },
   {
     "name": "Prestonsburg",
+    "placeId": "62940",
     "rate": 1.5,
     "source": "p4-sc-ky-city-prestonsburg",
     "url": "https://web.sos.ky.gov/occupationaltaxes/139-395.pdf",
@@ -1095,6 +1230,7 @@
   },
   {
     "name": "Princeton",
+    "placeId": "63138",
     "rate": 1.5,
     "source": "p4-sc-ky-city-princeton",
     "url": "https://web.sos.ky.gov/occupationaltaxes/140-396.pdf",
@@ -1103,6 +1239,7 @@
   },
   {
     "name": "Raceland",
+    "placeId": "63858",
     "rate": 1.5,
     "source": "p4-sc-ky-city-raceland",
     "url": "https://web.sos.ky.gov/occupationaltaxes/226-839.pdf",
@@ -1111,6 +1248,7 @@
   },
   {
     "name": "Radcliff",
+    "placeId": "63912",
     "rate": 2.25,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1119,6 +1257,7 @@
   },
   {
     "name": "Richmond",
+    "placeId": "65226",
     "rate": 2.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1127,6 +1266,7 @@
   },
   {
     "name": "Russell",
+    "placeId": "67458",
     "rate": 1.5,
     "source": "p4-sc-ky-city-russell",
     "url": "https://web.sos.ky.gov/occupationaltaxes/147-1267.pdf",
@@ -1135,6 +1275,7 @@
   },
   {
     "name": "Russell Springs",
+    "placeId": "67494",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1143,6 +1284,7 @@
   },
   {
     "name": "Russellville",
+    "placeId": "67512",
     "rate": 2.0,
     "source": "p4-sc-ky-city-russellville",
     "url": "https://web.sos.ky.gov/occupationaltaxes/150-423.pdf",
@@ -1151,6 +1293,7 @@
   },
   {
     "name": "Ryland Heights",
+    "placeId": "67602",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1159,6 +1302,7 @@
   },
   {
     "name": "Salem",
+    "placeId": "68052",
     "rate": 1.0,
     "source": "p4-sc-ky-city-salem",
     "url": "https://web.sos.ky.gov/occupationaltaxes/245-1362.pdf",
@@ -1167,6 +1311,7 @@
   },
   {
     "name": "Salyersville",
+    "placeId": "68232",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1175,6 +1320,7 @@
   },
   {
     "name": "Scottsville",
+    "placeId": "69114",
     "rate": 1.5,
     "source": "p4-sc-ky-city-scottsville",
     "url": "https://web.sos.ky.gov/occupationaltaxes/152-424.pdf",
@@ -1183,6 +1329,7 @@
   },
   {
     "name": "Shelbyville",
+    "placeId": "70050",
     "rate": 1.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1191,6 +1338,7 @@
   },
   {
     "name": "Shepherdsville",
+    "placeId": "70086",
     "rate": 2.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1199,6 +1347,7 @@
   },
   {
     "name": "Shively",
+    "placeId": "70284",
     "rate": 2.0,
     "source": "p4-sc-ky-city-shively",
     "url": "https://web.sos.ky.gov/occupationaltaxes/156-1059.pdf",
@@ -1207,6 +1356,7 @@
   },
   {
     "name": "Silver Grove",
+    "placeId": "70644",
     "rate": 1.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1215,6 +1365,7 @@
   },
   {
     "name": "Simpsonville",
+    "placeId": "70752",
     "rate": 0.5,
     "source": "p4-sc-ky-city-simpsonville",
     "url": "https://web.sos.ky.gov/occupationaltaxes/204-620.pdf",
@@ -1223,6 +1374,7 @@
   },
   {
     "name": "Smiths Grove",
+    "placeId": "71454",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1231,6 +1383,7 @@
   },
   {
     "name": "Somerset",
+    "placeId": "71688",
     "rate": 1.2,
     "source": "p4-sc-ky-city-somerset",
     "url": "https://www.cityofsomerset.com/wp-content/uploads/2025/09/OCC_Tax_RateChange_Packet.pdf",
@@ -1239,6 +1392,7 @@
   },
   {
     "name": "Southgate",
+    "placeId": "71976",
     "rate": 2.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1247,6 +1401,7 @@
   },
   {
     "name": "Springfield",
+    "placeId": "72660",
     "rate": 1.5,
     "source": "p4-sc-ky-city-springfield",
     "url": "https://www.springfieldky.org/business/occupational-business-license/",
@@ -1255,6 +1410,7 @@
   },
   {
     "name": "St. Matthews",
+    "placeId": "67944",
     "rate": 0.75,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1263,6 +1419,7 @@
   },
   {
     "name": "Stanford",
+    "placeId": "73110",
     "rate": 1.15,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1271,6 +1428,7 @@
   },
   {
     "name": "Stanton",
+    "placeId": "73164",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1279,6 +1437,7 @@
   },
   {
     "name": "Taylor Mill",
+    "placeId": "75738",
     "rate": 2.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1287,6 +1446,7 @@
   },
   {
     "name": "Taylorsville",
+    "placeId": "75810",
     "rate": 0.75,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1295,6 +1455,7 @@
   },
   {
     "name": "Tompkinsville",
+    "placeId": "77160",
     "rate": 1.75,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1303,6 +1464,7 @@
   },
   {
     "name": "Union",
+    "placeId": "78384",
     "rate": 2.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1311,6 +1473,7 @@
   },
   {
     "name": "Vanceburg",
+    "placeId": "79068",
     "rate": 1.0,
     "source": "p4-sc-ky-city-vanceburg",
     "url": "https://web.sos.ky.gov/occupationaltaxes/164-453.pdf",
@@ -1319,6 +1482,7 @@
   },
   {
     "name": "Versailles",
+    "placeId": "79482",
     "rate": 1.5,
     "source": "p4-sc-ky-city-versailles",
     "url": "https://web.sos.ky.gov/occupationaltaxes/165-455.pdf",
@@ -1327,6 +1491,7 @@
   },
   {
     "name": "Villa Hills",
+    "placeId": "79698",
     "rate": 1.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1335,6 +1500,7 @@
   },
   {
     "name": "Vine Grove",
+    "placeId": "79734",
     "rate": 2.0,
     "source": "p4-sc-ky-city-vine-grove",
     "url": "https://web.sos.ky.gov/occupationaltaxes/229-981.pdf",
@@ -1343,6 +1509,7 @@
   },
   {
     "name": "Walton",
+    "placeId": "80490",
     "rate": 2.0,
     "source": "p4-sc-ky-city-walton",
     "url": "https://web.sos.ky.gov/occupationaltaxes/243-1390.pdf",
@@ -1351,6 +1518,7 @@
   },
   {
     "name": "Warsaw",
+    "placeId": "80706",
     "rate": 1.0,
     "source": "p4-sc-ky-city-warsaw",
     "url": "https://web.sos.ky.gov/occupationaltaxes/208-684.pdf",
@@ -1359,6 +1527,7 @@
   },
   {
     "name": "West Buechel",
+    "placeId": "81624",
     "rate": 1.5,
     "source": "p4-sc-ky-city-west-buechel",
     "url": "https://web.sos.ky.gov/occupationaltaxes/170-1348.pdf",
@@ -1368,6 +1537,7 @@
   },
   {
     "name": "West Liberty",
+    "placeId": "81858",
     "rate": 1.0,
     "source": "p4-sc-ky-city-west-liberty",
     "url": "https://web.sos.ky.gov/occupationaltaxes/171-917.pdf",
@@ -1376,6 +1546,7 @@
   },
   {
     "name": "West Point",
+    "placeId": "81930",
     "rate": 1.0,
     "source": "p4-sc-ky-city-west-point",
     "url": "https://web.sos.ky.gov/occupationaltaxes/185-986.pdf",
@@ -1384,6 +1555,7 @@
   },
   {
     "name": "Whitesburg",
+    "placeId": "82776",
     "rate": 1.5,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1392,6 +1564,7 @@
   },
   {
     "name": "Whitesville",
+    "placeId": "82830",
     "rate": 1.15,
     "source": "p4-sc-ky-city-whitesville",
     "url": "https://web.sos.ky.gov/occupationaltaxes/246-1380.pdf",
@@ -1400,6 +1573,7 @@
   },
   {
     "name": "Wilder",
+    "placeId": "83172",
     "rate": 2.25,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1408,6 +1582,7 @@
   },
   {
     "name": "Wilmore",
+    "placeId": "83550",
     "rate": 2.0,
     "source": "p4-sc-ky-city-wilmore",
     "url": "https://web.sos.ky.gov/occupationaltaxes/174-919.pdf",
@@ -1416,6 +1591,7 @@
   },
   {
     "name": "Winchester",
+    "placeId": "83676",
     "rate": 2.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
@@ -1424,6 +1600,7 @@
   },
   {
     "name": "Wurtland",
+    "placeId": "85008",
     "rate": 1.0,
     "source": "p4-sc-ky-university-payroll",
     "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",

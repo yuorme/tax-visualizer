@@ -635,7 +635,13 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: *a7
+        evidence: &pregnancyEvidence
+          sources:
+            - p4-sc-ms-incentives-2026
+            - p4-sc-ms-pregnancy-law
+          vintage: "2026"
+          basis: published
+          estimated: false
         params:
           not-yet-modelled: true
           unused: true
@@ -644,28 +650,28 @@ incomeTax:
             status: available
             value: 100
             unit: percent
-            evidence: *a7
+            evidence: *pregnancyEvidence
           income-tax-liability-limit-percent:
             status: available
             value: 50
             unit: percent
-            evidence: *a7
+            evidence: *pregnancyEvidence
           ad-valorem-tax-liability-limit-percent:
             status: available
             value: 50
             unit: percent
-            evidence: *a7
+            evidence: *pregnancyEvidence
           individual-or-program-annual-allocation-cap:
             status: available
             value: 10000000
             unit: USD/year
-            evidence: *a7
-          business-only: true
+            evidence: *pregnancyEvidence
+          business-only: false
           carryforward-years:
             status: available
             value: 5
             unit: count
-            evidence: *a7
+            evidence: *pregnancyEvidence
           preallocation-required: true
           replaces-charitable-deduction: true
           refundable: false

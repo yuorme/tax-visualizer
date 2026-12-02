@@ -136,7 +136,10 @@ and rounded tax before credits is $1,865. [RS47:101(A)(1)](https://www.legis.la.
 individuals not required to file a federal return from state tax. Apply that gate before refundable credits. The
 under-65 independent wage-only federal filing thresholds are a sourced common-case approximation: $16,100 single,
 $24,150 head, $32,200 joint, $5 separate; other federal filing triggers are not inferred. A $15,000 single wage
-earner owes zero before refundable credits. IRS Revenue Procedure 2025-32 supplies the 2026 basic standard amounts.
+earner owes zero before refundable credits. IRS Revenue Procedure 2025-32 supplies the 2026 basic standard amounts;
+Publication 4012 (October 2026), Chart A, independently confirms all four filing thresholds. At $28,000 wages a
+head of household is above the filing threshold and owes round(($28,000 - $25,676) × 3%) = $70 before credits;
+a jointly filing couple below $32,200 owes zero. The joint case at exactly $32,200 owes $196 before credits.
 The 3.09% withholding multiplier is not used as an annual tax rate. The resident base starts with federal AGI and
 allows the state standard deduction plus excess federal medical deduction over the federal standard amount, only
 when federal itemization is elected. It does not deduct ordinary mortgage interest or charity. The medical shape is
@@ -207,11 +210,15 @@ federal-liability deduction are carried from 2025 and estimated. Federal subtrac
 listed refundable credits, floors at zero, and excludes withholding and payroll tax. Medical itemization has a 4%
 state-AGI floor. Employee Social Security and Medicare withheld and W-2 occupational taxes are itemized deductions.
 At $100,000 FICA wages, $7,650 FICA exceeds the $2,500 standard deduction by $5,150, worth $257.50 at 5%; another
-$1,000 W-2 occupational tax saves $50. Property taxes alone use IRC164 limits: 2026 $40,400 ($20,200 separate),
-phased down by 30% of AGI above $505,000 ($252,500 separate), with $10,000/$5,000 floors, using Alabama AGI. Sources
-include the IRS corrected 2026 limits and enacted IRC164. The carried 2025 annual tax table has two $50 initial
-bands (tax $0 and $1), then $100 bands. At $16,000 taxable single the published table gives $763. Above $100,000 use
-published worksheet bases $4,958 single/head/separate and $4,918 joint plus 5% of excess. These annual-table
+$1,000 W-2 occupational tax saves $50. Property taxes alone use IRC164 limits and Alabama AGI. The IRS Schedule A
+worksheet lines 7–10 apply the 30% reduction to the full $40,400 cap above $505,000 ($252,500 separate), floor the
+result at $10,000, then multiply by 0.5 for separate filers (1 for other statuses) and limit it to property tax paid.
+At $300,000 separate AGI and $50,000 property tax, ($40,400 - 30% × ($300,000 - $252,500)) / 2 = $13,075.
+At $350,000 AGI the separate deduction is $5,575, reaching the $5,000 floor only above $353,833.33. Halving the cap
+before the reduction incorrectly gave $5,950 at $300,000, overstating tax by ($13,075 - $5,950) × 5% = $356.25.
+Sources include the cached worksheet, IRS corrected 2026 limits and enacted IRC164. The carried annual table has
+two $50 initial bands (tax $0 and $1), then $100 bands. At $16,000 taxable single the table gives $763. Above $100,000
+use published worksheet bases $4,958 single/head/separate and $4,918 joint plus 5% of excess. These annual-table
 conventions are estimated 2026 carries, distinct from enacted marginal brackets. Assume no qualified overtime,
 vehicle-loan interest or narrow credit entitlement. The enacted 2026–2028 overtime deduction cap is retained as
 unused; ordinary gross wage input does not identify it.
@@ -272,9 +279,17 @@ publication, not a 2026 municipal certification. Stale registered forms conflict
 inventory are superseded. Other places absent from both official inventories use estimated zero; Lynnview's
 business-only gross-receipts licensing is not converted into a wage tax. `local-proxies.json` has no remaining 2%
 imputed cities. A published 2% rate is still 2%, with its actual source. Interlocal credits and current
-school/annexation geography remain assumptions; do not claim fully certified municipal coverage. The derived county
-default is 1.1771697731110216%, city 0.48423479710763456%, combined 1.6614045702186562%. Full population4,606,864 is
-retained. No OH/PA local data is included.
+school/annexation geography remain assumptions; do not claim fully certified municipal coverage. All 177 audit rows
+now resolve to explicit Census place IDs; the publisher's Middlesboro is Census Middlesborough, place 51924.
+Its 2% levy yields $1,500 on $75,000. Clark County section 110.04 credits Winchester's $1,612.50 city fee against
+the $1,125 county fee, leaving $0 county tax for wages earned wholly within the city. Form E-1 excludes Owensboro
+wages from Daviess County's base, leaving only $1,335 city tax there. County remainders still owe $1,125/$750.
+The Clark code extract came from the official publisher's web extraction after `fetch-source` returned HTTP 403;
+it explicitly claims no original response hash. Both local components were regenerated with the unmodified script.
+The independent statewide change is ($1,500 × 8,776 - $1,125 × 19,514 - $750 × 60,892) / 4,606,864 =
+−$11.82111084677 at the benchmark. County falls from 1.1771697731110216% to 1.1575983249415076%; city rises from
+0.48423479710763456% to 0.4880447641481202%; combined falls from 1.6614045702186562% to 1.6456430890896279%.
+The 560 areas and full population 4,606,864 are retained. No OH/PA local data is included.
 
 Gasoline is normally 25 cents plus 1.4-cent storage fee, reduced to 16.4 cents statewide May 11–June 10. The
 governor's June 9 notice extends the reduction only in 33 named communities through June 30. Their mutually
@@ -286,7 +301,7 @@ default are both 6%. All four derivation CLIs and the loader passed.
 
 ### Reference review and integration handoff
 
-The 37 regional tests validate all eight files with the production loader and independently check the official 2026
+The regional tests validate all eight files with the production loader and independently check the official 2026
 AL, AR and KY withholding cases. Withholding examples are labelled; federal withholding in Alabama's worked example
 does not replace net federal liability in its annual-return subtraction. Mississippi's 2025 published cases are
 retained with separately calculated 2026 adaptations, never relabelled as publisher results. Louisiana's $75,000
@@ -326,29 +341,37 @@ inventing a universal wage-household amount.
 - TX: Age/disability/veteran/survivor homestead relief; individual care absence.
 
 Fixed 2025 credit amounts carried into 2026 are estimated, with original publication vintages retained. Current
-official publications override carries. Louisiana's June 2026 workforce guide still publishes 2025 director/teacher
-levels $2,192/$2,921/$3,653/$4,381. Its projected 2026 values are $2,251/$3,000/$3,752/$4,499: multiply by1.027 and
-round to dollars, using RIB26-019's official CPI-U factor as a conservative proxy. The professional-credit
-determination date differs, so these are estimates, not final director-credit amounts. No launch credit uses the
-projection. Alabama's school-transfer cap retains the statutory 80% annual state-average-cost formula; the final
+official publications override carries. Louisiana Pathways publishes the final 2026 director/teacher levels
+$2,249/$2,997/$3,748/$4,495, replacing the prior CPI proxy; the program and all four amounts are published and no
+longer estimated. Alabama Act 2023-418 permits scholarship donations up to 100% of liability, capped at $100,000
+per individual or joint return. Louisiana RS47:297.24 requires a Louisiana sales transaction from a dealer required
+to collect sales/use tax, with purchase receipts submitted with the return; it has no DPS approval condition. The
+nonrefundable firearm credit has a five-year carryforward. RS47:6044 makes the fortified-roof credit nonrefundable
+with a three-year carryforward. Mississippi SB3124 removes the pregnancy-resource business-only condition after
+2025, including nonbusiness individual taxpayers for 2026. Each of these five records has a targeted regression;
+all retain both `unused` and `not-yet-modelled` and remain excluded from launch calculations.
+Alabama's school-transfer cap retains the statutory 80% annual state-average-cost formula; the final
 2026 cost amount was not located. Oklahoma caregiver relief retains the annual allocation requirement rather than
 assuming the full award.
 
 ## Review-fix validation and remaining questions
 
-All 37 regional tests and 26 derivation CLI invocations pass, including the production loader with the regional
-registry and unchanged synthetic national scaffolding. The controlled Arkansas 3.7%→3.9% mutation failed as intended
-and the original file was restored. All reviewer dollar examples have explicit assertions. Full `npm run check`
-passed: lint, typecheck, 12,869 tests, build, inventory and browser smoke. Smoke covered 38 pages, 321 states, 28
-contrast scans and four full axe scans in 333.7 seconds. The expanded Kentucky packet initially exceeded the 1 MiB
-lint limit; shortening repeated derivation text resolved that limit without changing values or validation settings.
-The complete check then passed.
+The earlier fix on 8398eae passed 37 regional tests, all 26 derivation CLI invocations and full `npm run check`
+(12,869 tests, build, inventory, and browser smoke: 38 pages, 321 states, 28 contrast scans and four axe scans).
+The controlled Arkansas 3.7%→3.9% mutation failed as intended and the original file was restored. This final fix
+round adds 12 tests for the separate-filer worksheet, all four Louisiana filing thresholds, the three Kentucky
+intersections and weighted change, audit resolution, and the five unused credit records. All 49 regional tests and
+26 unmodified derivation CLIs pass. Eleven deliberate mutations each fail the intended assertion, including the
+previously surviving joint-for-head threshold substitution; all files were restored. A semantic diff confirms
+only the three intended Kentucky areas change county/city liabilities; all 560 area IDs and populations and all
+other Kentucky components are preserved. No existing golden changes. Full check results are in the PR handoff comment.
 
 No whole core rule is unexpressible in P3. The #425 common-case assumptions cover individual facts absent from the
 contract. Publication gaps remain the final Arkansas annual low-income table/inflation factor, Oklahoma final
-resident packet/annual tax table, Louisiana professional-credit index, Alabama school-transfer annual average-cost
+resident packet/annual tax table, Alabama school-transfer annual average-cost
 cap and local 2026 confirmation for the fixed-rate carries. Kentucky 2026–27 school inventory completion, current
-overlap geography and interlocal credits remain integration questions. IRS 2025 spending, ACS 2025 housing, FHWA
+overlap geography and unverified interlocal credits beyond the corrected Clark/Daviess rules remain integration
+questions. IRS 2025 spending, ACS 2025 housing, FHWA
 2024 miles, population-weighted sales and local defaults, carried filing shapes, Oklahoma frozen 2020 EITC-table
 approximation and claim-year receipts proxy remain estimates. These limitations are explicit in the data evidence.
 No national registry, contract, derivation script or existing Canadian golden is changed. The Canadian year-diff
@@ -356,4 +379,5 @@ remains informational: it does not read US data.
 
 Draft PR [#443](https://github.com/yuorme/tax-visualizer/pull/443) uses `Refs #418` and remains review-only;
 #414 owns regional/national integration. Texas remains the first separate pilot commit. This round addresses
-the Codex Astra (`gpt-6.2-astra`, high) request-changes verdict on 8398eae.
+the Codex Astra (`gpt-6.2-astra`, high) request-changes verdicts on 8398eae and 9b7dd60. The integrated data PR
+receives the next full review; no additional regional review round is requested for this fix.

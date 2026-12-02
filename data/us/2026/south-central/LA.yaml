@@ -123,6 +123,7 @@ incomeTax:
                 evidence: &a3
                   sources:
                     - p4-sc-irs-inflation-2026
+                    - p4-sc-irs-filing-chart-a
                     - p4-sc-la-filing-law
                   vintage: "2026"
                   basis: derived
@@ -333,16 +334,10 @@ incomeTax:
           - married-filing-separately
         evidence: &a7
           sources:
-            - p4-sc-la-workforce-guide
-            - p4-sc-la-2026-final
-          vintage: 2025; 2026
-          basis: derived
-          estimated: true
-          derivation: "Guide publishes 2025 director/teacher levels $2192/$2921/$3653/$4381. Conservative 2026
-            projection uses official 2.7% CPI-U increase in RIB26-019, round each to nearest dollar:
-            $2251/$3000/$3752/$4499. Professional-credit indexing uses its own determination date; this
-            standard-deduction factor is a proxy. Final 2026 professional-credit schedule not published in
-            guide; not yet modelled."
+            - p4-sc-la-pathways-2026
+          vintage: "2026"
+          basis: published
+          estimated: false
         params:
           not-yet-modelled: true
           unused: true
@@ -351,19 +346,19 @@ incomeTax:
             LouisianaPathways enrolment per guide
           amount-by-level:
             - status: available
-              value: 2251
+              value: 2249
               unit: USD/year
               evidence: *a7
             - status: available
-              value: 3000
+              value: 2997
               unit: USD/year
               evidence: *a7
             - status: available
-              value: 3752
+              value: 3748
               unit: USD/year
               evidence: *a7
             - status: available
-              value: 4499
+              value: 4495
               unit: USD/year
               evidence: *a7
           refundable: true
@@ -631,7 +626,12 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: *a9
+        evidence: &firearmEvidence
+          sources:
+            - p4-sc-la-firearm-law
+          vintage: "2026"
+          basis: published
+          estimated: false
         params:
           not-yet-modelled: true
           unused: true
@@ -640,8 +640,17 @@ incomeTax:
             status: available
             value: 500
             unit: USD/year
-            evidence: *a9
-          eligibility: DPS-approved qualified firearm-safety device; application and proof required
+            evidence: *firearmEvidence
+          eligibility: Qualifying firearm storage device purchased in a Louisiana sales transaction from a dealer
+            required to collect sales and use tax; submit purchase receipts with the income tax return.
+          louisiana-sales-transaction-required: true
+          dealer-required-to-collect-sales-and-use-tax: true
+          purchase-receipts-with-return-required: true
+          carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence: *firearmEvidence
           refundable: false
       - id: la-unused-other-state-tax
         program: unmodelled-other-state-tax
@@ -747,7 +756,12 @@ housingCredits:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: *a9
+      evidence: &roofEvidence
+        sources:
+          - p4-sc-la-roof-law
+        vintage: "2026"
+        basis: published
+        estimated: false
       params:
         not-yet-modelled: true
         unused: true
@@ -756,13 +770,18 @@ housingCredits:
           status: available
           value: 100
           unit: percent
-          evidence: *a9
+          evidence: *roofEvidence
         maximum:
           status: available
           value: 10000
           unit: USD/year
-          evidence: *a9
-        refundable: true
+          evidence: *roofEvidence
+        refundable: false
+        carryforward-years:
+          status: available
+          value: 3
+          unit: count
+          evidence: *roofEvidence
         certification-required: true
 localIncome:
   status: available

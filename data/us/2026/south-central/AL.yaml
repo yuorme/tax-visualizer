@@ -226,6 +226,7 @@ incomeTax:
           w2-occupational-taxes-deductible: true
           property-tax-limit:
             fields:
+              # IRS worksheet lines 7-9 use the full cap and floor before line 10 halves the separate-filer result.
               maximum:
                 fields:
                   single:
@@ -235,6 +236,8 @@ incomeTax:
                     evidence: &a3
                       sources:
                         - p4-sc-irs-salt-2026
+                        - p4-sc-irs-salt-worksheet
+                        - p4-sc-irs-salt-law
                       vintage: "2026"
                       basis: published
                       estimated: false
@@ -250,7 +253,7 @@ incomeTax:
                     evidence: *a3
                   married-filing-separately:
                     status: available
-                    value: 20200
+                    value: 40400
                     unit: USD/year
                     evidence: *a3
               phaseout-starts:
@@ -294,8 +297,30 @@ incomeTax:
                     evidence: *a3
                   married-filing-separately:
                     status: available
-                    value: 5000
+                    value: 10000
                     unit: USD/year
+                    evidence: *a3
+              post-phaseout-multiplier:
+                fields:
+                  single:
+                    status: available
+                    value: 1
+                    unit: multiplier
+                    evidence: *a3
+                  head-of-household:
+                    status: available
+                    value: 1
+                    unit: multiplier
+                    evidence: *a3
+                  married-filing-jointly:
+                    status: available
+                    value: 1
+                    unit: multiplier
+                    evidence: *a3
+                  married-filing-separately:
+                    status: available
+                    value: 0.5
+                    unit: multiplier
                     evidence: *a3
               phaseout-rate:
                 status: available
@@ -308,6 +333,8 @@ incomeTax:
                   basis: published
                   estimated: false
               agi: Alabama-AGI; limitation applies to property taxes, not separately allowed FICA/W2 occupational tax
+              calculation: Reduce full maximum by phaseout-rate times positive AGI excess over status threshold;
+                floor at full minimum; apply post-phaseout-multiplier; limit deduction to property tax paid.
           overtime-deduction-maximum-per-taxpayer:
             status: available
             value: 1000
@@ -743,6 +770,7 @@ incomeTax:
         evidence: &a11
           sources:
             - p4-sc-al-credits-current
+            - p4-sc-al-sgo-law
           vintage: "2026"
           basis: published
           estimated: false
@@ -757,8 +785,13 @@ incomeTax:
             evidence: *a11
           tax-liability-limit-percent:
             status: available
-            value: 50
+            value: 100
             unit: percent
+            evidence: *a11
+          maximum-per-return:
+            status: available
+            value: 100000
+            unit: USD/year
             evidence: *a11
           carryforward-years:
             status: available
