@@ -335,6 +335,13 @@
                     </div>
                   </fieldset>
                 </div>
+                <div class="field advanced-fields" id="ret-qppPayableFrom-field">
+                  <div class="lbl-row"><span class="lbl" id="ret-qppPayableFrom-label">CPP or QPP retirement pension payable from</span><button type="button" class="info" data-tip="Optional, and read only by the QPP stop. Enter the first month of entitlement to a CPP or QPP retirement pension: the month it becomes payable, not the month the first payment arrives, which is often later. Quebec accepts an RR-50-V delivered when the pension is already payable or becomes payable the following month, so a form delivered the month before entitlement starts still qualifies. The stop takes effect the month after the form reaches the employer, whichever date qualified it. Pension since remains the month payments were first received; enter each date only if it applies. A CPP stop still needs a pension received by the month its form is delivered." aria-label="About the pension payable-from month">i</button>
+                  </div>
+                  <fieldset class="ret-date" aria-labelledby="ret-qppPayableFrom-label"><select id="ret-qppPayableFrom-month" class="wh-select" data-ret-date="qppPayableFrom" data-ret-part="month" aria-label="Pension payable from: month"></select><div class="money sm"><input id="ret-qppPayableFrom-year" data-ret-date="qppPayableFrom" data-ret-part="year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Year" aria-label="Pension payable from: year">
+                    </div>
+                  </fieldset>
+                </div>
                 <div class="field advanced-fields" id="ret-qppRestart-field">
                   <div class="lbl-row"><span class="lbl" id="ret-qppRestart-label">QPP restart form delivered</span>
                   </div>
