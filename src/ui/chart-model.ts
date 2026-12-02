@@ -25,12 +25,14 @@ export interface ChartColumn<Key extends string> extends ChartAmounts {
   id: string;
   label: string;
   name: string;
+  role: "home" | "dest" | undefined;
+  /** Both jurisdictions and their difference for this year, in the selected metric. */
+  comparison?: { label: string; difference: string };
   amount: (key: Key) => number;
   detail?: {
     marginal: number;
     iconHtml?: string;
     marker?: string;
-    role: "home" | "dest" | undefined;
     benefitLabel: string;
     base: number;
     note: (kind: Key) => string;

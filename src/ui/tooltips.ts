@@ -77,7 +77,7 @@ document.addEventListener("keydown", e => {
 addEventListener(
   "scroll",
   e => {
-    if (!tipFor || closest(e.target, ".cc-scroll")) return;
+    if (!tipFor || (closest(e.target, ".cc-scroll") && !closest(e.target, "#history-chart .plot-viewport"))) return;
     // A scroll that happened before the tap can deliver its event after the tooltip opens, so dismiss only when
     // the page or the trigger has moved since then. The page check covers a trigger pinned in place (mobile chart).
     const bounds = tipFor.getBoundingClientRect();

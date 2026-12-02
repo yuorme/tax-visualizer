@@ -481,6 +481,9 @@ input[type="range"] {
   font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
 }
+.tip .difference {
+  white-space: nowrap;
+}
 .stack i:hover,
 .stack i.hot {
   filter: brightness(1.15) saturate(1.1);
@@ -2436,9 +2439,8 @@ body[data-calculating="true"] #calculation-status {
   width: 16px;
   left: 5px;
 }
-#history-home {
+#history-pickers .benchmarks {
   margin-block: 12px;
-  width: fit-content;
 }
 .plot-tools {
   position: relative;
@@ -2760,10 +2762,71 @@ body[data-calculating="true"] :is(.benchmarks strong, #pin-scores, #credit-notic
 #history-chart .cc {
   --plot-h: clamp(155px, 23vh, 245px);
 }
+/* The installed years share the plot. A narrower viewport can pan once a track reaches 17px. */
+#history-chart .plot-viewport {
+  overflow-x: auto;
+  margin-top: -22px;
+  padding-top: 22px;
+}
+#history-chart .cc-plot {
+  min-width: min-content;
+}
+#history-chart .cc-cols {
+  grid-auto-columns: minmax(17px, 1fr);
+  gap: 0;
+}
+#history-chart .col {
+  container-type: inline-size;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--plot-h) auto;
+  margin-inline: 0.5px 1px;
+}
+#history-chart .col.is-home {
+  margin-inline: 1px 0.5px;
+}
+#history-chart .code {
+  min-height: 24px;
+  width: 100%;
+  padding-inline: 0;
+}
+#history-chart .cc-cols:has(.cv.is-negative) .code {
+  margin-top: max(18px, calc(6px + var(--negative-label-room, 0px)));
+}
+/* cqi follows one province column, including when the year count changes with the dollar basis. */
+#history-chart .cv {
+  font-size: clamp(8px, 36cqi, 11.5px);
+  letter-spacing: -0.04em;
+}
+#chart-years {
+  display: none;
+}
+#history-chart #chart-years {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  text-align: center;
+  font: 600 12px / 1.6 var(--font-num);
+  color: var(--muted);
+}
+#history-chart #chart-years span {
+  margin: 4px 5px;
+  border-top: 1px solid var(--rule);
+}
 #history-chart .net-bar {
   left: 50%;
   transform: translateX(-50%);
   width: min(68%, 38px);
+}
+@container comparison (max-width: 400px) {
+  /* Let the tick labels use part of the card's left padding to give the paired columns more room. */
+  #history-chart .cc-y {
+    margin-inline-start: -10px;
+  }
+}
+@container comparison (max-width: 350px) {
+  #history-chart .code {
+    font-size: 10px;
+  }
 }
 /* Short screens (a phone on its side, or with the keyboard up) need the room more than a pinned chart. */
 @media (max-height: 460px) {

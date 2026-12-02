@@ -23,7 +23,7 @@ export interface PageDefaults {
 }
 
 // ---------- Formatting ----------
-export { kMoney, pct, signedMoney } from "./format.ts";
+export { historyMoney, kMoney, pct, signedMoney } from "./format.ts";
 export const money = (n: number) => `$${Math.round(n).toLocaleString("en-CA")}`;
 /** A rate with up to two decimals and no trailing zeros: 14%, 20.5%, 4.95%. */
 export const rate = (r: number) => `${+(r * 100).toFixed(2)}%`;

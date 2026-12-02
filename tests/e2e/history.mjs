@@ -3,7 +3,7 @@ import { tsImport } from "tsx/esm/api";
 import { listYears, loadCpi, loadYear } from "../../src/data/load.ts";
 import { historyComparison } from "../../src/engine/history.ts";
 import { blank, childcareOf, compute } from "../../src/engine/index.ts";
-import { money, rate, signedMoney } from "../../src/ui/notes.ts";
+import { money, rate } from "../../src/ui/notes.ts";
 import { toHousehold } from "../golden/adapter.ts";
 import { focusTooltip, settle } from "./page.mjs";
 import { household, load } from "./senior-income.mjs";
@@ -12,9 +12,52 @@ import { chartOption, openTopic, reveal } from "./topics.mjs";
 
 // The UI module includes constructor parameter properties, which Node's native type stripping cannot load.
 const { ChildcareModel } = await tsImport("../../src/ui/childcare.ts", import.meta.url);
+const signedMoney = amount => (amount < 0 ? `−${money(-amount)}` : money(amount));
+
+function expectedDifference([home, dest], metric) {
+  if (metric === "pct") {
+    const points = Number(((dest.rate - home.rate) * 100).toFixed(2));
+    return `${points > 0 ? "+" : ""}${points} percentage points`;
+  }
+  const difference = metric === "usd" ? dest.tax - home.tax : dest.income - dest.tax - (home.income - home.tax);
+  return Math.abs(difference) < 0.5 ? "$0" : `${difference > 0 ? "+" : ""}${signedMoney(difference)}`;
+}
+
+/** Read the rendered text, including rotated negatives, before focusing or scrolling to the last year. */
+async function expectHistoryFits(page) {
+  const problems = await page.locator("#history-chart .plot-viewport").evaluate(viewport => {
+    const bounds = viewport.getBoundingClientRect();
+    const problems = [];
+    if (viewport.scrollWidth !== viewport.clientWidth)
+      problems.push(`plot is ${viewport.scrollWidth}px in a ${viewport.clientWidth}px viewport`);
+    const labels = [...viewport.querySelectorAll(".cv, .code, #chart-years span")].map(el => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return { name: `${el.closest(".col")?.id ?? "year"} ${el.textContent}`, box: range.getBoundingClientRect() };
+    });
+    for (const [i, { name, box }] of labels.entries()) {
+      if (
+        !box.width ||
+        !box.height ||
+        box.left < bounds.left - 0.5 ||
+        box.right > bounds.right + 0.5 ||
+        box.top < bounds.top - 0.5 ||
+        box.bottom > bounds.bottom + 0.5
+      )
+        problems.push(`${name} is clipped`);
+      for (const other of labels.slice(i + 1)) {
+        const { left, right, top, bottom } = other.box;
+        if (box.left < right && left < box.right && box.top < bottom && top < box.bottom)
+          problems.push(`${name} overlaps ${other.name}`);
+      }
+    }
+    return problems;
+  });
+  assert.deepEqual(problems, [], "all years and province labels fit on first view");
+}
 
 export const historyChartStep = [
-  "history: yearly stacks, after-tax income and accessible figures in both dollar bases",
+  "history: home and destination pairs, differences and accessible figures in all modes and bases",
   async p => {
     const source = loadCpi();
     const years = listYears()
@@ -34,7 +77,7 @@ export const historyChartStep = [
         homeValue: 100000,
       });
       assert.equal(await p.getAttribute("#history-source", "href"), source.sources[0].url);
-      assert.equal(await p.getByRole("table", { name: /Ontario over time/ }).count(), 1);
+      assert.equal(await p.getByRole("table", { name: /Ontario and Quebec over time/ }).count(), 1);
       if (retired) assert.ok(await p.locator("#history-public-pension-gate").isVisible());
       for (const mode of ["real", "nominal"]) {
         await p.click(`#history-${mode}`);
@@ -49,7 +92,7 @@ export const historyChartStep = [
                 monthlySpending: 2000,
                 driving: { km: 10000, lPer100km: 9 },
               },
-              ["ON"],
+              ["ON", "QC"],
               mode,
             ).rows,
         );
@@ -60,18 +103,29 @@ export const historyChartStep = [
           await p.click("#chart-key > summary");
           const cols = p.locator("#history-chart .col");
           const labels = cols.locator(".code");
+          const results = rows.flatMap(({ year, provinces }) => provinces.map(r => ({ year, r, provinces })));
           assert.deepEqual(
-            await labels.allTextContents(),
+            await p.locator("#chart-years span").allTextContents(),
             rows.map(row => String(row.year)),
           );
+          assert.deepEqual(
+            await labels.allTextContents(),
+            results.map(({ r }) => r.code),
+          );
+          assert.deepEqual(
+            await cols.evaluateAll(els => els.map(el => [el.id, el.className])),
+            results.map(({ year, r }) => [`col-${year}-${r.code}`, r.code === "ON" ? "col is-home" : "col is-dest"]),
+          );
           const after = metric === "after-tax";
+          assert.equal(await p.textContent("#plot-caption"), after ? "Annual after-tax income" : "Tax components");
           assert.equal(await p.locator("#history-chart .legend").isVisible(), !after);
-          assert.equal(await cols.locator(".stack:visible").count(), after ? 0 : rows.length);
-          assert.equal(await cols.locator(".net-bar:visible").count(), after ? rows.length : 0);
+          assert.equal(await cols.locator(".stack:visible").count(), after ? 0 : results.length);
+          assert.equal(await cols.locator(".net-bar:visible").count(), after ? results.length : 0);
           // The benefits band transitions between the old and new scales.
           await p
             .locator("#history-chart")
             .evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(animation => animation.finished)));
+          await expectHistoryFits(p);
           const bars = await cols.evaluateAll(els =>
             els.map(el => {
               const height = sel => el.querySelector(sel).getBoundingClientRect().height;
@@ -86,7 +140,7 @@ export const historyChartStep = [
               };
             }),
           );
-          const values = rows.map(({ provinces: [r] }) => {
+          const values = results.map(({ r }) => {
             const gross = fields.reduce((sum, key) => sum + r.breakdown[key], 0);
             return after ? r.income - r.tax : metric === "usd" ? gross : gross / r.income;
           });
@@ -96,17 +150,30 @@ export const historyChartStep = [
               rows.some(row => row.provinces[0].tax < 0),
               "benefits take net tax below zero",
             );
-          for (const [i, row] of rows.entries()) {
-            const r = row.provinces[0];
+          for (const [i, { year, r, provinces }] of results.entries()) {
             const bar = bars[i];
             const label = await labels.nth(i).getAttribute("aria-label");
-            assert.ok(label.includes(`Ontario · ${rows[i].year}`) && label.includes(signedMoney(r.tax)));
-            assert.ok(bar.summary.includes(`Federal income tax ${signedMoney(r.breakdown.fed)}`));
+            assert.ok(label.includes(`${r.name} · ${year}`) && label.includes(signedMoney(r.tax)));
+            const delta = expectedDifference(provinces, metric);
+            assert.ok(label.includes(`Difference (QC − ON): ${delta}`));
+            for (const other of provinces) {
+              const value =
+                metric === "pct" ? rate(other.rate) : signedMoney(after ? other.income - other.tax : other.tax);
+              assert.ok(label.includes(`${other.code} ${value}`));
+            }
+            for (const [key, name] of [
+              ["fed", "Federal income tax"],
+              ["wh", "Foreign tax withheld"],
+            ])
+              assert.equal(
+                bar.summary.includes(`${name} ${signedMoney(r.breakdown[key])}`),
+                Math.abs(r.breakdown[key]) >= 0.5,
+              );
             const height = after ? "height" : "stack";
             const expectedHeight = (bars[tallest][height] * values[i]) / values[tallest];
             assert.ok(
               Math.abs(bar[height] - expectedHeight) < 0.1,
-              `${row.year} ${mode} ${metric}: expected ${expectedHeight}px bar, saw ${bar[height]}px`,
+              `${year} ${r.code} ${mode} ${metric}: expected ${expectedHeight}px bar, saw ${bar[height]}px`,
             );
             if (after) assert.ok(label.includes(`After-tax income ${signedMoney(r.income - r.tax)}`));
             else {
@@ -119,7 +186,7 @@ export const historyChartStep = [
                 const bandHeight = Math.max(4, (bar.stack * -r.breakdown.benefits) / gross);
                 assert.ok(
                   Math.abs(bar.band - bandHeight) < 0.15,
-                  `${rows[i].year} ${mode} ${metric}: expected ${bandHeight}px benefits band, saw ${bar.band}px`,
+                  `${year} ${mode} ${metric}: expected ${bandHeight}px benefits band, saw ${bar.band}px`,
                 );
               }
             }
@@ -136,11 +203,11 @@ export const historyChartStep = [
             }),
           );
           assert.ok(ticksFit, "signed ticks fit on one line inside the axis");
-          const {
-            year,
-            provinces: [last],
-          } = rows.at(-1);
-          const target = cols.last().locator(after ? ".net-bar" : retired ? ".ben" : ".stack .f");
+          const { year, provinces } = rows.at(-1);
+          const last = provinces[retired ? 0 : 1];
+          const target = p
+            .locator(`#col-${year}-${last.code}`)
+            .locator(after ? ".net-bar" : retired ? ".ben" : ".stack .f");
           await target.scrollIntoViewIfNeeded();
           if (p.viewportSize().width < 860) {
             const session = await p.context().newCDPSession(p);
@@ -160,16 +227,35 @@ export const historyChartStep = [
               ? "Benefits and credits"
               : "Federal income tax";
           assert.ok((await tip.textContent()).includes(detail));
-          assert.ok((await tip.textContent()).includes(`Ontario · ${year}`));
+          assert.ok((await tip.textContent()).includes(`${last.name} · ${year}`));
+          assert.ok(
+            (await tip.textContent()).includes(`Difference (QC − ON): ${expectedDifference(provinces, metric)}`),
+          );
+          const difference = tip.locator(".difference");
+          assert.equal(await difference.textContent(), expectedDifference(provinces, metric));
+          assert.equal(
+            await difference.evaluate(el => el.getClientRects().length),
+            1,
+            "the signed difference stays on one line",
+          );
           if (!after)
             assert.ok((await tip.textContent()).includes(signedMoney(last.breakdown[retired ? "benefits" : "fed"])));
           await labels.first().focus();
           await p.keyboard.press("End");
           assert.equal(await labels.last().evaluate(el => el === document.activeElement), true);
+          const visible = await labels.last().evaluate(el => {
+            const viewport = el.closest(".plot-viewport").getBoundingClientRect();
+            const button = el.getBoundingClientRect();
+            return button.left >= viewport.left && button.right <= viewport.right + 0.5;
+          });
+          assert.ok(visible, "keyboard navigation reveals the last province inside the plot");
           await p.keyboard.press("Escape");
         }
       }
     }
+    // A large tax bill needs a compact dollar label even when the percentage would fit.
+    await load(p, { resultsView: "history", historyMode: "nominal", metric: "usd", people: [{ ord: 99_999_999 }] });
+    await expectHistoryFits(p);
   },
 ];
 
@@ -245,13 +331,14 @@ async function checkRows(page, mode, overrides = {}) {
     listYears().map(loadYear),
     loadCpi(),
     { ...input, ...overrides },
-    [state.home],
+    [state.home, state.dest],
     mode,
   );
-  const expected = result.rows.map(row => {
-    const r = row.provinces[0];
-    return [String(row.year), money(r.income), r.tax < 0 ? `−${money(-r.tax)}` : money(r.tax), rate(r.rate)];
-  });
+  const expected = result.rows.map(({ year, provinces }) => [
+    String(year),
+    ...provinces.flatMap(r => [money(r.income), signedMoney(r.tax), rate(r.rate), signedMoney(r.income - r.tax)]),
+    expectedDifference(provinces, state.metric),
+  ]);
   const actual = await page
     .locator("#history-rows tr")
     .evaluateAll(rows => rows.map(r => [...r.cells].map(c => c.textContent)));

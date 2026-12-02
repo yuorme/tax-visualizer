@@ -1158,8 +1158,13 @@ function check(label, width, result) {
     const where = `${label}, "${name}"`;
     for (const msg of problems) fail(msg, where);
     if (width < PHONE && s.scrollWidth > width) fail(`page scrolls sideways (${s.scrollWidth}px wide)`, where);
-    if (s.historyYears) {
-      if (s.labels.join() !== s.historyYears.join()) fail("chart years differ from the accessible results", where);
+    if (s.historyPairs) {
+      if (s.historyOverflow > 0) fail(`history plot overflows its viewport by ${s.historyOverflow}px`, where);
+      if (
+        s.columnIds.join() !== s.historyPairs.join() ||
+        s.labels.join() !== s.historyPairs.map(id => id.slice(-2)).join()
+      )
+        fail("chart pairs differ from the selected provinces and accessible years", where);
     } else {
       if (s.labels.length !== COLUMN_COUNT)
         fail(`chart has ${s.labels.length} columns, expected ${COLUMN_COUNT}`, where);
@@ -1521,6 +1526,11 @@ async function responsiveChecks() {
     const result = await run({ width, colorScheme, steps: responsive });
     check(`${width}px ${colorScheme}, responsive`, width, result);
     report(`${width}px ${colorScheme}: ${responsive.length} responsive states checked`);
+  }
+  for (const colorScheme of ["light", "dark"]) {
+    const label = `1280px ${colorScheme}, Over Time`;
+    check(label, 1280, await run({ width: 1280, colorScheme, steps: [historyChartStep] }));
+    report(`${label}: all metrics and bases checked`);
   }
 }
 

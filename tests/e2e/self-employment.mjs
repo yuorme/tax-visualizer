@@ -3,7 +3,7 @@ import { loadCpi, loadYear } from "../../src/data/load.ts";
 import { historyComparison } from "../../src/engine/history.ts";
 import { blank, compute } from "../../src/engine/index.ts";
 import { money, rate } from "../../src/ui/notes.ts";
-import { focusTooltip, settle } from "./page.mjs";
+import { focusTooltip, homeHistoryRows as historyRows, settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
 import { reveal } from "./topics.mjs";
 
@@ -64,8 +64,6 @@ async function tip(p, selector) {
   await button.blur();
   return text;
 }
-const historyRows = p =>
-  p.locator("#history-rows tr[data-year]").evaluateAll(rows => rows.map(r => [...r.cells].map(c => c.textContent)));
 
 export const SELF_EMPLOYMENT_STEPS = [
   [

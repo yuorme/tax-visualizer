@@ -49,6 +49,7 @@ export function provinceColumn(
   return {
     id: `col-${code}`,
     label: code,
+    role: code === home ? "home" : code === dest ? "dest" : undefined,
     name: p.n,
     ...summary,
     // The domestic plot stacks the known charges even in historical years with partial coverage.
@@ -58,7 +59,6 @@ export function provinceColumn(
       iconHtml: `<img class="province-flag" src="${provinceFlags[code]}" data-province="${code}" alt="" aria-hidden="true" width="72" height="52">`,
       marker: p.qc ? "†" : undefined,
       base: r.base,
-      role: code === home ? "home" : code === dest ? "dest" : undefined,
       benefitLabel:
         r.breakdown.gisAllowance || r.breakdown.provincialSupplements || r.breakdown.publicPensionTaxFreePayments
           ? "benefits and credits"

@@ -366,7 +366,18 @@ export const detailedComparisonStep = [
     assert.equal(await p.locator("#col-BC.is-dest").count(), 1);
     await buttons.nth(1).click();
     await expectView(1);
+    assert.equal(await p.inputValue("#history-view #dest"), "BC");
+    await p.selectOption("#dest", "YT");
+    assert.equal(await p.locator("#history-chart .is-dest .code").first().textContent(), "YT");
+    await buttons.nth(2).click();
+    assert.match(await p.textContent("#detail .headline"), /Yukon/);
+    await buttons.nth(0).click();
+    assert.equal(await p.locator("#col-YT.is-dest").count(), 1);
+    await buttons.nth(1).click();
+    await p.selectOption("#dest", "BC");
     await p.selectOption("#home", "BC");
+    assert.equal(await p.locator('#history-view #dest option[value="BC"]').count(), 0);
+    assert.equal(await p.inputValue("#history-view #dest"), "AB");
     await buttons.nth(0).click();
     await expectView(0);
     assert.equal(await p.inputValue("#dest"), "AB", "changing home in history keeps the pair distinct");

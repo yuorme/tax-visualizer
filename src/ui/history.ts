@@ -3,9 +3,9 @@ import type { CanadianLine } from "../canada/results.ts";
 import type { YearData } from "../data/schema.ts";
 import type { HistoryMode } from "../engine/history.ts";
 import type { Household } from "../engine/types.ts";
-import type { ChartColumn } from "./chart-model.ts";
+import type { ChartColumn, ChartMetric } from "./chart-model.ts";
 import { $ } from "./dom.ts";
-import { money, rate } from "./notes.ts";
+import { historyMoney, money, rate } from "./notes.ts";
 import {
   historyRetirementNote,
   type Retirement,
@@ -32,14 +32,16 @@ const coveragePrograms = [
   ["fuelTax", "Gasoline fuel tax (excluding carbon pricing)"],
 ] as const;
 
-/** Explain partial program coverage using the installed data for the displayed province. */
-function coverageNote(home: string, firstShown: number) {
+/** Explain partial program coverage for either displayed province. */
+function coverageNote(codes: string[], firstShown: number) {
   const since = (name: string, first: (typeof installedYears)[number] | undefined) =>
     first && first.year > firstShown ? [`${name} is modelled only from ${first.year}`] : [];
-  const partial = coveragePrograms.flatMap(([key, name]) => {
-    const first = installedYears.find(y => y.provinces.find(p => p.code === home)?.[key]);
-    return since(name, first);
-  });
+  const partial = codes.flatMap(code =>
+    coveragePrograms.flatMap(([key, name]) => {
+      const first = installedYears.find(y => y.provinces.find(p => p.code === code)?.[key]);
+      return since(`${name} (${code})`, first);
+    }),
+  );
   partial.push(
     ...since(
       "The federal childcare expense deduction",
@@ -53,8 +55,9 @@ function coverageNote(home: string, firstShown: number) {
 export function renderHistory(
   inputFor: (data: YearData) => Household,
   retirement: (Retirement | null)[],
-  home: string,
+  codes: [string, string],
   mode: HistoryMode,
+  metric: ChartMetric,
   selfEmployment = false,
   businessNotice = "",
   seniorIncome = false,
@@ -72,14 +75,15 @@ export function renderHistory(
       cpi,
       retirement,
       inputFor,
-      home,
+      codes,
       mode,
       selfEmployment,
       seniorIncome,
       publicPensions,
       seniorBenefits,
     );
-  const name = installedYears.at(-1)?.provinces.find(p => p.code === home)?.name ?? home;
+  const [home, dest] = codes;
+  const names = codes.map(code => installedYears.at(-1)?.provinces.find(p => p.code === code)?.name ?? code);
   const byBirthYear = retirement.some(retirementActive);
   const ageing = byBirthYear
     ? " Age credits and retirement-age CPP/QPP use each person's age in that year, from the birth year entered, and keep pension and election dates on their calendar dates."
@@ -89,18 +93,23 @@ export function renderHistory(
   const basis = $("history-basis");
   const info = $("history-info");
   const publicPensionNotice = $("history-public-pension-gate");
-  const unmodelledReliefYears = comparison.rows
-    .filter(row => {
-      const input = inputFor(years[row.year]);
-      return (
-        input.useCredits &&
-        (input.homeValue > 0 || input.propertyTaxBills?.[home] !== undefined) &&
-        years[row.year].provinces
-          .find(p => p.code === home)
-          ?.propertyRelief?.some(rule => rule.program === "property-relief-not-modelled")
-      );
-    })
-    .map(row => row.year);
+  const reliefNotices = codes.map((code, i) => {
+    const unmodelledReliefYears = comparison.rows
+      .filter(row => {
+        const input = inputFor(years[row.year]);
+        return (
+          input.useCredits &&
+          (input.homeValue > 0 || input.propertyTaxBills?.[code] !== undefined) &&
+          years[row.year].provinces
+            .find(p => p.code === code)
+            ?.propertyRelief?.some(rule => rule.program === "property-relief-not-modelled")
+        );
+      })
+      .map(row => row.year);
+    return unmodelledReliefYears.length
+      ? `${names[i]}'s property-tax relief is not modelled for ${yearList(unmodelledReliefYears)}; results exclude it.`
+      : "";
+  });
   publicPensionNotice.textContent = [
     publicPensionExclusionNotice(
       comparison.rows.filter(row => inputFor(years[row.year]).people.some(person => person.oas)).map(row => row.year),
@@ -113,14 +122,12 @@ export function renderHistory(
         })
         .map(row => years[row.year]),
     ),
-    unmodelledReliefYears.length
-      ? `${name}'s property-tax relief is not modelled for ${yearList(unmodelledReliefYears)}; results exclude it.`
-      : "",
+    ...reliefNotices,
   ]
     .filter(Boolean)
     .join(" ");
   publicPensionNotice.hidden = !publicPensionNotice.textContent;
-  title.textContent = `${name} over time`;
+  title.textContent = `${names.join(" and ")} over time`;
   const omitted = comparison.noData.length + comparison.young.length > 0;
   basis.textContent =
     (mode === "real" ? `${comparison.baseYear} dollars` : "Each year's dollars") +
@@ -150,27 +157,51 @@ export function renderHistory(
   if (seniorBenefits)
     info.dataset.tip += ` GIS and the Allowance are modelled for ${yearList(seniorBenefitYears(installedYears))} only; earlier years are left out, not complete senior-tax comparisons. Each year uses its published quarterly rates and the entered birth dates. Real mode scales entered income before the engine applies the same income-year proxy for both historical income years; actual prior-year income is not available.`;
   if (benefitNotice) info.dataset.tip += ` ${benefitNotice}`;
-  info.dataset.tip += coverageNote(home, comparison.rows[0]?.year ?? installedYears[0].year);
-  const columns: ChartColumn<CanadianLine>[] = comparison.rows.flatMap(({ year, provinces }) =>
-    provinces.map(result => ({
-      income: result.income,
-      netTax: result.tax,
-      effectiveRate: result.rate,
-      amount: (key: CanadianLine) => result.breakdown[key],
-      id: `col-${year}-${result.code}`,
-      name: `${result.name} · ${year}`,
-      label: String(year),
-      // Both operands already use the selected dollar basis. Benefits are signed offsets in the breakdown.
-      grossTax: result.tax - result.breakdown.benefits,
-      afterTax: result.income - result.tax,
-    })),
-  );
-  body.innerHTML = columns
-    .map(result => {
-      const tax = result.netTax < 0 ? `−${money(-result.netTax)}` : money(result.netTax);
-      return `<tr data-year="${result.label}"><th scope="row">${result.label}</th><td>${money(result.income)}</td><td>${tax}</td><td>${rate(result.effectiveRate)}</td></tr>`;
-    })
-    .join("");
+  info.dataset.tip += coverageNote(codes, comparison.rows[0]?.year ?? installedYears[0].year);
+  const measure = metric === "pct" ? "Net tax rate" : metric === "usd" ? "Net tax" : "After-tax income";
+  const key = metric === "pct" ? "rate" : metric === "usd" ? "tax" : "afterTax";
+  const format = metric === "pct" ? rate : historyMoney;
+  const differenceLabel = `Difference (${dest} − ${home})`;
+  $("history-home-name").textContent = `${names[0]} (home)`;
+  $("history-dest-name").textContent = `${names[1]} (destination)`;
+  $("history-difference").textContent = `${measure} · ${differenceLabel}`;
+  $("chart-years").innerHTML = comparison.rows.map(({ year }) => `<span>${year}</span>`).join("");
+  const rows: string[] = [];
+  const columns = comparison.rows.flatMap(({ year, provinces }) => {
+    const [h, d] = provinces;
+    const delta = d[key] - h[key];
+    const rounded =
+      metric === "pct" ? Number((delta * 100).toFixed(2)) : Math.sign(delta) * Math.round(Math.abs(delta));
+    const difference =
+      (rounded > 0 ? "+" : "") + (metric === "pct" ? `${rounded} percentage points` : historyMoney(rounded));
+    const comparison = {
+      label: `${measure}: ${home} ${format(h[key])} · ${dest} ${format(d[key])} · ${differenceLabel}`,
+      difference,
+    };
+    const cells = provinces
+      .map(
+        r =>
+          `<td>${money(r.income)}</td><td>${historyMoney(r.tax)}</td><td>${rate(r.rate)}</td><td>${historyMoney(r.afterTax)}</td>`,
+      )
+      .join("");
+    rows.push(`<tr data-year="${year}"><th scope="row">${year}</th>${cells}<td>${difference}</td></tr>`);
+    return provinces.map(
+      (result): ChartColumn<CanadianLine> => ({
+        income: result.income,
+        grossTax: result.gross,
+        netTax: result.tax,
+        effectiveRate: result.rate,
+        afterTax: result.afterTax,
+        amount: key => result.breakdown[key],
+        id: `col-${year}-${result.code}`,
+        name: `${result.name} · ${year}`,
+        label: result.code,
+        role: result.code === home ? "home" : "dest",
+        comparison,
+      }),
+    );
+  });
+  body.innerHTML = rows.join("");
   const empty = $("history-empty");
   $("history-table").hidden = columns.length === 0;
   empty.hidden = columns.length > 0;

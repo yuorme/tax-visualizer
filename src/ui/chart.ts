@@ -1,6 +1,6 @@
 import { type ChartColumn, type ChartMetric, type ChartSeries, chartValue, type Segment } from "./chart-model.ts";
 import { $, closest, qs } from "./dom.ts";
-import { kMoney, signedMoney as money, pct } from "./format.ts";
+import { historyMoney, kMoney, pct, signedMoney } from "./format.ts";
 
 export const chartTips = new WeakMap<Element, string>();
 const compactAmount = new Intl.NumberFormat("en-CA", { notation: "compact", maximumFractionDigits: 0 });
@@ -37,7 +37,8 @@ function renderAxis<Key extends string>(
   const span = hi - lo;
   const pos = (n: number) => ((n - lo) / span) * 100;
   const tickLabel = (t: number) => {
-    if (metric === "after-tax") return compactTick.format(t).replace("-", "−");
+    if (metric === "after-tax" || (metric === "usd" && columns[0]?.comparison))
+      return compactTick.format(t).replace("-", "−");
     const sign = t < 0 ? "−" : "";
     return sign + (metric === "usd" ? kMoney(Math.abs(t)) : pct(Math.abs(t), 0));
   };
@@ -52,15 +53,19 @@ function renderAxis<Key extends string>(
   return { span, pos };
 }
 
-function valueLabel(net: number, metric: ChartMetric, narrow: boolean) {
-  if (metric === "pct") return narrow ? (net * 100).toFixed(1) : pct(net);
+function valueLabel(net: number, metric: ChartMetric, narrow: boolean, history: boolean) {
+  if (metric === "pct") {
+    if (history && Math.abs(net) >= 1) return compactAmount.format(net * 100) + (narrow ? "" : "%");
+    return narrow ? (net * 100).toFixed(1) : pct(net);
+  }
   const sign = net < 0 ? "−" : "";
   const amount = Math.abs(net);
-  if (metric === "after-tax") return sign + (narrow ? "" : "$") + compactAmount.format(amount);
+  if (metric === "after-tax" || history) return sign + (narrow ? "" : "$") + compactAmount.format(amount);
   return sign + (narrow ? `${Math.round(amount / 1000)}k` : kMoney(amount));
 }
 
 function segmentTip<Key extends string>(col: ChartColumn<Key>, [key, , name]: Segment<Key>, offset = false) {
+  const money = col.comparison ? historyMoney : signedMoney;
   const amount = col.amount(key);
   const base = col.detail?.base ?? col.income;
   const share = base > 0 ? (offset ? -amount : amount) / base : 0;
@@ -100,15 +105,24 @@ export function renderChart<Key extends string>(
     const netBar = qs(el, ".net-bar");
     netBar.style.bottom = `${pos(Math.min(0, net))}%`;
     netBar.style.height = `${(Math.abs(net) / span) * 100}%`;
-    const { detail } = col;
+    const { detail, role, comparison } = col;
+    const money = comparison ? historyMoney : signedMoney;
+    el.classList.toggle("is-home", role === "home");
+    el.classList.toggle("is-dest", role === "dest");
+    const roleLabel = role === "home" ? " (home)" : role === "dest" ? " (destination)" : "";
+    const name = comparison ? col.name + roleLabel : col.name;
     const description =
       metric === "after-tax"
-        ? `${col.name} · Total income ${money(col.income)} · Net tax ${money(col.netTax)} · After-tax income ${money(net)}`
-        : `${col.name} · ${money(col.netTax)} net tax · ${pct(col.effectiveRate)} of income${detail ? ` · ${pct(detail.marginal)} marginal` : ` · Total income ${money(col.income)}`}`;
+        ? `${name} · Total income ${money(col.income)} · Net tax ${money(col.netTax)} · After-tax income ${money(net)}`
+        : `${name} · ${money(col.netTax)} net tax · ${pct(col.effectiveRate)} of income${detail ? ` · ${pct(detail.marginal)} marginal` : ` · Total income ${money(col.income)}`}`;
+    const comparisonTip = comparison
+      ? `<span class="t-sub t-num">${comparison.label}: <span class="difference">${comparison.difference}</span></span>`
+      : "";
+    const summaryLabel = comparison ? `${description} · ${comparison.label}: ${comparison.difference}` : description;
     const inspect = qs(el, ".code");
-    inspect.setAttribute("aria-label", detail ? `${col.label}${detail.marker ?? ""} · ${description}` : description);
-    chartTips.set(inspect, description);
-    chartTips.set(netBar, description);
+    inspect.setAttribute("aria-label", detail ? `${col.label}${detail.marker ?? ""} · ${description}` : summaryLabel);
+    chartTips.set(inspect, description + comparisonTip);
+    chartTips.set(netBar, description + comparisonTip);
     const top = stackTop(col, metric);
     if (metric !== "after-tax") {
       const stack = qs(el, ".stack");
@@ -120,37 +134,36 @@ export function renderChart<Key extends string>(
         const seg = qs(el, `.${c}`);
         seg.style.height = `${col.grossTax > 0 ? (col.amount(key) / col.grossTax) * 100 : 0}%`;
         seg.classList.toggle("end", segment === last);
-        chartTips.set(seg, segmentTip(col, segment));
+        chartTips.set(seg, segmentTip(col, segment) + comparisonTip);
       }
       const ben = qs(el, ".ben");
       ben.style.bottom = `${pos(net)}%`;
       ben.style.height = `${((top - net) / span) * 100}%`;
       ben.hidden = -col.amount(offset[0]) < 0.5;
-      chartTips.set(ben, segmentTip(col, offset, true));
+      chartTips.set(ben, segmentTip(col, offset, true) + comparisonTip);
     }
     const cv = qs(el, ".cv");
-    cv.textContent = valueLabel(net, metric, narrow);
+    cv.textContent = valueLabel(net, metric, narrow, !!comparison);
     cv.classList.toggle("is-negative", net < 0);
     cv.style.setProperty("--value-position", `${pos(net < 0 ? net : Math.max(0, showStack ? top : net))}%`);
     if (net < 0) longestNegativeLabel = Math.max(longestNegativeLabel, cv.textContent.length);
     if (detail) {
       qs(el, ".cm").textContent = narrow ? (detail.marginal * 100).toFixed(1) : pct(detail.marginal);
-      el.classList.toggle("is-home", detail.role === "home");
-      el.classList.toggle("is-dest", detail.role === "dest");
-      qs(el, ".tag").textContent = detail.role === "home" ? "home" : detail.role === "dest" ? "dest." : "";
-      const roleLabel = detail.role === "home" ? " (home)" : detail.role === "dest" ? " (destination)" : "";
+      qs(el, ".tag").textContent = role === "home" ? "home" : role === "dest" ? "dest." : "";
       const summary =
         metric === "after-tax"
           ? `after-tax income ${money(net)}`
           : `net ${pct(col.effectiveRate)} of income, marginal ${pct(detail.marginal)}, total ${money(col.netTax)}${-col.amount(offset[0]) > 0.5 ? ` after ${money(-col.amount(offset[0]))} of ${detail.benefitLabel}` : ""}`;
       el.setAttribute("aria-label", `${col.name}${roleLabel}: ${summary}`);
     } else {
-      const breakdown = [...segments, offset].map(([key, , name]) => `${name} ${money(col.amount(key))}`);
-      el.setAttribute("aria-label", [description, ...breakdown].join(" · "));
+      const breakdown = [...segments, offset]
+        .filter(([key]) => Math.abs(col.amount(key)) >= 0.5)
+        .map(([key, , name]) => `${name} ${money(col.amount(key))}`);
+      el.setAttribute("aria-label", [summaryLabel, ...breakdown].join(" · "));
     }
   }
   if (columns.length && !list.querySelector('button[tabindex="0"]')) {
-    const first = columns.find(col => col.detail?.role === "home") ?? columns[0];
+    const first = columns.find(col => col.role === "home") ?? columns[0];
     qs($(first.id), "button.code").tabIndex = 0;
   }
   qs($("results"), ".cc").style.setProperty("--negative-label-length", String(longestNegativeLabel));
@@ -177,6 +190,8 @@ list.addEventListener("keydown", event => {
   };
   if (Object.hasOwn(positions, event.key)) {
     event.preventDefault();
-    buttons[positions[event.key]].focus();
+    const button = buttons[positions[event.key]];
+    if (button.closest("#history-chart")) button.scrollIntoView({ block: "nearest", inline: "nearest" });
+    button.focus();
   }
 });

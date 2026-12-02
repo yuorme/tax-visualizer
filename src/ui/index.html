@@ -32,7 +32,7 @@
           </fieldset>
         </div>
         <section id="history-view" aria-label="Tax over time" hidden>
-          <div id="history-home"></div>
+          <div id="history-pickers"></div>
           <div class="history-head">
             <div class="lbl-row"><h2 id="history-title">Tax over time</h2><button type="button" class="info" id="history-info" aria-label="About the historical comparison">i</button>
             </div>
@@ -45,10 +45,14 @@
           <p id="history-basis"></p>
           <div id="history-chart"></div>
           <p id="history-empty" hidden></p>
-          <table class="sr-only" id="history-table" aria-labelledby="history-title history-basis">
-            <thead><tr><th scope="col">Year</th><th scope="col">Income</th><th scope="col">Net tax</th><th scope="col">Rate</th></tr></thead>
+          <div class="sr-only"><table id="history-table" aria-labelledby="history-title history-basis">
+            <colgroup></colgroup><colgroup span="4"></colgroup><colgroup span="4"></colgroup><colgroup></colgroup>
+            <thead>
+              <tr><th scope="col" rowspan="2">Year</th><th scope="colgroup" colspan="4" id="history-home-name"></th><th scope="colgroup" colspan="4" id="history-dest-name"></th><th scope="col" rowspan="2" id="history-difference"></th></tr>
+              <tr><th scope="col">Income</th><th scope="col">Net tax</th><th scope="col">Rate</th><th scope="col">After-tax income</th><th scope="col">Income</th><th scope="col">Net tax</th><th scope="col">Rate</th><th scope="col">After-tax income</th></tr>
+            </thead>
             <tbody id="history-rows"></tbody>
-          </table>
+          </table></div>
           <p class="history-source">Source: <a id="history-source" href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501" target="_blank" rel="noopener">Statistics Canada annual CPI</a></p>
         </section>
         <div class="calculation-status-slot">
@@ -66,7 +70,7 @@
           <p class="ret-gate" id="senior-gate" role="status" hidden></p>
           <p class="ret-gate" id="senior-benefit-gate" role="status" hidden></p>
           <p class="ret-gate" id="public-pension-gate" role="status" hidden></p>
-          <div class="benchmarks">
+          <div class="benchmarks" id="province-pickers">
             <div id="benchmark-home"><div id="home-picker"><label class="benchmark-label" for="home">Home province</label>
                 <div class="prov-control"><img id="home-flag" class="province-flag" alt="" aria-hidden="true" width="72" height="52"><select id="home" class="prov-select"></select></div>
               </div><strong id="home-score"></strong>
@@ -115,12 +119,13 @@
             <div class="cc">
               <div class="cc-y" id="cc-y" aria-hidden="true">
               </div>
-              <div class="cc-plot">
+              <div class="plot-viewport"><div class="cc-plot">
                 <div class="cc-grid" id="cc-grid" aria-hidden="true">
                 </div>
                 <!-- biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none. -->
                 <ul class="cc-cols" id="cols" role="list"></ul>
-              </div>
+                <div id="chart-years" aria-hidden="true"></div>
+              </div></div>
             </div>
           </div>
         </section>

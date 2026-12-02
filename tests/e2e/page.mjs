@@ -21,6 +21,16 @@ import fs from "node:fs";
 export const BUILT_HTML = fs.readFileSync(new URL("../../dist/index.html", import.meta.url), "utf8");
 export const PAGE_URL = "https://page.test/";
 
+/** The home province's year, income, net tax and effective rate in the paired history table. */
+export const homeHistoryRows = page =>
+  page.locator("#history-rows tr[data-year]").evaluateAll(rows =>
+    rows.map(row =>
+      Array.from(row.cells)
+        .slice(0, 4)
+        .map(cell => cell.textContent),
+    ),
+  );
+
 // External hosts the page may load from: none, the page is self-contained.
 export const ALLOWED_HOSTS = [];
 

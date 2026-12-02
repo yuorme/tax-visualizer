@@ -1220,8 +1220,8 @@ async function renderPage(revision: number) {
   setProvinceFlag($<HTMLImageElement>("dest-flag"), dest);
   const historyOpen = resultsView === "history";
   const nationwide = resultsView === "nationwide";
-  const homeContainer = $(historyOpen ? "history-home" : "benchmark-home");
-  if ($("home-picker").parentElement !== homeContainer) homeContainer.prepend($("home-picker"));
+  const pickerHost = $(historyOpen ? "history-pickers" : "single-year-header");
+  if ($("province-pickers").parentElement !== pickerHost) pickerHost.append($("province-pickers"));
   $("single-year-header").hidden = historyOpen;
   qs($("single-year-header"), ".chart-heading").hidden = !nationwide;
   $("home-score").hidden = $("dest-score").hidden = !nationwide;
@@ -1316,7 +1316,7 @@ async function renderPage(revision: number) {
         cpi,
         retirement: retirements,
         inputs: Object.fromEntries(Object.values(years).map(y => [y.year, inputForHistory(y)])),
-        home,
+        codes: [home, dest],
         mode: historyMode,
         selfEmployment: people.some(p => p.selfEmployment !== undefined),
         seniorIncome: people.some(p => p.retirementIncome !== undefined),
@@ -1337,8 +1337,9 @@ async function renderPage(revision: number) {
     ? renderHistory(
         inputForHistory,
         retirements,
-        home,
+        [home, dest],
         historyMode,
+        metric,
         people.some(p => p.selfEmployment !== undefined),
         selfEmploymentGate(
           retirementPeople(years[availableYears[0]]),
@@ -1389,7 +1390,7 @@ async function renderPage(revision: number) {
   const measure = afterTax ? "Annual after-tax income" : usd ? "Annual net tax" : "Net share of income";
   const display = showStack ? "Tax components" : measure;
   $("plot-caption").textContent = historyOpen
-    ? measure
+    ? display
     : `${display} · ${YEAR} · ${sort === "rate" ? rankLabel : "West to east"}`;
   // Lower tax or higher after-tax income first, with west-to-east ties.
   const direction = afterTax ? -1 : 1;
@@ -1526,7 +1527,7 @@ async function renderPage(revision: number) {
   $("pin-scores").textContent = `${home} ${homeScore} · ${dest} ${destScore}`;
   const exclusions = creditExceptions();
   const noticeAnchor = historyOpen
-    ? $("history-home")
+    ? $("history-pickers")
     : nationwide
       ? qs($("results"), ".plot-tools")
       : $("single-year-header");
