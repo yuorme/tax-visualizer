@@ -31,7 +31,7 @@ const calculation = z.discriminatedUnion("kind", [
 ]);
 export const localInput = z.strictObject({
   ...header,
-  benchmark: z.strictObject({ grossAnnualWages: number.positive(), source: sourceId }),
+  benchmark: z.strictObject({ grossAnnualWages: z.literal(75_000), source: sourceId }),
   populationSource: sourceId,
   statePopulation: count.positive(),
   counties: z
@@ -39,13 +39,22 @@ export const localInput = z.strictObject({
       z.strictObject({
         id: sourceId,
         residents: count,
-        blocksSource: sourceId,
-        blocks: z.array(z.strictObject({ id: z.string().min(1), residents: count })).min(1),
+        // County-specific current place counts are fixed before older blocks split taxing-area overlaps.
+        places: z.array(
+          z.strictObject({
+            id: sourceId,
+            source: sourceId,
+            residents: count,
+            areaIds: z.array(sourceId).min(1),
+          }),
+        ),
+        blocksSource: sourceId.optional(),
+        blocks: z.array(z.strictObject({ id: z.string().min(1), residents: count })).default([]),
         areas: z
           .array(
             z.strictObject({
               id: sourceId,
-              blockIds: z.array(z.string().min(1)).min(1),
+              blockIds: z.array(z.string().min(1)).default([]),
               levyKeys: z.array(sourceId),
               noLevySource: sourceId.optional(),
             }),
@@ -81,6 +90,7 @@ export const localInput = z.strictObject({
 
 /** Exact integer largest-remainder allocation; stable ID breaks ties, never input row order. */
 export function allocate(residents: number, weights: { id: string; weight: number }[]) {
+  if (residents === 0) return new Map(weights.map(w => [w.id, 0]));
   const denominator = weights.reduce((sum, w) => sum + BigInt(w.weight), 0n);
   requireThat(denominator > 0n, "county allocation needs positive block population");
   const rows = weights.map(w => {
@@ -186,7 +196,7 @@ export function deriveLocalIncome(raw: unknown) {
   const allSources = [
     input.populationSource,
     input.benchmark.source,
-    ...input.counties.map(c => c.blocksSource),
+    ...input.counties.flatMap(c => [...c.places.map(p => p.source), ...(c.blocksSource ? [c.blocksSource] : [])]),
     ...input.levies.flatMap(l =>
       l.calculation.kind === "schedule" ? [l.source, l.calculation.baseSource] : [l.source],
     ),
@@ -195,7 +205,7 @@ export function deriveLocalIncome(raw: unknown) {
   const e = evidence(
     input,
     allSources,
-    `Within each county, group Census blocks by mutually exclusive taxing area; allocate the county estimate by block resident shares using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total ${input.statePopulation}. At single-worker gross ${gross}, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.`,
+    `Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total ${input.statePopulation}. At single-worker gross ${gross}, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.`,
   );
   const areas = [...input.counties]
     .sort((a, b) => a.id.localeCompare(b.id, "en"))
@@ -207,11 +217,48 @@ export function deriveLocalIncome(raw: unknown) {
         assignedBlocks.length === blockCounts.size && assignedBlocks.every(id => blockCounts.has(id)),
         "every Census block must be allocated exactly once",
       );
-      const weights = county.areas.map(area => ({
-        id: area.id,
-        weight: area.blockIds.reduce((sum, id) => sum + (blockCounts.get(id) ?? 0), 0),
-      }));
-      const allocated = allocate(county.residents, weights);
+      requireThat(county.blocks.length === 0 || county.blocksSource, "Census block allocations need a source");
+      unique(
+        county.places.map(p => p.id),
+        "county place",
+      );
+      const placedAreas = county.places.flatMap(p => p.areaIds);
+      unique(placedAreas, "place area assignment");
+      requireThat(
+        placedAreas.every(id => county.areas.some(a => a.id === id)),
+        "unknown place area",
+      );
+      const placeResidents = county.places.reduce((sum, p) => sum + p.residents, 0);
+      requireThat(placeResidents <= county.residents, "place counts exceed county residents");
+      const allocated = new Map<string, number>();
+      const split = (residents: number, ids: string[]) => {
+        requireThat(ids.length > 0 || residents === 0, "county remainder needs an area, including untaxed residents");
+        if (ids.length === 1) {
+          allocated.set(ids[0], residents);
+          return;
+        }
+        const weights = ids.map(id => {
+          const area = county.areas.find(a => a.id === id);
+          requireThat(area, `unknown allocation area ${id}`);
+          requireThat(
+            residents === 0 || (county.blocksSource && area.blockIds.length > 0),
+            "overlapping taxing areas need sourced Census blocks",
+          );
+          return { id, weight: area.blockIds.reduce((sum, block) => sum + (blockCounts.get(block) ?? 0), 0) };
+        });
+        for (const [id, count] of allocate(residents, weights)) allocated.set(id, count);
+      };
+      for (const place of county.places) {
+        requireThat(
+          input.sources[place.source]?.vintage === input.sources[input.populationSource]?.vintage,
+          "place and county estimates must use a common population vintage",
+        );
+        split(place.residents, place.areaIds);
+      }
+      split(
+        county.residents - placeResidents,
+        county.areas.filter(a => !placedAreas.includes(a.id)).map(a => a.id),
+      );
       return [...county.areas]
         .sort((a, b) => a.id.localeCompare(b.id, "en"))
         .map(area => {

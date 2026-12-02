@@ -26,6 +26,7 @@ const housing = () => housingInput.parse(read("housing"));
 const driving = () => drivingInput.parse(read("driving"));
 // Independently calculated constants, not captured from these scripts. Arithmetic is in the verification note.
 const golden = read("golden");
+const reviewGolden = read("review-golden");
 const value = (d: Datum) => {
   assert.equal(d.status, "available");
   if (d.status !== "available") throw new Error("missing fixture value");
@@ -73,6 +74,7 @@ test("local allocation is independent of input order; all counts and every block
   const shuffled = structuredClone(original);
   shuffled.counties[0].areas.reverse();
   shuffled.counties[0].blocks.reverse();
+  shuffled.counties[0].places.reverse();
   shuffled.levies.reverse();
   assert.equal(serialize(deriveLocalIncome(shuffled)), serialize(deriveLocalIncome(original)));
   const badTotal = local();
@@ -87,6 +89,110 @@ test("local allocation is independent of input order; all counts and every block
   const unverifiedZero = local();
   delete unverifiedZero.counties[0].areas[2].noLevySource;
   assert.throws(() => deriveLocalIncome(unverifiedZero), /source verifying no employee levy/);
+});
+
+test("current place population replaces stale block city shares: 70 of 100 residents at 1% gives 0.70%", () => {
+  const input = localInput.parse(read("local-current-places"));
+  const r = localResult(input);
+  assert.deepEqual(
+    r.population.areas.map(a => value(a.residents)),
+    reviewGolden.local.populations,
+  );
+  assert.equal(value(r.cityEffectivePercentOfGross), reviewGolden.local.cityPercent);
+  assert.equal(value(r.basicEffectivePercentOfGross), 0.7);
+  // Published place/county controls require no blocks when there are no taxing-area overlaps.
+  input.counties[0].blocks = [];
+  delete input.counties[0].blocksSource;
+  input.counties[0].areas.forEach(a => {
+    a.blockIds = [];
+  });
+  assert.equal(value(localResult(input).basicEffectivePercentOfGross), 0.7);
+});
+
+test("blocks split overlaps within a current place; place and county controls reconcile including untaxed residents", () => {
+  const input = localInput.parse(read("local-current-places"));
+  const county = input.counties[0];
+  county.places[0].areaIds = ["city-a", "city-b"];
+  county.blocks = [
+    { id: "city-a", residents: 2 },
+    { id: "city-b", residents: 1 },
+    { id: "outside-old", residents: 50 },
+  ];
+  county.areas = [
+    { id: "city-a", blockIds: ["city-a"], levyKeys: ["city"] },
+    { id: "city-b", blockIds: ["city-b"], levyKeys: ["city"] },
+    county.areas[1],
+  ];
+  const r = localResult(input);
+  assert.deepEqual(
+    r.population.areas.map(a => value(a.residents)),
+    reviewGolden.local.overlapPopulations,
+  );
+  assert.equal(value(r.basicEffectivePercentOfGross), 0.7);
+  const tooMany = structuredClone(input);
+  tooMany.counties[0].places[0].residents = 101;
+  assert.throws(() => deriveLocalIncome(tooMany), /place counts exceed county/);
+  const duplicated = structuredClone(input);
+  duplicated.counties[0].places.push({ id: "another-place", source: "fixture", residents: 0, areaIds: ["city-a"] });
+  assert.throws(() => deriveLocalIncome(duplicated), /duplicate place area/);
+  const oldPlace = structuredClone(input);
+  oldPlace.counties[0].places[0].source = "fixture-blocks";
+  assert.throws(() => deriveLocalIncome(oldPlace), /common population vintage/);
+  const noRemainder = structuredClone(input);
+  noRemainder.counties[0].blocks = noRemainder.counties[0].blocks.slice(0, 2);
+  noRemainder.counties[0].areas.pop();
+  assert.throws(() => deriveLocalIncome(noRemainder), /remainder needs an area/);
+});
+
+test("a place crossing counties uses each current county-place part, without scaling its shares from old blocks", () => {
+  const input = localInput.parse(read("local-current-places"));
+  input.counties = [
+    [60, 40],
+    [40, 30],
+  ].map(([countyResidents, cityResidents], i) => ({
+    id: `county-${i}`,
+    residents: countyResidents,
+    blocks: [],
+    places: [{ id: "same-city", source: "fixture", residents: cityResidents, areaIds: [`city-${i}`] }],
+    areas: [
+      { id: `city-${i}`, blockIds: [], levyKeys: ["city"] },
+      { id: `outside-${i}`, blockIds: [], levyKeys: [], noLevySource: "fixture" },
+    ],
+  }));
+  const r = localResult(input);
+  assert.equal(value(r.basicEffectivePercentOfGross), 0.7);
+  assert.deepEqual(
+    r.population.areas.map(a => value(a.residents)),
+    [40, 20, 30, 10],
+  );
+});
+
+test("local benchmark is always $75,000, even if another wage packet has matching gross-wage schedules", () => {
+  for (const wages of [0, 74_999, 75_001, 100_000]) {
+    const input = read("local-current-places");
+    input.benchmark.grossAnnualWages = wages;
+    input.levies[0].calculation.baseAtBenchmark = wages;
+    assert.throws(() => deriveLocalIncome(input), /75000/);
+  }
+});
+
+test("local fixed charges and nonrefundable credits each affect the benchmark, and excess credit floors at zero", () => {
+  const input = localInput.parse(read("local-current-places"));
+  const c = input.levies[0].calculation;
+  if (c.kind !== "schedule") throw new Error("wrong fixture");
+  c.fixedAnnualAmount = 80;
+  c.nonrefundableCredit = 30;
+  assert.equal(
+    value(localResult(input).population.areas[0].cityAnnualTaxAtBenchmark),
+    reviewGolden.local.feeAndCreditTax,
+  );
+  c.nonrefundableCredit = 0;
+  assert.equal(value(localResult(input).population.areas[0].cityAnnualTaxAtBenchmark), 830);
+  c.fixedAnnualAmount = 0;
+  c.nonrefundableCredit = 30;
+  assert.equal(value(localResult(input).population.areas[0].cityAnnualTaxAtBenchmark), 720);
+  c.nonrefundableCredit = 1000;
+  assert.equal(value(localResult(input).population.areas[0].cityAnnualTaxAtBenchmark), 0);
 });
 
 test("local periods, bracket boundaries, fees, credits, above-benchmark levies and worksheets", () => {
@@ -154,6 +260,49 @@ test("Alaska empty or overlapping cells cannot silently invent spending; pooling
   assert.throws(() => deriveAlaskaSpending(missingCategory), /every selected category/);
 });
 
+test("Alaska retains signed refunds until the final spending cell, which must remain nonnegative and finite", () => {
+  const input = alaska();
+  input.records[0].expenditures.clothing = -105;
+  const r = spendingResult(deriveAlaskaSpending(input));
+  assert.equal(r.rows[0].value, reviewGolden.alaska.refundTotal);
+  assert.equal(r.rows[0].value - golden.alaska.food, reviewGolden.alaska.refundClothing);
+  input.records[0].expenditures.clothing = -1050;
+  // The clothing mean can be -$100 while the final cell is still -$100 + $520 = $420.
+  assert.equal(spendingResult(deriveAlaskaSpending(input)).rows[0].value, 420);
+  input.records[1].expenditures.clothing = -315;
+  assert.throws(() => deriveAlaskaSpending(input), /final spending cell/);
+  input.records[0].expenditures.clothing = Number.MAX_VALUE;
+  assert.throws(() => deriveAlaskaSpending(input), /final spending cell/);
+  input.records[0].expenditures.clothing = Number.POSITIVE_INFINITY;
+  assert.throws(() => deriveAlaskaSpending(input));
+});
+
+test("Alaska respects both family-size bounds, income boundaries and negative-income observations", () => {
+  const input = alaskaInput.parse(read("alaska-bounds"));
+  assert.deepEqual(
+    spendingResult(deriveAlaskaSpending(input)).rows.map(r => r.value),
+    reviewGolden.alaska.boundedCells,
+  );
+});
+
+test("Alaska pooling output retains all actual sample bounds and their target cell", () => {
+  const input = alaskaInput.parse(read("alaska-bounds"));
+  const sampleBounds = { incomeFrom: 0, incomeThrough: 19999, familySizeFrom: 1, familySizeThrough: 2 };
+  const targetBounds = { incomeFrom: 5000, incomeThrough: 9999, familySizeFrom: 2, familySizeThrough: 2 };
+  input.cells = [
+    {
+      ...targetBounds,
+      sampleBounds,
+      poolingReason: "Sparse family-two target pooled across adjacent incomes and family sizes.",
+    },
+  ];
+  const r = spendingResult(deriveAlaskaSpending(input));
+  const derivation = r.evidence.derivation ?? "";
+  const pools = JSON.parse(derivation.slice(derivation.indexOf("Pools: ") + 7, -1));
+  assert.deepEqual(pools, [{ targetBounds, sampleBounds, observations: 4, reason: input.cells[0].poolingReason }]);
+  assert.equal(r.rows[0].value, 450); // (100 + 300 + 600 + 800) / 4.
+});
+
 test("IRS fallback averages implied spending, preserving source-edition rates and prior-year flags", () => {
   const s = spendingResult(deriveIrsSpending(irs()));
   assert.equal(s.method, "population-weighted-irs");
@@ -187,6 +336,33 @@ test("IRS rejects zero rates, missing donor populations, mismatched bounds and A
   const ak = irs();
   ak.jurisdiction = "US-AK";
   assert.throws(() => deriveIrsSpending(ak), /BLS/);
+});
+
+test("IRS fallback uses each matching donor row, with one table edition independent of Census vintage", () => {
+  const input = irsInput.parse(read("irs-multiple-rows"));
+  assert.deepEqual(
+    spendingResult(deriveIrsSpending(input)).rows.map(r => r.value),
+    reviewGolden.irs.fallbackRows,
+  );
+  input.tables.forEach(t => {
+    t.rows.reverse();
+  });
+  assert.deepEqual(
+    spendingResult(deriveIrsSpending(input)).rows.map(r => r.value),
+    reviewGolden.irs.fallbackRows,
+  );
+  input.sources.population = { ...input.sources.fixture, vintage: "2020" };
+  input.pins.push({ ...input.pins[0], source: "population" });
+  if (!input.population) throw new Error("missing population");
+  input.population.source = "population";
+  assert.deepEqual(
+    spendingResult(deriveIrsSpending(input)).rows.map(r => r.value),
+    reviewGolden.irs.fallbackRows,
+  );
+  input.sources.previous = { ...input.sources.fixture, vintage: "2024" };
+  input.pins.push({ ...input.pins[0], source: "previous" });
+  input.tables[1].source = "previous";
+  assert.throws(() => deriveIrsSpending(input), /one common IRS edition/);
 });
 
 test("pinned IRS publisher extract gives $306 / 4% = $7,650, with the exclusive $20,000 bound normalized", () => {
@@ -268,20 +444,24 @@ test("FHWA applies matching road-class shares, converts millions and divides by 
   assert.throws(() => deriveDriving(duplicates), /duplicate road/);
 });
 
-const scripts = [
+const scripts: { name: string; fixture?: string; derive: (raw: unknown) => unknown }[] = [
   { name: "local-income", derive: deriveLocalIncome },
   { name: "alaska-spending", derive: deriveAlaskaSpending },
   { name: "irs-spending", derive: deriveIrsSpending },
   { name: "housing", derive: deriveHousing },
   { name: "driving", derive: deriveDriving },
+  { name: "local-income", fixture: "local-current-places", derive: deriveLocalIncome },
+  { name: "alaska-spending", fixture: "alaska-bounds", derive: deriveAlaskaSpending },
+  { name: "irs-spending", fixture: "irs-multiple-rows", derive: deriveIrsSpending },
 ];
 for (const script of scripts) {
-  test(`${script.name}: CLI reruns are byte-identical and merge into the unchanged P3 year contract`, () => {
+  const fixtureName = script.fixture ?? script.name;
+  test(`${script.name} (${fixtureName}): CLI reruns are byte-identical and merge into the unchanged P3 year contract`, () => {
     const args = [
       "--import",
       "tsx",
       `scripts/us/derive/${script.name}.ts`,
-      path.join(directory, `${script.name}.json`),
+      path.join(directory, `${fixtureName}.json`),
     ];
     const first = execFileSync(process.execPath, args, { cwd: root, encoding: "utf8" });
     const second = execFileSync(process.execPath, args, {
@@ -290,7 +470,7 @@ for (const script of scripts) {
       env: { ...process.env, TZ: "Pacific/Auckland" },
     });
     assert.equal(first, second);
-    assert.equal(first, serialize(script.derive(read(script.name))));
+    assert.equal(first, serialize(script.derive(read(fixtureName))));
     const result = JSON.parse(first);
     const data = loadYear(2026, path.join(root, "tests/us/p3/inputs"));
     const original = data.jurisdictions[0];

@@ -1,0 +1,79 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-DE",
+  "sources": {
+    "fixture": {
+      "label": "Synthetic review IRS multi-row fixture",
+      "publisher": "Repository test authors",
+      "url": "https://example.invalid/p3a-fixture",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "fixture",
+      "path": "review-publisher.txt",
+      "sha256": "546e9006219ba151b79c17bd03684b19f3784a92d289651ac77cba1cc9364017"
+    }
+  ],
+  "mode": "population-weighted",
+  "tables": [
+    {
+      "jurisdiction": "US-AL",
+      "source": "fixture",
+      "headingRateFraction": 0.05,
+      "rows": [
+        {
+          "incomeFrom": 0,
+          "incomeThrough": 19999,
+          "familySizeFrom": 1,
+          "familySizeThrough": null,
+          "value": 600
+        },
+        {
+          "incomeFrom": 20000,
+          "incomeThrough": null,
+          "familySizeFrom": 1,
+          "familySizeThrough": null,
+          "value": 1200
+        }
+      ]
+    },
+    {
+      "jurisdiction": "US-AZ",
+      "source": "fixture",
+      "headingRateFraction": 0.1,
+      "rows": [
+        {
+          "incomeFrom": 0,
+          "incomeThrough": 19999,
+          "familySizeFrom": 1,
+          "familySizeThrough": null,
+          "value": 900
+        },
+        {
+          "incomeFrom": 20000,
+          "incomeThrough": null,
+          "familySizeFrom": 1,
+          "familySizeThrough": null,
+          "value": 3000
+        }
+      ]
+    }
+  ],
+  "population": {
+    "source": "fixture",
+    "residents": [
+      {
+        "jurisdiction": "US-AL",
+        "count": 1
+      },
+      {
+        "jurisdiction": "US-AZ",
+        "count": 3
+      }
+    ]
+  }
+}

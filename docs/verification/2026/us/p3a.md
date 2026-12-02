@@ -69,7 +69,8 @@ These evidence files provide definitions and tables, not a completed 51-jurisdic
 - Census [population estimates](https://www.census.gov/data/datasets/time-series/demo/popest/2020s-total-cities-and-towns.html)
   and [geographic relationships](https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.2020.html):
   `p3a-census-relationships.txt` pins relationship-file documentation. P4 must pin the actual Vintage 2025 state/county
-  counts, block counts, taxing boundaries and current levy schedules it uses. Census relationships alone do not
+  and county-specific place counts, block counts, taxing boundaries and current levy schedules it uses.
+  Census relationships alone do not
   establish a school or taxing district boundary.
 - BLS [PUMD estimation guide](https://www.bls.gov/cex/pumd-getting-started-guide.htm): `p3a-bls-method.txt`.
   Use the plan's 2025 CE release. P4 supplies source-selected UCC/category observations from Interview and Diary,
@@ -80,6 +81,10 @@ These evidence files provide definitions and tables, not a completed 51-jurisdic
   a weekly amount factor 52; already annual amounts need factor 1. Those are input choices justified by the
   pinned extraction, not assumptions inferred from a file name. The script does not read raw BLS ZIP archives or
   infer UCC taxability. Category sets must be disjoint and follow the BLS source-selection file.
+  For the 2025 release, also follow the [BLS shutdown weight-adjustment instructions](https://www.bls.gov/cex/ce-pumd-2025-shutdown-impact.htm).
+  BLS did not apply its published-estimate adjustments to the public microdata after interrupted October/November
+  collection. Document the required Interview expenditure/months-in-scope and Diary weight adjustments in the
+  normalization before passing records to this script.
 - IRS [2025 Schedule A instructions](https://www.irs.gov/instructions/i1040sca): `p3a-irs-2025.txt` pins the state
   tables and footnotes. Normalize “but less than” income endpoints into inclusive whole-dollar bounds, and
   “over 5” family size into 6 through null. `null` is the open upper endpoint. Keep the cell's own heading rate,
@@ -107,12 +112,22 @@ These evidence files provide definitions and tables, not a completed 51-jurisdic
 `fixtures/golden.json` contains their independently calculated expectations. Neither file is an engine capture.
 
 **Local income.** The collector first joins blocks to mutually exclusive taxing areas, including intersections
-of overlapping districts and untaxed residents. A block appears exactly once. The script scales block resident
-shares to each supplied county estimate with exact integer largest-remainder allocation; ties use area ID.
-County estimates must sum exactly to the supplied state total. Area population totals are checked by P3 too.
-The block-to-current-population allocation is an estimate, not an assumption that block counts are current.
+of overlapping districts and untaxed residents. Each county now requires `places`, including an explicit empty list
+where appropriate. A place entry has `id`, `source`, current `residents`, and the `areaIds` contained in that place.
+For a place crossing county lines, supply the current count for its part in each county, retaining the same place
+ID in the respective counties; do not repeat its whole-place count in each county. Place counts and the county/state
+controls must use a common population vintage (currently 2025); block vintage may differ.
 
-Supply the plan's single-worker $75,000 benchmark, no dependents, same residence and workplace. Schedule mode
+The script preserves each current place count and computes the non-place remainder as county residents minus
+all place residents. It rejects excess place counts, repeated area membership and an unrepresented positive
+remainder. A group containing one taxing area receives its count directly, with no block data required.
+Only groups split among overlapping taxing areas use block resident shares with exact integer largest-remainder
+allocation; ties use area ID. Supply `blocksSource`, `blocks` and area `blockIds` for those overlaps. Every supplied
+block appears exactly once. Thus older block proportions never replace a current place-to-county population share.
+County estimates must sum exactly to the supplied state total. Area population totals are checked by P3 too.
+
+The input schema enforces the plan's single-worker $75,000 benchmark; other wage amounts are rejected even with
+matching gross-wage schedules. There are no dependents and residence/workplace are the same locality. Schedule mode
 applies marginal brackets to the separately sourced statutory base, adds fixed annual charges, subtracts
 nonrefundable credit, floors at zero, and prorates uniform annualized wages over inclusive effective days.
 State-taxable income and state-tax liability must be independently worked and pinned; the tool does not invent
@@ -122,7 +137,9 @@ it is not prorated again. Successive schedules can share an output levy ID but m
 Districts retain one county/city assignment. `onlyAboveBenchmark` is per levy and requires zero benchmark liability.
 Untaxed areas require a source verifying zero employee liability. DC local lines are inapplicable, outside this tool.
 
-The fixture divides 100 residents among equal block weights: 34, 33, 33 after the tie-break. County liability is
+The original fixture retains 100 residents in areas of 34, 33 and 33, now explicitly controlled by synthetic current
+place counts of 34 and 33, plus the county remainder of 33. Its original golden expectations are unchanged.
+County liability is
 $30,000 × 1% + $30,000 × 2% = $900. City liability is $75,000 × 1% + $50 − $50 = $750, plus a district's
 $2,000 state tax × 10% = $200. Area a has $900 county and $950 city; area b has $900 county; area c is untaxed.
 County contribution is 67 × $900 × 100 / 100 / $75,000 = 0.804%. City contribution is
@@ -132,9 +149,15 @@ zero and keeps its flag. Boundary tests check base zero and $30,000, plus Jan 1�
 **Alaska spending.** For each category in a target cell, divide weighted annualized expenditures by its survey's
 calendar-weight denominator, multiply the taxable fraction, divide by one plus the included source-period sales
 tax fraction, then sum categories. All selected categories must be explicit per observation, including zero.
+Expenditures are signed: retain refunds and reimbursements as negative amounts, as described in
+[BLS methodology, footnote 22](https://www.bls.gov/cex/pce-ce-distribution-methods.htm).
+Apply the nonnegative and finite checks only to the final spending cell after combining category estimates;
+do not discard refunds or clamp individual negative category means to zero.
 Nonpositive income maps to the first band; positive income is floored to the inclusive whole-dollar bounds.
 An empty sample fails unless the collector explicitly supplies wider `sampleBounds` containing the target cell
-and a `poolingReason`. The output derivation records the normalization, pooling reasons and observation counts.
+and a `poolingReason`. The output derivation records the normalization and JSON pooling evidence with every target
+and actual sample's inclusive income/family bounds, open endpoints, pooling reason and observation count.
+These bounds are retained in P3's existing evidence string without extending the shared contract.
 
 Synthetic Interview clothing is (1 × $105 × 4 + 3 × $315 × 4) / (1 + 3) / 1.05 = $1,000.
 Independent Diary food is 2 × $21 × 52 / 2 × 0.5 / 1.05 = $520. Annual taxable spending is $1,520.
@@ -142,8 +165,10 @@ Combining the two surveys' denominators, omitting annualization or leaving sales
 
 **IRS spending.** Direct mode preserves annual tax cells and their same-vintage positive heading fraction,
 carried together and marked estimated for earlier editions. P8a divides the selected cell by that heading rate.
-Fallback mode requires identical donor grid bounds and exactly matching positive-rate donor populations;
+Fallback mode requires one common IRS table edition, identical donor grid bounds and exactly matching
+positive-rate donor populations;
 each cell becomes sum(population × cell / source heading fraction) / sum(population).
+The Census population vintage is independent of the IRS edition.
 P4 supplies all positive-rate donor jurisdictions when collecting the national fallback. The tool refuses
 Alaska and a fallback home that already has a supplied positive-rate table.
 
@@ -162,6 +187,32 @@ miles × (50% + 30%) = 2,200,000 light-duty miles. Dividing by 100 licensed driv
 Using all vehicle miles, forgetting the million-mile conversion or averaging class shares fails this fixture.
 All six classes must be present once; source vintages must match. This resident proxy includes visitor travel.
 
+## Astra review regressions
+
+The review of `3d4fadd` identified stale city shares, rejected refunds and four surviving arithmetic mutations.
+New `review-publisher.txt`, `review-golden.json` and separate input packets add independent expectations without
+replacing existing golden values:
+
+- `local-current-places.json`: a 100-resident county's old blocks put 50 inside the city, but its current place
+  estimate is 70. A 1% city levy yields $750 at the enforced $75,000 benchmark and contributes 70/100 × 1% = 0.70%.
+  The untaxed remainder is 30. A district overlap with block weights 2:1 splits those 70 residents into 47 and 23;
+  the city contribution remains 0.70%. A cross-county city uses current parts 40 and 30 in counties of 60 and 40.
+- Unequal fixed fee/credit checks use $750 + $80 − $30 = $800. Removing only credit gives $830; removing only
+  the fee gives $720. A $1,000 credit floors the $750 liability at zero. Dropping fee and credit together fails.
+- Replacing the original first clothing cost with a $105 refund gives
+  (1 × −$105 × 4 + 3 × $315 × 4) / 4 / 1.05 = $800 clothing, plus $520 food = $1,320.
+  Negative final cells fail; individual signed observations remain in the weighted mean.
+  A larger refund can produce a −$100 clothing category alongside $520 food; the valid $420 final cell is retained.
+- `alaska-bounds.json`: unit weights and annualization factors, with tax-inclusive costs divided by 1.05.
+  Family one at incomes −$100 and $10,000 gives ($100 + $300) / 2 = $200. Family two at $10,000 and $19,999 gives
+  ($600 + $800) / 2 = $700. A $20,000 observation gives $1,200 in the next income cell. A family-three observation
+  is excluded by the upper family bound. Omitting the lower family bound or negative incomes changes these answers.
+  Pooling income 0–19,999 and family sizes 1–2 gives ($100 + $300 + $600 + $800) / 4 = $450, with all four sample
+  bounds retained alongside target income 5,000–9,999 and family size 2–2.
+- `irs-multiple-rows.json`: the original first row remains $9,750. The second row uses $1,200 / 0.05 = $24,000
+  and $3,000 / 0.10 = $30,000. Populations 1 and 3 give ($24,000 + 3 × $30,000) / 4 = $28,500. Reusing the first
+  donor row fails. Mixed IRS editions fail, while changing only the Census population vintage remains valid.
+
 ## Validation
 
 Targeted tests cover the independent arithmetic, source integrity, missing/zero distinctions, invalid denominators,
@@ -169,6 +220,10 @@ overlapping grids, unmatched IRS populations, mixed FHWA vintages, incomplete/du
 duplicate district components, effective dates and explicit BLS pooling. Every script runs twice through its CLI,
 including a different timezone; bytes must match. Each fragment is also merged into a copied P3 year fixture and
 validated through the production `validateYear` function. Existing goldens are preserved.
+
+The fix-round mutation check ran isolated copies of the suite with each previously surviving change applied:
+removing fees and credits, ignoring the family-size lower bound, discarding negative-income observations, and
+reusing the first IRS donor row. All four copies failed the corresponding independent arithmetic assertion.
 
 Validation commands: `fnm exec --using=26 npm ci`, targeted P3a tests, and `fnm exec --using=26 npm run check`.
 Final outcomes are recorded in the pull request. No contract extension or other ownership exception was needed.

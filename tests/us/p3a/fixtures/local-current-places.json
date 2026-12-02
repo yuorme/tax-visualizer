@@ -1,0 +1,109 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-TX",
+  "sources": {
+    "fixture": {
+      "label": "Synthetic review arithmetic and current population",
+      "publisher": "Repository test authors",
+      "url": "https://example.invalid/p3a-fixture",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "fixture-blocks": {
+      "label": "Synthetic old block weights",
+      "publisher": "Repository test authors",
+      "url": "https://example.invalid/p3a-fixture",
+      "vintage": "2020",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "fixture",
+      "path": "review-publisher.txt",
+      "sha256": "546e9006219ba151b79c17bd03684b19f3784a92d289651ac77cba1cc9364017"
+    },
+    {
+      "source": "fixture-blocks",
+      "path": "review-publisher.txt",
+      "sha256": "546e9006219ba151b79c17bd03684b19f3784a92d289651ac77cba1cc9364017"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "fixture"
+  },
+  "populationSource": "fixture",
+  "statePopulation": 100,
+  "counties": [
+    {
+      "id": "county-one",
+      "residents": 100,
+      "blocksSource": "fixture-blocks",
+      "blocks": [
+        {
+          "id": "city-old",
+          "residents": 50
+        },
+        {
+          "id": "outside-old",
+          "residents": 50
+        }
+      ],
+      "places": [
+        {
+          "id": "current-city",
+          "source": "fixture",
+          "residents": 70,
+          "areaIds": ["city-area"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "city-area",
+          "blockIds": ["city-old"],
+          "levyKeys": ["city"]
+        },
+        {
+          "id": "outside-area",
+          "blockIds": ["outside-old"],
+          "levyKeys": [],
+          "noLevySource": "fixture"
+        }
+      ]
+    }
+  ],
+  "levies": [
+    {
+      "key": "city",
+      "id": "city",
+      "component": "city",
+      "source": "fixture",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Synthetic gross-wages benchmark worksheet"
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "fixture",
+        "baseDerivation": "Synthetic independently supplied benchmark base; see publisher.txt.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    }
+  ]
+}

@@ -9,6 +9,14 @@
       "vintage": "2025",
       "retrievedOn": "2026-12-02",
       "publicationStatus": "final"
+    },
+    "fixture-places": {
+      "label": "Synthetic current place counts for the original local fixture",
+      "publisher": "Repository test authors",
+      "url": "https://example.invalid/p3a-fixture",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
     }
   },
   "pins": [
@@ -16,6 +24,11 @@
       "source": "fixture",
       "path": "publisher.txt",
       "sha256": "36baa694e20d6869cd10738fe96845d18d1d479e891b2c8292e79dc48027d9fd"
+    },
+    {
+      "source": "fixture-places",
+      "path": "review-publisher.txt",
+      "sha256": "546e9006219ba151b79c17bd03684b19f3784a92d289651ac77cba1cc9364017"
     }
   ],
   "benchmark": {
@@ -59,6 +72,20 @@
           "blockIds": ["2"],
           "levyKeys": [],
           "noLevySource": "fixture"
+        }
+      ],
+      "places": [
+        {
+          "id": "place-a",
+          "source": "fixture-places",
+          "residents": 34,
+          "areaIds": ["area-a"]
+        },
+        {
+          "id": "place-b",
+          "source": "fixture-places",
+          "residents": 33,
+          "areaIds": ["area-b"]
         }
       ]
     }

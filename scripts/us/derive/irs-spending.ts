@@ -80,6 +80,10 @@ export function deriveIrsSpending(raw: unknown) {
     "fallback home cannot have a positive IRS table",
   );
   requireThat(input.population, "fallback needs Census populations for every donor");
+  requireThat(
+    new Set(tables.map(t => input.sources[t.source].vintage)).size === 1,
+    "IRS fallback donors must use one common IRS edition",
+  );
   unique(
     input.population.residents.map(p => p.jurisdiction),
     "population jurisdiction",
