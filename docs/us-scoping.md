@@ -1,8 +1,8 @@
 # Comparing US states and DC in Provincial Tax Compare
 
 Decision proposal for [issue #35][issue], 2 December 2026. Cover all 50 states, including Alaska and Hawaii, plus the
-District of Columbia (DC), for 51 jurisdictions. Exclude US territories. Start with tax years **2025 and 2026**,
-the latest two in the Canadian app.
+District of Columbia (DC), for 51 jurisdictions. Exclude US territories. Launch for **tax year 2026 only**.
+By user decision, this US launch departs from the “latest two tax years” rule for new features in [AGENTS.md][agents].
 
 **Keep one repo and one offline page. Give each country its own tax engine, data and editor.** A US household
 can then enter wages once and compare jurisdictions in a region. Use PolicyEngine US offline to check calculations.
@@ -44,8 +44,8 @@ Have each engine return country, jurisdiction, year, currency, gross wages, sign
 coverage per entry (calculated, estimated, inapplicable or missing). The shell can select, sort and format
 results. The engines own tax, credits, rates and subtotals. Keep country-specific drafts and version the scenario
 link. Existing links without a country restore Canada. Keep the Canadian 148-household × 13-province goldens
-and one reference suite per year. Keep US goldens separate, with 51 jurisdiction results per shared US household
-per year (102 across both years). [Test conventions][readme]
+and one reference suite per year. The separate 2026 US goldens cover 51 jurisdictions per shared US household.
+[Test conventions][readme]
 
 ## What runs in the browser
 
@@ -57,10 +57,10 @@ adjustments and credit ordering each year. “Exact” here means exact for the 
 A user-entered effective local rate can approximate a graduated levy, and itemized deductions remain outside scope.
 
 **PolicyEngine US.** Its Python model covers federal income tax and reports state income tax coverage for all
-50 states plus DC. It published a nationwide 2025 update. Local rules include NYC, Yonkers and Philadelphia.
-Compare federal, state and DC outputs from a pinned release, recording tax year and tax unit.
-Check user-entered rate calculations separately. Verify each jurisdiction and year against its own forms.
-[Python package][pe] · [Nationwide coverage][pe-states] · [2025 update][pe-2025] · [Local rules][pe-local]
+50 states plus DC. Local rules include NYC, Yonkers and Philadelphia.
+Compare federal, state and DC outputs from a pinned release, using tax year 2026 and recording the tax unit.
+Check user-entered rate calculations separately. Verify each jurisdiction against its 2026 forms.
+[Python package][pe] · [Nationwide coverage][pe-states] · [Local rules][pe-local]
 
 This repo licenses code and data under MIT. PolicyEngine US uses GNU AGPL v3. Section 2 distinguishes running
 the program from conveying a covered work and addresses coverage of output based on its contents. Use numerical
@@ -70,8 +70,8 @@ licence and source-distribution decision. [Repo licence][mit] · [PolicyEngine l
 
 - **Precomputed households.** An upstream result table gives exact results only at the households it contains.
   Two independent pay fields make a general lookup expensive. Even one joint status × 101 pay levels per adult
-  × 4 child profiles × 51 jurisdictions × 2 years gives 4,162,008 rows. Eight 4-byte amounts per row take about
-  133 MB before compression, keys or other inputs.
+  × 4 child profiles × 51 jurisdictions gives 2,081,004 rows for 2026. Eight 4-byte amounts per row take about
+  66.6 MB before compression, keys or other inputs.
   Interpolation across an EITC table step or payroll ceiling can change both the tax and the ordering. Snapping pay
   to a row changes the household. Use precomputed households only as regression fixtures. [IRS tables][1040]
 - **Reduced parameters plus executable rules (recommended).** Inline the rules and parameters needed for the
@@ -83,7 +83,7 @@ licence and source-distribution decision. [Repo licence][mit] · [PolicyEngine l
   the runtime, dependencies, rules and data and demonstrate acceptable startup from a local file. The ordinary
   Python package needs a different runtime from the current worker.
   Tax-Calculator provides a federal income/payroll cross-check.
-  NBER's TAXSIM beta documents law through 2024, short of either launch year. [PolicyEngine][pe] ·
+  NBER's TAXSIM beta documents law through 2024, short of the 2026 launch year. [PolicyEngine][pe] ·
   [Tax-Calculator][taxcalc] · [NBER TAXSIM beta][taxsim]
 
 In the pilot, compare raw and compressed HTML bytes, cold local-file startup and edit-to-chart time against the
@@ -114,8 +114,8 @@ Explain which filing or income profiles the model supports before comparing tota
 - **State and DC income tax and credits.** Use each jurisdiction's resident form for its base, deductions,
   exemptions and filing-unit treatment. For DC, use the D-40 for individual income tax and refundable credits.
   Include material wage-household credits, including state EITC and child credits with their
-  own eligibility and refundability. Record a verified zero where wage income is untaxed. [California credit
-  booklet][ftb] · [DC Office of Tax and Revenue (OTR) D-40][dc-forms] · [State rate survey][tf]
+  own eligibility and refundability. Record a verified zero where wage income is untaxed. [California earned
+  income credit][ftb] · [DC Office of Tax and Revenue (OTR) D-40][dc-forms] · [State rate survey][tf]
 - **Employee FICA.** Apply the Social Security wage cap per worker, Medicare on covered wages and Additional
   Medicare on the filing unit's excess wages. Annual liability can differ from employer withholding. Exclude
   employer contributions. [SSA wage bases][ssa] · [IRS Medicare rules][fica]
@@ -178,10 +178,10 @@ For Canada, file individually and apply spouse/family rules. For the US, require
 Canadian common-law status alone cannot select US married filing jointly. Exclude dual residence, US expatriate
 filing, treaties and foreign tax credits from this relocation example. [CRA marital status][cra] · [IRS filings][1040]
 
-Use the Bank of Canada's calendar-year average CAD per USD. For 2025, USD 1 = CAD 1.3978, so USD 100,000 of
-wages maps to CAD 139,780 before either engine runs. Store year, quotation direction, source and publication
-date with the build. On 2 December 2026 the full-year 2026 rate is pending. Offer domestic comparisons for
-2026 and enable the converted pair when the Bank publishes on the year's last business day. PPP measures
+The 2026 pair uses the Bank of Canada's 2026 calendar-year average, quoted in CAD per USD. As of 2 December
+that rate is pending. The Bank publishes annual averages by 12:30 ET on the year's last business day
+(31 December 2026). Domestic comparisons can ship earlier. Enable the pair once the published rate, year,
+quotation direction, source and publication date are bundled in the offline build. PPP measures
 relative purchasing power and would answer a cost-of-living question. [Bank of Canada][fx] · [OECD PPP][ppp]
 
 Show the net tax difference only on **matched coverage**. Include direct income, payroll, shopper and owner
@@ -225,28 +225,31 @@ per household. It answers “Texas, Florida or Washington?” directly. Defer �
 chart can hide near ties, and a change in the assumed property bill can change the winner. If revisited, label the
 metric and user-supplied assumptions, compute across eligible jurisdictions, disclose missing coverage and show ties.
 
-## Yearly evidence and proposed issues
+## 2026 evidence and proposed issues
 
-Use 2025 final resident forms as the pilot baseline. For 2026 distinguish enacted parameters from projected
-ones and verify effective dates. Record any provisional continuity assumption with its derivation and
-`estimated: true`. Reconcile it when final forms appear. In each yearly US reference suite, check the published
-top **wage** income tax rate for all 51 jurisdictions, including verified zeros. Measure it apart from payroll,
-local tax and credit withdrawal. Cross-check against Tax Foundation's annual compilation. Use the IRS tax and EITC
-tables, the 2026 revenue procedure, SSA wage bases and state resident schedules/worksheets as independent expectations.
+All US pilot, data, engine and verification work below covers tax year 2026 only. Use official 2026 schedules
+and worksheets. Distinguish enacted parameters from projected ones and verify effective dates. Mark provisional
+assumptions `estimated: true`, document their derivation and reconcile them when final forms appear.
+In the 2026 US reference suite, check the published top **wage** income tax rate for all 51 jurisdictions,
+including verified zeros. Measure it apart from payroll, local tax and credit withdrawal. Cross-check against
+Tax Foundation's annual compilation.
+Use the 2026 IRS tax and EITC tables, revenue procedure, SSA wage base and state resident worksheets as independent
+expectations.
 For DC, check the top rate against OTR's rate schedule and derive worked cases from the D-40 for that tax year.
 [OTR income tax rates][dc-rates] · [D-40 forms and instructions][dc-forms]
 
-SSA's contribution and benefit base table lists **$176,100 for 2025** and **$184,500 for 2026** as the annual
-maximum earnings subject to Social Security tax per worker. [SSA contribution and benefit bases][ssa]
+SSA's 2026 contribution and benefit base is **$184,500** per worker. Test that annual maximum for earnings
+subject to Social Security tax. [SSA contribution and benefit bases][ssa]
 
 Test both earners around each cap, credit phase-outs, refundable balances and the difference between an omitted
 rate and an explicit zero. Each new program needs targeted tests, separate goldens and an independently derived
-example in its PR. [2025 Form 1040][1040] · [2026 IRS adjustments][rp] · [California][ftb] · [Tax Foundation 2026][tf]
+example in its PR.
+[IRS Form 1040 instructions][1040] · [2026 IRS adjustments][rp] · [California][ftb] · [Tax Foundation 2026][tf]
 
 ### M1. Establish feasibility
 
 - **P1. Prove the offline wage model** (Complex). Compare TX, CA and NY state and federal tax against official examples
-  and pinned PolicyEngine in both years. Check engine amounts from sample rates by hand. Measure maintenance effort,
+  and pinned PolicyEngine for 2026. Check engine amounts from sample rates by hand. Measure maintenance effort,
   file size, mobile latency and coverage gaps.
 
 ### M2. Build and verify the two country engines
@@ -255,8 +258,8 @@ example in its PR. [2025 Form 1040][1040] · [2026 IRS adjustments][rp] · [Cali
   preserve legacy links and compare the rendered Canadian results against the base branch.
 - **P3. Define the US data contract** (Normal, after P1, parallel with P2). Define filing unit, dated
   programs, jurisdiction-specific user inputs and coverage states.
-- **P4. Collect federal and regional data in six issues per year** (Data, after P3). Run once for 2025 and once
-  for 2026. Collect federal, state and DC income tax, wage credits and payroll parameters with official cases.
+- **P4. Collect 2026 federal and regional data in six issues** (Data, after P3). Collect federal, state and DC income
+  tax, wage credits and payroll parameters with official cases.
 - **P5. Implement federal wage liability** (Normal, after P3 and federal pilot data). Compute income tax,
   credits and employee FICA, testing filing status, refundability and the per-worker cap.
 - **P6. Implement state and DC income taxes and credits** (Normal, after P4 regional inputs and P5 outputs).
@@ -267,19 +270,19 @@ example in its PR. [2025 Form 1040][1040] · [2026 IRS adjustments][rp] · [Cali
 - **P8. Apply user-entered rates and bills** (Normal, after P3, parallel with P6–P7). Compute county and city
   tax on wages, sales tax on spending and owner tax from the annual bill. Test missing, zero and invalid values.
 
-For **each tax year**, create one “US [year] federal and integration” issue and five “US [year] [region]” issues
+Create one “US 2026 federal and integration” issue and five “US 2026 [region]” issues
 using the chart groups. South Atlantic owns DC's inputs, OTR reference cases and DOES payroll evidence.
 P6–P8 divide engine work by rule family because multiple jurisdictions use the same formulas. Each collector owns
 its region's data and source extracts for that year. Collect national and regional inputs concurrently in separate
-worktrees. The federal collector merges the five branches, owns the year's source index and reference suite,
-and assembles the new yearly goldens after its programs land. Open one integrated data PR per year for cold
+worktrees. The federal collector merges the five branches, owns the 2026 source index and reference suite,
+and assembles the 2026 goldens after the programs land. Open one integrated data PR for cold
 review. Regional collectors flag unfamiliar state formulas for P6–P7 and provide official worked cases before
 integration, so engine issues can proceed against regional branches. Use additive fixtures in each rule PR.
 
 Dispatch independent rule families with disjoint files. Give the common engine entry point one integrator.
 Stack UI branches on the engine they consume. Keep existing golden edits under one owner and apply cross-model
-review and human layout review at the usual gates. History before 2025 belongs in a separate History back-fill issue at
-feature merge. [Data splits and stacked branches][orchestrator] · [Classes and verification rules][agents]
+review and human layout review at the usual gates.
+[Data splits and stacked branches][orchestrator] · [Classes and verification rules][agents]
 
 ### M3. Build the domestic views
 
@@ -295,13 +298,13 @@ Stack the four P9 issues in order. Each branch owns one new interaction pattern 
 - **P9d. Select a US region** (Normal, stacked on P9c). Filter the chart with the five agreed labels.
   Test keyboard and touch selection, focus and overflow at both phone widths.
 - **P10. Verify each jurisdiction for publication** (Normal, after P9a–P9c for California and P4–P9d elsewhere).
-  Check editable inputs, references, negative totals, missing inputs and offline performance for all 102
-  jurisdiction-years. Publish only those that pass. Once verified, California can advance to M4 while P9d and
+  Check editable inputs, references, negative totals, missing inputs and offline performance for all 51
+  jurisdictions in 2026. Publish only those that pass. Once verified, California can advance to M4 while P9d and
   verification elsewhere proceed.
 
 ### M4. Ship the first state–province comparison
 
-- **P11. Compute the California–province pair** (Normal, after P10 verifies California and annual FX is available).
+- **P11. Compute the California–province pair** (Normal, after P10 verifies California and 2026 annual FX is available).
   Map household inputs, apply dated FX and return native totals, matched subtotals and their converted difference.
 - **P12. Display the California–province pair** (Complex, stacked on P11). Pair California with a province chosen
   by the user. Display the engine's amounts, coverage and filing assumptions. Test missing US inputs and FX.
@@ -310,6 +313,11 @@ Stack the four P9 issues in order. Each branch owns one new interaction pattern 
 
 - **P13. Choose states and DC across regions** (Normal, after P12 ships). Save a shortlist from any published region
   and verify both phone widths.
+
+### Deferred US back-fill
+
+US tax years 2025 and earlier are a separate, unscheduled phase. If the user resumes US historical work, file a
+back-fill issue in the History milestone then. The existing Canadian History milestone continues on its own schedule.
 
 ## Recorded product decisions
 
@@ -338,17 +346,16 @@ Stack the four P9 issues in order. Each branch owns one new interaction pattern 
 [mit]: ../LICENSE
 [pe]: https://github.com/PolicyEngine/policyengine-us
 [pe-states]: https://www.policyengine.org/us/research/state-tax-model-beta
-[pe-2025]: https://www.policyengine.org/us/research/state-income-tax-2025-update
 [pe-local]: https://github.com/PolicyEngine/policyengine-us/tree/main/policyengine_us/variables/gov/local
 [agpl]: https://github.com/PolicyEngine/policyengine-us/blob/main/LICENSE
 [taxcalc]: https://github.com/PSLmodels/Tax-Calculator
 [taxsim]: https://taxsim.nber.org/taxsimtest/
-[1040]: https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf
+[1040]: https://www.irs.gov/forms-pubs/about-form-1040
 [amt]: https://www.irs.gov/instructions/i6251
 [rp]: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
 [ssa]: https://www.ssa.gov/oact/cola/cbb.html
 [fica]: https://www.irs.gov/businesses/small-businesses-self-employed/questions-and-answers-for-the-additional-medicare-tax
-[ftb]: https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html
+[ftb]: https://www.ftb.ca.gov/file/personal/credits/california-earned-income-tax-credit.html
 [tf]: https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/
 [sdi]: https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding/
 [cares]: https://wacaresfund.wa.gov/employers
@@ -361,7 +368,7 @@ Stack the four P9 issues in order. Each branch owns one new interaction pattern 
 [dc-gov]: https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf#page=69
 [ny-return]: https://www.tax.ny.gov/forms/current-forms/it/it201i.htm
 [ny]: https://www.tax.ny.gov/pit/file/nyc_yonkers_residents.htm
-[md]: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf
+[md]: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/facts/withholding-tax-facts-2026.pdf
 [oh-city]: https://tax.ohio.gov/home/forms/other-form-resources/08municipal-income-tax-forms
 [oh-school]: https://tax.ohio.gov/individual/file-now/school-district-income-tax-page
 [pa]: https://dced.pa.gov/local-government/local-income-tax-information/local-withholding-tax-faqs/
