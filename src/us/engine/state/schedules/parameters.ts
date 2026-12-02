@@ -1,8 +1,19 @@
-import type { Unit } from "../../../contracts/values.ts";
+import type { ResolvedInput, Unit } from "../../../contracts/values.ts";
 import type { JurisdictionData, Parameter } from "../../../data/schema.ts";
 
 export type Program = Extract<JurisdictionData["incomeTax"]["schedule"], { status: "available" }>["programs"][number];
 export class ScheduleGap extends Error {}
+
+export function returnLine(lines: Readonly<Record<string, number>>, key: string): number {
+  const value = lines[key];
+  if (!Number.isFinite(value)) throw new ScheduleGap(`Missing or invalid return line: ${key}`);
+  return value;
+}
+
+export function resolvedAmount(value: ResolvedInput<"USD/year">, key: string): number {
+  if (value.status !== "available") throw new ScheduleGap(`${key}: ${value.reason}`);
+  return value.value;
+}
 
 export function fields(value: Parameter | undefined): Record<string, Parameter> {
   if (!value || typeof value !== "object" || Array.isArray(value) || !("fields" in value)) {

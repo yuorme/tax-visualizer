@@ -212,7 +212,9 @@
       "p4-ne-me-rates-2026"
     ],
     "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
-    "sourcePath": "tests/us/p4-ne/references.json"
+    "sourcePath": "tests/us/p4-ne/references.json",
+    "estimated": true,
+    "derivation": "Published 7.15% top schedule rate plus enacted 2% surcharge."
   },
   {
     "jurisdiction": "US-MA",
@@ -221,7 +223,9 @@
       "p4-ne-ma-rates-2026"
     ],
     "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
-    "sourcePath": "tests/us/p4-ne/references.json"
+    "sourcePath": "tests/us/p4-ne/references.json",
+    "estimated": true,
+    "derivation": "Published 5% wage rate plus enacted 4% surtax."
   },
   {
     "jurisdiction": "US-NH",

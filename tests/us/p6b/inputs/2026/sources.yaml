@@ -685,3 +685,38 @@ p4-w-mt-guide:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p6b-wi-table-2026:
+  label: "Wisconsin Department of Revenue: 2026 Form 1 resident tax table"
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p6b-mn-table-2026:
+  label: "Minnesota Department of Revenue: 2026 M1 final draft tax table"
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p6b-ar-es-2026:
+  label: "Arkansas DFA: 2026 AR1000ES adjustment-band tax table"
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2026_Final_AR1000ES_2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-standard:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3022/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-irs-2026-deductions:
+  label: "26 CFR 601.602:  Tax forms and instructions."
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

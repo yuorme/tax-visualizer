@@ -26,21 +26,30 @@ No `data/us/` files are added or changed.
 
 The source indexes retain the collectors' publication status, vintage, derivations and `estimated` flags.
 These are draft collections, not a claim that every 2026 resident form is final. In particular, DC uses the
-2025 D-40 table carried to 2026, and several indexed or annual-table parameters remain estimates.
+2025 D-40 table carried to 2026, and several indexed or annual-table parameters remain estimates. Round 2
+supplements the pinned projections with publisher WI/MN resident tables, AR adjustment-band taxes, an explicit
+HI table cutoff and derived ID filing thresholds. The manifest preserves the upstream subtree hashes and
+records supplemental sources, PDF hashes, row counts and methods. No collector branch or production data changes.
 
 Every distinct schedule program ID in these six collections has a golden exercise or an explicit tested
 coverage limit. The suite also compares the measured high-income wage slope against the collectors' independently
-recorded publisher top rates for all 51 jurisdictions, for every collected state filing status. It removes only
-the explicitly blocked supplemental programs when measuring the ordinary schedule. This is a schedule-rate
-check, separate from credits, deductions, payroll and local taxes. The publication/integration PR still owns
+recorded publisher top rates for all 51 jurisdictions and every supported collected state filing status, with
+the full supplemental program sets and explicit federal AMT inputs. Iowa separate filing is excluded as described
+below. This is a schedule-rate check, separate from credits, deductions, payroll and local taxes. ME's 9.15%
+retains the collector's derived 7.15% + 2%, and MA's 9% retains 5% + 4%; both keep `estimated: true` and the exact
+collector derivations. The publication/integration PR still owns
 the full annual reference suite and Tax Foundation reconciliation required by the US plan.
 
 ## Independent expectations
 
-The new `golden.json` contains 158 cases: 153 numeric cases and five coverage-limit cases, with 188 expected
-numeric fields including AMT and credit-order return lines. It is handwritten publisher cases and arithmetic,
-never a capture of this engine. The inventory contains 56 distinct program IDs across 110 pinned program records.
-Each case includes its calculation. Existing Canadian and US golden files are unchanged. The fixture tests additionally
+The two P6b golden files contain 207 cases: 204 numeric cases and three missing-input guard cases, with 395
+expected numeric fields including AMT and credit-order return lines. Expectations are handwritten publisher
+cases and arithmetic, never a capture of this engine. The inventory contains 56 distinct program IDs across
+110 pinned program records. Each case includes its calculation. Golden files outside P6b are unchanged.
+Round 2 adds 50 cases / 191 fields in `round2-golden.json`; in the original P6b file it corrects four numeric
+fields in two AR cases, adds 12 component assertions to four NY/CT cases, converts the ID gap to four numeric
+assertions, narrows three gap cases to missing inputs and removes the impossible Iowa separate fixture.
+No tolerance changes. The fixture tests additionally
 lock the copied subtree hashes, reject missing table rows, distinguish explicit zero from missing data, and
 check missing units, filing-status coverage, overlapping primary schedules and partial-year programs.
 
@@ -74,6 +83,33 @@ The following sources were checked directly, alongside the pinned collector sour
   the copied 2026 thresholds and estimate flags come from the collector's indexed inputs. Single low-income
   AGI $14,643 gives zero and $14,644 gives $29. Joint AGI $24,696 gives $77; joint with two dependents at
   $29,723 gives $111. These tables already embed the standard deduction and replace ordinary tax.
+- [AR1000ES 2026, page 3][ar-es] supplies 29 explicit adjustment-band taxes. The first band is
+  $94,701–$94,800.99, tax $3,136 throughout; the last is $97,501–$97,600.99, tax $3,519. The old midpoint
+  calculation moved forward at an exact hundred: the $94,800 golden changes $3,140 → $3,136, and $97,600
+  changes $3,523 → $3,519. Retain the collector's adjustment components of -$290 and -$10; the pre-adjustment
+  schedule components are therefore $3,426 and $3,529. The exact raw bounds are checked before input rounding.
+  An itemized AGI $14,644 / taxable $12,144 case must bypass low-income tax $29: ordinary midpoint $12,150
+  gives $5,600 × 2% + $950 × 3% = $140.50, rounded to $141.
+- [WI final 2026 Form 1, pages 38–43][wi] supplies 1,002 contiguous table rows and four filing-status columns.
+  Taxable $1,000 gives $37 for each status; the publisher's joint Smith $28,653 example gives $1,079.
+  Single $99,999 uses the last cell, $4,694. At the $100,000 cutoff the supplied marginal schedule gives
+  $4,696.46; $100,001 gives $4,696.513. The table is mandatory strictly below $100,000.
+- [MN 2026 M1 final draft dated November 13, pages 32–39][mn] supplies 901 contiguous rows, a $90,000
+  cutoff and four status columns. At $51,300, single tax is $3,009, HOH $2,897, joint $2,786 and separate
+  $3,139. Single $89,999 uses $5,634; $90,000 uses the supplied marginal schedule sum $5,637.005 and
+  $90,001 gives $5,637.073. These upper calculations preserve the collector's existing marginal-schedule
+  precision. All newly extracted MN numeric inputs remain estimated because the publication is a draft.
+- Table-column assertions use CA taxable $45,700: joint and HOH $685 versus single $1,227; HI $50,000:
+  joint $1,856 and HOH $2,243 versus single $2,693. [MD's carried resident table][md] gives $2,324 at $50,000;
+  [SC's 2026 table][sc] gives $1,642. WV retains the collector's projected 2026 table and estimate flag:
+  $211 + $421.50 + $474 + $10,025 × 4.22% = $1,529.555, rounded to $1,530. The [2025 WV booklet][wv]
+  supports the bin convention, not a claim that this projected value is a published final 2026 cell.
+
+NY component assertions now distinguish $6,191 schedule + $194 recapture = $6,385, and the joint first case
+$6,188 + $194 = $6,382. CT AGI $106,500 distinguishes $200 initial tax + $275 recapture = $475. NY citations
+are corrected to worksheet 7 for the single first band and worksheet 8 for the later band. New boundary cases
+cover the first recapture AGI gate and exactly/above $25 million. ME adds exact/first-dollar surtax threshold
+cases; its two-cent first-dollar surcharge separately rounds to zero.
 
 For the remaining jurisdictions, the independently recorded rates, bases and source IDs in
 `inputs/top-rates.json` and the selected YAML parameters support the hand calculations in each golden case.
@@ -88,27 +124,74 @@ of the excess over $39,900; and Ohio's discontinuous $332 base tax immediately a
 | Flat tax, unit conversion | AZ/CO/UT/PA/KY/LA/IL/IN/IA/MI/GA/NC references; percent and fraction units |
 | Graduated marginal brackets | MT/NM/KS/MN/ND/WI references and all-status top-rate checks |
 | Published bracket base amounts | CA/HI/OR/CT/NY/NJ/ME/RI/VT/MO/NE references; NE cent discontinuity test |
-| Published resident tables | CA/HI/DC boundary cases; missing-row tests also cover MD/SC/WV |
+| Published resident tables | CA/HI status columns; DC/WI/MN cutoffs; MD/SC cells; projected WV cell |
 | Midpoint annual tables | AL first/last bands, DE publisher examples, OK cutoff and AR adjustment cases |
 | Filing-status selection | CA/HI/MT/NM/OR/VT status cases; NJ B, MD joint, WV separate and MS split unit |
 | NY recapture | First worksheet all three statuses; four-place rounding, later start/cap and flat-AGI case |
 | CT addback/recapture | Threshold, first step, step edge, maximum, final open interval and joint initial tax |
-| AR schedules/adjustments | Regular ceiling; first/next/final adjustment rows; no adjustment above final row |
+| AR schedules/adjustments | Regular ceiling; exact published first/final endpoints and cents; outside final row |
 | AR low-income election | Single, both HOH groups, both joint groups; itemized cases bypass the table |
-| Idaho zero band | Below, at and above single band, plus independent top-rate check of regular tax |
+| Idaho zero band and charge | Regular band edges; all launch filing thresholds below/at; protected once per return |
 | Louisiana filing gate | Below/at federal mandatory threshold; state separate unit keeps federal joint status |
 | CA behavioral-health surcharge | At/above $1 million; separate whole-dollar surcharge and credit-order line |
 | MA/ME surtax | MA exact threshold and first dollar above; ME $1.1 million calculation |
-| Vermont minimum | AGI exactly $150,000 versus $150,001 with the same taxable income |
-| Iowa alternate tax | Exclusion floor, alternate wins and ordinary wins; MFS pooling explicitly blocked |
-| CA standard-deduction AMT | Smith case; phaseout start, first reduction, exhaustion and first dollar beyond |
-| Unsupported contract inputs | CO/CT AMT, ID charge, Iowa MFS pooling and CA itemized AMT gap cases |
+| Vermont minimum | Federal AGI exactly $150,000 versus $150,001; distinct federal/state AGI |
+| Iowa alternate tax | Exclusion floor, alternate wins and ordinary wins; federal/state MFS outside launch |
+| CA AMT | Standard phaseout boundaries; positive property itemization; medical cap and itemized limitation |
+| CO/CT AMT | Full-program zeros; positive comparison vectors; CO adjustment exclusion; both CT minimum branches |
+| Missing required inputs | Explicit AK zero; independent HI/WI/MN cutoffs; federal AMT and CA medical lines |
 
-CA AMT reconstructs ordinary wage AMTI before the standard deduction from P6a AGI and its additions/subtractions.
+## Minimum tax calculations and producer inputs
+
+CA AMT reconstructs the unfloored ordinary taxable line from P6a AGI, additions, subtractions, federal-tax
+subtraction, deductions and exemptions, before adding Schedule P adjustments and flooring at zero.
+The standard deduction is added back. For itemization, [Schedule P lines 2, 3 and 18][ca-p] and its
+[instructions][ca-p-instructions] add property tax and the smaller of the medical deduction or 2.5% of federal
+AGI, then subtract the previously applied high-income itemized reduction. P3 supplies property tax; P6a already
+supplies `medicalDeduction` and `itemizedReduction`. Whole-dollar input-line rounding follows P6a.
+
+The reviewer's single AGI $240,000 less property deduction $110,000 gives taxable $130,000 and regular tax
+$8,408. AMTI is $240,000; ($240,000 - $95,902) × 7% = $10,086.86 → $10,087 tentative tax, so additional AMT
+is **$1,679**. A second case has AGI $300,000, medical $10,000, property $106,000 and charity $8,000.
+P6a's itemized reduction is round(($300,000 - $260,778) × 6%) = $2,353, giving deduction $121,647 and taxable
+$178,353. AMTI is $178,353 + $106,000 + min($10,000, $7,500) - $2,353 = $289,500. Tentative tax is $13,552;
+regular tax $12,904 leaves **$648** additional AMT. These cases verify the cap and the reduction's sign.
+
 At AMTI $359,633 the single exemption remains $95,902; at $359,634 it is $95,901.75; at $743,241 it is zero.
 The note's cases verify the exemption and tentative minimum tax through named return lines even when regular
 tax exceeds tentative minimum tax. The comparison uses regular tax before credits and excludes the behavioral
 health surcharge. This avoids inventing AMT from a credit-reduced regular liability.
+
+[Colorado's guide][co] applies 3.47% to federal AMTI less the federal exemption, adjusted for state additions
+and subtractions except the state-income-tax addback and state-income-tax refund subtraction, then compares
+against regular tax. At wages $141,100, taxable $125,000, forwarded AMTI $141,100 and exemption $90,100:
+$51,000 × 3.47% = $1,769.70 → $1,770, below regular $5,500, so additional tax is zero. Isolated worksheet
+vectors independently exercise a positive comparison ($1,770 - $440 = $1,330) and exclusion of a $500
+state-income-tax addback ($50,500 × 3.47% → $1,752; less $440 = $1,312). They test the stage calculation,
+not complete legal P6a wage returns. Ordinary launch wages have no state-income-tax refunds. If itemized
+income-tax elections have positive state additions, P6a must identify `stateIncomeTaxAddback`; absence is a gap.
+
+[CT-6251][ct-amt] requires positive federal AMT; explicit zero therefore proves zero CT AMT without AMTI/TMT.
+For modeled wages without CT AMTI modifications, tentative CT tax is the smaller of 19% of federal tentative
+minimum tax and 5.5% of federal AMTI, rounded, less regular CT tax including addback/recapture. The P5 HOH case
+provides federal AMT $283, AMTI $240,000 and TMT $38,974: min($7,405.06, $13,200) → $7,405, below CT regular
+$12,400 + $760 = $13,160. Isolated worksheet vectors use regular $335 to exercise additional tax $7,070;
+the other branch uses AMTI $100,000 / TMT $40,000, giving min($5,500, $7,600) - $335 = $5,165.
+
+P6a's producer must forward these five federal facts through `StateTaxBase.returnLines`; no contract change
+or P6a edit is made here. P5 already produces all five. Tests explicitly provide them as needed and preserve
+missing versus zero. The first is already forwarded by P6a and now also drives VT's federal-AGI minimum directly.
+
+| `base.returnLines` key | P5 `FederalReturnLines` source | Consumer |
+| --- | --- | --- |
+| `federalAdjustedGrossIncome` | `adjustedGrossIncome` | CA itemized AMT, VT minimum |
+| `federalAlternativeMinimumTax` | `alternativeMinimumTax` | CT filing gate |
+| `federalAlternativeMinimumTaxableIncome` | `additionalLines.alternativeMinimumTaxableIncome` | CO, CT |
+| `federalAmtExemption` | `additionalLines.amtExemption` | CO |
+| `federalTentativeMinimumTax` | `additionalLines.tentativeMinimumTax` | CT |
+
+The CA deduction lines and the conditional CO state-tax component above are state-base facts, not additional
+federal forwarding fields. PR #469 owns that producer; integration must forward the missing federal facts.
 
 ## Assumptions and coverage limits
 
@@ -118,10 +201,10 @@ where the current data or stage interface omits a fact. They must remain visible
 1. P6a supplies nonnegative taxable income with the return's input-line rounding already applied. P6b preserves
    published cents, table boundaries and explicit whole-dollar calculation rules. NY rounds the completed
    worksheet, then reports rounded schedule tax and the remaining recapture so ordinary rounding is not recapture.
-2. Below-table substitutes remain estimates. NY uses its 2026 estimated-payment schedule below the resident
-   cutoff; OR, ME and RI use the collector's documented schedule fallback. Midwest KS/MN/ND/WI fixtures contain
-   bracket schedules and a textual resident-table requirement, but no resident-table cells; apply the supplied
-   schedule as a provisional common-case result. It is not an exact resident lookup at low incomes. NM's final
+2. Below-table substitutes remain estimates only where no table is available. NY uses its 2026 estimated-payment
+   schedule below the resident cutoff; OR, ME and RI use the collector's documented schedule fallback. Midwest
+   KS/ND retain supplied provisional schedules pending resident tables. WI now uses its published final table;
+   MN uses the published draft table with its actual $90,000 cutoff. NM's final
    annual table rounding is likewise unavailable. Do not label these results as final resident-table amounts.
 3. AL/AR/OK midpoint rules and AR indexed thresholds retain the collectors' derivations. OK's enacted joint
    bands give $3,845.50 at $95,000, rounded to $3,846, one dollar above the draft worksheet. No fixture is silently
@@ -129,28 +212,31 @@ where the current data or stage interface omits a fact. They must remain visible
 4. LA uses the collector's independent, under-65, wage-only mandatory-filing thresholds. It tests combined federal
    income wages using the federal filing status, even for a state separate return. Voluntary federal filing does
    not establish a liability. Adults 65 or older return a gap; other federal filing triggers are outside this
-   approximation. Vermont's minimum uses state AGI as federal AGI for ordinary conforming wages; special federal
-   versus state AGI differences and US-obligation interest are outside these wage-only cases.
+   approximation. Vermont reads the already forwarded federal AGI directly; US-obligation interest is outside
+   these wage-only cases.
 5. `brackets-with-published-base-tax` carries MO's whole-dollar instruction in the `calculation` text, while NE
    explicitly preserves published cents. The reader recognizes that whole-dollar wording; a future data revision
    should provide a structured rounding field or distinct rule ID rather than change that wording silently.
-6. **CO `co-alternative-minimum-tax` and CT `ct-alternative-minimum` are blocked.** P3 passes neither federal
-   AMTI, the federal exemption nor tentative minimum tax into P6b. They return incomplete coverage, including
-   when regular tax is known. Their regular-only golden and rate tests explicitly omit these supplemental
-   programs; default full program sets have separate gap tests. They are never treated as a verified zero.
-7. **ID `id-permanent-building-fund` is blocked.** The $10 charge depends on a mandatory return and follows
-   nonrefundable credits. Neither the filing-required fact nor an ordered post-credit charge seam exists here.
-   A positive taxable amount is not a substitute for that fact. The ordinary zero-band schedule is tested in
-   isolation, and the unmodified program set returns incomplete coverage.
-8. **Iowa separate-return alternate tax is blocked.** P3 supplies one state unit, not both spouses' state net
-   incomes and their rounded allocation share. Joint and HOH alternate tax are implemented. Separate units
-   return a gap instead of applying the household exclusion twice.
-9. **CA itemized AMT is blocked.** Aggregate P6a deductions cannot identify allowed property/medical addbacks
-   and the Schedule P high-income itemized adjustment. Standard-deduction, ordinary self-supporting wage adults
-   are covered under the collector's young-adult assumption. Do not use this path for dependent-student limits.
+6. CO/CT AMT and CA itemized AMT are implemented with the inputs above. Missing required producer lines return
+   incomplete coverage. Some original regular-only cases remain isolated for baseline continuity; full-program
+   golden cases and top-rate tests cover the supplemental programs. CT assumes no state AMTI modifications for
+   modeled ordinary wages, as recorded by the collector. CA retains the ordinary self-supporting adult assumption;
+   dependent-student limits are outside this path.
+7. [Idaho's resident instructions][id] charge $10 once per required return, after nonrefundable credits. Use
+   the common case of an independent, under-65, ordinary wage filer with no public-assistance/blindness exemption.
+   The sourced 2026 filing thresholds are $16,100 single, $24,150 HOH and $32,200 joint, derived from the pinned
+   collector's federal standard deduction amounts and marked estimated. Compare combined federal-income wages
+   with the federal filing status, not taxable income or voluntary filing. Below/equality cases for all three
+   statuses and a two-worker joint return test the once-per-return charge. Other filing triggers and exemptions
+   remain outside this approximation; amounts and thresholds live entirely in fixture data.
+8. **Iowa separate filing is outside launch scope**, rather than a missing-input case for a supported household.
+   [Iowa requires matching state and federal statuses][ia]; P3 excludes federal married-filing-separately.
+   The impossible joint-federal / separate-Iowa fixture is removed, and the top-rate loop excludes that status.
+   Future federal MFS support would need the other spouse's figures for the alternate calculation.
 
-`returnLines.creditsCannotOffsetSurcharges` identifies the CA behavioral-health and additional minimum-tax
-amounts for P6c ordering. CA AMT also returns program-ID-suffixed income, exemption and tentative-tax lines.
+`returnLines.creditsCannotOffsetSurcharges` identifies CA behavioral-health tax, additional minimum taxes and
+Idaho's $10 charge for P6c ordering. AMT calculations also return program-ID-suffixed income, exemption and
+tentative-tax lines.
 P6c must preserve the credit restrictions; P6b alone does not establish the final credit-adjusted liability.
 `Covered` describes availability, not publication finality: integration must retain the input evidence and the
 estimated schedule assumptions above. These limitations require source or interface follow-up before claiming
@@ -158,12 +244,11 @@ complete state income-tax coverage for all households.
 
 ## Validation
 
-`npm ci` used the exact lockfile under Node 26. The targeted P6b suite passes all 165 tests. The initial full
-check passed lint, typecheck, all 13,349 tests, build and browser inventory; Chromium's launch was blocked by the
-macOS sandbox. The browser step passed with the required permission, followed by a successful complete
-`npm run check` with that permission: 13,349 tests, lint, typecheck, build, browser inventory and smoke.
-Smoke covered 40 pages, 323 states, 28 contrast scans and four full accessibility scans. Documentation lint
-also passed after the final note edit. No existing golden cases, expectations or tolerances were changed.
+`npm ci` used the exact lockfile under Node 26 in the initial round. The initial complete check passed 13,349
+tests, lint, typecheck, build and browser smoke with the required browser permission. Round 2 first reproduced
+five failures for AR, WI/MN, CA itemized AMT, CO/CT/ID and missing-zero/cutoff handling, then passed all 223
+targeted P6b tests. Fix-round validation uses `npm run check` under Node 26 with browser permission, covering
+lint, typecheck, the entire test suite, build, browser inventory and smoke. No golden outside P6b changes.
 
 [ca]: https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf
 [ny]: https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf
@@ -173,3 +258,15 @@ also passed after the final note edit. No existing golden cases, expectations or
 [de]: https://revenue.delaware.gov/software-developer/tax-rate-changes/
 [al]: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf
 [ar]: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf
+[ar-es]: https://www.dfa.arkansas.gov/wp-content/uploads/2026_Final_AR1000ES_2.pdf
+[wi]: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf
+[mn]: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_2.pdf
+[md]: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf
+[sc]: https://dor.sc.gov/sites/dor/files/SoftwareDeveloperForms/SC1040TT.pdf
+[wv]: https://tax.wv.gov/Documents/PIT/2025/it140.PersonalIncomeTaxFormsAndInstructions.2025.pdf
+[ca-p]: https://www.ftb.ca.gov/forms/2025/2025-540-p.pdf
+[ca-p-instructions]: https://www.ftb.ca.gov/forms/2025/2025-540-p-instructions.html
+[co]: https://tax.colorado.gov/individual-income-tax-guide
+[ct-amt]: https://portal.ct.gov/-/media/drs/forms/2025/income/ct-6251_1225.pdf
+[id]: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+[ia]: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/filing-status

@@ -7,6 +7,8 @@ import {
   type Program,
   rate,
   requiredTable,
+  resolvedAmount,
+  returnLine,
   round,
   rows,
   ScheduleGap,
@@ -104,18 +106,28 @@ export function annualMarginalTax(p: Program, input: ScheduleInput): number {
 
 export function dualScheduleTax(p: Program, input: ScheduleInput): Amounts {
   const params = p.params;
-  const income = round(input.base.taxableIncome);
+  const rawIncome = input.base.taxableIncome;
+  const income = round(rawIncome);
   const agi = round(input.base.adjustedGrossIncome);
   const width = number(params["annual-table-band-width"]);
   const evaluated = income <= number(params["annual-table-exact-above"]) ? midpoint(income, width) : income;
   const high = income > number(params["regular-income-ceiling"]);
   let tax = round(bracketTax(high ? params["high-income-brackets"] : params["regular-brackets"], evaluated));
   let recapture = 0;
-  if (high) {
-    const row = rows(params["high-income-bracket-adjustments"]).find(
-      row => income >= number(row.from) && income <= number(row.through),
+  if (
+    rawIncome >= number(params["high-income-table-from"]) &&
+    rawIncome <= number(params["high-income-table-through"])
+  ) {
+    const published = rows(params["high-income-tax-table"]).find(
+      row => rawIncome >= number(row.from) && rawIncome <= number(row.through),
     );
-    recapture = row ? -number(row.amount) : 0;
+    if (!published) throw new ScheduleGap("No published adjustment-band tax row");
+    const adjustment = rows(params["high-income-bracket-adjustments"]).find(
+      row => number(row.from) === number(published.from),
+    );
+    if (!adjustment) throw new ScheduleGap("Missing bracket adjustment for published tax band");
+    recapture = -number(adjustment.amount);
+    tax = number(published.tax) - recapture;
   }
   // Low-income lookup embeds the standard deduction and replaces ordinary tax; never deduct it again.
   if (input.base.election !== "itemized" && input.base.filingStatus !== "married-filing-separately") {
@@ -144,25 +156,67 @@ export function dualScheduleTax(p: Program, input: ScheduleInput): Amounts {
 export function alternativeTax(p: Program, input: ScheduleInput, regular: number): number {
   const params = p.params;
   if (input.base.filingStatus === "married-filing-separately") {
-    throw new ScheduleGap("Alternate net-income tax requires both state spouses' combined net income and allocation");
+    throw new ScheduleGap(
+      "Iowa separate filing is outside launch scope: state status must match federal status, and P3 excludes federal MFS",
+    );
   }
   return Math.min(regular, Math.max(0, input.base.adjustedGrossIncome - number(params.exclusion)) * rate(params.rate));
 }
 
 export function minimumTax(p: Program, input: ScheduleInput, regular: number) {
   const params = p.params;
-  if (p.program !== "ca-alternative-minimum-tax") {
-    throw new ScheduleGap("Federal AMTI, exemption and tentative minimum tax are absent from StateScheduleCalculator");
-  }
-  // Standard-deduction wages have no Schedule P preferences beyond the deduction addback.
-  if (input.base.election === "itemized") {
-    throw new ScheduleGap(
-      "Schedule P itemized medical/property addbacks and high-income adjustment require additional base return lines",
+  const lines = input.base.returnLines;
+  if (p.program === "co-alternative-minimum-tax") {
+    const federalIncome = returnLine(lines, "federalAlternativeMinimumTaxableIncome");
+    const exemption = returnLine(lines, "federalAmtExemption");
+    // Ordinary wage returns have no state income-tax refunds. If a state-tax addback is present, P6a identifies it.
+    const stateTaxAddback = lines.stateIncomeTaxAddback;
+    if (
+      input.elections.federal === "itemized-income-tax" &&
+      input.base.additions !== 0 &&
+      stateTaxAddback === undefined
+    ) {
+      throw new ScheduleGap("Missing stateIncomeTaxAddback for Colorado itemized additions");
+    }
+    const income = Math.max(
+      0,
+      federalIncome - exemption + input.base.additions - (stateTaxAddback ?? 0) - input.base.subtractions,
     );
+    const tentative = round(income * rate(params.rate));
+    return { income, exemption, tentative, additional: Math.max(0, tentative - regular) };
   }
+  if (p.program === "ct-alternative-minimum") {
+    if (returnLine(lines, "federalAlternativeMinimumTax") === 0)
+      return { income: 0, exemption: 0, tentative: 0, additional: 0 };
+    const income = returnLine(lines, "federalAlternativeMinimumTaxableIncome");
+    const federalTentative = returnLine(lines, "federalTentativeMinimumTax");
+    const tentative = round(
+      Math.min(
+        federalTentative * rate(params["tentative-federal-minimum-tax-share"]),
+        Math.max(0, income) * rate(params["adjusted-federal-amti-rate-cap"]),
+      ),
+    );
+    return { income, exemption: 0, tentative, additional: Math.max(0, tentative - regular) };
+  }
+  let addback = input.base.deduction;
+  if (input.base.election === "itemized") {
+    const medical = returnLine(lines, "medicalDeduction");
+    const federalAgi = returnLine(lines, "federalAdjustedGrossIncome");
+    addback =
+      round(resolvedAmount(input.jurisdictionInputs.annualOwnerTax, "annualOwnerTax")) +
+      round(Math.min(medical, Math.max(0, federalAgi) * rate(params["medical-addback-agi-rate"]))) -
+      returnLine(lines, "itemizedReduction");
+  }
+  // Reconstruct the unfloored taxable line before Schedule P addbacks; large deductions can make it negative.
   const income = Math.max(
     0,
-    input.base.adjustedGrossIncome + input.base.additions - input.base.subtractions - input.base.federalTaxSubtraction,
+    input.base.adjustedGrossIncome +
+      input.base.additions -
+      input.base.subtractions -
+      input.base.federalTaxSubtraction -
+      input.base.deduction -
+      input.base.exemptions +
+      addback,
   );
   const exemption = Math.max(
     0,
@@ -172,4 +226,10 @@ export function minimumTax(p: Program, input: ScheduleInput, regular: number) {
   );
   const tentative = round(Math.max(0, income - exemption) * rate(params.rate));
   return { income, exemption, tentative, additional: Math.max(0, tentative - regular) };
+}
+
+export function buildingFundTax(p: Program, input: ScheduleInput): number {
+  const threshold = number(fields(p.params["wage-only-filing-threshold"])[input.filingUnit.filingStatus]);
+  const wages = input.workers.reduce((sum, worker) => sum + worker.federalIncomeWages, 0);
+  return wages >= threshold ? number(p.params["annual-charge"]) : 0;
 }

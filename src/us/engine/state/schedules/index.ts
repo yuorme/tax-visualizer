@@ -7,6 +7,7 @@ import {
   type Program,
   rate,
   requiredTable,
+  returnLine,
   round,
   rows,
   ScheduleGap,
@@ -15,6 +16,7 @@ import {
   addbackTax,
   alternativeTax,
   annualMarginalTax,
+  buildingFundTax,
   dualScheduleTax,
   minimumTax,
   recaptureTax,
@@ -27,6 +29,8 @@ function primaryTax(p: Program, input: ScheduleInput): number | undefined {
   const income = input.base.taxableIncome;
   switch (p.program) {
     case "verified-zero":
+      if (params.amount === undefined && params.rate === undefined)
+        throw new ScheduleGap("Missing explicit verified zero");
       if (params.amount !== undefined && number(params.amount) !== 0)
         throw new ScheduleGap("Verified-zero amount is nonzero");
       if (params.rate !== undefined && rate(params.rate) !== 0) throw new ScheduleGap("Verified-zero rate is nonzero");
@@ -45,6 +49,9 @@ function primaryTax(p: Program, input: ScheduleInput): number | undefined {
       return annualMarginalTax(p, input);
     case "marginal-brackets":
       // Some collectors retain only estimated-payment schedules, with the pending resident table noted in data.
+      if (params["table-below"] !== undefined && income < number(params["table-below"])) {
+        return requiredTable(params["tax-table-rows"], income, input.base.filingStatus);
+      }
       return bracketTax(params.brackets, income);
     case "brackets-with-published-base-tax":
       return typeof params.calculation === "string" && params.calculation.includes("whole dollars")
@@ -65,21 +72,10 @@ function primaryTax(p: Program, input: ScheduleInput): number | undefined {
     }
     case "hi-schedule-single":
     case "hi-schedule-head-of-household":
-    case "hi-schedule-married-filing-jointly": {
-      const table = input.data.incomeTax.schedule;
-      const lookup =
-        table.status === "available"
-          ? table.programs.find(
-              p => p.program === "hi-published-tax-table" && p.filingStatuses.includes(input.base.filingStatus),
-            )
-          : undefined;
-      if (!lookup) throw new ScheduleGap("Missing required resident tax table");
-      return income >= number(rows(lookup.params.rows).at(-1)?.["through-exclusive"])
-        ? round(bracketTax(params.brackets, income))
-        : undefined;
-    }
+    case "hi-schedule-married-filing-jointly":
+      return income >= number(params["table-below"]) ? round(bracketTax(params.brackets, income)) : undefined;
     case "hi-published-tax-table":
-      return income < number(rows(params.rows).at(-1)?.["through-exclusive"])
+      return income < number(params["table-below"])
         ? requiredTable(params.rows, income, input.base.filingStatus)
         : undefined;
     case "mt-schedule-single":
@@ -198,10 +194,13 @@ function calculate(input: ScheduleInput): StateScheduleTax {
         case "vt-schedule-married-filing-jointly":
         case "vt-schedule-married-filing-separately":
           result.scheduleTax = bracketTax(p.params.brackets, input.base.taxableIncome);
-          result.surcharges =
-            input.base.adjustedGrossIncome > number(p.params["minimum-tax-agi-over"])
-              ? Math.max(0, input.base.adjustedGrossIncome * rate(p.params["minimum-rate"]) - result.scheduleTax)
-              : 0;
+          {
+            const federalAgi = returnLine(input.base.returnLines, "federalAdjustedGrossIncome");
+            result.surcharges =
+              federalAgi > number(p.params["minimum-tax-agi-over"])
+                ? Math.max(0, federalAgi * rate(p.params["minimum-rate"]) - result.scheduleTax)
+                : 0;
+          }
           break;
         default: {
           const amount = primaryTax(p, input);
@@ -231,8 +230,10 @@ function calculate(input: ScheduleInput): StateScheduleTax {
         lines[p.id] = alternate;
         result.scheduleTax = alternate;
       } else if (p.program === "id-permanent-building-fund") {
-        // No federal filing requirement is present in P3. A voluntary refund return cannot be charged implicitly.
-        throw new ScheduleGap("Mandatory federal/state filing requirement is absent from StateScheduleCalculator");
+        const tax = buildingFundTax(p, input);
+        result.surcharges += tax;
+        lines[p.id] = tax;
+        lines.creditsCannotOffsetSurcharges = (lines.creditsCannotOffsetSurcharges ?? 0) + tax;
       } else {
         const tax = minimumTax(p, input, result.scheduleTax + result.recapture);
         result.surcharges += tax.additional;

@@ -226,6 +226,17 @@ incomeTax:
           rule: Use published rounded base tax + rate×excess for taxable income>=100000; below100000 MUST use
             published50dollar tax table. Act46 explicitly keeps2025 brackets for2026. New13%top described
             in2026outline starts2027, excluded.
+          table-below:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-w-hi-act46
+                - p4-w-hi-rates
+              vintage: "2026"
+              basis: published
+              estimated: false
       - id: hi-schedule-head-of-household
         program: hi-schedule-head-of-household
         stage: state-schedule
@@ -443,6 +454,17 @@ incomeTax:
           rule: Use published rounded base tax + rate×excess for taxable income>=100000; below100000 MUST use
             published50dollar tax table. Act46 explicitly keeps2025 brackets for2026. New13%top described
             in2026outline starts2027, excluded.
+          table-below:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-w-hi-act46
+                - p4-w-hi-rates
+              vintage: "2026"
+              basis: published
+              estimated: false
       - id: hi-schedule-married-filing-jointly
         program: hi-schedule-married-filing-jointly
         stage: state-schedule
@@ -660,6 +682,17 @@ incomeTax:
           rule: Use published rounded base tax + rate×excess for taxable income>=100000; below100000 MUST use
             published50dollar tax table. Act46 explicitly keeps2025 brackets for2026. New13%top described
             in2026outline starts2027, excluded.
+          table-below:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-w-hi-act46
+                - p4-w-hi-rates
+              vintage: "2026"
+              basis: published
+              estimated: false
       - id: hi-published-tax-table
         program: hi-published-tax-table
         stage: state-schedule
@@ -54173,6 +54206,17 @@ incomeTax:
                   value: 5380
                   unit: USD/year
                   evidence: *a253
+          table-below:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-w-hi-act46
+                - p4-w-hi-rates
+              vintage: "2026"
+              basis: published
+              estimated: false
   credits: *a254
   federalSubtraction: *a254
 employeePayroll: *a254

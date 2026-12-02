@@ -595,7 +595,10 @@
       "jurisdiction": "US-NY",
       "taxableIncome": 120811,
       "expected": {
-        "taxBeforeCredits": 6385
+        "taxBeforeCredits": 6385,
+        "scheduleTax": 6191,
+        "recapture": 194,
+        "surcharges": 0
       },
       "calculation": "Joint worksheet 1: 6191.194 + 332.60 × .5842 = 6385.49892 → 6385",
       "agi": 136861,
@@ -606,7 +609,10 @@
       "jurisdiction": "US-NY",
       "taxableIncome": 120750,
       "expected": {
-        "taxBeforeCredits": 6382
+        "taxBeforeCredits": 6382,
+        "scheduleTax": 6188,
+        "recapture": 194,
+        "surcharges": 0
       },
       "calculation": "Joint worksheet 1: 6187.90 + 332.60 × .5830 = 6381.8058 → 6382",
       "agi": 136800,
@@ -619,7 +625,7 @@
       "expected": {
         "taxBeforeCredits": 5473
       },
-      "calculation": "Single worksheet 8: schedule 5332.65 + 567.35 × .2468",
+      "calculation": "Single worksheet 7: schedule 5332.65 + 567.35 × .2468",
       "agi": 119990
     },
     {
@@ -925,7 +931,10 @@
       "jurisdiction": "US-CT",
       "taxableIncome": 10000,
       "expected": {
-        "taxBeforeCredits": 475
+        "taxBeforeCredits": 475,
+        "scheduleTax": 200,
+        "recapture": 275,
+        "surcharges": 0
       },
       "calculation": "Initial 200 + ceil-capped addback + Table D recapture",
       "agi": 106500,
@@ -971,7 +980,7 @@
       "expected": {
         "taxBeforeCredits": 13211
       },
-      "calculation": "Single worksheet9: schedule12456.10 +567 +2047 × .0920",
+      "calculation": "Single worksheet8: schedule12456.10 +567 +2047 × .0920",
       "agi": 220000
     },
     {
@@ -981,7 +990,7 @@
       "expected": {
         "taxBeforeCredits": 15070
       },
-      "calculation": "Single worksheet9 fully phased: schedule12456.10 +567 +2047",
+      "calculation": "Single worksheet8 fully phased: schedule12456.10 +567 +2047",
       "agi": 265400
     },
     {
@@ -1194,11 +1203,11 @@
       "jurisdiction": "US-AR",
       "taxableIncome": 94800,
       "expected": {
-        "scheduleTax": 3430,
+        "scheduleTax": 3426,
         "recapture": -290,
-        "taxBeforeCredits": 3140
+        "taxBeforeCredits": 3136
       },
-      "calculation": "Annual $100 midpoint where applicable; high schedule2%×4700 +3.7%excess, nearest dollar, less published adjustment",
+      "calculation": "2026 AR1000ES page3 published fixed-tax band; gross schedule component equals published net tax plus retained bracket adjustment.",
       "election": "itemized"
     },
     {
@@ -1218,11 +1227,11 @@
       "jurisdiction": "US-AR",
       "taxableIncome": 97600,
       "expected": {
-        "scheduleTax": 3533,
+        "scheduleTax": 3529,
         "recapture": -10,
-        "taxBeforeCredits": 3523
+        "taxBeforeCredits": 3519
       },
-      "calculation": "Annual $100 midpoint where applicable; high schedule2%×4700 +3.7%excess, nearest dollar, less published adjustment",
+      "calculation": "2026 AR1000ES page3 published fixed-tax band; gross schedule component equals published net tax plus retained bracket adjustment.",
       "election": "itemized"
     },
     {
@@ -1354,41 +1363,40 @@
       "filingStatus": "married-filing-jointly"
     },
     {
-      "id": "co-coverage-limit",
+      "id": "co-missing-federal-amti",
       "jurisdiction": "US-CO",
       "taxableIncome": 100000,
-      "gap": "Federal AMTI",
-      "calculation": "Unmodified full schedule explicitly reports unavailable contract inputs for co-alternative-minimum-tax"
+      "gap": "federalAlternativeMinimumTaxableIncome",
+      "calculation": "Missing forwarded federalAMTI remains incomplete; full-program numeric cases provide this required line."
     },
     {
-      "id": "ct-coverage-limit",
+      "id": "ct-missing-federal-amt",
       "jurisdiction": "US-CT",
       "taxableIncome": 100000,
-      "gap": "Federal AMTI",
-      "calculation": "Unmodified full schedule explicitly reports unavailable contract inputs for ct-alternative-minimum"
+      "gap": "federalAlternativeMinimumTax",
+      "calculation": "Missing federalAMT liability is not zero; full-program cases provide the required gate."
     },
     {
-      "id": "id-coverage-limit",
+      "id": "id-required-filing-charge",
       "jurisdiction": "US-ID",
       "taxableIncome": 100000,
-      "gap": "Mandatory",
-      "calculation": "Unmodified full schedule explicitly reports unavailable contract inputs for id-permanent-building-fund"
+      "calculation": "(100000−4938)×.053=5038.286→5038 regular; wages exceed16100 filing threshold, plus once-per-return10 charge.",
+      "expected": {
+        "scheduleTax": 5038,
+        "surcharges": 10,
+        "taxBeforeCredits": 5048
+      },
+      "expectedLines": {
+        "creditsCannotOffsetSurcharges": 10
+      }
     },
     {
-      "id": "ia-coverage-limit",
-      "jurisdiction": "US-IA",
-      "taxableIncome": 100000,
-      "filingStatus": "married-filing-separately",
-      "gap": "both state spouses",
-      "calculation": "Unmodified full schedule explicitly reports unavailable contract inputs for alternate-net-income-tax"
-    },
-    {
-      "id": "ca-itemized-coverage-limit",
+      "id": "ca-itemized-missing-medical-line",
       "jurisdiction": "US-CA",
       "taxableIncome": 100000,
       "election": "itemized",
-      "gap": "Schedule P itemized",
-      "calculation": "Schedule P addback amounts cannot be reconstructed from aggregate P6a deduction"
+      "gap": "medicalDeduction",
+      "calculation": "Missing P6a medical deduction remains incomplete, distinct from an explicit zero in the full itemized AMT cases."
     },
     {
       "id": "pilot-ca-smith",
@@ -1407,7 +1415,10 @@
       "jurisdiction": "US-NY",
       "taxableIncome": 120811,
       "expected": {
-        "taxBeforeCredits": 6385
+        "taxBeforeCredits": 6385,
+        "scheduleTax": 6191,
+        "recapture": 194,
+        "surcharges": 0
       },
       "calculation": "Joint worksheet 1: 6191.194 + 332.60 × .5842 = 6385.49892 → 6385",
       "agi": 136861,

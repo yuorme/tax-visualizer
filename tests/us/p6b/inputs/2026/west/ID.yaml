@@ -92,6 +92,38 @@ incomeTax:
           condition: One per return only if required to file the resident income tax return; not assessed on voluntary
             refund/food-credit-only returns below federal filing requirement. Apply after nonrefundable income
             credits, before refundable payments.
+          wage-only-filing-threshold:
+            fields:
+              single:
+                status: available
+                value: 16100
+                unit: USD/year
+                evidence: &a5
+                  sources:
+                    - p4-w-id-standard
+                    - p4-w-irs-2026-deductions
+                    - p4-w-id-return
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: "Idaho statute adopts IRC section 63 deduction. Apply published IRS 2026 16100/24150/32200; state
+                    derivation pending final 2026 return, not withholding HOH proxy. Ordinary independent
+                    under65 wage-only filer: use the federal mandatory-filing threshold adopted by Idaho, with
+                    no PBF military/assistance/dependent exemptions. Ordinary independent under65 wage-only
+                    filer: use the federal mandatory-filing threshold adopted by Idaho, with no PBF
+                    military/assistance/dependent exemptions. Ordinary independent under65 wage-only filer:
+                    use the federal mandatory-filing threshold adopted by Idaho, with no PBF
+                    military/assistance/dependent exemptions."
+              head-of-household:
+                status: available
+                value: 24150
+                unit: USD/year
+                evidence: *a5
+              married-filing-jointly:
+                status: available
+                value: 32200
+                unit: USD/year
+                evidence: *a5
   credits: *a4
   federalSubtraction: *a4
 employeePayroll: *a4

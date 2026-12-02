@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
-import type { StateScheduleCalculator } from "../../../src/us/contracts/stages.ts";
+import type { FederalElection, StateScheduleCalculator } from "../../../src/us/contracts/stages.ts";
 import type { Jurisdiction, ResolvedInput, StateFilingStatus } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import type { JurisdictionData } from "../../../src/us/data/schema.ts";
@@ -24,6 +24,11 @@ export interface Fixture {
   wages?: number[];
   pilot?: boolean;
   omitPrograms?: string[];
+  returnLines?: Record<string, number>;
+  ownerTax?: number;
+  federalElection?: FederalElection;
+  additions?: number;
+  subtractions?: number;
   expected?: { scheduleTax?: number; recapture?: number; surcharges?: number; taxBeforeCredits: number };
   expectedLines?: Record<string, number>;
   gap?: string;
@@ -97,20 +102,20 @@ export function inputFor(f: Fixture): Parameters<StateScheduleCalculator>[0] {
     filingUnit: scenario.filingUnit,
     workers,
     data: jurisdiction,
-    elections: { federal: "standard", state: f.election ?? "standard" },
+    elections: { federal: f.federalElection ?? "standard", state: f.election ?? "standard" },
     base: {
       unitId: "state-return",
       adultIds: filingStatus === "married-filing-separately" ? ["adult-0"] : scenario.filingUnit.adults.map(a => a.id),
       filingStatus,
       adjustedGrossIncome: agi,
-      additions: 0,
-      subtractions: 0,
+      additions: f.additions ?? 0,
+      subtractions: f.subtractions ?? 0,
       federalTaxSubtraction: 0,
       deduction: f.deduction ?? agi - f.taxableIncome,
       exemptions: 0,
       taxableIncome: f.taxableIncome,
       election: f.election ?? "standard",
-      returnLines: {},
+      returnLines: { federalAdjustedGrossIncome: agi, ...f.returnLines },
     },
     quantities: {
       tenure: "owner",
@@ -133,7 +138,7 @@ export function inputFor(f: Fixture): Parameters<StateScheduleCalculator>[0] {
       combinedSalesPercent: { ...unavailable, unit: "percent" },
       countyEffectivePercentOfGross: { ...unavailable, unit: "percent" },
       cityEffectivePercentOfGross: { ...unavailable, unit: "percent" },
-      annualOwnerTax: money,
+      annualOwnerTax: f.ownerTax === undefined ? money : entry(f.ownerTax),
       propertyReliefAlreadyIncluded: false,
       annualQualifyingRent: money,
     },

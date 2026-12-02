@@ -8,7 +8,9 @@ import type { StateFilingStatus } from "../../../src/us/contracts/values.ts";
 import { bracketTax, number, rate, rows } from "../../../src/us/engine/state/schedules/parameters.ts";
 import { calculator, data, type Fixture, inputFor, near, pilot, programs, read } from "./helpers.ts";
 
-const golden: { year: number; cases: Fixture[] } = read("golden.json");
+const originalGolden: { year: number; cases: Fixture[] } = read("golden.json");
+const round2Golden: { year: number; cases: Fixture[] } = read("round2-golden.json");
+const golden = { year: originalGolden.year, cases: [...originalGolden.cases, ...round2Golden.cases] };
 for (const fixture of golden.cases) {
   test(`P6b golden: ${fixture.id}`, () => {
     const result = calculator(inputFor(fixture));
@@ -48,7 +50,6 @@ test("P6b production loader reads all 51 regional jurisdictions and the pinned p
   }
 });
 
-const limits = new Set(["co-alternative-minimum-tax", "ct-alternative-minimum", "id-permanent-building-fund"]);
 test("P6b every collected schedule program has an exercised golden case or explicit tested limit", () => {
   const covered = new Set<string>();
   for (const f of golden.cases) {
@@ -76,16 +77,19 @@ test("P6b top wage rates match collector publisher references for every jurisdic
     assert.ok(jurisdiction);
     const statuses = new Set(programs(jurisdiction).flatMap(p => p.filingStatuses));
     for (const filingStatus of statuses) {
+      // Iowa requires matching federal/state status; federal MFS is outside P3 launch scope.
+      if (ref.jurisdiction === "US-IA" && filingStatus === "married-filing-separately") continue;
       const run = (taxableIncome: number) => {
         const input = inputFor({
           id: "rate-reference",
           jurisdiction: ref.jurisdiction,
           filingStatus,
           taxableIncome,
-          omitPrograms: [
-            ...limits,
-            ...(filingStatus === "married-filing-separately" ? ["alternate-net-income-tax"] : []),
-          ],
+          returnLines: {
+            federalAlternativeMinimumTax: 0,
+            federalAlternativeMinimumTaxableIncome: taxableIncome,
+            federalAmtExemption: 0,
+          },
           calculation: "Marginal change above every bracket, recapture and surcharge threshold",
         });
         const result = calculator(input);

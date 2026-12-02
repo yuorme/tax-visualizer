@@ -4525,6 +4525,506 @@ incomeTax:
           ordinary-threshold-interpretation: whole dollar 5600 is first dollar in 2% bracket; published worksheets use
             5599.99/11199.99 etc; cent differences round out
           table-midpoint-approximation-estimated: true
+          high-income-table-from:
+            status: available
+            value: 94701
+            unit: USD/year
+            evidence:
+              sources:
+                - p6b-ar-es-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          high-income-table-through:
+            status: available
+            value: 97600.99
+            unit: USD/year
+            evidence:
+              sources:
+                - p6b-ar-es-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          high-income-tax-table:
+            - fields:
+                from:
+                  status: available
+                  value: 94701
+                  unit: USD/year
+                  evidence: &a24
+                    sources:
+                      - p6b-ar-es-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                through:
+                  status: available
+                  value: 94800.99
+                  unit: USD/year
+                  evidence: *a24
+                tax:
+                  status: available
+                  value: 3136
+                  unit: USD/year
+                  evidence: *a24
+            - fields:
+                from:
+                  status: available
+                  value: 94801
+                  unit: USD/year
+                  evidence: *a24
+                through:
+                  status: available
+                  value: 94900.99
+                  unit: USD/year
+                  evidence: *a24
+                tax:
+                  status: available
+                  value: 3150
+                  unit: USD/year
+                  evidence: *a24
+            - fields:
+                from:
+                  status: available
+                  value: 94901
+                  unit: USD/year
+                  evidence: *a24
+                through:
+                  status: available
+                  value: 95000.99
+                  unit: USD/year
+                  evidence: *a24
+                tax:
+                  status: available
+                  value: 3163
+                  unit: USD/year
+                  evidence: *a24
+            - fields:
+                from:
+                  status: available
+                  value: 95001
+                  unit: USD/year
+                  evidence: *a24
+                through:
+                  status: available
+                  value: 95100.99
+                  unit: USD/year
+                  evidence: *a24
+                tax:
+                  status: available
+                  value: 3177
+                  unit: USD/year
+                  evidence: *a24
+            - fields:
+                from:
+                  status: available
+                  value: 95101
+                  unit: USD/year
+                  evidence: *a24
+                through:
+                  status: available
+                  value: 95200.99
+                  unit: USD/year
+                  evidence: *a24
+                tax:
+                  status: available
+                  value: 3191
+                  unit: USD/year
+                  evidence: *a24
+            - fields:
+                from:
+                  status: available
+                  value: 95201
+                  unit: USD/year
+                  evidence: *a24
+                through:
+                  status: available
+                  value: 95300.99
+                  unit: USD/year
+                  evidence: *a24
+                tax:
+                  status: available
+                  value: 3204
+                  unit: USD/year
+                  evidence: *a24
+            - fields:
+                from:
+                  status: available
+                  value: 95301
+                  unit: USD/year
+                  evidence: *a24
+                through:
+                  status: available
+                  value: 95400.99
+                  unit: USD/year
+                  evidence: *a24
+                tax:
+                  status: available
+                  value: 3218
+                  unit: USD/year
+                  evidence: *a24
+            - fields:
+                from:
+                  status: available
+                  value: 95401
+                  unit: USD/year
+                  evidence: *a24
+                through:
+                  status: available
+                  value: 95500.99
+                  unit: USD/year
+                  evidence: *a24
+                tax:
+                  status: available
+                  value: 3232
+                  unit: USD/year
+                  evidence: *a24
+            - fields:
+                from:
+                  status: available
+                  value: 95501
+                  unit: USD/year
+                  evidence: *a24
+                through:
+                  status: available
+                  value: 95600.99
+                  unit: USD/year
+                  evidence: *a24
+                tax:
+                  status: available
+                  value: 3245
+                  unit: USD/year
+                  evidence: *a24
+            - fields:
+                from:
+                  status: available
+                  value: 95601
+                  unit: USD/year
+                  evidence: *a24
+                through:
+                  status: available
+                  value: 95700.99
+                  unit: USD/year
+                  evidence: *a24
+                tax:
+                  status: available
+                  value: 3259
+                  unit: USD/year
+                  evidence: *a24
+            - fields:
+                from:
+                  status: available
+                  value: 95701
+                  unit: USD/year
+                  evidence: *a24
+                through:
+                  status: available
+                  value: 95800.99
+                  unit: USD/year
+                  evidence: *a24
+                tax:
+                  status: available
+                  value: 3273
+                  unit: USD/year
+                  evidence: *a24
+            - fields:
+                from:
+                  status: available
+                  value: 95801
+                  unit: USD/year
+                  evidence: *a24
+                through:
+                  status: available
+                  value: 95900.99
+                  unit: USD/year
+                  evidence: *a24
+                tax:
+                  status: available
+                  value: 3287
+                  unit: USD/year
+                  evidence: *a24
+            - fields:
+                from:
+                  status: available
+                  value: 95901
+                  unit: USD/year
+                  evidence: *a24
+                through:
+                  status: available
+                  value: 96000.99
+                  unit: USD/year
+                  evidence: *a24
+                tax:
+                  status: available
+                  value: 3300
+                  unit: USD/year
+                  evidence: &a25
+                    sources:
+                      - p6b-ar-es-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 96001
+                  unit: USD/year
+                  evidence: *a25
+                through:
+                  status: available
+                  value: 96100.99
+                  unit: USD/year
+                  evidence: *a25
+                tax:
+                  status: available
+                  value: 3314
+                  unit: USD/year
+                  evidence: *a25
+            - fields:
+                from:
+                  status: available
+                  value: 96101
+                  unit: USD/year
+                  evidence: *a25
+                through:
+                  status: available
+                  value: 96200.99
+                  unit: USD/year
+                  evidence: *a25
+                tax:
+                  status: available
+                  value: 3328
+                  unit: USD/year
+                  evidence: *a25
+            - fields:
+                from:
+                  status: available
+                  value: 96201
+                  unit: USD/year
+                  evidence: *a25
+                through:
+                  status: available
+                  value: 96300.99
+                  unit: USD/year
+                  evidence: *a25
+                tax:
+                  status: available
+                  value: 3341
+                  unit: USD/year
+                  evidence: *a25
+            - fields:
+                from:
+                  status: available
+                  value: 96301
+                  unit: USD/year
+                  evidence: *a25
+                through:
+                  status: available
+                  value: 96400.99
+                  unit: USD/year
+                  evidence: *a25
+                tax:
+                  status: available
+                  value: 3355
+                  unit: USD/year
+                  evidence: *a25
+            - fields:
+                from:
+                  status: available
+                  value: 96401
+                  unit: USD/year
+                  evidence: *a25
+                through:
+                  status: available
+                  value: 96500.99
+                  unit: USD/year
+                  evidence: *a25
+                tax:
+                  status: available
+                  value: 3369
+                  unit: USD/year
+                  evidence: *a25
+            - fields:
+                from:
+                  status: available
+                  value: 96501
+                  unit: USD/year
+                  evidence: *a25
+                through:
+                  status: available
+                  value: 96600.99
+                  unit: USD/year
+                  evidence: *a25
+                tax:
+                  status: available
+                  value: 3382
+                  unit: USD/year
+                  evidence: *a25
+            - fields:
+                from:
+                  status: available
+                  value: 96601
+                  unit: USD/year
+                  evidence: *a25
+                through:
+                  status: available
+                  value: 96700.99
+                  unit: USD/year
+                  evidence: *a25
+                tax:
+                  status: available
+                  value: 3396
+                  unit: USD/year
+                  evidence: *a25
+            - fields:
+                from:
+                  status: available
+                  value: 96701
+                  unit: USD/year
+                  evidence: *a25
+                through:
+                  status: available
+                  value: 96800.99
+                  unit: USD/year
+                  evidence: *a25
+                tax:
+                  status: available
+                  value: 3410
+                  unit: USD/year
+                  evidence: *a25
+            - fields:
+                from:
+                  status: available
+                  value: 96801
+                  unit: USD/year
+                  evidence: *a25
+                through:
+                  status: available
+                  value: 96900.99
+                  unit: USD/year
+                  evidence: *a25
+                tax:
+                  status: available
+                  value: 3424
+                  unit: USD/year
+                  evidence: *a25
+            - fields:
+                from:
+                  status: available
+                  value: 96901
+                  unit: USD/year
+                  evidence: *a25
+                through:
+                  status: available
+                  value: 97000.99
+                  unit: USD/year
+                  evidence: *a25
+                tax:
+                  status: available
+                  value: 3437
+                  unit: USD/year
+                  evidence: *a25
+            - fields:
+                from:
+                  status: available
+                  value: 97001
+                  unit: USD/year
+                  evidence: *a25
+                through:
+                  status: available
+                  value: 97100.99
+                  unit: USD/year
+                  evidence: *a25
+                tax:
+                  status: available
+                  value: 3451
+                  unit: USD/year
+                  evidence: *a25
+            - fields:
+                from:
+                  status: available
+                  value: 97101
+                  unit: USD/year
+                  evidence: *a25
+                through:
+                  status: available
+                  value: 97200.99
+                  unit: USD/year
+                  evidence: *a25
+                tax:
+                  status: available
+                  value: 3465
+                  unit: USD/year
+                  evidence: *a25
+            - fields:
+                from:
+                  status: available
+                  value: 97201
+                  unit: USD/year
+                  evidence: *a25
+                through:
+                  status: available
+                  value: 97300.99
+                  unit: USD/year
+                  evidence: *a25
+                tax:
+                  status: available
+                  value: 3478
+                  unit: USD/year
+                  evidence: *a25
+            - fields:
+                from:
+                  status: available
+                  value: 97301
+                  unit: USD/year
+                  evidence: &a26
+                    sources:
+                      - p6b-ar-es-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                through:
+                  status: available
+                  value: 97400.99
+                  unit: USD/year
+                  evidence: *a26
+                tax:
+                  status: available
+                  value: 3492
+                  unit: USD/year
+                  evidence: *a26
+            - fields:
+                from:
+                  status: available
+                  value: 97401
+                  unit: USD/year
+                  evidence: *a26
+                through:
+                  status: available
+                  value: 97500.99
+                  unit: USD/year
+                  evidence: *a26
+                tax:
+                  status: available
+                  value: 3506
+                  unit: USD/year
+                  evidence: *a26
+            - fields:
+                from:
+                  status: available
+                  value: 97501
+                  unit: USD/year
+                  evidence: *a26
+                through:
+                  status: available
+                  value: 97600.99
+                  unit: USD/year
+                  evidence: *a26
+                tax:
+                  status: available
+                  value: 3519
+                  unit: USD/year
+                  evidence: *a26
   credits: *a23
   federalSubtraction: *a23
 employeePayroll: *a23

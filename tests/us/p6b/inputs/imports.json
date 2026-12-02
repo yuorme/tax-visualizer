@@ -1,5 +1,5 @@
 {
-  "method": "Unchanged parsed incomeTax.schedule subtrees; all unrelated contract fields explicitly missing. Pilot projections are loaded separately to avoid duplicate jurisdictions.",
+  "method": "Unchanged parsed incomeTax.schedule subtrees; all unrelated contract fields explicitly missing. Pilot projections are loaded separately to avoid duplicate jurisdictions. Round2 supplements are separately listed with publisher PDF hashes and preserved upstream selection hashes.",
   "projections": [
     {
       "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
@@ -106,20 +106,21 @@
       "sourcePath": "data/us/2026/west/HI.yaml",
       "sourceSha256": "573572605153481fe344bbc605e13807b4eb95d9444cd1edcf0dd260a74cd27e",
       "selection": "incomeTax.schedule",
-      "selectionSha256": "73db03012a4d4375e89f610e52ae76ec667e897f32be6852935632ba9c44a786",
+      "selectionSha256": "2b52da3c0d8f9d55042f3cc8e7b4c67fd9b1dcfc680d3d003fdd84127db38fa4",
       "target": "2026/west/HI.yaml",
       "sourceIndexPath": "tests/us/p4-w/sources.yaml",
       "sourceIds": [
         "p4-w-hi-act46",
         "p4-w-hi-rates"
-      ]
+      ],
+      "upstreamSelectionSha256": "73db03012a4d4375e89f610e52ae76ec667e897f32be6852935632ba9c44a786"
     },
     {
       "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
       "sourcePath": "data/us/2026/west/ID.yaml",
       "sourceSha256": "1d036ae1927dec1cf854a4a02f512453521e0500ba4eabe6101a6787b80b8657",
       "selection": "incomeTax.schedule",
-      "selectionSha256": "cfc3a412bc855dca40dcfe30c9076ba74f23b402a2c5f6508d25dd41964d8d59",
+      "selectionSha256": "fa280d6140d3045ffdd4805e729cdd227c5e08af1e1008f5a75690d34173241c",
       "target": "2026/west/ID.yaml",
       "sourceIndexPath": "tests/us/p4-w/sources.yaml",
       "sourceIds": [
@@ -127,7 +128,8 @@
         "p4-w-id-building-law",
         "p4-w-id-return",
         "p4-w-id-tax-law"
-      ]
+      ],
+      "upstreamSelectionSha256": "cfc3a412bc855dca40dcfe30c9076ba74f23b402a2c5f6508d25dd41964d8d59"
     },
     {
       "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
@@ -234,7 +236,7 @@
       "sourcePath": "data/us/2026/south-central/AR.yaml",
       "sourceSha256": "e4dcd6fb3c6f87b88d2537b2749e24028677d67280158f579cc4a2b461c8cd60",
       "selection": "incomeTax.schedule",
-      "selectionSha256": "22300b33e9eaea208ede6fdafc3628a5205f04e363b1ca86ec4d9b9b4da53e69",
+      "selectionSha256": "458895bc094835f64ae1449000cfb423b007090f501f5444108fc71ed7c98734",
       "target": "2026/south-central/AR.yaml",
       "sourceIndexPath": "tests/us/p4-sc/sources.yaml",
       "sourceIds": [
@@ -242,7 +244,8 @@
         "p4-sc-ar-low-withholding",
         "p4-sc-ar-return",
         "p4-sc-ar-withholding"
-      ]
+      ],
+      "upstreamSelectionSha256": "22300b33e9eaea208ede6fdafc3628a5205f04e363b1ca86ec4d9b9b4da53e69"
     },
     {
       "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
@@ -621,13 +624,14 @@
       "sourcePath": "data/us/2026/midwest/MN.yaml",
       "sourceSha256": "99258e807f93f205c0ce0c4aa1748c49b7533dab45f408901e9ccf543e90742c",
       "selection": "incomeTax.schedule",
-      "selectionSha256": "c998acb8c75f78b7d6783637811a0744a7ff8be60531bda4bc8b64fabd2e78cb",
+      "selectionSha256": "a792b3c16c309ab1a300f6b42cb973ded6fac1435639a41faa505f609dde8e85",
       "target": "2026/midwest/MN.yaml",
       "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
       "sourceIds": [
         "p4-mw-mn-inflation",
         "p4-mw-mn-schedule"
-      ]
+      ],
+      "upstreamSelectionSha256": "c998acb8c75f78b7d6783637811a0744a7ff8be60531bda4bc8b64fabd2e78cb"
     },
     {
       "commit": "7e6fc99f451811a43a971f822c390856815755e0",
@@ -694,18 +698,67 @@
       "sourcePath": "data/us/2026/midwest/WI.yaml",
       "sourceSha256": "9e07f5b82fe611bd19e8680c8d4605bcefec2935781c865c58185e8ad65f57ef",
       "selection": "incomeTax.schedule",
-      "selectionSha256": "0fa53afbdc3eda88ade239f58a01ab7215d3800681447ce809ed7ff0560480ca",
+      "selectionSha256": "7e05d8bba7d287a7e0b99af723e399d7cdb042825d10ea8abbb1b48c6a84eea3",
       "target": "2026/midwest/WI.yaml",
       "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
       "sourceIds": [
         "p4-mw-wi-estimated",
         "p4-mw-wi-instructions"
-      ]
+      ],
+      "upstreamSelectionSha256": "0fa53afbdc3eda88ade239f58a01ab7215d3800681447ce809ed7ff0560480ca"
     }
   ],
   "scaffolding": {
     "commit": "0d7511a",
     "source": "tests/us/p7/inputs/2026/",
     "method": "Reuse only unavailable contract scaffolding, removing employeePayroll and all non-schedule payloads; DC local lines stay inapplicable as required by the production schema."
-  }
+  },
+  "supplements": [
+    {
+      "target": "2026/midwest/WI.yaml",
+      "upstreamCommit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "upstreamSourcePath": "data/us/2026/midwest/WI.yaml",
+      "source": "p6b-wi-table-2026",
+      "pdfSha256": "ddb2e5b03180967c308e1d46d2f477ae28762ee41355567784746a788f85c3c5",
+      "pages": "38–43",
+      "rowCount": 1002,
+      "method": "Direct publisher row extraction, sorted and deduplicated; original schedule parameters retained."
+    },
+    {
+      "target": "2026/midwest/MN.yaml",
+      "upstreamCommit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "upstreamSourcePath": "data/us/2026/midwest/MN.yaml",
+      "source": "p6b-mn-table-2026",
+      "pdfSha256": "00ca8eced1d640cd8363b4ab717d3555179cc8409997f8c1272e95eadccf878e",
+      "pages": "32–38",
+      "rowCount": 901,
+      "method": "Direct final-draft publisher row extraction. Numeric cutoff supersedes the collector textual100000 cutoff; original schedule parameters retained."
+    },
+    {
+      "target": "2026/south-central/AR.yaml",
+      "upstreamCommit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+      "upstreamSourcePath": "data/us/2026/south-central/AR.yaml",
+      "source": "p6b-ar-es-2026",
+      "pdfSha256": "724b350ba495c54a21299ee57aa68c1038a0c0809011940a04a38eb4896002db",
+      "pages": "3",
+      "rowCount": 29,
+      "method": "Direct published band endpoints and taxes; preserve supplied adjustment amounts for component reporting."
+    },
+    {
+      "target": "2026/west/HI.yaml",
+      "upstreamCommit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "upstreamSourcePath": "data/us/2026/west/HI.yaml",
+      "source": "p4-w-hi-rates",
+      "method": "Explicit cutoff from each existing schedule rule: published table below100000, rate schedule at/above100000. Independent of rows surviving in a fixture."
+    },
+    {
+      "target": "2026/west/ID.yaml",
+      "upstreamCommit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "upstreamSourcePath": "data/us/2026/west/ID.yaml",
+      "source": "p4-w-id-return",
+      "sourceCommit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "additionalSourcePath": "data/us/2026/west/ID.yaml#incomeTax.base.programs[0].params.standard-deduction",
+      "method": "Derived ordinary independent under65 wage-only mandatory-filing thresholds from collector IRC63 standard amounts and Idaho resident filing instructions; nonexempt filer assumption."
+    }
+  ]
 }
