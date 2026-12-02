@@ -1,0 +1,150 @@
+{
+  "year": 2026,
+  "method": "Independent Form 5695, MO-1040 and OR-40 arithmetic documented in docs/verification/2026/us/p6d.md; added for the review of b29687b, never captured from the engine.",
+  "cases": [
+    {
+      "id": "mo-exact-half-dollar-percentage",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 22000,
+        "taxBeforeCredits": 90,
+        "nonrefundableCredits": 0
+      },
+      "expected": 32
+    },
+    {
+      "id": "mo-premium-federal-taxable-cap",
+      "jurisdiction": "US-MO",
+      "premiums": [2000],
+      "premiumTreatment": "after-tax",
+      "federal": { "adjustedGrossIncome": 101000, "taxableIncome": 500, "taxBeforeCredits": 10000 },
+      "expected": 500
+    },
+    {
+      "id": "mo-premium-zero-federal-taxable-income",
+      "jurisdiction": "US-MO",
+      "premiums": [2000],
+      "premiumTreatment": "after-tax",
+      "federal": { "adjustedGrossIncome": 101000, "taxableIncome": 0, "taxBeforeCredits": 10000 },
+      "expected": 500
+    },
+    {
+      "id": "mo-premium-medical-percentage-half-tie",
+      "jurisdiction": "US-MO",
+      "election": "itemized-income-tax",
+      "premiums": [2000],
+      "premiumTreatment": "after-tax",
+      "medical": 6000,
+      "federal": {
+        "adjustedGrossIncome": 101750,
+        "taxableIncome": 50000,
+        "taxBeforeCredits": 10000,
+        "additionalLines": { "medicalDeduction": 1000 }
+      },
+      "expected": 500
+    },
+    {
+      "id": "mo-premium-full-medical-percentage",
+      "jurisdiction": "US-MO",
+      "election": "itemized-sales-tax",
+      "premiums": [2000],
+      "premiumTreatment": "after-tax",
+      "federal": {
+        "adjustedGrossIncome": 101000,
+        "taxableIncome": 50000,
+        "taxBeforeCredits": 10000,
+        "additionalLines": { "medicalDeduction": 2000 }
+      },
+      "expected": 500
+    }
+  ],
+  "integrations": [
+    {
+      "id": "mo-after-tax-premiums-cross-agi-band",
+      "wages": [101000],
+      "premiums": [2000],
+      "premiumTreatment": "after-tax",
+      "federalAdjustedGrossIncome": 101000,
+      "federalTaxBeforeCredits": 13396,
+      "federalNonrefundableCredits": 0,
+      "expected": { "US-MO": 2009 }
+    },
+    {
+      "id": "mo-roth-saver-half-dollar",
+      "wages": [22000],
+      "roth": [1006],
+      "federalAdjustedGrossIncome": 22000,
+      "federalTaxBeforeCredits": 593,
+      "federalNonrefundableCredits": 503,
+      "expected": { "US-MO": 32 }
+    },
+    {
+      "id": "traditional-deferral-agi-versus-gross",
+      "wages": [125100],
+      "traditional": [1000],
+      "federalAdjustedGrossIncome": 124100,
+      "federalTaxBeforeCredits": 18518,
+      "federalNonrefundableCredits": 0,
+      "expected": { "US-MO": 926, "US-OR": 8750 }
+    },
+    {
+      "id": "mo-itemized-partial-premium-adjustment",
+      "wages": [100500],
+      "premiums": [2000],
+      "premiumTreatment": "after-tax",
+      "election": "itemized-income-tax",
+      "medical": 20000,
+      "incomeTax": 10000,
+      "mortgage": 20000,
+      "federalAdjustedGrossIncome": 100500,
+      "federalMedicalDeduction": 14462.5,
+      "federalTaxBeforeCredits": 7038,
+      "federalNonrefundableCredits": 0,
+      "expected": { "US-MO": 1056 }
+    },
+    {
+      "id": "mo-itemized-medical-below-floor",
+      "wages": [101000],
+      "premiums": [2000],
+      "premiumTreatment": "after-tax",
+      "election": "itemized-sales-tax",
+      "property": 10000,
+      "mortgage": 20000,
+      "federalAdjustedGrossIncome": 101000,
+      "federalMedicalDeduction": 0,
+      "federalTaxBeforeCredits": 10338,
+      "federalNonrefundableCredits": 0,
+      "expected": { "US-MO": 1551 }
+    },
+    {
+      "id": "mo-section125-not-subtracted-twice",
+      "wages": [103000],
+      "premiums": [2000],
+      "premiumTreatment": "section125",
+      "federalAdjustedGrossIncome": 101000,
+      "federalTaxBeforeCredits": 13396,
+      "federalNonrefundableCredits": 0,
+      "expected": { "US-MO": 670 }
+    },
+    {
+      "id": "mo-joint-premiums-combined-agi",
+      "wages": [50500, 50500],
+      "premiums": [1000, 1000],
+      "premiumTreatment": "after-tax",
+      "federalAdjustedGrossIncome": 101000,
+      "federalTaxBeforeCredits": 7763,
+      "federalNonrefundableCredits": 0,
+      "expected": { "US-MO": 1164 }
+    },
+    {
+      "id": "premiums-distinguish-missouri-and-federal-agi",
+      "wages": [125100],
+      "premiums": [2000],
+      "premiumTreatment": "after-tax",
+      "federalAdjustedGrossIncome": 125100,
+      "federalTaxBeforeCredits": 18758,
+      "federalNonrefundableCredits": 0,
+      "expected": { "US-MO": 938, "US-OR": 7000 }
+    }
+  ]
+}
