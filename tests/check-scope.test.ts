@@ -31,7 +31,7 @@ function fixture(t: TestContext) {
   write("src/app.ts", "export const value = 1;\n");
   write("docs/remove.md", "old documentation\n");
   const base = commit();
-  const run = (args: string[], eventName?: string, event?: unknown, cwd = repo) => {
+  const run = (args: string[], eventName?: string, event?: unknown, cwd = repo, env: NodeJS.ProcessEnv = {}) => {
     const eventFile = path.join(root, "event.json");
     const outputFile = path.join(root, "output.txt");
     fs.writeFileSync(eventFile, typeof event === "string" ? event : JSON.stringify(event ?? {}));
@@ -41,6 +41,7 @@ function fixture(t: TestContext) {
       encoding: "utf8",
       env: {
         ...process.env,
+        ...env,
         GITHUB_EVENT_NAME: eventName ?? "",
         GITHUB_EVENT_PATH: eventFile,
         GITHUB_OUTPUT: outputFile,
@@ -258,6 +259,22 @@ function pushedRevisions(f: ReturnType<typeof fixture>, pushes: Push[]) {
   });
 }
 
+const deploymentStatus = (
+  state = "SUCCESS",
+  seconds = 0,
+  environmentUrl: string | null = "https://example.invalid/",
+) => ({
+  state,
+  environmentUrl,
+  createdAt: new Date(seconds * 1000).toISOString(),
+});
+const deploymentRecord = (commitOid: string, nodes = [deploymentStatus()]) => ({
+  commitOid,
+  statuses: { nodes, pageInfo: { hasNextPage: false } },
+});
+const deploymentHistory = (...pages: ReturnType<typeof deploymentRecord>[][]) =>
+  JSON.stringify(pages.map(nodes => ({ data: { repository: { deployments: { nodes } } } })));
+
 function pushApi(f: ReturnType<typeof fixture>, revisions: { before: string; sha: string }[]) {
   const bin = path.resolve(f.repo, "../bin");
   fs.mkdirSync(bin);
@@ -266,8 +283,19 @@ function pushApi(f: ReturnType<typeof fixture>, revisions: { before: string; sha
   fs.writeFileSync(
     mock,
     `import assert from "node:assert/strict";
-const [command, endpoint] = process.argv.slice(2);
+const [command, endpoint, ...args] = process.argv.slice(2);
 assert.equal(command, "api");
+if (endpoint === "graphql") {
+  assert.deepEqual(args.slice(0, 3), ["--paginate", "--slurp", "-f"]);
+  assert.ok(args[3].includes('deployments(environments: ["github-pages"]'));
+  assert.deepEqual(args.slice(4), ["-f", "owner=owner", "-f", "name=repo"]);
+  if (!process.env.TEST_DEPLOYMENTS) {
+    console.error("Deployments API unavailable");
+    process.exit(1);
+  }
+  console.log(process.env.TEST_DEPLOYMENTS);
+  process.exit();
+}
 const url = new URL(endpoint, "https://api.github.com/");
 const revisions = JSON.parse(process.env.TEST_PUSHES);
 const repo = "/repos/owner/repo";
@@ -289,6 +317,7 @@ if (url.pathname === repo + "/actions/workflows/ci.yml/runs") {
     TEST_NODE: process.execPath,
     TEST_GITHUB: mock,
     TEST_PUSHES: JSON.stringify(revisions),
+    TEST_DEPLOYMENTS: deploymentHistory([deploymentRecord(f.base)]),
   };
 }
 
@@ -345,6 +374,7 @@ interface Job {
   outputs?: { docs_only: string };
   env?: Record<string, string>;
   permissions?: Record<string, string>;
+  environment?: { name: string; url: string };
   concurrency?: Concurrency;
   steps: Step[];
 }
@@ -512,6 +542,7 @@ test("Pages deploys one at a time and checks main after checking out the artifac
   assert.equal(deploy.permissions?.contents, "read");
   assert.equal(deploy.permissions?.actions, "read");
   assert.equal(deploy.permissions?.checks, "read");
+  assert.equal(deploy.permissions?.deployments, "read");
   assert.ok(checkout.uses?.startsWith("actions/checkout@"));
   assert.deepEqual(checkout.with, { "fetch-depth": 0 });
   assert.ok(setup.uses?.startsWith("actions/setup-node@"));
@@ -521,6 +552,8 @@ test("Pages deploys one at a time and checks main after checking out the artifac
   assert.ok(current.run);
   assert.ok(deployment.uses?.startsWith("actions/deploy-pages@"));
   assert.equal(deployment.if, "steps.current.outputs.deploy == 'true'");
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions records the URL only when Pages publishes.
+  assert.deepEqual(deploy.environment, { name: "github-pages", url: "${{ steps.deployment.outputs.page_url }}" });
 });
 
 function runDeployGuard(f: ReturnType<typeof fixture>, sha: string, api: NodeJS.ProcessEnv = {}) {
@@ -545,18 +578,94 @@ for (const { name, pushes, completion, published } of deploymentScenarios) {
     const api = pushApi(f, revisions);
     f.git("remote", "add", "origin", ".");
     const deployments = [];
+    let lastPublished = f.base;
     for (const index of completion) {
       const { sha, docs } = revisions[index];
       f.git("update-ref", "refs/remotes/origin/main", f.base); // stale checkout before the locked fetch
       if (!active(deploy.if, { docs: String(docs) })) continue;
-      const { result, output } = runDeployGuard(f, sha, api);
+      const { result, output } = runDeployGuard(f, sha, {
+        ...api,
+        TEST_DEPLOYMENTS: deploymentHistory([deploymentRecord(lastPublished)]),
+      });
       assert.equal(result.status, 0, result.stderr);
       assert.match(output, /^deploy=(true|false)\n$/);
-      if (active(deployment.if, { docs: String(docs), publish: output.trim().split("=")[1] })) deployments.push(index);
+      if (active(deployment.if, { docs: String(docs), publish: output.trim().split("=")[1] })) {
+        deployments.push(index);
+        lastPublished = sha;
+      }
     }
     assert.deepEqual(deployments, published);
   });
 }
+
+test("a docs push that falls back to full validation blocks an older app deployment once published", t => {
+  const f = fixture(t);
+  const [app, docs] = pushedRevisions(f, ["app", "docs"]);
+  f.git("remote", "add", "origin", ".");
+  const api = pushApi(f, [app, docs]);
+  const git = path.resolve(f.repo, "../bin/git");
+  fs.writeFileSync(git, '#!/bin/sh\nif [ "$1" = diff ]; then exit 1; fi\nexec "$TEST_GIT" "$@"\n', { mode: 0o755 });
+  const full = f.run(["--event"], "push", { before: app.sha, after: docs.sha }, f.repo, {
+    PATH: api.PATH,
+    TEST_GIT: execFileSync("which", ["git"], { encoding: "utf8" }).trim(),
+  });
+  fs.unlinkSync(git);
+  assert.equal(full, false, "the transient diff failure should trigger full validation");
+  assert.equal(active(deploy.if, { docs: String(full) }), true);
+  const newer = runDeployGuard(f, docs.sha, api);
+  assert.equal(newer.result.status, 0, newer.result.stderr);
+  assert.equal(newer.output, "deploy=true\n");
+  assert.equal(f.push(app.sha, docs.sha), true, "the scope diff works again for the older run");
+  const older = runDeployGuard(f, app.sha, {
+    ...api,
+    TEST_DEPLOYMENTS: deploymentHistory([deploymentRecord(docs.sha, [deploymentStatus("SUCCESS", 1)])]),
+  });
+  assert.equal(older.result.status, 0, older.result.stderr);
+  assert.equal(older.output, "deploy=false\n");
+  assert.match(older.result.stderr, /not a strict descendant of published commit/);
+});
+
+test("Pages requires a strict descendant of the last real publication by completion time", t => {
+  const f = fixture(t);
+  const [older, published, next] = pushedRevisions(f, ["app", "docs", "app"]);
+  f.git("checkout", "-b", "diverged", older.sha);
+  f.write("docs/branch.md");
+  const diverged = f.commit();
+  f.git("checkout", "main");
+  f.git("remote", "add", "origin", ".");
+  const api = {
+    ...pushApi(f, [older, published, next]),
+    TEST_DEPLOYMENTS: deploymentHistory(
+      [
+        deploymentRecord(next.sha, [deploymentStatus("SUCCESS", 5, null), deploymentStatus("FAILURE", 4)]),
+        deploymentRecord(older.sha, [deploymentStatus("INACTIVE", 3, null), deploymentStatus("SUCCESS", 1)]),
+      ],
+      [deploymentRecord(published.sha, [deploymentStatus("SUCCESS", 2)])],
+    ),
+  };
+  for (const sha of [older.sha, published.sha, diverged]) {
+    const { result, output } = runDeployGuard(f, sha, api);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(output, "deploy=false\n", sha);
+    assert.match(result.stderr, new RegExp(`not a strict descendant of published commit ${published.sha}`));
+  }
+  const { result, output } = runDeployGuard(f, next.sha, api);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(output, "deploy=true\n");
+});
+
+test("Pages skips and logs when the published commit cannot be verified", t => {
+  const f = fixture(t);
+  const [app] = pushedRevisions(f, ["app"]);
+  f.git("remote", "add", "origin", ".");
+  const api = pushApi(f, [app]);
+  for (const TEST_DEPLOYMENTS of ["", deploymentHistory([]), deploymentHistory([deploymentRecord("f".repeat(40))])]) {
+    const { result, output } = runDeployGuard(f, app.sha, { ...api, TEST_DEPLOYMENTS });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(output, "deploy=false\n");
+    assert.match(result.stderr, /Skipping Pages deploy\. Could not verify deployment history/);
+  }
+});
 
 test("Pages workflow fails before publication when the live main fetch fails", t => {
   const f = fixture(t);

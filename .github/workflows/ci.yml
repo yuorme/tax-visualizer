@@ -160,6 +160,7 @@ jobs:
       actions: read
       checks: read
       contents: read
+      deployments: read
       pages: write
       id-token: write
     environment:
@@ -172,7 +173,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
-      # Check main after acquiring the deploy slot. Validation can finish out of commit order.
+      # Check the published commit and live main inside the deploy lock.
       - id: current
         env:
           GH_TOKEN: ${{ github.token }}
