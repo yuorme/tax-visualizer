@@ -80,12 +80,12 @@ Once the pull request is final (reviewer approved, no open should-fix findings, 
 [AGENTS.md's human-merge conditions](../../AGENTS.md#merging). If any apply, add `needs-human`, run `gh pr ready N`,
 and tell the user. Otherwise, say the pull request is final and queue it with `gh pr merge N --auto --merge`.
 
-Keep `npm run watch:prs` running in the background while any pull request awaits human merge or auto-merge.
-On exit, act on the reported changes or check pending pull requests after a timeout, then restart while any remain.
-
 GitHub merges a queued pull request once CI passes (at once if it already has) and the repo deletes the branch.
 Engine and rule changes follow this path once the reviewer verifies the golden-test requirements above. The
 reviewer's model alone does not require human review or human merge.
+
+Keep `npm run watch:prs` running in the background while any pull request awaits human merge or auto-merge.
+On exit, act on the reported changes or check pending pull requests after a timeout, then restart while any remain.
 
 After queueing, push nothing except `gh pr update-branch N`: extra commits would merge unreviewed once CI passes, so
 to add some, cancel first with `gh pr merge N --disable-auto`. The "branches must be up to date" rule on `main`
