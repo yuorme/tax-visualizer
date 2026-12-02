@@ -1,0 +1,146 @@
+import type { FederalCalculator, FederalProvisionalCalculator } from "../../contracts/stages.ts";
+import { federalCredits } from "./credits.ts";
+import { deductions } from "./deductions.ts";
+import { byStatus, CoverageError, covered, number, program, validateWorkerIds } from "./parameters.ts";
+import { calculateFederalPayroll } from "./payroll.ts";
+import { earnedIncomeCredit, regularIncomeTax } from "./tables.ts";
+
+export { calculateFederalPayroll } from "./payroll.ts";
+export { calculateWageBases } from "./wages.ts";
+
+/** Integration/UI coverage copy. None of these assumptions are represented as published tax parameters. */
+export const federalCoverage = {
+  assumptions: [
+    "Every household member has a timely TIN; eligibleSsn means an employment-valid SSN issued before the deadline, otherwise a timely ITIN.",
+    "Adults are not full-time students or another taxpayer's dependents and took no qualifying saver-credit distributions.",
+    "Current-year employer FICA wages proxy for prior-year Roth catch-up testing; over-limit entries allocate traditional contributions first, move mandatory catch-up to Roth, then accept entered Roth up to the remaining limit.",
+    "Adults are US citizens or qualified aliens and elect to receive eligible refunded credits.",
+    "Dependent qualification flags attest to relationship, support, residency, citizenship, student, disability and other unrepresented facts; CTC-qualified children and ODC-eligible dependents meet ODC's non-identification conditions.",
+    "No dependent-care expenses or dependent-care FSA election; the medical entry covers other eligible expenses, with accepted after-tax worker premiums added once and pre-tax premiums excluded.",
+    "Entered mortgage interest is already eligible acquisition-debt interest for regular tax and AMT; gifts are eligible current-year cash gifts without carryovers.",
+  ],
+  provisional:
+    "IRS tax/EITC lookup layout and refund-status form remain draft; verify against final publications before publication.",
+} as const;
+
+const supportedIncomePrograms = new Set([
+  "us-federal-ordinary-income-v1",
+  "us-federal-eitc-v1",
+  "us-federal-child-credits-v1",
+  "us-federal-savers-credit-v1",
+  "us-federal-amt-v1",
+  "us-federal-itemized-deductions-v1",
+  "us-federal-table-layout-v1",
+  "us-federal-retirement-deferrals-v1",
+  "us-federal-section125-v1",
+]);
+const unmodelledCarePrograms = new Set([
+  "us-federal-child-dependent-care-credit-v1",
+  "us-federal-dependent-care-fsa-v1",
+]);
+
+/** Calculate one candidate. Election minimization and preliminary state/local SALT estimation belong to P8b. */
+export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data, scenario, candidate }) =>
+  covered(() => {
+    if (data.incomeTax.status !== "available") throw new CoverageError("incomeTax", data.incomeTax.reason);
+    for (const rule of data.incomeTax.programs) {
+      if (!rule.filingStatuses.includes(filingUnit.filingStatus)) continue;
+      if (
+        !supportedIncomePrograms.has(rule.program) &&
+        !(unmodelledCarePrograms.has(rule.program) && rule.params.modelled === false)
+      ) {
+        throw new CoverageError(rule.program, "Unsupported federal income program");
+      }
+    }
+    validateWorkerIds(filingUnit, workers);
+    const agi = workers.reduce((sum, w) => sum + w.federalIncomeWages, 0);
+    const deduction = deductions(scenario, candidate, agi, data, filingUnit.filingStatus, workers);
+    const taxableIncome = Math.max(0, agi - deduction.deduction);
+    const regular = regularIncomeTax(taxableIncome, filingUnit.filingStatus, data);
+    const amt = program(data, "incomeTax", "us-federal-amt-v1", filingUnit.filingStatus).params;
+    const amti = agi - deduction.amtDeduction;
+    const amtExemption = Math.max(
+      0,
+      byStatus(amt, "exemption", filingUnit.filingStatus) -
+        Math.max(0, amti - byStatus(amt, "exemption-phaseout-start", filingUnit.filingStatus)) *
+          number(amt, "exemption-phaseout-rate", "fraction"),
+    );
+    const amtTaxableExcess = Math.max(0, amti - amtExemption);
+    const amtRateBoundary = number(amt, "upper-rate-start", "USD/year");
+    const tentativeMinimumTax =
+      Math.min(amtTaxableExcess, amtRateBoundary) * number(amt, "lower-rate", "fraction") +
+      Math.max(0, amtTaxableExcess - amtRateBoundary) * number(amt, "upper-rate", "fraction");
+    const alternativeMinimumTax = Math.max(0, tentativeMinimumTax - regular);
+    const taxBeforeCredits = regular + alternativeMinimumTax;
+    const earned = earnedIncomeCredit(filingUnit, agi, agi, data);
+    const employeeFica = () => {
+      const payroll = calculateFederalPayroll({ filingUnit, workers, data });
+      // Schedule 8812 line 21 consumes only these employee taxes, not unrelated payroll programs.
+      return ["federal-social-security", "federal-medicare", "federal-additional-medicare"].reduce((sum, id) => {
+        const line = payroll.find(line => line.id === id);
+        if (!line || (line.status !== "calculated" && line.status !== "estimated")) {
+          throw new CoverageError(id, line && "reason" in line ? line.reason : "Payroll amount unavailable");
+        }
+        return sum + line.amount;
+      }, 0);
+    };
+    const credits = federalCredits(filingUnit, workers, agi, taxBeforeCredits, earned, employeeFica, data);
+    const nonrefundableCredits = credits.saversCredit + credits.childTaxCredit;
+    const refundableCredits = earned + credits.additionalChildTaxCredit;
+    return {
+      adjustedGrossIncome: agi,
+      modifiedAdjustedGrossIncome: agi,
+      taxableIncome,
+      deduction: deduction.deduction,
+      allowedSalt: deduction.allowedSalt,
+      regularIncomeTax: regular,
+      alternativeMinimumTax,
+      taxBeforeCredits,
+      nonrefundableCredits,
+      earnedIncomeCredit: earned,
+      childTaxCredit: credits.childTaxCredit,
+      additionalChildTaxCredit: credits.additionalChildTaxCredit,
+      otherRefundableCredits: 0,
+      netIncomeTax: taxBeforeCredits - nonrefundableCredits - refundableCredits,
+      additionalLines: {
+        federalIncomeWages: agi,
+        earnedIncome: agi,
+        saltCap: deduction.saltCap,
+        medicalDeduction: deduction.medicalDeduction,
+        charityDeduction: deduction.charityDeduction,
+        mortgageDeduction: deduction.mortgageDeduction,
+        itemizedBeforeLimitation: deduction.itemizedBeforeLimitation,
+        section68Reduction: deduction.section68Reduction,
+        alternativeMinimumTaxableIncome: amti,
+        amtExemption,
+        amtTaxableExcess,
+        tentativeMinimumTax,
+        ...credits,
+        // Schedule 3-A: no opted-out/disallowed benefit under the explicit common-case assumption.
+        schedule3aDisallowedBenefit: 0,
+      },
+    };
+  });
+
+/** Breaks the first-pass SALT dependency explicitly; sales/property SALT remain available to that election. */
+export const calculateFederalProvisional: FederalProvisionalCalculator = input => {
+  const result = calculateFederal({
+    ...input,
+    candidate: {
+      ...input.candidate,
+      estimatedStateLocalIncomeTaxPaid: {
+        status: "complete",
+        value: {
+          value: 0,
+          unit: "USD/year",
+          estimated: true,
+          method: "preliminary-liabilities-federal-subtraction-disabled",
+          evidence: [],
+        },
+      },
+    },
+  });
+  return result.status === "complete"
+    ? { status: "complete", value: { pass: "preliminary", linesBeforeIncomeTaxSalt: result.value } }
+    : result;
+};
