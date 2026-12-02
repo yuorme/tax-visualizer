@@ -85,14 +85,15 @@ compared numerically (6.10 > 6.9). Record the exact ID used.
 
 | Class | Examples | Coder | Reviewer |
 | --- | --- | --- | --- |
-| Simple | mechanical work, Markdown, one-area fixes, small UI tweaks | Codex Sol `high` | Claude `sonnet`, `high` |
+| Simple | mechanical work, Markdown, one-area fixes, small UI tweaks | Codex Sol `high` | Codex Astra, `medium` |
 | Data | a year's or a program's figures | Codex Sol, `xhigh` | Codex Astra, `high` |
 | Normal | engine rules, schema, scripts, tests, ordinary UI | Codex Sol, `xhigh` | Codex Astra, `high` |
 | Complex | complicated UI changes, engine refactors | Codex Astra, `xhigh` | Claude `opus`, `high` |
 
 Use Claude `opus` only for Complex reviews, other reviews assigned to Claude and the outage fallbacks below.
 Effort defaults to `high` and is capped there except for Sol and Astra coding at `xhigh` as listed above. Use
-`medium` only for Claude reviews and Markdown-only or mechanical work (renames, dependency bumps, lint fixes).
+`medium` only for Claude reviews, Simple-tier Astra reviews and Markdown-only or mechanical work
+(renames, dependency bumps, lint fixes).
 Pick the higher class when unsure. Retros report class, model and effort per issue.
 
 ### When an agent or model is out
