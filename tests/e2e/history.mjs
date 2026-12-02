@@ -100,7 +100,7 @@ export const HISTORY_STEPS = [
   [
     "history: opens in real mode with published CPI years",
     async p => {
-      await p.click("#view-history");
+      await p.getByRole("button", { name: "Over time", exact: true }).click();
       const problems = await checkRows(p, "real");
       if (!(await p.locator("#history-view").isVisible())) problems.push("history view did not open");
       if (await p.locator("#province-view").isVisible()) problems.push("province chart still visible in history view");
@@ -195,15 +195,16 @@ export const HISTORY_STEPS = [
     },
   ],
   [
-    "history: survives reload and returns to the provincial comparison",
+    "history: survives reload and returns to Nationwide",
     async p => {
       await p.reload();
       await settle(p);
       const problems = await checkRows(p, "nominal");
       if (!(await p.locator("#history-view").isVisible())) problems.push("history view was not restored");
-      await p.click("#view-provinces");
+      await p.getByRole("button", { name: "Nationwide", exact: true }).click();
       if (!(await p.locator("#province-view").isVisible()) || !(await p.locator("#detail").isVisible()))
-        problems.push("provincial comparison did not return");
+        problems.push("Nationwide view did not return");
+      assert.ok(await p.getByRole("heading", { name: "Tax across Canada", exact: true }).isVisible());
       if (await p.locator("#tax-year").isDisabled()) problems.push("single-year selector stayed disabled");
       return problems;
     },
