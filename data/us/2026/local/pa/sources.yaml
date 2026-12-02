@@ -1,0 +1,147 @@
+p4-pa-register-2026-1:
+  label: DCED official 2026 EIT/PIT/LST register, data rows 1–900
+  publisher: Pennsylvania Department of Community and Economic Development
+  url: https://apps.dced.pa.gov/munstats-public/ReportToPdf.aspx?report=EitWithCollector_Dyn_Excel&paramList=O;2026
+  vintage: "2026"
+  publishedOn: 2026-06-15
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-register-2026-2:
+  label: DCED official 2026 EIT/PIT/LST register, data rows 901–1800
+  publisher: Pennsylvania Department of Community and Economic Development
+  url: https://apps.dced.pa.gov/munstats-public/ReportToPdf.aspx?report=EitWithCollector_Dyn_Excel&paramList=O;2026
+  vintage: "2026"
+  publishedOn: 2026-06-15
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-register-2026-3:
+  label: DCED official 2026 EIT/PIT/LST register, data rows 1801–2627
+  publisher: Pennsylvania Department of Community and Economic Development
+  url: https://apps.dced.pa.gov/munstats-public/ReportToPdf.aspx?report=EitWithCollector_Dyn_Excel&paramList=O;2026
+  vintage: "2026"
+  publishedOn: 2026-06-15
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-register-2025-prior:
+  label: "DCED 2025 register: prior schedules for 2026 midyear changes and DuBois consolidation"
+  publisher: Pennsylvania Department of Community and Economic Development
+  url: https://apps.dced.pa.gov/munstats-public/ReportToPdf.aspx?report=EitWithCollector_Dyn_Excel&paramList=O;2025
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-census-population:
+  label: Census Vintage 2025 Pennsylvania state, county, MCD and county-place population estimates
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_42.csv
+  vintage: "2025"
+  publishedOn: 2026-05-14
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-census-split-blocks:
+  label: Census 2020 blocks in PA multi-school municipalities joined to current taxing pairs
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Pennsylvania/pa2020.pl.zip
+  vintage: 2020; 2025 boundaries
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-census-school-names:
+  label: Census TIGER/Line 2025 Pennsylvania unified school-district identifiers and names
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/geo/tiger/TIGER2025/UNSD/tl_2025_42_unsd.zip
+  vintage: "2025"
+  publishedOn: 2025-09-22
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-census-municipal-names:
+  label: Census TIGER/Line 2025 Pennsylvania municipal boundaries and identifiers
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_42_cousub.zip
+  vintage: "2025"
+  publishedOn: 2025-09-22
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-act32-faq:
+  label: "FAQ: Act 32, Earned Income Tax Collection Reform"
+  publisher: Pennsylvania Department of Community and Economic Development
+  url: https://dced.pa.gov/local-government/local-income-tax-information/act32-faq/
+  vintage: 2026 current law
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-withholding-faq:
+  label: Local Withholding Tax FAQs
+  publisher: Pennsylvania Department of Community and Economic Development
+  url: https://dced.pa.gov/local-government/local-income-tax-information/local-withholding-tax-faqs/
+  vintage: 2026 current law
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-lst:
+  label: Local Services Tax (LST)
+  publisher: Pennsylvania Department of Community and Economic Development
+  url: https://dced.pa.gov/local-government/local-income-tax-information/local-services-tax/
+  vintage: 2026 current law
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-eit-statutory-bases:
+  label: PENNSYLVANIA LEGISLATOR’S MUNICIPAL DESKBOOK | 7th Ed. (2025)
+  publisher: Pennsylvania General Assembly, Local Government Commission
+  url: https://www.lgc.state.pa.us/getfile.cfm?file=%2FReports%2Fdeskbook2025%2FTaxation+and+Finance+-+08+-+Earned+Income+Taxes.pdf
+  vintage: 2025 current law
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-lst-statutory-bases:
+  label: PENNSYLVANIA LEGISLATOR’S MUNICIPAL DESKBOOK | 7th Ed. (2025)
+  publisher: Pennsylvania General Assembly, Local Government Commission
+  url: https://www.lgc.state.pa.us/getfile.cfm?file=%2FReports%2Fdeskbook2025%2FTaxation+and+Finance+-+06+-+Local+Services+Tax.pdf
+  vintage: 2025 current law
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-philadelphia-wage:
+  label: City of Philadelphia
+  publisher: City of Philadelphia Department of Revenue
+  url: https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-philadelphia-rate-history:
+  label: City of Philadelphia
+  publisher: City of Philadelphia Department of Revenue
+  url: https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-lancaster-lst:
+  label: Tax & Fees FAQ
+  publisher: City of Lancaster
+  url: https://www.cityoflancasterpa.gov/tax-fees-faq/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-boundary-changes:
+  label: State Geospatial Coordinating Board
+  publisher: Commonwealth of Pennsylvania, State Geospatial Coordinating Board
+  url: https://www.pa.gov/content/dam/copapwp-pagov/en/oa/documents/programs/information-technology/documents/geoboardquarterlymeeting_20260820_slides.pdf
+  vintage: "2026"
+  publishedOn: 2026-08-20
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-river-valley-edna:
+  label: Entity Details
+  publisher: Pennsylvania Department of Education
+  url: https://www.edna.pa.gov/Screens/wfInstitutionDetails.aspx?ID=26696
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-benchmark:
+  label: "US scope: single-worker $75,000 local-tax benchmark"
+  publisher: Provincial Tax Compare scope contract (methodology, not a tax publication)
+  url: https://github.com/yuorme/tax-visualizer/blob/main/docs/us-scoping.md#what-the-us-estimate-includes
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-pa-register-realtime:
+  label: "DCED real-time register checked December 2, 2026: material numeric/date changes"
+  publisher: Pennsylvania Department of Community and Economic Development
+  url: https://apps.dced.pa.gov/munstats-public/ReportToPdf.aspx?report=EitWithCollector_Dyn_Excel&paramList=R;2026
+  vintage: 2026; enacted 2027 schedules excluded
+  retrievedOn: 2026-12-02
+  publicationStatus: final

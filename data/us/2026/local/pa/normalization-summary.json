@@ -1,0 +1,413 @@
+{
+  "registerRows": 2627,
+  "uniquePsds": 2619,
+  "countyMunicipalPieces": 2571,
+  "splitMunicipalPieces": 61,
+  "blocks": 22705,
+  "nearestBoundaryFallbacks": [],
+  "changedSchoolAssignments": [
+    [
+      "420270105001046",
+      0,
+      "02910",
+      "03240",
+      "140202"
+    ],
+    [
+      "420270117021046",
+      0,
+      "22770",
+      "03240",
+      "140202"
+    ],
+    [
+      "420479501001021",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001025",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001031",
+      9,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001033",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001035",
+      5,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001045",
+      9,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001046",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001053",
+      7,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001054",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001055",
+      1,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001056",
+      5,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001057",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001058",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001064",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001065",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001066",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001067",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001068",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420770057031051",
+      0,
+      "26250",
+      "02280",
+      "390101"
+    ],
+    [
+      "420792153003066",
+      0,
+      "26300",
+      "25140",
+      "130502"
+    ],
+    [
+      "420950113002014",
+      0,
+      "11730",
+      "03570",
+      "480202"
+    ],
+    [
+      "420950113002015",
+      0,
+      "11730",
+      "03570",
+      "480202"
+    ],
+    [
+      "420950113003059",
+      0,
+      "11730",
+      "03570",
+      "480202"
+    ],
+    [
+      "420950113003065",
+      0,
+      "11730",
+      "03570",
+      "480202"
+    ],
+    [
+      "420950113003066",
+      0,
+      "11730",
+      "03570",
+      "480202"
+    ],
+    [
+      "420950174022001",
+      34,
+      "08850",
+      "16380",
+      "480407"
+    ],
+    [
+      "420950174022003",
+      26,
+      "08850",
+      "16380",
+      "480407"
+    ],
+    [
+      "421070003004086",
+      31,
+      "23220",
+      "14430",
+      "540205"
+    ],
+    [
+      "421070003004087",
+      0,
+      "23220",
+      "14430",
+      "540205"
+    ],
+    [
+      "421298025001024",
+      0,
+      "18660",
+      "12330",
+      "650801"
+    ],
+    [
+      "421298025002000",
+      23,
+      "18660",
+      "12330",
+      "650801"
+    ],
+    [
+      "421298025002001",
+      45,
+      "18660",
+      "12330",
+      "650801"
+    ],
+    [
+      "421298028002005",
+      15,
+      "18660",
+      "12330",
+      "650801"
+    ],
+    [
+      "421298028002006",
+      0,
+      "18660",
+      "12330",
+      "650801"
+    ],
+    [
+      "421298028002007",
+      0,
+      "18660",
+      "12330",
+      "650801"
+    ],
+    [
+      "421298028002008",
+      3,
+      "18660",
+      "12330",
+      "650801"
+    ],
+    [
+      "421298045031002",
+      0,
+      "11760",
+      "10920",
+      "650602"
+    ]
+  ],
+  "conservativeAllocations": [
+    {
+      "censusGeography": "pa-mcd-041-44832",
+      "population": 21254,
+      "psds": [
+        "210604",
+        "210902"
+      ],
+      "assumedPsd": "210604",
+      "estimated": true,
+      "derivation": "Census school polygons do not delineate all DCED taxing portions. Conservatively allocate the entire current municipal population to its highest benchmark liability; retain all other PSD rows at zero weight. See p4-pa.md sensitivity."
+    },
+    {
+      "censusGeography": "pa-mcd-063-87160",
+      "population": 1670,
+      "psds": [
+        "030104",
+        "320106"
+      ],
+      "assumedPsd": "320106",
+      "estimated": true,
+      "derivation": "Census school polygons do not delineate all DCED taxing portions. Conservatively allocate the entire current municipal population to its highest benchmark liability; retain all other PSD rows at zero weight. See p4-pa.md sensitivity."
+    }
+  ],
+  "unallocatedTaxingPortions": [
+    {
+      "county": "003",
+      "cousub": "61328",
+      "psd": "730103",
+      "estimated": true,
+      "derivation": "No Census block internal point in the permitted district polygon. Zero weight is an allocation assumption, not a verified absence of residents; see note for conservative rate bounds."
+    },
+    {
+      "county": "041",
+      "cousub": "44832",
+      "psd": "210604",
+      "estimated": true,
+      "derivation": "No Census block internal point in the permitted district polygon. Zero weight is an allocation assumption, not a verified absence of residents; see note for conservative rate bounds."
+    },
+    {
+      "county": "051",
+      "cousub": "28856",
+      "psd": "260602",
+      "estimated": true,
+      "derivation": "No Census block internal point in the permitted district polygon. Zero weight is an allocation assumption, not a verified absence of residents; see note for conservative rate bounds."
+    },
+    {
+      "county": "051",
+      "cousub": "48616",
+      "psd": "260501",
+      "estimated": true,
+      "derivation": "No Census block internal point in the permitted district polygon. Zero weight is an allocation assumption, not a verified absence of residents; see note for conservative rate bounds."
+    },
+    {
+      "county": "063",
+      "cousub": "06752",
+      "psd": "030105",
+      "estimated": true,
+      "derivation": "No Census block internal point in the permitted district polygon. Zero weight is an allocation assumption, not a verified absence of residents; see note for conservative rate bounds."
+    },
+    {
+      "county": "063",
+      "cousub": "87160",
+      "psd": "320106",
+      "estimated": true,
+      "derivation": "No Census block internal point in the permitted district polygon. Zero weight is an allocation assumption, not a verified absence of residents; see note for conservative rate bounds."
+    },
+    {
+      "county": "071",
+      "cousub": "41216",
+      "psd": "360399",
+      "estimated": true,
+      "derivation": "No Census block internal point in the permitted district polygon. Zero weight is an allocation assumption, not a verified absence of residents; see note for conservative rate bounds."
+    },
+    {
+      "county": "073",
+      "cousub": "80880",
+      "psd": "370307",
+      "estimated": true,
+      "derivation": "No Census block internal point in the permitted district polygon. Zero weight is an allocation assumption, not a verified absence of residents; see note for conservative rate bounds."
+    },
+    {
+      "county": "095",
+      "cousub": "06088",
+      "psd": "480703",
+      "estimated": true,
+      "derivation": "No Census block internal point in the permitted district polygon. Zero weight is an allocation assumption, not a verified absence of residents; see note for conservative rate bounds."
+    },
+    {
+      "county": "129",
+      "cousub": "37784",
+      "psd": "650709",
+      "estimated": true,
+      "derivation": "No Census block internal point in the permitted district polygon. Zero weight is an allocation assumption, not a verified absence of residents; see note for conservative rate bounds."
+    },
+    {
+      "county": "129",
+      "cousub": "37784",
+      "psd": "651505",
+      "estimated": true,
+      "derivation": "No Census block internal point in the permitted district polygon. Zero weight is an allocation assumption, not a verified absence of residents; see note for conservative rate bounds."
+    }
+  ],
+  "statePopulation": 13059432,
+  "benchmarkGrossWages": 75000,
+  "levyPeriods": 7239,
+  "sources": [
+    "p4-pa-register-2026-1",
+    "p4-pa-register-2026-2",
+    "p4-pa-register-2026-3",
+    "p4-pa-register-2025-prior",
+    "p4-pa-census-population",
+    "p4-pa-census-split-blocks",
+    "p4-pa-census-school-names",
+    "p4-pa-census-municipal-names",
+    "p4-pa-act32-faq",
+    "p4-pa-withholding-faq",
+    "p4-pa-lst",
+    "p4-pa-eit-statutory-bases",
+    "p4-pa-lst-statutory-bases",
+    "p4-pa-philadelphia-wage",
+    "p4-pa-philadelphia-rate-history",
+    "p4-pa-lancaster-lst",
+    "p4-pa-boundary-changes",
+    "p4-pa-river-valley-edna",
+    "p4-pa-benchmark",
+    "p4-pa-register-realtime"
+  ],
+  "estimated": true,
+  "derivation": "Summary counts derived from the pinned DCED register, Census Vintage 2025 populations, 2020 block counts and 2025 boundaries. Explicit conservative taxing-portion allocations are listed below; see p4-pa.md."
+}

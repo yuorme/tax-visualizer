@@ -1,0 +1,82 @@
+Title: PENNSYLVANIA LEGISLATOR’S MUNICIPAL DESKBOOK | 7th Ed. (2025)
+URL: https://www.lgc.state.pa.us/getfile.cfm?file=%2FReports%2Fdeskbook2025%2FTaxation+and+Finance+-+06+-+Local+Services+Tax.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: c975d62e640128c79acfdbc7e4b1c35f2ad425e335cd73e280855c57b1783dbb
+Publication date modified: 2025-01-10
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+PENNSYLVANIA LEGISLATOR’S MUNICIPAL DESKBOOK | 7th Ed. (2025)
+157 | Pennsylvania General Assembly ∙ Local Government Commission
+Local Services Tax
+Act 7 of 2007 amended the Local Tax Enabling Act, Act 511 of 1965,1 to change, among other
+things, the name of the emergency and municipal services tax (EMST)2 to the Local Services Tax
+(LST). Municipalities and school districts3 are authorized to impose the LST on persons employed
+within the jurisdiction a combined annual rate of no more than $52 per year.4 The LST can be
+levied at any time during the fiscal year.
+If the LST is levied at an annual combined rate exceeding $10, the tax must be withheld on a pro
+rata share basis by an employer. The pro rata share of the LST assessed on an individual for a
+payroll period is determined by dividing the combined rate of the LST levied for the calendar year
+by the number of payroll periods established by the employer for the calendar year.5 For example,
+if a political subdivision levies a $52 LST and an employee has 24 pay periods in a year, then the
+employee’s pro rata share would be $2.166 per pay period ($52 divided by 24).
+Act 511 requires every political subdivision levying the LST at a rate exceeding $10 per year to
+exempt individuals having income from all sources7 of less than $12,000. Every political subdivi-
+sion levying the LST at a rate of $10 or less has the option of exempting persons whose income
+is less than $12,000 per year.8 Disabled veterans or any reservist or national guardsman called to
+active duty are also exempt from payment of the LST.9
+An individual may annually claim an exemption from the LST if he or she reasonably expects to
+receive earned income and net profits from all sources of less than $12,000 in a calendar year. To
+claim an exemption, an individual must annually file an exemption certificate with the political
+subdivision levying the LST. If an individual’s income subsequently exceeds $12,000 in a calendar
+year, or if a person becomes ineligible for the exemption for some other reason, the employer
+must withhold the LST for the remainder of the calendar year as follows: (1) a lump sum amount
+1 53 P.S. § 6924.101 et seq.
+2 Act 222 of 2004 amended Act 511 to change the name of the Occupational Privilege Tax to the EMST and
+permitted municipalities and school districts to impose on persons employed within the jurisdiction a combined an-
+nual EMST of no less than $10 and no more than $52 beginning on or after January 1, 2005.
+3 A school district may levy that LST only if it had levied an Occupational Privilege Tax and subsequently an EMST,
+but the maximum amount is $5, and the municipality must provide the tax to the school district out of the
+maximum LST collected. Act 511, § 301.1(f)(9).
+4 Act 511, § 301.1(f)(9)(vi). However, with court approval, a distressed municipality may levy a local services tax at a
+rate of up to $156 per year. See Municipalities Financial Recovery Act, Act 47 of 1987, § 123. See also, Deskbook article
+“Municipal Fiscal Distress and Recovery.”
+5 Id. § 301.1(f)(9)(i).
+6 Employers are to round down the amount collected to the nearest 100th of a dollar.
+7 For purposes of the LST, “income from all sources” would be defined as and limited to earned income and net
+profits earned within a political subdivision.
+8 Act 511, § 301.1(d).
+9 Id. § 301.1(c).
+
+--- PDF page 2 of 2 ---
+
+PENNSYLVANIA LEGISLATOR’S MUNICIPAL DESKBOOK | 7th Ed. (2025)
+158 | Pennsylvania General Assembly ∙ Local Government Commission
+equal to what would have been withheld had the exemption not been claimed in that year will be
+withheld from the employee’s first paycheck immediately following notification that he or she is
+no longer eligible for an exemption from the LST; and (2) subsequent to the withholding of the
+lump sum payment, the LST will be deducted on a pro rata share basis considering the number of
+the employee’s remaining paychecks for the rest of that calendar year. In the event the employment
+of the individual subject to LST is later severed in that calendar year, the person will be liable for
+any outstanding balance of the LST.10
+LST funds must be used by a municipality11 for: (1) emergency services, which include emergency
+medical services, police services and fire services; (2) road construction and maintenance; (3) re-
+duction of property taxes; or (4) property tax relief through the use of homestead/farmstead ex-
+clusions.12 A municipality is required to use at least 25 percent of LST revenue for police, fire and
+emergency medical services.13
+Only one municipality may levy the LST per payroll period against an individual, except when a
+school district also levies the tax subject to the restrictions noted above.14 The municipality of the
+employee’s primary employment has priority in levying the tax. No taxpayer is liable for more than
+$52 in LST in any calendar year, regardless of the number of taxing jurisdictions in which he or
+she is employed.15
+10 Act 511, § 301.1(e).
+11 Act 511, § 330(c) excludes school districts from use of the LST.
+12 In accordance with 53 Pa.C.S. Ch. 85 Subch. F (relating to homestead property exclusion).
+13 Act 511, § 330.
+14 See also Act 511, § 301.1(f)(9).
+15 In the case of concurrent employment, the priority for the imposition of the LST by a taxing jurisdiction is as
+follows: (1) where the person is primarily employed or has his or her principal office; (2) where the person resides
+and works; and (3) where the person is employed closest to his or her place of residence.

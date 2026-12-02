@@ -1,0 +1,167 @@
+Title: City of Philadelphia
+URL: https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/
+Fetched: 2026-12-02
+SHA-256 of the original: a28e273a69bb73661bf1a8dca3cacad25916debca041abcbc214c22e998436d5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Payments, assistance & taxes
+
+## Wage Tax (employers)
+
+The Parker Administration, along with City Council, have made significant changes to Philadelphia’s tax structure starting in 2025 (due in April 2026). Be aware that tax rates, exemptions, and tax policies have changed. Sign up for our newsletter--just for these tax changes--to learn about upcoming webinars and resources to support your businesses in this transition. Learn more about it in this blog post, where we break down all the approved legislations that impact Philadelphia’s tax infrastructure.
+Due date
+
+The Wage Tax must be filed quarterly and paid on a schedule that corresponds with how much money is withheld from employees’ paychecks. See below to determine your filing frequency.
+
+Tax rate
+3.735%
+
+for residents of Philadelphia, or 3.425% for non-residents
+
+To complete quarterly returns and payments for this tax, use the Philadelphia Tax Center. For help getting started, see our tax center guide. We no longer accept paper returns for this tax. Annual reconciliations are no longer required. The fourth quarter (Q4) counts as the final reconciliation.
+
+Get an account or pay now
+
+### Who pays the tax
+
+The Wage Tax is a tax on salaries, wages, commissions, and other compensation. The tax applies to payments that a person receives from an employer in return for work or services. All employed Philadelphia residents owe the Wage Tax, regardless of where they work. Non-residents who work in Philadelphia must also pay the Wage Tax.
+
+All employers located in Pennsylvania are required to register with the City of Philadelphia within 30 days of becoming an employer of either:
+
+- A resident of Philadelphia, or
+- A non-resident of Philadelphia who performs services for an employer in Philadelphia.
+
+Employers are required to withhold the Wage Tax from all employees who meet these criteria.
+
+### Important dates
+
+#### Proposed rate reduction starting in 2025
+
+Mayor Parker, along with City Council, have made significant changes to Philadelphia’s tax structure starting in Tax Year 2025. The Wage Tax, among other tax rates, has changed. Over the next five years, the resident and non-resident Wage Tax rates will go down. Sign up for our newsletter–just for these tax changes–to learn about upcoming webinars and resources to support your businesses in this transition.
+
+#### Quarterly filing schedule
+
+All Quarterly Wage Tax reconciliations and corresponding schedules must be filed on the Philadelphia Tax Center. Annual reconciliations are not needed anymore with the Tax Center’s implementation.
+
+Quarter | Period begins | Period ends | Due date
+First | January 1, 2026 | March 31, 2026 | April 30, 2026
+Second | April 1, 2026 | June 30, 2026 | July 31, 2026
+Third | July 1, 2026 | September 30, 2026 | October 31, 2026
+Fourth | October 1, 2026 | December 31, 2026 | February 1, 2027
+
+#### Payment frequency
+
+As an employer, your payment filing frequency is determined by the amount of Wage Tax you withhold.
+
+Total Wage Tax withheld | Payment filing frequency
+Less than $350 per month | Quarterly
+$350 to $16,000 per month | Monthly
+$16,000 or more per month (bi-monthly payroll deductions) | Semi-monthly
+$16,000 or more per month | Weekly
+
+### Tax rates, penalties, & fees
+
+#### How much is it?
+
+Effective date | Resident rate | Non-resident rate
+July 1, 2026 | 3.735% | 3.425%
+July 1, 2025 | 3.74% | 3.43%
+July 1, 2024 | 3.75% | 3.44%
+July 1, 2023 | 3.75% | 3.44%
+July 1, 2022 | 3.79% | 3.44%
+
+#### What happens if you don't pay on time?
+
+If you don’t pay on time, interest and penalties will be added to the amount you owe.
+
+Interest and penalty is due on any unpaid taxes at the rate specified by Philadelphia Code 19-509.
+
+For more information about rates, see our Interest, penalties, and fees page.
+
+### Discounts & exemptions
+
+#### Are you eligible for a discount?
+
+##### Income-based Wage Tax refund
+
+If you have tax forgiveness under PA 40 Schedule SP, you may be eligible for an income-based Wage Tax refund. A taxpayer (residents or non-resident) with PA tax forgiveness pays Wage Tax at a reduced 1.5% rate. You’ll receive a refund for any Wage Tax above the 1.5% discounted rate.
+
+To apply for an income-based Wage Tax refund, you’ll need to attach your completed Pennsylvania Schedule SP. The City of Philadelphia will check to make sure your Schedule SP matches the state’s records.
+
+Non-Pennsylvania residents who work in Philadelphia but do not file a Pennsylvania income tax return must include a signed copy of their state income tax return to be eligible for the income-based rates.
+
+##### Refunds for time worked outside Philadelphia
+
+If you pay more Wage Tax than is due, you can file a claim to have the excess amount refunded to you. This might happen if you’re a non-resident and your employer withholds Wage Tax for time you spent working outside Philadelphia. To receive that portion of Wage Tax back, you’ll need to request a Wage Tax refund.
+
+#### Can you be excused from paying the tax?
+
+Some forms of income are exempt from the Wage Tax. These include:
+
+- A scholarship received as part of a degree program, for which you do not provide a service
+- Pension payments
+- Benefits arising under the Workmen’s Compensation Act
+- Active military service pay and bonuses
+- Death benefits
+- Employer-paid health insurance premiums (uniformly provided to all employees)
+- Witness and juror fees
+- Sick or disability benefits
+- Proceeds of life insurance policies
+
+### How to pay
+
+#### Employers
+
+Employers must file and pay the Wage Tax on the Philadelphia Tax Center at the frequency outlined on this page.
+
+Employers and payroll service companies must also submit W-2s to the City of Philadelphia. Refer to our W-2 submission guidelines for details.
+
+#### Payroll service companies
+
+Payroll services that remit Philadelphia Wage Tax payments for their clients must make these payments electronically. The ACH Debit EZ-pay (by phone) program is no longer available.
+
+You should obtain your client’s established City Wage account numbers and filing frequencies upon enrollment. A client who does not have a City Wage account number must register for one through the Philadelphia Tax Center.
+
+Payroll service companies must follow Revenue file specifications when remitting returns. Download the payroll specification document for the requirements.
+
+#### Employees
+
+If you’re an employee of a company located in Pennsylvania, Wage Tax will be automatically withheld from your paycheck.
+
+You’ll need to pay Earnings Tax if:
+
+- You are a resident of Philadelphia or a non-resident who works in Philadelphia, and
+- Your employer is not required to withhold the Wage Tax.
+
+### Tax code
+
+01
+
+### Forms & instructions
+
+Change form: Update or close a tax account
+Wage Tax due dates
+Wage Tax refund form (salaried employees)
+Tax forms and instructions
+Income tax regulations
+
+### Related content
+
+- Wage Tax policy guidance for non-resident employees (UPDATED)
+- Wage Tax guidance for non-resident employees (REVISED)
+- Wage Tax Frequently Asked Questions (REVISED)
+- Wage Tax refunds
+- Income-based Wage Tax refund
+- Wage Tax refund form (salaried employees) for all eligible years
+- Wage Tax refund form (commissioned employees) for all eligible years
+- Earnings Tax (employees)
+- Historic tax rate schedule
+
+### Did you know?
+
+The Wage Tax is the same thing as the Earnings Tax, but it has a different name when it’s withheld from your paycheck by an employer.
+
+### Questions?
+
+If you have specific questions about how to apply this tax, contact the Department of Revenue.
