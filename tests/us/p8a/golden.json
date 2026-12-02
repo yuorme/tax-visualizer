@@ -1,0 +1,65 @@
+{
+  "year": 2026,
+  "defaults": {
+    "US-CA": {
+      "spending": 12620.689655172414,
+      "homeValue": 770700,
+      "monthlyRent": 2160,
+      "annualRent": 25920,
+      "miles": 10139.351828233792,
+      "gallons": 387.96134644756986,
+      "premiumPayer": "a",
+      "premiums": [1672],
+      "taxes": [1134.6, 0, 0, 5426.2038529011995, 71.38488774635285, 250.39496016036917]
+    },
+    "US-NY": {
+      "spending": 17575,
+      "homeValue": 470900,
+      "monthlyRent": 1704,
+      "annualRent": 20448,
+      "miles": 17647.001892377273,
+      "gallons": 675.226062859887,
+      "premiumPayer": "b",
+      "premiums": [0, 7471],
+      "taxes": [1500.905, 0, 1267.477119518213, 5744.272868752565, 124.2415955662192, 163.25197750739815]
+    },
+    "US-TX": {
+      "spending": 14160,
+      "homeValue": 318100,
+      "monthlyRent": 1515,
+      "annualRent": 18180,
+      "miles": 13834.578588102596,
+      "gallons": 529.3515628513256,
+      "premiumPayer": "a",
+      "premiums": [1672],
+      "taxes": [1161.12, 0, 0, 3960.9573038553527, 97.40068756464391, 105.87031257026512]
+    }
+  },
+  "enteredHome": {
+    "US-CA": [900, 1000, 2000, 1000, 70.40379795045304, 246.95361636739488],
+    "US-NY": [1024.8, 0, 1267.477119518213, 6099.249170474161, 70.40379795045304, 92.50975236644351],
+    "US-TX": [984, 0, 0, 6225.9624392570775, 70.40379795045304, 76.52586733744896]
+  },
+  "caSpendingBoundaries": [
+    { "income": 0, "familySize": 1, "spending": 5682.758620689655 },
+    { "income": 19999, "familySize": 1, "spending": 5682.758620689655 },
+    { "income": 19999.99, "familySize": 1, "spending": 5682.758620689655 },
+    { "income": 20000, "familySize": 1, "spending": 7779.310344827586 },
+    { "income": 300000, "familySize": 6, "spending": 33420.689655172414 },
+    { "income": 1000000, "familySize": 7, "spending": 33420.689655172414 }
+  ],
+  "renter": { "annualRent": 6000, "ownerTax": 0 },
+  "zeroHome": {
+    "spending": 0,
+    "homeValue": 0,
+    "monthlyRent": 0,
+    "months": 0,
+    "miles": 0,
+    "efficiency": 0,
+    "gallons": 0,
+    "taxes": [0, 0, 0, 0, 0, 0]
+  },
+  "fallbackSpending": 12000,
+  "maximumOverrides": [12000, 100000, 100000],
+  "noWagesPayer": null
+}

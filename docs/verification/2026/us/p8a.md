@@ -1,0 +1,133 @@
+# P8a: US household defaults, 2026
+
+Issue #428. Coder: Codex Sol (`gpt-6.1-sol`), effort `xhigh`; Normal class.
+Scope follows `docs/us-scoping.md` M2 P8a and its shared rules. The issue had no comments at dispatch.
+This is a 2026-only launch exception to the normal two-year feature rule, as recorded in that plan.
+
+## Inputs and interfaces
+
+The only imported inputs are the federal file, source index and CA/TX/NY jurisdiction files from
+`us/p4-pilot` at `d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97`. The manifest in
+`tests/us/p8a/inputs/imports.json` records original paths and SHA-256 hashes of uncompressed bytes.
+All five YAML files are stored with deterministic gzip compression. Tests expand them in a temporary directory,
+check every original hash, then call the unchanged production `loadYear`. This preserves the pinned data through
+formatting and keeps the large California local-area packet below the formatter's per-file limit.
+There are no production `data/us/` additions and no contract changes.
+
+`createHouseholdDefaultsResolver(calculateWageBases)` implements `HouseholdDefaultsResolver` by injecting P5's
+`WageBaseCalculator`. It calls P5 once and preserves its `Covered<WorkerWageBases[]>`, including premium amounts,
+treatment, retirement entries, provenance and gaps. P5 owns premium caps, Section 125 and 401(k) wage arithmetic.
+Hand-specified worker outputs isolate this boundary in these tests; they do not validate the concurrent P5 code.
+The payer metadata follows higher gross pay, with the first adult winning a tie, or the explicitly named payer.
+Without any gross wages it returns no default payer. The national premium tier is single for one person, family
+for two or more; P5 supplies the payment once. Named payer/amount/treatment entries survive home changes.
+
+The resolver uses home data once for spending, owner value, monthly rent and miles per adult, plus national
+efficiency and deduction defaults. `resolveJurisdictionInputs` varies rates and the home-only bill.
+`calculateDefaultTaxes` returns six signed-ledger-compatible lines: sales, county income, city income, property,
+federal gasoline and state gasoline. P8b must include them once per comparison result.
+Premiums are health costs, not another tax line. Schedule A eligible sales tax is a separate P5/P8b input.
+
+## Independent sources and calculations
+
+Expectations in the new `tests/us/p8a/golden.json` were written from the following inputs and hand calculations.
+A separate Python Decimal calculator checked the arithmetic without importing or invoking this engine.
+No snapshot capture ran and no existing golden files or expectations changed.
+
+- [IRS 2025 Schedule A instructions](https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf): optional state cells,
+  source-edition heading rates, IRS family size and table income. The pinned collector extracts preserve these
+  rows. The current [IRS instructions](https://www.irs.gov/instructions/i1040sca) also confirm AGI plus specified
+  nontaxable income and dependents plus the filer/joint spouse as family size.
+- [ACS 2025 one-year housing tables](https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/):
+  B25077 median owner value, B25064 gross rent and B25090/B25082 aggregate owner taxes/value. The pinned
+  evidence records common vintage and owner universe. These survey proxies are estimates, not actual bills.
+- FHWA 2024 [VM-2](https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm2.cfm),
+  [VM-4](https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm4.cfm) and
+  [DL-201](https://www.fhwa.dot.gov/policyinformation/statistics/2024/dl201.cfm): light-duty miles per licensed driver.
+- [NIST Handbook 44 Appendix C](https://www.nist.gov/system/files/documents/2023/01/30/appc-23-HB44.pdf):
+  1.609344 km per international mile and 3.785411784 litres per US liquid gallon.
+- [EIA federal fuel tax](https://www.eia.gov/tools/faqs/faq.php?id=10&t=10),
+  [Texas gasoline tax](https://comptroller.texas.gov/taxes/fuels/gasoline.php) and
+  [California dated fuel rates](https://www.cdtfa.ca.gov/taxes-and-fees/sales-tax-rates-for-fuels.htm):
+  federal $0.184/gallon; Texas $0.20; California excise $0.612 before July and $0.634 thereafter.
+  The pinned California evidence adds UST and spill fees and excludes sales tax/prepayments.
+- [KFF national worker premiums](https://files.kff.org/attachment/Employer-Health-Benefits-Survey-2026-Annual-Survey-Summary-of-Findings.pdf)
+  and [Tax Foundation sales rates](https://taxfoundation.org/data/all/state/sales-tax-rates/): the pinned pilot
+  supplies the $1,672/$7,471 employee premium proxies and combined CA 8.99%, TX 8.20%, NY 8.54% estimates.
+- New York's pinned [resident instructions](https://www.tax.ny.gov/forms/current-forms/it/it201i.htm),
+  [2026 estimated-tax instructions](https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf) and Census resident weights
+  supply county zero and city 1.267477119518213 effective percent of gross. This module applies that collected
+  estimate; it does not recalculate the NYC/Yonkers statutory liability or population allocation.
+
+For the CA single $100,000 gross household, P5's fixture returns $98,328 income wages and a $1,672 premium.
+The $90,000–$99,999 one-person IRS cell is $915 at 7.25%: spending is 915 / .0725 = 12,620.689655172414.
+Multiplying by .0899 gives $1,134.60 shopper tax. The same table's $412 cell applies below $20,000, and its
+$564 cell starts at $20,000. The open $300,000-plus, over-five-person cell is $2,423, implying
+$33,420.689655172414 spending for both six and seven people. These checks reject substituting the combined rate,
+using gross/FICA instead of income wages, an incorrect inclusive bound, or clipping the largest family size.
+
+For NY joint wages $40,000/$60,000 with two dependents, the worker fixtures return $40,000/$52,529 income wages
+and one $7,471 family payment. The four-person $703 cell / .04 = $17,575 shared spending, and .0854 gives
+$1,500.905 sales tax. Local city tax is $100,000 × 1.267477119518213 / 100 = $1,267.477119518213, using gross
+before premiums. County is zero. TX single uses the $885 cell / .0625 = $14,160; × .082 = $1,161.12.
+
+Owner estimates multiply the shared home value by each state's collected aggregate ratio. CA's own default is
+770,700 × (54,829,879,700 / 7,787,652,183,800) = $5,426.2038529011995. NY uses
+470,900 × (33,388,878,200 / 2,737,130,199,700) = $5,744.272868752565. TX uses
+318,100 × (36,455,740,200 / 2,927,719,252,700) = $3,960.9573038553527.
+Renter direct owner tax is zero. Actual rent $1,000 for six qualifying months yields a $6,000 credit base;
+default annual rents are CA $25,920, NY $20,448, TX $18,180. Rent itself is never added to tax.
+
+Home driving defaults are CA 282,029,548,900 / 27,815,343, TX 270,378,272,500 / 19,543,658 and
+NY 109,758,881,200 / 12,439,380 miles per adult; the NY joint household uses two drivers.
+For a common entered 10,000 miles at 9 L/100 km, gallons = 10,000 × 1.609344 × 9 / 100 / 3.785411784
+= 382.6293366872448. Federal tax is $70.40379795045304, Texas $76.52586733744896. CA's annual rate is
+(181 × (.612 + .020 + .096/42) + 184 × (.634 + .020 + .099/42)) / 365, giving $246.95361636739488.
+NY's (.08 + .158 + .0005 + .1375/42) gives $92.50975236644351. This rejects equal half-year weighting,
+imperial gallons and double-counted general fuel sales tax.
+
+The entered comparison fixes spending at $12,000 and home value at $500,000. Home CA alone has 7.5% sales,
+1% county, 2% city and a $1,000 actual bill, so those amounts are $900/$1,000/$2,000/$1,000.
+NY keeps its defaults: $1,024.80 sales and $6,099.249170474161 property. TX keeps $984 and
+$6,225.9624392570775. Clearing one component restores its own default without clearing another entry.
+The accepted upper override boundary, 100%, gives $12,000 shopper tax and $100,000 per local component.
+Zero entries give zero and retain User-entered provenance; omitted entries restore defaults.
+
+## Rule coverage and limits
+
+New golden groups cover three default households (one per pilot jurisdiction), the entered comparison's three
+bars, six IRS income/family boundaries, renter and explicit-zero bases, two fallback-method contract cases,
+the maximum-percent override boundary and the no-wages payer case. This is 18 new cases and 83 numeric
+expectations, all for 2026; no prior cells/cases changed. The targeted suite additionally maps home transitions,
+component clearing, missing home/worker/rate/cell/conversion data, dated fuel gaps and DC inapplicability.
+
+The model assumes full-year residence/work, adults under 65, and only ordinary covered wages. IRS table income
+is the sum of P5 federal income wages: there is no other AGI adjustment or specified nontaxable income in this
+launch household. Printed whole-dollar upper bounds include cents below the next band; selection floors the
+nonnegative table income and does not interpolate or round into the next band. Family size counts all listed
+dependents plus the adults. Missing cells stay missing; an entered spending amount can supply the missing base.
+
+Rent defaults to all 12 calendar months under full-year residence and uses the ACS gross-rent proxy unless
+actual qualifying rent is entered. Subsidy status remains unknown unless supplied. This module does not evaluate
+housing-credit eligibility or program-specific rent schedules: P6c owns that step. An entered owner bill is
+assumed to include relief unless its explicit flag says false; P6c receives that flag to avoid a second award.
+Changing home uses the merged contract's `changeHome`, permanently discarding home-only rates and bill even
+when returning home. Household entries survive and omitted defaults are resolved again from the new home.
+
+Required missing inputs remain missing TaxLines for P8b to suppress full-total ranking. A proven zero quantity
+or zero sales rate determines a zero product without inventing a missing nonzero input; DC county/city remain
+inapplicable even with zero wages. Nonzero fuel with a missing period stays missing for that component, while
+the other federal/state line survives. Explicit zero mileage or consumption requires no conversion/rate data.
+
+Fallback BLS/weighted-IRS and DC tests are synthetic contract-shape probes, not collected AK/NH/DC tax evidence.
+They do not establish publication coverage outside CA/TX/NY. The pinned estimates retain earlier IRS, ACS,
+FHWA and Canadian fleet-proxy vintages; no refreshed or independently projected 2026 data is invented here.
+P8b integration, P5 wage correctness, P6 income/credits, P7 payroll and UI/scenario editor wiring remain separate.
+`docs/SCOPE.md` is unchanged because this module does not publish a new household tax result or extend that scope.
+
+## Validation
+
+Dependencies installed with `fnm exec --using=26 npm ci`. All 24 targeted P8a tests pass. The first full
+`npm run check` passed lint, typecheck, all 12,856 tests, build and browser inventory; Chromium launch then hit
+the macOS sandbox Mach-port restriction. The final full check runs with the repository's required browser
+process permission. The pull request records that final result and reviewer handoff.

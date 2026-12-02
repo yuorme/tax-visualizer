@@ -1,0 +1,134 @@
+import { parseScenario, type UsScenario } from "../../contracts/household.ts";
+import type {
+  JurisdictionInputs,
+  SharedHouseholdQuantities,
+  TaxLine,
+  TaxLineIdentity,
+} from "../../contracts/stages.ts";
+import type { Evidence, ResolvedInput } from "../../contracts/values.ts";
+import type { FederalData, JurisdictionData } from "../../data/schema.ts";
+import { product } from "./resolve.ts";
+
+export interface DefaultTaxesInput {
+  scenario: UsScenario;
+  quantities: SharedHouseholdQuantities;
+  inputs: JurisdictionInputs;
+  federal: FederalData;
+  data: JurisdictionData;
+}
+
+function line(identity: TaxLineIdentity, amount: ResolvedInput<"USD/year">): TaxLine {
+  if (amount.status !== "available") {
+    return amount.status === "missing"
+      ? { ...identity, status: "missing", reason: amount.reason }
+      : { ...identity, status: "inapplicable", reason: amount.reason, evidence: [amount.evidence] };
+  }
+  const evidence = amount.origin === "Default" ? [amount.evidence] : [];
+  return {
+    ...identity,
+    status: evidence.some(e => e.estimated) ? "estimated" : "calculated",
+    amount: amount.value,
+    evidence,
+  };
+}
+
+/** Uniform annual driving: weight inclusive effective periods by actual UTC calendar days. */
+function fuelLine(
+  identity: TaxLineIdentity,
+  fuel: FederalData["gasoline"],
+  quantities: SharedHouseholdQuantities,
+  federal: FederalData,
+): TaxLine {
+  const gallons = quantities.annualGasolineUsGallons;
+  if (gallons.status === "complete" && gallons.value === 0) {
+    return { ...identity, status: "calculated", amount: 0, evidence: [] };
+  }
+  if (gallons.status === "incomplete") {
+    return { ...identity, status: "missing", reason: gallons.gaps.map(g => `${g.path}: ${g.reason}`).join("; ") };
+  }
+  if (fuel.status === "missing") return { ...identity, ...fuel };
+  const evidence: Evidence[] = [quantities.annualMiles, quantities.litresPer100Km].flatMap(i =>
+    i.status === "available" && i.origin === "Default" ? [i.evidence] : [],
+  );
+  for (const factor of [federal.defaults.kmPerMile, federal.defaults.litresPerUsGallon]) {
+    if (factor.status === "available") evidence.push(factor.evidence);
+  }
+  let weightedRate = 0;
+  let days = 0;
+  for (const period of fuel.periods) {
+    if (period.rate.status !== "available") {
+      return period.rate.status === "missing"
+        ? { ...identity, status: "missing", reason: period.rate.reason }
+        : { ...identity, status: "inapplicable", reason: period.rate.reason, evidence: [period.rate.evidence] };
+    }
+    const from = new Date(`${period.effective.from}T00:00:00Z`);
+    const through = new Date(`${period.effective.through}T00:00:00Z`);
+    through.setUTCDate(through.getUTCDate() + 1);
+    const duration = through.getTime() - from.getTime();
+    weightedRate += period.rate.value * duration;
+    days += duration;
+    evidence.push(period.rate.evidence);
+  }
+  return {
+    ...identity,
+    status: evidence.some(e => e.estimated) ? "estimated" : "calculated",
+    amount: (gallons.value * weightedRate) / days,
+    evidence,
+  };
+}
+
+/** P8b adds these lines once; premiums are health costs and renter credits belong to P6c. */
+export function calculateDefaultTaxes({
+  scenario: raw,
+  quantities,
+  inputs,
+  federal,
+  data,
+}: DefaultTaxesInput): readonly TaxLine[] {
+  const scenario = parseScenario(raw);
+  const identity = (
+    id: string,
+    category: TaxLineIdentity["category"],
+    jurisdiction: TaxLineIdentity["jurisdiction"] = data.jurisdiction,
+  ): TaxLineIdentity => ({ kind: "tax", id, category, jurisdiction });
+  const gross = scenario.filingUnit.adults.reduce((sum, w) => sum + w.grossAnnualWages, 0);
+  const wages: ResolvedInput<"USD/year"> = {
+    status: "available",
+    value: gross,
+    unit: "USD/year",
+    origin: "User-entered",
+    estimated: false,
+  };
+  return [
+    line(
+      identity("sales", "sales"),
+      product(
+        [quantities.annualTaxableSpending, inputs.combinedSalesPercent],
+        "USD/year",
+        1 / 100,
+        "Shared taxable spending × jurisdiction combined sales percent / 100.",
+      ),
+    ),
+    line(
+      identity("county-income", "local-income"),
+      product(
+        [wages, inputs.countyEffectivePercentOfGross],
+        "USD/year",
+        1 / 100,
+        "Household gross wages × county effective percent of gross / 100; not a statutory surtax base.",
+      ),
+    ),
+    line(
+      identity("city-income", "local-income"),
+      product(
+        [wages, inputs.cityEffectivePercentOfGross],
+        "USD/year",
+        1 / 100,
+        "Household gross wages × city effective percent of gross / 100; district contributions occur once.",
+      ),
+    ),
+    line(identity("property", "property"), inputs.annualOwnerTax),
+    fuelLine(identity("federal-gasoline", "gasoline", "US"), federal.gasoline, quantities, federal),
+    fuelLine(identity("state-gasoline", "gasoline"), data.driving.gasoline, quantities, federal),
+  ];
+}

@@ -1,0 +1,233 @@
+import { overridesFor, parseScenario } from "../../contracts/household.ts";
+import type {
+  HouseholdDefaultsResolver,
+  JurisdictionInputsResolver,
+  SharedHouseholdQuantities,
+  WageBaseCalculator,
+} from "../../contracts/stages.ts";
+import type { Covered, Datum, Evidence, ResolvedInput, Unit } from "../../contracts/values.ts";
+import type { JurisdictionData } from "../../data/schema.ts";
+
+export function resolveInput<U extends Unit>(datum: Datum<U>, entry?: number): ResolvedInput<U> {
+  if (entry !== undefined) return entered(entry, datum.unit);
+  return datum.status === "available" ? { ...datum, origin: "Default" } : datum;
+}
+
+function entered<U extends Unit>(value: number, unit: U): ResolvedInput<U> {
+  return { status: "available", value, unit, origin: "User-entered", estimated: false };
+}
+
+export function missing<U extends Unit>(unit: U, reason: string): ResolvedInput<U> {
+  return { status: "missing", unit, reason };
+}
+
+/** Preserve every contributing source and vintage for a derived default. */
+export function derivedEvidence(inputs: readonly { evidence: Evidence }[], derivation: string): Evidence {
+  return {
+    sources: [...new Set(inputs.flatMap(i => i.evidence.sources))],
+    vintage: [...new Set(inputs.map(i => i.evidence.vintage))].join("; "),
+    basis: "derived",
+    estimated: true,
+    derivation,
+  };
+}
+
+export function product<U extends Unit>(
+  inputs: readonly ResolvedInput[],
+  unit: U,
+  scale: number,
+  derivation: string,
+): ResolvedInput<U> {
+  const zero = inputs.some(i => i.status === "available" && i.value === 0);
+  const inapplicable = inputs.find(i => i.status === "inapplicable");
+  if (inapplicable) return { ...inapplicable, unit };
+  const unavailable = inputs.find(i => i.status !== "available");
+  if (!zero && unavailable) return { ...unavailable, unit };
+  const defaults = inputs.filter(i => i.status === "available" && i.origin === "Default");
+  const value = zero ? 0 : inputs.reduce((p, i) => p * (i.status === "available" ? i.value : 0), scale);
+  return defaults.length
+    ? { status: "available", value, unit, origin: "Default", evidence: derivedEvidence(defaults, derivation) }
+    : { status: "available", value, unit, origin: "User-entered", estimated: false };
+}
+
+function spending(
+  home: JurisdictionData | undefined,
+  workers: SharedHouseholdQuantities["workers"],
+  familySize: number,
+): ResolvedInput<"USD/year"> {
+  const grid = home?.sales.spending;
+  if (!grid || grid.method === "missing") return missing("USD/year", grid?.reason ?? "Home jurisdiction data missing");
+  if (workers.status === "incomplete") return missing("USD/year", "Wage bases needed for IRS table income are missing");
+  // Wage-only launch: AGI is the sum of P5's income wages; there is no additional nontaxable table income.
+  // Printed inclusive dollar bounds denote whole-dollar bands (e.g. 19,999 includes income below 20,000).
+  const income = Math.floor(workers.value.reduce((sum, w) => sum + w.federalIncomeWages, 0));
+  const row = grid.rows.find(
+    r =>
+      income >= r.incomeFrom &&
+      (r.incomeThrough === null || income <= r.incomeThrough) &&
+      familySize >= r.familySizeFrom &&
+      (r.familySizeThrough === null || familySize <= r.familySizeThrough),
+  );
+  if (!row) return missing("USD/year", "No spending cell for home table income and IRS family size");
+  if (grid.method !== "irs-state-cell") {
+    return { status: "available", value: row.value, unit: "USD/year", origin: "Default", evidence: grid.evidence };
+  }
+  if (grid.headingRate.status !== "available") return missing("USD/year", "IRS heading rate missing");
+  return {
+    status: "available",
+    value: row.value / grid.headingRate.value,
+    unit: "USD/year",
+    origin: "Default",
+    evidence: derivedEvidence(
+      [grid, grid.headingRate],
+      `Home IRS cell ${row.value} / source-edition heading rate ${grid.headingRate.value}; table income ${income}, family size ${familySize}. Shopper spending only, not a Schedule A deduction.`,
+    ),
+  };
+}
+
+/** Inject P5's wage calculator to keep Section 125/401(k) rules in their owning module. */
+export function createHouseholdDefaultsResolver(calculateWageBases: WageBaseCalculator): HouseholdDefaultsResolver {
+  return (raw, data) => {
+    const scenario = parseScenario(raw);
+    if (scenario.year !== data.year) throw new Error("Scenario and data year must match");
+    const { household: entries, filingUnit } = scenario;
+    const home = data.jurisdictions.find(j => j.jurisdiction === scenario.home);
+    const defaults = data.federal.defaults;
+    const workers = calculateWageBases(scenario, data.federal);
+    const higherPaid = filingUnit.adults.reduce((a, b) => (b.grossAnnualWages > a.grossAnnualWages ? b : a));
+    const payer = filingUnit.defaultPremiumPayerId ?? higherPaid.id;
+    const hasWages = filingUnit.adults.some(w => w.grossAnnualWages > 0);
+    const annualMiles =
+      entries.annualMiles === undefined
+        ? product(
+            [
+              resolveInput(
+                home?.driving.milesPerDriver ?? {
+                  status: "missing",
+                  unit: "miles/driver/year",
+                  reason: "Home driving default missing",
+                },
+              ),
+            ],
+            "miles/year",
+            filingUnit.adults.length,
+            "Home miles per driver × one driver per adult.",
+          )
+        : entered(entries.annualMiles, "miles/year");
+    const litresPer100Km = resolveInput(defaults.drivingEfficiency, entries.litresPer100Km);
+    const factors = [
+      annualMiles,
+      litresPer100Km,
+      resolveInput(defaults.kmPerMile),
+      resolveInput(defaults.litresPerUsGallon),
+    ];
+    const zeroFuel = [annualMiles, litresPer100Km].some(i => i.status === "available" && i.value === 0);
+    const gaps = factors.flatMap((i, index) =>
+      i.status === "available"
+        ? []
+        : [{ path: ["annualMiles", "litresPer100Km", "kmPerMile", "litresPerUsGallon"][index], reason: i.reason }],
+    );
+    const annualGasolineUsGallons: Covered<number> = zeroFuel
+      ? { status: "complete", value: 0 }
+      : gaps.length
+        ? { status: "incomplete", gaps }
+        : {
+            status: "complete",
+            value:
+              annualMiles.status === "available" &&
+              litresPer100Km.status === "available" &&
+              defaults.kmPerMile.status === "available" &&
+              defaults.litresPerUsGallon.status === "available"
+                ? (annualMiles.value * defaults.kmPerMile.value * litresPer100Km.value) /
+                  100 /
+                  defaults.litresPerUsGallon.value
+                : 0,
+          };
+    // Full-year residence is a calendar rule, not a year-specific tax parameter.
+    const months = 12;
+    const modelEvidence = defaults.annualMortgageInterest;
+    const qualifyingRentMonths =
+      entries.qualifyingRentMonths !== undefined
+        ? entered(entries.qualifyingRentMonths, "months")
+        : modelEvidence.status === "available"
+          ? {
+              status: "available" as const,
+              value: months,
+              unit: "months" as const,
+              origin: "Default" as const,
+              evidence: derivedEvidence(
+                [modelEvidence],
+                "Full-year residence: all calendar months qualify unless entered otherwise.",
+              ),
+            }
+          : missing("months", "Model-default evidence missing");
+    return {
+      tenure: scenario.tenure,
+      housingSubsidyStatus: scenario.housingSubsidyStatus ?? "unknown",
+      premiumPayer: {
+        workerId: hasWages ? payer : null,
+        origin: filingUnit.defaultPremiumPayerId === undefined ? "Default" : "User-entered",
+      },
+      annualTaxableSpending:
+        entries.annualTaxableSpending === undefined
+          ? spending(home, workers, filingUnit.adults.length + filingUnit.dependents.length)
+          : entered(entries.annualTaxableSpending, "USD/year"),
+      homeValue: resolveInput(
+        home?.housing.medianOwnerValue ?? { status: "missing", unit: "USD", reason: "Home value default missing" },
+        entries.homeValue,
+      ),
+      monthlyQualifyingRent: resolveInput(
+        home?.housing.monthlyGrossRent ?? { status: "missing", unit: "USD/month", reason: "Home rent default missing" },
+        entries.monthlyQualifyingRent,
+      ),
+      qualifyingRentMonths,
+      rentBasis: entries.monthlyQualifyingRent === undefined ? "acs-gross-rent-proxy" : "actual-qualifying-rent",
+      annualMiles,
+      litresPer100Km,
+      annualGasolineUsGallons,
+      annualMortgageInterest: resolveInput(defaults.annualMortgageInterest, entries.annualMortgageInterest),
+      annualCharitableGifts: resolveInput(defaults.annualCharitableGifts, entries.annualCharitableGifts),
+      annualUnreimbursedMedical: resolveInput(defaults.annualUnreimbursedMedical, entries.annualUnreimbursedMedical),
+      workers,
+    };
+  };
+}
+
+export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario: raw, quantities, data }) => {
+  const scenario = parseScenario(raw);
+  if (scenario.year !== data.year) throw new Error("Scenario and data year must match");
+  const overrides = overridesFor(scenario, data.jurisdiction);
+  const local = data.localIncome;
+  const component = (name: "countyEffectivePercentOfGross" | "cityEffectivePercentOfGross") =>
+    resolveInput(local.status === "available" ? local[name] : { ...local, unit: "percent" }, overrides?.[name]);
+  const ownerEstimate = product(
+    [quantities.homeValue, resolveInput(data.housing.ownerEffectiveRate)],
+    "USD/year",
+    1,
+    "Shared home value × destination effective owner rate; relief is handled once by the housing-credit stage.",
+  );
+  return {
+    combinedSalesPercent: resolveInput(data.sales.combinedRate, overrides?.combinedSalesPercent),
+    countyEffectivePercentOfGross: component("countyEffectivePercentOfGross"),
+    cityEffectivePercentOfGross: component("cityEffectivePercentOfGross"),
+    annualOwnerTax:
+      quantities.tenure === "renter"
+        ? product(
+            [entered(0, "USD"), resolveInput(data.housing.ownerEffectiveRate)],
+            "USD/year",
+            1,
+            "Renter tenure implies zero direct owner property tax.",
+          )
+        : overrides?.annualPropertyBill !== undefined
+          ? entered(overrides.annualPropertyBill, "USD/year")
+          : ownerEstimate,
+    propertyReliefAlreadyIncluded:
+      overrides?.annualPropertyBill !== undefined && (overrides.propertyReliefAlreadyIncluded ?? true),
+    annualQualifyingRent: product(
+      [quantities.monthlyQualifyingRent, quantities.qualifyingRentMonths],
+      "USD/year",
+      1,
+      "Shared monthly qualifying rent (ACS gross-rent proxy unless entered) × qualifying months; no renter credit calculated here.",
+    ),
+  };
+};
