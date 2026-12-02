@@ -1,70 +1,175 @@
-# P4-SA: South Atlantic 2026 collection — contract blocker
+# P4-SA: South Atlantic 2026 data
 
-Issue [#417](https://github.com/yuorme/tax-visualizer/issues/417), tax year **2026 only**.
+Issue [#417](https://github.com/yuorme/tax-visualizer/issues/417); draft review PR
+[#445](https://github.com/yuorme/tax-visualizer/pull/445). **Refs #417**, for integration by #414.
 Dispatched role: data-collector; class: Data; model: Codex `gpt-6.1-sol`; effort: `xhigh`.
-Base: `b5f5c67` (P3a merged in #441). Collection is incomplete and has stopped under the brief's explicit
-instruction to stop and report when the contract cannot express a rule. This is evidence for a scope/contract
-decision, not a production regional data submission.
+Reviewer assignment: Codex Astra, `high`; independent review remains with the orchestrator.
+Base: `b5f5c67`, including P3 #439 and P3a #441. Tax year **2026 only**.
 
-## Delaware paid leave requires facts absent from the contract
+## Coverage and integration
 
-[19 Del. C. § 3701(7)](https://delcode.delaware.gov/title19/c037/index.html#3701) distinguishes employers
-with 10–24 Delaware employees, covered for parental leave only, from those with at least 25, covered for
-parental, medical and family caregiving leave. Employers with fewer than 10 employees and qualifying seasonal
-businesses are excluded. The [Department of Labor](https://labor.delaware.gov/delaware-paid-leave/)
-independently confirms those coverage groups.
+The nine files in `data/us/2026/south-atlantic/` cover DE, FL, GA, MD, NC, SC, VA, WV and DC.
+They contain resident wage bases, schedules and credits, employee payroll defaults, housing credits,
+local defaults, sales components, IRS spending, ACS housing and dated gasoline/driving defaults.
+These are data specifications for P6/P7; no engine or UI is activated here. Every numeric contract leaf
+has units and evidence. Unknown eligibility and conservative zeros are marked estimated.
 
-[19 Del. C. § 3705(b), (d)–(f)](https://delcode.delaware.gov/title19/c037/index.html#3705) publishes these
-enacted 2026 total contribution rates and permits the employer to deduct **up to** half from employees:
+Source records are staged in `tests/us/p4-sa/sources.json` for #414 to merge into the shared registry.
+The production loader uses the real regional YAML and those records. Its required federal file is copied
+into a temporary directory from P3's **synthetic schema fixture**, solely for regional validation. It is
+not a federal tax estimate. Shared KFF premiums, Section 125 treatment, federal FICA/gas, retirement limits,
+Canadian fuel efficiency and federal deduction rules stay with #414. State programs consume the resolved
+federal outputs without duplicating national constants. Contract, scripts, Canadian data, shared registry
+and existing goldens are unchanged.
 
-| Program | Total contribution | Maximum employee contribution |
-| --- | ---: | ---: |
-| Parental leave | 0.32% | 0.16% |
-| Medical leave | 0.40% | 0.20% |
-| Family caregiving leave | 0.08% | 0.04% |
+## Enacted rules and reference anchors
 
-The total rates are published statutory parameters, not projections. Each maximum employee rate is derived
-(`estimated: true`): statutory total rate multiplied by the permitted 50% employee share. It is a maximum,
-not proof that an employer charges that amount. An employer may pay all or part of the employee share.
+| State | Published top wage rate | Principal inputs |
+| --- | ---: | --- |
+| DE | 6.60% | Graduated schedule; $3,250/$6,500 deductions; $110 personal credit per person. |
+| FL | 0.00% | DOR explicitly states no personal income tax; employer UI excluded. |
+| GA | 4.99% | HB 463 retroactive Jan. 1; $15,000/$30,000 standard and $5,000 dependent deduction. |
+| MD | 6.50% | Upper brackets, filing-status thresholds, exemption phaseout and itemized phaseout. |
+| NC | 3.99% | Published 2026 rate; separate child deduction and supported state itemization. |
+| SC | 5.21% | New 1.99%/$30,000/5.21% schedule, AGI-based SCIAD; nonrefundable EITC cap $200. |
+| VA | 5.75% | $8,750/$17,500 standard continues; refundable EITC is 20% of federal. |
+| WV | 4.58% | 2026 five-bracket schedule; MFS halves thresholds; $2,000 personal exemptions. |
+| DC | 10.75% | New OTR deduction notice supersedes earlier D-40ES; child EITC is 85%. |
 
-Consider two otherwise identical single full-year workers, each with $75,000 of contribution wages and no
-health or retirement salary reductions, with employers charging the permitted maximum employee share:
+The source manifest gives exact primary URLs and cached extracts for every row. In particular,
+[DC's current OTR notice](https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes) sets 2026 standard
+deductions of $15,000 single/separate, $22,500 HOH and $30,000 joint; do not reuse earlier federal-linked figures.
 
-| Employer coverage | Independent annual employee charge |
-| --- | ---: |
-| 10–24 employees, parental only | $75,000 × 0.32% × 50% = $120 |
-| At least 25 employees, all three programs | $75,000 × (0.32% + 0.40% + 0.08%) × 50% = $300 |
+`references.json` preserves four Delaware DOR worked examples; Maryland's $990 bill/$16,000 income/$570
+homeowner-credit example; SC's $112 two-earner credit example; and DC's published 71/365 rounding example.
+The last is a publisher reference, not an extension of launch coverage to part-year residents. Other states
+have independently calculated schedule cases; no publisher-worked wage return was located for each of them.
+Those calculations are not labelled publisher examples.
 
-Both jobs are covered private-sector employment. The $180 difference is 0.24 percentage points of gross wages,
-above the plan's 0.1-point materiality threshold. These are independently calculated examples (`estimated: true`),
-not publisher-worked returns, production defaults, or captured engine outputs.
+Four independently worked DC D-40/Schedule H cases cover a $55,000 single AGI with $2,202 table tax;
+a $140,000 joint AGI with $7,750 schedule tax; a supplied $2,000 federal EITC producing a $1,700 DC refund;
+and eligible $18,000 rent/$20,000 AGI producing the $1,475 housing-credit cap. The isolated EITC case does
+not assert that the supplied federal credit is the amount implied by that AGI.
+The entire 2,001-entry 2025 D-40 table is carried forward, including $3,501 at $60,000–$60,049 and the
+$6,901 singleton at $100,000. Actual entries do not all equal a rounded midpoint formula. The extraction
+drops the dash in `5,050 5,099 203`; its three published numbers are preserved as one row.
 
-`src/us/contracts/household.ts` accepts only the `ordinary-covered-private-sector` employment literal and has
-no per-worker employer coverage group or employee contribution share. `EmployeePayrollCalculator` in
-`src/us/contracts/stages.ts` receives the filing unit and wage bases, with no other route for those facts.
-The open parameter objects can store both schedules; they cannot distinguish these workers. Treating every
-covered job as full coverage with maximum employee cost would add an unapproved assumption.
+## Reproducible defaults
 
-The orchestrator must choose an explicit launch assumption for employer coverage and employee cost, or amend
-the worker/payroll contracts to carry the required facts, including an unknown state. A formula encountering
-unknown facts must preserve the coverage gap. Also decide how approved private plans are handled before
-claiming universal Delaware paid-leave coverage.
+Thirty pinned packets in `tests/us/p4-sa/inputs/derive/` feed unchanged P3a scripts: housing, driving and
+IRS spending for nine states, plus local income for DE/MD/WV. Biome formats the checked-in `derived/` JSON.
+Tests compare complete parsed outputs and require fresh CLI outputs to be byte-identical under UTC and
+Pacific/Honolulu. Source pins validate cached bytes by SHA-256.
 
-## Handoff and evidence
+ACS 2025 one-year state cells use B25077 median value, B25090 aggregate owner taxes, B25082 aggregate owner
+value and B25064 gross rent. Effective owner rate is aggregate taxes divided by aggregate owner value,
+never a median ratio. All are estimated 2026 survey proxies without inflation. Official table-based summary
+files replace the now-keyed Census API; selected rows preserve original URLs/hashes. The combined housing
+extract retains the four component extracts. FHWA 2024 VM-2 road-class miles times matched VM-4 passenger-car
+and light-truck shares give light-duty miles; DL-201 provides drivers. Match six rural/urban classes before
+division. All are estimated 2026 proxies, retaining numerator and denominator.
 
-The two publisher extracts were cached with `npm run fetch-source -- 2026 <url> p4-sa-<name>`:
+IRS 2025 cells and their positive source-edition heading rates are carried forward together. Each table
+has 114 cells: 19 income bands × 6 family sizes. Bounds are inclusive; null is open-ended. Delaware uses
+the scripted population-weighted **spending**, not tax-dollar, average of all 46 positive-rate IRS donors.
+Census Vintage 2025 populations include the whole donor denominator.
 
-- `sources/p4-sa-de-leave.txt`: statutory definitions, program rates and employee share authority.
-- `sources/p4-sa-de-labor.txt`: Department of Labor's employer coverage table and program summary.
+Tax Foundation's January 2026 combined defaults are DE 0%, FL 6.98%, GA 7.49%, MD 6%, NC 7%, SC 7.49%,
+VA 5.77%, WV 6.59%, DC 6%. Local weighted components are estimated. Virginia's mandatory 1% local levy
+is inside the publisher's 5.3% state component. These are the plan's published January defaults; later
+changes such as Mecklenburg's July increase do not silently replace that combined default.
 
-Both files contain the publisher URL, retrieval date and original-response SHA-256. The source records are
-in `tests/us/p4-sa/sources.json` for later incorporation by P4-fed into the shared source registry. The shared
-`sources/INDEX.md` was restored after the cache command's automatic update to preserve assigned ownership.
+## Local benchmark
 
-No production jurisdiction, reference suite or golden data has been added. DE, FL, GA, MD, NC, SC, VA, WV and DC
-remain uncollected on this branch. No production value has been guessed, projected or carried forward.
-The derivation scripts and loader have not been exercised against regional inputs because no such inputs
-were produced before this stop. Source completeness for the remaining parameters has not been established.
+The benchmark is single, $75,000 gross, no dependents or salary reductions, residence and work in the same
+area. Census Vintage 2025 county/place counts allocate mutually exclusive areas and reconcile to each state.
+The scripts' generic phrase "verified untaxed" on remainder areas must be read with the pinned
+`p4-sa-local-assumptions` source: **these remainders are assumed zero, not verified ordinance inventories**.
+This limitation is explicit here and in that source, without modifying the scripts.
 
-Validation results and the draft review PR are recorded in the handoff. A contract/default decision is required
-before continuing issue #417; this draft must not close it or be integrated as completed P4-SA data.
+| State | Basic effective percent of gross | Derivation |
+| --- | ---: | --- |
+| DE | 0.0866926049481486 | Wilmington's statutory 1.25% proxy, weighted; remainder assumed zero. |
+| MD | 2.829008737131399 | Local tax on $68,400 taxable income, divided by $75,000 and weighted. |
+| WV | 0.025696629438890027 | Seven cities' weekly fees × 52 weeks, weighted; remainder assumed zero. |
+
+Wilmington's city budget corroboration was visible in search but direct caching was blocked. The cached
+state statute supplies the 1.25% ceiling used as the estimated rate proxy. Maryland's Anne Arundel bands
+are marginal; Frederick selects a rate on the entire base. Baltimore City belongs only to the city component.
+No benchmark EITC/poverty credit applies at $75,000.
+
+WV fees are Charleston $3, Huntington $5, Morgantown $3, Parkersburg $2.50, Madison $3 and Wheeling $2 weekly.
+Madison's old $1.25 ended in 2019; the ordinance's 2020-onward $3 applies. Weirton is $2 through May 16,
+$5 from May 17: `52 × rate × inclusive days / 365`, with 136/229 days. This estimates uniform weeks,
+not a particular employer's payroll calendar. Huntington, Weirton and Wheeling retain all county parts.
+Other states' local zero defaults are estimated because complete official ordinance inventories were not
+located. DC county/city fields are inapplicable. OH/PA local income is untouched.
+
+## Other estimates and unresolved facts
+
+- **Delaware payroll:** the orchestrator resolved the blocker on #427/P7. Assume 25+ employees, full state-plan
+  coverage, maximum employee share, no private plans. Published parental/medical/family totals
+  0.32%/0.40%/0.08% × 50% give estimated employee 0.16%/0.20%/0.04%, total 0.40%. Statutory OASDI wages
+  are capped at $184,500 per worker, corroborated by the official Maryland FAMLI FAQ. Maximum charge $738;
+  at $75,000 covered wages, $300. No employer contribution is charged to the household.
+- **MD indexing:** official C-CPI September–August means 177.2058333333/173.0158333333 give factor
+  1.0242174367. Floor each increase separately to $50: $3,350 becomes $3,400; $6,700 becomes $6,850.
+  Do not double the single amount to $6,800. MW507 confirms single; joint/HOH remains derived.
+- **SC indexing:** unpublished dependent amount uses 2025 $4,930 × that official C-CPI factor, floored
+  to $10 = $5,040; the under-six extra deduction is identical. Sequential indexing from a rounded prior
+  amount may differ from a future cumulative publisher calculation. SCIAD and the EITC cap are enacted.
+- **DC childless EITC:** index 2025 $23,288 using the official metro CPI in the two July-ending twelve-month
+  windows, giving estimated $23,839. Maximum references shared federal 2026 childless EITC; statutory
+  phase-in/phaseout remain 7.65%/8.48%. Await the final worksheet. The whole D-40 table is also carried forward.
+- **Prior forms:** structural deductions, exemptions and credits sourced to 2025 are flagged carry-forward.
+  GA's low-income per-person amounts use the readable 2024 table, corroborated by 2025 eligibility text.
+  Nonindexed statutory values are unchanged, without an invented inflation adjustment.
+- **Missing household facts:** qualifying care payments default to zero; special disability/veteran/asset
+  eligibility defaults conservatively false. MD owner/renter schedules preserve known caps and rules, but
+  unknown asset/subsidy tests prevent an automatic credit. Relief already reflected in ACS/net property bills
+  is not subtracted twice. DC Schedule H assumes an unsubsidized private tenant, zero rental supplements
+  and gross rent as a qualifying-rent proxy. These assumptions can miss actual eligible benefits.
+- **Other employee programs:** FL/GA/NC/SC/WV SDI/PFML/UI/transit zeros are estimated inventories, not universal
+  verified-zero findings. Employer UI and voluntary/private premiums are excluded. MD contributions start
+  Jan. 2027, VA paid leave starts Apr. 2028; DC PFL is legally employer-only, so their 2026 zeros are supported.
+- **DC CTC:** final 2026 applicability could not be established from the codified $420-under-six rule,
+  temporary $1,000-under-18 law, congressional disapproval and OTR's 2025 repeal instructions. Conservative
+  estimated zero is explicit; **review with the final 2026 D-40**. This unresolved individual credit does
+  not require a contract change under the user's instruction.
+
+## Gasoline dates and sales-tax separation
+
+Units are USD per US gallon; federal fuel tax is excluded. EIA's January/July 2026 workbook provides
+excise/fee components; later official notices control changes. Additions and forecasts are estimated with
+derivations. Fuel-specific wholesale or replacement sales levies remain; ordinary general sales tax is excluded.
+
+| State | Cents per gallon, inclusive periods |
+| --- | --- |
+| DE | 23.000 all year. |
+| FL | 40.096 all year; EIA minimum local levy; additional county options omitted. |
+| GA | 34.050 baseline; 0.750 during suspensions; dates below. |
+| MD | 46.210 Jan.–Jun.; 46.810 Jul.–Dec. |
+| NC | 41.250 Jan. 1–Oct. 9; 0.250 Oct. 10–Nov. 30; 41.250 Dec. 1–31. |
+| SC | 28.750 all year. |
+| VA | 41.600 Jan.–Jun.; 42.400 Jul.–Dec. |
+| WV | 35.700 all year. |
+| DC | 35.700 Jan.–Sep.; 35.900 Oct.–Dec. |
+
+GA's five periods are Jan. 1–Mar. 19 baseline, Mar. 20–Jun. 3 suspension, Jun. 4–Sep. 28 baseline,
+Sep. 29–Dec. 30 suspension, Dec. 31 baseline. Spring end is interpreted inclusive June 3 from the official
+release. Dec. 31 projects the current expiry, which could be extended later. GUST remains 0.75 cents;
+general prepaid local sales tax is excluded. NC Session Law 2026-62 retains the 0.25-cent inspection tax.
+MD SUTE, FL's fuel-specific sales levy, VA's wholesale levy and WV's variable component are specific fuel taxes.
+DC's new notice sets 12.4 cents from October but describes the former surcharge as 10.3 cents, conflicting
+with EIA's 12.2-cent January/July figure. Use EIA Jan.–Sep. and the new 12.4 thereafter; disclose the conflict.
+
+## Validation and handoff
+
+The production loader accepts all nine columns. Nine regional tests cover top rates/verified zero,
+Delaware rounding, DC table/D-40 cases, SC boundaries, MD indexing, the approved payroll assumption,
+dated fuel floors and all thirty deterministic derivations. Existing goldens are untouched.
+Full check, year-diff and final handoff results will be recorded here when complete.
+
+No whole core rule needs a contract change. P6/P7 must implement these open program IDs, including SC's
+AGI/SCIAD base, DC's separate deduction/table shape and the approved DE employer assumption. Loader acceptance
+does not establish that those later engines have been implemented or independently reviewed.

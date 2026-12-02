@@ -1,0 +1,127 @@
+{
+  "year": 2026,
+  "topWageRates": {
+    "DE": { "percent": 6.6, "source": "p4-sa-de-law-rates" },
+    "FL": { "percent": 0, "source": "p4-sa-fl-no-income" },
+    "GA": { "percent": 4.99, "source": "p4-sa-ga-2026" },
+    "MD": { "percent": 6.5, "source": "p4-sa-md-withholding" },
+    "NC": { "percent": 3.99, "source": "p4-sa-nc-rate" },
+    "SC": { "percent": 5.21, "source": "p4-sa-sc-changes" },
+    "VA": { "percent": 5.75, "source": "p4-sa-va-rates" },
+    "WV": { "percent": 4.58, "source": "p4-sa-wv-law" },
+    "DC": { "percent": 10.75, "source": "p4-sa-dc-income-law" }
+  },
+  "publishedWorkedCases": [
+    { "jurisdiction": "DE", "source": "p4-sa-de-tax-rates", "taxableIncome": 12345, "tax": 373 },
+    { "jurisdiction": "DE", "source": "p4-sa-de-tax-rates", "taxableIncome": 27555, "tax": 1144 },
+    { "jurisdiction": "DE", "source": "p4-sa-de-tax-rates", "taxableIncome": 75000, "tax": 3934 },
+    { "jurisdiction": "DE", "source": "p4-sa-de-tax-rates", "taxableIncome": 80106, "tax": 4271 },
+    {
+      "jurisdiction": "MD",
+      "source": "p4-sa-md-owner-credit",
+      "householdIncome": 16000,
+      "propertyTax": 990,
+      "incomeContribution": 420,
+      "credit": 570
+    },
+    {
+      "jurisdiction": "SC",
+      "source": "p4-sa-sc-return",
+      "spouseWages": [40000, 17000],
+      "lowerSpouseIraDeduction": 1000,
+      "qualifiedLowerSpouseIncome": 16000,
+      "credit": 112
+    },
+    {
+      "jurisdiction": "DC",
+      "source": "p4-sa-dc-return",
+      "sourceYear": 2025,
+      "residentDays": 71,
+      "yearDays": 365,
+      "maximumChildlessCredit": 649,
+      "proratedCredit": 126,
+      "scope": "Publisher rounding example only; part-year residence is outside launch scope."
+    }
+  ],
+  "dcPublishedTableRows": [
+    { "from": 0, "through": 49, "tax": 0 },
+    { "from": 40000, "through": 40049, "tax": 2202 },
+    { "from": 60000, "through": 60049, "tax": 3501 },
+    { "from": 100000, "through": 100000, "tax": 6901 }
+  ],
+  "dcD40WorkedCases": [
+    {
+      "id": "single-table",
+      "filingStatus": "single",
+      "federalAgi": 55000,
+      "dcDeduction": 15000,
+      "taxableIncome": 40000,
+      "scheduleTax": 2202,
+      "nonrefundableCredits": 0,
+      "refundableCredits": 0,
+      "netIncomeTax": 2202,
+      "estimated": true,
+      "sources": ["p4-sa-dc-notice", "p4-sa-dc-tax-table"],
+      "derivation": "Independent D40 line4=55000; lines17/18 standard15000; line19=40000; line20 published40000-40049 row2202. No other additions, subtractions, credits or mandate payment."
+    },
+    {
+      "id": "joint-schedule",
+      "filingStatus": "married-filing-jointly",
+      "federalAgi": 140000,
+      "dcDeduction": 30000,
+      "taxableIncome": 110000,
+      "scheduleTax": 7750,
+      "nonrefundableCredits": 0,
+      "refundableCredits": 0,
+      "netIncomeTax": 7750,
+      "estimated": true,
+      "sources": ["p4-sa-dc-notice", "p4-sa-dc-income-law"],
+      "derivation": "Independent D40 taxable140000-30000=110000. CalculationI:3500+0.085*(110000-60000)=7750. No payroll/health/401k amounts are silently applied to given federalAGI."
+    },
+    {
+      "id": "child-eitc-refund",
+      "filingStatus": "head-of-household",
+      "federalAgi": 20000,
+      "dcDeduction": 22500,
+      "taxableIncome": 0,
+      "scheduleTax": 0,
+      "federalEitcGiven": 2000,
+      "nonrefundableCredits": 0,
+      "refundableCredits": 1700,
+      "netIncomeTax": -1700,
+      "estimated": true,
+      "sources": ["p4-sa-dc-notice", "p4-sa-dc-credit-law"],
+      "derivation": "Independent stage-isolation case: federal EITC2000 is a supplied federal output, not calculated from AGI in this fixture. Taxable=max(0,20000-22500)=0; 2026 refundableDC EITC=85%*2000=1700. Credit reconciled once; no ScheduleH claim or unresolvedCTC included."
+    },
+    {
+      "id": "schedule-h-renter",
+      "filingStatus": "single",
+      "federalAgi": 20000,
+      "annualQualifyingRent": 18000,
+      "rentalSupplements": 0,
+      "credit": 1475,
+      "estimated": true,
+      "sources": ["p4-sa-dc-housing-law", "p4-sa-dc-notice"],
+      "derivation": "Independent ScheduleH case, eligible private tenant:20%*18000-3%*20000=3000; cap2026=1475. This isolates housing refund and does not assert whole-return EITC eligibility."
+    }
+  ],
+  "independentScheduleCases": [
+    { "jurisdiction": "FL", "taxableIncome": 75000, "tax": 0, "calculation": "Verified no personal income tax." },
+    { "jurisdiction": "GA", "taxableIncome": 60000, "tax": 2994, "calculation": "60000*0.0499." },
+    {
+      "jurisdiction": "MD",
+      "taxableIncome": 68400,
+      "tax": 3196.5,
+      "calculation": "20+30+40+(68400-3000)*0.0475; single."
+    },
+    { "jurisdiction": "NC", "taxableIncome": 62000, "tax": 2473.8, "calculation": "62000*0.0399." },
+    { "jurisdiction": "SC", "taxableIncome": 30000, "tax": 597, "calculation": "30000*0.0521-966." },
+    { "jurisdiction": "VA", "taxableIncome": 65320, "tax": 3498.4, "calculation": "720+(65320-17000)*0.0575." },
+    {
+      "jurisdiction": "WV",
+      "taxableIncome": 73000,
+      "tax": 2545.9,
+      "calculation": "211+421.5+474+844+(73000-60000)*0.0458."
+    }
+  ]
+}
