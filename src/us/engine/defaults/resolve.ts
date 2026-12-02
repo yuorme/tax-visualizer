@@ -87,13 +87,14 @@ function spending(
   // BLS uses income before taxes: gross household wages in the wage-only launch, without P5 reductions.
   // IRS and weighted-IRS grids instead use AGI (P5 income wages); no additional nontaxable income is modelled.
   // Printed inclusive dollar bounds denote whole-dollar bands (e.g. 19,999 includes income below 20,000).
-  const income = Math.floor(
+  const tableIncome =
     grid.method === "bls-alaska"
       ? grossAnnualWages
       : workers.status === "complete"
         ? workers.value.reduce((sum, w) => sum + w.federalIncomeWages, 0)
-        : 0,
-  );
+        : 0;
+  // Normalize currency to cents before flooring: wage subtraction can put an exact cutoff just below it.
+  const income = Math.floor(Math.round(tableIncome * 100) / 100);
   const row = grid.rows.find(
     r =>
       income >= r.incomeFrom &&

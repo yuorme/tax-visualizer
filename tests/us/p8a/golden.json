@@ -80,5 +80,31 @@
       "annualCharitableGifts": 2345,
       "annualUnreimbursedMedical": 4567
     }
+  },
+  "round3": {
+    "caSubtractedIncomeBoundaries": [
+      {
+        "grossWages": 32768.01,
+        "premium": 2768.02,
+        "income": 29999.99,
+        "spending": 7779.310344827586,
+        "salesTax": 699.36
+      },
+      {
+        "grossWages": 32768.02,
+        "premium": 2768.02,
+        "income": 30000,
+        "spending": 8786.206896551725,
+        "salesTax": 789.88
+      },
+      {
+        "grossWages": 32768.03,
+        "premium": 2768.02,
+        "income": 30000.01,
+        "spending": 8786.206896551725,
+        "salesTax": 789.88
+      }
+    ],
+    "unknownMileageExemptYear": { "federalStatus": "missing", "stateStatus": "inapplicable" }
   }
 }

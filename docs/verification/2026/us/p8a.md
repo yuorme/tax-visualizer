@@ -14,6 +14,13 @@ check every original hash, then call the unchanged production `loadYear`. This p
 formatting and keeps the large California local-area packet below the formatter's per-file limit.
 There are no production `data/us/` additions and no contract changes.
 
+**Source-registry dependency:** P8a requires the P4 launch-assumption source `p4-fed-model-defaults` in the
+consumer's source lookup. Both the default qualifying-rent months and renter owner-tax zero cite it, including
+when unrelated numeric defaults are missing. The pinned P4 source index supplies this record, whose publication
+is `docs/us-scoping.md`. Schema validation alone does not enforce this P8a dependency: the valid P3 fixture has
+only `fixture` and cannot resolve these citations on its own. An integrator using other schema-valid data must
+also provide the P4 record in its source lookup; neither resolver registers sources or rewrites that lookup.
+
 `createHouseholdDefaultsResolver(calculateWageBases)` implements `HouseholdDefaultsResolver` by injecting P5's
 `WageBaseCalculator`. It calls P5 once and preserves its `Covered<WorkerWageBases[]>`, including premium amounts,
 treatment, retirement entries, provenance and gaps. P5 owns premium caps, Section 125 and 401(k) wage arithmetic.
@@ -104,10 +111,12 @@ component clearing, missing home/worker/rate/cell/conversion data, dated fuel ga
 
 The model assumes full-year residence/work, adults under 65, and only ordinary covered wages. IRS table income
 is the sum of P5 federal income wages: there is no other AGI adjustment or specified nontaxable income in this
-launch household. Printed whole-dollar upper bounds include cents below the next band; selection floors the
-nonnegative table income and does not interpolate or round into the next band. Alaska's BLS grid uses gross
-household wages before deductions, while both IRS-derived methods retain P5 income wages. Family size counts all listed
-dependents plus the adults. Missing cells stay missing; an entered spending amount can supply the missing base.
+launch household. Printed whole-dollar upper bounds include cents below the next band; selection first normalizes
+the summed nonnegative income to cents, then floors to whole dollars without interpolation. This removes binary
+subtraction/summation noise while keeping an income one cent below a cutoff in the lower band. Alaska's BLS grid
+uses gross household wages before deductions, while both IRS-derived methods retain P5 income wages. Family size
+counts all listed dependents plus the adults. Missing cells stay missing; an entered spending amount can supply
+the missing base.
 
 Rent defaults to all 12 calendar months under full-year residence and uses the ACS gross-rent proxy unless
 actual qualifying rent is entered. Subsidy status remains unknown unless supplied. This module does not evaluate
@@ -190,6 +199,57 @@ No existing expectation required a change.
 The corrected outcomes were absent from the old goldens, so separate new cases express the corrections.
 Pinned input bytes, other years, Canadian baselines, production data and files outside ownership are unchanged.
 
+## Review fix round three
+
+Addresses every finding in the [Codex gpt-6.2-astra/high verdict on 4b3ce8d](https://github.com/yuorme/tax-visualizer/pull/455#issuecomment-7358084843).
+Coder: Codex Sol (`gpt-6.1-sol`), effort `xhigh`. No finding is disputed or deferred.
+The diagnosis was already isolated by the review; the regression command below reproduced both reported
+symptoms before the fix, so broader hypothesis generation and instrumentation were unnecessary.
+
+**IRS cutoff after subtraction.** The independently checked
+[2025 IRS Schedule A instructions, page 13](https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf#page=13)
+show California's one-person $564 cell for income at least $20,000 but below $30,000, and $637 for income at
+least $30,000 but below $40,000, with a 7.25% heading rate. These match the extract pinned at `d91273f`.
+Subtracting an entered $2,768.02 Section 125 premium from gross wages of $32,768.01, $32,768.02 and $32,768.03
+gives exact decimal table incomes of $29,999.99, $30,000.00 and $30,000.01. The tests perform the subtraction
+before passing P5-seam worker outputs to the resolver, rather than substituting a clean integer wage base.
+The middle case arrives as `29999.999999999996` in binary arithmetic and previously selected the lower row.
+Normalizing the household total to cents before whole-dollar flooring restores the correct row while preserving
+both neighboring cent cases. P5 wage quantities themselves are unchanged.
+
+Independent Python Decimal arithmetic, without importing the engine, gives $564 / .0725
+= $7,779.31034482758620689655 spending and, at the pinned .0899 combined rate, exactly $699.36 sales tax.
+For the latter two incomes, $637 / .0725 = $8,786.20689655172413793103 spending and exactly $789.88 sales tax.
+Thus the reviewer's middle case increases shopper tax by $90.52. These are three new goldens, each asserting
+the independently subtracted income, spending and shopper tax; no previous expectation changes.
+
+**Full-year fuel exemption and evidence.** A validated full-year state schedule with every period marked
+inapplicable determines state inapplicability without knowing gallons. Unknown mileage still leaves the
+federal taxable schedule missing: no federal amount can be determined. The new status golden records this
+independent implication of the applicability contract. The exemption decision now precedes requiring gallons;
+the explicit-zero branch remains first. Tests retain an inapplicable state line without an amount for positive
+and unknown mileage, and calculated zero on both fuel lines for explicitly entered zero miles.
+
+Mixed-year tests now register distinct `synthetic-taxable-period` and `synthetic-exempt-period` evidence and
+require both on the line, in either exemption order. An exemption's evidence establishes why those days
+contribute no tax and remain in the full-year denominator; the taxable-period evidence supports the rate for
+the remaining days. The independent amounts remain $120.35077891794028 and $126.6028374494546 from round two.
+Wholly exempt schedules register a distinct source per period and require each on the inapplicable line, even
+with unknown mileage. These synthetic citations test evidence retention, not newly collected exemptions.
+
+**Assumption citation.** The source-registry requirement is explicitly documented under Inputs and interfaces.
+The independent expectation is that both calendar-month and renter-tenure derivations cite the approved launch
+plan and that the required P4 lookup resolves that ID. A targeted test checks both returned citations against
+the pinned registry. Arbitrary schema-valid data, including the P3 fixture alone, does not satisfy that lookup
+requirement; this round uses the review's permitted documentation remedy without changing contracts.
+
+The regression command `fnm exec --using=26 node --import tsx --test tests/us/p8a/defaults.test.ts` initially
+reported 46 passes and two failures: $7,779.310344827587 spending instead of $8,786.206896551725 at $30,000,
+and state `missing` instead of `inapplicable` with unknown mileage. After the fixes all 48 targeted tests pass.
+The original 27 goldens remain unchanged; `round3` adds four CA cases and nine numeric expected outputs,
+bringing totals to 31 cases and 104 numeric expectations (CA 18, NY 4, TX 3, AK 4, NH 2).
+Distinct evidence assertions also reject dropping exempt-period citations in an isolated mutation check.
+
 ## Validation
 
 Dependencies installed with `fnm exec --using=26 npm ci`. All 24 targeted P8a tests pass. The first full
@@ -200,3 +260,7 @@ process permission. The pull request records that final result and reviewer hand
 Round two: all 42 targeted P8a tests and typecheck pass; all three isolated mutation checks fail as intended.
 The required full `npm run check` runs after the final round-two edits with the macOS browser process permission.
 The round-two PR comment records its final result, head and the finding-to-fix mapping.
+
+Round three: `node_modules` was already present, so no dependency installation was required. The full
+`fnm exec --using=26 npm run check` runs after the final edits; the round-three PR comment records its final
+result, commit and finding-to-fix mapping. Pinned-input hashes and every preexisting golden expectation are preserved.

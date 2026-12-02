@@ -251,6 +251,23 @@ for (const expected of golden.caSpendingBoundaries) {
   });
 }
 
+for (const expected of golden.round3.caSubtractedIncomeBoundaries) {
+  test(`IRS cutoff after wage subtraction: ${expected.income}`, () => {
+    const s = scenario("US-CA", [expected.grossWages]);
+    const worker = s.filingUnit.adults[0];
+    worker.annualHealthPremium = expected.premium;
+    worker.healthPremiumTreatment = "section125";
+    // Reproduce the arithmetic at the P5 seam, preserving its floating-point result for the resolver.
+    const incomeWages = worker.grossAnnualWages - worker.annualHealthPremium;
+    near(incomeWages, expected.income);
+    const q = resolve(s, [incomeWages], [expected.premium]);
+    near(available(q.annualTaxableSpending), expected.spending);
+    const sales = bar(s, q, s.home).lines[0];
+    assert.equal(sales.status, "estimated");
+    near(sales.amount ?? assert.fail(), expected.salesTax);
+  });
+}
+
 test("IRS table uses P5 income wages, not gross or FICA wages", () => {
   const s = scenario("US-CA", [30000]);
   const workers = workerFixtures(s, [19999], [0]).map(w => ({
@@ -580,11 +597,22 @@ for (const expected of golden.round2.exemptFuelPeriods) {
     assert.ok(fuel.status === "available");
     const rate = fuel.periods[expected.exemptIndex].rate;
     assert.ok(rate.status === "available");
+    const taxableRate = fuel.periods[1 - expected.exemptIndex].rate;
+    assert.ok(taxableRate.status === "available");
+    year.sources["synthetic-taxable-period"] = {
+      ...year.sources[rate.evidence.sources[0]],
+      label: "Synthetic taxable-period evidence; not collected tax data",
+    };
+    year.sources["synthetic-exempt-period"] = {
+      ...year.sources[rate.evidence.sources[0]],
+      label: "Synthetic exemption evidence; not collected tax data",
+    };
+    taxableRate.evidence = { ...taxableRate.evidence, sources: ["synthetic-taxable-period"] };
     fuel.periods[expected.exemptIndex].rate = {
       status: "inapplicable",
       unit: "USD/US-gallon",
       reason: "Synthetic exempt period",
-      evidence: rate.evidence,
+      evidence: { ...rate.evidence, sources: ["synthetic-exempt-period"] },
     };
     const checked = validateYear(year);
     const s = scenario();
@@ -592,6 +620,10 @@ for (const expected of golden.round2.exemptFuelPeriods) {
     const state = bar(s, resolve(s, [100000], [0], checked), s.home, checked).lines[5];
     assert.equal(state.status, "estimated");
     near(state.amount ?? assert.fail(), expected.stateTax);
+    assert.ok("evidence" in state);
+    const sources = state.evidence.flatMap(e => e.sources);
+    assert.ok(sources.includes("synthetic-taxable-period"));
+    assert.ok(sources.includes("synthetic-exempt-period"));
   });
 }
 
@@ -627,25 +659,68 @@ for (const otherStatus of ["available", "inapplicable"] as const) {
   }
 }
 
-test("a wholly inapplicable fuel year stays inapplicable and has no amount", () => {
-  const year = structuredClone(data);
-  const fuel = year.jurisdictions[0].driving.gasoline;
-  assert.ok(fuel.status === "available");
-  for (const period of fuel.periods) {
-    assert.ok(period.rate.status === "available");
-    period.rate = {
-      status: "inapplicable",
-      unit: "USD/US-gallon",
-      reason: "Synthetic exempt year",
-      evidence: period.rate.evidence,
-    };
-  }
-  const checked = validateYear(year);
+for (const mileage of [10000, undefined, 0]) {
+  test(`a wholly exempt fuel year preserves exemption evidence with mileage ${mileage}`, () => {
+    const year = structuredClone(data);
+    const fuel = year.jurisdictions[0].driving.gasoline;
+    assert.ok(fuel.status === "available");
+    const exemptionSources = fuel.periods.map((period, index) => {
+      assert.ok(period.rate.status === "available");
+      const source = `synthetic-exemption-${index}`;
+      year.sources[source] = {
+        ...year.sources[period.rate.evidence.sources[0]],
+        label: `Synthetic full-year exemption period ${index}; not collected tax data`,
+      };
+      period.rate = {
+        status: "inapplicable",
+        unit: "USD/US-gallon",
+        reason: "Synthetic exempt year",
+        evidence: { ...period.rate.evidence, sources: [source] },
+      };
+      return source;
+    });
+    if (mileage === undefined) {
+      year.jurisdictions[0].driving.milesPerDriver = {
+        status: "missing",
+        unit: "miles/driver/year",
+        reason: "Unknown mileage",
+      };
+    }
+    const checked = validateYear(year);
+    const s = scenario();
+    s.household = { ...(mileage === undefined ? {} : { annualMiles: mileage }), litresPer100Km: 9 };
+    const lines = bar(s, resolve(s, [100000], [0], checked), s.home, checked).lines;
+    const state = lines[5];
+    if (mileage === 0) {
+      assert.equal(lines[4].status, "calculated");
+      assert.equal(lines[4].amount, 0);
+      assert.equal(state.status, "calculated");
+      assert.equal(state.amount, 0);
+      return;
+    }
+    const expected = golden.round3.unknownMileageExemptYear;
+    assert.equal(lines[4].status, mileage === undefined ? expected.federalStatus : "calculated");
+    assert.equal(state.status, expected.stateStatus);
+    assert.equal("amount" in state, false);
+    assert.ok("evidence" in state);
+    const sources = state.evidence.flatMap(e => e.sources);
+    for (const source of exemptionSources) {
+      assert.ok(sources.includes(source));
+      assert.ok(checked.sources[source]);
+    }
+  });
+}
+
+test("P4 launch-assumption citations resolve in the required source registry", () => {
   const s = scenario();
-  s.household = { annualMiles: 10000, litresPer100Km: 9 };
-  const state = bar(s, resolve(s, [100000], [0], checked), s.home, checked).lines[5];
-  assert.equal(state.status, "inapplicable");
-  assert.equal("amount" in state, false);
+  s.tenure = "renter";
+  const q = resolve(s);
+  const ownerTax = bar(s, q, s.home).inputs.annualOwnerTax;
+  for (const input of [q.qualifyingRentMonths, ownerTax]) {
+    assert.ok(input.status === "available" && input.origin === "Default");
+    assert.deepEqual(input.evidence.sources, ["p4-fed-model-defaults"]);
+    for (const source of input.evidence.sources) assert.ok(data.sources[source]);
+  }
 });
 
 for (const status of ["missing", "inapplicable"] as const) {

@@ -43,9 +43,6 @@ function fuelLine(
   if (gallons.status === "complete" && gallons.value === 0) {
     return { ...identity, status: "calculated", amount: 0, evidence: [] };
   }
-  if (gallons.status === "incomplete") {
-    return { ...identity, status: "missing", reason: gallons.gaps.map(g => `${g.path}: ${g.reason}`).join("; ") };
-  }
   if (fuel.status === "missing") return { ...identity, ...fuel };
   const evidence: Evidence[] = [quantities.annualMiles, quantities.litresPer100Km].flatMap(i =>
     i.status === "available" && i.origin === "Default" ? [i.evidence] : [],
@@ -75,6 +72,10 @@ function fuelLine(
   }
   if (applicablePeriods === 0) {
     return { ...identity, status: "inapplicable", reason: [...new Set(inapplicableReasons)].join("; "), evidence };
+  }
+  // A full-year exemption is known independently of driving quantities; taxable periods still need gallons.
+  if (gallons.status === "incomplete") {
+    return { ...identity, status: "missing", reason: gallons.gaps.map(g => `${g.path}: ${g.reason}`).join("; ") };
   }
   return {
     ...identity,
