@@ -135,7 +135,7 @@ function inputFor(f: Fixture): Parameters<EmployeePayrollCalculator>[0] {
       eligibleForFilingStatus: true,
       adults: f.workers.map((worker, index) => ({
         id: `worker-${index}`,
-        age: 50,
+        age: (worker.traditional401kReduction ?? 0) + (worker.roth401kPayment ?? 0) > 24500 ? 50 : 40,
         eligibleSsn: true,
         grossAnnualWages: worker.grossAnnualWages,
       })),
@@ -564,12 +564,14 @@ test("other regional exclusions retain after-tax premiums and Roth without consu
   }
 });
 
-test("resolved retirement deduction fixtures use a catch-up-eligible adult", () => {
+test("only retirement deduction fixtures above the ordinary limit use a catch-up-eligible adult", () => {
   for (const f of golden.cases) {
     const input = inputFor(f);
     for (const [index, worker] of input.workers.entries()) {
       if (worker.traditional401kReduction + worker.roth401kPayment > 24500) {
         assert.equal(input.filingUnit.adults[index].age, 50, f.id);
+      } else {
+        assert.equal(input.filingUnit.adults[index].age, 40, f.id);
       }
     }
   }
