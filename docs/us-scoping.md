@@ -357,6 +357,8 @@ existing cases and tolerances.
   preserve legacy links and compare the rendered Canadian results against the base branch.
 - **P3. Define the US data contract** (Normal, after P1, parallel with P2). Define filing unit, dated
   programs, default sources and vintages, units, override scope, wage bases and separate tax and health cost amounts.
+  In `src/us/contracts/`, define how P6a takes the federal-tax subtraction as an input to the state tax base
+  and returns taxable income, P6b maps taxable income to schedule tax, and P6c applies credits to that tax.
 - **P3a. Script the default derivations** (Normal, coder, after P3). From pinned publisher extracts, allocate Census
   populations to taxing areas, apply benchmark levies and reconcile county/city components. Generate the Alaska BLS
   spending grid, IRS-derived spending estimates, ACS housing ratios and FHWA miles per driver. Output dated data,
@@ -379,7 +381,8 @@ existing cases and tolerances.
     once. Each column records units, source year, effective date, fallback, derivation and estimate flags.
 
   **P4 pilot inputs** are the 2026 federal parameters and the CA, TX and NY columns with their defaults and
-  independent worked cases. The federal collector pins those files under `data/us/2026/` on a P4 pilot branch. Each
+  independent worked cases. The federal collector merges P4-w's CA, P4-sc's TX and P4-ne's NY commits with the
+  federal parameters on the P4 pilot branch and pins the resulting revision of `data/us/2026/`. Each
   program PR copies the inputs it exercises under `tests/us/<issue>/inputs/` from that revision and records the
   source paths and commit. Use the production loader on these in-tree fixtures. P5 can start with the federal
   subset. For rules outside the pilot, copy the relevant sourced extract from the responsible collector's branch.
@@ -390,17 +393,18 @@ existing cases and tolerances.
   state/local income tax paid, eligible general sales tax and deductible property tax. Return its allowed SALT,
   federal liability and the federal return lines states consume. Test the SALT cap, phase-down and election
   boundaries against independent calculations. P8b calls this interface for each permitted candidate.
-- **P6. Implement state/DC income tax in four Normal coder issues.** Each takes its relevant P4 inputs and P5's
-  wage bases. Split by calculation so jurisdictions sharing a rule use the same tested implementation.
+- **P6. Implement state/DC income tax in four coder issues** (Normal, after P5 and the relevant P4 inputs).
+  P6a–P6d can run in parallel against P3's interfaces using P5's wage bases. Jurisdictions sharing a rule
+  use the same tested implementation.
 
   - **P6a. State tax base and deductions.** Filing units, conformity, additions, subtractions, exemptions and
     permitted state standard/itemized elections, including any required match to the federal election.
   - **P6b. Wage tax schedules.** Verified zero, flat and graduated tax, bracket recapture and surcharges.
   - **P6c. State credits.** Refundable and nonrefundable wage, EITC, child, owner and renter credits, with
     eligibility and statutory ordering. Use the common housing inputs for property-based credits.
-  - **P6d. Federal-tax deductions.** Implement the federal-liability subtraction, including state-specific
-    adjustments for credits, caps and phase-outs in AL, MO and OR. Expose a preliminary calculation with this
-    deduction set to zero and a final calculation using P5's federal return lines. Use the year-specific state
+  - **P6d. Federal-tax deductions.** Return only the federal-tax subtraction amount. Return zero on the first
+    pass. On the final pass, use P5's federal return lines and apply state-specific adjustments for credits,
+    caps and phase-outs in AL, MO and OR. P8b runs both passes. Use the year-specific state
     form. [Alabama][al-fed] · [Missouri][mo-fed] · [Oregon OR-40 subtraction worksheet][or-fed]
 - **P7. Implement state and DC payroll rules** (Normal, after P3 and P4 state inputs, parallel with P6 and P8a).
   Apply worker contributions and exemptions, including SDI, PFML and WA Cares. Verify DC's zero employee share.
@@ -426,7 +430,9 @@ The Pennsylvania local-income collector owns earned-income districts, overlappin
 Give each a separate source directory and output file. Midwest and Northeast collectors own all other fields for
 OH and PA and can finish independently. The federal collector joins the five regional and two specialist outputs
 by jurisdiction, owns shared federal data, the source index and the 2026 reference suite, and opens one integrated
-data PR for cold review after P8b. South Atlantic supplies DC's OTR and DOES evidence. Regional branches deliver
+data PR for cold review after P8b. P4-fed may first open a California production data PR with P4-w's California
+commit, the shared federal inputs and California references so M4 can proceed before all 51 columns are ready.
+South Atlantic supplies DC's OTR and DOES evidence. Regional branches deliver
 official worked cases as inputs become available so the engine issues can proceed.
 
 Dispatch independent rule families with disjoint files. Give the common engine entry point one integrator.
@@ -452,7 +458,8 @@ Stack the four P9 issues in order. Each branch owns one new interaction pattern 
   household spending must survive.
 - **P9d. Select a US region** (Normal, stacked on P9c). Filter the chart with the five agreed labels.
   Test keyboard and touch selection, focus and overflow at both phone widths.
-- **P10. Verify each jurisdiction for publication** (Normal, after P9a–P9c for California and P4–P9d elsewhere).
+- **P10. Verify each jurisdiction for publication** (Normal, after P4 California production data and P9a–P9c
+  for California, and P4–P9d elsewhere).
   Check editable inputs, references, negative totals, missing inputs and offline performance for all 51
   jurisdictions in 2026. Publish only those that pass. Once verified, California can advance to M4 while P9d and
   verification elsewhere proceed.
