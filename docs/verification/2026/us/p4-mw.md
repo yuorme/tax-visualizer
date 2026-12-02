@@ -8,6 +8,34 @@ The regional source registry is `tests/us/p4-mw/sources.yaml`; #414 must merge i
 Tests use the production loader with the existing synthetic federal fixture solely to validate this region.
 Passing this validation does not establish implemented engine coverage.
 
+## Iowa
+
+Enacted flat rate 3.8%; federal taxable income and its standard/itemized deduction election are the starting point.
+The $13,000/$19,500/$26,000 deductions in the 2026 withholding publication are payroll allowances, not annual-return
+deductions. Iowa's $40 single/separate and $80 joint/HOH personal credits, plus $40 per dependent, are verified in
+2026 statute. Final 2025 instructions supply carried annual rules: refundable 15% federal-EITC match; nonsingle
+alternate tax at 4.3% of net income above $13,500; single after-credit tax capped at net income above $9,000.
+Separate returns combine spouses for alternate tax, then allocate by net-income shares rounded to 0.1 percentage
+point. Ordinary wage net income reconstructs federal deductions; Section 125 premiums are not deducted twice.
+Dependent-care credits are out of scope; no education, adoption or volunteer expenses are assumed.
+
+The 2025 DOR surtax PDF has 738 county/district rows. Column-position reconstruction separates the six 1% county
+EMS taxes from school surtaxes, whose rates reconcile across county lines. Carry these rates to 2026, estimated.
+The school component belongs only to the contract's city line, EMS only to county. Benchmark state tax is
+($75,000 - $16,100) × 3.8% - $40 = $2,198.20 before refundable EITC. Verified zero school rates remain explicit.
+All 99 counties and current county-specific incorporated-place populations use Census Vintage 2025 controls.
+Actual 2020 Census blocks split school overlaps within each current place and county remainder. NCES administrative
+IDs and DOR tax IDs are joined by district name; documented 2023 Algona/Lu Verne and Southeast Valley mergers are
+crosswalked. Decatur City's changed place code is joined by name. Nashua's two current Floyd County residents use
+its actual zero-population 2020 blocks to identify its single school district. No artificial block IDs are used.
+The compact source extract retains county/place/school totals and the original archive hash; inputs retain actual
+block IDs and populations. Boundary changes after this crosswalk, including later district reorganizations, remain
+an estimated older-geography proxy, not a claim of complete 2026 boundary coverage.
+
+No additional ordinary employee payroll charge is identified by the sourced inventories. No general annual-return
+housing credit applies in the ordinary under-65 nondisabled scope; property-bill homestead relief is already in ACS.
+EIA's gasoline column is 30 cents per gallon in both snapshots, held through 2026; distinct E15+ rates are not used.
+
 ## Shared defaults and evidence
 
 IRS final 2025 annual tax cells and their printed heading rates are carried together to 2026, estimated.
@@ -71,8 +99,9 @@ area; no city levy is duplicated. Boone alone is marked changed since January in
 Its original January rate was not available from an official archived publication; use the higher published
 October rate for January–September as a conservative estimate, explicitly recorded in its derivation.
 Other rates are unmarked in the October table and therefore unchanged since January.
-Gasoline excluding its general-sales-equivalent use tax is 37 cents January–June and 38 cents July–December,
-including the 1-cent inspection fee. EIA snapshot rates are applied to the half-years as an estimate.
+Gasoline excluding its general-sales-equivalent use tax is 37 cents January 1–May 5, then 1 cent May 6–December 4.
+DOR Notice 45 overrides EIA snapshots: excise is suspended while the 1-cent inspection fee remains. December 5–31
+uses scheduled resumption at 38 cents, explicitly projected as of December 2; an extension would require an update.
 
 ## Ohio
 
@@ -81,7 +110,7 @@ Exemption amounts are $2,400/$2,150/$1,900 by MAGI tier, disallowed at $500,000 
 is estimated. Credits include $20 per exemption below $30,000 taxable income; the two-earner joint credit
 (20%/15%/10%/5% tiers, $650 cap, each earner at least $500, MAGI below $500,000); and nonrefundable EITC at
 30% of federal credit. Ordering follows the cited statutes. Eligible unreimbursed medical expenses retain the
-7.5% Ohio-AGI floor; pre-tax payroll premiums are excluded. Local income stays explicitly missing for #420.
+7.5% federal-AGI floor; pre-tax payroll premiums are excluded. Local income stays explicitly missing for #420.
 Gasoline is 38.5 cents per gallon in both EIA snapshots, excluding gross-receipts and local taxes.
 The draft publisher's worked exemption case is $75,000 MAGI, joint couple plus one dependent: $6,450 exemptions.
 
@@ -161,7 +190,7 @@ Assume no prior-year advances/minimum-credit base, qualifying student status whe
 Marriage credit retains the lookup-cell midpoint rule below $125,000 lesser-spouse earnings and direct formula above.
 The publisher's worked example produces a $9 credit; the final inflation bulletin supersedes a draft MFS bracket typo.
 
-Renter credit uses 17% of qualifying rent, its income/coplay/cap rows and dependent subtraction. Household annual rent
+Renter credit uses 17% of qualifying rent, its income/copay/cap rows and dependent subtraction. Household annual rent
 proxies a CRP; no assistance, special housing or CRP line-A adjustment is assumed. The dependent subtractions derive
 from $5,300 times the statutory cumulative multipliers. Individualized homeowner refunds remain outside launch scope.
 Paid Leave charges the maximum 0.44% employee share on covered wages up to $185,000 per worker ($814 maximum).
