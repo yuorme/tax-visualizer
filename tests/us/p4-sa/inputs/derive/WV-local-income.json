@@ -87,12 +87,12 @@
     {
       "source": "p4-sa-census-counties",
       "path": "../../../../../docs/verification/2026/sources/p4-sa-census-counties.txt",
-      "sha256": "642f956fc2edaa29b08758d25674c388bbded331ab35bba0140f574f84b3b26b"
+      "sha256": "7995334fbfe1e54081ed0e753af20d30513efb82a3b441c4f83dcf6a1bc5d1b7"
     },
     {
       "source": "p4-sa-census-places",
       "path": "../../../../../docs/verification/2026/sources/p4-sa-census-places.txt",
-      "sha256": "a676cd6a977b6eed7278301fea35860a600bca13ee54d9388355cb6f5065af29"
+      "sha256": "a404d2114809c68939b18e5eac544b5ca8d4ee0d04482cb93a6605d12db6aa79"
     },
     {
       "source": "p4-sa-local-assumptions",

@@ -47,7 +47,7 @@
     {
       "source": "p4-sa-census-counties",
       "path": "../../../../../docs/verification/2026/sources/p4-sa-census-counties.txt",
-      "sha256": "642f956fc2edaa29b08758d25674c388bbded331ab35bba0140f574f84b3b26b"
+      "sha256": "7995334fbfe1e54081ed0e753af20d30513efb82a3b441c4f83dcf6a1bc5d1b7"
     },
     {
       "source": "p4-sa-local-assumptions",
