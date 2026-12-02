@@ -106,6 +106,14 @@ The 2025 amendment's effective-date note confirms application after December 31,
 forward. The [draft 2026 Form 2441 instructions, line 8 schedule](https://www.irs.gov/pub/irs-dft/i2441--dft.pdf)
 corroborate every band and retain `publicationStatus: draft`; they are not the final evidence for these amounts.
 
+[26 USC 21(b)(1)(A), (d)(2)](https://uscode.house.gov/us/usc/119-134/t26/s21/) sets the qualifying-child cutoff
+at under 13 and the deemed-earned-income monthly minimum at $250 for one qualifying person or $500 for two or more.
+For each month a spouse is a full-time student or incapable of self-care, that spouse is treated as gainfully
+employed with at least this earned income; only one spouse may use the rule in any month.
+[26 USC 129(b)(2), (e)(1)](https://uscode.house.gov/us/usc/119-134/t26/s129/) applies the same deemed-income rule
+and section 21 employment-related expense definition to the FSA exclusion. Both retained programs now store the
+exclusive age cutoff and monthly minima directly, with reference assertions; both remain `modelled: false`.
+
 [Final 2026 Publication 15-B](https://www.irs.gov/pub/irs-prior/p15b--2026.pdf), What's New and Table 2-1, and
 [26 USC 129(a), (b)](https://uscode.house.gov/us/usc/119-134/t26/s129/) establish the dependent-care assistance/FSA
 exclusion at $7,500 per filing unit, shared across joint spouses; $3,750 applies to married filing separately.

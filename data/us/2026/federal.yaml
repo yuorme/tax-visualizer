@@ -376,6 +376,14 @@ incomeTax:
         coverage-note: Not yet modelled at launch; assume no dependent-care expenses. Official parameters retained for
           future implementation under the user decision on issue 425.
         refundability: nonrefundable
+        qualifying-child-age-exclusive: { status: available, value: 13, unit: years, evidence: *care-credit }
+        deemed-earned-income-monthly-minimum:
+          fields:
+            one-person: { status: available, value: 250, unit: USD/month, evidence: *care-credit }
+            two-or-more-persons: { status: available, value: 500, unit: USD/month, evidence: *care-credit }
+        deemed-earned-income-rule: Under 26 USC 21(d)(2), for each month a spouse is a full-time student or incapable
+          of self-care, treat that spouse as gainfully employed with earned income of at least the monthly minimum.
+          Apply to only one spouse in any month; the minimum depends on the year's number of qualifying persons.
         expense-limit-one-person: { status: available, value: 3000, unit: USD/year, evidence: *care-credit }
         expense-limit-two-or-more-persons: { status: available, value: 6000, unit: USD/year, evidence: *care-credit }
         maximum-rate: { status: available, value: 0.5, unit: fraction, evidence: *care-credit }
@@ -414,6 +422,7 @@ incomeTax:
         sources:
           - p4-fed-irs-fringe
           - p4-fed-usc-129
+          - p4-fed-usc-21
         vintage: "2026"
         basis: published
         estimated: false
@@ -423,6 +432,15 @@ incomeTax:
         coverage-note: Not yet modelled at launch; assume no dependent-care FSA election. This exclusion is separate
           from health FSA salary reductions and health-insurance premiums.
         annual-exclusion-limit: { status: available, value: 7500, unit: USD/year, evidence: *care-fsa }
+        qualifying-child-age-exclusive: { status: available, value: 13, unit: years, evidence: *care-fsa }
+        deemed-earned-income-monthly-minimum:
+          fields:
+            one-person: { status: available, value: 250, unit: USD/month, evidence: *care-fsa }
+            two-or-more-persons: { status: available, value: 500, unit: USD/month, evidence: *care-fsa }
+        deemed-earned-income-rule: Under 26 USC 129(b)(2), apply the rule in 21(d)(2) for each month a spouse is a
+          full-time student or incapable of self-care; treat that spouse as gainfully employed with earned income of
+          at least the monthly minimum. Apply to only one spouse in any month; the minimum depends on the year's
+          number of qualifying persons. Section 129(e)(1) uses section 21(b)(2)'s employment-related expenses.
         annual-exclusion-limit-married-filing-separately:
           { status: available, value: 3750, unit: USD/year, evidence: *care-fsa }
         limit-unit: filing-unit

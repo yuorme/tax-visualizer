@@ -169,6 +169,21 @@ test("P4-fed retained care-credit parameters match statutory and Form 2441 stepp
   close(at("expense-limit-two-or-more-persons") * at("maximum-rate"), 3000);
 });
 
+test("P4-fed retained care eligibility uses under-13 children and monthly deemed-income minima for both programs", () => {
+  // 26 USC 21(b)(1)(A), (d)(2); 129(b)(2), (e)(1) imports the same rules for the exclusion.
+  for (const program of ["federal-child-dependent-care-credit", "federal-dependent-care-fsa"]) {
+    assert.equal(parameter(program, "modelled"), false);
+    assert.equal(value(program, "qualifying-child-age-exclusive"), 13);
+    assert.equal(value(program, "deemed-earned-income-monthly-minimum", "one-person"), 250);
+    assert.equal(value(program, "deemed-earned-income-monthly-minimum", "two-or-more-persons"), 500);
+    const rule = parameter(program, "deemed-earned-income-rule");
+    assert.equal(typeof rule, "string");
+    assert.match(String(rule), /each month a spouse is a full-time student or incapable of self-care/);
+    assert.match(String(rule), /at least the monthly minimum/);
+    assert.match(String(rule), /only one spouse in any month/);
+  }
+});
+
 test("P4-fed identification cases distinguish ODC ITINs, one joint CTC/ACTC SSN and two joint EITC SSNs", () => {
   const validTin = (id: string) => ["qualifying-ssn", "non-employment-ssn", "itin"].includes(id);
   const qualifyingSsn = (id: string) => id === "qualifying-ssn";
