@@ -1,13 +1,14 @@
-# A US state comparison in Provincial Tax Compare
+# Comparing US states and DC in Provincial Tax Compare
 
-Decision proposal for [issue #35][issue], 2 December 2026. Cover the 50 states, including Alaska and Hawaii.
-Exclude DC and the territories. Start with tax years **2025 and 2026**, the latest two in the Canadian app.
+Decision proposal for [issue #35][issue], 2 December 2026. Cover all 50 states, including Alaska and Hawaii, plus the
+District of Columbia (DC), for 51 jurisdictions. Exclude US territories. Start with tax years **2025 and 2026**,
+the latest two in the Canadian app.
 
 **Keep one repo and one offline page. Give each country its own tax engine, data and editor.** A US household
-can then enter wages once and compare states in a region. Use PolicyEngine US offline to check calculations.
+can then enter wages once and compare jurisdictions in a region. Use PolicyEngine US offline to check calculations.
 Pilot the editable model in California, Texas and New York. California supplies the first state–province pair.
 The three states exercise employee disability contributions, untaxed wages at the state level and graduated
-state income tax. Publish a state only when its engine supports the editable household for the offered year.
+state income tax. Publish a jurisdiction only when its engine supports the editable household for the offered year.
 [California SDI][sdi] · [Texas][tx] · [New York resident return][ny-return]
 
 ## Where the country boundary belongs
@@ -43,21 +44,22 @@ Have each engine return country, jurisdiction, year, currency, gross wages, sign
 coverage per entry (calculated, estimated, inapplicable or missing). The shell can select, sort and format
 results. The engines own tax, credits, rates and subtotals. Keep country-specific drafts and version the scenario
 link. Existing links without a country restore Canada. Keep the Canadian 148-household × 13-province goldens
-and one reference suite per year. Add a distinct US fixture namespace. [Test conventions][readme]
+and one reference suite per year. Keep US goldens separate, with 51 jurisdiction results per shared US household
+per year (102 across both years). [Test conventions][readme]
 
 ## What runs in the browser
 
 **Hand-written rules.** Use the repo's data/formula split. Store official year-specific amounts in US YAML and
 name the formula when its shape differs. Reuse US programs for common cases such as a state credit based on the
 federal earned income tax credit (EITC). Give exceptional rules their own programs. Compute at the entered wages,
-earner split, child ages and spending, including phase-outs. The cost is reading and testing each state's adjustments
-and credit ordering each year. “Exact” here means exact for the supported model and its inputs.
+earner split, child ages and spending, including phase-outs. The cost is reading and testing each jurisdiction's
+adjustments and credit ordering each year. “Exact” here means exact for the supported model and its inputs.
 A user-entered effective local rate can approximate a graduated levy, and itemized deductions remain outside scope.
 
 **PolicyEngine US.** Its Python model covers federal income tax and reports state income tax coverage for all
-50 states plus DC. It published an all-state 2025 update. Local rules include NYC, Yonkers and Philadelphia.
-Compare federal and state outputs from a pinned release, recording tax year and tax unit.
-Check user-entered rate calculations separately. Verify each state-year against its own forms.
+50 states plus DC. It published a nationwide 2025 update. Local rules include NYC, Yonkers and Philadelphia.
+Compare federal, state and DC outputs from a pinned release, recording tax year and tax unit.
+Check user-entered rate calculations separately. Verify each jurisdiction and year against its own forms.
 [Python package][pe] · [Nationwide coverage][pe-states] · [2025 update][pe-2025] · [Local rules][pe-local]
 
 This repo licenses code and data under MIT. PolicyEngine US uses GNU AGPL v3. Section 2 distinguishes running
@@ -68,8 +70,8 @@ licence and source-distribution decision. [Repo licence][mit] · [PolicyEngine l
 
 - **Precomputed households.** An upstream result table gives exact results only at the households it contains.
   Two independent pay fields make a general lookup expensive. Even one joint status × 101 pay levels per adult
-  × 4 child profiles × 50 states × 2 years gives 4,080,400 rows. Eight 4-byte amounts per row take about 131 MB
-  before compression, keys or other inputs.
+  × 4 child profiles × 51 jurisdictions × 2 years gives 4,162,008 rows. Eight 4-byte amounts per row take about
+  133 MB before compression, keys or other inputs.
   Interpolation across an EITC table step or payroll ceiling can change both the tax and the ordering. Snapping pay
   to a row changes the household. Use precomputed households only as regression fixtures. [IRS tables][1040]
 - **Reduced parameters plus executable rules (recommended).** Inline the rules and parameters needed for the
@@ -86,8 +88,9 @@ licence and source-distribution decision. [Repo licence][mit] · [PolicyEngine l
 
 In the pilot, compare raw and compressed HTML bytes, cold local-file startup and edit-to-chart time against the
 Canadian build on the same phone or throttled browser. Disconnect the network and change one spouse's pay by $1
-at a credit boundary. Verify the ledger against the worksheet. Record the effort per state-year, browser timings and tax
-discrepancies before funding the remaining states. Publish only state-years that pass with editable inputs.
+at a credit boundary. Verify the ledger against the worksheet. Record the effort per jurisdiction and year, browser
+timings and tax discrepancies before funding the remaining jurisdictions. Publish only those that pass
+with editable inputs.
 
 ## What the US estimate includes
 
@@ -98,7 +101,7 @@ and retirement scenarios. The scope test is a 0.1 percentage point change in a h
 the gap between jurisdictions. Apply that test to US omissions using worked households. [Canadian scope][scope]
 
 Call the first release **estimated yearly tax on a wage household**. Assume full-year residents who live and
-work in the same state, one ordinary private-sector covered job per earner, adults under 65, one US tax unit
+work in the same jurisdiction, one ordinary private-sector covered job per earner, adults under 65, one US tax unit
 and the federal standard deduction. Enter each earner's annual wages separately, assumed equal across income
 and payroll tax bases. Ask for adult and dependent ages and qualifying-child eligibility, plus owner/renter,
 taxable spending before sales tax and the owner's annual property tax bill. Show these assumptions with the result.
@@ -108,36 +111,40 @@ Explain which filing or income profiles the model supports before comparing tota
   schedule/table and applicable minimum tax. Include earned income credit (EITC), child tax credit (CTC) and
   refundable additional CTC. Reconcile refundable amounts once even when net tax is negative. [IRS
   instructions][1040] · [Minimum tax][amt]
-- **State income tax and credits.** Derive the state's base, deductions, exemptions and filing-unit treatment from
-  its resident form. Include material wage-household credits, including state EITC and child credits with their
+- **State and DC income tax and credits.** Use each jurisdiction's resident form for its base, deductions,
+  exemptions and filing-unit treatment. For DC, use the D-40 for individual income tax and refundable credits.
+  Include material wage-household credits, including state EITC and child credits with their
   own eligibility and refundability. Record a verified zero where wage income is untaxed. [California credit
-  booklet][ftb] · [State rate survey][tf]
+  booklet][ftb] · [DC Office of Tax and Revenue (OTR) D-40][dc-forms] · [State rate survey][tf]
 - **Employee FICA.** Apply the Social Security wage cap per worker, Medicare on covered wages and Additional
   Medicare on the filing unit's excess wages. Annual liability can differ from employer withholding. Exclude
   employer contributions. [SSA wage bases][ssa] · [IRS Medicare rules][fica]
 - **Other employee payroll taxes.** Inventory mandatory worker-paid contributions, including disability (SDI),
   paid family and medical leave (PFML), and unemployment or transit contributions where applicable. In Washington,
   include both PFML and the WA Cares long-term-care premium for covered workers. Apply each program's worker share,
-  wage base, caps and effective dates. [California SDI][sdi] · [Washington PFML][pfml] · [WA Cares][cares] ·
-  [Oregon transit][transit]
+  wage base, caps and effective dates. DC employers pay the full Paid Family Leave tax, so its contribution to the
+  employee tax total is zero. [DC Department of Employment Services (DOES)][dc-pfl] · [California SDI][sdi] ·
+  [Washington PFML][pfml] · [WA Cares][cares] · [Oregon transit][transit]
 - **Local income tax.** Accept separate county and city effective rates. The US engine multiplies each by the sum
   of the earners' annual gross wages before deductions. Show both amounts so the user can see what each adds.
-- **Sales tax.** The user enters one combined state and local rate. The engine applies it once to annual taxable
-  spending before sales tax (monthly spending × 12). The project collects neither state sales rates nor local rates at
-  launch. Purchases with special rates or exemptions can only be approximated through the spending and rate inputs.
-- **Property tax.** Owners enter an annual USD property-tax bill for the state being compared, after any relief
+  DC has no separate county or city income tax. Mark both lines inapplicable and omit those inputs for DC.
+  [Census of Governments][dc-gov]
+- **Sales tax.** Users in all 51 jurisdictions enter one combined sales tax rate. In DC, they enter the District rate.
+  The engine applies it once to annual taxable spending before sales tax (monthly spending × 12). Launch collects no
+  sales rates. The inputs can only approximate special rates or exemptions. [DC OTR sales tax][dc-sales]
+- **Property tax.** Owners enter an annual USD property-tax bill for the jurisdiction being compared, after any relief
   already on the bill. The engine includes it once. Renters have zero direct owner tax. An owner's blank bill is
   missing. This approach needs no property assessment, municipal rate or reference city.
 
-**User-supplied rates.** Store the three percentages separately for each US state and tax year in the household
-scenario and shared link. For all three fields, accept finite decimal percentages from 0 through 100 inclusive
+**User-supplied rates.** Store applicable percentages separately for each jurisdiction and tax year in the household
+scenario and shared link. For each rate field, accept finite decimal percentages from 0 through 100 inclusive
 (`1.25` means 1.25%). Reject malformed or out-of-range entries on edit and restore. Preserve explicit zero.
 Blank means “not entered”. With a positive base, a missing rate leaves that line and the full total incomplete.
 Show the calculated subtotal and exclude it from full-total rankings. With a zero base the engine returns zero
 for that line. Apply the same missing-value convention to the owner's bill and accept finite, nonnegative USD.
 
 Label the entered rates and bill **User-supplied** in the ledger and chart detail. Each rate's tooltip
-identifies it as user-supplied and shows the state, year, rate and base. For example, on $80,000 of wages a
+identifies it as user-supplied and shows the jurisdiction, year, rate and base. For example, on $80,000 of wages a
 1.25% county rate contributes $1,000. On $12,000 of annual taxable spending a 7.5% combined sales rate
 contributes $900. The engine validates inputs and returns the line amounts, provenance and completeness. The UI
 edits and formats them.
@@ -153,14 +160,14 @@ estimate if they are to count. The page cannot infer those liabilities from the 
 separate federal returns, multiple tax units, itemization (including the federal state and local tax deduction),
 self-employment, investments, pensions and special deductions for tips or overtime need more inputs.
 Defer gasoline excise, sales exemptions by spending category, individualized property relief, non-tax transfers
-such as SNAP and Medicaid, and insurance premiums. Keep a per-state/year coverage inventory. Estimate the impact
-of material exclusions in pilot households and identify them in the ledger. [IRS filing instructions][1040]
+such as SNAP and Medicaid, and insurance premiums. Keep a coverage inventory for each jurisdiction and year. Estimate
+the impact of material exclusions in pilot households and identify them in the ledger. [IRS filing instructions][1040]
 
 ## Comparing countries
 
 **Launch with a country toggle.** Canada opens its current province chart in CAD. The US opens the region containing
-the selected home state in USD. Switching restores each country's last household and selections. A combined
-63-column chart exceeds the mobile budget and implies that a difference in the two modelled totals is a tax saving.
+the selected home jurisdiction in USD. Switching restores each country's last household and selections. A combined
+64-column chart exceeds the mobile budget and implies that a difference in the two modelled totals is a tax saving.
 
 **Start the pair view with California and a Canadian province.** Model two alternative full-year residences for
 the same household. Use a profile both engines support. Enter wages per adult and taxable spending in a chosen
@@ -190,42 +197,45 @@ deductibles and copays require a plan and cannot be inferred from tax residence.
 the pair view. A future optional out-of-pocket budget could use the user's annual premiums and expenses below
 the tax comparison. [Health Canada][health-ca] · [HealthCare.gov][health-us] · [Canadian scope][scope]
 
-## Choosing states at 375 px
+## Choosing states and DC at 375 px
 
-Split the Census's 16-state South along division lines. South Atlantic is one division. South Central combines
-the East South Central and West South Central divisions. Excluding DC leaves eight South Atlantic
-states. Each group fits within the 13 columns already exercised by the Canadian phone chart. This is a count
-check. Verify touch, focus, negative labels and no sideways scroll at 375 and 430 px in both themes in the pilot.
+Split the Census South along division lines. South Atlantic contains eight states and DC, for nine jurisdictions.
+South Central combines the East South Central and West South Central divisions. The largest group has 13 columns,
+within the 15-column limit and the width already exercised by the Canadian phone chart. Verify touch, focus, negative
+labels and no sideways scroll at 375 and 430 px in both themes in the pilot.
 [Census regions and divisions][regions] · [Current chart-label test][chart-test]
 
-| Picker group | Census divisions | State postal abbreviations | Count | 375 px fit |
+| Picker group | Census divisions | US postal abbreviations | Count | 375 px fit |
 | --- | --- | --- | ---: | --- |
 | Northeast | New England, Middle Atlantic | CT MA ME NH NJ NY PA RI VT | 9 | Yes |
 | Midwest | East and West North Central | IA IL IN KS MI MN MO ND NE OH SD WI | 12 | Yes |
-| South Atlantic | South Atlantic, excluding DC | DE FL GA MD NC SC VA WV | 8 | Yes |
+| South Atlantic | South Atlantic | DC DE FL GA MD NC SC VA WV | 9 | Yes |
 | South Central | East and West South Central | AL AR KY LA MS OK TN TX | 8 | Yes |
 | West | Mountain, Pacific | AK AZ CA CO HI ID MT NM NV OR UT WA WY | 13 | Yes, same as Canada |
 
 Put a labelled region selector beside the US chart. Changing it filters displayed bars and preserves the
 household. Home and destination remain selectable nationally in the detail ledger. Keep two-letter axis labels
-and full names in the state selector, accessible names and tap/focus detail. Comparing the USPS state abbreviations
-with Canada Post's 13 province/territory symbols gives zero collisions (Nebraska is NE, New Brunswick is NB).
+and full names in the jurisdiction selector, accessible names and tap/focus detail. All 51 USPS abbreviations,
+including DC, are distinct from Canada Post's 13 province/territory symbols (Nebraska is NE, New Brunswick is NB).
 California's CA is also Canada's country code, so store qualified IDs such as `US-CA` and `CA-ON`.
 [USPS Appendix B][usps] · [Canada Post symbols][post]
 
-After the California–province pair ships, offer **Chosen states**. Save up to 13 states across regions per household.
-It answers “Texas, Florida or Washington?” directly. Defer “best of each region”. A five-bar winner chart
-can hide near ties, and a change in the assumed property bill can change the winner. If revisited, label the
-metric and user-supplied assumptions, compute across all eligible states, disclose missing coverage and show ties.
+After the California–province pair ships, offer **Chosen states and DC**. Save up to 13 jurisdictions across regions
+per household. It answers “Texas, Florida or Washington?” directly. Defer “best of each region”. A five-bar winner
+chart can hide near ties, and a change in the assumed property bill can change the winner. If revisited, label the
+metric and user-supplied assumptions, compute across eligible jurisdictions, disclose missing coverage and show ties.
 
 ## Yearly evidence and proposed issues
 
 Use 2025 final resident forms as the pilot baseline. For 2026 distinguish enacted parameters from projected
 ones and verify effective dates. Record any provisional continuity assumption with its derivation and
-`estimated: true`. Reconcile it when final forms appear. Add a US reference suite per year with each state's
-published top **wage** income tax rate (including verified zeros), measured apart from payroll, local tax and
-credit withdrawal. Cross-check against Tax Foundation's annual compilation. Use the IRS tax and EITC tables,
-the 2026 revenue procedure, SSA wage bases and state resident schedules/worksheets as independent expectations.
+`estimated: true`. Reconcile it when final forms appear. In each yearly US reference suite, check the published
+top **wage** income tax rate for all 51 jurisdictions, including verified zeros. Measure it apart from payroll,
+local tax and credit withdrawal. Cross-check against Tax Foundation's annual compilation. Use the IRS tax and EITC
+tables, the 2026 revenue procedure, SSA wage bases and state resident schedules/worksheets as independent expectations.
+For DC, check the top rate against OTR's rate schedule and derive worked cases from the D-40 for that tax year.
+[OTR income tax rates][dc-rates] · [D-40 forms and instructions][dc-forms]
+
 SSA's contribution and benefit base table lists **$176,100 for 2025** and **$184,500 for 2026** as the annual
 maximum earnings subject to Social Security tax per worker. [SSA contribution and benefit bases][ssa]
 
@@ -244,22 +254,23 @@ example in its PR. [2025 Form 1040][1040] · [2026 IRS adjustments][rp] · [Cali
 - **P2. Isolate Canadian results** (Complex, after P1). Add the Canadian adapter and shared build boundary,
   preserve legacy links and compare the rendered Canadian results against the base branch.
 - **P3. Define the US data contract** (Normal, after P1, parallel with P2). Define filing unit, dated
-  programs, per-state user inputs and coverage states.
+  programs, jurisdiction-specific user inputs and coverage states.
 - **P4. Collect federal and regional data in six issues per year** (Data, after P3). Run once for 2025 and once
-  for 2026. Collect national and state income tax, wage credits and payroll parameters with official cases.
+  for 2026. Collect federal, state and DC income tax, wage credits and payroll parameters with official cases.
 - **P5. Implement federal wage liability** (Normal, after P3 and federal pilot data). Compute income tax,
   credits and employee FICA, testing filing status, refundability and the per-worker cap.
-- **P6. Implement state income taxes and credits** (Normal, after P4 regional inputs and P5 outputs).
-  Split by distinct state rule families, including base adjustments and credit ordering.
-- **P7. Implement state payroll programs** (Normal, after P3 and P4 state inputs). Apply worker contributions
-  and exemptions, including SDI, PFML and WA Cares. Can run alongside P6 and P8.
+- **P6. Implement state and DC income taxes and credits** (Normal, after P4 regional inputs and P5 outputs).
+  Split by distinct rule families, including base adjustments and credit ordering.
+- **P7. Implement state and DC payroll rules** (Normal, after P3 and P4 regional inputs, parallel with P6 and P8).
+  Apply worker contributions and exemptions, including SDI, PFML and WA Cares. Verify the zero employee share for
+  DC paid leave.
 - **P8. Apply user-entered rates and bills** (Normal, after P3, parallel with P6–P7). Compute county and city
   tax on wages, sales tax on spending and owner tax from the annual bill. Test missing, zero and invalid values.
 
 For **each tax year**, create one “US [year] federal and integration” issue and five “US [year] [region]” issues
-using the chart groups. These issues satisfy the regional data split. P6–P8 deliberately divide engine work
-by rule family because multiple states use the same formulas. Each collector owns its region's state data
-and source extracts for that year. Collect national and regional inputs concurrently in separate
+using the chart groups. South Atlantic owns DC's inputs, OTR reference cases and DOES payroll evidence.
+P6–P8 divide engine work by rule family because multiple jurisdictions use the same formulas. Each collector owns
+its region's data and source extracts for that year. Collect national and regional inputs concurrently in separate
 worktrees. The federal collector merges the five branches, owns the year's source index and reference suite,
 and assembles the new yearly goldens after its programs land. Open one integrated data PR per year for cold
 review. Regional collectors flag unfamiliar state formulas for P6–P7 and provide official worked cases before
@@ -277,15 +288,16 @@ Stack the four P9 issues in order. Each branch owns one new interaction pattern 
 - **P9a. Switch countries** (Normal, after P2 and P5–P8). Add the country toggle and version
   scenario links. Test restoration of each draft and of older Canadian links.
 - **P9b. Edit a US wage household** (Complex, stacked on P9a). Enter earner wages, filing status, ages and
-  dependents. Verify that edits recalculate the selected state.
-- **P9c. Edit state-specific tax assumptions** (Normal, stacked on P9b, requires P8). Add county, city and sales
-  rate fields, taxable spending, tenure and owner bill. Test labels, validation and save/restore including zero.
+  dependents. Verify that edits recalculate the selected jurisdiction.
+- **P9c. Edit tax assumptions for a state or DC** (Normal, stacked on P9b, requires P8). Add county, city and sales
+  rate fields, taxable spending, tenure and owner bill. Test labels, validation and save/restore including zero. Check
+  that DC asks only for the sales rate among the three rate fields.
 - **P9d. Select a US region** (Normal, stacked on P9c). Filter the chart with the five agreed labels.
   Test keyboard and touch selection, focus and overflow at both phone widths.
-- **P10. Verify state-year publication** (Normal, after P9a–P9c for California and P4–P9d for other states).
-  Check editable inputs, references, negative totals, missing inputs and offline performance. Target all 100 state-years
-  and publish only those that pass. Once verified, California can advance to M4 while P9d and the other states'
-  checks proceed.
+- **P10. Verify each jurisdiction for publication** (Normal, after P9a–P9c for California and P4–P9d elsewhere).
+  Check editable inputs, references, negative totals, missing inputs and offline performance for all 102
+  jurisdiction-years. Publish only those that pass. Once verified, California can advance to M4 while P9d and
+  verification elsewhere proceed.
 
 ### M4. Ship the first state–province comparison
 
@@ -296,14 +308,14 @@ Stack the four P9 issues in order. Each branch owns one new interaction pattern 
 
 ### M5. Add the cross-region shortlist
 
-- **P13. Choose states across regions** (Normal, after P12 ships). Save a shortlist from any published region
+- **P13. Choose states and DC across regions** (Normal, after P12 ships). Save a shortlist from any published region
   and verify both phone widths.
 
 ## Recorded product decisions
 
-1. Editable household inputs are required for every published state. Withhold any state-year that cannot support them.
-2. The user supplies county and city income rates, a combined sales rate and any owner property bill. The engine
-   applies the entries. Launch includes no local tax dataset.
+1. Editable household inputs are required for every published jurisdiction. Withhold any year it cannot support.
+2. The user supplies applicable county and city income rates, a combined sales rate and any owner property bill.
+   The engine applies the entries. Launch includes no local tax dataset.
 3. Ship the state–province pair first, starting with California and a Canadian province. Add the cross-region
    shortlist afterward.
 4. The region names are Northeast, Midwest, South Atlantic, South Central and West.
@@ -342,6 +354,11 @@ Stack the four P9 issues in order. Each branch owns one new interaction pattern 
 [cares]: https://wacaresfund.wa.gov/employers
 [pfml]: https://paidleave.wa.gov/employer-roles-responsibilities/
 [transit]: https://www.oregon.gov/dor/programs/businesses/Pages/statewide-transit-tax.aspx
+[dc-forms]: https://otr.cfo.dc.gov/page/individual-income-tax-forms
+[dc-rates]: https://otr.cfo.dc.gov/page/dc-individual-and-fiduciary-income-tax-rates
+[dc-sales]: https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes
+[dc-pfl]: https://does.dc.gov/page/about-dc-office-paid-family-leave
+[dc-gov]: https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf#page=69
 [ny-return]: https://www.tax.ny.gov/forms/current-forms/it/it201i.htm
 [ny]: https://www.tax.ny.gov/pit/file/nyc_yonkers_residents.htm
 [md]: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf
