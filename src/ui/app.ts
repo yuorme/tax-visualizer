@@ -168,8 +168,6 @@ const closest = <T extends Element = HTMLElement>(t: EventTarget | null, sel: st
 const money = (n: number) => (Math.round(n) < 0 ? "−$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-CA");
 const pct = (n: number, d = 1) => `${(n * 100).toFixed(d)}%`;
 const rateFmt = (r: number) => `${+(r * 100).toFixed(2)}%`;
-/** Property rates use the notes' decimal-safe rounding, so both surfaces show the same figure (#87). */
-const propRateFmt = (r: number) => `${roundPercent(r, 2)}%`;
 const NAMES = ["You", "Partner"];
 
 type Metric = "pct" | "usd";
@@ -558,6 +556,16 @@ const rowFor = (res: Row[], c: string) =>
     `result for ${c}`,
   );
 const propRate = (c: string) => propertyRate(prov(c).d, inputs());
+function propertyPercent(rate: number, places: number, code?: string): number {
+  if (code === home && propOverride !== null) {
+    // Older overrides used percent / 100. Recover a decimal tie when that division exactly gives the stored rate.
+    const scale = 10 ** places;
+    const half = (Math.floor(rate * 100 * scale) + 0.5) / scale;
+    if (half / 100 === rate) rate = Number(`${half}e-2`);
+  }
+  return roundPercent(rate, places);
+}
+const propRateFmt = (r: number, code?: string) => `${propertyPercent(r, 2, code)}%`;
 const pct2 = (r: number) => `${(r * 100).toFixed(2)}%`; // payroll rates shown to two decimals, e.g. 4.95%
 const me = () => people[active];
 const portfolioOf = (i: number) => portfolios[i] ?? null;
@@ -1051,7 +1059,7 @@ function segTip(p: ProvView, r: Result, c: Seg) {
     sub =
       p.c === home && hasPropertyBill()
         ? `${money(r.property)} annual property tax (your bill)`
-        : `${propRateFmt(r.propRate)} on a ${money(ownedValue())} home${p.c === home && propOverride != null ? " (your rate)" : ` (${p.d.propertyTax.city} rate)`}`;
+        : `${propRateFmt(r.propRate, p.c)} on a ${money(ownedValue())} home${p.c === home && propOverride != null ? " (your rate)" : ` (${p.d.propertyTax.city} rate)`}`;
   } else if (c === "g") {
     sub = `${fuelParts(p, r)}, averaged over ${YEAR}`;
   } else if (c === "c") {
@@ -1630,7 +1638,7 @@ async function renderPage(revision: number) {
   $<HTMLInputElement>("pr-rate").disabled = hasPropertyBill();
   $<HTMLButtonElement>("pr-reset").disabled = hasPropertyBill();
   if (document.activeElement !== $("pr-rate"))
-    $<HTMLInputElement>("pr-rate").value = String(roundPercent(propRate(home), 3));
+    $<HTMLInputElement>("pr-rate").value = String(propertyPercent(propRate(home), 3, home));
   $("pr-note").textContent =
     propOverride != null
       ? `Your rate (${prov(home).d.propertyTax.city} is ${propRateFmt(prov(home).d.propertyTax.rate)})`
@@ -1915,7 +1923,7 @@ function renderDetail(res: Row[], order: Row[], showGisAllowance: boolean, hasVi
       : "") +
     (ownedValue() > 0 || hasPropertyBill()
       ? row(
-          `Property tax <small class="result-annotation">(${hasPropertyBill() ? "your bill" : propRateFmt(hr.propRate)} vs ${propRateFmt(dr.propRate)})</small>`,
+          `Property tax <small class="result-annotation">(${hasPropertyBill() ? "your bill" : propRateFmt(hr.propRate, home)} vs ${propRateFmt(dr.propRate, dest)})</small>`,
           hr.property,
           dr.property,
         )

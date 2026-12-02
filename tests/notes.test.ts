@@ -1,10 +1,8 @@
 // The page notes and tooltips are built from the year's data: they render for every year, cover every info button
 // that asks for them, and change when a data value changes.
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import test from "node:test";
-import { chromium } from "playwright";
 import { listYears, loadYear } from "../src/data/load.ts";
 import type { YearData } from "../src/data/schema.ts";
 import { DEFAULT_INCOME, spendEst } from "../src/ui/defaults.ts";
@@ -346,41 +344,6 @@ for (const year of listYears())
       assert.ok(text.includes(`${city} ${roundPercent(p.propertyTax.rate, 2).toFixed(2)}%`), `${year} ${city}`);
     }
   });
-
-test("the property-rate field, comparison and breakdown round the edited home rate at their own precision", async () => {
-  // Build from this checkout so an older dist/index.html cannot mask a regression in app.ts.
-  execFileSync(process.execPath, ["--import", "tsx", "scripts/build.ts"], { cwd: new URL("..", import.meta.url) });
-  await using browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1280, height: 1000 }, reducedMotion: "reduce" });
-  await page.goto(new URL("../dist/index.html", import.meta.url).href);
-  await page.selectOption("#tax-year", "2026");
-  await page.selectOption("#home", "NS");
-  await page.selectOption("#compare-dest", "NT");
-  await page.click("#tab-home");
-  await page.click("#advanced-level");
-  await page.fill("#hv", "500000");
-
-  const settle = () => page.waitForFunction(() => document.body.dataset.calculating === "false");
-  const comparison = page.getByRole("cell", { name: /^Property tax \(/ });
-  await settle();
-  assert.equal(await comparison.textContent(), "Property tax (1.14% vs 0.96%)");
-
-  const field = page.getByRole("textbox", { name: "Municipal rate" });
-  for (const [typed, shown, summary] of [
-    ["1.2345", "1.235", "1.23%"],
-    ["1.004999999999", "1.005", "1%"],
-    ["1.005", "1.005", "1.01%"],
-  ]) {
-    await field.fill(typed);
-    await field.blur();
-    await settle();
-    assert.equal(await field.inputValue(), shown, `${typed}% in the field`);
-    assert.equal(await comparison.textContent(), `Property tax (${summary} vs 0.96%)`, `${typed}% in the comparison`);
-    await page.click("#col-NS .stack .h");
-    const tooltip = page.locator("#tip .t-sub").first();
-    assert.equal(await tooltip.textContent(), `${summary} on a $500,000 home (your rate).`, `${typed}% in the tooltip`);
-  }
-});
 
 test("rough property tax placeholders are listed apart and flagged in the tooltip", () => {
   // Synthetic: no current year has a rough rate, so two territories are made placeholders to keep the wording covered.

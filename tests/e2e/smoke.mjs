@@ -430,6 +430,68 @@ const PROPERTY_STEPS = [
       return problems;
     },
   ],
+  [
+    "municipal rates round consistently after editing, restoring a local save and opening a share link",
+    async p => {
+      await p.selectOption("#tax-year", "2026");
+      await p.selectOption("#home", "NS");
+      await p.selectOption("#compare-dest", "NT");
+      await openTab(p, "home", "advanced");
+      await type(p, "#hv", "500000");
+      const comparison = p.getByRole("cell", { name: /^Property tax \(/ });
+      await settle(p);
+      assert.equal(await comparison.textContent(), "Property tax (1.14% vs 0.96%)");
+
+      async function checkRate(when, field, summary) {
+        await settle(p);
+        assert.equal(await p.inputValue("#pr-rate"), field, `${when}: municipal rate field`);
+        assert.equal(await comparison.textContent(), `Property tax (${summary} vs 0.96%)`, `${when}: comparison`);
+        await p.click("#col-NS .stack .h");
+        assert.equal(
+          await p.locator("#tip .t-sub").first().textContent(),
+          `${summary} on a $500,000 home (your rate).`,
+          `${when}: breakdown tooltip`,
+        );
+      }
+
+      for (const [entered, field, summary] of [
+        ["1.2345", "1.235", "1.23%"],
+        ["1.004999999999", "1.005", "1%"],
+      ]) {
+        await type(p, "#pr-rate", entered);
+        await checkRate(`entered ${entered}%`, field, summary);
+      }
+
+      for (const [entered, field, summary] of [
+        ["1.005", "1.005", "1.01%"],
+        ["0.5005", "0.501", "0.5%"],
+      ]) {
+        await type(p, "#pr-rate", entered);
+        await checkRate(`entered ${entered}%`, field, summary);
+        // Both older saves and older share links encoded the result of this binary division.
+        const legacyRate = Number(entered) / 100;
+        await p.evaluate(rate => {
+          const state = JSON.parse(localStorage.getItem("taxcmp"));
+          state.propOverride = rate;
+          localStorage.setItem("taxcmp", JSON.stringify(state));
+          history.replaceState(null, "", location.pathname);
+        }, legacyRate);
+        await p.reload();
+        await openTab(p, "home", "advanced");
+        await checkRate(`restored ${entered}% from local storage`, field, summary);
+
+        await p.evaluate(rate => {
+          const params = new URLSearchParams(location.hash.slice(1));
+          params.set("propOverride", JSON.stringify(rate));
+          localStorage.removeItem("taxcmp");
+          history.replaceState(null, "", `#${params}`);
+        }, legacyRate);
+        await p.reload();
+        await openTab(p, "home", "advanced");
+        await checkRate(`restored ${entered}% from a share link`, field, summary);
+      }
+    },
+  ],
 ];
 
 // Unit toggles never rewrite canonical driving amounts, even when the displayed conversion is rounded.
