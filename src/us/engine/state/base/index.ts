@@ -8,132 +8,120 @@ import { rules as southAtlantic } from "./regions/sa/index.ts";
 import { rules as southCentral } from "./regions/sc/index.ts";
 import { rules as west } from "./regions/w/index.ts";
 import { CoverageError, covered, makeBase, requireElection } from "./shared.ts";
-import type { StateBaseCandidate, StateBaseOptions, StateBaseRegistry } from "./types.ts";
+import type {
+  BaseRuleContext,
+  StateBaseCandidate,
+  StateBaseFormula,
+  StateBaseOptions,
+  StateBaseRegistry,
+  StateBaseRuleWithCandidates,
+} from "./types.ts";
 
 export type {
   BaseRuleContext,
   StateBaseCandidate,
+  StateBaseFormula,
   StateBaseOptions,
   StateBaseRegistry,
   StateBaseRule,
+  StateBaseRuleWithCandidates,
 } from "./types.ts";
+
+function verifiedZero(input: StateBaseInput): readonly StateTaxBase[] {
+  requireElection(input.elections.state, ["no-deduction"]);
+  if (input.federalTaxSubtraction !== 0) {
+    throw new CoverageError("federalTaxSubtraction", "No federal subtraction for a verified-zero base");
+  }
+  return [makeBase(input, { adjustedGrossIncome: 0, additions: 0, subtractions: 0, deduction: 0, exemptions: 0 })];
+}
 
 export function createStateBaseCalculator(...registries: readonly StateBaseRegistry[]) {
   const registry: Record<string, StateBaseRegistry[string]> = Object.create(null);
+  registry["verified-zero"] = ({ input }) => verifiedZero(input);
   for (const rules of registries) {
     for (const [id, rule] of Object.entries(rules)) {
       if (Object.hasOwn(registry, id)) throw new Error(`Duplicate state base formula: ${id}`);
       registry[id] = rule;
     }
   }
-  return (input: StateBaseInput, options: StateBaseOptions = {}): Covered<readonly StateTaxBase[]> =>
+  function resolve(input: StateBaseInput, options: StateBaseOptions) {
+    validateWorkerIds(input.filingUnit, input.workers);
+    if (input.pass !== input.federal.pass || (input.pass === "preliminary" && input.federalTaxSubtraction !== 0)) {
+      throw new CoverageError(
+        "pass",
+        "State and federal passes must agree; preliminary federal subtraction must be zero",
+      );
+    }
+    const set = input.data.incomeTax.base;
+    if (set.status === "missing") throw new CoverageError("incomeTax.base", set.reason);
+    if (set.status === "inapplicable") {
+      if (options.filing === "separate-on-one-return" || options.deductionAllocation) {
+        throw new CoverageError("incomeTax.base", "No filing election or federal subtraction for an inapplicable base");
+      }
+      return { bases: verifiedZero(input) };
+    }
+    const programs = set.programs.filter(p => p.filingStatuses.includes(input.filingUnit.filingStatus));
+    const bases: { program: BaseRuleContext["program"]; rule: StateBaseFormula | StateBaseRuleWithCandidates }[] = [];
+    for (const program of programs) {
+      if (
+        program.effective.from !== `${input.data.year}-01-01` ||
+        program.effective.through !== `${input.data.year}-12-31`
+      ) {
+        throw new CoverageError(program.id, "Partial-year state base programs are unsupported");
+      }
+      const rule = registry[program.program];
+      if (!rule) throw new CoverageError(program.program, "Unsupported state base program");
+      if (rule !== "component") bases.push({ program, rule });
+    }
+    if (bases.length !== 1) throw new CoverageError("incomeTax.base", "Expected exactly one applicable base rule");
+    if (options.filing === "separate-on-one-return" && typeof bases[0].rule === "function") {
+      throw new CoverageError("filing", "Separate on one return is not permitted by these programs");
+    }
+    if (options.deductionAllocation && options.filing !== "separate-on-one-return") {
+      throw new CoverageError("deductionAllocation", "Spouse allocation requires separate filing on one return");
+    }
+    const context: BaseRuleContext = { input, options, programs, program: bases[0].program };
+    return { rule: bases[0].rule, context };
+  }
+
+  const calculate = (input: StateBaseInput, options: StateBaseOptions = {}): Covered<readonly StateTaxBase[]> =>
     covered(() => {
-      validateWorkerIds(input.filingUnit, input.workers);
-      if (input.pass !== input.federal.pass || (input.pass === "preliminary" && input.federalTaxSubtraction !== 0)) {
-        throw new CoverageError(
-          "pass",
-          "State and federal passes must agree; preliminary federal subtraction must be zero",
-        );
-      }
-      const set = input.data.incomeTax.base;
-      if (set.status === "missing") throw new CoverageError("incomeTax.base", set.reason);
-      if (set.status === "inapplicable") {
-        requireElection(input.elections.state, ["no-deduction"]);
-        if (options.filing === "separate-on-one-return" || input.federalTaxSubtraction !== 0) {
-          throw new CoverageError(
-            "incomeTax.base",
-            "No filing election or federal subtraction for an inapplicable base",
-          );
-        }
-        return [
-          makeBase(input, { adjustedGrossIncome: 0, additions: 0, subtractions: 0, deduction: 0, exemptions: 0 }),
-        ];
-      }
-      const programs = set.programs.filter(p => p.filingStatuses.includes(input.filingUnit.filingStatus));
-      const bases = [];
-      let allowsSeparate = false;
-      for (const program of programs) {
-        if (
-          program.effective.from !== `${input.data.year}-01-01` ||
-          program.effective.through !== `${input.data.year}-12-31`
-        ) {
-          throw new CoverageError(program.id, "Partial-year state base programs are unsupported");
-        }
-        const rule = registry[program.program];
-        if (!rule) throw new CoverageError(program.program, "Unsupported state base program");
-        if (typeof rule === "function") bases.push({ program, rule });
-        if (rule === "separate-on-one-return") allowsSeparate = true;
-      }
-      if (bases.length !== 1) throw new CoverageError("incomeTax.base", "Expected exactly one applicable base rule");
-      if (options.filing === "separate-on-one-return" && !allowsSeparate) {
-        throw new CoverageError("filing", "Separate on one return is not permitted by these programs");
-      }
-      if (options.deductionAllocation && options.filing !== "separate-on-one-return") {
-        throw new CoverageError("deductionAllocation", "Spouse allocation requires separate filing on one return");
-      }
-      return bases[0].rule({ input, options, programs, program: bases[0].program });
+      const resolved = resolve(input, options);
+      if (resolved.bases) return resolved.bases;
+      const formula = typeof resolved.rule === "function" ? resolved.rule : resolved.rule.calculate;
+      return formula(resolved.context);
     });
+
+  const candidates = (
+    input: StateBaseInput,
+    options: Omit<StateBaseOptions, "filing" | "deductionAllocation"> = {},
+  ): Covered<Iterable<StateBaseCandidate>> =>
+    covered(() => {
+      const resolved = resolve(input, options);
+      if (resolved.bases) return [{ filing: "federal-unit", bases: resolved.bases }];
+      if (typeof resolved.rule === "function") {
+        return [{ filing: "federal-unit", bases: resolved.rule(resolved.context) }];
+      }
+      return resolved.rule.candidates(resolved.context);
+    });
+
+  return Object.assign(calculate, { candidates });
 }
 
 const registries = [pilotRules, west, southCentral, northeast, southAtlantic, midwest];
-const separatePrograms = new Set(
-  registries.flatMap(registry =>
-    Object.entries(registry)
-      .filter(([, rule]) => rule === "separate-on-one-return")
-      .map(([id]) => id),
-  ),
-);
 
 /** One P3 candidate, preserving its federal/state deduction pair; default filing follows the federal unit. */
 export const calculateStateBase = createStateBaseCalculator(...registries) satisfies StateBaseCalculator;
 
-/**
- * P8b scores each group as one return, running P6b for each base and reconciling credits once.
- * Lazy whole-dollar allocations preserve table-bin discontinuities; equal shares alone are not an optimizer.
- */
-export function stateBaseCandidates(
-  input: StateBaseInput,
-  options: Omit<StateBaseOptions, "filing" | "deductionAllocation"> = {},
-): Covered<Iterable<StateBaseCandidate>> {
-  const joint = calculateStateBase(input, options);
-  if (joint.status === "incomplete") return joint;
-  const set = input.data.incomeTax.base;
-  const allowsSeparate =
-    set.status === "available" &&
-    set.programs.some(p => p.filingStatuses.includes(input.filingUnit.filingStatus) && separatePrograms.has(p.program));
-  if (!allowsSeparate) return { status: "complete", value: [{ filing: "federal-unit", bases: joint.value }] };
-  const separate = calculateStateBase(input, { ...options, filing: "separate-on-one-return" });
-  if (separate.status === "incomplete") return separate;
-  const total = separate.value.reduce((s, base) => s + base.deduction, 0);
-  return {
-    status: "complete",
-    value: {
-      *[Symbol.iterator]() {
-        yield { filing: "federal-unit" as const, bases: joint.value };
-        for (let first = 0; first <= total; first++) {
-          const allocation = [first, total - first];
-          yield {
-            filing: "separate-on-one-return" as const,
-            bases: separate.value.map((base, i) => ({
-              ...base,
-              deduction: allocation[i],
-              taxableIncome: Math.max(
-                0,
-                base.adjustedGrossIncome - base.federalTaxSubtraction - base.exemptions - allocation[i],
-              ),
-            })),
-          };
-        }
-      },
-    },
-  };
-}
+/** P8b scores each rule-supplied group as one return and reconciles its credits once. */
+export const stateBaseCandidates = calculateStateBase.candidates;
 
 export const stateBaseCoverage = {
   assumptions: [
     "Ordinary full-year private-sector wage households; no nonwage additions/subtractions, business deductions, or unrepresented disability/dependent-taxpayer facts.",
     "Dependent exemption qualification is attested by CTC or other-dependent eligibility flags; EITC qualification alone is insufficient.",
-    "Mortgage interest is already state-eligible acquisition-debt interest; NY gifts are already eligible current-year cash gifts within its pre-TCJA AGI limit, without carryovers.",
+    "Mortgage interest is already state-eligible acquisition-debt interest; NY gifts are current-year eligible cash gifts without carryovers, within its pre-TCJA AGI limit where section 615(a) applies.",
+    "NY section 615(g) uses current IRC charitable parameters supplied through options.federalData under either federal election; positive high-income gifts without that data report a coverage gap.",
     "NY IT-196 line 5 uses the supplied uncapped itemizedIncomeOrSalesTax payment, or assumes zero when omitted; never reconstruct it from capped federal SALT.",
     "DC Calculation F uses the separate-filing threshold on combined D-40 AGI for separate-on-one-return filing, then allocates the single line 18 deduction under Calculation J.",
     "DC combined-return credits belong to the first returned unit and must be reconciled once at return level; splitting bases does not duplicate federal credits or dependents.",

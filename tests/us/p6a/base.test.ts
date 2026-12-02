@@ -16,7 +16,7 @@ import { assertExpected, complete, data, type GoldenCase, inputFor } from "./hel
 const golden: GoldenCase[] = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "golden.json"), "utf8"));
 for (const c of golden) {
   test(`P6a independent golden: ${c.id}`, () =>
-    assertExpected(complete(calculateStateBase(inputFor(c), c.options)), c.expected));
+    assertExpected(complete(calculateStateBase(inputFor(c), { federalData: data.federal, ...c.options })), c.expected));
 }
 
 const shapes: {
@@ -146,6 +146,7 @@ test("Schedule S enumerates every whole-dollar allocation, without duplicating t
       continue;
     }
     assert.equal(candidate.bases.length, 2);
+    for (const base of candidate.bases) assert.equal(base.taxableIncome, 70000 - base.deduction);
     assert.equal(
       candidate.bases.reduce((s, b) => s + b.deduction, 0),
       30000,
@@ -167,6 +168,77 @@ test("Schedule S enumerates every whole-dollar allocation, without duplicating t
     [...complete(stateBaseCandidates(inputFor({ jurisdiction: "US-NY", wages: [70000, 70000] })))].length,
     1,
   );
+});
+
+test("Calculation F floors the unprotected balance before restoring protected medical", () => {
+  for (const medical of [0, 150000]) {
+    const input = inputFor({
+      jurisdiction: "US-DC",
+      wages: [500000, 500000],
+      federalElection: "itemized-income-tax",
+      stateElection: "itemized",
+      medical,
+      options: { itemizedIncomeOrSalesTax: 10000 },
+    });
+    const deduction = medical === 0 ? 0 : 75000;
+    assertExpected(complete(calculateStateBase(input)), [{ deduction, taxableIncome: 1000000 - deduction }]);
+    const candidates = [...complete(stateBaseCandidates(input))];
+    assert.equal(candidates.length, deduction + 2);
+    assertExpected(candidates[1].bases, [
+      { deduction: 0, taxableIncome: 500000 },
+      { deduction, taxableIncome: 500000 - deduction },
+    ]);
+  }
+});
+
+test("NY's high-income allowance applies the current charitable floor under either federal election", () => {
+  for (const federalElection of ["standard", "itemized-income-tax"] as const) {
+    const input = inputFor({
+      jurisdiction: "US-NY",
+      wages: [10000000],
+      stateElection: "itemized",
+      federalElection,
+      gifts: 20000,
+    });
+    const [base] = complete(calculateStateBase(input, { federalData: data.federal }));
+    assert.equal(base.deduction, 0);
+    assert.equal(base.taxableIncome, 10000000);
+    assert.equal(Object.hasOwn(base.returnLines, "itemizedLine46"), false);
+  }
+});
+
+test("every asymmetric Schedule S candidate recomputes each spouse's taxable income and zero floor", () => {
+  for (const wages of [
+    [90000, 10000],
+    [100000, 0],
+  ]) {
+    let splitCount = 0;
+    for (const candidate of complete(stateBaseCandidates(inputFor({ jurisdiction: "US-DC", wages })))) {
+      if (candidate.filing === "federal-unit") continue;
+      const [first, second] = candidate.bases;
+      assert.equal(first.deduction, splitCount);
+      assert.equal(first.taxableIncome, wages[0] - splitCount);
+      assert.equal(second.taxableIncome, Math.max(0, wages[1] - 30000 + splitCount));
+      splitCount++;
+    }
+    assert.equal(splitCount, 30001);
+  }
+});
+
+test("NY high-income gifts require current federal parameters, while ordinary state rules remain independent", () => {
+  const input = inputFor({ jurisdiction: "US-NY", wages: [1000001], stateElection: "itemized", gifts: 20000 });
+  assert.equal(calculateStateBase(input).status, "incomplete");
+  assertExpected(complete(calculateStateBase(input, { federalData: data.federal })), [{ deduction: 7500 }]);
+  const altered = structuredClone(data.federal);
+  if (altered.incomeTax.status !== "available") throw new Error("fixture");
+  const p = altered.incomeTax.programs.find(p => p.program === "us-federal-itemized-deductions-v1");
+  if (!p) throw new Error("fixture");
+  const charity = p.params.charity;
+  if (typeof charity !== "object" || !("fields" in charity)) throw new Error("fixture");
+  const floor = charity.fields["itemized-agi-floor-rate"];
+  if (typeof floor !== "object" || !("value" in floor)) throw new Error("fixture");
+  floor.value = 0.01;
+  assertExpected(complete(calculateStateBase(input, { federalData: altered })), [{ deduction: 5000 }]);
 });
 
 test("new regional registries add rules without mutating shared registration; collisions fail", () => {

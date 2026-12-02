@@ -1,5 +1,6 @@
 import type { StateTaxBase } from "../../../contracts/stages.ts";
 import type { StateFilingStatus } from "../../../contracts/values.ts";
+import { program as federalProgram } from "../../federal/parameters.ts";
 import {
   amount,
   byStatus,
@@ -10,6 +11,7 @@ import {
   federalLines,
   finiteAmount,
   flag,
+  group,
   limitedItemized,
   makeBase,
   medicalExpenses,
@@ -17,7 +19,7 @@ import {
   positive,
   requireElection,
 } from "./shared.ts";
-import type { BaseRuleContext, StateBaseRegistry } from "./types.ts";
+import type { BaseRuleContext, StateBaseCandidate, StateBaseRegistry } from "./types.ts";
 
 const conforming = { section125: true, traditional401k: true, roth401k: false };
 const suffix: Record<StateFilingStatus, string> = {
@@ -98,8 +100,26 @@ function newYork({ input, program, programs, options }: BaseRuleContext): readon
   const q = itemized.params;
   const agi = federalLines(input).adjustedGrossIncome;
   const medical = Math.round(excess(medicalExpenses(input), (agi * number(q, "medical-floor", "percent")) / 100));
-  // The common-case gifts are already eligible under the state's pre-TCJA cash-gift rules.
-  const charity = Math.round(amount(input.quantities.annualCharitableGifts, "gifts"));
+  // Section 615(a) retains pre-TCJA rules; section 615(g) instead uses the current IRC 170 allowance.
+  const charityOnly = income.adjustedGrossIncome > number(q, "charity-only-over", "USD/year");
+  let allowedGifts = amount(input.quantities.annualCharitableGifts, "gifts");
+  if (charityOnly && allowedGifts > 0) {
+    if (!options.federalData) throw new CoverageError("federalData", "Current IRC charitable parameters required");
+    const charitable = group(
+      federalProgram(
+        options.federalData,
+        "incomeTax",
+        "us-federal-itemized-deductions-v1",
+        input.filingUnit.filingStatus,
+      ).params.charity,
+      "charity",
+    );
+    allowedGifts = excess(
+      Math.min(allowedGifts, agi * number(charitable, "cash-agi-ceiling-rate", "fraction")),
+      agi * number(charitable, "itemized-agi-floor-rate", "fraction"),
+    );
+  }
+  const charity = Math.round(allowedGifts);
   const tax = Math.round(finiteAmount(options.itemizedIncomeOrSalesTax ?? 0, "itemizedIncomeOrSalesTax"));
   const total =
     medical +
@@ -147,20 +167,19 @@ function newYork({ input, program, programs, options }: BaseRuleContext): readon
             ) * firstReduction,
           )
         : Math.round((line45 * number(q, "maximum-regular-reduction", "percent")) / 100);
-  const deduction =
-    income.adjustedGrossIncome > number(q, "charity-only-over", "USD/year")
-      ? Math.round(
-          (charity *
-            number(
-              q,
-              income.adjustedGrossIncome > number(q, "charity-second-over", "USD/year")
-                ? "charity-allowed-second"
-                : "charity-allowed-first",
-              "percent",
-            )) /
-            100,
-        )
-      : line45 - line46;
+  const deduction = charityOnly
+    ? Math.round(
+        (charity *
+          number(
+            q,
+            income.adjustedGrossIncome > number(q, "charity-second-over", "USD/year")
+              ? "charity-allowed-second"
+              : "charity-allowed-first",
+            "percent",
+          )) /
+          100,
+      )
+    : line45 - line46;
   return [
     makeBase(
       input,
@@ -174,7 +193,7 @@ function newYork({ input, program, programs, options }: BaseRuleContext): readon
         itemizedLine41Ratio: ratio,
         itemizedLine41: line41,
         itemizedLine45: line45,
-        itemizedLine46: line46,
+        ...(charityOnly ? {} : { itemizedLine46: line46 }),
       },
     ),
   ];
@@ -213,7 +232,8 @@ function district({ input, program, programs, options }: BaseRuleContext): reado
       byStatus(p, "itemized-phaseout-threshold", split ? "married-filing-separately" : input.filingUnit.filingStatus),
       number(p, "itemized-phaseout-rate", "percent") / 100,
     );
-    deduction = limited.deduction;
+    // Calculation F m floors the unprotected balance; n restores protected expenses afterward.
+    deduction = medical + excess(total - medical, limited.reduction);
     returnLines = { itemizedBeforeLimitation: total, itemizedReduction: limited.reduction, medicalDeduction: medical };
   }
   const combined = makeBase(
@@ -264,10 +284,37 @@ function district({ input, program, programs, options }: BaseRuleContext): reado
   }));
 }
 
+function districtCandidates(context: BaseRuleContext): Iterable<StateBaseCandidate> {
+  const joint = district(context);
+  const allowsSeparate = context.programs.some(p => p.program === "dc-separate-on-combined-return-calculation-j-v1");
+  if (!allowsSeparate) return [{ filing: "federal-unit", bases: joint }];
+  const separate = district({ ...context, options: { ...context.options, filing: "separate-on-one-return" } });
+  const total = separate.reduce((sum, base) => sum + base.deduction, 0);
+  return {
+    *[Symbol.iterator]() {
+      yield { filing: "federal-unit" as const, bases: joint };
+      for (let first = 0; first <= total; first++) {
+        const allocation = [first, total - first];
+        yield {
+          filing: "separate-on-one-return" as const,
+          bases: separate.map((base, i) => ({
+            ...base,
+            deduction: allocation[i],
+            taxableIncome: Math.max(
+              0,
+              base.adjustedGrossIncome - base.federalTaxSubtraction - base.exemptions - allocation[i],
+            ),
+          })),
+        };
+      }
+    },
+  };
+}
+
 export const pilotRules: StateBaseRegistry = {
   "ca-resident-base": california,
   "ny-wage-base": newYork,
   "ny-itemized": "component",
-  "dc-resident-base-2026-v1": district,
-  "dc-separate-on-combined-return-calculation-j-v1": "separate-on-one-return",
+  "dc-resident-base-2026-v1": { calculate: district, candidates: districtCandidates },
+  "dc-separate-on-combined-return-calculation-j-v1": "component",
 };

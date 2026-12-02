@@ -49,11 +49,27 @@ The production entry point imports all five empty regional `rules` registries no
 1. Add files only inside the owned `regions/<r>/` folder and export their program-ID mappings from `index.ts`.
 2. A rule function receives `BaseRuleContext`: the input, options, selected program and applicable programs.
    Return the P3 bases, using `shared.ts` for common arithmetic. Register by `program`, never jurisdiction/year.
-3. A companion consumed by a primary rule maps to `"component"`. A Calculation-J-style companion maps to
-   `"separate-on-one-return"`. Exactly one primary rule must apply. Registration collisions fail immediately.
-4. Keep new regional fixtures and independently calculated goldens in the regional issue's owned test folder.
-   `createStateBaseCalculator(registry)` supports isolated regional testing; production registration requires
-   no shared-file edits. Report required shared-rule changes to the orchestrator.
+3. A primary with filing alternatives registers `{ calculate, candidates }`. `calculate(context)` handles
+   one explicitly requested arrangement and rejects illegal filing/allocation facts. `candidates(context)`
+   supplies the complete legal iterable for that federal/state deduction pair, including ordinary filing.
+   It may return two fixed groups, income-prorated groups, or a lazy allocation search, as its law requires.
+   Validate eagerly before returning an iterable; coverage gaps must stay inside the public `Covered` result.
+   No companion program or whole-dollar enumeration is required. A consumed companion maps to `"component"`.
+   Exactly one primary must apply; duplicate registrations still fail immediately.
+4. `createStateBaseCalculator(registry)` returns the ordinary calculator plus `.candidates(input, options?)`
+   using that same registry. The production `stateBaseCandidates` is the production calculator's method.
+   Test both direct filing and the complete candidate iterable with independently calculated expectations
+   in the regional issue's owned test folder. Production registration requires no shared-file edits.
+5. `verified-zero` is built into every calculator once. Regions leave it out of their exported mappings;
+   they test each jurisdiction's sourced program through their own calculator and candidate iterator with
+   `state: "no-deduction"`, expecting one zero base and no split filing or federal subtraction. Do not replace
+   it or relax collision checks. P6a's six synthetic identity tests demonstrate shared dispatch, not validation
+   of those jurisdictions' collector fixtures; the regional issues own that independent evidence.
+
+Test-only modules in `tests/us/p6a/examples/` show Kentucky's fixed standard per spouse and Arkansas's
+AGI-prorated itemization through this API. Neither module is imported by production. Each primary produces
+exactly two groups without a companion. Their limited tax slices demonstrate extension mechanics; #459
+still owns both complete regional rules, all supported elections and boundary cases.
 
 CA/NY allow either supported state deduction independently of federal election. DC must match the federal
 deduction type. No calculator silently substitutes the larger deduction: P8b chooses the combined-tax result.
@@ -65,8 +81,8 @@ deduction type. No calculator silently substitutes the larger deduction: P8b cho
 single combined D-40 deduction. An omitted allocation provides equal shares as a convenience, never as an
 assertion of optimality. Spouse AGI uses each worker's accepted federal wages, after that worker's exclusions.
 
-`stateBaseCandidates(input, options?)` returns a lazy iterable for one federal/state deduction pair.
-It yields the ordinary arrangement, then every whole-dollar spouse allocation where permitted. A $30,000
+`stateBaseCandidates(input, options?)` returns the primary rule's iterable for one federal/state deduction pair.
+DC's provider yields the ordinary arrangement, then every permitted whole-dollar spouse allocation. A $30,000
 deduction has 30,001 split allocations. P8b must score each group as one return, preserving the first-pass
 SALT estimate, and select the lowest final combined tax. The iterator avoids assuming that equal taxable
 incomes minimize a discontinuous published tax table. Larger itemized deductions increase enumeration cost;
@@ -87,8 +103,12 @@ Following the brief's common-case instruction, the following facts are explicit 
   allowance, dependent-taxpayer standard deduction, or other unrepresented eligibility facts.
 - CTC or other-dependent flags attest to exemption eligibility; EITC qualification alone does not.
 - Mortgage interest is already state-eligible acquisition-debt interest. Gifts are eligible current-year
-  cash gifts without carryovers. NY gifts are assumed within its pre-TCJA AGI ceiling because that limit
-  is absent from the collector's base parameters. CA's supplied cash-gift ceiling is enforced.
+  cash gifts without carryovers. NY gifts are assumed within its pre-TCJA AGI ceiling where §615(a) applies;
+  that ceiling is absent from the collector's base parameters. Above the sourced high-income threshold,
+  §615(g) uses the current IRC §170 cash ceiling and charitable floor before the state's percentage limit.
+  `options.federalData` supplies those already sourced shared federal parameters, independently of the
+  federal election. Positive gifts in that branch without federal data return an explicit coverage gap.
+  P8b must pass the same year's federal dataset. CA's supplied cash-gift ceiling is enforced.
 - NY IT-196 line 5 needs an uncapped income/general-sales-tax payment absent from P3's `StateBaseInput`.
   Optional `itemizedIncomeOrSalesTax` supplies it; omission assumes zero. P8b should provide the fixed
   preliminary payment estimate, or eligible general sales tax, even when federal deductions are standard.
@@ -114,9 +134,12 @@ Expectations were written from the publications and hand calculations below, not
 | [NY IT-2105 instructions](https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf), worksheet | NY standards and dependent exemptions |
 | [Texas.gov taxes](https://www.texas.gov/business-taxes/taxes) | Verified absence of personal state income tax |
 | [NY IT-196](https://www.tax.ny.gov/pdf/current_forms/it/it196_fill_in.pdf) and [instructions](https://www.tax.ny.gov/forms/current-forms/it/it196i.htm), lines 40–47 | Medical floor, reduction order, tax proration and high-income limitations |
+| [NY Tax Law §615(a), (g)](https://www.nysenate.gov/legislation/laws/TAX/615) and [IRS Publication 505, Worksheet 2-5](https://www.irs.gov/publications/p505) | Current IRC charitable allowance for high-income NY itemization, before NY's percentage limit |
 | [DC 2026 notice](https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes) | DC standard deductions |
 | [D-40 booklet](https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_D40_Book_082026_v1.pdf), pp. 20–21 | Calculation F, election matching and protected categories |
 | [Schedule S](https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_Schedule_S_0002_030526.pdf), Calculation J | Spouse income ownership and free allocation of one combined deduction |
+| [KY 2026 standard announcement](https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2026-Standard-Deduction.aspx), [KY-1345](https://revenue.ky.gov/Software-Developer/Documents/TY2026%20E-File%20HandBook%20Publication%201345%20v1.0.pdf), [2025 Form 740](https://revenue.ky.gov/Forms/740%20%282025%29.pdf) | Published $3,360 standard and carried joint/separate filing shape for the test-only example |
+| [Arkansas 2025 instructions](https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf), AR3 lines 31–35 | Test-only AGI proration and whole-percent rounding before spouse deduction multiplication |
 
 CA: $100,000 wages less $10,000 qualifying premium and $20,000 accepted traditional deferral gives $70,000
 AGI; Roth payment changes neither AGI nor the $5,900 standard. With $45,000 property tax, $10,000 interest,
@@ -132,7 +155,29 @@ Worksheet 2 ratio is $3,000 / $30,000 = 0.1000; line 41 removes $9,000 tax, leav
 The completed first phase removes $7,000, so deduction is $21,000 and taxable income $419,700.
 At $500,000 with $100,000 property tax, line 40 removes $4,779; line 45 is $95,221. Worksheet 4 uses
 0.5000 and a rounded quarter $23,805, adding $11,903 for a $35,708 adjustment and $59,513 deduction.
-Above $1 million only half of eligible gifts remains; above $10 million only a quarter remains.
+Above $1 million only half of the current IRC charitable allowance remains; above $10 million only a quarter.
+
+Round-2 NY correction: §615(a)'s pre-TCJA rule does not replace §615(g)'s current IRC §170 allowance.
+The federal dataset already sources the 2026 0.5% AGI floor and 60% cash ceiling. With $20,000 gifts and
+$1,000,001 AGI, the allowance is $20,000 − $5,000.005, rounded to $15,000, then halved to $7,500;
+taxable income is $992,501. At $10 million AGI the floor is $50,000: the same gifts allow $0, hence
+$10 million taxable. At $10,000,001 AGI they also allow $0. The three previous deduction expectations
+were $10,000, $10,000 and $5,000 respectively. These six changed deduction/taxable fields are an
+independently verified correction, not a recapture. Exactly $1 million retains the previous §615(a)
+result. New at/above-floor cases use $50,000/$50,002 gifts at $10 million AGI, allowing $0/$1 after NY's
+half. With $100,000 gifts at $10,000,001, the allowance rounds to $50,000, then quarters to $12,500.
+At $2 million AGI, gifts at/above the $1.2 million current cash ceiling allow $1.19 million after the
+$10,000 floor, then $595,000 after NY's half, leaving $1,405,000 taxable.
+Both federal standard and itemized elections are tested; the federal nonitemizer gift deduction and
+federal §68 reduction are not substitutes for the IRC §170 allowance. IT-196 line 46 is absent from
+`returnLines` above $1 million, following the instruction to leave it blank.
+
+NY rounding control: $440,734 AGI and $50,000 deductions ($30,000 line-5 tax plus $20,000 property tax)
+give a rounded line-40 reduction of 3% × $100,034 = $3,001. Line 40 is $46,999. The line-41 ratio
+$3,001 / $50,000 = 0.06002 rounds to 0.0600; subtract $28,200 at line 41, leaving $18,799 at line 45.
+The rounded quarter is $4,700, so the final deduction is $14,099 and taxable income $426,635.
+Omitting fourth-decimal rounding instead gives a $14,100 deduction. NY standard after federal
+itemization is independently $100,000 − $8,000 = $92,000.
 
 DC: two $70,000 wages and one $30,000 deduction yield joint taxable income $110,000. Allocate $15,000
 each to get two $55,000 bases. The carried published table gives $3,177 each versus Calculation I's joint
@@ -141,6 +186,32 @@ At $100,000 AGI, $50,000 property tax, $10,000 interest and $20,000 medical, rem
 restore uncapped property tax and retain $12,500 medical: DC deduction $72,500, taxable income $27,500.
 At $400,000, $10,000 medical survives the reduction even when $5,000 property tax is fully eliminated.
 At $200,010, the $0.50 reduction rounds to $1, leaving $19,999 from a $20,000 deduction.
+
+Round-2 DC correction: with two $500,000 earners and only $10,000 income tax, federal §68 removes
+$10,000 × 2/37 = $540.540541, leaving $9,459.459459. Calculation F subtracts $10,000 SALT, leaving
+rounded line f of −$541 and protected line g of $0. Line m floors the unprotected balance after the
+phaseout; line n then adds protected expenses. The deduction is $0 and joint taxable income $1 million;
+Calculation J permits the $0/$0 deduction and two $500,000 bases. Adding $150,000 medical expenses
+gives federal medical $150,000 − 7.5% × $1 million = $75,000. Federal deduction is
+$85,000 × 35/37 = $80,405.405405; DC line f is $70,405 and line h is −$4,595. Line m again gives $0,
+then line n restores $75,000. Joint taxable is $925,000; $37,500/$37,500 allocations give $462,500 each.
+Both joint and split goldens cover the no-medical and protected-medical cases, and the public iterator
+must remain complete. The result-changing floor is local to Calculation F; CA/NY reduction behavior stays intact.
+
+Additional spouse controls: moving the $10,000 health exclusion and $20,000 traditional deferral to the
+second $100,000 earner leaves that spouse's AGI $70,000 and the first spouse's $20,000. A $0/$30,000
+allocation gives taxable $20,000/$40,000. Fractional wages $10,000.49/$20,000.49 round combined AGI to
+$30,001 but separate lines to $10,000/$20,000, so the first receives the $1 reconciliation. With
+$10,000.51/$20,000.51, the first instead loses $1. The goldens assert both outcomes and taxable floors.
+Every allocation is also checked independently for $90,000/$10,000 and $100,000/$0 wage pairs.
+
+Regional API examples: Kentucky uses one $3,360 deduction on $120,000 joint AGI, giving $116,640 taxable;
+the separate group uses $3,360 for each $90,000/$30,000 spouse, giving $86,640/$26,640 taxable.
+Arkansas's example has gross wages $90,000/$60,000, with $30,000 accepted exclusions on the second:
+AGI is $90,000/$30,000. Eligible mortgage/property deductions total $30,000. AR3's first spouse share is
+75%, so deductions are $22,500/$7,500 and taxable bases $67,500/$22,500. Joint taxable is $90,000.
+These examples use the South Central collector's filing shapes at `89bcccffca9837c80d18a55f3b03a8ae8230ddb5`,
+checked against the official publications above. New example metadata marks carried structural rules estimated.
 
 Synthetic shape goldens isolate arithmetic, not any additional state's law: gross $100,000, accepted health
 $10,000, traditional $20,000, Roth $4,000. Federal AGI is $70,000; adding health or traditional gives $80,000
@@ -151,21 +222,25 @@ uses $100,000 minus $5,900 minus supplied $3,000 = $91,100; preliminary remains 
 
 ## Golden scope and verification mapping
 
-All golden additions are new 2026 cases; existing golden files/inputs/assertions/tolerances are untouched.
-`golden.json` adds 63 cases: CA 24 (61 asserted fields), TX 1 (5), NY 23 (65), DC 15 (54).
-`shape-golden.json` adds eight synthetic cases and 32 asserted fields. These are selected expectations,
-not engine snapshots. No before values exist for these new bases; no old results are changed.
+Relative to the project's pre-P6a baseline, all cases are new for 2026. Relative to round-1 head `fa7d62e`,
+only three existing NY cases change (six asserted fields), as independently explained above; all inputs,
+other expectations and assertion strictness are preserved. No historical baseline or imported fixture changes.
+`golden.json` now has 77 cases: CA 24 (61 asserted fields), TX 1 (5), NY 30 (90), DC 22 (84).
+Round 2 adds NY seven cases/25 fields and DC seven cases/30 fields. `shape-golden.json` remains eight
+synthetic cases/32 fields. `regional-golden.json` adds two test-only examples with 16 asserted fields across
+four candidate groups. These are selected independent expectations, not engine snapshots.
 
 | Rule path | Golden coverage |
 | --- | --- |
 | Standards, dependent exemptions, zero floor | All pilot statuses; CA below/at/above standard; NY dependents; TX no base |
 | Wage conformity, additions, subtractions, taxable starting point | Pilot wage-conformity cases and eight synthetic shape cases |
-| Independent CA/NY versus matched DC elections | Both CA election directions, NY state-only itemization, DC matched cases; illegal pairs rejected separately |
+| Independent CA/NY versus matched DC elections | Both CA/NY election directions; NY current charitable allowance under either federal election; DC matched cases and rejected illegal pairs |
 | Medical and gift boundaries, payroll-paid premiums | CA/NY medical floors; CA gift cap at/above; pre-tax versus after-tax premium cases |
 | CA itemized reduction | Single threshold at/above, head/joint above, subject cap and protected medical, half-dollar rounding |
-| NY IT-196 order and limits | Lines 40/41 proration including protected medical, subject cap, first-phase statuses, second-phase edges/midpoint, million/ten-million boundaries |
-| DC Calculation F | Threshold at/above; uncapped property tax; protected medical; separate-return threshold; half-dollar rounding |
-| DC Calculation J | Equal and unequal allocations, exact wage ownership, zero-income spouse and taxable floor, combined itemized deduction |
+| NY IT-196 order and limits | Lines 40/41 proration including a result-changing fourth-decimal ratio; million/ten-million charitable floors and line-46 omission; existing phase boundaries |
+| DC Calculation F | Existing thresholds and property/medical cases; federal §68 negative unprotected balances, with/without protected medical in joint and split goldens |
+| DC Calculation J | Both spouses' exclusions, both directions of wage reconciliation, per-candidate asymmetric and zero taxable floors, combined itemized deduction |
+| Regional filing/allocation API | Test-only KY fixed deductions and AR AGI-prorated deductions, two groups each, no companion; direct illegal shares rejected |
 | P6d input and two-pass boundary | Synthetic final subtraction once; preliminary explicit zero |
 | P6b handoff | CA/NY/DC taxable bases at a published bracket edge; no schedule or recapture calculation in this stage |
 
@@ -175,6 +250,7 @@ tax, also worked above. Synthetic additions and final subtraction are isolated f
 Additional targeted tests cover unknown/missing data, registration collisions, illegal allocations and the
 complete 30,001-allocation iterator without duplicating deductions, AGI or credit ownership.
 
-Validation commands: `npm ci`, targeted P6a tests and full `npm run check`. The initial full run passed
-13,261 tests, build and e2e inventory; Chromium launch required sandbox escalation for its macOS Mach port.
-The final check runs after this note, including the added negative controls; its result is recorded in the PR.
+Round-2 validation: `npm ci`, targeted P6a tests, typecheck and scoped Biome checks pass. The golden audit
+compares every old case against `fa7d62e`, permits exactly the three verified NY corrections, and confirms
+all old inputs and unrelated expectations are unchanged. Full `npm run check` runs after this note;
+the result is recorded in the PR. The round-1 browser check required macOS Mach-port sandbox escalation.

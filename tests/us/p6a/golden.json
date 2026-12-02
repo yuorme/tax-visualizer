@@ -295,7 +295,7 @@
     "stateElection": "itemized",
     "gifts": 20000,
     "ownerTax": 10000,
-    "expected": [{ "deduction": 10000, "taxableIncome": 990001 }]
+    "expected": [{ "deduction": 7500, "taxableIncome": 992501 }]
   },
   {
     "id": "ny-ten-million-at",
@@ -303,7 +303,7 @@
     "wages": [10000000],
     "stateElection": "itemized",
     "gifts": 20000,
-    "expected": [{ "deduction": 10000, "taxableIncome": 9990000 }]
+    "expected": [{ "deduction": 0, "taxableIncome": 10000000 }]
   },
   {
     "id": "ny-ten-million-above",
@@ -311,7 +311,7 @@
     "wages": [10000001],
     "stateElection": "itemized",
     "gifts": 20000,
-    "expected": [{ "deduction": 5000, "taxableIncome": 9995001 }]
+    "expected": [{ "deduction": 0, "taxableIncome": 10000001 }]
   },
   {
     "id": "dc-single-standard",
@@ -583,5 +583,154 @@
     "federalElection": "itemized-income-tax",
     "ownerTax": 20000,
     "expected": [{ "deduction": 19999, "taxableIncome": 180011, "returnLines": { "itemizedReduction": 1 } }]
+  },
+  {
+    "id": "dc-section68-unprotected-floor-joint",
+    "jurisdiction": "US-DC",
+    "wages": [500000, 500000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "options": { "itemizedIncomeOrSalesTax": 10000 },
+    "expected": [{ "deduction": 0, "taxableIncome": 1000000, "returnLines": { "medicalDeduction": 0 } }]
+  },
+  {
+    "id": "dc-section68-unprotected-floor-split",
+    "jurisdiction": "US-DC",
+    "wages": [500000, 500000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000,
+      "filing": "separate-on-one-return",
+      "deductionAllocation": [0, 0]
+    },
+    "expected": [{ "deduction": 0, "taxableIncome": 500000 }, { "deduction": 0, "taxableIncome": 500000 }]
+  },
+  {
+    "id": "dc-section68-protected-medical-joint",
+    "jurisdiction": "US-DC",
+    "wages": [500000, 500000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "medical": 150000,
+    "options": { "itemizedIncomeOrSalesTax": 10000 },
+    "expected": [{ "deduction": 75000, "taxableIncome": 925000, "returnLines": { "medicalDeduction": 75000 } }]
+  },
+  {
+    "id": "dc-section68-protected-medical-split",
+    "jurisdiction": "US-DC",
+    "wages": [500000, 500000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "medical": 150000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000,
+      "filing": "separate-on-one-return",
+      "deductionAllocation": [37500, 37500]
+    },
+    "expected": [{ "deduction": 37500, "taxableIncome": 462500 }, { "deduction": 37500, "taxableIncome": 462500 }]
+  },
+  {
+    "id": "dc-schedule-s-second-spouse-exclusions",
+    "jurisdiction": "US-DC",
+    "wages": [20000, 100000],
+    "premiums": [0, 10000],
+    "traditional": [0, 20000],
+    "options": { "filing": "separate-on-one-return", "deductionAllocation": [0, 30000] },
+    "expected": [
+      { "adjustedGrossIncome": 20000, "deduction": 0, "taxableIncome": 20000 },
+      { "adjustedGrossIncome": 70000, "deduction": 30000, "taxableIncome": 40000 }
+    ]
+  },
+  {
+    "id": "dc-schedule-s-fractional-wages-round-up",
+    "jurisdiction": "US-DC",
+    "wages": [10000.49, 20000.49],
+    "options": { "filing": "separate-on-one-return", "deductionAllocation": [10000, 20000] },
+    "expected": [
+      { "adjustedGrossIncome": 10001, "taxableIncome": 1, "returnLines": { "combinedAdjustedGrossIncome": 30001 } },
+      { "adjustedGrossIncome": 20000, "taxableIncome": 0 }
+    ]
+  },
+  {
+    "id": "dc-schedule-s-fractional-wages-round-down",
+    "jurisdiction": "US-DC",
+    "wages": [10000.51, 20000.51],
+    "options": { "filing": "separate-on-one-return", "deductionAllocation": [10000, 20000] },
+    "expected": [
+      { "adjustedGrossIncome": 10000, "taxableIncome": 0, "returnLines": { "combinedAdjustedGrossIncome": 30001 } },
+      { "adjustedGrossIncome": 20001, "taxableIncome": 1 }
+    ]
+  },
+  {
+    "id": "ny-standard-after-federal-itemization",
+    "jurisdiction": "US-NY",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 20000,
+    "expected": [{ "deduction": 8000, "taxableIncome": 92000 }]
+  },
+  {
+    "id": "ny-line41-fourth-decimal-changes-result",
+    "jurisdiction": "US-NY",
+    "wages": [440734],
+    "stateElection": "itemized",
+    "ownerTax": 20000,
+    "options": { "itemizedIncomeOrSalesTax": 30000 },
+    "expected": [
+      {
+        "deduction": 14099,
+        "taxableIncome": 426635,
+        "returnLines": {
+          "itemizedLine40Reduction": 3001,
+          "itemizedLine40": 46999,
+          "itemizedLine41Ratio": 0.06,
+          "itemizedLine41": 28200,
+          "itemizedLine45": 18799,
+          "itemizedLine46": 4700
+        }
+      }
+    ]
+  },
+  {
+    "id": "ny-high-income-gifts-at-floor",
+    "jurisdiction": "US-NY",
+    "wages": [10000000],
+    "stateElection": "itemized",
+    "gifts": 50000,
+    "expected": [{ "deduction": 0, "taxableIncome": 10000000, "returnLines": { "charityDeduction": 0 } }]
+  },
+  {
+    "id": "ny-high-income-gifts-above-floor",
+    "jurisdiction": "US-NY",
+    "wages": [10000000],
+    "stateElection": "itemized",
+    "gifts": 50002,
+    "expected": [{ "deduction": 1, "taxableIncome": 9999999, "returnLines": { "charityDeduction": 2 } }]
+  },
+  {
+    "id": "ny-high-income-current-allowance-after-federal-itemization",
+    "jurisdiction": "US-NY",
+    "wages": [10000001],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "gifts": 100000,
+    "expected": [{ "deduction": 12500, "taxableIncome": 9987501, "returnLines": { "charityDeduction": 50000 } }]
+  },
+  {
+    "id": "ny-high-income-current-cash-ceiling-at",
+    "jurisdiction": "US-NY",
+    "wages": [2000000],
+    "stateElection": "itemized",
+    "gifts": 1200000,
+    "expected": [{ "deduction": 595000, "taxableIncome": 1405000, "returnLines": { "charityDeduction": 1190000 } }]
+  },
+  {
+    "id": "ny-high-income-current-cash-ceiling-above",
+    "jurisdiction": "US-NY",
+    "wages": [2000000],
+    "stateElection": "itemized",
+    "gifts": 1200001,
+    "expected": [{ "deduction": 595000, "taxableIncome": 1405000, "returnLines": { "charityDeduction": 1190000 } }]
   }
 ]
