@@ -23068,6 +23068,71 @@ incomeTax:
             value: 12
             unit: months
             evidence: *a1078
+      - id: sc-nursing-care-credit
+        program: sc-nursing-care-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a1078
+        filingStatuses: *a1077
+        params:
+          eligible-expense-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence: *a1078
+          annual-cap:
+            status: available
+            value: 300
+            unit: USD/year
+            evidence: *a1078
+          refundable: false
+          carryforward-allowed: false
+          requires-physician-certification: true
+          rule: SC1040TC code102; nursing-facility-level care for taxpayer or another individual, certified by a
+            licensed physician, paid to a nursing institution or in-home/community care provider.
+          modelled-at-launch: false
+          not-modelled-reason: Qualifying care expenses, physician certification or approved donation facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters even if not modelled."
+      - id: sc-pregnancy-resource-credit
+        program: sc-pregnancy-resource-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &pregnancy2026
+          sources:
+            - p4-sa-fix-sc-credit-inventory
+            - p4-sa-fix-sc-pregnancy
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a1077
+        params:
+          tax-liability-cap-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *pregnancy2026
+          statewide-cap:
+            status: available
+            value: 3500000
+            unit: USD/year
+            evidence: *pregnancy2026
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *pregnancy2026
+          refundable: false
+          requires-dor-preapproval: true
+          rule: TC68 voluntary cash contributions to an eligible certified charitable organization; actual credit
+            subject to DOR approval and50% of tax liability. TC68A applications first-come first-served;
+            contributions and proof due within60days of tentative approval. Available2025-2030.
+          modelled-at-launch: false
+          not-modelled-reason: Qualifying care expenses, physician certification or approved donation facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters even if not modelled."
   federalSubtraction:
     status: available
     programs:

@@ -281,22 +281,42 @@ housingCredits:
       effective:
         from: 2026-01-01
         through: 2026-12-31
-      evidence: *a8
+      evidence: &senior2026
+        sources:
+          - p4-sa-fix-fl-senior
+        vintage: "2026"
+        basis: published
+        estimated: false
       filingStatuses: *a7
       params:
         minimum-age:
           status: available
           value: 65
           unit: years
-          evidence: *a8
+          evidence: *senior2026
         local-option-exemption-cap:
           status: available
           value: 50000
           unit: USD/year
-          evidence: *a8
-        rule: NAL codes3-4; local county/municipal adoption and indexed income qualification required. NAL39-40
-          long-residence route may exempt all nonschool taxable value; do not apply NAL historical20000 base
-          as2026 income limit.
+          evidence: *senior2026
+        household-income-maximum:
+          status: available
+          value: 38686
+          unit: USD/year
+          evidence: *senior2026
+        long-residence-minimum:
+          status: available
+          value: 25
+          unit: years
+          evidence: *senior2026
+        initial-just-value-below:
+          status: available
+          value: 250000
+          unit: USD
+          evidence: *senior2026
+        rule: Local county/municipal adoption required; both routes require age65+ and household income at most38686.
+          Full assessed-value route additionally requires25years permanent residence and just value below250000
+          in the first year of application and eligibility. Applies only to adopting county/city millage.
         modelled-at-launch: false
         not-modelled-reason: Bill-level exemptions need assessment, millages, locality and qualifying facts; ACS net
           owner-tax estimate already reflects bill relief.

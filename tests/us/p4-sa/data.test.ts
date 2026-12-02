@@ -243,7 +243,8 @@ test("P4-SA: SC new SCIAD boundaries, published dependent deductions and capped 
 test("P4-SA: Calculation J allocates the combined deduction before a table lookup per spouse", () => {
   const params = parameter("DC", "dc-separate-on-combined-return-calculation-j", "base");
   const example = references.reviewCases.dcCalculationJ;
-  assert.equal(params["modelled-at-launch"], false);
+  assert.equal(params["modelled-at-launch"], true);
+  assert.match(String(params["implementation-owner"]), /P6a/);
   const combined = number(params["combined-standard-deduction"]);
   assert.equal(
     example.allocatedDeductions.reduce((sum: number, v: number) => sum + v, 0),
@@ -431,10 +432,10 @@ test("P4-SA: all nine retain sourced dependent-care and narrow-population progra
     ["MD", careIds.MD, "federal-credit-percent", 32],
     ["SC", careIds.SC, "eligible-expense-percent", 7],
     ["WV", careIds.WV, "federal-credit-percent", 50],
-    ["MD", careIds.MD, "individual-eligibility-cap", 114800],
-    ["MD", careIds.MD, "joint-eligibility-cap", 178500],
-    ["MD", careIds.MD, "individual-refundable-income-cap", 62350],
-    ["MD", careIds.MD, "joint-refundable-income-cap", 93600],
+    ["MD", careIds.MD, "individual-eligibility-cap", 115550],
+    ["MD", careIds.MD, "joint-eligibility-cap", 179600],
+    ["MD", careIds.MD, "individual-refundable-income-cap", 62800],
+    ["MD", careIds.MD, "joint-refundable-income-cap", 94200],
     ["GA", "ga-qualified-education-expense-credit", "single-head-cap", 2500],
     ["GA", "ga-qualified-education-expense-credit", "joint-cap", 5000],
   ] as const)
@@ -442,6 +443,7 @@ test("P4-SA: all nine retain sourced dependent-care and narrow-population progra
   const sc = programs(column("SC").incomeTax.base)[0].params;
   for (const key of ["dependent-exemption", "additional-under-six-deduction"]) {
     const datum = sc[key];
+    assert.equal(number(datum), 5040, key);
     assert.ok(datum && typeof datum === "object" && "evidence" in datum);
     assert.deepEqual(datum.evidence, {
       sources: ["p4-sa-fix-sc-instructions"],
@@ -454,6 +456,102 @@ test("P4-SA: all nine retain sourced dependent-care and narrow-population progra
   assert.equal(number(ctc["annual-default"]), 0);
   assert.match(String(ctc["repeal-and-expiry-rationale"]), /7062/);
   assert.match(String(ctc["repeal-and-expiry-rationale"]), /225days/);
+});
+
+test("P4-SA: both Georgia adoption periods include age18 and stop new credit at age19", () => {
+  for (const [id, adopted] of [
+    ["ga-foster-adoption-pre2021-credit", 2019],
+    ["ga-foster-adoption-credit", 2021],
+  ] as const) {
+    const p = parameter("GA", id);
+    assert.equal(p["modelled-at-launch"], false);
+    assert.equal(p["child-age-under"], undefined);
+    assert.equal(number(p["child-age-through"]), 18);
+    const annualCredit = (age: number) => {
+      if (age > number(p["child-age-through"])) return 0;
+      if (p["initial-years"] && 2026 - adopted < number(p["initial-years"]))
+        return number(p["first-five-years-per-child"]);
+      return number(p["later-years-per-child"] ?? p["per-child-annual-credit"]);
+    };
+    assert.equal(annualCredit(18), 2000, `${id}: final accrual year`);
+    assert.equal(annualCredit(19), 0, `${id}: no new credit after final year`);
+    assert.equal(p["carryforward-allowed"], adopted === 2019);
+  }
+  assert.match(String(parameter("GA", "ga-foster-adoption-pre2021-credit")["carryforward-rule"]), /until used/);
+});
+
+test("P4-SA: Maryland care estimates index statutory2018 bases using the September2025 release", () => {
+  const cached = fs.readFileSync(
+    path.join(root, "docs/verification/2026/sources/p4-sa-fix-md-care-cpi-vintage.txt"),
+    "utf8",
+  );
+  const rows = cached
+    .split("\n")
+    .filter(line => /^\d{4}-\d{2}-01,/.test(line))
+    .map(line => line.split(","));
+  const average = (from: string, through: string) => {
+    const window = rows.filter(([date]) => date >= from && date <= through);
+    assert.equal(window.length, 12);
+    return window.reduce((sum, [, value]) => sum + Number(value), 0) / window.length;
+  };
+  const factor = average("2024-09-01", "2025-08-01") / average("2017-09-01", "2018-08-01");
+  const p = parameter("MD", "md-dependent-care-default");
+  for (const [key, statutoryBase, expected] of [
+    ["individual-eligibility-cap", 92000, 115550],
+    ["joint-eligibility-cap", 143000, 179600],
+    ["individual-refundable-income-cap", 50000, 62800],
+    ["joint-refundable-income-cap", 75000, 94200],
+  ] as const) {
+    assert.equal(statutoryBase + Math.floor((statutoryBase * (factor - 1)) / 50) * 50, expected);
+    assert.equal(number(p[key]), expected);
+    assert.ok(p[key] && typeof p[key] === "object" && "evidence" in p[key]);
+    assert.equal(p[key].evidence.estimated, true);
+  }
+});
+
+test("P4-SA: deferred eligibility and SC care/donation credits retain published limits", () => {
+  const fl = parameter("FL", "fl-optional-senior-homestead-exemption", "housing");
+  assert.equal(fl["modelled-at-launch"], false);
+  assert.equal(number(fl["household-income-maximum"]), 38686);
+  assert.equal(number(fl["long-residence-minimum"]), 25);
+  assert.equal(number(fl["initial-just-value-below"]), 250000);
+  const dc = parameter("DC", "dc-keeping-child-care-affordable-credit");
+  assert.equal(dc["modelled-at-launch"], false);
+  assert.equal(dc["age-test-date"], "2026-09-30");
+  assert.equal(dc["pre-k-eligible-expenses-through"], "2026-08-31");
+  assert.match(String(dc["pre-k-expense-cutoff-rule"]), /only to children meeting the enrollment age/);
+  const md = parameter("MD", "md-disabled-child-credit-deferred");
+  assert.equal(md["modelled-at-launch"], false);
+  assert.equal(md["disability-definition"], "Maryland Education Article8-401(a)(2).");
+  assert.equal(md["requires-appropriate-assessment"], true);
+  assert.equal(md["requires-special-education-and-related-services"], true);
+  assert.equal(md["requires-total-permanent-disability"], false);
+  assert.doesNotMatch(String(md["not-modelled-reason"]), /donation/);
+  const nursing = parameter("SC", "sc-nursing-care-credit");
+  assert.equal(nursing["modelled-at-launch"], false);
+  assert.equal(nursing["requires-physician-certification"], true);
+  assert.equal(nursing["carryforward-allowed"], false);
+  const nursingCredit = (expenses: number) =>
+    Math.min(number(nursing["annual-cap"]), (expenses * number(nursing["eligible-expense-percent"])) / 100);
+  assert.equal(nursingCredit(1000), 200);
+  assert.equal(nursingCredit(2000), 300);
+  const pregnancy = parameter("SC", "sc-pregnancy-resource-credit");
+  assert.equal(pregnancy["modelled-at-launch"], false);
+  assert.equal(pregnancy["requires-dor-preapproval"], true);
+  assert.equal(number(pregnancy["tax-liability-cap-percent"]), 50);
+  assert.equal(number(pregnancy["statewide-cap"]), 3500000);
+  assert.equal(number(pregnancy["carryforward-years"]), 5);
+  const education = parameter("GA", "ga-qualified-education-expense-credit");
+  for (const key of ["single-head-cap", "joint-cap"]) {
+    const datum = education[key];
+    assert.ok(datum && typeof datum === "object" && "evidence" in datum);
+    assert.deepEqual(datum.evidence, {
+      sources: ["p4-sa-fix-ga-qee-2026"],
+      vintage: "2026",
+      basis: "published",
+      estimated: false,
+    });
+  }
 });
 
 test("P4-SA: Maryland indexes each deduction separately; Delaware payroll applies the approved assumption", () => {

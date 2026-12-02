@@ -96728,33 +96728,34 @@ incomeTax:
             evidence: *a4009
           individual-eligibility-cap:
             status: available
-            value: 114800
+            value: 115550
             unit: USD/year
             evidence: &a4010
               sources:
                 - p4-sa-fix-md-credits
                 - p4-sa-fix-md-care-law
-                - p4-sa-bls-chained-cpi
+                - p4-sa-fix-md-care-cpi-vintage
               vintage: "2025"
               basis: derived
               estimated: true
-              derivation: "2026 indexed care income limits not published: carry each2025 502CR limit, increase by official
-                IRC1(f)(3) September-August C-CPI factor177.2058333333/173.0158333333=1.024217436747123, floor
-                each dollar INCREASE to50 under10-716(f). Estimated sequential carry, not official2026
-                worksheet. Fixed phaseout starts/steps do not index."
+              derivation: "Provisional2026 limits under10-716(f), indexed directly from statutory2018 bases92000,
+                143000,50000,75000. September2025 release C-CPI-U averages: Sep2017-Aug2018=140.9919166667;
+                Sep2024-Aug2025=177.11375; factor=1.256197902598435. For each base B, limit=B+floor(B*(factor-1)/50)*50.
+                Gives115550,179600,62800,94200; estimates pending Comptroller figures, not compounded rounded2025 caps.
+                Fixed phaseout starts/steps do not index."
           joint-eligibility-cap:
             status: available
-            value: 178500
+            value: 179600
             unit: USD/year
             evidence: *a4010
           individual-refundable-income-cap:
             status: available
-            value: 62350
+            value: 62800
             unit: USD/year
             evidence: *a4010
           joint-refundable-income-cap:
             status: available
-            value: 93600
+            value: 94200
             unit: USD/year
             evidence: *a4010
           rule: Tentative32% of allowed federal care credit reduced by1% of that tentative amount per commenced income
@@ -97168,7 +97169,13 @@ incomeTax:
         effective:
           from: 2026-01-01
           through: 2026-12-31
-        evidence: *a2
+        evidence:
+          sources:
+            - p4-sa-fix-md-child-law
+            - p4-sa-fix-md-disability-law
+          vintage: "2026"
+          basis: published
+          estimated: false
         filingStatuses:
           - single
           - head-of-household
@@ -97182,11 +97189,14 @@ incomeTax:
           reduction-per-step-per-child: *a4018
           refundable: true
           rule: Alternative disabled-child eligibility route within md-child-credit, not an additional credit for same
-            child. Requires certified total/permanent disability; ordinary under6 route remains separate
-            eligibility alternative.
+            child. Requires appropriate assessment under Education Article8-401 of a listed impairment
+            causing a need for special education and related services; ordinary under6 eligibility is separate.
+          disability-definition: Maryland Education Article8-401(a)(2).
+          requires-appropriate-assessment: true
+          requires-special-education-and-related-services: true
+          requires-total-permanent-disability: false
           modelled-at-launch: false
-          not-modelled-reason: Special donation/project qualification, preapproval and cost facts are not supplied by
-            launch inputs.
+          not-modelled-reason: Child disability assessment and special-education eligibility facts are not supplied by launch inputs.
           collection-decision: "User standing rule #425: retain official parameters even if not modelled."
   federalSubtraction:
     status: available

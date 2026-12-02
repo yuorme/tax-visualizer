@@ -123,7 +123,7 @@ incomeTax:
         filingStatuses:
           - married-filing-jointly
         params:
-          modelled-at-launch: false
+          modelled-at-launch: true
           implementation-owner: P6a; election is engine work, not activated by this data PR.
           requires-federal-joint-return: true
           combined-standard-deduction:
@@ -48429,6 +48429,7 @@ incomeTax:
         evidence:
           sources:
             - p4-sa-dc-notice
+            - p4-sa-fix-dc-care-dates
           vintage: "2026"
           basis: published
           estimated: false
@@ -48470,8 +48471,12 @@ incomeTax:
             value: 4
             unit: years
             evidence: *a2
+          age-test-date: "2026-09-30"
+          pre-k-eligible-expenses-through: "2026-08-31"
+          pre-k-expense-cutoff-rule: The August31 service cutoff applies only to children meeting the enrollment age
+            requirement under DC Code38-273.02(a); other eligible children retain full-year services.
           refundable: true
-          rule: Refundable qualifying child-care payments, child under4, licensed eligible DC provider; max1225 per
+          rule: Refundable qualifying child-care payments, child under4 on September30, licensed eligible DC provider; max1225 per
             child in2026; income ceiling184300 except92100MFS; special expense and subsidy coordination rules.
           modelled-at-launch: false
           not-modelled-reason: Qualifying paid childcare/provider/subsidy facts absent at launch.

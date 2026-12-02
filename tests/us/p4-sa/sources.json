@@ -271,6 +271,14 @@
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
   },
+  "p4-sa-fix-dc-care-dates": {
+    "label": "§ 47–1806.15. Keep child care affordable tax credit.",
+    "publisher": "Council of the District of Columbia",
+    "url": "https://code.dccouncil.gov/us/dc/council/code/sections/47-1806.15",
+    "vintage": "2026",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
   "p4-sa-fix-dc-repeal": {
     "label": "D.C. Law26-55, Child Tax Credit Repeal subtitle",
     "publisher": "DC Council",
@@ -343,6 +351,14 @@
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
   },
+  "p4-sa-fix-fl-senior": {
+    "label": "Two Additional Homestead Exemptions for Persons 65 and Older",
+    "publisher": "Florida Department of Revenue",
+    "url": "https://floridarevenue.com/property/Documents/AdditionalHomesteadExemptions.pdf",
+    "vintage": "2026",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
   "p4-sa-fix-ga-2026-donation-rules": {
     "label": "Rules and Regulations of the State of Georgia",
     "publisher": "Georgia Secretary of State",
@@ -355,6 +371,14 @@
     "label": "Adoption of a Foster Child Credit 2021",
     "publisher": "Georgia Department of Revenue",
     "url": "https://dor.georgia.gov/adoption-foster-child-credit-2021",
+    "vintage": "2026",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-sa-fix-ga-adoption-pre2021": {
+    "label": "Adoption of a Foster Child Credit",
+    "publisher": "Georgia Department of Revenue",
+    "url": "https://dor.georgia.gov/adoption-foster-child-credit",
     "vintage": "2026",
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
@@ -471,6 +495,14 @@
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
   },
+  "p4-sa-fix-ga-qee-2026": {
+    "label": "QUALIFIED EDUCATION EXPENSE TAX CREDIT",
+    "publisher": "Georgia Department of Revenue",
+    "url": "https://dor.georgia.gov/document/document/2026-qualified-education-expense-tax-credit-cap-status-1-22-2026pdf/download",
+    "vintage": "2026",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
   "p4-sa-fix-ga-qee-evaluation": {
     "label": "Qualified Education Expense Tax Credit",
     "publisher": "Georgia Department of Audits and Accounts",
@@ -519,10 +551,26 @@
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
   },
+  "p4-sa-fix-md-care-cpi-vintage": {
+    "label": "p4-sa-fix-md-care-cpi-vintage",
+    "publisher": "Bureau of Labor Statistics via Federal Reserve Bank of St. Louis ALFRED",
+    "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=SUUR0000SA0&cosd=2017-09-01&coed=2025-08-01&vintage_date=2025-09-11",
+    "vintage": "2025",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
   "p4-sa-fix-md-care-law": {
     "label": "Laws - Statute Text",
     "publisher": "Maryland General Assembly",
     "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-716&enactments=False",
+    "vintage": "2026",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-sa-fix-md-child-law": {
+    "label": "Article - Tax - General, Section 10-751",
+    "publisher": "Maryland General Assembly",
+    "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-751.pdf",
     "vintage": "2026",
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
@@ -540,6 +588,14 @@
     "publisher": "Maryland Comptroller",
     "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/502cr.pdf",
     "vintage": "2025",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-sa-fix-md-disability-law": {
+    "label": "Article - Education, Section 8-401",
+    "publisher": "Maryland General Assembly",
+    "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/ged/8-401.pdf",
+    "vintage": "2026",
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
   },
@@ -595,6 +651,14 @@
     "label": "SC1040",
     "publisher": "South Carolina Department of Revenue",
     "url": "https://dor.sc.gov/sites/dor/files/SoftwareDeveloperForms/SC1040Inst.pdf",
+    "vintage": "2026",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-sa-fix-sc-pregnancy": {
+    "label": "Pregnancy Resource Tax Credit",
+    "publisher": "South Carolina Department of Revenue",
+    "url": "https://dor.sc.gov/tax-credits/pregnancy-resource-tax-credit",
     "vintage": "2026",
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"

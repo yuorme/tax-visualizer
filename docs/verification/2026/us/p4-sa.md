@@ -213,32 +213,67 @@ from missing expense inputs elsewhere. VA's benefit is a base deduction, not a c
 | GA | 18 | Care/caregiving; foster adoption; disabled home; Guard; rural clinicians; teachers; disasters; preceptors. |
 | MD | 16 | Care/subtraction; teachers; oyster floats; LTC; easements/donations; preceptors; accessibility; seniors. |
 | NC | 5 | Repealed care credit; historic home; elderly/disabled, veteran and circuit-breaker property programs. |
-| SC | 12 | Care; college/teacher/exceptional-needs costs; energy/retrofit/insurance; donations; historic; premarital. |
+| SC | 14 | Care/nursing; college/teacher/exceptional-needs costs; energy/retrofit/insurance; donations; historic; premarital. |
 | VA | 9 | Care/foster deductions; accessible/historic homes; conservation/buffers; scholarships; firearm safety; NAP. |
 | WV | 5 | Care; nonfamily adoption; vehicle tax; disabled-veteran and senior property credits. |
-| DC | 6 | Calculation J; care/Keeping Care Affordable; charging equipment; noncustodial EITC; superseded CTC audit. |
+| DC | 5 | Care/Keeping Care Affordable; charging equipment; noncustodial EITC; superseded CTC audit. |
 
 GA also retains QEE/PEACH, rural-hospital, law-enforcement and foster-support donations, conservation and
 historic-home rules. The two official Georgia extracts cover full selected household-credit regulations and
 2026 PDF donation rules. Navigation-only responses were discarded. Current DOR guidance controls shortened
 2025-onward carryforwards where the older regulation text still says five years. QEE's rule delegates the
-single/joint ceilings to §48-7-29.16. The State Auditor's June 2023 report directly publishes the 2023-onward
-$2,500 individual/$5,000 joint limits; those fixed ceilings are carried to 2026 as estimates, corroborated by
-the current rule's $2,500 MFS cap. All routes also require actual Commissioner preapproval.
+single/joint ceilings to §48-7-29.16. DOR's January 22, 2026 QEE cap-status report, page 3, directly publishes
+the $2,500 individual/$5,000 joint limits. Both are published 2026 figures, with no estimate flag.
+All routes also require actual Commissioner preapproval.
 
-MD's unpublished 2026 indexed care ceilings carry each 2025 amount using the official IRC 1(f)(3) C-CPI factor
-1.0242174367, flooring each **increase** to $50 as §10-716(f) requires: $112,100 → $114,800 individual,
-$174,300 → $178,500 joint; refundable-income caps $60,900 → $62,350 and $91,400 → $93,600.
-These are estimates pending the 2026 form. Fixed 32% initial credit, $30,000/$50,000 phaseout starts,
+MD's unpublished 2026 indexed care ceilings use the statutory 2018 bases under §10-716(f), without compounding
+rounded 2025 limits. BLS series SUUR0000SA0 at the September 11, 2025 release, preserved through ALFRED,
+averages **140.9919166667** for September 2017–August 2018 and **177.11375** for September 2024–August 2025.
+Their ratio is **1.256197902598435**. For each statutory base B, apply B + floor(B × (ratio − 1) / 50) × 50:
+$92,000 → **$115,550**, $143,000 → **$179,600**, $50,000 → **$62,800**, $75,000 → **$94,200**.
+These remain estimates pending Comptroller figures; the release vintage matters because C-CPI is revised.
+Fixed 32% initial credit, $30,000/$50,000 phaseout starts,
 $2,000/$3,000 steps and 1% reduction of the tentative credit are statutory, not newly indexed guesses.
 The disabled-child MD entry is an alternative eligibility route for the existing child credit, never a second credit.
+It requires appropriate assessment of an impairment listed in Education Article §8-401(a)(2) and a resulting
+need for special education and related services. Total/permanent disability is not an additional requirement.
+The deferral explanation concerns missing disability assessment facts, not donations.
 NC's circuit breaker is a deferral with a lien, not an income-tax refund. Bill-level property relief in FL/NC
 and other states must not be subtracted a second time from ACS net tax bills. Corporate/employer incentives,
 business-profit credits and cross-border tax coordination remain outside the resident wage-household collection.
 
+## Final fix round: Astra verdict on 46b5b18
+
+- Both Georgia foster-adoption periods retain an inclusive final accrual year at age 18. Ages 18/19 produce
+  $2,000/$0 of new credit for a 2019 adoption and a 2021 adoption in 2026. Both programs remain inactive.
+  DOR confirms unused pre-2021 credit carries forward until used; the 2021-onward credit has no carryforward.
+- DC Calculation J is marked `modelled-at-launch: true`; P6a must compare it with joint filing under #423.
+  The existing $6,354/$7,750 example and $1,396 saving remain unchanged.
+- Florida's January 2026 senior-homestead publication supplies the $38,686 household-income ceiling,
+  25-year permanent-residence minimum and initial just value strictly below $250,000 for the full-value route.
+  Both local-option routes still require age 65 and local adoption; ACS bill relief is not counted twice.
+- DC's childcare age test is September 30. Services after August 31 are excluded only for an otherwise
+  eligible child who meets the statutory pre-K enrollment age requirement, not for every eligible child.
+- SC nursing care retains 20% of physician-certified nursing-facility-level expenses, capped at $300,
+  including eligible in-home/community care, with no carryforward. TC-68 retains approved cash contributions,
+  the 50% tax-liability ceiling, $3.5 million statewide cap and five-year carryforward. Both remain inactive.
+- Tests now assert both SC $5,040 deductions, all four independently indexed MD limits, both adoption age
+  boundaries, launch flags, deferred eligibility facts and GA's published 2026 donation-ceiling evidence.
+
+The deferred inventory now contains 84 programs: two SC additions and removal of Calculation J from deferral.
+Eight new source records have cached extracts; the regional registry contains 154 records.
+
+Final-round validation: `npm ci` and `npm run check` passed, including lint, typecheck, **12,852 tests**,
+build, inventory and browser smoke (**38 pages, 321 states, 28 contrast scans, four full axe scans**, 314.5s).
+The first run passed through inventory but Chromium startup was blocked by the macOS sandbox; the complete
+rerun with browser permissions exited zero. All 20 regional tests pass, all 154 source extracts exist, and
+Maryland's base and schedules compare identically to the previous head. `git diff --check` passes.
+The repeated 2026 year-diff reports the same Canadian-only baseline described below; no Canadian data changed.
+
 ## Validation and handoff
 
-The production loader accepts all nine columns. Seventeen regional tests cover every reviewer example,
+At the preceding fix round (46b5b18), the production loader accepted all nine columns. Seventeen tests covered
+every reviewer example,
 published top rates/verified zero, tables and rounding, credits and age boundaries, itemization, the approved
 payroll assumption, dated fuel floors and all thirty derivations. The three zero-rate mutations are rejected.
 DC's whole-income Schedule H contribution is also checked away from the cap. Existing goldens are untouched.

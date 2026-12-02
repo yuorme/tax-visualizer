@@ -344,7 +344,7 @@ incomeTax:
             value: 5
             unit: years
             evidence: *a11
-          child-age-under:
+          child-age-through:
             status: available
             value: 18
             unit: years
@@ -352,7 +352,7 @@ incomeTax:
           refundable: false
           carryforward-allowed: false
           rule: Qualified foster adoption finalized2021or later; annual credit from finalization for five years then2000
-            until year child turns18; no duplicate child claimant.
+            through year child turns18 inclusive; no duplicate child claimant.
           modelled-at-launch: false
           not-modelled-reason: Foster/adoption status and date not supplied.
           collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
@@ -582,7 +582,12 @@ incomeTax:
         effective:
           from: 2026-01-01
           through: 2026-12-31
-        evidence: *a17
+        evidence: &adoptionOld
+          sources:
+            - p4-sa-fix-ga-adoption-pre2021
+          vintage: "2026"
+          basis: published
+          estimated: false
         filingStatuses:
           - single
           - head-of-household
@@ -593,15 +598,17 @@ incomeTax:
             status: available
             value: 2000
             unit: USD/year
-            evidence: *a17
-          child-age-under:
+            evidence: *adoptionOld
+          child-age-through:
             status: available
             value: 18
             unit: years
-            evidence: *a17
+            evidence: *adoptionOld
+          carryforward-allowed: true
+          carryforward-rule: Any unused credit carries forward until used, including after the final accrual year.
           refundable: false
-          rule: Code208 qualified foster adoption finalized2008-2020; annual credit from finalization until year child
-            turns18; current adoption2021+ is separate code213.
+          rule: Code208 qualified foster adoption finalized2008-2020; annual credit from finalization through year child
+            turns18 inclusive; current adoption2021+ is separate code213.
           modelled-at-launch: false
           not-modelled-reason: Special expenses, occupational certification, preapproval or donation category not
             supplied by launch household contract.
@@ -687,14 +694,10 @@ incomeTax:
             unit: USD/year
             evidence: &qeeCaps
               sources:
-                - p4-sa-fix-ga-qee-evaluation
-                - p4-sa-fix-ga-household-credit-rules
-              vintage: "2023"
-              basis: carry-forward
-              estimated: true
-              derivation: State Auditor June2023 report publishes 2023-onward ceilings of2500 individual and5000
-                joint. Carry fixed nonindexed ceilings to2026; current Rule.47 corroborates2500MFS and continues
-                the same statutory delegation and Commissioner preapproval requirement.
+                - p4-sa-fix-ga-qee-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
           joint-cap:
             status: available
             value: 5000
