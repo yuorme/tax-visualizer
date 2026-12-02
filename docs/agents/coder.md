@@ -6,7 +6,7 @@ Before you start:
 - Restate the task and the files you are allowed to change. If the orchestrator didn't list them, list the files
   you expect to touch and stay inside that set. Tests and helpers that encode the behaviour you're changing are in
   scope: edit them and list them in the pull request. For anything else outside it, report back.
-- Follow AGENTS.md's validation path; run `npm ci` unless the changes qualify for Markdown-only validation.
+- In the first round, follow AGENTS.md's validation path. Run `npm ci` when full checks apply.
 
 While working:
 - Keep amounts, rates and thresholds in `data/years/`, never in code. Add sources; mark estimates `estimated: true`.
@@ -27,11 +27,12 @@ Before reporting, check:
 - each UI acceptance criterion in the issue has an e2e assertion;
 - known-failure lists (such as `KNOWN` in `tests/e2e/rules.mjs`) match exactly what now fails;
 - nothing in the repository still refers to a file or name you renamed;
-- the verification note, `docs/SCOPE.md` and pull request body describe the final head, and the validation
-  AGENTS.md requires ran after your last edit, notes included; your report gives that final run's result.
+- the verification note, `docs/SCOPE.md` and pull request body describe the final head. Run the required local
+  checks after your last edit, including edits to notes, and report the final results.
 
 When done:
-- Run the validation required by AGENTS.md's Markdown-only or full-check path and make sure it passes.
+- In the first round, run all checks required by AGENTS.md. In a fix round, run the checks that cover your edits.
+  Make sure the checks pass.
 - Commit on your branch with a short message explaining what changed and, for result changes, why. For a GitHub
   issue, put `Closes #<issue>` on its own line before any trailers, or `Refs #<issue>` if the issue is only
   partly done.
@@ -39,6 +40,9 @@ When done:
   the commit message is a good starting point for its body, which starts with your model and effort, for example
   `Coder: Codex Sol (`<exact model ID>`), effort `xhigh`.` Once a pull request exists, push only after checking
   it's still open: `[ "$(gh pr view <branch> --json state --jq .state)" = OPEN ]`.
+- For pull requests that [need human merge](../../AGENTS.md#merging), use `gh pr create --draft`.
+  Leave the `needs-human` label to the orchestrator.
+- After pushing a fix, report and stop. The orchestrator watches CI.
 - Report in about 250 words (up to about 600 for engine or rule changes and multi-file refactors). Lead with the
   result, pull request number, branch and commit hash, then deviations from the task and open questions. Details
   go in the verification note and pull request body.
