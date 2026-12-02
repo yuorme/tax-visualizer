@@ -166,3 +166,38 @@ p4-mw-ui-financing:
   vintage: undated
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-mw-in-withholding:
+  label: How to Compute Withholding for State and County Income Tax
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/dn01.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-book:
+  label: IT-40 Full Year Resident Individual Income Tax Booklet
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=16915
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-deductions:
+  label: Breadcrumbs
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/i-am-a/individual/deductions/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-gas:
+  label: Breadcrumbs
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-county-2025:
+  label: county-2025
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

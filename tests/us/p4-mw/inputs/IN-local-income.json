@@ -1,0 +1,3908 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-IN",
+  "sources": {
+    "p4-mw-in-withholding": {
+      "label": "How to Compute Withholding for State and County Income Tax",
+      "publisher": "Indiana Department of Revenue",
+      "url": "https://www.in.gov/dor/files/dn01.pdf",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-mw-county-2025": {
+      "label": "county-2025",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-mw-in-withholding",
+      "path": "../../../../docs/verification/2026/sources/p4-mw-in-withholding.txt",
+      "sha256": "bea3c9452fedbe9a29dee22c4a96bb9a57af642e66012b03a582bae73e657a68"
+    },
+    {
+      "source": "p4-mw-county-2025",
+      "path": "../../../../docs/verification/2026/sources/p4-mw-county-2025.txt",
+      "sha256": "3b21c69e6c7b53462ec82c20e2aeca7ade69f2a0f55085c12681c96891f83339"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-mw-in-withholding"
+  },
+  "populationSource": "p4-mw-county-2025",
+  "statePopulation": 6973333,
+  "counties": [
+    {
+      "id": "in-county-001",
+      "residents": 36650,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-001",
+          "levyKeys": [
+            "in-county-001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-003",
+      "residents": 402329,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-003",
+          "levyKeys": [
+            "in-county-003"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-005",
+      "residents": 85729,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-005",
+          "levyKeys": [
+            "in-county-005"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-007",
+      "residents": 8883,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-007",
+          "levyKeys": [
+            "in-county-007"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-009",
+      "residents": 11730,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-009",
+          "levyKeys": [
+            "in-county-009"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-011",
+      "residents": 80689,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-011",
+          "levyKeys": [
+            "in-county-011"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-013",
+      "residents": 15777,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-013",
+          "levyKeys": [
+            "in-county-013"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-015",
+      "residents": 20655,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-015",
+          "levyKeys": [
+            "in-county-015"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-017",
+      "residents": 37836,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-017",
+          "levyKeys": [
+            "in-county-017"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-019",
+      "residents": 130451,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-019",
+          "levyKeys": [
+            "in-county-019"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-021",
+      "residents": 26410,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-021",
+          "levyKeys": [
+            "in-county-021"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-023",
+      "residents": 33322,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-023",
+          "levyKeys": [
+            "in-county-023"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-025",
+      "residents": 10509,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-025",
+          "levyKeys": [
+            "in-county-025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-027",
+      "residents": 34209,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-027",
+          "levyKeys": [
+            "in-county-027"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-029",
+      "residents": 51609,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-029",
+          "levyKeys": [
+            "in-county-029"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-031",
+      "residents": 26576,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-031",
+          "levyKeys": [
+            "in-county-031"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-033",
+      "residents": 44535,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-033",
+          "levyKeys": [
+            "in-county-033"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-035",
+      "residents": 113106,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-035",
+          "levyKeys": [
+            "in-county-035"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-037",
+      "residents": 44016,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-037",
+          "levyKeys": [
+            "in-county-037"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-039",
+      "residents": 208774,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-039",
+          "levyKeys": [
+            "in-county-039"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-041",
+      "residents": 23533,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-041",
+          "levyKeys": [
+            "in-county-041"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-043",
+      "residents": 82153,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-043",
+          "levyKeys": [
+            "in-county-043"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-045",
+      "residents": 17013,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-045",
+          "levyKeys": [
+            "in-county-045"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-047",
+      "residents": 23286,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-047",
+          "levyKeys": [
+            "in-county-047"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-049",
+      "residents": 20091,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-049",
+          "levyKeys": [
+            "in-county-049"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-051",
+      "residents": 33091,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-051",
+          "levyKeys": [
+            "in-county-051"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-053",
+      "residents": 66524,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-053",
+          "levyKeys": [
+            "in-county-053"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-055",
+      "residents": 31165,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-055",
+          "levyKeys": [
+            "in-county-055"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-057",
+      "residents": 387036,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-057",
+          "levyKeys": [
+            "in-county-057"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-059",
+      "residents": 90969,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-059",
+          "levyKeys": [
+            "in-county-059"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-061",
+      "residents": 40437,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-061",
+          "levyKeys": [
+            "in-county-061"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-063",
+      "residents": 193510,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-063",
+          "levyKeys": [
+            "in-county-063"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-065",
+      "residents": 49137,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-065",
+          "levyKeys": [
+            "in-county-065"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-067",
+      "residents": 83904,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-067",
+          "levyKeys": [
+            "in-county-067"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-069",
+      "residents": 37224,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-069",
+          "levyKeys": [
+            "in-county-069"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-071",
+      "residents": 47370,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-071",
+          "levyKeys": [
+            "in-county-071"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-073",
+      "residents": 33894,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-073",
+          "levyKeys": [
+            "in-county-073"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-075",
+      "residents": 20118,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-075",
+          "levyKeys": [
+            "in-county-075"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-077",
+      "residents": 33279,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-077",
+          "levyKeys": [
+            "in-county-077"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-079",
+      "residents": 27622,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-079",
+          "levyKeys": [
+            "in-county-079"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-081",
+      "residents": 174262,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-081",
+          "levyKeys": [
+            "in-county-081"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-083",
+      "residents": 35652,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-083",
+          "levyKeys": [
+            "in-county-083"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-085",
+      "residents": 80892,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-085",
+          "levyKeys": [
+            "in-county-085"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-087",
+      "residents": 41305,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-087",
+          "levyKeys": [
+            "in-county-087"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-089",
+      "residents": 504612,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-089",
+          "levyKeys": [
+            "in-county-089"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-091",
+      "residents": 111294,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-091",
+          "levyKeys": [
+            "in-county-091"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-093",
+      "residents": 45568,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-093",
+          "levyKeys": [
+            "in-county-093"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-095",
+      "residents": 135088,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-095",
+          "levyKeys": [
+            "in-county-095"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-097",
+      "residents": 992196,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-097",
+          "levyKeys": [
+            "in-county-097"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-099",
+      "residents": 46599,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-099",
+          "levyKeys": [
+            "in-county-099"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-101",
+      "residents": 9856,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-101",
+          "levyKeys": [
+            "in-county-101"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-103",
+      "residents": 34487,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-103",
+          "levyKeys": [
+            "in-county-103"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-105",
+      "residents": 143345,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-105",
+          "levyKeys": [
+            "in-county-105"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-107",
+      "residents": 38954,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-107",
+          "levyKeys": [
+            "in-county-107"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-109",
+      "residents": 74967,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-109",
+          "levyKeys": [
+            "in-county-109"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-111",
+      "residents": 14188,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-111",
+          "levyKeys": [
+            "in-county-111"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-113",
+      "residents": 47937,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-113",
+          "levyKeys": [
+            "in-county-113"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-115",
+      "residents": 5994,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-115",
+          "levyKeys": [
+            "in-county-115"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-117",
+      "residents": 19834,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-117",
+          "levyKeys": [
+            "in-county-117"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-119",
+      "residents": 21886,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-119",
+          "levyKeys": [
+            "in-county-119"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-121",
+      "residents": 16642,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-121",
+          "levyKeys": [
+            "in-county-121"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-123",
+      "residents": 19389,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-123",
+          "levyKeys": [
+            "in-county-123"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-125",
+      "residents": 12003,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-125",
+          "levyKeys": [
+            "in-county-125"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-127",
+      "residents": 176049,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-127",
+          "levyKeys": [
+            "in-county-127"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-129",
+      "residents": 24988,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-129",
+          "levyKeys": [
+            "in-county-129"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-131",
+      "residents": 12463,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-131",
+          "levyKeys": [
+            "in-county-131"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-133",
+      "residents": 37876,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-133",
+          "levyKeys": [
+            "in-county-133"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-135",
+      "residents": 24438,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-135",
+          "levyKeys": [
+            "in-county-135"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-137",
+      "residents": 29434,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-137",
+          "levyKeys": [
+            "in-county-137"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-139",
+      "residents": 16767,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-139",
+          "levyKeys": [
+            "in-county-139"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-141",
+      "residents": 272861,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-141",
+          "levyKeys": [
+            "in-county-141"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-143",
+      "residents": 25053,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-143",
+          "levyKeys": [
+            "in-county-143"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-145",
+      "residents": 45882,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-145",
+          "levyKeys": [
+            "in-county-145"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-147",
+      "residents": 20061,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-147",
+          "levyKeys": [
+            "in-county-147"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-149",
+      "residents": 23425,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-149",
+          "levyKeys": [
+            "in-county-149"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-151",
+      "residents": 34799,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-151",
+          "levyKeys": [
+            "in-county-151"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-153",
+      "residents": 20831,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-153",
+          "levyKeys": [
+            "in-county-153"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-155",
+      "residents": 10037,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-155",
+          "levyKeys": [
+            "in-county-155"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-157",
+      "residents": 190456,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-157",
+          "levyKeys": [
+            "in-county-157"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-159",
+      "residents": 15319,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-159",
+          "levyKeys": [
+            "in-county-159"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-161",
+      "residents": 6863,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-161",
+          "levyKeys": [
+            "in-county-161"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-163",
+      "residents": 181995,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-163",
+          "levyKeys": [
+            "in-county-163"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-165",
+      "residents": 15488,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-165",
+          "levyKeys": [
+            "in-county-165"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-167",
+      "residents": 106512,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-167",
+          "levyKeys": [
+            "in-county-167"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-169",
+      "residents": 30713,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-169",
+          "levyKeys": [
+            "in-county-169"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-171",
+      "residents": 8474,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-171",
+          "levyKeys": [
+            "in-county-171"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-173",
+      "residents": 66803,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-173",
+          "levyKeys": [
+            "in-county-173"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-175",
+      "residents": 28383,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-175",
+          "levyKeys": [
+            "in-county-175"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-177",
+      "residents": 66169,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-177",
+          "levyKeys": [
+            "in-county-177"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-179",
+      "residents": 28883,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-179",
+          "levyKeys": [
+            "in-county-179"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-181",
+      "residents": 25164,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-181",
+          "levyKeys": [
+            "in-county-181"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-county-183",
+      "residents": 35046,
+      "places": [],
+      "areas": [
+        {
+          "id": "in-area-183",
+          "levyKeys": [
+            "in-county-183"
+          ]
+        }
+      ]
+    }
+  ],
+  "levies": [
+    {
+      "key": "in-county-001",
+      "id": "in-county-001",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.016
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-003",
+      "id": "in-county-003",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0159
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-005",
+      "id": "in-county-005",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0175
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-007",
+      "id": "in-county-007",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0179
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-009",
+      "id": "in-county-009",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.025
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-011",
+      "id": "in-county-011",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October 2026 published rate applied to Jan-Sep as a conservative estimate because the original January publication was unavailable; only Boone is marked changed in the October table.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0171
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-013",
+      "id": "in-county-013",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.025234
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-015",
+      "id": "in-county-015",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.024733
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-017",
+      "id": "in-county-017",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0295
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-019",
+      "id": "in-county-019",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.02
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-021",
+      "id": "in-county-021",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0235
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-023",
+      "id": "in-county-023",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0265
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-025",
+      "id": "in-county-025",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0165
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-027",
+      "id": "in-county-027",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.015
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-029",
+      "id": "in-county-029",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.014
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-031",
+      "id": "in-county-031",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0245
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-033",
+      "id": "in-county-033",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0213
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-035",
+      "id": "in-county-035",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.015
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-037",
+      "id": "in-county-037",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.012
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-039",
+      "id": "in-county-039",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.02
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-041",
+      "id": "in-county-041",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0282
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-043",
+      "id": "in-county-043",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0189
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-045",
+      "id": "in-county-045",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.021
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-047",
+      "id": "in-county-047",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.017
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-049",
+      "id": "in-county-049",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0288
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-051",
+      "id": "in-county-051",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.013
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-053",
+      "id": "in-county-053",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0275
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-055",
+      "id": "in-county-055",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0235
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-057",
+      "id": "in-county-057",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.011
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-059",
+      "id": "in-county-059",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0194
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-061",
+      "id": "in-county-061",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-063",
+      "id": "in-county-063",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.017
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-065",
+      "id": "in-county-065",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0202
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-067",
+      "id": "in-county-067",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0235
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-069",
+      "id": "in-county-069",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0195
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-071",
+      "id": "in-county-071",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.021
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-073",
+      "id": "in-county-073",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.02864
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-075",
+      "id": "in-county-075",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.025
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-077",
+      "id": "in-county-077",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0103
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-079",
+      "id": "in-county-079",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.025
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-081",
+      "id": "in-county-081",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.014
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-083",
+      "id": "in-county-083",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.017
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-085",
+      "id": "in-county-085",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-087",
+      "id": "in-county-087",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0165
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-089",
+      "id": "in-county-089",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.015
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-091",
+      "id": "in-county-091",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0145
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-093",
+      "id": "in-county-093",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0175
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-095",
+      "id": "in-county-095",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0225
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-097",
+      "id": "in-county-097",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0202
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-099",
+      "id": "in-county-099",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0125
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-101",
+      "id": "in-county-101",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.025
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-103",
+      "id": "in-county-103",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0254
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-105",
+      "id": "in-county-105",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0214
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-107",
+      "id": "in-county-107",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0265
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-109",
+      "id": "in-county-109",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0272
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-111",
+      "id": "in-county-111",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-113",
+      "id": "in-county-113",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0175
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-115",
+      "id": "in-county-115",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.02
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-117",
+      "id": "in-county-117",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0175
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-119",
+      "id": "in-county-119",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.025
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-121",
+      "id": "in-county-121",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0265
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-123",
+      "id": "in-county-123",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.014
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-125",
+      "id": "in-county-125",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.012
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-127",
+      "id": "in-county-127",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.005
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-129",
+      "id": "in-county-129",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0145
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-131",
+      "id": "in-county-131",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0285
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-133",
+      "id": "in-county-133",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.023
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-135",
+      "id": "in-county-135",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.03
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-137",
+      "id": "in-county-137",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0238
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-139",
+      "id": "in-county-139",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0215
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-141",
+      "id": "in-county-141",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0175
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-143",
+      "id": "in-county-143",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0216
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-145",
+      "id": "in-county-145",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.017
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-147",
+      "id": "in-county-147",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.008
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-149",
+      "id": "in-county-149",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0171
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-151",
+      "id": "in-county-151",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0199
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-153",
+      "id": "in-county-153",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.017
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-155",
+      "id": "in-county-155",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0145
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-157",
+      "id": "in-county-157",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0128
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-159",
+      "id": "in-county-159",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.026
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-161",
+      "id": "in-county-161",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0275
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-163",
+      "id": "in-county-163",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0125
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-165",
+      "id": "in-county-165",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.015
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-167",
+      "id": "in-county-167",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.02
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-169",
+      "id": "in-county-169",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.029
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-171",
+      "id": "in-county-171",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0212
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-173",
+      "id": "in-county-173",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-175",
+      "id": "in-county-175",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.02
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-177",
+      "id": "in-county-177",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0125
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-179",
+      "id": "in-county-179",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.021
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-181",
+      "id": "in-county-181",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0232
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-183",
+      "id": "in-county-183",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October table does not mark this county changed from January 2026; applies throughout the year.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.016829
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    }
+  ]
+}

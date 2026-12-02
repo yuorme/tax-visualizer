@@ -55,3 +55,21 @@ The IL-700-T webpage's Mary example says $8.38 weekly withholding at $300 wages 
 Its printed 2026 formula instead gives $8.33. This is retained as a publisher inconsistency, not used as proof
 of annual resident liability. Reference tests will distinguish independently calculated annual cases from
 publisher withholding examples; no engine snapshot is represented as independent verification.
+
+## Indiana
+
+Published 2026 state rate 2.95%; $1,000 personal/dependent allowance and $1,500 additional qualifying-child
+allowance. Final 2025 resident instructions supply the carried 10% refundable federal-EITC match and principal-home
+deductions: eligible rent capped at $3,000 and owner tax at $2,500 (half for separate returns).
+Assume ordinary taxable private housing, no first-time dependent claim, adoption, or Lake County residential
+credit. Those require facts the household contract lacks; the full ordinary exemption remains available.
+Annual housing payments are steady-state proxies for the paid amounts required by the resident form.
+
+The local script joins all 92 DOR county schedules to Census Vintage 2025 counties, including every resident.
+Benchmark base: $75,000 gross minus $1,000 exemption, with no other elective adjustments. Each county is a single
+area; no city levy is duplicated. Boone alone is marked changed since January in October's DOR notice.
+Its original January rate was not available from an official archived publication; use the higher published
+October rate for January–September as a conservative estimate, explicitly recorded in its derivation.
+Other rates are unmarked in the October table and therefore unchanged since January.
+Gasoline excluding its general-sales-equivalent use tax is 37 cents January–June and 38 cents July–December,
+including the 1-cent inspection fee. EIA snapshot rates are applied to the half-years as an estimate.
