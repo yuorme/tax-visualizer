@@ -346,6 +346,18 @@ all 116 pass. The suite killed five isolated mutations: subtotal rounding, omitt
 than accepted retirement, binary multiply-then-round conversion and an inclusive next-band cutoff. Each failed
 an assertion rather than setup or compilation. No debug instrumentation or mutated production source remains.
 
+## Review fix round six
+
+Adds the [round-five review's regression](https://github.com/yuorme/tax-visualizer/pull/455#issuecomment-7360134451)
+to the component-test loop: CA, $30,000 gross, $0.0000001 accepted Section 125 reduction and zero retirement.
+The reduction rounds to zero cents, leaving 3,000,000 cents of table income. The previously documented CA
+$637 cell gives $637 / .0725 = $8,786.206896551725 spending and $789.88 sales tax at .0899.
+No existing expectation or production source changes.
+
+An isolated temporary copy with the converter's exponent term removed fails this new case's spending assertion:
+$7,779.310344827587 instead of $8,786.206896551725. The unmodified converter passes all 117 targeted tests.
+The round-six PR comment records the full check result and commit.
+
 ## Validation
 
 Dependencies installed with `fnm exec --using=26 npm ci`. All 24 targeted P8a tests pass. The first full

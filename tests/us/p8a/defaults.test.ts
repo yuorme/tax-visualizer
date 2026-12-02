@@ -284,7 +284,17 @@ function acceptedWorkers(s: UsScenario, components: (typeof golden.round5.compon
   }));
 }
 
-for (const expected of golden.round5.componentCases) {
+for (const expected of [
+  ...golden.round5.componentCases,
+  {
+    name: "exponent-form Section 125 reduction rounds to zero cents",
+    home: "US-CA",
+    workers: [{ grossWages: 30000, section125Reduction: 1e-7, traditional401kReduction: 0 }],
+    incomeCents: 3000000,
+    spending: 8786.206896551725,
+    salesTax: 789.88,
+  },
+]) {
   test(`integer-cent IRS components: ${expected.home}, ${expected.name}`, () => {
     const s = scenario(
       expected.home as Jurisdiction,
