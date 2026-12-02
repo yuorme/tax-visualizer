@@ -7,8 +7,8 @@ Before you start:
   Don't touch `src/` or the schema. If one value or fact doesn't fit, use the common-case assumption or closest
   conservative estimate, mark it `estimated: true`, list it in your report and continue. Stop and report only when a
   whole rule (a schedule, payroll program or default) can't be expressed (Milestone 10 retro).
-- Collect official parameters for programs the engine doesn't model yet, flagged as such, so nothing needs a
-  back-fill later.
+- For the year you're collecting, also collect official parameters for programs the engine doesn't model yet,
+  flagged as such, so nothing needs a back-fill later.
 - Run `npm ci`: a new worktree has no `node_modules`.
 
 While working:
