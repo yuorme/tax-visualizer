@@ -1,0 +1,74 @@
+Title: tag, as divs are not allowed in 's --> Workers' Benefit Fund
+URL: https://www.oregon.gov/dcbs/wbf/pages/index.aspx
+Fetched: 2026-12-02
+SHA-256 of the original: e6b785280dcee2666ca20f3ae76265359e6edc01748346f50670706ccbf48ab7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Workers' Benefit Fund
+
+## Workers' Benefit Fund assessment
+
+The Workers' Benefit Fund (WBF) assessment funds return-to-work programs, provides increased benefits over time for workers who are permanently and totally disabled, and gives benefits to families of workers who die from workplace injuries or diseases.
+
+Beginning in 2027, the WBF rate will include funding for both the Workers’ Benefit Fund (WBF) and the BOLI Expenses Fund (BEF). House Bill 4027 (2026) amended the Workers’ Benefit Fund assessment statute to direct the Department of Consumer and Business Services to set an assessment rate to fund the BEF. It will provide operational funding for the Oregon Bureau of Labor and Industries (BOLI).
+
+For more information about the BOLI Expenses Fund, go to our frequently asked questions page.
+
+## In 2026, the WBF assessment is 1.8 cents per hour worked
+
+Employers report and pay the WBF assessment directly to the state with other state payroll taxes on Form OQ (Oregon Quarterly) on Frances Online.
+
+## Programs funded by Workers´ Benefit Fund
+
+Insurer, employer, and worker assessments fund the Oregon workers' compensation administration and programs. The Workers' Benefit Fund is one of two funds to which monies from the assessments are deposited. The other fund is the Consumer and Business Services Fund.
+
+### The Workers' Benefit Fund covers the following continuing expenditures:
+
+​The Workers with Disabilities Program encouraged the employment of disabled workers whether their impairment was due to congenital causes, injury, or disease. It allowed for reimbursement for subsequent injuries for the percent of claim costs that could be attributed to the disability. The Oregon Legislature's special session in 1990 ended the identification of new claims for eligibility under the Workers with Disabilities Program, when incentives under the Re-employment Assistance Program were increased. Although no new claims against the reserve have been accepted since May 1, 1990, reimbursement for claim costs continues for those claims previously found eligible.​​​
+
+​The Re-employment Assistance Program provides employers incentives to rehire or hire injured workers. Employment is encouraged through premium exemption and providing funds for wage subsidies, worksite modifications, certain purchases, and claim cost reimbursement for eligible employers and workers. The program also offers reimbursement to insurers and self-insured employers for certain related administrative costs.​​​​
+
+​The Reopened Claims Program provides reimbursement to insurers, self-insured employers, and self-insured employer groups for costs arising from specific claims costs associated with board's own motion orders or voluntary reopenings by insurers. These orders are done under the authority of ORS 656.278.​​
+
+​The Retroactive Program provides increased benefits to workers or their beneficiaries for benefit levels that are lower than what is currently being paid for like injuries. The increased benefits are received mainly by beneficiaries of workers who suffered fatal injuries and by workers who have been determined to have a permanent total disability.​
+
+​Noncomplying employer payments are for claims costs of injured workers who were employed by an employer that did not have workers' compensation insurance coverage at the time of the worker's injury. These payments previously came out of the Consumer and Business Services Fund, but 1995 legislation changed this. Sedgwick Claims Management Services Inc. processes these claims as the department's claim processing agent and is reimbursed by the department. The department is responsible for collecting all claims costs from the noncomplying employer. The Department of Revenue, Department of Justice, and contracted private vendors help the Department of Consumer and Business Services in the recovery of claims costs not readily recoverable.​​
+
+​The Supplemental Disability Benefit was established to provide a more accurate replacement of lost wages for workers with multiple jobs for injuries occurring on or after Jan. 1, 2002. The Workers' Benefit Fund will pay this Supplemental Disability Benefit.​​
+
+​(Oregon Laws 1985, Chapter 600, Section 15)​
+
+​ORS 656.630​​​​
+
+​​​​ORS 656.445​​​​
+
+​ORS 656.605​
+
+### WBF assessment information
+
+- Detailed information about the Workers' Benefit Fund assessment (PDF)
+- Corrections and changes notification for Workers´ Benefit Fund assessment form (PDF)
+- Workers' Compensation Division
+
+## ​​​​​​​​​​​​​​​​​​Contact us
+
+For common questions regarding the WBF assessment:
+
+- 503-378-2372​​
+- wbf.assessments@dcbs.oregon.gov
+
+For questions regarding your subjectivity to the WBF assessment or workers' compensation law:
+
+- 503-947-7815​​
+- workcomp.questions@dcbs.​oregon.gov
+- ​Worker's Compensation ​Coverage​​​
+
+For common questions regarding premium assessment, email wc.premiumassessments@dcbs.oregon.gov​.
+
+​
+
+## ​Resource
+
+- Workers' compensation rate information
+- Rate notice: What employers will pay for workers’ compensation in 2027​​​​​​ (PDF, 640 KB​​)

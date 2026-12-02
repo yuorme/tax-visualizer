@@ -232,3 +232,25 @@ requires1.20employee. PHCrecord caps existing healthpremium atmin(halfplanpremiu
 not become an additional tax. Infer fulltime from annualwage>=16644; KFFpremium comes from#414. Local
 wage-tax absence inferred from officialoutline, not certified. SalesGET4%+TF.5%=4.5% default. Fuel
 16¢+1.05/42=18.5¢stateonly; countyfuel/GETexcluded. FinalN11 and actualTDIplanpremium remain open.
+
+## Oregon
+
+LRO2026 annualparameters2910/4685/5820 standard,263exemption and bracketbase679/10619 override
+earlier OR-ESTIMATE260/2900/4650/5800 and withholding678/10618. Top9.9%; finalbelow50000tax-table
+unavailable, published schedule is an estimated proxy.8750federal tax subtraction with AGIphaseout
+caps7000/5250/3500/1750/0; bandstarts125/130/135/140/145k single,250/260/270/280/290k jointHOH.
+Deductionelection independent; remove stateincome tax itemization. SB1507enacted2026 increasesEIC
+to14%/17%youngestdependent<3; no old9/12%. KidsstatutoryCPI12monthsSep24–Aug25 overQ2_2022
+factor1.091030583924641: credit1050,fullthrough27250,fixed5000phaseout,age0–5,max5children.
+Projection estimated pendingfinalcard. Kicker0taxyear2026;2025refund paid2026 excluded. Narrowcontribution,
+paidcare anddisability credits absent. Noordinary housingcredit; seniorpropertydeferral is repayableloan.
+PaidLeaveemployee.6%gross beforepretax deductions,cap184500,max1107; statewide transit.1% afterpretax
+wages, Measure120failed so proposed.2%excluded. WBF.9¢employee/hour,2080hoursperactiveworker=18.72
+estimated. LocalCLIruns2025Census county/placepart counts: Portland635109, Eugene178618. Arts2026
+50single/100joint,20k/40ktaxablethreshold; benchmark50. Eugeneemployee.44%=330benchmark, employer
+locatedcity/common residence=workplace. PFA1.5%+1.5% retained with2028increaseexcluded; Metro1%above
+128k/205k has explicitwholethreecounty geographicproxy, harmless tozero-at75000basicdefault but
+requiresborderreplacement before interpretingcoverage. Otherslocalzero inferred. ORIRSfallback46donors
+uses unchangedCLI; sales0computes0. Fuel40¢all2026; proposed46¢neveroperative.10USDperloadfee omitted
+withoutloadvolume (conservative), countyfueloutsideEIAstatecomponent. PublisherAllanLouise68000taxable
+case5312less1300less100=3912 retained withits earlierestimatedparameters, not a final263case.

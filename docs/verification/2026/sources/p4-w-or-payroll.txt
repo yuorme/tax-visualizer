@@ -1,0 +1,36 @@
+Title: tag, as divs are not allowed in 's --> Payroll formulas, tables and deductions
+URL: https://www.oregon.gov/DOR/programs/businesses/Pages/payroll-updates.aspx
+Fetched: 2026-12-02
+SHA-256 of the original: 738aa3d970525dd85aebc0dcbf1ab6aa02c08f79b8803fcbc476d5e4b5192719
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Payroll formulas, tables and deductions
+
+## Withholding and Payroll
+
+Formulas, rates, and deductions.
+
+### 2026 information
+
+2025 information
+
+## Contact us
+
+Phone: 503-945-8100
+
+Phone Hours: Monday – Friday 8 a.m. to 5 p.m.
+
+Phone lines are closed on holidays.
+
+TTY: We accept all relay calls.
+
+Request an ADA accommodation.
+
+Email: payroll.help.dor@dor.oregon.gov
+
+Agency Directory
+
+Mailing Addresses
+
+Regional Offices

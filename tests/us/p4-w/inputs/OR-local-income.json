@@ -1,0 +1,636 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-OR",
+  "sources": {
+    "p4-w-population-west": {
+      "label": "population-west",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-or-places": {
+      "label": "or-places",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_41.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-or-arts": {
+      "label": "Arts Education Tax Filing and Payment Information",
+      "publisher": "Portland Revenue Division",
+      "url": "https://www.portland.gov/revenue/arts-tax",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-or-eugene": {
+      "label": "Eugene ordinance20616, employee payroll tax",
+      "publisher": "City of Eugene",
+      "url": "https://www.eugene-or.gov/DocumentCenter/View/46633/Signed-Community-Safety-Payroll-Tax-Ordinance",
+      "vintage": "2019",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-or-local": {
+      "label": "Personal Income Tax Filing and Payment Information",
+      "publisher": "Portland Revenue Division",
+      "url": "https://www.portland.gov/revenue/personal-tax",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-w-population-west",
+      "path": "../../../../docs/verification/2026/sources/p4-w-population-west.txt",
+      "sha256": "1d740bdac79d24cc975d54acaacc30c0d0ed22c9f53088795d6996ea2b86a855"
+    },
+    {
+      "source": "p4-w-or-places",
+      "path": "../../../../docs/verification/2026/sources/p4-w-or-places.txt",
+      "sha256": "e81d4b00af7c9d4069e2233067a0024915a6076640fb9f55a35e40bc2194aafe"
+    },
+    {
+      "source": "p4-w-or-arts",
+      "path": "../../../../docs/verification/2026/sources/p4-w-or-arts.txt",
+      "sha256": "3753600ebc79445395d07f6bb550e7824f6689cdc3c05370ce911f2bf0d7114f"
+    },
+    {
+      "source": "p4-w-or-eugene",
+      "path": "../../../../docs/verification/2026/sources/p4-w-or-eugene.txt",
+      "sha256": "f2f050801363d2064789ca576c1de056b2d95b3f3b4129a06d1d0053bfe2a18a"
+    },
+    {
+      "source": "p4-w-or-local",
+      "path": "../../../../docs/verification/2026/sources/p4-w-or-local.txt",
+      "sha256": "71ab01fcd4302cbb1e6d94a535d3c00cbbe644b0491633727d010d1c92e3cf2e"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-w-or-local"
+  },
+  "populationSource": "p4-w-population-west",
+  "statePopulation": 4273586,
+  "counties": [
+    {
+      "id": "county-001",
+      "residents": 16658,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-001",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-003",
+      "residents": 97728,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-003",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-005",
+      "residents": 426280,
+      "places": [
+        {
+          "id": "place-59000-005",
+          "source": "p4-w-or-places",
+          "residents": 850,
+          "areaIds": ["place-59000-005"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "place-59000-005",
+          "levyKeys": ["metro-shs", "portland-arts"]
+        },
+        {
+          "id": "remainder-005",
+          "levyKeys": ["metro-shs"]
+        }
+      ]
+    },
+    {
+      "id": "county-007",
+      "residents": 40926,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-007",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-009",
+      "residents": 54091,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-009",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-011",
+      "residents": 63992,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-011",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-013",
+      "residents": 27564,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-013",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-015",
+      "residents": 22621,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-015",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-017",
+      "residents": 213072,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-017",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-019",
+      "residents": 111951,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-019",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-021",
+      "residents": 1971,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-021",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-023",
+      "residents": 7075,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-023",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-025",
+      "residents": 7380,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-025",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-027",
+      "residents": 23720,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-027",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-029",
+      "residents": 221795,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-029",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-031",
+      "residents": 25740,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-031",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-033",
+      "residents": 87867,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-033",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-035",
+      "residents": 70274,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-035",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-037",
+      "residents": 8187,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-037",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-039",
+      "residents": 381584,
+      "places": [
+        {
+          "id": "place-23850-039",
+          "source": "p4-w-or-places",
+          "residents": 178618,
+          "areaIds": ["place-23850-039"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "place-23850-039",
+          "levyKeys": ["eugene-employee"]
+        },
+        {
+          "id": "remainder-039",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-041",
+      "residents": 50636,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-041",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-043",
+      "residents": 132843,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-043",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-045",
+      "residents": 32261,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-045",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-047",
+      "residents": 355777,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-047",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-049",
+      "residents": 12602,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-049",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-051",
+      "residents": 795391,
+      "places": [
+        {
+          "id": "place-59000-051",
+          "source": "p4-w-or-places",
+          "residents": 632627,
+          "areaIds": ["place-59000-051"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "place-59000-051",
+          "levyKeys": ["metro-shs", "multnomah-pfa", "portland-arts"]
+        },
+        {
+          "id": "remainder-051",
+          "levyKeys": ["metro-shs", "multnomah-pfa"]
+        }
+      ]
+    },
+    {
+      "id": "county-053",
+      "residents": 90037,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-053",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-055",
+      "residents": 2051,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-055",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-057",
+      "residents": 27384,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-057",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-059",
+      "residents": 81119,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-059",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-061",
+      "residents": 25900,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-061",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-063",
+      "residents": 7595,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-063",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-065",
+      "residents": 26310,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-065",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-067",
+      "residents": 611708,
+      "places": [
+        {
+          "id": "place-59000-067",
+          "source": "p4-w-or-places",
+          "residents": 1632,
+          "areaIds": ["place-59000-067"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "place-59000-067",
+          "levyKeys": ["metro-shs", "portland-arts"]
+        },
+        {
+          "id": "remainder-067",
+          "levyKeys": ["metro-shs"]
+        }
+      ]
+    },
+    {
+      "id": "county-069",
+      "residents": 1472,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-069",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    },
+    {
+      "id": "county-071",
+      "residents": 110024,
+      "places": [],
+      "areas": [
+        {
+          "id": "remainder-071",
+          "levyKeys": [],
+          "noLevySource": "p4-w-or-local"
+        }
+      ]
+    }
+  ],
+  "levies": [
+    {
+      "key": "portland-arts",
+      "id": "portland-arts",
+      "component": "city",
+      "source": "p4-w-or-arts",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "2026Arts50single/100joint; Oregon taxableincome above20ksingle/40kjointHOH, dependent deductions/exempt income adjustments. Benchmarksingle75kwage passes; newordinance192185 replaces35peradult."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 50,
+        "derivation": "2026Arts50single/100joint; Oregon taxableincome above20ksingle/40kjointHOH, dependent deductions/exempt income adjustments. Benchmarksingle75kwage passes; newordinance192185 replaces35peradult."
+      }
+    },
+    {
+      "key": "eugene-employee",
+      "id": "eugene-employee",
+      "component": "city",
+      "source": "p4-w-or-eugene",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-adjusted-gross-income",
+        "definition": "Employee wages afterpretax deductions, employed atEugenephysicalbusiness.0.44% above applicable wagefloor, benchmark75000/2080 exceedsfloor. Workerresidence=workplace benchmark; noemployer tax."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 330,
+        "derivation": "Employee wages afterpretax deductions, employed atEugenephysicalbusiness.0.44% above applicable wagefloor, benchmark75000/2080 exceedsfloor. Workerresidence=workplace benchmark; noemployer tax."
+      }
+    },
+    {
+      "key": "multnomah-pfa",
+      "id": "multnomah-pfa",
+      "component": "county",
+      "source": "p4-w-or-local",
+      "onlyAboveBenchmark": true,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "2026PFA1.5%above125ksingle/200kjointHOH +1.5%above250k/400k. Increase.8point delayed2028. Benchmark75000belowthreshold."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 0,
+        "derivation": "2026PFA1.5%above125ksingle/200kjointHOH +1.5%above250k/400k. Increase.8point delayed2028. Benchmark75000belowthreshold."
+      }
+    },
+    {
+      "key": "metro-shs",
+      "id": "metro-shs",
+      "component": "county",
+      "source": "p4-w-or-local",
+      "onlyAboveBenchmark": true,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "2026Metro1%above128ksingle/205kjointHOH. ExactMetroborders unavailable; wholeClackamas/Multnomah/Washingtoncountyextent proxy for zero-at-benchmark highincomelevy. This does not alter basicdefault."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 0,
+        "derivation": "2026Metro1%above128ksingle/205kjointHOH. ExactMetroborders unavailable; wholeClackamas/Multnomah/Washingtoncountyextent proxy for zero-at-benchmark highincomelevy. This does not alter basicdefault."
+      }
+    }
+  ]
+}

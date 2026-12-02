@@ -177,5 +177,24 @@
       "2025 nonindexed credit/itemization carryforward; Act35-derived2026 charity implementation; localzero inference; TDI statutorymaximum/52weeks; PHChours/monthlyassumption; taxable rental/commoncase; shared defaults."
     ],
     "unsourced": ["Final2026N11 not located; actual employer TDIpremium unknown; localzero not exhaustive."]
+  },
+  "OR": {
+    "topWageRatePercent": 9.9,
+    "topRateSources": ["p4-w-or-basic-facts"],
+    "workedCases": [
+      {
+        "source": "p4-w-or-estimate",
+        "description": "AllanLouise publisher estimate uses earlier260exemption, taxable68000 tax5312 less1300personal less100political=3912. Do not substitute final263 into retained publisher example.",
+        "taxableIncome": 68000,
+        "taxBeforeCredits": 5312,
+        "taxAfterCredits": 3912
+      }
+    ],
+    "estimates": [
+      "Kids2026 projection1050/fullthrough27250 from officialCPIstatute; unavailable finaltax-table use rounded schedule; federal subtraction annualbands; 2025procedures; WBF2080hours; localMetrocountyextentproxy/inventorycontinuity; narrowcredit/housingassumptions; shareddefaults/fuel loadfeeomission."
+    ],
+    "unsourced": [
+      "Final2026return/table/Kids card; exactMetro population boundary; perload fuel conversion; currentEugenelowwage chart inaccessible (benchmarkabovefloor)."
+    ]
   }
 }

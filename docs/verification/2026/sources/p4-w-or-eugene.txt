@@ -1,0 +1,260 @@
+Title: Eugene ordinance20616, employee payroll tax
+URL: https://www.eugene-or.gov/DocumentCenter/View/46633/Signed-Community-Safety-Payroll-Tax-Ordinance
+Fetched: 2026-12-02
+Extraction: official publisher web text after fetch-source HTTP403. No original-response hash asserted; packet pins these extract bytes.
+
+Ordinance 20616 -- Funding Community Safety Services with a Payroll Tax (00319061-2).DOCX (https://www.eugene-or.gov/DocumentCenter/View/46633/Signed-Community-Safety-Payroll-Tax-Ordinance)
+citeturn114view0 [wordlim: 200] Crawled: yesterday; Content type: application/pdf; Number of pages: 8; Source: open({"ref_id":"https://www.eugene-or.gov/DocumentCenter/View/46633/Signed-Community-Safety-Payroll-Tax-Ordinance","lineno":null}); Total lines: 252
+L0@P0: COUNCIL ORDINANCE NO. 20616
+L1@P0: COUNCIL BILL 5210
+L2@P0: AN ORDINANCE TO FUND COMMUNITY SAFETY SERVICES
+L3@P0: WITH A PAYROLL TAX AND ADDING NEW SECTIONS TO THE
+L4@P0: EUGENE CODE, 1971.
+L5@P0: ADOPTED: June 10, 2019
+L6@P0: SIGNED: June 11, 2019
+L7@P0: PASSED: 6:2
+L8@P0: REJECTED:
+L9@P0: OPPOSED: Clark, Taylor
+L10@P0: ABSENT:
+L11@P0-1: EFFECTIVE: July 12, 2019ORDINANCE NO. 20616
+L12@P1: AN ORDINANCE TO FUND COMMUNITY SAFETY SERVICES WITH A
+L13@P1: PAYROLL TAX AND ADDING NEW SECTIONS TO THE EUGENE CODE,
+L14@P1: 1971.
+L15@P1: The City Council of the City of Eugene finds as follows:
+L16@P1: A. Being safe, and feeling safe, is important to everyone. The City, through its
+L17@P1: community safety services, strives to make Eugene a safe and welcoming place for everyone to
+L18@P1: live, work, and do business.
+L19@P1: B. The City’s community safety services include the Eugene Police Department, the
+L20@P1: Eugene-Springfield Fire & EMS Department, Eugene Municipal Court, and multi-departmental
+L21@P1: efforts aimed at addressing and preventing homelessness. These City services provide the
+L22@P1: foundation needed to have accessible parks and natural resources, a prosperous economy,
+L23@P1: thriving arts and culture, and healthy, safe neighborhoods.
+L24@P1: C. During the recession the City eliminated over 20% ($30 million) of the general fund
+L25@P1: operating budget, primarily through efficiencies, reorganizations and trimming of some services.
+L26@P1: Recognizing the importance of providing safety services, during the recession and continuing
+L27@P1: today, the public safety budget has remained steady, at around 60% of the City’s total general
+L28@P1: fund budget.
+L29@P1: D. To better serve our community’s expanding and changing public safety needs, the
+L30@P1: City has worked over the last five years to optimize available resources and become even more
+L31@P1: efficient in its provision of services. Programs such as the Community Outreach Response
+L32@P1: Team, Mental Health Court, and Community Court provide alternative paths out of the traditional
+L33@P1: public safety system, helping reduce overall demands on the system. Eugene-Springfield Fire
+L34@P1: implemented Basic Life Support response for non-life-threatening calls to the Fire Department
+L35@P1: and added an Advanced Life Support ambulance unit which has improved patient outcomes for
+L36@P1: some of the most critical emergency medical calls for service across both Eugene and
+L37@P1: Springfield. Increased CAHOOTS services provide mobile crisis intervention that responds to
+L38@P1: thousands of police calls for service every year providing critical behavioral health services.
+L39@P1: Using grant funding, Municipal Court was able to make improvements that reduced their case
+L40@P1: backlog by 20%. While all of these programs are positive additions to our community safety
+L41@P1: system, more needs to be done.
+L42@P1: E. The community’s need for safety services has continued to grow, outpacing City
+L43@P1: resources and resulting in critical gaps in the system. From 2014 to 2017, daily average calls
+L44@P1: for police services increased 21%, but staffing has remained flat. Homicide, rape, robbery,
+L45@P1: assault, sex offenses and family offenses have increased by 18% in that same time. Police
+L46@P1: response time has increased 86% from 23 minutes in 2014 to 42 minutes in 2017. Police are
+L47@P1: unable to respond to 1 in 3 non-life-threatening calls for service, an increase of 40%. Eugene
+L48@P1: Municipal Court handles 5,000 misdemeanor criminal cases (like theft, disorderly conduct, or
+L49@P1: driving under the influence) annually – second in the state to Multnomah County’s Circuit Court.
+L50@P1: The number of unsheltered homeless adults in Eugene is significantly higher than in many other
+L51@P1: similarly-sized communities.
+L52@P1-2: F. It is not just statistics that demonstrate the City’s need for increased communityOrdinance - Page 2 of 7
+L53@P2: safety resources; community members have said there is a need too. A survey of Eugene
+L54@P2: voters in July 2018 demonstrated that the community strongly supports addressing the City’s
+L55@P2: public safety needs. A vast majority of survey respondents (84%) believe that City officials
+L56@P2: should take steps to address issues that impact public safety. Follow-up community outreach
+L57@P2: confirmed the community’s very real and growing concern about a delayed, or no, police
+L58@P2: response due to police resource levels.
+L59@P2: G. Seeing the immediate, critical need for additional community safety services, in
+L60@P2: September 2018, the City Council approved spending $8.6 million to add some limited capacity
+L61@P2: and maintain funding for several critical programs (often referred to as the “bridge funding”).
+L62@P2: When appropriating the bridge funding, the Council made clear its intent to find a long-term,
+L63@P2: sustainable funding source for the community safety system.
+L64@P2: H. Without a new, permanent source of funds, the community safety services funded
+L65@P2: by the $8.6 million bridge will end, and the gaps in the system will continue to widen.
+L66@P2: Specifically, response times will keep getting longer, an increasing number of calls will go
+L67@P2: unanswered, a higher percentage of violations and citations will not make it to the courts, safety
+L68@P2: concerns in parks, along pathways and in neighborhoods will continue to go unsolved, the little
+L69@P2: time currently available for proactive policing will dissipate, and fewer opportunities will be
+L70@P2: available to move homeless community members onto paths of wellness.
+L71@P2: I. Making some of the systematic changes needed to alter the current trajectory of our
+L72@P2: safety system will cost an additional $23.6 million per year. The $23.6 million funding need is
+L73@P2: based on the following package of community safety services:
+L74@P2: ● Police services, including 40 patrol officers, 5 detectives, 4 sergeants, 10
+L75@P2: community service officers, 9.5 staff for 911, animal welfare and traffic safety
+L76@P2: officers, and evidence control and forensic analysts.
+L77@P2: ● Fire and emergency medical services, including the creation of a 911 triage
+L78@P2: program and field triage/community response unit.
+L79@P2: ● Municipal court and prosecution services, including opening third courtroom,
+L80@P2: expanding community court and mental health court programs and adding 10
+L81@P2: jail beds and increased jail services.
+L82@P2: ● Prevention and homelessness services, including adding emergency shelters,
+L83@P2: a day center and funding after school programs at Title 1 schools.
+L84@P2: J. To fund the above-described package of services, the $23.6 million would generally
+L85@P2: be allocated among the services as follows: 65% for police services; 10% for fire and
+L86@P2: emergency medical services; 15% for municipal court and prosecution services; and, 10% for
+L87@P2: prevention and homelessness services.
+L88@P2: K. By increasing capacity and services with an additional $23.6 million in funding, the
+L89@P2: community can expect that, as the safety system ramps-up over the next one to five years, the
+L90@P2: following will occur:
+L91@P2: ● Faster and more responsive police services.
+L92@P2: ● Increased proactive community policing by sworn officers, achieved through
+L93@P2: the use of Community Response Units and Community Service Officers
+L94@P2: (CSOs) that can provide public safety support to assist with non-emergency
+L95@P2-3: calls like routine crashes and retrieving stolen property.Ordinance - Page 3 of 7
+L96@P3: ● Crime deterrence through the establishment of a 10-person Street Crimes Unit
+L97@P3: that will proactively deter crimes and increase officer presence in
+L98@P3: neighborhoods.
+L99@P3: ● Implementation of prevention efforts aimed at keeping people and youth off
+L100@P3: the streets, such as adding homeless services that help people stabilize and
+L101@P3: improve their lives, strengthening the network of support with nonprofit and
+L102@P3: medical organizations to help reduce the number of people who chronically
+L103@P3: use the system, and growing youth programs to engage and help at-risk
+L104@P3: youth, including after-school programs, 15th Night and inclusion programs.
+L105@P3: ● More people who commit crimes will be held accountable through the addition
+L106@P3: of detectives to investigate crimes, the opening of a third courtroom to resolve
+L107@P3: cases more quickly, the addition of more prosecutors, court appointed
+L108@P3: attorneys and court staff, and the increase in the number of jail beds and
+L109@P3: probation officers.
+L110@P3: L. Providing the community safety services necessary to achieve the above-described
+L111@P3: outcomes requires a new, long-term, sustainable funding source. As part of the effort to find a
+L112@P3: new funding source, the Council directed the formation of a Community Safety Revenue Team
+L113@P3: to make recommendations to the City Manager. The Revenue Team focused on identifying a
+L114@P3: funding mechanism that could raise the amount needed, would be stable and flexible, fair and
+L115@P3: feasible. The Revenue Team recommended a modest payroll tax to address the significant and
+L116@P3: urgent gaps in our system and to provide the services that those who live, visit and work in
+L117@P3: Eugene need, expect and deserve.
+L118@P3: M. A payroll tax on both employers and employees provides the funds needed to bring
+L119@P3: our community safety services up to the level that the community is expecting and entitled to
+L120@P3: receive. The addition of this separate, dedicated, revenue source for community safety
+L121@P3: services, together with the City’s current, stable budget, will make a real difference in how
+L122@P3: community safety services are provided throughout the City.
+L123@P3: THE CITY OF EUGENE DOES ORDAIN AS FOLLOWS:
+L124@P3: Section 1. Sections 3.720, 3.722, 3.724, 3.726, 3.728, 3.730, 3.732, 3.734, 3.736, and
+L125@P3: 3.738 of the Eugene Code, 1971, are added to provide as follows:
+L126@P3: Community Safety Payroll Tax
+L127@P3: 3.720 Payroll Tax – Purpose. The provisions contained in sections 3.720 to 3.738 of this
+L128@P3: code are for the purpose of providing funding to increase community safety services
+L129@P3: through the adoption of a dedicated tax on wages, hereinafter referred to as the
+L130@P3: payroll tax.
+L131@P3: 3.722 Payroll Tax - Definitions. For the purposes of sections 3.720 through 3.738 of this
+L132@P3: code, the following words and phrases shall have the following meanings, unless
+L133@P3: the context requires otherwise:
+L134@P3-4: City. The City of Eugene.Ordinance - Page 4 of 7
+L135@P4: City Manager. The city manager or the city manager’s designee.
+L136@P4: Employer. Any of the following:
+L137@P4: (a) A person who is in such relation to another person that the person may
+L138@P4: control the work of that other person and direct the manner in which it is
+L139@P4: to be done;
+L140@P4: (b) An officer or employee of a corporation, or a member or employee of a
+L141@P4: partnership, who as such officer, employee or member is under a duty to
+L142@P4: perform the acts required of employers by ORS 316.167, 316.182,
+L143@P4: 316.197, 316.202 and 316.207;
+L144@P4: (c) The State of Oregon or any political subdivision of the state; or
+L145@P4: (d) An independent contractor.
+L146@P4: Employee. An individual who renders personal services at a fixed rate to an
+L147@P4: employer if the employer either pays or agrees to pay for personal services or
+L148@P4: permits the individual to perform personal services.
+L149@P4: Fixed Rate. Compensation based on the time spent in the performance of the
+L150@P4: services, on the number of operations accomplished or on the quantity produced or
+L151@P4: handled.
+L152@P4: Independent Contractor. As defined in ORS 670.600.
+L153@P4: Minimum Wage Employee. An employee working for the minimum wage rate
+L154@P4: established by ORS 653.025.
+L155@P4: Tax Administrator. The city manager, the manager’s designee, or any person or
+L156@P4: entity with whom the city manager contracts to perform those duties. More than one
+L157@P4: person or entity can concurrently serve as the tax administrator.
+L158@P4: Wages. As defined in ORS 267.380(1)(c), (2)(b) – (c), and (2)(e) – (j).
+L159@P4: 3.724 Payroll Tax – Tax Imposed.
+L160@P4: (1) A tax is hereby imposed on every employer, except the federal government,
+L161@P4: State of Oregon or any political subdivision of the state, with a physical
+L162@P4: address in the city at a rate of 0.0021 of wages paid by the employer.
+L163@P4: (2) Notwithstanding subsection (1) of this section, the tax rate imposed on the first
+L164@P4: $100,000 of wages paid by an employer with two or less employees is 0.0015.
+L165@P4: (3) A tax is hereby imposed on every employee working at an employer located in
+L166@P4: the city at a rate of 0.0044 of employee’s wages.
+L167@P4: (4) Notwithstanding subsection (3) of this section, the tax rate imposed on every
+L168@P4: non-minimum wage employee making a wage of $15.00/hour or less working
+L169@P4: at an employer located in the city is 0.0030 of the employee’s wages.
+L170@P4: (5) Notwithstanding subsection (3) of this section, the tax rate imposed on every
+L171@P4: minimum wage employee working at an employer located in the city is 0.0000
+L172@P4: of the employee’s wages.
+L173@P4: (6) If an employer located in the city also has one or more business locations
+L174@P4: outside the city, no tax is owed by the employer or the employee for those
+L175@P4: hours an employee works at an employer's business location that is outside
+L176@P4: the city.
+L177@P4: (7) Every employer at the time of the payment of wages shall deduct and withhold
+L178@P4-5: from the total amount of the wages paid to employees an amount equal to the Ordinance - Page 5 of 7
+L179@P5: total amount of wages multiplied by the rate of tax imposed under subsection
+L180@P5: (3), (4) or (5) of this section.
+L181@P5: 3.726 Payroll Tax – Payment and Remittance. The employer shall pay the tax imposed
+L182@P5: by 3.724(1) and (2), and remit the tax imposed by 3.724(3), (4) and (5), to the tax
+L183@P5: administrator quarterly, or less frequently than quarterly if directed by the rules
+L184@P5: adopted under section 3.732 of this code. The tax administrator is authorized to
+L185@P5: exercise all supervisory and administrative powers with regard to the enforcement,
+L186@P5: collection and administration of the wage tax, except any administrative rules may
+L187@P5: only be adopted by the city manager under section 3.732.
+L188@P5: 3.728 Payroll Tax – Use. Payroll tax revenue shall only be used to fund:
+L189@P5: (1) Police services, including but not limited to, patrol officers, detectives,
+L190@P5: sergeants, community service officers, 9-1-1 staff, animal welfare and traffic
+L191@P5: safety officers, and evidence control and forensic analysts;
+L192@P5: (2) Fire and emergency medical services, including but not limited to, the creation
+L193@P5: of a 9-1-1 triage program and a field triage/community response unit;
+L194@P5: (3) Municipal court and prosecution services, including but not limited to, staffing
+L195@P5: a third courtroom, expanding community court and mental health court
+L196@P5: programs and adding 10 jail beds and increased jail services;
+L197@P5: (4) Prevention and homeless services, including but not limited to, adding
+L198@P5: emergency shelters, a day center and funding after school programs at Title I
+L199@P5: schools; and,
+L200@P5: (5) Administration of the payroll tax.
+L201@P5: 3.730 Payroll Tax – Interest and Penalties. The city manager shall adopt administrative
+L202@P5: rules pursuant to section 2.019 of this code to specify the amount of penalties and
+L203@P5: interest that an employer must pay if the employer fails to timely pay or remit any tax
+L204@P5: imposed by this code. The amount of penalties and interest established by
+L205@P5: administrative rule shall be consistent with comparable provisions of state law.
+L206@P5: 3.732 Payroll Tax – Implementing Rules. The city manager may adopt regulations,
+L207@P5: procedures, forms, guides and written policies pursuant to section 2.019 of this code
+L208@P5: for implementation of sections 3.720 through 3.738 of this code, including but not
+L209@P5: limited to interest and penalties, collection and enforcement, appeals, and further
+L210@P5: clarification of the definitions contained in 3.722.
+L211@P5: 3.734 Payroll Tax – Appeal. Any person aggrieved by any decision under this code may
+L212@P5: appeal the decision in the manner provided by administrative rule adopted pursuant
+L213@P5: to section 2.019 of this code. The appeal shall be heard and determined as
+L214@P5: provided in the adopted administrative rule.
+L215@P5: 3.736 Payroll Tax - Annual Audit. The city manager shall contract with an outside
+L216@P5: auditor to prepare an annual written report on the use of the payroll tax revenue.
+L217@P5: The auditor shall ascertain and report on whether the tax revenue was used in
+L218@P5: compliance with the purpose and use set forth in sections 3.720 and 3.728 of this
+L219@P5: code. The city manager shall provide the report to the Council and make the report
+L220@P5: publicly available.
+L221@P5: 3.738 Payroll Tax - Citizen Advisory Board. The city manager shall convene a Citizen
+L222@P5: Advisory Board. The Citizen Advisory Board shall prepare an annual report,
+L223@P5-6: separate and distinct from the report prepared by the outside auditor, documenting Ordinance - Page 6 of 7
+L224@P6: the city’s use of the tax revenue and noting whether the tax revenue was spent in
+L225@P6: compliance with the purpose and use set forth in sections 3.720 and 3.728 of this
+L226@P6: code. The city manager shall provide the Citizen Advisory Board’s report to the
+L227@P6: Council and make the report publicly available.
+L228@P6: Section 2. Payroll tax revenues shall be budgeted and accounted for in a separate fund
+L229@P6: that is easily identifiable by members of the public.
+L230@P6: Section 3. The purpose of the payroll tax is to raise additional revenue to be able to
+L231@P6: increase community safety services beyond what the City was able to fund in FY18 (before the
+L232@P6: $8.6 “bridge” funding). Therefore, the Council will use, in accordance with Oregon budget law,
+L233@P6: the payroll tax revenues to supplement, and not replace, funding used in FY18 for community
+L234@P6: safety services.
+L235@P6: Section 4. Notwithstanding Section 3, the Council may use payroll tax revenues to
+L236@P6: replace $840,000 of downtown police services funding that is currently coming from the parking
+L237@P6: fund.
+L238@P6: Section 5. In FY27, the Citizen Advisory Board established by section 3.738 of this code
+L239@P6: shall conduct a comprehensive review of the city’s community safety system, use of the payroll
+L240@P6: tax revenues, and compliance with Section 3 and shall prepare and deliver a report to the city
+L241@P6: manager no later than March 31, 2027. The report shall include, but is not limited to, an
+L242@P6: analysis of the economic impacts of the payroll tax on businesses in the city and an analysis of
+L243@P6: the progress made toward achieving the following system outcomes: 1) increase the number of
+L244@P6: minutes per hour officers are available for community policing (currently, officer availability is
+L245@P6: approximately five minutes per hour); 2) reduce the number of calls for service per day to which
+L246@P6: no city personnel are dispatched to respond (currently, there is no response to approximately 80
+L247@P6: calls for service per day); and, 3) reduce the number of minutes it takes city personnel to
+L248@P6: respond to non-emergency requests for service (currently, non-emergency response time is
+L249@P6: approximately 42 minutes).
+L250@P6: Section 6. The city manager shall provide the Citizen Advisory Board’s report to the
+L251@P6: Council and make the report publicly available. After receiving the report, the Council shall hold
+

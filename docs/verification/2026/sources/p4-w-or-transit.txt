@@ -1,0 +1,90 @@
+Title: tag, as divs are not allowed in 's --> Statewide Transit Tax
+URL: https://www.oregon.gov/dor/programs/businesses/Pages/statewide-transit-tax.aspx
+Fetched: 2026-12-02
+SHA-256 of the original: a5144485f244f34c651e441641cc938877380fdce6e931eb0ba10d0a96086d4a
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Statewide Transit Tax
+
+## About the Statewide Transit Tax
+
+The Statewide Transit Tax was enacted by the Oregon Legislature in House Bill 2017 (2017) and codified in Oregon Revised Statutes (ORS 320.550).
+
+On July 1, 2018, employers began withholding the tax (one-tenth of 1 percent or .001) from:
+
+- Wages of Oregon residents (regardless of where the work is performed).
+- Wages of nonresidents who perform services in Oregon.
+
+The Secretary of State's certification of Initiative Petition 302, on December 30, 2025, has referred parts of HB 3991 to Oregon voters as Measure 120 for consideration in the May 19, 2026 primary election. Measure 120 did not pass in the May 19, 2026 primary election.
+
+Please continue to withhold at the rate of one-tenth of 1 percent or .001.
+
+The Statewide Transit Tax is calculated based on the employee's wages as defined in ORS 316.162. Employees who are not subject to regular income tax withholding due to high exemptions, wages below the threshold for income tax withholding, or other factors are subject to Statewide Transit Tax withholding.
+
+The definition of "wages" excludes amounts paid to certain types of employees and independent contractors (ORS 316.162). Self-employment income is not subject to this tax.
+
+This tax is not related to the Lane or TriMet transit payroll taxes. Transit payroll taxes are imposed on the employer based on the amount of payroll. The Statewide Transit Tax is imposed on the wages of each employee, but the employer is responsible for withholding, reporting, and remitting the Statewide Transit Tax.
+
+Revenue from the Statewide Transit Tax will go into the Statewide Transportation Improvement Fund to finance investments and improvements in public transportation services, except for those involving light rail.
+
+### For employers
+
+Oregon employers are responsible for:
+
+- Withholding the tax from employees' wages
+- Reporting taxes withheld on a quarterly or annual return
+- Remitting taxes withheld quarterly or annually
+- Reconciling quarterly or annual reports on the annual reconciliation return
+
+If you do not withhold this tax appropriately or file and pay on time, you may be subject to penalties and interest. We can assess penalties for knowingly failing to deduct and withhold the tax of $250 per employee, up to $25,000 for each tax period, in addition to other penalties and interest authorized by state law.
+
+Oregon residents who perform services outside of Oregon can ask their out-of-state employer to withhold the tax from their wages as a courtesy—similar to income tax withholding. However, we cannot require out-of-state employers to do so, as they're outside Oregon's taxing jurisdiction.
+
+Agricultural employers may file returns and make payments for this tax annually, as they do with their income tax withholding.
+
+### Returns and payments
+
+There is no minimum threshold for filing the Statewide Transit Tax return. Even if the amount of Statewide Transit Tax withholding is minimal, you still need to file the return and remit the amount of tax withheld each quarter (unless you're an annual filer).
+
+Agricultural employers can report and remit the Statewide Transit Tax on either a quarterly or annual basis. If you are an annual filer, you must remit and report the tax by the last day of the month following the end of the calendar year, or January 31.
+
+Annual reconciliation reports are also due by January 31.
+
+If the due date for your quarterly return and payment or annual report falls on a weekend or holiday, the due date shifts to the next business day.
+
+### Forms
+
+Transit tax forms are now available and can be found by going to our forms page and searching for "stt."
+
+### Filing options and payments
+
+Starting with first quarter 2023 and forward, the Statewide Transit Tax must be filed on the Form OQ if you are a quarterly filer. You can file returns and detail reports using Frances Online or the paper Form OQ found here.
+
+Do you need to file for 2022 and older? You can still do this by accessing the account through Revenue Online, filing electronic returns. Detail reports can be done manually, or the return information can be imported using this spreadsheet. For more information on how to set up an account, please visit Revenue Online.
+
+Beginning with returns filed in January 2021 businesses and payroll service providers will have the ability to file the Statewide Transit Tax returns in bulk. The Oregon Department of Revenue will utilize a subset of the version 5.2 FSET-standard XML schemas to allow for bulk filing of Form OR-STT1, STT2, and STTA. This process is intended for participants who have technical expertise to create and validate an XML document or are using software that provides this service.
+
+Annual Statewide Transit Tax filers can continue to file through Revenue Online for all years or by paper.
+
+## Contact us
+
+Phone: 503 945-8100
+
+Phone Hours: Monday – Friday 8 a.m. to 5 p.m.
+
+Phone lines are closed on holidays.
+
+TTY: We accept all relay calls.
+
+Request an ADA accommodation.
+
+Fax: 503-945-8738
+
+Email: payroll.help.dor@dor.oregon.gov
+
+Agency Directory
+
+Mailing Addresses
+
+Regional Offices
