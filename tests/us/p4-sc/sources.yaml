@@ -89,3 +89,53 @@ p4-sc-eia-fuel-2026:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-sc-tn-hall:
+  label: "Hall Income Tax Manual: wage income excluded; Hall tax repealed"
+  publisher: Tennessee Department of Revenue
+  url: https://www.tn.gov/content/dam/tn/revenue/documents/tax_manuals/august-2022/Hall-Income-Tax.pdf
+  vintage: "2022"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tn-constitution:
+  label: "Current consolidated constitution: prohibition of state and local taxes on payroll and earned income"
+  publisher: Tennessee Secretary of State
+  url: https://publications.tnsosfiles.com/pub/2023%20TN%20Constitution.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tn-sales:
+  label: "Sales and Use Tax: 7 percent general state rate"
+  publisher: Tennessee Department of Revenue
+  url: https://www.tn.gov/revenue/taxes/sales-and-use-tax.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tn-gas:
+  label: "Motor Fuel Tax Manual: gasoline and special petroleum taxes"
+  publisher: Tennessee Department of Revenue
+  url: https://www.tn.gov/content/dam/tn/revenue/documents/tax_manuals/Motor-Fuel-Manual-Aug-2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tn-housing:
+  label: Property Tax Relief eligibility
+  publisher: Tennessee Comptroller of the Treasury
+  url: https://comptroller.tn.gov/office-functions/pa/property-taxes/property-tax-programs/tax-relief
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ui-inventory:
+  label: "State UI tax systems: only AK NJ PA require employee contributions"
+  publisher: US Department of Labor
+  url: https://oui.doleta.gov/unemploy/pdf/sigmeasures/sigmeasuitaxsys23.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-leave-inventory:
+  label: "CRS R44835: state family, medical and temporary disability insurance inventory; official report via
+    public mirror"
+  publisher: Congressional Research Service
+  url: https://www.everycrsreport.com/files/2026-09-30_R44835_85f857755e0fd6b4ac130f566dd115e6f41540db.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

@@ -1,0 +1,66 @@
+Title: Property Tax Relief
+URL: https://comptroller.tn.gov/office-functions/pa/property-taxes/property-tax-programs/tax-relief
+Fetched: 2026-12-02
+SHA-256 of the original: b53e2b9d30bcc5dcd96d4d9dbc394cae76378f240b8cb55f60999d5333170d02
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Property Tax Relief
+
+Tennessee state law provides for property tax relief for low-income elderly and disabled homeowners, as well as disabled veteran homeowners or their surviving spouses. This is a state program funded by appropriations authorized by the General Assembly. Tax collecting officials, including county trustees, receive applications from taxpayers who may qualify. The Tax Relief section processes these applications and determines eligibility for the program. Each year over 100,000 individuals receive benefits from this $41,000,000 plus program.
+
+The Tax Relief Program began in 1973, as a result of the 1972 "Question 3" constitutional amendment.
+
+#### TCA 67-5-701 through 67-5-704
+
+[image: Image of Tax Relief Portal that links to the site]
+Open the Story Map Portal
+
+#### Tax Relief Frequently Asked Questions
+
+1. Are tax relief recipients exempt from paying property taxes?
+NO. Tax relief is payment by the State of Tennessee to reimburse homeowners meeting certain eligibility requirements, for a part or all of paid property taxes. Tax Relief is not an exemption. You still receive your tax bill(s) and are responsible for paying your property taxes each year.
+
+2. How much tax relief will I get?
+The amount varies depending on your property assessment, county/city tax rate, and county appraisal ratio.
+
+3. Will my tax relief check be the same each year?
+The amount may vary year to year depending on your property assessment and your county or city tax rate.
+
+4. How long does it take to process an application?
+Processing time depends on the amount of workload received at any given time within the tax year. So it is not possible to provide a specific length of time in which to expect your application to process.
+
+5. Are tax relief checks forwarded?
+NO. State checks may not be forwarded.
+
+6. What should I do if I will be away from my home for an extended period of time?
+Notify the collecting official of any address changes or expected absences.
+
+7. Can I receive relief on more than one property?
+NO. You can only receive tax relief on your primary residence in any given tax year.
+
+8. What happens next year if I am approved for tax relief?
+You will receive a property tax relief voucher when you receive your property tax bill(s). You will need to present the voucher(s) to the collecting official(s) before the deadline date along with payment of any balance due.
+
+9. Can I receive tax relief if I am unable to provide my spouse's information, income, or signature?
+NO. The income of the applicant's spouse is required to determine eligibility regardless of residency or ownership.
+
+10. Can I get tax relief if I have an irrevocable trust?
+NO. The property is owned by the trust
+
+### For additional information see the brochure:
+
+View the 2026 Tax Relief Brochure
+
+Applications can be obtained from your local county trustee's office and city collecting official's office. Search for a County Trustee or a city collecting official.
+
+#### For more information, contact:
+
+State of TN Tax Relief Department
+Main Phone Line: 615.747.8871
+Main Phone Line (Toll Free): 1.800.221.9927
+Email: TRInfo@cot.tn.gov
+
+## Related Links
+
+- Tax Relief Application Status Search

@@ -67,6 +67,23 @@ federal gasoline and federal deduction rules remain owned by #414. Regional file
 
 ## Validation and remaining work
 
+Tennessee is the next jurisdiction checkpoint. Its wage schedule and county/city income components are
+verified zero under Article II, section 28 of the current constitution and DOR's Hall tax guidance.
+The constitutional source is the current consolidated text, not merely a proposal. Direct PDF downloads
+returned 403; the cached selected passage comes from the official PDF's web extraction and claims no response
+hash. SJR0001 separately preserves the legislative text. Payroll uses DOL's 2023 employee UI inventory
+carried forward and CRS's September 2026 disability/PFML inventory. The CRS report is an official publication
+retrieved through EveryCRSReport because Congress.gov direct downloads returned 403. There is no TN mandatory
+employee contribution. Housing relief requires elderly/disability/veteran facts outside the launch model.
+Gasoline is $0.26 excise + $0.01 special privilege + $0.004 environmental assurance = $0.274 per gallon.
+Both EIA 2026 dates agree. Sales is 7% state + 2.61% weighted local = 9.61% January 1 default.
+As with Texas, there is no positive official wage-tax worked return; published zero supplies the reference.
+
+Initial full check: lint, typecheck, all tests and build passed. Chromium launch failed at the sandbox's
+Mach port boundary during the browser check; the final check will be run with browser permission.
+The required Canadian `year-diff` reports 387 changes, 21 suspiciously unchanged, 27 additions, 17 removals
+and four replacements in existing Canadian data. It never reads US files; no Canadian data changed here.
+
 The reference packet records published top wage rates separately from independent worked applications.
 Default tests check pinned extracts, all 114 IRS cells through regeneration, selected external values and loader
 source resolution. No existing golden is recaptured or changed; no engine behavior is added in this data issue.

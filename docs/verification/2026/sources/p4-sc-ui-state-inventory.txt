@@ -1,0 +1,3526 @@
+Title: STATE UNEMPLOYMENT INSURANCE
+URL: https://oui.doleta.gov/unemploy/pdf/sigmeasures/sigmeasuitaxsys23.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 9a80c3e088c5d855d3fad5d9ea9c4b7e540dcccbeacf0394e3bf1e8339412c63
+Publication date modified: 2024-04-17
+PDF pages: all 70
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 70 ---
+
+STATE UNEMPLOYMENT INSURANCE
+U.S. Department of Labor
+Office of Unemployment Insurance
+Division of Fiscal and Actuarial Services
+April 2024
+View this report online at:
+https://oui.doleta.gov/unemploy/sig_measure.asp
+0.00
+0.10
+0.20
+0.30
+0.40
+0.50
+0.60
+0.70
+0.80
+0.90
+1.00
+1990
+1992
+1994
+1996
+1998
+2000
+2002
+2004
+2006
+2008
+2010
+2012
+2014
+2016
+2018
+2020
+2022$0
+$100
+$200
+$300
+$400
+$500
+$600
+$700
+Unemployment Insurance Taxes
+Average Tax Rate on Total Wages (R)
+Average Cost Per Employee (L)
+
+--- PDF page 2 of 70 ---
+
+TAX MEASURES REPORT
+Table of Contents
+ Highlights
+ User Guide
+ State Summary Tables
+o State Contribution Levels (Chart 1)
+o State Contribution Levels (Chart 2)
+o Summary of Employer Benefit Assignments (Chart 3)
+o New Employer Tax Rates
+ Individual State Data Sheets
+ DefinitionsTABLE OF CONTENTS2STATE PAGES
+
+--- PDF page 3 of 70 ---
+
+CLICK ON DESIRED STATE:
+Individual State Pages: Significant Tax Measures Report
+UNITED STATES
+Note: Blank cells appearing in any section of this report indicates that information is unavailable.TABLE OF CONTENTS3STATE PAGES
+
+--- PDF page 4 of 70 ---
+
+State UI Tax Measures Report
+2023 Highlights
+The measures in this report describe the 2023 tax rate year amounts for each state. Forty-
+six states and three jurisdictions have employer tax rates that were assigned beginning
+on January 1, 2023, and went to December 31, 2023. Four states have employer tax rates
+assigned from July 1, 2022, to June 30, 2023. For this period:
+• On average UI taxable employers paid $280 per employee in UI taxes, which
+was equivalent to $0.38 per every hundred dollars paid in wages. This
+represents a 3.8% decrease from 2022, when employers paid an average of
+$291 per employee.
+• Eighty-four percent of taxable employers paid a total UI tax bill at or below
+$0.50 per hundred dollars of wages paid, (fourteen states had a minimum tax
+rate of 0% assigned to employers). On the higher end, less than 1 percent
+of taxable employers paid a UI tax bill that was over $2.00 per hundred dollars
+paid in wages.
+• Four percent of the total benefits paid were made to claimants that were laid
+off from firms that went out of business.
+• Eleven percent of total benefits were paid to claimants who were laid off from
+a non-taxed reimbursable employer (Federal, state, or local government, or
+non-profit organization).
+• Due to the impact of the COVID-19 Pandemic on UI benefits, numerous states
+did not charge either some or all of the benefits paid in 2022 back to
+employers.
+• Many states utilized funding provided by Congress through the Coronavirus
+Response Fund (CRF) and the State and Local Fiscal Recovery Fund
+(SLFRF) programs to help limit the UI tax implications of the pandemic. The
+U.S. Treasury Department administered these programs and ETA does not
+have official data on States’ use of these funds for UI trust fund relief.TABLE OF CONTENTS4STATE PAGES
+
+--- PDF page 5 of 70 ---
+
+Report User Guide
+Evaluating State Unemployment Insurance (UI) Tax Systems Using the
+Tax Measures Report
+The publication of this yearly report provides an opportunity for interested users to evaluate and
+compare the primary functions of a state’s UI tax structure. The wide range of methodologies and
+application of UI taxes across states creates a growing need to measure the differences and workings
+of these systems.
+The following description is provided to assist users in effectively evaluating a state’s UI tax structure.
+The individual state metrics in this report are divided into four sections: the first eight variables
+provide the primary State Tax Structure Features, the next five items cover the state’s Tax Levels,
+followed by five variables on the Benefits Assigned to Individual Employer Experience Rating
+measures, and concluding with items on the Distribution of Wages, Benefits, and Contributions.
+State Tax Structure Features
+Items in this section provide an overview of the applicable laws for each state’s UI tax structure,
+together with the average tax rate in the state and the state’s solvency level to begin the year.
+Each state has the legal authority to set the type of 1) experience rating method to apply in the
+formulation of employers’ tax rates. The majority of states, thirty-one, use the Reserve Ratio
+experience rating methodology, the only method which gives credit to employers for the amount of
+contributions they have made. Nineteen states use the Benefit Ratio method, which exclusively uses
+the benefits assigned to individual employers in the rate formulation. Two states use the Benefit
+Wage Ratio method, which is based on assigning the prior wages earned of claimants to employers
+for rate assignment. One state employs the Payroll Decline method, which is based on measuring the
+difference in payroll decreases by quarter to measure experience and assign tax rates.
+In addition to the type of experience rating method, states differ in the 2) type of employer ranking
+employed in the assignment of tax rates; eleven states assign UI tax rates by using a relative ranking
+of all employers, sometimes called the Array Method. Essentially these states assign tax rates based
+on how employers compare against each other in terms of their experience with unemployment. A
+pre-determined proportion of employers taxable wages are assigned to each tax rate interval within
+the state’s tax schedule. The remaining states all use fixed intervals of their experience rating
+measure to place employers in tax rate groups.
+Of the states that assign a claimant’s benefits back to an employer to be used in their experience
+rating formulation (three states do not assign benefits back to individual employers at all) all use one
+of three 3) types of assignment methods. For claimants with multiple recent employers, thirteen
+states assign benefits to the most recent or principal employer, on the theory that this employer has
+primary responsibility for the unemployment. Based on the belief that unemployment results fromTABLE OF CONTENTS5STATE PAGES
+
+--- PDF page 6 of 70 ---
+
+general conditions of the labor market, more than from a given employer’s behavior, the largest
+number of states, thirty-four, assign benefits to employers in proportion to the base period wages
+earned. Five states assign benefits to base period employers in an inverse chronological order from
+which they occurred, generally up to a specified percentage of base period wages.
+The 4) taxable wage base is the maximum amount of an employee’s yearly total wages that can be
+taxed for Unemployment Insurance purposes in the state. The 5) average tax rate is calculated by
+dividing the total contributions of taxable employers by taxable or total wages. It represents the
+average rate an employer would face in the state. Using the tax schedule in effect at the time tax
+rates are calculated, the 7) statutory minimum rate is the tax rate on taxable wages that is assigned
+to those employers with the best experience rate, those laying off the fewest employees, the 7)
+maximum rate is the rate on taxable wages that is assigned to the employers laying off the most
+employees. The 6) new employer rate applies to firms that have only been in existence from one to
+three years and the specifics of each state rate can be found in the appendix. For all states this is a
+flat rate applied to all new employers.
+Contribution Levels
+Every state varies the level of its yearly tax rates based on its UI trust fund balance and the
+application of experience rated reductions and increases. The average tax rate is one measure of the
+overall level of contributions. The 9) contribution per covered employee translates the average tax
+rate into a dollar figure to give a nominal view of this rate. Likewise, the 9) employer contribution for
+every $100 of wages paid shows the portion of wages that employers are paying in UI taxes, with
+most all states below one dollar. This amount signifies, on average, how much each taxable
+employer is paying yearly in taxes for each job. States with higher average contribution levels are
+collecting higher amounts, but they also may be paying higher levels of benefits or may have lower
+solvency levels, which can also be compared in this report. Three states require payment of UI taxes
+by employees (Alaska, New Jersey, and Pennsylvania). Employee contributions are deducted by the
+employer from the employee’s pay and forwarded with the employer’s taxes to the state agency.
+Just comparing the minimum and maximum statutory tax rates in effect across states is not a clear
+indication of the applicable ranges in effect because each state may have a different taxable wage
+base. The 10) employer contributions per employee at the tax base identifies the amount an
+employer assigned the minimum rate would pay for an employee earning at least the taxable wage
+base. A few states may have a zero value if the rates in effect for that year have a zero tax rate for
+the lowest rate applicable. Likewise, contributions at the maximum rate provides the amount an
+employer would pay for each employee earning at least the taxable wage base if they are assigned
+the maximum tax rate. The lowest amount a maximum-rated employer would pay per year is $378
+(5.4% times $7,000 wage base) a year. For comparison between states it must be remembered that a
+significant number of employees, especially in high wage base states, would not be making the level
+of the wage base so the tax amount would be less.
+States are continually paying UI benefits and receiving UI contributions with the difference between
+these monies being deposited or withdrawn from the UI trust fund. One way to compare the incoming
+and outgoing flows is to reduce the yearly totals to per dollar values by computing the ratio of benefits
+to contributions. For the 11) amount going to pay benefits in the previous computation year, aTABLE OF CONTENTS6STATE PAGES
+
+--- PDF page 7 of 70 ---
+
+value greater than one dollar means that benefits were greater than contributions and the difference
+is being taken from the UI trust fund. If the value is less than one, contributions are greater than
+benefits and the remaining amount is being put into the UI trust fund. During periods of high
+unemployment and low solvency, states may reasonably have values above one, and during periods
+of low unemployment and high solvency, states will reasonably be expected to have values below
+one. Values opposite of these expectations may be a matter of concern and merit further
+examination.
+In an attempt to measure the adequacy of a state’s level of taxation it is necessary to arrive at a
+standard level of taxation which can be used as a level of comparison. In this report a 12) comparison
+is made between the state’s current average tax rate for the year against the Minimum
+Adequate Level of Financing (AFR). The minimum adequate level of financing is calculated as the
+tax rate equal to the amount needed to cover the state’s total benefit payments (average level of last
+six years) plus a solvency amount (difference between the state’s current trust fund level (including
+loans) and the recommended minimum adequate level (a trust fund level equivalent to a 1.0 Average
+High Cost Multiple, which was recommended by the Advisory Council on Unemployment Insurance
+(1996)) divided by five (for the increment over the next five years)). The 13) percentage difference
+between the state’s average tax rate and the Minimum Adequate Financing Rate shows how the
+state’s current level of financing compares to the determined adequate level. A large negative number
+corresponds to a level of financing that is well below adequate. This measure can be combined with
+the level of solvency (Average High Cost Multiple) to suggest that a state may have an inadequate
+level of taxation if they have a large negative difference from the adequate financing rate and a low
+level of solvency.
+It is important to note, if a state has made a recent reduction in benefit payments, either through its
+benefit formula or potential duration, then the adequate financing rate would not be representative of
+the new required revenue requirements, since it is relying on the average of the past six years of
+benefits for its construction.
+Benefits Assigned to Individual Employer’s Experience Rating
+Of the 14) total benefits paid, all but three states assign a portion of these benefits paid to a so
+called “responsible” employer in order to formulate an experience rate and assign an individual tax
+rate. The 15) total amount of benefits paid that are assigned to active employers’ experience
+rating accounts varies tremendously among states (between 50 and 90 percent of total benefits
+paid). It is important to note that the amount of benefits attributed to individual employer accounts is
+not the amount employers will pay in UI taxes, but only the amount used in the formulation of their
+final tax rates. Also, because of the various methods of assigning the so called socialized benefits
+back to employers, it is not necessarily true that a state with a relatively higher level of total benefits
+assigned to individual employers has a greater degree of experience rating.
+The benefits assigned to individual employers are important for comparing yearly fluctuations in each
+category and comparing against estimated overall contribution levels. The level of 16) Benefits
+assigned to Inactive employers shows the amount of benefits that have been assigned to
+employers that are no longer in business or considered active employers. A large proportion ofTABLE OF CONTENTS7STATE PAGES
+
+--- PDF page 8 of 70 ---
+
+inactive benefits may indicate more turbulent economic conditions or a changing pattern of
+employment composition. 17) Reimbursable benefits reflect the portion of benefits paid to claimants
+from federal, state and local governments, and non-profit organizations, (these benefits are not
+included in the amount of total benefits paid value which is just from taxable employers).
+All states limit the liability of the worst rated employers (those laying off the most employees) by
+putting a cap on how high the maximum tax rate may go. Due to this cap there will be a difference
+between the 18) amount the maximum tax rate employers are assigned in benefits in the prior
+year and the estimated amount these employers pay in contributions during the current year.
+The difference between these two values is often referred to as “ineffective benefit charges”, this
+amount is shown both as a nominal amount and as a percentage of the total benefits paid in the year.
+A higher percentage may indicate a serious financing issue that is attributable to a low level of the
+state’s maximum tax rate.
+Distribution of Wages, Benefits, and Contributions
+Using only the average tax rate to measure the tax burden can disguise a good deal of the actual
+distribution of tax rate assignment. Since for any single variable the data can be grouped in any
+number of various patterns above and below an average rate, displaying the actual distribution
+provides a much finer comparison.
+The scale used for each variable distribution in this report is the so called effective tax rate or tax rate
+on total wages. It is derived by dividing total contributions for the year by the total wages. Effective
+tax rates are comparable across states because they are not affected by differences in the taxable
+wage base.
+A high 19) proportion of total wages located under the lowest rates (0 - .5%) indicates employers
+with a high proportion of wages have very low tax rates. A high proportion of wages at the highest
+interval of > 2.0% indicates a large proportion of wages for employers assigned higher tax rates.
+The 20) proportion of accounts at each rate interval indicates the number of employers taxed at each
+interval. A larger share of wages than accounts in any one interval means a greater share of larger
+and/or higher-wage employers located at that interval, while a smaller share of wages than accounts
+in any one interval means a greater share of smaller and/or lower-wage employers located there.
+Comparing the 21) distribution of benefits charged to the 22) distribution of contributions provides
+further insight into the allocation of costs to those employers deemed “responsible.” All states will
+have a higher proportion of benefits charged in the highest tax categories compared to the proportion
+of contributions received at this interval, indicating the limited liability of the worst rated employers.
+Often those states with the largest difference between these distributions at the highest intervals also
+have a comparably large and opposite difference between the contributions received and benefits
+charged at the lowest levels in order to adequately fund their programs.
+A precise definition of each measure can be found in the Data Definitions section at the end of the
+report.TABLE OF CONTENTS8STATE PAGES
+
+--- PDF page 9 of 70 ---
+
+Avg. Tax Rate (Total / Taxable Wages) %: 0.38 / 1.65
+Average Per Covered Employee Average For Every $100 of Wages Paid
+Employer Contributions: $280 $0.38
+Minimum Rate Maximum Rate
+Average Employer Contributions Per Employee at the StateTax Base: $93 $1,491
+For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.70 $0.30
+State Average Tax Rate Compared to State Minimum Adequate Financing Rate:
+Proportion of Total Wages:
+Proportion of Employers:
+Proportion of Total Benefits Charged:
+Proportion of Total Estimated Contributions:
+>2.0%< = .5%
+1.5% - 2.0%
+.5% - 1.0% 1.0% - 1.5% 1.5% - 2.0%
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%
+UNITED STATES 2023
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+Reimbursable Benefits
+Benefits Assigned to
+Active Employers
+Benefits Assigned to
+Inactive Employers
+Total Benefits Paid
+84%
+12% 3% 1% 0%
+84%
+10% 3% 2% 0%
+37% 21% 19% 19% 4%
+60%
+21% 10% 7% 2%
+24
+7
+9
+5
+8
+0
+5
+10
+15
+20
+25
+30
+-86% to -30% -30% to-20% -20% to 0% 0% to 10% 10% to 75%
+Number of States
+Percent Difference of State Average Tax Rate from State Minimum Adequate Financing Rate
+States with Average Tax Rates Below a
+Minimum Adequate Finacing Rate
+States With an Average Tax Rate Above a
+Minimum Adequate Finacing Rate
+11% of Total Benefits
+4% of Total Benefits
+70% of Total Benefits
+0 5,000 10,000 15,000 20,000 25,000 30,000
+MILLIONS $TABLE OF CONTENTS9STATE PAGES
+
+--- PDF page 10 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 8,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.11 / 0.62 6) New Employer Tax Rate (%)1: 2.7
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.20 / 5.40 8) Average High Cost Multiple (1/1/2023 1.00
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $50 $0.11
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $16
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $1.03 -$0.03
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -41%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+ALABAMA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$432
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+Minimum Adequate
+Financing Rate
+1.05%
+Current Avg. Tax
+Rate
+0.62%
+0% 7%
+95.4%
+1.8% 2.5% 0.3% 0.0%
+80.6%
+8.2% 8.3% 2.9% 0.0%
+83%
+7% 8% 2% 0%
+98.5%
+0.9% 0.5% 0.1% 0.0%
+2% of Total Benefits
+5% of Total Benefits
+2% of Total Benefits
+91% of Total Benefits
+0 10 20 30 40 50 60 70 80 90Millions $TABLE OF CONTENTS10STATE PAGES
+
+--- PDF page 11 of 70 ---
+
+1) Type of Experience Rating Method: Payroll Decline 2) Type of Employer Ranking: Array
+3) Type of Charging Method: None 4) Taxable Wage Base ($): 47,100
+5) Avg. Tax Rate (Total / Taxable Wages) %: 1.14 / 1.83 6) New Employer Tax Rate (%)1: IndAvg
+7) Statutory Tax Rate (Minimum / Maximum)%: 1.00 / 5.40 8) Average High Cost Multiple (1/1/2023): 1.99
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions2: $775 $1.14
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $471
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.41 $0.59
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: 150%
+1 See "New Employer Tax Rate" table for more information
+2 Employee Contributions: In Alaska, the employee contribution rate equals 27% of the average benefit cost rate, but not less than 0.5% or more than 1.0%
+ALASKA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$2,543
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+14) Total Benefits Paid
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+Minimum Adequate
+Financing Rate
+0.73%
+Current Avg.
+Tax Rate
+1.83%
+0% 7%
+NA
+9% of Total Benefits
+0% of Total Benefits
+0% of Total Benefits
+0 10 20 30 40 50 60 70 80
+Millions $TABLE OF CONTENTS11STATE PAGES
+
+--- PDF page 12 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 8,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.20 / 1.20 6) New Employer Tax Rate (%)1: 2.0
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.07 / 18.78 8) Average High Cost Multiple (1/1/2023): 0.87
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $117 $0.20
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $6
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.46 $0.54
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: 11%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+1.5% - 2.0% >2.0%
+>2.0%
+< = .5% .5% - 1.0% 1.0% - 1.5%
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0%
+ARIZONA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+$1,502
+95%
+4% 0% 1% 0%
+92%
+7% 1% 0% 0%
+82%
+15% 1% 1% 0%
+62%
+20% 3% 15% 0%
+Minimum Adequate
+Financing Rate
+1.08%
+Current Avg.
+Tax Rate
+1.20%
+0% 7%
+0% of Total Benefits
+10% of Total Benefits
+1% of Total Benefits
+27% of Total Benefits
+0 20 40 60 80 100 120 140 160
+Millions $TABLE OF CONTENTS12STATE PAGES
+
+--- PDF page 13 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 7,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.17 / 1.01 6) New Employer Tax Rate (%)1: 2.9
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.10 / 6.00 8) Average High Cost Multiple (1/1/2023): 1.15
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $99 $0.17
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $7
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.58 $0.42
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -7%
+1 See "New Employer Tax Rate Table" for more information
+16) Benefits Assigned to Inactive
+Employers
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+ARKANSAS 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+$420
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+Minimum Adequate
+Financing Rate
+1.09%
+Current Avg.
+Tax Rate
+1.01%
+0% 7%
+Data Not Available
+3% of Total Benefits
+6% of Total Benefits
+85% of Total Benefits
+0 10 20 30 40 50 60 70
+Millions $TABLE OF CONTENTS13STATE PAGES
+
+--- PDF page 14 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 7,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.34 / 3.07 6) New Employer Tax Rate (%)1: 3.4
+7) Statutory Tax Rate (Minimum / Maximum)%: 1.50 / 6.20 8) Average High Cost Multiple (1/1/2023): 0.00
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $331 $0.34
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $105
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.94 $0.06
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -65%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+1.0% - 1.5% 1.5% - 2.0% >2.0%
+>2.0%
+< = .5% .5% - 1.0%
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0%
+CALIFORNIA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+$434
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+74%
+23% 3% 0% 0%
+73%
+23% 3% 0% 0%
+30% 46%
+24%
+0% 0%
+51% 41%
+8% 0% 0%
+Minimum Adequate
+Financing Rate
+8.83%
+Current Avg.
+Tax Rate
+3.07%
+0% 10%
+15% of Total Benefits
+31% of Total Benefits
+3% of Total Benefits
+82% of Total Benefits
+0 1,000 2,000 3,000 4,000 5,000
+Millions $TABLE OF CONTENTS14STATE PAGES
+
+--- PDF page 15 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Inverse Order 4) Taxable Wage Base ($): 20,400
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.48 / 1.58 6) New Employer Tax Rate (%)1: 1.7
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.75 / 10.39 8) Average High Cost Multiple (1/1/2023): 0.01
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $321 $0.48
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $153
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.68 $0.32
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -31%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+>2.0%
+>2.0%
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0%
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0%
+COLORADO 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+$2,120
+92%
+6% 1% 1% 1%
+81%
+14% 3% 1% 2%
+48%
+19% 8% 13% 21%
+79%
+10% 2% 3% 6%
+Minimum Adequate
+Financing Rate
+2.31%
+Current Avg.
+Tax Rate
+1.58%
+0% 7%
+0% of Total Benefits
+4% of Total Benefits
+0.3% of Total Benefits
+21% of Total Benefits
+0 100 200 300 400 500 600
+Millions $TABLE OF CONTENTS15STATE PAGES
+
+--- PDF page 16 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 15,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.45 / 2.25 6) New Employer Tax Rate (%)1: 2.8
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.50 / 5.40 8) Average High Cost Multiple (1/1/2023 0.00
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $403 $0.45
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $75
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $1.03 -$0.03
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -51%
+1 See "New Employer Tax Rate Table" for more information
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+17) Reimbursable Benefits
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+$810
+CONNECTICUT 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+14) Total Benefits Paid
+Minimum Adequate
+Financing Rate
+4.59%
+Current Avg. Tax
+Rate
+2.25%
+0% 7%
+Data not Available
+10% of Total Benefits
+3% of Total Benefits
+38.8% of Total Benefits
+0 100 200 300 400 500 600Millions $TABLE OF CONTENTS16STATE PAGES
+
+--- PDF page 17 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Wage 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: None 4) Taxable Wage Base ($): 10,500
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.18 / 0.91 6) New Employer Tax Rate (%)1: 1.0
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.10 / 5.40 8) Average High Cost Multiple (1/1/2023) 1.33
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $127 0.18
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $11
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $0.88 $0.12
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -55%
+1 See "New Employer Tax Rate Table" for more information
+DELAWARE 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$567
+Minimum Adequate
+Financing Rate
+2.03%
+Current Avg. Tax
+Rate
+0.91%
+0% 7%TABLE OF CONTENTS17STATE PAGES
+
+--- PDF page 18 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 9,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.24 / 2.23 6) New Employer Tax Rate (%)1: 2.7
+7) Statutory Tax Rate (Minimum / Maximum)%: 1.90 / 7.40 8) Average High Cost Multiple (1/1/2023): 0.39
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $286 $0.24
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $171
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.21 $0.79
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -28%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate" table for more information
+1.0% - 1.5% 1.5% - 2.0% >2.0%
+>2.0%
+< = .5% .5% - 1.0%
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0%
+DISTRICT OF COLUMBIA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+17) Reimbursable Benefits
+$666
+96%
+3% 1% 1% 0%
+89%
+5% 2% 3% 1%
+72%
+14% 7% 5% 2%
+82%
+7% 3% 5% 3%
+Minimum Adequate
+Financing Rate
+3.10%
+Current Avg.
+Tax Rate
+2.23%
+0% 7%
+0% of Total Benefits
+44% of Total Benefits
+3% of Total Benefits
+94% of Total Benefits
+0 5 10 15 20 25 30
+Millions $TABLE OF CONTENTS18STATE PAGES
+
+--- PDF page 19 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 7,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.12 / 0.83 6) New Employer Tax Rate (%)1: 2.7
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.10 / 5.40 8) Average High Cost Multiple (1/1/2023 0.45
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $76 $0.12
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $7
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $0.51 $0.49
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -33%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+14) Total Benefits Paid
+FLORIDA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$378
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%1.5% - 2.0%
+Minimum Adequate
+Financing Rate
+1.23%
+Current Avg. Tax
+Rate
+0.83%
+0% 7%
+97.8%
+2.1% 0.2% 0.0% 0.0%
+89.3%
+9.3% 1.4% 0.0% 0.0%
+94%
+5% 1% 0% 0%
+99.3%
+0.6% 0.1% 0.0% 0.0%
+0% of Total Benefits
+8% of Total Benefits
+5% of Total Benefits
+88% of Total Benefits
+0 50 100 150 200 250 300 350
+Millions $TABLE OF CONTENTS19STATE PAGES
+
+--- PDF page 20 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Most Recent 4) Taxable Wage Base ($): 9,500
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.20 / 1.09 6) New Employer Tax Rate (%)1: 2.7
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.06 / 8.10 8) Average High Cost Multiple (1/1/2023): 0.40
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $185 $0.20
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $6
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.40 $0.60
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -30%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+< = .5% .5% - 1.0%
+< = .5% .5% - 1.0%
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+1.0% - 1.5% 1.5% - 2.0% >2.0%
+1.0% - 1.5% 1.5% - 2.0% >2.0%
+GEORGIA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+17) Reimbursable Benefits
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+$770
+99%
+1% 0% 0% 0%
+97%
+2% 1% 0% 0%
+93%
+5% 2% 0% 0%
+87%
+8% 4% 0% 0%
+Minimum Adequate
+Financing Rate
+1.56%
+Current Avg.
+Tax Rate
+1.09%
+0% 7%
+0% of Total Benefits
+8% of Total Benefits
+0.7% of Total Benefits
+23% of Total Benefits
+0 50 100 150 200 250 300 350
+Millions $TABLE OF CONTENTS20STATE PAGES
+
+--- PDF page 21 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 56,700
+5) Avg. Tax Rate (Total / Taxable Wages) %: 1.83 / 2.66 6) New Employer Tax Rate (%)1: 4.0
+7) Statutory Tax Rate (Minimum / Maximum)%: 1.20 / 6.20 8) Average High Cost Multiple (1/1/2023): 0.22
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $1,106 $1.83
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $680
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.28 $0.72
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: 17%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+1.0% - 1.5% 1.5% - 2.0% >2.0%
+16) Benefits Assigned to Inactive
+Employers
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+< = .5% .5% - 1.0%
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0%
+HAWAII 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+$3,515
+>2.0%
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+0% 22% 26% 31% 20%
+0%
+30% 18% 38%
+15%
+0% 6% 6% 13%
+74%
+0% 12% 19% 34% 35%
+Minimum Adequate
+Financing Rate
+2.27%
+Current Avg.
+Tax Rate
+2.66%
+0% 7%
+5% of Total Benefits
+5% of Total Benefits
+5% of Total Benefits
+86% of Total Benefits
+0 20 40 60 80 100 120 140 160
+Millions $TABLE OF CONTENTS21STATE PAGES
+
+--- PDF page 22 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Array
+3) Type of Charging Method: Most Recent 4) Taxable Wage Base ($): 49,900
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.40 / 0.60 6) New Employer Tax Rate (%)1: 0.8
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.17 / 5.40 8) Average High Cost Multiple (1/1/2023): 1.48
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $217 $0.40
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $83
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.42 $0.58
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -32%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+1.5% - 2.0% >2.0%
+< = .5% .5% - 1.0% 1.0% - 1.5%
+< = .5% .5% - 1.0% 1.0% - 1.5%
+$2,695
+1.5% - 2.0%
+IDAHO 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+>2.0%
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+17) Reimbursable Benefits
+97%
+0% 3% 0% 0%
+93%
+0% 6% 1% 0%
+52%
+0%
+38%
+8% 2%
+90%
+0% 8% 2% 1%
+Minimum Adequate
+Financing Rate
+0.88%
+Current Avg.
+Tax Rate
+0.60%
+0% 7%
+0% of Total Benefits
+5% of Total Benefits
+0.0% of Total Benefits
+85% of Total Benefits
+0 10 20 30 40 50 60 70
+Millions $TABLE OF CONTENTS22STATE PAGES
+
+--- PDF page 23 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Most Recent 4) Taxable Wage Base ($): 13,271
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.58 / 2.77 6) New Employer Tax Rate (%)1: 3.4
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.30 / 8.10 8) Average High Cost Multiple (1/1/2023 0.00
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $455 $0.58
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $40
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $0.87 0.13
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -33%
+1 See "New Employer Tax Rate Table" for more information
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+ILLINOIS 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$1,075
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+Minimum Adequate
+Financing Rate
+4.10%
+Current Avg. Tax
+Rate
+2.77%
+0% 7%
+Data not Available
+10% of Total Benefits
+4% of Total Benefits
+86% of Total Benefits
+0 500 1,000 1,500 2,000
+Millions $TABLE OF CONTENTS23STATE PAGES
+
+--- PDF page 24 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 9,500
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.27 / 1.31 6) New Employer Tax Rate (%)1: 2.5
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.50 / 7.40 8) Average High Cost Multiple (1/1/2023): 0.63
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $169 $0.27
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $48
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.55 $0.45
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -20%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%1.5% - 2.0%
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+STATE TAX FEATURES
+INDIANA 2023
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+$703
+93%
+3% 4% 1% 0%
+92%
+2% 5% 1% 0%
+56%
+13% 26%
+5% 0%
+65%
+8% 22% 6% 0%
+Minimum Adequate
+Financing Rate
+1.65%
+Current Avg.
+Tax Rate
+1.31%
+0% 7%
+0% of Total Benefits
+6% of Total Benefits
+6% of Total Benefits
+93% of Total Benefits
+0 50 100 150 200 250
+Millions $TABLE OF CONTENTS24STATE PAGES
+
+--- PDF page 25 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Ratio 2) Type of Employer Ranking: Array
+3) Type of Charging Method: Inverse Order 4) Taxable Wage Base ($): 36,100
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.51 / 0.95 6) New Employer Tax Rate (%)1: 1.0
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.00 / 7.00 8) Average High Cost Multiple (1/1/2023 1.34
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $288 $0.51
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $0
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $0.81 $0.19
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -28%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%
+IOWA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$2,527
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+1.5% - 2.0%
+Minimum Adequate
+Financing Rate
+1.32%
+Current Avg. Tax
+Rate
+0.95%
+0% 7%
+79.0%
+7.2% 4.1% 2.1% 7.6%
+1 2 3 4 5
+12.2% 11.6% 9.9% 6.0%
+60.4%
+19% 20% 16% 7%
+37%
+73.2%
+14.3% 6.2% 2.0% 4.3%
+4% of Total Benefits
+3% of Total Benefits
+8% of Total Benefits
+82% of Total Benefits
+0 50 100 150 200 250 300Millions $TABLE OF CONTENTS25STATE PAGES
+
+--- PDF page 26 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Array
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 14,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.33 / 0.95 6) New Employer Tax Rate (%)1: 2.7
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.17 / 6.40 8) Average High Cost Multiple (1/1/2023): 1.41
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $193 $0.33
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $24
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.56 $0.44
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: 18%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%1.5% - 2.0%
+KANSAS 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+$896
+84%
+12% 3% 1% 0%
+79%
+17% 2% 1% 0%
+47%
+24% 17% 11% 1%
+57%
+26% 11% 5% 0%
+Minimum Adequate
+Financing Rate
+0.81%
+Current Avg.
+Tax Rate
+0.95%
+0% 7%
+0% of Total Benefits
+4% of Total Benefits
+2.0% of Total Benefits
+42% of Total Benefits
+0 20 40 60 80 100 120 140 160
+Millions $TABLE OF CONTENTS26STATE PAGES
+
+--- PDF page 27 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Most Recent 4) Taxable Wage Base ($): 11,100
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.19 / 0.81 6) New Employer Tax Rate (%)1: 2.7
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.30 / 9.00 8) Average High Cost Multiple (1/1/2023): 0.44
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $116 $0.19
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $33
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $1.22 -$0.22
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -65%
+1 See "New Employer Tax Rate" table for more information
+STATE TAX FEATURES
+KENTUCKY 2023
+STATE TAX LEVELS
+$999
+Minimum Adequate
+Financing Rate
+2.35%
+Current Avg.
+Tax Rate
+0.81%
+0% 7%TABLE OF CONTENTS27STATE PAGES
+
+--- PDF page 28 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 7,700
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.22 / 1.28 6) New Employer Tax Rate (%)1: IndAvg
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.09 / 6.00 8) Average High Cost Multiple (1/1/2023): 0.70
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $134 $0.22
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $7
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $1.98 -$0.98
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -37%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%1.5% - 2.0%
+LOUISIANA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+$462
+83%
+17% 0% 0% 0%
+82%
+18% 0% 0% 0%
+48% 52%
+0% 0% 0%
+59% 41%
+0% 0% 0%
+Minimum Adequate
+Financing Rate
+2.03%
+Current Avg.
+Tax Rate
+1.28%
+0% 7%
+2% of Total Benefits
+2% of Total Benefits
+1.3% of Total Benefits
+35% of Total Benefits
+0 50 100 150 200 250 300 350 400 450
+Millions $TABLE OF CONTENTS28STATE PAGES
+
+--- PDF page 29 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Array
+3) Type of Charging Method: Most Recent 4) Taxable Wage Base ($): 12,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.49 / 1.96 6) New Employer Tax Rate (%)1: 2.0
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.00 / 5.47 8) Average High Cost Multiple (1/1/2023): 1.78
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $311 $0.49
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $0
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.42 $0.58
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: 71%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate" table for more information
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+.5% - 1.0% 1.0% - 1.5%< = .5%
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+1.5% - 2.0% >2.0%
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+MAINE 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+$656
+Minimum Adequate
+Financing Rate
+1.15%
+Current Avg.
+Tax Rate
+1.96%
+0% 7%
+0.0% of Total Benefits
+13% of Total Benefits
+6% of Total Benefits
+92% of Total Benefits
+0 10 20 30 40 50 60 70
+Millions $
+61%
+26% 8% 5% 0%
+47%
+28% 14% 11% 0%
+16% 17% 20%
+46%
+1%
+29% 35% 18% 17% 1%TABLE OF CONTENTS29STATE PAGES
+
+--- PDF page 30 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 8,500
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.34 / 2.27 6) New Employer Tax Rate (%)1: 2.3
+7) Statutory Tax Rate (Minimum / Maximum)%: 1.00 / 10.50 8) Average High Cost Multiple (1/1/2023 0.93
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $259 $0.34
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $85
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $2.20 -$1.20
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: 7%
+1 See "New Employer Tax Rate Table" for more information
+MARYLAND 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$893
+Minimum Adequate
+Financing Rate
+2.13%
+Current Avg. Tax
+Rate
+2.27%
+0% 7%TABLE OF CONTENTS30STATE PAGES
+
+--- PDF page 31 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Inverse Order 4) Taxable Wage Base ($): 15,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.30 / 1.40 6) New Employer Tax Rate (%)1: 1.5
+7) Statutory Tax Rate (Minimum / Maximum)%: 1.32 / 19.57 8) Average High Cost Multiple (1/1/2023): 0.74
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $294 $0.30
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $199
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $1.80 -$0.80
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -51%
+1 See "New Employer Tax Rate Table" for more information
+MASSACHUSETTS 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$2,936
+Minimum Adequate
+Financing Rate
+2.84%
+Current Avg.
+Tax Rate
+1.40%
+0% 8%TABLE OF CONTENTS31STATE PAGES
+
+--- PDF page 32 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Most Recent 4) Taxable Wage Base ($): 9,500
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.51 / 2.86 6) New Employer Tax Rate (%)1: 2.7
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.00 / 6.30 8) Average High Cost Multiple (1/1/2023 0.34
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $360 $0.51
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $0
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $0.62 $0.38
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -21%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+MICHIGAN 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$599
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%1.5% - 2.0%
+Minimum Adequate
+Financing Rate
+3.59%
+Current Avg. Tax
+Rate
+2.86%
+0% 7%
+0.0% 0.0% 0.0% 0.0% 0.0%
+14.8%
+37.1%
+10.3% 7.0%
+30.8%
+40% 38%
+8% 4% 9%
+62%
+31%
+4% 1% 2%
+1% of Total Benefits
+5% of Total Benefits
+0.0% of Total Benefits
+81% of Total Benefits
+0 100 200 300 400 500 600 700 800Millions $TABLE OF CONTENTS32STATE PAGES
+
+--- PDF page 33 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 40,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.44 / 0.90 6) New Employer Tax Rate (%)1: IndAvg
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.10 / 9.00 8) Average High Cost Multiple (1/1/2023 0.64
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $335 $0.44
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $40
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $1.10 -$0.10
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -40%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+MINNESOTA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$3,600
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+1.0% - 1.5% >2.0%
+16) Benefits Assigned to Inactive
+Employers
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+< = .5% .5% - 1.0% 1.5% - 2.0%
+Minimum Adequate
+Financing Rate
+1.51%
+Current Avg. Tax
+Rate
+0.90%
+0% 7%
+85.1%
+3.7% 1.8% 1.5% 7.9%
+24.4% 8.5% 4.5% 3.9%
+58.7%
+41%
+11% 6% 5%
+36%
+84.8%
+6.9% 2.5% 1.5% 4.3%
+13% of Total Benefits
+11% of Total Benefits
+3% of Total Benefits
+67% of Total Benefits
+0 100 200 300 400 500 600 700 800 900
+Millions $TABLE OF CONTENTS33STATE PAGES
+
+--- PDF page 34 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 14,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.15 / 0.44 6) New Employer Tax Rate (%)1: 1.0
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.00 / 5.40 8) Average High Cost Multiple (1/1/2023 1.25
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $63 $0.15
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $0
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $0.95 $0.05
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -69%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%1.5% - 2.0%
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+MISSISSIPPI 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$756
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+14) Total Benefits Paid
+Minimum Adequate
+Financing Rate
+1.41%
+Current Avg. Tax
+Rate
+0.44%
+0% 7%
+94.3%
+2.9% 0.8% 0.3% 1.7%
+54.4%
+13.1% 6.1% 2.6%
+23.8%
+68%
+12% 4% 2% 14%
+96.9%
+2.0% 0.4% 0.1% 0.6%
+0.2% of Total Benefits
+8% of Total Benefits
+3% of Total Benefits
+72% of Total Benefits
+0 10 20 30 40 50 60
+Millions $TABLE OF CONTENTS34STATE PAGES
+
+--- PDF page 35 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 10,500
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.25 / 1.18 6) New Employer Tax Rate (%)1: 2.5
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.00 / 5.40 8) Average High Cost Multiple (1/1/2023): 0.55
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $157 $0.25
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $0
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.61 $0.39
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -11%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.5% - 2.0% >2.0%1.0% - 1.5%
+STATE TAX FEATURES
+MISSOURI 2023
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+$567
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%1.5% - 2.0%
+88%
+10% 1% 1% 0%
+74%
+21% 2% 3% 0%
+43% 26% 12% 16% 3%
+56%
+28%
+6% 9% 2%
+Minimum Adequate
+Financing Rate
+1.33%
+Current Avg.
+Tax Rate
+1.18%
+0% 7%
+0.0% of Total Benefits
+6% of Total Benefits
+2% of Total Benefits
+90% of Total Benefits
+0 50 100 150 200 250
+Millions $TABLE OF CONTENTS35STATE PAGES
+
+--- PDF page 36 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Array
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 40,500
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.75 / 1.18 6) New Employer Tax Rate (%)1: IndAvg
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.00 / 6.12 8) Average High Cost Multiple (1/1/2023): 1.40
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $350 $0.75
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $0
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.49 $0.51
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: 24%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+MONTANA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+$2,479
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+< = .5% .5% - 1.0% 1.5% - 2.0% >2.0%1.0% - 1.5%
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%1.5% - 2.0%
+56%
+37%
+2% 0% 4%
+42% 48%
+2% 0% 9%
+8% 21% 7% 1%
+62%
+22%
+49%
+4% 1%
+23%
+Minimum Adequate
+Financing Rate
+0.95%
+Current Avg.
+Tax Rate
+1.18%
+0% 7%
+4% of Total Benefits
+9% of Total Benefits
+5% of Total Benefits
+78% of Total Benefits
+0 10 20 30 40 50 60 70 80
+Millions $TABLE OF CONTENTS36STATE PAGES
+
+--- PDF page 37 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Array
+3) Type of Charging Method: Inverse Order 4) Taxable Wage Base ($): 9,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.16 / 0.81 6) New Employer Tax Rate (%)1: 1.3
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.00 / 5.40 8) Average High Cost Multiple (1/1/2023): 1.47
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $99 $0.16
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $0
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.72 $0.28
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -26%
+1 See "New Employer Tax Rate" table for more information
+NEBRASKA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$486
+Minimum Adequate
+Financing Rate
+1.09%
+Current Avg.
+Tax Rate
+0.81%
+0% 7%TABLE OF CONTENTS37STATE PAGES
+
+--- PDF page 38 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Array
+3) Type of Charging Method: Most Recent 4) Taxable Wage Base ($): 40,600
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.99 / 1.74 6) New Employer Tax Rate (%)1: 3.0
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.25 / 5.40 8) Average High Cost Multiple (1/1/2023): 0.39
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $644 $0.99
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $102
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.31 $0.69
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: 8%
+1 See "New Employer Tax Rate" table for more information
+NEVADA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+$2,192
+Minimum Adequate
+Financing Rate
+1.61%
+Current Avg.
+Tax Rate
+1.74%
+0% 7%
+Data not Available
+2% of Total Benefits
+4% of Total Benefits
+47% of Total Benefits
+0 50 100 150 200 250 300
+Millions $TABLE OF CONTENTS38STATE PAGES
+
+--- PDF page 39 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Most Recent 4) Taxable Wage Base ($): 14,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.36 / 1.63 6) New Employer Tax Rate (%)1: 2.7
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.10 / 7.00 8) Average High Cost Multiple (1/1/2023): 0.96
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $286 $0.36
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $14
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.14 $0.86
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: 7%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.5% - 2.0% >2.0%1.0% - 1.5%
+NEW HAMPSHIRE 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+$980
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%1.5% - 2.0%
+97%
+2% 0% 1% 0%
+94%
+4% 1% 1% 0%
+57%
+21%
+4% 17%
+0%
+91%
+4% 1% 4% 0%
+Minimum Adequate
+Financing Rate
+1.52%
+Current Avg.
+Tax Rate
+1.63%
+0% 7%
+0% of Total Benefits
+6% of Total Benefits
+8% of Total Benefits
+92% of Total Benefits
+0 5 10 15 20 25
+Millions $TABLE OF CONTENTS39STATE PAGES
+
+--- PDF page 40 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 41,100
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.92 / 2.02 6) New Employer Tax Rate (%)1: 3.4
+7) Statutory Tax Rate (Minimum / Maximum)%: 1.20 / 7.00 8) Average High Cost Multiple (1/1/2023): 0.09
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions2: $782 $0.92
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $493
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.67 $0.33
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -19%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+2 Employee Contributions: In New Jersey, the tax rate is 0.425%
+< = .5% .5% - 1.0% 1.5% - 2.0% >2.0%1.0% - 1.5%
+NEW JERSEY 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+$2,877
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%1.5% - 2.0%
+34% 31% 24% 3% 7%
+40%
+21% 23%
+3% 12%
+9% 14% 22% 8%
+47%
+16% 22% 32%
+6% 24%
+Minimum Adequate
+Financing Rate
+2.51%
+Current Avg.
+Tax Rate
+2.02%
+0% 7%
+4% of Total Benefits
+5% of Total Benefits
+17% of Total Benefits
+76% of Total Benefits
+0 500 1,000 1,500 2,000
+Millions $TABLE OF CONTENTS40STATE PAGES
+
+--- PDF page 41 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 30,100
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.44 / 0.86 6) New Employer Tax Rate (%)1: IndAvg
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.33 / 5.40 8) Average High Cost Multiple (1/1/2023 0.64
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $226 $0.44
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $99
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $0.93 $0.07
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -44%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+NEW MEXICO 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$1,625
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+1.5% - 2.0%
+Minimum Adequate
+Financing Rate
+1.53%
+Current Avg. Tax
+Rate
+0.86%
+0% 7%
+85%
+5% 2% 3% 6%
+19% 20% 6% 12%
+44%
+34% 20% 6% 12% 29%
+77%
+14% 2% 3% 4%
+0.1% of Total Benefits
+10% of Total Benefits
+3% of Total Benefits
+68% of Total Benefits
+0 20 40 60 80 100 120 140 160
+Millions $TABLE OF CONTENTS41STATE PAGES
+
+--- PDF page 42 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 12,300
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.47 / 2.96 6) New Employer Tax Rate (%)1: 3.4
+7) Statutory Tax Rate (Minimum / Maximum)%: 1.50 / 8.90 8) Average High Cost Multiple (1/1/2023): 0.00
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $498 $0.47
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $185
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.58 $0.42
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -48%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.5% - 2.0% >2.0%1.0% - 1.5%
+NEW YORK 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+$1,095
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%1.5% - 2.0%
+73%
+19% 3% 5% 0%
+70%
+16% 4% 10% 0%
+20% 22% 11%
+45%
+2%
+47%
+27%
+7% 18% 1%
+Minimum Adequate
+Financing Rate
+5.71%
+Current Avg.
+Tax Rate
+2.96%
+0% 7%
+19% of Total Benefits
+10% of Total Benefits
+4% of Total Benefits
+94% of Total Benefits
+0 500 1,000 1,500 2,000 2,500
+Millions $TABLE OF CONTENTS42STATE PAGES
+
+--- PDF page 43 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 29,600
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.30 / 0.68 6) New Employer Tax Rate (%)1: 1.0
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.06 / 5.76 8) Average High Cost Multiple (1/1/2023): 1.00
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $201 $0.30
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $18
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.22 $0.78
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: 172%
+1 See "New Employer Tax Rate Table" for more information
+NORTH CAROLINA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$1,705
+Minimum Adequate
+Financing Rate
+0.25%
+Current Avg.
+Tax Rate
+0.68%
+0% 7%TABLE OF CONTENTS43STATE PAGES
+
+--- PDF page 44 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Array
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 40,800
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.38 / 0.67 6) New Employer Tax Rate (%)1: 1.1
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.08 / 9.97 8) Average High Cost Multiple (1/1/2023): 1.02
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $288 $0.38
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $33
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.57 $0.43
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -55%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+NORTH DAKOTA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+$4,068
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+< = .5% .5% - 1.0% 1.5% - 2.0% >2.0%1.0% - 1.5%
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%1.5% - 2.0%
+82%
+12% 0% 0% 5%
+84%
+9% 0% 0% 8%
+14% 12% 0% 0%
+74%
+19% 18% 0% 0%
+63%
+Minimum Adequate
+Financing Rate
+1.50%
+Current Avg.
+Tax Rate
+0.67%
+0% 7%
+8% of Total Benefits
+3% of Total Benefits
+1.7% of Total Benefits
+93% of Total Benefits
+0 10 20 30 40 50 60
+Millions $TABLE OF CONTENTS44STATE PAGES
+
+--- PDF page 45 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 9,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.42 / 2.35 6) New Employer Tax Rate (%)1: 2.7
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.30 / 9.80 8) Average High Cost Multiple (1/1/2023): 0.33
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $286 $0.42
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $27
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.44 $0.56
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -12%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.5% - 2.0% >2.0%1.0% - 1.5%
+OHIO 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+$882
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%1.5% - 2.0%
+75%
+15% 4% 5% 1%
+69%
+13% 11% 6% 1%
+20% 14% 7%
+51%
+7%
+43%
+22% 11% 19% 4%
+Minimum Adequate
+Financing Rate
+2.67%
+Current Avg.
+Tax Rate
+2.35%
+0% 7%
+9% of Total Benefits
+4% of Total Benefits
+2% of Total Benefits
+92% of Total Benefits
+0 100 200 300 400 500 600
+Millions $TABLE OF CONTENTS45STATE PAGES
+
+--- PDF page 46 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Wage 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: None 4) Taxable Wage Base ($): 25,700
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.40 / 0.88 6) New Employer Tax Rate (%)1: 1.5
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.30 / 9.20 8) Average High Cost Multiple (1/1/2023 0.44
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $225 $0.40
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $77
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $0.66 $0.34
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -36%
+1 See "New Employer Tax Rate Table" for more information
+OKLAHOMA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$2,364
+Minimum Adequate
+Financing Rate
+1.38%
+Current Avg. Tax
+Rate
+0.88%
+0% 7%TABLE OF CONTENTS46STATE PAGES
+
+--- PDF page 47 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Ratio 2) Type of Employer Ranking: Array
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 50,900
+5) Avg. Tax Rate (Total / Taxable Wages) %: 1.06 / 1.73 6) New Employer Tax Rate (%)1: 2.1
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.70 / 5.40 8) Average High Cost Multiple (1/1/2023 2.05
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $728 $1.06
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $356
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $0.46 $0.54
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: 221%
+1 See "New Employer Tax Rate Table" for more information
+OREGON 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$2,749
+Minimum Adequate
+Financing Rate
+0.54%
+Current Avg. Tax
+Rate
+1.73%
+0% 7%TABLE OF CONTENTS47STATE PAGES
+
+--- PDF page 48 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 10,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.62 / 3.49 6) New Employer Tax Rate (%)1: 3.8
+7) Statutory Tax Rate (Minimum / Maximum)%: 1.42 / 10.37 8) Average High Cost Multiple (1/1/2023 0.04
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions2: $440 $0.62
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $142
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: 0.64 0.36
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -36%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+2 Employee Contributions: In Pennsylvania, depending on the adequacy of the fund balance, employess contribuiton rates range from 0.0% to 0.08% of total gross covered wages
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+PENNSYLVANIA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$1,037
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+>2.0%< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0%
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%1.5% - 2.0%
+Minimum Adequate
+Financing Rate
+5.46%
+Current Avg. Tax
+Rate
+3.49%
+0% 7%
+76.6%
+11.1% 3.9% 3.8% 4.7%
+10.3%
+30.7% 14.5% 14.4% 30.1%
+33% 37%
+11% 10% 9%
+54.0%
+33.9%
+5.9% 3.5% 2.7%
+10% of Total Benefits
+10% of Total Benefits
+4% of Total Benefits
+82% of Total Benefits
+0 200 400 600 800 1,000 1,200 1,400
+Millions $TABLE OF CONTENTS48STATE PAGES
+
+--- PDF page 49 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Most Recent 4) Taxable Wage Base ($): 7,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.92 / 3.70 6) New Employer Tax Rate (%)1: 3.3
+7) Statutory Tax Rate (Minimum / Maximum)%: 2.40 / 5.40 8) Average High Cost Multiple (1/1/2023): 0.58
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $301 $0.92
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $168
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.86 $0.14
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -16%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+PUERTO RICO 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+$378
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+94%
+6% 0% 0% 0%
+89%
+11% 0% 0% 0%
+71%
+29%
+0% 0% 0%
+86%
+14% 0% 0% 0%
+Minimum Adequate
+Financing Rate
+4.40%
+Current Avg.
+Tax Rate
+3.70%
+0% 7%
+0% of Total Benefits
+6% of Total Benefits
+34% of Total Benefits
+66% of Total Benefits
+0 20 40 60 80 100 120 140 160 180 200
+Millions $TABLE OF CONTENTS49STATE PAGES
+
+--- PDF page 50 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Most Recent 4) Taxable Wage Base ($): 28,200
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.98 / 2.24 6) New Employer Tax Rate (%)1: 1.1
+7) Statutory Tax Rate (Minimum / Maximum)%: 1.10 / 9.70 8) Average High Cost Multiple (1/1/2023): 0.68
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $618 $0.98
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $310
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.54 $0.46
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -26%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+RHODE ISLAND 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+$2,735
+40% 30% 16% 5% 8%
+30% 22% 18% 13% 16%
+10% 13% 14% 7%
+57%
+16% 24% 18% 9%
+33%
+Minimum Adequate
+Financing Rate
+3.03%
+Current Avg.
+Tax Rate
+2.24%
+0% 7%
+0% of Total Benefits
+7% of Total Benefits
+5% of Total Benefits
+86% of Total Benefits
+0 20 40 60 80 100 120 140
+Millions $TABLE OF CONTENTS50STATE PAGES
+
+--- PDF page 51 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Ratio 2) Type of Employer Ranking: Array
+3) Type of Charging Method: Most Recent 4) Taxable Wage Base ($): 14,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.22 / 0.77 6) New Employer Tax Rate (%)1: 0.4
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.00 / 5.40 8) Average High Cost Multiple (1/1/2023 1.07
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $160 $0.22
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $0
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $0.39 $0.61
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -5%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0%
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+>2.0%
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+SOUTH CAROLINA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$756
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%1.5% - 2.0%
+Minimum Adequate
+Financing Rate
+0.81%
+Current Avg. Tax
+Rate
+0.77%
+0% 7%
+93.3%
+3.2% 0.5% 2.0% 1.0%
+48.1%
+21.8%
+2.5% 14.7% 12.9%
+58%
+18% 1% 15% 8%
+92.4%
+5.4% 0.1% 1.5% 0.6%
+0% of Total Benefits
+7% of Total Benefits
+4% of Total Benefits
+96% of Total Benefits
+0 20 40 60 80 100 120
+Millions $TABLE OF CONTENTS51STATE PAGES
+
+--- PDF page 52 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Inverse Order 4) Taxable Wage Base ($): 15,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.21 / 0.71 6) New Employer Tax Rate (%)1: 1.2
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.00 / 9.30 8) Average High Cost Multiple (1/1/2023): 1.82
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $115 $0.21
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $0
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.59 $0.41
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -62%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+17) Reimbursable Benefits
+SOUTH DAKOTA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$1,395
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+97%
+1% 1% 1% 1%
+95%
+1% 1% 1% 2%
+35%
+4% 7% 6%
+48%
+68%
+3% 4% 5% 19%
+Minimum Adequate
+Financing Rate
+1.84%
+Current Avg.
+Tax Rate
+0.71%
+0% 7%
+0% of Total Benefits
+2% of Total Benefits
+4% of Total Benefits
+88% of Total Benefits
+0 5 10 15 20 25
+Millions $TABLE OF CONTENTS52STATE PAGES
+
+--- PDF page 53 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 7,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.13 / 0.89 6) New Employer Tax Rate (%)1: 2.7
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.01 / 10.00 8) Average High Cost Multiple (1/1/2023): 0.73
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $86 $0.13
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $1
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.50 $0.50
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -33%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+17) Reimbursable Benefits
+TENNESSEE 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$700
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+99%
+0% 1% 0% 0%
+97%
+1% 1% 0% 0%
+82%
+4% 10% 1% 2%
+83%
+2% 11% 2% 2%
+Minimum Adequate
+Financing Rate
+1.32%
+Current Avg.
+Tax Rate
+0.89%
+0% 7%
+0% of Total Benefits
+7% of Total Benefits
+6% of Total Benefits
+82% of Total Benefits
+0 20 40 60 80 100 120 140
+Millions $TABLE OF CONTENTS53STATE PAGES
+
+--- PDF page 54 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 9,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.26 / 1.64 6) New Employer Tax Rate (%)1: 2.7
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.00 / 6.00 8) Average High Cost Multiple (1/1/2023 0.23
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $199 $0.26
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $0
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $0.73 $0.27
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -39%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+14) Total Benefits Paid
+TEXAS 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$540
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+15) Benefits Assigned to Active
+Employers
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%
+16) Benefits Assigned to Inactive
+Employers
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+1.5% - 2.0%
+Minimum Adequate
+Financing Rate
+2.71%
+Current Avg. Tax
+Rate
+1.64%
+0% 7%
+92%
+5% 3% 0% 0%
+47%
+29% 24%
+0% 0%
+65%
+26%
+9% 0% 0%
+88%
+9% 2% 0% 0%
+4% of Total Benefits
+6% of Total Benefits
+4% of Total Benefits
+76% of Total Benefits
+0 200 400 600 800 1,000 1,200 1,400 1,600 1,800
+Millions $TABLE OF CONTENTS54STATE PAGES
+
+--- PDF page 55 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 44,800
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.36 / 0.62 6) New Employer Tax Rate (%)1: IndAvg
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.00 / 7.00 8) Average High Cost Multiple (1/1/2023 1.16
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $228 $0.36
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $0
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $0.40 $0.60
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: 6%
+1 See "New Employer Tax Rate Table" for more information
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+14) Total Benefits Paid
+UTAH 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$3,136
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+Minimum Adequate
+Financing Rate
+0.58%
+Current Avg. Tax
+Rate
+0.62%
+0% 7%
+Data Not Available
+5% of Total Benefits
+6% of Total Benefits
+73% of Total Benefits
+0 20 40 60 80 100 120 140
+Millions $TABLE OF CONTENTS55STATE PAGES
+
+--- PDF page 56 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Ratio 2) Type of Employer Ranking: Array
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 13,500
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.56 / 2.14 6) New Employer Tax Rate (%)1: 1.0
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.40 / 5.40 8) Average High Cost Multiple (1/1/2023 0.86
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $370 $0.56
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $54
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $0.56 $0.44
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -39%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+VERMONT 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$729
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+1.5% - 2.0%
+Minimum Adequate
+Financing Rate
+3.50%
+Current Avg. Tax
+Rate
+2.14%
+0% 7%
+77.1%
+3.4% 5.1% 11.8% 2.7%
+4.5% 4.2% 12.5%
+61.5%
+17.2%
+20% 15% 24% 34%
+7%
+61.4%
+12.4% 12.3% 12.0% 1.9%
+23% of Total Benefits
+11% of Total Benefits
+3% of Total Benefits
+83% of Total Benefits
+0 5 10 15 20 25 30 35 40 45
+Millions $TABLE OF CONTENTS56STATE PAGES
+
+--- PDF page 57 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Most Recent 4) Taxable Wage Base ($): 8,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.09 / 0.65 6) New Employer Tax Rate (%)1: 2.5
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.10 / 6.20 8) Average High Cost Multiple (1/1/2023 0.83
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $119 $0.09
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $8
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $0.44 $0.56
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -47%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+VIRGINIA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$496
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+1.5% - 2.0%
+Minimum Adequate
+Financing Rate
+1.23%
+Current Avg. Tax
+Rate
+0.65%
+0% 7%
+98.4%
+1.2% 0.4% 0.0% 0.0%
+91.4%
+5.1% 3.6% 0.0% 0.0%
+88%
+8% 4% 0% 0%
+99.0%
+0.8% 0.3% 0.0% 0.0%
+0.0% of Total Benefits
+0.02% of Total Benefits
+9% of Total Benefits
+91% of Total Benefits
+0 20 40 60 80 100 120 140 160 180Millions $TABLE OF CONTENTS57STATE PAGES
+
+--- PDF page 58 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 30,200
+5) Avg. Tax Rate (Total / Taxable Wages) %: 1.36 / 2.43 6) New Employer Tax Rate (%)1: 2.0
+7) Statutory Tax Rate (Minimum / Maximum)%: 1.50 / 6.00 8) Average High Cost Multiple (1/1/2023): 0.00
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $624 $1.36
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $453
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $1.26 -$0.26
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -84%
+1 See "New Employer Tax Rate" table for more information
+17) Reimbursable Benefits
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+VIRGIN ISLANDS 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$1,812
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+Minimum Adequate
+Financing Rate
+15.50%
+Current Avg.
+Tax Rate
+2.43%
+0% 20%
+2% of Total Benefits
+1% of Total Benefits
+67% of Total Benefits
+0 5 10 15 20 25
+Millions $
+Data Not AvailableTABLE OF CONTENTS58STATE PAGES
+
+--- PDF page 59 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 67,600
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.72 / 1.27 6) New Employer Tax Rate (%)1: IndAvg
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.00 / 5.40 8) Average High Cost Multiple (1/1/2023 0.62
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $599 $0.72
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $0
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $0.58 $0.42
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: 6%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+WASHINGTON 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$3,650
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+17) Reimbursable Benefits
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+< = .5% .5% - 1.0% 1.0% - 1.5% >2.0%1.5% - 2.0%
+Minimum Adequate
+Financing Rate
+1.19%
+Current Avg. Tax
+Rate
+1.27%
+0% 7%
+65%
+13% 6% 5% 11%
+7% 23% 11% 11%
+49%
+18% 30% 14% 11% 27%
+53%
+29%
+8% 4% 6%
+0% of Total Benefits
+10% of Total Benefits
+5% of Total Benefits
+88% of Total Benefits
+0 200 400 600 800 1,000 1,200
+Millions $TABLE OF CONTENTS59STATE PAGES
+
+--- PDF page 60 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 9,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.51 / 2.44 6) New Employer Tax Rate (%)1: 2.7
+7) Statutory Tax Rate (Minimum / Maximum)%: 1.50 / 7.50 8) Average High Cost Multiple (1/1/2023): 0.83
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $351 $0.51
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $135
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.53 $0.47
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -17%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+17) Reimbursable Benefits
+WEST VIRGINIA 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$675
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+47% 36%
+9% 2% 6%
+51%
+29% 11% 2% 7%
+11% 15% 10% 5%
+58%
+29% 32% 16% 5% 18%
+Minimum Adequate
+Financing Rate
+2.95%
+Current Avg.
+Tax Rate
+2.44%
+0% 7%
+0.4% of Total Benefits
+2% of Total Benefits
+6% of Total Benefits
+80% of Total Benefits
+0 10 20 30 40 50 60 70 80 90 100
+Millions $TABLE OF CONTENTS60STATE PAGES
+
+--- PDF page 61 of 70 ---
+
+1) Type of Experience Rating Method: Reserve Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 14,000
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.41 / 1.59 6) New Employer Tax Rate (%)1: 2.5
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.00 / 10.70 8) Average High Cost Multiple (1/1/2023): 0.56
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $255 $0.41
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $0
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount Going: $0.51 $0.49
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -7%
+19) Proportion of Total Wages:
+20) Proportion of Employers:
+21) Proportion of Total Benefits Charged:
+22) Proportion of Total Estimated Contributions:
+1 See "New Employer Tax Rate Table" for more information
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+18) Benefits in Excess of Taxes from
+Max. Rated Employers
+DISTRIBUTION OF WAGES, BENEFITS, AND CONTRIBUTIONS BY EFFECTIVE TAX RATES
+< = .5% .5% - 1.0% 1.0% - 1.5% 1.5% - 2.0% >2.0%
+17) Reimbursable Benefits
+WISCONSIN 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$1,498
+BENEFITS ASSIGNED TO INDIVIDUAL EMPLOYER EXPERIENCE RATING
+14) Total Benefits Paid
+15) Benefits Assigned to Active
+Employers
+16) Benefits Assigned to Inactive
+Employers
+73%
+18% 6% 1% 2%
+75%
+14% 7% 1% 3%
+24% 14% 19% 5%
+38%
+37% 31% 18% 3% 11%
+Minimum Adequate
+Financing Rate
+1.71%
+Current Avg.
+Tax Rate
+1.59%
+0% 7%
+4.6% of Total Benefits
+4% of Total Benefits
+0.6% of Total Benefits
+77% of Total Benefits
+0 50 100 150 200 250 300 350
+Millions $TABLE OF CONTENTS61STATE PAGES
+
+--- PDF page 62 of 70 ---
+
+1) Type of Experience Rating Method: Benefit Ratio 2) Type of Employer Ranking: Fixed
+3) Type of Charging Method: Proportionally 4) Taxable Wage Base ($): 29,100
+5) Avg. Tax Rate (Total / Taxable Wages) %: 0.46 / 0.96 6) New Employer Tax Rate (%)1: IndAvg
+7) Statutory Tax Rate (Minimum / Maximum)%: 0.00 / 8.50 8) Average High Cost Multiple (1/1/2023) 2.26
+Average Per Covered Employee Average For Every $100 of Wages Paid
+9) Employer Contributions: $281 $0.46
+Minimum Rate Maximum Rate
+10) Employer Contributions Per Employee at the Tax Base: $0
+11) For Every One Dollar of Contributions To Pay Benefits in Previous Comp. Year Into the Trust Fund
+the Amount going: $0.74 $0.26
+12) Average Tax Rate Compared to Minimum Adequate Financing Rate:
+13) Percentage Difference Between Average Tax Rate and Minimum Adequate Financing Rate: -13%
+1 See "New Employer Tax Rate Table" for more information
+WYOMING 2023
+STATE TAX FEATURES
+STATE TAX LEVELS
+$2,474
+Minimum Adequate
+Financing Rate
+1.10%
+Current Avg. Tax
+Rate
+0.96%
+0% 7%TABLE OF CONTENTS62STATE PAGES
+
+--- PDF page 63 of 70 ---
+
+Summary of State Contribution Levels 2023
+Chart 1
+$50
+$63
+$76
+$86
+$99
+$99
+$115
+$116
+$117
+$119
+$127
+$134
+$157
+$160
+$169
+$185
+$193
+$199
+$201
+$217
+$225
+$226
+$228
+$255
+$259
+$281
+$286
+$286
+$286
+$288
+$288
+$294
+$301
+$311
+$321
+$331
+$335
+$350
+$351
+$360
+$370
+$403
+$440
+$455
+$498
+$599
+$618
+$624
+$644
+$728
+$775
+$782
+$1,106
+$0 $200 $400 $600 $800 $1,000 $1,200
+ALABAMA
+MISSISSIPPI
+FLORIDA
+TENNESSEE
+ARKANSAS
+NEBRASKA
+SOUTH DAKOTA
+KENTUCKY
+ARIZONA
+VIRGINIA
+DELAWARE
+LOUISIANA
+MISSOURI
+SOUTH CAROLINA
+INDIANA
+GEORGIA
+KANSAS
+TEXAS
+NORTH CAROLINA
+IDAHO
+OKLAHOMA
+NEW MEXICO
+UTAH
+WISCONSIN
+MARYLAND
+WYOMING
+OHIO
+NEW HAMPSHIRE
+DISTRICT OF COLUMBIA
+IOWA
+NORTH DAKOTA
+MASSACHUSETTS
+PUERTO RICO
+MAINE
+COLORADO
+CALIFORNIA
+MINNESOTA
+MONTANA
+WEST VIRGINIA
+MICHIGAN
+VERMONT
+CONNECTICUT
+PENNSYLVANIA
+ILLINOIS
+NEW YORK
+WASHINGTON
+RHODE ISLAND
+VIRGIN ISLANDS
+NEVADA
+OREGON
+ALASKA
+NEW JERSEY
+HAWAII
+Average Employer Tax Amount Per Covered Employee
+U.S. Average: $280TABLE OF CONTENTS63STATE PAGES
+
+--- PDF page 64 of 70 ---
+
+Summary of State Contribution Levels 2023
+Chart 2
+-84%
+-69%
+-65%
+-65%
+-62%
+-55%
+-55%
+-51%
+-51%
+-48%
+-47%
+-44%
+-41%
+-40%
+-39%
+-39%
+-37%
+-36%
+-36%
+-33%
+-33%
+-33%
+-32%
+-31%
+-30%
+-28%
+-28%
+-26%
+-26%
+-21%
+-20%
+-19%
+-17%
+-16%
+-13%
+-12%
+-11%
+-7%
+-7%
+-5%
+6%
+6%
+7%
+7%
+8%
+11%
+17%
+18%
+24%
+71%
+150%
+172%
+221%
+-100.0% -50.0% 0.0% 50.0% 100.0% 150.0% 200.0% 250.0%
+Percentage Difference Between State Average Tax Rate and a
+Minimum Adequate Financing Rate
+States With an Average
+Tax Rate Below a Minimum
+Adequate Financing Rate
+States With an
+Average Tax Rate
+Above a Minimum
+Adequate Financing
+RateTABLE OF CONTENTS64STATE PAGES
+
+--- PDF page 65 of 70 ---
+
+Summary of Employer Benefit Assignment 2023
+Chart 3
+96%
+94%
+94%
+93%
+93%
+92%
+92%
+92%
+91%
+91%
+90%
+88%
+88%
+88%
+86%
+86%
+86%
+85%
+85%
+85%
+83%
+82%
+82%
+82%
+82%
+81%
+80%
+78%
+77%
+76%
+76%
+73%
+72%
+68%
+67%
+66%
+47%
+42%
+39%
+35%
+27%
+23%
+21%
+0% 20% 40% 60% 80% 100% 120%
+SOUTH CAROLINA
+DISTRICT OF COLUMBIA
+NEW YORK
+INDIANA
+NORTH DAKOTA
+MAINE
+OHIO
+NEW HAMPSHIRE
+ALABAMA
+VIRGINIA
+MISSOURI
+FLORIDA
+WASHINGTON
+SOUTH DAKOTA
+RHODE ISLAND
+HAWAII
+ILLINOIS
+MARYLAND
+IDAHO
+ARKANSAS
+VERMONT
+PENNSYLVANIA
+IOWA
+TENNESSEE
+CALIFORNIA
+MICHIGAN
+WEST VIRGINIA
+MONTANA
+WISCONSIN
+TEXAS
+NEW JERSEY
+UTAH
+MISSISSIPPI
+NEW MEXICO
+MINNESOTA
+PUERTO RICO
+NEVADA
+KANSAS
+CONNECTICUT
+LOUISIANA
+ARIZONA
+GEORGIA
+COLORADO
+Percentage of Benefits Assigned to Active Employer Experience Rating Accounts
+U.S. Average: 69%TABLE OF CONTENTS65STATE PAGES
+
+--- PDF page 66 of 70 ---
+
+New Employer Tax Rates 2023
+ALABAMA 2.70
+ALASKA InAvg Average industry rate
+ARIZONA 2.00
+ARKANSAS 2.90
+CALIFORNIA 3.40
+COLORADO 1.70 Greater of 1.7%, actual rate if higher. Construction industry pays average industry rate.
+CONNECTICUT 2.80 Higher of 1% or state’s 5-year benefit cost rate
+DELAWARE 1.00 Average industry rate
+DISTRICT OF COLUMBIA 2.70 2.7%, or average rate for all employers if higher.
+FLORIDA 2.70
+GEORGIA 2.70
+HAWAII 4.00 1.7% - 5.2% based on schedule in effect
+IDAHO 0.80
+ILLINOIS 3.40 2.7% multiplied by state experience factor
+INDIANA 2.50 1.6% for government employers.
+IOWA 1.00 1.0%-3.0%, new construction employers pay 7.0%-9.0%.
+KANSAS 2.70 2.7%; new construction employers pay 6.0%
+KENTUCKY 2.70 2.7%, foreign and domestic construction firms receive maximum rate.
+LOUISIANA InAvg Up to 6.2% based on average industry rate.
+MAINE 1.97 1%, or "Predetermined Yield" if higher.
+MARYLAND 2.30 2.3%. Foreign contractors assigned average industry rate.
+MASSACHUSETTS 1.45 new construction employers pay 6.91%
+MICHIGAN 2.70 2.7%, Construction employers receive industry rate.
+MINNESOTA InAvg Hgher of 1% or 4-year Benefit Cost Rate or up to 8.9% for high experience rated employers
+MISSISSIPPI 1.00 1.0% - 1.2% depending on years of liability
+MISSOURI 2.51 2.376%, or rate assigned to industry division; 1.0% for nonprofit
+MONTANA InAvg 1.18% - 2.58% based on Average Industry Rate.
+NEBRASKA 1.25 Lesser of 2.5% or the average combined tax rate; construction employers 5.4%
+NEVADA 2.95
+NEW HAMPSHIRE 2.70
+NEW JERSEY 3.10 2.6825% - 3.5825% - based on tax schedule in effect
+NEW MEXICO InAvg Greater of 1.0% or Industry average
+NEW YORK 3.40 Highest rate assigned to postive balance employers or 3.4%, whichever is less
+NORTH CAROLINA 1.00
+NORTH DAKOTA 1.13 1.02% for positive balance non-construction, 6.09% for negative balance non-construction, 9.69% for construction
+OHIO 2.70 2.7% or industry average for constructions employers
+OKLAHOMA 1.50
+OREGON 2.10 2.0% - 3.3% depending on tax schedule in effect
+PENNSYLVANIA 3.82 3.689%; construction 10.2238%
+PUERTO RICO 3.30 2.7% - 3.4% depending on tax schedule in effect
+RHODE ISLAND 1.09 1.0% up to 4.2%
+SOUTH CAROLINA 0.49 Rate applicable to rate class 12
+SOUTH DAKOTA 1.20 1.2% for first year, 1.0% for second if positive balance; construction 6.0% first year, 3.0% second and third year
+TENNESSEE 2.70 2.7%, or industry average when industry Reserve Ratio 0.0% or less; construction pay 5.0%
+TEXAS 2.70 2.7% or industry average if higher
+UTAH InAvg industry average up to 9.5%
+VERMONT 1.00 lower of average industry rate or rate class, but not less 1.0%
+VIRGIN ISLANDS 2.00
+VIRGINIA 2.50
+WASHINGTON InAvg 90, 100 or 110% of Industry average
+WEST VIRGINIA 2.70 2.7%, construction and foreign entities pay 7.5%
+WISCONSIN 2.50 2.5%; construction employers industry average
+WYOMING InAvg Average industry rate
+STATE RATE TAX RATE DESCRIPTIONTABLE OF CONTENTS66STATE PAGES
+
+--- PDF page 67 of 70 ---
+
+Tax Measures of State Unemployment
+Insurance Tax Systems
+Data Definitions
+Following are the definitions used for all of the items reported. The data used for this
+publication comes from individual state law publications and from the ETA-204
+Experience Rating Report submitted yearly by all state agencies.
+State Tax Measure
+1) Type of Experience Rating
+Method:
+Description
+Method used to measure employers’
+experience with unemployment. There are
+currently four methods: Reserve Ratio, Benefit
+Ratio, Benefit Wage Ratio, and Payroll Decline.
+2) Type of Employer Ranking: A “Fixed” measure of rating employers’
+experience has predefined intervals for the
+assignment of tax rates. An “Array” ranking
+method ranks all of the employers against each
+other before assigning tax rates.
+3) Type of Charging Method: If a claimant has multiple recent employers,
+states determine the benefits attributable to a
+specific employer in three ways: 1)
+proportionally according to the amount of
+wages earned from each base period
+employer, 2) in inverse order based on wages
+earned, or 3) the most recent employer.
+4) Taxable Wage Base: The maximum amount of an employee’s yearly
+total wages that is taxable.
+5) Statutory Tax Rates (Minimum and
+Maximum):
+Minimum statutory rate is the lowest tax rate
+(on taxable wages) assigned in law to any
+employer for the year of the report. Maximum
+is the highest tax rate (on taxable wages)
+assigned to an employer for the year of the
+report.
+6) New Employer Tax Rate: The tax rate assigned to newly established
+employers who do not have enough
+experience to qualify for a variable rate (also
+Ineligible Rate).TABLE OF CONTENTS67STATE PAGES
+
+--- PDF page 68 of 70 ---
+
+7) Average Tax Rate (on Total Wages/
+Taxable Wages):
+The estimated total contributions received by
+the state divided by the total wages for the
+year. Average Tax Rate on Taxable Wages is
+the estimated total contributions received
+divided by the total taxable wages for the year.
+8) Average High Cost Multiple (AHCM): The calendar year reserve ratio (year ending UI
+Trust Fund balance divided by total wages for
+the calendar year) divided by the Average High
+Cost Rate, which is the average of the three
+highest calendar year benefit cost rates in the
+last twenty years- or a period including three
+recessions, if longer. The Benefit Cost Rate is
+the ratio of the total benefits paid in the state
+over the calendar year divided by the total
+wages paid in the state over the same time
+period.
+State Tax Levels
+9) Employer Contributions: Per Covered Employee: Total amount of
+contributions for the year divided by the
+number of covered workers for the same
+period.
+For Every One Dollar of Wages Paid: The
+average tax rate on total wages, (item 7),
+divided by 100.
+10) Employer Contributions per Employee
+At the Taxable Wage Base (Minimum/
+Maximum):
+The state taxable wage base, (item 4),
+multiplied by the specific statutory tax rate:
+Minimum: the taxable wage base times the
+minimum tax rate, (item 5), in effect for the
+year. Maximum: the taxable wage base times
+the maximum tax rate, (item 5), in effect that
+year.
+11) For Every One Dollar of Contributions
+Received the Amount Going: To Pay
+Benefits in the Previous Computation
+Year or Into the Trust Fund:
+The amount going to pay benefits is the total
+benefits in the previous computation year
+divided by the total contributions in the report
+year. The amount going into the trust fund is
+the previous amount subtracted from $1.00
+(may be negative).TABLE OF CONTENTS68STATE PAGES
+
+--- PDF page 69 of 70 ---
+
+12) Minimum Adequate Financing Rate:
+13) The Average Tax Rate Compared to
+The Min. Adequate Financing Rate:
+The tax rate formulated by taking the average
+benefit cost rate plus a solvency amount. The
+average benefit cost rate is equal to the
+average of the previous six calendar year
+ratios, (not including recession years), of total
+benefits paid to total taxable wages. The
+solvency amount is equal to the difference
+between the state’s current Trust Fund
+Balance, including outstanding advances as of
+Jan. 1, and the Trust Fund Balance needed to
+have an AHCM of 1.0, divided by five, divided
+by taxable wages.
+For states above a 1.5 AHCM, a negative
+solvency amount (subtracted from benefit
+costs) is included. This amount is equal to the
+amount the trust fund exceeds the thrust fund
+balance needed to have a 1.5 AHCM, divided
+by taxable wages.
+The percentage difference between the
+Average Tax Rate on Taxable Wages, (item 7),
+and the Adequate Financing Rate (item 12).
+Benefit Assigned to Individual Employer Experience Rating
+14) Total Benefits Paid
+15) Benefits Charged to Active Taxable
+Employers:
+The sum of Unemployment Insurance benefits
+paid to individuals under a state program for
+all weeks compensated including partial
+payments for the previous twelve months
+ending on the state’s computation date in the
+report year (ETA-204 report).
+The portion of total benefits paid that is
+assigned to active individual employer
+experience rating accounts (ETA-204 report).
+16) Benefits Charged to Inactive Accounts: Benefits assigned to employers that are no
+longer active (ETA-204 report).
+17) Total Reimbursable Benefits Paid: Benefits paid to all claimants from
+reimbursable employers (public sector and
+nonprofit organizations).TABLE OF CONTENTS69STATE PAGES
+
+--- PDF page 70 of 70 ---
+
+18) Benefits Assigned to Employers at the
+Maximum Tax Rate in Excess of the
+Contributions from Those
+Employers:
+The amount by which the benefits assigned to
+employers assigned the maximum tax rate in
+the state tax schedule the prior year exceed
+the projected contributions for that same
+group of employers in the current year. This
+amount is also shown as a percentage of total
+benefits paid (item 14) in the previous year.
+Distribution of Wages, Benefits, and Contributions
+19) Proportion of Total Wages by Effective
+Tax Rate:
+Proportion of total wages aggregated within
+intervals of effective tax rates (total
+contributions divided by total wages).
+20) Proportion of Employers by Effective
+Tax Rate:
+Proportion of employer accounts aggregated
+within intervals of effective tax rates (total
+contributions divided by total wages).
+21) Proportion of Total Benefits Assigned to
+Employer Accounts by Effective Tax Rate:
+Proportion of total benefits assigned to
+individual employers aggregated within
+intervals of effective tax rates (total
+contributions divided by total wages).
+22) Proportion of Estimated Contributions
+Effective Tax Rate:
+Proportion of total contributions aggregated
+within intervals of effective tax rates (total
+contributions divided by total wages).TABLE OF CONTENTS70STATE PAGES

@@ -26,5 +26,20 @@
     "aggregateOwnerValue": 2927719252700,
     "combinedSalesPercent": 8.2,
     "gasolinePerGallon": 0.2
+  },
+  "TN": {
+    "topWageRatePercent": 0.0,
+    "sources": ["p4-sc-tn-hall", "p4-sc-tn-constitution"],
+    "irsFirstCell": 537,
+    "irsHeadingRate": 0.07,
+    "irs75000SingleCell": 1077,
+    "impliedSpending75000Single": 15385.714285714284,
+    "licensedDrivers": 5172916,
+    "medianOwnerValue": 341200,
+    "monthlyGrossRent": 1356,
+    "aggregateOwnerTaxes": 3994186500,
+    "aggregateOwnerValue": 856769742400,
+    "combinedSalesPercent": 9.61,
+    "gasolinePerGallon": 0.274
   }
 }

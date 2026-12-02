@@ -1,0 +1,15 @@
+Title: Constitution of Tennessee, Article II, Section 28
+URL: https://publications.tnsosfiles.com/pub/2023%20TN%20Constitution.pdf
+Fetched: 2026-12-02
+Publisher: Tennessee Secretary of State
+Vintage: 2023 consolidated constitution, in force in 2026
+Extraction: relevant text returned by web search/open from the official PDF, page 11.
+Direct fetch-source attempts returned HTTP 403; no original response hash is claimed.
+SJR0001 is separately cached as the amendment's legislative text, not proof of ratification.
+================================================================================
+
+Notwithstanding the authority to tax privileges or any other authority set forth in this
+Constitution, the Legislature shall not levy, authorize or otherwise permit any state or local tax
+upon payroll or earned personal income or any state or local tax measured by payroll or earned
+personal income; however, nothing contained herein shall be construed as prohibiting any tax in
+effect on January 1, 2011, or adjustment of the rate of such tax.

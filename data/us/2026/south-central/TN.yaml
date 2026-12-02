@@ -1,0 +1,848 @@
+jurisdiction: US-TN
+name: Tennessee
+year: 2026
+incomeTax:
+  base:
+    status: inapplicable
+    reason: No wage income tax base, deductions or exemptions.
+    evidence: &a1
+      sources:
+        - p4-sc-tn-hall
+        - p4-sc-tn-constitution
+      vintage: 2022; 2023
+      basis: published
+      estimated: false
+  schedule:
+    status: available
+    programs:
+      - id: tn-income-zero
+        program: verified-zero
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses: &a2
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a1
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a1
+          reason: No individual tax on wages.
+  credits:
+    status: inapplicable
+    reason: No wage income tax or related income-tax credits.
+    evidence: *a1
+  federalSubtraction:
+    status: inapplicable
+    reason: No income tax against which to deduct federal income tax.
+    evidence: *a1
+employeePayroll:
+  status: available
+  programs:
+    - id: tn-employee-payroll-zero
+      program: verified-zero
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses: *a2
+      evidence: &a3
+        sources:
+          - p4-sc-ui-inventory
+          - p4-sc-leave-inventory
+        vintage: 2023; 2026
+        basis: derived
+        estimated: true
+        derivation: DOL identifies employee UI funding only in AK NJ PA; carry that 2023 funding inventory forward.
+          CRS September 2026 lists mandatory disability and family/medical insurance programs and none in TN.
+          No mandatory TN employee transit or long-term-care program identified.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a3
+        reason: Ordinary private-sector worker; employer contributions and voluntary private insurance excluded.
+housingCredits:
+  status: inapplicable
+  reason: State relief requires elderly, disabled or disabled-veteran status, outside the ordinary under-65
+    wage-household scope. No general renter credit.
+  evidence:
+    sources:
+      - p4-sc-tn-housing
+    vintage: "2026"
+    basis: published
+    estimated: false
+localIncome:
+  status: available
+  countyEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a1
+  cityEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a1
+  basicEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a1
+sales:
+  stateRate:
+    status: available
+    value: 7
+    unit: percent
+    evidence:
+      sources:
+        - p4-sc-tn-sales
+      vintage: "2026"
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 2.61
+    unit: percent
+    evidence:
+      sources:
+        - p4-sc-sales-2026
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January 1 population-weighted local sales tax component; use its published
+        estimate, not a statutory local rate.
+  combinedRate:
+    status: available
+    value: 9.61
+    unit: percent
+    evidence:
+      sources:
+        - p4-sc-sales-2026
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January 1 published combined default incorporates its population-weighted local
+        estimate.
+  spending:
+    method: irs-state-cell
+    evidence:
+      sources:
+        - p4-sc-irs-2025
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.07. No current combined-rate substitution.
+    incomeUnit: USD/year
+    familySizeUnit: count
+    valueUnit: USD/year
+    rows:
+      - incomeFrom: 0
+        incomeThrough: 19999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 537
+      - incomeFrom: 0
+        incomeThrough: 19999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 640
+      - incomeFrom: 0
+        incomeThrough: 19999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 710
+      - incomeFrom: 0
+        incomeThrough: 19999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 766
+      - incomeFrom: 0
+        incomeThrough: 19999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 811
+      - incomeFrom: 0
+        incomeThrough: 19999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 877
+      - incomeFrom: 20000
+        incomeThrough: 29999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 728
+      - incomeFrom: 20000
+        incomeThrough: 29999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 866
+      - incomeFrom: 20000
+        incomeThrough: 29999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 962
+      - incomeFrom: 20000
+        incomeThrough: 29999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1036
+      - incomeFrom: 20000
+        incomeThrough: 29999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1099
+      - incomeFrom: 20000
+        incomeThrough: 29999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1188
+      - incomeFrom: 30000
+        incomeThrough: 39999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 822
+      - incomeFrom: 30000
+        incomeThrough: 39999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 976
+      - incomeFrom: 30000
+        incomeThrough: 39999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1084
+      - incomeFrom: 30000
+        incomeThrough: 39999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1168
+      - incomeFrom: 30000
+        incomeThrough: 39999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1238
+      - incomeFrom: 30000
+        incomeThrough: 39999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1339
+      - incomeFrom: 40000
+        incomeThrough: 49999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 898
+      - incomeFrom: 40000
+        incomeThrough: 49999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1067
+      - incomeFrom: 40000
+        incomeThrough: 49999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1184
+      - incomeFrom: 40000
+        incomeThrough: 49999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1277
+      - incomeFrom: 40000
+        incomeThrough: 49999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1354
+      - incomeFrom: 40000
+        incomeThrough: 49999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1463
+      - incomeFrom: 50000
+        incomeThrough: 59999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 965
+      - incomeFrom: 50000
+        incomeThrough: 59999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1147
+      - incomeFrom: 50000
+        incomeThrough: 59999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1273
+      - incomeFrom: 50000
+        incomeThrough: 59999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1371
+      - incomeFrom: 50000
+        incomeThrough: 59999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1454
+      - incomeFrom: 50000
+        incomeThrough: 59999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1572
+      - incomeFrom: 60000
+        incomeThrough: 69999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 1024
+      - incomeFrom: 60000
+        incomeThrough: 69999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1217
+      - incomeFrom: 60000
+        incomeThrough: 69999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1350
+      - incomeFrom: 60000
+        incomeThrough: 69999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1454
+      - incomeFrom: 60000
+        incomeThrough: 69999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1543
+      - incomeFrom: 60000
+        incomeThrough: 69999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1667
+      - incomeFrom: 70000
+        incomeThrough: 79999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 1077
+      - incomeFrom: 70000
+        incomeThrough: 79999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1280
+      - incomeFrom: 70000
+        incomeThrough: 79999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1420
+      - incomeFrom: 70000
+        incomeThrough: 79999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1529
+      - incomeFrom: 70000
+        incomeThrough: 79999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1622
+      - incomeFrom: 70000
+        incomeThrough: 79999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1753
+      - incomeFrom: 80000
+        incomeThrough: 89999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 1125
+      - incomeFrom: 80000
+        incomeThrough: 89999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1338
+      - incomeFrom: 80000
+        incomeThrough: 89999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1484
+      - incomeFrom: 80000
+        incomeThrough: 89999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1599
+      - incomeFrom: 80000
+        incomeThrough: 89999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1695
+      - incomeFrom: 80000
+        incomeThrough: 89999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1832
+      - incomeFrom: 90000
+        incomeThrough: 99999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 1171
+      - incomeFrom: 90000
+        incomeThrough: 99999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1391
+      - incomeFrom: 90000
+        incomeThrough: 99999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1543
+      - incomeFrom: 90000
+        incomeThrough: 99999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1662
+      - incomeFrom: 90000
+        incomeThrough: 99999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1763
+      - incomeFrom: 90000
+        incomeThrough: 99999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1905
+      - incomeFrom: 100000
+        incomeThrough: 119999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 1230
+      - incomeFrom: 100000
+        incomeThrough: 119999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1460
+      - incomeFrom: 100000
+        incomeThrough: 119999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1620
+      - incomeFrom: 100000
+        incomeThrough: 119999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1746
+      - incomeFrom: 100000
+        incomeThrough: 119999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1851
+      - incomeFrom: 100000
+        incomeThrough: 119999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 2001
+      - incomeFrom: 120000
+        incomeThrough: 139999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 1305
+      - incomeFrom: 120000
+        incomeThrough: 139999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1550
+      - incomeFrom: 120000
+        incomeThrough: 139999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1719
+      - incomeFrom: 120000
+        incomeThrough: 139999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1852
+      - incomeFrom: 120000
+        incomeThrough: 139999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1964
+      - incomeFrom: 120000
+        incomeThrough: 139999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 2123
+      - incomeFrom: 140000
+        incomeThrough: 159999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 1373
+      - incomeFrom: 140000
+        incomeThrough: 159999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1631
+      - incomeFrom: 140000
+        incomeThrough: 159999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1809
+      - incomeFrom: 140000
+        incomeThrough: 159999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1949
+      - incomeFrom: 140000
+        incomeThrough: 159999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 2067
+      - incomeFrom: 140000
+        incomeThrough: 159999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 2233
+      - incomeFrom: 160000
+        incomeThrough: 179999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 1436
+      - incomeFrom: 160000
+        incomeThrough: 179999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1705
+      - incomeFrom: 160000
+        incomeThrough: 179999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1891
+      - incomeFrom: 160000
+        incomeThrough: 179999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 2037
+      - incomeFrom: 160000
+        incomeThrough: 179999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 2160
+      - incomeFrom: 160000
+        incomeThrough: 179999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 2334
+      - incomeFrom: 180000
+        incomeThrough: 199999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 1494
+      - incomeFrom: 180000
+        incomeThrough: 199999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1774
+      - incomeFrom: 180000
+        incomeThrough: 199999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1967
+      - incomeFrom: 180000
+        incomeThrough: 199999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 2119
+      - incomeFrom: 180000
+        incomeThrough: 199999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 2246
+      - incomeFrom: 180000
+        incomeThrough: 199999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 2427
+      - incomeFrom: 200000
+        incomeThrough: 224999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 1553
+      - incomeFrom: 200000
+        incomeThrough: 224999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1844
+      - incomeFrom: 200000
+        incomeThrough: 224999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 2045
+      - incomeFrom: 200000
+        incomeThrough: 224999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 2203
+      - incomeFrom: 200000
+        incomeThrough: 224999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 2336
+      - incomeFrom: 200000
+        incomeThrough: 224999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 2524
+      - incomeFrom: 225000
+        incomeThrough: 249999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 1616
+      - incomeFrom: 225000
+        incomeThrough: 249999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1918
+      - incomeFrom: 225000
+        incomeThrough: 249999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 2128
+      - incomeFrom: 225000
+        incomeThrough: 249999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 2292
+      - incomeFrom: 225000
+        incomeThrough: 249999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 2429
+      - incomeFrom: 225000
+        incomeThrough: 249999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 2625
+      - incomeFrom: 250000
+        incomeThrough: 274999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 1675
+      - incomeFrom: 250000
+        incomeThrough: 274999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1988
+      - incomeFrom: 250000
+        incomeThrough: 274999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 2204
+      - incomeFrom: 250000
+        incomeThrough: 274999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 2374
+      - incomeFrom: 250000
+        incomeThrough: 274999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 2518
+      - incomeFrom: 250000
+        incomeThrough: 274999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 2720
+      - incomeFrom: 275000
+        incomeThrough: 299999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 1730
+      - incomeFrom: 275000
+        incomeThrough: 299999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 2053
+      - incomeFrom: 275000
+        incomeThrough: 299999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 2277
+      - incomeFrom: 275000
+        incomeThrough: 299999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 2453
+      - incomeFrom: 275000
+        incomeThrough: 299999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 2600
+      - incomeFrom: 275000
+        incomeThrough: 299999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 2809
+      - incomeFrom: 300000
+        incomeThrough: null
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 2044
+      - incomeFrom: 300000
+        incomeThrough: null
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 2425
+      - incomeFrom: 300000
+        incomeThrough: null
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 2689
+      - incomeFrom: 300000
+        incomeThrough: null
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 2896
+      - incomeFrom: 300000
+        incomeThrough: null
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 3070
+      - incomeFrom: 300000
+        incomeThrough: null
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 3316
+    headingRate:
+      status: available
+      value: 0.07
+      unit: fraction
+      evidence:
+        sources:
+          - p4-sc-irs-2025
+        vintage: "2025"
+        basis: carry-forward
+        estimated: true
+        derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+          = cell / 0.07. No current combined-rate substitution.
+housing:
+  medianOwnerValue:
+    status: available
+    value: 341200
+    unit: USD
+    evidence:
+      sources:
+        - p4-sc-acs-housing
+      vintage: "2025"
+      basis: survey-proxy
+      estimated: true
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+  ownerEffectiveRate:
+    status: available
+    value: 0.004661913583469238
+    unit: fraction
+    evidence:
+      sources:
+        - p4-sc-acs-housing
+      vintage: "2025"
+      basis: derived
+      estimated: true
+      derivation: B25090_001E / B25082_001E = 3994186500 / 856769742400; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+  aggregateOwnerTaxes:
+    status: available
+    value: 3994186500
+    unit: USD/year
+    evidence:
+      sources:
+        - p4-sc-acs-housing
+      vintage: "2025"
+      basis: survey-proxy
+      estimated: true
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+  aggregateOwnerValue:
+    status: available
+    value: 856769742400
+    unit: USD
+    evidence:
+      sources:
+        - p4-sc-acs-housing
+      vintage: "2025"
+      basis: survey-proxy
+      estimated: true
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+  monthlyGrossRent:
+    status: available
+    value: 1356
+    unit: USD/month
+    evidence:
+      sources:
+        - p4-sc-acs-housing
+      vintage: "2025"
+      basis: survey-proxy
+      estimated: true
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+driving:
+  milesPerDriver:
+    status: available
+    value: 13413.413749614338
+    unit: miles/driver/year
+    evidence:
+      sources:
+        - p4-sc-fhwa-drivers
+        - p4-sc-fhwa-vm2
+        - p4-sc-fhwa-vm4
+      vintage: "2024"
+      basis: derived
+      estimated: true
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 69386462600 miles/year. Divide 69386462600 by 5172916
+        licensed drivers, without rounding."
+  lightDutyMiles:
+    status: available
+    value: 69386462600
+    unit: miles/year
+    evidence:
+      sources:
+        - p4-sc-fhwa-drivers
+        - p4-sc-fhwa-vm2
+        - p4-sc-fhwa-vm4
+      vintage: "2024"
+      basis: derived
+      estimated: true
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 69386462600 miles/year."
+  licensedDrivers:
+    status: available
+    value: 5172916
+    unit: count
+    evidence:
+      sources:
+        - p4-sc-fhwa-drivers
+      vintage: "2024"
+      basis: survey-proxy
+      estimated: true
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        rate:
+          status: available
+          value: 0.274
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-sc-tn-gas
+              - p4-sc-eia-fuel-2026
+            vintage: 2025; 2026
+            basis: derived
+            estimated: true
+            derivation: 0.26 gasoline excise + 0.01 special privilege tax + 0.004 environmental assurance fee = 0.274
+              USD/US gallon; January and July EIA agree. Statutory rates remain in force throughout 2026.
+              General sales tax is excluded.
