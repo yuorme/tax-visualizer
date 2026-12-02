@@ -66,7 +66,7 @@ exercise the published one-, two-, three- and five-child schedules. The NL golde
 benefit, net tax, average rate, marginal rate and investment-tax fields.
 
 The separate feature golden `nl-2025-two-child-benefit-taper` loads the 2025 NL data. With $27,397 of foreign
-interest and two children, adjusted family net income is $27,397 without payroll deductions. The annual benefit
+dividends and two children, adjusted family net income is $27,397 without payroll deductions. The annual benefit
 is `(1,868 + 1,980) − 0.3318 × (27,397 − 17,397) = $530`. A 33.28% taper would give $520.
 [2025 regulation](../2025/sources/77-nl-child-reduction-2025.txt), [T4114-25](../2025/sources/t4114-25.txt).
 
