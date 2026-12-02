@@ -1,0 +1,18 @@
+{
+  "p4-sa-de-labor": {
+    "label": "Delaware Paid Leave",
+    "publisher": "Delaware Department of Labor",
+    "url": "https://labor.delaware.gov/delaware-paid-leave/",
+    "vintage": "2026",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-sa-de-leave": {
+    "label": "The Delaware Code Online",
+    "publisher": "Delaware General Assembly",
+    "url": "https://delcode.delaware.gov/title19/c037/index.html",
+    "vintage": "2026",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  }
+}
