@@ -1,4 +1,6 @@
 import type { Fields } from "../../../../federal/parameters.ts";
+import { decimalProduct, totalIncomeWages } from "../../../../wage-arithmetic.ts";
+import { roundShare } from "../../../federal-deduction/rounding.ts";
 import { bracketTax, round, ScheduleGap } from "../../../schedules/parameters.ts";
 import {
   amount,
@@ -126,8 +128,59 @@ export const virginiaSpouse: CreditDefinition = {
   },
 };
 
+function independentVirginiaElection(environment: CreditEnvironment, params: Fields, unroundedCredit: number) {
+  const { input } = environment;
+  const earned = totalIncomeWages(input.workers);
+  let familyRefund = 0;
+  let refundable = 0;
+  for (const worker of input.workers) {
+    const share = unroundedCredit === 0 ? 0 : roundShare(unroundedCredit, worker.federalIncomeWages, earned);
+    familyRefund += share;
+    if (worker.workerId === input.base.adultIds[0]) refundable = share;
+  }
+  if (!refundable && input.schedule.taxBeforeCredits === 0) return { cli: 0, refundable: 0 };
+  const familyAgi = input.base.returnLines.familyVirginiaAgi;
+  if (!Number.isFinite(familyAgi)) throw new CoverageError("familyVirginiaAgi", "Missing family Virginia AGI");
+  if (familyAgi <= poverty(params, familySize(input))) {
+    // A spouse below the filing threshold has zero liability. Otherwise the
+    // caller must supply both schedules so each possible claimant has its own cap.
+    const spouseBelowThreshold = familyAgi - input.base.adjustedGrossIncome < input.base.returnLines.filingThreshold;
+    const units = spouseBelowThreshold ? [input] : environment.selectedUnits;
+    if (
+      !units ||
+      (!spouseBelowThreshold && units.length !== 2) ||
+      units.some(unit => unit.base.returnLines.independentReturn !== 1)
+    )
+      throw new CoverageError(
+        "selectedUnits",
+        "Both independent Virginia liabilities are needed for the low-income credit election",
+      );
+    // Schedule ADJ lines 12–17: one CLI claimant, capped by that return's liability.
+    const personal = positive(
+      companion(input, "base", "va-resident-base-v1").params,
+      "per-person-exemption",
+      "USD/year",
+    );
+    const perPerson = number(params, "low-income-per-person", "USD/year");
+    const amounts = units.map(({ base, schedule }) =>
+      Math.min(schedule.taxBeforeCredits, (base.exemptions / personal) * perPerson),
+    );
+    const best = amounts.indexOf(Math.max(...amounts));
+    if (amounts[best] > familyRefund)
+      return { cli: units[best].base.unitId === input.base.unitId ? amounts[best] : 0, refundable: 0 };
+  }
+  return { cli: 0, refundable };
+}
+
 function virginiaElection(environment: CreditEnvironment, params: Fields) {
   const { input, applied } = environment;
+  const unroundedCredit = decimalProduct(
+    federalLines(input).earnedIncomeCredit,
+    percentage(params, "federal-eitc-percent"),
+  );
+  if (input.base.returnLines.independentReturn === 1)
+    return independentVirginiaElection(environment, params, unroundedCredit);
+  const refundable = Math.round(unroundedCredit);
   const spouse =
     input.base.filingStatus === "married-filing-jointly" ? requiredCredit(applied, "va-spouse-tax-adjustment-v1") : 0;
   const available = Math.max(0, input.schedule.taxBeforeCredits - spouse);
@@ -135,7 +188,6 @@ function virginiaElection(environment: CreditEnvironment, params: Fields) {
     Math.round(input.base.adjustedGrossIncome) <= poverty(params, familySize(input))
       ? Math.min(available, familySize(input) * number(params, "low-income-per-person", "USD/year"))
       : 0;
-  const refundable = Math.round(federalLines(input).earnedIncomeCredit * percentage(params, "federal-eitc-percent"));
   // The equally sized nonrefundable EITC option can never improve on the refundable option.
   return { cli: cli > refundable ? cli : 0, refundable: cli > refundable ? 0 : refundable };
 }
@@ -145,14 +197,14 @@ export const virginiaLowIncome: CreditDefinition = {
     {
       id: "nonrefundable",
       order: 100,
-      scope: "filing-unit",
+      scope: "state-unit",
       refundability: () => false,
       calculate: (environment, { params }) => ({ amount: virginiaElection(environment, params).cli }),
     },
     {
       id: "refundable",
       order: 110,
-      scope: "filing-unit",
+      scope: "state-unit",
       refundability: () => true,
       calculate: (environment, { params }) => ({ amount: virginiaElection(environment, params).refundable }),
     },

@@ -4,7 +4,7 @@ import type { Program } from "../../federal/parameters.ts";
 
 /** Extra election facts and shared federal data absent from P3; amounts are annual USD, in adult order. */
 export interface StateBaseOptions {
-  filing?: "federal-unit" | "separate-on-one-return";
+  filing?: "federal-unit" | "separate-on-one-return" | "independent-returns";
   deductionAllocation?: readonly number[];
   /** IT-196 line 5, before SALT caps. Defaults to zero when no payment estimate is supplied. */
   itemizedIncomeOrSalesTax?: number;
@@ -23,6 +23,8 @@ export type StateBaseFormula = (context: BaseRuleContext) => readonly StateTaxBa
 
 /** A primary owns filing legality and its entire candidate set, including the ordinary arrangement. */
 export interface StateBaseRuleWithCandidates {
+  /** The rule can price distinct state returns for the spouses on one federal return. */
+  independentReturns?: true;
   calculate: StateBaseFormula;
   /** Validate eagerly, then return a reusable iterable; deferred iteration must not discover coverage gaps. */
   candidates: (context: BaseRuleContext) => Iterable<StateBaseCandidate>;

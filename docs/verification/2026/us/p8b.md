@@ -671,3 +671,78 @@ The review sweep repeated those four checks and caught ten more mutations:
 [p6b]: p6b.md
 [sc]: p6a-sc.md
 [mw]: p6a-mw.md
+
+## Virginia household filing and credits (#480)
+
+The [2026 household cases][va480-households] run the joint and independent arrangements through both state passes.
+Each separate return contributes its positive preliminary liability to estimated taxes paid. The score includes
+both signed final balances. The fixture joins the regional projections and uses the core fixture's inapplicable
+federal subtraction. The unmerged South Atlantic collector represents the same zero with a Virginia-specific
+program ID that the current P6d dispatcher does not recognize. All pre-#480 golden expectations are preserved.
+
+- **$70,000/$30,000.** The schedule above $17,000 is $720 + 5.75% of the excess. The separate bases
+  $60,320/$20,320 therefore produce $3,211/$911, or $4,122 together. On $80,640 jointly, line 16 is $4,379.
+  The lower spouse's VAGI less $930 exceeds $17,000, and joint taxable exceeds $34,000, giving the $259
+  line 17 adjustment. Joint tax wins at $4,120. Federal taxable is $100,000 − $32,200 = $67,800, with joint
+  table tax $7,643 and combined score $11,763. [Form 760, pp. 13–14, 36][va480-760] · [IRS tables][va480-irs]
+- **$70,000/$0.** The separate balances are $3,211/$0. Joint tax on $50,640 is
+  round($720 + 5.75% × $33,640) = $2,654. Worksheet line 3 bars a spouse adjustment. The federal table gives
+  $4,043 at $37,800 taxable, making the joint score $6,697. [Form 760 instructions][va480-760] · [IRS tables][va480-irs]
+- **$11,949/$11,951.** Joint VAGI reaches $23,900. Joint taxable is $4,540 and line 16 is
+  round($60 + 3% × $1,540) = $106. The spouse worksheet taxes two $2,270 halves at $45 apiece, giving $90
+  after the adjustment. The family exceeds the two-person $21,640 poverty guideline. The federal joint childless
+  EIC table gives $221, so Virginia's refundable credit is round(20% × $221) = $44. Joint net is $46.
+  Separately, the first spouse falls below the $11,950 filing threshold. The second owes round(2% × $2,271) = $45.
+  Earned-income shares split the credit $22/$22. Net balances of −$22/+$23 produce $1 net Virginia tax and
+  $23 estimated paid. Federal taxable is zero, so the separate arrangement wins with a score of −$220.
+  [Form 760 instructions, Schedule ADJ lines 10–17][va480-760] · [IRS tables][va480-irs]
+
+The [credit cases][va480-credits] also test the household choice between the low-income individuals credit (CLI)
+and refundable EITC. The family uses combined VAGI. Only one separate return may use the CLI, limited to that
+return's exemptions and tax. The refundable alternative uses each spouse's share of the federal earned income.
+Each spouse multiplies 20% of the federal credit by their own share of earned income and rounds the result on
+their return. The couple compares the sum of those rounded awards with the largest allowable single CLI claim.
+[Code of Virginia §58.1-339.8][va480-cli] · [Schedule ADJ instructions][va480-760]
+
+- **$0/$21,640.** At the family limit the second spouse's $11,960 taxable produces $120 + 5% × $6,960 = $468.
+  One exemption allows $300 of CLI on that return. It beats round(20% × $397) = $79, giving net balances
+  $0/$168. An adult without an eligible SSN reduces federal EITC to zero and leaves the same Virginia CLI.
+  Even with both spouses eligible for the federal EITC, the first spouse has zero tax and a zero earned-income
+  share, so either election gives that spouse $0 without needing the other schedule. At $2,000/$19,640,
+  round($79.40 × 2,000 / 21,640) gives the first spouse a $7 share. Whether that spouse gets it depends on the CLI
+  election on the higher earner's return, so a missing sibling schedule is material. [IRS tables][va480-irs]
+- **$4,877/$23,769.** A $2,000 pre-tax premium and $5,000 traditional deferral leave earned incomes of
+  $2,877/$18,769. At $21,646, family VAGI exceeds the limit by $6. The IRS table still gives $397.
+  The Virginia amount before allocating is 20% × $397 = $79.40. The first spouse receives
+  round($79.40 × 2,877 / 21,646) = round($10.553…) = $11. The second receives
+  round($79.40 × 18,769 / 21,646) = round($68.846…) = $69. Separate schedule taxes are $0 and
+  round($120 + 5% × ($9,089 − $5,000)) = $324, giving balances of −$11/+$255. This corrects two expectations
+  in one #480 credit golden. The prior second return had a $68 refund and a +$256 balance.
+  [IRS tables][va480-irs] · [Form 760 instructions][va480-760]
+- **$12,125 each.** The joint childless EIC table gives $195 at $24,250. Each separate taxable base is
+  $12,125 − $8,750 − $930 = $2,445, with tax of round(2% × $2,445) = $49. Each spouse's refundable share is
+  20% × $195 × ½ = $19.50, rounded to $20. Both owe $29. The joint base is $4,890, with line 16 tax of
+  round($60 + 3% × $1,890) = $117. The spouse adjustment reduces that to $49 + $49 = $98. The joint credit
+  is $39, leaving $59. Federal net tax is −$195, so independent filing wins at −$137 versus −$136 jointly.
+  [IRS tables][va480-irs] · [Form 760 instructions][va480-760]
+- **$2,090/$14,930.** Family VAGI of $17,020 qualifies for CLI. The higher earner's $5,250 taxable gives
+  round($120 + 5% × $250) = $133 of liability. The other spouse owes $0. The federal EITC is $664.
+  Virginia's $132.80 before allocation gives round($132.80 × 2,090 / 17,020) = $16 and
+  round($132.80 × 14,930 / 17,020) = $116. A single $133 CLI beats their $132 total and leaves both balances at $0.
+  [IRS tables][va480-irs] · [Form 760 instructions][va480-760]
+
+Six initial mutations each failed its targeted assertion. Marking the candidate as combined changed the filing
+label. Duplicating the EITC gave the first spouse $44 instead of $22. Applying the threshold to joint VAGI
+made the $11,949 spouse taxable. Losing the first spouse's premium changed VAGI from $70,000 to $72,000.
+Netting separate refunds against payments reduced the $23 payment to $1. Premature division rounded the
+$10.50 credit share to $10 under the original allocation formula. The review corrections above supersede that
+formula. The review tests caught five further mutations. Keeping an unrounded spouse award gave $19.50 instead
+of $20. Either rounding the $132.80 before allocation or comparing the CLI with a single rounded $133 refund
+incorrectly awarded $16 to the lower earner. Keeping the unrounded medical floor dropped joint taxable income
+to $94,145. Requiring the sibling schedule for a zero-wage spouse with a zero share returned a coverage gap.
+
+[va480-households]: ../../../../tests/us/p8b/virginia-independent.json
+[va480-credits]: ../../../../tests/us/p6c-sa/virginia-independent.json
+[va480-760]: https://github.com/yuorme/tax-visualizer/blob/e5c15f62c23d13b2a32b29edd7386f59c5392011/docs/verification/2026/sources/p4-sa-fix-va-resident.txt
+[va480-cli]: https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-339.8/
+[va480-irs]: https://www.irs.gov/pub/irs-prior/p1040--2026.pdf

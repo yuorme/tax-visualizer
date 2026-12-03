@@ -55,7 +55,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     const set = input.data.incomeTax.base;
     if (set.status === "missing") throw new CoverageError("incomeTax.base", set.reason);
     if (set.status === "inapplicable") {
-      if (options.filing === "separate-on-one-return" || options.deductionAllocation) {
+      if ((options.filing && options.filing !== "federal-unit") || options.deductionAllocation) {
         throw new CoverageError("incomeTax.base", "No filing election or federal subtraction for an inapplicable base");
       }
       return { bases: verifiedZero(input) };
@@ -74,6 +74,10 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       if (rule !== "component") bases.push({ program, rule });
     }
     if (bases.length !== 1) throw new CoverageError("incomeTax.base", "Expected exactly one applicable base rule");
+    const rule = bases[0].rule;
+    if (options.filing === "independent-returns" && (typeof rule === "function" || !rule.independentReturns)) {
+      throw new CoverageError("filing", "Independent returns are unavailable for this state base");
+    }
     if (options.filing === "separate-on-one-return" && typeof bases[0].rule === "function") {
       throw new CoverageError("filing", "Separate on one return is not permitted by these programs");
     }
@@ -113,7 +117,7 @@ const registries = [pilotRules, west, southCentral, northeast, southAtlantic, mi
 /** One P3 candidate, preserving its federal/state deduction pair; default filing follows the federal unit. */
 export const calculateStateBase = createStateBaseCalculator(...registries) satisfies StateBaseCalculator;
 
-/** P8b scores each rule-supplied group as one return and reconciles its credits once. */
+/** P8b scores one filing arrangement at a time, including combined returns and independent spouse returns. */
 export const stateBaseCandidates = calculateStateBase.candidates;
 
 export const stateBaseCoverage = {
