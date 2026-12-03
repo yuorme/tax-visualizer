@@ -1,0 +1,285 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { test } from "node:test";
+import {
+  calculateStateBase,
+  createStateBaseCalculator,
+  stateBaseCandidates,
+} from "../../../src/us/engine/state/base/index.ts";
+import { itemizedAfterTaxRemoval, roundedRatio } from "../../../src/us/engine/state/base/regions/w/common.ts";
+import { rules, westBaseCoverage } from "../../../src/us/engine/state/base/regions/w/index.ts";
+import { assertExpected, complete, data, type GoldenCase, inputFor } from "./helpers.ts";
+
+const cases: GoldenCase[] = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "golden.json"), "utf8"));
+const options = (c: GoldenCase) => ({ ...c.options, federalData: data.federal });
+const regional = createStateBaseCalculator(rules);
+
+test("West ratio scaling preserves exact halves when its product exceeds the safe integer range", () => {
+  // Cancel the common factor 450359962720: 1803 / 20000 × 10000 = 901.5, rounded half up.
+  assert.equal(roundedRatio(811999012784160, 9007199254400000, 10000), 902);
+});
+
+test("Idaho's four-place tax-removal ratio rounds down just below the midpoint", () => {
+  const worksheet = { deduction: 378_940_013_531, itemizedBeforeLimitation: 400_000_014_283 };
+  const remaining = itemizedAfterTaxRemoval(worksheet, 10_000, 4);
+  assert.equal(worksheet.deduction - remaining, 9_473);
+});
+
+test("Colorado rounds the loss magnitude at fifty cents before adding back state tax", () => {
+  const options = { itemizedIncomeOrSalesTax: 9_000, federalData: data.federal };
+  for (const [mortgage, line1, taxable] of [
+    [24_267.55, -500, 8_500],
+    [24_267.56, -501, 8_499],
+    [24_267.57, -501, 8_499],
+  ]) {
+    const input = inputFor({
+      jurisdiction: "US-CO",
+      wages: [32_767.06],
+      stateElection: "itemized",
+      federalElection: "itemized-income-tax",
+      mortgage,
+      options,
+    });
+    const [base] = complete(calculateStateBase(input, options));
+    assert.equal(base.returnLines.signedFederalTaxableIncome, line1);
+    assert.equal(base.taxableIncome, taxable);
+  }
+});
+
+for (const c of cases) {
+  test(`West independent golden: ${c.id}`, () => {
+    const input = inputFor(c);
+    const before = structuredClone(input);
+    const result = complete(calculateStateBase(input, options(c)));
+    assertExpected(result, c.expected);
+    assert.deepEqual(result, complete(regional(input, options(c))), "production registry includes the regional rule");
+    const iterable = complete(stateBaseCandidates(input, options(c)));
+    const candidates = [...iterable];
+    assert.equal(candidates.length, 1, "West follows the federal filing unit without spouse allocation");
+    assert.equal(candidates[0].filing, "federal-unit");
+    assert.deepEqual(candidates[0].bases, result);
+    assert.deepEqual([...iterable], candidates, "reusable candidates");
+    assert.deepEqual(
+      result[0].adultIds,
+      input.filingUnit.adults.map(a => a.id),
+    );
+    assert.equal(result[0].filingStatus, input.filingUnit.filingStatus);
+    assert.equal(result[0].election, input.elections.state);
+    assert.deepEqual(input, before, "input is immutable");
+  });
+}
+
+test("fixtures preserve the twelve-jurisdiction base inventory and pinned source provenance", () => {
+  assert.deepEqual(
+    data.jurisdictions.map(j => j.jurisdiction),
+    ["US-AK", "US-AZ", "US-CO", "US-HI", "US-ID", "US-MT", "US-NM", "US-NV", "US-OR", "US-UT", "US-WA", "US-WY"],
+  );
+  const manifest = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "inputs/imports.json"), "utf8"));
+  const hash = (file: string) =>
+    createHash("sha256")
+      .update(fs.readFileSync(path.join(import.meta.dirname, "inputs", file)))
+      .digest("hex");
+  for (const file of manifest.files) {
+    assert.match(file.commit, /^[a-f0-9]{40}$/);
+    assert.equal(hash(file.fixturePath), file.fixtureSha256, file.fixturePath);
+  }
+  assert.equal(hash("2026/sources.yaml"), manifest.sourceIndexSha256);
+  const found = new Set<string>();
+  for (const j of data.jurisdictions) {
+    assert.equal(j.incomeTax.base.status, "available");
+    if (j.incomeTax.base.status !== "available") throw new Error("fixture");
+    for (const p of j.incomeTax.base.programs) {
+      found.add(p.program);
+      assert.ok(p.program === "verified-zero" || rules[p.program], p.program);
+      if (p.params["model-enabled"] === false) assert.ok(Object.hasOwn(westBaseCoverage.limits, p.program));
+    }
+  }
+  assert.deepEqual([...found].sort(), [...Object.keys(rules), "verified-zero"].sort());
+  assert.equal(Object.keys(westBaseCoverage.limits).length, 6);
+});
+
+test("required federal elections and prohibited spouse arrangements fail through both public APIs", () => {
+  for (const jurisdiction of ["US-CO", "US-MT", "US-NM", "US-UT"] as const) {
+    for (const [federalElection, stateElection] of [
+      ["standard", "itemized"],
+      ["itemized-income-tax", "standard"],
+      ["itemized-sales-tax", "standard"],
+    ] as const) {
+      const input = inputFor({ jurisdiction, wages: [100000], federalElection, stateElection });
+      assert.equal(calculateStateBase(input, { federalData: data.federal }).status, "incomplete");
+      assert.equal(stateBaseCandidates(input, { federalData: data.federal }).status, "incomplete");
+    }
+  }
+  for (const jurisdiction of data.jurisdictions.map(j => j.jurisdiction)) {
+    const input = inputFor({ jurisdiction, wages: [90000, 30000] });
+    assert.equal(
+      calculateStateBase(input, { federalData: data.federal, filing: "separate-on-one-return" }).status,
+      "incomplete",
+    );
+    assert.equal(
+      calculateStateBase(input, { federalData: data.federal, deductionAllocation: [0, 0] }).status,
+      "incomplete",
+    );
+  }
+});
+
+test("zero bases require no-deduction and reject federal subtraction", () => {
+  for (const jurisdiction of ["US-AK", "US-NV", "US-WA", "US-WY"] as const) {
+    const input = inputFor({ jurisdiction, wages: [100000] });
+    assert.equal(
+      calculateStateBase({ ...input, elections: { ...input.elections, state: "standard" } }).status,
+      "incomplete",
+    );
+    assert.equal(
+      calculateStateBase({ ...input, elections: { ...input.elections, state: "itemized" } }).status,
+      "incomplete",
+    );
+    assert.equal(
+      calculateStateBase({
+        ...input,
+        pass: "final",
+        federal: {
+          pass: "final",
+          lines: input.federal.pass === "final" ? input.federal.lines : input.federal.linesBeforeIncomeTaxSalt,
+        },
+        federalTaxSubtraction: 1,
+      }).status,
+      "incomplete",
+    );
+  }
+});
+
+test("independent itemization requires current federal parameters; disabled special facts cannot be activated", () => {
+  for (const jurisdiction of ["US-AZ", "US-ID", "US-OR"] as const) {
+    const input = inputFor({ jurisdiction, wages: [100000], stateElection: "itemized", gifts: 1000 });
+    assert.equal(calculateStateBase(input).status, "incomplete");
+    assert.equal(stateBaseCandidates(input).status, "incomplete");
+    assert.equal(
+      calculateStateBase(input, { federalData: { ...data.federal, year: 2027 } as unknown as typeof data.federal })
+        .status,
+      "incomplete",
+    );
+  }
+  for (const jurisdiction of ["US-AZ", "US-HI", "US-ID"] as const) {
+    const input = inputFor({ jurisdiction, wages: [100000] });
+    if (input.data.incomeTax.base.status !== "available") throw Error("fixture");
+    for (const p of input.data.incomeTax.base.programs.filter(p => p.params["model-enabled"] === false)) {
+      p.params["model-enabled"] = true;
+      assert.equal(calculateStateBase(input, { federalData: data.federal }).status, "incomplete");
+      assert.equal(stateBaseCandidates(input, { federalData: data.federal }).status, "incomplete");
+      p.params["model-enabled"] = false;
+    }
+  }
+});
+
+test("Oregon rejects the smaller deduction through both public APIs", () => {
+  for (const facts of [
+    { stateElection: "itemized" as const, mortgage: 2909 },
+    { stateElection: "itemized" as const, gifts: 499 },
+    { stateElection: "itemized" as const, gifts: 500 },
+    { stateElection: "itemized" as const, gifts: 501 },
+    { stateElection: "itemized" as const, medical: 7499 },
+    { stateElection: "itemized" as const, medical: 7500 },
+    { stateElection: "itemized" as const, medical: 7501 },
+    { stateElection: "standard" as const, mortgage: 25000, federalElection: "itemized-income-tax" as const },
+  ]) {
+    const input = inputFor({ jurisdiction: "US-OR", wages: [100000], ...facts });
+    for (const calculate of [calculateStateBase, regional]) {
+      assert.equal(calculate(input, { federalData: data.federal }).status, "incomplete", JSON.stringify(facts));
+      assert.equal(calculate.candidates(input, { federalData: data.federal }).status, "incomplete");
+    }
+  }
+});
+
+test("Oregon excludes state tax before rounding eligible lines for the deduction election", () => {
+  for (const facts of [
+    { wages: [100000], gifts: 500, mortgage: 2910.75, options: { itemizedIncomeOrSalesTax: 1000.6 } },
+    { wages: [600005], gifts: 500, medical: 47911, options: { itemizedIncomeOrSalesTax: 15000 } },
+    { wages: [100000], gifts: 500, mortgage: 2000.6, ownerTax: 909.6, options: { itemizedIncomeOrSalesTax: 1000 } },
+    { wages: [100006], medical: 10410.6 },
+    { wages: [650600], mortgage: 3076.6, options: { itemizedIncomeOrSalesTax: 750.6 } },
+  ]) {
+    const input = inputFor({ jurisdiction: "US-OR", stateElection: "standard", ...facts });
+    const opts = { ...facts.options, federalData: data.federal };
+    for (const calculate of [calculateStateBase, regional]) {
+      assert.equal(calculate(input, opts).status, "incomplete", JSON.stringify(facts));
+      assert.equal(calculate.candidates(input, opts).status, "incomplete");
+    }
+  }
+});
+
+test("Hawaii rejects below-standard itemization through both public APIs", () => {
+  for (const facts of [
+    { mortgage: 7999 },
+    { status: "head-of-household" as const, dependents: 1, mortgage: 11999 },
+    { status: "married-filing-jointly" as const, wages: [60000, 40000], mortgage: 15999 },
+    { gifts: 499 },
+    { gifts: 500 },
+    { gifts: 501 },
+    { medical: 7499 },
+    { medical: 7500 },
+    { medical: 7501 },
+    { wages: [100007], medical: 15500.4 },
+    { wages: [100100], gifts: 8500 },
+    { wages: [99999], ownerTax: 1000, options: { itemizedIncomeOrSalesTax: 5000 } },
+    { ownerTax: 1000, options: { itemizedIncomeOrSalesTax: 5000 } },
+    { wages: [100001], ownerTax: 1000, options: { itemizedIncomeOrSalesTax: 5000 } },
+    // Before Pease this exceeds standard; after the subject cap it is only $2,000.
+    { wages: [1000000], mortgage: 10000 },
+  ]) {
+    const c = { jurisdiction: "US-HI" as const, wages: [100000], ...facts, stateElection: "itemized" as const };
+    const input = inputFor(c);
+    const opts = { ...c.options, federalData: data.federal };
+    for (const calculate of [calculateStateBase, regional]) {
+      assert.equal(calculate(input, opts).status, "incomplete", JSON.stringify(facts));
+      assert.equal(calculate.candidates(input, opts).status, "incomplete");
+    }
+  }
+});
+
+test("every unsupported program is guarded by program ID after its descriptive metadata is removed", () => {
+  for (const j of data.jurisdictions) {
+    if (j.incomeTax.base.status !== "available") throw Error("fixture");
+    for (const p of j.incomeTax.base.programs.filter(p => Object.hasOwn(westBaseCoverage.limits, p.program))) {
+      const input = inputFor({ jurisdiction: j.jurisdiction, wages: [100000] });
+      if (input.data.incomeTax.base.status !== "available") throw Error("fixture");
+      const unsupported = input.data.incomeTax.base.programs.find(program => program.program === p.program);
+      assert.ok(unsupported);
+      delete unsupported.params["model-status"];
+      unsupported.params["model-enabled"] = true;
+      assert.equal(calculateStateBase(input, { federalData: data.federal }).status, "incomplete", p.program);
+      assert.equal(stateBaseCandidates(input, { federalData: data.federal }).status, "incomplete", p.program);
+      delete unsupported.params["model-enabled"];
+      assert.equal(calculateStateBase(input, { federalData: data.federal }).status, "incomplete", p.program);
+      assert.equal(stateBaseCandidates(input, { federalData: data.federal }).status, "incomplete", p.program);
+    }
+  }
+});
+
+test("unknown rules, missing health component, wrong units and invalid payment facts are explicit gaps", () => {
+  const input = inputFor({ jurisdiction: "US-ID", wages: [100000] });
+  if (input.data.incomeTax.base.status !== "available") throw Error("fixture");
+  input.data.incomeTax.base.programs = input.data.incomeTax.base.programs.filter(
+    p => p.program !== "id-aftertax-health-deduction",
+  );
+  assert.equal(calculateStateBase(input).status, "incomplete");
+  const other = inputFor({ jurisdiction: "US-AZ", wages: [100000], stateElection: "itemized" });
+  for (const payment of [-1, Number.NaN, Number.POSITIVE_INFINITY])
+    assert.equal(
+      calculateStateBase(other, { federalData: data.federal, itemizedIncomeOrSalesTax: payment }).status,
+      "incomplete",
+    );
+  if (other.data.incomeTax.base.status !== "available") throw Error("fixture");
+  other.data.incomeTax.base.programs[0].program = "unknown-west-program";
+  assert.equal(calculateStateBase(other).status, "incomplete");
+  const wrong = inputFor({ jurisdiction: "US-OR", wages: [100000] });
+  if (wrong.data.incomeTax.base.status !== "available") throw Error("fixture");
+  const deduction = wrong.data.incomeTax.base.programs[0].params["standard-deduction"];
+  if (typeof deduction !== "object" || deduction === null || !("fields" in deduction)) throw Error("fixture");
+  const single = deduction.fields.single;
+  if (typeof single !== "object" || single === null || !("unit" in single)) throw Error("fixture");
+  single.unit = "percent";
+  assert.equal(calculateStateBase(wrong).status, "incomplete");
+});

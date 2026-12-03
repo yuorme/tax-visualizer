@@ -1,0 +1,294 @@
+import {
+  amount,
+  byStatus,
+  CoverageError,
+  conformWages,
+  dependentExemptions,
+  excess,
+  federalLines,
+  finiteAmount,
+  group,
+  limitedItemized,
+  makeBase,
+  medicalExpenses,
+  number,
+  requireElection,
+} from "../../shared.ts";
+import type { BaseRuleContext, StateBaseFormula } from "../../types.ts";
+import {
+  cashGiftDeduction,
+  conforming,
+  electedTax,
+  federalParameters,
+  itemizedAfterTaxRemoval,
+  matchElection,
+  roundedRatio,
+  scheduleA,
+  section68,
+} from "./common.ts";
+
+export const arizona: StateBaseFormula = context => {
+  const { input, program } = context;
+  const p = program.params;
+  requireElection(input.elections.state, ["standard", "itemized"]);
+  const income = conformWages(input, conforming);
+  let deduction: number;
+  if (input.elections.state === "standard") {
+    deduction =
+      byStatus(p, "standard-deduction", input.filingUnit.filingStatus) +
+      Math.min(
+        amount(input.quantities.annualCharitableGifts, "gifts") *
+          number(p, "charitable-standard-percentage", "fraction"),
+        byStatus(p, "charitable-standard-cap", input.filingUnit.filingStatus),
+      );
+  } else {
+    const federal = scheduleA(context);
+    const total =
+      Math.min(federal.allowedSalt, number(p, "itemized-salt-cap", "USD/year")) +
+      excess(
+        Math.round(medicalExpenses(input)),
+        Math.round(income.adjustedGrossIncome * number(p, "medical-agi-floor", "fraction")),
+      ) +
+      federal.mortgageDeduction +
+      federal.charityDeduction;
+    deduction = total - section68(context, total);
+  }
+  return [makeBase(input, { ...income, deduction, exemptions: number(p, "personal-exemption", "USD/year") })];
+};
+
+export const idaho: StateBaseFormula = context => {
+  const { input, program, programs } = context;
+  requireElection(input.elections.state, ["standard", "itemized"]);
+  const health = programs.find(p => p.program === "id-aftertax-health-deduction");
+  if (!health) throw new CoverageError("id-aftertax-health-deduction", "Required health deduction component missing");
+  const income = conformWages(input, conforming);
+  const premiums = Math.round(
+    input.workers.reduce(
+      (sum, w) => sum + (w.healthPremiumTreatment === "after-tax" ? amount(w.healthPremium, "healthPremium") : 0),
+      0,
+    ),
+  );
+  // Health worksheet lines 1 and 3 are separate dollar entries before line 4 adds them.
+  const medical = excess(
+    premiums + Math.round(amount(input.quantities.annualUnreimbursedMedical, "medical")),
+    Math.round(income.adjustedGrossIncome * number(health.params, "medical-agi-floor", "fraction")),
+  );
+  const healthSubtraction = input.elections.state === "standard" ? premiums : excess(premiums, medical);
+  let deduction: number;
+  if (input.elections.state === "standard") {
+    // Idaho's earlier federal nonitemizer guidance carries the actual federal allowance onto state line 16.
+    const charity =
+      input.elections.federal === "standard"
+        ? finiteAmount(federalLines(input).additionalLines.charityDeduction, "federal.charityDeduction")
+        : 0;
+    deduction = byStatus(program.params, "standard-deduction", input.filingUnit.filingStatus) + charity;
+  } else {
+    const federal = scheduleA(context);
+    // Schedule A lines 5a and 5b are dollar entries; line 5d sums those rounded lines.
+    const tax = Math.round(electedTax(context));
+    const property = Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax"));
+    const salt = group(federalParameters(context).salt, "salt");
+    // Form 40 line 14 branches on Schedule A line 5d, before the MAGI phase-down at line 5e.
+    const taxRemoved =
+      tax + property <= number(salt, "maximum-deduction", "USD/year") ? tax : excess(federal.allowedSalt, property);
+    // Form 40's section 68 worksheet rounds the tax-removal ratio to four decimal places.
+    deduction = itemizedAfterTaxRemoval(federal, taxRemoved, 4);
+  }
+  return [
+    makeBase(
+      input,
+      {
+        ...income,
+        adjustedGrossIncome: income.adjustedGrossIncome - healthSubtraction,
+        subtractions: income.subtractions + healthSubtraction,
+        deduction,
+        exemptions: number(program.params, "personal-exemption", "USD/year"),
+      },
+      { healthSubtraction, medicalDeduction: Math.round(medical) },
+    ),
+  ];
+};
+
+/** Hawaii and Oregon have their own sourced cash-gift and medical parameters. */
+function cashGifts(context: BaseRuleContext, floorKey: string) {
+  const { input, program } = context;
+  return cashGiftDeduction(
+    amount(input.quantities.annualCharitableGifts, "gifts"),
+    Math.round(federalLines(input).adjustedGrossIncome),
+    number(program.params, "cash-charity-agi-cap", "fraction"),
+    number(program.params, floorKey, "fraction"),
+  );
+}
+
+export const hawaii: StateBaseFormula = context => {
+  const { input, program } = context;
+  const p = program.params;
+  requireElection(input.elections.state, ["standard", "itemized"]);
+  const income = conformWages(input, conforming);
+  let deduction: number;
+  let lines = {};
+  if (input.elections.state === "standard") {
+    deduction =
+      byStatus(p, "standard-deduction", input.filingUnit.filingStatus) +
+      Math.min(
+        amount(input.quantities.annualCharitableGifts, "gifts"),
+        income.adjustedGrossIncome * number(p, "cash-charity-agi-cap", "fraction"),
+        byStatus(p, "nonitemizer-charity-limit", input.filingUnit.filingStatus),
+      );
+  } else {
+    // Worksheet A-1 lines 1 and 3 round separately before the line-4 subtraction.
+    const medical = excess(
+      Math.round(medicalExpenses(input)),
+      Math.round(income.adjustedGrossIncome * number(p, "medical-floor", "fraction")),
+    );
+    const charity = cashGifts(context, "cash-charity-agi-floor");
+    const tax =
+      income.adjustedGrossIncome < byStatus(p, "income-sales-itemization-agi-cutoff", input.filingUnit.filingStatus)
+        ? electedTax(context)
+        : 0;
+    const total =
+      medical +
+      charity +
+      Math.round(tax) +
+      Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax")) +
+      Math.round(amount(input.quantities.annualMortgageInterest, "mortgage"));
+    const limited = limitedItemized(
+      total,
+      medical,
+      income.adjustedGrossIncome,
+      number(p, "itemized-reduction-start", "USD/year"),
+      number(p, "itemized-reduction-rate", "fraction"),
+      number(p, "itemized-reduction-cap", "fraction"),
+    );
+    deduction = limited.deduction;
+    if (deduction < byStatus(p, "standard-deduction", input.filingUnit.filingStatus)) {
+      throw new CoverageError("elections.state", "N-11 directs ordinary filers with smaller itemization to standard");
+    }
+    lines = {
+      medicalDeduction: medical,
+      charityDeduction: charity,
+      itemizedBeforeLimitation: total,
+      itemizedReduction: limited.reduction,
+    };
+  }
+  const perPerson = number(p, "exemption-per-person", "USD/year");
+  return [
+    makeBase(input, { ...income, deduction, exemptions: dependentExemptions(input, perPerson, perPerson) }, lines),
+  ];
+};
+
+export const oregon: StateBaseFormula = context => {
+  const { input, program } = context;
+  const p = program.params;
+  requireElection(input.elections.state, ["standard", "itemized"]);
+  const income = conformWages(input, conforming);
+  const standard = byStatus(p, "standard-deduction", input.filingUnit.filingStatus);
+  const federal = scheduleA(context);
+  const property = Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax"));
+  // OR-A excludes Oregon income taxes and all general sales taxes. The supplied combined income
+  // payment is assumed entirely Oregon state tax because P3 has no separate deductible local share.
+  const taxes = Math.min(property, federal.saltCap);
+  const mortgage = Math.round(amount(input.quantities.annualMortgageInterest, "mortgage"));
+  const medical = Math.round(medicalExpenses(input));
+  const medicalFloor = Math.round(income.adjustedGrossIncome * number(p, "medical-floor", "fraction"));
+  const charity = cashGifts(context, "cash-charity-floor");
+  const total = taxes + mortgage + excess(medical, medicalFloor) + charity;
+  const itemized =
+    federal.section68Reduction > 0
+      ? // OR-17's section 68 worksheet rounds its tax-removal ratio and removed tax separately.
+        itemizedAfterTaxRemoval(federal, excess(federal.itemizedBeforeLimitation, total), 3)
+      : // OR-A excludes Oregon tax at line 5, before rounding each eligible form line and adding line 23.
+        total;
+  if (
+    (input.elections.state === "itemized" && itemized < standard) ||
+    (input.elections.state === "standard" && itemized > standard)
+  ) {
+    throw new CoverageError("elections.state", "ORS 316.695 requires the larger Oregon standard or itemized deduction");
+  }
+  let deduction: number;
+  if (input.elections.state === "standard") {
+    // OR-17 code 363 requires federal nonitemization as well as the Oregon standard deduction.
+    const charity =
+      input.elections.federal === "standard"
+        ? Math.min(
+            amount(input.quantities.annualCharitableGifts, "gifts"),
+            income.adjustedGrossIncome * number(p, "cash-charity-agi-cap", "fraction"),
+            byStatus(p, "nonitemizer-charity-limit", input.filingUnit.filingStatus),
+          )
+        : 0;
+    deduction = standard + charity;
+  } else {
+    deduction = itemized;
+  }
+  return [makeBase(input, { ...income, deduction, exemptions: 0 })];
+};
+
+export const newMexico: StateBaseFormula = context => {
+  const { input, program } = context;
+  const p = program.params;
+  matchElection(context);
+  const income = conformWages(input, conforming);
+  const federal = federalLines(input);
+  let addback = 0;
+  if (input.elections.federal !== "standard") {
+    const tax = Math.round(electedTax(context));
+    const totalTax = tax + Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax"));
+    // PIT-1 line 10 explicitly rounds the tax ratio to four decimal places.
+    const scale = 10 ** 4;
+    const ratio = totalTax > 0 ? roundedRatio(tax, totalTax, scale) : 0;
+    addback = Math.round(
+      Math.min(
+        roundedRatio(Math.round(federal.allowedSalt), scale, ratio),
+        excess(Math.round(federal.deduction), byStatus(p, "standard-deduction", input.filingUnit.filingStatus)),
+      ),
+    );
+  }
+  const count = dependentExemptions(input, 1);
+  const dependent =
+    input.filingUnit.filingStatus === "single" ? 0 : excess(count, 1) * number(p, "dependent-deduction", "USD/year");
+  const status = input.filingUnit.filingStatus;
+  const perPerson =
+    income.adjustedGrossIncome <= byStatus(p, "low-middle-maximum-agi", status)
+      ? excess(
+          number(p, "low-middle-exemption-per-person", "USD/year"),
+          Math.round(
+            excess(income.adjustedGrossIncome, byStatus(p, "low-middle-full-exemption-through", status)) *
+              number(group(p["low-middle-reduction-rate"], "rate"), status, "fraction"),
+          ),
+        )
+      : 0;
+  const lowMiddle = Math.round(perPerson * (input.filingUnit.adults.length + count));
+  return [
+    makeBase(
+      input,
+      {
+        ...income,
+        adjustedGrossIncome: income.adjustedGrossIncome + addback,
+        additions: income.additions + addback,
+        deduction:
+          input.elections.state === "standard"
+            ? byStatus(p, "standard-deduction", input.filingUnit.filingStatus)
+            : federal.deduction,
+        exemptions: dependent + lowMiddle,
+      },
+      { stateIncomeTaxAddback: addback, dependentDeduction: dependent, lowMiddleExemption: lowMiddle },
+    ),
+  ];
+};
+
+export const utah: StateBaseFormula = context => {
+  matchElection(context);
+  return [
+    makeBase(
+      context.input,
+      { ...conformWages(context.input, conforming), deduction: 0, exemptions: 0 },
+      {
+        qualifiedExemptThreshold: byStatus(
+          context.program.params,
+          "qualified-exempt-threshold",
+          context.input.filingUnit.filingStatus,
+        ),
+      },
+    ),
+  ];
+};

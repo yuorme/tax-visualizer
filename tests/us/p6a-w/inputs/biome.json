@@ -1,0 +1,9 @@
+{
+  "root": false,
+  "extends": [
+    "../../../../biome.json"
+  ],
+  "formatter": {
+    "enabled": false
+  }
+}
