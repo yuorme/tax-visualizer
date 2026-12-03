@@ -108,7 +108,9 @@ function mississippiAmounts(context: BaseRuleContext) {
   // including a qualifying child whose dependency claim may have been released to the other parent.
   const possibleMarriedHead = dependents.some(d => {
     if (!["child", "stepchild", "foster-child"].includes(d.relationship)) return false;
-    if (!(d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible || d.eitcQualifyingChild)) return false;
+    // Only a biological or adoptive custodial parent can release a dependency claim (Pub. 501).
+    const possibleRelease = d.relationship === "child" && d.eitcQualifyingChild;
+    if (!(d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible || possibleRelease)) return false;
     // A birth, adoption or foster placement can qualify even with zero completed months.
     if (d.age === 0 || d.relationship === "child" || d.relationship === "foster-child") return true;
     // July 1 through December 30 spans 183 nights but only five completed months.
