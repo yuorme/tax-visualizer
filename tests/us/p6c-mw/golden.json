@@ -1882,7 +1882,9 @@
       "deduction": 23000,
       "exemptions": 21200,
       "taxableIncome": 157565,
-      "gap": "mn-alternative-minimum-tax"
+      "m1mtLine29": 71,
+      "expected": { "mn-minimum-tax": 0 },
+      "net": 10191
     },
     {
       "id": "MN-amt-standard-charity-equality",
@@ -1921,7 +1923,9 @@
       "programs": ["mn-alternative-minimum-tax"],
       "income": 100000,
       "tax": 871,
-      "gap": "mn-alternative-minimum-tax",
+      "m1mtLine29": 945,
+      "expected": { "mn-minimum-tax": 0 },
+      "net": 1816,
       "medical": 18000,
       "premiums": [2000]
     },

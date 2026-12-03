@@ -1,0 +1,177 @@
+[
+  {
+    "id": "head-four-dependents-standard-gift",
+    "status": "head-of-household",
+    "wages": [203000],
+    "dependents": 4,
+    "gifts": 5000,
+    "expected": {
+      "taxable": 157565,
+      "income": 201765,
+      "exemption": 50784,
+      "tentative": 10191,
+      "regular": 10120,
+      "additional": 71,
+      "total": 10191
+    }
+  },
+  {
+    "id": "single-below-phaseout",
+    "wages": [112499],
+    "expected": {
+      "taxable": 97199,
+      "income": 112499,
+      "exemption": 73100,
+      "tentative": 2659,
+      "regular": 6127,
+      "additional": 0,
+      "total": 6127
+    }
+  },
+  {
+    "id": "single-at-phaseout",
+    "wages": [112500],
+    "expected": {
+      "taxable": 97200,
+      "income": 112500,
+      "exemption": 73100,
+      "tentative": 2660,
+      "regular": 6127,
+      "additional": 0,
+      "total": 6127
+    }
+  },
+  {
+    "id": "single-first-dollar-of-exemption-loss",
+    "wages": [112502],
+    "expected": {
+      "taxable": 97202,
+      "income": 112502,
+      "exemption": 73099,
+      "tentative": 2660,
+      "regular": 6127,
+      "additional": 0,
+      "total": 6127
+    }
+  },
+  {
+    "id": "joint-at-phaseout",
+    "wages": [75000, 75000],
+    "expected": {
+      "taxable": 119400,
+      "income": 150000,
+      "exemption": 97470,
+      "tentative": 3546,
+      "regular": 7413,
+      "additional": 0,
+      "total": 7413
+    }
+  },
+  {
+    "id": "joint-eight-dependents",
+    "wages": [175000, 125000],
+    "dependents": 8,
+    "expected": {
+      "taxable": 228668,
+      "income": 300000,
+      "exemption": 59970,
+      "tentative": 16202,
+      "regular": 15213,
+      "additional": 989,
+      "total": 16202
+    }
+  },
+  {
+    "id": "single-exhausted-exemption",
+    "wages": [405000],
+    "expected": {
+      "taxable": 399222,
+      "income": 405000,
+      "exemption": 0,
+      "tentative": 27338,
+      "regular": 33628,
+      "additional": 0,
+      "total": 33628
+    }
+  },
+  {
+    "id": "itemized-medical-gifts-and-housing",
+    "wages": [200000],
+    "stateElection": "itemized",
+    "medical": 28000,
+    "premiums": [4000],
+    "afterTax": true,
+    "gifts": 6000,
+    "mortgage": 60000,
+    "ownerTax": 10000,
+    "expected": {
+      "taxable": 114000,
+      "income": 184000,
+      "exemption": 55225,
+      "tentative": 8692,
+      "regular": 7317,
+      "additional": 1375,
+      "total": 8692
+    }
+  },
+  {
+    "id": "itemized-cash-ceiling-pretax-premium",
+    "wages": [104000],
+    "premiums": [4000],
+    "medical": 10000,
+    "stateElection": "itemized",
+    "gifts": 80000,
+    "expected": {
+      "taxable": 41000,
+      "income": 41000,
+      "exemption": 73100,
+      "tentative": 0,
+      "regular": 2308,
+      "additional": 0,
+      "total": 2308
+    }
+  },
+  {
+    "id": "joint-upper-bracket-marriage-credit-tie",
+    "wages": [213041, 150948],
+    "expected": {
+      "taxable": 338810,
+      "income": 363989,
+      "exemption": 43973,
+      "tentative": 21601,
+      "regular": 23877,
+      "additional": 0,
+      "total": 23877
+    },
+    "marriageCredit": 545
+  },
+  {
+    "id": "single-printed-base-rounding",
+    "wages": [105469],
+    "expected": {
+      "taxable": 90169,
+      "income": 105469,
+      "exemption": 73100,
+      "tentative": 2185,
+      "regular": 5649,
+      "additional": 0,
+      "total": 5649
+    }
+  },
+  {
+    "id": "joint-eight-dependents-with-marriage-credit",
+    "wages": [175000, 125000],
+    "dependents": 8,
+    "expected": {
+      "taxable": 228668,
+      "income": 300000,
+      "exemption": 59970,
+      "tentative": 16202,
+      "regular": 15213,
+      "additional": 989,
+      "total": 16202
+    },
+    "marriageCredit": 527,
+    "net": 15675
+  }
+]

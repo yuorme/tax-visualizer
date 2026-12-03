@@ -626,7 +626,7 @@
       "sourcePath": "data/us/2026/midwest/MN.yaml",
       "sourceSha256": "99258e807f93f205c0ce0c4aa1748c49b7533dab45f408901e9ccf543e90742c",
       "selection": "incomeTax.schedule",
-      "selectionSha256": "4dec7eb1c10188ed28c25772d854905668719a17d10970c6322972e555eaa43b",
+      "selectionSha256": "e90d274f7b01ef0630e7622e52e87c4d5383b1d71f22c31ba7e0b54cf3ecd162",
       "target": "2026/midwest/MN.yaml",
       "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
       "sourceIds": [
@@ -742,9 +742,9 @@
       "upstreamSourcePath": "data/us/2026/midwest/MN.yaml",
       "source": "p6b-mn-table-2026",
       "pdfSha256": "00ca8eced1d640cd8363b4ab717d3555179cc8409997f8c1272e95eadccf878e",
-      "pages": "32–38",
+      "pages": "32–39",
       "rowCount": 901,
-      "method": "Direct final-draft publisher row extraction. Numeric cutoff and all four status descriptions use the published 90000 cutoff; original marginal schedule parameters retained."
+      "method": "Direct final-draft publisher row extraction. Numeric cutoff and all four status descriptions use the published 90000 cutoff; joint bracket bases transcribed from page 39."
     },
     {
       "target": "2026/south-central/AR.yaml",

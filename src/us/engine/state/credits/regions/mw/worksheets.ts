@@ -1,7 +1,8 @@
-import { round } from "../../../schedules/parameters.ts";
-import { amount, byStatus, CoverageError, federalLines, number, positive } from "../../shared.ts";
+import { minnesotaMinimumTax } from "../../../schedules/minnesota.ts";
+import { round, ScheduleGap } from "../../../schedules/parameters.ts";
+import { CoverageError, federalLines, number, positive } from "../../shared.ts";
 import type { CreditRegistry } from "../../types.ts";
-import { afterTaxPremiums, lesserEarnings, worksheetTax } from "./helpers.ts";
+import { lesserEarnings, worksheetTax } from "./helpers.ts";
 
 export const worksheetCredits: CreditRegistry = {
   "mn-marriage-penalty-credit": {
@@ -67,44 +68,23 @@ export const worksheetCredits: CreditRegistry = {
   "mn-alternative-minimum-tax": {
     order: 0,
     scope: "state-unit",
-    calculate: ({ input }, { params }) => {
-      // This collected entry belongs in P6b. The existing P6c contract only subtracts credits.
-      const agi = Math.round(federalLines(input).adjustedGrossIncome);
-      // In the ordinary wage base, the only M1M subtraction is the standard filer's line 13
-      // charitable subtraction. M1MT line 18 carries that amount from P6a.
-      let deductions = Math.round(input.base.subtractions);
-      if (input.base.additions !== 0 || (input.base.election === "itemized" && deductions !== 0))
-        throw new CoverageError("mn-alternative-minimum-tax", "Unidentified Minnesota AMT adjustments");
-      if (input.base.election === "itemized") {
-        const medical = Math.round(
-          amount(input.quantities.annualUnreimbursedMedical, "quantities.annualUnreimbursedMedical") +
-            afterTaxPremiums(input),
-        );
-        const gifts = Math.min(
-          Math.round(amount(input.quantities.annualCharitableGifts, "quantities.annualCharitableGifts")),
-          Math.round(agi * number(params, "charity-ceiling-rate", "fraction")),
-        );
-        deductions =
-          Math.max(0, medical - Math.round(agi * number(params, "medical-floor-rate", "fraction"))) +
-          Math.max(0, gifts - Math.round(agi * number(params, "charity-floor-rate", "fraction")));
-      } else if (input.base.election !== "standard") {
-        throw new CoverageError("base.election", "Minnesota AMT requires the elected standard or itemized deduction");
+    calculate: ({ input }, program) => {
+      // Older isolated P6c callers can omit the schedule line when their return owes zero AMT.
+      if (input.schedule.returnLines[program.id] === undefined) {
+        try {
+          const tax = minnesotaMinimumTax(
+            input,
+            program.params,
+            federalLines(input).adjustedGrossIncome,
+            input.schedule.scheduleTax,
+          );
+          if (tax.additional > 0)
+            throw new CoverageError(program.program, "Missing M1MT line 29 from the state schedule");
+        } catch (error) {
+          if (error instanceof ScheduleGap) throw new CoverageError(program.program, error.message);
+          throw error;
+        }
       }
-      const income = Math.max(0, agi - deductions);
-      const exemption = Math.max(
-        0,
-        byStatus(params, "exemption", input.base.filingStatus) -
-          Math.round(
-            Math.max(0, income - byStatus(params, "phaseout-start", input.base.filingStatus)) *
-              number(params, "phaseout-rate", "fraction"),
-          ),
-      );
-      const tentative = Math.round(Math.max(0, income - exemption) * number(params, "rate", "fraction"));
-      if (tentative > Math.round(input.schedule.scheduleTax))
-        throw new CoverageError(
-          "mn-alternative-minimum-tax",
-          "Minnesota AMT may be owed. The shared schedule stage must determine the additional tax (#495)",
-        );
       return { amount: 0 };
     },
   },
