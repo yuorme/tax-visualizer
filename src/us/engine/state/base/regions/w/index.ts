@@ -52,8 +52,9 @@ export const westBaseCoverage = {
     "OR supplied combined state/local income payments are assumed entirely Oregon state tax. Otherwise deductible local income tax cannot be separated; sales tax is excluded.",
     "AZ separate state returns, including community-property allocation, are outside supported filing arrangements even after a federal joint return.",
     "Independent Schedule A reconstruction, Oregon election comparison and federal-taxable addbacks need options.federalData for the same year.",
-    "OR charity follows the state deduction election without duplicating the federal nonitemizer allowance; this mismatched-election convention awaits final 2026 forms.",
-    "HI Announcement 2026-06 confirms charitable conformity. Imported carried-form metadata and OR nonitemizer assumptions remain estimates pending final instructions.",
+    "OR nonitemizer charity requires both federal and state standard elections; state itemization uses eligible gifts once under either federal election.",
+    "ID/OR carry the last section 68 tax-removal worksheets with four-/three-place ratios pending final forms. ID charity covers ordinary under-65, nonblind, nondependent filers.",
+    "HI Announcement 2026-06 confirms charitable conformity; N-11 rejects ordinary below-standard itemization. Imported carried-form metadata remains estimated pending final instructions.",
     "UT base is AGI; the qualified-exempt threshold is forwarded for the schedule/credit stages, without subtracting it from income.",
   ],
 } as const;

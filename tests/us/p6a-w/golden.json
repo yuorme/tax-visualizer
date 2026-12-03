@@ -2558,9 +2558,9 @@
     "expected": [
       {
         "adjustedGrossIncome": 650600,
-        "deduction": 29595,
+        "deduction": 29594,
         "exemptions": 0,
-        "taxableIncome": 621005
+        "taxableIncome": 621006
       }
     ]
   },
@@ -2596,9 +2596,9 @@
     "expected": [
       {
         "adjustedGrossIncome": 650600,
-        "deduction": 29595,
+        "deduction": 29599,
         "exemptions": 0,
-        "taxableIncome": 621005
+        "taxableIncome": 621001
       }
     ]
   },
@@ -3122,9 +3122,9 @@
     "expected": [
       {
         "adjustedGrossIncome": 100000,
-        "deduction": 3910,
+        "deduction": 2910,
         "exemptions": 0,
-        "taxableIncome": 96090
+        "taxableIncome": 97090
       }
     ]
   },
@@ -3140,6 +3140,100 @@
         "deduction": 2910,
         "exemptions": 0,
         "taxableIncome": 97090
+      }
+    ]
+  },
+  {
+    "id": "OR-standard-equals-itemized",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "mortgage": 2910,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 2910,
+        "exemptions": 0,
+        "taxableIncome": 97090
+      }
+    ]
+  },
+  {
+    "id": "HI-medical-below-standard",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "medical": 7501,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 8000,
+        "exemptions": 1144,
+        "taxableIncome": 90856
+      }
+    ]
+  },
+  {
+    "id": "HI-itemized-equals-standard-single",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "mortgage": 8000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 8000,
+        "exemptions": 1144,
+        "taxableIncome": 90856
+      }
+    ]
+  },
+  {
+    "id": "HI-itemized-equals-standard-head",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "status": "head-of-household",
+    "dependents": 1,
+    "stateElection": "itemized",
+    "mortgage": 12000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 12000,
+        "exemptions": 2288,
+        "taxableIncome": 85712
+      }
+    ]
+  },
+  {
+    "id": "HI-itemized-equals-standard-joint",
+    "jurisdiction": "US-HI",
+    "wages": [60000, 40000],
+    "stateElection": "itemized",
+    "mortgage": 16000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 16000,
+        "exemptions": 2288,
+        "taxableIncome": 81712
+      }
+    ]
+  },
+  {
+    "id": "ID-charity-beneficial-federal-itemized-state-standard",
+    "jurisdiction": "US-ID",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "mortgage": 2000,
+    "gifts": 1000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 15000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 83900
       }
     ]
   }

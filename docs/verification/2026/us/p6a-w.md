@@ -26,7 +26,7 @@ assert the exact twelve-jurisdiction and sixteen-program inventory.
 | AK, NV, WA, WY | `verified-zero` | Sourced zero base; only `no-deduction`; one ordinary candidate |
 | AZ | `az-resident-base` | Federal wage AGI; independent elections; full medical; state SALT cap; standard charity |
 | CO | `co-federal-taxable-base` | Federal taxable start; matched election; limited tax/high-income addbacks; charity |
-| HI | `hi-resident-base` | Independent elections; per-person exemptions; tax cutoff; protected medical and Pease |
+| HI | `hi-resident-base` | Independent elections; reject below-standard itemization; exemptions; tax cutoff; medical and Pease |
 | ID | `id-resident-base`, `id-aftertax-health-deduction` | Independent elections; remove income/sales SALT; premium subtraction without duplication |
 | MT | `mt-federal-taxable-base` | Federal taxable start and election; tax addback limited by SALT and standard benefit |
 | NM | `nm-resident-base` | Federal deduction match; prorated income-tax addback; extra dependents and low/middle exemption |
@@ -39,7 +39,7 @@ that every state forbids separate returns: [Arizona permits separate state retur
 return](https://azdor.gov/individuals), with community-property income, deduction and dependent allocation.
 Those separate returns are outside P3's supported filing arrangements and this implementation.
 Each supported public candidate iterable is reusable and has one group for a permitted deduction pair.
-Oregon's smaller deduction pair returns a coverage gap through calculation and candidate enumeration.
+Oregon's smaller deduction pair and Hawaii's below-standard itemization return coverage gaps through both APIs.
 Tests compare isolated West registration with production dispatch without mutating inputs.
 
 Six collector-disabled program IDs are registered as components under the ordinary-household assumption.
@@ -83,20 +83,20 @@ The brief authorizes closest reasonable common-case assumptions for individual m
   nor a substituted income-tax payment. No new local/state split or payroll-tax payment is invented.
 - Pass the same year's `options.federalData` for AZ/ID itemization, every OR deduction comparison and
   CO/MT deduction limits. P5 constructs hypothetical Schedule A even when federal standard is elected.
-  AZ applies section 68 to its modified total; ID/OR prorate the existing federal limitation across
-  retained categories. All dollar lines round to nearest whole dollar. CO reconstructs the signed
+  AZ applies section 68 to its modified total; ID/OR prorate the removed tax, using rounded federal
+  dollar lines and four-/three-place ratios, respectively, before rounding the removed tax.
+  All dollar lines round to nearest whole dollar. CO reconstructs the signed
   federal AGI-minus-deductions amount before state adjustments and the final taxable-income floor.
-- OR charity follows the state election: state itemization uses the current cash ceiling/floor;
-  state standard uses the nonitemizer allowance once. Federal itemization does not eliminate this modeled
-  state-standard allowance, and federal standard does not add a second allowance to state itemization.
-  The basis is ORS 316.695's independent deductions, OR-A's federal definitions with state modifications,
-  and the [DOR 2027–29 Tax Expenditure Report, charitable contributions](https://www.oregon.gov/dor/programs/gov-research/Documents/2027-29%20Tax%20Expenditure%20Report.pdf).
-  The precise treatment of mismatched elections remains an explicit common-case interpretation pending
-  final 2026 return instructions. Paired-election goldens test this convention rather than claiming final forms.
+- OR's nonitemizer allowance requires both federal and state standard elections, following
+  [OR-17 (2021), code 363, page 70](https://www.oregon.gov/dor/forms/FormsPubs/publication-or-17_101-431_2021.pdf#page=70).
+  Oregon itemization uses the current cash ceiling/floor under either federal election, with no second allowance.
+  The [LRO analysis, page 5](https://www.oregonlegislature.gov/lro/Documents/The%20Impact%20of%20Title%20VII%20%28of%20H.R.%201%29%20on%20General%20Fund%20Revenue%20RR3_25.pdf#page=6)
+  describes the 2026 provision as reinstating the earlier nonitemizer deduction with higher limits.
+  This carries the published eligibility procedure forward; no superseding final 2026 instruction was located.
 - [HI Announcement 2026-06, Act 35, pages 2–3](https://files.hawaii.gov/tax/news/announce/ann26-06.pdf)
   expressly confirms section 170 nonitemizer deductions and the itemizer floor for 2026. The substantive
   conformity is published, not merely inferred. Imported collector estimate metadata is preserved byte-for-byte;
-  carried form procedures, projections and OR mismatched-election conventions still await final forms.
+  carried form procedures and projections still await final forms.
   UT instructions remain draft.
 - UT's threshold is returned as `qualifiedExemptThreshold`; deductions/exemptions reduce its taxpayer
   credit downstream rather than its taxable base. P6b/P6c must apply the qualified-exempt rule inclusively.
@@ -158,6 +158,8 @@ Property $30,000 plus elected tax $30,000 retains $30,000 after the SALT adjustm
 $50,000 retains the entire $40,400 cap. Federal section 68 cannot create a negative state deduction.
 For §68, [Idaho Rule 121.02](https://files.dfm.idaho.gov/dfm-admin-website/rules/current/35/350101.pdf#page=20)
 scales the removed tax by allowed federal itemization divided by itemization before §68.
+The [last Form 40 worksheet under §68, page 8](https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_10-30-2017.pdf#page=9)
+rounds that ratio to four decimal places; the dollar lines and tax removal also round to whole dollars.
 Form 40 line 14 first branches on the uncapped tax total: at/below the ceiling, remove line 5a;
 above it, remove the positive difference between allowed SALT and property tax. At AGI $620,000,
 $15,000 property + $10,000 state tax is below the adopted 2026 $40,400 ceiling, while MAGI
@@ -174,7 +176,15 @@ AGI, $1,000 gifts and federal/state standard elections, $16,100 + $1,000 gives $
 When federal itemization is elected, its nonitemizer allowance is absent: state standard remains $16,100,
 giving $83,900. With a $30,000 mortgage and state itemization, either federal election gives
 $30,000 + $500 allowed gifts = $30,500 deduction and $69,500 taxable, without a second $1,000 allowance.
-The carried historical instruction supports this implementation convention; it is not a final 2026 worksheet.
+This evidence supports carrying the actual federal allowance; it does not establish that every federal
+itemizer must lose all Idaho standard-line charity. The
+[2021 Form 40 standard worksheet, line 6](https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_11-15-2021.pdf#page=10)
+also accepts Schedule A cash gifts for worksheet filers (aged, blind or claimable dependents).
+Those eligibility facts are outside this ordinary under-65, nonblind, nondependent slice. Their historical
+worksheet is not proof of a universal prohibition, nor a final 2026 worksheet.
+The added beneficial-election example has $2,000 mortgage, $15,000 state tax and $1,000 gifts at $100,000 AGI.
+Federal itemization is $17,500, exceeding federal standard plus charity of $17,100. Removing state tax leaves
+$2,500 Idaho itemization, below $16,100 state standard; the modeled deduction is $16,100 and taxable $83,900.
 
 **HI:** [2026 official outline](https://files.hawaii.gov/tax/news/pubs/26outline.pdf) supplies
 $8,000/$12,000/$16,000 standards and $1,144 per person.
@@ -188,7 +198,8 @@ reduced by the $800 subject cap, leaving $10,200 and taxable $988,656 after the 
 The confirmed current gift ceiling/floor gives $59,500 from $100,000 gifts at $100,000 AGI.
 N-11 page 15 directs ordinary filers to standard when itemized expenses are smaller. The nine old
 below-standard worksheet probes now include $10,000 qualifying mortgage interest so the examples
-also support normal itemized filing. No claim that these former smaller deductions are optimal remains.
+also support normal itemized filing. Both APIs reject the original smaller-expense facts; an added standard
+case with $7,501 medical expenses gives $8,000 deduction and $90,856 taxable after the $1,144 exemption.
 
 **OR:** [OR-40 instructions](https://www.oregon.gov/dor/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf),
 deduction section, [ORS 316.695 and 316.821](https://www.oregonlegislature.gov/bills_laws/ors/ors316.html),
@@ -199,15 +210,17 @@ standard is also rejected if supported itemization is larger. Equality permits e
 Gifts $499/$500/$501 give $0/$0/$1 before adding $5,000 eligible mortgage interest, leaving legal
 $5,000/$5,000/$5,001 itemized deductions. Gifts $60,000/$60,001 both give $59,500 under the cash ceiling.
 The same gift/medical boundaries are isolated for HI with its $10,000 mortgage control.
-Single standard plus $2,000 gifts gives $2,910 + $1,000 = $3,910.
+Single standard plus $2,000 gifts gives $2,910 + $1,000 = $3,910 only with federal standard too.
+Federal itemization leaves only $2,910 and taxable $97,090. At $2,910 mortgage interest, both state
+elections give $97,090 taxable; calculation and candidate enumeration cover each side of equality.
 The supplied $8,000 final P6d subtraction gives $100,000 − $2,910 − $8,000 = $89,090;
 preliminary zero gives $97,090. P6a does not calculate the subtraction.
 
 **Federal high-income limitation:** P5's pinned official federal parameters supply 2/37 and current
 thresholds. At AGI $1 million and modified itemized total $40,000, the reduction is
 $40,000 × 2/37 = $2,162.162162. AZ/OR final deduction rounds to $37,838; taxable is $962,162.
-ID with only $10,000 income tax has federal deduction $9,459.459459; its prorated removed tax
-is also $9,459.459459, leaving zero. These cases isolate ordering rather than snapshot federal output.
+ID with only $10,000 income tax has rounded federal deduction $9,459; the four-place ratio is 0.9459,
+removing $9,459 and leaving zero. These cases isolate ordering rather than snapshot federal output.
 
 **NM:** [PIT-1 instructions](https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf), pages PIT-1-23–26,
 give the line-10 four-decimal ratio, extra-dependent rule and low/middle-income worksheet.
@@ -239,13 +252,15 @@ have separately sourced single, head and joint goldens and reject a federal subt
 
 ## Golden mapping and validation
 
-The final file has **193 cases / 842 asserted numeric fields**, all introduced by this PR.
-Counts by 2026 jurisdiction, as cases/fields: AK 3/12, AZ 17/68, CO 22/119, HI 34/142,
-ID 26/114, MT 7/33, NM 29/123, NV 3/12, OR 36/146, UT 10/49, WA 3/12 and WY 3/12.
-The regional suite has 200 tests, including source hashes, inventory and rejection controls.
+The final file has **199 cases / 866 asserted numeric fields**, all introduced by this PR.
+Counts by 2026 jurisdiction, as cases/fields: AK 3/12, AZ 17/68, CO 22/119, HI 38/158,
+ID 27/118, MT 7/33, NM 29/123, NV 3/12, OR 37/150, UT 10/49, WA 3/12 and WY 3/12.
+The regional suite has 207 tests, including source hashes, inventory and rejection controls.
 Relative to reviewed head `f166812`, round 2 corrects 18 cases / 37 numeric fields, changes inputs
 in 16 cases, and adds 34 cases / 146 numeric fields. No case or assertion is deleted or weakened.
 Every unmentioned old input, expectation and tolerance is unchanged; no pre-P6a-W golden changes.
+Relative to `0cc983f`, round 3 corrects three cases / six numeric fields and adds six cases / 24 fields.
+All 193 prior cases and every assertion survive; 190 prior cases are unchanged as parsed, with no input changes.
 
 | Paths | Golden families |
 | --- | --- |
@@ -255,7 +270,7 @@ Every unmentioned old input, expectation and tolerance is unchanged; no pre-P6a-
 | CO double addback, strict threshold and charity | `CO-high-income-*`, `CO-no-double-addback`, `CO-charity-*`, published net example |
 | CO/MT SALT and standard benefit limits | Income/sales, capped-property and below-standard itemization cases |
 | ID health-first ordering and SALT | Premium allocation, independent standard, pre-tax, property-cap and section-68 cases |
-| HI cutoff and protected limitation | Cutoff/Pease boundaries and protected-medical-cap case |
+| HI cutoff, protected limitation and election | Cutoff/Pease boundaries, protected medical, below-standard rejection and three status equalities |
 | HI/OR current charitable and medical limits | Gift boundaries, standard-gift caps, medical-floor cases |
 | OR pass, deduction legality and P6d handoff | Final subtraction once, preliminary zero, income/sales exclusion, equality and smaller-election rejections |
 | NM ratios, exemptions and dependents | Prorated SALT, four-decimal witness, status/phase/count cases |
@@ -272,7 +287,8 @@ high-income addback at the threshold. All mutations are restored before final va
 Round-2 mutation checks also catch all five previously surviving groups: HI status cutoffs,
 OR binding SALT cap, NM zero denominator, HI/OR nonitemizer AGI ceiling, and partial §68.
 All eleven mutations are restored before final validation. `npm run check` runs after the final note edit;
-the final result is recorded in the round-2 PR comment.
+the final result is recorded in the round-3 PR comment. Round 3 also checks targeted precision, eligibility
+and equality mutations, restored before the final full check.
 
 ## Round-2 independent audit and corrected expectations
 
@@ -282,8 +298,9 @@ engine output was imported. The audited input file SHA-256 was
 `c5333e06cf89602f4c46028e06335c8da95f18fe02bd4a9083a723a4c1b93e32`.
 Coverage was OR 24, ID 16, CO 19, NM 27 and HI 27, including every asserted return-line intermediate.
 The three numerical contradictions and election/example problems were identified before implementation.
-The same independent arithmetic checks all 147 current cases in these states, including new mixed-category
-and signed-income cases. The detailed scratch calculations are not committed as a cell list.
+That round's arithmetic checked all 147 cases in those states at `0cc983f`, including new mixed-category
+and signed-income cases. Round 3 below supersedes the three expectations that used an incorrect eligibility
+interpretation or omitted state worksheet rounding. Detailed scratch calculations are not committed as a cell list.
 
 These are the complete corrected families relative to `f166812`:
 
@@ -310,11 +327,10 @@ These are the complete corrected families relative to `f166812`:
 New rule witnesses independently establish the previously untested corrections:
 
 - **ID/OR §68:** $10,000 tax plus $30,000 mortgage is $40,000 federal itemization before §68.
-  At $1 million AGI, allowed fraction is 35/37; $30,000 × 35/37 = $28,378.378378, rounded $28,378.
-  ID's old computation gives $27,838. At $650,600 AGI, federal reduction is $10,000 × 2/37 =
-  $540.540541, so allowed fraction is $39,459.459459 / $40,000. Multiplying retained $30,000
-  gives $29,594.594595, rounded $29,595, versus the old $29,459. Both states have full and partial
-  mixed-category cases, and OR has no-tax controls below/at/above the $640,600 limitation start.
+  Round 2 corrected the proration but still used full precision, producing $28,378 at $1 million
+  and $29,595 at $650,600. Round 3 below supplies the missing worksheet rounding and replaces the
+  latter expectation in each state. Full and partial mixed-category cases remain, along with OR's
+  no-tax controls below/at/above the $640,600 limitation start.
 - **CO signed amount:** wages $19,000/$20,000/$21,000 minus $25,000 federal itemization give
   −$6,000/−$5,000/−$4,000. Add back $5,000, then floor at zero: taxable $0/$0/$1,000.
   The reviewer's $20,000 case formerly returned $5,000. These are new cases, not changed baselines.
@@ -330,5 +346,55 @@ New rule witnesses independently establish the previously untested corrections:
   a missing cash AGI ceiling despite the identical final zero. NM's sales/capped-tax mix also has
   the independently derived $20,200 addback and $69,800 taxable from the existing income-tax calculation.
 
-No blocking or should-fix finding is disputed. The explicit OR local-payment and mismatched-charity
-assumptions, ID carried Form 40 threshold procedure and six special-fact limits remain coverage constraints.
+## Round-3 worksheet corrections and regression evidence
+
+Recomputed every affected case and added expectation from the official sources linked here, before
+changing the formulas, using Python `Fraction` arithmetic without project formulas or engine output.
+The revised suite first failed four tests against `0cc983f`: both partial §68 goldens, OR's mismatched
+charity golden and HI's rejected-smaller-election test. After correction, all 207 regional tests pass.
+
+**Oregon charity:** OR-17 code 363 expressly requires federal nonitemization and excludes the separate
+allowance when Oregon itemizes. The LRO reinstatement description supports carrying that procedure to 2026.
+The preserved $100,000-wage/$2,000-gift federal-itemizer case therefore has deduction
+$3,910 → $2,910 and taxable $96,090 → $97,090. Its $1,500 state itemization remains below standard.
+The existing paired-standard gift and state-itemized/federal-standard cases keep their expectations.
+
+**§68 rounding:** The Idaho worksheet cited above uses four decimal places. Oregon's
+[2017 OR-17, page 88](https://www.oregon.gov/obtp/Documents/Oregon%20Pub%2017%20-%202017%20Tax%20Year.pdf#page=88)
+uses three places and demonstrates subtracting the rounded tax removal from the allowed federal total.
+These are carried worksheet procedures; the former Pease rate/threshold and protected-category structure
+are not imported into the new §68 calculation. No superseding 2026 ratio procedure was located.
+For $650,600 AGI, $10,000 state tax and $30,000 mortgage, the current federal reduction is
+min($40,000, $650,600 − $640,600) × 2/37 = $540.540541. Allowed federal itemization is
+$39,459 after whole-dollar rounding; $39,459 / $40,000 = 0.986475.
+Idaho's 0.9865 removes $9,865: deduction $29,595 → $29,594 and taxable $621,005 → $621,006.
+Oregon's 0.986 removes $9,860: deduction $29,595 → $29,599 and taxable $621,005 → $621,001.
+At $1 million, allowed federal itemization rounds to $37,838 and the ratio is 0.94595.
+Both procedures give 0.946, removing $9,460 and preserving the $28,378 deduction / $971,622 taxable.
+No-tax controls preserve the whole allowed federal deduction; removed tax cannot make the state line negative.
+
+**Hawaii election:** N-11 page 15 directs ordinary filers with smaller itemization to standard.
+The $7,501 medical-only case has $1 eligible medical expense against an $8,000 standard.
+The added standard golden gives $100,000 − $8,000 − $1,144 = $90,856 taxable; both APIs reject its
+itemized counterpart, which formerly returned $98,855. All nine former smaller gift/medical/cutoff facts
+also assert rejection without removing the valid mortgage-controlled boundary cases.
+One-dollar-below-standard rejections and equal-standard itemization cover single/head/joint statuses.
+At $100,000 AGI, equality deductions $8,000/$12,000/$16,000 and exemptions $1,144/$2,288/$2,288
+give taxable $90,856/$85,712/$81,712. The comparison uses itemization after Pease: $10,000 mortgage
+at $1 million is reduced by $8,000 to $2,000 and is rejected despite exceeding standard before reduction.
+Standard remains an allowed election when itemization is larger, as N-11 permits choosing not to itemize.
+
+**Oregon equality:** The new standard-election counterpart preserves $2,910 mortgage and $100,000 wages,
+giving $2,910 deduction and $97,090 taxable. Every golden checks direct calculation and the complete
+candidate iterable, so changing the standard comparison from `>` to `>=` must fail this regression.
+
+**Idaho evidence:** The added beneficial mismatched-election golden and the qualification in the Idaho
+section distinguish this supported ordinary-filer convention from the historical worksheet's broader
+eligibility. No Idaho charity expectation changes in this round.
+
+Round-3 diff by 2026 jurisdiction: ID corrects one case / two numeric fields and adds one / four;
+OR corrects two / four and adds one / four; HI adds four / sixteen. No cell combines two corrected rules;
+each partial §68 case includes the new federal-line, ratio and removed-tax rounding stages worked above.
+All other jurisdictions and imported fixture bytes remain unchanged. No finding is disputed.
+Remaining limits include the six disabled inventories, AZ separate state arrangements, OR's missing
+state/local payment split, ID's ordinary-filer charity scope and carried procedures awaiting final forms.

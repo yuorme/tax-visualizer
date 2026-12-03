@@ -19,8 +19,8 @@ import {
   conforming,
   electedTax,
   federalParameters,
+  itemizedAfterTaxRemoval,
   matchElection,
-  prorateItemized,
   scheduleA,
   section68,
 } from "./common.ts";
@@ -82,7 +82,8 @@ export const idaho: StateBaseFormula = context => {
     // Form 40 line 14 branches on Schedule A line 5d, before the MAGI phase-down at line 5e.
     const taxRemoved =
       tax + property <= number(salt, "maximum-deduction", "USD/year") ? tax : excess(federal.allowedSalt, property);
-    deduction = prorateItemized(federal, federal.itemizedBeforeLimitation - taxRemoved);
+    // Form 40's section 68 worksheet rounds the tax-removal ratio to four decimal places.
+    deduction = itemizedAfterTaxRemoval(federal, taxRemoved, 4);
   }
   return [
     makeBase(
@@ -150,6 +151,9 @@ export const hawaii: StateBaseFormula = context => {
       number(p, "itemized-reduction-cap", "fraction"),
     );
     deduction = limited.deduction;
+    if (deduction < byStatus(p, "standard-deduction", input.filingUnit.filingStatus)) {
+      throw new CoverageError("elections.state", "N-11 directs ordinary filers with smaller itemization to standard");
+    }
     lines = {
       medicalDeduction: medical,
       charityDeduction: charity,
@@ -178,7 +182,8 @@ export const oregon: StateBaseFormula = context => {
     amount(input.quantities.annualMortgageInterest, "mortgage") +
     excess(medicalExpenses(input), income.adjustedGrossIncome * number(p, "medical-floor", "fraction")) +
     cashGifts(context, "cash-charity-floor");
-  const itemized = Math.round(prorateItemized(federal, total));
+  // OR-17's section 68 worksheet carries the tax-removal ratio to three decimal places.
+  const itemized = itemizedAfterTaxRemoval(federal, excess(federal.itemizedBeforeLimitation, total), 3);
   if (
     (input.elections.state === "itemized" && itemized < standard) ||
     (input.elections.state === "standard" && itemized > standard)
@@ -187,13 +192,16 @@ export const oregon: StateBaseFormula = context => {
   }
   let deduction: number;
   if (input.elections.state === "standard") {
-    deduction =
-      standard +
-      Math.min(
-        amount(input.quantities.annualCharitableGifts, "gifts"),
-        income.adjustedGrossIncome * number(p, "cash-charity-agi-cap", "fraction"),
-        byStatus(p, "nonitemizer-charity-limit", input.filingUnit.filingStatus),
-      );
+    // OR-17 code 363 requires federal nonitemization as well as the Oregon standard deduction.
+    const charity =
+      input.elections.federal === "standard"
+        ? Math.min(
+            amount(input.quantities.annualCharitableGifts, "gifts"),
+            income.adjustedGrossIncome * number(p, "cash-charity-agi-cap", "fraction"),
+            byStatus(p, "nonitemizer-charity-limit", input.filingUnit.filingStatus),
+          )
+        : 0;
+    deduction = standard + charity;
   } else {
     deduction = itemized;
   }

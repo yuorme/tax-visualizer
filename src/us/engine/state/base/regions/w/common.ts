@@ -116,11 +116,17 @@ export function section68(context: BaseRuleContext, total: number) {
   );
 }
 
-/** ID Rule 121.02 and ORS 316.695 allocate the existing federal limitation across retained categories. */
-export function prorateItemized(federal: ReturnType<typeof scheduleA>, retainedBeforeLimitation: number) {
-  const allowedFraction =
-    federal.itemizedBeforeLimitation > 0 ? federal.deduction / federal.itemizedBeforeLimitation : 1;
-  return Math.max(0, retainedBeforeLimitation * allowedFraction);
+/** Form 40 and OR-17 round the federal dollar lines, then the tax-removal ratio, then the removed tax. */
+export function itemizedAfterTaxRemoval(
+  federal: ReturnType<typeof scheduleA>,
+  taxBeforeLimitation: number,
+  ratioPlaces: number,
+) {
+  const before = Math.round(federal.itemizedBeforeLimitation);
+  const allowed = Math.round(federal.deduction);
+  const scale = 10 ** ratioPlaces;
+  const ratio = before > 0 ? Math.min(1, Math.round((allowed / before) * scale) / scale) : 1;
+  return excess(allowed, Math.round(Math.round(taxBeforeLimitation) * ratio));
 }
 
 /** The supported quantities contain no local/state breakdown: treat the supplied income payment as state tax. */

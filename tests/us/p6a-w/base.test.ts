@@ -160,6 +160,33 @@ test("Oregon rejects the smaller deduction through both public APIs", () => {
   }
 });
 
+test("Hawaii rejects below-standard itemization through both public APIs", () => {
+  for (const facts of [
+    { mortgage: 7999 },
+    { status: "head-of-household" as const, dependents: 1, mortgage: 11999 },
+    { status: "married-filing-jointly" as const, wages: [60000, 40000], mortgage: 15999 },
+    { gifts: 499 },
+    { gifts: 500 },
+    { gifts: 501 },
+    { medical: 7499 },
+    { medical: 7500 },
+    { medical: 7501 },
+    { wages: [99999], ownerTax: 1000, options: { itemizedIncomeOrSalesTax: 5000 } },
+    { ownerTax: 1000, options: { itemizedIncomeOrSalesTax: 5000 } },
+    { wages: [100001], ownerTax: 1000, options: { itemizedIncomeOrSalesTax: 5000 } },
+    // Before Pease this exceeds standard; after the subject cap it is only $2,000.
+    { wages: [1000000], mortgage: 10000 },
+  ]) {
+    const c = { jurisdiction: "US-HI" as const, wages: [100000], ...facts, stateElection: "itemized" as const };
+    const input = inputFor(c);
+    const opts = { ...c.options, federalData: data.federal };
+    for (const calculate of [calculateStateBase, regional]) {
+      assert.equal(calculate(input, opts).status, "incomplete", JSON.stringify(facts));
+      assert.equal(calculate.candidates(input, opts).status, "incomplete");
+    }
+  }
+});
+
 test("every unsupported program is guarded by program ID after its descriptive metadata is removed", () => {
   for (const j of data.jurisdictions) {
     if (j.incomeTax.base.status !== "available") throw Error("fixture");
