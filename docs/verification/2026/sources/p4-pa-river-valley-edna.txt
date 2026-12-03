@@ -1,0 +1,67 @@
+Title: Entity Details
+URL: https://www.edna.pa.gov/Screens/wfInstitutionDetails.aspx?ID=26696
+Fetched: 2026-12-02
+SHA-256 of the original: 4b0673012df319314573d2e055eafae39637f54e127c02e8bbd2fb32715e9264
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Entity Details
+
+Go Back
+
+## Institution Details
+
+Use left and right arrow keys to navigate tabs
+
+- Entity
+- Addresses
+- Schools/Branches
+- Administrators
+
+Institution Details Table
+A U N | 128321103 | Branch | 0000
+LEA Name | River Valley SD | LEA Category | School District
+
+## Details
+
+Institution Name | Official Name | Administrative Unit (AUN) | School/Branch
+River Valley SD | River Valley SD | 128321103 | 0000
+
+## Contact
+
+Phone Number | Extension | Web Address | Public Email Address | Fax Number
+(724) 459-5500 | | http://www.rvsdpa.org | | 7244599209
+
+## Demographics
+
+County | Intermediate Unit (IU) | NCES Code | District Population (2010 Census) | District Square Miles (2010 Census) | Metropolitan Area | Class Code | Class Code Description
+Indiana | ARIN IU 28 | 4203750 | 14591 | 110.850 | Rural: Fringe | 3 | Population >= 5,000 < 30,000
+
+## Status
+
+Current Status | Effective Date
+Open | 06/08/1999
+
+## Category
+
+Category
+School District
+
+## Additional Information
+
+No religious affiliation records exist for this institution.
+
+## Grades
+
+No grade data exists for this institution.
+
+## Teacher Cancellation Low Income (TCLI)
+
+School | Branch | Federal Year | Low Income Percent | Eligible | Last Updated
+Saltsburg El Sch | 2352 | 2025 | 43.29 | Yes | 05/20/2026
+River Valley MS | 8490 | 2025 | 47.70 | Yes | 05/20/2026
+River Valley HS | 8487 | 2025 | 42.89 | Yes | 05/20/2026
+Blairsville El Sch | 7418 | 2025 | 53.59 | Yes | 05/20/2026
+Saltsburg MS/HS | 2353 | 2020 | 45.40 | Yes | 08/27/2025
+Blairsville SHS | 4706 | 2020 | 48.50 | Yes | 08/27/2025
+Blairsville MS | 2317 | 2020 | 46.90 | Yes | 08/27/2025

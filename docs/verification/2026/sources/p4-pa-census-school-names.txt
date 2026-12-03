@@ -1,0 +1,509 @@
+Title: Census TIGER/Line 2025 Pennsylvania unified school-district identifiers and names
+URL: https://www2.census.gov/geo/tiger/TIGER2025/UNSD/tl_2025_42_unsd.zip
+Fetched: 2026-12-02
+SHA-256 of the original: 2ab52ae845065c2a6a69127ba595e4e8b7249c2626e2c2c6c3da9bceb201e619
+Extraction: pyshp DBF projection; all district names and IDs copied unchanged. Used to join DCED labels to Census boundaries; polygon source is the same ZIP.
+================================================================================
+
+UNSDLEA,NAME
+00824,Central Valley School District
+02010,Abington Heights School District
+02040,Abington School District
+02100,Albert Gallatin Area School District
+02130,Aliquippa School District
+02190,Allegheny Valley School District
+02280,Allentown City School District
+02310,Allegheny-Clarion Valley School District
+02340,Altoona Area School District
+02400,Wissahickon School District
+02440,Ambridge Area School District
+02480,Antietam School District
+02490,Annville-Cleona School District
+02550,Apollo-Ridge School District
+02590,Armstrong School District
+02670,Athens Area School District
+02700,Austin Area School District
+02760,Avella Area School District
+02790,Avon Grove School District
+02820,Avonworth School District
+02850,Pine-Richland School District
+02910,Bald Eagle Area School District
+02970,Baldwin-Whitehall School District
+03000,Bangor Area School District
+03120,Beaver Area School District
+03180,Bedford Area School District
+03210,Belle Vernon Area School District
+03240,Bellefonte Area School District
+03300,Bellwood-Antis School District
+03330,Bensalem Township School District
+03360,Bentworth School District
+03390,Benton Area School District
+03420,Berlin Brothersvalley School District
+03450,Bermudian Springs School District
+03480,Berwick Area School District
+03510,Bethel Park School District
+03570,Bethlehem Area School District
+03600,Bethlehem-Center School District
+03630,Big Beaver Falls Area School District
+03660,Big Spring School District
+03688,Blackhawk School District
+03690,Blacklick Valley School District
+03750,Blairsville-Saltsburg School District
+03840,Bloomsburg Area School District
+03870,Blue Mountain School District
+03900,Blue Ridge School District
+03960,Boyertown Area School District
+04020,Bradford Area School District
+04050,Brandywine Heights Area School District
+04080,Brownsville Area School District
+04090,Bryn Athyn School District
+04140,Brentwood Borough School District
+04200,Bristol Borough School District
+04230,Bristol Township School District
+04260,Brockway Area School District
+04320,Brookville Area School District
+04500,Burgettstown Area School District
+04530,Burrell School District
+04590,Butler Area School District
+04710,California Area School District
+04740,Cambria Heights School District
+04830,Cameron County School District
+04860,Camp Hill School District
+04890,Canon-McMillan School District
+04920,Canton Area School District
+04980,Carbondale Area School District
+05010,Carlisle Area School District
+05040,Carlynton School District
+05070,Carmichaels Area School District
+05160,Catasauqua Area School District
+05190,Centennial School District
+05310,Central Bucks School District
+05340,Central Cambria School District
+05370,Central Columbia School District
+05400,Central Dauphin School District
+05430,Central Greene School District
+05460,Crestwood School District
+05490,Central York School District
+05550,Chambersburg Area School District
+05640,Charleroi School District
+05700,Chartiers Valley School District
+05730,Chartiers-Houston School District
+05760,Cheltenham School District
+05860,Chester-Upland School District
+05880,Chestnut Ridge School District
+05910,Chichester School District
+06030,Clairton City School District
+06060,Clarion Area School District
+06090,Clarion-Limestone Area School District
+06120,Claysburg-Kimmel School District
+06150,Clearfield Area School District
+06240,Coatesville Area School District
+06270,Cocalico School District
+06360,Columbia Borough School District
+06390,Commodore Perry School District
+06420,Conemaugh Township Area School District
+06430,Conemaugh Valley School District
+06480,Conestoga Valley School District
+06550,Conewago Valley School District
+06590,Conneaut School District
+06660,Connellsville Area School District
+06780,Conrad Weiser Area School District
+06810,Cornell School District
+06840,Cornwall-Lebanon School District
+06860,Corry Area School District
+06930,Coudersport Area School District
+06960,Council Rock School District
+07050,Cranberry Area School District
+07080,Crawford Central School District
+07110,Cumberland Valley School District
+07140,Curwensville Area School District
+07200,Dallas School District
+07230,Dallastown Area School District
+07290,Daniel Boone Area School District
+07320,Danville Area School District
+07530,Delaware Valley School District
+07540,Deer Lakes School District
+07560,Derry Area School District
+07590,Derry Township School District
+07650,Donegal School District
+07680,Dover Area School District
+07710,Downingtown Area School District
+07830,DuBois Area School District
+07980,Dunmore School District
+08010,Duquesne City School District
+08060,East Allegheny School District
+08280,Forest Area School District
+08460,Eastern Lebanon County School District
+08490,East Lycoming School District
+08550,East Penn School District
+08580,East Pennsboro Area School District
+08670,East Stroudsburg Area School District
+08790,Eastern York School District
+08820,Eastern Lancaster County School District
+08850,Easton Area School District
+09090,Elizabeth Forward School District
+09120,Elizabethtown Area School District
+09150,Elk Lake School District
+09240,Ellwood City Area School District
+09270,Ephrata Area School District
+09300,Erie City School District
+09360,Everett Area School District
+09480,Exeter Township School District
+09540,Fairfield Area School District
+09570,Fairview School District
+09600,Karns City Area School District
+09660,Fannett-Metal School District
+09690,Farrell Area School District
+09750,Ferndale Area School District
+09780,Fleetwood Area School District
+09870,Forbes Road School District
+09930,Forest City Regional School District
+09940,Forest Hills School District
+09960,Fort Cherry School District
+09990,Fort LeBoeuf School District
+10070,Fox Chapel Area School District
+10110,North Schuylkill School District
+10115,North Star School District
+10200,Franklin Area School District
+10230,Franklin Regional School District
+10350,Frazier School District
+10380,Freedom Area School District
+10440,Freeport Area School District
+10530,Galeton Area School District
+10590,Garnet Valley School District
+10620,Gateway School District
+10650,General McLane School District
+10710,Gettysburg Area School District
+10740,Girard School District
+10830,Glendale School District
+10860,Governor Mifflin School District
+10870,Great Valley School District
+10920,Greensburg Salem School District
+10950,Greater Johnstown School District
+10980,Greater Latrobe School District
+11010,Greencastle-Antrim School District
+11160,Greenville Area School District
+11190,Greenwood School District
+11220,Grove City Area School District
+11310,Halifax Area School District
+11340,Hamburg Area School District
+11400,Hampton Township School District
+11420,Hanover Area School District
+11450,Hanover Public School District
+11490,Harbor Creek School District
+11520,Harmony Area School District
+11580,Harrisburg City School District
+11610,Hatboro-Horsham School District
+11670,Haverford Township School District
+11700,Hazleton Area School District
+11730,Saucon Valley School District
+11760,Hempfield Area School District
+11790,Hempfield School District
+11820,Hermitage School District
+11880,Highlands School District
+11940,Hollidaysburg Area School District
+12030,Hopewell Area School District
+12090,Huntingdon Area School District
+12150,Indiana Area School District
+12170,Interboro School District
+12210,Iroquois School District
+12300,Jamestown Area School District
+12330,Jeannette City School District
+12390,Jefferson-Morgan School District
+12420,Jenkintown School District
+12480,Jersey Shore Area School District
+12540,Jim Thorpe Area School District
+12570,Johnsonburg Area School District
+12600,Juniata County School District
+12630,Juniata Valley School District
+12660,Kane Area School District
+12690,Kennett Consolidated School District
+12720,Keystone School District
+12725,Keystone Central School District
+12750,Keystone Oaks School District
+12840,Kiski Area School District
+12930,Kutztown Area School District
+12990,Lackawanna Trail School District
+13020,Lake-Lehman School District
+13050,Lakeland School District
+13080,Lakeview School District
+13110,Lampeter-Strasburg School District
+13140,Lancaster School District
+13290,Homer-Center School District
+13320,Laurel Highlands School District
+13380,Laurel School District
+13440,Lebanon School District
+13470,Leechburg Area School District
+13500,Lehighton Area School District
+13590,Lewisburg Area School District
+13710,Ligonier Valley School District
+13770,Penn Cambria School District
+13980,Littlestown Area School District
+14100,Lower Dauphin School District
+14160,Lower Merion School District
+14190,Lower Moreland Township School District
+14250,Methacton School District
+14310,Loyalsock Township School District
+14430,Mahanoy Area School District
+14460,Line Mountain School District
+14550,Manheim Central School District
+14580,Manheim Township School District
+14730,Marion Center Area School District
+14760,Marple Newtown School District
+14790,Mars Area School District
+14850,Central Fulton School District
+14880,McGuffey School District
+14940,McKeesport Area School District
+15030,Mechanicsburg Area School District
+15120,Mercer Area School District
+15150,Meyersdale Area School District
+15170,Mid Valley School District
+15210,Midd-West School District
+15240,Middletown Area School District
+15270,Midland Borough School District
+15290,Mifflin County School District
+15330,Millcreek Township School District
+15360,Millersburg Area School District
+15450,Millville Area School District
+15480,Milton Area School District
+15510,Minersville Area School District
+15540,Mohawk Area School District
+15600,Monessen City School District
+15660,Montgomery Area School District
+15720,Montour School District
+15750,Montoursville Area School District
+15810,Montrose Area School District
+15830,Moon Area School District
+15900,Morrisville Borough School District
+15960,Moshannon Valley School District
+15990,Mount Carmel Area School District
+16020,Mount Union Area School District
+16050,Mountain View School District
+16110,Mount Lebanon School District
+16170,Mount Pleasant Area School District
+16200,Muhlenberg School District
+16230,Muncy School District
+16290,Greater Nanticoke Area School District
+16380,Nazareth Area School District
+16410,Neshaminy School District
+16440,Neshannock Township School District
+16500,Woodland Hills School District
+16530,New Brighton Area School District
+16620,New Castle Area School District
+16740,New Kensington-Arnold School District
+16860,New Hope-Solebury School District
+16890,Newport School District
+16980,Norristown Area School District
+17010,North Allegheny School District
+17100,Moniteau School District
+17130,North Clarion County School District
+17160,North East School District
+17220,North Hills School District
+17280,North Penn School District
+17310,North Pocono School District
+17370,Northampton Area School District
+17430,Riverside Beaver County School District
+17460,Northeast Bradford School District
+17520,Northeastern York School District
+17580,Northern Bedford County School District
+17610,Northern Cambria School District
+17640,Northern Lebanon School District
+17670,Northern Lehigh School District
+17700,Northern Potter School District
+17730,Northern Tioga School District
+17760,Northern York County School District
+17770,Northgate School District
+17790,Northwest Area School District
+17850,Northwestern Lehigh School District
+17880,Northwestern School District
+17940,Norwin School District
+18030,Octorara Area School District
+18090,Oil City Area School District
+18120,Old Forge School District
+18150,Oley Valley School District
+18210,Oswayo Valley School District
+18240,Otto-Eldred School District
+18270,Owen J. Roberts School District
+18300,Oxford Area School District
+18330,Palisades School District
+18360,Palmerton Area School District
+18390,Palmyra Area School District
+18450,Panther Valley School District
+18510,Parkland School District
+18570,Pen Argyl Area School District
+18580,Penn-Delco School District
+18590,Penn Hills School District
+18630,Penn Manor School District
+18660,Penn-Trafford School District
+18740,Penncrest School District
+18750,Pennridge School District
+18780,Penns Manor Area School District
+18810,Penns Valley Area School District
+18840,Pennsbury School District
+18900,Pequea Valley School District
+18930,Perkiomen Valley School District
+18960,Peters Township School District
+18990,Philadelphia City School District
+19020,Philipsburg-Osceola Area School District
+19050,Phoenixville Area School District
+19140,Pine Grove Area School District
+19170,Pittsburgh School District
+19200,Pittston Area School District
+19290,Pleasant Valley School District
+19350,Plum Borough School District
+19470,Colonial School District
+19500,Pocono Mountain School District
+19530,Port Allegany School District
+19560,Portage Area School District
+19650,Pottsgrove School District
+19680,Pottstown School District
+19710,Pottsville Area School District
+19800,Punxsutawney Area School District
+19830,Purchase Line School District
+19860,Quaker Valley School District
+19890,Quakertown Community School District
+19920,Radnor Township School District
+20040,Reading School District
+20100,Red Lion Area School District
+20130,Redbank Valley School District
+20220,Reynolds School District
+20250,Richland School District
+20310,Ridgway Area School District
+20370,Ridley School District
+20400,Ringgold School District
+20430,Riverview School District
+20460,Rochester Area School District
+20520,Rockwood Area School District
+20550,Rose Tree Media School District
+20580,South Fayette Township School District
+20640,St. Marys Area School District
+20730,Salisbury Township School District
+20760,Salisbury-Elk Lick School District
+20850,Sayre Area School District
+20910,Schuylkill Haven Area School District
+20970,Schuylkill Valley School District
+21090,Scranton School District
+21120,Selinsgrove Area School District
+21150,Yough School District
+21180,Shade-Central City School District
+21200,Shaler Area School District
+21240,Shamokin Area School District
+21270,Shanksville-Stonycreek School District
+21330,Sharon City School District
+21420,Sharpsville Area School District
+21490,Shenandoah Valley School District
+21510,Shenango Area School District
+21540,Shikellamy School District
+21570,Shippensburg Area School District
+21660,Slippery Rock Area School District
+21690,Smethport Area School District
+21810,Solanco School District
+21840,Somerset Area School District
+21870,Souderton Area School District
+21910,South Allegheny School District
+21930,Knoch School District
+22050,South Middleton School District
+22060,South Park School District
+22140,South Williamsport Area School District
+22170,South Eastern School District
+22200,Southeastern Greene School District
+22230,South Side Area School District
+22260,Southern Columbia Area School District
+22290,Southern Fulton School District
+22320,Southern Huntingdon County School District
+22350,Southern Lehigh School District
+22370,Southern Tioga School District
+22380,Southern York County School District
+22400,Southeast Delco School District
+22410,Southmoreland School District
+22440,Seneca Valley School District
+22470,South Western School District
+22530,Spring Cove School District
+22560,Spring-Ford Area School District
+22590,Spring Grove Area School District
+22600,Springfield School District
+22620,Springfield Township School District
+22710,St. Clair Area School District
+22740,Tuscarora School District
+22770,State College Area School District
+22790,Steel Valley School District
+22800,Steelton-Highspire School District
+22830,Sto-Rox School District
+22860,Stroudsburg Area School District
+22920,Sullivan County School District
+22980,Susquehanna Community School District
+23010,Susquehanna Township School District
+23040,Susquenita School District
+23220,Tamaqua Area School District
+23250,Riverside School District
+23490,Titusville Area School District
+23550,Towanda Area School District
+23640,Tredyffrin-Easttown School District
+23700,Tri-Valley School District
+23760,Trinity Area School District
+23790,Troy Area School District
+23820,Tulpehocken Area School District
+23850,Tunkhannock Area School District
+23880,Turkeyfoot Valley Area School District
+23970,Tussey Mountain School District
+24000,Twin Valley School District
+24030,Tyrone Area School District
+24060,Union Area School District
+24090,Union City Area School District
+24120,Union School District
+24150,Uniontown Area School District
+24210,Unionville-Chadds Ford School District
+24240,United School District
+24300,Upper Adams School District
+24320,Upper Darby School District
+24360,Upper Dauphin Area School District
+24390,Upper Dublin School District
+24480,Upper Merion Area School District
+24510,Upper Moreland Township School District
+24540,Upper Perkiomen School District
+24570,Upper St. Clair School District
+24630,Valley Grove School District
+24650,Valley View School District
+24750,Wallenpaupack Area School District
+24790,Wallingford-Swarthmore School District
+24820,Warren County School District
+24870,Warrior Run School District
+24960,Warwick School District
+24970,Wayne Highlands School District
+24990,Washington School District
+25080,Wattsburg Area School District
+25110,Waynesboro Area School District
+25140,Weatherly Area School District
+25170,Wellsboro Area School District
+25200,West Allegheny School District
+25230,West Branch Area School District
+25290,West Chester Area School District
+25440,West Greene School District
+25590,West Jefferson Hills School District
+25650,West Middlesex Area School District
+25680,West Mifflin Area School District
+25740,West Perry School District
+25830,West Shore School District
+25950,Wyoming Valley West School District
+25980,West York Area School District
+26010,Mifflinburg Area School District
+26040,Western Beaver County School District
+26070,Western Wayne School District
+26130,Westmont Hilltop School District
+26250,Whitehall-Coplay School District
+26300,Wilkes-Barre Area School District
+26370,Wilkinsburg Borough School District
+26390,William Penn School District
+26400,Williams Valley School District
+26430,Williamsburg Community School District
+26460,Williamsport Area School District
+26520,Wilmington Area School District
+26550,Wilson Area School District
+26580,Wilson School District
+26610,Windber Area School District
+26700,Wyalusing Area School District
+26730,Wyoming Area School District
+26760,Wyomissing Area School District
+26820,York City School District
+26850,York Suburban School District
+99997,School District Not Defined

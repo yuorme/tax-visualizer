@@ -1,0 +1,2580 @@
+Title: Census TIGER/Line 2025 Pennsylvania municipal boundaries and identifiers
+URL: https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_42_cousub.zip
+Fetched: 2026-12-02
+SHA-256 of the original: f07025c53f4192bc0c81c457930f8d6051ac7b5dad1945dd2ef042e6510b8bc8
+Extraction: pyshp DBF projection; all current MCD names and IDs copied unchanged. Polygons from this same ZIP assign 2020 block internal points to 2025 municipal boundaries before school intersections. This includes annexations and mergers already reflected in Vintage 2025.
+================================================================================
+
+COUNTYFP,COUSUBFP,NAME
+001,00116,Abbottstown
+001,02928,Arendtsville
+001,05536,Bendersville
+001,05880,Berwick
+001,06296,Biglerville
+001,07560,Bonneauville
+001,10456,Butler
+001,11472,Carroll Valley
+001,15632,Conewago
+001,17640,Cumberland
+001,20792,East Berlin
+001,24560,Fairfield
+001,27320,Franklin
+001,27704,Freedom
+001,28936,Germany
+001,28960,Gettysburg
+001,32144,Hamilton
+001,32200,Hamiltonban
+001,34424,Highland
+001,36424,Huntington
+001,41672,Latimore
+001,43056,Liberty
+001,43944,Littlestown
+001,46376,McSherrystown
+001,48608,Menallen
+001,51640,Mount Joy
+001,51776,Mount Pleasant
+001,53920,New Oxford
+001,57472,Oxford
+001,63616,Reading
+001,74680,Straban
+001,78160,Tyrone
+001,78264,Union
+001,87136,York Springs
+003,00724,Aleppo
+003,03320,Aspinwall
+003,03608,Avalon
+003,03928,Baldwin
+003,03932,Baldwin
+003,05216,Bell Acres
+003,05312,Bellevue
+003,05504,Ben Avon
+003,05520,Ben Avon Heights
+003,06064,Bethel Park
+003,07000,Blawnox
+003,07976,Brackenridge
+003,07992,Braddock
+003,08008,Braddock Hills
+003,08064,Bradford Woods
+003,08416,Brentwood
+003,08624,Bridgeville
+003,11336,Carnegie
+003,11680,Castle Shannon
+003,12496,Chalfant
+003,13392,Cheswick
+003,13608,Churchill
+003,13704,Clairton
+003,15216,Collier
+003,16144,Coraopolis
+003,16848,Crafton
+003,17048,Crescent
+003,19576,Dormont
+003,19856,Dravosburg
+003,20432,Duquesne
+003,21024,East Deer
+003,21444,East McKeesport
+003,21712,East Pittsburgh
+003,22520,Edgewood
+003,22576,Edgeworth
+003,22992,Elizabeth
+003,23000,Elizabeth
+003,23616,Emsworth
+003,24160,Etna
+003,25400,Fawn
+003,25904,Findlay
+003,26592,Forest Hills
+003,26896,Forward
+003,27120,Fox Chapel
+003,27552,Franklin Park
+003,27608,Frazer
+003,29432,Glassport
+003,29592,Glenfield
+003,29732,Glen Osborne
+003,31256,Green Tree
+003,32328,Hampton
+003,32624,Harmar
+003,32832,Harrison
+003,33312,Haysville
+003,33592,Heidelberg
+003,35424,Homestead
+003,36808,Indiana
+003,37000,Ingram
+003,37955,Jefferson Hills
+003,39312,Kennedy
+003,39624,Kilbuck
+003,42368,Leet
+003,42392,Leetsdale
+003,43064,Liberty
+003,43408,Lincoln
+003,45900,McCandless
+003,46072,McDonald
+003,46256,McKeesport
+003,46264,McKees Rocks
+003,47696,Marshall
+003,49920,Millvale
+003,50528,Monroeville
+003,50784,Moon
+003,51744,Mount Oliver
+003,51794,Mount Lebanon
+003,52320,Munhall
+003,53136,Neville
+003,54816,North Braddock
+003,55016,North Fayette
+003,55488,North Versailles
+003,55840,Oakdale
+003,56088,Oakmont
+003,56384,O'Hara
+003,56392,Ohio
+003,59040,Penn Hills
+003,59152,Pennsbury Village
+003,60272,Pine
+003,60712,Pitcairn
+003,61000,Pittsburgh
+003,61328,Pleasant Hills
+003,61536,Plum
+003,62320,Port Vue
+003,63408,Rankin
+003,64240,Reserve
+003,64528,Richland
+003,65352,Robinson
+003,66264,Ross
+003,66320,Rosslyn Farms
+003,68388,Scott
+003,69376,Sewickley
+003,69400,Sewickley Heights
+003,69416,Sewickley Hills
+003,69584,Shaler
+003,69776,Sharpsburg
+003,72160,South Fayette
+003,72400,South Park
+003,72568,South Versailles
+003,72960,Springdale
+003,72968,Springdale
+003,74648,Stowe
+003,75816,Swissvale
+003,76104,Tarentum
+003,76560,Thornburg
+003,77272,Trafford
+003,77912,Turtle Creek
+003,79274,Upper St. Clair
+003,80032,Verona
+003,80040,Versailles
+003,80600,Wall
+003,82800,West Deer
+003,82848,West Elizabeth
+003,83200,West Homestead
+003,83512,West Mifflin
+003,84144,West View
+003,84440,Whitaker
+003,84512,Whitehall
+003,84704,White Oak
+003,85184,Wilkins
+003,85188,Wilkinsburg
+003,85496,Wilmerding
+005,02720,Apollo
+005,02752,Applewold
+005,03480,Atwood
+005,05992,Bethel
+005,07416,Boggs
+005,08152,Bradys Bend
+005,10344,Burrell
+005,10680,Cadogan
+005,16728,Cowanshannock
+005,18400,Dayton
+005,21160,East Franklin
+005,22832,Elderton
+005,26512,Ford City
+005,26520,Ford Cliff
+005,27784,Freeport
+005,29184,Gilpin
+005,35936,Hovey
+005,39968,Kiskiminetas
+005,40040,Kittanning
+005,40056,Kittanning
+005,42280,Leechburg
+005,46456,Madison
+005,46632,Mahoning
+005,46976,Manor
+005,47064,Manorville
+005,54728,North Apollo
+005,54856,North Buffalo
+005,57976,Parker
+005,58160,Parks
+005,59440,Perry
+005,60280,Pine
+005,61576,Plumcreek
+005,63560,Rayburn
+005,63712,Redbank
+005,66720,Rural Valley
+005,71968,South Bend
+005,71976,South Bethlehem
+005,72000,South Buffalo
+005,74992,Sugarcreek
+005,79528,Valley
+005,81176,Washington
+005,81720,Wayne
+005,83024,West Franklin
+005,83248,West Kittanning
+005,86560,Worthington
+007,00820,Aliquippa
+007,02288,Ambridge
+007,03736,Baden
+007,04688,Beaver
+007,04792,Beaver Falls
+007,06240,Big Beaver
+007,08632,Bridgewater
+007,08680,Brighton
+007,12016,Center
+007,13488,Chippewa
+007,15872,Conway
+007,18192,Darlington
+007,18200,Darlington
+007,18264,Daugherty
+007,21752,East Rochester
+007,21968,Eastvale
+007,22264,Economy
+007,23304,Ellwood City
+007,25152,Fallston
+007,27312,Frankfort Springs
+007,27336,Franklin
+007,27712,Freedom
+007,28824,Georgetown
+007,29392,Glasgow
+007,30920,Greene
+007,32392,Hanover
+007,32680,Harmony
+007,35488,Homewood
+007,35576,Hookstown
+007,35640,Hopewell
+007,36776,Independence
+007,36944,Industry
+007,40400,Koppel
+007,47432,Marion
+007,49184,Midland
+007,50320,Monaca
+007,53288,New Brighton
+007,53592,New Galilee
+007,54072,New Sewickley
+007,55400,North Sewickley
+007,56432,Ohioville
+007,58375,Patterson
+007,58384,Patterson Heights
+007,62352,Potter
+007,62888,Pulaski
+007,63224,Raccoon
+007,65392,Rochester
+007,65400,Rochester
+007,70376,Shippingport
+007,71952,South Beaver
+007,72216,South Heights
+007,79856,Vanport
+007,83472,West Mayfield
+007,84444,White
+009,04944,Bedford
+009,04952,Bedford
+009,07024,Bloomfield
+009,08880,Broad Top
+009,14584,Coaldale
+009,15032,Colerain
+009,17664,Cumberland Valley
+009,21736,East Providence
+009,21788,East St. Clair
+009,24304,Everett
+009,32840,Harrison
+009,35648,Hopewell
+009,35656,Hopewell
+009,36640,Hyndman
+009,38576,Juniata
+009,39658,Kimmel
+009,39720,King
+009,43072,Liberty
+009,43416,Lincoln
+009,44448,Londonderry
+009,46928,Mann
+009,46944,Manns Choice
+009,50424,Monroe
+009,52648,Napier
+009,53928,New Paris
+009,58492,Pavia
+009,61496,Pleasantville
+009,63312,Rainsburg
+009,67256,St. Clairsville
+009,68072,Saxton
+009,68152,Schellsburg
+009,71544,Snake Spring
+009,71888,Southampton
+009,72656,South Woodbury
+009,83920,West Providence
+009,83972,West St. Clair
+009,86128,Woodbury
+009,86136,Woodbury
+011,00364,Adamstown
+011,00588,Albany
+011,02120,Alsace
+011,02328,Amity
+011,03984,Bally
+011,04896,Bechtelsville
+011,05816,Bern
+011,05848,Bernville
+011,06008,Bethel
+011,06504,Birdsboro
+011,07960,Boyertown
+011,08344,Brecknock
+011,10696,Caernarvon
+011,12104,Centerport
+011,12344,Centre
+011,14984,Colebrookdale
+011,17720,Cumru
+011,19312,District
+011,19664,Douglass
+011,20680,Earl
+011,24384,Exeter
+011,26280,Fleetwood
+011,31352,Greenwich
+011,32120,Hamburg
+011,33600,Heidelberg
+011,34016,Hereford
+011,37824,Jefferson
+011,39256,Kenhorst
+011,40656,Kutztown
+011,41768,Laureldale
+011,42352,Leesport
+011,42688,Lenhartsville
+011,44584,Longswamp
+011,44840,Lower Alsace
+011,44928,Lower Heidelberg
+011,45752,Lyons
+011,46680,Maidencreek
+011,47440,Marion
+011,48128,Maxatawny
+011,50272,Mohnton
+011,51760,Mount Penn
+011,52200,Muhlenberg
+011,53916,New Morgan
+011,55088,North Heidelberg
+011,56672,Oley
+011,56856,Ontelaunee
+011,58784,Penn
+011,59448,Perry
+011,60176,Pike
+011,63624,Reading
+011,64592,Richmond
+011,65320,Robeson
+011,65336,Robesonia
+011,65544,Rockland
+011,66728,Ruscombmanor
+011,67304,St. Lawrence
+011,70248,Shillington
+011,70464,Shoemakersville
+011,70880,Sinking Spring
+011,72208,South Heidelberg
+011,72824,Spring
+011,76712,Tilden
+011,77104,Topton
+011,77752,Tulpehocken
+011,78280,Union
+011,78752,Upper Bern
+011,79328,Upper Tulpehocken
+011,81184,Washington
+011,82296,Wernersville
+011,83928,West Reading
+011,85720,Windsor
+011,86056,Womelsdorf
+011,86880,Wyomissing
+013,00852,Allegheny
+013,02184,Altoona
+013,02680,Antis
+013,05384,Bellwood
+013,06872,Blair
+013,11760,Catharine
+013,20248,Duncansville
+013,27600,Frankstown
+013,27720,Freedom
+013,31000,Greenfield
+013,35224,Hollidaysburg
+013,36496,Huston
+013,38592,Juniata
+013,44328,Logan
+013,47872,Martinsburg
+013,54024,Newry
+013,55592,North Woodbury
+013,65256,Roaring Spring
+013,71624,Snyder
+013,76160,Taylor
+013,77808,Tunnelhill
+013,78168,Tyrone
+013,78176,Tyrone
+013,85272,Williamsburg
+013,86144,Woodbury
+015,00572,Alba
+015,00596,Albany
+015,03056,Armenia
+015,03360,Asylum
+015,03392,Athens
+015,03400,Athens
+015,10240,Burlington
+015,10248,Burlington
+015,11160,Canton
+015,11168,Canton
+015,15376,Columbia
+015,27344,Franklin
+015,30464,Granville
+015,34088,Herrick
+015,42824,LeRaysville
+015,42856,Leroy
+015,43792,Litchfield
+015,50432,Monroe
+015,50440,Monroe
+015,53152,New Albany
+015,55448,North Towanda
+015,57176,Orwell
+015,57448,Overton
+015,60184,Pike
+015,64696,Ridgebury
+015,65944,Rome
+015,65952,Rome
+015,68096,Sayre
+015,70208,Sheshequin
+015,71312,Smithfield
+015,72096,South Creek
+015,72592,South Waverly
+015,73008,Springfield
+015,73632,Standing Stone
+015,74032,Stevens
+015,75944,Sylvania
+015,76408,Terry
+015,77168,Towanda
+015,77176,Towanda
+015,77584,Troy
+015,77592,Troy
+015,77936,Tuscarora
+015,78232,Ulster
+015,80984,Warren
+015,82144,Wells
+015,82656,West Burlington
+015,85544,Wilmot
+015,85672,Windham
+015,86656,Wyalusing
+015,86664,Wyalusing
+015,86912,Wysox
+017,04976,Bedminster
+017,05616,Bensalem
+017,08592,Bridgeton
+017,08760,Bristol
+017,08768,Bristol
+017,09816,Buckingham
+017,12504,Chalfont
+017,19784,Doylestown
+017,19792,Doylestown
+017,20104,Dublin
+017,20480,Durham
+017,21760,East Rockhill
+017,25112,Falls
+017,33224,Haycock
+017,34952,Hilltown
+017,36192,Hulmeville
+017,37304,Ivyland
+017,41392,Langhorne
+017,41416,Langhorne Manor
+017,44968,Lower Makefield
+017,45112,Lower Southampton
+017,49120,Middletown
+017,49384,Milford
+017,51144,Morrisville
+017,53296,New Britain
+017,53304,New Britain
+017,53712,New Hope
+017,54184,Newtown
+017,54192,Newtown
+017,54576,Nockamixon
+017,54688,Northampton
+017,58936,Penndel
+017,59384,Perkasie
+017,61616,Plumstead
+017,63048,Quakertown
+017,64536,Richland
+017,64584,Richlandtown
+017,64856,Riegelsville
+017,69248,Sellersville
+017,70744,Silverdale
+017,71752,Solebury
+017,73016,Springfield
+017,76304,Telford
+017,76784,Tinicum
+017,77704,Trumbauersville
+017,77744,Tullytown
+017,79128,Upper Makefield
+017,79296,Upper Southampton
+017,80952,Warminster
+017,81048,Warrington
+017,81144,Warwick
+017,83960,West Rockhill
+017,86624,Wrightstown
+017,86920,Yardley
+019,00300,Adams
+019,00860,Allegheny
+019,08096,Brady
+019,09528,Bruin
+019,10000,Buffalo
+019,10464,Butler
+019,10472,Butler
+019,10800,Callery
+019,12024,Center
+019,12992,Cherry
+019,13152,Cherry Valley
+019,13440,Chicora
+019,13936,Clay
+019,14048,Clearfield
+019,14320,Clinton
+019,15480,Concord
+019,15808,Connoquenessing
+019,15816,Connoquenessing
+019,16920,Cranberry
+019,19456,Donegal
+019,20904,East Butler
+019,22128,Eau Claire
+019,24248,Evans City
+019,24832,Fairview
+019,24840,Fairview
+019,26904,Forward
+019,27352,Franklin
+019,32688,Harmony
+019,32896,Harrisville
+019,37344,Jackson
+019,37848,Jefferson
+019,38768,Karns City
+019,41208,Lancaster
+019,47448,Marion
+019,47672,Mars
+019,48688,Mercer
+019,49056,Middlesex
+019,52176,Muddy Creek
+019,55992,Oakland
+019,57984,Parker
+019,58792,Penn
+019,59672,Petrolia
+019,62224,Portersville
+019,62752,Prospect
+019,68056,Saxonburg
+019,69309,Seven Fields
+019,71184,Slippery Rock
+019,71192,Slippery Rock
+019,75184,Summit
+019,79504,Valencia
+019,79904,Venango
+019,81192,Washington
+019,83376,West Liberty
+019,84064,West Sunbury
+019,85784,Winfield
+019,86536,Worth
+019,87272,Zelienople
+021,00308,Adams
+021,00868,Allegheny
+021,03296,Ashville
+021,04272,Barr
+021,06736,Blacklick
+021,09400,Brownstown
+021,10880,Cambria
+021,11456,Carrolltown
+021,11616,Cassandra
+021,13192,Chest
+021,13384,Chest Springs
+021,14056,Clearfield
+021,15552,Conemaugh
+021,17136,Cresson
+021,17144,Cresson
+021,17496,Croyle
+021,17976,Daisytown
+021,18000,Dale
+021,18432,Dean
+021,20952,East Carroll
+021,20992,East Conemaugh
+021,21896,East Taylor
+021,22144,Ebensburg
+021,22712,Ehrenfeld
+021,22808,Elder
+021,25680,Ferndale
+021,27360,Franklin
+021,28328,Gallitzin
+021,28336,Gallitzin
+021,28720,Geistown
+021,33080,Hastings
+021,37352,Jackson
+021,38288,Johnstown
+021,43248,Lilly
+021,44664,Lorain
+021,44704,Loretto
+021,45160,Lower Yoder
+021,49104,Middle Taylor
+021,52360,Munster
+021,52616,Nanty-Glo
+021,55000,Northern Cambria
+021,58432,Patton
+021,62048,Portage
+021,62056,Portage
+021,63608,Reade
+021,64544,Richland
+021,67920,Sankertown
+021,68104,Scalp Level
+021,72168,South Fork
+021,72344,Southmont
+021,74432,Stonycreek
+021,75136,Summerhill
+021,75144,Summerhill
+021,75520,Susquehanna
+021,77808,Tunnelhill
+021,79360,Upper Yoder
+021,80288,Vintondale
+021,81200,Washington
+021,82688,West Carroll
+021,83584,Westmont
+021,84080,West Taylor
+021,84448,White
+021,85528,Wilmore
+023,19976,Driftwood
+023,23600,Emporium
+023,29008,Gibson
+023,31632,Grove
+023,45432,Lumber
+023,62064,Portage
+023,70336,Shippen
+025,04048,Banks
+025,04816,Beaver Meadows
+025,07880,Bowmanstown
+025,21664,East Penn
+025,21816,East Side
+025,27368,Franklin
+025,38200,Jim Thorpe
+025,39608,Kidder
+025,41464,Lansford
+025,41888,Lausanne
+025,42400,Lehigh
+025,42472,Lehighton
+025,45128,Lower Towamensing
+025,46640,Mahoning
+025,53088,Nesquehoning
+025,57504,Packer
+025,57696,Palmerton
+025,58304,Parryville
+025,58968,Penn Forest
+025,75248,Summit Hill
+025,77160,Towamensing
+025,81856,Weatherly
+025,82080,Weissport
+027,05256,Bellefonte
+027,05608,Benner
+027,07424,Boggs
+027,10272,Burnside
+027,12376,Centre Hall
+027,15136,College
+027,17800,Curtin
+027,25624,Ferguson
+027,31472,Gregg
+027,31960,Haines
+027,31992,Halfmoon
+027,32792,Harris
+027,35960,Howard
+027,35968,Howard
+027,36504,Huston
+027,43080,Liberty
+027,47456,Marion
+027,49360,Miles
+027,49368,Milesburg
+027,49768,Millheim
+027,58440,Patton
+027,58800,Penn
+027,60008,Philipsburg
+027,62280,Port Matilda
+027,62360,Potter
+027,66736,Rush
+027,71600,Snow Shoe
+027,71608,Snow Shoe
+027,72832,Spring
+027,73808,State College
+027,76168,Taylor
+027,78288,Union
+027,78616,Unionville
+027,80552,Walker
+027,86544,Worth
+029,03384,Atglen
+029,03656,Avondale
+029,06544,Birmingham
+029,10824,Caln
+029,12744,Charlestown
+029,14712,Coatesville
+029,19752,Downingtown
+029,20824,East Bradford
+029,20864,East Brandywine
+029,20920,East Caln
+029,21008,East Coventry
+029,21104,East Fallowfield
+029,21192,East Goshen
+029,21480,East Marlborough
+029,21576,East Nantmeal
+029,21624,East Nottingham
+029,21696,East Pikeland
+029,21928,Easttown
+029,22000,East Vincent
+029,22056,East Whiteland
+029,23032,Elk
+029,23440,Elverson
+029,27376,Franklin
+029,34448,Highland
+029,35528,Honey Brook
+029,35536,Honey Brook
+029,39344,Kennett
+029,39352,Kennett Square
+029,44440,London Britain
+029,44456,Londonderry
+029,44480,London Grove
+029,45040,Lower Oxford
+029,46792,Malvern
+029,50232,Modena
+029,53608,New Garden
+029,53784,Newlin
+029,53816,New London
+029,54936,North Coventry
+029,57480,Oxford
+029,58032,Parkesburg
+029,58808,Penn
+029,59136,Pennsbury
+029,60120,Phoenixville
+029,61800,Pocopson
+029,67080,Sadsbury
+029,68288,Schuylkill
+029,72072,South Coatesville
+029,72088,South Coventry
+029,72920,Spring City
+029,76568,Thornbury
+029,77344,Tredyffrin
+029,79208,Upper Oxford
+029,79352,Upper Uwchlan
+029,79480,Uwchlan
+029,79544,Valley
+029,80616,Wallace
+029,81160,Warwick
+029,82544,West Bradford
+029,82576,West Brandywine
+029,82664,West Caln
+029,82704,West Chester
+029,82936,West Fallowfield
+029,83080,West Goshen
+029,83104,West Grove
+029,83464,West Marlborough
+029,83664,West Nantmeal
+029,83712,West Nottingham
+029,83832,West Pikeland
+029,83968,West Sadsbury
+029,84104,Westtown
+029,84160,West Vincent
+029,84192,West Whiteland
+029,85352,Willistown
+031,03248,Ashland
+031,04696,Beaver
+031,08112,Brady
+031,10792,Callensburg
+031,13800,Clarion
+031,13808,Clarion
+031,20840,East Brady
+031,23040,Elk
+031,23568,Emlenton
+031,25272,Farmington
+031,27112,Foxburg
+031,33216,Hawthorn
+031,34456,Highland
+031,40272,Knox
+031,40288,Knox
+031,43192,Licking
+031,43344,Limestone
+031,46464,Madison
+031,49536,Millcreek
+031,50464,Monroe
+031,53248,New Bethlehem
+031,57536,Paint
+031,59456,Perry
+031,60648,Piney
+031,62144,Porter
+031,63728,Redbank
+031,64552,Richland
+031,64904,Rimersburg
+031,67384,St. Petersburg
+031,67432,Salem
+031,70368,Shippenville
+031,71176,Sligo
+031,74728,Strattanville
+031,76928,Toby
+031,81208,Washington
+033,04888,Beccaria
+033,05192,Bell
+033,06288,Bigler
+033,07008,Bloom
+033,07432,Boggs
+033,08032,Bradford
+033,08120,Brady
+033,08744,Brisbin
+033,10280,Burnside
+033,10288,Burnside
+033,13200,Chest
+033,13240,Chester Hill
+033,14064,Clearfield
+033,14656,Coalport
+033,16040,Cooper
+033,16656,Covington
+033,17840,Curwensville
+033,18456,Decatur
+033,20136,DuBois
+033,25136,Falls Creek
+033,25632,Ferguson
+033,29224,Girard
+033,29632,Glen Hope
+033,30152,Goshen
+033,30272,Graham
+033,30280,Grampian
+033,31376,Greenwood
+033,31752,Gulich
+033,35928,Houtzdale
+033,36512,Huston
+033,37192,Irvona
+033,38432,Jordan
+033,38784,Karthaus
+033,40296,Knox
+033,41952,Lawrence
+033,46568,Mahaffey
+033,51056,Morris
+033,53336,Newburg
+033,54344,New Washington
+033,57232,Osceola Mills
+033,58816,Penn
+033,60192,Pike
+033,60288,Pine
+033,63360,Ramey
+033,67792,Sandy
+033,77568,Troutville
+033,78296,Union
+033,80640,Wallaceton
+033,83736,Westover
+033,86440,Woodward
+035,02032,Allison
+035,03632,Avis
+035,03912,Bald Eagle
+035,04984,Beech Creek
+035,04992,Beech Creek
+035,11640,Castanea
+035,12640,Chapman
+035,14960,Colebrook
+035,16976,Crawford
+035,20408,Dunnstable
+035,21328,East Keating
+035,26296,Flemington
+035,28296,Gallagher
+035,30928,Greene
+035,31680,Grugan
+035,41112,Lamar
+035,42544,Leidy
+035,44128,Lock Haven
+035,44336,Logan
+035,44400,Loganton
+035,49760,Mill Hall
+035,55744,Noyes
+035,60360,Pine Creek
+035,62152,Porter
+035,64200,Renovo
+035,72448,South Renovo
+035,81728,Wayne
+035,83240,West Keating
+035,86448,Woodward
+037,03264,Ashland
+037,04704,Beaver
+037,05680,Benton
+037,05688,Benton
+037,05888,Berwick
+037,07128,Bloomsburg
+037,08472,Briar Creek
+037,08480,Briar Creek
+037,11736,Catawissa
+037,11744,Catawissa
+037,12312,Centralia
+037,14184,Cleveland
+037,15880,Conyngham
+037,26056,Fishing Creek
+037,27384,Franklin
+037,31392,Greenwood
+037,33760,Hemlock
+037,37360,Jackson
+037,44208,Locust
+037,46472,Madison
+037,46688,Main
+037,49256,Mifflin
+037,49944,Millville
+037,50704,Montour
+037,51792,Mount Pleasant
+037,54880,North Centre
+037,56896,Orange
+037,56912,Orangeville
+037,60304,Pine
+037,65240,Roaring Creek
+037,68392,Scott
+037,72040,South Centre
+037,74184,Stillwater
+037,75048,Sugarloaf
+039,03408,Athens
+039,04720,Beaver
+039,07032,Bloomfield
+039,07120,Blooming Valley
+039,10904,Cambridge
+039,10912,Cambridge Springs
+039,12184,Centerville
+039,14800,Cochranton
+039,15728,Conneaut
+039,15744,Conneaut Lake
+039,15760,Conneautville
+039,17848,Cussewago
+039,21096,East Fairfield
+039,21112,East Fallowfield
+039,21504,East Mead
+039,24568,Fairfield
+039,31400,Greenwood
+039,33256,Hayfield
+039,36616,Hydetown
+039,43656,Linesville
+039,48360,Meadville
+039,55408,North Shenango
+039,56464,Oil Creek
+039,60312,Pine
+039,63400,Randolph
+039,64600,Richmond
+039,65440,Rockdale
+039,65960,Rome
+039,67088,Sadsbury
+039,67120,Saegertown
+039,72472,South Shenango
+039,72688,Sparta
+039,72704,Spartansburg
+039,72840,Spring
+039,72872,Springboro
+039,74016,Steuben
+039,75160,Summerhill
+039,75200,Summit
+039,76904,Titusville
+039,77232,Townville
+039,77616,Troy
+039,78304,Union
+039,79912,Venango
+039,79920,Venango
+039,80000,Vernon
+039,81736,Wayne
+039,82944,West Fallowfield
+039,83480,West Mead
+039,84008,West Shenango
+039,86160,Woodcock
+039,86168,Woodcock
+041,11000,Camp Hill
+041,11272,Carlisle
+041,15920,Cooke
+041,19144,Dickinson
+041,21680,East Pennsboro
+041,32296,Hampden
+041,35672,Hopewell
+041,42648,Lemoyne
+041,44832,Lower Allen
+041,44904,Lower Frankford
+041,44984,Lower Mifflin
+041,48376,Mechanicsburg
+041,49072,Middlesex
+041,50472,Monroe
+041,51592,Mount Holly Springs
+041,53344,Newburg
+041,53464,New Cumberland
+041,54320,Newville
+041,55216,North Middleton
+041,55248,North Newton
+041,58824,Penn
+041,70352,Shippensburg
+041,70360,Shippensburg
+041,70384,Shiremanstown
+041,70792,Silver Spring
+041,71904,Southampton
+041,72336,South Middleton
+041,72384,South Newton
+041,78736,Upper Allen
+041,79032,Upper Frankford
+041,79152,Upper Mifflin
+041,83800,West Pennsboro
+041,86528,Wormleysburg
+043,05856,Berrysburg
+043,15640,Conewago
+043,18272,Dauphin
+043,18936,Derry
+043,21208,East Hanover
+043,23024,Elizabethville
+043,30600,Gratz
+043,32032,Halifax
+043,32040,Halifax
+043,32800,Harrisburg
+043,34664,Highspire
+043,36232,Hummelstown
+043,37368,Jackson
+043,37864,Jefferson
+043,44464,Londonderry
+043,45056,Lower Paxton
+043,45120,Lower Swatara
+043,45592,Lykens
+043,45600,Lykens
+043,49040,Middle Paxton
+043,49128,Middletown
+043,49264,Mifflin
+043,49680,Millersburg
+043,58504,Paxtang
+043,58712,Penbrook
+043,60264,Pillow
+043,63928,Reed
+043,66560,Royalton
+043,66744,Rush
+043,72200,South Hanover
+043,73888,Steelton
+043,75528,Susquehanna
+043,75672,Swatara
+043,79216,Upper Paxton
+043,81216,Washington
+043,81744,Wayne
+043,83128,West Hanover
+043,84976,Wiconisco
+043,85232,Williams
+043,85320,Williamstown
+045,00676,Aldan
+045,03336,Aston
+045,06024,Bethel
+045,09080,Brookhaven
+045,12442,Chadds Ford
+045,13208,Chester
+045,13212,Chester
+045,13232,Chester Heights
+045,14264,Clifton Heights
+045,15232,Collingdale
+045,15432,Colwyn
+045,15488,Concord
+045,18152,Darby
+045,18160,Darby
+045,21384,East Lansdowne
+045,22296,Eddystone
+045,22584,Edgmont
+045,26408,Folcroft
+045,29720,Glenolden
+045,33144,Haverford
+045,41440,Lansdowne
+045,44888,Lower Chichester
+045,47344,Marcus Hook
+045,47616,Marple
+045,48480,Media
+045,49136,Middletown
+045,49504,Millbourne
+045,51176,Morton
+045,53104,Nether Providence
+045,54224,Newtown
+045,55664,Norwood
+045,58176,Parkside
+045,62792,Prospect Park
+045,63264,Radnor
+045,64800,Ridley
+045,64832,Ridley Park
+045,66192,Rose Valley
+045,66928,Rutledge
+045,69752,Sharon Hill
+045,73032,Springfield
+045,75648,Swarthmore
+045,76576,Thornbury
+045,76792,Tinicum
+045,77288,Trainer
+045,78712,Upland
+045,78776,Upper Chichester
+045,79000,Upper Darby
+045,79248,Upper Providence
+045,86968,Yeadon
+047,05576,Benezette
+047,27088,Fox
+047,34464,Highland
+047,35816,Horton
+047,37760,Jay
+047,38248,Johnsonburg
+047,38368,Jones
+047,49888,Millstone
+047,64784,Ridgway
+047,64792,Ridgway
+047,67344,St. Marys
+047,72928,Spring Creek
+049,00000,County subdivisions not defined
+049,00628,Albion
+049,02336,Amity
+049,15504,Concord
+049,15736,Conneaut
+049,16296,Corry
+049,16960,Cranesville
+049,22608,Edinboro
+049,22960,Elgin
+049,23088,Elk Creek
+049,24000,Erie
+049,24864,Fairview
+049,27392,Franklin
+049,29232,Girard
+049,29240,Girard
+049,30936,Greene
+049,31008,Greenfield
+049,32520,Harborcreek
+049,40960,Lake City
+049,41984,Lawrence Park
+049,42208,LeBoeuf
+049,46216,McKean
+049,46224,McKean
+049,49548,Millcreek
+049,49936,Mill Village
+049,54952,North East
+049,54960,North East
+049,61168,Platea
+049,73048,Springfield
+049,75208,Summit
+049,78312,Union
+049,78448,Union City
+049,79928,Venango
+049,81224,Washington
+049,81456,Waterford
+049,81472,Waterford
+049,81648,Wattsburg
+049,81760,Wayne
+049,82344,Wesleyville
+051,05288,Belle Vernon
+051,09432,Brownsville
+051,09434,Brownsville
+051,10152,Bullskin
+051,15776,Connellsville
+051,15784,Connellsville
+051,18360,Dawson
+051,20216,Dunbar
+051,20224,Dunbar
+051,24336,Everson
+051,24536,Fairchance
+051,25456,Fayette City
+051,27400,Franklin
+051,28792,Georges
+051,28856,German
+051,33896,Henry Clay
+051,37872,Jefferson
+051,45144,Lower Tyrone
+051,45560,Luzerne
+051,47560,Markleysburg
+051,48000,Masontown
+051,48616,Menallen
+051,53504,Newell
+051,54392,Nicholson
+051,55464,North Union
+051,56408,Ohiopyle
+051,59464,Perry
+051,59520,Perryopolis
+051,61864,Point Marion
+051,63904,Redstone
+051,67640,Saltlick
+051,69336,Seven Springs
+051,71320,Smithfield
+051,72080,South Connellsville
+051,72544,South Union
+051,73064,Springfield
+051,73240,Springhill
+051,74080,Stewart
+051,78528,Uniontown
+051,79344,Upper Tyrone
+051,79768,Vanderbilt
+051,81232,Washington
+051,84344,Wharton
+053,04224,Barnett
+053,30808,Green
+053,32704,Harmony
+053,34240,Hickory
+053,35992,Howe
+053,38016,Jenks
+053,39760,Kingsley
+053,76848,Tionesta
+053,76864,Tionesta
+055,02696,Antrim
+055,12536,Chambersburg
+055,25176,Fannett
+055,30896,Greencastle
+055,30944,Greene
+055,31720,Guilford
+055,32152,Hamilton
+055,42888,Letterkenny
+055,45496,Lurgan
+055,48704,Mercersburg
+055,48888,Metal
+055,50544,Mont Alto
+055,50616,Montgomery
+055,57112,Orrstown
+055,59600,Peters
+055,63200,Quincy
+055,67400,St. Thomas
+055,70352,Shippensburg
+055,71912,Southampton
+055,80992,Warren
+055,81240,Washington
+055,81824,Waynesboro
+057,03704,Ayr
+057,05144,Belfast
+057,06032,Bethel
+057,09568,Brush Creek
+057,20112,Dublin
+057,43200,Licking Creek
+057,46000,McConnellsburg
+057,76176,Taylor
+057,76488,Thompson
+057,76984,Todd
+057,78320,Union
+057,79644,Valley-Hi
+057,82152,Wells
+059,00740,Aleppo
+059,11328,Carmichaels
+059,12032,Center
+059,13896,Clarksville
+059,17648,Cumberland
+059,20296,Dunkard
+059,27408,Franklin
+059,27800,Freeport
+059,29152,Gilmore
+059,30640,Gray
+059,30952,Greene
+059,31192,Greensboro
+059,37376,Jackson
+059,37880,Jefferson
+059,37888,Jefferson
+059,50400,Monongahela
+059,50992,Morgan
+059,51064,Morris
+059,59472,Perry
+059,64432,Rices Landing
+059,64512,Richhill
+059,73248,Springhill
+059,81248,Washington
+059,81768,Wayne
+059,81832,Waynesburg
+059,84608,Whiteley
+061,00756,Alexandria
+061,04288,Barree
+061,06560,Birmingham
+061,08128,Brady
+061,08896,Broad Top City
+061,11208,Carbon
+061,11600,Cass
+061,11632,Cassville
+061,13944,Clay
+061,14640,Coalmont
+061,17280,Cromwell
+061,20120,Dublin
+061,20152,Dudley
+061,27416,Franklin
+061,33808,Henderson
+061,35688,Hopewell
+061,36368,Huntingdon
+061,37384,Jackson
+061,38608,Juniata
+061,43424,Lincoln
+061,44344,Logan
+061,47248,Mapleton
+061,47544,Marklesburg
+061,49552,Mill Creek
+061,49624,Miller
+061,51080,Morris
+061,51984,Mount Union
+061,56808,Oneida
+061,56928,Orbisonia
+061,58832,Penn
+061,59616,Petersburg
+061,62160,Porter
+061,65496,Rockhill
+061,67632,Saltillo
+061,69456,Shade Gap
+061,70400,Shirley
+061,70408,Shirleysburg
+061,71328,Smithfield
+061,73072,Springfield
+061,73488,Spruce Creek
+061,76312,Tell
+061,76632,Three Springs
+061,77000,Todd
+061,78328,Union
+061,80560,Walker
+061,81104,Warriors Mark
+061,82352,West
+061,86080,Wood
+063,03032,Armagh
+063,03064,Armstrong
+063,04056,Banks
+063,06752,Black Lick
+063,06904,Blairsville
+063,09624,Brush Valley
+063,10104,Buffington
+063,10352,Burrell
+063,11120,Canoe
+063,12040,Center
+063,13072,Cherryhill
+063,13120,Cherry Tree
+063,14520,Clymer
+063,15560,Conemaugh
+063,17024,Creekside
+063,21456,East Mahoning
+063,22048,East Wheatfield
+063,24040,Ernest
+063,29512,Glen Campbell
+063,30416,Grant
+063,30816,Green
+063,35408,Homer City
+063,36816,Indiana
+063,47472,Marion Center
+063,50624,Montgomery
+063,55184,North Mahoning
+063,60320,Pine
+063,61632,Plumville
+063,63584,Rayne
+063,67648,Saltsburg
+063,70040,Shelocta
+063,71256,Smicksburg
+063,72304,South Mahoning
+063,81256,Washington
+063,83416,West Mahoning
+063,84184,West Wheatfield
+063,84472,White
+063,87160,Young
+065,04240,Barnett
+065,04728,Beaver
+065,05200,Bell
+065,06344,Big Run
+065,08960,Brockway
+065,09224,Brookville
+065,14408,Clover
+065,16304,Corsica
+065,22872,Eldred
+065,25136,Falls Creek
+065,28592,Gaskill
+065,33448,Heath
+065,33816,Henderson
+065,40304,Knox
+065,45888,McCalmont
+065,56712,Oliver
+065,59480,Perry
+065,60368,Pine Creek
+065,61920,Polk
+065,62176,Porter
+065,62920,Punxsutawney
+065,64376,Reynoldsville
+065,64960,Ringgold
+065,66032,Rose
+065,71632,Snyder
+065,75168,Summerville
+065,75888,Sykesville
+065,76744,Timblin
+065,78336,Union
+065,81120,Warsaw
+065,81264,Washington
+065,85840,Winslow
+065,86568,Worthville
+065,87168,Young
+067,04560,Beale
+067,18680,Delaware
+067,25440,Fayette
+067,25648,Fermanagh
+067,31424,Greenwood
+067,40752,Lack
+067,49272,Mifflin
+067,49304,Mifflintown
+067,49392,Milford
+067,50480,Monroe
+067,62304,Port Royal
+067,73504,Spruce Hill
+067,75536,Susquehanna
+067,76536,Thompsontown
+067,77824,Turbett
+067,77952,Tuscarora
+067,80568,Walker
+069,02832,Archbald
+069,05696,Benton
+069,06928,Blakely
+069,11232,Carbondale
+069,11240,Carbondale
+069,13864,Clarks Green
+069,13880,Clarks Summit
+069,14256,Clifton
+069,16664,Covington
+069,18088,Dalton
+069,19160,Dickson City
+069,20352,Dunmore
+069,23336,Elmhurst
+069,25560,Fell
+069,29504,Glenburn
+069,31016,Greenfield
+069,37896,Jefferson
+069,38096,Jermyn
+069,38160,Jessup
+069,41504,La Plume
+069,46480,Madison
+069,48176,Mayfield
+069,50880,Moosic
+069,51208,Moscow
+069,54136,Newton
+069,54680,North Abington
+069,56576,Old Forge
+069,56792,Olyphant
+069,63432,Ransom
+069,65224,Roaring Brook
+069,68400,Scott
+069,69000,Scranton
+069,71872,South Abington
+069,72896,Spring Brook
+069,76184,Taylor
+069,76601,Thornhurst
+069,76648,Throop
+069,79792,Vandling
+069,81668,Waverly
+069,82360,West Abington
+071,00364,Adamstown
+071,00540,Akron
+071,04376,Bart
+071,08352,Brecknock
+071,10704,Caernarvon
+071,13512,Christiana
+071,13960,Clay
+071,15056,Colerain
+071,15384,Columbia
+071,15592,Conestoga
+071,15824,Conoy
+071,18888,Denver
+071,20032,Drumore
+071,20688,Earl
+071,20984,East Cocalico
+071,21032,East Donegal
+071,21040,East Drumore
+071,21072,East Earl
+071,21232,East Hempfield
+071,21344,East Lampeter
+071,21688,East Petersburg
+071,22336,Eden
+071,23008,Elizabeth
+071,23016,Elizabethtown
+071,23832,Ephrata
+071,23840,Ephrata
+071,28168,Fulton
+071,41216,Lancaster
+071,41224,Lancaster
+071,42080,Leacock
+071,43816,Lititz
+071,43832,Little Britain
+071,46888,Manheim
+071,46896,Manheim
+071,46992,Manor
+071,47424,Marietta
+071,47824,Martic
+071,49728,Millersville
+071,51656,Mount Joy
+071,51664,Mount Joy
+071,52016,Mountville
+071,53696,New Holland
+071,57848,Paradise
+071,58840,Penn
+071,59360,Pequea
+071,62832,Providence
+071,63064,Quarryville
+071,63440,Rapho
+071,67096,Sadsbury
+071,67568,Salisbury
+071,74712,Strasburg
+071,74720,Strasburg
+071,76400,Terre Hill
+071,79080,Upper Leacock
+071,81168,Warwick
+071,82728,West Cocalico
+071,82816,West Donegal
+071,82824,West Earl
+071,83152,West Hempfield
+071,83256,West Lampeter
+073,05936,Bessemer
+073,23280,Ellport
+073,23304,Ellwood City
+073,23768,Enon Valley
+073,34248,Hickory
+073,43824,Little Beaver
+073,46648,Mahoning
+073,53064,Neshannock
+073,53184,New Beaver
+073,53368,New Castle
+073,54352,New Wilmington
+073,54768,North Beaver
+073,59488,Perry
+073,61104,Plain Grove
+073,62904,Pulaski
+073,68408,Scott
+073,70080,Shenango
+073,71200,Slippery Rock
+073,71620,S.N.P.J.
+073,72376,South New Castle
+073,76192,Taylor
+073,78368,Union
+073,80368,Volant
+073,80880,Wampum
+073,81272,Washington
+073,81776,Wayne
+073,85504,Wilmington
+075,02600,Annville
+075,06040,Bethel
+075,14160,Cleona
+075,14944,Cold Spring
+075,16256,Cornwall
+075,21224,East Hanover
+075,33608,Heidelberg
+075,37392,Jackson
+075,38400,Jonestown
+075,42168,Lebanon
+075,49560,Millcreek
+075,51568,Mount Gretna
+075,52488,Myerstown
+075,54720,North Annville
+075,54928,North Cornwall
+075,55160,North Lebanon
+075,55176,North Londonderry
+075,57720,Palmyra
+075,64560,Richland
+075,71928,South Annville
+075,72288,South Lebanon
+075,72296,South Londonderry
+075,75680,Swatara
+075,78376,Union
+075,82752,West Cornwall
+075,83312,West Lebanon
+077,00660,Alburtis
+077,02000,Allentown
+077,06088,Bethlehem
+077,11720,Catasauqua
+077,16056,Coopersburg
+077,16128,Coplay
+077,23584,Emmaus
+077,27008,Fountain Hill
+077,32400,Hanover
+077,33616,Heidelberg
+077,44952,Lower Macungie
+077,44992,Lower Milford
+077,45168,Lowhill
+077,45656,Lynn
+077,46392,Macungie
+077,55576,North Whitehall
+077,67576,Salisbury
+077,71144,Slatington
+077,72632,South Whitehall
+077,79104,Upper Macungie
+077,79160,Upper Milford
+077,79288,Upper Saucon
+077,81280,Washington
+077,82064,Weisenberg
+077,84528,Whitehall
+079,03272,Ashley
+079,03640,Avoca
+079,04592,Bear Creek
+079,04599,Bear Creek Village
+079,06672,Black Creek
+079,09760,Buck
+079,10480,Butler
+079,15888,Conyngham
+079,15904,Conyngham
+079,16568,Courtdale
+079,18048,Dallas
+079,18056,Dallas
+079,18868,Dennison
+079,19616,Dorrance
+079,20424,Dupont
+079,20512,Duryea
+079,22672,Edwardsville
+079,24392,Exeter
+079,24400,Exeter
+079,24752,Fairmount
+079,24888,Fairview
+079,26880,Forty Fort
+079,26928,Foster
+079,27424,Franklin
+079,27744,Freeland
+079,32416,Hanover
+079,33000,Harveys Lake
+079,33376,Hazle
+079,33408,Hazleton
+079,35192,Hollenback
+079,36152,Hughestown
+079,36296,Hunlock
+079,36432,Huntington
+079,37400,Jackson
+079,37792,Jeddo
+079,37984,Jenkins
+079,39784,Kingston
+079,39792,Kingston
+079,40848,Laflin
+079,40920,Lake
+079,41608,Larksville
+079,41848,Laurel Run
+079,42504,Lehman
+079,45568,Luzerne
+079,52584,Nanticoke
+079,52984,Nescopeck
+079,52992,Nescopeck
+079,53448,New Columbus
+079,53960,Newport
+079,55752,Nuangola
+079,59054,Penn Lake Park
+079,61048,Pittston
+079,61056,Pittston
+079,61120,Plains
+079,61648,Plymouth
+079,61656,Plymouth
+079,62712,Pringle
+079,64424,Rice
+079,66272,Ross
+079,67456,Salem
+079,70224,Shickshinny
+079,71216,Slocum
+079,75064,Sugarloaf
+079,75072,Sugar Notch
+079,75832,Swoyersville
+079,78384,Union
+079,81080,Warrior Run
+079,83136,West Hazleton
+079,83856,West Pittston
+079,84272,West Wyoming
+079,84552,White Haven
+079,85152,Wilkes-Barre
+079,85160,Wilkes-Barre
+079,86584,Wright
+079,86856,Wyoming
+079,86952,Yatesville
+081,02656,Anthony
+081,03072,Armstrong
+081,04424,Bastress
+081,08136,Brady
+081,09280,Brown
+081,11560,Cascade
+081,14336,Clinton
+081,14872,Cogan House
+081,17696,Cummings
+081,20144,Duboistown
+081,22880,Eldred
+081,24592,Fairfield
+081,27432,Franklin
+081,28352,Gamble
+081,33944,Hepburn
+081,36160,Hughesville
+081,37408,Jackson
+081,38128,Jersey Shore
+081,38448,Jordan
+081,42944,Lewis
+081,43352,Limestone
+081,45224,Loyalsock
+081,45584,Lycoming
+081,46184,McHenry
+081,46208,McIntyre
+081,46352,McNett
+081,49280,Mifflin
+081,49568,Mill Creek
+081,50632,Montgomery
+081,50720,Montoursville
+081,50936,Moreland
+081,52264,Muncy
+081,52280,Muncy
+081,52288,Muncy Creek
+081,54504,Nippenose
+081,56608,Old Lycoming
+081,58848,Penn
+081,60128,Piatt
+081,60136,Picture Rocks
+081,60328,Pine
+081,61640,Plunketts Creek
+081,62184,Porter
+081,67616,Salladasburg
+081,70552,Shrewsbury
+081,72648,South Williamsport
+081,75544,Susquehanna
+081,79024,Upper Fairfield
+081,81288,Washington
+081,81576,Watson
+081,85312,Williamsport
+081,85984,Wolf
+081,86456,Woodward
+083,02576,Annin
+083,08040,Bradford
+083,08048,Bradford
+083,12408,Ceres
+083,16352,Corydon
+083,22888,Eldred
+083,22896,Eldred
+083,26936,Foster
+083,32168,Hamilton
+083,32232,Hamlin
+083,38688,Kane
+083,38912,Keating
+083,40808,Lafayette
+083,42984,Lewis Run
+083,43096,Liberty
+083,51632,Mount Jewett
+083,55632,Norwich
+083,57312,Otto
+083,62088,Port Allegany
+083,69304,Sergeant
+083,71248,Smethport
+083,84312,Wetmore
+085,13832,Clark
+085,15992,Coolspring
+085,18536,Deer Creek
+085,18688,Delaware
+085,21336,East Lackawannock
+085,24904,Fairview
+085,25360,Farrell
+085,25912,Findley
+085,27688,Fredonia
+085,27824,French Creek
+085,30968,Greene
+085,31328,Greenville
+085,31656,Grove City
+085,33784,Hempfield
+085,34064,Hermitage
+085,37416,Jackson
+085,37496,Jackson Center
+085,37696,Jamestown
+085,37904,Jefferson
+085,40760,Lackawannock
+085,40928,Lake
+085,43104,Liberty
+085,48696,Mercer
+085,49576,Mill Creek
+085,53768,New Lebanon
+085,54304,New Vernon
+085,57304,Otter Creek
+085,59496,Perry
+085,60336,Pine
+085,63008,Pymatuning
+085,67472,Salem
+085,67816,Sandy Creek
+085,67848,Sandy Lake
+085,67856,Sandy Lake
+085,69720,Sharon
+085,69800,Sharpsville
+085,69936,Sheakleyville
+085,70096,Shenango
+085,72440,South Pymatuning
+085,73080,Springfield
+085,74288,Stoneboro
+085,75008,Sugar Grove
+085,83496,West Middlesex
+085,83976,West Salem
+085,85512,Wilmington
+085,85992,Wolf Creek
+085,86552,Worth
+087,03040,Armagh
+087,08304,Bratton
+087,09288,Brown
+087,10256,Burnham
+087,18464,Decatur
+087,18944,Derry
+087,30480,Granville
+087,38640,Juniata Terrace
+087,40016,Kistler
+087,43000,Lewistown
+087,46400,McVeytown
+087,48664,Menno
+087,54160,Newton Hamilton
+087,56720,Oliver
+087,78392,Union
+087,81784,Wayne
+089,04320,Barrett
+089,13328,Chestnuthill
+089,15960,Coolbaugh
+089,18736,Delaware Water Gap
+089,21872,East Stroudsburg
+089,22904,Eldred
+089,32176,Hamilton
+089,37424,Jackson
+089,49080,Middle Smithfield
+089,51912,Mount Pocono
+089,57856,Paradise
+089,61728,Pocono
+089,61928,Polk
+089,62632,Price
+089,66280,Ross
+089,71344,Smithfield
+089,74880,Stroud
+089,74888,Stroudsburg
+089,76960,Tobyhanna
+089,77776,Tunkhannock
+091,00156,Abington
+091,02264,Ambler
+091,08568,Bridgeport
+091,09696,Bryn Athyn
+091,12968,Cheltenham
+091,15192,Collegeville
+091,15848,Conshohocken
+091,19672,Douglass
+091,21200,East Greenville
+091,21600,East Norriton
+091,27280,Franconia
+091,31088,Green Lane
+091,33088,Hatboro
+091,33112,Hatfield
+091,33120,Hatfield
+091,35808,Horsham
+091,38000,Jenkintown
+091,41432,Lansdale
+091,43312,Limerick
+091,44912,Lower Frederick
+091,44920,Lower Gwynedd
+091,44976,Lower Merion
+091,45008,Lower Moreland
+091,45072,Lower Pottsgrove
+091,45080,Lower Providence
+091,45096,Lower Salford
+091,47592,Marlborough
+091,50640,Montgomery
+091,52664,Narberth
+091,53664,New Hanover
+091,54656,Norristown
+091,55512,North Wales
+091,59120,Pennsburg
+091,59392,Perkiomen
+091,61664,Plymouth
+091,62416,Pottstown
+091,63808,Red Hill
+091,65568,Rockledge
+091,66576,Royersford
+091,67528,Salford
+091,68328,Schwenksville
+091,71016,Skippack
+091,71856,Souderton
+091,73088,Springfield
+091,76304,Telford
+091,77152,Towamencin
+091,77304,Trappe
+091,79008,Upper Dublin
+091,79040,Upper Frederick
+091,79056,Upper Gwynedd
+091,79064,Upper Hanover
+091,79136,Upper Merion
+091,79176,Upper Moreland
+091,79240,Upper Pottsgrove
+091,79256,Upper Providence
+091,79280,Upper Salford
+091,82736,West Conshohocken
+091,83696,West Norriton
+091,83912,West Pottsgrove
+091,84624,Whitemarsh
+091,84888,Whitpain
+091,86496,Worcester
+093,02664,Anthony
+093,16048,Cooper
+093,18136,Danville
+093,18952,Derry
+093,43112,Liberty
+093,43360,Limestone
+093,46656,Mahoning
+093,48152,Mayberry
+093,79552,Valley
+093,81424,Washingtonville
+093,83144,West Hemlock
+095,00948,Allen
+095,04032,Bangor
+095,04432,Bath
+095,06088,Bethlehem
+095,06096,Bethlehem
+095,10400,Bushkill
+095,12656,Chapman
+095,20736,East Allen
+095,20776,East Bangor
+095,21648,Easton
+095,26728,Forks
+095,27760,Freemansburg
+095,29568,Glendon
+095,32432,Hanover
+095,33744,Hellertown
+095,42424,Lehigh
+095,45016,Lower Mount Bethel
+095,45024,Lower Nazareth
+095,45104,Lower Saucon
+095,50824,Moore
+095,52808,Nazareth
+095,54696,Northampton
+095,54872,North Catasauqua
+095,57672,Palmer
+095,58696,Pen Argyl
+095,61088,Plainfield
+095,62264,Portland
+095,66168,Roseto
+095,74232,Stockertown
+095,76144,Tatamy
+095,79184,Upper Mount Bethel
+095,79192,Upper Nazareth
+095,80800,Walnutport
+095,81296,Washington
+095,82832,West Easton
+095,85256,Williams
+095,85592,Wilson
+095,85664,Wind Gap
+097,14536,Coal
+097,18696,Delaware
+097,20928,East Cameron
+097,20976,East Chillisquaque
+097,34080,Herndon
+097,37432,Jackson
+097,38456,Jordan
+097,40584,Kulpmont
+097,42952,Lewis
+097,43912,Little Mahanoy
+097,44856,Lower Augusta
+097,44960,Lower Mahanoy
+097,46120,McEwensville
+097,47480,Marion Heights
+097,50016,Milton
+097,51496,Mount Carmel
+097,51504,Mount Carmel
+097,55456,Northumberland
+097,61832,Point
+097,63328,Ralpho
+097,65112,Riverside
+097,65472,Rockefeller
+097,66752,Rush
+097,69600,Shamokin
+097,69608,Shamokin
+097,71688,Snydertown
+097,75304,Sunbury
+097,77830,Turbot
+097,77832,Turbotville
+097,78744,Upper Augusta
+097,79112,Upper Mahanoy
+097,81304,Washington
+097,81616,Watsontown
+097,82680,West Cameron
+097,82712,West Chillisquaque
+097,87280,Zerbe
+099,06824,Blain
+099,07040,Bloomfield
+099,10008,Buffalo
+099,11416,Carroll
+099,12360,Centre
+099,20240,Duncannon
+099,31440,Greenwood
+099,36000,Howe
+099,37440,Jackson
+099,38616,Juniata
+099,41272,Landisburg
+099,43968,Liverpool
+099,43976,Liverpool
+099,47968,Marysville
+099,49632,Miller
+099,49720,Millerstown
+099,53320,New Buffalo
+099,53968,Newport
+099,54968,Northeast Madison
+099,56728,Oliver
+099,58856,Penn
+099,66976,Rye
+099,68032,Saville
+099,72624,Southwest Madison
+099,72848,Spring
+099,76920,Toboyne
+099,77960,Tuscarora
+099,78184,Tyrone
+099,81640,Watts
+099,84368,Wheatfield
+101,60000,Philadelphia
+103,07088,Blooming Grove
+103,18704,Delaware
+103,19272,Dingman
+103,30976,Greene
+103,40776,Lackawaxen
+103,42512,Lehman
+103,48048,Matamoras
+103,49400,Milford
+103,49408,Milford
+103,57728,Palmyra
+103,62192,Porter
+103,70496,Shohola
+103,82928,Westfall
+105,00108,Abbott
+105,00836,Allegany
+105,03576,Austin
+105,06432,Bingham
+105,13760,Clara
+105,16448,Coudersport
+105,24184,Eulalia
+105,28280,Galeton
+105,28760,Genesee
+105,32848,Harrison
+105,33512,Hebron
+105,33568,Hector
+105,35400,Homer
+105,38920,Keating
+105,57280,Oswayo
+105,57288,Oswayo
+105,60200,Pike
+105,61400,Pleasant Valley
+105,62072,Portage
+105,66416,Roulette
+105,69736,Sharon
+105,70304,Shinglehouse
+105,74072,Stewardson
+105,75224,Summit
+105,75720,Sweden
+105,75952,Sylvania
+105,78240,Ulysses
+105,78248,Ulysses
+105,82568,West Branch
+105,84360,Wharton
+107,03264,Ashland
+107,03488,Auburn
+107,04352,Barry
+107,07336,Blythe
+107,08200,Branch
+107,10488,Butler
+107,11608,Cass
+107,14600,Coaldale
+107,17152,Cressona
+107,18576,Deer Lake
+107,18672,Delano
+107,20880,East Brunswick
+107,21616,East Norwegian
+107,21952,East Union
+107,22912,Eldred
+107,26944,Foster
+107,27232,Frackville
+107,27248,Frailey
+107,29088,Gilberton
+107,29264,Girardville
+107,30128,Gordon
+107,33584,Hegins
+107,36072,Hubley
+107,40096,Kline
+107,41264,Landingville
+107,45824,McAdoo
+107,46584,Mahanoy
+107,46592,Mahanoy City
+107,48448,Mechanicsville
+107,49048,Middleport
+107,50088,Minersville
+107,51488,Mount Carbon
+107,53376,New Castle
+107,53944,New Philadelphia
+107,54016,New Ringgold
+107,55192,North Manheim
+107,55472,North Union
+107,55624,Norwegian
+107,57184,Orwigsburg
+107,57752,Palo Alto
+107,60456,Pine Grove
+107,60464,Pine Grove
+107,62128,Port Carbon
+107,62136,Port Clinton
+107,62200,Porter
+107,62432,Pottsville
+107,64088,Reilly
+107,65000,Ringtown
+107,66760,Rush
+107,66944,Ryan
+107,67224,St. Clair
+107,68304,Schuylkill
+107,68312,Schuylkill Haven
+107,70056,Shenandoah
+107,72312,South Manheim
+107,76032,Tamaqua
+107,77184,Tower City
+107,77392,Tremont
+107,77400,Tremont
+107,78400,Union
+107,79120,Upper Mahantongo
+107,80576,Walker
+107,81312,Washington
+107,81792,Wayne
+107,82632,West Brunswick
+107,83408,West Mahanoy
+107,83792,West Penn
+109,00316,Adams
+109,04736,Beaver
+109,04848,Beavertown
+109,12060,Center
+109,12672,Chapman
+109,27440,Franklin
+109,27696,Freeburg
+109,37448,Jackson
+109,45992,McClure
+109,48960,Middleburg
+109,49016,Middlecreek
+109,50488,Monroe
+109,58864,Penn
+109,59504,Perry
+109,69216,Selinsgrove
+109,69616,Shamokin Dam
+109,72856,Spring
+109,78408,Union
+109,81320,Washington
+109,82464,West Beaver
+109,83808,West Perry
+111,00396,Addison
+111,00404,Addison
+111,00876,Allegheny
+111,05648,Benson
+111,05776,Berlin
+111,06640,Black
+111,07712,Boswell
+111,09256,Brothersvalley
+111,10808,Callimont
+111,11624,Casselman
+111,12296,Central City
+111,15568,Conemaugh
+111,15680,Confluence
+111,23168,Elk Lick
+111,24680,Fairhope
+111,28520,Garrett
+111,31336,Greenville
+111,35608,Hooversville
+111,36888,Indian Lake
+111,37920,Jefferson
+111,38032,Jenner
+111,38048,Jennerstown
+111,41568,Larimer
+111,43440,Lincoln
+111,45136,Lower Turkeyfoot
+111,48912,Meyersdale
+111,49024,Middlecreek
+111,49416,Milford
+111,53168,New Baltimore
+111,53416,New Centerville
+111,54704,Northampton
+111,56352,Ogle
+111,57544,Paint
+111,57552,Paint
+111,63144,Quemahoning
+111,65736,Rockwood
+111,67584,Salisbury
+111,69336,Seven Springs
+111,69448,Shade
+111,69680,Shanksville
+111,71776,Somerset
+111,71784,Somerset
+111,71920,Southampton
+111,74440,Stonycreek
+111,74672,Stoystown
+111,75232,Summit
+111,79336,Upper Turkeyfoot
+111,79424,Ursina
+111,82128,Wellersburg
+111,85632,Windber
+113,13000,Cherry
+113,15208,Colley
+113,18296,Davidson
+113,20528,Dushore
+113,20648,Eagles Mere
+113,23144,Elkland
+113,26736,Forks
+113,26760,Forksville
+113,27096,Fox
+113,34840,Hillsgrove
+113,41512,Laporte
+113,41520,Laporte
+113,70560,Shrewsbury
+115,02712,Apolacon
+115,02792,Ararat
+115,03496,Auburn
+115,08648,Bridgewater
+115,09128,Brooklyn
+115,13504,Choconut
+115,14224,Clifford
+115,19264,Dimock
+115,26560,Forest City
+115,26648,Forest Lake
+115,27448,Franklin
+115,27968,Friendsville
+115,29024,Gibson
+115,30728,Great Bend
+115,30736,Great Bend
+115,32080,Hallstead
+115,32568,Harford
+115,32720,Harmony
+115,34096,Herrick
+115,35624,Hop Bottom
+115,37464,Jackson
+115,38168,Jessup
+115,41336,Lanesboro
+115,41656,Lathrop
+115,42760,Lenox
+115,43120,Liberty
+115,43928,Little Meadows
+115,49152,Middletown
+115,50736,Montrose
+115,53880,New Milford
+115,53888,New Milford
+115,56008,Oakland
+115,56016,Oakland
+115,66776,Rush
+115,70776,Silver Lake
+115,73440,Springville
+115,75568,Susquehanna Depot
+115,76496,Thompson
+115,76504,Thompson
+115,78456,Union Dale
+117,07152,Bloss
+117,07160,Blossburg
+117,09072,Brookfield
+117,12728,Charleston
+117,12880,Chatham
+117,14528,Clymer
+117,16680,Covington
+117,18552,Deerfield
+117,18760,Delmar
+117,20232,Duncan
+117,23056,Elk
+117,23152,Elkland
+117,25296,Farmington
+117,28264,Gaines
+117,32192,Hamilton
+117,37472,Jackson
+117,40360,Knoxville
+117,41960,Lawrence
+117,42016,Lawrenceville
+117,43128,Liberty
+117,43136,Liberty
+117,47080,Mansfield
+117,48968,Middlebury
+117,51096,Morris
+117,52960,Nelson
+117,57224,Osceola
+117,62960,Putnam
+117,64624,Richmond
+117,66232,Roseville
+117,66912,Rutland
+117,70344,Shippen
+117,75104,Sullivan
+117,76808,Tioga
+117,76824,Tioga
+117,78416,Union
+117,80936,Ward
+117,82160,Wellsboro
+117,82968,Westfield
+117,82976,Westfield
+119,10016,Buffalo
+119,20888,East Buffalo
+119,31480,Gregg
+119,32936,Hartleton
+119,32952,Hartley
+119,39136,Kelly
+119,42960,Lewis
+119,42976,Lewisburg
+119,43368,Limestone
+119,49288,Mifflinburg
+119,53200,New Berlin
+119,78424,Union
+119,82640,West Buffalo
+119,84496,White Deer
+121,00884,Allegheny
+121,04136,Barkeyville
+121,11080,Canal
+121,13136,Cherrytree
+121,14344,Clinton
+121,14376,Clintonville
+121,16080,Cooperstown
+121,16232,Cornplanter
+121,16944,Cranberry
+121,23568,Emlenton
+121,27456,Franklin
+121,27832,Frenchcreek
+121,37200,Irwin
+121,37480,Jackson
+121,50048,Mineral
+121,56024,Oakland
+121,56456,Oil City
+121,56480,Oil Creek
+121,60472,Pinegrove
+121,61512,Pleasantville
+121,61552,Plum
+121,61936,Polk
+121,62544,President
+121,64568,Richland
+121,65560,Rockland
+121,66440,Rouseville
+121,67824,Sandycreek
+121,69016,Scrubgrass
+121,75000,Sugarcreek
+121,79472,Utica
+121,80168,Victory
+123,04608,Bear Lake
+123,09024,Brokenstraw
+123,13056,Cherry Grove
+123,13776,Clarendon
+123,15408,Columbus
+123,15672,Conewango
+123,18560,Deerfield
+123,22920,Eldred
+123,23064,Elk
+123,25304,Farmington
+123,27736,Freehold
+123,29328,Glade
+123,43372,Limestone
+123,48272,Mead
+123,60480,Pine Grove
+123,61040,Pittsfield
+123,61208,Pleasant
+123,69992,Sheffield
+123,72600,Southwest
+123,72952,Spring Creek
+123,75024,Sugar Grove
+123,75032,Sugar Grove
+123,76696,Tidioute
+123,77512,Triumph
+123,81000,Warren
+123,81584,Watson
+123,87224,Youngsville
+125,00988,Allenport
+125,02384,Amwell
+125,04568,Beallsville
+125,05672,Bentleyville
+125,06840,Blaine
+125,10032,Buffalo
+125,10224,Burgettstown
+125,10768,California
+125,11152,Canonsburg
+125,11176,Canton
+125,11424,Carroll
+125,11800,Cecil
+125,12224,Centerville
+125,12704,Charleroi
+125,12848,Chartiers
+125,14000,Claysville
+125,14568,Coal Center
+125,14896,Cokeburg
+125,17314,Cross Creek
+125,18496,Deemston
+125,19464,Donegal
+125,19536,Donora
+125,20328,Dunlevy
+125,20808,East Bethlehem
+125,21144,East Finley
+125,22016,East Washington
+125,22800,Elco
+125,23296,Ellsworth
+125,25104,Fallowfield
+125,25944,Finleyville
+125,31082,Green Hills
+125,32440,Hanover
+125,35696,Hopewell
+125,35896,Houston
+125,36800,Independence
+125,37936,Jefferson
+125,44512,Long Branch
+125,46072,McDonald
+125,47400,Marianna
+125,49240,Midway
+125,50408,Monongahela
+125,51104,Morris
+125,51864,Mount Pleasant
+125,53496,New Eagle
+125,54800,North Bethlehem
+125,54888,North Charleroi
+125,55040,North Franklin
+125,55432,North Strabane
+125,55712,Nottingham
+125,59608,Peters
+125,65376,Robinson
+125,66016,Roscoe
+125,71288,Smith
+125,71792,Somerset
+125,72176,South Franklin
+125,72504,South Strabane
+125,72736,Speers
+125,74224,Stockdale
+125,78008,Twilight
+125,78432,Union
+125,81328,Washington
+125,82512,West Bethlehem
+125,82616,West Brownsville
+125,83000,West Finley
+125,83504,West Middletown
+125,83840,West Pike Run
+127,05784,Berlin
+127,05976,Bethany
+127,09824,Buckingham
+127,11056,Canaan
+127,13096,Cherry Ridge
+127,14352,Clinton
+127,18104,Damascus
+127,19864,Dreher
+127,20576,Dyberry
+127,33200,Hawley
+127,35520,Honesdale
+127,40936,Lake
+127,42176,Lebanon
+127,42432,Lehigh
+127,46856,Manchester
+127,51872,Mount Pleasant
+127,57000,Oregon
+127,57736,Palmyra
+127,58480,Paupack
+127,62600,Preston
+127,62744,Prompton
+127,67488,Salem
+127,68416,Scott
+127,72024,South Canaan
+127,73784,Starrucca
+127,73968,Sterling
+127,76424,Texas
+127,81712,Waymart
+129,00332,Adamsburg
+129,00892,Allegheny
+129,03088,Arnold
+129,03120,Arona
+129,03688,Avonmore
+129,05208,Bell
+129,07480,Bolivar
+129,15912,Cook
+129,18768,Delmont
+129,18960,Derry
+129,18968,Derry
+129,19472,Donegal
+129,19480,Donegal
+129,21304,East Huntingdon
+129,21976,East Vandergrift
+129,24432,Export
+129,24608,Fairfield
+129,31200,Greensburg
+129,33792,Hempfield
+129,36288,Hunker
+129,36592,Hyde Park
+129,37208,Irwin
+129,37784,Jeannette
+129,41680,Latrobe
+129,41834,Laurel Mountain
+129,43232,Ligonier
+129,43240,Ligonier
+129,44864,Lower Burrell
+129,45200,Loyalhanna
+129,46488,Madison
+129,47000,Manor
+129,50344,Monessen
+129,51880,Mount Pleasant
+129,51888,Mount Pleasant
+129,52432,Murrysville
+129,53160,New Alexandria
+129,53544,New Florence
+129,53736,New Kensington
+129,54104,New Stanton
+129,54776,North Belle Vernon
+129,55128,North Huntingdon
+129,55136,North Irwin
+129,56496,Oklahoma
+129,58872,Penn
+129,58880,Penn
+129,66376,Rostraver
+129,67240,St. Clair
+129,67496,Salem
+129,68432,Scottdale
+129,69368,Seward
+129,69392,Sewickley
+129,71424,Smithton
+129,72192,South Greensburg
+129,72256,South Huntingdon
+129,72616,Southwest Greensburg
+129,75584,Sutersville
+129,77272,Trafford
+129,78656,Unity
+129,78768,Upper Burrell
+129,79776,Vandergrift
+129,81336,Washington
+129,83328,West Leechburg
+129,83680,West Newton
+129,87208,Youngstown
+129,87232,Youngwood
+131,08176,Braintrim
+131,14360,Clinton
+131,22112,Eaton
+131,24408,Exeter
+131,24488,Factoryville
+131,25128,Falls
+131,26752,Forkston
+131,40744,Laceyville
+131,42616,Lemon
+131,48528,Mehoopany
+131,48856,Meshoppen
+131,48864,Meshoppen
+131,50496,Monroe
+131,54400,Nicholson
+131,54408,Nicholson
+131,54824,North Branch
+131,55232,Northmoreland
+131,55736,Noxen
+131,57408,Overfield
+131,77784,Tunkhannock
+131,77792,Tunkhannock
+131,81344,Washington
+131,85680,Windham
+133,11432,Carroll
+133,12584,Chanceford
+133,14832,Codorus
+133,15656,Conewago
+133,17416,Cross Roads
+133,18072,Dallastown
+133,18800,Delta
+133,19208,Dillsburg
+133,19696,Dover
+133,19704,Dover
+133,21296,East Hopewell
+133,21464,East Manchester
+133,21728,East Prospect
+133,24936,Fairview
+133,25408,Fawn
+133,25416,Fawn Grove
+133,25584,Felton
+133,27480,Franklin
+133,27576,Franklintown
+133,29760,Glen Rock
+133,30016,Goldsboro
+133,32056,Hallam
+133,32448,Hanover
+133,33624,Heidelberg
+133,33728,Hellam
+133,35704,Hopewell
+133,37488,Jackson
+133,37640,Jacobus
+133,37944,Jefferson
+133,42968,Lewisberry
+133,44416,Loganville
+133,44872,Lower Chanceford
+133,45152,Lower Windsor
+133,46864,Manchester
+133,46872,Manchester
+133,46904,Manheim
+133,50328,Monaghan
+133,52056,Mount Wolf
+133,53224,Newberry
+133,53568,New Freedom
+133,54056,New Salem
+133,54904,North Codorus
+133,55112,North Hopewell
+133,55608,North York
+133,57872,Paradise
+133,58560,Peach Bottom
+133,58888,Penn
+133,63288,Railroad
+133,63840,Red Lion
+133,69360,Seven Valleys
+133,70568,Shrewsbury
+133,70576,Shrewsbury
+133,72992,Springettsbury
+133,73096,Springfield
+133,73168,Spring Garden
+133,73192,Spring Grove
+133,74104,Stewartstown
+133,81056,Warrington
+133,81352,Washington
+133,82200,Wellsville
+133,83432,West Manchester
+133,83440,West Manheim
+133,84288,West York
+133,85728,Windsor
+133,85736,Windsor
+133,85872,Winterstown
+133,86640,Wrightsville
+133,87040,Yoe
+133,87048,York
+133,87056,York
+133,87064,Yorkana
+133,87080,York Haven

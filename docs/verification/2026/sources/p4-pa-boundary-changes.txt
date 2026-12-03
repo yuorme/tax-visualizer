@@ -1,0 +1,31 @@
+Title: State Geospatial Coordinating Board
+URL: https://www.pa.gov/content/dam/copapwp-pagov/en/oa/documents/programs/information-technology/documents/geoboardquarterlymeeting_20260820_slides.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: d89f54a1ac60e9658122cf99672a8936afc034428e250202b74964872ce69986
+Publication date modified: 2026-08-19
+PDF pages: 64 of 80
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 64 of 80 ---
+
+CIVIC BOUNDARY WG
+Table 1: Official civic boundary change information submitted by
+DCED* to the US Census Bureau, via the BAS program.
+64
+Municipality A Municipality B County Effective Date
+Larimer Township Callimont Borough Somerset 1/1/2026
+Landisburg Borough Tyrone Township Perry 1/1/2026
+Township of Shenango Borough of S. New Castle Lawrence 1/1/2026
+Pittston City Jenkins Township Luzerne 1/1/2026
+DuBois City Sandy Township Clearfield 1/5/2026
+Falls Creek Borough Jefferson/Clearfield 1/1/2025
+Noyes Township East Keating Township Clinton 1/1/2025
+Hermitage City Wheatland Borough Mercer 1/1/2024
+Liberty Township Hamiltonban Township Adams 1/1/2024
+Shamokin Dam Borough Monroe Township Snyder 1/1/2024
+Muncy Borough Muncy Creek Township Lycoming 9/16/2024
+Phillipsburgh Borough Rush Township Centre 1/1/2024
+Tatamy Borough Forks Township Northampton 9/5/2023
+Littlestown Borough Germany/Union Townships Adams 1/1/2023
+* with PennDOT via the MOU (Feb. 4, 2023).

@@ -1,0 +1,1104 @@
+{
+  "registerRows": 2627,
+  "uniquePsds": 2619,
+  "countyMunicipalPieces": 2571,
+  "splitMunicipalPieces": 61,
+  "blocks": 22808,
+  "nearestBoundaryFallbacks": [],
+  "changedSchoolAssignments": [
+    [
+      "420270105001046",
+      0,
+      "02910",
+      "03240",
+      "140202"
+    ],
+    [
+      "420270117021046",
+      0,
+      "22770",
+      "03240",
+      "140202"
+    ],
+    [
+      "420479501001021",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001025",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001031",
+      9,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001033",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001035",
+      5,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001045",
+      9,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001046",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001053",
+      7,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001054",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001055",
+      1,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001056",
+      5,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001057",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001058",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001064",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001065",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001066",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001067",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420479501001068",
+      0,
+      "12570",
+      "12660",
+      "420202"
+    ],
+    [
+      "420770057031051",
+      0,
+      "26250",
+      "02280",
+      "390101"
+    ],
+    [
+      "420792153003066",
+      0,
+      "26300",
+      "25140",
+      "130502"
+    ],
+    [
+      "420950113002014",
+      0,
+      "11730",
+      "03570",
+      "480202"
+    ],
+    [
+      "420950113002015",
+      0,
+      "11730",
+      "03570",
+      "480202"
+    ],
+    [
+      "420950113003059",
+      0,
+      "11730",
+      "03570",
+      "480202"
+    ],
+    [
+      "420950113003065",
+      0,
+      "11730",
+      "03570",
+      "480202"
+    ],
+    [
+      "420950113003066",
+      0,
+      "11730",
+      "03570",
+      "480202"
+    ],
+    [
+      "420950174022001",
+      34,
+      "08850",
+      "16380",
+      "480407"
+    ],
+    [
+      "420950174022003",
+      26,
+      "08850",
+      "16380",
+      "480407"
+    ],
+    [
+      "421070003004086",
+      31,
+      "23220",
+      "14430",
+      "540205"
+    ],
+    [
+      "421070003004087",
+      0,
+      "23220",
+      "14430",
+      "540205"
+    ],
+    [
+      "421298025001024",
+      0,
+      "18660",
+      "12330",
+      "650801"
+    ],
+    [
+      "421298025002000",
+      23,
+      "18660",
+      "12330",
+      "650801"
+    ],
+    [
+      "421298025002001",
+      45,
+      "18660",
+      "12330",
+      "650801"
+    ],
+    [
+      "421298028002005",
+      15,
+      "18660",
+      "12330",
+      "650801"
+    ],
+    [
+      "421298028002006",
+      0,
+      "18660",
+      "12330",
+      "650801"
+    ],
+    [
+      "421298028002007",
+      0,
+      "18660",
+      "12330",
+      "650801"
+    ],
+    [
+      "421298028002008",
+      3,
+      "18660",
+      "12330",
+      "650801"
+    ],
+    [
+      "421298045031002",
+      0,
+      "11760",
+      "10920",
+      "650602"
+    ]
+  ],
+  "conservativeAllocations": [],
+  "unallocatedTaxingPortions": [
+    {
+      "county": "003",
+      "cousub": "61328",
+      "psd": "730103",
+      "estimated": true,
+      "derivation": "No Census block internal point in the permitted district polygon. Zero weight is an allocation assumption, not a verified absence of residents; see note for conservative rate bounds."
+    },
+    {
+      "county": "051",
+      "cousub": "28856",
+      "psd": "260602",
+      "estimated": true,
+      "derivation": "No Census block internal point in the permitted district polygon. Zero weight is an allocation assumption, not a verified absence of residents; see note for conservative rate bounds."
+    },
+    {
+      "county": "051",
+      "cousub": "48616",
+      "psd": "260501",
+      "estimated": true,
+      "derivation": "No Census block internal point in the permitted district polygon. Zero weight is an allocation assumption, not a verified absence of residents; see note for conservative rate bounds."
+    },
+    {
+      "county": "071",
+      "cousub": "41216",
+      "psd": "360399",
+      "estimated": true,
+      "derivation": "No Census block internal point in the permitted district polygon. Zero weight is an allocation assumption, not a verified absence of residents; see note for conservative rate bounds."
+    },
+    {
+      "county": "073",
+      "cousub": "80880",
+      "psd": "370307",
+      "estimated": true,
+      "derivation": "No Census block internal point in the permitted district polygon. Zero weight is an allocation assumption, not a verified absence of residents; see note for conservative rate bounds."
+    },
+    {
+      "county": "095",
+      "cousub": "06088",
+      "psd": "480703",
+      "estimated": true,
+      "derivation": "No Census block internal point in the permitted district polygon. Zero weight is an allocation assumption, not a verified absence of residents; see note for conservative rate bounds."
+    },
+    {
+      "county": "129",
+      "cousub": "37784",
+      "psd": "650709",
+      "estimated": true,
+      "derivation": "No Census block internal point in the permitted district polygon. Zero weight is an allocation assumption, not a verified absence of residents; see note for conservative rate bounds."
+    },
+    {
+      "county": "129",
+      "cousub": "37784",
+      "psd": "651505",
+      "estimated": true,
+      "derivation": "No Census block internal point in the permitted district polygon. Zero weight is an allocation assumption, not a verified absence of residents; see note for conservative rate bounds."
+    }
+  ],
+  "statePopulation": 13059432,
+  "benchmarkGrossWages": 75000,
+  "levyPeriods": 7243,
+  "sources": [
+    "p4-pa-register-2026-1",
+    "p4-pa-register-2026-2",
+    "p4-pa-register-2026-3",
+    "p4-pa-register-2025-prior",
+    "p4-pa-census-population",
+    "p4-pa-census-split-blocks",
+    "p4-pa-census-school-names",
+    "p4-pa-census-municipal-names",
+    "p4-pa-act32-faq",
+    "p4-pa-withholding-faq",
+    "p4-pa-lst",
+    "p4-pa-eit-statutory-bases",
+    "p4-pa-lst-statutory-bases",
+    "p4-pa-philadelphia-wage",
+    "p4-pa-philadelphia-rate-history",
+    "p4-pa-lancaster-lst",
+    "p4-pa-boundary-changes",
+    "p4-pa-river-valley-edna",
+    "p4-pa-benchmark",
+    "p4-pa-register-realtime",
+    "p4-pa-pennsbury-resident-code",
+    "p4-pa-pennsbury-newsletter",
+    "p4-pa-lower-allen-annex",
+    "p4-pa-dubois-sandy-guidance",
+    "p4-pa-county-parcel-matches",
+    "p4-pa-census-2026-boundary-changes",
+    "p4-pa-current-block-allocation"
+  ],
+  "estimated": true,
+  "derivation": "Corrected resident tax liability and county-parcel/2026-boundary population assignments. Published 2025 municipal counts stay fixed; old block shares estimate their splits. See current-block-allocation and p4-pa.md for residual parcel and boundary uncertainty.",
+  "resolvedTaxingPortions": [
+    {
+      "county": "041",
+      "cousub": "44832",
+      "psd": "210604",
+      "previousCensusSchoolPolygonMatches": 0,
+      "estimated": true,
+      "derivation": "The earlier zero was a lack of matched Census school polygons, not a claim about final residents. County parcel geometry now assigns positive block population to this portion; largest-remainder allocation supplies its final current residents. Final Vintage 2025 allocation: 331 residents.",
+      "sources": [
+        "p4-pa-county-parcel-matches",
+        "p4-pa-current-block-allocation"
+      ],
+      "finalResidents": 331
+    },
+    {
+      "county": "063",
+      "cousub": "06752",
+      "psd": "030105",
+      "previousCensusSchoolPolygonMatches": 0,
+      "estimated": true,
+      "derivation": "The earlier zero was a lack of matched Census school polygons, not a claim about final residents. County parcel geometry now assigns positive block population to this portion; largest-remainder allocation supplies its final current residents. Final Vintage 2025 allocation: 54 residents.",
+      "sources": [
+        "p4-pa-county-parcel-matches",
+        "p4-pa-current-block-allocation"
+      ],
+      "finalResidents": 54
+    },
+    {
+      "county": "063",
+      "cousub": "87160",
+      "psd": "320106",
+      "previousCensusSchoolPolygonMatches": 0,
+      "estimated": true,
+      "derivation": "The earlier zero was a lack of matched Census school polygons, not a claim about final residents. County parcel geometry now assigns positive block population to this portion; largest-remainder allocation supplies its final current residents. Final Vintage 2025 allocation: 29 residents.",
+      "sources": [
+        "p4-pa-county-parcel-matches",
+        "p4-pa-current-block-allocation"
+      ],
+      "finalResidents": 29
+    }
+  ],
+  "countyParcelPopulationByPsd": {
+    "Lower Allen": {
+      "210902": 19786,
+      "210604": 313
+    },
+    "YOUNG": {
+      "030104": 1669,
+      "320106": 29
+    },
+    "BLACK LICK": {
+      "320101": 1062,
+      "030105": 55
+    }
+  },
+  "countyParcelFallbacks": [
+    {
+      "block": "420410109001005",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410109004002",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410109004005",
+      "municipality": "Lower Allen",
+      "population2020": 83,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410109004008",
+      "municipality": "Lower Allen",
+      "population2020": 69,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410109004009",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410109004010",
+      "municipality": "Lower Allen",
+      "population2020": 274,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410109004012",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410109005015",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410109005016",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410110021001",
+      "municipality": "Lower Allen",
+      "population2020": 36,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410110021004",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410110021005",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410110021006",
+      "municipality": "Lower Allen",
+      "population2020": 143,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410110021026",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410110022007",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410110022017",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410110022022",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410110022023",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111011000",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111011005",
+      "municipality": "Lower Allen",
+      "population2020": 23,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111011006",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111011013",
+      "municipality": "Lower Allen",
+      "population2020": 35,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111011017",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111011023",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111011026",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111011029",
+      "municipality": "Lower Allen",
+      "population2020": 53,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111011032",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111012002",
+      "municipality": "Lower Allen",
+      "population2020": 12,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111012005",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111012006",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111012012",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111012027",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111012028",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111012029",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111012030",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111012031",
+      "municipality": "Lower Allen",
+      "population2020": 175,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111012038",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111012039",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111013005",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111013019",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111013020",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111013023",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111013024",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111013025",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111021006",
+      "municipality": "Lower Allen",
+      "population2020": 76,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111021009",
+      "municipality": "Lower Allen",
+      "population2020": 67,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111021014",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111022021",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111022022",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111023003",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111023007",
+      "municipality": "Lower Allen",
+      "population2020": 3,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111023014",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111023015",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111023016",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111023028",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111023029",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420410111024007",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420419810011004",
+      "municipality": "Lower Allen",
+      "population2020": 0,
+      "reason": "census-west-shore-fallback",
+      "assumedPsd": "210902"
+    },
+    {
+      "block": "420639606003074",
+      "municipality": "YOUNG",
+      "population2020": 10,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "030104",
+      "parcelSchoolCodes": [
+        6
+      ]
+    },
+    {
+      "block": "420639618001000",
+      "municipality": "YOUNG",
+      "population2020": 0,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "030104",
+      "parcelSchoolCodes": [
+        6
+      ]
+    },
+    {
+      "block": "420639618002003",
+      "municipality": "YOUNG",
+      "population2020": 0,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "030104",
+      "parcelSchoolCodes": [
+        6
+      ]
+    },
+    {
+      "block": "420639618002026",
+      "municipality": "YOUNG",
+      "population2020": 10,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "030104",
+      "parcelSchoolCodes": [
+        6
+      ]
+    },
+    {
+      "block": "420639618002027",
+      "municipality": "YOUNG",
+      "population2020": 7,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "030104",
+      "parcelSchoolCodes": [
+        6
+      ]
+    },
+    {
+      "block": "420639618002039",
+      "municipality": "YOUNG",
+      "population2020": 0,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "030104",
+      "parcelSchoolCodes": []
+    },
+    {
+      "block": "420639618002042",
+      "municipality": "YOUNG",
+      "population2020": 8,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "030104",
+      "parcelSchoolCodes": [
+        6
+      ]
+    },
+    {
+      "block": "420639618002043",
+      "municipality": "YOUNG",
+      "population2020": 0,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "030104",
+      "parcelSchoolCodes": [
+        6
+      ]
+    },
+    {
+      "block": "420639618002044",
+      "municipality": "YOUNG",
+      "population2020": 12,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "030104",
+      "parcelSchoolCodes": [
+        6
+      ]
+    },
+    {
+      "block": "420639618002067",
+      "municipality": "YOUNG",
+      "population2020": 0,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "030104",
+      "parcelSchoolCodes": []
+    },
+    {
+      "block": "420639618002068",
+      "municipality": "YOUNG",
+      "population2020": 5,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "030104",
+      "parcelSchoolCodes": []
+    },
+    {
+      "block": "420639618002069",
+      "municipality": "YOUNG",
+      "population2020": 6,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "030104",
+      "parcelSchoolCodes": []
+    },
+    {
+      "block": "420639618002074",
+      "municipality": "YOUNG",
+      "population2020": 7,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "030104",
+      "parcelSchoolCodes": []
+    },
+    {
+      "block": "420639619001008",
+      "municipality": "BLACK LICK",
+      "population2020": 8,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "320101",
+      "parcelSchoolCodes": [
+        5
+      ]
+    },
+    {
+      "block": "420639619001023",
+      "municipality": "BLACK LICK",
+      "population2020": 15,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "320101",
+      "parcelSchoolCodes": []
+    },
+    {
+      "block": "420639619001026",
+      "municipality": "BLACK LICK",
+      "population2020": 9,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "320101",
+      "parcelSchoolCodes": []
+    },
+    {
+      "block": "420639619001082",
+      "municipality": "BLACK LICK",
+      "population2020": 0,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "320101",
+      "parcelSchoolCodes": []
+    },
+    {
+      "block": "420639619001089",
+      "municipality": "BLACK LICK",
+      "population2020": 0,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "320101",
+      "parcelSchoolCodes": []
+    },
+    {
+      "block": "420639619001095",
+      "municipality": "BLACK LICK",
+      "population2020": 0,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "320101",
+      "parcelSchoolCodes": []
+    },
+    {
+      "block": "420639619001096",
+      "municipality": "BLACK LICK",
+      "population2020": 0,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "320101",
+      "parcelSchoolCodes": []
+    },
+    {
+      "block": "420639620001000",
+      "municipality": "BLACK LICK",
+      "population2020": 0,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "320101",
+      "parcelSchoolCodes": []
+    },
+    {
+      "block": "420639620003001",
+      "municipality": "BLACK LICK",
+      "population2020": 0,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "320101",
+      "parcelSchoolCodes": []
+    },
+    {
+      "block": "420639620003002",
+      "municipality": "BLACK LICK",
+      "population2020": 0,
+      "reason": "census-school-fallback-no-permitted-parcel-code",
+      "assumedPsd": "320101",
+      "parcelSchoolCodes": []
+    }
+  ],
+  "municipalBoundaryChanges": {
+    "estimated": true,
+    "sources": [
+      "p4-pa-census-2026-boundary-changes"
+    ],
+    "transfers": [
+      {
+        "block": "420990306011011",
+        "population2020": 19,
+        "county": "099",
+        "cousub2025": "41272",
+        "cousub2026": "78184",
+        "lat": "+40.3417411",
+        "lon": "-077.3079041",
+        "originalCounty": "099",
+        "originalCousub": "41272",
+        "school2020": "25740"
+      },
+      {
+        "block": "420990306012043",
+        "population2020": 0,
+        "county": "099",
+        "cousub2025": "78184",
+        "cousub2026": "41272",
+        "lat": "+40.3444608",
+        "lon": "-077.3046526",
+        "originalCounty": "099",
+        "originalCousub": "78184",
+        "school2020": "25740"
+      }
+    ],
+    "pittstonJenkinsCrossingBlocks": 0,
+    "outsidePairPoints": [
+      {
+        "block": "420792117011011",
+        "population2020": 8,
+        "county": "079",
+        "cousub2025": "37984",
+        "cousub2026": "outside-pair",
+        "lat": "+41.2936123",
+        "lon": "-075.7766682",
+        "originalCounty": "079",
+        "originalCousub": "37984",
+        "school2020": "19200"
+      },
+      {
+        "block": "420792118001032",
+        "population2020": 0,
+        "county": "079",
+        "cousub2025": "outside-pair",
+        "cousub2026": "37984",
+        "lat": "+41.2619185",
+        "lon": "-075.7503536",
+        "originalCounty": "079",
+        "originalCousub": "61120",
+        "school2020": "26300"
+      }
+    ],
+    "derivation": "Scale each complete 2020 population-bin block partition to its unchanged official 2025 population count. Landisburg loses one 19-person block to Tyrone; no positive block transfers in the reverse direction and no block crosses Pittston/Jenkins. Eight old Jenkins residents have a point outside the 2026 pair union and retain the prior population proxy."
+  },
+  "allocatedPopulationBinsWithMultiplePsds": 57,
+  "remainingUnallocatedTaxingPortions": 8,
+  "estimatedDefaultPercentOfGross": 1.5899154186411348
+}

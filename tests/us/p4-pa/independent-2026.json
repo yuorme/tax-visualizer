@@ -1,0 +1,262 @@
+{
+  "year": 2026,
+  "method": "Independent rational arithmetic from resident municipal + school schedules and sourced county-parcel/2026 municipal block partitions. The author reproduced the reported Pennsbury and Lower Allen failures before applying corrections. Existing unrelated worked cases are preserved.",
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "filingStatus": "single",
+    "dependents": 0,
+    "residenceAndWork": "same-locality"
+  },
+  "statePopulation": 13059432,
+  "basicPercentOfGross": {
+    "numerator": "9094365825427",
+    "denominator": "5720031216000"
+  },
+  "populationWeightedBenchmarkDollars": {
+    "numerator": "9094365825427",
+    "denominator": "7626708288"
+  },
+  "cases": [
+    {
+      "psd": "700102",
+      "name": "Pittsburgh / Pittsburgh SD",
+      "calculation": "75000 \u00d7 (1% + 2%) + 52",
+      "annualTaxAtBenchmark": {
+        "numerator": "2302",
+        "denominator": "1"
+      },
+      "sources": ["p4-pa-register-2026-2"]
+    },
+    {
+      "psd": "730105",
+      "name": "Pittsburgh / Baldwin-Whitehall SD",
+      "calculation": "75000 \u00d7 (1% + 0.5%) + 52",
+      "annualTaxAtBenchmark": {
+        "numerator": "1177",
+        "denominator": "1"
+      },
+      "sources": ["p4-pa-register-2026-2"]
+    },
+    {
+      "psd": "350901",
+      "name": "Scranton",
+      "calculation": "75000 \u00d7 (2.4% + 1%) + 156",
+      "annualTaxAtBenchmark": {
+        "numerator": "2706",
+        "denominator": "1"
+      },
+      "sources": ["p4-pa-register-2026-3"]
+    },
+    {
+      "psd": "220401",
+      "name": "Harrisburg",
+      "calculation": "75000 \u00d7 (1.5% + 0.5%) + 156",
+      "annualTaxAtBenchmark": {
+        "numerator": "1656",
+        "denominator": "1"
+      },
+      "sources": ["p4-pa-register-2026-2"]
+    },
+    {
+      "psd": "360999",
+      "name": "Lancaster / Lampeter-Strasburg",
+      "calculation": "75000 \u00d7 (1.1% + 0.5%) + (47 + 5)",
+      "annualTaxAtBenchmark": {
+        "numerator": "1252",
+        "denominator": "1"
+      },
+      "sources": ["p4-pa-lancaster-lst", "p4-pa-register-2026-2", "p4-pa-register-realtime"]
+    },
+    {
+      "psd": "151104",
+      "name": "Pennsbury",
+      "calculation": "75000 \u00d7 0.312% resident EIT + 52 LST; the 1% nonresident tax does not apply to this resident",
+      "annualTaxAtBenchmark": {
+        "numerator": "286",
+        "denominator": "1"
+      },
+      "sources": ["p4-pa-register-2026-2", "p4-pa-pennsbury-resident-code"]
+    },
+    {
+      "psd": "140202",
+      "name": "Benner / Bellefonte",
+      "calculation": "75000 \u00d7 (0.5% + 1.05%) + 52",
+      "annualTaxAtBenchmark": {
+        "numerator": "2429",
+        "denominator": "2"
+      },
+      "sources": ["p4-pa-register-2026-1"]
+    },
+    {
+      "psd": "140401",
+      "name": "Benner / State College",
+      "calculation": "75000 \u00d7 (0.5% + 0.95%) + 52",
+      "annualTaxAtBenchmark": {
+        "numerator": "2279",
+        "denominator": "2"
+      },
+      "sources": ["p4-pa-register-2026-1"]
+    },
+    {
+      "psd": "091204",
+      "name": "Yardley",
+      "calculation": "Verified zero EIT and zero LST",
+      "annualTaxAtBenchmark": {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "sources": ["p4-pa-register-2026-3"]
+    },
+    {
+      "psd": "231101",
+      "name": "Collingdale",
+      "calculation": "75000 \u00d7 1% \u00d7 184/365",
+      "annualTaxAtBenchmark": {
+        "numerator": "27600",
+        "denominator": "73"
+      },
+      "sources": ["p4-pa-register-2025-prior", "p4-pa-register-2026-1"]
+    },
+    {
+      "psd": "231202",
+      "name": "Springfield (Delaware)",
+      "calculation": "75000 \u00d7 1% \u00d7 184/365 + 52",
+      "annualTaxAtBenchmark": {
+        "numerator": "31396",
+        "denominator": "73"
+      },
+      "sources": ["p4-pa-register-2025-prior", "p4-pa-register-2026-3"]
+    },
+    {
+      "psd": "580408",
+      "name": "Liberty (Susquehanna)",
+      "calculation": "75000 \u00d7 1% \u00d7 184/365",
+      "annualTaxAtBenchmark": {
+        "numerator": "27600",
+        "denominator": "73"
+      },
+      "sources": ["p4-pa-register-2025-prior", "p4-pa-register-2026-2"]
+    },
+    {
+      "psd": "510101",
+      "name": "Philadelphia resident",
+      "calculation": "75000 \u00d7 (3.74% \u00d7 181 + 3.735% \u00d7 184)/365",
+      "annualTaxAtBenchmark": {
+        "numerator": "204627",
+        "denominator": "73"
+      },
+      "sources": ["p4-pa-philadelphia-rate-history", "p4-pa-philadelphia-wage"]
+    },
+    {
+      "psd": "151102",
+      "name": "East Marlborough / Unionville-Chadds Ford",
+      "calculation": "Zero EIT + 52 LST; not a verified zero local-tax area",
+      "annualTaxAtBenchmark": {
+        "numerator": "52",
+        "denominator": "1"
+      },
+      "sources": ["p4-pa-register-2026-1"]
+    }
+  ],
+  "philadelphiaNonresidentDollars": {
+    "numerator": "375309",
+    "denominator": "146"
+  },
+  "bennerAllocation": {
+    "pa-mcd-027-05608-psd-140202": 8853,
+    "pa-mcd-027-05608-psd-140401": 142
+  },
+  "countyParcelAllocations": {
+    "pa-mcd-041-44832-psd-210604": 331,
+    "pa-mcd-041-44832-psd-210902": 20923,
+    "pa-mcd-063-06752-psd-030105": 54,
+    "pa-mcd-063-06752-psd-320101": 1051,
+    "pa-mcd-063-87160-psd-030104": 1641,
+    "pa-mcd-063-87160-psd-320106": 29
+  },
+  "municipalBoundaryAllocations": {
+    "pa-mcd-099-41272-psd-500406": 205,
+    "pa-mcd-099-41272-psd-500412": 19,
+    "pa-mcd-099-78184-psd-500406": 0,
+    "pa-mcd-099-78184-psd-500412": 1958
+  },
+  "sourceBlockPartitions": {
+    "pa-mcd-041-44832": {
+      "population2025": 21254,
+      "population2020": 20099,
+      "population2020ByArea": {
+        "pa-mcd-041-44832-psd-210604": 313,
+        "pa-mcd-041-44832-psd-210902": 19786
+      },
+      "population2025ByArea": {
+        "pa-mcd-041-44832-psd-210604": 331,
+        "pa-mcd-041-44832-psd-210902": 20923
+      }
+    },
+    "pa-mcd-063-06752": {
+      "population2025": 1105,
+      "population2020": 1117,
+      "population2020ByArea": {
+        "pa-mcd-063-06752-psd-030105": 55,
+        "pa-mcd-063-06752-psd-320101": 1062
+      },
+      "population2025ByArea": {
+        "pa-mcd-063-06752-psd-030105": 54,
+        "pa-mcd-063-06752-psd-320101": 1051
+      }
+    },
+    "pa-mcd-063-87160": {
+      "population2025": 1670,
+      "population2020": 1698,
+      "population2020ByArea": {
+        "pa-mcd-063-87160-psd-030104": 1669,
+        "pa-mcd-063-87160-psd-320106": 29
+      },
+      "population2025ByArea": {
+        "pa-mcd-063-87160-psd-030104": 1641,
+        "pa-mcd-063-87160-psd-320106": 29
+      }
+    },
+    "pa-mcd-099-41272": {
+      "population2025": 224,
+      "population2020": 221,
+      "population2020ByArea": {
+        "pa-mcd-099-41272-psd-500406": 202,
+        "pa-mcd-099-41272-psd-500412": 19
+      },
+      "population2025ByArea": {
+        "pa-mcd-099-41272-psd-500406": 205,
+        "pa-mcd-099-41272-psd-500412": 19
+      }
+    },
+    "pa-mcd-099-78184": {
+      "population2025": 1958,
+      "population2020": 1897,
+      "population2020ByArea": {
+        "pa-mcd-099-78184-psd-500406": 0,
+        "pa-mcd-099-78184-psd-500412": 1897
+      },
+      "population2025ByArea": {
+        "pa-mcd-099-78184-psd-500406": 0,
+        "pa-mcd-099-78184-psd-500412": 1958
+      }
+    }
+  },
+  "parcelFallbackPopulation2020": {
+    "Lower Allen": 1049,
+    "YOUNG": 65,
+    "BLACK LICK": 32
+  },
+  "parcelFallbackUpperSensitivityPercent": {
+    "numerator": "67",
+    "denominator": "2902096"
+  },
+  "remainingZeroWeightSensitivityPercent": {
+    "numerator": "541",
+    "denominator": "1958914800"
+  },
+  "pennsburyOnlyCorrectedBasicPercent": {
+    "numerator": "1819368383887",
+    "denominator": "1144006243200"
+  }
+}

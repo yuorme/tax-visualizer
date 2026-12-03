@@ -1,0 +1,513 @@
+Title: 2020 Census State Redistricting Data (Public Law 94-171) Summary File
+URL: https://www2.census.gov/programs-surveys/decennial/2020/technical-documentation/complete-tech-docs/summary-file/2020Census_PL94_171Redistricting_StatesTechDoc_English.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 5ceb388b1cb99375136773c0e0bf10f885619e1a01828f9251d0d7e041975c51
+Publication date modified: 2022-03-23
+PDF pages: 18-26 of 247
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 18 of 247 ---
+
+2-10 How to Use This Product
+2020 Census State Redistricting Data (Public Law 94-171) Summary File
+U.S. Census Bureau
+FIGURE 2-4. GEOGRAPHIC HEADER RECORD—Con.
+Field Data
+dictionary
+reference
+Maximum
+field size Data type
+Summary levels
+040 050 060 067 140 150 155
+Area Characteristics
+Area (Land) AREALAND 14 N X X X X X X X
+Area (Water) AREAWATR 14 N X X X X X X X
+Area Base Name BASENAME 100 A/N X X X X X X X
+Area Name-Legal/Statistical
+Area Description (LSAD)
+Term-Part Indicator NAME 125 A/N X X X X X X X
+Functional Status Code FUNCSTAT 1 A/N X X X X X X X
+Geographic Change User Note
+Indicator GCUNI 1 A/N
+Population Count (100%) POP100 9 N X X X X X X X
+Housing Unit Count (100%) HU100 9 N X X X X X X X
+Internal Point (Latitude) INTPTLAT 11 A/N X X X X X X X
+Internal Point (Longitude) INTPTLON 12 A/N X X X X X X X
+Legal/Statistical Area
+Description Code LSADC 2 A/N X X X X X X X
+Part Flag PARTFLAG 1 A/N X
+Special Area Codes
+Urban Growth Area UGA 5 A/N
+
+--- PDF page 19 of 247 ---
+
+How to Use This Product 2-11
+2020 Census State Redistricting Data (Public Law 94-171) Summary File
+U.S. Census Bureau
+FIGURE 2-4. GEOGRAPHIC HEADER RECORD—Con.
+Field Data
+dictionary
+reference
+Maximum
+field size Data type
+Summary levels
+160 170 172 230 280 281 282
+Record Codes
+File Identification FILEID 6 A/N X X X X X X X
+State/US-Abbreviation (USPS) STUSAB 2 A X X X X X X X
+Summary Level SUMLEV 3 A/N X X X X X X X
+Geographic Variant GEOVAR 2 A/N X X X X X X X
+Geographic Component GEOCOMP 2 A/N X X X X X X X
+Characteristic Iteration CHARITER 3 A/N X X X X X X X
+Characteristic Iteration File
+Sequence Number CIFSN 2 A/N X X X X X X X
+Logical Record Number LOGRECNO 7 N X X X X X X X
+Geographic Area Codes
+Geographic Record Identifier GEOID 60 A/N X X X X X X X
+Geographic Code Identifier GEOCODE 51 A/N X X X X X X X
+Region REGION 1 A/N X X X X X X X
+Division DIVISION 1 A/N X X X X X X X
+State (FIPS) STATE 2 A/N X X X X X X X
+State (NS) STATENS 8 A/N X X X X X X X
+County (FIPS) COUNTY 3 A/N X
+FIPS County Class Code COUNTYCC 2 A/N X
+County (NS) COUNTYNS 8 A/N X
+County Subdivision (FIPS) COUSUB 5 A/N
+FIPS County Subdivision Class
+Code COUSUBCC 2 A/N
+County Subdivision (NS) COUSUBNS 8 A/N
+Subminor Civil Division (FIPS) SUBMCD 5 A/N
+FIPS Subminor Civil Division
+Class Code SUBMCDCC 2 A/N
+Subminor Civil Division (NS) SUBMCDNS 8 A/N
+Estate (FIPS) ESTATE 5 A/N
+FIPS Estate Class Code ESTATECC 2 A/N
+Estate (NS) ESTATENS 8 A/N
+Consolidated City (FIPS) CONCIT 5 A/N X X
+FIPS Consolidated City Class
+Code CONCITCC 2 A/N X X
+Consolidated City (NS) CONCITNS 8 A/N X X
+Place (FIPS) PLACE 5 A/N X X
+FIPS Place Class Code PLACECC 2 A/N X X
+Place (NS) PLACENS 8 A/N X X
+Census Tract TRACT 6 A/N
+Block Group BLKGRP 1 A/N
+
+--- PDF page 20 of 247 ---
+
+2-12 How to Use This Product
+2020 Census State Redistricting Data (Public Law 94-171) Summary File
+U.S. Census Bureau
+FIGURE 2-4. GEOGRAPHIC HEADER RECORD—Con.
+Field Data
+dictionary
+reference
+Maximum
+field size Data type
+Summary levels
+160 170 172 230 280 281 282
+Block
+American Indian Area/Alaska
+Native Area/Hawaiian
+BLOCK 4 A/N
+Home Land (Census)
+American Indian Trust Land/
+Hawaiian Home Land
+AIANHH 4 A/N X X X
+Indicator
+American Indian Area/Alaska
+Native Area/Hawaiian
+AIHHTLI 1 A/N X X X
+Home Land (FIPS)
+FIPS American Indian Area/
+Alaska Native Area/
+Hawaiian Home Land Class
+AIANHHFP 5 A/N X X X
+Code
+American Indian Area/Alaska
+Native Area/Hawaiian
+AIANHHCC 2 A/N X X X
+Home Land (NS)
+American Indian Tribal
+AIANHHNS 8 A/N X X X
+Subdivision (Census)
+American Indian Tribal
+AITS 3 A/N X
+Subdivision (FIPS)
+FIPS American Indian Tribal
+AITSFP 5 A/N X
+Subdivision Class Code
+American Indian Tribal
+AITSCC 2 A/N X
+Subdivision (NS) AITSNS 8 A/N X
+Tribal Census Tract TTRACT 6 A/N
+Tribal Block Group
+Alaska Native Regional
+TBLKGRP 1 A/N
+Corporation (FIPS)
+FIPS Alaska Native Regional
+ANRC 5 A/N X
+Corporation Class Code
+Alaska Native Regional
+ANRCCC 2 A/N X
+Corporation (NS)
+Metropolitan Statistical Area/
+Micropolitan Statistical
+ANRCNS 8 A/N X
+Area
+Metropolitan/Micropolitan
+CBSA 5 A/N X
+Indicator MEMI 1 A/N X
+Combined Statistical Area CSA 3 A/N X
+Metropolitan Division
+New England City and Town
+METDIV 5 A/N X
+Area
+NECTA Metropolitan/
+NECTA 5 A/N
+Micropolitan Indicator
+Combined New England City
+NMEMI 1 A/N
+and Town Area CNECTA 3 A/N
+
+--- PDF page 21 of 247 ---
+
+How to Use This Product 2-13
+2020 Census State Redistricting Data (Public Law 94-171) Summary File
+U.S. Census Bureau
+FIGURE 2-4. GEOGRAPHIC HEADER RECORD—Con.
+Field Data
+dictionary
+reference
+Maximum
+field size Data type
+Summary levels
+160 170 172 230 280 281 282
+New England City and Town
+Area Division
+Metropolitan Statistical Area/
+Micropolitan Statistical
+Area Principal City
+NECTADIV 5 A/N
+Indicator
+New England City and
+Town Area Principal City
+CBSAPCI 1 A/N X X
+Indicator NECTAPCI 1 A/N X X
+Urban Area UA 5 A/N
+Urban Area Type UATYPE 1 A/N
+Urban/Rural UR 1 A/N
+Congressional District (116th) CD116 2 A/N
+Congressional District (118th) CD118 2 A/N
+Congressional District (119th) CD119 2 A/N
+Congressional District (120th) CD120 2 A/N
+Congressional District (121st)
+State Legislative District
+CD121 2 A/N
+(Upper Chamber) (2018)
+State Legislative District
+SLDU18 3 A/N
+(Upper Chamber) (2022)
+State Legislative District
+SLDU22 3 A/N
+(Upper Chamber) (2024)
+State Legislative District
+SLDU24 3 A/N
+(Upper Chamber) (2026)
+State Legislative District
+SLDU26 3 A/N
+(Upper Chamber) (2028)
+State Legislative District
+SLDU28 3 A/N
+(Lower Chamber) (2018)
+State Legislative District
+SLDL18 3 A/N
+(Lower Chamber) (2022)
+State Legislative District
+SLDL22 3 A/N
+(Lower Chamber) (2024)
+State Legislative District
+SLDL24 3 A/N
+(Lower Chamber) (2026)
+State Legislative District
+SLDL26 3 A/N
+(Lower Chamber) (2028) SLDL28 3 A/N
+Voting District VTD 6 A/N
+Voting District Indicator
+ZIP Code Tabulation Area
+VTDI 1 A/N
+(5-Digit) ZCTA 5 A/N
+School District (Elementary) SDELM 5 A/N
+School District (Secondary) SDSEC 5 A/N
+School District (Unified) SDUNI 5 A/N
+Public Use Microdata Area PUMA 5 A/N
+
+--- PDF page 22 of 247 ---
+
+2-14 How to Use This Product
+2020 Census State Redistricting Data (Public Law 94-171) Summary File
+U.S. Census Bureau
+FIGURE 2-4. GEOGRAPHIC HEADER RECORD—Con.
+Field Data
+dictionary
+reference
+Maximum
+field size Data type
+Summary levels
+160 170 172 230 280 281 282
+Area Characteristics
+Area (Land) AREALAND 14 N X X X X X X X
+Area (Water) AREAWATR 14 N X X X X X X X
+Area Base Name BASENAME 100 A/N X X X X X X X
+Area Name-Legal/Statistical
+Area Description (LSAD)
+Term-Part Indicator NAME 125 A/N X X X X X X X
+Functional Status Code FUNCSTAT 1 A/N X X X X X X X
+Geographic Change User Note
+Indicator GCUNI 1 A/N
+Population Count (100%) POP100 9 N X X X X X X X
+Housing Unit Count (100%) HU100 9 N X X X X X X X
+Internal Point (Latitude) INTPTLAT 11 A/N X X X X X X X
+Internal Point (Longitude) INTPTLON 12 A/N X X X X X X X
+Legal/Statistical Area
+Description Code LSADC 2 A/N X X X X X X X
+Part Flag PARTFLAG 1 A/N X X X X
+Special Area Codes
+Urban Growth Area UGA 5 A/N
+
+--- PDF page 23 of 247 ---
+
+How to Use This Product 2-15
+2020 Census State Redistricting Data (Public Law 94-171) Summary File
+U.S. Census Bureau
+FIGURE 2-4. GEOGRAPHIC HEADER RECORD—Con.
+Field Data
+dictionary
+reference
+Maximum
+field size Data type
+Summary levels
+283 285 286 288 500 510 511
+Record Codes
+File Identification FILEID 6 A/N X X X X X X X
+State/US-Abbreviation (USPS) STUSAB 2 A X X X X X X X
+Summary Level SUMLEV 3 A/N X X X X X X X
+Geographic Variant GEOVAR 2 A/N X X X X X X X
+Geographic Component GEOCOMP 2 A/N X X X X X X X
+Characteristic Iteration CHARITER 3 A/N X X X X X X X
+Characteristic Iteration File
+Sequence Number CIFSN 2 A/N X X X X X X X
+Logical Record Number LOGRECNO 7 N X X X X X X X
+Geographic Area Codes
+Geographic Record Identifier GEOID 60 A/N X X X X X X X
+Geographic Code Identifier GEOCODE 51 A/N X X X X X X X
+Region REGION 1 A/N X X X X X X X
+Division DIVISION 1 A/N X X X X X X X
+State (FIPS) STATE 2 A/N X X X X X X X
+State (NS) STATENS 8 A/N X X X X X X X
+County (FIPS) COUNTY 3 A/N X X X X
+FIPS County Class Code COUNTYCC 2 A/N X X X X
+County (NS) COUNTYNS 8 A/N X X X X
+County Subdivision (FIPS) COUSUB 5 A/N
+FIPS County Subdivision Class
+Code COUSUBCC 2 A/N
+County Subdivision (NS) COUSUBNS 8 A/N
+Subminor Civil Division (FIPS) SUBMCD 5 A/N
+FIPS Subminor Civil Division
+Class Code SUBMCDCC 2 A/N
+Subminor Civil Division (NS) SUBMCDNS 8 A/N
+Estate (FIPS) ESTATE 5 A/N
+FIPS Estate Class Code ESTATECC 2 A/N
+Estate (NS) ESTATENS 8 A/N
+Consolidated City (FIPS) CONCIT 5 A/N
+FIPS Consolidated City Class
+Code CONCITCC 2 A/N
+Consolidated City (NS) CONCITNS 8 A/N
+Place (FIPS) PLACE 5 A/N
+FIPS Place Class Code PLACECC 2 A/N
+Place (NS) PLACENS 8 A/N
+Census Tract TRACT 6 A/N X
+Block Group BLKGRP 1 A/N
+
+--- PDF page 24 of 247 ---
+
+2-16 How to Use This Product
+2020 Census State Redistricting Data (Public Law 94-171) Summary File
+U.S. Census Bureau
+FIGURE 2-4. GEOGRAPHIC HEADER RECORD—Con.
+Field Data
+dictionary
+reference
+Maximum
+field size Data type
+Summary levels
+283 285 286 288 500 510 511
+Block
+American Indian Area/Alaska
+Native Area/Hawaiian
+BLOCK 4 A/N
+Home Land (Census)
+American Indian Trust Land/
+Hawaiian Home Land
+AIANHH 4 A/N X X X X
+Indicator
+American Indian Area/Alaska
+Native Area/Hawaiian
+AIHHTLI 1 A/N X X X X
+Home Land (FIPS)
+FIPS American Indian Area/
+Alaska Native Area/
+Hawaiian Home Land Class
+AIANHHFP 5 A/N X X X X
+Code
+American Indian Area/Alaska
+Native Area/Hawaiian
+AIANHHCC 2 A/N X X X X
+Home Land (NS)
+American Indian Tribal
+AIANHHNS 8 A/N X X X X
+Subdivision (Census)
+American Indian Tribal
+AITS 3 A/N
+Subdivision (FIPS)
+FIPS American Indian Tribal
+AITSFP 5 A/N
+Subdivision Class Code
+American Indian Tribal
+AITSCC 2 A/N
+Subdivision (NS) AITSNS 8 A/N
+Tribal Census Tract TTRACT 6 A/N
+Tribal Block Group
+Alaska Native Regional
+TBLKGRP 1 A/N
+Corporation (FIPS)
+FIPS Alaska Native Regional
+ANRC 5 A/N
+Corporation Class Code
+Alaska Native Regional
+ANRCCC 2 A/N
+Corporation (NS)
+Metropolitan Statistical Area/
+Micropolitan Statistical
+ANRCNS 8 A/N
+Area
+Metropolitan/Micropolitan
+CBSA 5 A/N X X X X
+Indicator MEMI 1 A/N X X X X
+Combined Statistical Area CSA 3 A/N X X X X
+Metropolitan Division
+New England City and Town
+METDIV 5 A/N X X X X
+Area
+NECTA Metropolitan/
+NECTA 5 A/N
+Micropolitan Indicator
+Combined New England City
+NMEMI 1 A/N
+and Town Area CNECTA 3 A/N
+
+--- PDF page 25 of 247 ---
+
+How to Use This Product 2-17
+2020 Census State Redistricting Data (Public Law 94-171) Summary File
+U.S. Census Bureau
+FIGURE 2-4. GEOGRAPHIC HEADER RECORD—Con.
+Field Data
+dictionary
+reference
+Maximum
+field size Data type
+Summary levels
+283 285 286 288 500 510 511
+New England City and Town
+Area Division
+Metropolitan Statistical Area/
+Micropolitan Statistical
+Area Principal City
+NECTADIV 5 A/N
+Indicator
+New England City and
+Town Area Principal City
+CBSAPCI 1 A/N
+Indicator NECTAPCI 1 A/N
+Urban Area UA 5 A/N
+Urban Area Type UATYPE 1 A/N
+Urban/Rural UR 1 A/N
+Congressional District (116th) CD116 2 A/N X X X
+Congressional District (118th) CD118 2 A/N
+Congressional District (119th) CD119 2 A/N
+Congressional District (120th) CD120 2 A/N
+Congressional District (121st)
+State Legislative District
+CD121 2 A/N
+(Upper Chamber) (2018)
+State Legislative District
+SLDU18 3 A/N
+(Upper Chamber) (2022)
+State Legislative District
+SLDU22 3 A/N
+(Upper Chamber) (2024)
+State Legislative District
+SLDU24 3 A/N
+(Upper Chamber) (2026)
+State Legislative District
+SLDU26 3 A/N
+(Upper Chamber) (2028)
+State Legislative District
+SLDU28 3 A/N
+(Lower Chamber) (2018)
+State Legislative District
+SLDL18 3 A/N
+(Lower Chamber) (2022)
+State Legislative District
+SLDL22 3 A/N
+(Lower Chamber) (2024)
+State Legislative District
+SLDL24 3 A/N
+(Lower Chamber) (2026)
+State Legislative District
+SLDL26 3 A/N
+(Lower Chamber) (2028) SLDL28 3 A/N
+Voting District VTD 6 A/N
+Voting District Indicator
+ZIP Code Tabulation Area
+VTDI 1 A/N
+(5-Digit) ZCTA 5 A/N
+School District (Elementary) SDELM 5 A/N
+School District (Secondary) SDSEC 5 A/N
+School District (Unified) SDUNI 5 A/N
+Public Use Microdata Area PUMA 5 A/N
+
+--- PDF page 26 of 247 ---
+
+2-18 How to Use This Product
+2020 Census State Redistricting Data (Public Law 94-171) Summary File
+U.S. Census Bureau
+FIGURE 2-4. GEOGRAPHIC HEADER RECORD—Con.
+Field Data
+dictionary
+reference
+Maximum
+field size Data type
+Summary levels
+283 285 286 288 500 510 511
+Area Characteristics
+Area (Land) AREALAND 14 N X X X X X X X
+Area (Water) AREAWATR 14 N X X X X X X X
+Area Base Name BASENAME 100 A/N X X X X X X X
+Area Name-Legal/Statistical
+Area Description (LSAD)
+Term-Part Indicator NAME 125 A/N X X X X X X X
+Functional Status Code FUNCSTAT 1 A/N X X X X X X X
+Geographic Change User Note
+Indicator GCUNI 1 A/N
+Population Count (100%) POP100 9 N X X X X X X X
+Housing Unit Count (100%) HU100 9 N X X X X X X X
+Internal Point (Latitude) INTPTLAT 11 A/N X X X X X X X
+Internal Point (Longitude) INTPTLON 12 A/N X X X X X X X
+Legal/Statistical Area
+Description Code LSADC 2 A/N X X X X X X X
+Part Flag PARTFLAG 1 A/N X X X X X X
+Special Area Codes
+Urban Growth Area UGA 5 A/N

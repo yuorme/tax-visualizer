@@ -1,0 +1,34 @@
+Title: Cumberland County Tax Bureau
+URL: https://www.cumberlandtax.org/news/article/lower-allen-township-annex-update
+Fetched: 2026-12-02
+SHA-256 of the original: ffeb5ac34ffa85e897caef1072968d859a130214a14709bb0617564864b19ed1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Cumberland County Tax Bureau
+
+# Filter News
+
+Online Employer Filing System Online Individual Tax System
+
+# News
+
+# Lower Allen Township Annex Update
+
+April 20, 2018
+
+As an update to a previous news article, The Department of Community and Economic Development (DCED) has assigned the PSD code of 210604 to the parcel known as the Lower Allen Township Annex ( sometimes also referred to as the Shiremanstown Annex). This six digit code is 210604.
+
+Residents in this area pay a combined Earned Income Tax rate of 1.8% to Lower Allen Township and the Mechanicsburg School District.
+
+DCED has updated this on the Real-Time Tax Register and it will be added to the Official Tax Register on the next update on June 15th, 2018. The tax registers can be found at https://dced.pa.gov/local-government/municipal-statistics/
+
+‹ Prev Next ›
+
+Cumberland County Tax Bureau
+21 Waterford Drive Suite 201
+Mechanicsburg, PA 17050
+
+- Phone: 717.590.7997
+- Fax: 717.590.7998
+- Contact Us
