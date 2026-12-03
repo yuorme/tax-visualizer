@@ -3,6 +3,8 @@
 Issue: [#464](https://github.com/yuorme/tax-visualizer/issues/464), parent
 [#425](https://github.com/yuorme/tax-visualizer/issues/425). Coder: Codex `gpt-6.1-sol`, effort `xhigh`, Normal.
 Round 3 fixes by Codex `gpt-6.2-astra`, effort `high`.
+Rounding follow-up [#491](https://github.com/yuorme/tax-visualizer/issues/491): Codex `gpt-6.1-sol`,
+effort `high`, Simple.
 
 Coverage is **2026 only** for AL, KY, LA, MS, OK and TN. TX remains in the P6c pilot. This adds regional
 definitions through the existing registry, with no shared implementation, production data, UI, contract or
@@ -73,8 +75,9 @@ ages 18/19 and students 23/24, disabled adult children and unrelated dependents.
 and tie-breaker facts assume ordinary dependent children. A standalone separate filer has no represented spouse
 and is assumed to have lived apart all year; a joint household's state split retains both adults and combined income.
 
-In the birth year, residence is measured over the child's lifetime. The household supplies year-end age and
-months in the home, but no birth date. For an infant under the usual month threshold, the EITC qualifying-child
+In the birth year, residence is measured over the child's lifetime. The newborn rule assumes `age` is the child's
+age at year-end. The household supplies months in the home, but no birth or death date; the death-in-year half
+of Pub. 596's rule is not modelled. For an infant under the usual month threshold, the EITC qualifying-child
 flag attests that this was the child's home for over half the time alive. A released federal CTC claim alone
 does not establish residence. An October newborn living with the parent since birth makes a family of two.
 At $21,640 the credit is 100% of the fixture's $500 tax, leaving $0. [IRS Pub. 596, Rule 8, p. 11][p596]
@@ -129,6 +132,19 @@ At $15,000 federal AGI and wages, the frozen one-child maximum of $3,584 gives $
 At $7,500 state AGI, line 3 is 50%, so line 4 rounds $89.50 to $90. At $18,000 state AGI, line 3 caps the
 120% ratio at 100%, giving $179. After $80 sales relief, the corresponding net taxes are $330 and $241.
 [2026 Form 511, Schedule 511-G, lines 1–4][ok511g]
+
+**Rounding before proration (#491).** The packet's printed page 3 requires whole-dollar entries on schedules.
+[Schedule 511-F, lines 3–7][ok511f] first takes 5% of CTC plus ACTC, then applies the state share.
+`OK-child-round-before-prorate` supplies CTC $0, ACTC $1,170, federal AGI $10,300 and state AGI $5,150.
+With no care credit, line 4 is $1,170 × 5% = $58.50 → $59, carried to line 5. Line 6 is 50%, so line 7
+is $59 × 50% = $29.50 → $30. With $500 liability, net tax is $470. Rounding only at the end gives
+$1,170 × 5% × 50% = $29.25 → $29.
+
+`OK-frozen-round-before-prorate` supplies one qualifying child, wages and federal AGI $8,500, and state
+AGI $4,250. The collector's continuous frozen estimate is $8,500 × 34% = $2,890, below the $3,584 cap
+and before phase-out. [Schedule 511-G][ok511g] line 2 is $2,890 × 5% = $144.50 → $145; line 3 is 50%;
+line 4 is $145 × 50% = $72.50 → $73. Net tax is $500 − $73 = $427. A single rounding instead gives
+$2,890 × 5% × 50% = $72.25 → $72. Each golden enables only the credit being tested.
 
 **Precision limit:** the collector's frozen credit uses continuous statutory rates, explicitly estimated against
 the IRS $50-band EIC table. This implementation preserves that estimate and rounds the federal/state entries.
@@ -196,12 +212,14 @@ comparison and sales-relief receipt proxy.
 
 ## Golden accounting and validation
 
-`tests/us/p6c-sc/golden.json` adds 95 cases with 283 numeric expectations relative to the PR base. Counts of
-cases/expectations are AL 1/2, KY 39/78, LA 5/10, MS 1/2, OK 48/190 and TN 1/1. Expectations count applied
+`tests/us/p6c-sc/golden.json` contains 97 cases with 287 numeric expectations. Counts of
+cases/expectations are AL 1/2, KY 39/78, LA 5/10, MS 1/2, OK 50/194 and TN 1/1. Expectations count applied
 amounts, explicitly checked entitlements and signed net liability. All expectations were entered from independent
 calculations. Round 3 adds seven regressions (22 expectations) for newborns, mixed SSNs, an other-dependent-only
 claim, proration below and above 100%, and a sales-relief cutoff crossed by the state EITC. The Arkansas split
 and the two corrected amounts in `OK-child-itin` account for all changes to the earlier cases.
+Follow-up #491 adds two Oklahoma cases with four expectations, preserving all 95 existing cases exactly.
+They lock Schedule 511-F line 4 and 511-G line 2 rounding before proration, respectively.
 
 Kentucky cases cover every percentage band, family size, combined modified income and the child tests.
 Louisiana cases cover zero, positive and rounded matches and allocation across state units. Oklahoma cases cover
@@ -211,10 +229,14 @@ cutoffs. The combined-return and secondary-unit cases check credit order and all
 Targeted tests also check registry wiring, missing inputs, disabled inventories, projection hashes, order,
 dependency evidence and property relief.
 
-Validation uses `npm ci`, the 114 regional tests and `npm run check` (lint/docs, typecheck, all tests, build,
+Validation uses `npm ci`, the 116 regional tests and `npm run check` (lint/docs, typecheck, all tests, build,
 inventory and browser smoke).
+For #491, separate in-memory mutations removed only the inner rounding in each Oklahoma credit calculation.
+Each mutated run passed 108 of the 109 credit tests: only its new golden failed, returning $29 instead of $30
+for the child credit or $72 instead of $73 for the EITC. The source files were never edited by the mutations.
 
 [p596]: https://www.irs.gov/pub/irs-prior/p596--2020.pdf#page=11
 [irc32]: https://www.govinfo.gov/content/pkg/USCODE-2020-title26/html/USCODE-2020-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm
+[ok511f]: https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/software-developers/Dev511-26Grid.pdf#page=6
 [ok511g]: https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/software-developers/Dev511-26Grid.pdf#page=7
 [ok511eic]: https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-EIC.pdf
