@@ -543,8 +543,8 @@ use that procedure with DOR's published $1,050 per child and $27,250–$32,250 p
   from $1,050 gives $892.50. The award rises from $892 to $893 and net tax falls from $4,108 to $4,107.
 - `OR-kids-code-363-election` applies the same calculation to the standard election in #516. Of $28,975 in wages,
   $1,000 is subtracted on the return, leaving $27,975 on OR-40 line 15. Taxable income is $25,065. Worksheet
-  line 1 takes line 15, and lines 2 and 3 have zero addbacks for this household. The $725 excess gives an award
-  of $893 (previously $892).
+  line 1 takes line 15, and lines 2 and 3 have zero addbacks for this household. The $725 excess divided by $5,000
+  rounds to 0.15. The credit is $1,050 − (0.15 × $1,050) = $892.50, rounded to $893 (previously $892).
   [Base calculations for both elections](p6a-w.md#oregon-deduction-election-with-code-363-506)
 
 **New goldens.** The itemized comparison uses the alternative return's $28,975 on line 15 and $25,620 taxable.
