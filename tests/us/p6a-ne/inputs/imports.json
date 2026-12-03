@@ -1,0 +1,87 @@
+{
+  "files": [
+    {
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/CT.yaml",
+      "selection": "incomeTax.base unchanged; other sections explicitly unavailable",
+      "fixturePath": "2026/northeast/CT.yaml",
+      "sourceSha256": "0e754cdc976137978f098ab8c711296f4c3c697b407df7a12174d648a25f77a3",
+      "fixtureSha256": "3bf699286d365d16a6bb6434b72fd0dd42109f80698b83c084ed77fbfc9ded86"
+    },
+    {
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/ME.yaml",
+      "selection": "incomeTax.base unchanged; other sections explicitly unavailable",
+      "fixturePath": "2026/northeast/ME.yaml",
+      "sourceSha256": "dd936c116e4f2168a4952b895523d13fe8d170409353ed5947cf89bdf56f2789",
+      "fixtureSha256": "dfd8af79f1fa674dde53fd242362ab4944bf971fd8a2d8372958be14e45a504d"
+    },
+    {
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/MA.yaml",
+      "selection": "incomeTax.base unchanged; other sections explicitly unavailable",
+      "fixturePath": "2026/northeast/MA.yaml",
+      "sourceSha256": "a03f40ea91ee3074ce40bf2d9d662b594f7bf499d68b491019be04dc313d83b3",
+      "fixtureSha256": "d5f8efa95790954b2e53f9999ee3da3c7a18be2cfbc7c2a915ac5d8e8e0da1ac"
+    },
+    {
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/NH.yaml",
+      "selection": "incomeTax.base unchanged; other sections explicitly unavailable",
+      "fixturePath": "2026/northeast/NH.yaml",
+      "sourceSha256": "9ab60e19d66680b9e9fbf7f9032b861a236d4ad32d071445f369a184d4b757d6",
+      "fixtureSha256": "d9ad31bf0a4e30083ba624f149ee807f9a79614086e5d44de0114e6f03d9da03"
+    },
+    {
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/RI.yaml",
+      "selection": "incomeTax.base unchanged; other sections explicitly unavailable",
+      "fixturePath": "2026/northeast/RI.yaml",
+      "sourceSha256": "2bbf89c9922199fa8fc267c53f994ce862e420b3cf5acb763022fcde057b554a",
+      "fixtureSha256": "83203d8f4fd6f5c74a0183aba0109d36d7d9eca9dc22df0d04a4c3909824203f"
+    },
+    {
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/VT.yaml",
+      "selection": "incomeTax.base unchanged; other sections explicitly unavailable",
+      "fixturePath": "2026/northeast/VT.yaml",
+      "sourceSha256": "e592b8ec953097e124152b1d521a21c9a66d68e37f4a587c026d2bdcbdd70c47",
+      "fixtureSha256": "ca61a77bd08b05c8361acdef337218be32cb6a543d4360d480b34e1bffa53b03"
+    },
+    {
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/NJ.yaml",
+      "selection": "incomeTax.base unchanged; other sections explicitly unavailable",
+      "fixturePath": "2026/northeast/NJ.yaml",
+      "sourceSha256": "9ada489e305a4b1cc9bd9c2b6ea4bb45910e5d9e4587c876dc5a2b50f295b687",
+      "fixtureSha256": "fc97d284aa314140db591bcc8fd2042d5f6ce3be2e22c7148d80ddc6fd4059a2"
+    },
+    {
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/PA.yaml",
+      "selection": "incomeTax.base unchanged; other sections explicitly unavailable",
+      "fixturePath": "2026/northeast/PA.yaml",
+      "sourceSha256": "532616bb9cccec4ca6fc7235ae09528a20c416dbac0bf44c4f7f03c38f02f6e3",
+      "fixtureSha256": "5517c0d0c42b819a103f2bbeb57d26c3c258aa094dc5655a7a1de72b02212244"
+    },
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "sourcePath": "data/us/2026/federal.yaml",
+      "selection": "entire file (P5 wage bases and return)",
+      "fixturePath": "2026/federal.yaml",
+      "sourceSha256": "6d255e82b24cd887024b0e50d4e079276cbe63961ef6a4f7b7499a67448922d1",
+      "fixtureSha256": "6d255e82b24cd887024b0e50d4e079276cbe63961ef6a4f7b7499a67448922d1"
+    }
+  ],
+  "sourceIndexes": [
+    {
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "tests/us/p4-ne/sources.json"
+    },
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "sourcePath": "data/us/2026/sources.yaml"
+    }
+  ],
+  "sourceIndexSha256": "5903b483b2503bd9a415d547943bbb5f4f44bcdfe973fcc73ecf440a3ed48554"
+}
