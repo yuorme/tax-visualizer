@@ -46,10 +46,14 @@ Following #423's scope and the brief's common-case instruction:
 - Mortgage interest is already eligible principal-residence acquisition interest. CTC/other-dependent flags
   attest to unrepresented state dependent requirements, including Alabama support. They do not override explicit
   foster-child or residence facts. EITC qualification alone does not create a dependent exemption. AL excludes
-  foster children from exemptions and Head of Family qualification. The existing unmarried federal-head
-  attestation covers otherwise unrepresented AL head eligibility unless supplied facts contradict it. MS requires
-  a dependent in the home for the full calendar year; zero or eleven months does not satisfy that requirement.
-  State status is passed downstream without changing the federal filing unit.
+  foster children from exemptions and Head of Family qualification. AL tests its qualifying person separately:
+  a resident child need not earn a dependent exemption, while a resident sibling must be a dependent.
+  The existing federal-head attestation covers unrepresented unmarried, maintenance and child-marital facts;
+  a head unit without supplied dependents retains that common-case attestation. An `other` relationship cannot
+  distinguish a qualifying parent from an unrelated person, so unresolved AL head eligibility reports a gap.
+  MS requires a dependent in the home for the full calendar year; zero or eleven months does not qualify.
+  A federal single unit with a full-year resident dependent reports unknown household maintenance rather than
+  assuming state single or head status. State status is passed downstream without changing the federal filing unit.
 - AL FICA paid equals employee liability after refunded excess; additional Medicare withheld equals liability.
   Reuse P5's payroll calculator with `options.federalData`, including its per-worker Social Security ceiling.
   Local occupational payments equal gross wages times the supplied county/city percentages. Actual W-2 amounts,
@@ -105,6 +109,8 @@ the independent parameters and operations. These primary sources were checked di
   exemptions and Schedule A. The IRS SALT worksheet/law records in the fixture source index supply 2026 limits.
   Round 2 also checks [AL dependent eligibility](https://www.revenue.alabama.gov/individual-corporate/alabama-dependents/)
   and the [Head of Family FAQ](https://www.revenue.alabama.gov/faqs/is-the-head-of-family-filing-status-in-alabama-the-same-as-the-head-of-household-filing-status-for-federal-purposes/).
+  Round 3 checks the full [filing-status tests](https://www.revenue.alabama.gov/individual-corporate/filing-statuses-for-individual-tax-returns/),
+  including the child/dependent distinction and the separate parent-home test.
 - [AR 2026 estimated-tax worksheet](https://www.dfa.arkansas.gov/wp-content/uploads/2026_Final_AR1000ES_2.pdf)
   and [2025 resident instructions](https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf),
   filing statuses and AR3 lines 31–35, including explicit whole-percent rounding at line 33.
@@ -240,29 +246,73 @@ caps federal SALT at $40,400, attributes $30,000 to excluded income tax, and lea
 $88,600. Preliminary income tax is zero, so property $30,000 hits the ordinary state cap: deduction $17,000,
 taxable $82,000. Property-first attribution would wrongly give $17,000 in the final pass.
 
+## Round-3 qualifying persons, threshold and dollar rounding
+
+Review [7363871905](https://github.com/yuorme/tax-visualizer/pull/474#issuecomment-7363871905) found one blocking,
+two should-fix and one minor issue at `11edd40`. All are accepted; there is no disputed finding.
+
+AL's Head of Family Test 2 requires a home shared with a qualifying person for more than six months.
+An unmarried child need not be the taxpayer's dependent; other qualifying relatives must be dependents.
+Thus the custodial parent at $26,000 whose resident child is claimed by the other parent has no dependent
+exemption but receives head standard $5,065 and personal exemption $3,000: taxable $17,935.
+The former exemption-based status test incorrectly gave single taxable $21,525. A resident foster child cannot
+qualify; a dependent sibling living elsewhere earns the $1,000 exemption but cannot supply Test 2 residence.
+Single standard $2,975 and exemptions $1,500 + $1,000 leave $20,525, rather than head taxable $16,935.
+Companion controls put the unclaimed child in the home for six months (single taxable $21,525) and seven
+months (head taxable $17,935). Moving the dependent sibling into the home gives head exemptions $4,000
+and taxable $16,935. Test 1 can cover a dependent parent's separately maintained home, but P3's `other`
+relationship does not identify a parent or that maintenance: a separate golden asserts the explicit coverage gap.
+
+MS instructions allow a federally dependent unrelated adult to qualify for state Head of Family when the
+taxpayer maintains their full-year shared home. [IRS Publication 501](https://www.irs.gov/publications/p501)
+Table 4 and Example 3 explain why that person need not qualify the taxpayer for federal head status.
+If maintenance were known, $50,000 − $3,400 − ($8,000 + $1,500) would give $37,100 state taxable.
+P3 has no household-maintenance fact; dependent support is not the same test. The permitted gap alternative
+therefore reports `filingUnit.headOfFamilyMaintenance` for the federal-single/full-year-dependent case.
+Direct and candidate calculations, regional and production dispatch, assert that gap in both passes.
+Zero- and eleven-month controls remain single: $50,000 − $2,300 − $7,500 = $40,200.
+
+MS joint threshold: $700,000 wages and $42,000 gifts allow $42,000 − (0.5% × $700,000) = $38,500.
+The joint 37% bracket begins at $768,700, per [Revenue Procedure 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf).
+There is no threshold excess, hence no [section 68](https://uscode.house.gov/us/usc/119-118/t26/s68/) reduction.
+Joint exemptions $12,000 leave $700,000 − $38,500 − $12,000 = $649,500 taxable. The existing formula is correct;
+the new control kills the single-threshold substitution ($640,600), which would incorrectly reduce $38,500 by
+round($38,500 × 2/37) = $2,081, giving deduction $36,419 and taxable $651,581.
+
+AR3 first rounds $57,000 × 100 / $200,000 = 28.5 to integer 29, then multiplies the deduction amount.
+With $5,750 itemization, round($5,750 × 29 / 100) = round($1,667.50) = $1,668; the remainder is $4,082.
+Taxable columns are $57,000 − $1,668 = $55,332 and $143,000 − $4,082 = $138,918.
+Converting 29% to a floating fraction before multiplication instead gave $1,667/$4,083; keeping integer
+percentage multiplication first removes that error without changing the existing $8,700/$21,300 case.
+
 ## Golden scope, mapping and validation
 
-All 114 cases are new relative to the pre-P6a baseline. Round 2 preserves all 87 inputs at `fa205e2` and all
+All 125 cases are new relative to the pre-P6a baseline. Round 2 preserves all 87 inputs at `fa205e2` and all
 unrelated expectations. Exactly two old cases have source-verified corrections: two AR deduction fields and
-the OK preliminary excluded-tax field described above. There are 27 new cases. Final arrays contain 388 fields;
-three explicit preliminary arrays add 12 fields, for 400 stored expectation fields. Final cases/fields by state:
-AL 26/77, AR 17/55, KY 12/40, LA 10/27, MS 33/138, OK 15/47, TN 1/4. All preliminary-only fields are OK.
+the OK preliminary excluded-tax field described above. Round 3 adds eleven cases and preserves every input,
+expectation and assertion field of all 114 cases at `11edd40`. Final arrays contain 424 fields; three explicit
+preliminary arrays add 12 fields, for 436 stored expectation fields, plus two explicit coverage-gap cases.
+Final cases/fields by state: AL 32/97, AR 18/59, KY 12/40, LA 10/27, MS 37/150, OK 15/47, TN 1/4.
+All preliminary-only fields are OK; the two gap cases are AL and MS. Counts include those gap cases.
 These are independently computed expectations, not engine snapshots. Imported fixtures remain unchanged.
 
 | Changed path | Independent golden/test controls |
 | --- | --- |
 | Standards, exemptions, conformity, zero floor | All six states' statuses and conformity; AL dependent tier edges; KY below/at/above standard; AR zero spouse |
-| AL itemization/status | All supported components, gross occupational base, standard/tier/property/medical edges, foster exclusion and state status, federal subtraction once |
-| AR/KY spouse filing | AGI-capped AR standards, exact-half/below-half percent rounding, accepted exclusions, prescribed income ratios, KY wage reconciliation |
+| AL itemization/status | All supported components, occupational base, standard/tier/property/medical edges, foster exclusion, independent qualifying-person/residence tests, subtraction once |
+| AR/KY spouse filing | AGI-capped AR standards, exact-half/below-half percent and dollar rounding, accepted exclusions, prescribed income ratios, KY wage reconciliation |
 | LA excess medical | Below/at/above federal standard, head status, federal election gate, excluded mortgage/gifts |
-| MS worksheet/status/split | Federal limitation under all elections, threshold controls, residence status, SALT minimum, both signed-column directions, every candidate's reconciliation and conservation |
+| MS worksheet/status/split | Federal limitation under all elections, joint/single threshold controls, residence status, SALT minimum, signed-column directions, every candidate's reconciliation/conservation |
 | OK election/itemization | Both illegal election directions, per-pass income versus sales exclusions, tax-first capped attribution, protected-cap and federal-limitation branches |
 | TN and public dispatch | Sourced zero base, exactly one candidate, illegal elections/subtraction rejected, production registry equality |
-| Coverage failures | Missing federal parameters/component lines/medical quantity, illegal spouse allocations and one-earner restrictions |
+| Coverage failures | Missing federal parameters/component lines/medical quantity, AL ambiguous relationship, MS unknown maintenance, illegal spouse allocations, one-earner restrictions |
 
-Round-2 regional tests and TypeScript checks pass. The four formerly surviving scratch mutations now fail their
+Round-2 regional tests and TypeScript checks pass. Its four formerly surviving scratch mutations fail their
 new golden controls: occupational taxable wages, missing SALT minimum, always-round-up AR ratio, property-first
 OK attribution. Each failure was an assertion failure; all mutations were restored. A throwaway audit compares
 against `fa205e2`, preserving every original input and all expectations except the three verified corrections.
+Round 3 adds mutation controls for exemption-based AL head eligibility, ignored AL residence, the MS single
+threshold used for a joint unit, and fraction-first AR dollar multiplication. All four fail their new golden
+assertions and were restored. A second audit confirms all 114 cases at `11edd40` remain exactly unchanged.
 The required full `npm run check` runs after the final edits and is recorded in the PR fix comment.
 No shared-rule change or exemption-allocation option is needed. Historical backfill remains an orchestrator follow-up.

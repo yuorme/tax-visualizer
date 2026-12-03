@@ -1,3 +1,4 @@
+import type { StateBaseInput } from "../../../../../contracts/stages.ts";
 import { rows } from "../../../../federal/parameters.ts";
 import { calculateFederalPayroll } from "../../../../federal/payroll.ts";
 import {
@@ -16,6 +17,34 @@ import {
 import type { StateBaseFormula } from "../../types.ts";
 import { wageIncome } from "./common.ts";
 
+function headOfFamilyStatus(input: StateBaseInput) {
+  const unit = input.filingUnit;
+  if (unit.filingStatus !== "head-of-household" || unit.dependents.length === 0) return unit.filingStatus;
+  const qualifies = unit.dependents.some(person => {
+    if (person.relationship === "foster-child" || person.monthsInHome <= 12 / 2) return false;
+    // Test 2 allows a resident child even when another parent claims the dependent exemption.
+    if (["child", "stepchild", "descendant"].includes(person.relationship)) return true;
+    return (
+      person.relationship === "sibling" && (person.childTaxCreditQualifyingChild || person.otherDependentCreditEligible)
+    );
+  });
+  if (qualifies) return unit.filingStatus;
+  // "Other" cannot distinguish a parent eligible under Test 1 from an ineligible unrelated person.
+  if (
+    unit.dependents.some(
+      person =>
+        person.relationship === "other" &&
+        (person.childTaxCreditQualifyingChild || person.otherDependentCreditEligible),
+    )
+  ) {
+    throw new CoverageError(
+      "filingUnit.alabamaHeadOfFamilyQualifyingPerson",
+      "Alabama Head of Family requires the qualifying person's specific relationship and home-maintenance facts",
+    );
+  }
+  return "single" as const;
+}
+
 export const alabama: StateBaseFormula = ({ input, program, options }) => {
   requireElection(input.elections.state, ["standard", "itemized"]);
   const income = wageIncome(input);
@@ -23,11 +52,7 @@ export const alabama: StateBaseFormula = ({ input, program, options }) => {
   const p = program.params;
   // Federal eligibility flags cannot override the state's explicit foster-child exclusion.
   const dependents = input.filingUnit.dependents.filter(d => d.relationship !== "foster-child");
-  const eligible = dependents.some(d => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible);
-  const status =
-    input.filingUnit.filingStatus === "head-of-household" && input.filingUnit.dependents.length > 0 && !eligible
-      ? "single"
-      : input.filingUnit.filingStatus;
+  const status = headOfFamilyStatus(input);
   const tier = rows(p["dependent-exemption-tiers"], "dependent-exemption-tiers").find(
     row =>
       agi >= number(row, "agi-from", "USD/year") &&

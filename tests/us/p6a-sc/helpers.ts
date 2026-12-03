@@ -50,6 +50,7 @@ export interface GoldenCase {
   candidateOffset?: number;
   expected: (Partial<Omit<StateTaxBase, "returnLines">> & { returnLines?: Record<string, number> })[];
   expectedPreliminary?: GoldenCase["expected"];
+  expectedGap?: { path: string; reason: string };
 }
 
 export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput {

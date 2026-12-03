@@ -67,11 +67,11 @@ export const arkansas = fixedCandidates(context => {
   if (options.filing !== "separate-on-one-return")
     return [makeBase(input, { ...income, deduction, exemptions: exemption(context) }, { medicalDeduction: medical })];
   const incomes = spouseIncomes(input);
-  const ratio = income.adjustedGrossIncome > 0 ? Math.round((incomes[0] * 100) / income.adjustedGrossIncome) / 100 : 0;
+  const percent = income.adjustedGrossIncome > 0 ? Math.round((incomes[0] * 100) / income.adjustedGrossIncome) : 0;
   const first =
     input.elections.state === "standard"
       ? Math.min(incomes[0], byStatus(p, "standard-deduction", "married-filing-separately"))
-      : Math.round(deduction * ratio);
+      : Math.round((deduction * percent) / 100);
   const second =
     input.elections.state === "standard"
       ? Math.min(incomes[1], byStatus(p, "standard-deduction", "married-filing-separately"))

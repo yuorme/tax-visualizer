@@ -22,12 +22,14 @@ export const coverage = {
     "Kentucky uses combined Schedule A income shares because actual spouse payment ownership is absent; shares round to dollars and the first adult receives the reconciliation.",
     "Mississippi candidates cover every whole-dollar deduction-plus-exemption allocation with a canonical legal decomposition; direct split calls default to equal exemptions.",
     "Mississippi's carried Schedule A uses current federal component limits and section 68 under either federal election, with income/sales taxes excluded before the property-tax cap. Opposite signed spouse columns combine before flooring.",
-    "Alabama foster children do not qualify for exemptions or Head of Family. Other unrepresented Head of Family eligibility follows the existing unmarried federal-head attestation unless supplied facts contradict it. Mississippi Head of Family requires a dependent resident for the full calendar year.",
+    "Alabama Head of Family uses its own qualifying-person test: resident children need not earn an exemption, resident siblings must qualify as dependents, and foster children never qualify. Unrepresented unmarried/maintenance/child-marital facts retain the federal-head common-case attestation.",
+    "Mississippi Head of Family requires a full-year resident dependent. A federal single unit with such a dependent reports a gap because household maintenance is unknown; federal single status does not prove state single eligibility.",
     "Oklahoma uses Schedule 511-D's cap branch after federal section 68. The preliminary income-tax election contains no income tax to exclude; sales-tax elections still include sales tax. Binding SALT caps use the documented tax-first attribution estimate.",
   ],
   limits: [
     "No nonwage adjustments, business income, dependent-taxpayer/blind allowances, special school, overtime, tip, vehicle-loan, investment-interest, casualty, gambling or other unrepresented entitlements.",
     "AL/AR/KY gift ceilings/floors and carryovers are not encoded in collector base parameters; supplied gifts must already be state-allowable.",
     "Standalone married-separate inputs cannot verify the absent spouse's matching election; Arkansas itemized calls return a coverage gap because AR3 needs both spouses' AGI and deductions.",
+    "Alabama's other relationship cannot distinguish a qualifying parent from an unrelated person; unresolved Head of Family relationship/maintenance facts report a coverage gap.",
   ],
 } as const;

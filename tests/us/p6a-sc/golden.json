@@ -1322,5 +1322,250 @@
         "taxableIncome": 600842
       }
     ]
+  },
+  {
+    "id": "al-custodial-child-claimed-by-other-parent",
+    "jurisdiction": "US-AL",
+    "wages": [26000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "child",
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": false
+      }
+    ],
+    "expected": [
+      {
+        "filingStatus": "head-of-household",
+        "deduction": 5065,
+        "exemptions": 3000,
+        "taxableIncome": 17935
+      }
+    ]
+  },
+  {
+    "id": "al-foster-and-nonresident-dependent-sibling",
+    "jurisdiction": "US-AL",
+    "wages": [26000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "foster-child"
+      },
+      {
+        "relationship": "sibling",
+        "age": 30,
+        "monthsInHome": 0,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true,
+        "eitcQualifyingChild": false
+      }
+    ],
+    "expected": [
+      {
+        "filingStatus": "single",
+        "deduction": 2975,
+        "exemptions": 2500,
+        "taxableIncome": 20525
+      }
+    ]
+  },
+  {
+    "id": "al-custodial-child-six-months",
+    "jurisdiction": "US-AL",
+    "wages": [26000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "child",
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": false,
+        "monthsInHome": 6
+      }
+    ],
+    "expected": [
+      {
+        "filingStatus": "single",
+        "deduction": 2975,
+        "exemptions": 1500,
+        "taxableIncome": 21525
+      }
+    ]
+  },
+  {
+    "id": "al-custodial-child-seven-months",
+    "jurisdiction": "US-AL",
+    "wages": [26000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "child",
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": false,
+        "monthsInHome": 7
+      }
+    ],
+    "expected": [
+      {
+        "filingStatus": "head-of-household",
+        "deduction": 5065,
+        "exemptions": 3000,
+        "taxableIncome": 17935
+      }
+    ]
+  },
+  {
+    "id": "al-foster-and-resident-dependent-sibling",
+    "jurisdiction": "US-AL",
+    "wages": [26000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "foster-child"
+      },
+      {
+        "relationship": "sibling",
+        "age": 30,
+        "monthsInHome": 12,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true,
+        "eitcQualifyingChild": false
+      }
+    ],
+    "expected": [
+      {
+        "filingStatus": "head-of-household",
+        "deduction": 5065,
+        "exemptions": 4000,
+        "taxableIncome": 16935
+      }
+    ]
+  },
+  {
+    "id": "ms-federal-single-resident-unrelated-dependent-maintenance-unknown",
+    "jurisdiction": "US-MS",
+    "wages": [50000],
+    "status": "single",
+    "dependentFacts": [
+      {
+        "relationship": "other",
+        "age": 40,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true,
+        "eitcQualifyingChild": false
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.headOfFamilyMaintenance",
+      "reason": "Mississippi Head of Family may apply to this federal single unit; household maintenance is unknown"
+    }
+  },
+  {
+    "id": "ms-federal-single-nonresident-unrelated-dependent",
+    "jurisdiction": "US-MS",
+    "wages": [50000],
+    "status": "single",
+    "dependentFacts": [
+      {
+        "relationship": "other",
+        "age": 40,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true,
+        "eitcQualifyingChild": false,
+        "monthsInHome": 0
+      }
+    ],
+    "expected": [
+      {
+        "filingStatus": "single",
+        "deduction": 2300,
+        "exemptions": 7500,
+        "taxableIncome": 40200
+      }
+    ]
+  },
+  {
+    "id": "ms-federal-single-part-year-resident-unrelated-dependent",
+    "jurisdiction": "US-MS",
+    "wages": [50000],
+    "status": "single",
+    "dependentFacts": [
+      {
+        "relationship": "other",
+        "age": 40,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true,
+        "eitcQualifyingChild": false,
+        "monthsInHome": 11
+      }
+    ],
+    "expected": [
+      {
+        "filingStatus": "single",
+        "deduction": 2300,
+        "exemptions": 7500,
+        "taxableIncome": 40200
+      }
+    ]
+  },
+  {
+    "id": "ms-joint-high-income-threshold-distinguishes-single",
+    "jurisdiction": "US-MS",
+    "wages": [350000, 350000],
+    "stateElection": "itemized",
+    "gifts": 42000,
+    "expected": [
+      {
+        "deduction": 38500,
+        "exemptions": 12000,
+        "taxableIncome": 649500,
+        "returnLines": {
+          "itemizedReduction": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "ar-spouse-whole-dollar-tie",
+    "jurisdiction": "US-AR",
+    "wages": [57000, 143000],
+    "stateElection": "itemized",
+    "mortgage": 5750,
+    "options": {
+      "filing": "separate-on-one-return"
+    },
+    "expected": [
+      {
+        "deduction": 1668,
+        "taxableIncome": 55332
+      },
+      {
+        "deduction": 4082,
+        "taxableIncome": 138918
+      }
+    ]
+  },
+  {
+    "id": "al-head-unspecified-relative-maintenance",
+    "jurisdiction": "US-AL",
+    "wages": [26000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "other",
+        "age": 70,
+        "monthsInHome": 0,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true,
+        "eitcQualifyingChild": false
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.alabamaHeadOfFamilyQualifyingPerson",
+      "reason": "Alabama Head of Family requires the qualifying person's specific relationship and home-maintenance facts"
+    }
   }
 ]

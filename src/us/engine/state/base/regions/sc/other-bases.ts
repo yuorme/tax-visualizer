@@ -103,6 +103,12 @@ function mississippiAmounts(context: BaseRuleContext) {
   const residentDependent = input.filingUnit.dependents.some(
     d => (d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible) && d.monthsInHome === 12,
   );
+  if (input.filingUnit.filingStatus === "single" && residentDependent) {
+    throw new CoverageError(
+      "filingUnit.headOfFamilyMaintenance",
+      "Mississippi Head of Family may apply to this federal single unit; household maintenance is unknown",
+    );
+  }
   const filingStatus =
     input.filingUnit.filingStatus === "head-of-household" && !residentDependent
       ? "single"

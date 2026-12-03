@@ -50,6 +50,17 @@ for (const c of cases) {
       const input = inputFor({ ...c, preliminary });
       const selected = { ...options, ...c.options };
       const expected = preliminary ? (c.expectedPreliminary ?? c.expected) : c.expected;
+      if (c.expectedGap) {
+        for (const result of [
+          calculate(input, selected),
+          calculateStateBase(input, selected),
+          calculate.candidates(input, selected),
+          stateBaseCandidates(input, selected),
+        ]) {
+          assert.deepEqual(result, { status: "incomplete", gaps: [c.expectedGap] });
+        }
+        continue;
+      }
       if (c.candidateOffset !== undefined) {
         const regional = [...complete(calculate.candidates(input, selected))][c.candidateOffset + 1];
         const production = [...complete(stateBaseCandidates(input, selected))][c.candidateOffset + 1];
