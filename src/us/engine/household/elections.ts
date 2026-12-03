@@ -7,12 +7,14 @@ import type {
   StateContext,
   StateElection,
   StateIncomeTax,
+  StateScheduleCalculator,
   StateScheduleTax,
   StateTaxBase,
 } from "../../contracts/stages.ts";
-import type { CoverageGap, Covered, Evidence, ResolvedInput } from "../../contracts/values.ts";
+import type { CoverageGap, Covered, Evidence, FilingStatus, ResolvedInput } from "../../contracts/values.ts";
 import type { FederalData } from "../../data/schema.ts";
 import { calculateFederal, calculateFederalProvisional } from "../federal/index.ts";
+import { covered, group, number, positive, program, rows } from "../federal/parameters.ts";
 import {
   calculateStateBase,
   type StateBaseCandidate,
@@ -22,6 +24,7 @@ import {
 import { createStateCreditCalculator } from "../state/credits/index.ts";
 import { calculateFederalSubtraction } from "../state/federal-deduction/index.ts";
 import { calculateStateSchedule } from "../state/schedules/index.ts";
+import { splitSchedule } from "./dc-schedule.ts";
 
 interface Inputs extends Omit<StateContext, "elections" | "filingUnit"> {
   scenario: UsScenario;
@@ -42,10 +45,14 @@ export interface ScoredElection {
 }
 
 type SelectedUnit = { base: StateTaxBase; schedule: StateScheduleTax };
-function scheduleUnits(input: StateBaseInput, candidate: StateBaseCandidate): Covered<SelectedUnit[]> {
+function scheduleUnits(
+  input: StateBaseInput,
+  candidate: StateBaseCandidate,
+  calculate: StateScheduleCalculator = calculateStateSchedule,
+): Covered<SelectedUnit[]> {
   const units = [];
   for (const base of candidate.bases) {
-    const schedule = calculateStateSchedule({ ...input, base });
+    const schedule = calculate({ ...input, base });
     if (schedule.status === "incomplete") return schedule;
     units.push({ base, schedule: schedule.value });
   }
@@ -74,8 +81,45 @@ interface PreliminaryRoute {
   units: SelectedUnit[];
 }
 
+/** A split costing d more can save at most rate * (d + row width) + one dollar of lookup rounding.
+ * Only use this bound within a covered table band and bracket. Across boundaries, price every distinct payment. */
+function splitPriceWindow(data: FederalData, status: FilingStatus, low: number, high: number): number {
+  const window = covered(() => {
+    const layout = program(data, "incomeTax", "us-federal-table-layout-v1", status).params;
+    const ceiling = number(layout, "regular-tax-table-income-ceiling-exclusive", "USD/year");
+    let width = 0;
+    if (low < ceiling) {
+      if (high >= ceiling) return Infinity;
+      const lowRows = rows(layout["regular-tax-table-low-rows"], "regular-tax-table-low-rows");
+      if (lowRows.some(row => low < number(row, "income-through-exclusive", "USD/year"))) return Infinity;
+      const bands = rows(layout["regular-tax-table-bands"], "regular-tax-table-bands").filter(
+        row =>
+          high >= number(row, "income-from", "USD/year") && low < number(row, "income-through-exclusive", "USD/year"),
+      );
+      if (
+        bands.length !== 1 ||
+        low < number(bands[0], "income-from", "USD/year") ||
+        high >= number(bands[0], "income-through-exclusive", "USD/year")
+      )
+        return Infinity;
+      width = positive(bands[0], "band-width", "USD/year");
+    }
+    const ordinary = program(data, "incomeTax", "us-federal-ordinary-income-v1", status).params;
+    const schedule = group(group(ordinary.schedules, "schedules")[status], status);
+    const brackets = rows(schedule.brackets, "brackets");
+    for (const bracket of brackets) {
+      const start = number(bracket, "income-from", "USD/year");
+      if (start > low - width / 2 && start <= high + width / 2) return Infinity;
+    }
+    const rate = Math.max(...brackets.map(bracket => number(bracket, "rate", "fraction")));
+    return rate >= 1 ? Infinity : (rate * width + (width ? 1 : 0)) / (1 - rate);
+  });
+  // Optional pricing metadata must neither create a gap nor hide one on a return P5 actually needs.
+  return window.status === "complete" ? window.value : Infinity;
+}
+
 /** DC household refunds and MS's verified-zero credits are invariant across spouse allocations.
- * Within a split group the lowest schedule subtotal therefore also has the lowest preliminary net tax. */
+ * DC's nonrefundable credits currently default to zero. Revisit this shortcut when dependent care can offset unit 0. */
 function* preliminaryRoutes(
   inputs: Inputs,
   first: FirstPass,
@@ -89,9 +133,12 @@ function* preliminaryRoutes(
     (first.data.jurisdiction === "US-DC" &&
       (!incomeElection || first.federal.linesBeforeIncomeTaxSalt.additionalLines.section68Reduction === 0));
   let bestSplit: PreliminaryRoute | undefined;
+  let largest: PreliminaryRoute | undefined;
   let lowestSubtotal = Infinity;
+  let highestSubtotal = -Infinity;
+  const calculate = splitSchedule(first);
   for (const candidate of candidates) {
-    const units = scheduleUnits(first, candidate);
+    const units = scheduleUnits(first, candidate, calculate);
     if (units.status === "incomplete") {
       yield units;
       return;
@@ -103,17 +150,34 @@ function* preliminaryRoutes(
     }
     const subtotal = units.value.reduce((sum, unit) => sum + unit.schedule.taxBeforeCredits, 0);
     if (incomeElection && !distinctPayments.has(subtotal)) distinctPayments.set(subtotal, route);
+    if (subtotal > highestSubtotal) {
+      highestSubtotal = subtotal;
+      largest = route;
+    }
     if (subtotal < lowestSubtotal) {
       lowestSubtotal = subtotal;
       bestSplit = route;
     }
   }
-  // A dollar of extra SALT can cross a federal tax-table row. Price one representative of
-  // each distinct liability when it feeds P5. Stable splits have identical state tax in both passes.
-  if (distinctPayments.size > 1) {
+  // The largest payment gives the lowest taxable income and exercises any conditional refundable-credit
+  // payroll lookup. Between it and the provisional return, SALT cannot reduce taxable income by more than d.
+  if (distinctPayments.size > 1 && largest) {
+    const endpoint = priceRoute(inputs, largest);
+    if (endpoint.status === "incomplete") {
+      yield endpoint;
+      return;
+    }
+    const window = splitPriceWindow(
+      inputs.federalData,
+      first.filingUnit.filingStatus,
+      endpoint.value.federal.taxableIncome,
+      first.federal.linesBeforeIncomeTaxSalt.taxableIncome,
+    );
     let lowestScore = Infinity;
-    for (const route of distinctPayments.values()) {
-      const priced = priceRoute(inputs, route);
+    // Preserve the first allocation on ties, including ties between different payments.
+    for (const [subtotal, route] of distinctPayments) {
+      if (subtotal - lowestSubtotal > window) continue;
+      const priced = route === largest ? endpoint : priceRoute(inputs, route);
       if (priced.status === "incomplete") {
         yield priced;
         return;
@@ -316,7 +380,8 @@ function* scoreFederal(inputs: Inputs, federal: ElectionPair["federal"]): Genera
     }
   }
   // A legally available preliminary election owns its payment. Only an election lacking a legal
-  // first pass needs another route's estimate. Final P6a determines eligibility with the fixed payment.
+  // first pass needs another route's estimate. Retry deferred elections on every route: each fixed payment
+  // can give a different final deduction and hence a different legal election.
   for (const { first, candidates } of groups) {
     for (const route of preliminaryRoutes(inputs, first, candidates)) {
       if (route.status === "incomplete") yield route;
