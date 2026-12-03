@@ -4,7 +4,8 @@ import type { FederalData } from "../../../data/schema.ts";
 import { covered, type Program, validateWorkerIds } from "../../federal/parameters.ts";
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
 import { stateCreditJurisdictions, stateCreditRegistry } from "./registry.ts";
-import { CoverageError, dataRefundability } from "./shared.ts";
+import { bindSelectedUnits, type SelectedUnitInput } from "./selected-units.ts";
+import { CoverageError, dataRefundability, federalLines } from "./shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment, CreditRegistry } from "./types.ts";
 
 export { combineCreditRegistries, stateCreditRegistry } from "./registry.ts";
@@ -15,6 +16,7 @@ export type {
   CreditInput,
   CreditRegistry,
   CreditResult,
+  SelectedCreditUnit,
 } from "./types.ts";
 
 /** Integration/UI copy: consumers should expose these with the supported coverage. */
@@ -39,12 +41,16 @@ function unmodelled(program: Program): boolean {
 
 /** Bind shared national parameters once, then call the unchanged P3 StateCreditCalculator per state unit. */
 export function createStateCreditCalculator(
-  options: { federalData?: FederalData; registry?: CreditRegistry } = {},
+  options: { federalData?: FederalData; registry?: CreditRegistry; selectedUnits?: readonly SelectedUnitInput[] } = {},
 ): StateCreditCalculator {
   const registry = options.registry ?? stateCreditRegistry;
+  const groupFor = options.selectedUnits && bindSelectedUnits(options.selectedUnits);
   return input =>
     covered(() => {
       validateWorkerIds(input.filingUnit, input.workers);
+      const group = groupFor?.(input);
+      // Use the same bound values for the per-unit cap as the regional rule uses for the whole return.
+      if (group) input = { ...input, ...structuredClone(group.current) };
       if (
         input.base.unitId !== input.schedule.unitId ||
         !input.base.adultIds.length ||
@@ -63,6 +69,17 @@ export function createStateCreditCalculator(
         if (collection.status === "missing") throw new CoverageError(path, collection.reason);
         if (collection.status === "inapplicable") continue;
         for (const program of collection.programs) {
+          if (
+            input.data.jurisdiction === "US-MO" &&
+            program.id === "mo-working-family" &&
+            input.filingUnit.filingStatus === "married-filing-jointly" &&
+            input.base.filingStatus === "married-filing-separately" &&
+            input.base.adultIds.length === 1 &&
+            program.filingStatuses.includes(input.filingUnit.filingStatus) &&
+            !unmodelled(program) &&
+            federalLines(input).earnedIncomeCredit > 0
+          )
+            throw new CoverageError(program.id, "Missouri joint WFTC requires combined spouse liabilities (#485)");
           if (!program.filingStatuses.includes(input.base.filingStatus)) continue;
           if (ids.has(program.id))
             throw new CoverageError(program.id, "Credit appears more than once across income and housing programs");
@@ -108,6 +125,10 @@ export function createStateCreditCalculator(
         const environment: CreditEnvironment = {
           input: trackEvidence(input, used),
           federalData: trackEvidence(options.federalData, used),
+          get selectedUnits() {
+            for (const evidence of group?.evidence ?? []) used.add(evidence);
+            return group?.units;
+          },
           entitlements: trackCreditMap(entitlements, creditEvidence, used),
           applied: trackCreditMap(applied, creditEvidence, used),
         };

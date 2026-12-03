@@ -104,11 +104,12 @@ export function annualMarginalTax(p: Program, input: ScheduleInput): number {
   return round(bracketTax(params.brackets, income));
 }
 
-export function dualScheduleTax(p: Program, input: ScheduleInput): Amounts {
+export function dualScheduleTax(p: Program, input: ScheduleInput): Amounts & { line28: number } {
   const params = p.params;
   const rawIncome = input.base.taxableIncome;
   const income = round(rawIncome);
   const agi = round(input.base.adjustedGrossIncome);
+  let line28 = Math.round(rawIncome);
   const width = number(params["annual-table-band-width"]);
   const evaluated = rawIncome < number(params["annual-table-exact-from"]) ? midpoint(rawIncome, width) : income;
   const high = rawIncome >= number(params["high-income-table-from"]);
@@ -155,9 +156,10 @@ export function dualScheduleTax(p: Program, input: ScheduleInput): Amounts {
     if (agi <= number(entries.at(-1)?.through)) {
       tax = requiredTable(table.rows, agi);
       recapture = 0;
+      line28 = agi;
     }
   }
-  return { scheduleTax: tax, recapture, surcharges: 0 };
+  return { scheduleTax: tax, recapture, surcharges: 0, line28 };
 }
 
 export function alternativeTax(p: Program, input: ScheduleInput, regular: number): number {

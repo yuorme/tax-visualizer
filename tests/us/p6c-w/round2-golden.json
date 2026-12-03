@@ -1,0 +1,88 @@
+{
+  "year": 2026,
+  "method": "Independent county, worksheet and payroll calculations in p6c-w.md.",
+  "cases": [
+    {
+      "id": "MT-county-taxable-value",
+      "jurisdiction": "US-MT",
+      "programs": ["mt-property-tax-assistance"],
+      "income": 10000,
+      "tax": 5000,
+      "homeValue": 121000,
+      "ownerTax": 552,
+      "expected": {
+        "mt-property-tax-assistance": 442.8
+      },
+      "net": 4557.2
+    },
+    {
+      "id": "MT-intermediate-tier-rounding",
+      "jurisdiction": "US-MT",
+      "programs": ["mt-property-tax-assistance"],
+      "income": 22000,
+      "tax": 5000,
+      "homeValue": 398000,
+      "ownerTax": 3000,
+      "expected": {
+        "mt-property-tax-assistance": 935.7259380097879
+      },
+      "net": 4064.274061990212
+    },
+    {
+      "id": "MT-separate-eligible-excess-rounding",
+      "jurisdiction": "US-MT",
+      "programs": ["mt-property-tax-assistance"],
+      "income": 22000,
+      "tax": 5000,
+      "homeValue": 618050,
+      "ownerTax": 3003.6,
+      "expected": {
+        "mt-property-tax-assistance": 569.4
+      },
+      "net": 4430.6
+    },
+    {
+      "id": "WA-two-child-phaseout-tie",
+      "jurisdiction": "US-WA",
+      "programs": ["wa-working-families-credit"],
+      "income": 54254,
+      "tax": 5000,
+      "federalEitc": 1,
+      "childAges": [4, 8],
+      "expected": {
+        "wa-working-families-credit": 892
+      },
+      "net": 4108
+    },
+    {
+      "id": "WY-albany-default-premium",
+      "jurisdiction": "US-WY",
+      "programs": ["wy-property-tax-refund"],
+      "income": 97328,
+      "tax": 5000,
+      "wages": [99000],
+      "healthPremiums": [null],
+      "county": "county-001",
+      "ownerTax": 1000,
+      "expected": {
+        "wy-property-tax-refund": 750
+      },
+      "net": 4250
+    },
+    {
+      "id": "WY-albany-zero-premium",
+      "jurisdiction": "US-WY",
+      "programs": ["wy-property-tax-refund"],
+      "income": 99000,
+      "tax": 5000,
+      "wages": [99000],
+      "healthPremiums": [0],
+      "county": "county-001",
+      "ownerTax": 1000,
+      "expected": {
+        "wy-property-tax-refund": 487.5
+      },
+      "net": 4512.5
+    }
+  ]
+}

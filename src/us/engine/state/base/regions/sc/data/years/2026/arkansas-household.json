@@ -1,0 +1,9 @@
+{
+  "ageOfMajority": {
+    "value": 18,
+    "unit": "years",
+    "sources": [
+      "https://codeofarrules.arkansas.gov/Rules/Rule?chapterID=241&levelType=section&partID=1119&sectionID=60210&subChapterID=298&subPartID=9035&titleID=9"
+    ]
+  }
+}

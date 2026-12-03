@@ -1,0 +1,328 @@
+# Credit-only collector projection; see imports.json for pins and supplements.
+jurisdiction: US-KS
+name: Kansas
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: ks-eitc
+        program: federal-eitc-match
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a1
+          sources:
+            - p4-mw-ks-instructions
+            - p4-mw-r1-ks-faq
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Final 2025 nonindexed wage-household deduction and credit rules carried forward to 2026.
+        params:
+          rate:
+            status: available
+            value: 0.17
+            unit: fraction
+            evidence: *a1
+          refundable: true
+          eligibility: Federal EITC plus Kansas valid-SSN rule for taxpayer, spouse and every dependent listed on the
+            return. Any listed ITIN dependent disqualifies the entire Kansas EITC, even if another SSN child
+            qualifies federally. Do not filter only federally counted EITC children.
+          all-listed-persons-require-eligible-ssn: true
+      - id: ks-dependent-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a2
+          sources:
+            - p4-mw-r1-ks-care
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          federal-allowed-credit-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a2
+          refundable: false
+          eligibility: Kansas resident direct child/dependent-care credit; enacted 50% rate applies from 2024, not
+            obsolete 25% rate.
+      - id: ks-adoption-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a3
+          sources:
+            - p4-mw-r1-ks-adoption
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          federal-before-liability-limit-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *a3
+          special-needs-or-state-custody-addition:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *a3
+          refundable: false
+          eligibility: Kansas resident; federal adoption credit without regard to federal section 23(c) liability
+            limitation. Additional credit for special-needs child or child in Secretary custody.
+      - id: ks-stillbirth-exemption-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a4
+          sources:
+            - p4-mw-ks-exemption
+          vintage: "2025"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          additional-exemption:
+            status: available
+            value: 2320
+            unit: USD/year
+            evidence: *a4
+          eligibility: Enacted dependent exemption for certified stillbirth in taxable year; cannot infer from age-zero
+            living dependent; deduction-stage relief retained here as deferred inventory.
+      - id: ks-disabled-veteran-exemption-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a5
+          sources:
+            - p4-mw-ks-exemption
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          additional-exemption:
+            status: available
+            value: 2320
+            unit: USD/year
+            evidence: *a5
+          eligibility: Additional deduction-stage exemption for qualifying honorably discharged veteran with permanent
+            service-connected disability compensated at 100 percent rate; deferred certification facts absent
+            from launch household.
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: ks-general-housing-credit
+      program: verified-zero
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a6
+        sources:
+          - p4-mw-ks-instructions
+        vintage: "2025"
+        basis: carry-forward
+        estimated: true
+        derivation: No general resident-return housing credit in the supported ordinary wage return. Individualized
+          K-40H property-refund programs are outside first-release property-relief scope.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a6
+    - id: ks-homestead-deferred
+      program: deferred-credit-parameters
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a7
+        sources:
+          - p4-mw-r1-ks-2026-presentation
+          - p4-mw-r1-ks-refunds
+        vintage: 2026; 2025
+        basis: published
+        estimated: false
+      params:
+        not-yet-modelled: true
+        launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+        income-ceiling:
+          status: available
+          value: 44431
+          unit: USD/year
+          evidence: *a7
+        maximum:
+          status: available
+          value: 700
+          unit: USD/year
+          evidence: *a7
+        property-value-ceiling:
+          status: available
+          value: 350000
+          unit: USD/year
+          evidence: *a7
+        refundable: true
+        eligibility: "DOR 2026 conference published ceiling; 2025 nonindexed eligibility mechanics: full-year resident
+          owner, age 55+, qualifying disability/veteran/surviving spouse, or dependent under 18 all year.
+          Refund percentage requires statutory household-income table; no renters."
+    - id: ks-safesr-deferred
+      program: deferred-credit-parameters
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: *a7
+      params:
+        not-yet-modelled: true
+        launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+        income-ceiling:
+          status: available
+          value: 25968
+          unit: USD/year
+          evidence: *a7
+        minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence: *a7
+        property-value-ceiling:
+          status: available
+          value: 350000
+          unit: USD/year
+          evidence: *a7
+        tax-refund-rate:
+          status: available
+          value: 0.75
+          unit: fraction
+          evidence: *a7
+        refundable: true
+        eligibility: DOR 2026 conference published ceiling; timely paid principal-home property tax; full-year
+          resident; mutually exclusive with homestead refund.
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

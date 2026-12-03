@@ -1,0 +1,489 @@
+# Test-only projection and declared supplements; see imports.json.
+jurisdiction: US-DE
+name: Delaware
+year: 2026
+incomeTax:
+  base: &a2
+    status: missing
+    reason: Outside this state-credit projection
+  schedule:
+    status: available
+    programs:
+      - id: de-resident-schedule
+        program: de-resident-schedule-v1
+        stage: state-schedule
+        effective: &a3
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a1
+          sources:
+            - p4-sa-de-law-rates
+            - p4-sa-de-tax-rates
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: &a4
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 2000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 2.2
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 5000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 3.9
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 10000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 4.8
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 20000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 5.2
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 25000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 5.55
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 60000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 6.6
+                  unit: percent
+                  evidence: *a1
+          table-bin:
+            status: available
+            value: 50
+            unit: USD/year
+            evidence: *a1
+          rounding: Below table-below use midpoint of the $50 taxable-income bin and whole-dollar half-up. At or above
+            $60000 calculate exact income, round excess-bracket tax to cents, add bracket base and round
+            whole-dollar half-up. Exactly $60000 gives $2944.
+          table-below:
+            status: available
+            value: 60000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-fix-de-table
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry forward official table boundary; table is for taxable income BELOW $60000. Rates unchanged.
+  federalSubtraction: *a2
+  credits:
+    status: available
+    programs:
+      - id: de-personal-credit
+        program: de-personal-credit-v1
+        stage: state-credit
+        effective: *a3
+        evidence: &a5
+          sources:
+            - p4-sa-de-law-base
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a4
+        params:
+          per-person:
+            status: available
+            value: 110
+            unit: USD/year
+            evidence: *a5
+          refundable: false
+          eligibility: Each taxpayer, spouse on joint return and eligible dependent; dependent allocation cannot
+            duplicate.
+          additional-age-credit:
+            status: available
+            value: 110
+            unit: USD/year
+            evidence: &a6
+              sources:
+                - p4-sa-fix-de-personal-credit
+              vintage: "2026"
+              basis: published
+              estimated: false
+          additional-age-minimum:
+            status: available
+            value: 60
+            unit: years
+            evidence: *a6
+          additional-age-rule: "Section1110(b): additional credit for each resident taxpayer and spouse age60 or over;
+            nonrefundable. Includes ages60-64 in launch coverage. Not an extra dependent credit."
+      - id: de-eitc-election
+        program: de-eitc-election-v1
+        stage: state-credit
+        effective: *a3
+        evidence:
+          sources:
+            - p4-sa-de-faq
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Resident form structural parameters carried forward unchanged to 2026; no contrary enacted rule
+            located. Unindexed statutory dollars are not inflated.
+        filingStatuses: *a4
+        params:
+          nonrefundable-federal-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence:
+              sources:
+                - p4-sa-de-faq
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Resident form structural parameters carried forward unchanged to 2026; no contrary enacted rule
+                located. Unindexed statutory dollars are not inflated.
+          refundable-federal-percent:
+            status: available
+            value: 4.5
+            unit: percent
+            evidence:
+              sources:
+                - p4-sa-de-faq
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Resident form structural parameters carried forward unchanged to 2026; no contrary enacted rule
+                located. Unindexed statutory dollars are not inflated.
+          election: Choose one for greatest benefit; separate spouses allocate the entire joint federal EITC to the
+            higher Delaware liability, once.
+      - id: de-dependent-care
+        program: de-dependent-care-v1
+        stage: state-credit
+        effective: *a3
+        evidence: &a7
+          sources:
+            - p4-sa-fix-de-personal-credit
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a4
+        params:
+          federal-credit-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a7
+          refundable: false
+          eligible-expenses-default:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-collection-assumptions
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Authorized common-case collection assumptions; see the verification note. Values are explicit
+                estimates, not verified absence of a program.
+          default-explanation: Qualifying paid care expenses are not supplied by the household contract; use zero
+            expenses conservatively.
+          separate-spouse-allocation: If federal joint but DE separate, only spouse with lower taxable income may claim,
+            limited to that spouse tax.
+          modelled-at-launch: false
+          not-modelled-reason: No qualifying care-expense/provider/subsidy inputs at launch; retain statutory rules for
+            later modelling.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: de-volunteer-service-credit
+        program: de-volunteer-service-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a7
+        filingStatuses: &a8
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          annual-credit:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a7
+          refundable: false
+          eligibility: Active resident volunteer fire, ambulance, rescue company or auxiliary member under company
+            bylaws; §1113.
+          modelled-at-launch: false
+          not-modelled-reason: Volunteer service and membership not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: de-organ-bone-marrow-donation-credit
+        program: de-organ-bone-marrow-donation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a7
+        filingStatuses: *a8
+        params:
+          annual-and-per-transplant-cap:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a7
+          refundable: true
+          eligible-expenses: Unreimbursed travel, lodging, lost wages and medical expenses of living organ/bone marrow
+            donor or dependent; do not also itemize medical expenses used for this credit. Prior-year costs
+            claimed in transplant year; following costs within12months subject to same transplant/annual cap.
+          modelled-at-launch: false
+          not-modelled-reason: Organ donation and unreimbursed costs not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: de-land-conservation-credit
+        program: de-land-conservation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a9
+          sources:
+            - p4-sa-fix-de-land-rules
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a8
+        params:
+          fair-market-value-percent:
+            status: available
+            value: 40
+            unit: percent
+            evidence: *a9
+          credit-cap:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a9
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a9
+          refundable: false
+          rule: Unconditional perpetual qualified land/easement donation in Delaware to qualifying conservation agency;
+            appraised FMV; no same-year state charitable deduction of same donation; certificate and statewide
+            allocation limits apply.
+          modelled-at-launch: false
+          not-modelled-reason: Certified conservation donation and carryover not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: de-historic-home-credit
+        program: de-historic-home-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a10
+          sources:
+            - p4-sa-fix-de-historic-rules
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a8
+        params:
+          owner-home-percent:
+            status: available
+            value: 30
+            unit: percent
+            evidence: *a10
+          low-income-home-percent:
+            status: available
+            value: 40
+            unit: percent
+            evidence: *a10
+          owner-project-cap:
+            status: available
+            value: 30000
+            unit: USD/year
+            evidence: *a10
+          minimum-expenses:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a10
+          minimum-months-between-awards:
+            status: available
+            value: 24
+            unit: months
+            evidence: *a10
+          resident-curator-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a10
+          resident-curator-cap:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a10
+          carryforward-years:
+            status: available
+            value: 10
+            unit: years
+            evidence: *a10
+          refundable: false
+          rule: Qualified owner-occupied certified historic rehabilitation and completion certificate; resident curator
+            has separate100%/5000 route; awards subject to fiscal allocations; transferable except curator.
+          modelled-at-launch: false
+          not-modelled-reason: Rehabilitation certification, project expenses and low-income classification not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: de-ordinary-housing-relief-default
+      program: de-ordinary-housing-relief-default-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a11
+        sources:
+          - p4-sa-de-law-base
+          - p4-sa-collection-assumptions
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Adults under65 and ordinary wage household; unknown disability, veteran, local relief, asset and
+          special qualifying facts assumed ineligible conservatively. ACS owner tax numerator already reflects
+          reductions in reported bills, so do not subtract bill-level relief again.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        annual-amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a11
+        explanation: No additional ordinary-housing income-tax refund assumed. Do not treat this as verified absence
+          of every local property-relief program.
+localIncome:
+  status: inapplicable
+  reason: DC is one state-equivalent jurisdiction; separate county/city income components do not apply.
+  evidence:
+    sources:
+      - p4-sa-dc-income-law
+    vintage: "2026"
+    basis: published
+    estimated: false
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

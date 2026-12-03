@@ -1,0 +1,451 @@
+jurisdiction: US-KY
+name: Kentucky
+year: 2026
+incomeTax:
+  base: &a1
+    status: missing
+    reason: Outside this credit-only projection
+  schedule: *a1
+  credits:
+    status: available
+    programs:
+      - id: ky-family-size
+        program: ky-family-size-tax-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence:
+          sources:
+            - p4-sc-ky-family-law
+            - p4-sc-ky-efile
+          vintage: 2019; 2026
+          basis: derived
+          estimated: true
+          derivation: Published thresholds and percentages; assume dependent children reside with household throughout
+            year, with no excluded income or separated-parent allocation facts.
+        params:
+          refundable: false
+          family-size-maximum:
+            status: available
+            value: 4
+            unit: count
+            evidence: &a3
+              sources:
+                - p4-sc-ky-family-law
+              vintage: "2019"
+              basis: published
+              estimated: false
+          family-definition: one-or-two-adults-plus-resident-qualifying-children; cap-four; ordinary dependent children
+            assumed resident all year; spouses combined even when separately computed
+          threshold-by-family-size:
+            fields:
+              size-1:
+                status: available
+                value: 15960
+                unit: USD/year
+                evidence: &a2
+                  sources:
+                    - p4-sc-ky-efile
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              size-2:
+                status: available
+                value: 21640
+                unit: USD/year
+                evidence: *a2
+              size-3:
+                status: available
+                value: 27320
+                unit: USD/year
+                evidence: *a2
+              size-4:
+                status: available
+                value: 33000
+                unit: USD/year
+                evidence: *a2
+          modified-gross-income: federal-AGI-plus-tax-exempt-interest-plus-excluded-income-of-members-as-KRS141.066;
+            ordinary wage household uses combined AGI
+          bands:
+            - fields:
+                income-through-multiple-of-threshold:
+                  status: available
+                  value: 1
+                  unit: multiplier
+                  evidence: *a3
+                credit-percent-of-state-tax:
+                  status: available
+                  value: 100
+                  unit: percent
+                  evidence: *a3
+            - fields:
+                income-through-multiple-of-threshold:
+                  status: available
+                  value: 1.04
+                  unit: multiplier
+                  evidence: *a3
+                credit-percent-of-state-tax:
+                  status: available
+                  value: 90
+                  unit: percent
+                  evidence: *a3
+            - fields:
+                income-through-multiple-of-threshold:
+                  status: available
+                  value: 1.08
+                  unit: multiplier
+                  evidence: *a3
+                credit-percent-of-state-tax:
+                  status: available
+                  value: 80
+                  unit: percent
+                  evidence: *a3
+            - fields:
+                income-through-multiple-of-threshold:
+                  status: available
+                  value: 1.12
+                  unit: multiplier
+                  evidence: *a3
+                credit-percent-of-state-tax:
+                  status: available
+                  value: 70
+                  unit: percent
+                  evidence: *a3
+            - fields:
+                income-through-multiple-of-threshold:
+                  status: available
+                  value: 1.16
+                  unit: multiplier
+                  evidence: *a3
+                credit-percent-of-state-tax:
+                  status: available
+                  value: 60
+                  unit: percent
+                  evidence: *a3
+            - fields:
+                income-through-multiple-of-threshold:
+                  status: available
+                  value: 1.2
+                  unit: multiplier
+                  evidence: *a3
+                credit-percent-of-state-tax:
+                  status: available
+                  value: 50
+                  unit: percent
+                  evidence: *a3
+            - fields:
+                income-through-multiple-of-threshold:
+                  status: available
+                  value: 1.24
+                  unit: multiplier
+                  evidence: *a3
+                credit-percent-of-state-tax:
+                  status: available
+                  value: 40
+                  unit: percent
+                  evidence: *a3
+            - fields:
+                income-through-multiple-of-threshold:
+                  status: available
+                  value: 1.27
+                  unit: multiplier
+                  evidence: *a3
+                credit-percent-of-state-tax:
+                  status: available
+                  value: 30
+                  unit: percent
+                  evidence: *a3
+            - fields:
+                income-through-multiple-of-threshold:
+                  status: available
+                  value: 1.3
+                  unit: multiplier
+                  evidence: *a3
+                credit-percent-of-state-tax:
+                  status: available
+                  value: 20
+                  unit: percent
+                  evidence: *a3
+            - fields:
+                income-through-multiple-of-threshold:
+                  status: available
+                  value: 1.33
+                  unit: multiplier
+                  evidence: *a3
+                credit-percent-of-state-tax:
+                  status: available
+                  value: 10
+                  unit: percent
+                  evidence: &a4
+                    sources:
+                      - p4-sc-ky-family-law
+                    vintage: "2019"
+                    basis: published
+                    estimated: false
+          zero-above-multiple-of-threshold:
+            status: available
+            value: 1.33
+            unit: multiplier
+            evidence: *a4
+          dependent-care-unused: true
+          unused-care-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence: &a8
+              sources:
+                - p4-sc-ky-efile
+                - p4-sc-ky-schedule-a
+                - p4-sc-ky-return
+              vintage: 2025; 2026
+              basis: derived
+              estimated: true
+              derivation: 2026 rate, standard deduction and conformity rules are published final in KY-1345. Carry 2025
+                resident itemization and separate-spouse election shape, marked estimated. Assume ordinary
+                wages, no tips/overtime/vehicle-loan deduction, no postsecondary tuition, care expenses,
+                historic rehabilitation, investment or narrow occupational entitlements.
+          assume-no-education-tuition-expenses: true
+          qualifying-child-age-under:
+            status: available
+            value: 19
+            unit: years
+            evidence: &a5
+              sources:
+                - p6c-sc-ky-child
+              vintage: "2026"
+              basis: published
+              estimated: false
+          qualifying-student-age-under:
+            status: available
+            value: 24
+            unit: years
+            evidence: *a5
+          qualifying-child-residence-over:
+            status: available
+            value: 6
+            unit: months
+            evidence: *a5
+      - id: ky-unused-dependent-care
+        program: unmodelled-dependent-care
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a6
+          sources:
+            - p4-sc-ky-individual-credits
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          federal-credit-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence: *a6
+          refundable: false
+      - id: ky-unused-education-tuition
+        program: unmodelled-education-tuition
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a6
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          federal-education-credit-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence: *a6
+          carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence: *a6
+          refundable: false
+          eligibility: undergraduate Kentucky eligible institution; AmericanOpportunity and LifetimeLearning credit
+            worksheet; federal income phaseouts apply
+      - id: ky-unused-personal-special-populations
+        program: unmodelled-personal-special-populations
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a7
+          sources:
+            - p4-sc-ky-credit-inventory
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          age65-amount:
+            status: available
+            value: 40
+            unit: USD/year
+            evidence: *a7
+          blind-amount:
+            status: available
+            value: 40
+            unit: USD/year
+            evidence: *a7
+          national-guard-amount:
+            status: available
+            value: 20
+            unit: USD/year
+            evidence: *a7
+          refundable: false
+          age-and-blind-additive: true
+      - id: ky-unused-other-state-tax
+        program: unmodelled-other-state-tax
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence:
+          sources:
+            - p4-sc-ky-return
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry fixed statutory credit parameters in the official 2025 resident instructions into 2026; no
+            indexing applies. Not yet modelled at launch: assume no qualifying expenses, donations,
+            certificate, disability, special occupation or cross-state income."
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          refundable: false
+          calculation: ScheduleITC/qualifying tax paid to other state; same income only
+      - id: ky-unused-certified-credit-inventory
+        program: unmodelled-certified-credit-inventory
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          entitlements:
+            - certified-historic-rehabilitation
+            - endowment
+            - recycling-composting
+            - Kentucky-small-business
+            - angel-investor
+            - qualified-research-facility
+            - voluntary-environmental-remediation
+            - biodiesel-renewable-diesel
+            - ethanol
+            - cellulosic-ethanol
+            - employer-unemployment
+            - distilled-spirits
+            - inventory-property-tax
+            - development-area
+            - decontamination
+            - entertainment
+            - LLET/pass-through-credit
+          amount: Certificate/project-specific. No qualifying business assets, gift or certified expenditure assumed.
+  federalSubtraction: *a1
+employeePayroll: *a1
+housingCredits:
+  status: inapplicable
+  reason: Homestead age/disability eligibility excluded from ordinary working-household assumptions; ACS paid
+    owner taxes retain ordinary relief. No general renter circuit-breaker identified.
+  evidence: *a8
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

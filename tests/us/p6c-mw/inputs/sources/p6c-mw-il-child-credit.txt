@@ -1,0 +1,5 @@
+Source: https://tax.illinois.gov/individuals/credits/childtaxcredit.html
+Retrieved: 2026-12-02
+SHA-256 of original HTML: 559bb234de39204eea3f709d7b369bad6fae4d51302f1e64c639390ac245d36c
+
+You may claim a child that is not your dependent but is a qualifying child.

@@ -1,0 +1,119 @@
+jurisdiction: US-UT
+name: Utah
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: ut-resident-agi-base
+        program: ut-resident-agi-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence:
+          sources:
+            - p4-w-ut-2026-instructions
+            - p4-w-ut-rate-law
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official December1 2026 draft resident instructions, corroborated by
+            enacted SB60. Draft procedures remain estimated pending final
+            instructions.
+        params:
+          starting-base: Federal AGI after Section125 and traditional401(k) wage
+            exclusions. Standard/itemized deductions and dependents enter the
+            taxpayer credit, not taxable-income subtraction.
+          qualified-exempt-threshold:
+            fields:
+              single:
+                status: available
+                value: 16100
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-w-ut-2026-instructions
+                    - p4-w-irs-2026-deductions
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: Draft exemption worksheet adopts final2026 federal standard amounts.
+              head-of-household:
+                status: available
+                value: 24150
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 32200
+                unit: USD/year
+                evidence: *a1
+          exempt-rule: Utah taxable income <= applicable federal standard deduction gives
+            zero regular income tax, before other credits. Under65 ordinary wage
+            household.
+  schedule: &a2
+    status: missing
+    reason: Outside P6a-w test slice
+  credits: *a2
+  federalSubtraction: *a2
+employeePayroll: &a3
+  status: missing
+  reason: Outside P6a base fixture
+housingCredits: *a3
+localIncome: *a3
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a3

@@ -1,0 +1,86 @@
+{
+  "files": [
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "sourcePath": "data/us/2026/federal.yaml",
+      "selection": "entire federal fixture, for P5 and shared federal parameters",
+      "fixturePath": "2026/federal.yaml",
+      "sourceSha256": "6d255e82b24cd887024b0e50d4e079276cbe63961ef6a4f7b7499a67448922d1",
+      "fixtureSha256": "6d255e82b24cd887024b0e50d4e079276cbe63961ef6a4f7b7499a67448922d1"
+    },
+    {
+      "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+      "sourcePath": "data/us/2026/south-central/AL.yaml",
+      "selection": "incomeTax.base exactly as parsed; unrelated sections explicitly missing",
+      "fixturePath": "2026/south-central/AL.yaml",
+      "sourceSha256": "ce0896b16e0f56c1508d3dd354ca91f34b4a4dd485c5d28b2b13f8032a1edcbe",
+      "fixtureSha256": "49ddcf182d73563b4da5d8d17cc5f0449a8b91e7b37ace0b981979293e47394a",
+      "selectedBaseSha256": "a0e09f35c22607658a57f2e5135ab83bb9f6cdcb40527233f1cccf9b73d3405a"
+    },
+    {
+      "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+      "sourcePath": "data/us/2026/south-central/AR.yaml",
+      "selection": "incomeTax.base exactly as parsed; unrelated sections explicitly missing",
+      "fixturePath": "2026/south-central/AR.yaml",
+      "sourceSha256": "e4dcd6fb3c6f87b88d2537b2749e24028677d67280158f579cc4a2b461c8cd60",
+      "fixtureSha256": "d63cbf388c1a0550d90615f6d47e972d6d06df23a34ae8bf231160601466286f",
+      "selectedBaseSha256": "c9a8eb81f6bdc702d0ebea20f561e20e1830dfc777bb891b32d49b4718b03c9d"
+    },
+    {
+      "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+      "sourcePath": "data/us/2026/south-central/KY.yaml",
+      "selection": "incomeTax.base exactly as parsed; unrelated sections explicitly missing",
+      "fixturePath": "2026/south-central/KY.yaml",
+      "sourceSha256": "cc25dce61153601126cf0fa97aa346a8718eb9c5d647e23854d947a1825e32fc",
+      "fixtureSha256": "a0c44ffdb96715b6a834958fff8297fdfa14bf20cfccad1d01c35b61d7d02f32",
+      "selectedBaseSha256": "9c3bac2b7bd4aafb3780af2217e8e533f162e9d10abb720fc2f4301dac4e9b4f"
+    },
+    {
+      "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+      "sourcePath": "data/us/2026/south-central/LA.yaml",
+      "selection": "incomeTax.base exactly as parsed; unrelated sections explicitly missing",
+      "fixturePath": "2026/south-central/LA.yaml",
+      "sourceSha256": "7e841d33c8e8e41a345998ce3b053b495c09153e825eba68a11e00c906902fd9",
+      "fixtureSha256": "0d6094349154eaadcef313a4ce6cb65ff1eebb4bf5e40957a84100b1b0f0a0c4",
+      "selectedBaseSha256": "bb3f9a0c7c2d8265ca77c8294700ef5cc8f74a56ace4df891a5637e7dc848ad6"
+    },
+    {
+      "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+      "sourcePath": "data/us/2026/south-central/MS.yaml",
+      "selection": "incomeTax.base exactly as parsed; unrelated sections explicitly missing",
+      "fixturePath": "2026/south-central/MS.yaml",
+      "sourceSha256": "db00c5340a9650aec258b4fe06bf10eab55bfee6a03849e08c7bd2d6b9c08a7f",
+      "fixtureSha256": "c66f20403cbb666cd7b69a2ed952efec0720e4b60f299b27770b558daae317c8",
+      "selectedBaseSha256": "9c83d90a04f6c29605d7482a3e34845d43da529dde0e1267a79f9bc34af2790a"
+    },
+    {
+      "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+      "sourcePath": "data/us/2026/south-central/OK.yaml",
+      "selection": "incomeTax.base exactly as parsed; unrelated sections explicitly missing",
+      "fixturePath": "2026/south-central/OK.yaml",
+      "sourceSha256": "0d1ee975138459f9f3d55752d60d7e1d6195faa227dc552050d7755678d04473",
+      "fixtureSha256": "3ccfa026562cefd8a8c9ee482a9666be03ad07785705a32186399d6b50c686dd",
+      "selectedBaseSha256": "b2cb1d6ec4ff1450bafde39ff7ba2c50d849f00667979f13f245181a1a4e6e60"
+    },
+    {
+      "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+      "sourcePath": "data/us/2026/south-central/TN.yaml",
+      "selection": "incomeTax.base exactly as parsed; unrelated sections explicitly missing",
+      "fixturePath": "2026/south-central/TN.yaml",
+      "sourceSha256": "309ab557313f97dd2f3873ac166604fe26e4558f90c868951f2ffd43780419ae",
+      "fixtureSha256": "098c27381e185a0cae8009d60fa7b1b7499f4979c1b36b8715535518f469c224",
+      "selectedBaseSha256": "3f033f130ddc76e4f591da78d1ef705f07ddef748a899b17836a7144d7f741e4"
+    }
+  ],
+  "sourceIndexes": [
+    {
+      "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+      "sourcePath": "tests/us/p4-sc/sources.yaml"
+    },
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "sourcePath": "data/us/2026/sources.yaml"
+    }
+  ],
+  "sourceIndexSha256": "72f067ba23ee251666728354fd3282dcfed34e09b52b4081e3087b0b72ff0a35"
+}
