@@ -31,6 +31,10 @@ open dist/index.html
 | `npm run build` | Validates the data and writes `dist/index.html`, a single self-contained page |
 | `npm run dev` | Rebuilds on every change to `src/` or `data/` |
 | `npm test` | Data validation, golden results and published reference values |
+| `npm run check:auto [-- <base> <head>]` | Runs the check for the changed paths. Defaults to `origin/main HEAD` |
+| `npm run check` | Full lint, typecheck, Node tests, build, inventory and browser smoke |
+| `npm run check:us` | Full lint, typecheck, build and inventory with US and cross-country Node tests |
+| `npm run check:ca` | Full lint, typecheck, build and inventory with Canadian and cross-country Node tests and smoke |
 | `npm run lint` | Biome lint and formatting check, and no Markdown prose line over 120 characters |
 | `npm run format` | Applies Biome's formatting and safe lint fixes |
 | `npm run typecheck` | TypeScript checks for the engine, data schema, tests and scripts |
@@ -52,10 +56,11 @@ They apply to main sessions and all subagent roles in this checkout, including n
 They need Python 3.9 or newer. In Codex, review and trust the project hook using `/hooks` or Settings > Hooks;
 in Claude Code, review the project hook in `/hooks`. Restart existing sessions to reload changed hook settings.
 
-The filter recognizes `npm test`, `npm run check`, and direct `node --test` commands, including
-`fnm exec --using=26` wrappers and `cd` within this checkout. It removes recognized passing-test chatter, retains
-unknown text, and preserves everything from the first failure or warning onward. A private temporary log keeps
-the original output; its path appears first in the shortened result. Logs follow normal OS temp-file lifetime.
+The filter recognizes `npm test`, `npm run check`, `npm run check:auto`, `npm run check:us`, `npm run check:ca`,
+and direct `node --test` commands, including `fnm exec --using=26` wrappers and `cd` within this checkout.
+It removes recognized passing-test chatter, retains unknown text, and preserves everything from the first failure
+or warning onward. A private temporary log keeps the original output. Its path appears first in the shortened
+result. Logs follow normal OS temp-file lifetime.
 Codex replacements include the exit code; Claude replacements preserve the Bash result metadata and report when
 no exit code was supplied. Tests, shell commands, approvals and exit codes are unchanged.
 

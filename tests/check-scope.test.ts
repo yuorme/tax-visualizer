@@ -6,6 +6,7 @@ import path from "node:path";
 import { type TestContext, test } from "node:test";
 import vm from "node:vm";
 import { parse } from "yaml";
+import { discoverTests, planShards } from "../scripts/test-shards.ts";
 
 const script = path.resolve(import.meta.dirname, "../scripts/check-scope.mjs");
 function fixture(t: TestContext) {
@@ -49,15 +50,46 @@ function fixture(t: TestContext) {
     });
     assert.ifError(result.error);
     assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /^docs_only=(true|false)\n$/);
+    assert.match(result.stdout, /^scope=(docs|us|ca|shared)\n$/);
     if (args[0] === "--event") assert.equal(fs.readFileSync(outputFile, "utf8"), result.stdout);
-    return result.stdout === "docs_only=true\n";
+    return result.stdout.trim().slice("scope=".length);
   };
   const pr = (baseSha = base, headSha = git("rev-parse", "HEAD")) =>
     run(["--event"], "pull_request", { pull_request: { base: { sha: baseSha }, head: { sha: headSha } } });
   const push = (before = base, after = git("rev-parse", "HEAD")) => run(["--event"], "push", { before, after });
   return { repo, git, write, commit, base, run, pr, push };
 }
+
+test("a Canadian results change runs the P2 adapter and build tests locally and in CI shards", t => {
+  const f = fixture(t);
+  f.write("src/canada/results.ts");
+  const scope = f.run([f.base, "HEAD"]);
+  assert.equal(scope, "ca");
+  const selected = discoverTests(path.resolve(import.meta.dirname, ".."), scope);
+  const sharded = planShards(selected).flatMap(shard => shard.files);
+  for (const file of ["tests/us/p2/adapter.test.ts", "tests/us/p2/build.test.ts"]) {
+    assert.ok(selected.includes(file), file);
+    assert.equal(sharded.filter(entry => entry === file).length, 1, file);
+  }
+});
+
+test("renaming the P2 adapter within the US tree still runs the membership guards", t => {
+  const f = fixture(t);
+  const guards = ["tests/check-scope.test.ts", "tests/test-shards.test.ts"];
+  for (const file of [...guards, "tests/us/p2/adapter.test.ts"]) f.write(file, "");
+  const before = f.commit();
+  f.git("mv", "tests/us/p2/adapter.test.ts", "tests/us/p2/renamed.test.ts");
+  const us = f.run([before, "HEAD"]);
+  assert.equal(us, "us");
+  for (const scope of [us, "ca", "shared"]) {
+    const selected = discoverTests(f.repo, scope);
+    const sharded = planShards(selected).flatMap(shard => shard.files);
+    for (const guard of guards) {
+      assert.ok(selected.includes(guard), `${scope}: ${guard}`);
+      assert.equal(sharded.filter(file => file === guard).length, 1, `${scope}: ${guard}`);
+    }
+  }
+});
 
 test("root, nested docs and agent Markdown additions, edits, deletions and renames use the fast path", t => {
   const f = fixture(t);
@@ -67,40 +99,104 @@ test("root, nested docs and agent Markdown additions, edits, deletions and renam
   f.write(".claude/agents/reviewer.md");
   f.git("mv", "docs/remove.md", "docs/renamed.md");
   f.commit();
-  assert.equal(f.pr(), true);
-  assert.equal(f.push(), true);
+  assert.equal(f.pr(), "docs");
+  assert.equal(f.push(), "docs");
   f.git("rm", "docs/renamed.md");
   f.commit();
-  assert.equal(f.run([f.base, "HEAD"]), true);
+  assert.equal(f.run([f.base, "HEAD"]), "docs");
 });
 
-for (const file of [
-  "src/engine/new.ts",
-  "data/years/2026/federal.yaml",
-  "tests/fixture.md",
-  "scripts/new.mjs",
-  ".github/workflows/ci.yml",
-  ".claude/settings.json",
-  "package-lock.json",
-  "docs/verification/source.txt",
-  "src/docs-looking.md",
-  "docs/looks.md\ncode.ts",
-]) {
-  test(`a mixed change including ${JSON.stringify(file)} retains full checks`, t => {
+const ownedPaths = {
+  us: ["src/us/engine/federal.ts", "tests/us/sub/input.yaml", "data/us/2026/west/CA.yaml"],
+  ca: [
+    "src/canada/build.ts",
+    "src/engine/compute.ts",
+    "src/ui/index.ts",
+    "data/cpi.yaml",
+    "data/years/2026/federal.yaml",
+    "data/years/2026/provinces/ON.yaml",
+    "tests/invariants.test.ts",
+    "tests/golden/2026.json",
+    "tests/reference/2026.test.ts",
+    "tests/e2e/smoke.mjs",
+  ],
+  shared: [
+    "tests/check-scope.test.ts",
+    "tests/test-shards.test.ts",
+    "tests/fixture.md",
+    "scripts/new.mjs",
+    ".github/workflows/ci.yml",
+    ".claude/settings.json",
+    "package-lock.json",
+    "docs/verification/source.txt",
+    "src/docs-looking.md",
+    "docs/looks.md\ncode.ts",
+    "src/data/load.ts",
+    "package.json",
+    "biome.json",
+    "tsconfig.json",
+    "src/usa/new.ts",
+    "unknown/path",
+  ],
+};
+for (const [scope, files] of Object.entries(ownedPaths)) {
+  test(`local edits, PRs and pushes select ${scope} for its paths with Markdown`, t => {
     const f = fixture(t);
     f.write("CLAUDE.md");
-    f.write(file);
+    for (const file of files) {
+      f.write(file);
+      assert.equal(f.run([f.base, "HEAD"]), scope, file);
+      fs.unlinkSync(path.join(f.repo, file));
+    }
+    for (const file of files) f.write(file);
     f.commit();
-    assert.equal(f.pr(), false);
-    assert.equal(f.push(), false);
+    assert.equal(f.pr(), scope);
+    assert.equal(f.push(), scope);
   });
 }
+
+test("a country-spanning rename and an unknown path alongside country changes require full validation", t => {
+  const f = fixture(t);
+  f.write("tests/us/sample.test.ts");
+  const us = f.commit();
+  assert.equal(f.pr(), "us");
+  f.git("mv", "tests/us/sample.test.ts", "tests/sample.test.ts");
+  f.commit();
+  assert.equal(f.push(us), "shared");
+  f.write("unknown.txt");
+  assert.equal(f.run([f.base, "HEAD"]), "shared");
+});
+
+test("the automatic check dispatches each scope and propagates the selected command's exit status", t => {
+  const f = fixture(t);
+  const npm = path.join(f.repo, "../npm.mjs");
+  fs.writeFileSync(npm, 'console.log(process.argv.slice(2).join(" ")); process.exitCode = 12;');
+  f.write("scripts/check-docs.mjs", 'console.log("checked Markdown");');
+  const base = f.commit();
+  f.git("update-ref", "refs/remotes/origin/main", base);
+  for (const [file, scope, output] of [
+    ["docs/update.md", "docs", "checked Markdown"],
+    ["tests/us/update.ts", "us", "run check:us"],
+    ["src/engine/update.ts", "ca", "run check:ca"],
+    ["scripts/update.mjs", "shared", "run check"],
+  ]) {
+    f.write(file);
+    const result = spawnSync(process.execPath, [script, "--run"], {
+      cwd: f.repo,
+      encoding: "utf8",
+      env: { ...process.env, npm_execpath: npm },
+    });
+    assert.equal(result.status, scope === "docs" ? 0 : 12, result.stderr);
+    assert.equal(result.stdout, `scope=${scope}\n${output}\n`);
+    fs.unlinkSync(path.join(f.repo, file));
+  }
+});
 
 test("a newline in an allowed Markdown filename does not split it into unrelated paths", t => {
   const f = fixture(t);
   f.write("docs/first\nsecond.md");
   f.commit();
-  assert.equal(f.pr(), true);
+  assert.equal(f.pr(), "docs");
 });
 
 test("Markdown validation reads spaces and newlines in filenames and still rejects overlong prose", t => {
@@ -126,11 +222,11 @@ test("renaming source into Markdown or Markdown into source retains full checks"
   const f = fixture(t);
   f.git("mv", "src/app.ts", "docs/app.md");
   f.commit();
-  assert.equal(f.pr(), false);
+  assert.equal(f.pr(), "shared");
   const before = f.git("rev-parse", "HEAD");
   f.git("mv", "docs/app.md", "src/app.ts");
   f.commit();
-  assert.equal(f.push(before), false);
+  assert.equal(f.push(before), "shared");
 });
 
 test("push scope includes earlier code commits even when the final commit only changes policy", t => {
@@ -139,8 +235,8 @@ test("push scope includes earlier code commits even when the final commit only c
   const code = f.commit();
   f.write("CLAUDE.md");
   f.commit();
-  assert.equal(f.push(code), true);
-  assert.equal(f.push(), false);
+  assert.equal(f.push(code), "docs");
+  assert.equal(f.push(), "shared");
 });
 
 test("PR scope starts at the merge base while a push compares its exact before and after trees", t => {
@@ -152,46 +248,46 @@ test("PR scope starts at the merge base while a push compares its exact before a
   f.write("src/app.ts");
   const advancedBase = f.commit();
   f.git("checkout", "policy");
-  assert.equal(f.pr(advancedBase, head), true);
-  assert.equal(f.run([advancedBase, head]), true);
-  assert.equal(f.push(advancedBase, head), false);
+  assert.equal(f.pr(advancedBase, head), "docs");
+  assert.equal(f.run([advancedBase, head]), "docs");
+  assert.equal(f.push(advancedBase, head), "shared");
 });
 
 test("empty comparisons and unavailable or malformed event history fall back to full checks", t => {
   const f = fixture(t);
-  assert.equal(f.pr(), false);
-  assert.equal(f.push(), false);
-  assert.equal(f.run(["missing-base", "HEAD"]), false);
-  assert.equal(f.run([]), false);
-  assert.equal(f.run(["--event"], "pull_request", "{"), false);
-  assert.equal(f.run(["--event"], "pull_request", {}), false);
-  assert.equal(f.run(["--event"], "workflow_dispatch", {}), false);
-  assert.equal(f.pr("f".repeat(40)), false);
-  assert.equal(f.push("0".repeat(40)), false);
+  assert.equal(f.pr(), "shared");
+  assert.equal(f.push(), "shared");
+  assert.equal(f.run(["missing-base", "HEAD"]), "shared");
+  assert.equal(f.run([]), "shared");
+  assert.equal(f.run(["--event"], "pull_request", "{"), "shared");
+  assert.equal(f.run(["--event"], "pull_request", {}), "shared");
+  assert.equal(f.run(["--event"], "workflow_dispatch", {}), "shared");
+  assert.equal(f.pr("f".repeat(40)), "shared");
+  assert.equal(f.push("0".repeat(40)), "shared");
   f.git("checkout", "--orphan", "unrelated");
   f.git("rm", "-rf", ".");
   f.write("CLAUDE.md");
   f.commit();
-  assert.equal(f.pr(), false, "unrelated histories cannot establish a Markdown-only PR");
+  assert.equal(f.pr(), "shared", "unrelated histories cannot establish a Markdown-only PR");
 });
 
 test("local scope includes unstaged, staged and untracked changes, including renamed source", t => {
   const f = fixture(t);
   f.write("CLAUDE.md");
   f.commit();
-  assert.equal(f.run([f.base, "HEAD"]), true);
+  assert.equal(f.run([f.base, "HEAD"]), "docs");
   f.write("docs/new.md");
-  assert.equal(f.run([f.base, "HEAD"]), true);
+  assert.equal(f.run([f.base, "HEAD"]), "docs");
   f.write("src/app.ts");
-  assert.equal(f.run([f.base, "HEAD"]), false);
+  assert.equal(f.run([f.base, "HEAD"]), "shared");
   f.git("add", "src/app.ts");
-  assert.equal(f.run([f.base, "HEAD"]), false);
+  assert.equal(f.run([f.base, "HEAD"]), "shared");
   f.git("restore", "--source=HEAD", "--staged", "--worktree", "src/app.ts");
   f.write("untracked.mjs");
-  assert.equal(f.run([f.base, "HEAD"]), false);
+  assert.equal(f.run([f.base, "HEAD"]), "shared");
   fs.unlinkSync(path.join(f.repo, "untracked.mjs"));
   f.git("mv", "src/app.ts", "docs/moved.md");
-  assert.equal(f.run([f.base, "HEAD"]), false);
+  assert.equal(f.run([f.base, "HEAD"]), "shared");
 });
 
 test("local scope preserves staged code changes even when the worktree reverses them", t => {
@@ -203,7 +299,7 @@ test("local scope preserves staged code changes even when the worktree reverses 
   f.write("src/app.ts", "export const value = 1;\n");
   assert.equal(f.git("diff", "HEAD", "--name-only"), "");
   assert.equal(f.git("diff", "--cached", "--name-only"), "src/app.ts");
-  assert.equal(f.run([f.base, "HEAD"]), false);
+  assert.equal(f.run([f.base, "HEAD"]), "shared");
 });
 
 test("local scope checks the whole repository when called from a subdirectory", t => {
@@ -211,8 +307,8 @@ test("local scope checks the whole repository when called from a subdirectory", 
   f.write("CLAUDE.md");
   f.commit();
   f.write("src/notes.md");
-  assert.equal(f.run([f.base, "HEAD"], undefined, undefined, path.join(f.repo, "src")), false);
-  assert.equal(f.run([f.base, "HEAD"], undefined, undefined, path.join(f.repo, "docs")), false);
+  assert.equal(f.run([f.base, "HEAD"], undefined, undefined, path.join(f.repo, "src")), "shared");
+  assert.equal(f.run([f.base, "HEAD"], undefined, undefined, path.join(f.repo, "docs")), "shared");
 });
 
 type Push = "app" | "docs" | "undo docs" | "reverted docs" | "reverted app with docs";
@@ -251,7 +347,7 @@ function pushedRevisions(f: ReturnType<typeof fixture>, pushes: Push[]) {
       if (kind === "reverted app with docs") f.write("docs/updates.md", content);
     }
     const sha = f.commit();
-    const docs = f.push(before, sha);
+    const docs = f.push(before, sha) === "docs";
     assert.equal(docs, kind === "docs" || kind === "undo docs" || kind === "reverted app with docs");
     const revision = { before, sha, docs };
     before = sha;
@@ -391,7 +487,7 @@ interface Job {
   name?: string;
   needs?: string | string[];
   if?: Step["if"];
-  outputs?: { docs_only: string };
+  outputs?: { scope: string };
   env?: Record<string, string>;
   permissions?: Record<string, string>;
   environment?: { name: string; url: string };
@@ -409,24 +505,25 @@ const appJobs = ["node-static", ...nodeShardJobs, ...shards.map(shard => `e2e-${
 const dependencies = ["scope", "docs", ...appJobs];
 const mainRef = "refs/heads/main";
 const prRef = "refs/pull/1/merge";
-const fullScopes = ["false", ""];
-const allScopes = ["true", ...fullScopes];
+const browserScopes = ["ca", "shared"];
+const appScopes = ["us", ...browserScopes];
+const allScopes = ["docs", ...appScopes];
 const scopeCommand = "node scripts/check-scope.mjs --event";
 const docsCommand = "node scripts/check-docs.mjs";
 const staticCommands = ["npm ci", "npm run lint", "npm run typecheck", "npm run build", "npm run e2e:inventory"];
-const nodeShardCommands = ["npm ci", 'npm run test:shard -- "$GITHUB_JOB"'];
+const nodeShardCommands = ["npm ci", 'npm run test:shard -- "$GITHUB_JOB" "$TEST_SCOPE"'];
 const smokeCommand = 'npm run e2e -- --shard "$E2E_SHARD"';
 const installCommand = "npx playwright install --with-deps --only-shell chromium";
 
 function active(
   condition: Step["if"],
   {
-    docs,
+    scope,
     ref = mainRef,
     check = "success",
     cacheHit = "",
     publish = "",
-  }: { docs: string; ref?: string; check?: string; cacheHit?: string; publish?: string },
+  }: { scope: string; ref?: string; check?: string; cacheHit?: string; publish?: string },
 ) {
   if (typeof condition !== "string") return condition ?? true;
   const expression = condition
@@ -435,7 +532,7 @@ function active(
   return Boolean(
     vm.runInNewContext(expression, {
       github: { ref, event_name: ref === mainRef ? "push" : "pull_request" },
-      needs: { scope: { outputs: { docs_only: docs } }, check: { outputs: { docs_only: docs }, result: check } },
+      needs: { scope: { outputs: { scope } }, check: { outputs: { scope }, result: check } },
       steps: { "browser-cache": { outputs: { "cache-hit": cacheHit } }, current: { outputs: { deploy: publish } } },
       success: () => true,
       failure: () => false,
@@ -452,31 +549,31 @@ function assertRequiredStepsRun(jobs: Record<string, Job>) {
     const step = job.steps.find(step => step.run === commandOrId || step.id === commandOrId);
     assert.ok(step, `${jobId}: missing ${commandOrId}`);
     for (const ref of [prRef, mainRef]) {
-      for (const docs of allScopes) {
+      for (const scope of allScopes) {
         for (const cacheHit of ["", "false", "true"]) {
-          const expected = scopes.includes(docs) && (!cacheMissOnly || cacheHit !== "true");
-          const context = { ref, docs, cacheHit };
+          const expected = scopes.includes(scope) && (!cacheMissOnly || cacheHit !== "true");
+          const context = { ref, scope, cacheHit };
           assert.equal(
             active(job.if, context) && active(step.if, context),
             expected,
-            `${label} must ${expected ? "run" : "skip"} on ${ref} (docs_only=${docs}, cache-hit=${cacheHit})`,
+            `${label} must ${expected ? "run" : "skip"} on ${ref} (scope=${scope}, cache-hit=${cacheHit})`,
           );
         }
       }
     }
   };
   requireStep("scope", scopeCommand, allScopes);
-  requireStep("docs", docsCommand, ["true"]);
-  for (const command of staticCommands) requireStep("node-static", command, fullScopes);
+  requireStep("docs", docsCommand, ["docs"]);
+  for (const command of staticCommands) requireStep("node-static", command, appScopes);
   for (const job of nodeShardJobs) {
-    for (const command of nodeShardCommands) requireStep(job, command, fullScopes);
+    for (const command of nodeShardCommands) requireStep(job, command, appScopes);
   }
   for (const shard of shards) {
     const jobId = `e2e-${shard}`;
     for (const command of ["npm ci", "npm run build", "playwright", "browser-cache", smokeCommand]) {
-      requireStep(jobId, command, fullScopes);
+      requireStep(jobId, command, browserScopes);
     }
-    requireStep(jobId, installCommand, fullScopes, true);
+    requireStep(jobId, installCommand, browserScopes, true);
   }
 }
 
@@ -485,7 +582,7 @@ test("docs and application jobs are gated by scope, with static checks and paral
   assert.deepEqual(ci.on.push, { branches: ["main"] });
   const { scope, docs, check, deploy } = ci.jobs;
   // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression, not JavaScript interpolation.
-  assert.equal(scope.outputs?.docs_only, "${{ steps.scope.outputs.docs_only }}");
+  assert.equal(scope.outputs?.scope, "${{ steps.scope.outputs.scope }}");
   assert.equal(scope.steps.find(step => step.id === "scope")?.run, scopeCommand);
   assert.equal(scope.steps.find(step => step.uses?.startsWith("actions/checkout@"))?.with?.["fetch-depth"], 0);
   assert.equal(docs.needs, "scope");
@@ -493,15 +590,14 @@ test("docs and application jobs are gated by scope, with static checks and paral
     docs.steps.flatMap(step => step.run ?? []),
     [docsCommand],
   );
-  assert.equal(active(docs.if, { docs: "true" }), true);
-  for (const scope of fullScopes) assert.equal(active(docs.if, { docs: scope }), false);
+  assert.equal(active(docs.if, { scope: "docs" }), true);
+  for (const scope of appScopes) assert.equal(active(docs.if, { scope }), false);
 
   for (const job of appJobs) {
     const app = ci.jobs[job];
     assert.equal(app.needs, "scope", job);
-    assert.equal(active(app.if, { docs: "true" }), false, job);
-    assert.equal(active(app.if, { docs: "false" }), true, job);
-    assert.equal(active(app.if, { docs: "" }), true, `${job}: missing scope output must retain full checks`);
+    assert.equal(active(app.if, { scope: "docs" }), false, job);
+    assert.equal(active(app.if, { scope: "shared" }), true, job);
     const checkout = app.steps.find(step => step.uses?.startsWith("actions/checkout@"));
     assert.ok(checkout, job);
     assert.equal(checkout.with?.ref, undefined, `${job} must check out the workflow revision`);
@@ -510,6 +606,10 @@ test("docs and application jobs are gated by scope, with static checks and paral
     ["node-static", staticCommands] as const,
     ...nodeShardJobs.map(job => [job, nodeShardCommands] as const),
   ]) {
+    if (nodeShardJobs.includes(jobId)) {
+      // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
+      assert.equal(ci.jobs[jobId].steps.at(-1)?.env?.TEST_SCOPE, "${{ needs.scope.outputs.scope }}");
+    }
     assert.deepEqual(
       ci.jobs[jobId].steps.flatMap(step => step.run ?? []),
       commands,
@@ -529,11 +629,13 @@ test("docs and application jobs are gated by scope, with static checks and paral
   assert.equal(publish.at(-1)?.with?.path, "dist");
   assert.ok(publish.at(-1)?.uses?.startsWith("actions/upload-pages-artifact@"));
   for (const condition of [...publish.map(step => step.if), deploy.if]) {
-    assert.equal(active(condition, { docs: "true" }), false);
-    assert.equal(active(condition, { docs: "false" }), true);
-    assert.equal(active(condition, { docs: "false", ref: prRef }), false);
+    assert.equal(active(condition, { scope: "docs" }), false);
+    for (const scope of appScopes) {
+      assert.equal(active(condition, { scope }), true);
+      assert.equal(active(condition, { scope, ref: prRef }), false);
+    }
   }
-  assert.equal(active(deploy.if, { docs: "false", check: "failure" }), false);
+  assert.equal(active(deploy.if, { scope: "shared", check: "failure" }), false);
 });
 
 test("docs and full pushes validate independently while updates to the same PR supersede each other", () => {
@@ -606,14 +708,14 @@ for (const { name, pushes, completion, published } of deploymentScenarios) {
     for (const index of completion) {
       const { sha, docs } = revisions[index];
       f.git("update-ref", "refs/remotes/origin/main", f.base); // stale checkout before the locked fetch
-      if (!active(deploy.if, { docs: String(docs) })) continue;
+      if (!active(deploy.if, { scope: docs ? "docs" : "shared" })) continue;
       const { result, output } = runDeployGuard(f, sha, {
         ...api,
         TEST_DEPLOYMENTS: deploymentHistory([deploymentRecord(lastPublished)]),
       });
       assert.equal(result.status, 0, result.stderr);
       assert.match(output, /^deploy=(true|false)\n$/);
-      if (active(deployment.if, { docs: String(docs), publish: output.trim().split("=")[1] })) {
+      if (active(deployment.if, { scope: docs ? "docs" : "shared", publish: output.trim().split("=")[1] })) {
         deployments.push(index);
         lastPublished = sha;
       }
@@ -634,12 +736,12 @@ test("a docs push that falls back to full validation blocks an older app deploym
     TEST_GIT: execFileSync("which", ["git"], { encoding: "utf8" }).trim(),
   });
   fs.unlinkSync(git);
-  assert.equal(full, false, "the transient diff failure should trigger full validation");
-  assert.equal(active(deploy.if, { docs: String(full) }), true);
+  assert.equal(full, "shared", "the transient diff failure should trigger full validation");
+  assert.equal(active(deploy.if, { scope: full }), true);
   const newer = runDeployGuard(f, docs.sha, api);
   assert.equal(newer.result.status, 0, newer.result.stderr);
   assert.equal(newer.output, "deploy=true\n");
-  assert.equal(f.push(app.sha, docs.sha), true, "the scope diff works again for the older run");
+  assert.equal(f.push(app.sha, docs.sha), "docs", "the scope diff works again for the older run");
   const older = runDeployGuard(f, app.sha, {
     ...api,
     TEST_DEPLOYMENTS: deploymentHistory([deploymentRecord(docs.sha, [deploymentStatus("SUCCESS", 1)])]),
@@ -810,7 +912,7 @@ test("the required check reports and requires exactly the successful jobs for th
   assert.equal(check.if, "${{ always() }}");
   assert.deepEqual(check.needs, dependencies);
   // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression, not JavaScript interpolation.
-  assert.equal(check.outputs?.docs_only, "${{ needs.scope.outputs.docs_only }}");
+  assert.equal(check.outputs?.scope, "${{ needs.scope.outputs.scope }}");
   const gate = check.steps[0];
   assert.equal(gate.if, undefined);
   assert.ok(gate.run);
@@ -818,13 +920,13 @@ test("the required check reports and requires exactly the successful jobs for th
   const bindings = Object.entries(gate.env);
   const resultJobs = bindings.flatMap(([, value]) => value.match(/^\$\{\{ needs\.([\w-]+)\.result \}\}$/)?.[1] ?? []);
   assert.deepEqual(resultJobs.sort(), [...dependencies].sort());
-  const verify = (docs: string, results: Record<string, string>) => {
+  const verify = (scope: string, results: Record<string, string>) => {
     const env = Object.fromEntries(
       bindings.map(([key, value]) => {
         const job = value.match(/^\$\{\{ needs\.([\w-]+)\.result \}\}$/)?.[1];
         // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression, not JavaScript interpolation.
-        assert.ok(job || value === "${{ needs.scope.outputs.docs_only }}", value);
-        return [key, job ? results[job] : docs];
+        assert.ok(job || value === "${{ needs.scope.outputs.scope }}", value);
+        return [key, job ? results[job] : scope];
       }),
     );
     const result = spawnSync("bash", ["-e", "-o", "pipefail", "-c", gate.run ?? ""], {
@@ -834,17 +936,24 @@ test("the required check reports and requires exactly the successful jobs for th
     assert.ifError(result.error);
     return result;
   };
-  for (const docs of ["true", "false", ""]) {
-    const expected = Object.fromEntries(
-      dependencies.map(job => [job, job === "scope" || (job === "docs") === (docs === "true") ? "success" : "skipped"]),
-    );
-    assert.equal(verify(docs, expected).status, 0);
+  for (const scope of ["", "unexpected"]) {
+    assert.equal(verify(scope, Object.fromEntries(dependencies.map(job => [job, "success"]))).status, 1);
+  }
+  for (const scope of allScopes) {
+    const required = new Set(["scope"]);
+    if (scope === "docs") required.add("docs");
+    else {
+      for (const job of ["node-static", ...nodeShardJobs]) required.add(job);
+      if (browserScopes.includes(scope)) for (const shard of shards) required.add(`e2e-${shard}`);
+    }
+    const expected = Object.fromEntries(dependencies.map(job => [job, required.has(job) ? "success" : "skipped"]));
+    assert.equal(verify(scope, expected).status, 0);
     for (const job of dependencies) {
       for (const status of ["success", "skipped", "failure", "cancelled", ""].filter(
         value => value !== expected[job],
       )) {
-        const result = verify(docs, { ...expected, [job]: status });
-        assert.equal(result.status, 1, `${docs || "unknown scope"}: ${job} ${status || "missing"}`);
+        const result = verify(scope, { ...expected, [job]: status });
+        assert.equal(result.status, 1, `${scope}: ${job} ${status || "missing"}`);
         assert.ok(result.stderr.startsWith(`${job}: expected ${expected[job]}`), result.stderr);
       }
     }

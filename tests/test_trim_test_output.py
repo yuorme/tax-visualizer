@@ -130,6 +130,8 @@ class FilterTests(unittest.TestCase):
 
     def test_command_recognition(self):
         for command in ("npm test", "npm run check", "cd tests && npm test",
+                        "npm run check:auto -- origin/main HEAD", "fnm exec --using=26 npm run check:us",
+                        "npm run check:ca",
                         "CI=1 fnm exec --using=26 npm test", "fnm exec --using 26 -- npm run check",
                         "fnm exec --using=26 node --import tsx --test 'tests/**/*.ts'",
                         "node --test tests/example.test.ts", "npm test && npm test"):
@@ -139,7 +141,8 @@ class FilterTests(unittest.TestCase):
                         "npm test | tee log", "npm test > log", "npm test &", "npm test --watch",
                         "cd /tmp && npm test", "fnm exec --using=26 npm run build", "npm test\nls",
                         "npm test --prefix /tmp", "npm test --prefix=/tmp", "npm test -w other",
-                        "npm run check --workspace=other", "npm test -C/tmp"):
+                        "npm run check --workspace=other", "npm test -C/tmp", "npm run check:ca --prefix /tmp",
+                        "npm run check:us --watch", "npm run check:other"):
             with self.subTest(command=command):
                 self.assertFalse(FILTER.test_command(command, ROOT))
 

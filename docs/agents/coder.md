@@ -6,7 +6,7 @@ Before you start:
 - Restate the task and the files you are allowed to change. If the orchestrator didn't list them, list the files
   you expect to touch and stay inside that set. Tests and helpers that encode the behaviour you're changing are in
   scope: edit them and list them in the pull request. For anything else outside it, report back.
-- In the first round, follow AGENTS.md's validation path. Run `npm ci` when full checks apply.
+- In the first round, follow AGENTS.md's Validation section and run `check:auto` against the PR base.
 
 While working:
 - Keep amounts, rates and thresholds in `data/years/`, never in code. Add sources; mark estimates `estimated: true`.
@@ -19,7 +19,7 @@ While working:
 - For UI work, check the page at 375 px, 430 px and desktop width, in light and dark mode
   (`npm run compare -- origin/main` shows what changed in text and control state).
 - Throwaway scripts go in files under `$TMPDIR`, not heredocs.
-- After merging `origin/main`, reassess the validation path; run `npm ci` again when full checks apply.
+- After merging `origin/main`, reassess the scope and run `npm ci` again for application checks.
 
 Before reporting, check:
 - every new data field has a source;

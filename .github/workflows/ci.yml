@@ -17,7 +17,7 @@ jobs:
   scope:
     runs-on: ubuntu-latest
     outputs:
-      docs_only: ${{ steps.scope.outputs.docs_only }}
+      scope: ${{ steps.scope.outputs.scope }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -30,7 +30,7 @@ jobs:
 
   docs:
     needs: scope
-    if: needs.scope.outputs.docs_only == 'true'
+    if: needs.scope.outputs.scope == 'docs'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -41,7 +41,7 @@ jobs:
 
   node-static:
     needs: scope
-    if: needs.scope.outputs.docs_only != 'true'
+    if: needs.scope.outputs.scope != 'docs'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -57,30 +57,33 @@ jobs:
 
   node-tests-1:
     needs: scope
-    if: needs.scope.outputs.docs_only != 'true'
+    if: needs.scope.outputs.scope != 'docs'
     runs-on: ubuntu-latest
     steps: &node-test-steps
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: *node-with-cache
       - run: npm ci
-      - run: npm run test:shard -- "$GITHUB_JOB"
+      - run: npm run test:shard -- "$GITHUB_JOB" "$TEST_SCOPE"
+        env:
+          TEST_SCOPE: ${{ needs.scope.outputs.scope }}
 
   node-tests-2:
     needs: scope
-    if: needs.scope.outputs.docs_only != 'true'
+    if: needs.scope.outputs.scope != 'docs'
     runs-on: ubuntu-latest
     steps: *node-test-steps
 
   node-tests-3:
     needs: scope
-    if: needs.scope.outputs.docs_only != 'true'
+    if: needs.scope.outputs.scope != 'docs'
     runs-on: ubuntu-latest
     steps: *node-test-steps
 
+  # Add US browser smoke to CI and check:us when the US UI lands in M12.
   e2e-features:
     needs: scope
-    if: needs.scope.outputs.docs_only != 'true'
+    if: needs.scope.outputs.scope == 'ca' || needs.scope.outputs.scope == 'shared'
     runs-on: ubuntu-latest
     env:
       E2E_SHARD: features
@@ -106,7 +109,7 @@ jobs:
 
   e2e-desktop:
     needs: scope
-    if: needs.scope.outputs.docs_only != 'true'
+    if: needs.scope.outputs.scope == 'ca' || needs.scope.outputs.scope == 'shared'
     runs-on: ubuntu-latest
     env:
       E2E_SHARD: desktop
@@ -114,7 +117,7 @@ jobs:
 
   e2e-responsive:
     needs: scope
-    if: needs.scope.outputs.docs_only != 'true'
+    if: needs.scope.outputs.scope == 'ca' || needs.scope.outputs.scope == 'shared'
     runs-on: ubuntu-latest
     env:
       E2E_SHARD: responsive
@@ -125,11 +128,11 @@ jobs:
     needs: [scope, docs, node-static, node-tests-1, node-tests-2, node-tests-3, e2e-features, e2e-desktop, e2e-responsive]
     runs-on: ubuntu-latest
     outputs:
-      docs_only: ${{ needs.scope.outputs.docs_only }}
+      scope: ${{ needs.scope.outputs.scope }}
     steps:
       - name: Verify validation results
         env:
-          DOCS_ONLY: ${{ needs.scope.outputs.docs_only }}
+          SCOPE: ${{ needs.scope.outputs.scope }}
           SCOPE_RESULT: ${{ needs.scope.result }}
           DOCS_RESULT: ${{ needs.docs.result }}
           STATIC_RESULT: ${{ needs.node-static.result }}
@@ -148,20 +151,23 @@ jobs:
           }
           docs=skipped
           app=success
-          if [[ "$DOCS_ONLY" == true ]]; then
-            docs=success
-            app=skipped
-          fi
+          browser=success
           expect scope "$SCOPE_RESULT" success
+          case "$SCOPE" in
+            docs) docs=success; app=skipped; browser=skipped ;;
+            us) browser=skipped ;;
+            ca|shared) ;;
+            *) echo "Unknown validation scope: ${SCOPE:-missing}" >&2; exit 1 ;;
+          esac
           expect docs "$DOCS_RESULT" "$docs"
           expect node-static "$STATIC_RESULT" "$app"
           expect node-tests-1 "$NODE_TESTS_1_RESULT" "$app"
           expect node-tests-2 "$NODE_TESTS_2_RESULT" "$app"
           expect node-tests-3 "$NODE_TESTS_3_RESULT" "$app"
-          expect e2e-features "$FEATURES_RESULT" "$app"
-          expect e2e-desktop "$DESKTOP_RESULT" "$app"
-          expect e2e-responsive "$RESPONSIVE_RESULT" "$app"
-      - if: &publish github.ref == 'refs/heads/main' && needs.scope.outputs.docs_only != 'true'
+          expect e2e-features "$FEATURES_RESULT" "$browser"
+          expect e2e-desktop "$DESKTOP_RESULT" "$browser"
+          expect e2e-responsive "$RESPONSIVE_RESULT" "$browser"
+      - if: &publish github.ref == 'refs/heads/main' && needs.scope.outputs.scope != 'docs'
         uses: actions/checkout@v7
       - if: *publish
         uses: actions/setup-node@v7
@@ -179,7 +185,7 @@ jobs:
     needs: check
     if: >-
       !cancelled() && github.ref == 'refs/heads/main' && needs.check.result == 'success'
-      && needs.check.outputs.docs_only != 'true'
+      && needs.check.outputs.scope != 'docs'
     runs-on: ubuntu-latest
     concurrency:
       group: pages-deploy
