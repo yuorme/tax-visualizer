@@ -9,34 +9,25 @@ import { jurisdictionDataSchema } from "../../../src/us/data/schema.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateFederalSubtraction } from "../../../src/us/engine/state/federal-deduction/index.ts";
 import households from "./households.json" with { type: "json" };
+import { newYork, pilot } from "./production.ts";
 
-function pilotFile(file: string) {
-  const url = new URL(`../p8a/inputs/2026/${file}.yaml.gz`, import.meta.url);
-  return parse(gunzipSync(readFileSync(url)).toString());
-}
-const original = validateYear({
-  year: 2026,
-  sources: pilotFile("sources"),
-  federal: pilotFile("federal"),
-  jurisdictions: ["west/CA", "south-central/TX", "northeast/NY"].map(pilotFile),
-});
-// The published IT-213/214 supplements are tracked in P6c's input manifest.
-const nyCredits = jurisdictionDataSchema.parse(
-  parse(readFileSync(new URL("../p6c/inputs/2026/northeast/NY.yaml", import.meta.url), "utf8")),
+// Keep the original collector column for the two locked missing-credit cases.
+const originalNy = parse(
+  gunzipSync(readFileSync(new URL("../p8a/inputs/2026/northeast/NY.yaml.gz", import.meta.url))).toString(),
 );
-const pilot = validateYear({
-  ...original,
-  jurisdictions: original.jurisdictions.map(j =>
-    j.jurisdiction === "US-NY"
-      ? {
-          ...j,
-          incomeTax: { ...j.incomeTax, credits: nyCredits.incomeTax.credits },
-          housingCredits: nyCredits.housingCredits,
-        }
-      : j,
-  ),
+const original = validateYear({
+  ...pilot,
+  jurisdictions: pilot.jurisdictions.map(column => (column.jurisdiction === "US-NY" ? originalNy : column)),
 });
 const destinations = ["US-CA", "US-NY", "US-TX"] as const;
+
+test("production NY includes every reviewed IT-213 and IT-214 parameter", () => {
+  const expected = jurisdictionDataSchema.parse(
+    parse(readFileSync(new URL("../p6c/inputs/2026/northeast/NY.yaml", import.meta.url), "utf8")),
+  );
+  assert.deepEqual(newYork.incomeTax.credits, expected.incomeTax.credits);
+  assert.deepEqual(newYork.housingCredits, expected.housingCredits);
+});
 
 function savedScenario(id: string) {
   const saved = households.find(h => h.id === id);

@@ -1,0 +1,111 @@
+# Additional parameters for the hash-pinned Northeast collection. IT-214 carries 2025 Table A into 2026.
+ny-empire-child:
+  younger-child-age-under:
+    status: available
+    value: 4
+    unit: years
+    evidence: &child
+      sources:
+        - p4-ne-ny-child-2026
+        - p4-ne-fix-ny-child-instructions
+      vintage: 2026; 2025-2026
+      basis: published
+      estimated: false
+  child-age-under:
+    status: available
+    value: 17
+    unit: years
+    evidence: *child
+ny-real-property-credit:
+  refundable: true
+  senior-age-from:
+    status: available
+    value: 65
+    unit: years
+    evidence: &property
+      sources:
+        - p4-ne-ny-it214-2025
+        - p4-ne-ny-it214-form-2025
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: Carry final 2025 IT-214 (revised credit shape) to 2026 pending final publication. ACS gross rent
+        is a proxy; adjust for included utilities and exclude subsidies. Owner taxes net of STAR.
+  senior-credit-table:
+    - fields:
+        agi-through:
+          status: available
+          value: 3000
+          unit: USD/year
+          evidence: *property
+        amount:
+          status: available
+          value: 375
+          unit: USD/year
+          evidence: *property
+    - fields:
+        agi-through:
+          status: available
+          value: 5000
+          unit: USD/year
+          evidence: *property
+        amount:
+          status: available
+          value: 330
+          unit: USD/year
+          evidence: *property
+    - fields:
+        agi-through:
+          status: available
+          value: 7000
+          unit: USD/year
+          evidence: *property
+        amount:
+          status: available
+          value: 300
+          unit: USD/year
+          evidence: *property
+    - fields:
+        agi-through:
+          status: available
+          value: 9000
+          unit: USD/year
+          evidence: *property
+        amount:
+          status: available
+          value: 260
+          unit: USD/year
+          evidence: *property
+    - fields:
+        agi-through:
+          status: available
+          value: 11000
+          unit: USD/year
+          evidence: *property
+        amount:
+          status: available
+          value: 230
+          unit: USD/year
+          evidence: *property
+    - fields:
+        agi-through:
+          status: available
+          value: 14000
+          unit: USD/year
+          evidence: *property
+        amount:
+          status: available
+          value: 200
+          unit: USD/year
+          evidence: *property
+    - fields:
+        agi-through:
+          status: available
+          value: 18000
+          unit: USD/year
+          evidence: *property
+        amount:
+          status: available
+          value: 150
+          unit: USD/year
+          evidence: *property
