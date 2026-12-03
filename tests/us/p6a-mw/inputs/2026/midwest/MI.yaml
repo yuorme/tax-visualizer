@@ -1,0 +1,116 @@
+jurisdiction: US-MI
+name: Michigan
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: mi-base
+        program: agi-minus-personal-and-dependent-exemptions
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a1
+          sources:
+            - p4-mw-mi-withholding
+            - p4-mw-mi-usda
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          starting-point: federal-agi
+          section125: follows-federal-w2
+          traditional401k: follows-federal-w2
+          personal-exemption:
+            status: available
+            value: 5900
+            unit: USD/year
+            evidence: *a1
+          dependent-exemption:
+            status: available
+            value: 5900
+            unit: USD/year
+            evidence: *a1
+          standard-deduction:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: &a2
+              sources:
+                - p4-mw-mi-guide
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 nonindexed resident wage rules and 30-percent refundable EITC match to 2026.
+                Ordinary federal-eligible household, no education, veteran, tribal or other special deduction
+                facts.
+          itemized-deduction:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+  schedule: &a3
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a3
+  federalSubtraction: *a3
+employeePayroll: *a3
+housingCredits: *a3
+localIncome: *a3
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  gasoline: *a3

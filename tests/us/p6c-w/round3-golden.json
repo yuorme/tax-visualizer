@@ -1,0 +1,274 @@
+{
+  "year": 2026,
+  "method": "Independent calculations and source editions in p6c-w.md.",
+  "cases": [
+    {
+      "id": "NM-county-line-18c-half-dollar",
+      "jurisdiction": "US-NM",
+      "programs": ["nm-county-low-income-property-rebate"],
+      "tax": 5000,
+      "income": 9000,
+      "ownerTax": 335,
+      "expected": {
+        "nm-county-low-income-property-rebate": 118.6340377643263
+      },
+      "net": 4881.365962235674
+    },
+    {
+      "id": "NM-county-line-18a-cents",
+      "jurisdiction": "US-NM",
+      "programs": ["nm-county-low-income-property-rebate"],
+      "tax": 5000,
+      "income": 9000,
+      "ownerTax": 334.51,
+      "expected": {
+        "nm-county-low-income-property-rebate": 118.6340377643263
+      },
+      "net": 4881.365962235674
+    },
+    {
+      "id": "NM-county-gross-above-limit",
+      "jurisdiction": "US-NM",
+      "programs": ["nm-county-low-income-property-rebate"],
+      "tax": 5000,
+      "income": 23000,
+      "wages": [25000],
+      "traditionalDeferrals": [2000],
+      "ownerTax": 1000,
+      "expected": {
+        "nm-county-low-income-property-rebate": 0
+      },
+      "net": 5000
+    },
+    {
+      "id": "NM-county-above-limit-without-bill",
+      "jurisdiction": "US-NM",
+      "programs": ["nm-county-low-income-property-rebate"],
+      "tax": 5000,
+      "income": 24001,
+      "missingBill": true,
+      "expected": {
+        "nm-county-low-income-property-rebate": 0
+      },
+      "net": 5000
+    },
+    {
+      "id": "WA-king-above-limit-without-housing",
+      "jurisdiction": "US-WA",
+      "programs": ["wa-senior-property-exemption"],
+      "tax": 5000,
+      "adultAge": 62,
+      "income": 84001,
+      "county": "county-033",
+      "missingBill": true,
+      "missingValue": true,
+      "expected": {
+        "wa-senior-property-exemption": 0
+      },
+      "net": 5000
+    },
+    {
+      "id": "WY-albany-above-limit-without-bill",
+      "jurisdiction": "US-WY",
+      "programs": ["wy-property-tax-refund"],
+      "tax": 5000,
+      "income": 114044,
+      "county": "county-001",
+      "missingBill": true,
+      "expected": {
+        "wy-property-tax-refund": 0
+      },
+      "net": 5000
+    },
+    {
+      "id": "WY-albany-itin-applicant",
+      "jurisdiction": "US-WY",
+      "programs": ["wy-property-tax-refund"],
+      "tax": 5000,
+      "income": 97328,
+      "eligibleSsn": false,
+      "county": "county-001",
+      "ownerTax": 1000,
+      "expected": {
+        "wy-property-tax-refund": 0
+      },
+      "net": 5000
+    },
+    {
+      "id": "WY-albany-joint-nonpayer",
+      "jurisdiction": "US-WY",
+      "programs": ["wy-property-tax-refund"],
+      "tax": 5000,
+      "income": 99000,
+      "status": "married-filing-jointly",
+      "wages": [60000, 39000],
+      "healthPremiums": [0, null],
+      "county": "county-001",
+      "ownerTax": 1000,
+      "expected": {
+        "wy-property-tax-refund": 487.5
+      },
+      "net": 4512.5
+    },
+    {
+      "id": "MT-schedule-2ec-rent-line",
+      "jurisdiction": "US-MT",
+      "programs": ["mt-earned-income-credit", "mt-elderly-homeowner-renter-credit"],
+      "tax": 0,
+      "income": 10000,
+      "adultAge": 62,
+      "tenure": "renter",
+      "annualRent": 6003.48,
+      "months": 6,
+      "expected": {
+        "mt-earned-income-credit": 0,
+        "mt-elderly-homeowner-renter-credit": 900
+      },
+      "net": -900
+    },
+    {
+      "id": "UT-odc-only-child-return",
+      "jurisdiction": "US-UT",
+      "programs": ["ut-taxpayer-credit", "ut-child-credit"],
+      "tax": 2181,
+      "income": 49000,
+      "childAges": [4],
+      "childEligibleSsns": [false],
+      "childCtc": [false],
+      "childOdc": [true],
+      "expected": {
+        "ut-taxpayer-credit": 702,
+        "ut-child-credit": 1000
+      },
+      "net": 479
+    },
+    {
+      "id": "UT-no-section24-credit",
+      "jurisdiction": "US-UT",
+      "programs": ["ut-child-credit"],
+      "tax": 5000,
+      "income": 49000,
+      "childAges": [4],
+      "childCtc": [false],
+      "childOdc": [false],
+      "expected": {
+        "ut-child-credit": 0
+      },
+      "net": 5000
+    },
+    {
+      "id": "UT-odc-only-infant",
+      "jurisdiction": "US-UT",
+      "programs": ["ut-at-home-parent"],
+      "tax": 2225,
+      "income": 50000,
+      "status": "married-filing-jointly",
+      "wages": [3000, 47000],
+      "childAges": [0],
+      "childEligibleSsns": [false],
+      "childCtc": [false],
+      "childOdc": [true],
+      "expected": {
+        "ut-at-home-parent": 100
+      },
+      "net": 2125
+    },
+    {
+      "id": "UT-tc40-line10-cents",
+      "jurisdiction": "US-UT",
+      "programs": ["ut-taxpayer-credit"],
+      "tax": 1246,
+      "income": 28000,
+      "federalElection": "itemized-sales-tax",
+      "federalDeduction": 20008.49,
+      "expected": {
+        "ut-taxpayer-credit": 1079
+      },
+      "net": 167
+    },
+    {
+      "id": "UT-tc40-schedule-a-lines",
+      "jurisdiction": "US-UT",
+      "programs": ["ut-taxpayer-credit"],
+      "tax": 1246,
+      "income": 28000,
+      "federalElection": "itemized-income-tax",
+      "federalDeduction": 25008,
+      "allowedSalt": 8000.49,
+      "ownerTax": 3000.51,
+      "expected": {
+        "ut-taxpayer-credit": 1080
+      },
+      "net": 166
+    },
+    {
+      "id": "CO-ssn-filer-itin-child",
+      "jurisdiction": "US-CO",
+      "programs": ["co-earned-income-credit"],
+      "tax": 5000,
+      "income": 20000,
+      "childAges": [2],
+      "childEligibleSsns": [false],
+      "federalEitc": 0,
+      "expected": {
+        "co-earned-income-credit": 1107
+      },
+      "net": 3893
+    },
+    {
+      "id": "NM-ssn-filer-itin-child",
+      "jurisdiction": "US-NM",
+      "programs": ["nm-working-families-credit"],
+      "tax": 5000,
+      "income": 20000,
+      "childAges": [2],
+      "childEligibleSsns": [false],
+      "federalEitc": 0,
+      "expected": {
+        "nm-working-families-credit": 1107
+      },
+      "net": 3893
+    },
+    {
+      "id": "OR-ssn-filer-itin-child",
+      "jurisdiction": "US-OR",
+      "programs": ["or-earned-income-credit"],
+      "tax": 5000,
+      "income": 20000,
+      "childAges": [2],
+      "childEligibleSsns": [false],
+      "federalEitc": 0,
+      "expected": {
+        "or-earned-income-credit": 753
+      },
+      "net": 4247
+    },
+    {
+      "id": "WA-ssn-filer-itin-child",
+      "jurisdiction": "US-WA",
+      "programs": ["wa-working-families-credit"],
+      "tax": 5000,
+      "income": 20000,
+      "childAges": [2],
+      "childEligibleSsns": [false],
+      "federalEitc": 0,
+      "expected": {
+        "wa-working-families-credit": 675
+      },
+      "net": 4325
+    },
+    {
+      "id": "WA-four-children-last-column",
+      "jurisdiction": "US-WA",
+      "programs": ["wa-working-families-credit"],
+      "tax": 5000,
+      "income": 20000,
+      "childAges": [2, 4, 6, 8],
+      "eligibleSsn": false,
+      "expected": {
+        "wa-working-families-credit": 1365
+      },
+      "net": 3635
+    }
+  ]
+}

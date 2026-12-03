@@ -1,0 +1,485 @@
+{
+  "year": 2026,
+  "cases": [
+    {
+      "id": "nj-single-threshold-below",
+      "jurisdiction": "US-NJ",
+      "filingStatus": "single",
+      "agi": 9999,
+      "taxableIncome": 8999,
+      "dependents": 0,
+      "election": "no-deduction",
+      "returnLines": {
+        "belowFilingThreshold": 1,
+        "grossIncomeFilingThreshold": 10000
+      },
+      "expected": {
+        "scheduleTax": 0,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 0
+      },
+      "calculation": "NJ-1040 pp3,20: gross income <=10000 owes zero regular tax; taxable 9999-1000=8999 remains. Gross income is within the exclusion: regular tax is zero."
+    },
+    {
+      "id": "nj-single-threshold-at",
+      "jurisdiction": "US-NJ",
+      "filingStatus": "single",
+      "agi": 10000,
+      "taxableIncome": 9000,
+      "dependents": 0,
+      "election": "no-deduction",
+      "returnLines": {
+        "belowFilingThreshold": 1,
+        "grossIncomeFilingThreshold": 10000
+      },
+      "expected": {
+        "scheduleTax": 0,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 0
+      },
+      "calculation": "NJ-1040 pp3,20: gross income <=10000 owes zero regular tax; taxable 10000-1000=9000 remains. Gross income is within the exclusion: regular tax is zero."
+    },
+    {
+      "id": "nj-single-threshold-above",
+      "jurisdiction": "US-NJ",
+      "filingStatus": "single",
+      "agi": 10001,
+      "taxableIncome": 9001,
+      "dependents": 0,
+      "election": "no-deduction",
+      "returnLines": {
+        "belowFilingThreshold": 0,
+        "grossIncomeFilingThreshold": 10000
+      },
+      "expected": {
+        "scheduleTax": 126.014,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 126.014
+      },
+      "calculation": "NJ-1040 pp3,20: gross income <=10000 owes zero regular tax; taxable 10001-1000=9001 remains. Above threshold, retained estimated schedule fallback gives 9001*0.014=126.014 (not a final resident-table lookup)."
+    },
+    {
+      "id": "nj-head-of-household-threshold-below",
+      "jurisdiction": "US-NJ",
+      "filingStatus": "head-of-household",
+      "agi": 19999,
+      "taxableIncome": 17499,
+      "dependents": 1,
+      "election": "no-deduction",
+      "returnLines": {
+        "belowFilingThreshold": 1,
+        "grossIncomeFilingThreshold": 20000
+      },
+      "expected": {
+        "scheduleTax": 0,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 0
+      },
+      "calculation": "NJ-1040 pp3,20: gross income <=20000 owes zero regular tax; taxable 19999-2500=17499 remains. Gross income is within the exclusion: regular tax is zero."
+    },
+    {
+      "id": "nj-head-of-household-threshold-at",
+      "jurisdiction": "US-NJ",
+      "filingStatus": "head-of-household",
+      "agi": 20000,
+      "taxableIncome": 17500,
+      "dependents": 1,
+      "election": "no-deduction",
+      "returnLines": {
+        "belowFilingThreshold": 1,
+        "grossIncomeFilingThreshold": 20000
+      },
+      "expected": {
+        "scheduleTax": 0,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 0
+      },
+      "calculation": "NJ-1040 pp3,20: gross income <=20000 owes zero regular tax; taxable 20000-2500=17500 remains. Gross income is within the exclusion: regular tax is zero."
+    },
+    {
+      "id": "nj-head-of-household-threshold-above",
+      "jurisdiction": "US-NJ",
+      "filingStatus": "head-of-household",
+      "agi": 20001,
+      "taxableIncome": 17501,
+      "dependents": 1,
+      "election": "no-deduction",
+      "returnLines": {
+        "belowFilingThreshold": 0,
+        "grossIncomeFilingThreshold": 20000
+      },
+      "expected": {
+        "scheduleTax": 245.014,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 245.014
+      },
+      "calculation": "NJ-1040 pp3,20: gross income <=20000 owes zero regular tax; taxable 20001-2500=17501 remains. Above threshold, retained estimated schedule fallback gives 17501*0.014=245.014 (not a final resident-table lookup)."
+    },
+    {
+      "id": "nj-married-filing-jointly-threshold-below",
+      "jurisdiction": "US-NJ",
+      "filingStatus": "married-filing-jointly",
+      "agi": 19999,
+      "taxableIncome": 17999,
+      "dependents": 0,
+      "election": "no-deduction",
+      "returnLines": {
+        "belowFilingThreshold": 1,
+        "grossIncomeFilingThreshold": 20000
+      },
+      "expected": {
+        "scheduleTax": 0,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 0
+      },
+      "calculation": "NJ-1040 pp3,20: gross income <=20000 owes zero regular tax; taxable 19999-2000=17999 remains. Gross income is within the exclusion: regular tax is zero."
+    },
+    {
+      "id": "nj-married-filing-jointly-threshold-at",
+      "jurisdiction": "US-NJ",
+      "filingStatus": "married-filing-jointly",
+      "agi": 20000,
+      "taxableIncome": 18000,
+      "dependents": 0,
+      "election": "no-deduction",
+      "returnLines": {
+        "belowFilingThreshold": 1,
+        "grossIncomeFilingThreshold": 20000
+      },
+      "expected": {
+        "scheduleTax": 0,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 0
+      },
+      "calculation": "NJ-1040 pp3,20: gross income <=20000 owes zero regular tax; taxable 20000-2000=18000 remains. Gross income is within the exclusion: regular tax is zero."
+    },
+    {
+      "id": "nj-married-filing-jointly-threshold-above",
+      "jurisdiction": "US-NJ",
+      "filingStatus": "married-filing-jointly",
+      "agi": 20001,
+      "taxableIncome": 18001,
+      "dependents": 0,
+      "election": "no-deduction",
+      "returnLines": {
+        "belowFilingThreshold": 0,
+        "grossIncomeFilingThreshold": 20000
+      },
+      "expected": {
+        "scheduleTax": 252.014,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 252.014
+      },
+      "calculation": "NJ-1040 pp3,20: gross income <=20000 owes zero regular tax; taxable 20001-2000=18001 remains. Above threshold, retained estimated schedule fallback gives 18001*0.014=252.014 (not a final resident-table lookup)."
+    },
+    {
+      "id": "nj-married-filing-separately-threshold-below",
+      "jurisdiction": "US-NJ",
+      "filingStatus": "married-filing-separately",
+      "agi": 9999,
+      "taxableIncome": 8999,
+      "dependents": 0,
+      "election": "no-deduction",
+      "returnLines": {
+        "belowFilingThreshold": 1,
+        "grossIncomeFilingThreshold": 10000
+      },
+      "expected": {
+        "scheduleTax": 0,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 0
+      },
+      "calculation": "NJ-1040 pp3,20: gross income <=10000 owes zero regular tax; taxable 9999-1000=8999 remains. Gross income is within the exclusion: regular tax is zero."
+    },
+    {
+      "id": "nj-married-filing-separately-threshold-at",
+      "jurisdiction": "US-NJ",
+      "filingStatus": "married-filing-separately",
+      "agi": 10000,
+      "taxableIncome": 9000,
+      "dependents": 0,
+      "election": "no-deduction",
+      "returnLines": {
+        "belowFilingThreshold": 1,
+        "grossIncomeFilingThreshold": 10000
+      },
+      "expected": {
+        "scheduleTax": 0,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 0
+      },
+      "calculation": "NJ-1040 pp3,20: gross income <=10000 owes zero regular tax; taxable 10000-1000=9000 remains. Gross income is within the exclusion: regular tax is zero."
+    },
+    {
+      "id": "nj-married-filing-separately-threshold-above",
+      "jurisdiction": "US-NJ",
+      "filingStatus": "married-filing-separately",
+      "agi": 10001,
+      "taxableIncome": 9001,
+      "dependents": 0,
+      "election": "no-deduction",
+      "returnLines": {
+        "belowFilingThreshold": 0,
+        "grossIncomeFilingThreshold": 10000
+      },
+      "expected": {
+        "scheduleTax": 126.014,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 126.014
+      },
+      "calculation": "NJ-1040 pp3,20: gross income <=10000 owes zero regular tax; taxable 10001-1000=9001 remains. Above threshold, retained estimated schedule fallback gives 9001*0.014=126.014 (not a final resident-table lookup)."
+    },
+    {
+      "id": "va-single-threshold-below",
+      "jurisdiction": "US-VA",
+      "filingStatus": "single",
+      "agi": 11949,
+      "taxableIncome": 2269,
+      "dependents": 0,
+      "election": "standard",
+      "returnLines": {
+        "belowFilingThreshold": 1,
+        "filingThreshold": 11950
+      },
+      "expected": {
+        "scheduleTax": 0,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Form760 line9: VAGI <11950 owes no tax. Taxable 11949-9680=2269; at/above threshold apply line16 rate schedule, round whole dollars: 2269*0.02."
+    },
+    {
+      "id": "va-single-threshold-at",
+      "jurisdiction": "US-VA",
+      "filingStatus": "single",
+      "agi": 11950,
+      "taxableIncome": 2270,
+      "dependents": 0,
+      "election": "standard",
+      "returnLines": {
+        "belowFilingThreshold": 0,
+        "filingThreshold": 11950
+      },
+      "expected": {
+        "scheduleTax": 45,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 45
+      },
+      "calculation": "Form760 line9: VAGI <11950 owes no tax. Taxable 11950-9680=2270; at/above threshold apply line16 rate schedule, round whole dollars: 2270*0.02."
+    },
+    {
+      "id": "va-single-threshold-above",
+      "jurisdiction": "US-VA",
+      "filingStatus": "single",
+      "agi": 11951,
+      "taxableIncome": 2271,
+      "dependents": 0,
+      "election": "standard",
+      "returnLines": {
+        "belowFilingThreshold": 0,
+        "filingThreshold": 11950
+      },
+      "expected": {
+        "scheduleTax": 45,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 45
+      },
+      "calculation": "Form760 line9: VAGI <11950 owes no tax. Taxable 11951-9680=2271; at/above threshold apply line16 rate schedule, round whole dollars: 2271*0.02."
+    },
+    {
+      "id": "va-head-of-household-threshold-below",
+      "jurisdiction": "US-VA",
+      "filingStatus": "head-of-household",
+      "agi": 11949,
+      "taxableIncome": 1339,
+      "dependents": 1,
+      "election": "standard",
+      "returnLines": {
+        "belowFilingThreshold": 1,
+        "filingThreshold": 11950
+      },
+      "expected": {
+        "scheduleTax": 0,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Form760 line9: VAGI <11950 owes no tax. Taxable 11949-10610=1339; at/above threshold apply line16 rate schedule, round whole dollars: 1339*0.02."
+    },
+    {
+      "id": "va-head-of-household-threshold-at",
+      "jurisdiction": "US-VA",
+      "filingStatus": "head-of-household",
+      "agi": 11950,
+      "taxableIncome": 1340,
+      "dependents": 1,
+      "election": "standard",
+      "returnLines": {
+        "belowFilingThreshold": 0,
+        "filingThreshold": 11950
+      },
+      "expected": {
+        "scheduleTax": 27,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 27
+      },
+      "calculation": "Form760 line9: VAGI <11950 owes no tax. Taxable 11950-10610=1340; at/above threshold apply line16 rate schedule, round whole dollars: 1340*0.02."
+    },
+    {
+      "id": "va-head-of-household-threshold-above",
+      "jurisdiction": "US-VA",
+      "filingStatus": "head-of-household",
+      "agi": 11951,
+      "taxableIncome": 1341,
+      "dependents": 1,
+      "election": "standard",
+      "returnLines": {
+        "belowFilingThreshold": 0,
+        "filingThreshold": 11950
+      },
+      "expected": {
+        "scheduleTax": 27,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 27
+      },
+      "calculation": "Form760 line9: VAGI <11950 owes no tax. Taxable 11951-10610=1341; at/above threshold apply line16 rate schedule, round whole dollars: 1341*0.02."
+    },
+    {
+      "id": "va-married-filing-jointly-threshold-below",
+      "jurisdiction": "US-VA",
+      "filingStatus": "married-filing-jointly",
+      "agi": 23899,
+      "taxableIncome": 4539,
+      "dependents": 0,
+      "election": "standard",
+      "returnLines": {
+        "belowFilingThreshold": 1,
+        "filingThreshold": 23900
+      },
+      "expected": {
+        "scheduleTax": 0,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Form760 line9: VAGI <23900 owes no tax. Taxable 23899-19360=4539; at/above threshold apply line16 rate schedule, round whole dollars: 60+(4539-3000)*0.03."
+    },
+    {
+      "id": "va-married-filing-jointly-threshold-at",
+      "jurisdiction": "US-VA",
+      "filingStatus": "married-filing-jointly",
+      "agi": 23900,
+      "taxableIncome": 4540,
+      "dependents": 0,
+      "election": "standard",
+      "returnLines": {
+        "belowFilingThreshold": 0,
+        "filingThreshold": 23900
+      },
+      "expected": {
+        "scheduleTax": 106,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 106
+      },
+      "calculation": "Form760 line9: VAGI <23900 owes no tax. Taxable 23900-19360=4540; at/above threshold apply line16 rate schedule, round whole dollars: 60+(4540-3000)*0.03."
+    },
+    {
+      "id": "va-married-filing-jointly-threshold-above",
+      "jurisdiction": "US-VA",
+      "filingStatus": "married-filing-jointly",
+      "agi": 23901,
+      "taxableIncome": 4541,
+      "dependents": 0,
+      "election": "standard",
+      "returnLines": {
+        "belowFilingThreshold": 0,
+        "filingThreshold": 23900
+      },
+      "expected": {
+        "scheduleTax": 106,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 106
+      },
+      "calculation": "Form760 line9: VAGI <23900 owes no tax. Taxable 23901-19360=4541; at/above threshold apply line16 rate schedule, round whole dollars: 60+(4541-3000)*0.03."
+    },
+    {
+      "id": "va-married-filing-separately-threshold-below",
+      "jurisdiction": "US-VA",
+      "filingStatus": "married-filing-separately",
+      "agi": 11949,
+      "taxableIncome": 2269,
+      "dependents": 0,
+      "election": "standard",
+      "returnLines": {
+        "belowFilingThreshold": 1,
+        "filingThreshold": 11950
+      },
+      "expected": {
+        "scheduleTax": 0,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Form760 line9: VAGI <11950 owes no tax. Taxable 11949-9680=2269; at/above threshold apply line16 rate schedule, round whole dollars: 2269*0.02."
+    },
+    {
+      "id": "va-married-filing-separately-threshold-at",
+      "jurisdiction": "US-VA",
+      "filingStatus": "married-filing-separately",
+      "agi": 11950,
+      "taxableIncome": 2270,
+      "dependents": 0,
+      "election": "standard",
+      "returnLines": {
+        "belowFilingThreshold": 0,
+        "filingThreshold": 11950
+      },
+      "expected": {
+        "scheduleTax": 45,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 45
+      },
+      "calculation": "Form760 line9: VAGI <11950 owes no tax. Taxable 11950-9680=2270; at/above threshold apply line16 rate schedule, round whole dollars: 2270*0.02."
+    },
+    {
+      "id": "va-married-filing-separately-threshold-above",
+      "jurisdiction": "US-VA",
+      "filingStatus": "married-filing-separately",
+      "agi": 11951,
+      "taxableIncome": 2271,
+      "dependents": 0,
+      "election": "standard",
+      "returnLines": {
+        "belowFilingThreshold": 0,
+        "filingThreshold": 11950
+      },
+      "expected": {
+        "scheduleTax": 45,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 45
+      },
+      "calculation": "Form760 line9: VAGI <11950 owes no tax. Taxable 11951-9680=2271; at/above threshold apply line16 rate schedule, round whole dollars: 2271*0.02."
+    }
+  ]
+}

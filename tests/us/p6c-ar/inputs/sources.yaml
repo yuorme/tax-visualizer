@@ -1,0 +1,49 @@
+p4-sc-ar-care-form:
+  label: AR2441 credit calculation
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR2441_Child_andDependentCareExpenses.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-care-instructions:
+  label: AR2441 care expense instructions
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR2441_Instructions.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-credit-instructions:
+  label: AR1000TC instructions and narrow credits
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000TC_Instructions.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-estimated:
+  label: 2026 estimated-tax worksheet revised May 6
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2026_Final_AR1000ES_2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-homestead:
+  label: "Act 174: homestead credit for 2026 assessments"
+  publisher: Arkansas General Assembly
+  url: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2026F%2FPublic%2FACT174.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-low-withholding:
+  label: 2026 low-income withholding tables
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/withholdTaxTablesLowIncome_2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-return:
+  label: "2025 annual return: itemization, personal and low-income credits"
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

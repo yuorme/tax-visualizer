@@ -1,0 +1,155 @@
+jurisdiction: US-OR
+name: Oregon
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: or-resident-base
+        program: or-resident-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a2
+          sources:
+            - p4-w-or-2025
+            - p4-w-or-2026-legislation
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Continue2025 nonindexed resident wage procedures with enacted2026
+            SB1507 changes; final2026 resident form/tax table not located.
+        params:
+          starting-base: Federal AGI after125/traditional401(k) wage exclusions;
+            independently choose state standard or Oregon itemization. Ordinary
+            wages, no nonwage adjustments.
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 2910
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-w-or-basic-facts
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              head-of-household:
+                status: available
+                value: 4685
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 5820
+                unit: USD/year
+                evidence: *a1
+          state-local-income-tax-itemization: false
+          medical-floor:
+            status: available
+            value: 0.075
+            unit: fraction
+            evidence: *a2
+          cash-charity-agi-cap:
+            status: available
+            value: 0.6
+            unit: fraction
+            evidence: *a2
+          cash-charity-floor:
+            status: available
+            value: 0.005
+            unit: fraction
+            evidence: *a2
+          nonitemizer-charity-limit:
+            fields:
+              single:
+                status: available
+                value: 1000
+                unit: USD/year
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 1000
+                unit: USD/year
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 2000
+                unit: USD/year
+                evidence: *a2
+          rule: Federal itemized categories/caps excluding Oregon and other-state/local
+            income taxes and income tax deducted for a federal-subtraction
+            amount. Preserve qualifying property tax, mortgage interest, cash
+            gifts, medical costs. State election independent; statutory
+            federal2026 charity floor/limit applies through rolling connection;
+            infer nonitemizer charity when state standard elected. Federal
+            paid-tax subtraction below is separate and reduces taxable base.
+            SB1507 disallows auto-loan-interest deduction; ordinary model has no
+            tips/overtime/business claims. Floor taxable income0.
+  schedule: &a3
+    status: missing
+    reason: Outside P6a-w test slice
+  credits: *a3
+  federalSubtraction: *a3
+employeePayroll: &a4
+  status: missing
+  reason: Outside P6a base fixture
+housingCredits: *a4
+localIncome: *a4
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a4

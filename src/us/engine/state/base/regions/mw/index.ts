@@ -1,4 +1,41 @@
 import type { StateBaseRegistry } from "../../types.ts";
+import { kansas, minnesota, nebraska } from "./deductions.ts";
+import { missouri } from "./missouri.ts";
+import { federalTaxable, indiana, ohio, personalExemptions, wisconsin } from "./simple.ts";
 
-/** #462 adds Midwest rules here. */
-export const rules: StateBaseRegistry = {};
+export const rules: StateBaseRegistry = {
+  "federal-taxable-income-with-iowa-adjustments": federalTaxable,
+  "agi-less-personal-exemptions": personalExemptions,
+  "agi-less-personal-dependent-and-housing-deductions": indiana,
+  "agi-less-deductions-and-status-exemptions": kansas,
+  "agi-minus-personal-and-dependent-exemptions": personalExemptions,
+  "mn-agi-deductions-and-exemptions": minnesota,
+  "mo-combined-return-proportional-deductions": missouri,
+  "federal-taxable-income-with-modifications": federalTaxable,
+  "ne-adjusted-gross-income-deductions": nebraska,
+  "agi-less-income-tiered-exemptions-and-medical": ohio,
+  "wi-agi-sliding-standard-deduction": wisconsin,
+};
+
+export const midwestBaseCoverage = {
+  year: "2026 only; collector projections and carried/draft rules retain their evidence flags",
+  assumptions: [
+    "Full-year ordinary private-sector wages; no business, pension, disability, dependent-taxpayer or other special modifications.",
+    "CTC/ODC flags attest federal dependent eligibility; newborn age establishes current-year birth. Older first-time claims/adoptions are not inferred.",
+    "Indiana additional foster-child exemption requires the supplied residence months to cover the entire calendar year.",
+    "Federal married-separate returns and their spouse-match rules are outside P3 launch filing statuses.",
+    "Housing payments qualify for Indiana's principal taxable residence deduction; no Lake County credit is claimed.",
+    "Mortgage interest is state-eligible acquisition interest; gifts are current-year cash gifts to eligible public charities without carryovers. KS uses current IRC 170 floor and ceiling; MN uses the same cash ceiling and its own floor.",
+    "Missouri city earnings paid follow P7's gross-wages times resolved city-percent model and are included in the supplied income-tax payment; qualified workplace premiums use P6d's Form 5695 calculation. No other Missouri modifications are assumed.",
+    "Ohio workplace premiums assume eligibility for an employer-paid plan through the worker or spouse, so worksheet line 3 includes after-tax premiums and applies the medical floor; line 4 holds other medical costs. Round the two entries separately.",
+    "Wisconsin premiums are qualifying employee after-tax payments with no federal above-line deduction, assistance or reimbursement; federal Schedule A alone does not prevent the subtraction.",
+    "Missouri allocates the combined taxable subtotal after total deductions using exactly rounded whole-percent AGI shares. Reported deduction/subtraction shares are informational; their remainder belongs to the second adult, and income-rounding reconciliation to the first.",
+  ],
+  integration: [
+    "Use no-deduction for IL/IN/MI/OH/SD, standard for WI, and standard/itemized for IA/ND/KS/MN/MO/NE.",
+    "NE/MO need options.itemizedIncomeOrSalesTax for uncapped income-tax payments (omission assumes zero); MO itemization also needs same-year options.federalData for employee FICA.",
+    "KS itemized gifts and MN gifts require same-year options.federalData for sourced IRC cash-gift parameters under either federal election and pass; Kansas standard does not read itemized expenses.",
+    "MO federal-unit candidates already contain two spouse bases on combined returns; score together and reconcile credits once via creditOwner.",
+    "IA low-income/alternate tax and OH exemption credits belong to schedule/credit stages; no local income tax is computed here.",
+  ],
+} as const;

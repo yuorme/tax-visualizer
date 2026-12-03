@@ -1,0 +1,142 @@
+jurisdiction: US-CO
+name: Colorado
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: co-federal-taxable-base
+        program: co-federal-taxable-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a1
+          sources:
+            - p4-w-co-guide
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          starting-base: Federal taxable income and its standard/itemized election,
+            including Section 125/traditional 401(k) treatment; add back
+            deductible state income tax subject to actual federal SALT benefit.
+            No federal-tax subtraction or state personal exemptions.
+          addback-federal-overtime-deduction: true
+          addback-federal-tips-deduction: false
+          high-income-deduction-addback-agi-over:
+            status: available
+            value: 300000
+            unit: USD/year
+            evidence: *a1
+          high-income-deduction-limit:
+            fields:
+              single:
+                status: available
+                value: 1000
+                unit: USD/year
+                evidence: *a1
+              head-of-household:
+                status: available
+                value: 1000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-w-co-guide
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: "Single-versus-joint published limit: treat HOH as single under the
+                    common-case decision."
+              married-filing-jointly:
+                status: available
+                value: 2000
+                unit: USD/year
+                evidence: *a1
+          high-income-addback-order: Above AGI threshold add back standard/itemized
+            deduction excess over limit; prevent counting the same
+            state-income-tax deduction twice.
+          nonitemizer-charity-floor:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: &a2
+              sources:
+                - p4-w-co-charity
+              vintage: "2026"
+              basis: published
+              estimated: false
+          nonitemizer-charity-agi-floor:
+            status: available
+            value: 0.005
+            unit: fraction
+            evidence: *a2
+          nonitemizer-charity-rule: Use eligible gifts after any special credit offset and
+            federal AGI caps, less 0.5% AGI and $500, floored at zero; federal
+            2026 nonitemizer charitable deduction does not preclude state
+            subtraction. No carryover.
+  schedule: &a3
+    status: missing
+    reason: Outside P6a-w test slice
+  credits: *a3
+  federalSubtraction: *a3
+employeePayroll: &a4
+  status: missing
+  reason: Outside P6a base fixture
+housingCredits: *a4
+localIncome: *a4
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a4

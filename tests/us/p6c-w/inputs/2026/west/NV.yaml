@@ -1,0 +1,189 @@
+jurisdiction: US-NV
+name: Nevada
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: nv-no-wage-income-credit
+        program: verified-zero
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a1
+          sources:
+            - p4-w-nv-income
+            - p4-w-nv-constitution
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a1
+          reason: No individual wage-income return or ordinary refundable wage credit.
+      - id: nv-dependent-care-income-credit-unmodelled
+        program: nv-dependent-care-income-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a2
+          sources:
+            - p4-w-nv-income
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: No state personal wage-income tax in2026, so no personal income-tax credit in this category.
+            Separate housing relief is retained in housingCredits; this entry does not declare municipal
+            property exemptions absent. No-income statutory continuation/default is estimated where the source
+            predates2026.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          rule: No state personal wage-income tax in2026, so no personal income-tax credit in this category. Separate
+            housing relief is retained in housingCredits; this entry does not declare municipal property
+            exemptions absent. No-income statutory continuation/default is estimated where the source
+            predates2026.
+      - id: nv-narrow-population-income-credit-unmodelled
+        program: nv-narrow-population-income-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a2
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          rule: No state personal wage-income tax in2026, so no personal income-tax credit in this category. Separate
+            housing relief is retained in housingCredits; this entry does not declare municipal property
+            exemptions absent. No-income statutory continuation/default is estimated where the source
+            predates2026.
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: nv-no-ordinary-housing-credit
+      program: verified-zero
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence: &a3
+        sources:
+          - p4-w-nv-income
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Common-case ordinary owner/renter with no veteran/disability relief category. Owner assessment
+          abatements are embedded in historical ACS effective-tax proxy, not a separate refundable wage
+          credit.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a3
+        reason: No ordinary renter/owner income-tax credit; no special-status exemption assumed.
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

@@ -1,0 +1,119 @@
+{
+  "files": [
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/AK.yaml",
+      "selection": "incomeTax.base unchanged as parsed; unrelated sections missing",
+      "fixturePath": "2026/west/AK.yaml",
+      "sourceSha256": "e20f741c4d76e58a12ba029a1ebfda869673fa24e69b8d1a7650e44c23526204",
+      "fixtureSha256": "d5d5b4cf0da105bdb01dddcb44af237b40daf816c045a8f397730302bf526bae"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/AZ.yaml",
+      "selection": "incomeTax.base unchanged as parsed; unrelated sections missing",
+      "fixturePath": "2026/west/AZ.yaml",
+      "sourceSha256": "9923f637ce0951c37ad55d2c2a21cfe9d7adbcc27c9ecb330c344c9e3402d1c2",
+      "fixtureSha256": "2ee26d94d8c17c07a7cd386c3141cf4b17171bd3ab35fce7741578cc748a0d18"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/CO.yaml",
+      "selection": "incomeTax.base unchanged as parsed; unrelated sections missing",
+      "fixturePath": "2026/west/CO.yaml",
+      "sourceSha256": "6063effed53b36ea3478f3a0544d81855c5c7c42dc681b42698700800621ad36",
+      "fixtureSha256": "4feb4a5ef832a0e4c2ec56d0f833d1ad42337717af2b1411490b913139252ce4"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/HI.yaml",
+      "selection": "incomeTax.base unchanged as parsed; unrelated sections missing",
+      "fixturePath": "2026/west/HI.yaml",
+      "sourceSha256": "573572605153481fe344bbc605e13807b4eb95d9444cd1edcf0dd260a74cd27e",
+      "fixtureSha256": "84d272c392f6a7785fcddbf2f831ff3e741595e353f57ff7d982137d218ace14"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/ID.yaml",
+      "selection": "incomeTax.base unchanged as parsed; unrelated sections missing",
+      "fixturePath": "2026/west/ID.yaml",
+      "sourceSha256": "1d036ae1927dec1cf854a4a02f512453521e0500ba4eabe6101a6787b80b8657",
+      "fixtureSha256": "6ab1c4418afb76be5048ae231ea55e9005f09457b0a61217e505c2011c8c57e4"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/MT.yaml",
+      "selection": "incomeTax.base unchanged as parsed; unrelated sections missing",
+      "fixturePath": "2026/west/MT.yaml",
+      "sourceSha256": "363c871a382a710e51fd238c5ddf9fd44da84dc05a2214be24d806a7b9affc86",
+      "fixtureSha256": "f924db21a4c8f20e0c41bf2ef1db16f5e12a04973131c516d78d7d5aa76df9e7"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/NM.yaml",
+      "selection": "incomeTax.base unchanged as parsed; unrelated sections missing",
+      "fixturePath": "2026/west/NM.yaml",
+      "sourceSha256": "5f867632983143c4312663a3d635f7fa25491ba033fd4c0e5ceb28e1ade9cc08",
+      "fixtureSha256": "90c5ecc73d8b692813995bf31320b6283bf48bf0b523812d4dad4fb7dca37a27"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/NV.yaml",
+      "selection": "incomeTax.base unchanged as parsed; unrelated sections missing",
+      "fixturePath": "2026/west/NV.yaml",
+      "sourceSha256": "a42daf279be1291ae1f378a1d54e7bab762ed34b4f3a5abf0c5ff129745ab664",
+      "fixtureSha256": "309fabd80f11ff66c01bca5fecf8bbef1b8a04a7cc8ea7883a7937fede6e96ed"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/OR.yaml",
+      "selection": "incomeTax.base unchanged as parsed; unrelated sections missing",
+      "fixturePath": "2026/west/OR.yaml",
+      "sourceSha256": "6c638a90e9020f5f221b97e4954e2956b6d3be7eaa5eab2f89c744dcc134f890",
+      "fixtureSha256": "8805708317cef667bb6f94c411e7eb308072a339b06187d0bd922eb746c3946a"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/UT.yaml",
+      "selection": "incomeTax.base unchanged as parsed; unrelated sections missing",
+      "fixturePath": "2026/west/UT.yaml",
+      "sourceSha256": "9752219676f9659f4f91797601ffd6bb7b5306a69fe09a3c04437ccf3a474fb0",
+      "fixtureSha256": "c93e69d6c4690872931ea2cb7d30f093596f079f3f6061705e3f488778e5587e"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/WA.yaml",
+      "selection": "incomeTax.base unchanged as parsed; unrelated sections missing",
+      "fixturePath": "2026/west/WA.yaml",
+      "sourceSha256": "eb3d6f81f425459b3e9d61be712543cba0cac66061c45f3f4e4b4449026d66eb",
+      "fixtureSha256": "b6de789862117d3cf4d91f4b492af7e5911189394a0947f7a137b3e744daf405"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/WY.yaml",
+      "selection": "incomeTax.base unchanged as parsed; unrelated sections missing",
+      "fixturePath": "2026/west/WY.yaml",
+      "sourceSha256": "150ec8e22013ede16b5fb3b0be6b49fc8d26e134a7500dd2acf146008b7b1883",
+      "fixtureSha256": "6d9bacb04126eed9131d5ae0342ccc843b7b2ae385117e7b733c35f5d7d0b988"
+    },
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "sourcePath": "data/us/2026/federal.yaml",
+      "selection": "entire file",
+      "fixturePath": "2026/federal.yaml",
+      "sourceSha256": "6d255e82b24cd887024b0e50d4e079276cbe63961ef6a4f7b7499a67448922d1",
+      "fixtureSha256": "6d255e82b24cd887024b0e50d4e079276cbe63961ef6a4f7b7499a67448922d1"
+    }
+  ],
+  "sourceIndexes": [
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "tests/us/p4-w/sources.yaml"
+    },
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "sourcePath": "data/us/2026/sources.yaml"
+    }
+  ],
+  "sourceIndexSha256": "386b118d7acc5f49f987424ef6e0a4e6fba02edda3f01f7afaea474495da018d"
+}
