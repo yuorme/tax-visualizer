@@ -196,6 +196,76 @@ test("Maine rejects Schedule 2 below standard and permits equality or greater in
   }
 });
 
+test("Maine compares Schedule 2 with unreduced standard inside the deduction phase-out", () => {
+  for (const preliminary of [false, true]) {
+    for (const federalElection of ["itemized-income-tax", "itemized-sales-tax"] as const) {
+      const input = inputFor({
+        jurisdiction: "US-ME",
+        wages: [139750],
+        ownerTax: 15000,
+        options: { itemizedIncomeOrSalesTax: 10000 },
+        preliminary,
+        federalElection,
+        stateElection: "itemized",
+      });
+      for (const calculate of calculators) {
+        const direct = calculate(input);
+        const candidates = calculate.candidates(input);
+        assert.equal(direct.status, "incomplete");
+        assert.equal(candidates.status, "incomplete", "reject before exposing a candidate iterable");
+        if (direct.status === "incomplete") assert.equal(direct.gaps[0].path, "elections.state");
+        input.elections.state = "standard";
+        const expected = [
+          {
+            adjustedGrossIncome: 139750,
+            deduction: 7850,
+            exemptions: 5300,
+            taxableIncome: 126600,
+            returnLines: { deductionBeforePhaseout: 15700, deductionPhaseoutRatio: 0.5 },
+          },
+        ];
+        assertExpected(complete(calculate(input)), expected);
+        const standardCandidates = [...complete(calculate.candidates(input))];
+        assert.equal(standardCandidates.length, 1);
+        assertExpected(standardCandidates[0].bases, expected);
+        input.elections.state = "itemized";
+      }
+    }
+  }
+});
+
+test("Massachusetts caps gifts by AGI after wage exclusions rather than gross wages", () => {
+  for (const preliminary of [false, true]) {
+    for (const federalElection of ["standard", "itemized-income-tax", "itemized-sales-tax"] as const) {
+      const input = inputFor({
+        jurisdiction: "US-MA",
+        wages: [100000],
+        premiums: [10000],
+        traditional: [20000],
+        gifts: 50000,
+        preliminary,
+        federalElection,
+      });
+      const expected = [
+        {
+          adjustedGrossIncome: 70000,
+          deduction: 37000,
+          exemptions: 4400,
+          taxableIncome: 28600,
+          returnLines: { ficaDeduction: 2000, charityDeduction: 35000 },
+        },
+      ];
+      for (const calculate of calculators) {
+        const options = { federalData: data.federal };
+        assertExpected(complete(calculate(input, options)), expected);
+        const candidates = [...complete(calculate.candidates(input, options))];
+        assert.equal(candidates.length, 1);
+        assertExpected(candidates[0].bases, expected);
+      }
+    }
+  }
+});
+
 test("only PA supplies full-year split candidates, and a joint unit is required", () => {
   for (const jurisdiction of data.jurisdictions.map(j => j.jurisdiction)) {
     const input = inputFor({ jurisdiction, wages: [70000, 30000] });

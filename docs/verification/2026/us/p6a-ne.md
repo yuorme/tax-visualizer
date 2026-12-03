@@ -264,6 +264,37 @@ Deduction is zero at that income, so taxable is **$358,497**, rather than $358,4
 The new `me-exemption-half-dollar-ratio-tie` golden follows the published exemption worksheet.
 Multiplying by the scaled integer ratio before dividing prevents the binary product below $927.50.
 
+## Round 3 regression controls
+
+Responds to the [round-2 review](https://github.com/yuorme/tax-visualizer/pull/475#issuecomment-7363872723).
+Coder: Codex Sol (`gpt-6.1-sol`), effort `medium`. This round adds two targeted tests only;
+all existing expectations and golden files remain unchanged. Both tests exercise direct calculation
+and candidate enumeration through production and isolated regional calculators, in both passes.
+
+Maine: single AGI $139,750, property tax $15,000 and federally itemized income/sales tax $10,000
+give federal SALT $25,000. Schedule 2 removes that SALT and restores property tax, leaving $15,000
+on line 7. Under the Schedule 2 authority linked above, $15,000 is below the unreduced $15,700
+standard, so itemization is rejected eagerly by both APIs under either federal itemized election.
+The legal standard route uses ($139,750 − $102,250) / $75,000 = 0.5000, reducing $15,700 to $7,850.
+The $5,300 exemption remains whole: $139,750 − $7,850 − $5,300 = **$126,600 taxable**.
+Comparing line 7 with the already-reduced $7,850 standard would wrongly admit itemization;
+its halved $15,000 deduction would produce $139,750 − $7,500 − $5,300 = **$126,950**.
+
+Massachusetts: $100,000 wages less $10,000 Section 125 premiums and $20,000 traditional 401(k)
+deferral gives $70,000 AGI. Under the collector's estimated 50% cap and charitable authority above,
+the $50,000 gift allows min($50,000, 50% × $70,000) = **$35,000**. Own employee FICA on $90,000
+payroll wages exceeds the $2,000 deduction cap. Total deductions are $37,000, and taxable income is
+$70,000 − $37,000 − $4,400 exemption = **$28,600**, under all three federal elections.
+Using gross wages for the gift cap would allow $50,000, producing total deductions of $52,000
+and **$13,600 taxable**. This control does not change the collector's estimated cap interpretation.
+
+Each faulty formula was tested separately in a temporary copy of the branch with the new tests.
+Replacing Maine's unreduced comparison with the phased-out standard failed only its new test:
+itemization returned `complete` instead of `incomplete` (132 passed, one failed).
+Replacing MA AGI with gross wages in the gift cap failed only its new test: deduction $52,000
+instead of $37,000 (132 passed, one failed). Scratch formulas were restored afterward;
+the worktree's `src/` was never edited. The correct formulas pass all **133 regional tests**.
+
 ## Validation and baseline impact
 
 The final golden files contain 118 ordinary cases and four PA split cases. Numeric expected fields,
@@ -293,3 +324,11 @@ isolated calculators. An initial browser run timed out in the unchanged Canadian
 sequence; an unmodified desktop retry passed all 21 pages/131 states, then the complete check passed.
 No browser timeout, assertion, known-failure list or Canadian application file changed. The final note
 update was followed by lint/docs and whitespace validation before committing the six owned files.
+
+Round 3: `npm run check` passed lint, typecheck, **13,686 tests**, build and browser inventory.
+The first run's Chromium launch was blocked by macOS sandbox process permissions. The permitted
+rerun passed those stages again, then browser smoke timed out filling the unchanged Atlantic
+property-tax input. An unmodified `npm run e2e` retry passed in 391.3 seconds: **40 pages, 323 states,
+28 contrast scans and four full accessibility scans**, covering 375/430 px, desktop, light and dark.
+No application code, timeout, known-failure list or existing expectation changed. All **133 regional
+tests** pass. Final note edits were followed by lint/docs and whitespace validation.
