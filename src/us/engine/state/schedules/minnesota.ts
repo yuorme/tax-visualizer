@@ -37,6 +37,7 @@ export function minnesotaMinimumTax(
     0,
     number(fields(params.exemption)[base.filingStatus]) - round(excess * rate(params["phaseout-rate"])),
   );
+  // The exported tentative liability is normalized to zero when raw M1MT line 27 is negative.
   const tentative = round(Math.max(0, income - exemption) * rate(params.rate));
   return { income, exemption, tentative, additional: Math.max(0, tentative - round(regular)) };
 }

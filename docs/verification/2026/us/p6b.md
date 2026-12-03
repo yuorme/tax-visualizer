@@ -724,6 +724,17 @@ cutoff or dropping the newborn check resolved the corresponding `other` case to 
 
 ## Minnesota alternative minimum tax (2026 only, #495)
 
+Minnesota's final inflation bulletin sets the 2026 AMT exemptions at $97,470 for joint returns, $48,740 for
+separate returns and $73,100 for single and head-of-household returns. It also publishes the ordinary bracket
+thresholds, standard deductions and dependent exemption. The 6.75% AMT rate is enacted in section 290.091,
+subdivision 1(a). [Final inflation bulletin, pp. 1–3][mn-inflation-495] and [Minnesota statute][mn-law-495].
+
+The 2026 M1MT and M1MA worksheets, M1 tax table and printed bracket bases used here come from draft forms.
+Their draft-derived data already carry `estimated: true`. The engine follows draft M1MT line 28, which takes
+regular tax from M1 line 10 before credits. Subdivision 2(d) defines regular tax after nonrefundable credits.
+The joint calculation below shows how that difference affects net tax. Recheck line 28 against subdivision 2(d)
+when the department publishes the final 2026 M1MT. [Draft M1MT][mn-amt-495] and [statutory definition][mn-law-495].
+
 For a full-year resident wage return, M1MT starts with federal AGI. The wage model has no federal 6251
 lines 2c–3 preferences, business adjustments or bond interest. It carries the standard filer's M1M line 13
 charitable subtraction to M1MT line 18. An itemizer instead carries M1SA medical and charitable deductions to
@@ -775,6 +786,8 @@ single bases. [M1 instructions, pp. 11–13, 32–39][mn] and [M1MA][mn-m1ma-495
   $100,000 AGI. The $10,000 medical expense equals the floor. The $80,000 cash gift is capped at $60,000,
   then reduced by $1,000. Both income measures are $41,000. The M1 single table cell is $2,308, and the
   full $73,100 exemption leaves zero tentative and additional tax.
+  The exported `mn-minimum-tax-tentative` is a normalized liability. Raw M1MT line 27 is
+  ($41,000 − $73,100) × 6.75% = −$2,166.75, rounded to −$2,167. Normalization gives $0, and line 29 stays $0.
 - **Joint marriage-credit tie.** Wages of $213,041 and $150,948 total $363,989. The standard deduction loses
   $2,802 + round($26,189 × 10%) = $5,421. Joint taxable income is $363,989 − $25,179 = $338,810.
   The printed joint base of $23,789.82 plus $880 × 9.85% is $23,876.50, rounded to $23,877.
@@ -798,6 +811,30 @@ allowing the regular deduction, charging all tentative tax, and omitting the sta
 each failed the $71 head case. Omitting medical expenses raised the itemizer’s additional tax from $1,375
 to $2,388. Removing the cash ceiling changed the $41,000 AMT income in the pretax-premium case.
 
+### Review cases for bracket rounding and the marriage credit
+
+- **Single, $105,469 wages.** The $15,300 standard deduction leaves $90,169 taxable. M1 line 10 is
+  $1,782.09 + ($90,169 − $33,310) × 6.8% = $5,648.502, rounded to **$5,649**. Carrying the unrounded
+  first-bracket tax of $1,782.085 would give $5,648.497 and round down. AMT income is $105,469, below the
+  $112,500 phaseout threshold. ($105,469 − $73,100) × 6.75% = $2,184.9075, rounded to $2,185. Line 29 is
+  zero and net tax is $5,649. [M1 instructions, p. 39][mn] and [M1MT][mn-amt-495].
+- **Joint, $175,000 and $125,000 wages, eight dependents and M1MA enabled.** The eight-dependent calculation
+  above gives $228,668 taxable, $15,213 regular tax, $16,202 tentative tax and $989 additional AMT. M1MA
+  splits income at $125,000 − $15,300 = $109,700, leaving $118,968. Single tax on the two portions is
+  $6,958.25 + ($109,700 − $109,430) × 7.85% = $6,979.445 and
+  $6,958.25 + ($118,968 − $109,430) × 7.85% = $7,706.983. M1MA line 17 uses $15,213. The credit is
+  $15,213 − $6,979 − $7,707 = **$527**. The draft forms give $15,213 + $989 − $527 = **$15,675 net**.
+  [M1MA, lines 9–19][mn-m1ma-495] and [M1MT, lines 27–29][mn-amt-495].
+
+A literal reading of subdivision 2(d) gives regular tax after the marriage credit of $15,213 − $527 = $14,686.
+That comparison gives $16,202 − $14,686 = $1,516 of AMT and $14,686 + $1,516 = **$16,202 net**.
+[Minn. Stat. § 290.091, subd. 2(d)][mn-law-495].
+
+Each review case caught its targeted mutation. Skipping the bracket-base cent rounding gave $5,648 on the single
+return. Using regular tax plus AMT on M1MA line 17 gave a $1,516 marriage credit and $14,686 net on the joint return.
+
+[mn-inflation-495]: https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf#page=3
+[mn-law-495]: https://www.revisor.mn.gov/statutes/2026/cite/290.091#stat.290.091.2
 [mn-amt-495]: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1mt-26.pdf
 [mn-m1m-495]: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1m-26.pdf
 [mn-m1sa-495]: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1sa-26.pdf

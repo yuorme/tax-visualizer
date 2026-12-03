@@ -39,6 +39,7 @@ single.params["m1ma-direct-brackets"] = directBrackets;
 type Example = Omit<GoldenCase, "expected" | "jurisdiction"> & {
   expected: (typeof golden)[number]["expected"];
   marriageCredit?: number;
+  net?: number;
 };
 const cases = golden as Example[];
 
@@ -71,6 +72,7 @@ for (const f of cases) {
     );
     assert.equal(schedule.surcharges, f.expected.additional);
     assert.equal(result.netIncomeTax, f.expected.total - (f.marriageCredit ?? 0));
+    if (f.net !== undefined) assert.equal(result.netIncomeTax, f.net);
     if (f.marriageCredit) assert.equal(result.returnLines["credit:mn-marriage:applied"], f.marriageCredit);
   });
 }
@@ -119,7 +121,7 @@ test("M1MT line 29 for the standard medical-expense credit-stage fixture and equ
 });
 
 test("the joint schedule projection carries the printed base even in isolation", () => {
-  const tie = cases.find(f => f.marriageCredit);
+  const tie = cases.find(f => f.id === "joint-upper-bracket-marriage-credit-tie");
   assert.ok(tie);
   const input = scheduleInput(tie);
   input.data.incomeTax.credits = { status: "missing", reason: "Standalone schedule projection" };

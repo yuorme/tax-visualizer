@@ -144,5 +144,34 @@
       "total": 23877
     },
     "marriageCredit": 545
+  },
+  {
+    "id": "single-printed-base-rounding",
+    "wages": [105469],
+    "expected": {
+      "taxable": 90169,
+      "income": 105469,
+      "exemption": 73100,
+      "tentative": 2185,
+      "regular": 5649,
+      "additional": 0,
+      "total": 5649
+    }
+  },
+  {
+    "id": "joint-eight-dependents-with-marriage-credit",
+    "wages": [175000, 125000],
+    "dependents": 8,
+    "expected": {
+      "taxable": 228668,
+      "income": 300000,
+      "exemption": 59970,
+      "tentative": 16202,
+      "regular": 15213,
+      "additional": 989,
+      "total": 16202
+    },
+    "marriageCredit": 527,
+    "net": 15675
   }
 ]
