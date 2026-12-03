@@ -1,0 +1,393 @@
+# Credit-only collector projection; see imports.json for pins and supplements.
+jurisdiction: US-MI
+name: Michigan
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: mi-eitc
+        program: federal-eitc-match
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a1
+          sources:
+            - p4-mw-mi-guide
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry final 2025 nonindexed resident wage rules and 30-percent refundable EITC match to 2026.
+            Ordinary federal-eligible household, no education, veteran, tribal or other special deduction
+            facts.
+        params:
+          rate:
+            status: available
+            value: 0.3
+            unit: fraction
+            evidence: *a1
+          refundable: true
+      - id: mi-dependent-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a2
+          sources:
+            - p4-mw-mi-guide
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official individual-tax/credit inventory identifies no direct household child/dependent-care
+            income-tax credit. This inventory zero excludes employer/provider business credits and separately
+            collected family-care programs.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          inventory-zero: true
+          eligibility: No direct household child/dependent-care income-tax credit identified in the cited complete
+            individual-tax inventory.
+      - id: mi-home-heating-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a3
+          sources:
+            - p4-mw-mi-guide
+            - p4-mw-mi-cpi
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: 2026 heating form not located. Index 2025 printed dollar cells by official BLS annual CPI-U
+            321.943/313.689, nearest dollar; final Treasury allowances/limits may differ. Funding proration
+            0.60 is a conservative carried-forward 2025 factor, not a 2026 appropriation determination.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          standard-allowances:
+            - status: available
+              value: 620
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 836
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 1054
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 1272
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 1489
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 1706
+              unit: USD/year
+              evidence: *a3
+          standard-income-ceilings:
+            - status: available
+              value: 17697
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 23883
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 30101
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 36316
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 42533
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 48720
+              unit: USD/year
+              evidence: *a3
+          additional-exemption-allowance:
+            status: available
+            value: 218
+            unit: USD/year
+            evidence: *a3
+          additional-exemption-income:
+            status: available
+            value: 6216
+            unit: USD/year
+            evidence: *a3
+          standard-income-rate:
+            status: available
+            value: 0.035
+            unit: fraction
+            evidence: *a3
+          heat-included-rent-multiplier:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a3
+          funding-proration:
+            status: available
+            value: 0.6
+            unit: fraction
+            evidence: *a3
+          alternative-income-ceilings:
+            - status: available
+              value: 19081
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 25676
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 32277
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 35128
+              unit: USD/year
+              evidence: *a3
+          alternative-heating-cost-cap:
+            status: available
+            value: 3864
+            unit: USD/year
+            evidence: *a3
+          alternative-income-rate:
+            status: available
+            value: 0.11
+            unit: fraction
+            evidence: *a3
+          alternative-credit-rate:
+            status: available
+            value: 0.7
+            unit: fraction
+            evidence: *a3
+          eligibility: Resources and exemption count include statutory disabled/veteran additions; choose greater
+            eligible formula; alternative unavailable for heat-included rent or partial-year claims. Normally
+            heating-provider payment/energy draft rather than ordinary tax refund.
+      - id: mi-farmland-preservation-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a4
+          sources:
+            - p4-mw-mi-guide
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Carry final 2025 nonindexed farmland-preservation rule to 2026. Requires certified farmland
+            agreement, absent at launch.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          income-floor-rate:
+            status: available
+            value: 0.035
+            unit: fraction
+            evidence: *a4
+          eligibility: Eligible certified farmland property tax in excess of household-income percentage;
+            agreement-specific eligible acreage and assessments required.
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: mi-homestead-credit
+      program: mi-homestead-circuit-breaker
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a5
+        sources:
+          - p4-mw-mi-guide
+          - p4-mw-mi-homestead-law
+          - p4-mw-mi-homestead-formula
+          - p4-mw-mi-cpi
+          - p4-mw-mi-value
+          - p4-mw-mi-resource-law
+          - p4-mw-mi-resource-definition
+        vintage: 2025; 2026
+        basis: derived
+        estimated: true
+        derivation: 2026 final homestead worksheet not located. Index final 2025 taxable-value ceiling $165,400,
+          phaseout start $62,500 and credit maximum $1,900 by official BLS annual CPI ratio 321.943/313.689;
+          round each to nearest $100 as MCL 206.520 directs. Keep nonindexed $1,000 phaseout steps. Contract
+          lacks taxable/capped value; conservatively use 50% of market value as new-owner taxable value, which
+          can exceed an existing owner capped value. Assume ordinary private taxable housing and no
+          assistance. Annual rent proxies qualifying rent.
+      params:
+        refundable: true
+        owner-taxable-value-maximum:
+          status: available
+          value: 169800
+          unit: USD
+          evidence: *a5
+        taxable-value-market-value-fraction:
+          status: available
+          value: 0.5
+          unit: fraction
+          evidence: *a5
+        phaseout-start:
+          status: available
+          value: 64100
+          unit: USD/year
+          evidence: *a5
+        phaseout-step:
+          status: available
+          value: 1000
+          unit: USD/year
+          evidence: &a6
+            sources:
+              - p4-mw-mi-homestead-law
+            vintage: "2026"
+            basis: published
+            estimated: false
+        phaseout-fraction-per-step:
+          status: available
+          value: 0.1
+          unit: fraction
+          evidence: *a6
+        maximum:
+          status: available
+          value: 1900
+          unit: USD/year
+          evidence: *a5
+        rent-tax-fraction:
+          status: available
+          value: 0.23
+          unit: fraction
+          evidence: &a7
+            sources:
+              - p4-mw-mi-homestead-formula
+            vintage: "2026"
+            basis: published
+            estimated: false
+        household-income-threshold-fraction:
+          status: available
+          value: 0.032
+          unit: fraction
+          evidence: *a7
+        credit-fraction:
+          status: available
+          value: 0.6
+          unit: fraction
+          evidence: *a7
+        household-income: Federal AGI for supported wage-only household, retaining exclusion of qualified elective
+          retirement deferrals under MCL 206.508(4). No double subtraction of pre-tax health premiums;
+          eligible post-tax health premiums subtract if supported. Roth deferrals remain income.
+        calculation: 60 percent of positive eligible owner tax (or 23 percent rent) less 3.2 percent household
+          resources, capped; reduce credit 10 percent for each commenced $1,000 above indexed phaseout start.
+          At 10 steps credit is zero. Owner taxable value must not exceed ceiling. Six months residency
+          minimum; model full-year resident.
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

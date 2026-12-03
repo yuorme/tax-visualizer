@@ -1,0 +1,377 @@
+{
+  "method": "Parsed credit collections, disabled inventory included to exercise the scope gate; only MN/ND schedules for marriage worksheets. Other fields are missing scaffolding.",
+  "projections": [
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/IA.yaml",
+      "target": "2026/midwest/IA.yaml",
+      "sourceSha256": "55765e37f31dabbf84253e3b4e7e7f6c2b85423e5bece9a9aacc69d3f8fed91b",
+      "selectedPaths": [
+        "incomeTax.credits",
+        "housingCredits"
+      ],
+      "selectionSha256": "c789525d08be04da336919644211b8119a044b5ad5287478a2a42b4e98fc30a0"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/IL.yaml",
+      "target": "2026/midwest/IL.yaml",
+      "sourceSha256": "2d3e4c12b43618142a2ed03aa5988c4ab377c4b549f78a93d5da14826f4f4a41",
+      "selectedPaths": [
+        "incomeTax.credits",
+        "housingCredits"
+      ],
+      "selectionSha256": "489f681afc0ee9f6c68e409e844bbdb0637ecf034c4a4ec27a955be43ba13769"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/IN.yaml",
+      "target": "2026/midwest/IN.yaml",
+      "sourceSha256": "1a3522a1bdf3968bfd91b3d5b57d377875a30c94fca75eccd7bb792544f9fada",
+      "selectedPaths": [
+        "incomeTax.credits",
+        "housingCredits"
+      ],
+      "selectionSha256": "8e36bed3f596f6a63beaaa322bbaee22231337a2bdb136978b1bb0bc7218267c"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/KS.yaml",
+      "target": "2026/midwest/KS.yaml",
+      "sourceSha256": "0d6f42a3d29347c4719b2147e5ef74bd3561778e293ab73f6989ba24207c245d",
+      "selectedPaths": [
+        "incomeTax.credits",
+        "housingCredits"
+      ],
+      "selectionSha256": "22338c52a3a5a9a624646a30248fe93c099661ee8502543a8eb0c5ba1281a0b1"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/MI.yaml",
+      "target": "2026/midwest/MI.yaml",
+      "sourceSha256": "20e8192088738e1dd91a65a9586c87ceaa5b5fb8e87166b0e1ddf6bba6440c02",
+      "selectedPaths": [
+        "incomeTax.credits",
+        "housingCredits"
+      ],
+      "selectionSha256": "76e8f503a7a6c583a707be55eece66ff9348309756579146da96ee52cdd53f9d"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/MN.yaml",
+      "target": "2026/midwest/MN.yaml",
+      "sourceSha256": "99258e807f93f205c0ce0c4aa1748c49b7533dab45f408901e9ccf543e90742c",
+      "selectedPaths": [
+        "incomeTax.credits",
+        "housingCredits",
+        "incomeTax.schedule"
+      ],
+      "selectionSha256": "984b9a5f96082b1de8aae833e47f28066aae818e01fb2a77a1bd5058491d9594"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/MO.yaml",
+      "target": "2026/midwest/MO.yaml",
+      "sourceSha256": "14fd2784043f673769b663c3a659ed9a2a39a36ec81f0d64c8985ed1e6ad9f34",
+      "selectedPaths": [
+        "incomeTax.credits",
+        "housingCredits"
+      ],
+      "selectionSha256": "5e78802ca36063ee70b173c669698a00d9a178f9430e2797796b0d3c281fbaa1"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/ND.yaml",
+      "target": "2026/midwest/ND.yaml",
+      "sourceSha256": "30837a2b67479cd79682bf7bffce6a624b21732f0cb2283cfbe90358870cac5d",
+      "selectedPaths": [
+        "incomeTax.credits",
+        "housingCredits",
+        "incomeTax.schedule"
+      ],
+      "selectionSha256": "e84381166692182b3bf58b4558c418066abcabc37609be2702709e370a6dcb98"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/NE.yaml",
+      "target": "2026/midwest/NE.yaml",
+      "sourceSha256": "fb016ffd203c9083aaa2f5f20d02011ce3d2400ca4c81aa7176c0260433b5c22",
+      "selectedPaths": [
+        "incomeTax.credits",
+        "housingCredits"
+      ],
+      "selectionSha256": "58c4cd173cc354643ebe7a94020d4a2e6460238af964580d382763725ac56f20"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/OH.yaml",
+      "target": "2026/midwest/OH.yaml",
+      "sourceSha256": "ce6d6d3f478e1f2353755d3129d59a414b9b46233c2758e17c7bd63003494e07",
+      "selectedPaths": [
+        "incomeTax.credits",
+        "housingCredits"
+      ],
+      "selectionSha256": "7ca203dfd3a6b85df02f7abea06078c1214af9258572bed2ebcdfab3b5bfd3f0"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/SD.yaml",
+      "target": "2026/midwest/SD.yaml",
+      "sourceSha256": "d33504827137ee8bc6527eba4f72c93db07adc814dd91fdc413a36b9c3fc4f96",
+      "selectedPaths": [
+        "incomeTax.credits",
+        "housingCredits"
+      ],
+      "selectionSha256": "7f28047bb85e230a420476c5bf878c8327dc6059d266ef4e8f8741304602b942"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/WI.yaml",
+      "target": "2026/midwest/WI.yaml",
+      "sourceSha256": "9e07f5b82fe611bd19e8680c8d4605bcefec2935781c865c58185e8ad65f57ef",
+      "selectedPaths": [
+        "incomeTax.credits",
+        "housingCredits"
+      ],
+      "selectionSha256": "55278905f8b83f6e38237ac4c087e0e5b3bb736c742a933943407fa83eab5108"
+    }
+  ],
+  "federal": {
+    "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+    "sourcePath": "data/us/2026/federal.yaml",
+    "target": "2026/federal.yaml",
+    "sha256": "6d255e82b24cd887024b0e50d4e079276cbe63961ef6a4f7b7499a67448922d1"
+  },
+  "sourceIndexes": [
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "tests/us/p4-mw/sources.yaml"
+    },
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "sourcePath": "data/us/2026/sources.yaml"
+    }
+  ],
+  "addedSources": [
+    "p6c-mw-wi-irc2026",
+    "p6c-mw-il-child-credit",
+    "p6c-mw-child-birth"
+  ],
+  "supplements": [
+    {
+      "id": "ia-single-reduction",
+      "field": "refundable",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-ia-book",
+        "p4-mw-ia-alternate",
+        "p4-mw-ia-reduction"
+      ]
+    },
+    {
+      "id": "il-eitc",
+      "field": "child-age-before-student",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-il-eitc",
+        "p4-mw-il-eitc-2026"
+      ]
+    },
+    {
+      "id": "il-eitc",
+      "field": "student-age-under",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-il-eitc",
+        "p4-mw-il-eitc-2026"
+      ]
+    },
+    {
+      "id": "il-eitc",
+      "field": "child-residence-months-over",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-il-eitc",
+        "p4-mw-il-eitc-2026"
+      ]
+    },
+    {
+      "id": "il-child-credit",
+      "field": "child-residence-months-over",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-il-eitc-2026",
+        "p6c-mw-il-child-credit"
+      ]
+    },
+    {
+      "id": "il-eitc",
+      "field": "newborn-age",
+      "reason": "Carry the federal birth-year residence exception; assume a newborn lived with the claimant throughout the time alive because birth date/lifetime residence are not contract inputs.",
+      "sources": [
+        "p6c-mw-child-birth"
+      ]
+    },
+    {
+      "id": "il-child-credit",
+      "field": "newborn-age",
+      "reason": "Carry the federal birth-year residence exception; assume a newborn lived with the claimant throughout the time alive because birth date/lifetime residence are not contract inputs.",
+      "sources": [
+        "p6c-mw-child-birth"
+      ]
+    },
+    {
+      "id": "mn-child-working-family",
+      "field": "newborn-age",
+      "reason": "Carry the federal birth-year residence exception; assume a newborn lived with the claimant throughout the time alive because birth date/lifetime residence are not contract inputs.",
+      "sources": [
+        "p6c-mw-child-birth"
+      ]
+    },
+    {
+      "id": "mn-child-working-family",
+      "field": "childless-minimum-age",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-mn-inflation",
+        "p4-mw-mn-family",
+        "p4-mw-mn-credit-law",
+        "p4-mw-mn-working-law",
+        "p4-mw-r1-mn-children"
+      ]
+    },
+    {
+      "id": "mn-child-working-family",
+      "field": "childless-maximum-age-exclusive",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-mn-inflation",
+        "p4-mw-mn-family",
+        "p4-mw-mn-credit-law",
+        "p4-mw-mn-working-law",
+        "p4-mw-r1-mn-children"
+      ]
+    },
+    {
+      "id": "mn-child-working-family",
+      "field": "child-residence-months-over",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-mn-inflation",
+        "p4-mw-mn-family",
+        "p4-mw-mn-credit-law",
+        "p4-mw-mn-working-law",
+        "p4-mw-r1-mn-children"
+      ]
+    },
+    {
+      "id": "mn-renter-credit",
+      "field": "rent-tax-table-width",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-mn-rent",
+        "p4-mw-mn-rent-instructions"
+      ]
+    },
+    {
+      "id": "mn-renter-credit",
+      "field": "additional-dependent-subtraction",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-mn-rent-law",
+        "p4-mw-mn-inflation"
+      ]
+    },
+    {
+      "id": "mn-minimum-tax",
+      "field": "refundable",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-mn-amt",
+        "p4-mw-mn-inflation"
+      ]
+    },
+    {
+      "id": "mn-minimum-tax",
+      "field": "medical-floor-rate",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-mn-amt"
+      ]
+    },
+    {
+      "id": "mn-minimum-tax",
+      "field": "charity-floor-rate",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-mn-amt"
+      ]
+    },
+    {
+      "id": "mn-minimum-tax",
+      "field": "charity-ceiling-rate",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-mn-amt"
+      ]
+    },
+    {
+      "id": "ne-federal-liability-cap",
+      "field": "refundable",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-ne-liability-cap"
+      ]
+    },
+    {
+      "id": "wi-homestead",
+      "field": "minimum-age",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-wi-homestead-instructions"
+      ]
+    },
+    {
+      "id": "wi-homestead",
+      "field": "unearned-eligibility-age",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-wi-homestead-instructions"
+      ]
+    },
+    {
+      "id": "wi-itemized-credit",
+      "field": "medical-ratio-decimals",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-wi-instructions"
+      ]
+    },
+    {
+      "id": "wi-itemized-credit",
+      "field": "charity-ceiling-rate",
+      "reason": "Wisconsin DOR 2026 IRC update: 50% cash-gift ceiling; Wisconsin does not adopt federal deduction floors.",
+      "sources": [
+        "p6c-mw-wi-irc2026"
+      ]
+    },
+    {
+      "id": "wi-school-property-credit",
+      "field": "renter-table",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-wi-instructions",
+        "p4-mw-wi-homestead"
+      ]
+    },
+    {
+      "id": "wi-school-property-credit",
+      "field": "owner-table",
+      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
+      "sources": [
+        "p4-mw-wi-instructions",
+        "p4-mw-wi-homestead"
+      ]
+    }
+  ]
+}

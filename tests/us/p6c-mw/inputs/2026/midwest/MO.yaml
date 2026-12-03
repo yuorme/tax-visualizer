@@ -1,0 +1,526 @@
+# Credit-only collector projection; see imports.json for pins and supplements.
+jurisdiction: US-MO
+name: Missouri
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: mo-working-family
+        program: federal-eitc-match
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence:
+          sources:
+            - p4-mw-mo-eitc
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Assume qualifying ordinary wage household with zero investment income and eligible federal EITC.
+        params:
+          rate:
+            status: available
+            value: 0.2
+            unit: fraction
+            evidence:
+              sources:
+                - p4-mw-mo-eitc
+              vintage: "2026"
+              basis: published
+              estimated: false
+          refundable: false
+          ordering: After miscellaneous and property-tax credits; limited to remaining liability, no carryforward.
+            Married filing separately ineligible.
+          investment-income-assumption: Zero investment income under wage-only scope; 2026 indexed investment-income
+            ceiling not located, so no unsupported indexed amount is invented.
+      - id: mo-dependent-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a1
+          sources:
+            - p4-mw-r1-mo-deferred
+            - p4-mw-mo-book
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official individual-tax/credit inventory identifies no direct household child/dependent-care
+            income-tax credit. This inventory zero excludes employer/provider business credits and separately
+            collected family-care programs.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a1
+          inventory-zero: true
+          eligibility: No direct household child/dependent-care income-tax credit identified in the cited complete
+            individual-tax inventory.
+      - id: mo-shared-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a2
+          sources:
+            - p4-mw-r1-mo-shared-care
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          maximum:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a2
+          refundable: false
+          eligibility: Registered taxpayer caring for qualified elderly person to avoid nursing-home placement,
+            statutory Medicaid and care conditions; no carryforward.
+      - id: mo-disabled-access-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a3
+          sources:
+            - p4-mw-r1-mo-disabled-access
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          full-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *a3
+          middle-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a3
+          first-agi-ceiling:
+            status: available
+            value: 30000
+            unit: USD/year
+            evidence: *a3
+          second-agi-ceiling:
+            status: available
+            value: 60000
+            unit: USD/year
+            evidence: *a3
+          maximum:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a3
+          program-limit:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a3
+          refundable: true
+          eligibility: Certified principal-home modifications needed for disabled resident, subject to statewide
+            authorization.
+      - id: mo-public-safety-survivor-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a4
+          sources:
+            - p4-mw-r1-mo-surviving-spouse
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          eligible-tax-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *a4
+          land-acre-count:
+            status: available
+            value: 5
+            unit: count
+            evidence: *a4
+          refundable: true
+          eligibility: Unremarried surviving spouse of qualifying officer killed in duty; eligible homestead property
+            tax; assessor allocation required for excess acreage.
+      - id: mo-adoption-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a5
+          sources:
+            - p4-mw-r1-mo-adoption
+            - p4-mw-mi-cpi
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: 2026 refundable adoption maximum not located; index published 2025 $10,616 cap by official BLS
+            annual CPI-U 321.943/313.689, nearest dollar = $10,895. Replace with DOR certified 2026 limit;
+            total program allocation and adoption expenses remain required.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          maximum-per-child:
+            status: available
+            value: 10895
+            unit: USD/year
+            evidence: *a5
+          refundable: true
+          eligibility: Qualified adoption expenses net of reimbursements/other benefits; certified per-child credit and
+            DOR allocation required.
+      - id: mo-zero-cost-adoption-donation-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a6
+          sources:
+            - p4-mw-r1-mo-changes
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *a6
+          annual-authorization:
+            status: available
+            value: 5000000
+            unit: USD/year
+            evidence: *a6
+          eligibility: New 2026 qualified-contribution credit under section 135.315; administered by Treasurer/DSS/DOR;
+            distinct from adoptive-parent expense credit.
+      - id: mo-champion-children-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a6
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.7
+            unit: fraction
+            evidence: *a6
+          annual-individual-maximum:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a6
+          annual-program-limit:
+            status: available
+            value: 2500000
+            unit: USD/year
+            evidence: *a6
+          eligibility: Qualified contributions to certified organizations under section 135.341; 2025 enacted increases
+            continue in 2026.
+      - id: mo-homestead-disaster-carryforward-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a6
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          original-claim-maximum:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a6
+          carryforward-years:
+            status: available
+            value: 29
+            unit: count
+            evidence: *a6
+          refundable: false
+          eligibility: 2026 use only of certified credit for qualifying 2025 disaster insurance deductible; not a new
+            2026-deductible credit.
+      - id: mo-food-pantry-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a7
+          sources:
+            - p4-mw-r1-mo-food
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a7
+          maximum:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a7
+          annual-fiscal-authorization:
+            status: available
+            value: 1750000
+            unit: USD/year
+            evidence: *a7
+          refundable: false
+          eligibility: Qualified local food pantry, shelter or soup kitchen donation, federal charitable-deduction
+            addback; apportion if program oversubscribed. Carry forward three years; expires after December
+            31, 2026.
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: mo-ordinary-housing-credit
+      program: verified-zero
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a8
+        sources:
+          - p4-mw-mo-book
+        vintage: "2025"
+        basis: carry-forward
+        estimated: true
+        derivation: Property-tax credit requires age, disability, veteran or surviving-spouse facts outside the
+          ordinary under-65 nondisabled wage-household scope. No generic working-age credit assumed.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a8
+    - id: mo-property-relief-deferred
+      program: deferred-credit-parameters
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a9
+        sources:
+          - p4-mw-r1-mo-property-law
+          - p4-mw-r1-mo-changes
+        vintage: "2026"
+        basis: published
+        estimated: false
+      params:
+        not-yet-modelled: true
+        launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+        owner-maximum:
+          status: available
+          value: 1550
+          unit: USD/year
+          evidence: *a9
+        renter-maximum:
+          status: available
+          value: 1055
+          unit: USD/year
+          evidence: *a9
+        single-owner-income-ceiling:
+          status: available
+          value: 42200
+          unit: USD/year
+          evidence: *a9
+        single-other-income-ceiling:
+          status: available
+          value: 38200
+          unit: USD/year
+          evidence: *a9
+        joint-owner-income-ceiling:
+          status: available
+          value: 48000
+          unit: USD/year
+          evidence: *a9
+        joint-other-income-ceiling:
+          status: available
+          value: 41000
+          unit: USD/year
+          evidence: *a9
+        minimum-base-income:
+          status: available
+          value: 14300
+          unit: USD/year
+          evidence: *a9
+        income-step:
+          status: available
+          value: 495
+          unit: USD/year
+          evidence: *a9
+        property-tax-step:
+          status: available
+          value: 25
+          unit: USD/year
+          evidence: *a9
+        income-rate-step:
+          status: available
+          value: 0.000625
+          unit: fraction
+          evidence: *a9
+        maximum-income-rate:
+          status: available
+          value: 0.02
+          unit: fraction
+          evidence: *a9
+        refundable: true
+        eligibility: "Enacted 2026 expansion: qualified elderly/disabled/veteran/surviving spouse household; statutory
+          household income and rent-equivalent definitions, midpoint table and nearest-dollar rounding
+          required. 2027 income-ceiling indexation is not applied to 2026."
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

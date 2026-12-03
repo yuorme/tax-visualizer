@@ -1,0 +1,405 @@
+# Credit-only collector projection; see imports.json for pins and supplements.
+jurisdiction: US-IN
+name: Indiana
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: in-eitc
+        program: federal-eitc-match
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a1
+          sources:
+            - p4-mw-in-book
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Final 2025 resident instructions carried forward for nonindexed deductions and credits; 2026
+            withholding confirms unchanged personal/dependent allowances.
+        params:
+          rate:
+            status: available
+            value: 0.1
+            unit: fraction
+            evidence: *a1
+          refundable: true
+          eligibility: Federal EITC; full-year Indiana resident.
+      - id: in-dependent-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a2
+          sources:
+            - p4-mw-in-book
+            - p4-mw-r1-in-credits
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official individual-tax/credit inventory identifies no direct household child/dependent-care
+            income-tax credit. This inventory zero excludes employer/provider business credits and separately
+            collected family-care programs.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          inventory-zero: true
+          eligibility: No direct household child/dependent-care income-tax credit identified in the cited complete
+            individual-tax inventory.
+      - id: in-adoption-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a3
+          sources:
+            - p4-mw-r1-in-adoption
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          federal-credit-rate:
+            status: available
+            value: 0.2
+            unit: fraction
+            evidence: *a3
+          per-child-maximum:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a3
+          refundable: true
+          eligibility: Indiana resident claiming federal adoption credit; include allowed federal refundable amount;
+            apply per-child lifetime accounting for federal carryovers.
+      - id: in-529-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a4
+          sources:
+            - p4-mw-r1-in-529
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.2
+            unit: fraction
+            evidence: *a4
+          maximum:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *a4
+          separate-maximum:
+            status: available
+            value: 750
+            unit: USD/year
+            evidence: *a4
+          refundable: false
+          eligibility: Qualifying contribution to Indiana529, with recapture for nonqualified withdrawals.
+      - id: in-elderly-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a5
+          sources:
+            - p4-mw-in-book
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Final 2025 resident instructions carried to 2026 for nonindexed personal credits pending 2026
+            resident book; no retirement, disability, education account or Lake County claim assumed at
+            launch.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          minimum-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *a5
+          refundable: true
+          income-through-exclusive:
+            - status: available
+              value: 1000
+              unit: USD/year
+              evidence: *a5
+            - status: available
+              value: 3000
+              unit: USD/year
+              evidence: *a5
+            - status: available
+              value: 10000
+              unit: USD/year
+              evidence: *a5
+          joint-both-elderly:
+            - status: available
+              value: 140
+              unit: USD/year
+              evidence: *a5
+            - status: available
+              value: 90
+              unit: USD/year
+              evidence: *a5
+            - status: available
+              value: 80
+              unit: USD/year
+              evidence: *a5
+          one-elderly:
+            - status: available
+              value: 100
+              unit: USD/year
+              evidence: *a5
+            - status: available
+              value: 50
+              unit: USD/year
+              evidence: *a5
+            - status: available
+              value: 40
+              unit: USD/year
+              evidence: *a5
+          eligibility: "Unified elderly credit: resident at least six months, cannot be claimed as a dependent; use
+            both-elderly table only for qualifying joint filers."
+      - id: in-able-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a5
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.2
+            unit: fraction
+            evidence: *a5
+          maximum:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a5
+          refundable: false
+          eligibility: Qualifying Indiana ABLE contribution, subject to account and recapture rules.
+      - id: in-college-donation-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a5
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a5
+          single-maximum:
+            status: available
+            value: 100
+            unit: USD/year
+            evidence: *a5
+          joint-maximum:
+            status: available
+            value: 200
+            unit: USD/year
+            evidence: *a5
+          liability-limit-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a5
+          refundable: false
+          eligibility: Contribution to qualifying Indiana college; lesser of contribution match, dollar maximum and half
+            state tax.
+      - id: in-lake-county-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a5
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          income-ceiling:
+            status: available
+            value: 18600
+            unit: USD/year
+            evidence: *a5
+          separate-income-ceiling:
+            status: available
+            value: 9300
+            unit: USD/year
+            evidence: *a5
+          full-credit-income-through:
+            status: available
+            value: 9300
+            unit: USD/year
+            evidence: *a5
+          maximum:
+            status: available
+            value: 300
+            unit: USD/year
+            evidence: *a5
+          separate-maximum:
+            status: available
+            value: 150
+            unit: USD/year
+            evidence: *a5
+          refundable: true
+          eligibility: Lake County resident, taxable principal-home property paid, cannot claim duplicate property-tax
+            deduction. Above half the income ceiling, multiply property tax by (ceiling minus Indiana
+            AGI)/half-ceiling, capped at maximum.
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: in-separate-housing-credit
+      program: verified-zero
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: *a1
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a1
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

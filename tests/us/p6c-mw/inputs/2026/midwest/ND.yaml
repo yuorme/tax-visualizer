@@ -1,0 +1,621 @@
+# Credit-only collector projection; see imports.json for pins and supplements.
+jurisdiction: US-ND
+name: North Dakota
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: available
+    programs:
+      - id: nd-schedule-single
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+        evidence: &a1
+          sources:
+            - p4-mw-nd-estimated
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 49575
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0195
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 250400
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.025
+                  unit: fraction
+                  evidence: *a1
+          tax-table-rule: Final return uses 50-dollar bands below $100,000; 2026 estimated schedules are exact outside
+            the table. The 2025 table is evidence of rule shape, not a 2026 indexed table.
+      - id: nd-schedule-head-of-household
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - head-of-household
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 66400
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0195
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 277600
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.025
+                  unit: fraction
+                  evidence: *a1
+          tax-table-rule: Final return uses 50-dollar bands below $100,000; 2026 estimated schedules are exact outside
+            the table. The 2025 table is evidence of rule shape, not a 2026 indexed table.
+      - id: nd-schedule-married-filing-jointly
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - married-filing-jointly
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 82800
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0195
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 304850
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.025
+                  unit: fraction
+                  evidence: *a1
+          tax-table-rule: Final return uses 50-dollar bands below $100,000; 2026 estimated schedules are exact outside
+            the table. The 2025 table is evidence of rule shape, not a 2026 indexed table.
+      - id: nd-schedule-married-filing-separately
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - married-filing-separately
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 41400
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0195
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 152425
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.025
+                  unit: fraction
+                  evidence: *a1
+          tax-table-rule: Final return uses 50-dollar bands below $100,000; 2026 estimated schedules are exact outside
+            the table. The 2025 table is evidence of rule shape, not a 2026 indexed table.
+  credits:
+    status: available
+    programs:
+      - id: nd-marriage-credit
+        program: nd-marriage-penalty-worksheet
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - married-filing-jointly
+        evidence: &a2
+          sources:
+            - p4-mw-nd-book
+            - p4-mw-nd-estimated
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: 2026 marriage-credit worksheet not located. Index 2025 joint threshold $81,036, lower-spouse
+            eligibility cutoff $47,550 and cap $312 by the ratio of published 2026/2025 single zero-band
+            thresholds, 49,575 / 48,475. Round each to whole dollars. This is a proxy for the official index,
+            not a claimed final 2026 credit publication.
+        params:
+          joint-taxable-income-above:
+            status: available
+            value: 82875
+            unit: USD/year
+            evidence: *a2
+          lower-spouse-qualified-income-above:
+            status: available
+            value: 48629
+            unit: USD/year
+            evidence: *a2
+          maximum:
+            status: available
+            value: 319
+            unit: USD/year
+            evidence: *a2
+          refundable: false
+          calculation: Both income thresholds determine eligibility only. Subtract half the federal joint standard
+            deduction from lower spouse qualified income, floor zero, and apply single schedule to that
+            taxable amount and joint taxable income minus it. Credit is positive joint schedule tax less these
+            two single taxes, capped at maximum and remaining tax; round whole dollars. The qualified-income
+            eligibility cutoff is not the deduction.
+          qualified-income: For supported wage households, each spouse taxable W-2 wages; follows federal wage
+            exclusions. No pension/self-employment facts assumed.
+          lower-spouse-standard-deduction:
+            status: available
+            value: 16100
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-irs-2026-deductions
+              vintage: "2026"
+              basis: published
+              estimated: false
+      - id: nd-dependent-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a3
+          sources:
+            - p4-mw-nd-estimated
+            - p4-mw-r1-nd-personal-law
+            - p4-mw-r1-nd-credit-law
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official individual-tax/credit inventory identifies no direct household child/dependent-care
+            income-tax credit. This inventory zero excludes employer/provider business credits and separately
+            collected family-care programs.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a3
+          inventory-zero: true
+          eligibility: No direct household child/dependent-care income-tax credit identified in the cited complete
+            individual-tax inventory.
+      - id: nd-family-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a4
+          sources:
+            - p4-mw-r1-nd-personal-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          initial-rate:
+            status: available
+            value: 0.3
+            unit: fraction
+            evidence: *a4
+          minimum-rate:
+            status: available
+            value: 0.2
+            unit: fraction
+            evidence: *a4
+          rate-step:
+            status: available
+            value: 0.01
+            unit: fraction
+            evidence: *a4
+          rate-step-income:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a4
+          rate-phaseout-start-single:
+            status: available
+            value: 25000
+            unit: USD/year
+            evidence: *a4
+          rate-phaseout-start-joint:
+            status: available
+            value: 35000
+            unit: USD/year
+            evidence: *a4
+          dollar-phaseout-start-single:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a4
+          dollar-phaseout-start-joint:
+            status: available
+            value: 70000
+            unit: USD/year
+            evidence: *a4
+          per-member-maximum:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a4
+          multiple-member-maximum:
+            status: available
+            value: 4000
+            unit: USD/year
+            evidence: *a4
+          member-income-maximum-single:
+            status: available
+            value: 20000
+            unit: USD/year
+            evidence: *a4
+          member-income-maximum-married:
+            status: available
+            value: 35000
+            unit: USD/year
+            evidence: *a4
+          elder-minimum-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *a4
+          separate-return-multiplier:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a4
+          refundable: false
+          calculation: Rate decreases by one percentage point per $2,000 or fraction above threshold, floor 20%; then
+            dollar-for-dollar phaseout above income threshold. MFS percentage and dollar amounts limited to
+            half statutory amounts. Qualified unrelated-provider unreimbursed care for disabled/elderly
+            relative only; no carryforward.
+      - id: nd-endowment-planned-gift-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a4
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.4
+            unit: fraction
+            evidence: *a4
+          nonjoint-maximum:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a4
+          joint-maximum:
+            status: available
+            value: 20000
+            unit: USD/year
+            evidence: *a4
+          endowment-minimum-gift:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a4
+          carryforward-years:
+            status: available
+            value: 3
+            unit: count
+            evidence: *a4
+          refundable: false
+          eligibility: Qualified ND planned gift or endowment donation; minimum applies to endowment aggregate gifts,
+            not all planned gifts; add back any federally deducted credited gift; no double credit.
+      - id: nd-higher-education-donation-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a4
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a4
+          individual-maximum:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a4
+          liability-limit-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a4
+          refundable: false
+          eligibility: Qualifying ND higher-education institution donation under 57-38-01.7(1); other institutional
+            subcategories are separate statutory authorizations.
+      - id: nd-adoption-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a5
+          sources:
+            - p4-mw-r1-nd-credit-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          federal-credit-rate:
+            status: available
+            value: 0.1
+            unit: fraction
+            evidence: *a5
+          liability-limit-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a5
+          carryforward-years:
+            status: available
+            value: 3
+            unit: count
+            evidence: *a5
+          refundable: false
+          eligibility: Federal section 23 adoption credit claimed in current year.
+      - id: nd-pregnancy-donation-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a5
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *a5
+          maximum:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a5
+          liability-limit-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a5
+          refundable: false
+          eligibility: Qualified maternity home, child-placing agency or pregnancy-help center contribution; no
+            carryback or carryforward.
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: nd-income-return-housing-credit
+      program: verified-zero
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a6
+        sources:
+          - p4-mw-nd-book
+        vintage: "2025"
+        basis: carry-forward
+        estimated: true
+        derivation: No generic housing credit on the wage income return. Primary-residence credit is a property-bill
+          program, already-relieved bills must not receive it again; individualized property relief outside
+          launch supported credit rules.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a6
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture
