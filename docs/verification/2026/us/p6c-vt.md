@@ -128,6 +128,29 @@ The Vermont file passes 78 golden cases (17 child, 6 EITC, 12 charitable, 10 own
 additional tests for joint ordering, income and bill coverage, and source propagation. A direct comparison to
 the collector git object matched every selected parameter, including all 14 county rows.
 
+## Additional dependent and co-resident cases
+
+The 2026 Vermont suite now includes 82 goldens and three additional tests. Collector commit `d6f9e0bb` has the
+same Vermont data file as `c8098837`. Each of the four new goldens failed under the indicated temporary mutation.
+
+- **Subsidized renter.** At $10,000 income the renter qualifies in all 14 counties. Six months satisfies the
+  rental minimum. The $6,000 tenant-paid rent already covers those six months, giving $6,000 × 12.5% = $750.
+  The unclaimed 21-year-old living in the home halves the award to **$375**. Omitting that reduction on the
+  subsidized branch paid $750. [32 V.S.A. §6066(b)][housing] · [RCC-146 instructions][rcc]
+- **Renter with a claimed 17-year-old.** The single filer and the dependent claimed through the federal
+  other-dependent credit count as two exemptions. At $10,000 income and $12,000 annual rent, the unsubsidized
+  renter receives the full two-bedroom award in every county. Weighting those awards gives
+  1,509,466,418 / 644,663 = **$2,341.48** to the cent. Ignoring the other-dependent claim treated the teen as
+  an unclaimed co-resident and halved the one-exemption result to $935.57.
+  [RCC-146 instructions][rcc] · [HUD rents][hud-rents] · [Census weights][census]
+- **EITC with a claimed adult dependent.** The 20-year-old is claimed as an other dependent and does not qualify
+  as an EITC child. The childless percentage gives $664 × 100% = **$664**. Counting every dependent as an EITC
+  child applied 38% and rounded $252.32 to $252. [32 V.S.A. §5828b][eitc]
+- **Short foster placement.** The four-year-old lived in the home for three months and was claimed through the
+  other-dependent credit. Three months falls short of ordinary residence. Without the placement-period residence
+  attestation, the child contributes **$0**. Dropping the attestation condition paid $1,000.
+  [32 V.S.A. §5830f][child] · [IRS residency test][residence] · [IRS foster-placement example][placement]
+
 [symposium]: https://tax.vermont.gov/sites/tax/files/documents/2026%20Fall%20Symposium%20-%20All%20Slides%20w%20alt%20text.pdf
 [booklet]: https://tax.vermont.gov/sites/tax/files/documents/IN-111-Instr-2025.pdf
 [rcc]: https://tax.vermont.gov/instructions/form-RCC-146

@@ -79,6 +79,17 @@
       "credit": 1000
     },
     {
+      "id": "short-foster-placement-without-residence-attestation",
+      "income": 20000,
+      "childAges": [4],
+      "childMonths": [3],
+      "dependentRelationships": ["foster-child"],
+      "childEligibleSsns": [false],
+      "childrenQualify": false,
+      "childOtherDependents": [true],
+      "credit": 0
+    },
+    {
       "id": "itin-child-on-other-dependent-line",
       "income": 20000,
       "childAges": [4],
@@ -136,6 +147,15 @@
       "id": "eitc-childless",
       "income": 10000,
       "federalEitc": 664,
+      "credit": 664
+    },
+    {
+      "id": "eitc-childless-with-claimed-adult-dependent",
+      "income": 10000,
+      "federalEitc": 664,
+      "childAges": [20],
+      "childrenQualify": false,
+      "childOtherDependents": [true],
       "credit": 664
     },
     {
@@ -383,6 +403,28 @@
       "months": 6,
       "subsidy": "subsidized",
       "credit": 750
+    },
+    {
+      "id": "subsidized-renter-with-unclaimed-co-resident",
+      "income": 10000,
+      "tenure": "renter",
+      "subsidy": "subsidized",
+      "annualRent": 6000,
+      "months": 6,
+      "childAges": [21],
+      "childrenQualify": false,
+      "credit": 375
+    },
+    {
+      "id": "renter-with-other-dependent-exemption",
+      "income": 10000,
+      "status": "single",
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [17],
+      "childrenQualify": false,
+      "childOtherDependents": [true],
+      "credit": 2341.4813910523794
     },
     {
       "id": "renter-subsidized-cap",
