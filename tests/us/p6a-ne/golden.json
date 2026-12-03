@@ -1917,6 +1917,109 @@
     ]
   },
   {
+    "id": "me-standard-for-income-tax-only",
+    "jurisdiction": "US-ME",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "options": { "itemizedIncomeOrSalesTax": 20000 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 15700,
+        "exemptions": 5300,
+        "taxableIncome": 79000
+      }
+    ]
+  },
+  {
+    "id": "me-standard-when-schedule2-below-standard",
+    "jurisdiction": "US-ME",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 15699,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 15700,
+        "exemptions": 5300,
+        "taxableIncome": 79000
+      }
+    ]
+  },
+  {
+    "id": "me-itemized-equal-to-standard",
+    "jurisdiction": "US-ME",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "stateElection": "itemized",
+    "ownerTax": 15700,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 15700,
+        "exemptions": 5300,
+        "taxableIncome": 79000
+      }
+    ]
+  },
+  {
+    "id": "me-itemized-above-standard",
+    "jurisdiction": "US-ME",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "stateElection": "itemized",
+    "ownerTax": 15701,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 15701,
+        "exemptions": 5300,
+        "taxableIncome": 78999
+      }
+    ]
+  },
+  {
+    "id": "me-exemption-half-dollar-ratio-tie",
+    "jurisdiction": "US-ME",
+    "wages": [362869],
+    "expected": [
+      {
+        "adjustedGrossIncome": 362869,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 4372,
+        "taxableIncome": 358497,
+        "returnLines": { "exemptionPhaseoutRatio": 0.175 }
+      }
+    ]
+  },
+  {
+    "id": "ma-section125-fica-below-cap",
+    "jurisdiction": "US-MA",
+    "wages": [20000],
+    "premiums": [10000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 10000,
+        "additions": 0,
+        "subtractions": 10000,
+        "deduction": 765,
+        "exemptions": 4400,
+        "taxableIncome": 4835,
+        "returnLines": { "ficaDeduction": 765, "ficaDeductionAdult0": 765 }
+      }
+    ]
+  },
+  {
     "id": "nh-official-wage-zero",
     "jurisdiction": "US-NH",
     "wages": [100000],

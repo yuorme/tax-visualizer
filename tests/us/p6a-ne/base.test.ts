@@ -144,6 +144,58 @@ test("permitted state elections and Maine's asymmetric federal itemization requi
   }
 });
 
+test("Maine rejects Schedule 2 below standard and permits equality or greater in both passes", () => {
+  for (const preliminary of [false, true]) {
+    for (const federalElection of ["itemized-income-tax", "itemized-sales-tax"] as const) {
+      for (const ownerTax of [15699, 15700, 15701]) {
+        const input = inputFor({
+          jurisdiction: "US-ME",
+          wages: [100000],
+          ownerTax,
+          preliminary,
+          federalElection,
+          stateElection: "itemized",
+        });
+        for (const calculate of calculators) {
+          if (ownerTax < 15700) {
+            const direct = calculate(input);
+            const candidates = calculate.candidates(input);
+            assert.equal(direct.status, "incomplete");
+            assert.equal(candidates.status, "incomplete", "reject before exposing a candidate iterable");
+            if (direct.status === "incomplete") assert.equal(direct.gaps[0].path, "elections.state");
+          } else {
+            const expected = [{ deduction: ownerTax, exemptions: 5300, taxableIncome: 94700 - ownerTax }];
+            assertExpected(complete(calculate(input)), expected);
+            const candidates = [...complete(calculate.candidates(input))];
+            assert.equal(candidates.length, 1);
+            assertExpected(candidates[0].bases, expected);
+          }
+          input.elections.state = "standard";
+          assertExpected(complete(calculate(input)), [{ deduction: 15700, exemptions: 5300, taxableIncome: 79000 }]);
+          input.elections.state = "itemized";
+        }
+      }
+    }
+    const incomeTaxOnly = inputFor({
+      jurisdiction: "US-ME",
+      wages: [100000],
+      preliminary,
+      federalElection: "itemized-income-tax",
+      stateElection: "itemized",
+      options: { itemizedIncomeOrSalesTax: 20000 },
+    });
+    assert.equal(calculateStateBase(incomeTaxOnly).status, "incomplete");
+    assert.equal(stateBaseCandidates(incomeTaxOnly).status, "incomplete");
+    incomeTaxOnly.elections.state = "standard";
+    assertExpected(complete(calculateStateBase(incomeTaxOnly)), [
+      { deduction: 15700, exemptions: 5300, taxableIncome: 79000 },
+    ]);
+    const standardCandidates = [...complete(stateBaseCandidates(incomeTaxOnly))];
+    assert.equal(standardCandidates.length, 1);
+    assertExpected(standardCandidates[0].bases, [{ deduction: 15700, exemptions: 5300, taxableIncome: 79000 }]);
+  }
+});
+
 test("only PA supplies full-year split candidates, and a joint unit is required", () => {
   for (const jurisdiction of data.jurisdictions.map(j => j.jurisdiction)) {
     const input = inputFor({ jurisdiction, wages: [70000, 30000] });

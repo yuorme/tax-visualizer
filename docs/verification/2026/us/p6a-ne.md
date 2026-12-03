@@ -49,8 +49,10 @@ rules are provisional where the collector says so. No numeric policy value is in
 CT, MA, NJ, PA and NH accept `no-deduction`: the name means no general standard/itemized election,
 not loss of specifically permitted medical, rent or other deductions. RI and VT accept `standard`
 under either federal election. Maine accepts state standard under either federal election;
-state itemization requires federal itemization. Neither it nor any other rule silently changes
-the requested election to maximize a deduction. Combined-tax selection remains P8b's responsibility.
+state itemization requires federal itemization and Schedule 2 line 7 at least equal to the standard.
+An ineligible Maine itemized pair returns a coverage gap before candidate scoring; the caller can
+request standard separately. No rule silently changes the requested election to maximize a deduction.
+Combined-tax selection remains P8b's responsibility.
 
 The independent election test checks every federal/state pair for every state. Both public production
 dispatch and an isolated regional registry run each golden in preliminary and final passes. The
@@ -71,9 +73,9 @@ Separate bases have distinct unit IDs, one adult each, and separate filing statu
 combined AGI and a single `creditOwner` marker for downstream household reconciliation. P6c/P8b
 must keep PA Tax Forgiveness's combined-spouse eligibility; these bases do not assert that the
 spouses are unrelated households or that dependents/household credits can be awarded twice.
-Whole-dollar combined/spouse wage discrepancies reconcile to the first adult, matching P6a's
-existing convention. Federal-tax subtraction is consumed once; none of these states introduces
-a statutory federal-income-tax deduction.
+Each separate PA-40 rounds its own wage amount, independently of the joint return. Combined AGI
+remains a distinct `returnLines` fact; it need not equal the sum of separately rounded wage lines.
+Federal-tax subtraction is consumed once; none of these states introduces a statutory federal-income-tax deduction.
 
 NJ reports `belowFilingThreshold` and `grossIncomeFilingThreshold` from **gross** NJ income.
 It preserves actual taxable income; P6b must apply the no-regular-tax rule at/below the threshold.
@@ -100,8 +102,14 @@ Following the brief's instruction, unrepresented individual facts use these expl
   (`ct-base-married-filing-separately`, `me-base-married-filing-separately`), and separate-status fields in
   other programs, remain sourced but cannot be selected by a direct P3 input.
   PA's joint-to-separate state alternative is covered. Cross-return spouse elections, civil-union recomputations,
-  different residency and MA's low-earner exception to joint filing are not represented; ordinary filing follows
-  the federal unit. In particular, MA medical relief on a joint federal return uses joint state filing.
+  different residency are not represented; ordinary filing follows the federal unit. MA's low-earner
+  separate-filing exception is tracked in [#478](https://github.com/yuorme/tax-visualizer/issues/478).
+  The $100,000/$1,000 household may legally file separately; its current MA candidate set omits that route.
+  Both wages and own FICA are available. Collector #444 at the pinned commit has no sourced filing-threshold
+  parameter; its separate $8,000 `ma-low-income` / `nts-single` credit value is not that parameter.
+  Completion also needs spouse ownership of cash gifts and rent, separate-rent-cap transfer consent,
+  dependent-exemption assignment, and separate-return medical eligibility/pro-forma facts where applicable.
+  Joint federal medical relief requires joint MA filing; its joint amount must not simply be split.
 - CTC or other-dependent eligibility attests dependent exemption qualification; EITC qualification alone does not.
   NJ's extra college exemption requires tuition/maintenance support and attendance-duration facts absent from P3.
   A student age/full-time flag alone does not award it; assume no extra college exemption.
@@ -118,9 +126,9 @@ Following the brief's instruction, unrepresented individual facts use these expl
   binding P6c reconciliation convention. This branch computes the base before that election and does not
   silently grant both routes. P6c/P8b need an explicit election interface before NJ housing coverage is complete.
   ANCHOR, owner-bill relief and credits elsewhere also remain their assigned stages' responsibility.
-- Maine separate-filer spouse coordination is unavailable with P3's federal statuses. Its Schedule 2 direction
-  to use the larger allowable deduction is left to P8b's candidate selection; a requested supported calculation
-  is evaluated without silently substituting the other state election.
+- Maine separate-filer spouse coordination is unavailable with P3's federal statuses. For the supported
+  statuses, Schedule 2 line 7 below standard makes the itemized pair ineligible. Equality is permitted;
+  this eligibility guard is separate from P8b's choice among legal candidate groups.
 
 No whole regional wage-base rule was blocked. Limits are documented rather than inferred as complete coverage.
 
@@ -204,22 +212,70 @@ payments and general medical/gift/mortgage amounts give no deduction. In the joi
 case, a $10,000 premium and $20,000 traditional deferral on spouse two yield state income
 $90,000/$50,000, joint $140,000. Separate state returns preserve that ownership, rather than
 apportioning federal wages or deductions. Wages $10,000.49/$20,000.49 round jointly to $30,001
-but separately to $10,000/$20,000; first spouse gets $1. With $10,000.51/$20,000.51 the first
-instead loses $1, yielding $10,000/$20,001. The one-earner case preserves a zero second base.
+but separately to $10,000/$20,000. Wages $10,000.51/$20,000.51 round jointly to $30,001,
+but separately to $10,001/$20,001. Neither pair is reconciled to joint AGI. The one-earner case
+preserves a zero second base.
 NH's sourced wage tax is zero regardless of wage exclusions or marital status.
+
+## Round 2 review corrections
+
+Responds to the [Astra/high verdict on `9b694cd`](https://github.com/yuorme/tax-visualizer/pull/475#issuecomment-7363115871).
+Coder remains Codex Sol (`gpt-6.1-sol`), effort `xhigh`. No finding is disputed.
+
+Maine election legality: [Schedule 2, line 7](https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_1040me_sch_2_fillable.pdf#page=2)
+directs the supported filer to standard when the adjusted itemized amount is smaller. With $100,000 wages
+and $20,000 federally itemized income tax only, federal SALT is removed, leaving $0 Maine itemization.
+The previously accepted $94,700 taxable result is now an ineligible pair through both `calculateStateBase`
+and `stateBaseCandidates`. Requested standard gives $100,000 − $15,700 − $5,300 = **$79,000**.
+The new standard golden records this exact case. Another records line 7 of $15,699: itemization is rejected
+and standard again gives $79,000. At line 7 exactly $15,700 itemization is legal and taxable is $79,000;
+at $15,701 it is legal and taxable is $78,999. Those two new itemized goldens pin equality and the next dollar.
+The targeted test covers below/equal/above, both federal itemized elections and both passes, including eager
+candidate rejection and the independently requested standard route. The comparison precedes phase-out.
+
+PA spouse rounding: the [PA-40 instructions, p. 4](https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40in.pdf#page=4)
+round each return's money amounts to whole dollars, with half dollars rounding up. The two existing split
+case inputs and IDs are preserved; their historical names describe the removed reconciliation behavior.
+`pa-rounding-add-dollar-to-first` now has first-spouse AGI/taxable **$10,000/$10,000**, previously
+$10,001/$10,001; second spouse remains $20,000/$20,000. `pa-rounding-remove-dollar-from-first`
+now has first-spouse AGI/taxable **$10,001/$10,001**, previously $10,000/$10,000; second spouse
+remains $20,001/$20,001. Both explicitly preserve joint AGI **$30,001** separately on each base.
+This changes four numeric expectations in two 2026 PA cases and adds four joint-AGI assertions.
+No deduction, exemption, input or unrelated expectation changes; no field combines multiple corrections.
+
+MA filing coverage: [c. 62C, §6(a)(2)](https://malegislature.gov/Laws/GeneralLaws/Parti/Titleix/Chapter62c/Section6)
+provides the low-earner exception. The collector head remains `b1733b40d325f2fa014f07a9046c434ed817e248`;
+inspection of the complete `data/us/2026/northeast/MA.yaml` found no sourced exception threshold.
+The same-valued no-tax-status credit datum is not reused as filing data. No fixture is invented or recopied.
+[#478](https://github.com/yuorme/tax-visualizer/issues/478) tracks the omitted legal candidate, the missing
+parameter and spouse-specific expense/eligibility facts listed above. The current joint calculation remains
+valid, but its candidate set is not complete for eligible low-earner couples.
+
+MA below-cap premium control: the new `ma-section125-fica-below-cap` golden has $20,000 gross wages
+less $10,000 Section 125 premium = $10,000 MA income and FICA wages. Social Security $620 plus
+Medicare $145 gives **$765** own FICA deduction, below the $2,000 cap. After $4,400 personal exemption,
+taxable income is **$4,835**. Gross wages wrongly used for FICA would give $1,530 deduction and
+$4,070 taxable; the new golden fails that mutation. The production payroll delegation was already correct.
+
+Maine half-dollar tie: at $362,869 single AGI, exemption excess is $21,869. Divide by $125,000:
+0.174952 rounds to 0.1750. The worksheet reduction is $5,300 × 1750 / 10000 = $927.50,
+which rounds to $928, leaving **$4,372**, rather than the previous function's $4,373.
+Deduction is zero at that income, so taxable is **$358,497**, rather than $358,496.
+The new `me-exemption-half-dollar-ratio-tie` golden follows the published exemption worksheet.
+Multiplying by the scaled integer ratio before dividing prevents the binary product below $927.50.
 
 ## Validation and baseline impact
 
-The new golden files contain 112 ordinary cases and four PA split cases. Numeric expected fields,
-including selected return lines, total 756: CT 102 (17 cases), ME 205 (30), MA 120 (19),
-RI 100 (15), VT 71 (11), NJ 82 (12), PA 64 (ten including four split cases), NH 12 (two).
-These counts describe new independent expectations, not changes to earlier baselines.
-There are no modifications
-to existing golden cases, values, assertions or tolerances, and no combined old-rule corrections.
+The final golden files contain 118 ordinary cases and four PA split cases. Numeric expected fields,
+including selected return lines, total 799: CT 102 (17 cases), ME 236 (35), MA 128 (20),
+RI 100 (15), VT 71 (11), NJ 82 (12), PA 68 (ten including four split cases), NH 12 (two).
+Round 2 adds six ordinary cases with 39 numeric fields and four PA joint-AGI assertions. Its only
+changes to existing expected values are the four PA fields explained above. All 114 other original
+cases retain every input and expectation. No assertions or tolerances are removed or weakened.
 All expectations are independent arithmetic above. The rule-to-case mapping and boundary groups
 cover every implemented program path; unavailable household facts are itemized as coverage limits.
 
-Exact `npm ci` pins were installed under Node 26, including again after updating to `origin/main`
+Round 1: exact `npm ci` pins were installed under Node 26, including again after updating to `origin/main`
 at `deb2109`. The complete **`npm run check` passed**: lint, typecheck, **13,677 tests**, build,
 browser inventory and smoke. All **124 regional tests** pass. Browser coverage was **40 pages,
 323 states, 28 contrast scans and four full accessibility scans**, including 375/430 px, desktop,
@@ -229,3 +285,11 @@ the initial sandboxed launch was denied, then the complete check succeeded with 
 All eight parsed base selections were also compared directly with the pinned collector git objects.
 The final ownership check contains only the 20 files inside the brief's three allowed paths.
 After recording these results, lint/documentation validation and `git diff --check` were rerun.
+
+Round 2: **`npm run check` passed**, including **13,684 tests**, lint, typecheck, build, inventory and
+browser smoke (**40 pages, 323 states, 28 contrast scans and four full accessibility scans**).
+All **131 regional tests** pass, including the new cases in both passes through production and
+isolated calculators. An initial browser run timed out in the unchanged Canadian public-pension
+sequence; an unmodified desktop retry passed all 21 pages/131 states, then the complete check passed.
+No browser timeout, assertion, known-failure list or Canadian application file changed. The final note
+update was followed by lint/docs and whitespace validation before committing the six owned files.

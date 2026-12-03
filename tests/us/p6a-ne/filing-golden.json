@@ -41,8 +41,8 @@
     "wages": [10000.49, 20000.49],
     "options": { "filing": "separate-on-one-return" },
     "expected": [
-      { "adjustedGrossIncome": 10001, "taxableIncome": 10001 },
-      { "adjustedGrossIncome": 20000, "taxableIncome": 20000 }
+      { "adjustedGrossIncome": 10000, "taxableIncome": 10000, "returnLines": { "combinedAdjustedGrossIncome": 30001 } },
+      { "adjustedGrossIncome": 20000, "taxableIncome": 20000, "returnLines": { "combinedAdjustedGrossIncome": 30001 } }
     ]
   },
   {
@@ -51,8 +51,8 @@
     "wages": [10000.51, 20000.51],
     "options": { "filing": "separate-on-one-return" },
     "expected": [
-      { "adjustedGrossIncome": 10000, "taxableIncome": 10000 },
-      { "adjustedGrossIncome": 20001, "taxableIncome": 20001 }
+      { "adjustedGrossIncome": 10001, "taxableIncome": 10001, "returnLines": { "combinedAdjustedGrossIncome": 30001 } },
+      { "adjustedGrossIncome": 20001, "taxableIncome": 20001, "returnLines": { "combinedAdjustedGrossIncome": 30001 } }
     ]
   }
 ]

@@ -63,18 +63,19 @@ export const maine: StateBaseFormula = context => {
   const agi = income.adjustedGrossIncome;
   const scale = 10 ** number(p, "phaseout-fraction-decimals", "count");
   const phaseout = (value: number, prefix: string) => {
-    const ratio =
-      Math.round(
-        Math.min(
-          1,
-          excess(agi, number(p, `${prefix}-phaseout-over`, "USD/year")) /
-            positive(p, `${prefix}-phaseout-width`, "USD/year"),
-        ) * scale,
-      ) / scale;
+    const scaledRatio = Math.round(
+      Math.min(
+        1,
+        excess(agi, number(p, `${prefix}-phaseout-over`, "USD/year")) /
+          positive(p, `${prefix}-phaseout-width`, "USD/year"),
+      ) * scale,
+    );
     // Worksheet line 7 rounds the reduction before line 8 subtracts it.
-    return { remaining: value - Math.round(value * ratio), ratio };
+    // Multiply the integer ratio first so a binary approximation cannot lower a half-dollar tie.
+    return { remaining: value - Math.round((value * scaledRatio) / scale), ratio: scaledRatio / scale };
   };
-  let before = number(p, "standard-deduction", "USD/year");
+  const standard = number(p, "standard-deduction", "USD/year");
+  let before = standard;
   let medical = 0;
   if (input.elections.state === "itemized") {
     const federal = federalLines(input);
@@ -84,6 +85,12 @@ export const maine: StateBaseFormula = context => {
     );
     // Schedule 2 limits the total to the nonmedical cap PLUS medical, rather than capping medical itself.
     before = Math.max(0, Math.min(adjusted, number(p, "nonmedical-itemized-cap", "USD/year") + medical));
+    if (before < standard) {
+      throw new CoverageError(
+        "elections.state",
+        "Maine Schedule 2 line 7 is below the standard deduction; elect standard",
+      );
+    }
   }
   const deduction = phaseout(before, "deduction");
   const exemption = phaseout(

@@ -33,8 +33,6 @@ const calculate: StateBaseFormula = ({ input, options, program }: BaseRuleContex
     if (!worker) throw new CoverageError("workers", "Missing adult wage base");
     return conformWages({ ...input, workers: [worker] }, conformity, "gross-wages");
   });
-  spouses[0].adjustedGrossIncome +=
-    combined.adjustedGrossIncome - spouses.reduce((sum, s) => sum + s.adjustedGrossIncome, 0);
   return input.filingUnit.adults.map((adult, i) => ({
     ...combined,
     ...spouses[i],
