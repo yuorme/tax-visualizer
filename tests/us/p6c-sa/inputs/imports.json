@@ -1,0 +1,127 @@
+{
+  "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+  "sourceIndex": "tests/us/p4-sa/sources.json",
+  "projections": [
+    {
+      "sourcePath": "data/us/2026/south-atlantic/DE.yaml",
+      "target": "2026/south-atlantic/DE.yaml",
+      "sourceSha256": "9dcd81abfaeedb20c2fb499b81c61ed03b0404557a2350534fa467700331cafb",
+      "selectionSha256": "59794aab41b047863a1465abd981316a7be1e2d83f29edcf064c5e849be4b656",
+      "selection": [
+        "incomeTax.credits",
+        "incomeTax.schedule",
+        "housingCredits"
+      ]
+    },
+    {
+      "sourcePath": "data/us/2026/south-atlantic/FL.yaml",
+      "target": "2026/south-atlantic/FL.yaml",
+      "sourceSha256": "b1bf9155097851e4aab6e09b8f5119e04681ae2eb308c98b92bdb1412701d73e",
+      "selectionSha256": "5f9bc198cc7983a4eb207f6409b8d8dd1b5d916bffe5d3c75ac93ee96ade8bc5",
+      "selection": [
+        "incomeTax.credits",
+        "housingCredits"
+      ]
+    },
+    {
+      "sourcePath": "data/us/2026/south-atlantic/GA.yaml",
+      "target": "2026/south-atlantic/GA.yaml",
+      "sourceSha256": "46047da8d5b2a5f553d4f48b396727e02e1cec8ca36d173ebacc26db31f2dd48",
+      "selectionSha256": "bceaec785d31944ff14dc5d7235262753ae25b59b281256e5895372a6cb681ab",
+      "selection": [
+        "incomeTax.credits",
+        "housingCredits"
+      ]
+    },
+    {
+      "sourcePath": "data/us/2026/south-atlantic/MD.yaml",
+      "target": "2026/south-atlantic/MD.yaml",
+      "sourceSha256": "4029aa4f8af0c1c96cfa8be8ee964a076fa33d69e3a0e90c82e2d37a912e909f",
+      "selectionSha256": "5dc9221f1935383850e0776802f954961c879ad43f6e7cbe134db74b8e8d1a58",
+      "selection": [
+        "incomeTax.credits",
+        "housingCredits"
+      ]
+    },
+    {
+      "sourcePath": "data/us/2026/south-atlantic/NC.yaml",
+      "target": "2026/south-atlantic/NC.yaml",
+      "sourceSha256": "501920e68ea2939178701dab64d6046d12d38e897380d8e15ea730e314ee9112",
+      "selectionSha256": "8d30d356511c3247ee1019894f946eb51495a7d2a32a313d43e53b9b2cac3cd1",
+      "selection": [
+        "incomeTax.credits",
+        "housingCredits"
+      ]
+    },
+    {
+      "sourcePath": "data/us/2026/south-atlantic/SC.yaml",
+      "target": "2026/south-atlantic/SC.yaml",
+      "sourceSha256": "637ed951532fafab9540139b2a68f94718a5ad35068eb41eae9de0055428bfc8",
+      "selectionSha256": "a10258232fc17841455a227292daba1613b13084e08fb2c83c5a539cfd82cefc",
+      "selection": [
+        "incomeTax.credits",
+        "housingCredits"
+      ]
+    },
+    {
+      "sourcePath": "data/us/2026/south-atlantic/VA.yaml",
+      "target": "2026/south-atlantic/VA.yaml",
+      "sourceSha256": "a3c757a60ffaecd2218b4837f10acc348b1da98e6fd0fa9143eef7aec439b990",
+      "selectionSha256": "3d251f80ba2edd8765afaf12a72a29ec6fa91226ef3ca289483f6675b88ba77b",
+      "selection": [
+        "incomeTax.credits",
+        "incomeTax.schedule",
+        "incomeTax.base",
+        "housingCredits"
+      ]
+    },
+    {
+      "sourcePath": "data/us/2026/south-atlantic/WV.yaml",
+      "target": "2026/south-atlantic/WV.yaml",
+      "sourceSha256": "ac4e29c6387a017b4a8b011779205d52e3ccae62f359b89467ef2be647666f11",
+      "selectionSha256": "ca4bb5f874cb01295396ab12187020b64ce55a3cbf826f687d22932b977edf91",
+      "selection": [
+        "incomeTax.credits",
+        "housingCredits"
+      ]
+    }
+  ],
+  "supplements": [
+    {
+      "program": "ga-qualifying-child-under-six-v1",
+      "fields": [
+        "custody-months-must-exceed"
+      ],
+      "source": "p4-sa-fix-ga-child-credit",
+      "reason": "DOR requires more than six months custody for separate parents; no assumed noncustodial assignment."
+    },
+    {
+      "program": "md-renters-credit-v1",
+      "fields": [
+        "minimum-age",
+        "dependent-age-under",
+        "minimum-rental-months",
+        "eligibility-age-lookback",
+        "income-first-person",
+        "income-additional-person"
+      ],
+      "source": "p6c-sa-md-renter-application",
+      "reason": "2026 award uses 2025 age/rent/income; Chart 2: 21150 for two, plus 5500 per additional person. First-person intercept 21150-5500=15650. Current housing/wages proxy unavailable prior-year facts."
+    },
+    {
+      "program": "md-renters-credit-v1",
+      "fields": [
+        "income-contribution-bands"
+      ],
+      "source": "p4-sa-md-renter-credit",
+      "reason": "Published marginal rent/income contribution formula, absent from collector projection."
+    }
+  ],
+  "federal": {
+    "sourcePath": "data/us/2026/federal.yaml",
+    "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+    "target": "2026/federal.yaml",
+    "sha256": "6d255e82b24cd887024b0e50d4e079276cbe63961ef6a4f7b7499a67448922d1",
+    "via": "tests/us/p6c/inputs/2026/federal.yaml"
+  }
+}
