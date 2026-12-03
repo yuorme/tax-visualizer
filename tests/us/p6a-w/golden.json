@@ -1,0 +1,3735 @@
+[
+  {
+    "id": "AK-zero-single",
+    "jurisdiction": "US-AK",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "AK-zero-joint",
+    "jurisdiction": "US-AK",
+    "wages": [90000, 30000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "AK-zero-head",
+    "jurisdiction": "US-AK",
+    "wages": [60000],
+    "status": "head-of-household",
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "NV-zero-single",
+    "jurisdiction": "US-NV",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "NV-zero-joint",
+    "jurisdiction": "US-NV",
+    "wages": [90000, 30000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "NV-zero-head",
+    "jurisdiction": "US-NV",
+    "wages": [60000],
+    "status": "head-of-household",
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "WA-zero-single",
+    "jurisdiction": "US-WA",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "WA-zero-joint",
+    "jurisdiction": "US-WA",
+    "wages": [90000, 30000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "WA-zero-head",
+    "jurisdiction": "US-WA",
+    "wages": [60000],
+    "status": "head-of-household",
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "WY-zero-single",
+    "jurisdiction": "US-WY",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "WY-zero-joint",
+    "jurisdiction": "US-WY",
+    "wages": [90000, 30000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "WY-zero-head",
+    "jurisdiction": "US-WY",
+    "wages": [60000],
+    "status": "head-of-household",
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "AZ-standard-single",
+    "jurisdiction": "US-AZ",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 83900
+      }
+    ]
+  },
+  {
+    "id": "AZ-standard-head",
+    "jurisdiction": "US-AZ",
+    "wages": [100000],
+    "status": "head-of-household",
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 24150,
+        "exemptions": 0,
+        "taxableIncome": 75850
+      }
+    ]
+  },
+  {
+    "id": "AZ-standard-joint",
+    "jurisdiction": "US-AZ",
+    "wages": [70000, 30000],
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 32200,
+        "exemptions": 0,
+        "taxableIncome": 67800
+      }
+    ]
+  },
+  {
+    "id": "AZ-standard-after-federal-itemized",
+    "jurisdiction": "US-AZ",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "mortgage": 25000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 83900
+      }
+    ]
+  },
+  {
+    "id": "AZ-zero-floor",
+    "jurisdiction": "US-AZ",
+    "wages": [0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 0,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "AZ-second-spouse-exclusions",
+    "jurisdiction": "US-AZ",
+    "wages": [20000, 100000],
+    "premiums": [0, 10000],
+    "traditional": [0, 20000],
+    "roth": [4000, 0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 90000,
+        "deduction": 32200,
+        "exemptions": 0,
+        "taxableIncome": 57800
+      }
+    ]
+  },
+  {
+    "id": "HI-standard-single",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 8000,
+        "exemptions": 1144,
+        "taxableIncome": 90856
+      }
+    ]
+  },
+  {
+    "id": "HI-standard-head",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "status": "head-of-household",
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 12000,
+        "exemptions": 3432,
+        "taxableIncome": 84568
+      }
+    ]
+  },
+  {
+    "id": "HI-standard-joint",
+    "jurisdiction": "US-HI",
+    "wages": [70000, 30000],
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 16000,
+        "exemptions": 4576,
+        "taxableIncome": 79424
+      }
+    ]
+  },
+  {
+    "id": "HI-standard-after-federal-itemized",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "mortgage": 25000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 8000,
+        "exemptions": 1144,
+        "taxableIncome": 90856
+      }
+    ]
+  },
+  {
+    "id": "HI-zero-floor",
+    "jurisdiction": "US-HI",
+    "wages": [0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 0,
+        "deduction": 8000,
+        "exemptions": 1144,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "HI-second-spouse-exclusions",
+    "jurisdiction": "US-HI",
+    "wages": [20000, 100000],
+    "premiums": [0, 10000],
+    "traditional": [0, 20000],
+    "roth": [4000, 0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 90000,
+        "deduction": 16000,
+        "exemptions": 2288,
+        "taxableIncome": 71712
+      }
+    ]
+  },
+  {
+    "id": "ID-standard-single",
+    "jurisdiction": "US-ID",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 83900
+      }
+    ]
+  },
+  {
+    "id": "ID-standard-head",
+    "jurisdiction": "US-ID",
+    "wages": [100000],
+    "status": "head-of-household",
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 24150,
+        "exemptions": 0,
+        "taxableIncome": 75850
+      }
+    ]
+  },
+  {
+    "id": "ID-standard-joint",
+    "jurisdiction": "US-ID",
+    "wages": [70000, 30000],
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 32200,
+        "exemptions": 0,
+        "taxableIncome": 67800
+      }
+    ]
+  },
+  {
+    "id": "ID-standard-after-federal-itemized",
+    "jurisdiction": "US-ID",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "mortgage": 25000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 83900
+      }
+    ]
+  },
+  {
+    "id": "ID-zero-floor",
+    "jurisdiction": "US-ID",
+    "wages": [0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 0,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "ID-second-spouse-exclusions",
+    "jurisdiction": "US-ID",
+    "wages": [20000, 100000],
+    "premiums": [0, 10000],
+    "traditional": [0, 20000],
+    "roth": [4000, 0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 90000,
+        "deduction": 32200,
+        "exemptions": 0,
+        "taxableIncome": 57800
+      }
+    ]
+  },
+  {
+    "id": "OR-standard-single",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 2910,
+        "exemptions": 0,
+        "taxableIncome": 97090
+      }
+    ]
+  },
+  {
+    "id": "OR-standard-head",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "status": "head-of-household",
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 4685,
+        "exemptions": 0,
+        "taxableIncome": 95315
+      }
+    ]
+  },
+  {
+    "id": "OR-standard-joint",
+    "jurisdiction": "US-OR",
+    "wages": [70000, 30000],
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 5820,
+        "exemptions": 0,
+        "taxableIncome": 94180
+      }
+    ]
+  },
+  {
+    "id": "OR-standard-after-federal-itemized",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "mortgage": 2000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 2910,
+        "exemptions": 0,
+        "taxableIncome": 97090
+      }
+    ]
+  },
+  {
+    "id": "OR-zero-floor",
+    "jurisdiction": "US-OR",
+    "wages": [0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 0,
+        "deduction": 2910,
+        "exemptions": 0,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "OR-second-spouse-exclusions",
+    "jurisdiction": "US-OR",
+    "wages": [20000, 100000],
+    "premiums": [0, 10000],
+    "traditional": [0, 20000],
+    "roth": [4000, 0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 90000,
+        "deduction": 5820,
+        "exemptions": 0,
+        "taxableIncome": 84180
+      }
+    ]
+  },
+  {
+    "id": "AZ-charity-999",
+    "jurisdiction": "US-AZ",
+    "wages": [100000],
+    "gifts": 999,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 17099,
+        "exemptions": 0,
+        "taxableIncome": 82901
+      }
+    ]
+  },
+  {
+    "id": "AZ-charity-1000",
+    "jurisdiction": "US-AZ",
+    "wages": [100000],
+    "gifts": 1000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 17100,
+        "exemptions": 0,
+        "taxableIncome": 82900
+      }
+    ]
+  },
+  {
+    "id": "AZ-charity-1001",
+    "jurisdiction": "US-AZ",
+    "wages": [100000],
+    "gifts": 1001,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 17100,
+        "exemptions": 0,
+        "taxableIncome": 82900
+      }
+    ]
+  },
+  {
+    "id": "AZ-charity-joint-cap",
+    "jurisdiction": "US-AZ",
+    "wages": [70000, 30000],
+    "gifts": 3000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 34200,
+        "exemptions": 0,
+        "taxableIncome": 65800
+      }
+    ]
+  },
+  {
+    "id": "AZ-charity-head-cap",
+    "jurisdiction": "US-AZ",
+    "wages": [100000],
+    "status": "head-of-household",
+    "gifts": 2000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 25150,
+        "exemptions": 0,
+        "taxableIncome": 74850
+      }
+    ]
+  },
+  {
+    "id": "AZ-salt-9999",
+    "jurisdiction": "US-AZ",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "options": {
+      "itemizedIncomeOrSalesTax": 9999
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 9999,
+        "exemptions": 0,
+        "taxableIncome": 90001
+      }
+    ]
+  },
+  {
+    "id": "AZ-salt-10000",
+    "jurisdiction": "US-AZ",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 10000,
+        "exemptions": 0,
+        "taxableIncome": 90000
+      }
+    ]
+  },
+  {
+    "id": "AZ-salt-10001",
+    "jurisdiction": "US-AZ",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "options": {
+      "itemizedIncomeOrSalesTax": 10001
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 10000,
+        "exemptions": 0,
+        "taxableIncome": 90000
+      }
+    ]
+  },
+  {
+    "id": "AZ-full-medical-after-tax",
+    "jurisdiction": "US-AZ",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "medical": 1000,
+    "premiums": [3000],
+    "afterTax": true,
+    "ownerTax": 2000,
+    "mortgage": 4000,
+    "gifts": 5000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 14500,
+        "exemptions": 0,
+        "taxableIncome": 85500
+      }
+    ]
+  },
+  {
+    "id": "AZ-gift-ceiling",
+    "jurisdiction": "US-AZ",
+    "wages": [10000],
+    "stateElection": "itemized",
+    "gifts": 10000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 10000,
+        "deduction": 5950,
+        "exemptions": 0,
+        "taxableIncome": 4050
+      }
+    ]
+  },
+  {
+    "id": "AZ-section68",
+    "jurisdiction": "US-AZ",
+    "wages": [1000000],
+    "stateElection": "itemized",
+    "ownerTax": 20000,
+    "mortgage": 30000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 1000000,
+        "deduction": 37838,
+        "exemptions": 0,
+        "taxableIncome": 962162
+      }
+    ]
+  },
+  {
+    "id": "ID-premium-allocation-0",
+    "jurisdiction": "US-ID",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "premiums": [10000],
+    "afterTax": true,
+    "medical": 0,
+    "expected": [
+      {
+        "adjustedGrossIncome": 92500,
+        "deduction": 2500,
+        "exemptions": 0,
+        "taxableIncome": 90000,
+        "subtractions": 7500,
+        "returnLines": {
+          "healthSubtraction": 7500
+        }
+      }
+    ]
+  },
+  {
+    "id": "ID-premium-allocation-5000",
+    "jurisdiction": "US-ID",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "premiums": [10000],
+    "afterTax": true,
+    "medical": 5000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 97500,
+        "deduction": 7500,
+        "exemptions": 0,
+        "taxableIncome": 90000,
+        "subtractions": 2500,
+        "returnLines": {
+          "healthSubtraction": 2500
+        }
+      }
+    ]
+  },
+  {
+    "id": "ID-premium-allocation-7500",
+    "jurisdiction": "US-ID",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "premiums": [10000],
+    "afterTax": true,
+    "medical": 7500,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 10000,
+        "exemptions": 0,
+        "taxableIncome": 90000,
+        "subtractions": 0,
+        "returnLines": {
+          "healthSubtraction": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "ID-premium-allocation-10000",
+    "jurisdiction": "US-ID",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "premiums": [10000],
+    "afterTax": true,
+    "medical": 10000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 12500,
+        "exemptions": 0,
+        "taxableIncome": 87500,
+        "subtractions": 0,
+        "returnLines": {
+          "healthSubtraction": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "ID-standard-health-independent",
+    "jurisdiction": "US-ID",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "premiums": [10000],
+    "afterTax": true,
+    "medical": 10000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 90000,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 73900,
+        "subtractions": 10000
+      }
+    ]
+  },
+  {
+    "id": "ID-pretax-premiums",
+    "jurisdiction": "US-ID",
+    "wages": [100000],
+    "premiums": [10000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 90000,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 73900,
+        "subtractions": 0
+      }
+    ]
+  },
+  {
+    "id": "ID-retain-capped-property",
+    "jurisdiction": "US-ID",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "ownerTax": 30000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 30000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 30000,
+        "exemptions": 0,
+        "taxableIncome": 70000
+      }
+    ]
+  },
+  {
+    "id": "ID-property-exceeds-salt-cap",
+    "jurisdiction": "US-ID",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "ownerTax": 50000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 30000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 40400,
+        "exemptions": 0,
+        "taxableIncome": 59600
+      }
+    ]
+  },
+  {
+    "id": "ID-sales-removal",
+    "jurisdiction": "US-ID",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-sales-tax",
+    "ownerTax": 2000,
+    "mortgage": 10000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 7000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 12000,
+        "exemptions": 0,
+        "taxableIncome": 88000
+      }
+    ]
+  },
+  {
+    "id": "HI-income-tax-cutoff-99999",
+    "jurisdiction": "US-HI",
+    "wages": [99999],
+    "stateElection": "itemized",
+    "ownerTax": 1000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 5000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 99999,
+        "deduction": 16000,
+        "exemptions": 1144,
+        "taxableIncome": 82855
+      }
+    ],
+    "mortgage": 10000
+  },
+  {
+    "id": "HI-income-tax-cutoff-100000",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "ownerTax": 1000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 5000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 11000,
+        "exemptions": 1144,
+        "taxableIncome": 87856
+      }
+    ],
+    "mortgage": 10000
+  },
+  {
+    "id": "HI-income-tax-cutoff-100001",
+    "jurisdiction": "US-HI",
+    "wages": [100001],
+    "stateElection": "itemized",
+    "ownerTax": 1000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 5000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100001,
+        "deduction": 11000,
+        "exemptions": 1144,
+        "taxableIncome": 87857
+      }
+    ],
+    "mortgage": 10000
+  },
+  {
+    "id": "HI-pease-166799",
+    "jurisdiction": "US-HI",
+    "wages": [166799],
+    "stateElection": "itemized",
+    "mortgage": 10000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 166799,
+        "deduction": 10000,
+        "exemptions": 1144,
+        "taxableIncome": 155655,
+        "returnLines": {
+          "itemizedReduction": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "HI-pease-166800",
+    "jurisdiction": "US-HI",
+    "wages": [166800],
+    "stateElection": "itemized",
+    "mortgage": 10000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 166800,
+        "deduction": 10000,
+        "exemptions": 1144,
+        "taxableIncome": 155656,
+        "returnLines": {
+          "itemizedReduction": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "HI-pease-166801",
+    "jurisdiction": "US-HI",
+    "wages": [166801],
+    "stateElection": "itemized",
+    "mortgage": 10000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 166801,
+        "deduction": 10000,
+        "exemptions": 1144,
+        "taxableIncome": 155657,
+        "returnLines": {
+          "itemizedReduction": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "HI-pease-166850",
+    "jurisdiction": "US-HI",
+    "wages": [166850],
+    "stateElection": "itemized",
+    "mortgage": 10000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 166850,
+        "deduction": 9998,
+        "exemptions": 1144,
+        "taxableIncome": 155708,
+        "returnLines": {
+          "itemizedReduction": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "HI-protected-medical-cap",
+    "jurisdiction": "US-HI",
+    "wages": [1000000],
+    "stateElection": "itemized",
+    "medical": 85000,
+    "ownerTax": 1000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 1000000,
+        "deduction": 10200,
+        "exemptions": 1144,
+        "taxableIncome": 988656,
+        "returnLines": {
+          "medicalDeduction": 10000,
+          "itemizedReduction": 800
+        }
+      }
+    ]
+  },
+  {
+    "id": "HI-current-cash-gifts",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 100000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 59500,
+        "exemptions": 1144,
+        "taxableIncome": 39356
+      }
+    ]
+  },
+  {
+    "id": "HI-nonitemizer-charity",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "gifts": 2000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 9000,
+        "exemptions": 1144,
+        "taxableIncome": 89856
+      }
+    ]
+  },
+  {
+    "id": "OR-income-tax-excluded",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "ownerTax": 2000,
+    "mortgage": 10000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 7000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 12000,
+        "exemptions": 0,
+        "taxableIncome": 88000
+      }
+    ]
+  },
+  {
+    "id": "OR-sales-tax-excluded",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-sales-tax",
+    "ownerTax": 2000,
+    "mortgage": 10000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 7000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 12000,
+        "exemptions": 0,
+        "taxableIncome": 88000
+      }
+    ]
+  },
+  {
+    "id": "OR-cash-gift-floor-cap",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 100000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 59500,
+        "exemptions": 0,
+        "taxableIncome": 40500
+      }
+    ]
+  },
+  {
+    "id": "OR-nonitemizer-charity",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "gifts": 2000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 3910,
+        "exemptions": 0,
+        "taxableIncome": 96090
+      }
+    ]
+  },
+  {
+    "id": "OR-final-subtraction-once",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "federalSubtraction": 8000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 2910,
+        "exemptions": 0,
+        "taxableIncome": 89090,
+        "federalTaxSubtraction": 8000
+      }
+    ]
+  },
+  {
+    "id": "OR-preliminary-no-subtraction",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "preliminary": true,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 2910,
+        "exemptions": 0,
+        "taxableIncome": 97090,
+        "federalTaxSubtraction": 0
+      }
+    ]
+  },
+  {
+    "id": "OR-section68",
+    "jurisdiction": "US-OR",
+    "wages": [1000000],
+    "stateElection": "itemized",
+    "ownerTax": 10000,
+    "mortgage": 30000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 1000000,
+        "deduction": 37838,
+        "exemptions": 0,
+        "taxableIncome": 962162
+      }
+    ]
+  },
+  {
+    "id": "CO-federal-standard",
+    "jurisdiction": "US-CO",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 83900
+      }
+    ]
+  },
+  {
+    "id": "CO-joint-second-spouse-exclusions",
+    "jurisdiction": "US-CO",
+    "wages": [20000, 100000],
+    "premiums": [0, 10000],
+    "traditional": [0, 20000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 90000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 57800
+      }
+    ]
+  },
+  {
+    "id": "CO-income-addback-standard-limit",
+    "jurisdiction": "US-CO",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "mortgage": 10000,
+    "ownerTax": 2000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 8000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 83900,
+        "additions": 3900,
+        "returnLines": {
+          "stateIncomeTaxAddback": 3900
+        }
+      }
+    ]
+  },
+  {
+    "id": "CO-income-addback-salt-limit",
+    "jurisdiction": "US-CO",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "mortgage": 10000,
+    "ownerTax": 30000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 30000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 60000,
+        "additions": 10400
+      }
+    ]
+  },
+  {
+    "id": "CO-sales-no-addback",
+    "jurisdiction": "US-CO",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-sales-tax",
+    "mortgage": 10000,
+    "ownerTax": 2000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 8000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 80000,
+        "additions": 0
+      }
+    ]
+  },
+  {
+    "id": "CO-below-standard-itemization",
+    "jurisdiction": "US-CO",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 90000,
+        "additions": 0
+      }
+    ]
+  },
+  {
+    "id": "MT-federal-standard",
+    "jurisdiction": "US-MT",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 83900
+      }
+    ]
+  },
+  {
+    "id": "MT-joint-second-spouse-exclusions",
+    "jurisdiction": "US-MT",
+    "wages": [20000, 100000],
+    "premiums": [0, 10000],
+    "traditional": [0, 20000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 90000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 57800
+      }
+    ]
+  },
+  {
+    "id": "MT-income-addback-standard-limit",
+    "jurisdiction": "US-MT",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "mortgage": 10000,
+    "ownerTax": 2000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 8000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 83900,
+        "additions": 3900,
+        "returnLines": {
+          "stateIncomeTaxAddback": 3900
+        }
+      }
+    ]
+  },
+  {
+    "id": "MT-income-addback-salt-limit",
+    "jurisdiction": "US-MT",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "mortgage": 10000,
+    "ownerTax": 30000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 30000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 60000,
+        "additions": 10400
+      }
+    ]
+  },
+  {
+    "id": "MT-sales-no-addback",
+    "jurisdiction": "US-MT",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-sales-tax",
+    "mortgage": 10000,
+    "ownerTax": 2000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 8000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 80000,
+        "additions": 0
+      }
+    ]
+  },
+  {
+    "id": "MT-below-standard-itemization",
+    "jurisdiction": "US-MT",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 90000,
+        "additions": 0
+      }
+    ]
+  },
+  {
+    "id": "CO-high-income-299999",
+    "jurisdiction": "US-CO",
+    "wages": [299999],
+    "expected": [
+      {
+        "adjustedGrossIncome": 299999,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 283899,
+        "additions": 0
+      }
+    ]
+  },
+  {
+    "id": "CO-high-income-300000",
+    "jurisdiction": "US-CO",
+    "wages": [300000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 300000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 283900,
+        "additions": 0
+      }
+    ]
+  },
+  {
+    "id": "CO-high-income-300001",
+    "jurisdiction": "US-CO",
+    "wages": [300001],
+    "expected": [
+      {
+        "adjustedGrossIncome": 300001,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 299001,
+        "additions": 15100
+      }
+    ]
+  },
+  {
+    "id": "CO-high-income-joint",
+    "jurisdiction": "US-CO",
+    "wages": [200000, 200000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 400000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 398000,
+        "additions": 30200
+      }
+    ]
+  },
+  {
+    "id": "CO-no-double-addback",
+    "jurisdiction": "US-CO",
+    "wages": [400000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 2000,
+    "mortgage": 28000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 400000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 399000,
+        "additions": 39000,
+        "returnLines": {
+          "stateIncomeTaxAddback": 10000,
+          "highIncomeDeductionAddback": 29000
+        }
+      }
+    ]
+  },
+  {
+    "id": "CO-charity-999",
+    "jurisdiction": "US-CO",
+    "wages": [100000],
+    "gifts": 999,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 82901,
+        "subtractions": 0,
+        "returnLines": {
+          "charitableSubtraction": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "CO-charity-1000",
+    "jurisdiction": "US-CO",
+    "wages": [100000],
+    "gifts": 1000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 82900,
+        "subtractions": 0,
+        "returnLines": {
+          "charitableSubtraction": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "CO-charity-1001",
+    "jurisdiction": "US-CO",
+    "wages": [100000],
+    "gifts": 1001,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 82899,
+        "subtractions": 1,
+        "returnLines": {
+          "charitableSubtraction": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "CO-charity-2000",
+    "jurisdiction": "US-CO",
+    "wages": [100000],
+    "gifts": 2000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 81900,
+        "subtractions": 1000,
+        "returnLines": {
+          "charitableSubtraction": 1000
+        }
+      }
+    ]
+  },
+  {
+    "id": "CO-published-charity-net-example",
+    "jurisdiction": "US-CO",
+    "wages": [500000],
+    "gifts": 12500,
+    "expected": [
+      {
+        "adjustedGrossIncome": 500000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 488500,
+        "additions": 15100,
+        "subtractions": 9500
+      }
+    ]
+  },
+  {
+    "id": "NM-full-exemption-single",
+    "jurisdiction": "US-NM",
+    "wages": [20000],
+    "status": "single",
+    "dependents": 0,
+    "expected": [
+      {
+        "adjustedGrossIncome": 20000,
+        "deduction": 16100,
+        "exemptions": 2500,
+        "taxableIncome": 1400
+      }
+    ]
+  },
+  {
+    "id": "NM-full-exemption-head-of-household",
+    "jurisdiction": "US-NM",
+    "wages": [30000],
+    "status": "head-of-household",
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 30000,
+        "deduction": 24150,
+        "exemptions": 11500,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "NM-full-exemption-married-filing-jointly",
+    "jurisdiction": "US-NM",
+    "wages": [20000, 10000],
+    "status": "married-filing-jointly",
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 30000,
+        "deduction": 32200,
+        "exemptions": 14000,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "NM-single-phase-19999",
+    "jurisdiction": "US-NM",
+    "wages": [19999],
+    "expected": [
+      {
+        "adjustedGrossIncome": 19999,
+        "deduction": 16100,
+        "exemptions": 2500,
+        "taxableIncome": 1399
+      }
+    ]
+  },
+  {
+    "id": "NM-single-phase-20000",
+    "jurisdiction": "US-NM",
+    "wages": [20000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 20000,
+        "deduction": 16100,
+        "exemptions": 2500,
+        "taxableIncome": 1400
+      }
+    ]
+  },
+  {
+    "id": "NM-single-phase-20010",
+    "jurisdiction": "US-NM",
+    "wages": [20010],
+    "expected": [
+      {
+        "adjustedGrossIncome": 20010,
+        "deduction": 16100,
+        "exemptions": 2498,
+        "taxableIncome": 1412
+      }
+    ]
+  },
+  {
+    "id": "NM-single-phase-36666",
+    "jurisdiction": "US-NM",
+    "wages": [36666],
+    "expected": [
+      {
+        "adjustedGrossIncome": 36666,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 20566
+      }
+    ]
+  },
+  {
+    "id": "NM-single-phase-36667",
+    "jurisdiction": "US-NM",
+    "wages": [36667],
+    "expected": [
+      {
+        "adjustedGrossIncome": 36667,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 20567
+      }
+    ]
+  },
+  {
+    "id": "NM-single-phase-36668",
+    "jurisdiction": "US-NM",
+    "wages": [36668],
+    "expected": [
+      {
+        "adjustedGrossIncome": 36668,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 20568
+      }
+    ]
+  },
+  {
+    "id": "NM-joint-phase-30000",
+    "jurisdiction": "US-NM",
+    "wages": [20000, 10000],
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 30000,
+        "deduction": 32200,
+        "exemptions": 14000,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "NM-joint-phase-30010",
+    "jurisdiction": "US-NM",
+    "wages": [20010, 10000],
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 30010,
+        "deduction": 32200,
+        "exemptions": 13996,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "NM-joint-phase-54999",
+    "jurisdiction": "US-NM",
+    "wages": [44999, 10000],
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 54999,
+        "deduction": 32200,
+        "exemptions": 4000,
+        "taxableIncome": 18799
+      }
+    ]
+  },
+  {
+    "id": "NM-joint-phase-55000",
+    "jurisdiction": "US-NM",
+    "wages": [45000, 10000],
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 55000,
+        "deduction": 32200,
+        "exemptions": 4000,
+        "taxableIncome": 18800
+      }
+    ]
+  },
+  {
+    "id": "NM-joint-phase-55001",
+    "jurisdiction": "US-NM",
+    "wages": [45001, 10000],
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 55001,
+        "deduction": 32200,
+        "exemptions": 4000,
+        "taxableIncome": 18801
+      }
+    ]
+  },
+  {
+    "id": "NM-single-no-extra-dependent-deduction",
+    "jurisdiction": "US-NM",
+    "wages": [60000],
+    "dependents": 3,
+    "expected": [
+      {
+        "adjustedGrossIncome": 60000,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 43900
+      }
+    ]
+  },
+  {
+    "id": "NM-head-extra-dependent",
+    "jurisdiction": "US-NM",
+    "wages": [60000],
+    "status": "head-of-household",
+    "dependents": 3,
+    "expected": [
+      {
+        "adjustedGrossIncome": 60000,
+        "deduction": 24150,
+        "exemptions": 8000,
+        "taxableIncome": 27850
+      }
+    ]
+  },
+  {
+    "id": "NM-prorated-salt",
+    "jurisdiction": "US-NM",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 30000,
+    "mortgage": 10000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 30000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 120200,
+        "deduction": 50400,
+        "exemptions": 0,
+        "taxableIncome": 69800,
+        "additions": 20200
+      }
+    ]
+  },
+  {
+    "id": "NM-ratio-four-decimals",
+    "jurisdiction": "US-NM",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 40000,
+    "mortgage": 10000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 22125
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 114386,
+        "deduction": 50400,
+        "exemptions": 0,
+        "taxableIncome": 63986,
+        "additions": 14386
+      }
+    ]
+  },
+  {
+    "id": "NM-addback-standard-ceiling",
+    "jurisdiction": "US-NM",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 2000,
+    "mortgage": 10000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 8000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 103900,
+        "deduction": 20000,
+        "exemptions": 0,
+        "taxableIncome": 83900,
+        "additions": 3900
+      }
+    ]
+  },
+  {
+    "id": "NM-sales-tax-addback",
+    "jurisdiction": "US-NM",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-sales-tax",
+    "ownerTax": 2000,
+    "mortgage": 10000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 8000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 103900,
+        "deduction": 20000,
+        "exemptions": 0,
+        "taxableIncome": 83900,
+        "additions": 3900
+      }
+    ]
+  },
+  {
+    "id": "NM-nonitemizer-charity",
+    "jurisdiction": "US-NM",
+    "wages": [60000],
+    "gifts": 2000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 60000,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 43900
+      }
+    ]
+  },
+  {
+    "id": "UT-threshold-single--1",
+    "jurisdiction": "US-UT",
+    "wages": [16099],
+    "status": "single",
+    "expected": [
+      {
+        "adjustedGrossIncome": 16099,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 16099,
+        "returnLines": {
+          "qualifiedExemptThreshold": 16100
+        }
+      }
+    ]
+  },
+  {
+    "id": "UT-threshold-single-0",
+    "jurisdiction": "US-UT",
+    "wages": [16100],
+    "status": "single",
+    "expected": [
+      {
+        "adjustedGrossIncome": 16100,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 16100,
+        "returnLines": {
+          "qualifiedExemptThreshold": 16100
+        }
+      }
+    ]
+  },
+  {
+    "id": "UT-threshold-single-1",
+    "jurisdiction": "US-UT",
+    "wages": [16101],
+    "status": "single",
+    "expected": [
+      {
+        "adjustedGrossIncome": 16101,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 16101,
+        "returnLines": {
+          "qualifiedExemptThreshold": 16100
+        }
+      }
+    ]
+  },
+  {
+    "id": "UT-threshold-head-of-household--1",
+    "jurisdiction": "US-UT",
+    "wages": [24149],
+    "status": "head-of-household",
+    "expected": [
+      {
+        "adjustedGrossIncome": 24149,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 24149,
+        "returnLines": {
+          "qualifiedExemptThreshold": 24150
+        }
+      }
+    ]
+  },
+  {
+    "id": "UT-threshold-head-of-household-0",
+    "jurisdiction": "US-UT",
+    "wages": [24150],
+    "status": "head-of-household",
+    "expected": [
+      {
+        "adjustedGrossIncome": 24150,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 24150,
+        "returnLines": {
+          "qualifiedExemptThreshold": 24150
+        }
+      }
+    ]
+  },
+  {
+    "id": "UT-threshold-head-of-household-1",
+    "jurisdiction": "US-UT",
+    "wages": [24151],
+    "status": "head-of-household",
+    "expected": [
+      {
+        "adjustedGrossIncome": 24151,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 24151,
+        "returnLines": {
+          "qualifiedExemptThreshold": 24150
+        }
+      }
+    ]
+  },
+  {
+    "id": "UT-threshold-married-filing-jointly--1",
+    "jurisdiction": "US-UT",
+    "wages": [22199, 10000],
+    "status": "married-filing-jointly",
+    "expected": [
+      {
+        "adjustedGrossIncome": 32199,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 32199,
+        "returnLines": {
+          "qualifiedExemptThreshold": 32200
+        }
+      }
+    ]
+  },
+  {
+    "id": "UT-threshold-married-filing-jointly-0",
+    "jurisdiction": "US-UT",
+    "wages": [22200, 10000],
+    "status": "married-filing-jointly",
+    "expected": [
+      {
+        "adjustedGrossIncome": 32200,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 32200,
+        "returnLines": {
+          "qualifiedExemptThreshold": 32200
+        }
+      }
+    ]
+  },
+  {
+    "id": "UT-threshold-married-filing-jointly-1",
+    "jurisdiction": "US-UT",
+    "wages": [22201, 10000],
+    "status": "married-filing-jointly",
+    "expected": [
+      {
+        "adjustedGrossIncome": 32201,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 32201,
+        "returnLines": {
+          "qualifiedExemptThreshold": 32200
+        }
+      }
+    ]
+  },
+  {
+    "id": "UT-itemization-affects-credit-only",
+    "jurisdiction": "US-UT",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 10000,
+    "mortgage": 20000,
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 100000
+      }
+    ]
+  },
+  {
+    "id": "HI-gift-boundary-499",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 499,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 10000,
+        "exemptions": 1144,
+        "taxableIncome": 88856
+      }
+    ],
+    "mortgage": 10000
+  },
+  {
+    "id": "HI-gift-boundary-500",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 500,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 10000,
+        "exemptions": 1144,
+        "taxableIncome": 88856
+      }
+    ],
+    "mortgage": 10000
+  },
+  {
+    "id": "HI-gift-boundary-501",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 501,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 10001,
+        "exemptions": 1144,
+        "taxableIncome": 88855
+      }
+    ],
+    "mortgage": 10000
+  },
+  {
+    "id": "HI-gift-boundary-60000",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 60000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 59500,
+        "exemptions": 1144,
+        "taxableIncome": 39356
+      }
+    ]
+  },
+  {
+    "id": "HI-gift-boundary-60001",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 60001,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 59500,
+        "exemptions": 1144,
+        "taxableIncome": 39356
+      }
+    ]
+  },
+  {
+    "id": "HI-standard-gift-cap-999",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "gifts": 999,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 8999,
+        "exemptions": 1144,
+        "taxableIncome": 89857
+      }
+    ]
+  },
+  {
+    "id": "HI-standard-gift-cap-1000",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "gifts": 1000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 9000,
+        "exemptions": 1144,
+        "taxableIncome": 89856
+      }
+    ]
+  },
+  {
+    "id": "HI-standard-gift-cap-1001",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "gifts": 1001,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 9000,
+        "exemptions": 1144,
+        "taxableIncome": 89856
+      }
+    ]
+  },
+  {
+    "id": "HI-medical-floor-7499",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "medical": 7499,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 10000,
+        "exemptions": 1144,
+        "taxableIncome": 88856
+      }
+    ],
+    "mortgage": 10000
+  },
+  {
+    "id": "HI-medical-floor-7500",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "medical": 7500,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 10000,
+        "exemptions": 1144,
+        "taxableIncome": 88856
+      }
+    ],
+    "mortgage": 10000
+  },
+  {
+    "id": "HI-medical-floor-7501",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "medical": 7501,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 10001,
+        "exemptions": 1144,
+        "taxableIncome": 88855
+      }
+    ],
+    "mortgage": 10000
+  },
+  {
+    "id": "OR-gift-boundary-499",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 499,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 5000,
+        "exemptions": 0,
+        "taxableIncome": 95000
+      }
+    ],
+    "mortgage": 5000
+  },
+  {
+    "id": "OR-gift-boundary-500",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 500,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 5000,
+        "exemptions": 0,
+        "taxableIncome": 95000
+      }
+    ],
+    "mortgage": 5000
+  },
+  {
+    "id": "OR-gift-boundary-501",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 501,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 5001,
+        "exemptions": 0,
+        "taxableIncome": 94999
+      }
+    ],
+    "mortgage": 5000
+  },
+  {
+    "id": "OR-gift-boundary-60000",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 60000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 59500,
+        "exemptions": 0,
+        "taxableIncome": 40500
+      }
+    ]
+  },
+  {
+    "id": "OR-gift-boundary-60001",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 60001,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 59500,
+        "exemptions": 0,
+        "taxableIncome": 40500
+      }
+    ]
+  },
+  {
+    "id": "OR-standard-gift-cap-999",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "gifts": 999,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 3909,
+        "exemptions": 0,
+        "taxableIncome": 96091
+      }
+    ]
+  },
+  {
+    "id": "OR-standard-gift-cap-1000",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "gifts": 1000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 3910,
+        "exemptions": 0,
+        "taxableIncome": 96090
+      }
+    ]
+  },
+  {
+    "id": "OR-standard-gift-cap-1001",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "gifts": 1001,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 3910,
+        "exemptions": 0,
+        "taxableIncome": 96090
+      }
+    ]
+  },
+  {
+    "id": "OR-medical-floor-7499",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "medical": 7499,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 5000,
+        "exemptions": 0,
+        "taxableIncome": 95000
+      }
+    ],
+    "mortgage": 5000
+  },
+  {
+    "id": "OR-medical-floor-7500",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "medical": 7500,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 5000,
+        "exemptions": 0,
+        "taxableIncome": 95000
+      }
+    ],
+    "mortgage": 5000
+  },
+  {
+    "id": "OR-medical-floor-7501",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "medical": 7501,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 5001,
+        "exemptions": 0,
+        "taxableIncome": 94999
+      }
+    ],
+    "mortgage": 5000
+  },
+  {
+    "id": "CO-head-federal-standard",
+    "jurisdiction": "US-CO",
+    "wages": [100000],
+    "status": "head-of-household",
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 75850
+      }
+    ]
+  },
+  {
+    "id": "MT-head-federal-standard",
+    "jurisdiction": "US-MT",
+    "wages": [100000],
+    "status": "head-of-household",
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 75850
+      }
+    ]
+  },
+  {
+    "id": "CO-head-high-income-limit",
+    "jurisdiction": "US-CO",
+    "wages": [400000],
+    "status": "head-of-household",
+    "expected": [
+      {
+        "adjustedGrossIncome": 400000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 399000,
+        "additions": 23150
+      }
+    ]
+  },
+  {
+    "id": "CO-charity-agi-cap",
+    "jurisdiction": "US-CO",
+    "wages": [10000],
+    "gifts": 10000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 10000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 0,
+        "subtractions": 5450
+      }
+    ]
+  },
+  {
+    "id": "ID-section68-cannot-create-negative-deduction",
+    "jurisdiction": "US-ID",
+    "wages": [1000000],
+    "stateElection": "itemized",
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 1000000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 1000000
+      }
+    ]
+  },
+  {
+    "id": "NM-single-dependent-count-0",
+    "jurisdiction": "US-NM",
+    "wages": [60000],
+    "dependents": 0,
+    "expected": [
+      {
+        "adjustedGrossIncome": 60000,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 43900
+      }
+    ]
+  },
+  {
+    "id": "NM-single-dependent-count-1",
+    "jurisdiction": "US-NM",
+    "wages": [60000],
+    "dependents": 1,
+    "expected": [
+      {
+        "adjustedGrossIncome": 60000,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 43900
+      }
+    ]
+  },
+  {
+    "id": "NM-single-dependent-count-2",
+    "jurisdiction": "US-NM",
+    "wages": [60000],
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 60000,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 43900
+      }
+    ]
+  },
+  {
+    "id": "NM-joint-dependent-count-0",
+    "jurisdiction": "US-NM",
+    "wages": [40000, 20000],
+    "dependents": 0,
+    "expected": [
+      {
+        "adjustedGrossIncome": 60000,
+        "deduction": 32200,
+        "exemptions": 0,
+        "taxableIncome": 27800
+      }
+    ]
+  },
+  {
+    "id": "NM-joint-dependent-count-1",
+    "jurisdiction": "US-NM",
+    "wages": [40000, 20000],
+    "dependents": 1,
+    "expected": [
+      {
+        "adjustedGrossIncome": 60000,
+        "deduction": 32200,
+        "exemptions": 0,
+        "taxableIncome": 27800
+      }
+    ]
+  },
+  {
+    "id": "NM-joint-dependent-count-2",
+    "jurisdiction": "US-NM",
+    "wages": [40000, 20000],
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 60000,
+        "deduction": 32200,
+        "exemptions": 4000,
+        "taxableIncome": 23800
+      }
+    ]
+  },
+  {
+    "id": "ID-section68-mixed-full",
+    "jurisdiction": "US-ID",
+    "wages": [1000000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "mortgage": 30000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 1000000,
+        "deduction": 28378,
+        "exemptions": 0,
+        "taxableIncome": 971622
+      }
+    ]
+  },
+  {
+    "id": "ID-section68-mixed-partial",
+    "jurisdiction": "US-ID",
+    "wages": [650600],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "mortgage": 30000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 650600,
+        "deduction": 29594,
+        "exemptions": 0,
+        "taxableIncome": 621006
+      }
+    ]
+  },
+  {
+    "id": "OR-section68-mixed-full",
+    "jurisdiction": "US-OR",
+    "wages": [1000000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "mortgage": 30000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 1000000,
+        "deduction": 28378,
+        "exemptions": 0,
+        "taxableIncome": 971622
+      }
+    ]
+  },
+  {
+    "id": "OR-section68-mixed-partial",
+    "jurisdiction": "US-OR",
+    "wages": [650600],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "mortgage": 30000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 650600,
+        "deduction": 29599,
+        "exemptions": 0,
+        "taxableIncome": 621001
+      }
+    ]
+  },
+  {
+    "id": "OR-section68-no-tax-640599",
+    "jurisdiction": "US-OR",
+    "wages": [640599],
+    "stateElection": "itemized",
+    "mortgage": 30000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 640599,
+        "deduction": 30000,
+        "exemptions": 0,
+        "taxableIncome": 610599
+      }
+    ]
+  },
+  {
+    "id": "OR-section68-no-tax-640600",
+    "jurisdiction": "US-OR",
+    "wages": [640600],
+    "stateElection": "itemized",
+    "mortgage": 30000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 640600,
+        "deduction": 30000,
+        "exemptions": 0,
+        "taxableIncome": 610600
+      }
+    ]
+  },
+  {
+    "id": "OR-section68-no-tax-640601",
+    "jurisdiction": "US-OR",
+    "wages": [640601],
+    "stateElection": "itemized",
+    "mortgage": 30000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 640601,
+        "deduction": 30000,
+        "exemptions": 0,
+        "taxableIncome": 610601
+      }
+    ]
+  },
+  {
+    "id": "OR-section68-no-tax-650600",
+    "jurisdiction": "US-OR",
+    "wages": [650600],
+    "stateElection": "itemized",
+    "mortgage": 30000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 650600,
+        "deduction": 29459,
+        "exemptions": 0,
+        "taxableIncome": 621141
+      }
+    ]
+  },
+  {
+    "id": "CO-signed-federal-start",
+    "jurisdiction": "US-CO",
+    "wages": [20000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "mortgage": 20000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 5000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 20000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 0,
+        "additions": 5000,
+        "returnLines": {
+          "signedFederalTaxableIncome": -5000,
+          "stateIncomeTaxAddback": 5000
+        }
+      }
+    ]
+  },
+  {
+    "id": "CO-signed-federal-start-below-zero",
+    "jurisdiction": "US-CO",
+    "wages": [19000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "mortgage": 20000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 5000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 19000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 0,
+        "additions": 5000,
+        "returnLines": {
+          "signedFederalTaxableIncome": -6000
+        }
+      }
+    ]
+  },
+  {
+    "id": "CO-signed-federal-start-above-zero",
+    "jurisdiction": "US-CO",
+    "wages": [21000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "mortgage": 20000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 5000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 21000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 1000,
+        "additions": 5000,
+        "returnLines": {
+          "signedFederalTaxableIncome": -4000
+        }
+      }
+    ]
+  },
+  {
+    "id": "ID-salt-phase-down-15000",
+    "jurisdiction": "US-ID",
+    "wages": [620000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 15000,
+    "mortgage": 30000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 620000,
+        "deduction": 30000,
+        "exemptions": 0,
+        "taxableIncome": 590000
+      }
+    ]
+  },
+  {
+    "id": "ID-salt-phase-down-30400",
+    "jurisdiction": "US-ID",
+    "wages": [620000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 30400,
+    "mortgage": 30000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 620000,
+        "deduction": 30000,
+        "exemptions": 0,
+        "taxableIncome": 590000
+      }
+    ]
+  },
+  {
+    "id": "ID-salt-phase-down-30401",
+    "jurisdiction": "US-ID",
+    "wages": [620000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 30401,
+    "mortgage": 30000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 620000,
+        "deduction": 40000,
+        "exemptions": 0,
+        "taxableIncome": 580000
+      }
+    ]
+  },
+  {
+    "id": "ID-charity-state-standard-federal-standard",
+    "jurisdiction": "US-ID",
+    "wages": [100000],
+    "federalElection": "standard",
+    "gifts": 1000,
+    "mortgage": 30000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 17100,
+        "exemptions": 0,
+        "taxableIncome": 82900
+      }
+    ]
+  },
+  {
+    "id": "ID-charity-state-itemized-federal-standard",
+    "jurisdiction": "US-ID",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "standard",
+    "gifts": 1000,
+    "mortgage": 30000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 30500,
+        "exemptions": 0,
+        "taxableIncome": 69500
+      }
+    ]
+  },
+  {
+    "id": "ID-charity-state-standard-federal-itemized-income-tax",
+    "jurisdiction": "US-ID",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "gifts": 1000,
+    "mortgage": 30000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 83900
+      }
+    ]
+  },
+  {
+    "id": "ID-charity-state-itemized-federal-itemized-income-tax",
+    "jurisdiction": "US-ID",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "gifts": 1000,
+    "mortgage": 30000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 30500,
+        "exemptions": 0,
+        "taxableIncome": 69500
+      }
+    ]
+  },
+  {
+    "id": "ID-charity-joint-standard",
+    "jurisdiction": "US-ID",
+    "wages": [70000, 30000],
+    "gifts": 3000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 34200,
+        "exemptions": 0,
+        "taxableIncome": 65800
+      }
+    ]
+  },
+  {
+    "id": "HI-nonitemizer-agi-ceiling",
+    "jurisdiction": "US-HI",
+    "wages": [1000],
+    "gifts": 5000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 1000,
+        "deduction": 8600,
+        "exemptions": 1144,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "OR-nonitemizer-agi-ceiling",
+    "jurisdiction": "US-OR",
+    "wages": [1000],
+    "gifts": 5000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 1000,
+        "deduction": 3510,
+        "exemptions": 0,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "OR-binding-salt-cap",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "ownerTax": 60000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 40400,
+        "exemptions": 0,
+        "taxableIncome": 59600
+      }
+    ]
+  },
+  {
+    "id": "OR-salt-phase-down",
+    "jurisdiction": "US-OR",
+    "wages": [620000],
+    "stateElection": "itemized",
+    "ownerTax": 60000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 620000,
+        "deduction": 10000,
+        "exemptions": 0,
+        "taxableIncome": 610000
+      }
+    ]
+  },
+  {
+    "id": "NM-zero-tax-denominator",
+    "jurisdiction": "US-NM",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "mortgage": 30000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 30000,
+        "exemptions": 0,
+        "taxableIncome": 70000,
+        "additions": 0,
+        "returnLines": {
+          "stateIncomeTaxAddback": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "NM-sales-prorated-salt",
+    "jurisdiction": "US-NM",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-sales-tax",
+    "ownerTax": 30000,
+    "mortgage": 10000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 30000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 120200,
+        "deduction": 50400,
+        "exemptions": 0,
+        "taxableIncome": 69800,
+        "additions": 20200
+      }
+    ]
+  },
+  {
+    "id": "HI-status-cutoff-head-of-household-149999",
+    "jurisdiction": "US-HI",
+    "wages": [149999],
+    "status": "head-of-household",
+    "dependents": 1,
+    "stateElection": "itemized",
+    "ownerTax": 1000,
+    "mortgage": 20000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 5000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 149999,
+        "deduction": 26000,
+        "exemptions": 2288,
+        "taxableIncome": 121711
+      }
+    ]
+  },
+  {
+    "id": "HI-status-cutoff-head-of-household-150000",
+    "jurisdiction": "US-HI",
+    "wages": [150000],
+    "status": "head-of-household",
+    "dependents": 1,
+    "stateElection": "itemized",
+    "ownerTax": 1000,
+    "mortgage": 20000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 5000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 150000,
+        "deduction": 21000,
+        "exemptions": 2288,
+        "taxableIncome": 126712
+      }
+    ]
+  },
+  {
+    "id": "HI-status-cutoff-head-of-household-150001",
+    "jurisdiction": "US-HI",
+    "wages": [150001],
+    "status": "head-of-household",
+    "dependents": 1,
+    "stateElection": "itemized",
+    "ownerTax": 1000,
+    "mortgage": 20000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 5000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 150001,
+        "deduction": 21000,
+        "exemptions": 2288,
+        "taxableIncome": 126713
+      }
+    ]
+  },
+  {
+    "id": "HI-status-cutoff-married-filing-jointly-199999",
+    "jurisdiction": "US-HI",
+    "wages": [99999, 100000],
+    "status": "married-filing-jointly",
+    "dependents": 0,
+    "stateElection": "itemized",
+    "ownerTax": 1000,
+    "mortgage": 30000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 5000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 199999,
+        "deduction": 35004,
+        "exemptions": 2288,
+        "taxableIncome": 162707
+      }
+    ]
+  },
+  {
+    "id": "HI-status-cutoff-married-filing-jointly-200000",
+    "jurisdiction": "US-HI",
+    "wages": [100000, 100000],
+    "status": "married-filing-jointly",
+    "dependents": 0,
+    "stateElection": "itemized",
+    "ownerTax": 1000,
+    "mortgage": 30000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 5000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 200000,
+        "deduction": 30004,
+        "exemptions": 2288,
+        "taxableIncome": 167708
+      }
+    ]
+  },
+  {
+    "id": "HI-status-cutoff-married-filing-jointly-200001",
+    "jurisdiction": "US-HI",
+    "wages": [100001, 100000],
+    "status": "married-filing-jointly",
+    "dependents": 0,
+    "stateElection": "itemized",
+    "ownerTax": 1000,
+    "mortgage": 30000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 5000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 200001,
+        "deduction": 30004,
+        "exemptions": 2288,
+        "taxableIncome": 167709
+      }
+    ]
+  },
+  {
+    "id": "OR-charity-itemized-after-federal-standard",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 2000,
+    "mortgage": 3000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 4500,
+        "exemptions": 0,
+        "taxableIncome": 95500
+      }
+    ]
+  },
+  {
+    "id": "OR-charity-standard-after-federal-itemized",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "gifts": 2000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 2910,
+        "exemptions": 0,
+        "taxableIncome": 97090
+      }
+    ]
+  },
+  {
+    "id": "OR-itemized-equals-standard",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "mortgage": 2910,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 2910,
+        "exemptions": 0,
+        "taxableIncome": 97090
+      }
+    ]
+  },
+  {
+    "id": "OR-standard-equals-itemized",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "mortgage": 2910,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 2910,
+        "exemptions": 0,
+        "taxableIncome": 97090
+      }
+    ]
+  },
+  {
+    "id": "HI-medical-below-standard",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "medical": 7501,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 8000,
+        "exemptions": 1144,
+        "taxableIncome": 90856
+      }
+    ]
+  },
+  {
+    "id": "HI-itemized-equals-standard-single",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "mortgage": 8000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 8000,
+        "exemptions": 1144,
+        "taxableIncome": 90856
+      }
+    ]
+  },
+  {
+    "id": "HI-itemized-equals-standard-head",
+    "jurisdiction": "US-HI",
+    "wages": [100000],
+    "status": "head-of-household",
+    "dependents": 1,
+    "stateElection": "itemized",
+    "mortgage": 12000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 12000,
+        "exemptions": 2288,
+        "taxableIncome": 85712
+      }
+    ]
+  },
+  {
+    "id": "HI-itemized-equals-standard-joint",
+    "jurisdiction": "US-HI",
+    "wages": [60000, 40000],
+    "stateElection": "itemized",
+    "mortgage": 16000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 16000,
+        "exemptions": 2288,
+        "taxableIncome": 81712
+      }
+    ]
+  },
+  {
+    "id": "ID-charity-beneficial-federal-itemized-state-standard",
+    "jurisdiction": "US-ID",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "mortgage": 2000,
+    "gifts": 1000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 15000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 83900
+      }
+    ]
+  },
+  {
+    "id": "OR-tax-exclusion-fractional-election",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 500,
+    "mortgage": 2910.75,
+    "options": { "itemizedIncomeOrSalesTax": 1000.6 },
+    "expected": [{ "adjustedGrossIncome": 100000, "deduction": 2911, "exemptions": 0, "taxableIncome": 97089 }]
+  },
+  {
+    "id": "OR-medical-whole-dollar-election",
+    "jurisdiction": "US-OR",
+    "wages": [600005],
+    "stateElection": "itemized",
+    "gifts": 500,
+    "medical": 47911,
+    "options": { "itemizedIncomeOrSalesTax": 15000 },
+    "expected": [{ "adjustedGrossIncome": 600005, "deduction": 2911, "exemptions": 0, "taxableIncome": 597094 }]
+  },
+  {
+    "id": "OR-category-lines-round-independently",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 500,
+    "mortgage": 2000.6,
+    "ownerTax": 909.6,
+    "options": { "itemizedIncomeOrSalesTax": 1000 },
+    "expected": [{ "adjustedGrossIncome": 100000, "deduction": 2911, "exemptions": 0, "taxableIncome": 97089 }]
+  },
+  {
+    "id": "OR-medical-lines-round-independently",
+    "jurisdiction": "US-OR",
+    "wages": [100006],
+    "stateElection": "itemized",
+    "medical": 10410.6,
+    "expected": [{ "adjustedGrossIncome": 100006, "deduction": 2911, "exemptions": 0, "taxableIncome": 97095 }]
+  },
+  {
+    "id": "OR-medical-rounded-floor-standard-equality",
+    "jurisdiction": "US-OR",
+    "wages": [100007],
+    "medical": 10411.4,
+    "expected": [{ "adjustedGrossIncome": 100007, "deduction": 2910, "exemptions": 0, "taxableIncome": 97097 }]
+  },
+  {
+    "id": "OR-medical-rounded-floor-itemized-equality",
+    "jurisdiction": "US-OR",
+    "wages": [100007],
+    "stateElection": "itemized",
+    "medical": 10411.4,
+    "expected": [{ "adjustedGrossIncome": 100007, "deduction": 2910, "exemptions": 0, "taxableIncome": 97097 }]
+  },
+  {
+    "id": "OR-section68-rounded-tax-standard-equality",
+    "jurisdiction": "US-OR",
+    "wages": [650600],
+    "mortgage": 3077,
+    "options": { "itemizedIncomeOrSalesTax": 750 },
+    "expected": [{ "adjustedGrossIncome": 650600, "deduction": 2910, "exemptions": 0, "taxableIncome": 647690 }]
+  },
+  {
+    "id": "OR-section68-rounded-tax-itemized-equality",
+    "jurisdiction": "US-OR",
+    "wages": [650600],
+    "stateElection": "itemized",
+    "mortgage": 3077,
+    "options": { "itemizedIncomeOrSalesTax": 750 },
+    "expected": [{ "adjustedGrossIncome": 650600, "deduction": 2910, "exemptions": 0, "taxableIncome": 647690 }]
+  },
+  {
+    "id": "HI-medical-rounded-floor-standard",
+    "jurisdiction": "US-HI",
+    "wages": [100007],
+    "medical": 15500.4,
+    "expected": [{ "adjustedGrossIncome": 100007, "deduction": 8000, "exemptions": 1144, "taxableIncome": 90863 }]
+  },
+  {
+    "id": "HI-medical-lines-round-independently",
+    "jurisdiction": "US-HI",
+    "wages": [100006],
+    "stateElection": "itemized",
+    "medical": 15500.6,
+    "expected": [{ "adjustedGrossIncome": 100006, "deduction": 8001, "exemptions": 1144, "taxableIncome": 90861 }]
+  },
+  {
+    "id": "ID-salt-rounded-payment-below-ceiling",
+    "jurisdiction": "US-ID",
+    "wages": [620000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 30400.4,
+    "mortgage": 30000,
+    "options": { "itemizedIncomeOrSalesTax": 10000 },
+    "expected": [{ "adjustedGrossIncome": 620000, "deduction": 30000, "exemptions": 0, "taxableIncome": 590000 }]
+  },
+  {
+    "id": "ID-salt-rounded-payment-above-ceiling",
+    "jurisdiction": "US-ID",
+    "wages": [620000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 30400.5,
+    "mortgage": 30000,
+    "options": { "itemizedIncomeOrSalesTax": 10000 },
+    "expected": [{ "adjustedGrossIncome": 620000, "deduction": 40000, "exemptions": 0, "taxableIncome": 580000 }]
+  },
+  {
+    "id": "OR-section68-medical-rounded-lines-standard",
+    "jurisdiction": "US-OR",
+    "wages": [640610],
+    "medical": 50957,
+    "gifts": 500,
+    "options": { "itemizedIncomeOrSalesTax": 1000 },
+    "expected": [{ "adjustedGrossIncome": 640610, "deduction": 3410, "exemptions": 0, "taxableIncome": 637200 }]
+  },
+  {
+    "id": "OR-section68-medical-rounded-lines-itemized",
+    "jurisdiction": "US-OR",
+    "wages": [640610],
+    "stateElection": "itemized",
+    "medical": 50957,
+    "gifts": 500,
+    "options": { "itemizedIncomeOrSalesTax": 1000 },
+    "expected": [{ "adjustedGrossIncome": 640610, "deduction": 2910, "exemptions": 0, "taxableIncome": 637700 }]
+  },
+  {
+    "id": "OR-charity-rounded-floor-standard",
+    "jurisdiction": "US-OR",
+    "wages": [100100],
+    "gifts": 3411,
+    "expected": [{ "adjustedGrossIncome": 100100, "deduction": 3910, "exemptions": 0, "taxableIncome": 96190 }]
+  },
+  {
+    "id": "OR-charity-rounded-floor-itemized",
+    "jurisdiction": "US-OR",
+    "wages": [100100],
+    "stateElection": "itemized",
+    "gifts": 3411,
+    "expected": [{ "adjustedGrossIncome": 100100, "deduction": 2910, "exemptions": 0, "taxableIncome": 97190 }]
+  },
+  {
+    "id": "HI-charity-rounded-floor-standard",
+    "jurisdiction": "US-HI",
+    "wages": [100100],
+    "gifts": 8500,
+    "expected": [{ "adjustedGrossIncome": 100100, "deduction": 9000, "exemptions": 1144, "taxableIncome": 89956 }]
+  },
+  {
+    "id": "ID-salt-both-payment-lines-round-independently",
+    "jurisdiction": "US-ID",
+    "wages": [620000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 30400.4,
+    "mortgage": 30000,
+    "options": { "itemizedIncomeOrSalesTax": 10000.4 },
+    "expected": [{ "adjustedGrossIncome": 620000, "deduction": 30000, "exemptions": 0, "taxableIncome": 590000 }]
+  },
+  {
+    "id": "OR-charity-rounded-gift-standard",
+    "jurisdiction": "US-OR",
+    "wages": [100100],
+    "gifts": 3410.6,
+    "expected": [{ "adjustedGrossIncome": 100100, "deduction": 3910, "exemptions": 0, "taxableIncome": 96190 }]
+  },
+  {
+    "id": "OR-charity-rounded-gift-itemized",
+    "jurisdiction": "US-OR",
+    "wages": [100100],
+    "stateElection": "itemized",
+    "gifts": 3410.6,
+    "expected": [{ "adjustedGrossIncome": 100100, "deduction": 2910, "exemptions": 0, "taxableIncome": 97190 }]
+  },
+  {
+    "id": "HI-charity-rounded-gift-itemized",
+    "jurisdiction": "US-HI",
+    "wages": [100100],
+    "stateElection": "itemized",
+    "gifts": 8500.6,
+    "expected": [{ "adjustedGrossIncome": 100100, "deduction": 8000, "exemptions": 1144, "taxableIncome": 90956 }]
+  },
+  {
+    "id": "HI-charity-rounded-gift-standard",
+    "jurisdiction": "US-HI",
+    "wages": [100100],
+    "gifts": 8500.6,
+    "expected": [{ "adjustedGrossIncome": 100100, "deduction": 9000, "exemptions": 1144, "taxableIncome": 89956 }]
+  },
+  {
+    "id": "OR-salt-phase-down-entry-rounds-before-subtraction",
+    "jurisdiction": "US-OR",
+    "wages": [600005],
+    "stateElection": "itemized",
+    "ownerTax": 20000,
+    "expected": [{ "adjustedGrossIncome": 600005, "deduction": 11898, "exemptions": 0, "taxableIncome": 588107 }]
+  },
+  {
+    "id": "OR-section68-fractional-category-lines",
+    "jurisdiction": "US-OR",
+    "wages": [650600],
+    "stateElection": "itemized",
+    "mortgage": 3076.6,
+    "options": { "itemizedIncomeOrSalesTax": 750.6 },
+    "expected": [{ "adjustedGrossIncome": 650600, "deduction": 2911, "exemptions": 0, "taxableIncome": 647689 }]
+  },
+  {
+    "id": "AZ-charity-rounded-floor",
+    "jurisdiction": "US-AZ",
+    "wages": [100100],
+    "stateElection": "itemized",
+    "gifts": 3411,
+    "expected": [{ "adjustedGrossIncome": 100100, "deduction": 2910, "exemptions": 0, "taxableIncome": 97190 }]
+  },
+  {
+    "id": "AZ-itemized-category-lines-round-independently",
+    "jurisdiction": "US-AZ",
+    "wages": [100100],
+    "stateElection": "itemized",
+    "mortgage": 2000.4,
+    "ownerTax": 909.4,
+    "medical": 500.4,
+    "expected": [{ "adjustedGrossIncome": 100100, "deduction": 3409, "exemptions": 0, "taxableIncome": 96691 }]
+  },
+  {
+    "id": "ID-charity-rounded-floor",
+    "jurisdiction": "US-ID",
+    "wages": [100100],
+    "stateElection": "itemized",
+    "gifts": 3411,
+    "expected": [{ "adjustedGrossIncome": 100100, "deduction": 2910, "exemptions": 0, "taxableIncome": 97190 }]
+  },
+  {
+    "id": "CO-charity-rounded-floor",
+    "jurisdiction": "US-CO",
+    "wages": [100100],
+    "gifts": 1001,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100100,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 83000,
+        "subtractions": 0,
+        "returnLines": { "charitableSubtraction": 0 }
+      }
+    ]
+  },
+  {
+    "id": "CO-signed-start-imports-rounded-federal-lines",
+    "jurisdiction": "US-CO",
+    "wages": [100100.6],
+    "gifts": 500.4,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100101,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 83500,
+        "returnLines": { "signedFederalTaxableIncome": 83500 }
+      }
+    ]
+  },
+  {
+    "id": "CO-addback-imports-rounded-worksheet-lines",
+    "jurisdiction": "US-CO",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 10000.4,
+    "mortgage": 30000,
+    "options": { "itemizedIncomeOrSalesTax": 10000.4 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 60000,
+        "returnLines": { "stateIncomeTaxAddback": 10001 }
+      }
+    ]
+  },
+  {
+    "id": "MT-addback-imports-rounded-worksheet-lines",
+    "jurisdiction": "US-MT",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 10000.4,
+    "mortgage": 30000,
+    "options": { "itemizedIncomeOrSalesTax": 10000.4 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 60000,
+        "returnLines": { "stateIncomeTaxAddback": 10001 }
+      }
+    ]
+  },
+  {
+    "id": "ID-health-worksheet-rounds-separate-entries-itemized",
+    "jurisdiction": "US-ID",
+    "wages": [100006],
+    "stateElection": "itemized",
+    "premiums": [10000.6],
+    "afterTax": true,
+    "medical": 4999.6,
+    "expected": [
+      {
+        "adjustedGrossIncome": 97506,
+        "deduction": 7500,
+        "exemptions": 0,
+        "taxableIncome": 90006,
+        "returnLines": { "healthSubtraction": 2500, "medicalDeduction": 7501 }
+      }
+    ]
+  },
+  {
+    "id": "ID-health-worksheet-rounds-separate-entries-standard",
+    "jurisdiction": "US-ID",
+    "wages": [100006],
+    "premiums": [10000.6],
+    "afterTax": true,
+    "medical": 4999.6,
+    "expected": [
+      {
+        "adjustedGrossIncome": 90005,
+        "deduction": 16100,
+        "exemptions": 0,
+        "taxableIncome": 73905,
+        "returnLines": { "healthSubtraction": 10001, "medicalDeduction": 7501 }
+      }
+    ]
+  },
+  {
+    "id": "NM-salt-ratio-uses-rounded-payment-lines",
+    "jurisdiction": "US-NM",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 89995.4,
+    "mortgage": 10000,
+    "options": { "itemizedIncomeOrSalesTax": 10004.6 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 104044,
+        "deduction": 50400,
+        "exemptions": 0,
+        "taxableIncome": 53644,
+        "returnLines": { "stateIncomeTaxAddback": 4044 }
+      }
+    ]
+  },
+  {
+    "id": "NM-joint-phase-rounds-before-person-count",
+    "jurisdiction": "US-NM",
+    "wages": [20005, 10000],
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 30005,
+        "deduction": 32200,
+        "exemptions": 13996,
+        "taxableIncome": 0,
+        "returnLines": { "lowMiddleExemption": 9996 }
+      }
+    ]
+  },
+  {
+    "id": "NM-salt-ratio-exact-midpoint-rounds-up",
+    "jurisdiction": "US-NM",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 90984.6,
+    "mortgage": 10000,
+    "options": { "itemizedIncomeOrSalesTax": 9015.4 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 103644,
+        "deduction": 50400,
+        "exemptions": 0,
+        "taxableIncome": 53244,
+        "returnLines": { "stateIncomeTaxAddback": 3644 }
+      }
+    ]
+  },
+  {
+    "id": "OR-charity-binding-rounded-ceiling",
+    "jurisdiction": "US-OR",
+    "wages": [1620086],
+    "stateElection": "itemized",
+    "gifts": 1000000,
+    "expected": [{ "adjustedGrossIncome": 1620086, "deduction": 911846, "exemptions": 0, "taxableIncome": 708240 }]
+  },
+  {
+    "id": "ID-schedule-a-medical-rounded-floor",
+    "jurisdiction": "US-ID",
+    "wages": [100020],
+    "stateElection": "itemized",
+    "medical": 20000,
+    "expected": [{ "adjustedGrossIncome": 100020, "deduction": 12498, "exemptions": 0, "taxableIncome": 87522 }]
+  },
+  {
+    "id": "NM-salt-imported-entry-rounds-before-allocation",
+    "jurisdiction": "US-NM",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 1000.25,
+    "mortgage": 30000,
+    "options": { "itemizedIncomeOrSalesTax": 1000.25 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 101001,
+        "deduction": 32001,
+        "exemptions": 0,
+        "taxableIncome": 69000,
+        "returnLines": { "stateIncomeTaxAddback": 1001 }
+      }
+    ]
+  },
+  {
+    "id": "NM-salt-allocation-product-exact-midpoint-rounds-up",
+    "jurisdiction": "US-NM",
+    "wages": [556333],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 99970,
+    "mortgage": 30000,
+    "options": { "itemizedIncomeOrSalesTax": 30 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 556341,
+        "deduction": 55000,
+        "exemptions": 0,
+        "taxableIncome": 501341,
+        "returnLines": { "stateIncomeTaxAddback": 8 }
+      }
+    ]
+  },
+  {
+    "id": "CO-signed-loss-rounds-net-reconstruction",
+    "jurisdiction": "US-CO",
+    "wages": [10000.4],
+    "gifts": 500.6,
+    "expected": [
+      {
+        "adjustedGrossIncome": 10000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 0,
+        "returnLines": { "signedFederalTaxableIncome": -6600 }
+      }
+    ]
+  },
+  {
+    "id": "CO-half-dollar-loss-before-state-tax-addback",
+    "jurisdiction": "US-CO",
+    "wages": [30000],
+    "federalElection": "itemized-income-tax",
+    "stateElection": "itemized",
+    "mortgage": 21500.5,
+    "options": { "itemizedIncomeOrSalesTax": 9000 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 30000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 8499,
+        "returnLines": { "signedFederalTaxableIncome": -501, "stateIncomeTaxAddback": 9000 }
+      }
+    ]
+  },
+  {
+    "id": "CO-half-dollar-loss-from-fractional-wages-and-deduction",
+    "jurisdiction": "US-CO",
+    "wages": [32767.06],
+    "federalElection": "itemized-income-tax",
+    "stateElection": "itemized",
+    "mortgage": 24267.56,
+    "options": { "itemizedIncomeOrSalesTax": 9000 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 32767,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 8499,
+        "returnLines": { "signedFederalTaxableIncome": -501, "stateIncomeTaxAddback": 9000 }
+      }
+    ]
+  }
+]
