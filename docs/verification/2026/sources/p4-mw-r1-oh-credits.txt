@@ -1,0 +1,807 @@
+Title: Tax Year 2026
+URL: https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 44cd225a94dda4c0482ce3bd180bf9cf6e2a47601eab5475bdef842310922089
+Publication date modified: 2026-11-12
+PDF pages: 34-42 of 72
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 34 of 72 ---
+
+2026 Ohio Schedule of Credits
+Nonrefundable Credits
+Many of these credits are based, in part, on your
+modified adjusted gross income (MAGI). For more
+information on MAGI, see page 9.
+Additionally, many of these credits can be carried
+forward to future tax years. A worksheet is available at
+tax.ohio.gov/worksheets to assist you in calculating
+the carryforward amounts.
+If you received an Ohio IT K-1 from a pass-through entity
+that includes one or more of the credits listed in this
+section, include a copy of the IT K-1 with your return.
+Line 2 – Retirement Income Credit
+To qualify, all of the following must be true:
+● Your MAGI less exemptions is less than $100,000;
+● You received income from a pension, profit-sharing,
+or retirement plan (such as traditional IRAs or 401(k)
+plans);
+● This income was received on account of retirement;
+● This income is included in your Ohio adjusted gross
+income (AGI); AND
+● You have not previously taken the Ohio lump sum
+retirement credit.
+Use Table 2 on page 52 to determine your credit based
+on your and your spouse's (if filing jointly) total eligible
+retirement income. Amounts deducted on the Ohio
+Schedule of Adjustments (such as Social Security
+benefits and uniformed services retirement income)
+do not qualify for this credit. The maximum credit
+per return is $200.
+See R.C. 5747.055(B).
+Line 3 – Lump Sum Retirement Credit
+Important: If you take this credit, you cannot take the
+retirement income credit on this year's return or any
+future return.
+To qualify, all of the following must be true:
+● Your MAGI less exemptions is less than $100,000;
+● You received a total, lump sum distribution on
+account of retirement;
+● The income is included in your Ohio AGI;
+● The distribution must have come from a qualified
+pension, retirement, or profit-sharing plan; AND
+● You have not previously claimed this credit.
+A "total distribution" is generally indicated in box 2b of
+your 1099-R. Use the worksheet on page 51 to calculate
+this credit. See R.C. 5747.055(C), (D), and (E).
+Line 4 – Senior Citizen Credit
+To qualify, all of the following must be true:
+● Your MAGI less exemptions is less than $100,000;
+● You were 65 or older at the end of the tax year; AND
+● You have not previously taken the Ohio lump sum
+distribution credit.
+The credit is equal to $50 per return. See R.C.
+5747.055(F).
+Line 5 – Lump Sum Distribution Credit
+Important: If you take this credit, you cannot take
+the $50 senior citizen credit on this year's return or
+any future return.
+To qualify, all of the following must be true:
+● Your MAGI less exemptions is less than $100,000;
+● You were 65 or older at the end of the tax year;
+● You received a total, lump sum distribution from a
+qualified pension, retirement, or profit-sharing plan;
+AND
+● You have not previously claimed this credit.
+A "total distribution" is generally indicated in box 2b of
+your 1099-R. Use the worksheet on page 53 to calculate
+this credit. See R.C. 5747.055(G).
+Line 6 – Child Care and Dependent Care Credit
+To qualify, your MAGI must be less than $40,000 and
+you must have claimed the federal "credit for child and
+dependent care expenses" on federal form 2441.
+Use the worksheet on page 54 to calculate this credit.
+See R.C. 5747.054.
+Line 7 – Displaced Worker Training Credit
+To qualify for this credit as a "displaced worker", all of
+the following must be true:
+● You lost or left your job due to the closing or moving
+of your job location or the abolishment of your
+position or shift;
+● You paid for job training to enhance your ability to
+get a job; AND
+● You worked no more than 20 hours per week at a
+new job.
+34
+Ohio Schedule of CreditsDRAFT
+SUBJECT TO CHANGE
+UNTIL JANUARY 2027
+
+--- PDF page 35 of 72 ---
+
+2026 Ohio Schedule of Credits
+The credit equals the lesser of $500 or 50% of the
+amount you paid, less any reimbursements, during
+the 12-month period immediately following the loss or
+leaving of your job. If the 12-month period extends over
+two tax years, your maximum credit for both tax years
+combined is $500.
+Expenses that generally qualify as job training include:
+● College tuition and fees;
+● Vocational training;
+● Course materials (such as books and software) required
+as part of a course or training.
+Expenses that do not qualify are generally those that do
+not teach or improve skills used in a job, such as:
+● Computer purchases and upgrades;
+● Professional organization fees/dues;
+● Job placement or career planning services (resume
+workshops, interview critiques, skills assessment, etc.);
+● Certification or licensure expenses (tests, fees, etc.).
+Use the worksheet on page 54 to calculate this credit and
+include a copy along with all supporting documentation
+with your return. For more information, see tax.ohio.
+gov/credits. See also R.C. 5747.27.
+Line 8 – Exemption Credit
+To qualify, your MAGI less exemptions must be less
+than $30,000. The credit equals $20 for each exemption
+claimed on your return. See R.C. 5747.022.
+Line 11 – Joint Filing Credit
+To qualify, you and your spouse must each have at least
+$500 of qualifying income and jointly file your return.
+"Qualifying income" is any amount included in Ohio
+AGI, other than the following:
+● Interest;
+● Dividends and distributions;
+● Capital gains; AND
+● Rents and royalties.
+Amounts deducted on the Ohio Schedule of Adjustments
+are not included in Ohio AGI, and thus are not "qualifying
+income." Examples of such amounts include business
+income, state and local tax refunds, Social Security
+and railroad retirement benefits, and certain military
+compensation and retirement benefits.
+The credit equals a percentage of your tax liability prior
+to the application of the credit. The maximum credit
+per return is $650. The percentage used is based on
+your MAGI less exemptions, as shown in the following
+table:
+Important: Beginning in tax year 2026, this credit is not
+available unless your MAGI is less than $500,000.
+Example: Kevin and Krysten file jointly. Kevin has
+$50,000 of wage income and $5,000 of interest income.
+Krysten has $40,000 of business income and $20,000
+of taxable Social Security benefits. While Kevin has
+$50,000 of qualifying income (his wages), Krysten has
+no qualifying income because her business income and
+taxable Social Security benefits were both deducted
+in calculating their Ohio AGI. Therefore, they are not
+entitled to the joint filing credit.
+Please include a separate statement listing the qualify-
+ing income for each spouse. See R.C. 5747.05(E).
+Line 12 – Earned Income Credit
+Your nonrefundable Ohio earned income credit (EIC)
+equals 30% of your federal EIC (federal 1040 and 1040-
+SR, line 27a). See R.C. 5747.71.
+Line 13 – Home School Expenses Credit
+To qualify, you must pay for “educational expenses” for
+your qualifying student who is home schooled in Ohio.
+The credit equals the lesser of $250 per qualifying stu-
+dent or the amount you paid for educational expenses.
+"Educational expenses" includes books, subscriptions,
+school supplies, supplementary materials, computer
+software, or applications used directly for home
+education.
+“Educational expenses” does not include expenses
+or fees for computers or similar electronic devices or
+accessories.
+Important: Only expenses for students who are exempt
+from compulsory attendance law for the purpose of
+home education qualify for this credit.
+20% of line 11
+15% of line 11
+10% of line 11
+5% of line 11
+Credit
+(max $650)MAGI less exemptions
+0 - $25,000
+$25,001 - $50,000
+$50,001 - $75,000
+$75,001 - $499,999
+35DRAFT
+SUBJECT TO CHANGE
+UNTIL JANUARY 2027
+
+--- PDF page 36 of 72 ---
+
+2026 Ohio Schedule of Credits
+For more information, see tax.ohio.gov/credits. See
+also R.C. 5747.72.
+Line 14 – Scholarship Donation Credit
+To qualify, you must make a monetary donation
+directly to an eligible scholarship granting organization
+(SGO). The credit equals the lesser of $750 or the total
+amount you donated to SGOs during the tax year. If you
+are filing a joint return and both you and your spouse
+make eligible donations, each of you can claim this
+credit (up to $1,500 total).
+You may also include amounts donated in 2027, prior
+to April 16. However, the same contribution cannot
+be used to claim the credit in two different tax years.
+You may also qualify if a pass-through entity, in which
+you have ownership interest, made a monetary
+donation to an eligible SGO. You may claim your
+proportionate or distributive share of the credit to the
+extent it does not exceed $750 per investor.
+For a list of eligible SGOs, see tax.ohio.gov/SGO. See
+also R.C. 5747.73.
+Line 15 – Nonchartered, Nonpublic School Tuition
+Credit
+To qualify, you must pay tuition for your dependent(s)
+to an eligible nonchartered, nonpublic school (K-12)
+that has been approved by the Ohio Department of
+Education. For a list of approved schools, see tax.ohio.
+gov/credits.
+The credit equals the lesser of the total tuition paid for
+all dependents or:
+● $1,000 if your federal AGI is less than $50,000; OR
+● $1,500 if your federal AGI is $50,000 and above.
+Only one credit can be claimed per return, regardless
+of your filing status.
+See R.C. 5747.75.
+Line 16 - Credit for Work-Based Learning Experiences
+This credit is granted by the Ohio Department of
+Education (ODE). To claim the credit, you must attach
+a copy of the certificate from ODE that indicates the
+amount of the credit and the tax year for which the
+credit is awarded. Additionally, if this credit is based
+on your ownership of a pass-through entity that holds
+the certificate, you must also include documentation
+showing your portion of the credit.
+For more information about the requirements for this
+credit, visit education.ohio.gov. See R.C. 5747.057.
+Line 17 – Ohio Adoption Credit Carryforward
+The Ohio adoption credit was repealed and is no longer
+available. However, this nonrefundable credit had a
+five-year carryforward. Therefore, you may continue
+to claim any unused credit for the five-year period or
+until it is fully utilized, whichever is earlier.
+See former R.C. 5747.37, repealed in 2023 Am. Sub.
+H.B. No. 45.
+Line 18 – Nonrefundable Job Retention Credit
+This credit is granted by the Ohio Department of
+Development (ODOD). To claim the credit, you must
+attach a copy of the certificate from ODOD that indicates
+the amount of the credit and the tax year for which the
+credit is awarded. Additionally, if this credit is based
+on your ownership of a pass-through entity that holds
+the certificate, you must also include documentation
+showing your portion of the credit. To the extent this
+credit exceeds your tax liability, any remaining balance
+can be carried forward up to three years.
+For more information about the requirements for this
+credit, visit development.ohio.gov, or call 1-800-848-
+1300. See R.C. 122.171(B) and 5747.058(B).
+Line 19 – Credit for New Employees in an Enterprise
+Zone
+This credit is granted by the Ohio Department of Devel-
+opment (ODOD). To claim the credit, you must attach
+a copy of the certificate from ODOD that indicates the
+amount of the credit and the tax year for which the
+credit is awarded. Additionally, if this credit is based
+on your ownership of a pass-through entity that holds
+the certificate, you must also include documentation
+showing your portion of the credit. To the extent this
+credit exceeds your tax liability, any remaining balance
+can be carried forward up to three years.
+For more information about the requirements for this
+credit, visit development.ohio.gov, or call 1-800-848-
+1300. See R.C. 5709.66(B)(1).
+Line 20 - Credit for the Beginning Farmers Financial
+Management Program
+This credit is granted by the Ohio Department of Ag-
+riculture (ODA). To claim the credit, you must attach
+a copy of the certificate from ODA that indicates the
+36DRAFT
+SUBJECT TO CHANGE
+UNTIL JANUARY 2027
+
+--- PDF page 37 of 72 ---
+
+2026 Ohio Schedule of Credits
+amount of the credit and the tax year for which the
+credit is awarded. To the extent this credit exceeds
+your tax liability, any remaining balance can be carried
+forward up to three years.
+For more information about the requirements for
+this credit, visit agri.ohio.gov. See R.C. 901.61(E) and
+5747.77(B).
+Line 21 - Credit for Commercial Vehicle Operator
+Training Expenses
+This credit is granted by the Ohio Department of Devel-
+opment (ODOD). To claim the credit, you must attach
+a copy of the certificate from ODOD that indicates the
+amount of the credit and the tax year for which the
+credit is awarded. Additionally, if this credit is based
+on your ownership of a pass-through entity that holds
+the certificate, you must also include documentation
+showing your portion of the credit. To the extent this
+credit exceeds your tax liability, any remaining balance
+can be carried forward up to five years.
+This credit cannot be claimed based on the amount
+of estimated tax credit-eligible training expenses ap-
+proved by ODOD prior to the application for the credit.
+For more information about the requirements for this
+credit, visit development.ohio.gov, or call 1-800-848-
+1300. See R.C. 5747.82.
+Line 22 – Welcome Home Ohio Credit
+This credit is granted by the Ohio Department of Devel-
+opment (ODOD). To claim the credit, you must attach
+a copy of the certificate from ODOD that indicates the
+amount of the credit and the tax year for which the
+credit is awarded. Additionally, if this credit is based
+on your ownership of a pass-through entity that holds
+the certificate, you must also include documentation
+showing your portion of the credit. To the extent this
+credit exceeds your tax liability, any remaining balance
+can be carried forward up to five years.
+For more information about the requirements for this
+credit, visit development.ohio.gov, or call 1-800-848-
+1300. See R.C. 122.633.
+Line 23 – Credit for Transformational Mixed-Use
+Development
+This credit is granted by the Ohio Department of Devel-
+opment (ODOD). To claim this credit, you must attach
+a copy of the certificate from ODOD that indicates the
+amount of credit and the tax year for which the credit
+is awarded. Additionally, if this credit is based on your
+ownership of a pass-through entity that holds the cer-
+tificate, you must also include documentation showing
+your portion of the credit. To the extent that this credit
+exceeds your tax liability, any remaining balance can be
+carried forward up to five years.
+For more information about the requirements for
+this credit, visit development.ohio.gov, or call
+1-800-848-1300. See R.C. 122.09 and 5747.87.
+Line 24 – Credit for Sale/Rental of Agricultural Assets
+to Beginning Farmers
+This credit is granted by the Ohio Department of Ag-
+riculture (ODA). To claim the credit, you must attach
+a copy of the certificate from ODA that indicates the
+amount of the credit and the tax year for which the
+credit is awarded. Additionally, if this credit is based
+on your ownership of a pass-through entity that holds
+the certificate, you must also include documentation
+showing your portion of the credit. To the extent this
+credit exceeds your tax liability, any remaining balance
+can be carried forward up to seven years.
+For more information about the requirements for this
+credit, visit agri.ohio.gov. See R.C. 901.61(D) and
+5747.77(A).
+Line 25 – Grape Production Credit
+To qualify, you must be engaged in the business of
+producing grapes and purchase qualifying property
+during the tax year. "Qualifying property" means any
+property, plant, or equipment used to produce grapes
+in Ohio.
+The credit equals 10% of the cost of purchasing and
+installing or constructing the qualifying property. If
+the producer is a pass-through entity, each investor
+in the pass-through entity may claim a proportionate
+share of the credit.
+To the extent this credit exceeds your tax liability, any
+remaining balance can be carried forward up to seven
+years. The credit is subject to recapture if the taxpayer
+disposes of the property or ceases to use it as qualifying
+property within seven years of placing it in operation.
+See R.C. 5747.28.
+37DRAFT
+SUBJECT TO CHANGE
+UNTIL JANUARY 2027
+
+--- PDF page 38 of 72 ---
+
+2026 Ohio Schedule of Credits
+Line 26 – InvestOhio Credit
+This credit is granted by the Ohio Department of
+Development (ODOD). To claim the credit, you
+must attach a copy of the certificate from ODOD
+that indicates the amount of the credit and the tax
+year for which the credit is awarded. Additionally,
+if this credit is based on your ownership of a pass-
+through entity that holds the certificate, you must
+also include documentation showing your portion
+of the credit. To the extent this credit exceeds your
+tax liability, any remaining balance can be carried
+forward up to seven years.
+For more information about the requirements for this
+credit, visit development.ohio.gov, or call 1-800-848-
+1300. See R.C. 5747.81.
+Line 27 - Lead Abatement Credit
+This credit is granted by the Ohio Department of Health
+(ODH). To claim this credit, you must attach a copy of the
+certificate from ODH that indicates the amount of the
+credit and the tax year for which the credit is based. To the
+extent this credit exceeds your tax liability, any remaining
+balance can be carried forward up to seven years.
+For more information about the requirements for this
+credit, visit odh.ohio.gov. See R.C. 5747.26.
+Line 28 – Opportunity Zone Investment Credit
+This credit is granted by the Ohio Department of Devel-
+opment (ODOD). To claim this credit, you must attach
+a copy of the certificate from ODOD that indicates the
+amount of the credit and the tax year for which the
+credit is awarded. Additionally, if this credit is based
+on your ownership of a pass-through entity that holds
+the certificate, you must also include documentation
+showing your portion of the credit. To the extent this
+credit exceeds your tax liability, any remaining balance
+can be carried forward up to five years.
+For more information about the requirements for this
+credit, visit development.ohio.gov, or call 1-800-848-
+1300. See R.C. 122.84.
+Line 29 – Technology Investment Credit Carryforward
+Effective Sept. 29, 2013, the technology invest-
+ment credit was repealed, and thus is no longer
+available. However, this nonrefundable credit
+had a 15-year carryforward. Therefore, you may
+continue to claim any unused credit for the 15-
+year period or until it is fully utilized, whichever is
+earlier. See R.C. 122.152 and former R.C. 5747.33.
+Line 30 – Enterprise Zone Day Care and Training
+Credit
+This credit is granted by the Ohio Department of Devel-
+opment (ODOD). To claim the credit, you must attach
+a copy of the certificate from ODOD that indicates the
+amount of the credit and the tax year for which the
+credit is awarded. Additionally, if this credit is based
+on your ownership of a pass-through entity that holds
+the certificate, you must also include documentation
+showing your portion of the credit. To the extent this
+credit exceeds your tax liability, any remaining balance
+can be carried forward until fully utilized.
+For more information about the requirements for this
+credit, visit development.ohio.gov, or call 1-800-848-
+1300. See R.C. 5709.65(A)(4) and (5).
+Line 31 – Research and Development Credit
+This credit is granted by the Ohio Department of Devel-
+opment (ODOD). To claim the credit, you must attach
+a copy of the certificate from ODOD that indicates the
+amount of the credit and the tax year for which the
+credit is awarded. Additionally, if this credit is based
+on your ownership of a pass-through entity that holds
+the certificate, you must also include documentation
+showing your portion of the credit. To the extent this
+credit exceeds your tax liability, any remaining balance
+can be carried forward until fully utilized.
+For more information about the requirements for this
+credit, visit development.ohio.gov, or call 1-800-848-
+1300. See R.C. 166.21 and 5747.331.
+Line 32 – Nonrefundable Ohio Historic Preservation
+Credit
+This credit is granted by the Ohio Department of De-
+velopment (ODOD). To claim the credit, you must at-
+tach a copy of the certificate from ODOD that indicates
+the amount of the credit and the tax year for which the
+credit is awarded. Additionally, if this credit is based
+on your ownership of a pass-through entity that holds
+the certificate, you must also include documentation
+showing your portion of the credit. To the extent this
+credit exceeds your tax liability, any remaining balance
+can be carried forward up to five years.
+38DRAFT
+SUBJECT TO CHANGE
+UNTIL JANUARY 2027
+
+--- PDF page 39 of 72 ---
+
+If the credit is $3,000,000 or less, it may instead be
+taken as a refundable credit (Ohio Schedule of Credits,
+line 40).
+For more information about the requirements for this
+credit, visit development.ohio.gov, or call 1-800-848-
+1300. See R.C. 149.311 and 5747.76(D).
+Line 33 - Ohio Low-Income Housing Credit
+This credit is granted by the Ohio Housing Finance
+Agency (OHFA). To claim the credit, you must attach a
+copy of the credit certificate from OHFA that indicates
+the annual amount of the credit and the period for
+which the credit is awarded. If available, include a copy
+of the report from the designated reporter that indicates
+the amount of the annual credit allocated to you. The
+credit cannot be claimed unless you are included on
+this report. To the extent this credit exceeds your tax
+liability, any remaining balance can be carried forward
+up to five years.
+For more information about the requirements for this
+credit, visit ohiohome.org or call 1-888-362-6432. See
+R.C. 175.16 and 5747.83.
+Line 34 - Affordable Single-Family Housing Credit
+This credit is granted by the Ohio Housing Finance
+Agency (OHFA). To claim the credit, you must attach a
+copy of the credit certificate from OHFA that indicates
+the annual amount of the credit and the period for
+which the credit is awarded. If available, include a
+copy of the report from the designated reporter that
+indicates the amount of the annual credit allocated
+to you. The credit cannot be claimed unless you
+are included on this report. To the extent this credit
+exceeds your tax liability, any remaining balance can
+be carried forward up to five years.
+For more information about the requirements for this
+credit, visit ohiohome.org or call 1-888-362-6432. See
+R.C. 175.17 and 5747.84.
+Residency Credits
+To determine your residency status, see pages 15-16
+as well as tax.ohio.gov/residency.
+Line 37 – Nonresident Credit
+Only income earned while a nonresident of Ohio is
+eligible for this credit. Full-year Ohio residents are not
+entitled to this credit.
+Note: You cannot claim both the nonresident credit
+and the resident credit for the same income.
+To calculate this credit, you must use form IT NRC. See
+pages 41-46 for the IT NRC instructions.
+See R.C. 5747.05(A) and Ohio Adm. Code 5703-7-03.
+Line 38 – Resident Credit
+The credit equals the lesser of the income taxes paid
+to another state or the District of Columbia, or the
+portion of your Ohio tax liability attributable to income
+taxed by another state. Full-year nonresidents are not
+entitled to this credit.
+Note: You cannot claim both the nonresident credit
+and the resident credit for the same income
+To calculate this credit, you must use form IT RC. See
+page 47 for the IT RC instructions.
+See R.C. 5747.05(B) and Ohio Adm. Code 5703-7-03.
+Refundable Credits
+If you received an Ohio IT K-1 from a pass-through entity
+that includes one or more of the credits listed in this
+section, include a copy of the IT K-1 with your return.
+Line 40 – Refundable Ohio Historic Preservation
+Credit
+This credit is granted by the Ohio Department of
+Development (ODOD). To claim the credit, you must
+attach a copy of the certificate from ODOD that indicates
+the amount of the credit and the tax year for which the
+credit is awarded. Additionally, if this credit is based
+on your ownership of a pass-through entity that holds
+the certificate, you must also include documentation
+showing your portion of the credit.
+This amount, up to $3,000,000, can be refunded to
+the extent that it exceeds your total Ohio tax liability.
+If the credit exceeds $3,000,000, it must be taken as a
+nonrefundable credit (Ohio Schedule of Credits, line 32).
+For more information about the requirements for this
+credit, visit development.ohio.gov, or call 1-800-848-
+1300. See R.C. 5747.76.
+Line 41 – Refundable Job Creation Credit
+These credits are granted by the Ohio Department
+of Development (ODOD). To claim the credit, you
+must attach a copy of the certificate from ODOD
+2026 Ohio Schedule of Credits 39DRAFT
+SUBJECT TO CHANGE
+UNTIL JANUARY 2027
+
+--- PDF page 40 of 72 ---
+
+that indicates the amount of the credit and the tax
+year for which the credit is awarded. Additionally,
+if this credit is based on your ownership of a pass-
+through entity that holds the certificate, you must
+also include documentation showing your portion
+of the credit. This amount can be refunded to the
+extent that it exceeds your total Ohio tax liability.
+For more information about the requirements for this
+credit, visit development.ohio.gov, or call 1-800-848-
+1300. See R.C. 5747.058(A) and 122.17.
+Line 42 – Refundable Job Retention Credit
+These credits are granted by the Ohio Department
+of Development (ODOD). To claim the credit, you
+must attach a copy of the certificate from ODOD
+that indicates the amount of the credit and the tax
+year for which the credit is awarded. Additionally,
+if this credit is based on your ownership of a pass-
+through entity that holds the certificate, you must
+also include documentation showing your portion
+of the credit. This amount can be refunded to the
+extent that it exceeds your total Ohio tax liability.
+For more information about the requirements for this
+credit, visit development.ohio.gov, or call 1-800-848-
+1300. See R.C. 5747.058(A) and 122.17.
+Line 43 – Pass-Through Entity Credit
+This credit is granted by the Ohio Department of
+Development (ODOD). To claim the credit, you must
+attach a copy of the certificate from ODOD that
+indicates the amount of the credit and the tax year
+for which the credit is awarded. Additionally, if this
+credit is based on your ownership of a pass-through
+entity that holds the certificate, you must also include
+documentation showing your portion of the credit. This
+amount can be refunded to the extent that it exceeds
+your total Ohio tax liability.
+For more information about the requirements for this
+credit, visit development.ohio.gov, or call 1-800-848-
+1300. See R.C. 5747.058(A) and former R.C. 122.171(B).
+Line 44 – Motion Picture and Broadway Theatrical
+Production Credit
+This credit is granted by the Ohio Department of
+Development (ODOD). To claim the credit, you must
+attach a copy of the certificate from ODOD that
+indicates the amount of the credit and the tax year
+for which the credit is awarded. Additionally, if this
+credit is based on your ownership of a pass-through
+entity that holds the certificate, you must also include
+documentation showing your portion of the credit. This
+amount can be refunded to the extent that it exceeds
+your total Ohio tax liability.
+For more information about the requirements for this
+credit, visit development.ohio.gov, or call 1-800-848-
+1300. See R.C. 5747.66.
+Line 45 – Venture Capital Credit
+This credit is granted by the Ohio Venture Capital
+Authority. To claim the credit, you must attach a copy
+of the certificate that indicates the amount of the
+credit and the tax year for which the credit is awarded.
+Additionally, if this credit is based on your ownership
+of a pass-through entity that holds the certificate,
+you must also include documentation showing your
+portion of the credit. This amount can be refunded to
+the extent that it exceeds your total Ohio tax liability.
+See R.C. 5747.80.
+2026 Ohio Schedule of Credits40DRAFT
+SUBJECT TO CHANGE
+UNTIL JANUARY 2027
+
+--- PDF page 41 of 72 ---
+
+IT NRC - Ohio Nonresident Credit Calculation
+Individuals must use the IT NRC to calculate the
+nonresident portion of their Ohio adjusted gross income
+(AGI), which is used to calculate the Ohio nonresident
+credit. Include this form with your Ohio IT 1040 and
+retain a copy for your records.
+Generally, only Ohio part-year residents and full-year
+nonresidents should use this form. However, a full-year
+resident who jointly files with a nonresident or part-year
+resident must include all income in Column B, even if
+it is not Ohio-sourced. Part-year residents should enter
+the dates that they resided in Ohio during the tax year.
+Note: You cannot claim both the nonresident credit
+and the resident credit for the same income.
+For more information, see tax.ohio.gov/residencycredits.
+Section I – Nonresident Credit Calculation
+All Ohio part-year residents and full-year nonresidents
+must complete Part A and Part C. Only Ohio part-year
+residents must complete Part B.
+Except for line 5, list only non-business income
+amounts in Column B. All Ohio business income should
+be listed on line 5 after completing Sections II and III.
+Line 1 – Compensation and Guaranteed Payments
+Enter compensation (e.g. wages, salaries, tips) in
+Column B paid to you:
+● While you were an Ohio resident; OR
+● For services performed in Ohio while you were a
+nonresident.
+A nonresident must allocate compensation using either:
+● The location of the specific services generating the
+compensation; OR
+● The ratio of days worked in Ohio to total days worked.
+Also enter guaranteed payments in Column B paid to you
+while you were an Ohio resident.
+Do not enter in Column B any compensation deducted
+on lines 17, 24, 35, 36 or 41 of the Ohio Schedule of
+Adjustments.
+Note: Compensation and guaranteed payments
+reclassified as business income under Ohio law should
+be included on line 5 of this form. See pages 13-14 for
+more information.
+For more information, see the FAQs at tax.ohio.gov/
+faq-Allocation. See also R.C. 5747.20(A) and (B)(1), and
+Hillenmeyer v. Cleveland Bd. of Rev., 2015-Ohio-1623.
+Line 2 – Nonbusiness Capital Gain/Loss
+Enter capital gains and/or losses in Column B that:
+● Were received while an Ohio resident;
+● Resulted from the transfer of real property located
+in Ohio; OR
+● Resulted from the transfer of tangible personal
+property that, when transferred, was located in Ohio.
+See R.C. 5747.20(A) and (B)(2).
+Line 3 – Nonbusiness Rents and Royalties
+Enter rents and royalties in Column B that were
+received or derived:
+● While you were an Ohio resident;
+● From real property located in Ohio;
+● From tangible personal property to the extent
+utilized in Ohio; OR
+● From patents or copyrights to the extent they were
+utilized in Ohio.
+Ohio law defines when tangible personal property,
+patents, and copyrights are "utilized in Ohio."
+See R.C. 5747.20(A), (B)(3) and (B)(4).
+Line 4 – Lottery, Casino, and Sports Gaming Winnings
+Enter lottery prizes and casino or sports gaming
+winnings in Column B that were:
+● Received while you were an Ohio resident;
+● Paid by the Ohio lottery commission;
+● Paid by a casino located in Ohio; OR
+● Paid for sports gaming conducted in Ohio.
+Also enter any income from the sale of a lottery prize
+issued by the Ohio lottery commission.
+See R.C. 5747.20(A), (B)(5) and (B)(7).
+Line 7 – Net Additions From Ohio Schedule of
+Adjustments
+Enter only the portions of the Ohio Schedule of
+Adjustments additions that were:
+● Paid or accrued while you were an Ohio resident; OR
+● Related to Ohio activities.
+2026 Ohio IT NRC 41DRAFT
+SUBJECT TO CHANGE
+UNTIL JANUARY 2027
+
+--- PDF page 42 of 72 ---
+
+2026 Ohio IT NRC
+Do not enter any amount reported on line 10 of the
+Ohio Schedule of Adjustments. Such amounts are
+already included in the calculation of line 6.
+See R.C. 5747.20(B)(6).
+Line 8 – Net Deductions From Ohio Schedule of
+Adjustments
+Enter only the portions of Ohio Schedule of Adjustments
+lines 21, 22, 23, 33, 34, 40, 42, 47, 48 and 49 that were:
+● Paid or accrued while you were an Ohio resident; OR
+● Related to Ohio activities.
+See R.C. 5747.20(B)(6).
+Line 10 – Nonbusiness Interest and Dividend
+Income
+Enter interest and dividends paid or accrued while you
+were an Ohio resident in Column B.
+Do not enter any interest or dividends deducted on
+lines 21, 29, or 48 of the Ohio Schedule of Adjustments.
+See R.C. 5747.20(B)(6).
+Line 11 – Pensions, Annuities and IRA Distributions
+Enter pension, annuities, and IRA distributions paid or
+accrued while you were an Ohio resident in Column B.
+Do not enter any pension, annuity, or IRA amounts
+deducted on lines 19, 20, 37, 45, or 46 of the Ohio
+Schedule of Adjustments.
+See R.C. 5747.20(B)(6).
+Line 12 – Unemployment Compensation
+Enter unemployment compensation paid or accrued
+while you were an Ohio resident in Column B. See R.C.
+5747.20(B)(6).
+Line 13 – Other Nonbusiness Income
+Enter other nonbusiness income reported on your
+federal return, and paid or accrued while you were an
+Ohio resident, in Column B.
+Do not enter any amounts deducted on lines 18, 21,
+31, or 32 of the Ohio Schedule of Adjustments.
+See R.C. 5747.20(B)(6).
+Line 14 – Federal Deductions
+Enter the portion of your federal "above-the-line"
+deductions paid or accrued while you were an Ohio
+resident in Column B. See R.C. 5747.20(B)(6).
+Section II – Ohio Business Income
+List every sole proprietorship or pass-through entity
+in which you held an ownership interest during the
+tax year. If you have more than 20 businesses, include
+additional copies of page 2, with only lines 1-20
+completed. Total the amounts in each column of any
+additional pages on line 21.
+For each business, enter:
+● The total business income included on your federal
+return in Column A;
+● The Ohio depreciation adjustment in Column B (from
+Section III, line 24);
+● The Ohio apportioned income in Column C (from
+Section III, line 20).
+Each column is independently calculated for each
+business. Column A is not a total of Columns B and C.
+If you have an Ohio IT K-1 for a business, you must
+still list that business and check the “IT K-1” box.
+Additionally, you must enter:
+●The total business income included on your federal
+return in Column A;
+● The Ohio depreciation adjustment in Column B (from
+Ohio IT K-1, the Ohio portion of line 2c);
+● The Ohio apportioned income in Column C (from
+Ohio IT K-1, the Ohio portion of line 2a plus 2b).
+You must complete Section III, even if you received
+an IT K-1 from the entity, if the IT K-1 depreciation
+worksheet includes amounts not added back on your
+previous Ohio income tax returns.
+Line 22 – Column Totals
+Column A: This is the total of all business income
+reported on your federal return.
+Column B: This is the total of all Ohio apportioned de-
+preciation adjustments. The total may be a positive or
+negative number. Enter this amount on Section I, line 6.
+Column C: This is the total of all Ohio apportioned
+business income. It may be positive or negative. If
+the amount is positive, complete lines 23 and 24.
+Otherwise, enter the amount on Section I, line 5.
+42DRAFT
+SUBJECT TO CHANGE
+UNTIL JANUARY 2027

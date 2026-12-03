@@ -1,0 +1,19 @@
+Title: ACS 2025 one-year B25064 state rows
+URL: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25064.dat
+Fetched: 2026-12-02
+SHA-256 of the original: 64d6cb88fb9760c558f4255e27e722cf2fccd3b901a062a7155849f460627886
+Extraction: original header and Midwest 040 state rows, pipe delimited; no values transformed.
+
+GEO_ID|B25064_E001|B25064_M001
+0400000US17|1419|17
+0400000US18|1187|12
+0400000US19|1026|18
+0400000US20|1134|15
+0400000US26|1220|11
+0400000US27|1357|17
+0400000US29|1142|15
+0400000US31|1194|20
+0400000US38|1071|32
+0400000US39|1155|9
+0400000US46|1089|33
+0400000US55|1219|12

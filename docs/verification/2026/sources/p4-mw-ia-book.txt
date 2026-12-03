@@ -1,0 +1,1157 @@
+Title: 2025 Expanded Instructions
+URL: https://revenue.iowa.gov/media/4435/download?inline=
+Fetched: 2026-12-02
+SHA-256 of the original: e7cf068dbcafb5319afa6efbebde5120d8850811d4ff4d66654e1ba5687af343
+Publication date modified: 2026-03-30
+PDF pages: 3-10,14-20,37-47 of 99
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 99 ---
+
+What’s New for 2025
+Before You Begin
+Prior to completing the IA 1040, complete either the federal 1040 or 1040-SR. The federal form must be
+completed even if there is no federal filing requirement, for purposes of completing the IA 1040. Also, note that
+the line references are the same on the federal 1040 and 1040-SR.
+Rounding off to Whole Dollars: You can round off cents to whole dollars on your return and schedules. If you do
+round to whole dollars, you must round all amounts. To round, drop amounts under 50 cents and increase
+amounts from 50 to 99 cents to the next dollar. For example, $1.39 becomes $1 and $2.50 becomes $3. If you
+have to add two or more amounts to figure the amount to enter on a line, include cents when adding the
+amounts and round off only the total. If you are entering amounts that include cents, make sure to include the
+decimal point. If the Department needs to adjust your tax return, the adjustment will be calculated to the cent.
+Rounding of IA 148 credits: The Department cannot allow IA 148 credits for more than what is calculated or
+awarded. If your software does not allow the calculation of tax credits to the cent, the processing of your return
+may be delayed if the credit is rounded up to a higher amount than what is specifically allowed or awarded.
+Line 1f: The new federal “Enhanced Deduction for Seniors” has been added to the IA 1040. This line does not
+directly affect the calculation of Iowa taxable income as the deduction is already included in your federal taxable
+income. However, for Iowa purposes this deduction is considered a personal exemption that must be added back
+when calculating the low-income exemption (filing thresholds), alternate tax, tax reduction, or taxable income for
+purposes of the health insurance deduction; and has been added to the IA 1040 for this purpose.
+Line 5: Iowa now has a flat tax rate of 3.8%.
+Line 6: A lump-sum amount received from a governmental or other pension or retirement plan, including defined
+benefit or defined contribution plans, annuities, individual retirement accounts, plans maintained or contributed
+to by an employer, or maintained or contributed to by a self-employed person as an employer, and deferred
+compensation plans or any earnings attributable to a deferred compensation plan is not subject to Iowa
+lump-sum tax if the recipient is disabled, fifty-five years of age or older, or is the surviving spouse of an individual
+or is a survivor having an insurable interest in an individual who would have qualified.
+Iowa Modifications (Schedule 1)
+● College Savings Iowa or Iowa Advisor 529 Education Savings Plan: Beginning in tax year 2025, include
+any amounts contributed to a college savings Iowa account or Iowa Advisor 529 Education Savings Plan
+up to $5,800 per beneficiary on Schedule 1, line 14.
+● Income from a farm tenancy agreement: Beginning in tax year 2025, include the net income from a
+farm tenancy agreement that qualifies for the exclusion on Schedule 1, line 18.
+UPCOMING FOR 2026:
+Threshold for estimated tax payments: Starting with tax year 2026, the tax threshold for when an individual is
+required to make estimated tax payments has been raised from $200 to $1000. See 2026 IA 1040ES Iowa
+Individual Estimated Income Tax Instructions (45-009) for more information on estimated tax payments for 2026.
+3
+
+--- PDF page 4 of 99 ---
+
+Step 1
+Before You Begin
+Step: 1
+Step Subject: Name and Address
+Prior to completing the IA 1040, complete either the federal 1040 or 1040-SR. The federal form must be
+completed even if there is no federal filing requirement, for purposes of completing the IA 1040. Also, note
+that the line references are the same on the federal 1040 and 1040-SR.
+Make sure you have all W-2s, 1099s, and other tax documents needed to prepare your return, including your
+completed federal 1040.
+You will need to complete the IA 1040 through line 4 in order to determine if you have an Iowa filing
+requirement or not.
+Important: Enter your Social Security Number(s) in the appropriate boxes on the form. Otherwise, we may be
+unable to process your return.
+The Iowa Department of Revenue may require proof of any item listed on a return or schedule.
+Filing Period
+If your federal filing period is other than calendar year 2025, enter the beginning and ending dates of your
+federal fiscal tax year on the line provided above the name and address boxes on the return.
+Name and Mailing Address
+Enter your name and current mailing address on the tax return. If using a foreign mailing address, include the
+foreign city, country, and postal code in place of the domestic city, state, ZIP.
+Provide the Department with your updated address if you move after your return is filed.
+Did you know? You can log into GovConnectIowa to change your individual income account address online.
+Otherwise, complete the Iowa Change of Address (92-032) and either mail or fax it to the Department. If any
+information is incomplete or illegible, the form will be returned.
+County
+Enter the number of the county you lived in as of December 31, 2025. If you do not know your county number,
+view a list of districts by county and number.
+● Nonresidents and part-year residents who moved out of Iowa before December 31, 2025, should enter
+"00" as your county number.
+● Part-year residents who moved into Iowa should enter the number of the Iowa county in which you
+lived on December 31, 2025.
+● Servicemembers should enter the county number of their Iowa residence, even if the servicemember is
+not physically present in Iowa on the last day of the tax year.
+School District Number
+Enter the district in which you lived on December 31, 2025. View a list of districts by county and number. This
+is not necessarily the district where your children attended school. Even if you do not have children, you must
+enter this number.
+4
+
+--- PDF page 5 of 99 ---
+
+Other possible resources to identify your school district information include:
+● Your voter registration card
+● Search “school surtax” from the Iowa Tax Mapper
+● Your county assessor’s website
+Nonresidents, Part-Year Residents, and Servicemembers
+● Nonresidents: Those who did not live in Iowa at all during 2025 should enter "0000" for the school
+district number. You are not subject to school district surtax on line 19.
+● Part-year residents who moved into Iowa should enter the Iowa school district in which you lived on
+the last day of 2025. You may be subject to school district surtax on line 19.
+● Part-year residents who moved out of Iowa before December 31, 2025, should enter "9999." You are
+not subject to school district surtax on line 19.
+● Servicemembers should enter the school district number of their Iowa residence, even if the
+servicemember is not physically present in Iowa on the last day of the tax year. You may be subject to
+school district surtax on line 19.
+Foreign Currency
+Taxpayers who are paid in foreign currency must convert the currency to U.S. dollars as required for federal tax
+purposes.
+Who Must File?
+You must file an Iowa return if... you were a resident or part-year resident of Iowa in 2025 and meet any of the
+following requirements. Nonresidents, see items f. and g.
+The following items must be added for the taxpayer (and spouse, if applicable) to determine if there is a filing
+requirement:
+● Iowa taxable income from IA 1040, line 4
+● Standard deduction or itemized deductions from IA 1040, line 1d not to exceed the amount included in
+IA 1040, line 2.
+● Personal exemption allowed for federal purposes from federal Schedule 1-A, line 37
+● Qualified business income deduction from IA 1040, line 1e
+● Any amount of lump-sum tax distributions of taxable income
+● Carryover of net operating loss claimed on the IA 1040 Schedule 1, line 17
+Married couples filing jointly: Incomes of both spouses must be included when determining who must file.
+a. You are using filing status single or married filing separately and the total of the lines listed above is
+more than $9,000. ($24,000 if 65 or older on 12/31/25)
+b. You are using filing status married filing jointly, head of household, or qualifying surviving spouse, and
+the total of the lines listed above is more than $13,500. ($32,000 if you or your spouse was 65 or older
+on 12/31/25)
+c. You were claimed as a dependent on another person’s Iowa return and had Iowa taxable income (IA
+1040, line 4) of $5,000 or more.
+NOTE: You do not need to add the items listed above to IA 1040, line 4 in determination of this filing
+requirement.
+d. You were in the military service with Iowa shown as your legal residence even though stationed outside
+of Iowa unless you are below the income thresholds above. For information about military spouses, see
+Tax Responsibilities of Military Personnel.
+5
+
+--- PDF page 6 of 99 ---
+
+e. You were subject to Iowa lump-sum tax.
+f. You were a nonresident or part-year resident and your Iowa-source net income IA 126, line 27, (pdf)
+was $1,000 or more, unless below the income thresholds above. In the case of married nonresidents,
+the spouses' combined income is used to determine if their income is high enough to require them to
+file an Iowa return. To understand “Iowa-source income,” see the instructions for IA 126, lines 1
+through 27. Common examples of Iowa-source income include:
+■ Wages earned in Iowa
+■ Income from Iowa property
+■ Rental income
+■ Capital gain on the sale of property
+■ Farming income from Iowa farmland activities and land rent
+■ Self-employment income earned while working in Iowa
+■ Iowa unemployment benefits
+■ Iowa gambling winnings
+■ Income from an IA K-1 issued by pass-through entities, such as partnerships and S-corporations
+g. You were a nonresident or part-year resident and subject to Iowa lump-sum tax (even if Iowa-source
+net income is less than $1,000).
+NOTE: If you do not meet any of the above requirements but you had Iowa tax withheld and you wish to
+receive a refund, you must file an Iowa return.
+Conformity with the Internal Revenue Code
+For tax years beginning on or after January 1, 2023, the starting point for taxation is federal taxable income.
+Iowa has also adopted rolling conformity, meaning the state will automatically conform with any changes made
+to the Internal Revenue Code in the calculation of federal taxable income, except as specified by Iowa law.
+The calculation of Iowa taxable income is the same as the calculation for federal taxable income,with certain
+exceptions which are described in the income tax instructions. Examples of the differences between federal
+and Iowa taxable income include but are not limited to: depreciation for certain assets placed in service before
+tax year 2021, section 179 special election deductions, and the business interest expense limitation.
+6
+
+--- PDF page 7 of 99 ---
+
+Step 2
+Filing Status
+Step: 2
+Step Subject: Filing Status
+Your filing status on the Iowa return is the same filing status as on your federal return.
+Status 1. Single
+Check filing status 1 if you used the single filing status on your federal return. All single filers must answer the
+question, "Were you claimed as a dependent on another person's Iowa return?"
+If this question is not answered, you will be taxed as a dependent.
+Status 2. Married Filing Jointly
+Check filing status 2 if you used the married filing jointly status on your federal return.. Use the same filing status
+as your federal return, even if only one spouse had income from Iowa sources. Both spouses must sign the return.
+Joint and several liability Both spouses are jointly and severally liable for the total tax due on the return,
+except when one spouse is eligible for relief from joint and several liability under criteria established pursuant
+to section 6015 of the Internal Revenue Code.
+Spouse with debts If a spouse has outstanding debt that may be automatically paid (setoff) with your refund,
+be sure to read our Refunds May Be Used to Pay Debt information.
+Status 3. Married Filing Separately
+Check filing status 3 if you and your spouse filed separate federal tax returns. Use the same filing status as your
+federal return, even if only one spouse had income from Iowa sources. Write your spouse's name and Social
+Security Number in the spaces provided at the top of the return in Step 1. If you are claiming the low-income
+exemption or alternate tax calculation, write your spouse’s net income (for information on how to calculate the
+net income, see line 1g of the Alternate Tax Worksheet, 41-145) in the space provided in Step 2. The
+processing of refunds, alternate tax calculations, and low-income exemptions will be delayed without this
+information or supporting schedules. Taxpayers using filing status 3 may have to prorate (divide) certain items
+between them on the return. This information is included with instructions for each line of the return.
+Married taxpayers using filing status 3 must use the combined income of both spouses in determining
+eligibility for exemption from tax. If either spouse has a net operating loss that is carried back or forward, then
+the other spouse cannot use the low-income exemption. If the spouse with the net operating loss chooses not
+to carry the loss back or forward, then the other can claim the low-income exemption. A statement must be
+attached to the return saying that the spouse with the net operating loss will not carry it back or forward.
+Status 4. Head of Household
+Check filing status 4 if you are filing as head of household for federal income tax purposes. If you have a
+qualifying person (as defined by the Internal Revenue Service) living with you who you did not claim as a
+dependent on this return, enter the person's full legal name in Step 2.
+Status 5. Qualifying Surviving Spouse
+Check filing status 5 if you meet the federal filing requirements for qualifying surviving spouse. Enter the
+dependent’s information in Step 3. Enter the child’s full legal name in Step 2 if the qualifying person is a child
+but not your dependent.
+7
+
+--- PDF page 8 of 99 ---
+
+Step 3
+Exemption Credits
+Step: 3
+Step Subject: Exemption Credits
+a. Personal Credit
+If you are filing single (status 1), married filing separately (status 3), or qualifying surviving spouse (status 5),
+enter 1 in the Personal Credit space.
+If you are filing married filing jointly (status 2) or head of household (status 4), you are eligible for an extra
+credit and should enter 2 in the Personal Credit space.
+Add the number of personal credits and multiply by $40. Enter this amount on the line.
+Note to dependents filing their own returns: You may claim a $40 personal exemption credit even if you are
+claimed as a dependent on another person's Iowa return.
+b. Additional Personal Credit: 65 or older or blind
+If you were 65 or older on or before January 1, 2026, you may take an additional personal credit.
+If your spouse was 65 or older on or before January 1, 2026, and you are filing a joint return (status 2), you
+may take an additional personal credit for your spouse.
+If you were blind on December 31, 2025, you may take an additional personal credit.
+If your spouse was blind on December 31, 2025, and you are filing a joint return (status 2), you may take an
+additional personal credit for your spouse.
+Add the number of credits for 65 or older and blind and multiply by $20. Enter this amount on the line.
+c. Dependents: Consult IRS Publication 17 to learn who qualifies as a dependent.
+Enter the number of dependent children and other dependents you are claiming for federal income tax
+purposes. Add the number of dependent credits and multiply by $40. Enter this amount on the line.
+Federal tax law determines whether or not a person is a dependent. Consult IRS Publication 17 to learn who
+qualifies as a dependent. The IRS has guidelines that also determine which parent/guardian can claim a
+dependent when separate returns are filed (such as in the case of divorced parents). The Iowa tax law follows
+federal guidelines.
+d. Total
+Add the dollar amounts and enter on Step 3, line d and on line 8.
+Dependent(s)
+Enter the first name, last name, social security number, and relationship to you for each dependent claimed on
+the tax return. If you have more than four dependents, check the box and include a separate page listing any
+additional dependents with this return.
+Married Separate Filers:
+You must report the same dependents you claimed on your federal income tax return.
+8
+
+--- PDF page 9 of 99 ---
+
+Step 4
+Federal Total Income
+Line: 1
+Step: 4
+Step Subject: Taxable Income
+Line 1a: Federal total income.
+Enter federal total income as reported on federal 1040, line 9. If you were not required to file a federal return
+you must enter on line 1a the amount that would have been reported on federal 1040, line 9, if a return was
+required to be filed.
+Line 1b: Federal adjustments to income.
+Enter federal adjustments to income as reported on federal 1040, line 10.
+Line 1c: Federal adjusted gross income.
+Enter federal adjusted gross income as reported on federal 1040, line 11a.
+Line 1d: Standard deduction or itemized deductions.
+Enter the standard deduction or itemized deductions, if applicable, as reported on federal 1040, line 12e.
+This information may be needed for taxpayers who claim the low-income exemption, alternate tax calculation,
+tax reduction, or taxable income for purposes of the health insurance deduction.
+Line 1e: Qualified business income deduction.
+Enter the qualified business income deduction as reported on federal 1040, line 13a.
+This information may be needed for taxpayers who claim the low-income exemption, alternate tax calculation,
+tax reduction, or taxable income for purposes of the health insurance deduction.
+Line 1f: Enhanced Deduction for Seniors.
+Enter the enhanced deduction for seniors from federal 1040, Schedule 1-A, line 37.
+For Iowa purposes, this deduction is considered a personal exemption. This line does not directly affect the
+calculation of Iowa taxable income as the deduction is already included in your federal taxable income.
+However, for Iowa purposes this deduction must be added back when calculating the low-income exemption,
+alternate tax, tax reduction, or taxable income for purposes of the health insurance deduction; and has been
+added to the IA 1040 for this purpose.
+Federal Taxable Income
+Line: 2
+Step: 4
+Step Subject: Taxable Income
+Enter your federal taxable income as reported on federal 1040, line 15. If the amount of federal taxable income
+is zero, subtract the amount reported on IA 1040 lines 1d and 1e, and federal form 1040 line 13b from the
+amount reported on IA 1040, line 1c and report this amount (this amount can be negative).
+If you were not required to file a federal return you must enter on line 2 the amount that would have been
+reported on federal 1040, line 15, if a return was required to be filed. If the amount of federal taxable income
+9
+
+--- PDF page 10 of 99 ---
+
+would have been zero, subtract the amount reported on IA 1040 lines 1d and 1e, and federal form 1040 line
+13b from the amount reported on IA 1040, line 1c and report this amount (this amount can be negative).
+In other words, for either scenario above, if the calculation on federal form 1040 line 15 would have been a
+negative number if not for the limitation listed on the federal form to enter zero if the amount calculated for
+line 15 is zero or less, this negative number can be used for Iowa purposes only on IA 1040 Line 2.
+Net Iowa Modifications
+Line: 3
+Step: 4
+Step Subject: Taxable Income
+Enter amount from IA 1040, Schedule 1, line 21. This amount may be positive or negative.
+Schedule 1
+Schedule 1 is used to report Iowa modifications to federal taxable income. Amounts should only be reported if
+there is a difference between the federal and Iowa reportable amounts. Column A should be used to report
+additions to federal taxable income and Column B should be used to report subtractions from federal taxable
+income. Report all amounts on lines 1-12 (Column A or B) and 14-19 as a positive number. If line 21 is
+negative, enter as negative on the IA 1040, line 3.
+Iowa Taxable Income
+Line: 4
+Step: 4
+Step Subject: Taxable Income
+Add lines 2 and 3. Do not include lines 1a through 1f.
+Check the box only if using low-income exemption, alternate tax, or tax reduction. The box should not be
+checked if using the standard tax rate calculation from the Tax Calculation Worksheet, even if you used
+either worksheet to determine that the standard tax rate calculation was more beneficial.
+The following items must be added for the taxpayer (and spouse, if applicable) to determine if you qualify for
+low-income exemption, alternate tax, or tax reduction:
+1. Iowa taxable income from IA 1040, line 4
+2. Standard deduction or itemized deductions from IA 1040, line 1d not to exceed the amount that is
+included in IA 1040, line 2
+3. Personal exemption allowed for federal purposes from federal Schedule 1-A, line 37
+4. Qualified business income deduction from IA 1040, line 1e
+5. Any amount of lump-sum distribution separately taxed on federal form 4972
+6. Carryover of net operating loss claimed on the IA 1040 Schedule 1, line 17b
+10
+
+--- PDF page 14 of 99 ---
+
+Total Tax
+Line: 7
+Step: 5
+Step Subject: Tax, Non-refundable Credits, and Check-off Contributions
+Add lines 5 and 6.
+Taxpayers who had a distressed sale in 2025 and have included the gain in Iowa taxable income may be eligible
+to limit their tax to their net worth immediately prior to the distressed sale. If you qualify, limit the amount on
+line 7 to your net worth before the distressed sale and include an IA 6251B Balance Sheet or Statement of Net
+Worth (41-135).
+Total Exemption Credit
+Line: 8
+Step: 5
+Step Subject: Tax, Non-refundable Credits, and Check-off Contributions
+Enter the total exemption credit amount from IA 1040, Step 3, line d.
+Tuition and Textbook Credit (K-12 Only)
+Line: 9
+Step: 5
+Step Subject: Tax, Non-refundable Credits, and Check-off Contributions
+Taxpayers who have one or more dependents receiving private instruction in Iowa, as defined in section 422.12
+(also referred to as homeschooling), or attending kindergarten through 12th grade in an accredited Iowa
+school (under section 256.11, not operated for a profit, and adheres to the provisions of the U.S. Civil Rights
+Act of 1964) may take a credit for each dependent for amounts paid for tuition and textbooks.
+NOTE: Purchases made from Students First Educational Savings Account (ESA) funds authorized under Iowa
+Code section 257.11B are not eligible for the tuition and textbook credit.
+The credit amount is 25% of the first $2,000 of qualifying expenses paid for each dependent’s tuition and
+textbooks. In the case of divorced or separated parents, only the spouse claiming the dependent can claim the
+amounts paid by that spouse for that dependent’s tuition and textbooks. Qualifying expenses paid with 529
+account distributions may qualify for the tuition and textbook credit.
+Calculating the Credit
+Calculate the proper amount of expenses per dependent, not to exceed $2,000, and multiply the amount by
+25% (.25).
+Keep records of your calculation, showing the name of each dependent, school(s) attended or qualifications
+for private instruction, and an itemized list of qualifying expenses.
+Enter the total allowable credit on IA 1040, line 9.
+Example: Students Karlee and Kurt have qualifying expenses of $2,400 and $1,700 respectively. Their parents
+can take a credit of $500 (25% of $2,000 maximum) for Karlee and $425 (25% of $1,700) for Kurt, for a total
+credit of $925.
+Example: Student Stephen received Students First ESA funds of $7,635 in tax year 2025. Stephen’s parents paid
+total tuition to an accredited private school in Iowa of $9,000 for the tax year. They cannot claim a credit for
+14
+
+--- PDF page 15 of 99 ---
+
+the $7,635 in tuition expenses paid with ESA funds. They may claim a credit of $341.25 (25% of $1,365) for the
+$1,365 in out-of-pocket tuition expenses.
+Divorced or separated parents
+Only the parent claiming the dependent can claim the amounts paid by that parent for that dependent’s
+tuition and textbooks.
+Married Separate Filers:
+This credit must be taken by the spouse claiming the dependent. Any unused part of this credit cannot be used
+by the other spouse.
+Eligible & Ineligible Expenditures for the Iowa Tuition and Textbook Tax Credit
+Expense Eligible Expenditures Ineligible Expenditures
+Tuition
+Tuition for any K-12 school that is accredited or for
+competent private instruction as defined in Iowa Code
+section 299A.2.
+Any amount for food, lodging, or
+clothing or amounts paid relating to
+the teaching of religious tenets,
+doctrines or worship; amounts for
+tutoring not paid to a school
+Textbooks and
+Publications
+Textbooks and other instructional materials used in
+teaching subjects legally and commonly taught in
+Iowa's public elementary and secondary schools,
+including those needed for extracurricular activities
+(including fees for required textbooks and supplies);
+computers, if required
+Yearbooks or annuals; textbook fines
+Required Materials
+and Supplies Other
+Than Textbooks
+Pocket folders, spiral notebooks, pens, pencils,
+backpacks, rulers, calculators, flash drives and other
+items on a required supply list issued by the
+dependent’s school
+Items on a supply list that are optional
+Clothing
+Rental or purchase of “non-street” costumes for a play
+or special clothing for a concert not suitable for
+everyday wear; rental of prom dresses and tuxedos
+Clothes which can be used for street
+wear, such as T-shirts for
+extracurricular events; clothing for a
+play or concert that is suitable for
+everyday wear; purchase of prom
+dresses and tuxedos
+Driver's Education Fees paid for driver’s education
+Dues, Fees and
+Admissions
+Annual school fees; fees or dues paid for
+extracurricular activities; booster club dues (for
+dependent only); fees for athletics; activity ticket or
+admission for K-12 school or private instruction-related
+athletic, academic, music, or dramatic events and
+awards banquets or buffets; fees for a physical
+education event such as roller skating; advanced
+placement fees if paid to high school or private
+instructor; fees for homecoming, winter formal, prom,
+or similar events; fees required to park at the school
+and paid to the school
+Sports-related socials; special
+education programs like career
+conferences; special testing like SAT,
+PSAT, ACT and Iowa talent search tests;
+fees paid to K-12 schools for college
+credit or special programs at colleges
+and universities; advanced placement
+fees if paid to a college or a university;
+parking fines
+15
+
+--- PDF page 16 of 99 ---
+
+Materials for
+Extracurricular
+Activities
+Materials for extracurricular activities, such as sporting
+events, speech activities, musical or dramatic events,
+awards banquets, homecoming, prom, and other
+school or private instruction-related social events
+Class rings
+Music
+Rental of musical instruments for school or private
+instruction-related band; music / instrument lessons at
+a school or as part of private instruction; sheet music
+used in a school or as part of private instruction; music
+books and materials used in school or private
+instruction-related bands or orchestras for
+maintenance of instruments, including reeds, strings,
+picks, grease, and other consumables
+Purchase of musical instruments
+(including rent-to-own contracts);
+sheet music for private use
+Religion --------------------
+Amounts paid are not allowed if they
+relate to teaching of religious tenets,
+doctrines, or worship
+Shoes
+Football, soccer, and golf shoes; other shoes with
+cleats or spikes not suitable for street wear for teams
+associated with the school or private instruction
+Basketball shoes and other shoes
+suitable for everyday wear
+Supplies for
+Industrial Arts,
+Home Economics or
+Equivalent Classes
+Cost of required basic materials for classes such as
+shop class, mechanics class, agricultural class, home
+economics class, or equivalent classes
+Optional expenditures or materials
+used for personal projects of the
+dependents or for family benefit
+Travel
+Fees for transportation to and from school if paid to
+the school or private instructor; fees for field trips if
+the trip is during school hours
+Travel expenses for overnight trips
+which involve payment for meals and
+lodging
+Uniforms School or private instruction-associated band and
+athletic uniforms ---------------
+Volunteer Firefighter and Emergency Medical Services Personnel and Reserve
+Peace Officer Tax Credit
+Line: 10
+Step: 5
+Step Subject: Tax, Non-refundable Credits, and Check-off Contributions
+The Volunteer Firefighter, Volunteer EMS Personnel, and Reserve Peace Officer Tax Credit is available for
+volunteer firefighters, volunteer EMS personnel, and volunteer reserve peace officers. In order to qualify for
+the credits, the taxpayer must meet the conditions listed below.
+Qualifying Conditions
+For Volunteer Firefighters:
+● Must be an active member of an organized volunteer fire department in Iowa.
+● Must meet the minimum training standards established by the Fire Service Training Bureau, a division
+of the Iowa Department of Health and Human Services.
+● A paid firefighter who volunteers for another fire department is eligible for the credit.
+● A person who volunteers as a firefighter, for a fire department by which they are employed, is eligible
+for the credit if they are employed in a capacity other than as a firefighter.
+16
+
+--- PDF page 17 of 99 ---
+
+For Volunteer Emergency Medical Services Personnel:
+● Must be trained to provide emergency medical care, certified as a first responder, and must have
+received a certificate by the Iowa Department of Health and Human Services.
+● A paid EMS personnel member who volunteers for another department is eligible for the credit.
+● A person who volunteers as an EMS personnel member, for a department by which they are employed,
+is eligible for the credit if they are employed in a capacity other than as an EMS personnel member.
+For Reserve Peace Officers:
+● Must be a volunteer, non-regular, sworn member of a law enforcement agency who serves with or
+without compensation, has regular police powers while functioning as a law enforcement agency’s
+representative, and participates on a regular basis in the law enforcement agency’s activities including
+crime prevention and control, preservation of the peace, and enforcement of the law.
+● Must have met the minimum training standards established by the Iowa Law Enforcement Academy.
+● A person who volunteers as a reserve peace officer, for a department by which they are employed, is
+eligible for the credit if they are employed in a capacity other than as a peace officer.
+Amount of the Tax Credit
+The tax credit equals $250 if the volunteer serves for the entire calendar year. If the volunteer does not serve
+the entire year, the $250 credit will be prorated based on the number of months that the volunteer served,
+rounded to the nearest dollar. If the volunteer served for a portion of a month, that will be considered as an
+entire month. The table below provides the qualifying amount of tax credit by months of service for the year.
+Number of Months of
+Service
+Amount of Tax
+Credit
+Number of Months of
+Service
+Amount of Tax
+Credit
+1 $21 7 $146
+2 $42 8 $167
+3 $63 9 $188
+4 $83 10 $208
+5 $104 11 $229
+6 $125 12 $250
+If an individual serves in more than one position at the same time as a volunteer firefighter, volunteer EMS
+personnel, and/or reserve peace officer, the credit can only be claimed for one volunteer position.
+Written Statement Requirements
+Taxpayers claiming the tax credit are required to have a written statement from the fire chief, the chief of
+police, sheriff, commissioner of public safety, or other appropriate supervisor verifying that the individual was
+a volunteer for the number of months that are being claimed. These letters do not have to be included with a
+filed return, but must be produced by the taxpayer upon request by the Iowa Department of Revenue. It is
+recommended that the statement contain the following information: Volunteer Name, Fire Department or
+EMS Service Name or Police Department, Number of Months of Service for the Year, Amount of Qualifying
+Credit, and the Name, Title, and Signature of the official authorizing the credit.
+Recordkeeping Recommendations
+It is recommended that volunteer fire departments, EMS services, or police departments maintain a record of
+the letters that are authorized in the event that the Department requests a list of authorized credit recipients.
+It is recommended that these lists be kept for at least 10 years.
+17
+
+--- PDF page 18 of 99 ---
+
+Married Separate Filers:
+This credit must be taken by the spouse who qualifies. Any unused part of this credit cannot be used by the
+other spouse.
+Total Credits
+Line: 11
+Step: 5
+Step Subject: Tax, Non-refundable Credits, and Check-off Contributions
+Add lines 8, 9, and 10.
+Balance
+Line: 12
+Step: 5
+Step Subject: Tax, Non-refundable Credits, and Check-off Contributions
+Subtract line 11 from line 7. If less than zero, enter zero.
+Tax Reduction
+Single taxpayers, who are not claimed as a dependent on another person's Iowa tax return, may owe less tax by
+using the Income Tax Reduction Worksheet (41-146).
+Credit for Nonresident or Part-Year Resident
+Line: 13
+Step: 5
+Step Subject: Tax, Non-refundable Credits, and Check-off Contributions
+Nonresidents or Part-Year Residents:
+A nonresident or part-year resident of Iowa must complete the IA 1040, lines 1 through 12 prior to completing
+the IA 126. The nonresident or part-year resident then completes a Schedule IA 126. On the IA 126, only Iowa
+income is reported and a percentage of Iowa income to total income is determined. The taxpayer receives a
+credit against the initial tax liability based on the percentage of income from outside Iowa. Therefore, the
+result of this credit is that only Iowa-source income is taxed.
+NOTE: The Iowa income percentage is rounded to the nearest ten-thousandth of a percent in accordance with
+Iowa Administrative Code rule 701—304.5. The final credit from this form is used to reduce the total tax on
+your IA 1040.
+Although non-Iowa income is used to calculate the initial tax liability, the non-Iowa income itself is not subject
+to tax. By using this method, Iowa taxes the Iowa-source income of nonresidents and part-year residents at the
+same rate it taxes Iowa residents.
+Enter the amount of your nonresident or part-year resident tax credit from Schedule IA 126, line 34. A copy of
+Schedule IA 126 and a copy of your federal return must be included.
+18
+
+--- PDF page 19 of 99 ---
+
+General instructions for completing the IA 126:
+Part-Year Iowa Residents:
+Iowa-source net income includes all income received while living in Iowa plus any Iowa-source income received
+while a nonresident.
+Part-Year Resident Example: Michael lived and worked in Iowa the first six months of the tax year. In addition
+to Michael’s wages, Michael received interest income from an Iowa bank. Michael then permanently moved to
+Missouri, where Michael was employed for the rest of the year. Michael continued to receive interest income
+from the Iowa bank.
+Michael’s IA 1040, line 1, will report all of the income from both states as all-source income. On the IA 126,
+Michael will report the wages and interest income earned while an Iowa resident as Iowa-source income. The
+interest income earned the last half of the year is not considered Iowa-source income since Michael was no
+longer an Iowa resident.
+Nonresidents:
+Iowa-source net income will include all income from Iowa sources. Complete IA 126, lines 1 through 13 using
+only income from Iowa sources.
+Nonresident Example 1: Nick is a resident of Nebraska and works in Iowa. Nick’s income includes wages
+earned in Iowa and interest income from a Nebraska bank. Nick will report the wages and interest on the IA
+1040 as all-source income. Nick will list only the Iowa wages on the IA 126 as Iowa-source income.
+Iowa has a reciprocal agreement with Illinois, which means that wages and salaries are taxed by the
+individual’s state of residence. All income received from other Iowa sources (gambling, unemployment, etc.) is
+taxable to Iowa regardless of the person’s state of residence.
+Nonresident Example 2: Tiana is a resident of Illinois. Tiana earned $25,000 in wages from Iowa and won
+$5,000 at an Iowa casino. Tiana will report income from all sources on the IA 1040. Only the gambling winnings
+will be reported on the IA 126 as Tiana’s Iowa-source income.
+Full-Year Residents (married jointly filers check the corresponding box if one spouse is a full-year Iowa resident)
+For married taxpayers, if one spouse is a full year Iowa resident, the full year Iowa resident must include all of
+that spouse’s income from the IA 1040.
+Married Separate Filers:
+Divide your Iowa income between spouses using the instructions on each line of the IA 126 below for married
+separate filers.
+Reporting Modifications to Iowa Source Income
+If any income claimed on lines 1-12 are modified by any amounts claimed on IA 1040, Schedule 1, lines 1-11,
+net out those modifications directly on each applicable line. (Example: if you have Iowa-source wages of
+$50,000 but all wages were active duty military pay, and you claimed the active duty military pay modification
+on IA 1040, Schedule 1, line 6; enter $0 on IA 126, line 1). An exception would be K-1 Modifications listed on IA
+Schedule 1, line 3. See line 12 instructions for more information.
+1. Wages, Salaries, Tips, etc.
+Part-year residents: Include all W-2 income earned or received while an Iowa resident, even if it was earned in
+another state, and any income for services performed in Iowa while a nonresident of the state. If it was earned
+19
+
+--- PDF page 20 of 99 ---
+
+in another state, you may also need to fill out the IA 130 if you pay tax to the other state. You will need to
+check with that state for their filing requirements.
+Nonresidents: Report only Iowa-source income. If the portion of employee compensation earned in Iowa by a
+nonresident is not reported separately, allocate the compensation based upon the number of days worked in
+Iowa to total work days. Nonresidents who earned compensation in Iowa and one or more other states for a
+railway company, an airline company, a merchant marine company, or an interstate motor carrier are only
+subject to income tax on that income in their state of residence and should not include these wages on line 1.
+2. Taxable Interest Income
+Part-year residents: Report all taxable interest which accrued while an Iowa resident and any interest received
+while a nonresident which was derived from a trade, business, or profession carried on within Iowa.
+Nonresidents: Report only the interest derived from a trade, business, or profession carried on within Iowa.
+3. Ordinary Dividend Income
+Part-year residents: Report all dividends received while an Iowa resident and any dividends received while a
+nonresident which were derived from a trade, business, or profession carried on within Iowa.
+Nonresidents: Report the dividends derived from a trade, business, or profession carried on within Iowa.
+4. Taxable Alimony Received
+Part-year residents: Report all taxable alimony or separate maintenance payments received while an Iowa
+resident.
+Nonresidents: Do not enter anything on this line.
+5. Business Income or (Loss)
+Part-year residents: Report the amount of business income or loss from federal Schedule 1, line 3 earned
+while an Iowa resident, and report any portion of the total business income or loss earned while a nonresident
+using the instructions for nonresidents given below.
+Nonresidents: Report the portion of business income or loss from federal Schedule 1, line 3 attributable to a
+trade, business, or profession carried on within Iowa. Include a supporting schedule showing Iowa gross
+receipts divided by total gross receipts for each business; multiply this ratio times the total net income from
+the corresponding business. A sale of goods is considered an Iowa sale if goods are delivered or shipped to a
+point within the state regardless of Freight on Board (F.O.B.) point. A sale of a service is considered an Iowa
+sale if the recipient of the service receives the benefit of the service in Iowa.
+6. Capital Gain or (Loss)
+Part-year residents: Include 100% of the capital gain or loss from assets sold while an Iowa resident. In
+addition, capital gain or loss from assets sold while a nonresident of Iowa should be reported on the basis of
+the instructions for nonresidents that follow.
+Nonresidents: Include in Iowa income 100% of capital gain or loss from the following:
+a. Sales of real or tangible personal property if the property was located in Iowa at the time of the sale; or
+b. Sales of intangible personal property if the taxpayer’s commercial domicile is in Iowa.
+NOTE: You may have an Iowa-source gain even if you have a net loss on the federal return.
+20
+
+--- PDF page 37 of 99 ---
+
+transferred once. If the tax credit is issued to a partnership, limited liability company, S corporation, estate, or
+trust, the tax credit shall be claimed by the individual based on the pro rata share of the income of the entity.
+Iowa Code sections 15E.52 and 422.11Z
+Investment Tax Credit
+An Investment Tax Credit of up to 10% of the qualifying investment in real property including any buildings and
+structures located on the real property, cost of machinery and equipment, and the cost of improvements to
+real property is available to an eligible business. An eligible business must be approved by the Iowa Economic
+Development Authority under the High Quality Jobs Program.
+When the tax credit is awarded, the taxpayer receives a tax credit certificate with five tax credit certificate
+numbers that must be reported separately on the IA 148 Tax Credits Schedule when each tax credit is claimed
+using tax credit code 07. Any tax credit in excess of tax liability can be carried forward and applied against tax
+liability for the following seven years or until depleted, whichever is earlier. If the tax credit is issued to a
+partnership, limited liability company, S corporation, estate, or trust, the tax credit shall be claimed by the
+individual based on the pro rata share of the income of the entity.
+Iowa Code sections 15.326 through 15.337 and 422.11F(2)
+MEGA Nonrefundable Investment Tax Credit
+A tax credit of up to 5% of the qualifying investment made under a Major Economic Growth and Attraction
+(MEGA) Program project that has been approved by the Iowa Economic Development Authority is available to
+an eligible business.
+When the tax credit is awarded, the taxpayer receives a tax credit certificate with five tax credit certificate
+numbers that must be reported separately on the IA 148 Tax Credits Schedule when each tax credit is claimed
+using tax credit code 31. Any tax credit in excess of tax liability can be carried forward and applied against tax
+liability for the following five years or until depleted, whichever is earlier. If the tax credit is issued to a
+partnership, limited liability company, S corporation, estate, or trust, the tax credit shall be claimed by the
+individual based on the pro rata share of the income of the entity.
+Iowa Code sections 15.490 through 15.501
+New Jobs Tax Credit
+A new business or an existing business that has increased employment by at least 10% and has a 260E job
+training agreement with a community college, may qualify for a New Jobs Tax Credit. The credit can be claimed
+one time for each new job created as a result of the 260E contract or jobs directly related to those jobs in a tax
+year when the contract is active and the job growth requirement is met. The New Jobs Tax Credit equals the
+smaller of 6% of the taxable wages that the employer is required to contribute to the State unemployment
+compensation fund or 6% of the wages paid to the employees in the eligible jobs.
+Compute this credit on form IA 133 and include that form with the IA 1040. When the 260E contract is signed,
+the taxpayer receives a tax credit certificate number that must be reported on the IA 148 Tax Credits Schedule
+when the New Jobs Tax Credit is claimed using tax credit code 08.
+For 2025, this tax credit equals up to $2,370 ($39,500 maximum wages times 6% [.06]) for each job created.
+Any tax credit in excess of tax liability can be carried forward and applied against tax liability for the following
+ten years or until depleted, whichever is earlier.
+If the tax credit is issued to a partnership, limited liability company, S corporation, estate, or trust, the tax
+credit shall be claimed by the individual based on the pro rata share of the income of the entity. Taxpayers
+37
+
+--- PDF page 38 of 99 ---
+
+receiving the credit from a pass-through entity should report the credit on the IA 133, line 11 and on the IA
+148 Tax Credit Schedule.
+Iowa Code section 422.11A
+Redevelopment Tax Credit
+A Redevelopment Tax Credit equals a percentage of the qualifying investment in redeveloping a brownfield or
+grayfield site. A brownfield site is defined as an abandoned, idled, or underutilized industrial or commercial
+facility where expansion or redevelopment is complicated by real or perceived environmental contamination. A
+grayfield site is defined as a property that has been developed and has infrastructure in place but the
+property's current use is outdated or prevents a better or more efficient use of the property. Such property
+includes vacant, blighted, obsolete, or otherwise underutilized property. A higher tax credit rate is available if
+the redevelopment meets established “green development” standards. Projects must first apply to the Iowa
+Economic Development Authority to be considered for an award allocation during the annual application
+process. When the tax credit is awarded, the taxpayer receives a tax credit certificate number that must be
+reported on the IA 148 Tax Credits Schedule when the tax credit is claimed using tax credit code 21.
+Any tax credit in excess of tax liability can be carried forward and applied against tax liability for the following
+five years or until depleted, whichever is earlier. The Redevelopment Tax Credit can be transferred to any
+person or entity. Non-profit applicants can receive a refundable, but nontransferable, tax credit, in that case
+the tax credit is claimed on the IA 148 using tax credit code 67. If the tax credit is issued to a partnership,
+limited liability company, S corporation, estate, or trust, the tax credit shall be claimed by the individual based
+on the pro rata share of the income of the entity.
+NOTE: For Iowa income tax purposes, the increase in the basis of the redeveloped property that would
+otherwise result from the qualified redevelopment costs will be reduced by the amount of the tax credit
+received.
+Iowa Code sections 15.291,15.293A, 15.293B, 15.294, and 422.11V
+Renewable Energy Tax Credit
+A producer or purchaser of renewable energy from a facility approved by the Iowa Utilities Board is entitled to
+a Renewable Energy Tax Credit equal to 1.5 cents per kilowatt hour of electricity, or $4.50 per million BTUs of
+heat, refuse-derived fuel, methane gas, or other biogas; or $1.44 per 1,000 standard cubic feet of hydrogen
+fuel.
+The facilities approved cannot exceed 363 megawatts of nameplate generating capacity related to wind energy
+facilities, 63 megawatts of capacity for all other facilities, and 167 billion BTUs of heat related to other facilities.
+Of those 63 megawatts, 10 megawatts are reserved for solar facilities contracted or owned by certain utility
+companies.
+Small wind energy systems operating in a small wind innovation zone are eligible for the renewable energy tax
+credit of 1.5 cents per kilowatt-hour of electricity. The small wind energy system must have a nameplate
+generating capacity of 100 kilowatts or less.
+A political subdivision of the state of Iowa, including but not limited to a city, county, township, school district,
+community college, area education agency, institution under the control of the state board of regents, or any
+other local commission, association, or tribal council can seek approval from the Iowa Utilities Board to set up
+a small wind innovation zone.
+When the tax credit is awarded by the Iowa Department of Revenue, the taxpayer receives a tax credit
+certificate number that must be reported on the IA 148 Tax Credits Schedule when the tax credit is claimed
+38
+
+--- PDF page 39 of 99 ---
+
+using tax credit code 10. Any tax credit in excess of tax liability can be carried forward and applied against tax
+liability for the following seven years or until depleted, whichever is earlier. The credit can be transferred to
+any person or entity one time. A producer or purchaser can receive the tax credit certificates for a ten-year
+period beginning the date the purchaser first purchases eligible energy or the date the producer first uses the
+energy for on-site consumption.
+Iowa Code chapter 476C and Iowa Code sections 422.11J and 476.48
+S Corporation Apportionment Tax Credit
+Individual resident shareholders of S corporations that conduct business within and without Iowa can claim an
+S Corporation Apportionment Tax Credit. The tax credit is structured so that the S corporation is taxed on the
+greater of income attributable to Iowa under the single sales factor or actual distributions by the S corporation
+less federal income tax. If the taxpayer chooses to apportion income using the S Corporation Apportionment
+Tax Credit, the Out-of-State Tax Credit cannot be claimed for any taxes paid on income received from that S
+corporation.
+Complete form IA 134 (pdf) and include with the IA 1040. Report the claim on the IA 148 Tax Credits Schedule
+using tax credit code 11. The amount of any unused tax credit may not be carried forward and must be
+reflected as expired on the IA 148 Tax Credits Schedule.
+Iowa Code section 422.8(2)(b)
+School Tuition Organization Tax Credit
+A School Tuition Organization Tax Credit is equal to 75% of the amount of a contribution made by a taxpayer to
+a school tuition organization. The amount of the contribution cannot be taken as an itemized deduction for
+charitable contributions for Iowa income tax purposes. A school tuition organization must be a charitable
+organization in Iowa that is exempt from federal taxation under section 501(c)(3) of the Internal Revenue Code
+that allocates at least 90% of its annual revenue in tuition grants for children who reside in Iowa to allow them
+to attend a qualified school of their parents' choice. The contribution cannot be used for the direct benefit of
+any dependent of the taxpayer or any other student designated by the taxpayer.
+When the tax credit is awarded by a school tuition organization, the taxpayer receives a tax credit certificate
+number that must be reported on the IA 148 Tax Credits Schedule when the tax credit is claimed using tax
+credit code 12. The tax credit shall be claimed in the tax year during which the contribution is made. Any tax
+credit in excess of the tax liability can be carried forward and applied against tax liability for the following five
+years or until depleted, whichever is earlier. If the tax credit is issued to a partnership, limited liability
+company, S corporation, estate, or trust, the tax credit shall be claimed by the individual based on the pro rata
+share of the income of the entity.
+Married taxpayers who file separate returns or separately on a combined return must allocate the tax credit
+between the spouses in the ratio of each spouse’s net respective net income to the combined net income of
+the taxpayers.
+NONRESIDENTS AND PART-YEAR RESIDENTS
+Special rules apply to nonresidents and part-year residents, including those who are claiming a tax credit of a
+partnership, limited liability company, S corporation, estate, or trust of which they are a member. Nonresidents
+or part-year residents of Iowa must determine their tax credit in the ratio of their Iowa-source net income to
+their all source net income. Nonresidents or part-year residents who are married and elect to file separate
+returns or to file separately on a combined return must allocate the tax credit between the spouses in the ratio
+of each spouse’s Iowa-source net income to the combined Iowa-source net income of the taxpayers. For more
+specific information see Iowa Code section 422.11S(4).
+39
+
+--- PDF page 40 of 99 ---
+
+Nonresidents and part-year residents must adjust the school tuition organization tax credit using the following
+steps:
+1. Divide Iowa net income (IA 126, line 27) by all-source net income of you and spouse (IA1040, line 26).
+2. Multiply Step 1 above by the amount of tax credit shown on the tax credit certificate.
+3. Enter this amount in column D on Part I of the IA 148.
+4. Enter the difference between the award and what was entered in column D into column G; this amount
+of the tax credit is considered expired in the tax year of the award and cannot be claimed.
+Iowa Code section 422.11S
+Solar Energy System Tax Credit
+This Tax Credit is not available for residential installations completed after December 31, 2021.
+A Solar Energy System Tax Credit was available for the installation costs of solar energy systems in Iowa. In
+order to claim the tax credit, an application had to be completed by May 1, 2022 and a tax credit certificate
+had to be received from the Iowa Department of Revenue.
+For business installations, the Solar Energy System Tax Credit is equal to 50% of the federal energy property tax
+credit related to solar energy equipment in section 48(a)(2)(A)(i)(II) of the Internal Revenue Code. The Iowa tax
+credit for business installations cannot exceed $20,000.
+The federal business credit, and thus the Iowa business credit, is available for property if construction begins
+on the property before January 1, 2022. The federal business credit is claimed on federal form 3468,
+Investment Credit.
+When the tax credit is awarded by the Iowa Department of Revenue, the taxpayer receives a tax credit
+certificate number that must be reported on the IA 148 Tax Credits Schedule when the tax credit is claimed
+using tax credit code 22. Any tax credit in excess of tax liability may be carried forward and applied against tax
+liability for the following ten years or until depleted, whichever is earlier. If the tax credit is awarded to a
+partnership, limited liability company, S corporation, estate, or trust, the tax credit shall be claimed by the
+individual based on the pro rata share of the income of the entity.
+Taxpayers who claim this credit are not eligible to receive an award of a Renewable Energy Tax Credit for solar
+energy production under Iowa Code chapter 476C.
+Iowa Code sections 422.11L and 476C.2
+Third Party Developer Tax Credit
+Taxpayers who are approved by the Iowa Economic Development Authority under the High Quality Jobs
+Program can be awarded a Third Party Developer Tax Credit for certain sales taxes paid in completion of a High
+Quality Jobs Program project.
+When the tax credit is awarded, the taxpayer must submit an application to the Department of Revenue within
+one year of project completion date. Upon approving the claim, the Department of Revenue issues another tax
+credit certificate for the final amount of credit that can be claimed based on the submitted contractor’s
+statements and invoices, up to the award amount as either a refundable or nonrefundable credit, based on the
+designation requested by the taxpayer.
+The taxpayer then claims the credit using its tax credit certificate number that must be reported on the IA 148
+Tax Credits Schedule when the tax credit is claimed using tax credit code 46 or 47 (see certificate for which
+code applies). Any tax credit in excess of tax liability may be carried forward and applied against tax liability for
+the following seven years or until depleted, whichever is earlier.
+40
+
+--- PDF page 41 of 99 ---
+
+If the tax credit is earned by a partnership, limited liability company, S corporation, estate, or trust, the tax
+credit shall be claimed by the individual based on the pro rata share of the income of the entity.
+For High Quality Jobs Program agreements under Iowa Code section 15.330 entered into on or after January 1,
+2023, taxpayers claiming the tax credit must also complete Part V, section A of the IA 148 Tax Credit Schedule
+before completing Part I of the IA 148.
+Wind Energy Production Tax Credit
+A Wind Energy Production Tax Credit is equal to one cent per kilowatt-hours of electricity sold or used for
+on-site consumption by a wind energy production facility approved by the Iowa Utilities Board. Approved
+facilities must have been placed in service on or after July 1, 2005, but before July 1, 2012, to qualify for the tax
+credit and the aggregate of approved facilities are limited to 50 megawatts of nameplate capacity.
+For applications filed on or after March 1, 2008, the facility must also consist of one or more wind turbines
+connected to a common gathering line which has a combined nameplate capacity of no less than two
+megawatts and no more than 30 megawatts.
+When the tax credit is awarded by the Iowa Department of Revenue, the taxpayer receives a tax credit
+certificate number that must be reported on the IA 148 Tax Credits Schedule when the tax credit is claimed
+using tax credit code 16. The Wind Energy Production Tax Credit is transferable.
+Any tax credit in excess of tax liability can be carried forward and applied against tax liability for the following
+seven years or until depleted, whichever is earlier. In cases where the applicant is a partnership, limited liability
+company, S corporation, estate, trust, or other reporting entity which elects to have income taxed directly to
+an individual and the applicant is also eligible to receive renewable electricity production tax credits authorized
+under section 45 of the Internal Revenue Code, the credit does not have to be based upon the individual's pro
+rata share of earnings from the entity.
+Iowa Code chapter 476B and Iowa Code section 422.11J
+Workforce Housing Investment Tax Credit
+The Workforce Housing Tax Incentives Program replaced the Housing Enterprise Zone Program effective July 1,
+2014, offering a tax credit on investment in housing related to acquisition, repair, or redevelopment of a
+housing project, or related to new construction of housing in a distressed workforce housing community. The
+project must be approved by the Iowa Economic Development Authority prior to investment. The Workforce
+Housing Investment Tax Credit award is limited to 10% of $150,000 for each home or individual unit that is part
+of the housing project, or 20% of such amount if the housing project is located in a small city or certain
+declared disaster areas. The program contains other requirements related to qualifying housing projects and
+maximum tax incentives. When the tax credit is awarded, the taxpayer receives a tax credit certificate number
+that must be reported on the IA 148 Tax Credits Schedule when the tax credit is claimed using tax credit code
+27. Any tax credit in excess of tax liability can be carried forward and applied against tax liability for the
+following five years or until depleted, whichever is earlier. If the tax credit is issued to a partnership, limited
+liability company, S corporation, estate, or trust, the tax credit shall be claimed by the individual based on the
+pro rata share of the income of the entity. The Workforce Housing Investment Tax Credit is transferable to any
+person or entity.
+NOTE: For Iowa income tax purposes, the increase in the basis of the housing property that would otherwise
+result from the qualified investment will be reduced by the amount of the tax credit received.
+Iowa Code sections 15.351 through 15.356 and 422.11C
+41
+
+--- PDF page 42 of 99 ---
+
+Balance
+Line: 18
+Step: 5
+Step Subject: Tax, Non-refundable Credits, and Check-off Contributions
+Subtract line 17 from line 16.
+School District Surtax / Emergency Medical Services Tax
+Line: 19
+Step: 5
+Step Subject: Tax, Non-refundable Credits, and Check-off Contribution
+School District Surtax
+School District Surtax / EMS table (41-027)
+The applicable school district is the one in which you resided on the last day of the tax year (12/31/2025 for
+calendar-year filers), not necessarily the district where your children attend school. Taxpayers without children,
+or without children in public school, are still subject to this tax.
+Your school district may not be the same as the name of your town. If you do not know your school district
+name, you can find it on your voter registration card, or by going to tax-mapper.iowa.gov and using the “school
+surtax” option.
+Multiply the amount on line 18 by the surtax rate and enter the result.
+Residents of school districts that do not have a surtax should enter zero on line 19.
+Emergency Medical Services (EMS) Surtax
+Counties may impose a countywide Emergency Medical Services (EMS) income surtax. At this time,
+Appanoose, Cass, Pocahontas, Sac, Shelby, and Winnebago are the only counties that have an EMS surtax. The
+EMS surtax is included in the school district surtax table.
+Total State and Local Tax Before Contributions
+Line: 20
+Step: 5
+Step Subject: Tax, Non-refundable Credits, and Check-off Contribution
+Add lines 18 and 19.
+Contributions
+Line: 21
+Step: 5
+Step Subject: Tax, Non-refundable Credits, and Check-off Contributions
+Enter your voluntary contributions to any of the following checkoffs on line 21. Please note that you may
+contribute to any of the checkoffs regardless of whether you are entitled to a refund or owe additional taxes,
+but your contribution will reduce your refund or add to the amount you owe. Your contribution will qualify as a
+charitable contribution on your 2026 return if the 2025 return is filed during the 2026 calendar year. If you file
+an amended return, you cannot change your original contribution.
+42
+
+--- PDF page 43 of 99 ---
+
+Fish/Wildlife Fund - Chickadee Checkoff
+You may contribute any amount to the Iowa Fish and Wildlife Protection Fund. Your contribution through this
+checkoff is the primary support for Iowa's Wildlife Diversity Program which monitors, researches, and manages
+the state's nongame species of wildlife. According to the Natural Resource Commission policy, 100% of the
+money donated to this program goes to the Wildlife Diversity Program. Learn more at Iowa DNR Wildlife.
+Child Abuse Prevention Fund
+You may contribute any amount of $1 or more to the Child Abuse Prevention fund. Your contributions will go
+to support the Iowa Child Abuse Prevention Program, which funds crisis and respite child care, parent
+education, child sexual abuse prevention programs, and young parent support. Learn more at Check Off Child
+Abuse.
+Total State and Local Tax and Contributions
+Line: 22
+Step: 5
+Step Subject: Tax, Non-refundable Credits, and Check-off Contributions
+Add lines 20 and 21 and enter the total on line 22
+Step 6
+Fuel Tax Credit
+Line: 23
+Step: 6
+Step Subject: Refundable Credits and Payment
+Enter the amount of Fuel Tax Credit from IA 4136, line 9. The federal form 4136 cannot be used. The Iowa
+credit does not apply to fuel used in on-road vehicles or pleasure boats.
+Iowa Fuel Tax Refund Permit Number
+If the taxpayer has filed a fuel tax refund claim during the tax year, the Fuel Tax Credit cannot be claimed, and
+the refund permit will become invalid if the tax credit is claimed. However, the Fuel Tax Credit is not available
+for casualty losses, transport diversions, pumping credits, off-loading procedures, blending errors, idle time,
+power takeoffs, refrigerated “reefer” units, export by distributors, or tax overpaid on blended fuel. A refund
+can be claimed for those reasons alongside the Fuel Tax Credit.
+Fuel Tax Credit received from Pass-through Entities
+For partnerships, limited liability companies (LLC), S corporations, estates, or trusts, the amount of fuel tax
+credit reported by each owner or beneficiary is based on their share of earnings or losses. Each owner's /
+beneficiary's share of the credit is found on the owner’s or beneficiary's IA K-1. File a separate IA 4136 for each
+pass-through Fuel Tax Credit received and provide the required information regarding the pass-through entity.
+43
+
+--- PDF page 44 of 99 ---
+
+Child and Dependent Care Credit or Early Childhood Development Credit
+Line: 24
+Step: 6
+Step Subject: Refundable Credits and Payments
+Only one of the following two credits may be claimed:
+● Child and Dependent Care Credit OR
+● Early Childhood Development Tax Credit
+Only taxpayers with Iowa taxable income of less than $90,000 are eligible to take one of these refundable
+credits. If you are married filing jointly, your Iowa taxable income and the Iowa taxable income of your spouse
+must be combined to determine if you qualify.
+Child and Dependent Care Credit
+If you are choosing the Child and Dependent Care Credit, use the following worksheet and percentage table to
+calculate the credit. The percentages are based on your Iowa taxable income on line 4. You must include a copy
+of your completed federal form 2441. This credit may only be claimed for expenses actually paid by the
+taxpayer.
+Child and Dependent Care Credit Worksheet
+1. Enter the amount from federal form 2441, line 9c 1.
+2. If IA 1040, line 4 is:
+Less than $10,000 enter 75%
+$10,000 - $19,999 enter 65%
+$20,000 - $24,999 enter 55%
+$25,000 - $34,999 enter 50%
+$35,000 - $39,999 enter 40%
+$40,000 - $89,999 enter 30%
+$90,000 and over: not eligible for credit (0%)
+Enter the appropriate percent here. 2. %
+3. Multiply line 1 by percentage on line 2.
+Enter the result here and on the IA 1040, line 24. 3.
+Nonresidents and Part-year Residents
+The Child and Dependent Care Credit must be adjusted using the following steps:
+1. Multiply the Iowa income percentage reported on the IA 126, line 29 by the amount of credit calculated
+in the worksheet, line 3.
+2. Enter this amount on the IA 1040, line 24.
+Married Separate Filers:
+Generally, you may not take this credit if your filing status is married filing separately. See IRS Publication 503
+for more information.
+44
+
+--- PDF page 45 of 99 ---
+
+Early Childhood Development Credit
+If you are choosing the Early Childhood Development Credit, you may take the credit equal to 25% of the first
+$1,000 of qualifying expenses paid in 2025 for each dependent from the ages of three through five.
+Expenses that qualify include the following:
+● Services provided by a preschool, as defined in Iowa Code section 237A.1
+● Books that improve child development, such as textbooks, music and art books, teacher's editions, and
+reading books
+● Instructional materials required to be used in a lesson activity, such as paper, notebooks, pencils, and
+art supplies
+● Lesson plans and curricula
+● Child development and educational activities outside the home, such as drama, art, music and museum
+activities, and the entrance fees for such activities
+Early childhood development expenses that do NOT qualify include:
+● Food, lodging, or membership fees relating to child development and educational activities outside the
+home
+● Services, materials, or activities for the teaching of religious tenets, doctrines, or worship, if the
+purpose of these expenses is to instill those tenets, doctrines, or worship
+Nonresidents and part-year residents
+The Early Childhood Development Credit must be adjusted using the following steps:
+1. Multiply the Iowa income percentage reported on the IA 126, line 29 by the amount of the credit.
+2. Enter this amount on the IA 1040, line 24.
+Married Separate Filers:
+This credit must be taken by the spouse claiming the dependent. The $90,000 income limitation only applies to
+the income of the taxpayer and does not include their spouse’s income.
+Iowa Earned Income Tax Credit
+Line: 25
+Step: 6
+Step Subject: Refundable Credits and Payments
+The Iowa Earned Income Tax Credit is a refundable credit. This credit is available only to taxpayers who qualify
+for the federal Earned Income Tax Credit (EITC). To calculate the Iowa Earned Income Tax Credit, multiply your
+federal EITC by 15% (.15).
+To find out if you qualify for federal EITC, see the IRS EITC information or call the IRS at 1-800-829-1040.
+If you are filing an Iowa return ONLY to claim EITC
+If you qualify for the low income exemption and are filing an Iowa return only to claim a refund of the Iowa
+EITC, check the box between Steps 4 and 5. Skip lines 5 through 19, enter zero on lines 20 and 22, and enter
+the amount of your Iowa EITC on lines 25, 30, 31, and 32.
+45
+
+--- PDF page 46 of 99 ---
+
+Nonresidents and Part-year Residents
+The Iowa EITC must be adjusted using the following formula
+Iowa income percentage (IA 126, line 29)
+multiplied by the Iowa Earned Income Tax Credit x
+equals credit on line 25 = .
+Other Refundable Credits
+Line: 26
+Step: 6
+Step Subject: Refundable Credits and Payments
+Enter the total of other credits from the IA 148 Tax Credits Schedule, Part II. Your credit claim may be denied if
+the IA 148 Tax Credits Schedule or any other required tax credit schedule is not included with your return.
+Adoption Tax Credit
+An Adoption Tax Credit is available for individual income tax equal to the first $5,000 of unreimbursed
+expenses related to an adoption per child placed in Iowa. There is no limit on the amount of income earned by
+an individual to be eligible for the credit. All claims for the adoption of a child cannot exceed the applicable
+limit based on the year the adoption became final.
+The Adoption Tax Credit can only be claimed once the adoption has been finalized. Beginning in tax year 2019,
+all qualifying adoption expenses paid in or before the year the adoption is finalized must be claimed in the tax
+year the adoption is finalized, up to the credit limit, regardless of the prior year in which the expenses were paid.
+EXAMPLE: Taylor and Jordan are married. Taylor and Jordan adopt a child who is permanently placed in Iowa.
+The adoption process begins in 2020 and becomes final in 2023. Because the adoption becomes final on or
+after January 1, 2017, Taylor and Jordan qualify for a credit up to the maximum amount of $5,000.
+Additionally, because the adoption becomes final on or after January 1, 2019, Taylor and Jordan may claim an
+Iowa adoption tax credit for unreimbursed qualified adoption expenses paid or incurred prior to or in the year
+the adoption becomes final. Taylor and Jordan incur and pay unreimbursed qualified adoption expenses of
+$5,000 in 2020, $10,000 in 2021, $2,000 in 2022, and $2,000 in 2023. Taylor and Jordan jointly file their Iowa
+individual income tax return in 2023. Taylor and Jordan may claim an Iowa adoption tax credit of $5,000 on
+their 2023 Iowa income tax return. Taylor and Jordan are not allowed to amend a prior year return in an
+attempt to claim the credit for unreimbursed qualified adoption expenses paid or incurred prior to the tax year
+in which the adoption became final.
+If additional qualifying expenses are paid after the year the adoption is finalized, and your previous expenses
+are under the credit limit, those expenses must be claimed in the year they were paid, up to the credit limit.
+EXAMPLE: Jason and Tammy are married. Jason and Tammy adopt a child who is permanently placed in Iowa.
+The adoption process begins in 2021 and becomes final in 2022. Because the adoption becomes final on or
+after January 1, 2022, Jason and Tammy qualify for a credit up to the maximum amount of $5,000. Jason and
+Tammy incur and pay unreimbursed qualified adoption expenses of $1,000 in 2021, and $1,000 in 2022. Jason
+and Tammy jointly file their Iowa individual income tax return in 2022. Jason and Tammy may claim the Iowa
+adoption tax credit in 2022 in the amount of $2,000. In 2023, Jason and Tammy incur and pay $5,000 in
+unreimbursed qualified adoption expenses in connection to the adoption finalized in 2022. Jason and Tammy
+46
+
+--- PDF page 47 of 99 ---
+
+may claim the remaining $3,000 credit on their jointly filed Iowa individual income tax return for 2023 for
+unreimbursed qualified adoption expenses incurred and paid in 2023. Jason and Tammy shall not amend their
+2022 return to reflect the additional unreimbursed qualified adoption expenses from 2023.
+A part-year resident of Iowa may claim the credit if they were a resident of Iowa at the time the child was
+permanently placed.
+The IA 177 is used to compute the credit and must be included with the Iowa income tax return. The tax credit
+must also be reported on the IA 148 Tax Credit Schedule using tax credit code 66. If multiple children are
+adopted in a tax year, complete a separate IA 177 for each Adoption Tax Credit and report each claim on a
+separate line on the IA 148. Any tax credit in excess of tax liability is refundable.
+The adoption tax credit may only be claimed by a person who adopted the child. When a married couple
+adopts a child together and the couple files jointly on the same return, the credit may only be claimed once
+between the couple. When any other two persons adopt a child together, including married persons filing
+separately or any unmarried persons filing on separate returns, the credit must be divided between the
+adoptive parents. Two adoptive parents, other than persons who are married filing jointly, may agree to divide
+the credit in any way. The total adoption tax credit claimed for all years by both parents combined may not
+exceed the applicable limit based on the year the adoption became final.
+Iowa Code section 422.12A
+Angel Investor Tax Credit
+An Angel Investor Tax Credit, formerly known as Venture Capital Qualifying Business Tax Credit, equals 25% of
+the equity investment made by “angel investors” in a qualifying business approved by the Iowa Economic
+Development Authority. The credit is refundable when claimed against the individual income tax.
+When the tax credit is awarded, the taxpayer receives a tax credit certificate number that must be reported on
+the IA 148 Tax Credits Schedule when the refundable tax credit is claimed using tax credit code 68.
+This tax credit is repealed and no more tax credits will be awarded after June 30, 2026. Taxpayers are still able
+to claim tax credits awarded before this date for the applicable tax years.
+Iowa Code sections 15E.43 and 422.11F
+Biodiesel Blended Fuel Tax Credit
+A retail dealer of diesel fuel who sells B5 or higher blends of biodiesel during the tax year at a retail motor fuel
+site can claim a Biodiesel Blended Fuel Tax Credit. B5 or higher blends are biodiesel blended fuels with a
+biodiesel content of 5% and higher by volume. Tank wagons are considered retail motor fuel sites.
+For fuel sold on or after January 1, 2023, the tax credit equals 5 cents per gallon with a blend between 11%
+and 19% biodiesel and 7 cents per gallon with a blend of 20% biodiesel. The IA 8864 is used to compute the
+credit or report and must be included with the Iowa income tax return.
+The Biodiesel Blended Fuel Tax Credit must be reported on the IA 148 Tax Credits Schedule using tax credit
+code 52. Any tax credit in excess of tax liability is refundable.
+If the tax credit is earned by a partnership, limited liability company, S corporation, estate, or trust, the tax
+credit shall be claimed by the individual based on the pro rata share of the income of the entity. Taxpayers
+receiving the credit from a pass-through entity should report the credit on the IA 8864, line 8 and on the IA
+148 Tax Credit Schedule. The credit is repealed on January 1, 2028.
+Iowa Code section 422.11P
+47

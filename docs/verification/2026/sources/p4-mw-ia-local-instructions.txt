@@ -1,0 +1,39 @@
+Title: Line 19: School District Surtax / Emergency Medical Services Tax
+URL: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/school-district-surtaxemergency
+Fetched: 2026-12-02
+SHA-256 of the original: e7261c38ce1a78b80ef86ed91f99dd4bb33693b317c99cd935bb2a1631c02b65
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Line 19: School District Surtax / Emergency Medical Services Tax
+
+## Topics:
+
+Expanded Instructions
+
+- Line: 19
+- Step: 5
+- Step Subject: Tax, Non-refundable Credits & Checkoff Contributions
+- Instruction Year: 2025
+
+## School District Surtax
+
+School District Surtax / EMS table (41-027)
+
+The applicable school district is the one in which you resided on the last day of the tax year (12/31/2025 for calendar-year filers), not necessarily the district where your children attend school. Taxpayers without children, or without children in public school, are still subject to this tax.
+
+Your school district may not be the same as the name of your town.
+
+If you do not know your school district name, you can find it on your voter registration card, or by going to tax-mapper.iowa.gov and using the “school surtax” option.
+
+Multiply the amount on line 18 by the surtax rate and enter the result.
+
+Residents of school districts that do not have a surtax should enter zero on line 19.
+
+## Emergency Medical Services (EMS) Surtax
+
+Counties may impose a countywide Emergency Medical Services (EMS) income surtax. At this time, Appanoose, Cass, Pocahontas, Sac, Shelby, and Winnebago are the only counties that have an EMS surtax. The EMS surtax is included in the school district surtax table.
+
+Go to Line 18: Balance
+
+Go to Line 20: Total State and Local Tax Before Contributions

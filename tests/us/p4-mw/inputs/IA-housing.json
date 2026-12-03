@@ -1,0 +1,30 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-IA",
+  "sources": {
+    "p4-mw-acs-housing-2025": {
+      "label": "ACS 2025 one-year housing; four tables",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-mw-acs-housing-2025",
+      "path": "../../../../docs/verification/2026/sources/p4-mw-acs-housing-2025.txt",
+      "sha256": "6c7b2480d62a50c6c08ec2235ee2265e7ac53d0a9a53eee16e691c2cb3efdb43"
+    }
+  ],
+  "acs": {
+    "source": "p4-mw-acs-housing-2025",
+    "series": "acs1",
+    "ownerUniverse": "Owner-occupied housing units",
+    "B25077_001E": 237000,
+    "B25090_001E": 3352387000,
+    "B25082_001E": 273154403800,
+    "B25064_001E": 1026
+  }
+}

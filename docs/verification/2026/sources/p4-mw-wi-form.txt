@@ -1,0 +1,327 @@
+Title: 2026 I-010 Form 1-Wisconsin income tax
+URL: https://www.revenue.wi.gov/TaxForms2026/2026-Form1.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: b1a06bab70ac6a7fa09939a06381037749a55ffb215b1af52ca0266e66265d47
+Publication date modified: 2026-11-24
+PDF pages: all 5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 5 ---
+
+Married filing separate return.
+Fill in spouse’s SSN above
+and full name here ...............
+Wisconsin
+income tax 20261
+PAPER CLIP payment here See page 5 before assembling return
+Tax district
+Check below then fill in either the name of the
+city, village, or town and the county in which you
+lived at the end of 2026.
+County of
+School district number See page 45
+Spouse’s social security number
+Your social security numberLegal first nameYour legal last name
+Spouse’s legal first nameIf a joint return, spouse’s legal last name
+Home address (number and street). If you have a PO Box, see page 12. Apt. no.
+StateCity or post office Zip code
+Married filing joint return
+Filing status Check  below
+Head of household, NOT married
+(see page 13).
+Single
+M.I.
+M.I.
+Special
+conditions
+City, village,
+or town
+DO NOT STAPLE
+Legal last name
+Legal first name M.I.
+If married, fill in spouse’s
+SSN above and full name here
+For the year Jan. 1-Dec. 31, 2026, or other tax year
+beginning , 2026 ending , 20 .
+1 Federal adjusted gross income from Form 1040, line 11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+2 Adjustments to federal adjusted gross income from Schedule I, line 3 (see page 13) . . . . . . . 2
+3 Add lines 1 and 2. This is your federal adjusted gross income for Wisconsin purposes . . . . . 3
+Form W-2 wages included in line 3 . . . . . . . . . . . . . . . . . . . . . . . .
+4 Total additions to income from Schedule AD, line 33. Include Schedule AD (see page 14) . 4
+5 Add lines 3 and 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+6 Total subtractions from income from Schedule SB, line 50. Include Schedule SB (see page 14)
+Enter as a positive number . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+7 Subtract line 6 from line 5. This is your Wisconsin income. . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+8 Standard deduction. See table on page 35, OR . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+If someone else can claim you (or your spouse) as a dependent, see page 15 and check here
+9 Subtract line 8 from line 7. If line 8 is larger than line 7, fill in 0 . . . . . . . . . . . . . . . . . . . . . . . 9
+10 Exemptions (Caution: See page 15)
+a Fill in exemptions allowed . . . . . . . . . . . . . . . . . . x $700 . . 10a
+b Check if 65 or older You + Spouse = x $250 . . 10b
+c Add lines 10a and 10b . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10c
+I-010I-1
+NO COMMAS; NO CENTSPrint numbers like this  Not like this Use BLACK Ink
+Check here if an amended return
+Head of household, married
+(see page 13).
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+Form 804 filed with return (see page 10)
+.00
+.00
+VillageCity Town
+.00
+I10126991
+
+--- PDF page 2 of 5 ---
+
+NO COMMAS; NO CENTS
+2026 Form 1 Page 2 of 5Name SSN
+13 Itemized deduction credit. Complete Schedule 1 on page 4 . . . . . . . . . 13
+14 Additional child and dependent care tax credit. Include Schedule WI-2441 14
+15 Stillborn child credit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+16 Blind worker transportation services credit
+Qualifying expenses . . . . . . . . . . . . . . x 50% = 16
+17 School property tax credit
+a Rent paid in 2026 – heat included
+Rent paid in 2026– heat not included
+b Property taxes paid on home in 2026
+18 Working families tax credit (see page 20) . . . . . . . . . . . . . . . . . . . . . . . . 18
+19 Married couple credit. Complete Schedule 2 on page 4 . . . . . . . . . . . . . 19
+20 Nonrefundable credits from line 34 of Schedule CR . . . . . . . . . . . . . . . . 20
+21 Net income tax paid to another state. Include Schedule OS . . . . 21
+.00
+11 Subtract line 10c from line 9. If line 10c is larger than line 9, fill in 0. This is taxable income . . . 11
+12 Tax (see table on page 38) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+.00
+.00
+Find credit from
+table page 19 . 17a}Find credit from
+table page 20 . 17b
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00 .00
+.00
+22 Add lines 13 through 21 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+23 Subtract line 22 from line 12. If line 22 is larger than line 12, fill in 0. This is your net tax . . . . . 23
+24 Sales and use tax due on internet, mail order, or other out-of-state purchases (see page 23) 24
+If you certify that no sales or use tax is due, check here . . . . . . . . . . . . . . . . . . . . . . . . .
+25 Donations. Complete Part I of Schedule 3 on page 5 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+26 Penalties on IRAs, retirement plans, MSAs, etc. (see page 24) . . . . x .33 = 26
+27 Other penalties (see page 25) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+28 Add lines 23 through 27 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+29 Wisconsin tax withheld. Include withholding statements . . . . . . . . . . . . 29
+30 2026 estimated tax payments and amount applied from 2025 return . . . 30
+31 Earned income credit. Number of qualifying children . .
+Federal credit
+(see instructions) x % = . . . . . . . . . 31
+32 Farmland preservation credit. a Schedule FC, line 17 . . . . . . . . . . . . . 32a
+b Schedule FC-A, line 13 . . . . . . . . . . . 32b
+33 Repayment credit (see page 27) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+34 Homestead credit. Include Schedule H or H-EZ . . . . . . . . . . . . . . . . . . 34
+35 Eligible veterans and surviving spouses property tax credit . . . . . . . . . 35
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00 .00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+I-010I-2 I20126991
+
+--- PDF page 3 of 5 ---
+
+Name(s) shown on Form 1 Your social security number
+2026 Form 1 Page 3 of 5
+NO COMMAS; NO CENTS
+Third
+Party
+Designee Designee’s
+name
+Phone
+no. ( )
+Personal
+identification
+number (PIN)
+Do you want to allow another person to discuss this return with the department (see page 34)? Yes Complete the following. No
+Paper clip copies of your federal income tax return and schedules to this return. Assemble your return
+(pages 1-5) and withholding statements in the order listed on page 5 of the instructions.
+Mail your return to: Wisconsin Department of Revenue
+If payment enclosed......................... PO Box 268, Madison WI 53790-0001
+If refund or no payment enclosed .... PO Box 59, Madison WI 53785-0001
+If homestead credit claimed ............. PO Box 34, Madison WI 53786-0001
+Do Not Submit Photocopies
+36 Refundable credits from Schedule CR, line 40. Include Schedule CR 36
+37 AMENDED RETURN ONLY–Amounts previously paid (see page 31) 37
+38 Add lines 29 through 37 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+39 AMENDED RETURN ONLY– Amounts previously refunded (see page 31) 39
+40 Subtract line 39 from line 38 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+41 If line 40 is larger than line 28, subtract line 28 from line 40.
+This is the AMOUNT YOU OVERPAID . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+42 Amount of line 41 you want REFUNDED TO YOU . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+43 Amount of line 41 you want
+APPLIED TO YOUR 2027 ESTIMATED TAX . . . . . . . . . . . . . . 43
+44 If line 40 is smaller than line 28, subtract line 40 from line 28.
+This is the AMOUNT YOU UNDERPAID . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+45 Underpayment interest. Fill in exception code - See Sch. U . . . . . . . . . . . . . . . . . . . . . 45
+46 Add lines 44 and 45. This is the AMOUNT YOU OWE. Paper clip payment to front of return 46
+47 Interest (see page 33) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+I-010ai
+Under penalties of law, I declare that this return and all attachments are true, correct, and complete to the best of my knowledge and belief.
+Sign here
+Your signature Daytime Phone
+( )
+Spouse’s signature (if filing jointly, BOTH must sign)
+Date
+Date Daytime Phone
+( )
+Wisconsin IP PIN (7 characters)
+Caution: Only enter a Wisconsin IP PIN if you received one from the department (see page 34).
+Wisconsin IP PIN (7 characters)
+I-010I-3 I30126991
+
+--- PDF page 4 of 5 ---
+
+1 Taxable wages, salaries, tips, and other employee compensation.
+Do NOT include deferred compensation, interest, dividends,
+pensions, unemployment compensation, or other unearned income 1
+2 Net profit or (loss) from self-employment from federal Schedules
+C, C-EZ, and F (Form 1040), Schedule K-1 (Form 1065),
+and any other taxable self-employment or earned income . . . . . . . 2
+3 Combine lines 1 and 2. This is earned income . . . . . . . . . . . . . . . . 3
+4 Add the amounts from federal Schedule 1 (Form 1040), lines 12,
+16, 20, 24e, 24f, and 24g, and any Wisconsin disability income
+exclusion. Fill in the total of these adjustments that apply
+to you or your spouse’s income . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+5 Subtract line 4 from line 3. This is qualified earned income.
+If less than zero, fill in 0 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+6 Compare the amounts in columns (A) and (B) of line 5.
+Fill in the smaller amount here. If more than $16,000, fill in $16,000. . . . . . . . . . . 6
+7 Rate of credit is .03 (3%). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+8 Multiply line 6 by line 7. Fill in here and on line 19 on page 2 of Form 1 . . . . . . . . . 8
+Schedule 2 – Married Couple Credit When Both Spouses Are Employed (see page 20)
+When completing this schedule, be sure to fill in your income in column (A) and your spouse’s income in column (B)
+(B) SPOUSE(A) YOURSELF
+.00 .00
+.00 .00
+.00 .00
+.00 .00
+.00 Do not fill in
+more than $480.
+x .03
+.00
+.00
+.00
+You must submit this page with Form 1 if you claim either of these credits
+1 Medical and dental expenses . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+2 Interest paid . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+3 Gifts to charity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+4 Casualty losses . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+5 Add lines 1 through 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+6 Fill in your standard deduction from line 8 on page 1 of Form 1 . . . . . . . . . . . . . . . . . . . . . . . . . 6
+7 Subtract line 6 from line 5. If line 6 is more than line 5, fill in 0 . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+8 Rate of credit is .05 (5%) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+9 Multiply line 7 by line 8. Fill in here and on line 13 on page 2 of Form 1 . . . . . . . . . . . . . . . . . . 9
+Schedule 1 – Itemized Deduction Credit (see page 16)
+.00
+.00
+x .05
+.00
+.00
+.00
+.00
+.00
+.00
+Name SSN2026 Form 1 Page 4 of 5
+NO COMMAS; NO CENTS
+Enter amounts from federal Schedule A (Form 1040) or Wisconsin Schedule I for the items below.
+See instructions for exceptions and additional information.
+I-010I-4 I40126991
+
+--- PDF page 5 of 5 ---
+
+2026 Form 1 Page 5 of 5
+NO COMMAS; NO CENTS
+Name SSN
+Schedule 3 – Financial Donations and Anatomical Gift Registration
+Part I – Financial Donations
+.00
+.00
+.00
+.00
+.00
+.00
+.00 .00
+1 Donations (decreases refund or increases amount owed)
+a Endangered resources e Military family relief fund . . . . . . . . .
+b Cancer research . . . . . f Second Harvest/Feeding America . . . .
+c Veterans trust fund . . . g American Red Cross Badger Chapter
+d Multiple sclerosis . . . . h Special Olympics Wisconsin . . . . . .
+2 Total Donations (add lines 1a through 1h). Fill in here and on line 25 on page 2 of Form 1 . . . . 2 .00
+Part II – Anatomical Gift (Organ & Tissue Donor) Registration
+You are not required to complete this part in order to file this income tax return and pay taxes or receive a refund.
+By completing the information below, you and/or your spouse are authorizing the gift of your organs and tissues upon your death
+according to sec. 157.06, Wis. Stats., and your name will be added to the Wisconsin Donor Registry. Your gift will be used to help
+others through transplantation, therapy, research, or education. You may also become a donor, update your registration informa-
+tion, or remove your name from the registry at https://health.wisconsin.gov/donorRegistry/public/donate.html.
+You must be a resident who is at least 15 years of age or an emancipated minor to authorize your name to be included in the
+Wisconsin Donor Registry. For more information about the Wisconsin Donor Registry, visit donatelifewisconsin.org.
+Do not complete the information below if any of the following apply:
+• You are already registered in the Wisconsin Donor Registry; or
+• You are a nonresident or a part-year resident who left Wisconsin. Instead go to donatelife.net to add your name to the donor
+registry for your current state of residence.
+1 Do you wish to include your name as a potential donor of an anatomical gift in the Wisconsin Donor Registry?
+If you complete the information below, the Department of Revenue will transmit your authorization to the Department of
+Transportation along with the other information that the Department of Health Services determines necessary to add you
+to the registry.
+a Filer:
+Yes, I wish to be included in the registry of potential donors.
+b Spouse: (Only if joint return)
+Yes, I wish to be included in the registry of potential donors.
+Sex
+M F
+Sex
+M F
+M Y YY YM DD
+Filer’s Date of Birth (mm-dd-yyyy)
+M Y YY YM DD
+Spouse’s Date of Birth (mm-dd-yyyy)
+I-010BI-5 I50126991

@@ -1,0 +1,7 @@
+Title: Kansas City official earnings-tax explanation
+URL: https://www.kcmo.gov/city-hall/departments/finance/earnings-tax
+Fetched: 2026-12-02
+Extraction: Direct fetch-source attempts returned HTTP 403. Numeric rule paraphrased from publisher web retrieval;
+no original-download hash asserted. Published earned-income coverage includes residents regardless of workplace.
+
+Kansas City charges residents 1% on earnings, including salaries and wages. Retirement income is excluded.

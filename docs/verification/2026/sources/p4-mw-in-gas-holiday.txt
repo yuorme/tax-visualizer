@@ -1,0 +1,158 @@
+Title: Indiana Department of Revenue - Tax Bulletin November 2026
+URL: https://secure.in.gov/dor/files/2026-november-tax-bulletin.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: e614a99db6ae72c8adb9b33f79ddfba29476006b8644f223931157bc8833ada7
+Publication date modified: 2026-11-05
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Read this email in a browser
+November 5, 2026
+Gas Tax Holiday
+On November 4, 2026, Governor Mike
+Braun updated his latest energy
+emergency declaration and extended
+the suspension of the collection of Gas
+Use Tax and Gasoline Excise Tax. In
+accordance with that executive order,
+the Indiana Department of Revenue
+(DOR) won’t collect Gas Use Tax or
+Gasoline Excise Tax from August 7
+through December 4, 2026. This
+suspension of tax runs consecutively
+with the suspension under Governor
+Braun’s previous executive orders.
+Note: Separately, Governor Braun also
+issued an executive order suspending
+special fuel restrictions for dyed diesel.
+Farmers and timber harvesters will
+now be able to use dyed diesel in any
+vehicles for hauling farm and timber
+products on Indiana roads beginning
+September 30, 2026, through the
+duration of the energy emergency. The
+suspension of dyed diesel restrictions
+only pertains to farmers and timber
+harvesters.
+More information for consumers,
+distributors, and retailers is available
+on the Gasoline Tax webpage.
+Information Bulletins &
+Departmental Notices
+Departmental Notice 2: Gasoline Use
+Tax
+Income Tax Information Bulletin 72: S
+Corporation, Trust, and Partnership
+Information Returns
+Intake System
+Beginning January 1, 2027, the IRS is
+making the Information Returns Intake
+System (IRIS) its sole bulk filing
+method for Form 1099. This new
+system is replacing the current Filing
+Information Returns Electronically
+(FIRE) system.
+IRIS is an additional filing method for
+1099s and W-2Gs. DOR will adopt the
+new IRIS file format for incoming wage
+statements beginning January 1,
+2027.
+IRS key transition dates to
+remember:
+November 1, 2026: Last day to
+file test information returns
+through FIRE Trading Partner
+Test System.
+November 9, 2026: Last day to
+make changes to the Information
+Returns (IR) Applications for
+Transmitter Control Codes
+(TCC).
+November 19, 2026, at 3 p.m.
+ET: Last day to file information
+returns through the FIRE system.
+Withholding customers may refer to
+DOR's IRIS return resources for
+additional information.
+State filing extension is
+November 16
+11/5/26, 3:36 PM view.subscription.in.gov/?qs=ACN7ImQiOjUwNTEsInQiOjc5NzksInAiOiJWVyIsInMiOjEzfQANAAAAAAGWlLyjlvh4NVX4WYkCMLwt…
+https://view.subscription.in.gov/?qs=ACN7ImQiOjUwNTEsInQiOjc5NzksInAiOiJWVyIsInMiOjEzfQANAAAAAAGWlLyjlvh4NVX4WYkCMLwt3rrr5_Gddw… 1/3
+
+--- PDF page 2 of 2 ---
+
+Mandate to File a Composite Return
+on Behalf of Nonresident Shareholders
+and Partners
+Income Tax Information Bulletin 72B:
+Pass Through Entity Tax
+Income Tax Information Bulletin 98:
+Indiana 529 Savings Plan Credit
+CP2000 and Discrepancy
+billing has started
+DOR has issued Notice of Proposed
+Assessments (NOPA) for CP2000
+notices. A taxpayer will receive a
+CP2000 notice from the IRS
+concerning a discrepancy within their
+return after an audit. The findings from
+the audit are shared with DOR and are
+automatically adjusted on the
+taxpayer’s Indiana return.
+If a taxpayer disagrees with the
+adjustment or has filed an amended
+federal return, they can search for
+“Record of Account” or “Account
+Transcript” on the IRS website, and
+send a copy of the following
+documents to DOR:
+Current Federal Record of
+Account
+Current Account Transcript
+Taxpayers have 60 days from the date
+printed on the NOPA to submit
+documentation or file a written protest
+with DOR.
+Visit our webpage for more
+information.
+Did you request an extension of time to
+file your Individual Income Taxes for
+2025? If so, don’t forget the deadline is
+November 16.
+If you were granted a federal extension
+of time to file (due October 15), you
+were automatically granted an
+extension of time to file with Indiana.
+Remember to file on time to avoid late
+filing penalties. Check out our
+webpage for more information.
+An extension to file tax returns has
+also been granted to some individuals
+and corporations in Indiana who were
+affected by severe storms that began
+on August 11, 2026. As of October, that
+now includes nine additional counties,
+for a total of 30. Returns and payments
+normally due by November 15, 2026,
+have been extended until February 1,
+2027, for disaster-affected counties.
+The IRS and DOR are offering
+extensions to any area designated by
+the Federal Emergency Management
+Agency.
+The affected counties are:
+Carroll, Cass, Dearborn, Decatur,
+Delaware, Fayette, Fountain, Franklin,
+Grant, Hamilton, Hancock, Henry,
+Lake, LaPorte, Madison, Marion,
+Morgan, Parke, Pike, Porter, Pulaski,
+Putnam, Randolph, Rush, Starke,
+Tipton, Union, Vermillion, Warren and
+Wayne.
+Visit DOR’s Disaster Relief webpage
+or IRS.gov for more information.
+11/5/26, 3:36 PM view.subscription.in.gov/?qs=ACN7ImQiOjUwNTEsInQiOjc5NzksInAiOiJWVyIsInMiOjEzfQANAAAAAAGWlLyjlvh4NVX4WYkCMLwt…
+https://view.subscription.in.gov/?qs=ACN7ImQiOjUwNTEsInQiOjc5NzksInAiOiJWVyIsInMiOjEzfQANAAAAAAGWlLyjlvh4NVX4WYkCMLwt3rrr5_Gddw… 2/3

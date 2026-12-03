@@ -1,0 +1,259 @@
+Title: 2026 I-244 Schedule WI-2441 - Additional Child and Dependent Care Credit
+URL: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleWI-2441f.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 14d090a768da547fc5d71d99ff19a55811da110c44f91905012c3c9732943161
+Publication date modified: 2026-11-24
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+2026
+Schedule
+WI-2441 Additional Child and Dependent
+Care Credit
+File with Wisconsin Form 1 or 1NPR
+Wisconsin
+Department of Revenue
+Name(s) shown on Form 1 or Form 1NPR Social Security Number
+I-244-1 (R. 7-26)
+A You can’t claim a credit for child and dependent care expenses if your filing status is married filing separately unless you meet
+the requirements listed in the instructions under Line A. If you meet these requirements, check this box . . . . . . . . . . . . . . . . . . . . . .
+B If you or your spouse was a student or was disabled during 2026 and you’re entering deemed income of $250 or $500 a month
+on this schedule, check this box (See rules listed in the instructions under If You or Your Spouse Was a Student or Disabled.) . . . .
+Part I Persons or Organizations Who Provided the Care – You must complete this part .
+If you have more than three care providers, see the instructions and check this box . . . . . . . . . . . . . . . . . . . . . . . . . .
+(a)
+Care provider’s
+name
+(b)
+Address
+(number, street, apt . no ., city, state, and ZIP code)
+(c)
+Identifying number
+(SSN or EIN)
+(d)
+Care provider code
+(see instructions)
+(e)
+Amount paid
+(see instructions)
+1
+.003 Add the amounts in column (d) of line 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+4 Enter the total amount of dependent care benefits excluded from your taxable wages or deducted
+from income on federal Schedule C, E, or F (see instructions) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+5 Subtract line 4 from line 3 . If zero or less, stop . See line 13; otherwise, no credit is allowable . . . . . 5
+6 Enter the smaller of line 5 or $10,000 if you had one qualifying person or $20,000 if you had two
+or more persons . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+7 Enter your earned income . See instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+8 If married filing jointly, enter your spouse’s earned income (if you or your spouse was a student
+or was disabled, see instructions); all others, enter the amount from line 7 . . . . . . . . . . . . . . . . . . . 8
+9 Enter the smallest of line 6, 7, or 8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+.00
+.00
+.00
+.00
+.00
+.00
+Part II Credit for Child and Dependent Care Expenses
+2 Information about your qualifying person(s). If you have more than three qualifying persons, see instructions and check box.
+(a)
+Qualifying person’s name
+(b)
+Qualifying person’s
+social security
+number
+(c)
+Qualifying person
+code
+(see instructions)
+(d)
+Qualified expenses
+you incurred and paid
+in 2026 for the person
+listed in column (a)Last First
+.00
+.00
+.00
+Caution: If you incurred care expenses in 2026 but didn’t pay them until 2027, or if you prepaid in 2026 for care to be
+provided in 2027, don’t include those expenses in column (d) of line 2 for 2026. See instructions.
+I1WI26991
+
+--- PDF page 2 of 2 ---
+
+Name(s) shown on Form 1 or Form 1NPR
+2026 Schedule WI-2441 Page 2 of 2
+Social Security Number
+10 Enter the amount from federal Form 1040 or 1040-SR, line 11 . . . . 10
+11 Enter the decimal amount from the table below that applies to the amount on line 10 . . . . . . . . . . 11
+12 Multiply line 9 by the decimal amount on line 11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+13 If you paid 2025 expenses in 2026, complete Worksheet A in the instructions. Enter the amount
+from line 11 of the worksheet here. Otherwise, enter 0 (zero) on line 13 and go to line 14 . . . . . . . 13
+14 Add lines 12 and 13. Enter the result here and on Form 1, line 14 or Form 1NPR, line 41 . . . . . . . 14
+.00
+.00
+.00
+.00
+X.
+If line 10 is:
+Over
+But not
+over
+21,000 23,000
+23,000 25,000
+25,000 27,000
+27,000 29,000
+Decimal
+amount is
+.46
+.45
+.44
+.43
+Over
+But not
+over
+29,000 31,000
+31,000 33,000
+33,000 35,000
+35,000 37,000
+Decimal
+amount is
+.42
+.41
+.40
+.39
+Over
+But not
+over
+37,000 39,000
+39,000 41,000
+41,000 43,000
+43,000 *
+Decimal
+amount is
+.38
+.37
+.36
+Over
+But not
+over
+15,000
+15,000 17,000
+17,000 19,000
+19,000 21,000
+Decimal
+amount is
+.50
+.49
+.48
+.47
+All Filing Statuses
+*If line 10 is over 43,000, refer to the table below for your filing status.
+If line 10 is:
+Over
+But not
+over
+Decimal
+amount is
+.31
+.30
+.29
+.28
+Over
+But not
+over
+Decimal
+amount is
+.27
+.26
+.25
+.24
+Over
+But not
+over
+Decimal
+amount is
+.23
+.22
+.21
+.20
+Over
+But not
+over
+43,000 150,000
+150,000 154,000
+154,000 158,000
+158,000 162,000
+Decimal
+amount is
+.35
+.34
+.33
+.32
+Married Filing Jointly
+162,000 166,000
+166,000 170,000
+170,000 174,000
+174,000 178,000
+178,000 182,000
+182,000 186,000
+186,000 190,000
+190,000 194,000
+194,000 198,000
+198,000 202,000
+202,000 206,000
+206,000
+If line 10 is:
+Over
+But not
+over
+81,000 83,000
+83,000 85,000
+85,000 87,000
+87,000 89,000
+Decimal
+amount is Over
+But not
+over
+89,000 91,000
+91,000 93,000
+93,000 95,000
+95,000 97,000
+Decimal
+amount is Over
+But not
+over
+Decimal
+amount isOver
+But not
+over
+43,000 75,000
+75,000 77,000
+77,000 79,000
+79,000 81,000
+Decimal
+amount is
+All Other Filing Statuses
+.35
+.34
+.33
+.32
+.31
+.30
+.29
+.28
+.27
+.26
+.25
+.24
+.23
+.22
+.21
+.20
+97,000 99,000
+99,000 101,000
+101,000 103,000
+103,000
+I-244-2
+I2WI26991

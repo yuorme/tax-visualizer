@@ -1,0 +1,204 @@
+Title: 2026 I-111 Form 1 Instructions - Wisconsin Income Tax
+URL: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: ddb2e5b03180967c308e1d46d2f477ae28762ee41355567784746a788f85c3c5
+Publication date modified: 2026-11-24
+PDF pages: 23-26 of 46
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 23 of 46 ---
+
+23Line Instructions
+Line 21 Credit for Net Tax Paid to Another State
+If you paid tax both to Wisconsin and another state on the same income, you may be able to claim a credit for such tax. Read
+the Schedule OS instructions to determine if you may claim the credit. If you qualify for the credit, complete Schedule OS.
+Fill in the amount of your credit from Schedule OS on line 21. Be sure to enter in the brackets on line 21 the 2-letter postal
+abbreviation for the other state to which you paid tax. If you paid tax to more than one other state, enter the number “99” in
+the brackets. See Schedule OS for other situations where additional code numbers may be required. Include Schedule OS
+and copies of the other states’ returns.
+Caution:
+• If you are a shareholder of a tax-option (S) corporation or partner of a partnership that elected to be taxed at the entity
+level for Wisconsin, you may not claim a credit for taxes paid to other states on your distributive share of income from the
+pass-through entity since none of it is included in your Wisconsin income.
+• Credit cannot be claimed for taxes paid to Illinois, Indiana, Kentucky, or Michigan on earned income (such as wages,
+salaries, tips, commissions, bonuses, etc.) you received from working in one of those states. Instead, file a return with
+that state to get a refund of any tax withheld from your wages. Be sure to explain on that state’s return that you were a
+Wisconsin resident when earning the wages in that state. See Publication 121, Reciprocity, for more information.
+Line 24 Sales and Use Tax Due on Internet, Mail Order, or Other Out-of-State Purchases
+Did you make any taxable purchases from out-of-state firms in 2026 on which sales and use tax was not charged? If yes,
+you must report Wisconsin sales and use tax on these purchases on line 24 if they were stored, used, or consumed in
+Wisconsin. You must also report sales and use tax on taxable purchases from a retailer located in another country, regardless
+of whether you were charged any tax for that country or any duty by the U.S. Customs Service.
+Taxable purchases include furniture, carpet, clothing, computers, books, CDs, DVDs, video tapes, certain digital goods
+(e.g., greeting cards, video games, music, and books, transferred electronically), artwork, antiques, jewelry, most coins
+purchased for more than face value, etc.
+Example You purchased $300 of clothing through a catalog or over the internet. No sales and use tax was charged. The
+clothing was delivered in a county with a 5% tax rate. You are liable for $15 Wisconsin tax ($300 x 5% = $15) on this purchase.
+Complete the worksheet that follows to determine the amount of Wisconsin sales and use tax you are liable for on any
+untaxed purchases.
+Note: If you do not have sales or use tax to report on line 24, place a checkmark in the space provided to certify that you do
+not owe any sales or use tax. Only returns certified as “no use tax due” will be recognized as filing a sales/use tax return.
+1. Total purchases subject to Wisconsin sales and use tax (i.e., purchases on which no
+sales and use tax was charged by the seller) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $
+2. a) Wisconsin (state) sales and use tax . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5.0
+b) County sales and use tax (see rate chart) . . . . . . . . . . . . . . . . . . . . . . .
+c) City sales and use tax (city of Milwaukee only, 2.0%) . . . . . . . . . . . . . . .
+3. Sales and use tax rate (sum of lines 2. a, b, and c) . . . . . . . . . . . . . . . . . . . . . . . . . . . . x %
+4. Amount of sales and use tax due for 2026 (line 1 multiplied by tax rate on line 3).
+Round this amount to the nearest dollar and fill in on line 24 of Form 1 . . . . . . . . . . . . . $
+Worksheet for Computing Wisconsin Sales and Use Tax
+In Milwaukee County the county tax rate was 0.9% for 2026.
+If storage, use, or consumption in 2026 was in Waukesha County or Winnebago County, there was no county tax. In
+all other Wisconsin counties, the county tax rate was 0.5% for all of 2026.
+Sales and Use Tax Rate Chart
+
+--- PDF page 24 of 46 ---
+
+24Line Instructions
+Line 25 Donations
+Complete Part I of Schedule 3 (page 5 of Form 1) if you wish to make a financial donation to one or more of the designated
+programs. Enter the amount from line 2 of Schedule 3, Part I on line 25 of Form 1. Your donation will either reduce your
+refund or be added to the tax due.
+Part I of Schedule 3 (Financial Donations)
+Enter the amount you wish to donate to one or more of the programs listed on lines 1a through 1h and fill in the total on line 2.
+Line 1a Endangered Resources Donation With your gift, the Endangered Resources Program works to protect and
+manage native plant and animal species, natural communities, and other natural features. Gifts up to a predetermined amount
+will be matched by state general purpose revenue. Fill in the amount you want to donate on line 1a.
+Line 1b Cancer Research Donation Your cancer research donation will be divided equally between the Medical College
+of Wisconsin, Inc., and the University of Wisconsin Carbone Cancer Center for cancer research projects. Fill in the amount
+you want to donate on line 1b.
+Line 1c Veterans Trust Fund Donation Your donation to the Veterans Trust Fund will be used by the Wisconsin Depart-
+ment of Veterans Affairs for the benefit of veterans or their dependents. Fill in the amount you want to donate on line 1c.
+Line 1d Multiple Sclerosis Donation Donations will be forwarded to the National Multiple Sclerosis Society to be distributed
+to entities located in Wisconsin that operate health-related programs for people in Wisconsin with multiple sclerosis. Fill in
+the amount you want to donate on line 1d.
+Line 1e Military Family Relief Fund The Wisconsin Department of Military Affairs will use donations to the military family
+relief fund to provide financial aid to eligible members of the immediate family of members of the U.S. Armed Forces or of
+the National Guard who are residents of Wisconsin serving on active duty. Fill in the amount you want to donate on line 1e.
+Line 1f Second Harvest / Feeding America Your donation to the food banks supports efforts to feed the hungry and
+will be divided as follows: 65% to Feeding America Eastern Wisconsin (located in Milwaukee); 20% to Second Harvest
+Foodbank of Southern Wisconsin (located in Madison); and 15% to Feed My People (located in Eau Claire). The food banks
+provide food to food pantries, meal programs, shelters, and soup kitchens throughout the state. Fill in the amount you want
+to donate on line 1f.
+Line 1g Red Cross Wisconsin Disaster Relief You may donate an amount to the American Red Cross for its Wisconsin
+Disaster Relief Fund. Fill in the amount you want to donate on line 1g.
+Line 1h Special Olympics Wisconsin You may donate an amount to Special Olympics Wisconsin, Inc. Fill in the amount
+you want to donate on line 1h.
+Amended return only – Fill in the amount of your donations from your original return. If you did not make a donation on
+your original return, but now wish to, or if you want to increase your donation, fill in the new amount on the appropriate
+line(s). If you want to decrease the amount of your donation, you may only fill in a smaller amount if you file an amended
+return by October 15, 2028, or if your original return was filed after April 15, 2027, within 18 months of the date your return
+was filed.
+Part II of Schedule 3 (Anatomical Gift Registration)
+If you are not currently on the Wisconsin Donor Registry for organ and tissue donations upon your death and wish to have
+your name added, complete Part II of Schedule 3. All fields must be completed to become registered.
+Visit donatelifewisconsin.org to learn about organ and tissue donation in Wisconsin, become a donor, update your registration
+information, or remove your name from the registry. Also visit the National Donor Registry Program at donatelife.net to learn
+about organ and tissue donation in the United States.
+Line 26 Penalties on IRAs, Other Retirement Plans, MSAs, Etc.
+The Wisconsin penalty on IRAs, retirement plans, medical savings accounts (MSAs), etc., is equal to 33% of the following
+federal taxes:
+
+--- PDF page 25 of 46 ---
+
+25Line Instructions
+• Tax on IRAs, other qualified retirement plans, etc., from line 5 of federal Schedule 2 (Form 1040). Exception: Do not
+include any amount based on line 8 of federal Form 5329. Wisconsin does not assess a penalty on distributions from
+education savings accounts or ABLE accounts.
+• Total tax due from lines 4, 17, 25, 33, 41, 49, 51, and 55 of federal Form 5329. Include only if the tax due on this form was
+paid separately and is not included on line 5 of federal Schedule 2 (Form 1040).
+• Tax on excess contributions from line 2 of federal Form 5330.
+• Tax on prohibited transactions from lines 3a and 3b of federal Form 5330.
+• Section 72(m)(5) excess benefits tax from line 13j of federal Schedule 2 (Form 1040).
+• Tax on Archer MSA distributions from line 9b of federal Form 8853.
+• Tax on health savings account distributions from line 17b of federal Form 8889.
+If you were subject to any of the above federal taxes for 2026, fill in the total of such taxes in the space provided on line 26.
+Multiply the amount filled in by .33 (33%) and fill in the result on line 26.
+Caution: Wisconsin has not adopted the federal laws related Trump accounts (sec. 530A, IRC). Do not include on line 26
+any additional federal tax based on contributions to or distributions from a Trump account.
+ You are not subject to the penalty on payments from certain retirement plans if the payments are exempt from Wisconsin
+tax or excluded from Wisconsin income. See the instructions for lines 13, 14, 16, and 17 of Schedule SB for information
+on retirement payments that are exempt from Wisconsin tax or excluded from Wisconsin income and to which the penalty
+does not apply.
+If you were required to file federal Form 5329 or 5330, include a copy of your Form 5329 and/or 5330 with your Form 1.
+Line 27 Other Penalties
+If you are subject to a penalty for selling business or farming assets purchased from a related person or inconsistent estate
+basis reporting, or repayment of the state historic rehabilitation credit, angel investment credit, early stage seed investment
+credit, supplement to federal historic rehabilitation credit, or low-income housing credit, fill in the amount of the penalty or
+repayment on line 27. See page 7 for more information on repayment of the credits. See below for further information on
+the penalties.
+• Penalty for selling business assets (or assets used in farming) purchased from a related person Capital gain on the
+sale or disposition of business or farming assets may be excluded from Wisconsin taxation if the assets were held more
+than one year and are disposed of to certain related persons. The related person who purchases or otherwise receives
+the assets on which the gain is excluded is subject to a penalty if they sell or dispose of the assets within two years. The
+penalty does not apply in the case of an involuntary conversion (for example, assets are destroyed by fire or livestock
+dies). Visit any Department of Revenue office or contact the department’s Customer Service Bureau at (608) 266‑2486
+for information on how to compute the penalty.
+• Penalty for underpayment of taxes due to inconsistent estate basis reporting An inconsistent estate basis reporting
+occurs if the property basis claimed on a Wisconsin tax return exceeds the property basis determined for federal estate
+tax purposes. The penalty is equal to 20% of the portion of any underpayment of taxes due to the inconsistent estate
+basis reporting.
+Line 29 Wisconsin Tax Withheld
+Add the Wisconsin income tax withheld shown on your withholding statements (Forms W-2, W-2G, 1099-R, 1099-MISC,
+and 1099-NEC). Also, if any Wisconsin pass-through entity withholding tax was allocated to you from a tiered pass-through
+entity of which you are a member, you may include that withholding. Fill in the total on line 29. Include readable copies of
+your withholding statements with Form 1. (See Assembling Your Return on page 5)
+ Wisconsin tax withheld is shown in Box 17 of Form W‑2 or Box 14 of Form 1099‑R, but only if Wisconsin is the state
+identified in Box 15 of Form W‑2 or Box 15 of Form 1099‑R.
+DO NOT:
+• Claim credit for tax withheld for other states
+• Claim amounts marked social security or Medicare tax withheld
+• Claim credit for federal tax withheld
+• Include withholding statements from other tax years
+• Write on, change, or attempt to correct the amounts on your withholding statements
+Line 26 Penalties on IRAs, Other Retirement Plans, MSAs, Etc. – continued
+
+--- PDF page 26 of 46 ---
+
+26Line Instructions
+• Claim Wisconsin withholding from a tax-option (S) corporation or partnership if an election was made to be taxed at the
+entity level and a refund of the pass-through withholding or a written request to apply the pass-through withholding against
+the tax liability at the entity level was made by the entity.
+It is your responsibility to ensure that your employer or other payer has provided withholding statements that:
+1. Are clear and easy to read
+2. Show withholding was paid to Wisconsin
+If you do not have a withholding statement or need a corrected withholding statement, contact your employer or other payer.
+Line 30 2026 Wisconsin Estimated Tax Payments and Amount Applied From 2025 Return
+Fill in any payments you made on your 2026 estimated Wisconsin income tax (2026 Form 1-ES). This includes any exten-
+sion payments made on 2026 Form 1-ES. Include any overpayment from your 2025 return that you were allowed as credit
+to your 2026 Wisconsin estimated tax.
+Check Your Estimated Tax Payments Before filling in line 30, check the amount of your estimated tax payments on the
+department's website at tap.revenue.wi.gov/eslookup. Processing of your return will be delayed if there is a difference between
+the amount of estimated tax payments you claim and the amount the department has on record.
+If you are married filing a joint return, fill in the total of all of the following:
+• Any separate estimated tax payments made by each spouse
+• Any joint estimated tax payments
+• Any overpayments from your 2025 returns that you and your spouse were allowed as credit to 2026 Wisconsin estimated
+tax.
+If you are filing a separate tax return, you may not claim any part of your spouse's separate estimated tax payments or
+credits. However, you and your spouse may split your joint estimated tax payments and credits between you as you choose
+on your separate returns. If you cannot agree on how joint amounts are to be split between you, the department will split
+them between you according to your respective income tax liabilities.
+Follow the above instructions even if your spouse died during 2026.
+Name Change If you changed your name because of marriage, divorce, etc., and made estimated tax payments using your
+former name, include a statement with Form 1. On the statement, explain all the payments you and your spouse made for
+2026 and the name(s) and social security number(s) under which you made them.
+Line 31 Earned Income Credit
+If you qualify for the federal earned income credit and you have at least one qualifying child, you likely qualify for the Wis-
+consin earned income credit. However, you must have been a legal resident of Wisconsin for the entire year. Exception:
+You are ineligible for the Wisconsin credit if you are married and file a separate return unless you meet the requirements of
+sec. 7703(b), IRC. If you meet those requirements, your filing status for Wisconsin should be head of household, married.
+"Federal earned income credit" means the credit computed using the IRC as adopted by Wisconsin. If you had to make
+adjustments to your income in Part I of Schedule I, complete Part III of Schedule I to show your recomputed federal earned
+income credit for Wisconsin purposes.
+Caution: If you recklessly or fraudulently claim a false credit, you may be ineligible to claim this credit and any other refund-
+able credit for up to 10 years and could also owe a penalty.
+To claim the Wisconsin earned income credit, complete the following steps and fill in the required information in the spaces
+provided on line 31.
+Step 1 Fill in the number of children who meet the requirements of a “qualifying child” for purposes of the federal earned
+income credit (see the instructions for earned income credit in your federal return for definition of a “qualifying child”).
+Step 2 If you entered adjustments to federal adjusted gross income in Part I of Schedule I, fill in the federal earned income
+credit from Column II of line 1a for Part III of Schedule I. Otherwise, fill in the federal credit from line 27 of federal Form 1040
+or 1040SR.
+Line 29 Wisconsin Tax Withheld – continued

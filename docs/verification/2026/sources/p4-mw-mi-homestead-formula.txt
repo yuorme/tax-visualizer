@@ -1,0 +1,98 @@
+Title: Michigan Legislature
+URL: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-522
+Fetched: 2026-12-02
+SHA-256 of the original: cd83b230977eff84062e37330aa00fad48622c10aa165849f7f29a69eabb3db8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# MCL - Section 206.522
+
+Download Section
+Chapter 206
+Act 281 of 1967
+281-1967-1
+281-1967-1-9
+Previous Section
+Next Section
+
+# INCOME TAX ACT OF 1967 (EXCERPT)
+
+# Act 281 of 1967
+
+# 206.522 Determination of amount of claim; election of classification in which to make claims; single claimant per household entitled to credit; "totally and permanently disabled" defined; computation of credit by senior citizen; reduction of claim; tables; maximum credit; total credit allowable under part and part 361 of natural resources and environmental protection act.
+
+Sec. 522.
+
+(1) The amount of a claim made pursuant to this chapter shall be determined as follows:
+
+(a) A claimant who is not a senior citizen is entitled to a credit against the state income tax liability under this part equal to 60% of the amount by which the property taxes on the homestead, or the credit for rental of the homestead for the tax year, exceeds 3.5% of the claimant's total household resources for tax years before the 2018 tax year or 3.2% of the claimant's total household resources for the 2018 tax year and each tax year after 2018.
+
+(b) A claimant who is a senior citizen is entitled to a credit against the state income tax liability under this part equal to the following:
+
+(i) For a claimant with total household resources of $21,000.00 or less, an amount as determined in accordance with subdivision (c).
+
+(ii) For a claimant with total household resources of more than $21,000.00 and less than or equal to $22,000.00, an amount equal to 96% of the difference between the property taxes on the homestead or the credit for rental of the homestead for the tax year and 3.5% of total household resources for tax years before the 2018 tax year or 3.2% of total household resources for the 2018 tax year and each tax year after 2018.
+
+(iii) For a claimant with total household resources of more than $22,000.00 and less than or equal to $23,000.00, an amount equal to 92% of the difference between the property taxes on the homestead or the credit for rental of the homestead for the tax year and 3.5% of total household resources for tax years before the 2018 tax year or 3.2% of total household resources for the 2018 tax year and each tax year after 2018.
+
+(iv) For a claimant with total household resources of more than $23,000.00 and less than or equal to $24,000.00, an amount equal to 88% of the difference between the property taxes on the homestead or the credit for rental of the homestead for the tax year and 3.5% of total household resources for tax years before the 2018 tax year or 3.2% of total household resources for the 2018 tax year and each tax year after 2018.
+
+(v) For a claimant with total household resources of more than $24,000.00 and less than or equal to $25,000.00, an amount equal to 84% of the difference between the property taxes on the homestead or the credit for rental of the homestead for the tax year and 3.5% of total household resources for tax years before the 2018 tax year or 3.2% of total household resources for the 2018 tax year and each tax year after 2018.
+
+(vi) For a claimant with total household resources of more than $25,000.00 and less than or equal to $26,000.00, an amount equal to 80% of the difference between the property taxes on the homestead or the credit for rental of the homestead for the tax year and 3.5% of total household resources for tax years before the 2018 tax year or 3.2% of total household resources for the 2018 tax year and each tax year after 2018.
+
+(vii) For a claimant with total household resources of more than $26,000.00 and less than or equal to $27,000.00, an amount equal to 76% of the difference between the property taxes on the homestead or the credit for rental of the homestead for the tax year and 3.5% of total household resources for tax years before the 2018 tax year or 3.2% of total household resources for the 2018 tax year and each tax year after 2018.
+
+(viii) For a claimant with total household resources of more than $27,000.00 and less than or equal to $28,000.00, an amount equal to 72% of the difference between the property taxes on the homestead or the credit for rental of the homestead for the tax year and 3.5% of total household resources for tax years before the 2018 tax year or 3.2% of total household resources for the 2018 tax year and each tax year after 2018.
+
+(ix) For a claimant with total household resources of more than $28,000.00 and less than or equal to $29,000.00, an amount equal to 68% of the difference between the property taxes on the homestead or the credit for rental of the homestead for the tax year and 3.5% of total household resources for tax years before the 2018 tax year or 3.2% of total household resources for the 2018 tax year and each tax year after 2018.
+
+(x) For a claimant with total household resources of more than $29,000.00 and less than or equal to $30,000.00, an amount equal to 64% of the difference between the property taxes on the homestead or the credit for rental of the homestead for the tax year and 3.5% of total household resources for tax years before the 2018 tax year or 3.2% of total household resources for the 2018 tax year and each tax year after 2018.
+
+(xi) For a claimant with total household resources of more than $30,000.00, an amount equal to 60% of the difference between the property taxes on the homestead or the credit for rental of the homestead for the tax year and 3.5% of total household resources for tax years before the 2018 tax year or 3.2% of total household resources for the 2018 tax year and each tax year after 2018.
+
+(c) A claimant who is a senior citizen with total household resources of $21,000.00 or less or a paraplegic, hemiplegic, or quadriplegic and for tax years that begin after December 31, 1999, a claimant who is totally and permanently disabled, deaf, or, for tax years that begin after December 31, 2012, blind is entitled to a credit against the state income tax liability for the amount by which the property taxes on the homestead, the credit for rental of the homestead, or a service charge in lieu of ad valorem taxes as provided by section 15a of the state housing development authority act of 1966, 1966 PA 346, MCL 125.1415a, for the tax year exceeds the percentage of the claimant's total household resources for that tax year computed as follows:
+
+Total household resources | Percentage
+Not over $3,000.00 | .0%
+Over $3,000.00 but not over $4,000.00 | 1.0%
+Over $4,000.00 but not over $5,000.00 | 2.0%
+Over $5,000.00 but not over $6,000.00 | 3.0%
+Over $6,000.00 for tax years before the 2018 tax year | 3.5%
+Over $6,000.00 for tax years after the 2017 tax year | 3.2%
+
+(d) A claimant who is an eligible serviceperson, eligible veteran, or eligible widow or widower is entitled to a credit against the state income tax liability for a percentage of the property taxes on the homestead for the tax year not in excess of 100% determined as follows:
+
+(i) Divide the taxable value allowance specified in section 506 by the taxable value of the homestead or, if the eligible serviceperson, eligible veteran, or eligible widow or widower leases or rents a homestead, divide 20% of the total annual rent paid for tax years before the 2018 tax year or 23% of the total annual rent paid for tax years after the 2017 tax year on the property by the property tax rate on the property.
+
+(ii) Multiply the property taxes on the homestead by the percentage computed in subparagraph (i).
+
+(e) A claimant who is blind is entitled to a credit against the state income tax liability for a percentage of the property taxes on the homestead for the tax year determined as follows:
+
+(i) If the taxable value of the homestead is $3,500.00 or less, 100% of the property taxes.
+
+(ii) If the taxable value of the homestead is more than $3,500.00, the percentage that $3,500.00 bears to the taxable value of the homestead.
+
+(2) A person who is qualified to make a claim under more than 1 classification shall elect the classification under which the claim is made.
+
+(3) Only 1 claimant per household for a tax year is entitled to the credit, unless both the husband and wife filing a joint return are blind, then each shall be considered a claimant.
+
+(4) As used in this section, "totally and permanently disabled" means disability as defined in section 216 of title II of the social security act, 42 USC 416.
+
+(5) A senior citizen who has total household resources for the tax year of $6,000.00 or less and who for 1973 received a senior citizen homestead exemption under former section 7c of the general property tax act, 1893 PA 206, may compute the credit against the state income tax liability for a percentage of the property taxes on the homestead for the tax year determined as follows:
+
+(a) If the taxable value of the homestead is $2,500.00 or less, 100% of the property taxes.
+
+(b) If the taxable value of the homestead is more than $2,500.00, the percentage that $2,500.00 bears to the taxable value of the homestead.
+
+(6) For a return of less than 12 months, the claim shall be reduced proportionately.
+
+(7) The department may prescribe tables that may be used to determine the amount of the claim.
+
+(8) The total credit allowed in this section for each year shall not exceed the amount determined under section 520.
+
+(9) The total credit allowable under this part and part 361 of the natural resources and environmental protection act, 1994 PA 451, MCL 324.36101 to 324.36117, shall not exceed the total property tax due and payable by the claimant in that year. The amount by which the credit exceeds the property tax due and payable shall be deducted from the credit claimed under part 361 of the natural resources and environmental protection act, 1994 PA 451, MCL 324.36101 to 324.36117.
+
+History: Add. 1973, Act 20, Imd. Eff. May 16, 1973 ;-- Am. 1974, Act 12, Imd. Eff. Feb. 15, 1974 ;-- Am. 1975, Act 233, Imd. Eff. Aug. 27, 1975 ;-- Am. 1975, Act 320, Imd. Eff. Jan. 2, 1976 ;-- Am. 1978, Act 321, Imd. Eff. July 10, 1978 ;-- Am. 1987, Act 254, Imd. Eff. Dec. 28, 1987 ;-- Am. 1993, Act 328, Eff. Apr. 1, 1994 ;-- Am. 1996, Act 55, Imd. Eff. Feb. 26, 1996 ;-- Am. 1996, Act 484, Eff. Jan. 1, 1996 ;-- Am. 2000, Act 41, Imd. Eff. Mar. 27, 2000 ;-- Am. 2011, Act 38, Eff. Jan. 1, 2012 ;-- Am. 2011, Act 180, Eff. Jan. 1, 2012 ;-- Am. 2013, Act 206, Imd. Eff. Dec. 23, 2013 ;-- Am. 2015, Act 179, Eff. Mar 18, 2016
+Compiler's Notes: Act 253 of 1980, purporting to amend MCL 206.30, 206.512, 206.520, and 206.522 and to add a MCL 206.261 could not take effect until Senate Joint Resolution X became effective as part of the constitution. Senate Joint Resolution X was submitted to, and disapproved by, the people at the general election held on November 4, 1980.Act 486 of 1988, purporting to amend MCL 206.520 and 206.522, could not take effect “unless Senate Joint Resolution K of the 84th Legislature becomes a part of the constitution as provided in section 1 of article XII of the state constitution of 1963.” Senate Joint Resolution K was submitted to, and disapproved by, the people at the general election held on November 8, 1988.Act 166 of 1989, purporting to amend MCL 206.520 and 206.522 and to add a MCL 206.252, could not take effect “unless amendment 2 of House Joint Resolution I of the 85th Legislature becomes a part of the constitution as provided in section 1 of article XII of the state constitution of 1963.” House Joint Resolution I was submitted to, and disapproved by, the people at the special election held on November 7, 1989.Subsection (1) of Section 3 of Act 484 provides:“Section 3. (1) Sections 264, 274, 439, 440, 471, 475, 506, 512, 522, and 527a of Act No. 281 of the Public Acts of 1967, as amended by this amendatory act, are retroactive and effective January 1, 1996.”
+Compiler's Notes: Enacting section 1 of Act 469 of 2014 provides:"Enacting section 1. This amendatory act does not take effect unless House Joint Resolution UU of the 97th Legislature becomes a part of the state constitution of 1963 as provided in section 1 of article XII of the state constitution of 1963."House Joint Resolution UU was presented to the electors as Proposal 15-1 at the May 5, 2015 special election. The proposal to amend the constitution was not approved by the voters and Act 469 of 2014 does not go into effect.

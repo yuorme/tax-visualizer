@@ -1,0 +1,189 @@
+Title: Earnings Tax Department
+URL: https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/
+Fetched: 2026-12-02
+SHA-256 of the original: 291d1774c0076de9ffbced748502c69b5a957d9e58cbd5d61c03b77344560b32
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Skip to search
+- Skip to content
+
+- More
+
+- Learn More
+
+STLOUIS-MO [image: .] GOV Mayor Cara Spencer
+
+- Services
+- Government
+- News
+
+- Government
+- Departments and Agencies
+- Collector of Revenue
+
+Collector of Revenue
+
+# Earnings Tax Department
+
+The Earnings Tax Department is responsible for collecting all payroll and earnings taxes due to the City of St. Louis.
+
+Email (314) 622-4101 More contact info
+
+## Get Started
+
+Open an Earnings Tax Account File Individual or Business Earnings Tax Pay Earnings Taxes Earnings Tax Forms
+
+## Trending Pages
+
+- Zip Code Directory
+- Earnings Tax Forms and Documents
+- Employer Withholding and Payroll Expense Tax Information
+- Individual Earnings Tax Information
+- E-234 Form (Fillable) and Instructions
+
+View Department Menu
+
+## Important Dates
+
+For individuals, earnings taxes are due by April 15th of each year.
+
+For businesses, a calendar year return must be filed on or before April 15th, while fiscal year returns must be filed within 105 calendar days of the close of the fiscal year.
+
+Payroll expense taxes and employer withholding of earnings taxes are due each quarter:
+
+For Businesses
+January 31 | Fourth Quarter
+April 30 | First Quarter
+July 31 | Second Quarter
+October 31 | Third Quarter
+
+See all tax due dates
+
+## Earnings Tax Information
+
+About City Earnings Tax
+A breakdown of City of St. Louis general fund revenue sources, including City earnings tax.
+
+Business Earnings Tax Information
+Information about the business earnings tax in the City of St. Louis, tax rates, due dates and more.
+
+Earnings Tax Forms and Documents
+Documents and forms regarding the City's earnings tax
+
+Employer Withholding and Payroll Expense Tax Information
+Information about the payroll expense tax and employer withholding of earnings tax in the City of St. Louis
+
+Individual Earnings Tax Information
+Information about the individual earnings tax in the City of St. Louis, tax rates, due dates and more.
+
+Taxable and Non-Taxable Items
+A list of taxable and non-taxable items for individuals and businesses filing Earnings Tax
+
+W-2 Reporting Specifications
+Reporting specifications for employers or payroll companies that need to file W-2 forms with the Collector of Revenue
+
+##### constituentServices
+
+## About Earnings Tax
+
+[image: City General Revenue Pie Chart] The one percent earnings tax is collected from:
+
+- Residents of the City of St. Louis, regardless of the location of their employer.
+- Employees of businesses located or performing work/services within the City of St. Louis, regardless of where they live.
+
+The City of St. Louis is the sole recipient of the earnings tax revenue collected. The funds collected from the earnings tax are distributed to the City of St. Louis in the following ways:
+
+- Earnings tax makes up 36% of the general revenue for our city.
+- Earnings tax revenue provides critical resources for our city – street repair, fire and police services, lighting, forestry, neighborhood stabilization services and more.
+- Earnings tax revenue ensures that important city services are maintained - sporting events, parks, museums, and the Arch.
+
+Read more about city general fund revenues.
+
+## Services
+
+- File Business Earnings Taxes Instructions for city businesses on how to file City of St. Louis business earnings taxes. Service Page
+- File Individual Earnings Taxes Instructions for city residents on how to file City of St. Louis earnings taxes. Service Page
+- Open an Earnings Tax Account Information on how to open an earnings tax account with the Collector of Revenue Service Page
+
+## Earnings Tax City Codes
+
+- Revised Earnings Tax Code
+- Revised Payroll Expense Tax Code
+
+## Earnings Tax Department Menu
+
+- Open an Earnings Tax Account
+- Business Earnings Tax Information
+- File Business Earnings Taxes
+- Individual Earnings Tax Information
+- File Individual Earnings Taxes
+- Employer Withholding and Payroll Expense Tax Information
+- Taxable and Non-Taxable Items
+- Earnings Tax Forms and Documents
+
+## Contact Information
+
+Email: earningstaxcor@stlouis-mo.gov
+
+Phone: (314) 622-4101
+Fax: (314) 622-4847
+
+Hours:
+Monday-Friday, 8:00 AM – 5:00 PM
+
+Address:
+1200 Market Street , City Hall, Room 410
+St. Louis, Missouri 63103
+
+[image: Map for the above address]
+Get directions to this address
+
+## Help Us Improve This Page
+
+Did you notice an error? Is there information that you expected to find on this page, but didn't? Let us know below, and we'll work on it.
+
+Your feedback was not sent.
+
+Feedback is anonymous.
+
+## Social Media and Feeds
+
+[image: Facebook] [image: Instagram] [image: X] [image: YouTube] [image: Nextdoor] [image: RSS Feeds]
+
+## Site Navigation
+
+- Services
+- Government
+- News
+- Calendar
+- Visit and Play
+- Employment Opportunities
+
+- Employee Login
+
+## Assistance
+
+- Change Site Fonts and Colors
+- Privacy and Security
+- Policies and Notices
+
+## Contact Us
+
+- City of St. Louis
+City Hall
+1200 Market Street
+Saint Louis, MO 63103
+- 314-622-4800
+- Contact Us
+- Departments and Agencies
+- Request Government Information
+
+Built by the ITSA Web Development Team
+© 2011 - 2026 City of St. Louis
+
+## You are leaving the City of St. Louis website
+
+You should be redirected in a few seconds. If this fails, here's the link:
+
+external link

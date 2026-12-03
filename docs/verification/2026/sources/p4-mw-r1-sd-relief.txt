@@ -1,0 +1,58 @@
+Title: Tax Refund Program Open to Senior Citizens and Citizens with Disabilities
+URL: https://dor.sd.gov/newsroom/tax-refund-program-open-to-senior-citizens-and-citizens-with-disabilities/
+Fetched: 2026-12-02
+SHA-256 of the original: 7814c4a51c34a6e95af910a6e33bec77e685e9a6e96563ed021f9c34b3550f65
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Newsroom
+
+- Most Recent
+- Best Practices
+- Legislative Updates
+- Upcoming Events
+- Announcements
+
+# Tax Refund Program Open to Senior Citizens and Citizens with Disabilities
+
+05-01-2026 • – minute read
+
+Tax Refund Program Open to Senior Citizens and Citizens with Disabilities
+
+South Dakota senior citizens and citizens with disabilities have until July 1 to apply for a tax refund through the state’s Tax Refund Program. Eligible individuals may receive a refund of a portion of the sales taxes they paid in the previous year.
+
+To qualify, individuals must meet the following qualifications:
+1. Have been a South Dakota resident for all of 2025;
+2. Be age 65 or older on or before January 1, 2025, or disabled at any time during 2025; and
+3. Either live alone with an annual income of $17,215 or less OR live in a household with a combined annual income of $23,265 or less.
+
+The deadline for applying for the program is July 1, 2026. Applications submitted by mail should be sent to the Tax Refund Office, 445 E. Capitol Ave, Pierre, SD 57501-3185.
+Applicants can submit an application online at https://sddor.seamlessdocs.com/f/2050 or download the application from the Department’s website: https://dor.sd.gov/individuals/taxes/property-tax/relief-programs/. Individuals who qualified last year will receive an application by mail unless they previously requested an electronic version.
+
+For additional information on the tax refund program, contact the Department of Revenue at 1-800-829-9188 (Option 1).
+
+### Recommended Articles
+
+Six Counties Implementing a Gross Receipts Tax
+
+#### Six Counties Implement Governor Rhoden’s Property Tax Cut
+
+Revenue from a 0.5% County Gross Receipts Tax will be directed to each county’s property tax reduction fund, which provides a credit against owner occupied property tax bills as required by state law.
+
+Read More About Six Counties Implement Governor Rhoden’s Property Tax Cut ›
+
+Retailers: New Nicotine Regulations
+
+#### SB 221: South Dakota Retailers: New Nicotine Regulations Go Into Effect January 1, 2027
+
+Senate Bill 221 established a regulatory framework for the licensing and oversight of retailers of nicotine and vapor products in the state.
+
+Read More About SB 221: South Dakota Retailers: New Nicotine Regulations Go Into Effect January 1, 2027 ›
+
+Dyed Diesel Clarification
+
+#### Dyed Diesel Clarification for South Dakota
+
+The Department of Revenue is issuing guidance, effective today, for consumers and retailers that only agricultural producers with a valid agricultural exemption certificate should fuel with red dyed diesel for on-road use at this time.
+
+Read More About Dyed Diesel Clarification for South Dakota ›

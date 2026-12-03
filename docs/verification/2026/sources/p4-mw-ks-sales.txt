@@ -1,0 +1,38 @@
+Title: Sales (Retailers)
+URL: https://ksrevenue.gov/bustaxtypessales.html
+Fetched: 2026-12-02
+SHA-256 of the original: 094a19f8c1bbd306ca67080595f7009051223cd7c52cbfadb4423ab45a036112
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Sales (Retailers)
+
+Kansas imposes a 6.5 percent (effective July 1, 2015) state retailers’ sales tax, plus applicable local taxes on the:
+
+- Retail sale, rental or lease of tangible personal property;
+- Labor services to install, apply, repair, service, alter, or maintain tangible personal property, and
+- Admissions to entertainment, amusement, or recreation places in Kansas.
+
+Cities and counties in Kansas may also levy a local sales tax. Each retailer reports and remits the total of the state and local retailers’ sales tax collected to the Department of Revenue.
+
+See the frequently asked questions about city and county sales tax for more information.
+
+## Related Links
+
+- Information for Marketplace Facilitators and Remote Sellers
+- Manage your account online
+- Business Tax Registration online
+- Bracket Cards
+- Payment Plan Requests
+- Penalty and Interest
+- Electronic Services
+- Local sales tax rate changes
+- Frequently asked questions
+- Taxability Information Guides
+- Sales Tax Forms and Guidelines
+- Special Events – Craft Shows, Trade Shows, Etc.
+- Resolve tax issues
+- New tax notices
+- Tax rate locator
+- Streamline Sales Tax Project
+- Policy library

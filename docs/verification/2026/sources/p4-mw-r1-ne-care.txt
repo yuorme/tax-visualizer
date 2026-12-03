@@ -1,0 +1,67 @@
+Title: Child Care Refundable Tax Credit
+URL: https://revenue.nebraska.gov/tax-credits/child-care-tax-credit-act/child-care-refundable-tax-credit
+Fetched: 2026-12-02
+SHA-256 of the original: f8ec3c45efa3664a5b4a5d3d3dcddee17a17a5de225e9ad333a6913f01a04ec5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Child Care Refundable Tax Credit
+
+Sign up for a free subscription service on DOR’s website to receive email notifications regarding the updated application submission date.
+
+Neb. Rev. Stat. §§ 77-7201 to 77-7205 Child Care Tax Credit Act (Act)
+
+*LB 754 (Sections 1 through 5, Operative for taxable years beginning on or after January 1, 2024.)
+
+LB 208 (Sections 4 & 8, Operative September 3, 2024)
+
+The Child Care Tax Credit Act (Act) established a refundable tax credit for parents and legal guardians who are residents of the State of Nebraska for tax years beginning on or after January 1, 2024.
+
+Frequently Asked Questions
+
+Parents or legal guardians submit the Child Care Refundable Tax Credit Application, Form 7203, electronically through the Nebraska Department of Revenue’s (DOR) Electronic Document & Application Submission Hub (eDASH). Parents and legal guardians must apply for the tax credit and receive approval confirmation from DOR prior to claiming the credit on their Nebraska individual income tax return.
+
+Electronic Document & Application Submission Hub (eDASH)
+
+eDASH Update: Application submission for the Child Care Refundable Tax Credit Application, Form 7203, is currently closed. DOR will publicize on our website the date that applications for the 2026 tax year will be available for submission in eDASH.
+
+Instructions to Apply for the Tax Credit
+
+Child Care Refundable Tax Credit Application Required Information
+
+Parents or legal guardians of children 5 years old or younger may apply to DOR to receive a refundable tax credit if their total household income is $150,000 or less. To qualify, the child must be age 5 years or younger as of December 31 of the calendar year (i.e., under age 6) for which the tax credit is being requested and must be claimed by the parent or legal guardian as a dependent for federal income tax purposes. Example: Your child turned 6 on December 30, 2025, and is claimed as a dependent on your return. You cannot use the child to claim the child care refundable tax credit for 2025 because the child was not under age 6 at the end of 2025.
+
+The parent or legal guardian who is claiming the child for federal income tax purposes is eligible for the refundable tax credit if they are a resident of Nebraska and:
+
+- If the child is enrolled in a child care program licensed pursuant to the Child Care Licensing Act *; or
+- If the child receives care from an approved license-exempt provider enrolled in the child care subsidy program pursuant to Neb. Rev. Stat. §§ 68-1202 and 68-1206; or
+- If the parent’s or legal guardian’s total household income is less than or equal to 100% of the federal poverty level. **
+
+* A program also qualifies if it is not required to be licensed under the Child Care Licensing Act because the program is operated or contracted by a public school district and subject to the rules and regulations of the Nebraska Department of Education pursuant to Neb. Rev. Stat § § 71-1910 and 71-1916(4).
+
+** If the parent’s or legal guardian’s total household income is not less than or equal to 100% of the federal poverty level, the child must have attended a child care program licensed by DHHS, attended an approved license-exempt provider enrolled in the child care subsidy program, or attended a program that is not required to be licensed because it is operated or contracted by a public school district for the child to qualify under the Act.
+
+The credit will equal:
+
+- $2,000 per child, if the total household income is no more than $75,000; or
+- $1,000 per child, if the total household income is more than $75,000 but no more than $150,000.
+
+If the total household income is more than $150,000, the parent or legal guardian is not eligible for the child care refundable tax credit.
+
+Total household income means federal modified adjusted gross income.
+
+The parent’s or legal guardian’s application and supporting documentation will be used to certify the refundable tax credit. The applications will be used to reserve the tax credits for the individual to claim on their Nebraska individual income tax return.
+
+## Statutory Limitation
+
+See Tax Credit Authorization Table
+
+The DOR will process completed applications in the order received until the annual limit of $15 million has been reached.
+
+All completed applications received on the same calendar date will be considered equally towards the annual limit regardless of the time the application was submitted on that date. Application submissions are date and time stamped using Central Time zone. An application will be considered complete when all the information requested for the application has been submitted in eDASH.
+
+Use the eDASH link above to submit the Child Care Refundable Tax Credit Application.
+
+Any approved, reserved credit amount may be reduced or disallowed if any information provided in the application does not match the actual information reported on your Nebraska individual income tax return when claiming the credit.
+
+***Reminder: The Form 7203 will be electronically submitted using the eDASH link above. This application method is fast, easy, and secure.***
