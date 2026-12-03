@@ -1,0 +1,200 @@
+# Credit-only collector projection; see imports.json for pins and supplements.
+jurisdiction: US-SD
+name: South Dakota
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: sd-income-credits
+        program: verified-zero
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a1
+          sources:
+            - p4-mw-sd-guide
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a1
+      - id: sd-dependent-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a2
+          sources:
+            - p4-mw-sd-guide
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official individual-tax/credit inventory identifies no direct household child/dependent-care
+            income-tax credit. This inventory zero excludes employer/provider business credits and separately
+            collected family-care programs.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          inventory-zero: true
+          eligibility: No direct household child/dependent-care income-tax credit identified in the cited complete
+            individual-tax inventory.
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: sd-working-age-housing-credit
+      program: verified-zero
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a3
+        sources:
+          - p4-mw-sd-guide
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: No state income tax or general wage-household housing credit. Individualized elderly/disability
+          and property-bill relief outside supported credit rules.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a3
+    - id: sd-elder-disabled-refund-deferred
+      program: deferred-credit-parameters
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a4
+        sources:
+          - p4-mw-r1-sd-relief
+          - p4-mw-mi-cpi
+        vintage: 2025; 2026
+        basis: derived
+        estimated: true
+        derivation: DOR May 2026 release describes tax year 2025 refunds, not final 2026 limits. Project $17,215
+          single/$23,265 multi-person by official BLS annual CPI-U 321.943/313.689, nearest dollar. Final 2026
+          refund schedule/appropriation not located; do not award a launch credit or reuse 2025 limits as
+          enacted 2026.
+      params:
+        not-yet-modelled: true
+        launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+        minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence: *a4
+        single-income-ceiling:
+          status: available
+          value: 17668
+          unit: USD/year
+          evidence: *a4
+        multi-person-income-ceiling:
+          status: available
+          value: 23877
+          unit: USD/year
+          evidence: *a4
+        eligibility: Full-year resident age 65+ or qualified disability; DOR annual sales/property refund application
+          and appropriation needed. Benefit amount not inferable from income ceiling alone.
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

@@ -5,7 +5,7 @@ import { covered, type Program, validateWorkerIds } from "../../federal/paramete
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
 import { stateCreditJurisdictions, stateCreditRegistry } from "./registry.ts";
 import { bindSelectedUnits, type SelectedUnitInput } from "./selected-units.ts";
-import { CoverageError, dataRefundability } from "./shared.ts";
+import { CoverageError, dataRefundability, federalLines } from "./shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment, CreditRegistry } from "./types.ts";
 
 export { combineCreditRegistries, stateCreditRegistry } from "./registry.ts";
@@ -69,6 +69,17 @@ export function createStateCreditCalculator(
         if (collection.status === "missing") throw new CoverageError(path, collection.reason);
         if (collection.status === "inapplicable") continue;
         for (const program of collection.programs) {
+          if (
+            input.data.jurisdiction === "US-MO" &&
+            program.id === "mo-working-family" &&
+            input.filingUnit.filingStatus === "married-filing-jointly" &&
+            input.base.filingStatus === "married-filing-separately" &&
+            input.base.adultIds.length === 1 &&
+            program.filingStatuses.includes(input.filingUnit.filingStatus) &&
+            !unmodelled(program) &&
+            federalLines(input).earnedIncomeCredit > 0
+          )
+            throw new CoverageError(program.id, "Missouri joint WFTC requires combined spouse liabilities (#485)");
           if (!program.filingStatuses.includes(input.base.filingStatus)) continue;
           if (ids.has(program.id))
             throw new CoverageError(program.id, "Credit appears more than once across income and housing programs");
