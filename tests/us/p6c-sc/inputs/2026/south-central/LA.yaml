@@ -1,0 +1,661 @@
+jurisdiction: US-LA
+name: Louisiana
+year: 2026
+incomeTax:
+  base: &a1
+    status: missing
+    reason: Outside this credit-only projection
+  schedule: *a1
+  credits:
+    status: available
+    programs:
+      - id: la-eitc
+        program: us-federal-eitc-percentage
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a2
+          sources:
+            - p4-sc-irs-state-eitc
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          federal-percent:
+            status: available
+            value: 5
+            unit: percent
+            evidence: *a2
+          refundable: true
+          base: allowed-federal-earned-income-credit
+          dependent-care-unused: true
+          school-readiness-expense-credits-unused: true
+          assume-no-narrow-population-credits: true
+      - id: la-unused-dependent-care
+        program: unmodelled-dependent-care
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a3
+          sources:
+            - p4-sc-la-care-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          agi-thresholds:
+            - status: available
+              value: 25000
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 35000
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 60000
+              unit: USD/year
+              evidence: *a3
+          federal-credit-percents:
+            - status: available
+              value: 50
+              unit: percent
+              evidence: *a3
+            - status: available
+              value: 30
+              unit: percent
+              evidence: *a3
+            - status: available
+              value: 10
+              unit: percent
+              evidence: *a3
+            - status: available
+              value: 10
+              unit: percent
+              evidence: *a3
+          highest-income-maximum:
+            status: available
+            value: 25
+            unit: USD/year
+            evidence: *a3
+          refundable-agi-maximum:
+            status: available
+            value: 25000
+            unit: USD/year
+            evidence: *a3
+          nonrefundable-carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence: *a3
+          low-income-base: unreduced IRC21 credit, whether or not federal credit claimed; same tax year rules
+      - id: la-unused-school-readiness-parent
+        program: unmodelled-school-readiness-parent
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a4
+          sources:
+            - p4-sc-la-workforce-guide
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          child-age-maximum-exclusive:
+            status: available
+            value: 6
+            unit: count
+            evidence: *a4
+          quality-stars:
+            - status: available
+              value: 2
+              unit: count
+              evidence: *a4
+            - status: available
+              value: 3
+              unit: count
+              evidence: *a4
+            - status: available
+              value: 4
+              unit: count
+              evidence: *a4
+            - status: available
+              value: 5
+              unit: count
+              evidence: *a4
+          credit-multiple-of-louisiana-care:
+            - status: available
+              value: 0.5
+              unit: multiplier
+              evidence: *a4
+            - status: available
+              value: 1
+              unit: multiplier
+              evidence: *a4
+            - status: available
+              value: 1.5
+              unit: multiplier
+              evidence: *a4
+            - status: available
+              value: 2
+              unit: multiplier
+              evidence: *a4
+          refundable-agi-maximum:
+            status: available
+            value: 25000
+            unit: USD/year
+            evidence: *a4
+          carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence: *a4
+          eligibility: QualityStart qualified provider; R-10614 certificate
+      - id: la-unused-school-readiness-directors-staff
+        program: unmodelled-school-readiness-directors-staff
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a5
+          sources:
+            - p4-sc-la-pathways-2026
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          eligibility: R-10615 professional level certificate; at least six months qualifying employment and
+            LouisianaPathways enrolment per guide
+          amount-by-level:
+            - status: available
+              value: 2249
+              unit: USD/year
+              evidence: *a5
+            - status: available
+              value: 2997
+              unit: USD/year
+              evidence: *a5
+            - status: available
+              value: 3748
+              unit: USD/year
+              evidence: *a5
+            - status: available
+              value: 4495
+              unit: USD/year
+              evidence: *a5
+          refundable: true
+      - id: la-unused-workforce-business-supported-care
+        program: unmodelled-workforce-business-supported-care
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a6
+          sources:
+            - p4-sc-la-workforce-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          equipment-expense-maximum:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a6
+          per-child-service-expense-maximum:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a6
+          slot-expense-maximum:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a6
+          quality-stars:
+            - status: available
+              value: 1
+              unit: count
+              evidence: *a6
+            - status: available
+              value: 2
+              unit: count
+              evidence: *a6
+            - status: available
+              value: 3
+              unit: count
+              evidence: *a6
+            - status: available
+              value: 4
+              unit: count
+              evidence: *a6
+            - status: available
+              value: 5
+              unit: count
+              evidence: *a6
+          expense-percent-by-stars:
+            - status: available
+              value: 0
+              unit: percent
+              evidence: *a6
+            - status: available
+              value: 0
+              unit: percent
+              evidence: *a6
+            - status: available
+              value: 30
+              unit: percent
+              evidence: *a6
+            - status: available
+              value: 40
+              unit: percent
+              evidence: *a6
+            - status: available
+              value: 50
+              unit: percent
+              evidence: *a6
+          state-annual-cap:
+            status: available
+            value: 1000000
+            unit: USD/year
+            evidence: *a6
+          refundable: true
+          approval-required: true
+      - id: la-unused-workforce-provider
+        program: unmodelled-workforce-provider
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a4
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          quality-stars:
+            - status: available
+              value: 2
+              unit: count
+              evidence: *a4
+            - status: available
+              value: 3
+              unit: count
+              evidence: *a4
+            - status: available
+              value: 4
+              unit: count
+              evidence: *a4
+            - status: available
+              value: 5
+              unit: count
+              evidence: *a4
+          per-eligible-child-amounts:
+            - status: available
+              value: 750
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 1000
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 1250
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 1500
+              unit: USD/year
+              evidence:
+                sources:
+                  - p4-sc-la-workforce-guide
+                vintage: "2026"
+                basis: published
+                estimated: false
+          refundable: true
+          eligibility: CCAP or foster children; certified average monthly full-time equivalents
+      - id: la-unused-stillborn-child
+        program: unmodelled-stillborn-child
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a7
+          sources:
+            - p4-sc-la-return
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry fixed statutory credit parameters in the official 2025 resident instructions into 2026; no
+            indexing applies. Not yet modelled at launch: assume no qualifying expenses, donations,
+            certificate, disability, special occupation or cross-state income."
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          amount:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a7
+          refundable: true
+          certificate-required: true
+      - id: la-unused-pregnancy-related-funeral
+        program: unmodelled-pregnancy-related-funeral
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          maximum:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a7
+          refundable: true
+          qualified-expenses-required: true
+      - id: la-unused-unrelated-infant-adoption
+        program: unmodelled-unrelated-infant-adoption
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          amount:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a7
+          age-maximum-exclusive:
+            status: available
+            value: 3
+            unit: count
+            evidence: *a7
+          refundable: true
+          not-from-foster-care: true
+          exclusive-with-adoption-deduction: true
+      - id: la-unused-maternal-wellness
+        program: unmodelled-maternal-wellness
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          donation-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a7
+          tax-liability-maximum-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a7
+          refundable: false
+          qualified-donation-required: true
+      - id: la-unused-firearm-safety
+        program: unmodelled-firearm-safety
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a8
+          sources:
+            - p4-sc-la-firearm-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          maximum:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a8
+          eligibility: Qualifying firearm storage device purchased in a Louisiana sales transaction from a dealer
+            required to collect sales and use tax; submit purchase receipts with the income tax return.
+          louisiana-sales-transaction-required: true
+          dealer-required-to-collect-sales-and-use-tax: true
+          purchase-receipts-with-return-required: true
+          carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence: *a8
+          refundable: false
+      - id: la-unused-other-state-tax
+        program: unmodelled-other-state-tax
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          refundable: false
+          calculation: ScheduleC qualifying tax on income also taxed by Louisiana
+      - id: la-unused-certified-credit-inventory
+        program: unmodelled-certified-credit-inventory
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          entitlements:
+            - school-readiness-provider
+            - school-readiness-business-supported-care
+            - school-readiness-resource-referral
+            - historic-rehabilitation
+            - inventory/ad-valorem
+            - citizens-insurance
+            - digital-media
+            - retention-modernization
+            - youth-employment
+            - apprenticeship
+            - organ-donation
+            - oyster-recycling
+            - other-certified-business-and-pass-through-credits
+          resource-referral-maximum:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a7
+          amount: Certificate/qualified expenditure-specific; no qualifying certificate or project assumed.
+  federalSubtraction: *a1
+employeePayroll: *a1
+housingCredits:
+  status: available
+  programs:
+    - id: la-unused-fortified-roof
+      program: unmodelled-fortified-roof
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a9
+        sources:
+          - p4-sc-la-roof-law
+        vintage: "2026"
+        basis: published
+        estimated: false
+      params:
+        not-yet-modelled: true
+        unused: true
+        launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+        expense-percent:
+          status: available
+          value: 100
+          unit: percent
+          evidence: *a9
+        maximum:
+          status: available
+          value: 10000
+          unit: USD/year
+          evidence: *a9
+        refundable: false
+        carryforward-years:
+          status: available
+          value: 3
+          unit: count
+          evidence: *a9
+        certification-required: true
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

@@ -1,0 +1,159 @@
+jurisdiction: US-TN
+name: Tennessee
+year: 2026
+incomeTax:
+  base: &a1
+    status: missing
+    reason: Outside this credit-only projection
+  schedule: *a1
+  credits:
+    status: available
+    programs:
+      - id: tn-unused-dependent-care-absence
+        program: unmodelled-dependent-care-absence
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence:
+          sources:
+            - p4-sc-tn-hall
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          credit-available: false
+          reason: No individual income tax or dependent-care income-tax credit after Hall repeal.
+  federalSubtraction: *a1
+employeePayroll: *a1
+housingCredits:
+  status: available
+  programs:
+    - id: tn-unused-elderly-disabled-property-relief
+      program: unmodelled-elderly-disabled-property-relief
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a2
+        sources:
+          - p4-sc-tn-relief-2026
+        vintage: "2026"
+        basis: published
+        estimated: false
+      params:
+        not-yet-modelled: true
+        unused: true
+        launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+        minimum-age:
+          status: available
+          value: 65
+          unit: count
+          evidence: *a2
+        disabled-alternative: true
+        prior-year-household-income-maximum:
+          status: available
+          value: 38470
+          unit: USD/year
+          evidence: *a2
+        market-value-limit:
+          status: available
+          value: 33600
+          unit: USD/year
+          evidence: *a2
+        primary-residence-required: true
+        reimbursement: true
+    - id: tn-unused-disabled-veteran-property-relief
+      program: unmodelled-disabled-veteran-property-relief
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: *a2
+      params:
+        not-yet-modelled: true
+        unused: true
+        launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+        market-value-limit:
+          status: available
+          value: 175000
+          unit: USD/year
+          evidence: *a2
+        surviving-spouse-alternative: true
+        income-limit-applies: false
+        va-certification-required: true
+        reimbursement: true
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

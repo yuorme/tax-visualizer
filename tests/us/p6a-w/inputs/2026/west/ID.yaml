@@ -1,0 +1,236 @@
+jurisdiction: US-ID
+name: Idaho
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: id-resident-base
+        program: id-resident-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a1
+          sources:
+            - p4-w-id-standard
+            - p4-w-irs-2026-deductions
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Idaho statute adopts IRC section 63 deduction. Apply published IRS
+            2026 16100/24150/32200; state derivation pending final 2026 return,
+            not withholding HOH proxy.
+        params:
+          starting-base: Federal AGI; Section 125 and traditional 401(k) federal wage
+            exclusions apply; Roth remains wages.
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 16100
+                unit: USD/year
+                evidence: *a1
+              head-of-household:
+                status: available
+                value: 24150
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 32200
+                unit: USD/year
+                evidence: *a1
+          itemized-election: Independent; federal Schedule A supported categories and
+            federal limits, subtract state/local income or general sales tax
+            only to extent included in allowed federal SALT deduction. Preserve
+            allowed property-tax deduction.
+          state-local-income-or-sales-deductible: false
+          personal-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-w-id-standard
+                - p4-w-id-return
+              vintage: "2026"
+              basis: published
+              estimated: false
+          federal-schedule-1a: Follow 2026 Idaho conformity for ordinary wages; assume no
+            separately identified overtime, tips, auto-loan interest or age-65
+            income.
+      - id: id-aftertax-health-deduction
+        program: id-aftertax-health-deduction
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a2
+          sources:
+            - p4-w-id-health-deduction
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Carry final 2025 Form39R line18 and medical worksheet to 2026
+            pending final 2026 instructions; nonindexed health-premium
+            deduction. Idaho standard election ignores any federal ScheduleA
+            allocation; Idaho itemization cannot duplicate premiums already
+            deducted.
+        params:
+          aftertax-health-premiums-deductible: true
+          medical-agi-floor:
+            status: available
+            value: 0.075
+            unit: fraction
+            evidence: *a2
+          medical-allocation: health-premiums-first-then-long-term-care
+          standard-election-reduces-for-federal-itemization: false
+          rule: "Deduct employee-paid after-tax health premiums for
+            taxpayer/spouse/dependents not excluded or deducted elsewhere.
+            Section125 premiums never qualify. With Idaho standard deduction
+            deduct the full eligible premium, even if federal ScheduleA claimed
+            it. With Idaho itemization allocate the allowed medical deduction
+            first to health premiums, then long-term care: additional health
+            subtraction=max(0,health premiums-min(health premiums,allowed
+            itemized medical deduction)). Include premiums in the medical pool
+            once; do not deduct any premium twice. Floor final taxable income
+            at0."
+      - id: id-dependent-care-deduction-unmodelled
+        program: id-dependent-care-deduction-unmodelled
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a3
+          sources:
+            - p4-w-id-care-law
+            - p4-w-id-care-credits
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Idaho63-3022D cap12000 and2025Form39Rline6 procedures carried
+            into2026 pending finalreturn; federalcredit eligibility required;
+            not assumed3000/6000.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch
+            inputs. Parameters retained under #425; do not compute this entry."
+          expense-cap:
+            status: available
+            value: 12000
+            unit: USD/year
+            evidence: *a3
+          subtract-excluded-dependent-care-benefits: true
+          rule: "Form39Rline6: federal carecreditclaimed; min(qualified
+            unreimbursedexpenses,12000-excludedbenefits,taxpayer
+            earnedincome,spouse earnedincome ifjoint). Same12000cap
+            foroneormorequalifyingpersons."
+      - id: id-adoption-deduction-unmodelled
+        program: id-adoption-deduction-unmodelled
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a4
+          sources:
+            - p4-w-id-care-credits
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Carry official final2025 nonindexed parameters into tax2026 pending
+            final2026 instructions; no statutory change identified. This is an
+            explicit continuity estimate, not published2026 parameters.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch
+            inputs. Parameters retained under #425; do not compute this entry."
+          maximum-per-adoption:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a4
+          rule: Qualified legal/medicaladoptionexpenses not reimbursed/otherwise deducted;
+            unsuccessfuladoptiondoesnotqualify; seeForm39Rline12
+            allocation/timing.
+  schedule: &a5
+    status: missing
+    reason: Outside P6a-w test slice
+  credits: *a5
+  federalSubtraction: *a5
+employeePayroll: &a6
+  status: missing
+  reason: Outside P6a base fixture
+housingCredits: *a6
+localIncome: *a6
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a6
