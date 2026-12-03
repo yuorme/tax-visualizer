@@ -17,6 +17,8 @@ export interface WestFixture extends Fixture {
   childEitc?: boolean[];
   childOdc?: boolean[];
   reliefIncluded?: boolean;
+  missingBill?: boolean;
+  missingValue?: boolean;
   federalDeduction?: number;
   allowedSalt?: number;
   federalElection?: CreditInput["elections"]["federal"];
@@ -63,6 +65,9 @@ export function input(c: WestFixture): CreditInput {
     d.permanentlyDisabled = c.childDisabled?.[i] ?? false;
   });
   value.jurisdictionInputs.propertyReliefAlreadyIncluded = c.reliefIncluded ?? false;
+  if (c.missingBill)
+    value.jurisdictionInputs.annualOwnerTax = { status: "missing", unit: "USD/year", reason: "No owner bill" };
+  if (c.missingValue) value.quantities.homeValue = { status: "missing", unit: "USD", reason: "No home value" };
   value.base.taxableIncome = c.taxableIncome ?? value.base.taxableIncome;
   value.base.federalTaxSubtraction = c.federalTaxSubtraction ?? 0;
   if (c.traditionalDeferrals || c.healthPremiums) {

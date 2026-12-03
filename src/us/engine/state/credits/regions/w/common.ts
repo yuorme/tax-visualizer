@@ -14,10 +14,18 @@ import {
 } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment, CreditInput, CreditResult } from "../../types.ts";
 
-export function arrayNumber(p: Fields, key: string, index: number, unit: "USD/year" | "fraction"): number {
+export function arrayNumber(
+  p: Fields,
+  key: string,
+  index: number,
+  unit: "USD/year" | "fraction",
+  mode: "exact" | "capped-count" = "exact",
+): number {
   const values = p[key];
   if (!Array.isArray(values) || !values.length) throw new CoverageError(key, "Expected nonempty datum array");
-  return number({ selected: values[Math.min(index, values.length - 1)] }, "selected", unit);
+  const slot = mode === "capped-count" ? Math.min(index, values.length - 1) : index;
+  const path = `${key}[${slot}]`;
+  return number({ [path]: values[slot] }, path, unit);
 }
 export function bandRate(p: Fields, key: string, income: number, fallback = 0): number {
   const row = rows(p[key], key).find(r => income <= number(r, "through", "USD/year"));
@@ -45,7 +53,7 @@ export function federalAgi(input: CreditInput): number {
 /** Wage and return lines arrive as numbers. Carry the resolved defaults behind their payroll deductions. */
 export function payrollEvidence(input: CreditInput) {
   return input.workers.flatMap(w =>
-    w.healthPremiumTreatment === "section125"
+    w.section125Reduction > 0
       ? resolvedEvidence(w.traditional401k, w.healthPremium)
       : resolvedEvidence(w.traditional401k),
   );

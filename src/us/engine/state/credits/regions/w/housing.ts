@@ -1,4 +1,5 @@
-import { amount, earnedIncome, federalLines, number, requiredCredit, rows } from "../../shared.ts";
+import { roundProduct } from "../../../federal-deduction/rounding.ts";
+import { amount, CoverageError, earnedIncome, federalLines, number, requiredCredit, rows } from "../../shared.ts";
 import type { CreditRegistry } from "../../types.ts";
 import {
   alreadyRelieved,
@@ -62,8 +63,9 @@ export const housingCredits: CreditRegistry = {
       const evidence = payrollEvidence(input);
       if (income >= number(p, "gross-household-income-limit-exclusive", "USD/year")) return { amount: 0, evidence };
       const net = Math.max(0, Math.round(income) - number(p, "income-exclusion", "USD/year"));
-      const reduction = Math.round(
-        net * bandRate(p, "income-reduction-bands", net, number(p, "income-reduction-top-rate", "fraction")),
+      const reduction = roundProduct(
+        net,
+        bandRate(p, "income-reduction-bands", net, number(p, "income-reduction-top-rate", "fraction")),
       );
       let tax: number;
       if (input.quantities.tenure === "renter") {
@@ -72,15 +74,15 @@ export const housingCredits: CreditRegistry = {
           number(p, "minimum-housing-months", "months")
         )
           return { amount: 0, evidence };
-        tax = Math.round(
-          amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent") *
-            number(p, "rent-equivalent-fraction", "fraction"),
+        tax = roundProduct(
+          Math.round(amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent")),
+          number(p, "rent-equivalent-fraction", "fraction"),
         );
       } else tax = Math.round(Math.max(0, ownerBill(input) - requiredCredit(applied, "mt-property-tax-assistance")));
       return {
-        amount: Math.round(
-          Math.min(number(p, "maximum-credit", "USD/year"), Math.max(0, tax - reduction)) *
-            bandRate(p, "credit-multiplier-bands", Math.round(income)),
+        amount: roundProduct(
+          Math.min(number(p, "maximum-credit", "USD/year"), Math.max(0, tax - reduction)),
+          bandRate(p, "credit-multiplier-bands", Math.round(income)),
         ),
         evidence,
       };
@@ -92,9 +94,10 @@ export const housingCredits: CreditRegistry = {
     calculate: ({ input }, { params: p }) => {
       if (input.quantities.tenure !== "owner" || alreadyRelieved(input)) return { amount: 0 };
       const rate = bandRate(p, "income-bands", grossWages(input));
+      if (!rate) return { amount: 0 };
       return {
         amount:
-          Math.min(number(p, "maximum-rebate", "USD/year"), Math.round(ownerBill(input) * rate)) *
+          Math.min(number(p, "maximum-rebate", "USD/year"), roundProduct(Math.round(ownerBill(input)), rate)) *
           number(p, "population-weighted-eligibility", "fraction"),
       };
     },
@@ -113,11 +116,15 @@ export const housingCredits: CreditRegistry = {
         return { amount: 0 };
       // Form 63-0036 starts with federal AGI; unrepresented additions/deductions are assumed absent.
       const income = federalAgi(input);
+      const evidence = payrollEvidence(input);
+      const counties = rows(p["county-weights-and-limits"], "county-weights-and-limits").filter(
+        county => income <= arrayNumber(county, "income-thresholds", 2, "USD/year"),
+      );
+      if (!counties.length) return { amount: 0, evidence };
       const value = amount(input.quantities.homeValue, "quantities.homeValue");
       const bill = ownerBill(input);
       let total = 0;
-      for (const county of rows(p["county-weights-and-limits"], "county-weights-and-limits")) {
-        if (income > arrayNumber(county, "income-thresholds", 2, "USD/year")) continue;
+      for (const county of counties) {
         const fullyExempt =
           county["local-fully-exempt-regular-rate"] === undefined
             ? 0
@@ -150,7 +157,7 @@ export const housingCredits: CreditRegistry = {
               Math.max(0, number(county, "local-regular-rate", "fraction") - fullyExempt));
         total += Math.min(bill, exemptTax) * number(county, "weight", "fraction");
       }
-      return { amount: total, evidence: payrollEvidence(input) };
+      return { amount: total, evidence };
     },
   },
   "wy-property-tax-refund": {
@@ -158,12 +165,23 @@ export const housingCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input }, { params: p }) => {
       if (input.quantities.tenure !== "owner" || alreadyRelieved(input)) return { amount: 0 };
+      const adults = input.filingUnit.adults;
+      if (!adults.some(a => a.eligibleSsn)) return { amount: 0 };
       // Federal total income is W-2 box 1 in the covered wage-only household; specified other income is absent.
       const income = Math.round(earnedIncome(input));
+      const evidence = payrollEvidence(input);
+      const counties = rows(p["county-weights-and-limits"], "county-weights-and-limits").filter(
+        county => income <= number(county, "reduced-refund-income-through", "USD/year"),
+      );
+      if (!counties.length) return { amount: 0, evidence };
       const bill = ownerBill(input);
+      if (bill > 0 && adults.some(a => !a.eligibleSsn))
+        throw new CoverageError(
+          "filingUnit.adults",
+          "Wyoming requires the property refund applicant's SSN; the applicant is unidentified on this mixed-ID return",
+        );
       let total = 0;
-      for (const county of rows(p["county-weights-and-limits"], "county-weights-and-limits")) {
-        if (income > number(county, "reduced-refund-income-through", "USD/year")) continue;
+      for (const county of counties) {
         const multiplier =
           income <= number(county, "full-refund-income-through", "USD/year")
             ? 1
@@ -173,7 +191,7 @@ export const housingCredits: CreditRegistry = {
           multiplier *
           number(county, "weight", "fraction");
       }
-      return { amount: Math.min(bill, total), evidence: payrollEvidence(input) };
+      return { amount: Math.min(bill, total), evidence };
     },
   },
 };

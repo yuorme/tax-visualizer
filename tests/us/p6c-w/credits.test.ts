@@ -18,7 +18,7 @@ const golden: { cases: WestFixture[] } = JSON.parse(
   fs.readFileSync(path.join(import.meta.dirname, "golden.json"), "utf8"),
 );
 const cases: WestFixture[] = [...golden.cases];
-for (const file of ["round1-golden.json", "round2-golden.json"])
+for (const file of ["round1-golden.json", "round2-golden.json", "round3-golden.json"])
   cases.push(...JSON.parse(fs.readFileSync(path.join(import.meta.dirname, file), "utf8")).cases);
 const sha = (value: string) => createHash("sha256").update(value).digest("hex");
 const standard: WestFixture = { id: "ordinary", jurisdiction: "US-AZ", income: 20000, tax: 5000, expected: {}, net: 0 };
@@ -224,6 +224,105 @@ test("missing consumed housing parameters and inputs report gaps", () => {
   if (malformed.data.incomeTax.credits.status === "available")
     delete malformed.data.incomeTax.credits.programs[0].params["young-dependent-age-under"];
   assert.equal(calculate(malformed).status, "incomplete");
+  const ut = input({
+    ...standard,
+    jurisdiction: "US-UT",
+    income: 28000,
+    programs: ["ut-taxpayer-credit"],
+    federalElection: "itemized-income-tax",
+    federalDeduction: 20008.49,
+    allowedSalt: 0,
+    missingBill: true,
+  });
+  assert.equal(complete(calculate(ut)).nonrefundableCredits[0].amount, 1079);
+});
+
+test("a county's inclusive income ceiling still needs the housing inputs at the last eligible dollar", () => {
+  for (const [jurisdiction, program, county, limit] of [
+    ["US-NM", "nm-county-low-income-property-rebate", undefined, 24000],
+    ["US-WA", "wa-senior-property-exemption", "county-033", 84000],
+    ["US-WY", "wy-property-tax-refund", "county-001", 114043],
+  ] as const) {
+    for (const missingValue of jurisdiction === "US-WA" ? [false, true] : [false]) {
+      const fixture = {
+        ...standard,
+        jurisdiction,
+        programs: [program],
+        county,
+        adultAge: 62,
+        ownerTax: 1000,
+        missingBill: !missingValue,
+        missingValue,
+      };
+      const eligible = calculate(input({ ...fixture, income: limit }));
+      assert.equal(eligible.status, "incomplete");
+      if (eligible.status === "incomplete")
+        assert.equal(
+          eligible.gaps[0].path,
+          missingValue ? "quantities.homeValue" : "jurisdictionInputs.annualOwnerTax",
+        );
+      assert.equal(complete(calculate(input({ ...fixture, income: limit + 1 }))).refundableCredits[0].amount, 0);
+    }
+  }
+});
+
+test("Wyoming joint refund excludes the nonpayer's zero premium and needs an identifiable SSN applicant", () => {
+  const fixture = cases.find(c => c.id === "WY-albany-joint-nonpayer");
+  assert.ok(fixture);
+  const value = input(fixture);
+  const refund = complete(calculate(value)).refundableCredits[0];
+  assert.equal(refund.amount, 487.5);
+  assert.ok(!refund.evidence.sources.includes("p4-fed-kff"));
+  for (const i of [0, 1]) {
+    const mixed = input(fixture);
+    mixed.filingUnit.adults[i].eligibleSsn = false;
+    const result = calculate(mixed);
+    assert.equal(result.status, "incomplete");
+    if (result.status === "incomplete") assert.match(result.gaps[0].reason, /applicant's SSN/);
+  }
+});
+
+test("Hawaii food bands and Washington county tiers require the selected array slot", () => {
+  const hi = input({
+    ...standard,
+    jurisdiction: "US-HI",
+    programs: ["hi-refundable-food-excise"],
+    status: "married-filing-jointly",
+    income: 60000,
+  });
+  assert.equal(complete(calculate(hi)).refundableCredits[0].amount, 0);
+  const food = hi.data.incomeTax.credits;
+  assert.ok(food.status === "available");
+  const joint = food.programs[0].params["joint-hoh-per-qualified-person"];
+  assert.ok(Array.isArray(joint));
+  joint.pop();
+  const missingBand = calculate(hi);
+  assert.equal(missingBand.status, "incomplete");
+  if (missingBand.status === "incomplete") assert.equal(missingBand.gaps[0].path, "joint-hoh-per-qualified-person[7]");
+
+  const wa = input({
+    ...standard,
+    jurisdiction: "US-WA",
+    programs: ["wa-senior-property-exemption"],
+    county: "county-033",
+    adultAge: 62,
+    income: 80000,
+    homeValue: 100000,
+    ownerTax: 1000,
+  });
+  near(complete(calculate(wa)).refundableCredits[0].amount, 358.48179);
+  const housing = wa.data.housingCredits;
+  assert.ok(housing.status === "available");
+  const counties = housing.programs[0].params["county-weights-and-limits"];
+  assert.ok(Array.isArray(counties));
+  const king = counties[0];
+  assert.ok(typeof king === "object" && "fields" in king);
+  const thresholds = king.fields["income-thresholds"];
+  assert.ok(Array.isArray(thresholds));
+  thresholds.pop();
+  const missingTier = calculate(wa);
+  assert.equal(missingTier.status, "incomplete");
+  if (missingTier.status === "incomplete") assert.equal(missingTier.gaps[0].path, "income-thresholds[2]");
 });
 
 test("filing-unit awards are paid once when state returns split", () => {
@@ -234,4 +333,18 @@ test("filing-unit awards are paid once when state returns split", () => {
   const second = complete(calculate(value));
   assert.equal(first.refundableCredits[0].amount, 465);
   assert.equal(second.refundableCredits[0].amount, 0);
+});
+
+test("Washington caps child count once across the WFTC columns", () => {
+  const fixture = cases.find(c => c.id === "WA-four-children-last-column");
+  assert.ok(fixture);
+  const value = input(fixture);
+  const income = value.data.incomeTax.credits;
+  assert.ok(income.status === "available");
+  const maxima = income.programs[0].params["maximum-by-eitc-children"];
+  assert.ok(Array.isArray(maxima));
+  maxima.pop();
+  const result = calculate(value);
+  assert.equal(result.status, "incomplete");
+  if (result.status === "incomplete") assert.equal(result.gaps[0].path, "maximum-by-eitc-children[3]");
 });

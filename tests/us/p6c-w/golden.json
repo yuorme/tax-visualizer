@@ -1630,7 +1630,7 @@
       "net": 5000
     },
     {
-      "id": "UT-ssn-denied",
+      "id": "UT-itin-section24-dependent",
       "jurisdiction": "US-UT",
       "programs": ["ut-child-credit"],
       "income": 20000,
@@ -1638,9 +1638,9 @@
       "childAges": [5],
       "childEligibleSsns": [false],
       "expected": {
-        "ut-child-credit": 0
+        "ut-child-credit": 1000
       },
-      "net": 5000
+      "net": 4000
     },
     {
       "id": "UT-infant",

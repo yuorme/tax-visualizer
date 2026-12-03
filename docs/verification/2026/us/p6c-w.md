@@ -158,7 +158,8 @@ available at the pinned collector commit under `docs/verification/2026/sources/`
   8,000 and property tax 3,000 removes 5,000 income tax: initial credit 900 minus 17 gives 883. Sales-tax
   election retains all 20,000: credit 1,183. With one child aged five and tax 1,100, taxpayer credit 1,079 leaves
   21 EITC offset, then zero child offset. A qualifying infant with parent W-2 wages 3,000 and family AGI 50,000
-  gets at-home entitlement 100; parent wages 3,001 or age one gives zero. SSNs required for IRC24 child credit.
+  gets at-home entitlement 100; parent wages 3,001 or age one gives zero. Utah's separate child credit includes
+  children eligible for either federal IRC §24 classification.
 - [WA WFTC statute](https://app.leg.wa.gov/rcw/default.aspx?cite=82.08.0206),
   [ETA3240](https://dor.wa.gov/sites/default/files/2026-07/ETA3240.2026.pdf),
   [property statute](https://app.leg.wa.gov/RCW/default.aspx?cite=84.36.381), and
@@ -260,7 +261,7 @@ and caps, and ordering/refund combination; CO age/ITIN exceptions and child band
 renter limits and combined refunds; ID family/zero-income food; MT EITC, PTAP bands/value cap/included bills,
 elderly age/income/rent/multipliers and PTAP-before-2EC; NM EITC exceptions, IRC152(c) child bands, LICTR bands/
 column cap and county cap/rate/included bills; OR exemption cutoff, enhanced/ITIN EITC and rounded Kids taper/
-age/count cap; UT deduction/phase-out/newborn/SALT elections, wage cap, child SSN/age/taper, infant parent tests
+age/count cap; UT deduction/phase-out/newborn/SALT elections, wage cap, child §24 eligibility/age/taper, infant tests
 and limited-liability order; WA maximum/taper/minimum/ceiling, ITIN and property age/tiers/bill cap; WY full/reduced/
 zero/capped/included/renter paths. AK/NV zero cases exercise inventories. MT combined cases and HI/UT/AZ stacks
 have independent component calculations above; their net is supplied schedule tax minus allowed offsets/refunds.
@@ -403,7 +404,101 @@ and cites `p4-fed-kff`. With an explicit zero premium, the reduced tier pays `75
 [Regional evidence contract](p6c.md#regional-extension-contract) and [WY application][wy-income].
 
 `round2-golden.json` adds six cases and 12 credit/net values (MT 3/6, WA 1/2, WY 2/4).
-The three files now cover 188 cases and 405 values, with 198 tests in the focused suite.
+At the round-2 head the three files covered 188 cases and 405 values, with 198 tests in the focused suite.
+
+## Round 3 review fixes
+
+Codex `gpt-6.2-astra`, effort `high`. [Review of 86dd8e5][round3-review].
+
+**Utah dependents.** TC-150 counts each child under six eligible for a federal §24 credit. Section 24(h)(4)
+includes the credit for other dependents (ODC). A timely-ITIN child can qualify through ODC. For a four-year-old
+at single AGI $49,000, tax is $2,181. The TC-40 taxpayer credit is
+`round((16100 + 2167) × .06) − round((49000 − 18696) × .013) = 1096 − 394 = 702`. The $1,000 child credit
+leaves $479 due. Both §24 flags false gives zero child credit. The at-home-parent statute uses claimed dependency,
+age, relationship, care and compensation. A claimed ODC-only infant with parent wages $3,000 and $47,000 qualifies
+for $100 at the $50,000 household limit. [Utah child statute][ut-section24], [TC-150][ut-tc150],
+[IRC §24(h)(4)][section24], [at-home-parent statute][ut-w2].
+
+**Existing golden correction.** Only one prior case changes this round (2026 UT, two credit/net values).
+The original five-year-old ITIN dependent qualifies through §24(h)(4)(C). At $20,000 income there is no taper,
+so the credit increases from $0 to $1,000 and the fixture's $5,000 starting liability falls to $4,000.
+The case ID now describes the corrected result. Its inputs and tolerance are preserved.
+
+**Whole-dollar form entries.** At $9,000 of modified gross income, New Mexico's line 18a is $335 for either
+a $335 bill or a $334.51 bill. Line 18c rounds `335 × .70 = 234.50` to $235, below the $350 cap.
+The four eligible counties' 2025 Census populations total 1,073,006 of 2,125,498 residents, giving a modeled
+refund of $118.6340377643263. Montana Schedule 2EC enters $6,003.48 as $6,003 on line 24, then rounds
+`6003 × .15 = 900.45` to $900. At $10,000 income the reduction is zero and the full amount is payable.
+Utah TC-40 line 10 enters $20,008.49 as $20,008. Lines 14 and 17 round separately, giving
+`round(20008 × .06) − round((28000 − 18696) × .013) = 1200 − 121 = 1079`. In the income-tax election,
+Schedule A entries $8,000 and $3,001 leave $4,999 to remove from $25,008. Line 13 is $20,009 and line 18 is
+$1,080. The regional percentage worksheets use decimal products at their whole-dollar lines.
+[PIT-RC][nm-pit-rc], [PIT-1 rounding][nm-pit-1], [Census county totals][county-pop], [Schedule 2EC][mt-2ec],
+[TC-40 lines 9–18][ut-lines].
+
+**Housing eligibility and evidence.** NM's last gross-income band ends at $24,000. Gross wages of $25,000 with a
+$2,000 traditional deferral yield no rebate despite $23,000 AGI. King County's third threshold is $84,000.
+Albany uses the higher statewide income limits of $98,313 and $114,043. At each final dollar the bill can affect
+the refund. One dollar above it the refund is zero even with a missing bill or, in Washington, missing home value.
+The same county selection operates on all rows for a weighted statewide award. Wyoming requires the applicant's SSN.
+An ITIN-only owner at $97,328 gets zero. A mixed-ID household with an otherwise eligible bill has an eligibility
+gap because the contract does not identify which adult owns and applies for the refund. Two SSN spouses earning
+$60,000 and $39,000 with a $1,000 bill get `min(750, 815.91) × .65 = 487.50`. An explicit $0 premium for
+the payer and the nonpayer's automatic zero reduce neither wage. KFF is cited only for a positive default
+Section 125 reduction. [NM instructions][nm-pit-rc], [WA thresholds][wa-thresholds], [WY application][wy-income],
+[WY DOR FAQ][wy-faq], [WY income limits][wy-limits] and [county caps][wy-caps].
+
+**Table lookups and EITC.** Hawaii N-311 gives a joint household $0 at $60,000. King County uses the third tier
+at $80,000, worth $358.48179 on a $100,000 home and $1,000 bill as derived above. Removing either selected
+table entry reports the missing slot. AZ and NM retain their terminal household-count columns. Washington uses
+one child-count category across its award, ceiling and phaseout rows. [N-311][hi-food], [WA thresholds][wa-thresholds].
+
+At $20,000 of wages and AGI, an SSN filer with one two-year-old ITIN child reaches the notional one-child
+federal plateau of $4,427. Colorado and New Mexico each round 25% to $1,107. Oregon rounds 17% to $753.
+Washington's one-child maximum projects to $675 (2025 $660 × 1.0260636392677709, nearest $5) with no phaseout.
+Four children use the three-or-more column, projecting $1,330 to $1,365 at the same income. Both Washington
+figures retain the collector's CPI estimate described above. Substituting federal AGI for NM county income
+fails the new gross-wage case. Considering adult ITINs alone fails the new monetary case in each of the four states.
+[IRS 2026 EITC table][irs-eitc], [CO DOR][co-eitc], [NM PIT-1][nm-pit-1], [Oregon legislation][or-eitc],
+[Oregon ITIN guidance][or-itin], [Washington ETA][wa-eta] and [WFTC statute][wa-wftc].
+
+**Oregon shared-base handoff.** The Oregon base on main adds the eligible nonitemizer gift to the standard
+deduction. The credit has no separate code 363 amount. Under the base's carried-forward OR-17 procedure, the
+smallest correction is to move its already-computed gift from the deduction to state subtractions and reduce
+adjusted gross income by that amount in `src/us/engine/state/base/regions/w/agi.ts`. Taxable income then counts
+the gift once. Verify the classification against the final 2026 OR-40 and add a stacked base/credit case.
+At $29,750, a $1,000 eligible gift would put line 15 at $28,750. One child's worksheet gives
+`1050 − 1050 × ((28750 − 27250) / 5000) = 735`. Without the subtraction it gives $525. Oregon's forms
+library lists the 2025 resident form at this review. This finding remains with the state-base owner.
+[OR-17 code 363][or-gift], [Kids worksheet errata][or-errata], [2026 credit figures][or-published-kids],
+[Oregon forms library][or-forms].
+
+`round3-golden.json` adds 19 cases and 40 credit/net values. The four files cover 207 cases and 445 values.
+
+[round3-review]: https://github.com/yuorme/tax-visualizer/pull/484#issuecomment-7368716868
+[ut-section24]: https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1047_2026050620260506.pdf
+[ut-tc150]: https://files.tax.utah.gov/tax/forms/drafts/tc-150.pdf
+[section24]: https://uscode.house.gov/us/usc/119-120/t26/s24/#usc24_h_4
+[nm-pit-rc]: https://realfile.tax.newmexico.gov/2025pit-rc-ins.pdf#page=7
+[nm-pit-1]: https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf#page=21
+[county-pop]: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+[mt-2ec]:
+  https://revenue.mt.gov/files/Forms/Montana-Individual-Income-Tax-Return-Form-2/Form_2_2025_Schedule_2EC.pdf
+[ut-lines]: https://files.tax.utah.gov/tax/forms/drafts/tc-40inst.pdf#page=11
+[wa-thresholds]: https://dor.wa.gov/sites/default/files/2023-08/Income_ThreshTY24-26.pdf
+[wy-faq]: https://revenue.wyo.gov/admin-faqs
+[wy-limits]: https://docs.google.com/spreadsheets/d/1FCL_b_L-b1GpCWam-MYbv9UivzfH_SG6/export?format=csv
+[wy-caps]: https://docs.google.com/spreadsheets/d/1KAC6v387jYnAzeAqCEH70zxL8vpo0DUw/export?format=csv
+[hi-food]: https://files.hawaii.gov/tax/forms/current/n311_i.pdf
+[irs-eitc]: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf#page=15
+[co-eitc]: https://tax.colorado.gov/income-tax-topics-earned-income-tax-credit
+[or-eitc]: https://www.oregon.gov/dor/Pages/2026-summary-of-legislation.aspx
+[or-itin]: https://www.oregon.gov/dor/programs/individuals/Pages/credits.aspx
+[wa-eta]: https://dor.wa.gov/sites/default/files/2026-07/ETA3240.2026.pdf
+[or-gift]: https://www.oregon.gov/dor/forms/FormsPubs/publication-or-17_101-431_2021.pdf#page=70
+[or-errata]:
+  https://www.oregon.gov/dor/programs/individuals/Documents/Errata%20for%20Full-Year%20Printed%20Booklet%2001-29-2026%20accessible.pdf
+[or-forms]: https://www.oregon.gov/dor/forms/pages/default.aspx
 
 [round2-review]: https://github.com/yuorme/tax-visualizer/pull/484#issuecomment-7367763566
 [mt-county]: https://www.yellowstonecountymt.gov/treasurer/PropertySearch/csaprop.asp?propid=275361
