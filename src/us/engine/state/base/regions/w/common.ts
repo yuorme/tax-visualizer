@@ -171,7 +171,7 @@ export function section68(context: BaseRuleContext, total: number) {
 
 /** Form 40 and OR-17 round the federal dollar lines, then the tax-removal ratio, then the removed tax. */
 export function itemizedAfterTaxRemoval(
-  federal: ReturnType<typeof scheduleA>,
+  federal: Pick<ReturnType<typeof scheduleA>, "itemizedBeforeLimitation" | "deduction">,
   taxBeforeLimitation: number,
   ratioPlaces: number,
 ) {

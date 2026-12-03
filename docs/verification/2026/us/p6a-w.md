@@ -760,3 +760,32 @@ multiplication; reconstruct positive Colorado income from separately rounded ope
 The literal SALT-round removal violates the integer helper's input contract; the separate deferred-round
 mutation returns $68,999 and fails the expected $69,000. All mutated sources are restored byte-for-byte before
 full validation. Full-check results are recorded in the round-6 PR comment. No finding is disputed.
+
+## Round 7 — Colorado half-dollar losses and Idaho tax removal
+
+Coder Codex Astra (`gpt-6.2-astra`), effort `high`.
+
+Colorado DR 0104 line 1 carries a federal loss as a negative amount. The whole-dollar convention rounds
+a magnitude of 50 cents up to the next dollar. A single filer with $30,000 wages, $21,500.50 mortgage
+interest and $9,000 deductible state income tax has a $30,500.50 deduction. The $500.50 loss enters
+line 1 as **−$501**. The deduction exceeds the $16,100 standard deduction by $14,400.50, so the full $9,000
+enters line 2. With no other adjustments, **Colorado taxable income is $8,499**.
+[DR 0104, page 8](https://tax.colorado.gov/sites/default/files/documents/Book104_2025.pdf#page=8) ·
+[Colorado addback worksheet](https://tax.colorado.gov/income-tax-topics-state-income-tax-addback) ·
+[IRS Publication 17, rounding off dollars](https://www.irs.gov/publications/p17#en_US_2025_publink1000170585)
+
+The second golden uses $32,767.06 wages and $24,267.56 mortgage interest. In cents, the loss magnitude
+is 3,326,756 − 3,276,706 = 50,050. The same $9,000 addback gives the same $8,499 taxable income.
+Subtracting the binary dollar amounts yields 500.49999999999636, which rounds down even with the sign fixed.
+The targeted test varies mortgage interest by one cent on either side. Losses of $500.49, $500.50 and $500.51
+give line 1 entries of −$500, −$501 and −$501. Both goldens and the boundary test fail at `091eba4`.
+
+The shared Oregon/Idaho helper has a separate regression for Idaho's four-place ratio. For the synthetic
+worksheet, 378,940,013,531 × 10,000 / 400,000,014,283 equals exactly 9,473.5 − 1/800,000,028,566.
+The rounded ratio is 0.9473, so the tax removed from the allowed deduction is $10,000 × 0.9473 = **$9,473**.
+Restoring the earlier divide-before-scale calculation makes the test fail with $9,474.
+[Idaho Form 40 worksheet, lines 1–5](https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_10-30-2017.pdf#page=9)
+
+The two new 2026 Colorado goldens add 12 numeric expectations, bringing Colorado to 28 cases and 152
+expectations. Both public APIs exercise both goldens. All 240 prior West goldens match `091eba4` in full.
+West now has **242 goldens, 1,057 numeric expectations and 254 tests**.

@@ -8,7 +8,7 @@ import {
   createStateBaseCalculator,
   stateBaseCandidates,
 } from "../../../src/us/engine/state/base/index.ts";
-import { roundedRatio } from "../../../src/us/engine/state/base/regions/w/common.ts";
+import { itemizedAfterTaxRemoval, roundedRatio } from "../../../src/us/engine/state/base/regions/w/common.ts";
 import { rules, westBaseCoverage } from "../../../src/us/engine/state/base/regions/w/index.ts";
 import { assertExpected, complete, data, type GoldenCase, inputFor } from "./helpers.ts";
 
@@ -19,6 +19,33 @@ const regional = createStateBaseCalculator(rules);
 test("West ratio scaling preserves exact halves when its product exceeds the safe integer range", () => {
   // Cancel the common factor 450359962720: 1803 / 20000 × 10000 = 901.5, rounded half up.
   assert.equal(roundedRatio(811999012784160, 9007199254400000, 10000), 902);
+});
+
+test("Idaho's four-place tax-removal ratio rounds down just below the midpoint", () => {
+  const worksheet = { deduction: 378_940_013_531, itemizedBeforeLimitation: 400_000_014_283 };
+  const remaining = itemizedAfterTaxRemoval(worksheet, 10_000, 4);
+  assert.equal(worksheet.deduction - remaining, 9_473);
+});
+
+test("Colorado rounds the loss magnitude at fifty cents before adding back state tax", () => {
+  const options = { itemizedIncomeOrSalesTax: 9_000, federalData: data.federal };
+  for (const [mortgage, line1, taxable] of [
+    [24_267.55, -500, 8_500],
+    [24_267.56, -501, 8_499],
+    [24_267.57, -501, 8_499],
+  ]) {
+    const input = inputFor({
+      jurisdiction: "US-CO",
+      wages: [32_767.06],
+      stateElection: "itemized",
+      federalElection: "itemized-income-tax",
+      mortgage,
+      options,
+    });
+    const [base] = complete(calculateStateBase(input, options));
+    assert.equal(base.returnLines.signedFederalTaxableIncome, line1);
+    assert.equal(base.taxableIncome, taxable);
+  }
 });
 
 for (const c of cases) {

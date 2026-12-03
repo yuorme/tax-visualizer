@@ -30,16 +30,23 @@ export const montana: StateBaseFormula = context => {
   ];
 };
 
+/** DR 0104 line 1 retains losses that the federal taxable-income line floors at zero. */
+function coloradoFederalStart(federal: ReturnType<typeof federalLines>) {
+  if (federal.taxableIncome > 0) return Math.round(federal.taxableIncome);
+  const centsPerDollar = 100;
+  const deductionCents = Math.round(federal.deduction * centsPerDollar);
+  const agiCents = Math.round(federal.adjustedGrossIncome * centsPerDollar);
+  const loss = Math.round((deductionCents - agiCents) / centsPerDollar);
+  return loss > 0 ? -loss : 0;
+}
+
 export const colorado: StateBaseFormula = context => {
   matchElection(context);
   const { input, program, options } = context;
   const p = program.params;
   const federal = federalLines(input);
   const income = conformWages(input, conforming, "federal-taxable");
-  // DR 0104 line 1 imports federal taxable income; reconstruct only a loss hidden by P5's zero floor.
-  const signedFederalTaxableIncome = Math.round(
-    federal.taxableIncome > 0 ? federal.taxableIncome : Math.min(0, federal.adjustedGrossIncome - federal.deduction),
-  );
+  const signedFederalTaxableIncome = coloradoFederalStart(federal);
   const stateTax = Math.round(incomeTaxAddback(context));
   const standardOrItemized = input.elections.federal === "standard" ? standard(context) : Math.round(federal.deduction);
   const highIncome =

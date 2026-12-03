@@ -3695,5 +3695,41 @@
         "returnLines": { "signedFederalTaxableIncome": -6600 }
       }
     ]
+  },
+  {
+    "id": "CO-half-dollar-loss-before-state-tax-addback",
+    "jurisdiction": "US-CO",
+    "wages": [30000],
+    "federalElection": "itemized-income-tax",
+    "stateElection": "itemized",
+    "mortgage": 21500.5,
+    "options": { "itemizedIncomeOrSalesTax": 9000 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 30000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 8499,
+        "returnLines": { "signedFederalTaxableIncome": -501, "stateIncomeTaxAddback": 9000 }
+      }
+    ]
+  },
+  {
+    "id": "CO-half-dollar-loss-from-fractional-wages-and-deduction",
+    "jurisdiction": "US-CO",
+    "wages": [32767.06],
+    "federalElection": "itemized-income-tax",
+    "stateElection": "itemized",
+    "mortgage": 24267.56,
+    "options": { "itemizedIncomeOrSalesTax": 9000 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 32767,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 8499,
+        "returnLines": { "signedFederalTaxableIncome": -501, "stateIncomeTaxAddback": 9000 }
+      }
+    ]
   }
 ]
