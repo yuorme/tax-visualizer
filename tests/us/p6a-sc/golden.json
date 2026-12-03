@@ -2189,5 +2189,526 @@
     "status": "head-of-household",
     "dependentFacts": [{ "relationship": "foster-child", "monthsInHome": 7 }],
     "expected": [{ "filingStatus": "single", "deduction": 3360, "taxableIncome": 16640 }]
+  },
+  {
+    "id": "ar-ordinary-head-single-fallback",
+    "jurisdiction": "US-AR",
+    "wages": [14000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "foster-child",
+        "monthsInHome": 7
+      }
+    ],
+    "expected": [
+      {
+        "filingStatus": "single",
+        "deduction": 2470,
+        "taxableIncome": 11530
+      }
+    ]
+  },
+  {
+    "id": "ar-married-joint-foster",
+    "jurisdiction": "US-AR",
+    "wages": [14000, 0],
+    "status": "married-filing-jointly",
+    "dependentFacts": [
+      {
+        "relationship": "foster-child",
+        "monthsInHome": 7
+      }
+    ],
+    "expected": [
+      {
+        "filingStatus": "married-filing-jointly",
+        "deduction": 4940,
+        "taxableIncome": 9060
+      }
+    ]
+  },
+  {
+    "id": "ar-married-split-foster",
+    "jurisdiction": "US-AR",
+    "wages": [14000, 0],
+    "status": "married-filing-jointly",
+    "dependentFacts": [
+      {
+        "relationship": "foster-child",
+        "monthsInHome": 7
+      }
+    ],
+    "options": {
+      "filing": "separate-on-one-return"
+    },
+    "expected": [
+      {
+        "filingStatus": "married-filing-separately",
+        "deduction": 2470,
+        "taxableIncome": 11530
+      },
+      {
+        "filingStatus": "married-filing-separately",
+        "deduction": 0,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "ar-newborn-foster-lifetime-unknown",
+    "jurisdiction": "US-AR",
+    "wages": [20000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "foster-child",
+        "monthsInHome": 7,
+        "age": 0
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.arkansasNewbornResidence",
+      "reason": "Arkansas needs to know whether the taxpayer maintained the newborn's principal home from birth"
+    }
+  },
+  {
+    "id": "ar-newborn-foster-six-months",
+    "jurisdiction": "US-AR",
+    "wages": [20000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "foster-child",
+        "monthsInHome": 6,
+        "age": 0
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.arkansasNewbornResidence",
+      "reason": "Arkansas needs to know whether the taxpayer maintained the newborn's principal home from birth"
+    }
+  },
+  {
+    "id": "ar-newborn-child-short-residence",
+    "jurisdiction": "US-AR",
+    "wages": [20000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "child",
+        "age": 0,
+        "monthsInHome": 2
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.arkansasNewbornResidence",
+      "reason": "Arkansas needs to know whether the taxpayer maintained the newborn's principal home from birth"
+    }
+  },
+  {
+    "id": "ar-newborn-foster-full-year",
+    "jurisdiction": "US-AR",
+    "wages": [20000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "foster-child",
+        "monthsInHome": 12,
+        "age": 0
+      }
+    ],
+    "expected": [
+      {
+        "filingStatus": "head-of-household",
+        "deduction": 2470,
+        "taxableIncome": 17530
+      }
+    ]
+  },
+  {
+    "id": "ar-newborn-foster-with-known-qualifier",
+    "jurisdiction": "US-AR",
+    "wages": [20000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "foster-child",
+        "monthsInHome": 7,
+        "age": 0
+      },
+      {
+        "relationship": "sibling",
+        "monthsInHome": 7
+      }
+    ],
+    "expected": [
+      {
+        "filingStatus": "head-of-household",
+        "deduction": 2470,
+        "taxableIncome": 17530
+      }
+    ]
+  },
+  {
+    "id": "ar-newborn-foster-no-dependency",
+    "jurisdiction": "US-AR",
+    "wages": [20000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "foster-child",
+        "monthsInHome": 7,
+        "age": 0,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": false,
+        "eitcQualifyingChild": false
+      }
+    ],
+    "expected": [
+      {
+        "filingStatus": "single",
+        "deduction": 2470,
+        "taxableIncome": 17530
+      }
+    ]
+  },
+  {
+    "id": "ar-other-seven-months-with-foster",
+    "jurisdiction": "US-AR",
+    "wages": [20000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "foster-child",
+        "monthsInHome": 7
+      },
+      {
+        "relationship": "other",
+        "age": 40,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true,
+        "eitcQualifyingChild": false,
+        "monthsInHome": 7
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.arkansasQualifyingPerson",
+      "reason": "Arkansas needs the dependent's relationship and, for a parent living elsewhere, whether the taxpayer maintained that home"
+    }
+  },
+  {
+    "id": "ar-other-full-year-with-foster",
+    "jurisdiction": "US-AR",
+    "wages": [20000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "foster-child",
+        "monthsInHome": 7
+      },
+      {
+        "relationship": "other",
+        "age": 40,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true,
+        "eitcQualifyingChild": false,
+        "monthsInHome": 12
+      }
+    ],
+    "expected": [
+      {
+        "filingStatus": "head-of-household",
+        "deduction": 2470,
+        "taxableIncome": 17530
+      }
+    ]
+  },
+  {
+    "id": "ar-single-self-supporting-resident-child",
+    "jurisdiction": "US-AR",
+    "wages": [20000],
+    "status": "single",
+    "dependentFacts": [
+      {
+        "relationship": "child",
+        "age": 35,
+        "monthsInHome": 12,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": false,
+        "eitcQualifyingChild": false
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.arkansasQualifyingPerson",
+      "reason": "Arkansas needs the resident nondependent child's marital status and whether the taxpayer paid over half the cost of the shared home"
+    }
+  },
+  {
+    "id": "ar-single-self-supporting-child-six-months",
+    "jurisdiction": "US-AR",
+    "wages": [20000],
+    "status": "single",
+    "dependentFacts": [
+      {
+        "relationship": "child",
+        "age": 35,
+        "monthsInHome": 6,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": false,
+        "eitcQualifyingChild": false
+      }
+    ],
+    "expected": [
+      {
+        "filingStatus": "single",
+        "deduction": 2470,
+        "taxableIncome": 17530
+      }
+    ]
+  },
+  {
+    "id": "ar-single-resident-dependent-maintenance",
+    "jurisdiction": "US-AR",
+    "wages": [20000],
+    "status": "single",
+    "dependentFacts": [
+      {
+        "relationship": "child"
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.arkansasHomeMaintenance",
+      "reason": "Arkansas needs to know whether the taxpayer paid over half the cost of maintaining the shared home"
+    }
+  },
+  {
+    "id": "ms-parent-and-nonresident-adult-child",
+    "jurisdiction": "US-MS",
+    "wages": [50000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "other",
+        "age": 70,
+        "monthsInHome": 12,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true
+      },
+      {
+        "relationship": "child",
+        "age": 35,
+        "monthsInHome": 0,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": false,
+        "eitcQualifyingChild": false
+      }
+    ],
+    "expected": [
+      {
+        "filingStatus": "head-of-household",
+        "deduction": 3400,
+        "exemptions": 9500,
+        "taxableIncome": 37100
+      }
+    ]
+  },
+  {
+    "id": "ms-parent-and-resident-self-supporting-child",
+    "jurisdiction": "US-MS",
+    "wages": [50000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "other",
+        "age": 70,
+        "monthsInHome": 12,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true
+      },
+      {
+        "relationship": "child",
+        "age": 35,
+        "monthsInHome": 12,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": false,
+        "eitcQualifyingChild": false
+      }
+    ],
+    "expected": [
+      {
+        "filingStatus": "head-of-household",
+        "deduction": 3400,
+        "exemptions": 9500,
+        "taxableIncome": 37100
+      }
+    ]
+  },
+  {
+    "id": "ms-parent-and-six-month-dependent-stepchild",
+    "jurisdiction": "US-MS",
+    "wages": [50000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "other",
+        "age": 70,
+        "monthsInHome": 12,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true
+      },
+      {
+        "relationship": "stepchild",
+        "monthsInHome": 6
+      }
+    ],
+    "expected": [
+      {
+        "filingStatus": "head-of-household",
+        "deduction": 3400,
+        "exemptions": 11000,
+        "taxableIncome": 35600
+      }
+    ]
+  },
+  {
+    "id": "ms-parent-and-seven-month-stepchild-possible-released-claim",
+    "jurisdiction": "US-MS",
+    "wages": [50000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "other",
+        "age": 70,
+        "monthsInHome": 12,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true
+      },
+      {
+        "relationship": "stepchild",
+        "monthsInHome": 7,
+        "childTaxCreditQualifyingChild": false,
+        "eitcQualifyingChild": true
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.mississippiMaritalStatus",
+      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
+    }
+  },
+  {
+    "id": "ms-parent-and-seven-month-other-dependent-child",
+    "jurisdiction": "US-MS",
+    "wages": [50000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "other",
+        "age": 70,
+        "monthsInHome": 12,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true
+      },
+      {
+        "relationship": "child",
+        "age": 20,
+        "monthsInHome": 7,
+        "fullTimeStudent": true,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true,
+        "eitcQualifyingChild": false
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.mississippiMaritalStatus",
+      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
+    }
+  },
+  {
+    "id": "ms-parent-and-newborn-two-months",
+    "jurisdiction": "US-MS",
+    "wages": [50000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "other",
+        "age": 70,
+        "monthsInHome": 12,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true
+      },
+      {
+        "relationship": "child",
+        "age": 0,
+        "monthsInHome": 2
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.mississippiMaritalStatus",
+      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
+    }
+  },
+  {
+    "id": "ms-parent-and-recent-foster-placement",
+    "jurisdiction": "US-MS",
+    "wages": [50000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "other",
+        "age": 70,
+        "monthsInHome": 12,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true
+      },
+      {
+        "relationship": "foster-child",
+        "monthsInHome": 3
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.mississippiMaritalStatus",
+      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
+    }
+  },
+  {
+    "id": "ky-joint-zero-split-denominator",
+    "jurisdiction": "US-KY",
+    "wages": [0.1, 0.2],
+    "stateElection": "itemized",
+    "mortgage": 1,
+    "expected": [
+      {
+        "filingStatus": "married-filing-jointly",
+        "adjustedGrossIncome": 0,
+        "deduction": 1,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "ar-joint-zero-split-denominator",
+    "jurisdiction": "US-AR",
+    "wages": [0.1, 0.2],
+    "stateElection": "itemized",
+    "mortgage": 1,
+    "expected": [
+      {
+        "filingStatus": "married-filing-jointly",
+        "adjustedGrossIncome": 0,
+        "deduction": 1,
+        "taxableIncome": 0
+      }
+    ]
   }
 ]

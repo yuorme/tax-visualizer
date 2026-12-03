@@ -19,23 +19,23 @@ import {
   wageIncome,
 } from "./common.ts";
 
-function fixedCandidates(
-  calculate: StateBaseRuleWithCandidates["calculate"],
-  requireTwoIncomes = false,
-): StateBaseRuleWithCandidates {
+// A split-specific filing or allocation limit still leaves the ordinary return available.
+class UnavailableSpouseSplit extends CoverageError {}
+
+function fixedCandidates(calculate: StateBaseRuleWithCandidates["calculate"]): StateBaseRuleWithCandidates {
   return {
     calculate,
     candidates(context) {
       const joint = { filing: "federal-unit" as const, bases: calculate(context) };
       if (context.input.filingUnit.filingStatus !== "married-filing-jointly") return [joint];
-      if (requireTwoIncomes && !bothHaveIncome(context.input)) return [joint];
-      return [
-        joint,
-        {
-          filing: "separate-on-one-return",
-          bases: calculate({ ...context, options: { ...context.options, filing: "separate-on-one-return" } }),
-        },
-      ];
+      try {
+        const filing = "separate-on-one-return" as const;
+        const bases = calculate({ ...context, options: { ...context.options, filing } });
+        return [joint, { filing, bases }];
+      } catch (error) {
+        if (error instanceof UnavailableSpouseSplit) return [joint];
+        throw error;
+      }
     },
   };
 }
@@ -48,34 +48,57 @@ function exemption(context: BaseRuleContext) {
   );
 }
 
+type Dependent = FilingUnit["dependents"][number];
+const claimedDependent = (d: Dependent) => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible;
+const directChild = (d: Dependent) => ["child", "stepchild", "descendant"].includes(d.relationship);
+const needsHouseholdMembership = (d: Dependent) => d.relationship === "foster-child" || d.relationship === "other";
+
 function arkansasStatus(unit: FilingUnit) {
   const { filingStatus, dependents } = unit;
-  if (filingStatus !== "head-of-household" || !dependents.some(d => d.relationship === "foster-child"))
-    return filingStatus;
+  if (filingStatus !== "single" && filingStatus !== "head-of-household") return filingStatus;
+  if (!dependents.length) return filingStatus;
 
-  // AR1000F Box 3: an ordinary resident dependent qualifies, but a foster placement must cover the entire year.
-  for (const d of dependents) {
-    const dependent = d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible;
-    const fullYear = d.relationship === "foster-child" || d.relationship === "other";
-    if (dependent && (fullYear ? d.monthsInHome === 12 : d.monthsInHome > 12 / 2)) return filingStatus;
+  const claimed = dependents.filter(claimedDependent);
+  // An unspecified relationship can qualify as a full-year household member regardless of kinship.
+  const residentDependent = claimed.some(d =>
+    needsHouseholdMembership(d) ? d.monthsInHome === 12 : d.monthsInHome > 12 / 2,
+  );
+  if (residentDependent) {
+    if (filingStatus === "head-of-household") return filingStatus;
+    throw new CoverageError(
+      "filingUnit.arkansasHomeMaintenance",
+      "Arkansas needs to know whether the taxpayer paid over half the cost of maintaining the shared home",
+    );
   }
-  if (
-    dependents.some(
-      d => d.relationship === "other" && (d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible),
-    )
-  ) {
+  // Subject 104 and the Box 3 principal-home rule allow residence from birth.
+  const unresolvedNewborn = dependents.some(d => {
+    if (d.age !== 0) return false;
+    if (needsHouseholdMembership(d)) return claimedDependent(d);
+    return d.monthsInHome <= 12 / 2 && (directChild(d) || claimedDependent(d));
+  });
+  if (unresolvedNewborn) {
+    throw new CoverageError(
+      "filingUnit.arkansasNewbornResidence",
+      "Arkansas needs to know whether the taxpayer maintained the newborn's principal home from birth",
+    );
+  }
+  if (claimed.some(d => d.relationship === "other")) {
     throw new CoverageError(
       "filingUnit.arkansasQualifyingPerson",
       "Arkansas needs the dependent's relationship and, for a parent living elsewhere, whether the taxpayer maintained that home",
     );
   }
-  if (dependents.some(d => ["child", "stepchild", "descendant"].includes(d.relationship) && d.monthsInHome > 12 / 2)) {
+  if (dependents.some(d => directChild(d) && d.monthsInHome > 12 / 2)) {
     throw new CoverageError(
       "filingUnit.arkansasQualifyingPerson",
-      "Arkansas needs the resident nondependent child's marital status",
+      filingStatus === "single"
+        ? "Arkansas needs the resident nondependent child's marital status and whether the taxpayer paid over half the cost of the shared home"
+        : "Arkansas needs the resident nondependent child's marital status",
     );
   }
-  return "single";
+  // For the Arkansas status test, an ordinary federal head is assumed unmarried (or considered unmarried)
+  // and to have paid the majority of shared-home costs. Only that applicant falls back from Box 3 to Single.
+  return filingStatus === "head-of-household" ? "single" : filingStatus;
 }
 
 export const arkansas = fixedCandidates(context => {
@@ -107,6 +130,11 @@ export const arkansas = fixedCandidates(context => {
     );
     return [{ ...base, filingStatus: status }];
   }
+  if (input.elections.state === "itemized" && deduction > 0 && agi === 0)
+    throw new UnavailableSpouseSplit(
+      "deductionAllocation",
+      "Arkansas AR3 cannot prorate deductions with zero combined column AGI",
+    );
   const percent = agi > 0 ? Math.round((incomes[0] * 100) / agi) : 0;
   const first =
     input.elections.state === "standard"
@@ -136,9 +164,12 @@ export const kentucky = fixedCandidates(context => {
   }
   const incomes = reconciledSpouseIncomes(input);
   if (!bothHaveIncome(input))
-    throw new CoverageError("filing", "Kentucky combined separate filing requires both spouses to have income");
+    throw new UnavailableSpouseSplit(
+      "filing",
+      "Kentucky combined separate filing requires both spouses to have income",
+    );
   if (input.elections.state === "itemized" && deduction > 0 && income.adjustedGrossIncome === 0)
-    throw new CoverageError(
+    throw new UnavailableSpouseSplit(
       "deductionAllocation",
       "Kentucky needs actual payment ownership when both AGI columns round to zero",
     );
@@ -150,4 +181,4 @@ export const kentucky = fixedCandidates(context => {
         : 0,
   );
   return splitBases(context, incomes, requireAllocation(options, shares, true));
-}, true);
+});

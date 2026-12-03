@@ -475,8 +475,9 @@ dependent is related to the taxpayer, including on a joint return.
 
 ## Round 8 filing status, spouse columns and medical worksheets
 
-**Arkansas filing status.** Box 3 requires a foster child to qualify as an Arkansas dependent, including residence
-for the taxpayer's entire year. With $20,000 wages, both seven and eleven months give the single parent's Box 1.
+**Arkansas filing status.** Box 3 requires a foster child to qualify as an Arkansas dependent. The round-8
+placements concern older children alive all year. With $20,000 wages, seven and eleven months give the single
+parent's Box 1.
 Regular taxable income is $20,000 − $2,470 = $17,530. At twelve months the dependent foster child qualifies for
 Box 3. A full-year foster child with only an EITC flag cannot establish dependency. A second dependent child in the
 home seven months qualifies independently. A dependent sibling present for six months does not. In mixed households,
@@ -544,6 +545,79 @@ one named gap. All 147 inputs retain their order, and the other 146 objects matc
 The 17 additions cover AR foster eligibility, AR3 columns and medical rounding (11), the AL medical worksheet
 (1), MS medical and spouse facts (3), and KY deduction rounding and filing status (2). They add 48 numeric or
 status fields and four gaps. The final inventory is 164 cases, 543 fields including 12 preliminary fields, and 14 gaps.
+
+## Round 9 filing eligibility and spouse candidates
+
+**Arkansas marital status.** For the state status test, assume an ordinary federal Head of Household is unmarried
+or considered unmarried and pays over half the shared home's upkeep. Only this federal head falls back to Single
+when the supplied people cannot establish Box 3. A married joint unit keeps Box 2. Its separate-on-one-return
+election uses Box 4. A federal head who is actually married and wants Box 5 is outside the assumed household.
+The shared input has no standalone Box 5 election. [Arkansas filing guidance](https://www.dfa.arkansas.gov/wp-content/uploads/103-WhichFilingStatus.pdf)
+and [AR1000F Box 3](https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=11).
+
+With $14,000 wages and a seven-month placement of an older foster child, the ordinary head gets Single.
+The regular base is $14,000 − $2,470 = $11,530. The carried Single low-income row gives $0 before credits.
+With the same household income on a joint return, $14,000 − $4,940 = $9,060. With separate columns of $14,000
+and $0, the taxable amounts are $11,530 and $0. Separate filing uses the regular schedule. The pinned midpoint
+estimate gives $112 + 3% × ($11,550 − $11,200) = $122.50, rounded to $123 for the earning spouse. These
+schedule comparisons use the collector's provisional annual tables. [2026 AR1000ES, p. 2](https://www.dfa.arkansas.gov/wp-content/uploads/2026_Final_AR1000ES_2.pdf#page=2)
+and [AR1000F low-income tables](https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=28).
+
+**Arkansas qualifying people.** Subject 104 permits a newborn to meet the household-membership requirement by
+living with the filer throughout life. At age zero and seven months in the home, a dependent foster infant
+placed at birth can qualify. The same recorded facts allow an earlier home, so a decisive infant needs a
+lifetime-residence gap. At $20,000 both statuses yield a $17,530 regular base. The pinned estimate is $309
+for Single and $0 for head. A full-year dependent infant qualifies. Six months for a foster infant or two
+months for a newborn child can cover their entire life. A foster child needs dependency as well. Another qualifying
+resident dependent settles head status even when the infant's lifetime residence is unknown.
+[Arkansas dependency guidance](https://www.dfa.arkansas.gov/wp-content/uploads/104-DependentsDefined.pdf)
+and [AR1000F, pp. 9, 11–12](https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=9).
+Arkansas's head-of-household rule uses the federal principal-home regulation, which addresses birth during the year.
+[26 CAR, p. 124](https://webftp.blr.arkansas.gov/Home/FTPDocument?path=CAR%2FParts%2F26CARpt100.pdf#page=124)
+and [26 CFR § 1.2-2(c)(1)](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol1/xhtml/CFR-2025-title26-vol1-sec1-2-2.html).
+
+A dependent recorded as `other` for seven months could be a qualifying relative or an unrelated part-year
+housemate. At twelve months the household-membership route establishes eligibility. A federal Single filer with
+a self-supporting resident adult child can qualify through an unmarried child if the filer maintains the home.
+The new gap asks about the child's marital status and shared-home upkeep. Six months excludes this route.
+For a known resident dependent only upkeep is missing. The same relationship check covers stepchildren and
+descendants. [AR1000F Box 3](https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=11).
+
+**Mississippi.** With a full-year dependent parent and $50,000 wages, the Head of Family calculation is
+$50,000 − $3,400 − $8,000 − $1,500 = $37,100. Adding a nondependent 35-year-old child who lived elsewhere
+all year preserves that amount. A self-supporting resident adult child without any qualifying-child flags
+also preserves it. A dependent stepchild resident for six months earns a second exemption, giving $35,600.
+The federal married-living-apart rule requires a child, stepchild or foster child who meets its residence and
+dependency tests. A qualifying child whose exemption could have gone to the other parent can still satisfy
+the federal rule. Seven-month qualifying children, a newborn or a recent foster placement can therefore leave
+the state spouse facts unresolved. The short-stay controls use the federal birth and placement exceptions.
+These cases retain the complete-person-list and domestic-spouse assumptions from round 8.
+[MS instructions, pp. 5–6](https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80100251%202.pdf#page=5)
+and [IRS Publication 501](https://www.irs.gov/publications/p501#en_US_2025_publink1000220778).
+
+**Spouse candidates.** Kentucky wages of $0.10 and $0.20 give $0 rounded joint AGI. The $1 eligible interest
+deduction leaves $0 taxable. Schedule A lines 17–18 cannot allocate a positive deduction by a zero denominator,
+and the input lacks payment ownership for separate schedules. The joint candidate survives. Arkansas AR3 line 32
+also gives $0 from the two rounded columns. Line 33 cannot produce a share of the $1, so an explicit split
+reports a gap there too. A zero itemized deduction permits two zero shares in both states. Mississippi enumerates
+legal dollar allocations without dividing by AGI. The remaining regional programs have a single filing group.
+[KY Schedule A, pp. 1–2](https://revenue.ky.gov/Forms/740%20Schedule%20A%20%282025%29.pdf)
+and [AR3, lines 31–35](https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=22).
+
+The other regional filing rules retain their existing controls. Alabama excludes foster children and checks
+eligibility separately for an unclaimed resident child. Kentucky uses Single for federal heads. Louisiana and
+Oklahoma use federal status, and Tennessee has a zero wage-tax base.
+
+**Golden audit against `ee81b6ec`.** All 164 reviewed objects match in order. Each finding needed a new
+household or candidate assertion. The 23 additional 2026 cases add 47 numeric/status fields and ten gaps.
+Arkansas adds 15 cases, 31 fields and six gaps. Mississippi adds seven cases, 12 fields and four gaps.
+Kentucky adds one case and four fields. The total is 187 cases, 590 fields including 12 explicit preliminary
+fields, and 24 gaps. Both passes exercise the regional and production dispatch.
+
+**Shared schedule handoff.** At $20,850 with one qualifying child and a seven-month older foster placement,
+the Arkansas head's one-dependent row gives $67. P6b counts two household entries and gives $0. Its lookup needs
+the Arkansas-eligible dependent count, including an unresolved count when it affects the row.
+[AR low-income tables](https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=28).
 
 ## Golden scope, mapping and validation
 

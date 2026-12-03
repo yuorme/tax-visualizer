@@ -19,7 +19,8 @@ export const coverage = {
     "Mortgage interest is state-eligible principal-residence acquisition interest; AL/AR/KY gifts are already state-allowable current-year contributions, without carryovers or special gift limitations.",
     "CTC/other-dependent flags attest to unrepresented state dependent requirements including Alabama support, but never override explicit foster-child, residence or unresolved other-relationship facts; EITC qualification alone is insufficient for an exemption.",
     "Alabama FICA equals employee liability after excess refunds; additional Medicare withheld equals liability. Occupational tax paid equals gross wages times the supplied county/city percentages.",
-    "Arkansas Box 3 requires a foster child to be a dependent resident all year. AR3 uses separately rounded state AGI columns for its medical floor and deduction proration.",
+    "For the Arkansas status test, assume an ordinary federal head is unmarried or considered unmarried and pays over half the shared home's upkeep. A foster child must meet Box 3 residence and dependency requirements. Household membership can cover the entire year or a newborn's entire life. Federal Single supplies no attestation about home upkeep.",
+    "Arkansas AR3 uses separately rounded state AGI columns for its medical floor and deduction proration.",
     "Kentucky federal heads use Single. Combined Schedule A multiplies each spouse's income share by the total deduction and rounds each product independently.",
     "Mississippi candidates cover every whole-dollar deduction-plus-exemption allocation with a canonical legal decomposition; direct split calls default to equal exemptions.",
     "Mississippi's carried Schedule A uses current federal component limits and section 68 under either federal election, with income/sales taxes excluded before the property-tax cap. Opposite signed spouse columns combine before flooring.",
@@ -34,6 +35,7 @@ export const coverage = {
     "No nonwage adjustments, business income, dependent-taxpayer/blind allowances, special school, overtime, tip, vehicle-loan, investment-interest, casualty, gambling or other unrepresented entitlements.",
     "AL/AR/KY gift ceilings/floors and carryovers are not encoded in collector base parameters; supplied gifts must already be state-allowable.",
     "Standalone married-separate inputs cannot verify the absent spouse's matching election; Arkansas itemized calls return a coverage gap because AR3 needs both spouses' AGI and deductions.",
+    "When rounded income gives a zero denominator, Arkansas and Kentucky retain the joint candidate. A positive itemized deduction on an explicit split requires a defined AR3 share in Arkansas or payment ownership in Kentucky.",
     "Alabama gaps remain for a newborn's unknown lifetime residence and a resident nondependent child's unsettled eligibility: federal single does not attest to state-only eligibility, and federal head status explained by a foster child does not settle another child's facts. A known Alabama qualifier can settle head status. Other dependent relationships are validated before any filing-status or exemption return, including single and joint units; a parent's separate-home upkeep remains unrepresented.",
   ],
 } as const;

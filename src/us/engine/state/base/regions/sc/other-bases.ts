@@ -104,12 +104,15 @@ function mississippiAmounts(context: BaseRuleContext) {
     d => (d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible) && d.monthsInHome === 12,
   );
   const { filingStatus: federalStatus, dependents } = input.filingUnit;
-  // A federal head with a qualifying child can still be married and have lived with a spouse earlier in the year.
-  // A parent-only federal head cannot use the qualifying-child test for married persons living apart.
-  if (
-    federalStatus === "head-of-household" &&
-    (!dependents.length || dependents.some(d => ["child", "stepchild", "foster-child"].includes(d.relationship)))
-  ) {
+  // Pub. 501's married-living-apart test requires a resident child the taxpayer could claim,
+  // including a qualifying child whose dependency claim may have been released to the other parent.
+  const possibleMarriedHead = dependents.some(d => {
+    if (!["child", "stepchild", "foster-child"].includes(d.relationship)) return false;
+    if (!(d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible || d.eitcQualifyingChild)) return false;
+    // A birth or foster placement can shorten the federal residence period.
+    return d.monthsInHome > 12 / 2 || d.age === 0 || (d.monthsInHome > 0 && d.relationship === "foster-child");
+  });
+  if (federalStatus === "head-of-household" && (!dependents.length || possibleMarriedHead)) {
     throw new CoverageError(
       "filingUnit.mississippiMaritalStatus",
       "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year",
