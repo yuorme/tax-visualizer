@@ -1,0 +1,512 @@
+# P6c credit projection; see imports.json for pins and supplements.
+jurisdiction: US-DC
+name: District of Columbia
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: dc-eitc-with-children
+        program: dc-eitc-with-children-v1
+        stage: state-credit
+        effective: &a2
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a1
+          sources:
+            - p4-sa-dc-notice
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: &a3
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          federal-credit-percent:
+            status: available
+            value: 85
+            unit: percent
+            evidence: *a1
+          refundable: true
+          notices: 2026-2028 is85%; 2025-only100% does not carry forward.
+      - id: dc-eitc-without-children
+        program: dc-eitc-without-children-v1
+        stage: state-credit
+        effective: *a2
+        evidence: &a4
+          sources:
+            - p4-sa-dc-return
+            - p4-sa-dc-credit-law
+            - p4-sa-bls-dc-cpi-window
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: "Unpublished 2026 DC childless EITC phaseout: carry 2025 $23288 using official BLS Washington
+            metro CPI, ratio of the six published bimonthly observations in August2024-July2025 over
+            August2023-July2024 = 1.0236761648265162; floor to dollar gives 23839. Estimated until OTR
+            publishes2026 worksheet. Maximum follows shared federal2026 childless maximum; phaseout
+            remains8.48%."
+        filingStatuses: *a3
+        params:
+          phasein-rate:
+            status: available
+            value: 7.65
+            unit: percent
+            evidence:
+              sources:
+                - p4-sa-dc-credit-law
+              vintage: "2026"
+              basis: published
+              estimated: false
+          maximum-reference: shared federal2026 EITC childless maximum; no duplicate national constant
+          phaseout-start:
+            status: available
+            value: 23839
+            unit: USD/year
+            evidence: *a4
+          phaseout-rate:
+            status: available
+            value: 8.48
+            unit: percent
+            evidence:
+              sources:
+                - p4-sa-dc-credit-law
+              vintage: "2026"
+              basis: published
+              estimated: false
+          minimum-age:
+            status: available
+            value: 25
+            unit: years
+            evidence: &a5
+              sources:
+                - p4-sa-dc-return
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Resident form structural parameters carried forward unchanged to 2026; no contrary enacted rule
+                located. Unindexed statutory dollars are not inflated.
+          age-under:
+            status: available
+            value: 65
+            unit: years
+            evidence: *a5
+          refundable: true
+          rule: Tentative=min(7.65% earned wages, federal childless maximum); subtract8.48% of max(earned income,federal
+            AGI) above DC phaseout start; floor zero. This credit can remain available after federal EITC
+            phases out.
+      - id: dc-child-tax-credit-conservative-default
+        program: dc-child-tax-credit-conservative-default-v1
+        stage: state-credit
+        effective: *a2
+        evidence: &a6
+          sources:
+            - p4-sa-fix-dc-repeal
+            - p4-sa-fix-dc-temporary
+            - p4-sa-dc-disapproval
+            - p4-sa-dc-return
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Estimated zero for a full-year 2026 return: permanent Law26-55 §§7062-7063 repealed §47-1806.17
+            effective October1,2024. Temporary Law26-89 attempted a $1000 under-18 credit but §6(b) expires it
+            after225days; PublicLaw119-78 disapproved that temporary law. Neither revives a continuing 2026
+            credit. Recheck final2026 D40; retain superseded parameters separately, not as an active benefit."
+        filingStatuses: *a3
+        params:
+          annual-default:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a6
+          requires-review: true
+          refundable: true
+          repeal-and-expiry-rationale: "Estimated zero for a full-year 2026 return: permanent Law26-55 §§7062-7063
+            repealed §47-1806.17 effective October1,2024. Temporary Law26-89 attempted a $1000 under-18 credit
+            but §6(b) expires it after225days; PublicLaw119-78 disapproved that temporary law. Neither revives
+            a continuing 2026 credit. Recheck final2026 D40; retain superseded parameters separately, not as
+            an active benefit."
+      - id: dc-dependent-care-default
+        program: dc-dependent-care-default-v1
+        stage: state-credit
+        effective: *a2
+        evidence: &a7
+          sources:
+            - p4-sa-fix-dc-care
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a3
+        params:
+          eligible-expenses-default:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-collection-assumptions
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Authorized common-case collection assumptions; see the verification note. Values are explicit
+                estimates, not verified absence of a program.
+          explanation: No qualifying actual care payments in input; conservatively zero for dependent-care credit and
+            Keeping Child Care Affordable credit.
+          federal-credit-percent:
+            status: available
+            value: 32
+            unit: percent
+            evidence: *a7
+          refundable: false
+          rule: 32% of federal IRC21 credit before federal tax-liability limitation; capped by DC tax, no carryforward;
+            separate-on-combined return election does not duplicate eligible expenses.
+          modelled-at-launch: false
+          not-modelled-reason: No qualifying care-expense/provider/subsidy inputs at launch; retain statutory rules for
+            later modelling.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: dc-keeping-child-care-affordable-credit
+        program: dc-keeping-child-care-affordable-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-sa-dc-notice
+            - p4-sa-fix-dc-care-dates
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: &a8
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          keeping-care-maximum:
+            status: available
+            value: 1225
+            unit: USD/year
+            evidence: *a1
+          keeping-care-income-limit:
+            fields:
+              single:
+                status: available
+                value: 184300
+                unit: USD/year
+                evidence: *a1
+              head-of-household:
+                status: available
+                value: 184300
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 184300
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 92100
+                unit: USD/year
+                evidence: *a1
+          keeping-care-age-under:
+            status: available
+            value: 4
+            unit: years
+            evidence: *a5
+          age-test-date: 2026-09-30
+          pre-k-eligible-expenses-through: 2026-08-31
+          pre-k-expense-cutoff-rule: The August31 service cutoff applies only to children meeting the enrollment age
+            requirement under DC Code38-273.02(a); other eligible children retain full-year services.
+          refundable: true
+          rule: Refundable qualifying child-care payments, child under4 on September30, licensed eligible DC provider;
+            max1225 per child in2026; income ceiling184300 except92100MFS; special expense and subsidy
+            coordination rules.
+          modelled-at-launch: false
+          not-modelled-reason: Qualifying paid childcare/provider/subsidy facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: dc-alternative-fuel-infrastructure-credit
+        program: dc-alternative-fuel-infrastructure-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a9
+          sources:
+            - p4-sa-fix-dc-alternative-fuel
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a8
+        params:
+          equipment-labor-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a9
+          per-residential-station-cap:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a9
+          public-refuelling-property-cap:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a9
+          carryforward-years:
+            status: available
+            value: 2
+            unit: years
+            evidence: *a9
+          refundable: false
+          rule: §47-1806.12 applies through tax2026; qualified owner/lessee equipment+installation, not land/existing
+            property/building.2027new credit remains separate.
+          modelled-at-launch: false
+          not-modelled-reason: Qualifying charging/refuelling equipment expenses absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: dc-noncustodial-parent-eitc
+        program: dc-noncustodial-parent-eitc-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a7
+        filingStatuses: *a8
+        params:
+          minimum-age:
+            status: available
+            value: 18
+            unit: years
+            evidence: *a7
+          maximum-age:
+            status: available
+            value: 30
+            unit: years
+            evidence: *a7
+          credit-reference: Same amount as qualifying DC EITC under47-1806.04(f); no duplicate ordinary EITC claim.
+          refundable: true
+          rule: Resident noncustodial parent with minor child, court order in force at least half year and full current
+            child support paid through government collection unit; otherwise not eligible for ordinary
+            qualifying-child EITC.
+          modelled-at-launch: false
+          not-modelled-reason: Custody, court order and payment-compliance facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: dc-superseded-temporary-child-credit
+        program: dc-superseded-temporary-child-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a10
+          sources:
+            - p4-sa-fix-dc-temporary
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Superseded/disapproved temporary-law parameters retained solely for audit under #425; NOT an
+            active2026 credit. Permanent repeal and temporary expiry/disapproval govern active default."
+        filingStatuses: *a8
+        params:
+          per-child:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a10
+          age-under:
+            status: available
+            value: 18
+            unit: years
+            evidence: *a10
+          single-head-threshold:
+            status: available
+            value: 55000
+            unit: USD/year
+            evidence: *a10
+          joint-combined-threshold:
+            status: available
+            value: 70000
+            unit: USD/year
+            evidence: *a10
+          separate-threshold:
+            status: available
+            value: 35000
+            unit: USD/year
+            evidence: *a10
+          active-in-2026-model: false
+          legal-status: Disapproved PublicLaw119-78; would expire after225days under Law26-89 §6(b). Retained historical
+            statutory text only.
+          modelled-at-launch: false
+          not-modelled-reason: Superseded temporary provision; never add this to active credit.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: dc-schedule-h
+      program: dc-schedule-h-v1
+      stage: housing-credit
+      effective: *a2
+      evidence: &a11
+        sources:
+          - p4-sa-dc-housing-law
+          - p4-sa-dc-notice
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a3
+      params:
+        maximum:
+          status: available
+          value: 1475
+          unit: USD/year
+          evidence: *a11
+        non-senior-income-cap:
+          status: available
+          value: 67600
+          unit: USD/year
+          evidence: *a11
+        rent-property-tax-percent:
+          status: available
+          value: 20
+          unit: percent
+          evidence: *a11
+        income-contribution-method: whole-income-rate-band
+        income-contribution-bands:
+          - fields:
+              from:
+                status: available
+                value: 0
+                unit: USD/year
+                evidence: &a12
+                  sources:
+                    - p4-sa-dc-housing-law
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              rate:
+                status: available
+                value: 3
+                unit: percent
+                evidence: *a12
+          - fields:
+              from:
+                status: available
+                value: 25000
+                unit: USD/year
+                evidence: *a12
+              rate:
+                status: available
+                value: 4
+                unit: percent
+                evidence: *a12
+          - fields:
+              from:
+                status: available
+                value: 52000
+                unit: USD/year
+                evidence: *a12
+              rate:
+                status: available
+                value: 5
+                unit: percent
+                evidence: *a12
+        refundable: true
+        unknown-rental-supplement-default:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-sa-dc-housing-law
+              - p4-sa-collection-assumptions
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Assume unsubsidized private-market tenant; zero rental supplements is a common-case assumption,
+              not a published household fact.
+        rule: Full-year DC residence; one claim per filing unit. Credit=min(maximum,max(0,property tax paid or20%
+          qualifying rent - income contribution - rental supplements)). Owner bill relief is already in net
+          property tax input; ScheduleH is an income-tax refund, so count it once. ACS gross rent is estimated
+          qualifying rent. No claim for tax-exempt/public housing or dependent claimant.
+localIncome:
+  status: inapplicable
+  reason: DC is one state-equivalent jurisdiction; separate county/city income components do not apply.
+  evidence:
+    sources:
+      - p4-sa-dc-income-law
+    vintage: "2026"
+    basis: published
+    estimated: false
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

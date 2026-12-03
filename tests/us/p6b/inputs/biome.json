@@ -1,0 +1,12 @@
+{
+  "extends": [
+    "../../../../biome.json"
+  ],
+  "files": {
+    "maxSize": 4000000
+  },
+  "root": false,
+  "formatter": {
+    "enabled": false
+  }
+}

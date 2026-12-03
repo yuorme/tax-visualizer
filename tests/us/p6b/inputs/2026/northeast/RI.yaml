@@ -1,0 +1,153 @@
+# P6b schedule projection; unused contract fields unavailable. See imports.json.
+jurisdiction: US-RI
+name: Rhode Island
+year: 2026
+incomeTax:
+  base: &a2
+    status: missing
+    reason: Outside this P6b schedule fixture
+  schedule:
+    status: available
+    programs:
+      - id: ri-uniform-schedule
+        program: ri-uniform-schedule
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ri-rates-2026
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Apply published2026 uniform schedule; schedule fallback below tax-table cutoff is estimated until
+            final2026 table retained. Published bracket figures themselves are not projections.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: &a1
+                    sources:
+                      - p4-ne-ri-rates-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 3.75
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 82050
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 3076.88
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 4.75
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 186450
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 8035.88
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 5.99
+                  unit: percent
+                  evidence: *a1
+          top-wage-rate:
+            status: available
+            value: 5.99
+            unit: percent
+            evidence: *a1
+          table-rule: Published uniform schedule applies to all filing statuses; estimated schedule use below tax-table
+            cutoff until final2026 tax table retained.
+          future-surtax: The enacted high-income surtax begins tax year2027, excluded from2026.
+  credits: *a2
+  federalSubtraction: *a2
+employeePayroll: *a2
+housingCredits:
+  status: missing
+  reason: Outside this P6b schedule fixture
+localIncome: *a2
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6b schedule fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6b schedule fixture

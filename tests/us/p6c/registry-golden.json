@@ -1,0 +1,10 @@
+{
+  "year": 2026,
+  "method": "Independent registry interface examples, not regional engine coverage: MI/OH use the collected 30% and refundability flags. MD married example uses 50% offset capped at100 and max(0,45%*1000-100) refund350. SD is verified zero.",
+  "cases": [
+    { "jurisdiction": "US-MI", "federalEitc": 1000, "tax": 100, "nonrefundable": 0, "refundable": 300, "net": -200 },
+    { "jurisdiction": "US-OH", "federalEitc": 1000, "tax": 100, "nonrefundable": 100, "refundable": 0, "net": 0 },
+    { "jurisdiction": "US-MD", "federalEitc": 1000, "tax": 100, "nonrefundable": 100, "refundable": 350, "net": -350 },
+    { "jurisdiction": "US-SD", "federalEitc": 1000, "tax": 100, "nonrefundable": 0, "refundable": 0, "net": 100 }
+  ]
+}

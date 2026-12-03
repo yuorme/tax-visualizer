@@ -1,0 +1,145 @@
+year: 2026
+incomeTax:
+  status: available
+  programs:
+    - id: federal-retirement-deferrals
+      program: us-federal-retirement-deferrals-v1
+      stage: federal-income
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a1
+        sources:
+          - p4-fed-irs-retirement
+          - p4-fed-irs-catchup
+          - p4-fed-irs-401k-treatment
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: &a2
+        - single
+        - head-of-household
+        - married-filing-jointly
+      params:
+        elective-deferral-limit:
+          status: available
+          value: 24500
+          unit: USD/year
+          evidence: *a1
+        catch-up-minimum-age:
+          status: available
+          value: 50
+          unit: years
+          evidence: *a1
+        catch-up-limit:
+          status: available
+          value: 8000
+          unit: USD/year
+          evidence: *a1
+        higher-catch-up-minimum-age:
+          status: available
+          value: 60
+          unit: years
+          evidence: *a1
+        higher-catch-up-maximum-age:
+          status: available
+          value: 63
+          unit: years
+          evidence: *a1
+        higher-catch-up-limit:
+          status: available
+          value: 11250
+          unit: USD/year
+          evidence: *a1
+        roth-catch-up-wage-threshold:
+          status: available
+          value: 150000
+          unit: USD/year
+          evidence: *a1
+        roth-catch-up-test: Prior-calendar-year FICA wages from the plan sponsor strictly exceed the threshold.
+        combined-limit: Traditional plus Roth elective deferrals share the limit; catch-up is additional and cannot
+          exceed remaining compensation.
+        traditional-income-wage-treatment: excluded
+        traditional-fica-wage-treatment: included
+        roth-income-wage-treatment: included
+        roth-fica-wage-treatment: included
+    - id: federal-section125
+      program: us-federal-section125-v1
+      stage: federal-income
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a3
+        sources:
+          - p4-fed-irs-fringe
+          - p4-fed-irs-inflation
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a2
+      params:
+        qualifying-health-premium-income-wages: excluded
+        qualifying-health-premium-social-security-wages: excluded
+        qualifying-health-premium-medicare-wages: excluded
+        after-tax-health-premium-wages: included
+        premium-limit: Qualifying employee health insurance salary reductions limited to pay; the health FSA limit is
+          not a premium cap.
+        health-fsa-salary-reduction-limit:
+          status: available
+          value: 3400
+          unit: USD/year
+          evidence: *a3
+        health-fsa-maximum-carryover:
+          status: available
+          value: 680
+          unit: USD/year
+          evidence: *a3
+payroll: &a4
+  status: missing
+  reason: Outside this credit-only projection
+gasoline: *a4
+defaults:
+  health:
+    singleAnnualPremium:
+      status: missing
+      reason: Outside this credit-only projection
+      unit: USD/year
+    familyAnnualPremium:
+      status: missing
+      reason: Outside this credit-only projection
+      unit: USD/year
+    payer: higher-gross-wages
+    treatment: section125
+    noWages: no-workplace-contribution
+  traditional401kAnnual:
+    status: missing
+    reason: Outside this credit-only projection
+    unit: USD/year
+  roth401kAnnual:
+    status: missing
+    reason: Outside this credit-only projection
+    unit: USD/year
+  annualMortgageInterest:
+    status: missing
+    reason: Outside this credit-only projection
+    unit: USD/year
+  annualCharitableGifts:
+    status: missing
+    reason: Outside this credit-only projection
+    unit: USD/year
+  annualUnreimbursedMedical:
+    status: missing
+    reason: Outside this credit-only projection
+    unit: USD/year
+  drivingEfficiency:
+    status: missing
+    reason: Outside this credit-only projection
+    unit: L/100km
+  kmPerMile:
+    status: missing
+    reason: Outside this credit-only projection
+    unit: km/mile
+  litresPerUsGallon:
+    status: missing
+    reason: Outside this credit-only projection
+    unit: L/US-gallon

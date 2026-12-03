@@ -1,0 +1,378 @@
+jurisdiction: US-CT
+name: Connecticut
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: ct-base-single
+        program: ct-agi-exemption
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ct-estimated-2026
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+        params:
+          starting-point: Federal AGI with CT modifications. Private-sector Section125 and traditional401k follow
+            federal wages. No itemized or standard deduction.
+          personal-exemption:
+            status: available
+            value: 15000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-phaseout-over:
+            status: available
+            value: 30000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-phaseout-step:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-reduction-per-step:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          round-phaseout-up: true
+          dependent-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          standard-deduction:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+      - id: ct-base-married-filing-jointly
+        program: ct-agi-exemption
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ct-estimated-2026
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - married-filing-jointly
+        params:
+          starting-point: Federal AGI with CT modifications. Private-sector Section125 and traditional401k follow
+            federal wages. No itemized or standard deduction.
+          personal-exemption:
+            status: available
+            value: 24000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-phaseout-over:
+            status: available
+            value: 48000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-phaseout-step:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-reduction-per-step:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          round-phaseout-up: true
+          dependent-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          standard-deduction:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+      - id: ct-base-married-filing-separately
+        program: ct-agi-exemption
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ct-estimated-2026
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - married-filing-separately
+        params:
+          starting-point: Federal AGI with CT modifications. Private-sector Section125 and traditional401k follow
+            federal wages. No itemized or standard deduction.
+          personal-exemption:
+            status: available
+            value: 12000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-phaseout-over:
+            status: available
+            value: 24000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-phaseout-step:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-reduction-per-step:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          round-phaseout-up: true
+          dependent-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          standard-deduction:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+      - id: ct-base-head-of-household
+        program: ct-agi-exemption
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ct-estimated-2026
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - head-of-household
+        params:
+          starting-point: Federal AGI with CT modifications. Private-sector Section125 and traditional401k follow
+            federal wages. No itemized or standard deduction.
+          personal-exemption:
+            status: available
+            value: 19000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-phaseout-over:
+            status: available
+            value: 38000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-phaseout-step:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-reduction-per-step:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          round-phaseout-up: true
+          dependent-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          standard-deduction:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+  schedule: &a1
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a1
+  federalSubtraction: *a1
+employeePayroll: *a1
+housingCredits: *a1
+localIncome: *a1
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a1

@@ -1,0 +1,366 @@
+p4-fed-eia-gasoline:
+  label: U.S. Energy Information Administration - EIA - Independent Statistics and Analysis
+  publisher: U.S. Energy Information Administration
+  url: https://www.eia.gov/tools/faqs/faq.php?id=10&t=11
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-401k-treatment:
+  label: Topic no. 424, 401(k) plans
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/taxtopics/tc424
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-8812-instructions:
+  label: Instructions for Schedule 8812 (Form 1040), taxpayer and dependent identification rules
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/i1040s8--2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-catchup:
+  label: Retirement topics - Catch-up contributions
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-catch-up-contributions
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-ctc:
+  label: 2026 Schedule 8812 (Form 1040)
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/f1040s8--2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-draft-tables:
+  label: 2026 Instruction 1040
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-fed-irs-eitc-eligibility:
+  label: Who qualifies for the Earned Income Tax Credit (EITC), valid Social Security number
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-fringe:
+  label: 2026 Publication 15-B
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/p15b--2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-inflation:
+  label: "26 CFR 601.602:  Tax forms and instructions."
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-medicare:
+  label: Questions and answers for the Additional Medicare Tax
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/businesses/small-businesses-self-employed/questions-and-answers-for-the-additional-medicare-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-p15:
+  label: 2026 Publication 15
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/p15--2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-p505:
+  label: 2026 Publication 505
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/p505--2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-retirement:
+  label: "IRS Notice 2025-67: 2026 Amounts Relating to Retirement Plans and IRAs, as Adjusted for Changes in
+    Cost-of-Living"
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-drop/n-25-67.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-salt-correction:
+  label: Correction to state and local income tax deduction amount in the 2026 Form 1040-ES
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/forms-pubs/correction-to-state-and-local-income-tax-deduction-amount-in-the-2026-form-1040-es
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-savers:
+  label: 2026 Form 8880
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/f8880--2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-kff:
+  label: 2026 Employer Health Benefits Survey - Summary of Findings
+  publisher: KFF
+  url: https://files.kff.org/attachment/Employer-Health-Benefits-Survey-2026-Annual-Survey-Summary-of-Findings.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-model-defaults:
+  label: p4-fed-model-defaults
+  publisher: "Provincial Tax Compare: approved US launch assumptions"
+  url: https://raw.githubusercontent.com/yuorme/tax-visualizer/main/docs/us-scoping.md
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-nist-units:
+  label: 2023 NIST Handbook 44 Appendix C
+  publisher: National Institute of Standards and Technology
+  url: https://www.nist.gov/system/files/documents/2023/01/30/appc-23-HB44.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-nrcan:
+  label: "Energy Use Data Handbook: Passenger Transportation Explanatory Variables, 2023 column"
+  publisher: Natural Resources Canada
+  url: https://oee.nrcan.gc.ca/corporate/statistics/neud/dpa/showTable.cfm?type=HB&sector=tran&juris=00&rn=7&page=0
+  vintage: "2023"
+  retrievedOn: 2026-11-01
+  publicationStatus: final
+p4-fed-usc-129:
+  label: 26 USC 129, dependent-care assistance exclusion and earned-income limits
+  publisher: U.S. House of Representatives, Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s129/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-163:
+  label: "26 U.S.C. § 163: Interest"
+  publisher: U.S. House Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s163/
+  vintage: 2026 law through Public Law 119-134
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-164:
+  label: "26 U.S.C. § 164: Taxes"
+  publisher: U.S. House Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s164/
+  vintage: 2026 law through Public Law 119-134
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-170:
+  label: "26 U.S.C. § 170: Charitable, etc., contributions and gifts"
+  publisher: U.S. House Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s170/
+  vintage: 2026 law through Public Law 119-134
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-21:
+  label: 26 USC 21, child and dependent care credit rates, AGI steps and expense limits
+  publisher: U.S. House of Representatives, Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s21/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-213:
+  label: "26 U.S.C. § 213: Medical, dental, etc., expenses"
+  publisher: U.S. House Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s213/
+  vintage: 2026 law through Public Law 119-134
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-24:
+  label: "26 U.S.C. § 24: Child tax credit"
+  publisher: U.S. House Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s24/
+  vintage: 2026 law through Public Law 119-134
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-32:
+  label: "26 U.S.C. § 32: Earned income"
+  publisher: U.S. House Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s32/
+  vintage: 2026 law through Public Law 119-134
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-55:
+  label: "26 U.S.C. § 55: Alternative minimum tax imposed"
+  publisher: U.S. House Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s55/
+  vintage: 2026 law through Public Law 119-134
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-56:
+  label: "26 U.S.C. § 56: Adjustments in computing alternative minimum taxable income"
+  publisher: U.S. House Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s56/
+  vintage: 2026 law through Public Law 119-134
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-68:
+  label: "26 U.S.C. § 68: Overall limitation on itemized deductions"
+  publisher: U.S. House Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s68/
+  vintage: 2026 law through Public Law 119-134
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ct-estimated-2026:
+  label: DCompleting the Payment Coupon
+  publisher: Connecticut Department of Revenue Services
+  vintage: "2026"
+  url: https://portal.ct.gov/-/media/drs/forms/2025/income/ct1040es-flat0126.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nh-acfr:
+  label: 2024 - ACFR
+  publisher: New Hampshire Department of Administrative Services
+  vintage: 2024 ACFR
+  url: https://www.gc.nh.gov/lba/Budget/FiscalItems/2025-04-18_Agenda_Items/SONH_FY24_ACFR_SECURED.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ri-es:
+  label: 2026 RI-1040ES
+  publisher: Rhode Island Division of Taxation
+  vintage: "2026"
+  url: https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-01/2026%20RI-1040ES_w.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-vt-medical:
+  label: Vermont Medical Deduction
+  publisher: Vermont Department of Taxes
+  vintage: Current rule effective since2019; 2025 worksheet
+  url: https://tax.vermont.gov/medical-deduction
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-base:
+  label: Gross, Adjusted Gross, and Taxable Income
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/gross-adjusted-gross-and-taxable-income
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-charity-irc2024:
+  label: Page 841 TITLE 26—INTERNAL REVENUE CODE § 170
+  publisher: US Government Publishing Office
+  vintage: 2024 Code edition
+  url: https://www.govinfo.gov/content/pkg/USCODE-2024-title26/pdf/USCODE-2024-title26-subtitleA-chap1-subchapB-partVI-sec170.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-charity-reg:
+  label: "Regulation 830 CMR 62.3.2: Charitable Contribution Deduction"
+  publisher: Massachusetts Department of Revenue
+  vintage: current regulation
+  url: https://www.mass.gov/regulations/830-CMR-6232-charitable-contribution-deduction
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-code-date:
+  label: Section 1
+  publisher: Massachusetts General Court
+  vintage: current statute
+  url: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section1
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-conformity-2026:
+  label: "Technical Information Release TIR 26-4: Massachusetts Conformity to Certain Provisions in Public Law
+    No. 119-21"
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/technical-information-release/tir-26-4-massachusetts-conformity-to-certain-provisions-in-public-law-no-119-21
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-exemptions:
+  label: Personal Income Tax Exemptions
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/massachusetts-personal-income-tax-exemptions
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-rent:
+  label: Deductions on Rent Paid in Massachusetts
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/deductions-on-rent-paid-in-massachusetts
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-me-exemption-phaseout-2026:
+  label: 2026 Estimated Tax Worksheet, Line 6b
+  publisher: Maine Revenue Services
+  vintage: "2026"
+  url: https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_1040es_pers_exempt_phaseout_wksht.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-me-phaseout-2026:
+  label: 2026 Estimated Tax Worksheet, Line 6a
+  publisher: Maine Revenue Services
+  vintage: "2026"
+  url: https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_item_stand_%20ded_phaseout_wksht_0.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-me-rates-2026:
+  label: State of Maine - Individual Income Tax
+  publisher: Maine Revenue Services
+  vintage: "2026"
+  url: https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/2026-05/ind_tax_rate_sched_2026_rev.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-cafeteria:
+  label: Cafeteria Plans
+  publisher: New Jersey Division of Taxation
+  vintage: 2003 bulletin, current
+  url: https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb39r.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-estimated-2026:
+  label: 2026 NJ-1040-ES Instructions
+  publisher: New Jersey Division of Taxation
+  vintage: "2026"
+  url: https://www.nj.gov/treasury/taxation/pdf/current/1040esi.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-wage-base:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: "2025"
+  url: https://www.nj.gov/treasury/taxation/njit5.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-pa-base:
+  label: Gross Compensation
+  publisher: Pennsylvania Department of Revenue
+  vintage: current guide
+  url: https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/gross-compensation
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ri-rates-2026:
+  label: 2025 Inflation Adjustments
+  publisher: Rhode Island Division of Taxation
+  vintage: "2026"
+  url: https://tax.ri.gov/sites/g/files/xkgbur541/files/2025-11/ADV_2025_22_Inflation_Adjustments.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ri-resident-2026:
+  label: 2026 1040R Instructions_112026_Layout 1
+  publisher: Rhode Island Division of Taxation
+  vintage: "2026"
+  url: https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/2026%201040R%20Instructions_112026_b.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-ne-vt-income-2025:
+  label: 2025 Form IN-111 Instructions
+  publisher: Vermont Department of Taxes
+  vintage: "2025"
+  url: https://tax.vermont.gov/sites/tax/files/documents/IN-111-Instr-2025.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-symposium-2026:
+  label: PowerPoint Presentation
+  publisher: Vermont Department of Taxes
+  vintage: "2026"
+  url: https://tax.vermont.gov/sites/tax/files/documents/2026%20Fall%20Symposium%20-%20All%20Slides%20w%20alt%20text.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final

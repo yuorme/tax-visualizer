@@ -1,0 +1,467 @@
+# P6b schedule projection; unused contract fields unavailable. See imports.json.
+jurisdiction: US-VT
+name: Vermont
+year: 2026
+incomeTax:
+  base: &a5
+    status: missing
+    reason: Outside this P6b schedule fixture
+  schedule:
+    status: available
+    programs:
+      - id: vt-schedule-single
+        program: vt-schedule-single
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a1
+          sources:
+            - p4-ne-vt-estimated-2026
+          vintage: 2026 preliminary
+          basis: derived
+          estimated: true
+          derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+            schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table cutoff is
+            also a fallback.
+        filingStatuses:
+          - single
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 3.35
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 50750
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 1700
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 6.6
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 122850
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 6459
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 7.6
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 256300
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 16601
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 8.75
+                  unit: percent
+                  evidence: *a1
+          top-wage-rate:
+            status: available
+            value: 8.75
+            unit: percent
+            evidence: &a3
+              sources:
+                - p4-ne-vt-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
+          minimum-tax-agi-over:
+            status: available
+            value: 150000
+            unit: USD/year
+            evidence: &a2
+              sources:
+                - p4-ne-vt-income-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 minimum-tax shape to2026 pending final instructions. This tax is applied before
+                ordinary credits.
+          minimum-rate:
+            status: available
+            value: 3
+            unit: percent
+            evidence: *a2
+          minimum-base: Federal AGI less interest on US obligations; ordinary wages only. Greater of schedule tax or
+            minimum tax if federal AGI strictly above threshold.
+      - id: vt-schedule-head-of-household
+        program: vt-schedule-head-of-household
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a1
+        filingStatuses:
+          - head-of-household
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 3.35
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 68000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 2278
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 6.6
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 175500
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 9373
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 7.6
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 284150
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 17630
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 8.75
+                  unit: percent
+                  evidence: *a1
+          top-wage-rate:
+            status: available
+            value: 8.75
+            unit: percent
+            evidence: *a3
+          minimum-tax-agi-over:
+            status: available
+            value: 150000
+            unit: USD/year
+            evidence: *a2
+          minimum-rate:
+            status: available
+            value: 3
+            unit: percent
+            evidence: *a2
+          minimum-base: Federal AGI less interest on US obligations; ordinary wages only. Greater of schedule tax or
+            minimum tax if federal AGI strictly above threshold.
+      - id: vt-schedule-married-filing-jointly
+        program: vt-schedule-married-filing-jointly
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a1
+        filingStatuses:
+          - married-filing-jointly
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 3.35
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 84700
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 2837
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 6.6
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 204750
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 10761
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 7.6
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 312050
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 18916
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 8.75
+                  unit: percent
+                  evidence: *a1
+          top-wage-rate:
+            status: available
+            value: 8.75
+            unit: percent
+            evidence: *a3
+          minimum-tax-agi-over:
+            status: available
+            value: 150000
+            unit: USD/year
+            evidence: *a2
+          minimum-rate:
+            status: available
+            value: 3
+            unit: percent
+            evidence: *a2
+          minimum-base: Federal AGI less interest on US obligations; ordinary wages only. Greater of schedule tax or
+            minimum tax if federal AGI strictly above threshold.
+      - id: vt-schedule-married-filing-separately
+        program: vt-schedule-married-filing-separately
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a1
+        filingStatuses:
+          - married-filing-separately
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: &a4
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 3.35
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 42350
+                  unit: USD/year
+                  evidence: *a4
+                tax-at-floor:
+                  status: available
+                  value: 1419
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 6.6
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 102375
+                  unit: USD/year
+                  evidence: *a4
+                tax-at-floor:
+                  status: available
+                  value: 5380
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 7.6
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 156025
+                  unit: USD/year
+                  evidence: *a4
+                tax-at-floor:
+                  status: available
+                  value: 9458
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 8.75
+                  unit: percent
+                  evidence: *a4
+          top-wage-rate:
+            status: available
+            value: 8.75
+            unit: percent
+            evidence: *a3
+          minimum-tax-agi-over:
+            status: available
+            value: 150000
+            unit: USD/year
+            evidence: *a2
+          minimum-rate:
+            status: available
+            value: 3
+            unit: percent
+            evidence: *a2
+          minimum-base: Federal AGI less interest on US obligations; ordinary wages only. Greater of schedule tax or
+            minimum tax if federal AGI strictly above threshold.
+  credits: *a5
+  federalSubtraction: *a5
+employeePayroll: *a5
+housingCredits:
+  status: missing
+  reason: Outside this P6b schedule fixture
+localIncome: *a5
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6b schedule fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6b schedule fixture

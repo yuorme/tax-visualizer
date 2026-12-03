@@ -1,0 +1,1872 @@
+{
+  "year": 2026,
+  "method": "Independent form/table lookups and hand calculations in docs/verification/2026/us/p6c.md; synthetic P6a/P6b inputs isolate credits. No engine capture.",
+  "cases": [
+    {
+      "id": "ca-personal-260778",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits"],
+      "income": 260778,
+      "tax": 1000,
+      "expected": {
+        "ca-exemption-credits": 158
+      },
+      "net": 842
+    },
+    {
+      "id": "ca-personal-260779",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits"],
+      "income": 260779,
+      "tax": 1000,
+      "expected": {
+        "ca-exemption-credits": 152
+      },
+      "net": 848
+    },
+    {
+      "id": "ca-personal-263278",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits"],
+      "income": 263278,
+      "tax": 1000,
+      "expected": {
+        "ca-exemption-credits": 152
+      },
+      "net": 848
+    },
+    {
+      "id": "ca-personal-263279",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits"],
+      "income": 263279,
+      "tax": 1000,
+      "expected": {
+        "ca-exemption-credits": 146
+      },
+      "net": 854
+    },
+    {
+      "id": "ca-personal-325778",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits"],
+      "income": 325778,
+      "tax": 1000,
+      "expected": {
+        "ca-exemption-credits": 2
+      },
+      "net": 998
+    },
+    {
+      "id": "ca-personal-325779",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits"],
+      "income": 325779,
+      "tax": 1000,
+      "expected": {
+        "ca-exemption-credits": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ca-joint-dependent-521561",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits"],
+      "income": 521561,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "childAges": [10],
+      "expected": {
+        "ca-exemption-credits": 807
+      },
+      "net": 193
+    },
+    {
+      "id": "ca-joint-dependent-521562",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits"],
+      "income": 521562,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "childAges": [10],
+      "expected": {
+        "ca-exemption-credits": 789
+      },
+      "net": 211
+    },
+    {
+      "id": "ca-joint-dependent-586561",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits"],
+      "income": 586561,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "childAges": [10],
+      "expected": {
+        "ca-exemption-credits": 339
+      },
+      "net": 661
+    },
+    {
+      "id": "ca-joint-dependent-586562",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits"],
+      "income": 586562,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "childAges": [10],
+      "expected": {
+        "ca-exemption-credits": 329
+      },
+      "net": 671
+    },
+    {
+      "id": "ca-dependent-floor",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits"],
+      "income": 465778,
+      "tax": 1000,
+      "childAges": [10],
+      "expected": {
+        "ca-exemption-credits": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ca-renter-55830-6",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-renter-credit"],
+      "income": 55830,
+      "tax": 1000,
+      "tenure": "renter",
+      "months": 6,
+      "expected": {
+        "ca-renter-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ca-renter-55831-6",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-renter-credit"],
+      "income": 55831,
+      "tax": 1000,
+      "tenure": "renter",
+      "months": 6,
+      "expected": {
+        "ca-renter-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ca-renter-50000-5",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-renter-credit"],
+      "income": 50000,
+      "tax": 1000,
+      "tenure": "renter",
+      "months": 5,
+      "expected": {
+        "ca-renter-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ca-owner-no-renter",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-renter-credit"],
+      "income": 30000,
+      "tax": 1000,
+      "expected": {
+        "ca-renter-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ca-head-renter-cap",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-renter-credit"],
+      "income": 111660,
+      "tax": 1000,
+      "status": "head-of-household",
+      "tenure": "renter",
+      "expected": {
+        "ca-renter-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ca-joint-renter-over",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-renter-credit"],
+      "income": 111661,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "tenure": "renter",
+      "expected": {
+        "ca-renter-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ca-order-protect-surcharge",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits", "ca-renter-credit"],
+      "income": 50000,
+      "tax": 200,
+      "tenure": "renter",
+      "surcharge": 50,
+      "expected": {
+        "ca-exemption-credits": 158,
+        "ca-renter-credit": 0
+      },
+      "net": 92
+    },
+    {
+      "id": "ca-recapture-available",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits", "ca-renter-credit"],
+      "income": 50000,
+      "tax": 200,
+      "tenure": "renter",
+      "surcharge": 50,
+      "recapture": 20,
+      "expected": {
+        "ca-exemption-credits": 158,
+        "ca-renter-credit": 0
+      },
+      "net": 112
+    },
+    {
+      "id": "ca-zero-tax-cap",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits", "ca-renter-credit"],
+      "income": 50000,
+      "tax": 0,
+      "tenure": "renter",
+      "surcharge": 50,
+      "expected": {
+        "ca-exemption-credits": 0,
+        "ca-renter-credit": 0
+      },
+      "net": 50
+    },
+    {
+      "id": "ca-eitc-0-0",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 0,
+      "tax": 1000,
+      "childAges": [],
+      "expected": {
+        "ca-earned-income-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ca-eitc-1-0",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 1,
+      "tax": 1000,
+      "childAges": [],
+      "expected": {
+        "ca-earned-income-credit": 2
+      },
+      "net": 998
+    },
+    {
+      "id": "ca-eitc-52-0",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 52,
+      "tax": 1000,
+      "childAges": [],
+      "expected": {
+        "ca-earned-income-credit": 2
+      },
+      "net": 998
+    },
+    {
+      "id": "ca-eitc-53-0",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 53,
+      "tax": 1000,
+      "childAges": [],
+      "expected": {
+        "ca-earned-income-credit": 5
+      },
+      "net": 995
+    },
+    {
+      "id": "ca-eitc-52.49-0",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 52.49,
+      "tax": 1000,
+      "childAges": [],
+      "expected": {
+        "ca-earned-income-credit": 2
+      },
+      "net": 998
+    },
+    {
+      "id": "ca-eitc-52.5-0",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 52.5,
+      "tax": 1000,
+      "childAges": [],
+      "expected": {
+        "ca-earned-income-credit": 5
+      },
+      "net": 995
+    },
+    {
+      "id": "ca-eitc-1-1",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 1,
+      "tax": 1000,
+      "childAges": [10],
+      "expected": {
+        "ca-earned-income-credit": 7
+      },
+      "net": 993
+    },
+    {
+      "id": "ca-eitc-1-2",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 1,
+      "tax": 1000,
+      "childAges": [10, 11],
+      "expected": {
+        "ca-earned-income-credit": 9
+      },
+      "net": 991
+    },
+    {
+      "id": "ca-eitc-1-3",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 1,
+      "tax": 1000,
+      "childAges": [10, 11, 12],
+      "expected": {
+        "ca-earned-income-credit": 10
+      },
+      "net": 990
+    },
+    {
+      "id": "ca-eitc-1-4",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 1,
+      "tax": 1000,
+      "childAges": [10, 11, 12, 13],
+      "expected": {
+        "ca-earned-income-credit": 10
+      },
+      "net": 990
+    },
+    {
+      "id": "ca-eitc-10000-0",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 10000,
+      "tax": 1000,
+      "childAges": [],
+      "expected": {
+        "ca-earned-income-credit": 222
+      },
+      "net": 778
+    },
+    {
+      "id": "ca-eitc-10000-1",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 10000,
+      "tax": 1000,
+      "childAges": [10],
+      "expected": {
+        "ca-earned-income-credit": 1294
+      },
+      "net": -294
+    },
+    {
+      "id": "ca-eitc-10166-2",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 10166,
+      "tax": 1000,
+      "childAges": [10, 11],
+      "expected": {
+        "ca-earned-income-credit": 3447
+      },
+      "net": -2447
+    },
+    {
+      "id": "ca-eitc-10166-3",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 10166,
+      "tax": 1000,
+      "childAges": [10, 11, 12],
+      "expected": {
+        "ca-earned-income-credit": 3878
+      },
+      "net": -2878
+    },
+    {
+      "id": "ca-eitc-34050-1",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 34050,
+      "tax": 1000,
+      "childAges": [10],
+      "expected": {
+        "ca-earned-income-credit": 1
+      },
+      "net": 999
+    },
+    {
+      "id": "ca-eitc-34051-1",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 34051,
+      "tax": 1000,
+      "childAges": [10],
+      "expected": {
+        "ca-earned-income-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ca-eitc-childless-too-young",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 10000,
+      "tax": 1000,
+      "adultAge": 17,
+      "expected": {
+        "ca-earned-income-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ca-eitc-childless-age18-itin",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 10000,
+      "tax": 1000,
+      "adultAge": 18,
+      "eligibleSsn": false,
+      "expected": {
+        "ca-earned-income-credit": 222
+      },
+      "net": 778
+    },
+    {
+      "id": "ca-eitc-second-lookup",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 10000,
+      "tax": 1000,
+      "stateAgi": 10000,
+      "earned": 1000,
+      "childAges": [10],
+      "expected": {
+        "ca-earned-income-credit": 292
+      },
+      "net": 708
+    },
+    {
+      "id": "ca-eitc-second-lookup-reduces",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 28357,
+      "tax": 1000,
+      "stateAgi": 28357,
+      "earned": 10000,
+      "childAges": [10],
+      "expected": {
+        "ca-earned-income-credit": 172
+      },
+      "net": 828
+    },
+    {
+      "id": "ca-yctc-0",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 0,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": {
+        "ca-earned-income-credit": 0,
+        "ca-young-child-credit": 1229
+      },
+      "net": -229
+    },
+    {
+      "id": "ca-yctc-28357",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 28357,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": {
+        "ca-earned-income-credit": 172,
+        "ca-young-child-credit": 1229
+      },
+      "net": -401
+    },
+    {
+      "id": "ca-yctc-28358",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 28358,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": {
+        "ca-earned-income-credit": 172,
+        "ca-young-child-credit": 1229
+      },
+      "net": -401
+    },
+    {
+      "id": "ca-yctc-28407",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 28407,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": {
+        "ca-earned-income-credit": 171,
+        "ca-young-child-credit": 1218
+      },
+      "net": -389
+    },
+    {
+      "id": "ca-yctc-28457",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 28457,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": {
+        "ca-earned-income-credit": 169,
+        "ca-young-child-credit": 1207
+      },
+      "net": -376
+    },
+    {
+      "id": "ca-yctc-34046",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 34046,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": {
+        "ca-earned-income-credit": 1,
+        "ca-young-child-credit": 1
+      },
+      "net": 998
+    },
+    {
+      "id": "ca-yctc-34049",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 34049,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": {
+        "ca-earned-income-credit": 1,
+        "ca-young-child-credit": 1
+      },
+      "net": 998
+    },
+    {
+      "id": "ca-yctc-34050",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 34050,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": {
+        "ca-earned-income-credit": 1,
+        "ca-young-child-credit": 1
+      },
+      "net": 998
+    },
+    {
+      "id": "ca-yctc-34051",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 34051,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": {
+        "ca-earned-income-credit": 0,
+        "ca-young-child-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ca-yctc-age6",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 28357,
+      "tax": 1000,
+      "childAges": [6],
+      "expected": {
+        "ca-earned-income-credit": 172,
+        "ca-young-child-credit": 0
+      },
+      "net": 828
+    },
+    {
+      "id": "ca-yctc-per-household",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 0,
+      "tax": 1000,
+      "childAges": [2, 3],
+      "expected": {
+        "ca-earned-income-credit": 0,
+        "ca-young-child-credit": 1229
+      },
+      "net": -229
+    },
+    {
+      "id": "ny-household-5000",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 5000,
+      "tax": 1000,
+      "expected": {
+        "ny-household": 75
+      },
+      "net": 925
+    },
+    {
+      "id": "ny-household-5001",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 5001,
+      "tax": 1000,
+      "expected": {
+        "ny-household": 60
+      },
+      "net": 940
+    },
+    {
+      "id": "ny-household-6000",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 6000,
+      "tax": 1000,
+      "expected": {
+        "ny-household": 60
+      },
+      "net": 940
+    },
+    {
+      "id": "ny-household-6001",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 6001,
+      "tax": 1000,
+      "expected": {
+        "ny-household": 50
+      },
+      "net": 950
+    },
+    {
+      "id": "ny-household-7000",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 7000,
+      "tax": 1000,
+      "expected": {
+        "ny-household": 50
+      },
+      "net": 950
+    },
+    {
+      "id": "ny-household-7001",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 7001,
+      "tax": 1000,
+      "expected": {
+        "ny-household": 45
+      },
+      "net": 955
+    },
+    {
+      "id": "ny-household-20000",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ny-household": 45
+      },
+      "net": 955
+    },
+    {
+      "id": "ny-household-20001",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 20001,
+      "tax": 1000,
+      "expected": {
+        "ny-household": 40
+      },
+      "net": 960
+    },
+    {
+      "id": "ny-household-25000",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 25000,
+      "tax": 1000,
+      "expected": {
+        "ny-household": 40
+      },
+      "net": 960
+    },
+    {
+      "id": "ny-household-25001",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 25001,
+      "tax": 1000,
+      "expected": {
+        "ny-household": 20
+      },
+      "net": 980
+    },
+    {
+      "id": "ny-household-28000",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 28000,
+      "tax": 1000,
+      "expected": {
+        "ny-household": 20
+      },
+      "net": 980
+    },
+    {
+      "id": "ny-household-28001",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 28001,
+      "tax": 1000,
+      "expected": {
+        "ny-household": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ny-joint-household-5000",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 5000,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "childAges": [10],
+      "expected": {
+        "ny-household": 120
+      },
+      "net": 880
+    },
+    {
+      "id": "ny-joint-household-20000",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 20000,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "childAges": [10],
+      "expected": {
+        "ny-household": 90
+      },
+      "net": 910
+    },
+    {
+      "id": "ny-joint-household-22000",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 22000,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "childAges": [10],
+      "expected": {
+        "ny-household": 80
+      },
+      "net": 920
+    },
+    {
+      "id": "ny-joint-household-25000",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 25000,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "childAges": [10],
+      "expected": {
+        "ny-household": 70
+      },
+      "net": 930
+    },
+    {
+      "id": "ny-joint-household-28000",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 28000,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "childAges": [10],
+      "expected": {
+        "ny-household": 50
+      },
+      "net": 950
+    },
+    {
+      "id": "ny-joint-household-32000",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 32000,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "childAges": [10],
+      "expected": {
+        "ny-household": 30
+      },
+      "net": 970
+    },
+    {
+      "id": "ny-joint-household-32001",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 32001,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "childAges": [10],
+      "expected": {
+        "ny-household": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ny-eitc-order-500",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household", "ny-earned-income"],
+      "income": 10000,
+      "tax": 500,
+      "federalEitc": 1000,
+      "expected": {
+        "ny-household": 45,
+        "ny-earned-income": 255
+      },
+      "net": 200
+    },
+    {
+      "id": "ny-eitc-order-20",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household", "ny-earned-income"],
+      "income": 10000,
+      "tax": 20,
+      "federalEitc": 1000,
+      "expected": {
+        "ny-household": 20,
+        "ny-earned-income": 280
+      },
+      "net": -280
+    },
+    {
+      "id": "ny-eitc-order-0",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household", "ny-earned-income"],
+      "income": 10000,
+      "tax": 0,
+      "federalEitc": 1000,
+      "expected": {
+        "ny-household": 0,
+        "ny-earned-income": 300
+      },
+      "net": -300
+    },
+    {
+      "id": "ny-eitc-floor",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household", "ny-earned-income"],
+      "income": 10000,
+      "tax": 1000,
+      "federalEitc": 10,
+      "expected": {
+        "ny-household": 45,
+        "ny-earned-income": 0
+      },
+      "net": 955
+    },
+    {
+      "id": "ny-child-75000-3",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-empire-child"],
+      "income": 75000,
+      "tax": 1000,
+      "childAges": [3],
+      "expected": {
+        "ny-empire-child": 1000
+      },
+      "net": 0
+    },
+    {
+      "id": "ny-child-75999-3",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-empire-child"],
+      "income": 75999,
+      "tax": 1000,
+      "childAges": [3],
+      "expected": {
+        "ny-empire-child": 1000
+      },
+      "net": 0
+    },
+    {
+      "id": "ny-child-76000-3",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-empire-child"],
+      "income": 76000,
+      "tax": 1000,
+      "childAges": [3],
+      "expected": {
+        "ny-empire-child": 983
+      },
+      "net": 17
+    },
+    {
+      "id": "ny-child-77000-3",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-empire-child"],
+      "income": 77000,
+      "tax": 1000,
+      "childAges": [3],
+      "expected": {
+        "ny-empire-child": 967
+      },
+      "net": 33
+    },
+    {
+      "id": "ny-child-135999-3",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-empire-child"],
+      "income": 135999,
+      "tax": 1000,
+      "childAges": [3],
+      "expected": {
+        "ny-empire-child": 10
+      },
+      "net": 990
+    },
+    {
+      "id": "ny-child-136000-3",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-empire-child"],
+      "income": 136000,
+      "tax": 1000,
+      "childAges": [3],
+      "expected": {
+        "ny-empire-child": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ny-child-75000-4",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-empire-child"],
+      "income": 75000,
+      "tax": 1000,
+      "childAges": [4],
+      "expected": {
+        "ny-empire-child": 500
+      },
+      "net": 500
+    },
+    {
+      "id": "ny-child-75000-16",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-empire-child"],
+      "income": 75000,
+      "tax": 1000,
+      "childAges": [16],
+      "expected": {
+        "ny-empire-child": 500
+      },
+      "net": 500
+    },
+    {
+      "id": "ny-child-75000-17",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-empire-child"],
+      "income": 75000,
+      "tax": 1000,
+      "childAges": [17],
+      "expected": {
+        "ny-empire-child": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ny-child-76000-3-4",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-empire-child"],
+      "income": 76000,
+      "tax": 1000,
+      "childAges": [3, 4],
+      "expected": {
+        "ny-empire-child": 1483
+      },
+      "net": -483
+    },
+    {
+      "id": "ny-child-joint-threshold",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-empire-child"],
+      "income": 111000,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "childAges": [3],
+      "expected": {
+        "ny-empire-child": 983
+      },
+      "net": 17
+    },
+    {
+      "id": "ny-child-head-threshold",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-empire-child"],
+      "income": 76000,
+      "tax": 1000,
+      "status": "head-of-household",
+      "childAges": [3],
+      "expected": {
+        "ny-empire-child": 983
+      },
+      "net": 17
+    },
+    {
+      "id": "ny-child-not-qualifying",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-empire-child"],
+      "income": 50000,
+      "tax": 1000,
+      "childAges": [3],
+      "childrenQualify": false,
+      "expected": {
+        "ny-empire-child": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ny-property-3000-106",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 3000,
+      "tax": 1000,
+      "ownerTax": 106,
+      "expected": {
+        "ny-real-property-credit": 75
+      },
+      "net": 925
+    },
+    {
+      "id": "ny-property-3001-121",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 3001,
+      "tax": 1000,
+      "ownerTax": 121,
+      "expected": {
+        "ny-real-property-credit": 75
+      },
+      "net": 925
+    },
+    {
+      "id": "ny-property-5000-201",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 5000,
+      "tax": 1000,
+      "ownerTax": 201,
+      "expected": {
+        "ny-real-property-credit": 75
+      },
+      "net": 925
+    },
+    {
+      "id": "ny-property-5001-226",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 5001,
+      "tax": 1000,
+      "ownerTax": 226,
+      "expected": {
+        "ny-real-property-credit": 70
+      },
+      "net": 930
+    },
+    {
+      "id": "ny-property-9000-451",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 9000,
+      "tax": 1000,
+      "ownerTax": 451,
+      "expected": {
+        "ny-real-property-credit": 70
+      },
+      "net": 930
+    },
+    {
+      "id": "ny-property-9001-496",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 9001,
+      "tax": 1000,
+      "ownerTax": 496,
+      "expected": {
+        "ny-real-property-credit": 60
+      },
+      "net": 940
+    },
+    {
+      "id": "ny-property-14000-841",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 14000,
+      "tax": 1000,
+      "ownerTax": 841,
+      "expected": {
+        "ny-real-property-credit": 60
+      },
+      "net": 940
+    },
+    {
+      "id": "ny-property-14001-911",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 14001,
+      "tax": 1000,
+      "ownerTax": 911,
+      "expected": {
+        "ny-real-property-credit": 50
+      },
+      "net": 950
+    },
+    {
+      "id": "ny-property-18000-1170",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 18000,
+      "tax": 1000,
+      "ownerTax": 1170,
+      "expected": {
+        "ny-real-property-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ny-property-18000-1171",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 18000,
+      "tax": 1000,
+      "ownerTax": 1171,
+      "expected": {
+        "ny-real-property-credit": 50
+      },
+      "net": 950
+    },
+    {
+      "id": "ny-property-18001-2000",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 18001,
+      "tax": 1000,
+      "ownerTax": 2000,
+      "expected": {
+        "ny-real-property-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ny-property-value-inclusive",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 10000,
+      "tax": 1000,
+      "ownerTax": 1000,
+      "homeValue": 85000,
+      "expected": {
+        "ny-real-property-credit": 60
+      },
+      "net": 940
+    },
+    {
+      "id": "ny-property-value-over",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 10000,
+      "tax": 1000,
+      "ownerTax": 1000,
+      "homeValue": 85001,
+      "expected": {
+        "ny-real-property-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ny-rent-monthly-cap",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 18000,
+      "tax": 1000,
+      "tenure": "renter",
+      "annualRent": 5400,
+      "expected": {
+        "ny-real-property-credit": 50
+      },
+      "net": 950
+    },
+    {
+      "id": "ny-rent-monthly-over",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 18000,
+      "tax": 1000,
+      "tenure": "renter",
+      "annualRent": 5412,
+      "expected": {
+        "ny-real-property-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ny-rent-six-months",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 10000,
+      "tax": 1000,
+      "tenure": "renter",
+      "annualRent": 2700,
+      "months": 6,
+      "expected": {
+        "ny-real-property-credit": 60
+      },
+      "net": 940
+    },
+    {
+      "id": "ny-rent-five-months",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 10000,
+      "tax": 1000,
+      "tenure": "renter",
+      "annualRent": 2250,
+      "months": 5,
+      "expected": {
+        "ny-real-property-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "dc-childless-0",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-eitc-without-children-v1"],
+      "income": 0,
+      "tax": 1000,
+      "federalEitc": 0,
+      "expected": {
+        "dc-eitc-without-children": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "dc-childless-1000",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-eitc-without-children-v1"],
+      "income": 1000,
+      "tax": 1000,
+      "federalEitc": 0,
+      "expected": {
+        "dc-eitc-without-children": 77
+      },
+      "net": 923
+    },
+    {
+      "id": "dc-childless-10000",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-eitc-without-children-v1"],
+      "income": 10000,
+      "tax": 1000,
+      "federalEitc": 0,
+      "expected": {
+        "dc-eitc-without-children": 664
+      },
+      "net": 336
+    },
+    {
+      "id": "dc-childless-23839",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-eitc-without-children-v1"],
+      "income": 23839,
+      "tax": 1000,
+      "federalEitc": 0,
+      "expected": {
+        "dc-eitc-without-children": 664
+      },
+      "net": 336
+    },
+    {
+      "id": "dc-childless-23840",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-eitc-without-children-v1"],
+      "income": 23840,
+      "tax": 1000,
+      "federalEitc": 0,
+      "expected": {
+        "dc-eitc-without-children": 664
+      },
+      "net": 336
+    },
+    {
+      "id": "dc-childless-30000",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-eitc-without-children-v1"],
+      "income": 30000,
+      "tax": 1000,
+      "federalEitc": 0,
+      "expected": {
+        "dc-eitc-without-children": 142
+      },
+      "net": 858
+    },
+    {
+      "id": "dc-childless-31669",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-eitc-without-children-v1"],
+      "income": 31669,
+      "tax": 1000,
+      "federalEitc": 0,
+      "expected": {
+        "dc-eitc-without-children": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "dc-childless-31670",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-eitc-without-children-v1"],
+      "income": 31670,
+      "tax": 1000,
+      "federalEitc": 0,
+      "expected": {
+        "dc-eitc-without-children": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "dc-childless-age24",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-eitc-without-children-v1"],
+      "income": 10000,
+      "tax": 1000,
+      "adultAge": 24,
+      "expected": {
+        "dc-eitc-without-children": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "dc-childless-age25",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-eitc-without-children-v1"],
+      "income": 10000,
+      "tax": 1000,
+      "adultAge": 25,
+      "expected": {
+        "dc-eitc-without-children": 664
+      },
+      "net": 336
+    },
+    {
+      "id": "dc-childless-no-ssn",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-eitc-without-children-v1"],
+      "income": 10000,
+      "tax": 1000,
+      "eligibleSsn": false,
+      "expected": {
+        "dc-eitc-without-children": 664
+      },
+      "net": 336
+    },
+    {
+      "id": "dc-childless-agi-phaseout",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-eitc-without-children-v1"],
+      "income": 30000,
+      "tax": 1000,
+      "earned": 10000,
+      "expected": {
+        "dc-eitc-without-children": 142
+      },
+      "net": 858
+    },
+    {
+      "id": "dc-children-percent",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-eitc-with-children-v1", "dc-eitc-without-children-v1"],
+      "income": 20000,
+      "tax": 1000,
+      "childAges": [10],
+      "federalEitc": 4000,
+      "expected": {
+        "dc-eitc-with-children": 3400,
+        "dc-eitc-without-children": 0
+      },
+      "net": -2400
+    },
+    {
+      "id": "dc-housing-24999-2000",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-schedule-h-v1"],
+      "income": 24999,
+      "tax": 1000,
+      "ownerTax": 2000,
+      "expected": {
+        "dc-schedule-h": 1250
+      },
+      "net": -250
+    },
+    {
+      "id": "dc-housing-25000-2000",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-schedule-h-v1"],
+      "income": 25000,
+      "tax": 1000,
+      "ownerTax": 2000,
+      "expected": {
+        "dc-schedule-h": 1000
+      },
+      "net": 0
+    },
+    {
+      "id": "dc-housing-51999-3000",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-schedule-h-v1"],
+      "income": 51999,
+      "tax": 1000,
+      "ownerTax": 3000,
+      "expected": {
+        "dc-schedule-h": 920
+      },
+      "net": 80
+    },
+    {
+      "id": "dc-housing-52000-3000",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-schedule-h-v1"],
+      "income": 52000,
+      "tax": 1000,
+      "ownerTax": 3000,
+      "expected": {
+        "dc-schedule-h": 400
+      },
+      "net": 600
+    },
+    {
+      "id": "dc-housing-67600-5000",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-schedule-h-v1"],
+      "income": 67600,
+      "tax": 1000,
+      "ownerTax": 5000,
+      "expected": {
+        "dc-schedule-h": 1475
+      },
+      "net": -475
+    },
+    {
+      "id": "dc-housing-67601-5000",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-schedule-h-v1"],
+      "income": 67601,
+      "tax": 1000,
+      "ownerTax": 5000,
+      "expected": {
+        "dc-schedule-h": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "dc-housing-10000-1775",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-schedule-h-v1"],
+      "income": 10000,
+      "tax": 1000,
+      "ownerTax": 1775,
+      "expected": {
+        "dc-schedule-h": 1475
+      },
+      "net": -475
+    },
+    {
+      "id": "dc-housing-10000-1776",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-schedule-h-v1"],
+      "income": 10000,
+      "tax": 1000,
+      "ownerTax": 1776,
+      "expected": {
+        "dc-schedule-h": 1475
+      },
+      "net": -475
+    },
+    {
+      "id": "dc-housing-10000-300",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-schedule-h-v1"],
+      "income": 10000,
+      "tax": 1000,
+      "ownerTax": 300,
+      "expected": {
+        "dc-schedule-h": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "dc-rent-excess",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-schedule-h-v1"],
+      "income": 30000,
+      "tax": 1000,
+      "tenure": "renter",
+      "annualRent": 10000,
+      "expected": {
+        "dc-schedule-h": 800
+      },
+      "net": 200
+    },
+    {
+      "id": "dc-repealed-child-default",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-child-tax-credit-conservative-default-v1"],
+      "income": 30000,
+      "tax": 1000,
+      "childAges": [3],
+      "expected": {
+        "dc-child-tax-credit-conservative-default": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "tx-no-income-credit",
+      "jurisdiction": "US-TX",
+      "income": 10000,
+      "tax": 0,
+      "expected": {},
+      "net": 0
+    },
+    {
+      "id": "ca-eitc-federal-agi-not-state",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 28357,
+      "tax": 1000,
+      "stateAgi": 1000,
+      "earned": 10000,
+      "childAges": [10],
+      "expected": {
+        "ca-earned-income-credit": 172
+      },
+      "net": 828
+    },
+    {
+      "id": "ca-yctc-federal-agi-limit",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 34051,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": {
+        "ca-earned-income-credit": 0,
+        "ca-young-child-credit": 0
+      },
+      "net": 1000,
+      "stateAgi": 1000,
+      "earned": 28357
+    },
+    {
+      "id": "ny-child-itin",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-empire-child"],
+      "income": 75000,
+      "tax": 1000,
+      "childAges": [3],
+      "expected": {
+        "ny-empire-child": 1000
+      },
+      "net": 0,
+      "eligibleSsn": false
+    },
+    {
+      "id": "ny-rent-round-down",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 18000,
+      "tax": 1000,
+      "tenure": "renter",
+      "annualRent": 5405,
+      "expected": {
+        "ny-real-property-credit": 50
+      },
+      "net": 950
+    },
+    {
+      "id": "ny-rent-round-up",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 18000,
+      "tax": 1000,
+      "tenure": "renter",
+      "annualRent": 5406,
+      "expected": {
+        "ny-real-property-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ny-eitc-rounding",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household", "ny-earned-income"],
+      "income": 10000,
+      "tax": 20,
+      "federalEitc": 664,
+      "expected": {
+        "ny-household": 20,
+        "ny-earned-income": 179
+      },
+      "net": -179
+    },
+    {
+      "id": "dc-children-itin",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-eitc-with-children-v1", "dc-eitc-without-children-v1"],
+      "income": 20000,
+      "tax": 1000,
+      "childAges": [10],
+      "federalEitc": 0,
+      "expected": {
+        "dc-eitc-with-children": 3763,
+        "dc-eitc-without-children": 0
+      },
+      "net": -2763,
+      "eligibleSsn": false
+    },
+    {
+      "id": "ca-yctc-truncate-not-round",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 28359.99,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": {
+        "ca-earned-income-credit": 171,
+        "ca-young-child-credit": 1228
+      },
+      "net": -399
+    },
+    {
+      "id": "ca-qualification-flags",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 10000,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": {
+        "ca-earned-income-credit": 222,
+        "ca-young-child-credit": 0
+      },
+      "net": 778,
+      "childrenQualify": false
+    },
+    {
+      "id": "ny-property-rate-7000-315",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 7000,
+      "tax": 1000,
+      "ownerTax": 315,
+      "expected": {
+        "ny-real-property-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ny-property-rate-7000-316",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 7000,
+      "tax": 1000,
+      "ownerTax": 316,
+      "expected": {
+        "ny-real-property-credit": 70
+      },
+      "net": 930
+    },
+    {
+      "id": "ny-property-rate-7001-350",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 7001,
+      "tax": 1000,
+      "ownerTax": 350,
+      "expected": {
+        "ny-real-property-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ny-property-rate-7001-351",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 7001,
+      "tax": 1000,
+      "ownerTax": 351,
+      "expected": {
+        "ny-real-property-credit": 70
+      },
+      "net": 930
+    },
+    {
+      "id": "ny-property-rate-11000-605",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 11000,
+      "tax": 1000,
+      "ownerTax": 605,
+      "expected": {
+        "ny-real-property-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ny-property-rate-11000-606",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 11000,
+      "tax": 1000,
+      "ownerTax": 606,
+      "expected": {
+        "ny-real-property-credit": 60
+      },
+      "net": 940
+    },
+    {
+      "id": "ny-property-rate-11001-660",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 11001,
+      "tax": 1000,
+      "ownerTax": 660,
+      "expected": {
+        "ny-real-property-credit": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ny-property-rate-11001-661",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 11001,
+      "tax": 1000,
+      "ownerTax": 661,
+      "expected": {
+        "ny-real-property-credit": 60
+      },
+      "net": 940
+    },
+    {
+      "id": "ny-joint-household-5001",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 5001,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "childAges": [10],
+      "expected": {
+        "ny-household": 105
+      },
+      "net": 895
+    },
+    {
+      "id": "ny-joint-household-6000",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 6000,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "childAges": [10],
+      "expected": {
+        "ny-household": 105
+      },
+      "net": 895
+    },
+    {
+      "id": "ny-joint-household-6001",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 6001,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "childAges": [10],
+      "expected": {
+        "ny-household": 95
+      },
+      "net": 905
+    },
+    {
+      "id": "ny-joint-household-7000",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 7000,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "childAges": [10],
+      "expected": {
+        "ny-household": 95
+      },
+      "net": 905
+    },
+    {
+      "id": "ny-joint-household-7001",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-household"],
+      "income": 7001,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "childAges": [10],
+      "expected": {
+        "ny-household": 90
+      },
+      "net": 910
+    }
+  ]
+}

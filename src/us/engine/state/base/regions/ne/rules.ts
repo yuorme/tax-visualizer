@@ -1,0 +1,260 @@
+import { calculateFederalPayroll } from "../../../../federal/payroll.ts";
+import {
+  amount,
+  CoverageError,
+  conformWages,
+  dependentExemptions,
+  excess,
+  federalLines,
+  finiteAmount,
+  flag,
+  makeBase,
+  medicalExpenses,
+  number,
+  positive,
+  requireElection,
+} from "../../shared.ts";
+import type { BaseRuleContext, StateBaseFormula } from "../../types.ts";
+
+const conforming = { section125: true, traditional401k: true, roth401k: false };
+
+function statusSuffix(context: BaseRuleContext): string {
+  switch (context.input.filingUnit.filingStatus) {
+    case "married-filing-jointly":
+      return "joint";
+    case "head-of-household":
+      return "head";
+    default:
+      return "single-separate";
+  }
+}
+
+function federalMedical({ input }: BaseRuleContext): number {
+  if (input.elections.federal === "standard") return 0;
+  return Math.round(
+    finiteAmount(federalLines(input).additionalLines.medicalDeduction, "federal.additionalLines.medicalDeduction"),
+  );
+}
+
+export const connecticut: StateBaseFormula = ({ input, program }) => {
+  requireElection(input.elections.state, ["no-deduction"]);
+  const p = program.params;
+  const income = conformWages(input, conforming);
+  const rawSteps =
+    excess(income.adjustedGrossIncome, number(p, "exemption-phaseout-over", "USD/year")) /
+    positive(p, "exemption-phaseout-step", "USD/year");
+  const steps = flag(p, "round-phaseout-up") ? Math.ceil(rawSteps) : rawSteps;
+  const exemptions = excess(
+    number(p, "personal-exemption", "USD/year") +
+      dependentExemptions(input, number(p, "dependent-exemption", "USD/year")),
+    steps * number(p, "exemption-reduction-per-step", "USD/year"),
+  );
+  return [makeBase(input, { ...income, deduction: number(p, "standard-deduction", "USD/year"), exemptions })];
+};
+
+export const maine: StateBaseFormula = context => {
+  const { input, program } = context;
+  const p = program.params;
+  requireElection(input.elections.state, ["standard", "itemized"]);
+  if (input.elections.state === "itemized" && input.elections.federal === "standard") {
+    throw new CoverageError("elections.state", "Maine itemization requires federal itemization (36 MRS 5125(1))");
+  }
+  const income = conformWages(input, conforming);
+  const agi = income.adjustedGrossIncome;
+  const scale = 10 ** number(p, "phaseout-fraction-decimals", "count");
+  const phaseout = (value: number, prefix: string) => {
+    const scaledRatio = Math.round(
+      Math.min(
+        1,
+        excess(agi, number(p, `${prefix}-phaseout-over`, "USD/year")) /
+          positive(p, `${prefix}-phaseout-width`, "USD/year"),
+      ) * scale,
+    );
+    // Worksheet line 7 rounds the reduction before line 8 subtracts it.
+    // Multiply the integer ratio first so a binary approximation cannot lower a half-dollar tie.
+    return { remaining: value - Math.round((value * scaledRatio) / scale), ratio: scaledRatio / scale };
+  };
+  const standard = number(p, "standard-deduction", "USD/year");
+  let before = standard;
+  let medical = 0;
+  if (input.elections.state === "itemized") {
+    const federal = federalLines(input);
+    medical = federalMedical(context);
+    const adjusted = Math.round(
+      federal.deduction - federal.allowedSalt + amount(input.jurisdictionInputs.annualOwnerTax, "annualOwnerTax"),
+    );
+    // Schedule 2 limits the total to the nonmedical cap PLUS medical, rather than capping medical itself.
+    before = Math.max(0, Math.min(adjusted, number(p, "nonmedical-itemized-cap", "USD/year") + medical));
+    if (before < standard) {
+      throw new CoverageError(
+        "elections.state",
+        "Maine Schedule 2 line 7 is below the standard deduction; elect standard",
+      );
+    }
+  }
+  const deduction = phaseout(before, "deduction");
+  const exemption = phaseout(
+    dependentExemptions(
+      input,
+      number(p, "dependent-exemption", "USD/year"),
+      number(p, "personal-exemption-per-adult", "USD/year"),
+    ),
+    "exemption",
+  );
+  return [
+    makeBase(
+      input,
+      { ...income, deduction: deduction.remaining, exemptions: exemption.remaining },
+      {
+        deductionBeforePhaseout: before,
+        deductionPhaseoutRatio: deduction.ratio,
+        exemptionPhaseoutRatio: exemption.ratio,
+        medicalDeduction: medical,
+      },
+    ),
+  ];
+};
+
+export const massachusetts: StateBaseFormula = context => {
+  const { input, program, options } = context;
+  requireElection(input.elections.state, ["no-deduction"]);
+  if (!options.federalData)
+    throw new CoverageError("federalData", "Federal payroll data required for own FICA payments");
+  const federalData = options.federalData;
+  const p = program.params;
+  const income = conformWages(input, conforming, "gross-wages");
+  const fica = input.filingUnit.adults.map(adult => {
+    const worker = input.workers.find(w => w.workerId === adult.id);
+    if (!worker) throw new CoverageError("workers", "Missing adult wage base");
+    const payments = calculateFederalPayroll({
+      filingUnit: { ...input.filingUnit, adults: [adult] },
+      workers: [worker],
+      data: federalData,
+    }).filter(line => line.id === "federal-social-security" || line.id === "federal-medicare");
+    let total = 0;
+    for (const line of payments) {
+      if (line.status === "missing") throw new CoverageError("federalData.payroll", line.reason);
+      if (line.amount === undefined) throw new CoverageError("federalData.payroll", "Required payroll amount missing");
+      total += line.amount;
+    }
+    return Math.round(Math.min(total, number(p, "fica-medicare-deduction-per-worker-cap", "USD/year")));
+  });
+  const rent =
+    input.quantities.tenure === "renter"
+      ? Math.round(
+          Math.min(
+            (amount(input.jurisdictionInputs.annualQualifyingRent, "annualQualifyingRent") *
+              number(p, "rent-percent", "percent")) /
+              100,
+            number(p, "rent-deduction-cap", "USD/year"),
+          ),
+        )
+      : 0;
+  const charity = Math.round(
+    Math.min(
+      amount(input.quantities.annualCharitableGifts, "gifts"),
+      (income.adjustedGrossIncome * number(p, "charitable-2026-limit", "percent")) / 100,
+    ),
+  );
+  const medical = federalMedical(context);
+  const exemptions =
+    number(p, `personal-${statusSuffix(context)}`, "USD/year") +
+    dependentExemptions(input, number(p, "dependent-exemption", "USD/year")) +
+    medical;
+  return [
+    makeBase(
+      input,
+      {
+        ...income,
+        deduction:
+          fica.reduce((sum, own) => sum + own, 0) + rent + charity + number(p, "standard-deduction", "USD/year"),
+        exemptions,
+      },
+      {
+        ficaDeduction: fica.reduce((sum, own) => sum + own, 0),
+        rentDeduction: rent,
+        charityDeduction: charity,
+        medicalExemption: medical,
+        ...Object.fromEntries(fica.map((own, i) => [`ficaDeductionAdult${i}`, own])),
+      },
+    ),
+  ];
+};
+
+export const rhodeIsland: StateBaseFormula = context => {
+  const { input, program } = context;
+  requireElection(input.elections.state, ["standard"]);
+  const p = program.params;
+  const income = conformWages(input, conforming);
+  const steps = Math.ceil(
+    excess(income.adjustedGrossIncome, number(p, "phaseout-agi-start", "USD/year")) /
+      positive(p, "phaseout-step", "USD/year"),
+  );
+  const fraction =
+    income.adjustedGrossIncome > number(p, "phaseout-end", "USD/year")
+      ? 0
+      : Math.max(0, (100 - steps * number(p, "phaseout-step-percent", "percent")) / 100);
+  const perPerson = number(p, "personal-dependent-exemption", "USD/year");
+  return [
+    makeBase(
+      input,
+      {
+        ...income,
+        deduction: Math.round(number(p, `standard-${statusSuffix(context)}`, "USD/year") * fraction),
+        exemptions: Math.round(dependentExemptions(input, perPerson, perPerson) * fraction),
+      },
+      { allowanceFraction: fraction },
+    ),
+  ];
+};
+
+export const vermont: StateBaseFormula = context => {
+  const { input, program, programs } = context;
+  requireElection(input.elections.state, ["standard"]);
+  const component = programs.find(p => p.program === "vt-medical-deduction");
+  if (!component) throw new CoverageError("vt-medical-deduction", "Required medical component missing");
+  const q = component.params;
+  const p = program.params;
+  const income = conformWages(input, conforming);
+  const standard = number(p, `standard-${statusSuffix(context)}`, "USD/year");
+  const perPerson = number(p, "personal-dependent-exemption", "USD/year");
+  const exemptions = dependentExemptions(input, perPerson, perPerson);
+  const eligible = !flag(q, "requires-federal-itemization") || input.elections.federal !== "standard";
+  let medical = eligible ? federalMedical(context) : 0;
+  medical -= flag(q, "subtract-standard-deduction") ? standard : 0;
+  medical -= flag(q, "subtract-personal-exemptions") ? exemptions : 0;
+  if (flag(q, "floor-at-zero")) medical = Math.max(0, medical);
+  return [makeBase(input, { ...income, deduction: standard + medical, exemptions }, { medicalDeduction: medical })];
+};
+
+export const newJersey: StateBaseFormula = ({ input, program }) => {
+  requireElection(input.elections.state, ["no-deduction"]);
+  const p = program.params;
+  const income = conformWages(input, { section125: false, traditional401k: true, roth401k: false }, "gross-wages");
+  const taxablePremiums = input.workers.reduce((sum, w) => sum + w.section125Reduction, 0);
+  const medical = Math.round(
+    excess(
+      medicalExpenses(input) + taxablePremiums,
+      (income.adjustedGrossIncome * number(p, "medical-floor", "percent")) / 100,
+    ),
+  );
+  const exemptions = dependentExemptions(
+    input,
+    number(p, "per-dependent", "USD/year"),
+    number(p, "personal-per-adult", "USD/year"),
+  );
+  const jointOrHead =
+    input.filingUnit.filingStatus === "married-filing-jointly" || input.filingUnit.filingStatus === "head-of-household";
+  const threshold = number(p, `filing-threshold-${jointOrHead ? "joint-head" : "single-separate"}`, "USD/year");
+  return [
+    makeBase(
+      input,
+      { ...income, deduction: medical + number(p, "standard-deduction", "USD/year"), exemptions },
+      {
+        medicalDeduction: medical,
+        belowFilingThreshold: income.adjustedGrossIncome <= threshold ? 1 : 0,
+        grossIncomeFilingThreshold: threshold,
+      },
+    ),
+  ];
+};

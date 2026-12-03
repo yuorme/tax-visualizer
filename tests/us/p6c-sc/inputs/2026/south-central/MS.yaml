@@ -1,0 +1,694 @@
+jurisdiction: US-MS
+name: Mississippi
+year: 2026
+incomeTax:
+  base: &a1
+    status: missing
+    reason: Outside this credit-only projection
+  schedule: *a1
+  credits:
+    status: available
+    programs:
+      - id: ms-common-case-credits
+        program: verified-zero
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a2
+          sources:
+            - p4-sc-ms-faq
+            - p4-sc-ms-return
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Per orchestrator decision on #425, assume no qualifying care expenses; dependent-care credit is
+            unused. Assume no specialized adopted-child, business, or preallocated charitable-credit
+            entitlement absent a qualifying input. No state EITC or general child credit is listed in the
+            resident credit inventory."
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          reason: No applicable credit for the launch common case; excluded dependent-care parameters retained unused.
+          dependent-care-unused: true
+          dependent-care-federal-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence: &a3
+              sources:
+                - p4-sc-ms-general
+              vintage: "2026"
+              basis: published
+              estimated: false
+          dependent-care-federal-agi-maximum:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a3
+          dependent-care-refundable: false
+      - id: ms-unused-dependent-care
+        program: unmodelled-dependent-care
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a4
+          sources:
+            - p4-sc-ms-faq
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          federal-credit-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence: *a4
+          federal-agi-maximum:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a4
+          refundable: false
+          form-code: "44"
+      - id: ms-unused-adoption
+        program: unmodelled-adoption
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a5
+          sources:
+            - p4-sc-ms-return
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry fixed statutory credit parameters in the official 2025 resident instructions into 2026; no
+            indexing applies. Not yet modelled at launch: assume no qualifying expenses, donations,
+            certificate, disability, special occupation or cross-state income."
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          out-of-state-child-maximum:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a5
+          mississippi-child-maximum:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a5
+          carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence: *a5
+          refundable: false
+          qualifying-expenses-required: true
+      - id: ms-unused-long-term-care
+        program: unmodelled-long-term-care
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a5
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          premium-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence: *a5
+          maximum:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a5
+          refundable: false
+      - id: ms-unused-qualifying-charity
+        program: unmodelled-qualifying-charity
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a5
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          single-maximum:
+            status: available
+            value: 1200
+            unit: USD/year
+            evidence: *a5
+          joint-maximum:
+            status: available
+            value: 2400
+            unit: USD/year
+            evidence: *a5
+          carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence: *a5
+          replaces-charitable-deduction: true
+          preallocation-required: true
+      - id: ms-unused-foster-care-charity
+        program: unmodelled-foster-care-charity
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a5
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          single-maximum:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *a5
+          joint-maximum:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: *a5
+          carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence: *a5
+          replaces-charitable-deduction: true
+          preallocation-required: true
+      - id: ms-unused-prekindergarten
+        program: unmodelled-prekindergarten
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a5
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          maximum:
+            status: available
+            value: 1000000
+            unit: USD/year
+            evidence: *a5
+          carryforward-years:
+            status: available
+            value: 3
+            unit: count
+            evidence: *a5
+          contribution-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a5
+          approval-required: true
+      - id: ms-unused-reforestation
+        program: unmodelled-reforestation
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a5
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          expense-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: &a6
+              sources:
+                - p4-sc-ms-return
+              vintage: 2025; 2026
+              basis: derived
+              estimated: true
+              derivation: "Carry fixed statutory credit parameters in the official 2025 resident instructions into 2026; no
+                indexing applies. Not yet modelled at launch: assume no qualifying expenses, donations,
+                certificate, disability, special occupation or cross-state income."
+          annual-maximum:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a6
+          lifetime-maximum:
+            status: available
+            value: 75000
+            unit: USD/year
+            evidence: *a6
+          refundable: false
+          approved-practice-required: true
+      - id: ms-unused-historic-rehabilitation
+        program: unmodelled-historic-rehabilitation
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a6
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          expense-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence: *a6
+          rebate-percent-of-credit:
+            status: available
+            value: 75
+            unit: percent
+            evidence: *a6
+          certification-required: true
+      - id: ms-unused-endowment
+        program: unmodelled-endowment
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a6
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          contribution-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence: *a6
+          minimum-contribution:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a6
+          annual-eligible-contribution-maximum:
+            status: available
+            value: 200000
+            unit: USD/year
+            evidence: *a6
+          preallocation-required: true
+      - id: ms-unused-other-state-tax
+        program: unmodelled-other-state-tax
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a6
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          refundable: false
+          calculation: Form80-160; lesser of qualifying other-state tax or Mississippi tax attributable to same income
+      - id: ms-unused-wildlife-land-use
+        program: unmodelled-wildlife-land-use
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a6
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          amount-per-acre:
+            status: available
+            value: 5.5
+            unit: USD/year
+            evidence: *a6
+          carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence: *a6
+          agency-approval-required: true
+          refundable: false
+      - id: ms-unused-transitional-home-charitable
+        program: unmodelled-transitional-home-charitable
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a7
+          sources:
+            - p4-sc-ms-incentives-2026
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          contribution-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a7
+          income-tax-liability-limit-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a7
+          ad-valorem-tax-liability-limit-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a7
+          individual-or-program-annual-allocation-cap:
+            status: available
+            value: 1000000
+            unit: USD/year
+            evidence: *a7
+          business-only: false
+          carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence: *a7
+          preallocation-required: true
+          replaces-charitable-deduction: true
+          refundable: false
+      - id: ms-unused-low-income-healthcare-charitable
+        program: unmodelled-low-income-healthcare-charitable
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          contribution-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a7
+          income-tax-liability-limit-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a7
+          ad-valorem-tax-liability-limit-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a7
+          individual-or-program-annual-allocation-cap:
+            status: available
+            value: 1000000
+            unit: USD/year
+            evidence: *a7
+          business-only: false
+          carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence: *a7
+          preallocation-required: true
+          replaces-charitable-deduction: true
+          refundable: false
+      - id: ms-unused-pregnancy-resource-charitable
+        program: unmodelled-pregnancy-resource-charitable
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a8
+          sources:
+            - p4-sc-ms-incentives-2026
+            - p4-sc-ms-pregnancy-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          contribution-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a8
+          income-tax-liability-limit-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a8
+          ad-valorem-tax-liability-limit-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a8
+          individual-or-program-annual-allocation-cap:
+            status: available
+            value: 10000000
+            unit: USD/year
+            evidence: *a8
+          business-only: false
+          carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence: *a8
+          preallocation-required: true
+          replaces-charitable-deduction: true
+          refundable: false
+      - id: ms-unused-food-bank-charitable
+        program: unmodelled-food-bank-charitable
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          contribution-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a7
+          income-tax-liability-limit-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: &a9
+              sources:
+                - p4-sc-ms-incentives-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          ad-valorem-tax-liability-limit-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a9
+          individual-or-program-annual-allocation-cap:
+            status: available
+            value: 1000000
+            unit: USD/year
+            evidence: *a9
+          business-only: true
+          carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence: *a9
+          preallocation-required: true
+          replaces-charitable-deduction: true
+          refundable: false
+      - id: ms-unused-certified-credit-inventory
+        program: unmodelled-certified-credit-inventory
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a9
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          entitlements:
+            - pregnancy-resource-charitable
+            - transitional-home-charitable
+            - low-income-healthcare-charitable
+            - food-bank-charitable
+            - blighted-property-rehabilitation
+            - job-development-investment-and-business-credits
+          amount: Subject to DOR approval and certificate; ordinary donation input alone does not establish eligibility.
+  federalSubtraction: *a1
+employeePayroll: *a1
+housingCredits:
+  status: inapplicable
+  reason: "Ordinary under-65 non-disabled household: homestead relief is already reflected in ACS paid taxes; no
+    separate general renter income-tax credit appears in resident instructions."
+  evidence:
+    sources:
+      - p4-sc-ms-general
+      - p4-sc-ms-return
+    vintage: 2025; 2026
+    basis: derived
+    estimated: true
+    derivation: "Apply current DOR statutory deduction and exemption amounts in 2026; carry 2025 resident
+      filing-unit and itemization instructions forward. These fixed statutory amounts are not indexed. No care
+      expenses, special allocated charitable-credit gifts, disability or veteran facts are assumed, per #425."
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

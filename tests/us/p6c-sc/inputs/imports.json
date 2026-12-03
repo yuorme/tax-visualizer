@@ -1,0 +1,107 @@
+{
+  "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+  "sourceRegistry": "tests/us/p4-sc/sources.yaml",
+  "projections": [
+    {
+      "sourcePath": "data/us/2026/south-central/AL.yaml",
+      "target": "2026/south-central/AL.yaml",
+      "sourceSha256": "ce0896b16e0f56c1508d3dd354ca91f34b4a4dd485c5d28b2b13f8032a1edcbe",
+      "selectionSha256": "8b23439d727652292989e6502e8a9c5bcf32eb44ad80c07083b571a615d4a45f"
+    },
+    {
+      "sourcePath": "data/us/2026/south-central/KY.yaml",
+      "target": "2026/south-central/KY.yaml",
+      "sourceSha256": "cc25dce61153601126cf0fa97aa346a8718eb9c5d647e23854d947a1825e32fc",
+      "selectionSha256": "7e8ad5fc48c97efd36c35788fdd5ed02a31f0b6e32601ac096430212d7804322"
+    },
+    {
+      "sourcePath": "data/us/2026/south-central/LA.yaml",
+      "target": "2026/south-central/LA.yaml",
+      "sourceSha256": "7e841d33c8e8e41a345998ce3b053b495c09153e825eba68a11e00c906902fd9",
+      "selectionSha256": "01d671864a6a11b48f343fd972198ce51e2c12a8cbb1ec38acaf8a2c6e75f403"
+    },
+    {
+      "sourcePath": "data/us/2026/south-central/MS.yaml",
+      "target": "2026/south-central/MS.yaml",
+      "sourceSha256": "db00c5340a9650aec258b4fe06bf10eab55bfee6a03849e08c7bd2d6b9c08a7f",
+      "selectionSha256": "7d1f96c8253bd3e1d62cbdaffca63c65697275ac2d1302744db3989103557eda"
+    },
+    {
+      "sourcePath": "data/us/2026/south-central/OK.yaml",
+      "target": "2026/south-central/OK.yaml",
+      "sourceSha256": "0d1ee975138459f9f3d55752d60d7e1d6195faa227dc552050d7755678d04473",
+      "selectionSha256": "3d6b228bb9318b4577482f9b8f02de6ce126ac23190b43f05ed9f1287a552cde"
+    },
+    {
+      "sourcePath": "data/us/2026/south-central/TN.yaml",
+      "target": "2026/south-central/TN.yaml",
+      "sourceSha256": "309ab557313f97dd2f3873ac166604fe26e4558f90c868951f2ffd43780419ae",
+      "selectionSha256": "586efb4ce83952eb62634ae5f80128fb91dc415ed799eb2d45d465ea44155472"
+    }
+  ],
+  "supplements": [
+    {
+      "program": "ky-family-size-tax-credit",
+      "key": "qualifying-child-age-under",
+      "value": 19,
+      "unit": "years",
+      "sources": [
+        "p6c-sc-ky-child"
+      ]
+    },
+    {
+      "program": "ky-family-size-tax-credit",
+      "key": "qualifying-student-age-under",
+      "value": 24,
+      "unit": "years",
+      "sources": [
+        "p6c-sc-ky-child"
+      ]
+    },
+    {
+      "program": "ky-family-size-tax-credit",
+      "key": "qualifying-child-residence-over",
+      "value": 6,
+      "unit": "months",
+      "sources": [
+        "p6c-sc-ky-child"
+      ]
+    },
+    {
+      "program": "ok-frozen-federal-eitc",
+      "key": "qualifying-child-age-under",
+      "value": 19,
+      "unit": "years",
+      "sources": [
+        "p6c-sc-2020-eic"
+      ]
+    },
+    {
+      "program": "ok-frozen-federal-eitc",
+      "key": "qualifying-student-age-under",
+      "value": 24,
+      "unit": "years",
+      "sources": [
+        "p6c-sc-2020-eic"
+      ]
+    },
+    {
+      "program": "ok-frozen-federal-eitc",
+      "key": "qualifying-child-residence-over",
+      "value": 6,
+      "unit": "months",
+      "sources": [
+        "p6c-sc-2020-eic"
+      ]
+    }
+  ],
+  "federal": {
+    "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+    "sourcePath": "data/us/2026/federal.yaml",
+    "selection": [
+      "incomeTax.programs:us-federal-retirement-deferrals-v1",
+      "incomeTax.programs:us-federal-section125-v1"
+    ],
+    "sha256": "09da46a0616af0c13c6d6e1f8ebbfeaf2fde45574d9747bdf86a6e745f44ed54"
+  }
+}

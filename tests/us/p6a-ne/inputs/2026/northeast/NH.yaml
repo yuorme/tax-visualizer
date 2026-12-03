@@ -1,0 +1,99 @@
+jurisdiction: US-NH
+name: New Hampshire
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: nh-wages-untaxed-base
+        program: verified-zero
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-nh-acfr
+          vintage: 2024 ACFR
+          basis: carry-forward
+          estimated: true
+          derivation: Carry official ACFR2024 absence of tax on earned wages to2026; general sales also zero. Mandatory
+            payroll classification is separately supported by current statutes.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          rate:
+            status: available
+            value: 0
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-nh-acfr
+              vintage: 2024 ACFR
+              basis: carry-forward
+              estimated: true
+              derivation: Carry official ACFR2024 absence of tax on earned wages to2026; general sales also zero. Mandatory
+                payroll classification is separately supported by current statutes.
+          reason: Reported W-2 wages untaxed. No deduction election can create a wage-income tax.
+  schedule: &a1
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a1
+  federalSubtraction: *a1
+employeePayroll: *a1
+housingCredits: *a1
+localIncome: *a1
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a1

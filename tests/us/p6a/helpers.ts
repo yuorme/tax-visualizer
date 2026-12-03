@@ -47,7 +47,7 @@ export interface GoldenCase {
   expected: (Partial<Omit<StateTaxBase, "returnLines">> & { returnLines?: Record<string, number> })[];
 }
 
-export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput {
+export function inputFor(c: Omit<GoldenCase, "expected" | "id">, yearData = data): StateBaseInput {
   const scenario = parseScenario({
     country: "US",
     year: 2026,
@@ -87,8 +87,8 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
       })),
     },
   });
-  const workers = complete(calculateWageBases(scenario, data.federal));
-  const jurisdiction = data.jurisdictions.find(j => j.jurisdiction === c.jurisdiction);
+  const workers = complete(calculateWageBases(scenario, yearData.federal));
+  const jurisdiction = yearData.jurisdictions.find(j => j.jurisdiction === c.jurisdiction);
   assert.ok(jurisdiction);
   const elections = {
     federal: c.federalElection ?? "standard",
@@ -97,7 +97,7 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
   const federalInput = {
     filingUnit: scenario.filingUnit,
     workers,
-    data: data.federal,
+    data: yearData.federal,
     scenario,
     candidate: {
       elections,

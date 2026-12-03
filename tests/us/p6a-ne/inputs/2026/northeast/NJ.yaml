@@ -1,0 +1,169 @@
+jurisdiction: US-NJ
+name: New Jersey
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: nj-gross-income-wage-base
+        program: nj-gross-income-wage-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-nj-estimated-2026
+            - p4-ne-nj-wage-base
+            - p4-ne-nj-cafeteria
+          vintage: 2026; 2025; 2003 bulletin, current
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          starting-point: NJ gross wages, not federal AGI. Ordinary Section125 salary-reduction health benefits
+            included; traditional401k excluded as federal. Roth401k not excluded. General standard/itemized
+            deductions unavailable; no general mortgage-interest or cash-charity deduction.
+          standard-deduction:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-nj-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          personal-per-adult:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-nj-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          per-dependent:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-nj-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          additional-eligible-college-dependent:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-nj-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          college-conditions: Dependent under22, full-time at qualifying institution at least part of five months;
+            taxpayer pays more than half tuition/maintenance. Age alone insufficient; no extra exemption
+            without these facts.
+          filing-threshold-single-separate:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-nj-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          filing-threshold-joint-head:
+            status: available
+            value: 20000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-nj-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          filing-threshold-rule: No regular tax if NJ gross income at/below threshold, though refundable credits may
+            still be claimed.
+          medical-floor:
+            status: available
+            value: 2
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-nj-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          medical: Qualified unreimbursed medical plus eligible premiums included in NJ income, over2% NJ gross income.
+            Federal-pre-tax125 premiums included here only because included in NJ wages; no duplicate
+            deduction.
+          property-election: Evaluate permitted property deduction versus50-dollar credit after computing each route;
+            housing data below.
+  schedule: &a1
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a1
+  federalSubtraction: *a1
+employeePayroll: *a1
+housingCredits: *a1
+localIncome: *a1
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a1

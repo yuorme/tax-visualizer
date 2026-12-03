@@ -1,0 +1,112 @@
+jurisdiction: US-PA
+name: Pennsylvania
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: pa-gross-compensation
+        program: pa-gross-compensation
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-pa-base
+          vintage: current guide
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          starting-point: PA taxable gross compensation. Qualified Section125 health premium salary reductions excluded
+            to extent federally excluded; traditional401k and Roth401k deferrals included. No standard or
+            general itemized deduction; no general mortgage-interest, medical or cash-charity deduction.
+          standard-deduction:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-pa-base
+              vintage: current guide
+              basis: published
+              estimated: false
+          personal-dependent-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-pa-base
+              vintage: current guide
+              basis: published
+              estimated: false
+          filing-unit: "No PA head-of-household status: federal head uses PA unmarried/single route. Federal married
+            household may use permitted joint/separate PA election; TaxForgiveness eligibility combines
+            spouses incomes unless qualifying separated rules apply."
+          employee-expenses: Only qualifying direct unreimbursed employee business expenses deductible; no such input
+            assumed in ordinary supported wage household.
+  schedule: &a1
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a1
+  federalSubtraction: *a1
+employeePayroll: *a1
+housingCredits: *a1
+localIncome: *a1
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a1
