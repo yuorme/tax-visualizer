@@ -1,0 +1,430 @@
+# Test-only projection and declared supplements; see imports.json.
+jurisdiction: US-WV
+name: West Virginia
+year: 2026
+incomeTax:
+  base: &a1
+    status: missing
+    reason: Outside this state-credit projection
+  schedule: *a1
+  federalSubtraction: *a1
+  credits:
+    status: available
+    programs:
+      - id: wv-family-tax-credit
+        program: wv-family-tax-credit-v1
+        stage: state-credit
+        effective: &a3
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a2
+          sources:
+            - p4-sa-wv-family-law
+            - p4-sa-wv-family-definitions
+            - p4-sa-poverty
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Statutory family tax credit table reconstructed using HHS2026 poverty guidelines available
+            June30: first person15960, each additional5680, maximum family size8. Each commenced $300 above
+            the poverty threshold lowers credit from100% by10 percentage points; phaseout ends above
+            poverty+2700. MFS uses half income thresholds and $150 steps."
+        filingStatuses: &a4
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          poverty-first-person:
+            status: available
+            value: 15960
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-poverty
+              vintage: "2026"
+              basis: published
+              estimated: false
+          poverty-additional-person:
+            status: available
+            value: 5680
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-poverty
+              vintage: "2026"
+              basis: published
+              estimated: false
+          maximum-family-size:
+            status: available
+            value: 8
+            unit: count
+            evidence: *a2
+          phaseout-step:
+            status: available
+            value: 300
+            unit: USD/year
+            evidence: *a2
+          separate-phaseout-step:
+            status: available
+            value: 150
+            unit: USD/year
+            evidence: *a2
+          credit-step:
+            status: available
+            value: 10
+            unit: percent
+            evidence: *a2
+          initial-tax-credit:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a2
+          phaseout-end-above-poverty:
+            status: available
+            value: 2700
+            unit: USD/year
+            evidence: *a2
+          refundable: false
+          income-base: Modified federal AGI as defined in 11-21-22a, including otherwise nontaxable income. Wage-only
+            equals federal AGI; separate returns halve thresholds, not family size.
+          separate-threshold-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence:
+              sources:
+                - p4-sa-fix-wv-instructions
+              vintage: "2026"
+              basis: published
+              estimated: false
+      - id: wv-dependent-care-default
+        program: wv-dependent-care-default-v1
+        stage: state-credit
+        effective: *a3
+        evidence: &a5
+          sources:
+            - p4-sa-fix-wv-care
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a4
+        params:
+          eligible-expenses-default:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-collection-assumptions
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Authorized common-case collection assumptions; see the verification note. Values are explicit
+                estimates, not verified absence of a program.
+          explanation: No qualifying care expense input; assume none conservatively rather than asserting the state has
+            no care credit.
+          federal-credit-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a5
+          refundable: false
+          rule: §11-21-26, effective2024onward:50% of allowed federal IRC21 care credit, limited to WV tax.
+          modelled-at-launch: false
+          not-modelled-reason: No qualifying care-expense/provider/subsidy inputs at launch; retain statutory rules for
+            later modelling.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: wv-nonfamily-adoption-credit
+        program: wv-nonfamily-adoption-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a6
+          sources:
+            - p4-sa-fix-wv-adoption
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: &a7
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          per-child-credit:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a6
+          adoption-age-under:
+            status: available
+            value: 18
+            unit: years
+            evidence: *a6
+          optional-claim-years:
+            status: available
+            value: 3
+            unit: years
+            evidence: *a6
+          refundable: true
+          rule: Nonfamily adoption by person other than father/mother/stepparent; one-time credit in adoption year or
+            over3years; NFA1/IT140 line17.
+          modelled-at-launch: false
+          not-modelled-reason: Adoption facts not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: wv-motor-vehicle-property-tax-credit
+        program: wv-motor-vehicle-property-tax-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a8
+          sources:
+            - p4-sa-fix-wv-instructions
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Published2025 personal-credit parameters carried forward to2026; fixed nonindexed dollars
+            unchanged. Eligibility is not assumed from age/wages alone.
+        filingStatuses: *a7
+        params:
+          timely-paid-tax-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a8
+          refundable: true
+          rule: Timely paid personal property tax on qualifying motor vehicle; refundable excess; TSD454 eligibility and
+            payment timing.
+          modelled-at-launch: false
+          not-modelled-reason: Vehicle assessed value, personal property tax and timely payment facts not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: wv-homestead-excess-property-tax-credit
+      program: wv-homestead-excess-property-tax-credit-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a9
+        sources:
+          - p4-sa-fix-wv-instructions
+          - p4-sa-fix-wv-tables
+        vintage: "2025"
+        basis: carry-forward
+        estimated: true
+        derivation: Carry forward resident2025 structural rules to2026; nonindexed dollars unchanged, separate2026 HHS
+          inputs used for poverty eligibility.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        maximum:
+          status: available
+          value: 1000
+          unit: USD/year
+          evidence: *a9
+        income-contribution-percent:
+          status: available
+          value: 4
+          unit: percent
+          evidence: *a9
+        poverty-first-person:
+          status: available
+          value: 15960
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-sa-poverty
+            vintage: "2026"
+            basis: published
+            estimated: false
+        poverty-additional-person:
+          status: available
+          value: 5680
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-sa-poverty
+            vintage: "2026"
+            basis: published
+            estimated: false
+        refundable: true
+        requires-senior-homestead-exemption: false
+        ordinary-owner-default-eligible: true
+        default-evidence: For an owner with wage-only household income use that income as gross household income;
+          assume timely paid Class2 property tax, no AMT, all dwelling owners eligible and no disabled-veteran
+          credit. These unavailable facts are estimated common-case assumptions, not a guaranteed refund.
+          ACS/net bills must not double subtract property-bill relief.
+        rule: "HEPTC-1: credit=min(1000,max(0,owner-occupied real property tax paid - senior citizens tax credit -4%
+          gross household income)). Eligibility federal AGI<=300% current HHS family poverty guideline; no
+          AMT; all owners meet low-income test. Senior Homestead Exemption enrollment is NOT required.
+          Exclusive of disabled-veteran property credit."
+        poverty-eligibility-multiplier:
+          status: available
+          value: 3
+          unit: multiplier
+          evidence: *a9
+        minimum-refund:
+          status: available
+          value: 10
+          unit: USD/year
+          evidence:
+            sources:
+              - p6c-sa-wv-heptc-law
+            vintage: "2026"
+            basis: published
+            estimated: false
+    - id: wv-disabled-veteran-property-tax-credit
+      program: wv-disabled-veteran-property-tax-credit-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a10
+        sources:
+          - p4-sa-fix-wv-instructions
+        vintage: "2025"
+        basis: carry-forward
+        estimated: true
+        derivation: Published2025 personal-credit parameters carried forward to2026; fixed nonindexed dollars
+          unchanged. Eligibility is not assumed from age/wages alone.
+      filingStatuses: &a11
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        timely-paid-tax-percent:
+          status: available
+          value: 100
+          unit: percent
+          evidence: *a10
+        refundable: true
+        rule: Eligible disabled-veteran homestead real property tax and eligible unremarried surviving spouse; cannot
+          combine SCTC-A/HEPTC-1.
+        modelled-at-launch: false
+        not-modelled-reason: Disability/veteran certification absent at launch.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+    - id: wv-senior-citizens-property-tax-credit
+      program: wv-senior-citizens-property-tax-credit-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: *a10
+      filingStatuses: *a11
+      params:
+        poverty-eligibility-multiplier:
+          status: available
+          value: 1.5
+          unit: multiplier
+          evidence:
+            sources:
+              - p4-sa-poverty
+            vintage: "2026"
+            basis: published
+            estimated: false
+        poverty-first-person:
+          status: available
+          value: 15960
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-sa-poverty
+            vintage: "2026"
+            basis: published
+            estimated: false
+        poverty-additional-person:
+          status: available
+          value: 5680
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-sa-poverty
+            vintage: "2026"
+            basis: published
+            estimated: false
+        refundable: true
+        rule: SCTC-A participants in senior/disabled homestead exemption program; FAGI below150%HHS poverty; refund
+          tax on first20000 assessed value net homestead exemption subject to SCTC-A amount. Do not duplicate
+          HEPTC-1 offset or veteran credit.
+        modelled-at-launch: false
+        not-modelled-reason: Senior/disability exemption-program enrollment and SCTC-A amount absent at launch.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+localIncome:
+  status: inapplicable
+  reason: DC is one state-equivalent jurisdiction; separate county/city income components do not apply.
+  evidence:
+    sources:
+      - p4-sa-dc-income-law
+    vintage: "2026"
+    basis: published
+    estimated: false
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

@@ -1,0 +1,776 @@
+{
+  "year": 2026,
+  "expectations": "Independent form/law calculations in docs/verification/2026/us/p6c-sa.md, Round-1 corrections. Never captured from engine.",
+  "cases": [
+    {
+      "id": "ga-joint-newborn",
+      "jurisdiction": "US-GA",
+      "programs": ["ga-qualifying-child-under-six-v1"],
+      "income": 50000,
+      "tax": 500,
+      "status": "married-filing-jointly",
+      "childAges": [0],
+      "childMonths": [2],
+      "expected": {
+        "ga-qualifying-child-under-six": 250
+      },
+      "net": 250
+    },
+    {
+      "id": "ga-joint-newborn-itin",
+      "jurisdiction": "US-GA",
+      "programs": ["ga-qualifying-child-under-six-v1"],
+      "income": 50000,
+      "tax": 500,
+      "status": "married-filing-jointly",
+      "childAges": [0],
+      "childMonths": [2],
+      "childEligibleSsns": [false],
+      "expected": {
+        "ga-qualifying-child-under-six": 250
+      },
+      "net": 250
+    },
+    {
+      "id": "ga-apart-newborn",
+      "jurisdiction": "US-GA",
+      "programs": ["ga-qualifying-child-under-six-v1"],
+      "income": 50000,
+      "tax": 500,
+      "childAges": [0],
+      "childMonths": [2],
+      "expected": {
+        "ga-qualifying-child-under-six": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "ga-joint-older-short-residence",
+      "jurisdiction": "US-GA",
+      "programs": ["ga-qualifying-child-under-six-v1"],
+      "income": 50000,
+      "tax": 500,
+      "status": "married-filing-jointly",
+      "childAges": [1],
+      "childMonths": [2],
+      "expected": {
+        "ga-qualifying-child-under-six": 250
+      },
+      "net": 250
+    },
+    {
+      "id": "ga-low-child",
+      "jurisdiction": "US-GA",
+      "programs": ["ga-low-income-credit-v1"],
+      "income": 19500,
+      "tax": 100,
+      "childAges": [5],
+      "dependentRelationships": ["child"],
+      "expected": {
+        "ga-low-income-credit": 10
+      },
+      "net": 90
+    },
+    {
+      "id": "ga-low-sibling",
+      "jurisdiction": "US-GA",
+      "programs": ["ga-low-income-credit-v1"],
+      "income": 19500,
+      "tax": 100,
+      "childAges": [5],
+      "dependentRelationships": ["sibling"],
+      "expected": {
+        "ga-low-income-credit": 5
+      },
+      "net": 95
+    },
+    {
+      "id": "ga-low-stepchild",
+      "jurisdiction": "US-GA",
+      "programs": ["ga-low-income-credit-v1"],
+      "income": 19500,
+      "tax": 100,
+      "childAges": [5],
+      "dependentRelationships": ["stepchild"],
+      "expected": {
+        "ga-low-income-credit": 5
+      },
+      "net": 95
+    },
+    {
+      "id": "ga-low-foster-child",
+      "jurisdiction": "US-GA",
+      "programs": ["ga-low-income-credit-v1"],
+      "income": 19500,
+      "tax": 100,
+      "childAges": [5],
+      "dependentRelationships": ["foster-child"],
+      "expected": {
+        "ga-low-income-credit": 5
+      },
+      "net": 95
+    },
+    {
+      "id": "ga-low-descendant",
+      "jurisdiction": "US-GA",
+      "programs": ["ga-low-income-credit-v1"],
+      "income": 19500,
+      "tax": 100,
+      "childAges": [5],
+      "dependentRelationships": ["descendant"],
+      "expected": {
+        "ga-low-income-credit": 5
+      },
+      "net": 95
+    },
+    {
+      "id": "ga-low-after-reductions",
+      "jurisdiction": "US-GA",
+      "programs": ["ga-low-income-credit-v1"],
+      "income": 19500,
+      "tax": 100,
+      "wages": [22000],
+      "healthPremiums": [1000],
+      "traditional401k": [1500],
+      "expected": {
+        "ga-low-income-credit": 5
+      },
+      "net": 95
+    },
+    {
+      "id": "md-owner-entered-gross",
+      "jurisdiction": "US-MD",
+      "programs": ["md-homeowners-credit-v1"],
+      "income": 25000,
+      "tax": 0,
+      "ownerTax": 1825,
+      "homeValue": 200000,
+      "reliefIncluded": false,
+      "expected": {
+        "md-homeowners-credit": 595
+      },
+      "net": -595
+    },
+    {
+      "id": "md-owner-entered-net",
+      "jurisdiction": "US-MD",
+      "programs": ["md-homeowners-credit-v1"],
+      "income": 25000,
+      "tax": 0,
+      "ownerTax": 1825,
+      "homeValue": 200000,
+      "reliefIncluded": true,
+      "expected": {
+        "md-homeowners-credit": 0
+      },
+      "net": 0
+    },
+    {
+      "id": "md-owner-minimum-below",
+      "jurisdiction": "US-MD",
+      "programs": ["md-homeowners-credit-v1"],
+      "income": 16005,
+      "tax": 0,
+      "ownerTax": 421,
+      "homeValue": 200000,
+      "reliefIncluded": false,
+      "expected": {
+        "md-homeowners-credit": 0
+      },
+      "net": 0
+    },
+    {
+      "id": "md-owner-minimum-exact",
+      "jurisdiction": "US-MD",
+      "programs": ["md-homeowners-credit-v1"],
+      "income": 16005,
+      "tax": 0,
+      "ownerTax": 421.45,
+      "homeValue": 200000,
+      "reliefIncluded": false,
+      "expected": {
+        "md-homeowners-credit": 1
+      },
+      "net": -1
+    },
+    {
+      "id": "md-owner-minimum-above",
+      "jurisdiction": "US-MD",
+      "programs": ["md-homeowners-credit-v1"],
+      "income": 16005,
+      "tax": 0,
+      "ownerTax": 422,
+      "homeValue": 200000,
+      "reliefIncluded": false,
+      "expected": {
+        "md-homeowners-credit": 2
+      },
+      "net": -2
+    },
+    {
+      "id": "md-renter-newborn-not-prior-resident",
+      "jurisdiction": "US-MD",
+      "programs": ["md-renters-credit-v1"],
+      "income": 23000,
+      "tax": 0,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [6, 0],
+      "childMonths": [12, 2],
+      "expected": {
+        "md-renters-credit": 0
+      },
+      "net": 0
+    },
+    {
+      "id": "md-renter-prior-child",
+      "jurisdiction": "US-MD",
+      "programs": ["md-renters-credit-v1"],
+      "income": 23000,
+      "tax": 0,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [6, 1],
+      "childMonths": [12, 12],
+      "expected": {
+        "md-renters-credit": 875
+      },
+      "net": -875
+    },
+    {
+      "id": "md-renter-subsidized-zero-0",
+      "jurisdiction": "US-MD",
+      "programs": ["md-renters-credit-v1"],
+      "income": 11000,
+      "tax": 0,
+      "tenure": "renter",
+      "annualRent": 0,
+      "adultAge": 61,
+      "subsidy": "subsidized",
+      "expected": {
+        "md-renters-credit": 0
+      },
+      "net": 0
+    },
+    {
+      "id": "md-renter-subsidized-zero-1000",
+      "jurisdiction": "US-MD",
+      "programs": ["md-renters-credit-v1"],
+      "income": 11000,
+      "tax": 0,
+      "tenure": "renter",
+      "annualRent": 1000,
+      "adultAge": 61,
+      "subsidy": "subsidized",
+      "expected": {
+        "md-renters-credit": 0
+      },
+      "net": 0
+    },
+    {
+      "id": "md-renter-minimum-below",
+      "jurisdiction": "US-MD",
+      "programs": ["md-renters-credit-v1"],
+      "income": 11010,
+      "tax": 0,
+      "tenure": "renter",
+      "annualRent": 1774,
+      "adultAge": 61,
+      "expected": {
+        "md-renters-credit": 0
+      },
+      "net": 0
+    },
+    {
+      "id": "md-renter-minimum-exact",
+      "jurisdiction": "US-MD",
+      "programs": ["md-renters-credit-v1"],
+      "income": 11010,
+      "tax": 0,
+      "tenure": "renter",
+      "annualRent": 1777,
+      "adultAge": 61,
+      "expected": {
+        "md-renters-credit": 1
+      },
+      "net": -1
+    },
+    {
+      "id": "wv-separate-one-exemption-7980",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-family-tax-credit-v1"],
+      "income": 7980,
+      "tax": 500,
+      "stateStatus": "married-filing-separately",
+      "expected": {
+        "wv-family-tax-credit": 500
+      },
+      "net": 0
+    },
+    {
+      "id": "wv-separate-one-exemption-7981",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-family-tax-credit-v1"],
+      "income": 7981,
+      "tax": 500,
+      "stateStatus": "married-filing-separately",
+      "expected": {
+        "wv-family-tax-credit": 450
+      },
+      "net": 50
+    },
+    {
+      "id": "wv-separate-one-exemption-8130",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-family-tax-credit-v1"],
+      "income": 8130,
+      "tax": 500,
+      "stateStatus": "married-filing-separately",
+      "expected": {
+        "wv-family-tax-credit": 450
+      },
+      "net": 50
+    },
+    {
+      "id": "wv-separate-one-exemption-8131",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-family-tax-credit-v1"],
+      "income": 8131,
+      "tax": 500,
+      "stateStatus": "married-filing-separately",
+      "expected": {
+        "wv-family-tax-credit": 400
+      },
+      "net": 100
+    },
+    {
+      "id": "wv-separate-one-exemption-9330",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-family-tax-credit-v1"],
+      "income": 9330,
+      "tax": 500,
+      "stateStatus": "married-filing-separately",
+      "expected": {
+        "wv-family-tax-credit": 50
+      },
+      "net": 450
+    },
+    {
+      "id": "wv-separate-one-exemption-9331",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-family-tax-credit-v1"],
+      "income": 9331,
+      "tax": 500,
+      "stateStatus": "married-filing-separately",
+      "expected": {
+        "wv-family-tax-credit": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "wv-family-modifications",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-family-tax-credit-v1"],
+      "income": 15900,
+      "tax": 500,
+      "additions": 100,
+      "expected": {
+        "wv-family-tax-credit": 450
+      },
+      "net": 50
+    },
+    {
+      "id": "wv-family-amt",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-family-tax-credit-v1"],
+      "income": 10000,
+      "tax": 500,
+      "federalAmt": 1,
+      "expected": {
+        "wv-family-tax-credit": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "wv-family-round-half",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-family-tax-credit-v1"],
+      "income": 18000,
+      "tax": 375,
+      "expected": {
+        "wv-family-tax-credit": 113
+      },
+      "net": 262
+    },
+    {
+      "id": "wv-property-modifications",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-homestead-excess-property-tax-credit-v1"],
+      "income": 25000,
+      "tax": 0,
+      "additions": 1000,
+      "ownerTax": 1800,
+      "expected": {
+        "wv-homestead-excess-property-tax-credit": 760
+      },
+      "net": -760
+    },
+    {
+      "id": "wv-property-federal-agi-gate",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-homestead-excess-property-tax-credit-v1"],
+      "income": 47880,
+      "tax": 0,
+      "additions": 1000,
+      "ownerTax": 4000,
+      "expected": {
+        "wv-homestead-excess-property-tax-credit": 1000
+      },
+      "net": -1000
+    },
+    {
+      "id": "wv-property-refund5",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-homestead-excess-property-tax-credit-v1"],
+      "income": 10000,
+      "tax": 0,
+      "ownerTax": 405,
+      "expected": {
+        "wv-homestead-excess-property-tax-credit": 0
+      },
+      "net": 0
+    },
+    {
+      "id": "wv-property-refund9",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-homestead-excess-property-tax-credit-v1"],
+      "income": 10000,
+      "tax": 0,
+      "ownerTax": 409,
+      "expected": {
+        "wv-homestead-excess-property-tax-credit": 0
+      },
+      "net": 0
+    },
+    {
+      "id": "wv-property-refund10",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-homestead-excess-property-tax-credit-v1"],
+      "income": 10000,
+      "tax": 0,
+      "ownerTax": 410,
+      "expected": {
+        "wv-homestead-excess-property-tax-credit": 10
+      },
+      "net": -10
+    },
+    {
+      "id": "wv-property-offset5",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-homestead-excess-property-tax-credit-v1"],
+      "income": 10000,
+      "tax": 5,
+      "ownerTax": 405,
+      "expected": {
+        "wv-homestead-excess-property-tax-credit": 5
+      },
+      "net": 0
+    },
+    {
+      "id": "wv-property-offset10-excess5",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-homestead-excess-property-tax-credit-v1"],
+      "income": 10000,
+      "tax": 10,
+      "ownerTax": 415,
+      "expected": {
+        "wv-homestead-excess-property-tax-credit": 10
+      },
+      "net": 0
+    },
+    {
+      "id": "wv-property-after-family-offset",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-family-tax-credit-v1", "wv-homestead-excess-property-tax-credit-v1"],
+      "income": 10000,
+      "tax": 5,
+      "ownerTax": 405,
+      "expected": {
+        "wv-family-tax-credit": 5,
+        "wv-homestead-excess-property-tax-credit": 0
+      },
+      "net": 0
+    },
+    {
+      "id": "sc-round-half",
+      "jurisdiction": "US-SC",
+      "programs": ["sc-two-wage-earner-v1"],
+      "income": 55500,
+      "tax": 500,
+      "status": "married-filing-jointly",
+      "wages": [15500, 40000],
+      "expected": {
+        "sc-two-wage-earner": 109
+      },
+      "net": 391
+    },
+    {
+      "id": "sc-lower-wage-after-reductions",
+      "jurisdiction": "US-SC",
+      "programs": ["sc-two-wage-earner-v1"],
+      "income": 55500,
+      "tax": 500,
+      "status": "married-filing-jointly",
+      "wages": [20000, 40000],
+      "healthPremiums": [1000, 0],
+      "traditional401k": [3500, 0],
+      "expected": {
+        "sc-two-wage-earner": 109
+      },
+      "net": 391
+    },
+    {
+      "id": "sc-after-tax-health-roth",
+      "jurisdiction": "US-SC",
+      "programs": ["sc-two-wage-earner-v1"],
+      "income": 60000,
+      "tax": 500,
+      "status": "married-filing-jointly",
+      "wages": [20000, 40000],
+      "healthPremiums": [1000, 0],
+      "healthTreatments": ["after-tax", "after-tax"],
+      "roth401k": [3500, 0],
+      "expected": {
+        "sc-two-wage-earner": 140
+      },
+      "net": 360
+    },
+    {
+      "id": "va-round-split-lines",
+      "jurisdiction": "US-VA",
+      "programs": ["va-spouse-tax-adjustment-v1"],
+      "income": 36000,
+      "tax": 702,
+      "status": "married-filing-jointly",
+      "wages": [6000, 30000],
+      "taxable": 16640,
+      "expected": {
+        "va-spouse-tax-adjustment": 129
+      },
+      "net": 573
+    },
+    {
+      "id": "va-lower-wage-after-reductions",
+      "jurisdiction": "US-VA",
+      "programs": ["va-spouse-tax-adjustment-v1"],
+      "income": 36000,
+      "tax": 702,
+      "status": "married-filing-jointly",
+      "wages": [5000, 33000],
+      "healthPremiums": [1000, 0],
+      "traditional401k": [1000, 0],
+      "taxable": 16640,
+      "expected": {
+        "va-spouse-tax-adjustment": 62
+      },
+      "net": 640
+    },
+    {
+      "id": "de-tied-columns-0",
+      "jurisdiction": "US-DE",
+      "programs": ["de-personal-credit-v1", "de-eitc-election-v1"],
+      "income": 20000,
+      "tax": 135,
+      "status": "married-filing-jointly",
+      "wages": [10000, 10000],
+      "stateStatus": "married-filing-separately",
+      "stateAdultIndex": 0,
+      "stateAgi": 10000,
+      "stateDeduction": 3250,
+      "taxable": 6750,
+      "combinedAgi": 20000,
+      "combinedDeduction": 6500,
+      "federalEitc": 1000,
+      "expected": {
+        "de-personal-credit": 110,
+        "de-eitc-election:nonrefundable": 0,
+        "de-eitc-election:refundable": 45
+      },
+      "net": -20
+    },
+    {
+      "id": "de-tied-columns-1",
+      "jurisdiction": "US-DE",
+      "programs": ["de-personal-credit-v1", "de-eitc-election-v1"],
+      "income": 20000,
+      "tax": 135,
+      "status": "married-filing-jointly",
+      "wages": [10000, 10000],
+      "stateStatus": "married-filing-separately",
+      "stateAdultIndex": 1,
+      "stateAgi": 10000,
+      "stateDeduction": 3250,
+      "taxable": 6750,
+      "combinedAgi": 20000,
+      "combinedDeduction": 6500,
+      "federalEitc": 1000,
+      "expected": {
+        "de-personal-credit": 110,
+        "de-eitc-election:nonrefundable": 0,
+        "de-eitc-election:refundable": 0
+      },
+      "net": 25
+    },
+    {
+      "id": "de-election-exact-tie",
+      "jurisdiction": "US-DE",
+      "programs": ["de-personal-credit-v1", "de-eitc-election-v1"],
+      "income": 10000,
+      "tax": 155,
+      "federalEitc": 1000,
+      "expected": {
+        "de-personal-credit": 110,
+        "de-eitc-election:nonrefundable": 0,
+        "de-eitc-election:refundable": 45
+      },
+      "net": 0
+    },
+    {
+      "id": "de-newborn-column-tax-0",
+      "jurisdiction": "US-DE",
+      "programs": ["de-personal-credit-v1", "de-eitc-election-v1"],
+      "income": 20000,
+      "tax": 135,
+      "status": "married-filing-jointly",
+      "wages": [10000, 10000],
+      "stateStatus": "married-filing-separately",
+      "stateAdultIndex": 0,
+      "stateAgi": 10000,
+      "stateDeduction": 3250,
+      "taxable": 6750,
+      "combinedAgi": 20000,
+      "combinedDeduction": 6500,
+      "federalEitc": 1000,
+      "childAges": [0],
+      "childMonths": [2],
+      "childEligibleSsns": [false],
+      "expected": {
+        "de-personal-credit": 135,
+        "de-eitc-election:nonrefundable": 0,
+        "de-eitc-election:refundable": 0
+      },
+      "net": 0
+    },
+    {
+      "id": "de-newborn-column-tax-1",
+      "jurisdiction": "US-DE",
+      "programs": ["de-personal-credit-v1", "de-eitc-election-v1"],
+      "income": 20000,
+      "tax": 135,
+      "status": "married-filing-jointly",
+      "wages": [10000, 10000],
+      "stateStatus": "married-filing-separately",
+      "stateAdultIndex": 1,
+      "stateAgi": 10000,
+      "stateDeduction": 3250,
+      "taxable": 6750,
+      "combinedAgi": 20000,
+      "combinedDeduction": 6500,
+      "federalEitc": 1000,
+      "childAges": [0],
+      "childMonths": [2],
+      "childEligibleSsns": [false],
+      "expected": {
+        "de-personal-credit": 110,
+        "de-eitc-election:nonrefundable": 0,
+        "de-eitc-election:refundable": 45
+      },
+      "net": -20
+    },
+    {
+      "id": "md-child-newborn-itin",
+      "jurisdiction": "US-MD",
+      "programs": ["md-child-credit-v1"],
+      "income": 10000,
+      "tax": 0,
+      "childAges": [0],
+      "childMonths": [2],
+      "childEligibleSsns": [false],
+      "expected": {
+        "md-child-credit": 500
+      },
+      "net": -500
+    },
+    {
+      "id": "wv-birth-year-resident-itin",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-family-tax-credit-v1"],
+      "income": 20000,
+      "tax": 500,
+      "childAges": [0],
+      "childMonths": [2],
+      "childEligibleSsns": [false],
+      "expected": {
+        "wv-family-tax-credit": 500
+      },
+      "net": 0
+    },
+    {
+      "id": "fl-newborn-itin-ordinary",
+      "jurisdiction": "US-FL",
+      "income": 10000,
+      "tax": 0,
+      "childAges": [0],
+      "childMonths": [2],
+      "childEligibleSsns": [false],
+      "tenure": "renter",
+      "annualRent": 12000,
+      "expected": {},
+      "net": 0
+    },
+    {
+      "id": "nc-newborn-itin-ordinary",
+      "jurisdiction": "US-NC",
+      "income": 10000,
+      "tax": 0,
+      "childAges": [0],
+      "childMonths": [2],
+      "childEligibleSsns": [false],
+      "tenure": "renter",
+      "annualRent": 12000,
+      "expected": {},
+      "net": 0
+    },
+    {
+      "id": "sc-federal-no-ssn-child-credit",
+      "jurisdiction": "US-SC",
+      "programs": ["sc-capped-eitc-v1"],
+      "income": 30000,
+      "tax": 500,
+      "childAges": [0],
+      "childMonths": [2],
+      "childEligibleSsns": [false],
+      "federalEitc": 0,
+      "expected": {
+        "sc-capped-eitc": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "va-federal-no-ssn-child-credit",
+      "jurisdiction": "US-VA",
+      "programs": ["va-low-income-credit-election-v1"],
+      "income": 30000,
+      "tax": 500,
+      "childAges": [0],
+      "childMonths": [2],
+      "childEligibleSsns": [false],
+      "federalEitc": 0,
+      "expected": {
+        "va-low-income-credit-election:nonrefundable": 0,
+        "va-low-income-credit-election:refundable": 0
+      },
+      "net": 500
+    }
+  ]
+}

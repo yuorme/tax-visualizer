@@ -1,0 +1,179 @@
+{
+  "year": 2026,
+  "expectations": "Form and statute calculations in docs/verification/2026/us/p6c-sa.md under Round-2 corrections.",
+  "cases": [
+    {
+      "id": "ga-single-itemized",
+      "jurisdiction": "US-GA",
+      "income": 95000,
+      "stateDeduction": 25000,
+      "taxable": 70000,
+      "tax": 3493,
+      "election": "itemized",
+      "expected": {
+        "ga-eligible-itemizer": 300
+      },
+      "net": 3193
+    },
+    {
+      "id": "ga-single-standard",
+      "jurisdiction": "US-GA",
+      "income": 95000,
+      "stateDeduction": 15000,
+      "taxable": 80000,
+      "tax": 3992,
+      "expected": {
+        "ga-eligible-itemizer": 0
+      },
+      "net": 3992
+    },
+    {
+      "id": "ga-joint-itemized",
+      "jurisdiction": "US-GA",
+      "income": 95000,
+      "status": "married-filing-jointly",
+      "wages": [45000, 50000],
+      "childAges": [8],
+      "tax": 700,
+      "election": "itemized",
+      "expected": {
+        "ga-eligible-itemizer": 600
+      },
+      "net": 100
+    },
+    {
+      "id": "ga-itemizer-remaining-tax",
+      "jurisdiction": "US-GA",
+      "income": 19500,
+      "childAges": [3],
+      "tax": 100,
+      "election": "itemized",
+      "expected": {
+        "ga-low-income-credit": 10,
+        "ga-eligible-itemizer": 90,
+        "ga-qualifying-child-under-six": 0
+      },
+      "net": 0
+    },
+    {
+      "id": "ga-joint-placement-without-federal-qualification",
+      "jurisdiction": "US-GA",
+      "income": 50000,
+      "status": "married-filing-jointly",
+      "childAges": [1],
+      "childMonths": [2],
+      "childrenQualify": false,
+      "tax": 500,
+      "expected": {
+        "ga-qualifying-child-under-six": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "md-owner-zero-bill",
+      "jurisdiction": "US-MD",
+      "programs": ["md-homeowners-credit-v1"],
+      "ownerTax": 0,
+      "homeValue": 0,
+      "income": 16000,
+      "reliefIncluded": false,
+      "tax": 0,
+      "expected": {
+        "md-homeowners-credit": 0
+      },
+      "net": 0
+    },
+    {
+      "id": "md-owner-prorated-subminimum",
+      "jurisdiction": "US-MD",
+      "programs": ["md-homeowners-credit-v1"],
+      "ownerTax": 841.99,
+      "homeValue": 600000,
+      "income": 16000,
+      "reliefIncluded": false,
+      "tax": 0,
+      "expected": {
+        "md-homeowners-credit": 0
+      },
+      "net": 0
+    },
+    {
+      "id": "md-owner-prorated-minimum",
+      "jurisdiction": "US-MD",
+      "programs": ["md-homeowners-credit-v1"],
+      "ownerTax": 842,
+      "homeValue": 600000,
+      "income": 16000,
+      "reliefIncluded": false,
+      "tax": 0,
+      "expected": {
+        "md-homeowners-credit": 1
+      },
+      "net": -1
+    },
+    {
+      "id": "md-renter-fractional-rent",
+      "jurisdiction": "US-MD",
+      "programs": ["md-renters-credit-v1"],
+      "income": 11010,
+      "tenure": "renter",
+      "adultAge": 61,
+      "annualRent": 1776.72,
+      "tax": 0,
+      "expected": {
+        "md-renters-credit": 0
+      },
+      "net": 0
+    },
+    {
+      "id": "md-renter-just-below-minimum",
+      "jurisdiction": "US-MD",
+      "programs": ["md-renters-credit-v1"],
+      "income": 11010,
+      "tenure": "renter",
+      "adultAge": 61,
+      "annualRent": 1776.99,
+      "tax": 0,
+      "expected": {
+        "md-renters-credit": 0
+      },
+      "net": 0
+    },
+    {
+      "id": "md-renter-just-above-minimum",
+      "jurisdiction": "US-MD",
+      "programs": ["md-renters-credit-v1"],
+      "income": 11010,
+      "tenure": "renter",
+      "adultAge": 61,
+      "annualRent": 1777.01,
+      "tax": 0,
+      "expected": {
+        "md-renters-credit": 1
+      },
+      "net": -1
+    },
+    {
+      "id": "wv-family-half-at-30-percent",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-family-tax-credit-v1"],
+      "income": 18000,
+      "tax": 5,
+      "expected": {
+        "wv-family-tax-credit": 2
+      },
+      "net": 3
+    },
+    {
+      "id": "wv-family-half-at-10-percent",
+      "jurisdiction": "US-WV",
+      "programs": ["wv-family-tax-credit-v1"],
+      "income": 18500,
+      "tax": 15,
+      "expected": {
+        "wv-family-tax-credit": 2
+      },
+      "net": 13
+    }
+  ]
+}

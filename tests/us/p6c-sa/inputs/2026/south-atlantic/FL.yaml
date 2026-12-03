@@ -1,0 +1,339 @@
+# Test-only projection and declared supplements; see imports.json.
+jurisdiction: US-FL
+name: Florida
+year: 2026
+incomeTax:
+  base: &a1
+    status: missing
+    reason: Outside this state-credit projection
+  schedule: *a1
+  federalSubtraction: *a1
+  credits:
+    status: available
+    programs:
+      - id: fl-no-income-credits
+        program: fl-no-income-credits-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a2
+          sources:
+            - p4-sa-fl-no-income
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          annual-amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          explanation: No Florida personal income tax return or wage tax credit.
+      - id: fl-dependent-care-no-personal-tax
+        program: fl-dependent-care-no-personal-tax-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-sa-fl-no-income
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          annual-credit:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-fl-no-income
+              vintage: "2026"
+              basis: published
+              estimated: false
+          refundable: false
+          explanation: Florida has no individual income tax or state individual dependent-care income-tax credit; this
+            is a verified tax-system zero.
+          modelled-at-launch: false
+          not-modelled-reason: No Florida individual income-tax program.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: fl-ordinary-housing-relief-default
+      program: fl-ordinary-housing-relief-default-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a3
+        sources:
+          - p4-sa-fl-no-income
+          - p4-sa-collection-assumptions
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Adults under65 and ordinary wage household; unknown disability, veteran, local relief, asset and
+          special qualifying facts assumed ineligible conservatively. ACS owner tax numerator already reflects
+          reductions in reported bills, so do not subtract bill-level relief again.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        annual-amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a3
+        explanation: No additional ordinary-housing income-tax refund assumed. Do not treat this as verified absence
+          of every local property-relief program.
+    - id: fl-homestead-exemptions
+      program: fl-homestead-exemptions-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a4
+        sources:
+          - p4-sa-fix-fl-housing
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: &a5
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        basic-assessed-value-exemption:
+          status: available
+          value: 25000
+          unit: USD/year
+          evidence: *a4
+        additional-nonschool-exemption:
+          status: available
+          value: 26411
+          unit: USD/year
+          evidence: *a4
+        rule: 2026 NAL codes1-2; homestead eligibility, assessed-value bands and taxing-unit millage required.
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level exemptions need assessment, millages, locality and qualifying facts; ACS net
+          owner-tax estimate already reflects bill relief.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+    - id: fl-blind-widow-disabled-exemption
+      program: fl-blind-widow-disabled-exemption-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: *a4
+      filingStatuses: *a5
+      params:
+        assessed-value-exemption:
+          status: available
+          value: 5000
+          unit: USD/year
+          evidence: *a4
+        rule: "2026 NAL codes31-34: blind, widow, widower or totally/permanently disabled qualifying owner."
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level exemptions need assessment, millages, locality and qualifying facts; ACS net
+          owner-tax estimate already reflects bill relief.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+    - id: fl-disabled-veteran-exemption
+      program: fl-disabled-veteran-exemption-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: *a4
+      filingStatuses: *a5
+      params:
+        partial-disability-exemption:
+          status: available
+          value: 5000
+          unit: USD/year
+          evidence: *a4
+        total-exemption-percent:
+          status: available
+          value: 100
+          unit: percent
+          evidence: *a4
+        rule: "NAL codes5-6 and35: permanent service-connected total/wheelchair disability or eligible surviving
+          spouse full exemption; partial disabled ex-service member5000."
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level exemptions need assessment, millages, locality and qualifying facts; ACS net
+          owner-tax estimate already reflects bill relief.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+    - id: fl-disabled-person-first-responder-exemption
+      program: fl-disabled-person-first-responder-exemption-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: *a4
+      filingStatuses: *a5
+      params:
+        exemption-percent:
+          status: available
+          value: 100
+          unit: percent
+          evidence: *a4
+        rule: "NAL codes8 and41: qualifying permanent total disability or line-of-duty disabled/deceased first
+          responder and eligible surviving spouse; certification/income conditions apply."
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level exemptions need assessment, millages, locality and qualifying facts; ACS net
+          owner-tax estimate already reflects bill relief.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+    - id: fl-optional-senior-homestead-exemption
+      program: fl-optional-senior-homestead-exemption-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a6
+        sources:
+          - p4-sa-fix-fl-senior
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a5
+      params:
+        minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence: *a6
+        local-option-exemption-cap:
+          status: available
+          value: 50000
+          unit: USD/year
+          evidence: *a6
+        household-income-maximum:
+          status: available
+          value: 38686
+          unit: USD/year
+          evidence: *a6
+        long-residence-minimum:
+          status: available
+          value: 25
+          unit: years
+          evidence: *a6
+        initial-just-value-below:
+          status: available
+          value: 250000
+          unit: USD
+          evidence: *a6
+        rule: Local county/municipal adoption required; both routes require age65+ and household income at most38686.
+          Full assessed-value route additionally requires25years permanent residence and just value
+          below250000 in the first year of application and eligibility. Applies only to adopting county/city
+          millage.
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level exemptions need assessment, millages, locality and qualifying facts; ACS net
+          owner-tax estimate already reflects bill relief.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+    - id: fl-deployed-service-member-exemption
+      program: fl-deployed-service-member-exemption-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: *a4
+      filingStatuses: *a5
+      params:
+        year-days:
+          status: available
+          value: 365
+          unit: count
+          evidence: *a4
+        rule: "NAL38: exemption=taxable homestead value*qualifying deployment days/365; certification and actual
+          deployment days required."
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level exemptions need assessment, millages, locality and qualifying facts; ACS net
+          owner-tax estimate already reflects bill relief.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+localIncome:
+  status: inapplicable
+  reason: DC is one state-equivalent jurisdiction; separate county/city income components do not apply.
+  evidence:
+    sources:
+      - p4-sa-dc-income-law
+    vintage: "2026"
+    basis: published
+    estimated: false
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

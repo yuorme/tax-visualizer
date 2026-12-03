@@ -1,0 +1,582 @@
+# Test-only projection and declared supplements; see imports.json.
+jurisdiction: US-SC
+name: South Carolina
+year: 2026
+incomeTax:
+  base: &a1
+    status: missing
+    reason: Outside this state-credit projection
+  schedule: *a1
+  federalSubtraction: *a1
+  credits:
+    status: available
+    programs:
+      - id: sc-capped-eitc
+        program: sc-capped-eitc-v1
+        stage: state-credit
+        effective: &a3
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a2
+          sources:
+            - p4-sa-sc-changes
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: &a6
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          federal-credit-multiplier:
+            status: available
+            value: 1.25
+            unit: multiplier
+            evidence: *a2
+          annual-cap:
+            status: available
+            value: 200
+            unit: USD/year
+            evidence: *a2
+          refundable: false
+      - id: sc-two-wage-earner
+        program: sc-two-wage-earner-v1
+        stage: state-credit
+        effective: *a3
+        evidence: &a5
+          sources:
+            - p4-sa-fix-sc-instructions
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - married-filing-jointly
+        params:
+          lower-spouse-income-percent:
+            status: available
+            value: 0.7
+            unit: percent
+            evidence: &a4
+              sources:
+                - p4-sa-sc-law
+              vintage: "2026"
+              basis: published
+              estimated: false
+          lower-spouse-income-cap:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a4
+          credit-cap:
+            status: available
+            value: 350
+            unit: USD/year
+            evidence: *a5
+          refundable: false
+      - id: sc-dependent-care
+        program: sc-dependent-care-v1
+        stage: state-credit
+        effective: *a3
+        evidence: &a7
+          sources:
+            - p4-sa-fix-sc-instructions
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a6
+        params:
+          eligible-expense-percent:
+            status: available
+            value: 7
+            unit: percent
+            evidence: *a7
+          eligible-expenses-default:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-collection-assumptions
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Authorized common-case collection assumptions; see the verification note. Values are explicit
+                estimates, not verified absence of a program.
+          federal-expense-limit-reference: IRC21 qualifying expenses and cap, but fixed 7% state percentage.
+          refundable: false
+          one-person-expense-cap:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: *a7
+          two-or-more-person-expense-cap:
+            status: available
+            value: 6000
+            unit: USD/year
+            evidence: *a7
+          modelled-at-launch: false
+          not-modelled-reason: No qualifying care-expense/provider/subsidy inputs at launch; retain statutory rules for
+            later modelling.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: sc-college-tuition-credit
+        program: sc-college-tuition-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a8
+          sources:
+            - p4-sa-fix-sc-credit-inventory
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: &a9
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          tuition-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a8
+          per-student-cap:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *a8
+          refundable: true
+          rule: I319 qualifying resident student at SC two/four-year institution; exclude grants/covered tuition;
+            academic/income/residency tests apply.
+          modelled-at-launch: false
+          not-modelled-reason: Qualifying education, medical, property, donation or certification facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: sc-classroom-teacher-expense-credit
+        program: sc-classroom-teacher-expense-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a8
+        filingStatuses: *a9
+        params:
+          expense-cap:
+            status: available
+            value: 400
+            unit: USD/year
+            evidence: *a8
+          refundable: true
+          rule: I360 classroom teacher materials; not eligible for county teacher supplies reimbursement.
+          modelled-at-launch: false
+          not-modelled-reason: Qualifying education, medical, property, donation or certification facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: sc-exceptional-needs-tuition-credit
+        program: sc-exceptional-needs-tuition-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a8
+        filingStatuses: *a9
+        params:
+          per-child-cap:
+            status: available
+            value: 11000
+            unit: USD/year
+            evidence: *a8
+          refundable: true
+          rule: I361 approved exceptional-needs child tuition; reduce by ExceptionalSC grant; first-come SCDOR approval
+            and statewide cap.
+          modelled-at-launch: false
+          not-modelled-reason: Qualifying education, medical, property, donation or certification facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: sc-residential-renewable-energy-credit
+        program: sc-residential-renewable-energy-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a8
+        filingStatuses: *a9
+        params:
+          cost-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence: *a8
+          annual-per-facility-cap:
+            status: available
+            value: 3500
+            unit: USD/year
+            evidence: *a8
+          tax-liability-cap-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a8
+          carryforward-years:
+            status: available
+            value: 10
+            unit: years
+            evidence: *a8
+          refundable: false
+          rule: TC38 certified solar/small-hydro/geothermal equipment for eligible uses.
+          modelled-at-launch: false
+          not-modelled-reason: Qualifying education, medical, property, donation or certification facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: sc-residential-retrofit-credit
+        program: sc-residential-retrofit-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a8
+        filingStatuses: *a9
+        params:
+          cost-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence: *a8
+          cost-credit-cap:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a8
+          sales-tax-credit-cap:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *a8
+          refundable: false
+          rule: TC43 legal residence hurricane/flood/catastrophic-wind retrofit; extra sales-use tax on eligible
+            property.
+          modelled-at-launch: false
+          not-modelled-reason: Qualifying education, medical, property, donation or certification facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: sc-residential-insurance-credit
+        program: sc-residential-insurance-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a8
+        filingStatuses: *a9
+        params:
+          agi-floor-percent:
+            status: available
+            value: 5
+            unit: percent
+            evidence: *a8
+          annual-cap:
+            status: available
+            value: 1250
+            unit: USD/year
+            evidence: *a8
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a8
+          refundable: false
+          rule: TC44 property/casualty residence insurance premiums exceeding5%AGI.
+          modelled-at-launch: false
+          not-modelled-reason: Qualifying education, medical, property, donation or certification facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: sc-exceptional-needs-donation-credit
+        program: sc-exceptional-needs-donation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a8
+        filingStatuses: *a9
+        params:
+          tax-liability-cap-percent:
+            status: available
+            value: 75
+            unit: percent
+            evidence: *a8
+          carryforward-years:
+            status: available
+            value: 3
+            unit: years
+            evidence: *a8
+          refundable: false
+          rule: TC57 qualified ExceptionalSC donation, preapproval and annual allocation.
+          modelled-at-launch: false
+          not-modelled-reason: Qualifying education, medical, property, donation or certification facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: sc-conservation-easement-credit
+        program: sc-conservation-easement-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a8
+        filingStatuses: *a9
+        params:
+          federal-deduction-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence: *a8
+          per-acre-cap:
+            status: available
+            value: 250
+            unit: USD/year
+            evidence: *a8
+          annual-cap:
+            status: available
+            value: 52500
+            unit: USD/year
+            evidence: *a8
+          refundable: false
+          rule: TC19 qualified conservation contribution; transferable and unlimited carryforward.
+          modelled-at-launch: false
+          not-modelled-reason: Qualifying education, medical, property, donation or certification facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: sc-historic-home-rehabilitation-credit
+        program: sc-historic-home-rehabilitation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a8
+        filingStatuses: *a9
+        params:
+          qualified-cost-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence: *a8
+          instalment-years:
+            status: available
+            value: 3
+            unit: years
+            evidence: *a8
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a8
+          refundable: false
+          rule: TC22 certified owner-occupied residence rehabilitation; project qualification required.
+          modelled-at-launch: false
+          not-modelled-reason: Qualifying education, medical, property, donation or certification facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+          minimum-expenses-must-exceed:
+            status: available
+            value: 15000
+            unit: USD/year
+            evidence: *a8
+          expense-window-months:
+            status: available
+            value: 36
+            unit: months
+            evidence: *a8
+      - id: sc-premarital-preparation-credit
+        program: sc-premarital-preparation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a8
+        filingStatuses: *a9
+        params:
+          individual-credit:
+            status: available
+            value: 25
+            unit: USD/year
+            evidence: *a8
+          couple-credit:
+            status: available
+            value: 50
+            unit: USD/year
+            evidence: *a8
+          refundable: false
+          rule: "TC32: qualified premarital preparation course completed within12months before marriage-license
+            application; individual25 or couple50; nonrefundable, no carryforward."
+          modelled-at-launch: false
+          not-modelled-reason: Qualifying education, medical, property, donation or certification facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+          course-lookback-months:
+            status: available
+            value: 12
+            unit: months
+            evidence: *a8
+      - id: sc-nursing-care-credit
+        program: sc-nursing-care-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a8
+        filingStatuses: *a9
+        params:
+          eligible-expense-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence: *a8
+          annual-cap:
+            status: available
+            value: 300
+            unit: USD/year
+            evidence: *a8
+          refundable: false
+          carryforward-allowed: false
+          requires-physician-certification: true
+          rule: SC1040TC code102; nursing-facility-level care for taxpayer or another individual, certified by a
+            licensed physician, paid to a nursing institution or in-home/community care provider.
+          modelled-at-launch: false
+          not-modelled-reason: Qualifying care expenses, physician certification or approved donation facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters even if not modelled."
+      - id: sc-pregnancy-resource-credit
+        program: sc-pregnancy-resource-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a10
+          sources:
+            - p4-sa-fix-sc-credit-inventory
+            - p4-sa-fix-sc-pregnancy
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a9
+        params:
+          tax-liability-cap-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a10
+          statewide-cap:
+            status: available
+            value: 3500000
+            unit: USD/year
+            evidence: *a10
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a10
+          refundable: false
+          requires-dor-preapproval: true
+          rule: TC68 voluntary cash contributions to an eligible certified charitable organization; actual credit
+            subject to DOR approval and50% of tax liability. TC68A applications first-come first-served;
+            contributions and proof due within60days of tentative approval. Available2025-2030.
+          modelled-at-launch: false
+          not-modelled-reason: Qualifying care expenses, physician certification or approved donation facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters even if not modelled."
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: sc-ordinary-housing-relief-default
+      program: sc-ordinary-housing-relief-default-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a11
+        sources:
+          - p4-sa-sc-law
+          - p4-sa-collection-assumptions
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Adults under65 and ordinary wage household; unknown disability, veteran, local relief, asset and
+          special qualifying facts assumed ineligible conservatively. ACS owner tax numerator already reflects
+          reductions in reported bills, so do not subtract bill-level relief again.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        annual-amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a11
+        explanation: No additional ordinary-housing income-tax refund assumed. Do not treat this as verified absence
+          of every local property-relief program.
+localIncome:
+  status: inapplicable
+  reason: DC is one state-equivalent jurisdiction; separate county/city income components do not apply.
+  evidence:
+    sources:
+      - p4-sa-dc-income-law
+    vintage: "2026"
+    basis: published
+    estimated: false
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture
