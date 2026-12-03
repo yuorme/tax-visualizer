@@ -1,0 +1,324 @@
+jurisdiction: US-AZ
+name: Arizona
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: az-resident-base
+        program: az-resident-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence:
+          sources:
+            - p4-w-az-standard
+            - p4-w-irs-2026-deductions
+            - p4-w-az-itemized-law
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Apply Arizona statutory same-manner federal standard-deduction
+            indexing to the 2025 amounts under enacted Chapter 140; use IRS
+            published 2026 16100/24150/32200. Derived Arizona amounts pending
+            the final 2026 resident booklet, not a 2025 freeze.
+        params:
+          starting-base: Federal AGI; Section 125 health and traditional 401(k) excluded
+            as federal wages. Roth contributions remain wages.
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 16100
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-w-az-standard
+                    - p4-w-irs-2026-deductions
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: Apply Arizona statutory same-manner federal standard-deduction
+                    indexing to the 2025 amounts under enacted Chapter 140; use
+                    IRS published 2026 16100/24150/32200. Derived Arizona
+                    amounts pending the final 2026 resident booklet, not a 2025
+                    freeze.
+              head-of-household:
+                status: available
+                value: 24150
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 32200
+                unit: USD/year
+                evidence: *a1
+          itemized-election: Independent of federal election; supported federal itemized
+            categories with Arizona modifications.
+          itemized-salt-cap:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-w-az-itemized-law
+                - p4-w-az-law
+              vintage: "2026"
+              basis: published
+              estimated: false
+          medical-agi-floor:
+            status: available
+            value: 0
+            unit: fraction
+            evidence: &a2
+              sources:
+                - p4-w-az-law
+              vintage: "2026"
+              basis: published
+              estimated: false
+          itemized-state-income-tax-allowed: true
+          charitable-standard-percentage:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *a2
+          charitable-standard-cap:
+            fields:
+              single:
+                status: available
+                value: 1000
+                unit: USD/year
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 2000
+                unit: USD/year
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 1000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-w-az-law
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: The enacted charity cap explicitly names single/separate and joint
+                    only; use conservative single 1000 cap for HOH under the
+                    common-case estimation decision.
+          charitable-double-benefit: No itemized/standard-increase deduction for gifts
+            receiving an Arizona credit; assume ordinary deductible gifts, not
+            school/foster-charity credit elections.
+          personal-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          unsupported-subtractions: Assume no blindness, qualifying parent/grandparent
+            support, adoption, care expenses, vehicle loan, overtime/tips or
+            other outside-scope subtraction.
+          itemized-salt-rule: Allow ordinary state/local income tax OR general sales tax
+            plus otherwise qualifying real/personal property tax, together
+            limited to10000. Do not add back ordinary Arizona income tax.
+            Disallow charitable contributions receiving an Arizona credit
+            under43-1042(C).
+      - id: az-dependent-care-subtraction-unmodelled
+        program: az-dependent-care-subtraction-unmodelled
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a3
+          sources:
+            - p4-w-az-subtractions-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch
+            inputs. Parameters retained under #425; do not compute this entry."
+          expense-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *a3
+          subtract-federal-credit: true
+          rule: "New2026 ARS43-1022(34): subtract qualifying IRC21 child/dependent-care
+            expenses exceeding the federal credit received, to extent not
+            already excluded fromAZgrossincome. No separate state care credit.
+            No arbitrary3000/6000stateexpensecap added."
+      - id: az-adoption-subtraction-unmodelled
+        program: az-adoption-subtraction-unmodelled
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a3
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch
+            inputs. Parameters retained under #425; do not compute this entry."
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 5000
+                unit: USD/year
+                evidence: *a3
+              head-of-household:
+                status: available
+                value: 5000
+                unit: USD/year
+                evidence: *a3
+              married-filing-jointly:
+                status: available
+                value: 10000
+                unit: USD/year
+                evidence: *a3
+          rule: "New2026 ARS43-1022(12): unreimbursed qualified
+            medical/legal/agency/counseling costs, including prior years,
+            deducted only when final adoption order granted.
+            Joint10000/singleHOH5000."
+      - id: az-special-exemptions-unmodelled
+        program: az-special-exemptions-unmodelled
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a4
+          sources:
+            - p4-w-az-blind-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch
+            inputs. Parameters retained under #425; do not compute this entry."
+          blind-person:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *a4
+          aged-care-person:
+            status: available
+            value: 2300
+            unit: USD/year
+            evidence: *a4
+          stillbirth:
+            status: available
+            value: 2300
+            unit: USD/year
+            evidence: *a4
+          parent-grandparent-home-care:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a4
+          senior-personal:
+            status: available
+            value: 2100
+            unit: USD/year
+            evidence: *a4
+          minimum-care-payments-exclusive:
+            status: available
+            value: 800
+            unit: USD/year
+            evidence: *a4
+          care-person-minimum-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *a4
+          rule: "ARS43-1023: blind exemption; qualifying aged care
+            with>quarterinstitutioncost orhomecarepayments;
+            stillbirthcertificate exemption inbirthyear; whole-yearcoresident
+            parent/ancestor requiring daily-living assistance and>half support
+            gets10000inlieuof2300. Seniorpersonal2100outside launch age range.
+            No duplicate exemption/credit for same person."
+  schedule: &a5
+    status: missing
+    reason: Outside P6a-w test slice
+  credits: *a5
+  federalSubtraction: *a5
+employeePayroll: &a6
+  status: missing
+  reason: Outside P6a base fixture
+housingCredits: *a6
+localIncome: *a6
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a6

@@ -1,0 +1,192 @@
+jurisdiction: US-NM
+name: New Mexico
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: nm-resident-base
+        program: nm-resident-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a2
+          sources:
+            - p4-w-nm-2025
+            - p4-w-nm-bill-status
+            - p4-w-nm-tax-package
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Carry nonindexed 2025 resident wage procedure to2026. Official2026
+            HB93 deduction doubling, HB264 replacement EITC, HB296 50%match
+            died; enacted Chapter31 reviewed and does not alter ordinary wage
+            schedule or these credits.
+        params:
+          starting-base: Federal AGI after Section125/traditional401(k) wage exclusions;
+            federal standard/itemized election and supported categories.
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 16100
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-w-nm-2025
+                    - p4-w-irs-2026-deductions
+                    - p4-w-nm-bill-status
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: Use statutory federal standard deduction for2026:16100/24150/32200;
+                    HB93 proposed205%deduction did not pass. Derived state
+                    amounts pending final2026PIT1.
+              head-of-household:
+                status: available
+                value: 24150
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 32200
+                unit: USD/year
+                evidence: *a1
+          state-income-tax-addback-rule: "For federal income-tax itemization:
+            ratio=state/local income tax divided by total ScheduleA taxes before
+            SALT cap, rounded4decimals. Add back min(total allowed SALT×ratio,
+            max(0,federal itemized deduction minus federal standard)). No
+            general-sales-tax addback when income-tax amount is zero."
+          dependent-deduction:
+            status: available
+            value: 4000
+            unit: USD/year
+            evidence: *a2
+          dependent-deduction-rule: HOH/joint only, 4000×max(0,number of dependents
+            minus1) while IRC151 exemption is zero; not the first dependent. No
+            ordinary personal exemption.
+          low-middle-exemption-per-person:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a2
+          low-middle-full-exemption-through:
+            fields:
+              single:
+                status: available
+                value: 20000
+                unit: USD/year
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 30000
+                unit: USD/year
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 30000
+                unit: USD/year
+                evidence: *a2
+          low-middle-reduction-rate:
+            fields:
+              single:
+                status: available
+                value: 0.15
+                unit: fraction
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 0.1
+                unit: fraction
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 0.1
+                unit: fraction
+                evidence: *a2
+          low-middle-maximum-agi:
+            fields:
+              single:
+                status: available
+                value: 36667
+                unit: USD/year
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 55000
+                unit: USD/year
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 55000
+                unit: USD/year
+                evidence: *a2
+          low-middle-rule: Per-person exemption=max(0,2500-rate×max(0,AGI-full-through)),
+            times taxpayer/spouse and qualifying dependents, only within maximum
+            AGI; floor taxable base at zero.
+  schedule: &a3
+    status: missing
+    reason: Outside P6a-w test slice
+  credits: *a3
+  federalSubtraction: *a3
+employeePayroll: &a4
+  status: missing
+  reason: Outside P6a base fixture
+housingCredits: *a4
+localIncome: *a4
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a4
