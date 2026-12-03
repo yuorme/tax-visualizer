@@ -300,5 +300,34 @@
     "score": 447108.5,
     "deductionShares": [6026, 190],
     "section68Reduction": 3783.7837837837837
+  },
+  {
+    "id": "MS income-tax SALT moves taxable income from the federal schedule into the last table row",
+    "home": "US-MS",
+    "wages": 110000,
+    "secondWages": 40000,
+    "mortgage": 47167,
+    "federal": "itemized-income-tax",
+    "state": "itemized",
+    "payment": 2834,
+    "taxable": 99999,
+    "federalTax": 11501,
+    "stateTax": 2834,
+    "score": 14335,
+    "deductionShares": [29138, 18029]
+  },
+  {
+    "id": "DC Calculation I applies immediately above the final singleton table row",
+    "home": "US-DC",
+    "wages": 130000,
+    "secondWages": 3000,
+    "federal": "standard",
+    "state": "standard",
+    "payment": 7019,
+    "taxable": 100800,
+    "federalTax": 11600,
+    "stateTax": 7019,
+    "score": 18619,
+    "deductionShares": [29995, 5]
   }
 ]

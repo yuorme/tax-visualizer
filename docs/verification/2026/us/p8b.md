@@ -235,6 +235,45 @@ at $448,831.50. Pricing every distinct payment hit the 50-call federal budget. R
 every split hit 5,000 table reads. Assuming uniform bins without checking the published endpoints hid the
 $59,950 gap. Keeping only the minimum state payment lost the $1,126 MS federal table crossover.
 
+### PR #530 review cases
+
+The review adds two scored households to the 21 core goldens and two targeted coverage-gap cases.
+
+**MS, $110,000/$40,000 and $47,167 mortgage.** Assigning the $12,000 exemption to the second spouse and splitting
+the mortgage $29,163/$18,004 leaves $80,837/$9,996 taxable. The two columns owe round(4% × $70,837) + $0 = $2,833.
+Federal taxable income is $150,000 − $47,167 − $2,833 = $100,000. The joint worksheet gives
+12% × $100,000 − $496 = $11,504, for $14,337 combined. Moving $25 of the mortgage deduction to the second spouse
+leaves $80,862/$9,971. The payment becomes round(4% × $70,862) = $2,834. At $99,999 the last joint table row
+charges $11,501, giving **$14,335**. Reaching the next $6 federal saving would cost another $50 in state tax.
+The continuous-cutoff mutation chose $2,833 and failed the payment assertion. [MS exemptions and rates][ms-rates] ·
+[Draft 1040 tax table and worksheet, pp. 83–84][federal-table]
+
+**DC, $130,000/$3,000 and no itemized expenses.** Of the $30,000 standard deduction, allocating $29,995/$5 leaves
+$100,005/$2,995 taxable. Calculation I gives round($3,500 + 8.5% × $40,005) = $6,900 and the other spouse's
+$2,950–$2,999 row adds $119. The $100,000 singleton itself charges $6,901. Moving one more dollar from the first
+spouse to the second raises the first base to $100,006 and its rounded tax to $6,901. Federal standard leaves
+$133,000 − $32,200 = $100,800, taxed at 12% × $100,800 − $496 = $11,600. The combined score is **$18,619**.
+Extending the singleton's cache through $100,049 selected a $7,021 payment and scored $18,621.
+[D-40 table and Calculation I][d40] · [Federal worksheet][federal-table]
+
+**DC, missing $5,999 endpoint.** For the $60,000/$30,000 standard household, shares of $5,999/$24,001 leave
+$54,001/$5,999. The published $5,950–$5,999 row charges $239. Shortening its upper endpoint to $5,998 leaves
+the second spouse outside every row. The test requires the missing-row gap and an unranked result.
+Skipping the upper-end check reused the $239 charge and reported complete income tax. [D-40 table][d40]
+
+**DC, six children and missing payroll.** Wages are $70,400/$99, mortgage interest is $39,659, and all six
+children qualify for the child tax credit with EITC flags off. Giving the mortgage deduction to the first spouse
+leaves $30,741/$99, taxed at $1,644 + $3 = $1,647. Federal taxable income is $70,499 − $39,659 − $1,647 = $29,193.
+The joint table charges $3,005. Unused child credit is 6 × $2,200 − $3,005 = $10,195, which the earned-income
+calculation of 15% × ($70,499 − $2,500) = $10,199.85 covers.
+
+Giving the deduction to the second spouse leaves $70,400/$0. The largest payment is $4,385. Federal taxable
+income falls to $26,455, where the joint table charges $2,681. Unused credit is now $13,200 − $2,681 = $10,519.
+Schedule 8812 line 17 caps that at 6 × $1,700 = $10,200. Line 20 falls $0.15 short, so Part II-B requires employee
+Social Security and Medicare taxes. Missing federal payroll leaves a `federal-social-security` gap in income-tax
+scoring. Inferring the endpoint without pricing the largest payment instead reported complete income tax.
+[Schedule 8812, Parts II-A and II-B][form-8812] · [Federal table][federal-table] · [D-40 table][d40]
+
 ## Mutation sweep
 
 Each temporary edit ran against the normal household entry point. The original implementation was restored.
@@ -283,6 +322,8 @@ The review sweep repeated those four checks and caught ten more mutations:
 [s164]: https://uscode.house.gov/us/usc/119-124/t26/s164/
 [federal-table]: https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf
 [s68]: https://uscode.house.gov/us/usc/119-124/t26/s68/
+[ms-rates]: https://www.dor.ms.gov/general-information
+[form-8812]: https://www.irs.gov/pub/irs-prior/f1040s8--2026.pdf
 [p6b]: p6b.md
 [sc]: p6a-sc.md
 [mw]: p6a-mw.md

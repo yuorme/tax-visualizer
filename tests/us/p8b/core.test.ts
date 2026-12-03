@@ -9,7 +9,7 @@ import { validateYear } from "../../../src/us/data/load.ts";
 import { type JurisdictionData, jurisdictionDataSchema, type UsYearData } from "../../../src/us/data/schema.ts";
 import { type Fields, number, rows } from "../../../src/us/engine/federal/parameters.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
-import { complete, data as federal, scenario } from "../p5/helpers.ts";
+import { child, complete, data as federal, scenario } from "../p5/helpers.ts";
 import cases from "./core-elections.json" with { type: "json" };
 
 const sources: UsYearData["sources"] = {};
@@ -248,6 +248,43 @@ test("DC split pricing preserves a gap between two covered federal payments", ()
   assert.equal(result.incomeTax.status, "incomplete");
   assert.ok(result.incomeTax.gaps.some(gap => gap.path === "regular-tax-table-bands"));
   assert.equal(result.tax.eligibleForRanking, false);
+});
+
+test("DC keeps a missing upper endpoint as a spouse's taxable income rises to $5,999", () => {
+  const c = cases.find(c => c.home === "US-DC" && c.wages === 60000 && !c.mortgage);
+  assert.ok(c);
+  const { data, scenario } = setup(c);
+  const dc = structuredClone(data.jurisdictions[0]);
+  const schedule = dc.incomeTax.schedule;
+  assert.equal(schedule.status, "available");
+  const table = rows(schedule.programs[0].params["tax-table-rows"], "tax-table-rows");
+  const row = table.find(row => number(row, "through", "USD/year") === 5999);
+  assert.ok(row);
+  const through = row.through;
+  assert.ok(typeof through === "object" && "status" in through && through.status === "available");
+  row.through = { ...through, value: 5998 };
+  const [bar] = calculateHousehold(scenario, year(dc)).results;
+  assert.equal(bar.incomeTax.status, "incomplete");
+  assert.ok(bar.incomeTax.gaps.some(gap => gap.reason.includes("No tax-table row")));
+  assert.equal(bar.tax.eligibleForRanking, false);
+});
+
+test("DC's largest income-tax payment requires Social Security coverage for the six-child ACTC", () => {
+  const dc = cases.find(c => c.home === "US-DC" && c.wages === 130000);
+  assert.ok(dc);
+  const { data, scenario } = setup(dc);
+  scenario.filingUnit.adults[0].grossAnnualWages = 70400;
+  scenario.filingUnit.adults[1].grossAnnualWages = 99;
+  scenario.household.annualMortgageInterest = 39659;
+  scenario.filingUnit.dependents = Array.from({ length: 6 }, (_, i) =>
+    child(`child-${i}`, { eitcQualifyingChild: false }),
+  );
+  const payroll = { status: "missing" as const, reason: "Federal payroll coverage unavailable" };
+  const [bar] = calculateHousehold(scenario, { ...data, federal: { ...data.federal, payroll } }).results;
+  assert.equal(bar.incomeTax.status, "incomplete");
+  assert.ok(bar.incomeTax.gaps.some(gap => gap.path === "federal-social-security"));
+  assert.equal(bar.selectedElections.status, "incomplete");
+  assert.equal(bar.tax.eligibleForRanking, false);
 });
 
 test("TX actual-expense default, explicit zero, clearing and home-only application", () => {
