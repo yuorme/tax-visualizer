@@ -1,0 +1,147 @@
+{
+  "year": 2026,
+  "method": "Independent published Arkansas bracket, Wisconsin filing column and AMT calculations in p6b.md; no engine output captured.",
+  "cases": [
+    {
+      "id": "ar-published-upper-regular-start",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 80001,
+      "election": "itemized",
+      "expected": { "scheduleTax": 2591, "recapture": 0, "surcharges": 0, "taxBeforeCredits": 2591 },
+      "calculation": "AR1000ES page 2: upper regular band begins at 80001; 2591 + (80001 - 80000.99) × .037 = 2591.00037, cents 2591.00."
+    },
+    {
+      "id": "ar-raw-income-before-adjustment",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 94700.99,
+      "election": "itemized",
+      "expected": { "scheduleTax": 3134.9, "recapture": 0, "surcharges": 0, "taxBeforeCredits": 3134.9 },
+      "calculation": "AR1000ES pages 2–3: raw income is below 94701; 2591 + (94700.99 - 80000.99) × .037 = 3134.90, no adjustment."
+    },
+    {
+      "id": "co-standard-deduction-already-in-federal-amti",
+      "jurisdiction": "US-CO",
+      "taxableIncome": 399000,
+      "agi": 400000,
+      "deduction": 16100,
+      "additions": 15100,
+      "returnLines": {
+        "federalAlternativeMinimumTaxableIncome": 400000,
+        "federalAmtExemption": 90100,
+        "standardDeductionAddback": 15100
+      },
+      "expected": { "scheduleTax": 17556, "recapture": 0, "surcharges": 0, "taxBeforeCredits": 17556 },
+      "expectedLines": {
+        "co-alternative-minimum-tax-income": 309900,
+        "co-alternative-minimum-tax-exemption": 90100,
+        "co-alternative-minimum-tax-tentative": 10754,
+        "creditsCannotOffsetSurcharges": 0
+      },
+      "calculation": "400000 wages - 16100 federal standard + 15100 CO deduction addback = 399000 regular base; × .044 = 17556. DR0104AMT excludes that duplicate addback: (400000 - 90100) × .0347 = 10753.53, rounds 10754; additional zero."
+    },
+    {
+      "id": "wi-head-column-distinct-from-joint",
+      "jurisdiction": "US-WI",
+      "filingStatus": "head-of-household",
+      "taxableIncome": 28653,
+      "expected": { "scheduleTax": 1125, "recapture": 0, "surcharges": 0, "taxBeforeCredits": 1125 },
+      "calculation": "2026 Form 1 table, 28600–28700: head uses single column 1125; joint column is 1079, separate is 1170."
+    },
+    {
+      "id": "ca-negative-taxable-line-before-amt-addbacks",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 0,
+      "agi": 240000,
+      "deduction": 250000,
+      "election": "itemized",
+      "ownerTax": 250000,
+      "returnLines": { "medicalDeduction": 0, "itemizedReduction": 0 },
+      "expected": { "scheduleTax": 0, "recapture": 0, "surcharges": 10087, "taxBeforeCredits": 10087 },
+      "expectedLines": {
+        "ca-alternative-minimum-tax-income": 240000,
+        "ca-alternative-minimum-tax-exemption": 95902,
+        "ca-alternative-minimum-tax-tentative": 10087,
+        "creditsCannotOffsetSurcharges": 10087
+      },
+      "calculation": "Schedule P keeps unfloored taxable line: 240000 - 250000 + 250000 = 240000 AMTI. (240000 - 95902) × .07 = 10086.86, rounds 10087. Flooring before addback incorrectly gives 10787."
+    },
+    {
+      "id": "co-nonzero-net-modifications",
+      "jurisdiction": "US-CO",
+      "taxableIncome": 10000,
+      "agi": 141100,
+      "additions": 3000,
+      "subtractions": 1000,
+      "federalElection": "itemized-income-tax",
+      "returnLines": {
+        "federalAlternativeMinimumTaxableIncome": 141100,
+        "federalAmtExemption": 90100,
+        "stateIncomeTaxAddback": 500
+      },
+      "expected": { "scheduleTax": 440, "recapture": 0, "surcharges": 1382, "taxBeforeCredits": 1822 },
+      "expectedLines": {
+        "co-alternative-minimum-tax-income": 52500,
+        "co-alternative-minimum-tax-tentative": 1822,
+        "creditsCannotOffsetSurcharges": 0
+      },
+      "calculation": "Isolated DR0104AMT vector: 141100 - 90100 + 3000 - 500 duplicate state-tax addback - 1000 subtraction = 52500; × .0347 = 1821.75, rounds 1822; less provisional regular 440 gives 1382."
+    },
+    {
+      "id": "co-standard-retains-other-net-modifications",
+      "jurisdiction": "US-CO",
+      "taxableIncome": 10000,
+      "agi": 141100,
+      "additions": 12000,
+      "subtractions": 500,
+      "returnLines": {
+        "federalAlternativeMinimumTaxableIncome": 141100,
+        "federalAmtExemption": 90100,
+        "standardDeductionAddback": 10000
+      },
+      "expected": { "scheduleTax": 440, "recapture": 0, "surcharges": 1382, "taxBeforeCredits": 1822 },
+      "expectedLines": {
+        "co-alternative-minimum-tax-income": 52500,
+        "co-alternative-minimum-tax-tentative": 1822,
+        "creditsCannotOffsetSurcharges": 0
+      },
+      "calculation": "Isolated duplicate-adjustment vector: 141100 - 90100 + 12000 - 10000 duplicated standard addback - 500 subtraction = 52500; × .0347 rounds 1822; less provisional regular 440 gives 1382. Other additions must survive."
+    },
+    {
+      "id": "ct-positive-amt-includes-regular-recapture",
+      "jurisdiction": "US-CT",
+      "taxableIncome": 10000,
+      "agi": 106500,
+      "returnLines": {
+        "federalAlternativeMinimumTax": 283,
+        "federalAlternativeMinimumTaxableIncome": 240000,
+        "federalTentativeMinimumTax": 38974
+      },
+      "expected": { "scheduleTax": 200, "recapture": 275, "surcharges": 6930, "taxBeforeCredits": 7405 },
+      "expectedLines": {
+        "ct-alternative-minimum-income": 240000,
+        "ct-alternative-minimum-tentative": 7405,
+        "creditsCannotOffsetSurcharges": 0
+      },
+      "calculation": "Isolated CT6251 vector: min(38974 × .19, 240000 × .055) rounds 7405. CT regular includes 200 schedule + 250 addback + 25 recapture = 475; additional 7405 - 475 = 6930. Property credit follows AMT."
+    },
+    {
+      "id": "co-missing-state-tax-duplicate-adjustment",
+      "jurisdiction": "US-CO",
+      "taxableIncome": 10000,
+      "additions": 1000,
+      "federalElection": "itemized-income-tax",
+      "returnLines": { "federalAlternativeMinimumTaxableIncome": 141100, "federalAmtExemption": 90100 },
+      "gap": "stateIncomeTaxAddback",
+      "calculation": "Itemized-income-tax additions require the duplicate state-tax component; a missing value cannot become zero."
+    },
+    {
+      "id": "co-missing-standard-duplicate-adjustment",
+      "jurisdiction": "US-CO",
+      "taxableIncome": 10000,
+      "additions": 1000,
+      "returnLines": { "federalAlternativeMinimumTaxableIncome": 141100, "federalAmtExemption": 90100 },
+      "gap": "standardDeductionAddback",
+      "calculation": "Standard-election additions require the duplicate standard-deduction component, even if the explicit component is zero."
+    }
+  ]
+}

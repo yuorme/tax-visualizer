@@ -1,0 +1,220 @@
+# P6b schedule projection; unused contract fields unavailable. See imports.json.
+jurisdiction: US-MO
+name: Missouri
+year: 2026
+incomeTax:
+  base: &a2
+    status: missing
+    reason: Outside this P6b schedule fixture
+  schedule:
+    status: available
+    programs:
+      - id: mo-schedule
+        program: brackets-with-published-base-tax
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a1
+          sources:
+            - p4-mw-mo-estimated
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 1348
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.02
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 2696
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.025
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 27
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 4044
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.03
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 61
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 5392
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.035
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 101
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 6740
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.04
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 148
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 8088
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.045
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 202
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 9436
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.047
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 263
+                  unit: USD/year
+                  evidence: *a1
+          calculation: Use published base tax plus marginal rate times excess, round annual form line to whole dollars.
+            Apply separately to each spouse after proportional deduction allocation.
+  credits: *a2
+  federalSubtraction: *a2
+employeePayroll: *a2
+housingCredits:
+  status: missing
+  reason: Outside this P6b schedule fixture
+localIncome: *a2
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6b schedule fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6b schedule fixture
