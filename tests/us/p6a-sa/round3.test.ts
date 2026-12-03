@@ -71,3 +71,17 @@ test("round-3 DE itemized allocation conserves the deduction and rejects invalid
     { deduction: 14000, taxableIncome: 16000 },
   ]);
 });
+
+test("round-4 DE direct filing rejects a missing indexed share but accepts explicit zero", () => {
+  const input = inputFor({ jurisdiction: "US-DE", wages: [70000, 30000], stateElection: "itemized", mortgage: 20000 });
+  const selected = { ...options, filing: "separate-on-one-return" as const };
+  const deductionAllocation = new Array<number>(2);
+  deductionAllocation[1] = 20000;
+  assert.equal(calculateStateBase(input, { ...selected, deductionAllocation }).status, "incomplete");
+
+  deductionAllocation[0] = 0;
+  assertExpected(complete(calculateStateBase(input, { ...selected, deductionAllocation })), [
+    { deduction: 0, taxableIncome: 70000 },
+    { deduction: 20000, taxableIncome: 10000 },
+  ]);
+});

@@ -133,7 +133,7 @@ test("Delaware split wages follow adult identity, fixed deductions and whole-dol
       filingStatus: "married-filing-separately",
     },
   ]);
-  for (const deductionAllocation of [[3250], [3250, 3249], [-1, 6501]]) {
+  for (const deductionAllocation of [[3250], [3250, 3249], [-1, 6501], [3000, 3500]]) {
     assert.equal(calculateStateBase(input, { ...selected, deductionAllocation }).status, "incomplete");
   }
   for (const c of [

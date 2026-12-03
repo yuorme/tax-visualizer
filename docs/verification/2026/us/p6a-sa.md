@@ -244,6 +244,19 @@ matching singleton adult IDs, including reversed worker order. Both formerly sur
 (NC `some` to `every`, and duplicate DE spouse unit IDs) are killed by the new tests. Source is restored
 byte-for-byte before final validation. No finding is disputed.
 
+## Round-4 direct allocation validation
+
+The round-3 review found that array iteration skipped a missing first spouse share. Direct filing now
+validates each adult's indexed share before accepting an explicit allocation. A two-slot sparse array with
+only $20,000 in the second slot returns incomplete coverage; an explicit $0/$20,000 allocation remains valid.
+For $70,000/$30,000 wages and $20,000 eligible mortgage interest, that explicit allocation leaves independently
+calculated taxable incomes of $70,000/$10,000. The sparse-array regression failed before the validation fix.
+
+The existing fixed-standard test now also rejects $3,000/$3,500: although the sum is $6,500, each spouse must
+receive the sourced $3,250 separate standard described above. Temporarily removing only the per-spouse equality
+guard made this test fail; the guard was restored before final validation. All 149 regional tests pass.
+No existing expectation or golden fixture changes, and no tax amount is added to engine code.
+
 ## Validation
 
 Goldens cover 116 ordinary cases and six independent filing cases across eight jurisdictions. Targeted tests

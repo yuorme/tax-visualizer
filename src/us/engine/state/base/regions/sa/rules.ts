@@ -86,7 +86,10 @@ export function delaware(context: BaseRuleContext): readonly StateTaxBase[] {
     if (
       options.deductionAllocation &&
       (options.deductionAllocation.length !== input.filingUnit.adults.length ||
-        options.deductionAllocation.some(share => !Number.isInteger(share) || share < 0) ||
+        input.filingUnit.adults.some((_, index) => {
+          const share = options.deductionAllocation?.[index];
+          return share === undefined || !Number.isInteger(share) || share < 0;
+        }) ||
         options.deductionAllocation.reduce((sum, share) => sum + share, 0) !== combinedDeduction ||
         (!itemized && options.deductionAllocation.some(share => share !== standard)))
     ) {
