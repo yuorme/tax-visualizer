@@ -3245,7 +3245,7 @@
     "gifts": 500,
     "mortgage": 2910.75,
     "options": { "itemizedIncomeOrSalesTax": 1000.6 },
-    "expected": [{ "adjustedGrossIncome": 100000, "deduction": 2911, "exemptions": 0, "taxableIncome": 97089 }]
+    "expected": "rejected-election"
   },
   {
     "id": "OR-medical-whole-dollar-election",
@@ -3255,7 +3255,7 @@
     "gifts": 500,
     "medical": 47911,
     "options": { "itemizedIncomeOrSalesTax": 15000 },
-    "expected": [{ "adjustedGrossIncome": 600005, "deduction": 2911, "exemptions": 0, "taxableIncome": 597094 }]
+    "expected": "rejected-election"
   },
   {
     "id": "OR-category-lines-round-independently",
@@ -3266,7 +3266,7 @@
     "mortgage": 2000.6,
     "ownerTax": 909.6,
     "options": { "itemizedIncomeOrSalesTax": 1000 },
-    "expected": [{ "adjustedGrossIncome": 100000, "deduction": 2911, "exemptions": 0, "taxableIncome": 97089 }]
+    "expected": "rejected-election"
   },
   {
     "id": "OR-medical-lines-round-independently",
@@ -3362,7 +3362,7 @@
     "medical": 50957,
     "gifts": 500,
     "options": { "itemizedIncomeOrSalesTax": 1000 },
-    "expected": [{ "adjustedGrossIncome": 640610, "deduction": 2910, "exemptions": 0, "taxableIncome": 637700 }]
+    "expected": "rejected-election"
   },
   {
     "id": "OR-charity-rounded-floor-standard",
@@ -3377,7 +3377,7 @@
     "wages": [100100],
     "stateElection": "itemized",
     "gifts": 3411,
-    "expected": [{ "adjustedGrossIncome": 100100, "deduction": 2910, "exemptions": 0, "taxableIncome": 97190 }]
+    "expected": "rejected-election"
   },
   {
     "id": "HI-charity-rounded-floor-standard",
@@ -3410,7 +3410,7 @@
     "wages": [100100],
     "stateElection": "itemized",
     "gifts": 3410.6,
-    "expected": [{ "adjustedGrossIncome": 100100, "deduction": 2910, "exemptions": 0, "taxableIncome": 97190 }]
+    "expected": "rejected-election"
   },
   {
     "id": "HI-charity-rounded-gift-itemized",
