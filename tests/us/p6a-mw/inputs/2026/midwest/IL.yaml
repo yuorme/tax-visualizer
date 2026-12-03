@@ -1,0 +1,128 @@
+jurisdiction: US-IL
+name: Illinois
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: il-base
+        program: agi-less-personal-exemptions
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a1
+          sources:
+            - p4-mw-il-base
+            - p4-mw-il-exemption
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          starting-point: federal-adjusted-gross-income
+          section125: follows-federal-w2
+          traditional401k: follows-federal-w2
+          standard-deduction:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a1
+          itemized-allowed: false
+          personal-exemption:
+            status: available
+            value: 2925
+            unit: USD/year
+            evidence: *a1
+          dependent-exemption:
+            status: available
+            value: 2925
+            unit: USD/year
+            evidence: *a1
+          exemption-disallow-above:
+            fields:
+              single:
+                status: available
+                value: 250000
+                unit: USD/year
+                evidence: *a1
+              head-of-household:
+                status: available
+                value: 250000
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 500000
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 250000
+                unit: USD/year
+                evidence: *a1
+          exemption-rule: Zero entire allowance when federal AGI exceeds threshold; otherwise taxpayer, spouse on joint
+            return, and eligible dependents.
+  schedule: &a2
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a2
+  federalSubtraction: *a2
+employeePayroll: *a2
+housingCredits: *a2
+localIncome: *a2
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  gasoline: *a2

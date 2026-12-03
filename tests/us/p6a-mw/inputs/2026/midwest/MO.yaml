@@ -1,0 +1,142 @@
+jurisdiction: US-MO
+name: Missouri
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: mo-base
+        program: mo-combined-return-proportional-deductions
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a2
+          sources:
+            - p4-mw-mo-book
+            - p4-mw-mo-withholding
+          vintage: 2025; 2026
+          basis: carry-forward
+          estimated: true
+          derivation: 2026 official withholding standard amounts with final 2025 nonindexed annual-return rules carried
+            forward. No pension, investment, special employment or prior-year credit facts assumed.
+        params:
+          starting-point: federal-agi
+          section125: follows-federal-w2
+          traditional401k: follows-federal-w2
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 16100
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-mw-mo-withholding
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              head-of-household:
+                status: available
+                value: 24150
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 32200
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 16100
+                unit: USD/year
+                evidence: *a1
+          head-of-household-additional-exemption:
+            status: available
+            value: 1400
+            unit: USD/year
+            evidence: *a2
+          personal-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          dependent-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          deduction-election: Federal standard requires Missouri standard. Federal itemizers may choose Missouri
+            standard or Missouri-adjusted itemized, unless federally required to itemize. Adjust federal
+            itemized by adding employee Social Security and Medicare (including annual Additional Medicare
+            liability), subtract net state/local income taxes while retaining deductible Kansas City/St Louis
+            earnings taxes. Prorate removal of income taxes when federal SALT limitation applies, per MO-A
+            worksheet; retain elected sales deduction.
+          filing-unit: Married filing combined uses spouse-specific Missouri AGI, not one joint taxable-income schedule.
+            Round each AGI share to nearest whole percent, reconcile shares to 100 percent. Allocate total
+            deductions by these shares, subtract from each spouse AGI, apply common schedule separately, sum
+            taxes. Allocate pre-tax premiums to the contract-designated worker before shares.
+  schedule: &a3
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a3
+  federalSubtraction: *a3
+employeePayroll: *a3
+housingCredits: *a3
+localIncome: *a3
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  gasoline: *a3

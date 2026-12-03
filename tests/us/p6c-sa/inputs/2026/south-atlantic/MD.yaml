@@ -1,0 +1,957 @@
+# Test-only projection and declared supplements; see imports.json.
+jurisdiction: US-MD
+name: Maryland
+year: 2026
+incomeTax:
+  base: &a1
+    status: missing
+    reason: Outside this state-credit projection
+  schedule: *a1
+  federalSubtraction: *a1
+  credits:
+    status: available
+    programs:
+      - id: md-eitc-reconciliation
+        program: md-eitc-reconciliation-v1
+        stage: state-credit
+        effective: &a3
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a2
+          sources:
+            - p4-sa-md-return
+            - p4-sa-md-phaseout
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Resident form structural parameters and enacted itemized phaseout carried to2026; fixed nonindexed
+            amounts unchanged.
+        filingStatuses: &a4
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          nonrefundable-federal-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a2
+          refundable-federal-percent:
+            status: available
+            value: 45
+            unit: percent
+            evidence: *a2
+          unmarried-childless-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a2
+          rule: Unmarried single/HOH without qualifying child use 100%; married with or without children use 50%
+            nonrefundable and 45% refundable threshold. Nonrefundable credit=min(state pre-credit tax,
+            eligible federal fraction). Refundable amount=max(0, refundable fraction*federal EITC - state
+            PRE-CREDIT tax), only after worksheet eligibility. Never subtract state tax after nonrefundable
+            credit in the refundable formula. Local EITC is separate and not added to state credit. No
+            minimum-age restriction for otherwise eligible childless taxpayer.
+      - id: md-poverty-credit
+        program: md-poverty-credit-v1
+        stage: state-credit
+        effective: *a3
+        evidence: *a2
+        filingStatuses: *a4
+        params:
+          earned-income-percent:
+            status: available
+            value: 5
+            unit: percent
+            evidence: *a2
+          poverty-first-person:
+            status: available
+            value: 15960
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-poverty
+              vintage: "2026"
+              basis: published
+              estimated: false
+          poverty-additional-person:
+            status: available
+            value: 5680
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-poverty
+              vintage: "2026"
+              basis: published
+              estimated: false
+          rule: If both federal AGI and earned income are below family poverty threshold, credit=min(5% earned income,
+            state tax remaining after nonrefundable EITC). 2026 poverty table derived from HHS, not the
+            obsolete 2025 form table.
+      - id: md-child-credit
+        program: md-child-credit-v1
+        stage: state-credit
+        effective: *a3
+        evidence: *a2
+        filingStatuses: *a4
+        params:
+          per-child: &a10
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a2
+          income-phaseout-start: &a12
+            status: available
+            value: 15000
+            unit: USD/year
+            evidence: *a2
+          phaseout-step: &a13
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a2
+          reduction-per-step-per-child: &a14
+            status: available
+            value: 50
+            unit: USD/year
+            evidence: *a2
+          ordinary-age-under:
+            status: available
+            value: 6
+            unit: years
+            evidence: *a2
+          disabled-age-under: &a11
+            status: available
+            value: 17
+            unit: years
+            evidence: *a2
+          refundable: true
+          rule: "Each eligible child: reduce $500 by $50 per commenced $1000 of federal AGI above $15000, floor zero;
+            child under 6 or qualifying disabled child under 17."
+      - id: md-dependent-care-default
+        program: md-dependent-care-default-v1
+        stage: state-credit
+        effective: *a3
+        evidence: &a5
+          sources:
+            - p4-sa-fix-md-care-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a4
+        params:
+          eligible-expenses-default:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-collection-assumptions
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Authorized common-case collection assumptions; see the verification note. Values are explicit
+                estimates, not verified absence of a program.
+          explanation: No care-expense/subsidy inputs; conservative zero for both care credit and dependent-care
+            subtraction. This is not a verified zero statutory benefit.
+          federal-credit-percent:
+            status: available
+            value: 32
+            unit: percent
+            evidence: *a5
+          individual-phaseout-start:
+            status: available
+            value: 30000
+            unit: USD/year
+            evidence: *a5
+          joint-phaseout-start:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a5
+          individual-phaseout-step:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a5
+          joint-phaseout-step:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: *a5
+          reduction-per-step-percent-of-tentative-credit:
+            status: available
+            value: 1
+            unit: percent
+            evidence: *a5
+          individual-eligibility-cap:
+            status: available
+            value: 115550
+            unit: USD/year
+            evidence: &a6
+              sources:
+                - p4-sa-fix-md-credits
+                - p4-sa-fix-md-care-law
+                - p4-sa-fix-md-care-cpi-vintage
+              vintage: "2025"
+              basis: derived
+              estimated: true
+              derivation: "Provisional2026 limits under10-716(f), indexed directly from statutory2018 bases92000,
+                143000,50000,75000. September2025 release C-CPI-U averages: Sep2017-Aug2018=140.9919166667;
+                Sep2024-Aug2025=177.11375; factor=1.256197902598435. For each base B,
+                limit=B+floor(B*(factor-1)/50)*50. Gives115550,179600,62800,94200; estimates pending
+                Comptroller figures, not compounded rounded2025 caps. Fixed phaseout starts/steps do not
+                index."
+          joint-eligibility-cap:
+            status: available
+            value: 179600
+            unit: USD/year
+            evidence: *a6
+          individual-refundable-income-cap:
+            status: available
+            value: 62800
+            unit: USD/year
+            evidence: *a6
+          joint-refundable-income-cap:
+            status: available
+            value: 94200
+            unit: USD/year
+            evidence: *a6
+          rule: Tentative32% of allowed federal care credit reduced by1% of that tentative amount per commenced income
+            step above fixed start; eligibility ceiling indexed. Nonrefundable up to state tax, excess
+            refundable only under separate indexed refundable-income cap; use state PRE-CREDIT tax per
+            worksheet21B.
+          modelled-at-launch: false
+          not-modelled-reason: No qualifying care-expense/provider/subsidy inputs at launch; retain statutory rules for
+            later modelling.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: md-quality-teacher-credit
+        program: md-quality-teacher-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a7
+          sources:
+            - p4-sa-fix-md-credits
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Published2025 personal-credit parameters carried forward to2026; fixed nonindexed dollars
+            unchanged. Eligibility is not assumed from age/wages alone.
+        filingStatuses: &a8
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          per-teacher-cap:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *a7
+          refundable: false
+          rule: Certified qualified public/correctional teacher graduate tuition, gradeB+, unreimbursed; each spouse
+            separately.
+          modelled-at-launch: false
+          not-modelled-reason: Specific expenses, certification, occupation, assets or senior facts not supplied by
+            launch contract.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: md-oyster-float-credit
+        program: md-oyster-float-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a7
+        filingStatuses: *a8
+        params:
+          expense-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a7
+          per-owner-cap:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a7
+          refundable: false
+          rule: Qualified new oyster float at individual homeowner pier; each spouse limited by own state tax.
+          modelled-at-launch: false
+          not-modelled-reason: Specific expenses, certification, occupation, assets or senior facts not supplied by
+            launch contract.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: md-long-term-care-insurance-credit
+        program: md-long-term-care-insurance-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a7
+        filingStatuses: *a8
+        params:
+          age-through-forty-cap:
+            status: available
+            value: 480
+            unit: USD/year
+            evidence: *a7
+          age-over-forty-cap:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a7
+          refundable: false
+          rule: One-time per insured resident for qualifying LTC premiums, no prior policy beforeJuly1,2000 or
+            prior/duplicate claimant.
+          modelled-at-launch: false
+          not-modelled-reason: Specific expenses, certification, occupation, assets or senior facts not supplied by
+            launch contract.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: md-preservation-easement-credit
+        program: md-preservation-easement-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a7
+        filingStatuses: *a8
+        params:
+          annual-cap-per-owner:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a7
+          carryforward-years:
+            status: available
+            value: 15
+            unit: years
+            evidence: *a7
+          refundable: false
+          rule: Approved perpetual easement appraised FMV reduction less consideration, each owner share and own state
+            tax.
+          modelled-at-launch: false
+          not-modelled-reason: Specific expenses, certification, occupation, assets or senior facts not supplied by
+            launch contract.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: md-venison-donation-credit
+        program: md-venison-donation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a7
+        filingStatuses: *a8
+        params:
+          per-deer-cap:
+            status: available
+            value: 75
+            unit: USD/year
+            evidence: *a7
+          annual-cap:
+            status: available
+            value: 300
+            unit: USD/year
+            evidence: *a7
+          refundable: false
+          rule: Qualifying donated antlerless deer; capped at processing cost and tax;300 cap does not apply with
+            DeerManagementPermit.
+          modelled-at-launch: false
+          not-modelled-reason: Specific expenses, certification, occupation, assets or senior facts not supplied by
+            launch contract.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: md-community-investment-credit
+        program: md-community-investment-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a7
+        filingStatuses: *a8
+        params:
+          approved-contribution-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a7
+          current-contribution-credit-cap:
+            status: available
+            value: 250000
+            unit: USD/year
+            evidence: *a7
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a7
+          refundable: false
+          rule: DHCD-approved contribution and certification; nonrefundable; no duplicate Form500CR/502CR claim.
+          modelled-at-launch: false
+          not-modelled-reason: Specific expenses, certification, occupation, assets or senior facts not supplied by
+            launch contract.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: md-endow-maryland-credit
+        program: md-endow-maryland-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a7
+        filingStatuses: *a8
+        params:
+          contribution-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence: *a7
+          annual-cap:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a7
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a7
+          refundable: false
+          rule: Approved endowed community foundation donation; approval and statewide allocation required.
+          modelled-at-launch: false
+          not-modelled-reason: Specific expenses, certification, occupation, assets or senior facts not supplied by
+            launch contract.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: md-preceptor-credit
+        program: md-preceptor-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a7
+        filingStatuses: *a8
+        params:
+          per-rotation-credit:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a7
+          cap-per-preceptor-category:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a7
+          minimum-rotations:
+            status: available
+            value: 3
+            unit: count
+            evidence: *a7
+          refundable: false
+          rule: MDH-certified unpaid physician/nurse/PA preceptor in shortage area; physician/nurse
+            rotations>=90hours,PA>=100hours; category-specific tests; no carryover.
+          modelled-at-launch: false
+          not-modelled-reason: Specific expenses, certification, occupation, assets or senior facts not supplied by
+            launch contract.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: md-independent-living-credit
+        program: md-independent-living-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a7
+        filingStatuses: *a8
+        params:
+          expense-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a7
+          annual-cap:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a7
+          refundable: false
+          rule: DHCD-certified accessibility/universal visitability improvements; claim amended return, no carryover.
+          modelled-at-launch: false
+          not-modelled-reason: Specific expenses, certification, occupation, assets or senior facts not supplied by
+            launch contract.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: md-hbcu-endowment-credit
+        program: md-hbcu-endowment-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a7
+        filingStatuses: *a8
+        params:
+          contribution-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence: *a7
+          refundable: false
+          rule: Certified contribution to permanent eligible HBCU endowment; nonrefundable excess carries until used;
+            addback to extent deducted federally.
+          modelled-at-launch: false
+          not-modelled-reason: Specific expenses, certification, occupation, assets or senior facts not supplied by
+            launch contract.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: md-senior-credit
+        program: md-senior-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a7
+        filingStatuses: *a8
+        params:
+          minimum-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *a7
+          individual-credit:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a7
+          joint-head-credit:
+            status: available
+            value: 1750
+            unit: USD/year
+            evidence: *a7
+          individual-agi-cap:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a7
+          joint-head-agi-cap:
+            status: available
+            value: 150000
+            unit: USD/year
+            evidence: *a7
+          refundable: false
+          rule: Joint credit1000 if only one spouse65+; ordinary age65+ senior facts outside launch age scope.
+          modelled-at-launch: false
+          not-modelled-reason: Specific expenses, certification, occupation, assets or senior facts not supplied by
+            launch contract.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: md-student-loan-debt-relief-credit
+        program: md-student-loan-debt-relief-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a7
+        filingStatuses: *a8
+        params:
+          minimum-incurred-debt:
+            status: available
+            value: 20000
+            unit: USD/year
+            evidence: *a7
+          minimum-outstanding-debt:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a7
+          maximum-certified-credit:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a7
+          repayment-deadline-years:
+            status: available
+            value: 3
+            unit: years
+            evidence: *a7
+          refundable: true
+          rule: MHEC-certified amount is refundable; apply bySeptember15; use credit for debt repayment within3years or
+            recapture.
+          modelled-at-launch: false
+          not-modelled-reason: Specific expenses, certification, occupation, assets or senior facts not supplied by
+            launch contract.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: md-historic-home-rehabilitation-credit
+        program: md-historic-home-rehabilitation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a9
+          sources:
+            - p4-sa-fix-md-historic
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a8
+        params:
+          expense-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence: *a9
+          minimum-expenses:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a9
+          credit-cap-per-project:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a9
+          expense-window-months:
+            status: available
+            value: 24
+            unit: months
+            evidence: *a9
+          refundable: true
+          rule: MHT preapproved certified historic home rehabilitation; project costs and final approval required.
+          modelled-at-launch: false
+          not-modelled-reason: Certified rehabilitation and costs not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: md-disabled-child-credit-deferred
+        program: md-disabled-child-credit-deferred-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-sa-fix-md-child-law
+            - p4-sa-fix-md-disability-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          per-child: *a10
+          age-under: *a11
+          income-phaseout-start: *a12
+          phaseout-step: *a13
+          reduction-per-step-per-child: *a14
+          refundable: true
+          rule: Alternative disabled-child eligibility route within md-child-credit, not an additional credit for same
+            child. Requires appropriate assessment under Education Article8-401 of a listed impairment causing
+            a need for special education and related services; ordinary under6 eligibility is separate.
+          disability-definition: Maryland Education Article8-401(a)(2).
+          requires-appropriate-assessment: true
+          requires-special-education-and-related-services: true
+          requires-total-permanent-disability: false
+          modelled-at-launch: false
+          not-modelled-reason: Child disability assessment and special-education eligibility facts are not supplied by
+            launch inputs.
+          collection-decision: "User standing rule #425: retain official parameters even if not modelled."
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: md-homeowners-credit
+      program: md-homeowners-credit-v1
+      stage: housing-credit
+      effective: &a16
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a15
+        sources:
+          - p4-sa-md-owner-credit
+          - p4-sa-md-renter-credit
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: &a17
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        household-income-cap:
+          status: available
+          value: 60000
+          unit: USD/year
+          evidence: *a15
+        net-assets-cap:
+          status: available
+          value: 200000
+          unit: USD/year
+          evidence: *a15
+        taxed-assessment-cap:
+          status: available
+          value: 300000
+          unit: USD/year
+          evidence: *a15
+        income-contribution-bands:
+          - fields:
+              from:
+                status: available
+                value: 0
+                unit: USD/year
+                evidence: *a15
+              rate:
+                status: available
+                value: 0
+                unit: percent
+                evidence: *a15
+          - fields:
+              from:
+                status: available
+                value: 8000
+                unit: USD/year
+                evidence: *a15
+              rate:
+                status: available
+                value: 4
+                unit: percent
+                evidence: *a15
+          - fields:
+              from:
+                status: available
+                value: 12000
+                unit: USD/year
+                evidence: *a15
+              rate:
+                status: available
+                value: 6.5
+                unit: percent
+                evidence: *a15
+          - fields:
+              from:
+                status: available
+                value: 16000
+                unit: USD/year
+                evidence: *a15
+              rate:
+                status: available
+                value: 9
+                unit: percent
+                evidence: *a15
+        unknown-asset-eligibility-default: false
+        default-policy: Conservatively ineligible where asset facts are unavailable. Program reduces bill; avoid
+          subtracting twice if using actual net property bill or ACS effective owner rate.
+        minimum-credit:
+          status: available
+          value: 1
+          unit: USD/year
+          evidence:
+            sources:
+              - p6c-sa-md-owner-statute
+            vintage: "2026"
+            basis: published
+            estimated: false
+    - id: md-renters-credit
+      program: md-renters-credit-v1
+      stage: housing-credit
+      effective: *a16
+      evidence: *a15
+      filingStatuses: *a17
+      params:
+        maximum:
+          status: available
+          value: 1000
+          unit: USD/year
+          evidence: *a15
+        rent-property-tax-percent:
+          status: available
+          value: 15
+          unit: percent
+          evidence: *a15
+        unknown-subsidy-eligibility-default: false
+        under-sixty-eligibility: Dependent under18 in household and prior-year household income under applicable
+          poverty guideline; not public/subsidized housing; additional tests in application.
+        default-policy: "Gross ACS rent is a proxy and may contain utilities. No rent/subsidy/asset breakdown:
+          conservatively assume not eligible until supported; max is not automatic credit."
+        minimum-age:
+          status: available
+          value: 60
+          unit: years
+          evidence: &a18
+            sources: &a19
+              - p6c-sa-md-renter-application
+            vintage: "2026"
+            basis: published
+            estimated: false
+        dependent-age-under:
+          status: available
+          value: 18
+          unit: years
+          evidence: *a18
+        minimum-rental-months:
+          status: available
+          value: 6
+          unit: months
+          evidence: *a18
+        eligibility-age-lookback:
+          status: available
+          value: 1
+          unit: years
+          evidence: *a18
+        income-first-person:
+          status: available
+          value: 15650
+          unit: USD/year
+          evidence:
+            sources: *a19
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Chart 2 two-person amount 21150 minus increment 5500 = 15650; linear intercept only, not a
+              published one-person entitlement.
+        income-additional-person:
+          status: available
+          value: 5500
+          unit: USD/year
+          evidence:
+            sources: *a19
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Chart 2 three-person amount 26650 minus two-person amount 21150 = 5500; the same increment
+              reproduces every published household size through nine.
+        income-contribution-bands:
+          - fields:
+              from:
+                status: available
+                value: 0
+                unit: USD/year
+                evidence: &a20
+                  sources:
+                    - p4-sa-md-renter-credit
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              rate:
+                status: available
+                value: 0
+                unit: percent
+                evidence: *a20
+          - fields:
+              from:
+                status: available
+                value: 4000
+                unit: USD/year
+                evidence: *a20
+              rate:
+                status: available
+                value: 2.5
+                unit: percent
+                evidence: *a20
+          - fields:
+              from:
+                status: available
+                value: 8000
+                unit: USD/year
+                evidence: *a20
+              rate:
+                status: available
+                value: 5.5
+                unit: percent
+                evidence: *a20
+        minimum-credit:
+          status: available
+          value: 1
+          unit: USD/year
+          evidence:
+            sources:
+              - p6c-sa-md-renter-statute
+            vintage: "2026"
+            basis: published
+            estimated: false
+localIncome:
+  status: inapplicable
+  reason: DC is one state-equivalent jurisdiction; separate county/city income components do not apply.
+  evidence:
+    sources:
+      - p4-sa-dc-income-law
+    vintage: "2026"
+    basis: published
+    estimated: false
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 7952609200 / 871583103600; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.009124326948460134
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD/month
+    value: 1822
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

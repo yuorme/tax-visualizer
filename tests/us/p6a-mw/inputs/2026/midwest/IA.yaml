@@ -1,0 +1,135 @@
+jurisdiction: US-IA
+name: Iowa
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: ia-base
+        program: federal-taxable-income-with-iowa-adjustments
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a1
+          sources:
+            - p4-mw-ia-book
+            - p4-mw-ia-alternate
+            - p4-mw-ia-reduction
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Final 2025 annual-return rules carried forward to 2026; ordinary under-65 wage household, no
+            special education, adoption or volunteer facts. Federal rolling conformity and annual federal
+            deduction election retained.
+        params:
+          starting-point: federal-taxable-income
+          section125: follows-federal-w2
+          traditional401k: follows-federal-w2
+          deduction-election: Follow federal standard/itemized election and federal taxable income. Reconstruct negative
+            federal taxable income before flooring, as directed for IA line 2. No separate Iowa standard
+            deduction; 2026 withholding deductions are not annual-return deductions.
+          additional-health-deduction: Iowa Code 422.7(18) separate after-tax health-insurance deduction requires age 65
+            or older. All supported adults are under 65, so no separate premium subtraction, regardless
+            Section 125 or after-tax election. Federal itemized medical treatment is retained through federal
+            taxable income.
+          low-income-threshold:
+            fields:
+              single:
+                status: available
+                value: 9000
+                unit: USD/year
+                evidence: *a1
+              head-of-household:
+                status: available
+                value: 13500
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 13500
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 13500
+                unit: USD/year
+                evidence: *a1
+          low-income-base: Iowa taxable income plus federal deductions actually included, personal exemption, QBI and
+            relevant NOL/lump-sum additions. For ordinary wages this is net income before the federal
+            standard/itemized deduction. Married separately tests both spouses combined. Low-income exemption
+            does not block refundable EITC.
+          additional-health-deduction-minimum-age:
+            status: available
+            value: 65
+            unit: years
+            evidence:
+              sources:
+                - p4-mw-r1-ia-health-law
+              vintage: "2026"
+              basis: published
+              estimated: false
+  schedule: &a2
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a2
+  federalSubtraction: *a2
+employeePayroll: *a2
+housingCredits: *a2
+localIncome: *a2
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  gasoline: *a2
