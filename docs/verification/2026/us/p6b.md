@@ -431,6 +431,13 @@ the complete-total alternative, explicit zero and the boundary where known state
 All four golden files, including every existing input, expectation and tolerance, remain unchanged.
 The senior-deduction line citation is qualified by publication year; its tax treatment is unchanged.
 
+Round 6 reuses `co-state-tax-and-deduction-overlap` ($44,000 additions, $10,000 known state tax), removing only
+`highIncomeDeductionAddback`. The new regression requires incomplete coverage with that field named in the gap.
+In a temporary copy, weakening the guard to accept any positive state-tax component fails this assertion:
+it returns complete with a $333,900 AMT base and $11,586 tentative tax. The temporary source was restored and
+removed; working-tree source and all existing expectations remain unchanged. All four round-5 tests pass with
+the original guard. Final validation uses Node 26 `npm run check` after this note.
+
 [ca]: https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf
 [ny]: https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf
 [ct]: https://portal.ct.gov/-/media/drs/forms/2025/income/ct1040es-flat0126.pdf

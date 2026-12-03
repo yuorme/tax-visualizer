@@ -49,6 +49,19 @@ test("round 5: Colorado state-itemized remaining additions accept an explicit ze
   }
 });
 
+test("round 5: Colorado partial state-tax addback still requires the missing high-income component", () => {
+  const fixtures: { cases: Fixture[] } = read("round4-golden.json");
+  const fixture = fixtures.cases.find(f => f.id === "co-state-tax-and-deduction-overlap");
+  assert.ok(fixture);
+  const input = inputFor(fixture);
+  const lines = { ...input.base.returnLines };
+  delete lines.highIncomeDeductionAddback;
+  input.base.returnLines = lines;
+  const result = calculator(input);
+  assert.equal(result.status, "incomplete", JSON.stringify(result));
+  if (result.status === "incomplete") assert.match(result.gaps[0].reason, /highIncomeDeductionAddback/);
+});
+
 test("round 5: Colorado needs no high-income component when the known state-tax addback exhausts additions", () => {
   const input = inputFor({
     id: "co-state-tax-exhausts-additions",
