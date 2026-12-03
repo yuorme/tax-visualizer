@@ -110,17 +110,16 @@ export function dualScheduleTax(p: Program, input: ScheduleInput): Amounts {
   const income = round(rawIncome);
   const agi = round(input.base.adjustedGrossIncome);
   const width = number(params["annual-table-band-width"]);
-  const evaluated = income <= number(params["annual-table-exact-above"]) ? midpoint(income, width) : income;
+  const evaluated = rawIncome < number(params["annual-table-exact-from"]) ? midpoint(rawIncome, width) : income;
   const high = rawIncome >= number(params["high-income-table-from"]);
   let tax = round(bracketTax(high ? params["high-income-brackets"] : params["regular-brackets"], evaluated));
   let recapture = 0;
-  const upperRegular = fields(params["regular-upper-bracket"]);
-  if (!high && rawIncome >= number(upperRegular.from)) {
-    // The published upper regular bracket supersedes the provisional annual-table midpoint in this range.
-    tax = round(
-      number(upperRegular["base-tax"]) + (rawIncome - number(upperRegular["excess-over"])) * rate(upperRegular.rate),
-      2,
-    );
+  const publishedRegular = rows(params["regular-published-rows"]);
+  if (!high && rawIncome >= number(params["regular-published-from"])) {
+    const row = publishedRegular.find(row => rawIncome >= number(row.from) && rawIncome <= number(row.through));
+    if (!row) throw new ScheduleGap("No published regular-schedule row");
+    // Adjoining published rows supersede the provisional annual-table midpoint throughout their ranges.
+    tax = round(number(row["base-tax"]) + (rawIncome - number(row["excess-over"])) * rate(row.rate), 2);
   }
   if (
     rawIncome >= number(params["high-income-table-from"]) &&
@@ -171,26 +170,70 @@ export function alternativeTax(p: Program, input: ScheduleInput, regular: number
   return Math.min(regular, Math.max(0, input.base.adjustedGrossIncome - number(params.exclusion)) * rate(params.rate));
 }
 
+function duplicateComponent(lines: Readonly<Record<string, number>>, key: string, total: number): number {
+  const amount = returnLine(lines, key);
+  if (amount < 0 || amount > total) throw new ScheduleGap(`${key} must be between zero and its state adjustment`);
+  return amount;
+}
+
+function coloradoDuplicateAdditions(input: ScheduleInput, federalIncome: number): number {
+  const lines = input.base.returnLines;
+  if (lines.federalAmtDuplicateAdditions !== undefined)
+    return duplicateComponent(lines, "federalAmtDuplicateAdditions", input.base.additions);
+  const stateTax =
+    lines.stateIncomeTaxAddback !== undefined ||
+    (input.elections.federal === "itemized-income-tax" && input.base.additions !== 0)
+      ? duplicateComponent(lines, "stateIncomeTaxAddback", input.base.additions)
+      : 0;
+  if (
+    input.elections.federal === "itemized-sales-tax" &&
+    input.base.additions !== 0 &&
+    lines.highIncomeDeductionAddback === undefined
+  ) {
+    throw new ScheduleGap("Missing highIncomeDeductionAddback or complete federalAmtDuplicateAdditions");
+  }
+  if (lines.highIncomeDeductionAddback !== undefined) {
+    const highIncome = duplicateComponent(lines, "highIncomeDeductionAddback", input.base.additions - stateTax);
+    if (highIncome === 0) return stateTax;
+    // P6a starts from federal taxable income, then applies the separately reported state modifications.
+    const federalTaxable = input.base.taxableIncome - input.base.additions + input.base.subtractions;
+    // A zero federal line can conceal a negative unfloored line; require that fact rather than invent overlap.
+    const unfloored =
+      lines.federalUnflooredTaxableIncome !== undefined || federalTaxable <= 0
+        ? returnLine(lines, "federalUnflooredTaxableIncome")
+        : federalTaxable;
+    const restored = Math.max(0, federalIncome - unfloored - stateTax);
+    return stateTax + Math.min(highIncome, restored);
+  }
+  // Legacy isolated stage inputs identify the standard component directly, without a high-income component.
+  return (
+    stateTax +
+    (input.elections.federal === "standard" && input.base.additions !== 0
+      ? duplicateComponent(lines, "standardDeductionAddback", input.base.additions - stateTax)
+      : 0)
+  );
+}
+
 export function minimumTax(p: Program, input: ScheduleInput, regular: number) {
   const params = p.params;
   const lines = input.base.returnLines;
   if (p.program === "co-alternative-minimum-tax") {
     const federalIncome = returnLine(lines, "federalAlternativeMinimumTaxableIncome");
     const exemption = returnLine(lines, "federalAmtExemption");
-    // Ordinary wage returns have no state income-tax refunds. If a state-tax addback is present, P6a identifies it.
-    const stateTaxAddback =
-      lines.stateIncomeTaxAddback !== undefined ||
-      (input.elections.federal === "itemized-income-tax" && input.base.additions !== 0)
-        ? returnLine(lines, "stateIncomeTaxAddback")
-        : 0;
-    // Federal AMTI already restores the entire standard deduction. Keep only other Colorado additions.
-    const standardAddback =
-      input.elections.federal === "standard" && input.base.additions !== 0
-        ? returnLine(lines, "standardDeductionAddback")
+    const duplicateAdditions = coloradoDuplicateAdditions(input, federalIncome);
+    // Refunds and other federally removed income must not be subtracted twice. Ordinary wages have none.
+    const duplicateSubtractions =
+      lines.federalAmtDuplicateSubtractions !== undefined
+        ? duplicateComponent(lines, "federalAmtDuplicateSubtractions", input.base.subtractions)
         : 0;
     const income = Math.max(
       0,
-      federalIncome - exemption + input.base.additions - stateTaxAddback - standardAddback - input.base.subtractions,
+      federalIncome -
+        exemption +
+        input.base.additions -
+        duplicateAdditions -
+        input.base.subtractions +
+        duplicateSubtractions,
     );
     const tentative = round(income * rate(params.rate));
     return { income, exemption, tentative, additional: Math.max(0, tentative - regular) };

@@ -236,7 +236,7 @@
       "sourcePath": "data/us/2026/south-central/AR.yaml",
       "sourceSha256": "e4dcd6fb3c6f87b88d2537b2749e24028677d67280158f579cc4a2b461c8cd60",
       "selection": "incomeTax.schedule",
-      "selectionSha256": "c15d694f2de1381805c4fac32729ace91a8f3d8f964dddf17efc353b126f2d14",
+      "selectionSha256": "2bb5d63d87a67831a98d7ea8eb6a9608160565ce4094685aa47485af93cb8331",
       "target": "2026/south-central/AR.yaml",
       "sourceIndexPath": "tests/us/p4-sc/sources.yaml",
       "sourceIds": [
@@ -742,7 +742,7 @@
       "pdfSha256": "724b350ba495c54a21299ee57aa68c1038a0c0809011940a04a38eb4896002db",
       "pages": "2–3",
       "rowCount": 29,
-      "method": "Direct published band endpoints and taxes; preserve supplied adjustment amounts for component reporting. Round 3 adds the published upper regular bracket (from 80001, excess over 80000.99, base tax 2591, rate 3.7%) to select the raw-income side consistently and replace the provisional midpoint in that band."
+      "method": "Direct published adjustment-band endpoints/taxes plus adjoining regular rows from 70000 through 94700.99 (AR1000ES page 2). Preserve upstream estimated schedules elsewhere. Raw income selects provisional bands; use the published 100000 inclusive handoff for the retained exact high-schedule approximation. Round 4 replaces the single regular-upper-bracket field with regular-published-rows and annual-table-exact-above with annual-table-exact-from; upstream hashes remain unchanged."
     },
     {
       "target": "2026/west/HI.yaml",

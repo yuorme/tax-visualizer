@@ -39,7 +39,7 @@ alone still return the superseded WI/MN estimates and incomplete AR/HI/ID covera
 | --- | --- |
 | Midwest WI | 1,002 final resident rows, all filing columns and independent $100,000 cutoff |
 | Midwest MN | 901 draft resident rows, all filing columns, $90,000 cutoff/descriptions and draft estimate evidence |
-| South Central AR | 29 adjustment-band rows/bounds and round-3 published upper regular bracket, with source evidence |
+| South Central AR | 29 adjustment bands, two adjoining regular rows from $70,000 and independent range/handoff bounds |
 | West HI | Explicit $100,000 table cutoff independent of surviving rows |
 | West ID | Derived under-65 wage-only filing thresholds and ordinary nonexempt-filer assumption |
 
@@ -54,7 +54,7 @@ the full annual reference suite and Tax Foundation reconciliation required by th
 
 ## Independent expectations
 
-The three P6b golden files contain 217 cases: 212 numeric cases and five missing-input guard cases, with 448
+The four P6b golden files contain 234 cases: 227 numeric cases and seven missing-input guard cases, with 548
 expected numeric fields including AMT and credit-order return lines. Expectations are handwritten publisher
 cases and arithmetic, never a capture of this engine. The inventory contains 56 distinct program IDs across
 110 pinned program records. Each case includes its calculation. Golden files outside P6b are unchanged.
@@ -69,6 +69,10 @@ Round 3 adds ten cases / 49 numeric fields in `round3-golden.json` and four cred
 existing positive CO/CT vectors. The only changed existing amounts in this round are the $94,700 AR case's
 schedule and total: $3,139 → $3,134.86. The published upper regular bracket replaces its provisional midpoint;
 the two round-2 corrections ($3,136 at $94,800 and $3,519 at $97,600) stand. No other expected amount changes.
+
+Round 4 adds 17 cases / 100 numeric fields in `round4-golden.json`: five AR transition cases and twelve CO
+cases, including two missing-input guards. **Every existing golden input, expectation and tolerance is unchanged
+from `0810a6d`.** New expectations use published rows or independent calculations; no golden capture is used.
 
 The following sources were checked directly, alongside the pinned collector source indexes:
 
@@ -110,9 +114,32 @@ The following sources were checked directly, alongside the pinned collector sour
   one cent higher the first adjustment band gives $3,136. At $94,700 the calculation is $3,134.86337,
   rounded to cents $3,134.86; this explains the additional baseline correction. At the upper bracket's entry,
   $80,001 gives $2,591.00037 → $2,591.00. Amounts and raw bounds come from the fixture's sourced
-  `regular-upper-bracket`; the provisional midpoint remains only outside the supplemented published bands.
+  `regular-published-rows`; the provisional midpoint remains outside the supplemented published bands.
   An itemized AGI $14,644 / taxable $12,144 case must bypass low-income tax $29: ordinary midpoint $12,150
   gives $5,600 × 2% + $950 × 3% = $140.50, rounded to $141.
+- **Round-4 AR transition audit:** the adjoining [AR1000ES page 2][ar-es] row begins at $70,000 and gives
+  $2,221 + 3.7% of excess over $69,999.99. At $80,000, tax is $2,591.00037 → **$2,591.00**, matching the
+  existing $80,001 case. At $80,000.99 the preceding row gives $2,591.037 → $2,591.04; the source itself
+  resets to $2,591.00 at $80,001. Preserve that published four-cent difference rather than invent continuity.
+  The prior single-row supplement is replaced by two complete adjoining rows, with an independent $70,000
+  lower bound so deleting either row returns incomplete instead of restoring the provisional midpoint.
+  Raw income now selects provisional $100 bands: $69,999.99 uses $69,950, not $70,050. Its independently
+  summed tax is $112 + $144 + $353.60 + $43,550 × 3.7% = $2,220.95 → $2,221, matching the new $70,000 row.
+  All other ordinary bracket entries ($5,600, $11,200, $16,000, $26,400), published worksheet splits
+  ($30,000, $40,000, $50,000, $60,000), and $94,701/$97,601 were checked on both sides. The remaining lower
+  estimates step upward; $94,701 and $97,601 reproduce the published adjustment transition amounts.
+  The source switches to its exact schedule at **$100,000**, so the retained provisional high schedule now
+  does likewise: $4,700 × 2% + $95,300 × 3.7% = $3,620.10 → $3,620. This removes the old $3,622 midpoint
+  at equality and its $2 fall at $100,001; the existing $100,001 expectation stays $3,620.
+  A full ES replacement remains outside this fix under the instruction to preserve other expectations:
+  the published $100,000 base is $3,618 and its $100,001 result is $3,618.04, versus the retained estimated
+  $3,620; at $12,144 the ES row gives $139.32 versus the retained provisional $141 midpoint. The estimates
+  remain explicitly provisional. Integration must reconcile them before claiming final resident-table accuracy.
+  All five low-income eligibility exits were checked using the sourced $2,470 per-person standard deduction.
+  Four rise to ordinary tax. The carried joint/two-dependent table instead ends at AGI $36,100 with $790;
+  at $36,101, taxable $31,161 uses midpoint $31,150 and gives $112 + $144 + $353.60 + $4,750 × 3.7%
+  = $785.35 → $785. This separate **$5 carried-data estimate gap** also requires collector reconciliation;
+  the table and its existing golden expectations remain unchanged. It is not a published-row selection error.
 - [WI final 2026 Form 1, pages 38–43][wi] supplies 1,002 contiguous table rows and four filing-status columns.
   Taxable $1,000 gives $37 for each status; the publisher's joint Smith $28,653 example gives $1,079.
   The same $28,600–$28,700 row gives **$1,125 for HOH**, which uses the single column, versus joint $1,079
@@ -207,9 +234,9 @@ $383,900 after the $16,100 standard deduction. The [2026 CO deduction limit][co]
 addback is $15,100 and the regular base is $399,000; 4.4% gives **$17,556**. For AMT exclude that duplicate
 addback: $400,000 - $90,100 = **$309,900**, times 3.47% = $10,753.53 → **$10,754** tentative, additional zero.
 Both returned AMT income and tentative-tax lines are asserted. P6a/integration must supply
-`standardDeductionAddback` whenever standard-election state additions are nonzero, explicitly zero when all
-additions are unrelated. A missing/nonfinite component is incomplete, just like `stateIncomeTaxAddback` for
-itemized-income-tax additions. These are state-base components, separate from the federal forwarding in #472.
+the existing state-base components `highIncomeDeductionAddback` and `stateIncomeTaxAddback`, explicitly zero
+when absent. The earlier isolated vectors retain `standardDeductionAddback` as an explicit legacy component.
+A missing/nonfinite required component remains incomplete. These state facts are separate from #472 forwarding.
 
 Two isolated worksheet regressions retain a nonzero net state modification. The itemized case is $141,100
 less $90,100 exemption, plus $3,000 additions, less $500 duplicate state-tax addback and $1,000 subtraction:
@@ -219,6 +246,74 @@ tentative, less provisional $440 regular = **$1,382** additional. Dropping net a
 The retained **sub-$50,000 CO regular formula is provisional**: the [latest published resident table][co-table],
 page 34, gives **$438 at $10,000**, versus the formula's $440. The isolated positive vectors preserve existing
 expectations under that explicitly provisional regular-tax assumption; they do not claim resident-table accuracy.
+
+### Round-4 Colorado overlap audit
+
+The ordinary CO producer was inspected at West P6a commit `f1668121da133718febe295479824385ad189025`
+(`src/us/engine/state/base/regions/w/taxable.ts`). It separates state-income-tax addback, high-income deduction
+addback and charitable subtraction. P6b leaves their base computation with P6a. For ordinary wage returns,
+undo state additions/subtractions to recover positive federal taxable income, then compare it with forwarded
+federal AMTI. After excluding the separately counted state-tax component, cap the remaining duplicate at the
+identified high-income deduction addback. This retains unrelated additions and state subtractions.
+
+The reviewer's **$400,000 wages / $25,000 property-only deduction** gives federal taxable $375,000 and AMTI
+$400,000 ([Form 6251 line 2a][irs-6251]). The state high-income deduction addback is $24,000, regular taxable
+$399,000 and regular tax $17,556. Federal restoration $25,000 covers the entire $24,000 state component:
+AMT base **$400,000 - $90,100 = $309,900**; tentative **$10,753.53 → $10,754**. New goldens assert both returned
+lines under income-tax and sales-tax itemized elections, with explicit zero elected state income tax.
+
+| Adjustment checked | Federal AMTI treatment and P6b consequence |
+| --- | --- |
+| Standard deduction | Restored federally; exclude overlapping high-income addback, preserving cash charity |
+| State/local income, sales and real-property taxes | Restored by line 2a; exclude only their overlap with state addbacks |
+| Eligible mortgage, medical, cash charitable deductions | Retained in P5 AMTI; their state deduction-limit addback remains |
+| Section 68 limitation | Ignored for AMT under [26 USC 56(b)(1)(E)][usc-56]; use the net federal restoration |
+| Nonitemizer cash charity / state charitable subtraction | P5 retains cash charity; keep the separately supplied state subtraction |
+| State-income-tax refunds | Federally removed by line 2b; exclude duplicate state subtraction |
+| Government interest | Keep state subtraction if still in AMTI; omit any component already federally removed |
+| Private-activity bond interest | A line-2g federal preference can duplicate a state addition; use an explicit complete total |
+| Overtime / tips / enhanced senior deduction | Line 1a removes only Schedule 1-A line 37 (seniors), not all of Schedule 1-A |
+| QBI, NOL, business expenses/depreciation and other preferences | Require their own AMT facts; absent from ordinary wage scope |
+
+[IRS Form 6251 and its instructions][irs-6251-instructions] identify the refund, interest and other federal
+adjustments. Overtime deductions, if separately modeled, remain in AMTI and their CO addback therefore remains;
+tips have no CO addback. The enhanced senior deduction is restored federally but is outside this under-65 path.
+Other statutory CO additions (including savings-account recaptures) and subtractions remain as supplied unless
+the producer identifies a duplicate. This audit does not add nonwage income or eligibility formulas to P6b.
+
+Independent distinguishing calculations:
+
+- With $25,000 property and $10,000 eligible mortgage, federal taxable is $365,000 and AMTI $390,000.
+  Exclude $25,000 of the $34,000 high-income addback, retaining $9,000: AMT income $308,900 and tentative
+  $10,718.83 → **$10,719**. If all $35,000 deductions are retained mortgage/medical/charity instead, AMTI is
+  $365,000 and no addback overlaps; $365,000 - $90,100 + $34,000 again gives $308,900. Removing all itemized
+  additions would fail both the retention and partial-overlap assertions.
+- Add $10,000 state income tax to the property/mortgage vector. Federal taxable becomes $355,000, AMTI stays
+  $390,000, and CO identifies $10,000 state-tax plus $34,000 high-income additions. Exclude $10,000 once,
+  then min($34,000, $35,000 - $10,000) = $25,000. Total duplicate is $35,000; AMT income remains $308,900.
+- A worksheet-only limitation vector uses $35,000 pre-limitation deductions less a supplied $1,000 section-68
+  reduction. Regular deduction $34,000 / high-income addback $33,000 and AMTI $390,000 give net restoration
+  $24,000. Retaining the other $9,000 again yields $308,900. It tests the state seam, not a complete P5 return.
+- An unrelated $2,000 addition and $500 subtraction must survive: $390,000 - $90,100 + $36,000 - $25,000
+  - $500 = $310,400; tentative **$10,770.88 → $10,771**. A standard-election stage vector retains $1,000 federal
+  cash charity and a separate $500 state subtraction: $399,000 - $90,100 - $500 = $308,400; tentative $10,701.
+  That isolated vector tests supplied components, not eligibility for a combined charitable claim.
+- A refund-only stage vector has $1,500 state subtractions, including $1,000 already removed federally:
+  $141,100 - $90,100 - $1,500 + $1,000 = $50,500, tentative **$1,752**, additional $1,312 over provisional $440.
+
+For other or ambiguous adjustments, optional `federalAmtDuplicateAdditions` and
+`federalAmtDuplicateSubtractions` specify **complete, nonoverlapping totals** already reflected federally.
+An additions total includes state-tax/standard/high-income overlap and replaces the component calculation;
+it is never added to those components again. Each total must be finite and between zero and its state total.
+The refund case locks the subtraction sign. Ordinary wage returns have no refund/bond/preference components;
+future producers must identify them before extending coverage. Itemized-sales-tax additions require either
+the high-income component (explicitly zero if unrelated) or a complete duplicate total.
+
+If the recovered federal taxable line is zero, it may hide a negative raw line. Require
+`federalUnflooredTaxableIncome` or a complete duplicate total rather than assuming the floor is the raw amount.
+The isolated negative-line vector has raw -$50,000, federal AMTI $100,000 and $449,000 state additions:
+overlap $150,000, AMT income $308,900 and tentative $10,719. It does not validate P6a's own clipping arithmetic.
+All these state-base facts remain with P6a/integration; no producer, contract or federal-forwarding edit is made.
 
 [CT-6251][ct-amt] requires positive federal AMT; explicit zero therefore proves zero CT AMT without AMTI/TMT.
 For modeled wages without CT AMTI modifications, tentative CT tax is the smaller of 19% of federal tentative
@@ -249,7 +344,7 @@ missing versus zero. The first is already forwarded by P6a and now also drives V
 | `federalAmtExemption` | `additionalLines.amtExemption` | CO |
 | `federalTentativeMinimumTax` | `additionalLines.tentativeMinimumTax` | CT |
 
-The CA deduction lines and conditional CO state-tax/standard-deduction components above are state-base facts,
+The CA deduction lines and conditional CO adjustment/overlap components above are state-base facts,
 not additional federal forwarding fields. Issue #472 owns forwarding the missing federal facts through P6a;
 that producer is unchanged here.
 
@@ -320,6 +415,12 @@ missing CO state-tax addback accepted as zero, and CT recapture omitted from the
 failed the intended assertion; source was restored after every run. Existing installed dependencies match all
 exact lockfile pins (`npm ls --depth=0`); no dependency reinstall or golden capture was needed in this round.
 
+Round 4 reproduced both requested failures before the fix: CO AMT income $333,900 instead of $309,900 and
+AR tax $2,595 instead of $2,591 at $80,000. The nine new targeted tests and seventeen new goldens cover both
+reported cases, other CO adjustment classes, missing/invalid overlap facts, raw AR bands, remaining schedule
+transitions and missing adjoining rows. No earlier input, expected amount, assertion or tolerance is changed.
+Final validation uses Node 26 `npm run check` after all edits, including this note.
+
 [ca]: https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf
 [ny]: https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf
 [ct]: https://portal.ct.gov/-/media/drs/forms/2025/income/ct1040es-flat0126.pdf
@@ -340,6 +441,9 @@ exact lockfile pins (`npm ls --depth=0`); no dependency reinstall or golden capt
 [co-amt]: https://tax.colorado.gov/sites/default/files/documents/DR0104AMT_2025.pdf
 [co-return]: https://tax.colorado.gov/sites/default/files/documents/DR0104_2025.pdf
 [co-table]: https://tax.colorado.gov/sites/default/files/documents/Book104_2025.pdf
+[irs-6251]: https://www.irs.gov/pub/irs-pdf/f6251.pdf
+[irs-6251-instructions]: https://www.irs.gov/instructions/i6251
+[usc-56]: https://uscode.house.gov/us/usc/t26/subtitleA-chapter1-subchapterA-partVI.html
 [ct-return]: https://portal.ct.gov/-/media/drs/forms/2025/income/ct-1040_1225.pdf
 [ct-amt]: https://portal.ct.gov/-/media/drs/forms/2025/income/ct-6251_1225.pdf
 [id]: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf

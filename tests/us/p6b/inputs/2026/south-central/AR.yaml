@@ -104,33 +104,37 @@ incomeTax:
                   value: 3.7
                   unit: percent
                   evidence: *a1
-          regular-upper-bracket:
-            fields:
-              from:
-                status: available
-                value: 80001
-                unit: USD/year
-                evidence: &upperRegularEvidence
-                  sources:
-                    - p6b-ar-es-2026
-                  vintage: "2026"
-                  basis: published
-                  estimated: false
-              excess-over:
-                status: available
-                value: 80000.99
-                unit: USD/year
-                evidence: *upperRegularEvidence
-              base-tax:
-                status: available
-                value: 2591
-                unit: USD/year
-                evidence: *upperRegularEvidence
-              rate:
-                status: available
-                value: 3.7
-                unit: percent
-                evidence: *upperRegularEvidence
+          regular-published-from:
+            status: available
+            value: 70000
+            unit: USD/year
+            evidence:
+              sources: [p6b-ar-es-2026]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          regular-published-rows:
+            - fields:
+                from:
+                  status: available
+                  value: 70000
+                  unit: USD/year
+                  evidence: &upperRegularEvidence
+                    sources:
+                      - p6b-ar-es-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                through: { status: available, value: 80000.99, unit: USD/year, evidence: *upperRegularEvidence }
+                excess-over: { status: available, value: 69999.99, unit: USD/year, evidence: *upperRegularEvidence }
+                base-tax: { status: available, value: 2221, unit: USD/year, evidence: *upperRegularEvidence }
+                rate: { status: available, value: 3.7, unit: percent, evidence: *upperRegularEvidence }
+            - fields:
+                from: { status: available, value: 80001, unit: USD/year, evidence: *upperRegularEvidence }
+                through: { status: available, value: 94700.99, unit: USD/year, evidence: *upperRegularEvidence }
+                excess-over: { status: available, value: 80000.99, unit: USD/year, evidence: *upperRegularEvidence }
+                base-tax: { status: available, value: 2591, unit: USD/year, evidence: *upperRegularEvidence }
+                rate: { status: available, value: 3.7, unit: percent, evidence: *upperRegularEvidence }
           high-income-brackets:
             - fields:
                 from:
@@ -630,7 +634,8 @@ incomeTax:
                   unit: USD/year
                   evidence: *a3
           whole-dollar-income: true
-          rounding: nearest-whole-dollar; annual table bands $100 below $100,001
+          rounding: Raw income selects annual bands below $100,000; published regular/adjustment rows supersede
+            provisional midpoints within their bounds. Exact fallback at/above $100,000 retains the collector schedule.
           annual-table-band-width:
             status: available
             value: 100
@@ -641,11 +646,11 @@ incomeTax:
               vintage: "2026"
               basis: published
               estimated: false
-          annual-table-exact-above:
+          annual-table-exact-from:
             status: available
             value: 100000
             unit: USD/year
-            evidence: *a4
+            evidence: *upperRegularEvidence
           low-income-tables:
             - fields:
                 group: single
