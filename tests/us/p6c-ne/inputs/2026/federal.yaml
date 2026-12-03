@@ -1,0 +1,671 @@
+year: 2026
+incomeTax:
+  status: available
+  programs:
+    - id: federal-eitc
+      program: us-federal-eitc-v1
+      stage: federal-income
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-fed-irs-inflation
+          - p4-fed-usc-32
+          - p4-fed-irs-eitc-eligibility
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: &a2
+        - single
+        - head-of-household
+        - married-filing-jointly
+      params:
+        investment-income-ceiling:
+          status: available
+          value: 12200
+          unit: USD/year
+          evidence: &a1
+            sources:
+              - p4-fed-irs-inflation
+            vintage: "2026"
+            basis: published
+            estimated: false
+        childless-minimum-age:
+          status: available
+          value: 25
+          unit: years
+          evidence:
+            sources:
+              - p4-fed-usc-32
+            vintage: "2026"
+            basis: published
+            estimated: false
+        childless-maximum-age-exclusive:
+          status: available
+          value: 65
+          unit: years
+          evidence:
+            sources:
+              - p4-fed-usc-32
+            vintage: "2026"
+            basis: published
+            estimated: false
+        joint-childless-age-test: At least one spouse meets the age requirement.
+        income-test: Apply both AGI and earned-income tests; credit uses the greater amount in the phaseout.
+        earned-income-base: Income-tax wages after qualifying Section 125 premiums and traditional 401(k) deferrals;
+          designated Roth deferrals remain included.
+        refundability: refundable
+        identification:
+          fields:
+            single-filer: qualifying-ssn
+            joint-filers: each-qualifying-ssn
+            qualifying-child: qualifying-ssn
+            qualifying-ssn-definition: Valid for employment and issued on or before the return due date, including extensions.
+        categories:
+          - fields:
+              qualifying-children:
+                status: available
+                value: 0
+                unit: count
+                evidence:
+                  sources:
+                    - p4-fed-usc-32
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              children-comparison: equal
+              phase-in-rate:
+                status: available
+                value: 0.0765
+                unit: fraction
+                evidence:
+                  sources:
+                    - p4-fed-usc-32
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              phase-out-rate:
+                status: available
+                value: 0.0765
+                unit: fraction
+                evidence:
+                  sources:
+                    - p4-fed-usc-32
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              earned-income-at-maximum:
+                status: available
+                value: 8680
+                unit: USD/year
+                evidence: *a1
+              maximum-credit:
+                status: available
+                value: 664
+                unit: USD/year
+                evidence: *a1
+              phaseout-start:
+                fields:
+                  single:
+                    status: available
+                    value: 10860
+                    unit: USD/year
+                    evidence: *a1
+                  head-of-household:
+                    status: available
+                    value: 10860
+                    unit: USD/year
+                    evidence: *a1
+                  married-filing-jointly:
+                    status: available
+                    value: 18140
+                    unit: USD/year
+                    evidence: *a1
+              phaseout-complete:
+                fields:
+                  single:
+                    status: available
+                    value: 19540
+                    unit: USD/year
+                    evidence: *a1
+                  head-of-household:
+                    status: available
+                    value: 19540
+                    unit: USD/year
+                    evidence: *a1
+                  married-filing-jointly:
+                    status: available
+                    value: 26820
+                    unit: USD/year
+                    evidence: *a1
+          - fields:
+              qualifying-children:
+                status: available
+                value: 1
+                unit: count
+                evidence:
+                  sources:
+                    - p4-fed-usc-32
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              children-comparison: equal
+              phase-in-rate:
+                status: available
+                value: 0.34
+                unit: fraction
+                evidence:
+                  sources:
+                    - p4-fed-usc-32
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              phase-out-rate:
+                status: available
+                value: 0.1598
+                unit: fraction
+                evidence:
+                  sources:
+                    - p4-fed-usc-32
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              earned-income-at-maximum:
+                status: available
+                value: 13020
+                unit: USD/year
+                evidence: *a1
+              maximum-credit:
+                status: available
+                value: 4427
+                unit: USD/year
+                evidence: *a1
+              phaseout-start:
+                fields:
+                  single:
+                    status: available
+                    value: 23890
+                    unit: USD/year
+                    evidence: *a1
+                  head-of-household:
+                    status: available
+                    value: 23890
+                    unit: USD/year
+                    evidence: *a1
+                  married-filing-jointly:
+                    status: available
+                    value: 31160
+                    unit: USD/year
+                    evidence: *a1
+              phaseout-complete:
+                fields:
+                  single:
+                    status: available
+                    value: 51593
+                    unit: USD/year
+                    evidence: *a1
+                  head-of-household:
+                    status: available
+                    value: 51593
+                    unit: USD/year
+                    evidence: *a1
+                  married-filing-jointly:
+                    status: available
+                    value: 58863
+                    unit: USD/year
+                    evidence: *a1
+          - fields:
+              qualifying-children:
+                status: available
+                value: 2
+                unit: count
+                evidence:
+                  sources:
+                    - p4-fed-usc-32
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              children-comparison: equal
+              phase-in-rate:
+                status: available
+                value: 0.4
+                unit: fraction
+                evidence:
+                  sources:
+                    - p4-fed-usc-32
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              phase-out-rate:
+                status: available
+                value: 0.2106
+                unit: fraction
+                evidence:
+                  sources:
+                    - p4-fed-usc-32
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              earned-income-at-maximum:
+                status: available
+                value: 18290
+                unit: USD/year
+                evidence: *a1
+              maximum-credit:
+                status: available
+                value: 7316
+                unit: USD/year
+                evidence: *a1
+              phaseout-start:
+                fields:
+                  single:
+                    status: available
+                    value: 23890
+                    unit: USD/year
+                    evidence: *a1
+                  head-of-household:
+                    status: available
+                    value: 23890
+                    unit: USD/year
+                    evidence: *a1
+                  married-filing-jointly:
+                    status: available
+                    value: 31160
+                    unit: USD/year
+                    evidence: *a1
+              phaseout-complete:
+                fields:
+                  single:
+                    status: available
+                    value: 58629
+                    unit: USD/year
+                    evidence: *a1
+                  head-of-household:
+                    status: available
+                    value: 58629
+                    unit: USD/year
+                    evidence: *a1
+                  married-filing-jointly:
+                    status: available
+                    value: 65899
+                    unit: USD/year
+                    evidence: *a1
+          - fields:
+              qualifying-children:
+                status: available
+                value: 3
+                unit: count
+                evidence:
+                  sources:
+                    - p4-fed-usc-32
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              children-comparison: at-least
+              phase-in-rate:
+                status: available
+                value: 0.45
+                unit: fraction
+                evidence:
+                  sources:
+                    - p4-fed-usc-32
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              phase-out-rate:
+                status: available
+                value: 0.2106
+                unit: fraction
+                evidence:
+                  sources:
+                    - p4-fed-usc-32
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              earned-income-at-maximum:
+                status: available
+                value: 18290
+                unit: USD/year
+                evidence: *a1
+              maximum-credit:
+                status: available
+                value: 8231
+                unit: USD/year
+                evidence: *a1
+              phaseout-start:
+                fields:
+                  single:
+                    status: available
+                    value: 23890
+                    unit: USD/year
+                    evidence: *a1
+                  head-of-household:
+                    status: available
+                    value: 23890
+                    unit: USD/year
+                    evidence: *a1
+                  married-filing-jointly:
+                    status: available
+                    value: 31160
+                    unit: USD/year
+                    evidence: *a1
+              phaseout-complete:
+                fields:
+                  single:
+                    status: available
+                    value: 62974
+                    unit: USD/year
+                    evidence: *a1
+                  head-of-household:
+                    status: available
+                    value: 62974
+                    unit: USD/year
+                    evidence: *a1
+                  married-filing-jointly:
+                    status: available
+                    value: 70244
+                    unit: USD/year
+                    evidence: *a1
+    - id: federal-table-layout
+      program: us-federal-table-layout-v1
+      stage: federal-income
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a3
+        sources:
+          - p4-fed-irs-draft-tables
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Provisional layout and selected examples transcribed from the November 24, 2026 draft Form 1040
+          instructions, printed pages 53, 64 and 72-73; replace or verify against final 2026 instructions.
+          This is not a full lookup-table transcription.
+      filingStatuses: *a2
+      params:
+        regular-tax-table-income-ceiling-exclusive:
+          status: available
+          value: 100000
+          unit: USD/year
+          evidence: *a3
+        regular-tax-table-low-rows:
+          - fields:
+              income-from:
+                status: available
+                value: 0
+                unit: USD/year
+                evidence: *a3
+              income-through-exclusive:
+                status: available
+                value: 5
+                unit: USD/year
+                evidence: *a3
+              tax:
+                status: available
+                value: 0
+                unit: USD/year
+                evidence: *a3
+          - fields:
+              income-from:
+                status: available
+                value: 5
+                unit: USD/year
+                evidence: *a3
+              income-through-exclusive:
+                status: available
+                value: 15
+                unit: USD/year
+                evidence: *a3
+              tax:
+                status: available
+                value: 1
+                unit: USD/year
+                evidence: *a3
+          - fields:
+              income-from:
+                status: available
+                value: 15
+                unit: USD/year
+                evidence: *a3
+              income-through-exclusive:
+                status: available
+                value: 25
+                unit: USD/year
+                evidence: *a3
+              tax:
+                status: available
+                value: 2
+                unit: USD/year
+                evidence: *a3
+        regular-tax-table-bands:
+          - fields:
+              income-from:
+                status: available
+                value: 25
+                unit: USD/year
+                evidence: *a3
+              income-through-exclusive:
+                status: available
+                value: 3000
+                unit: USD/year
+                evidence: *a3
+              band-width:
+                status: available
+                value: 25
+                unit: USD/year
+                evidence: *a3
+          - fields:
+              income-from:
+                status: available
+                value: 3000
+                unit: USD/year
+                evidence: *a3
+              income-through-exclusive:
+                status: available
+                value: 100000
+                unit: USD/year
+                evidence: *a3
+              band-width:
+                status: available
+                value: 50
+                unit: USD/year
+                evidence: *a3
+        eitc-table-band-width:
+          status: available
+          value: 50
+          unit: USD/year
+          evidence: *a3
+        regular-tax-table-example:
+          fields:
+            filing-status: married-filing-jointly
+            income-from:
+              status: available
+              value: 25300
+              unit: USD/year
+              evidence: *a3
+            income-through-exclusive:
+              status: available
+              value: 25350
+              unit: USD/year
+              evidence: *a3
+            tax:
+              status: available
+              value: 2543
+              unit: USD/year
+              evidence: *a3
+        eitc-final-partial-row:
+          fields:
+            filing-status: married-filing-jointly
+            qualifying-children:
+              status: available
+              value: 3
+              unit: count
+              evidence: *a3
+            income-from:
+              status: available
+              value: 70200
+              unit: USD/year
+              evidence: *a3
+            income-through-exclusive:
+              status: available
+              value: 70244
+              unit: USD/year
+              evidence: *a3
+            credit:
+              status: available
+              value: 5
+              unit: USD/year
+              evidence: *a3
+            at-or-above-through: zero-credit
+        implementation-note: Layout and selected examples only. Use actual IRS table values or independently verify
+          any table-generation formula, including the final partial EITC rows and bracket-crossing rows;
+          continuous schedules alone do not equal filed-return lookup amounts.
+    - id: federal-retirement-deferrals
+      program: us-federal-retirement-deferrals-v1
+      stage: federal-income
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a4
+        sources:
+          - p4-fed-irs-retirement
+          - p4-fed-irs-catchup
+          - p4-fed-irs-401k-treatment
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a2
+      params:
+        elective-deferral-limit:
+          status: available
+          value: 24500
+          unit: USD/year
+          evidence: *a4
+        catch-up-minimum-age:
+          status: available
+          value: 50
+          unit: years
+          evidence: *a4
+        catch-up-limit:
+          status: available
+          value: 8000
+          unit: USD/year
+          evidence: *a4
+        higher-catch-up-minimum-age:
+          status: available
+          value: 60
+          unit: years
+          evidence: *a4
+        higher-catch-up-maximum-age:
+          status: available
+          value: 63
+          unit: years
+          evidence: *a4
+        higher-catch-up-limit:
+          status: available
+          value: 11250
+          unit: USD/year
+          evidence: *a4
+        roth-catch-up-wage-threshold:
+          status: available
+          value: 150000
+          unit: USD/year
+          evidence: *a4
+        roth-catch-up-test: Prior-calendar-year FICA wages from the plan sponsor strictly exceed the threshold.
+        combined-limit: Traditional plus Roth elective deferrals share the limit; catch-up is additional and cannot
+          exceed remaining compensation.
+        traditional-income-wage-treatment: excluded
+        traditional-fica-wage-treatment: included
+        roth-income-wage-treatment: included
+        roth-fica-wage-treatment: included
+    - id: federal-section125
+      program: us-federal-section125-v1
+      stage: federal-income
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a5
+        sources:
+          - p4-fed-irs-fringe
+          - p4-fed-irs-inflation
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a2
+      params:
+        qualifying-health-premium-income-wages: excluded
+        qualifying-health-premium-social-security-wages: excluded
+        qualifying-health-premium-medicare-wages: excluded
+        after-tax-health-premium-wages: included
+        premium-limit: Qualifying employee health insurance salary reductions limited to pay; the health FSA limit is
+          not a premium cap.
+        health-fsa-salary-reduction-limit:
+          status: available
+          value: 3400
+          unit: USD/year
+          evidence: *a5
+        health-fsa-maximum-carryover:
+          status: available
+          value: 680
+          unit: USD/year
+          evidence: *a5
+payroll: &a6
+  status: missing
+  reason: Outside the Northeast wage-base and EITC credit fixture
+gasoline: *a6
+defaults:
+  health:
+    singleAnnualPremium:
+      status: missing
+      reason: Outside the Northeast wage-base and EITC credit fixture
+      unit: USD/year
+    familyAnnualPremium:
+      status: missing
+      reason: Outside the Northeast wage-base and EITC credit fixture
+      unit: USD/year
+    payer: higher-gross-wages
+    treatment: section125
+    noWages: no-workplace-contribution
+  traditional401kAnnual:
+    status: available
+    value: 0
+    unit: USD/year
+    evidence: &a7
+      sources:
+        - p4-fed-model-defaults
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: "Approved US launch assumption: initialize voluntary traditional/Roth deferrals, eligible mortgage
+        interest, charitable gifts and unreimbursed medical expenses at zero; zero is a user-editable model
+        starting value, not a statutory limit or survey finding."
+  roth401kAnnual:
+    status: available
+    value: 0
+    unit: USD/year
+    evidence: *a7
+  annualMortgageInterest:
+    status: missing
+    reason: Outside the Northeast wage-base and EITC credit fixture
+    unit: USD/year
+  annualCharitableGifts:
+    status: missing
+    reason: Outside the Northeast wage-base and EITC credit fixture
+    unit: USD/year
+  annualUnreimbursedMedical:
+    status: missing
+    reason: Outside the Northeast wage-base and EITC credit fixture
+    unit: USD/year
+  drivingEfficiency:
+    status: missing
+    reason: Outside the Northeast wage-base and EITC credit fixture
+    unit: L/100km
+  kmPerMile:
+    status: missing
+    reason: Outside the Northeast wage-base and EITC credit fixture
+    unit: km/mile
+  litresPerUsGallon:
+    status: missing
+    reason: Outside the Northeast wage-base and EITC credit fixture
+    unit: L/US-gallon

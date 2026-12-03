@@ -1,0 +1,471 @@
+p4-fed-irs-401k-treatment:
+  label: Topic no. 424, 401(k) plans
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/taxtopics/tc424
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-catchup:
+  label: Retirement topics - Catch-up contributions
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-catch-up-contributions
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-draft-tables:
+  label: 2026 Instruction 1040
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-fed-irs-eitc-eligibility:
+  label: Who qualifies for the Earned Income Tax Credit (EITC), valid Social Security number
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-fringe:
+  label: 2026 Publication 15-B
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/p15b--2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-inflation:
+  label: "26 CFR 601.602:  Tax forms and instructions."
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-retirement:
+  label: "IRS Notice 2025-67: 2026 Amounts Relating to Retirement Plans and IRAs, as Adjusted for Changes in
+    Cost-of-Living"
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-drop/n-25-67.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-model-defaults:
+  label: p4-fed-model-defaults
+  publisher: "Provincial Tax Compare: approved US launch assumptions"
+  url: https://raw.githubusercontent.com/yuorme/tax-visualizer/main/docs/us-scoping.md
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-32:
+  label: "26 U.S.C. § 32: Earned income"
+  publisher: U.S. House Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s32/
+  vintage: 2026 law through Public Law 119-134
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ct-amt-2025:
+  label: Page 1 of 8
+  publisher: Connecticut Department of Revenue Services
+  vintage: "2025"
+  url: https://portal.ct.gov/-/media/drs/forms/2025/income/ct-6251_1225.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ct-estimated-2026:
+  label: DCompleting the Payment Coupon
+  publisher: Connecticut Department of Revenue Services
+  vintage: "2026"
+  url: https://portal.ct.gov/-/media/drs/forms/2025/income/ct1040es-flat0126.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ct-resident-2025:
+  label: Form CT-1040 Connecticut Resident Income Tax Return Instructions
+  publisher: Connecticut Department of Revenue Services
+  vintage: "2025"
+  url: https://portal.ct.gov/-/media/drs/forms/2025/income/2025-ct-1040-instructions_1225.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ct-stillbirth-law:
+  label: CGS12-704i stillbirth credit
+  publisher: Connecticut General Assembly
+  vintage: Current law
+  url: https://prdext3.cga.ct.gov/current/pub/chap_229.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-bls-api:
+  label: p4-ne-fix-bls-api
+  publisher: US Bureau of Labor Statistics
+  vintage: 2022-2025 monthly C-CPI-U, retrieved 2026-12-02
+  url: https://api.bls.gov/publicAPI/v2/timeseries/data/SUUR0000SA0?startyear=2022&endyear=2025
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ct-circuit-breaker-law:
+  label: Chapter 204a - Property Tax Relief for Elderly Homeowners and Renters and Persons with Permanent Total
+    Disability
+  publisher: Connecticut General Assembly
+  vintage: Current law
+  url: https://prdext3.cga.ct.gov/current/pub/chap_204a.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ct-credit-inventory:
+  label: Other Helpful Information
+  publisher: Connecticut Department of Revenue Services
+  vintage: 2025 resident instructions, current inventory
+  url: https://portal.ct.gov/drs/individuals/resident-income-tax/other-helpful-information
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ct-law-supp2026:
+  label: Chapter 229 - Income Tax
+  publisher: Connecticut General Assembly
+  vintage: 2026 supplement
+  url: https://prdext3.cga.ct.gov/2026/sup/chap_229.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ct-relief-opm-letter:
+  label: 25-2920 - State of Connecticut - Qualifying Income Limits 2026
+  publisher: Connecticut Office of Policy and Management (official letter mirrored by Town of Ledyard)
+  vintage: 2025 benefit facts; applications2026
+  url: https://ledyardct.legistar.com/gateway.aspx?ID=f81e7ff7-8e12-4fcf-8439-f6d6b9b7081e.pdf&M=F
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-community-credit:
+  label: "Regulation 830 CMR 62.6M.1: Community Investment Tax Credit"
+  publisher: Massachusetts Department of Revenue
+  vintage: Current regulation; statutory extension supersedes printed2025 expiration
+  url: https://www.mass.gov/regulations/830-CMR-626m1-community-investment-tax-credit
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-community-statute:
+  label: Section 6M
+  publisher: Massachusetts General Court
+  vintage: Current law, permanent program and2025 onward allocation
+  url: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section6m
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-credit-law:
+  label: Section 6
+  publisher: Massachusetts General Court
+  vintage: Current Chapter62 Section6
+  url: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section6
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-residential-credits:
+  label: Residential Property Tax Credits
+  publisher: Massachusetts Department of Revenue
+  vintage: 2026 law/guidance in force
+  url: https://www.mass.gov/info-details/residential-property-tax-credits
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-senior-2026:
+  label: Senior Circuit Breaker Tax Credit
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/senior-circuit-breaker-tax-credit
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-me-adult-care-law:
+  label: "Title 36, §5218-A: Income tax credit for adult dependent care expenses"
+  publisher: Maine Legislature
+  vintage: 2026 law/guidance in force
+  url: https://legislature.maine.gov/statutes/36/title36sec5218-A.html
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-me-care-law:
+  label: "Title 36, §5218: Income tax credit for child care expenses"
+  publisher: Maine Legislature
+  vintage: 2026 law/guidance in force
+  url: https://legislature.maine.gov/statutes/36/title36sec5218.html
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-me-index-definition:
+  label: "Title 36, §5402: Definitions"
+  publisher: Maine Legislature
+  vintage: 2026 law
+  url: https://legislature.maine.gov/statutes/36/title36sec5402.html
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-me-index-law:
+  label: "Title 36, §5403: Annual adjustments for inflation"
+  publisher: Maine Legislature
+  vintage: 2026 law
+  url: https://legislature.maine.gov/statutes/36/title36sec5403.html
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-me-sales-credit-law:
+  label: "Title 36, §5213-A: Sales tax fairness credit"
+  publisher: Maine Legislature
+  vintage: 2026 law
+  url: https://legislature.maine.gov/statutes/36/title36sec5213-A.html
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-me-student-loan:
+  label: Student Loan Repayment Tax Credit (SLRTC) FAQ
+  publisher: Maine Revenue Services
+  vintage: 2026 law/guidance in force
+  url: https://www1.maine.gov/revenue/faq/student-loan-repayment-tax-credit
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nh-acfr:
+  label: 2024 - ACFR
+  publisher: New Hampshire Department of Administrative Services
+  vintage: 2024 ACFR
+  url: https://www.gc.nh.gov/lba/Budget/FiscalItems/2025-04-18_Agenda_Items/SONH_FY24_ACFR_SECURED.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nh-property-exemptions:
+  label: TITLE V TAXATION
+  publisher: New Hampshire General Court
+  vintage: 2026 law including explicitly future2027 provisions
+  url: https://gc.nh.gov/rsa/html/V/72/72-mrg.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-anchor:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: 2025 benefit facts
+  url: https://www.nj.gov/treasury/taxation/anchor/calculated.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-care:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: 2021-2025 published table
+  url: https://www.nj.gov/treasury/taxation/depcarecred.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-caregiver:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: 2026 law/guidance in force
+  url: https://www.nj.gov/treasury/taxation/military/woundedwarrior.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-child-law-2026:
+  label: P.L. 2026, c.026 (S4531)
+  publisher: New Jersey Legislature
+  vintage: 2026 enacted June30
+  url: https://pub.njleg.state.nj.us/Bills/2026/PL26/26_.HTM
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-credits2026-report:
+  label: "Rising to the Mission:"
+  publisher: New Jersey Division of Taxation
+  vintage: 2027 tax expenditure report published2026-03-10
+  url: https://www.nj.gov/treasury/taxation/pdf/taxexpenditurereport2027.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-freeze:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: 2025 benefit paid2026
+  url: https://www.nj.gov/treasury/taxation/ptr/eligibility.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nj-staynj:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: 2026/2027 payment-year guidance
+  url: https://www.nj.gov/treasury/taxation/staynj/index.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-pa-care:
+  label: Child and Dependent Care Enhancement Tax Credit
+  publisher: Pennsylvania Department of Revenue
+  vintage: 2026 law/guidance in force
+  url: https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/child-and-dependent-care-credit
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-pa-ptrr-current:
+  label: Property Tax/Rent Rebate Program
+  publisher: Pennsylvania Department of Revenue
+  vintage: 2025 facts, claims2026
+  url: https://www.pa.gov/agencies/revenue/ptrr
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ri-lead-draft2026:
+  label: 2026 RI-6238_v2_Layout 1
+  publisher: Rhode Island Division of Taxation
+  vintage: 2026 draft posted2026-11-06
+  url: https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/2026%20RI-6238_bd.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-ne-ma-child:
+  label: "Technical Information Release TIR 24-4: Provisions in the 2023 Tax Relief Legislation"
+  publisher: Massachusetts Department of Revenue
+  vintage: 2024 statute in force
+  url: https://www.mass.gov/technical-information-release/tir-24-4-provisions-in-the-2023-tax-relief-legislation
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-eitc:
+  label: Earned Income Tax Credit (EITC)
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/earned-income-tax-credit-eitc
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-no-tax:
+  label: No Tax Status and Limited Income Credit
+  publisher: Massachusetts Department of Revenue
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/no-tax-status-and-limited-income-credit
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-me-dependent-law:
+  label: "Title 36, §5219-SS: Dependent exemption tax credit"
+  publisher: Maine Legislature
+  vintage: "2026"
+  url: https://legislature.maine.gov/statutes/36/title36sec5219-SS.html
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-me-eitc-2025:
+  label: "Taxpayer Name: _______________________________________________ SSN: __________________________"
+  publisher: Maine Revenue Services
+  vintage: "2025"
+  url: https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_earned_income_cred_fillable.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-me-fairness-2025:
+  label: ".00"
+  publisher: Maine Revenue Services
+  vintage: "2025"
+  url: https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_1040me_sch_ptfc_fillable.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-me-property-law:
+  label: "Title 36, §5219-KK: Property tax fairness credit for tax years beginning on or after January 1, 2014"
+  publisher: Maine Legislature
+  vintage: "2026"
+  url: https://legislature.maine.gov/statutes/36/title36sec5219-KK.html
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-me-rates-2026:
+  label: State of Maine - Individual Income Tax
+  publisher: Maine Revenue Services
+  vintage: "2026"
+  url: https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/2026-05/ind_tax_rate_sched_2026_rev.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nh-property-law:
+  label: TITLE XV EDUCATION
+  publisher: New Hampshire General Court
+  vintage: current statute
+  url: https://gc.nh.gov/rsa/html/XV/198/198-57.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-child:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: "2025"
+  url: https://www.nj.gov/treasury/taxation/individuals/childtaxcredit.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-eitc-current:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Treasury
+  vintage: "2026"
+  url: https://www.nj.gov/treasury/media/njeitc/index.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-property-overview:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Division of Taxation
+  vintage: "2025"
+  url: https://www.nj.gov/treasury/taxation/njit35.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-pa-forgiveness:
+  label: Tax Forgiveness
+  publisher: Pennsylvania Department of Revenue
+  vintage: current guide
+  url: https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/tax-forgiveness
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-pa-working-credit:
+  label: Working Pennsylvanians Tax Credit
+  publisher: Pennsylvania Department of Revenue
+  vintage: 2025 law, current
+  url: https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/working-pennsylvanians-tax-credit
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-r2-irs-care-percentages-2022:
+  label: 2022 Form 2441
+  publisher: Internal Revenue Service
+  vintage: 2022 Form2441 percentages incorporated by Pennsylvania for2026
+  url: https://www.irs.gov/pub/irs-prior/f2441--2022.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-r2-me-adult-care-worksheet:
+  label: "1. Qualifying individual(s):"
+  publisher: Maine Revenue Services
+  vintage: 2025 worksheet, expense order confirmed by current36MRS5218-A
+  url: https://www3.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_adult_dep_care_cred_wksht_fillable.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-r2-nh-surviving-spouse-law:
+  label: TITLE V TAXATION
+  publisher: New Hampshire General Court
+  vintage: Current law,2026 amount and explicitly future2027 amendment
+  url: https://gc.nh.gov/rsa/html/V/72/72-29-a.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-r2-pa-care-conformity:
+  label: PA Treatment for Tax Cuts and Jobs Act, One Big Beautiful Bill Act
+  publisher: Pennsylvania Department of Revenue
+  vintage: Current2026 conformity guidance
+  url: https://www.pa.gov/agencies/revenue/resources/tax-law-policies-bulletins-notices/tax-cuts-and-jobs-one-big-beautiful-bill-acts
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ri-housing-2026:
+  label: 2026 1040H_Layout 1
+  publisher: Rhode Island Division of Taxation
+  vintage: "2026"
+  url: https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/2026%201040H_bd.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-ne-ri-income-law:
+  label: Title 44 Taxation
+  publisher: Rhode Island General Assembly
+  vintage: current statute
+  url: https://webserver.rilegislature.gov/Statutes/TITLE44/44-30/44-I/44-30-2.6.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p6c-ne-r1-ct-form:
+  label: CT-1040 Schedule 3, whole-dollar reduction before subtraction
+  publisher: Connecticut Department of Revenue Services
+  url: https://portal.ct.gov/-/media/drs/forms/2025/income/ct-1040_1225.pdf
+  vintage: 2025 form carried to 2026
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p6c-ne-r1-irs-residence:
+  label: Dependent residence and birth-year exception
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/publications/p501
+  vintage: "2025"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p6c-ne-r1-me-eitc-law:
+  label: 36 MRS 5219-S(7), timely child and adult ITINs
+  publisher: Maine Legislature
+  url: https://legislature.maine.gov/statutes/36/title36sec5219-S.html
+  vintage: current statute
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p6c-ne-r1-nh-adult:
+  label: RSA 21:44, statutory adult definition
+  publisher: New Hampshire General Court
+  url: https://gc.nh.gov/rsa/html/I/21/21-44.htm
+  vintage: current statute
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p6c-ne-r1-nh-household:
+  label: RSA 198:56, two-adult household definition
+  publisher: New Hampshire General Court
+  url: https://gc.nh.gov/rsa/html/XV/198/198-56.htm
+  vintage: current statute
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p6c-ne-r1-nj-eitc:
+  label: NJ age-only EITC fixed amount and ordinary federal-match route
+  publisher: New Jersey Division of Taxation
+  url: https://www.nj.gov/treasury/taxation/eitc/knoweitc.shtml
+  vintage: 2025 instructions; current age-only rule
+  retrievedOn: 2026-12-03
+  publicationStatus: final
