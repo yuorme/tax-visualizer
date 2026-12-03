@@ -1,0 +1,254 @@
+jurisdiction: US-HI
+name: Hawaii
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: hi-resident-base
+        program: hi-resident-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a2
+          sources:
+            - p4-w-hi-2025
+            - p4-w-hi-conform
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Carry nonindexed2025 resident procedures into2026 except explicit
+            Act46/Act35 changes; final2026 N11 not yet located.
+        params:
+          starting-base: Federal AGI after Section125 and traditional401(k) exclusions;
+            ordinary wage household. Independent Hawaii standard/itemized
+            election.
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 8000
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-w-hi-act46
+                  vintage: "2024"
+                  basis: published
+                  estimated: false
+              head-of-household:
+                status: available
+                value: 12000
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 16000
+                unit: USD/year
+                evidence: *a1
+          exemption-per-person:
+            status: available
+            value: 1144
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-w-hi-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          medical-floor:
+            status: available
+            value: 0.075
+            unit: fraction
+            evidence: *a2
+          income-sales-itemization-agi-cutoff:
+            fields:
+              single:
+                status: available
+                value: 100000
+                unit: USD/year
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 150000
+                unit: USD/year
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 200000
+                unit: USD/year
+                evidence: *a2
+          cash-charity-agi-cap:
+            status: available
+            value: 0.6
+            unit: fraction
+            evidence: &a3
+              sources:
+                - p4-w-hi-conform
+                - p4-w-hi-2025
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: "Act35 updates IRC toDec31 2025 for2026: infer permanent60%cash
+                charity limit,.5%AGI itemizer floor and IRC170(p)
+                nonitemizer1000/2000 deduction. Preserve Hawaii independent
+                election, SALT exclusion and2009-threshold Pease under state
+                exceptions. Final2026 return implementation pending, estimated."
+          cash-charity-agi-floor:
+            status: available
+            value: 0.005
+            unit: fraction
+            evidence: *a3
+          nonitemizer-charity-limit:
+            fields:
+              single:
+                status: available
+                value: 1000
+                unit: USD/year
+                evidence: *a3
+              head-of-household:
+                status: available
+                value: 1000
+                unit: USD/year
+                evidence: *a3
+              married-filing-jointly:
+                status: available
+                value: 2000
+                unit: USD/year
+                evidence: *a3
+          itemized-reduction-start:
+            status: available
+            value: 166800
+            unit: USD/year
+            evidence: *a2
+          itemized-reduction-rate:
+            status: available
+            value: 0.03
+            unit: fraction
+            evidence: *a2
+          itemized-reduction-cap:
+            status: available
+            value: 0.8
+            unit: fraction
+            evidence: *a2
+          rule: "Subtract1144 for taxpayer/spouse and each dependent after larger state
+            standard/itemized deduction, plus inferred nonitemizer cash charity
+            if standard elected; floor taxable income0. Itemized mortgage
+            interest uses state nonadoption of federal acquisition-debt
+            reduction; supported actual interest retained. Taxes: no SALT dollar
+            cap, but income OR sales tax only below cutoff (strictly less); real
+            property tax remains deductible above cutoff. Medical expenses only
+            above7.5%HIAGI. Itemized Pease
+            reduction=min(.03×max(0,HIAGI-166800),.80×nonprotected itemized);
+            medical excluded from nonprotected pool. Use allowed cash gifts with
+            inferred60%cap/.5%floor. No ordinary federal tax paid deduction."
+      - id: hi-disability-exemption-unmodelled
+        program: hi-disability-exemption-unmodelled
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a4
+          sources:
+            - p4-w-hi-2025
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Carry official final2025 nonindexed parameters into tax2026 pending
+            final2026 instructions; no statutory change identified. This is an
+            explicit continuity estimate, not published2026 parameters.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch
+            inputs. Parameters retained under #425; do not compute this entry."
+          per-qualified-person:
+            status: available
+            value: 7000
+            unit: USD/year
+            evidence: *a4
+          non-disabled-spouse-under65:
+            status: available
+            value: 1144
+            unit: USD/year
+            evidence: *a4
+          joint-both-disabled:
+            status: available
+            value: 14000
+            unit: USD/year
+            evidence: *a4
+          rule: Certifiedblind,deaf,ortotallydisabledperson;
+            substitute7000disabilityexemptionforregular1144.
+            Noadditionalchild/dependentorage65exemptionswhenclaimed.
+            Jointonequalifyingdisabledandnondisabledspouseunder65total8144;
+            bothdisabled14000. N172certificationrequired.
+  schedule: &a5
+    status: missing
+    reason: Outside P6a-w test slice
+  credits: *a5
+  federalSubtraction: *a5
+employeePayroll: &a6
+  status: missing
+  reason: Outside P6a base fixture
+housingCredits: *a6
+localIncome: *a6
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a6
