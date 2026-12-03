@@ -23,7 +23,7 @@ import { calculate, complete, data, entry, type Fixture, input, near } from "./h
 const golden: { cases: Fixture[] } = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "golden.json"), "utf8"));
 type GapFixture = Omit<Fixture, "expected" | "net"> & { gap: string };
 const gaps: GapFixture[] = [];
-for (const file of ["round1-golden.json", "round2-golden.json", "round3-golden.json"]) {
+for (const file of ["round1-golden.json", "round2-golden.json", "round3-golden.json", "round4-golden.json"]) {
   const round: { cases: Fixture[]; gaps: GapFixture[] } = JSON.parse(
     fs.readFileSync(path.join(import.meta.dirname, file), "utf8"),
   );

@@ -1,6 +1,6 @@
 # P6c Northeast state credits — issue #465
 
-Original coder: Codex `gpt-6.1-sol`, effort `xhigh`. Round-three and round-four fixes by Codex `gpt-6.2-astra`,
+Original coder: Codex `gpt-6.1-sol`, effort `xhigh`. Round-three through round-five fixes by Codex `gpt-6.2-astra`,
 effort `high`.
 Tax year **2026 only**.
 Earlier fixes address [Astra's high review of 71db29c](https://github.com/yuorme/tax-visualizer/pull/486#issuecomment-7367264932).
@@ -291,3 +291,42 @@ cases and 18 numeric expectations (ME 5/10, MA 1/2, NJ 3/6). Each checks one cre
 [nj-line-58]: https://nj.gov/treasury/taxation/pdf/current/1040i.pdf#page=44
 [irs-eic-first]: https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf#page=54
 [irs-eic-last]: https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf#page=57
+
+## Round-five verification against 9b7f62f4
+
+**New Jersey childless EITC.** The 2026 IRS instructions require both earned income and AGI to fall strictly below
+the filing-status limit. For a childless 18-year-old with an eligible SSN, $19,540 single or $26,820 joint disqualifies
+the return on income as well as age. The NJ age exception therefore gives $0. At $26,819.99 on a joint return with
+both spouses aged 18, only age disqualifies them federally. NJ pays 40% of the $664 childless maximum, or $266
+rounded. With zero tax before credits, the refund is $266. The prior single case covers the eligible side at $19,539.75.
+[IRS limits][irs-2026-limits], [IRS final single row][irs-eic-last], [IRS final joint row][irs-eic-joint-last]
+and [NJ age exception, §2(a)(4)][nj-age-exception].
+
+**Golden impact.** A separate fixture adds three 2026 NJ cases and six numeric expectations for credit and net tax.
+The four earlier golden files retain their original bytes. Totals are 228 calculation cases, 458 numeric expectations
+and eight coverage gaps.
+
+**Massachusetts schedule handoff for #489.** On single wages of $9,006, the $689 employee FICA deduction and $4,400
+personal exemption leave $3,917 taxable. The Form 1 line 22 table assigns $196 to the $3,900–under-$3,950 row.
+Line 28 carries $196, and the line 29 worksheet subtracts 10% of ($9,006 − $8,000), rounded to $101. The credit
+is $95 and net tax is $101. The shared `ma-wage-schedule` instead passes $195.85 and the credit becomes $94.85.
+PR #499 owns that schedule. Supply the whole-dollar tax from the applicable table row in P6b before P6c, and cover
+the three stages together. Simply rounding the flat product works at $3,917 but gives $195 at $3,900 in the same row.
+The CT schedule already rounds its regular tax. PA's separate Schedule SP handoff is described above.
+[Form 1 rounding and line 29 worksheet][ma-form-1] and [line 22 tax table][ma-tax-table].
+
+**Federal wage and AGI handoff.** In decimal dollars, $32,768.02 less $13,228.02 of Section 125 premiums equals
+$19,540.00. The single limit excludes both ME and NJ extensions. Binary subtraction in federal wage bases yields
+$19,539.999999999996. With that value also passed as AGI, ME pays $1 and NJ pays $266. Use exact decimal subtraction
+for Section 125 and traditional deferrals in `federal/wages.ts`, then one exact sum of worker income wages for both
+`federal/index.ts` AGI and `state/credits/shared.ts` earned income. Test the resulting federal lines and both state
+credits with the same worker inputs. CT, MA, PA and RI consume the supplied federal award. ME reuses the federal
+table, and NJ alone implements a separate age-only income comparison.
+[IRS final single row][irs-eic-last], [Maine §5219-S][me-eitc-law] and [NJ age exception][nj-age-exception].
+
+[irs-2026-limits]: https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables
+[irs-eic-joint-last]: https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf#page=58
+[nj-age-exception]: https://pub.njleg.state.nj.us/Bills/2020/PL21/130_.PDF#page=2
+[ma-form-1]: https://www.mass.gov/doc/2025-form-1-instructions/download#page=14
+[ma-tax-table]: https://www.mass.gov/doc/2025-form-1-instructions/download#page=38
+[me-eitc-law]: https://legislature.maine.gov/statutes/36/title36sec5219-S.html
