@@ -1,0 +1,94 @@
+jurisdiction: US-WY
+name: Wyoming
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: wy-no-wage-base
+        program: verified-zero
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a1
+          sources:
+            - p4-w-wy-income
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Official 2025 no-income/earnings-tax statement carried forward
+            to2026; no later imposition identified. This is a continuity
+            estimate, not a2026 publication.
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a1
+          reason: No natural-person wage-income tax or associated deductions/exemptions.
+  schedule: &a2
+    status: missing
+    reason: Outside P6a-w test slice
+  credits: *a2
+  federalSubtraction: *a2
+employeePayroll: &a3
+  status: missing
+  reason: Outside P6a base fixture
+housingCredits: *a3
+localIncome: *a3
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a3
