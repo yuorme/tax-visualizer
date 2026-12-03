@@ -1,6 +1,7 @@
 # P6c Northeast state credits — issue #465
 
-Original coder: Codex `gpt-6.1-sol`, effort `xhigh`. Round-three fixes by Codex `gpt-6.2-astra`, effort `high`.
+Original coder: Codex `gpt-6.1-sol`, effort `xhigh`. Round-three and round-four fixes by Codex `gpt-6.2-astra`,
+effort `high`.
 Tax year **2026 only**.
 Earlier fixes address [Astra's high review of 71db29c](https://github.com/yuorme/tax-visualizer/pull/486#issuecomment-7367264932).
 No finding is disputed. Only `regions/ne/`, `tests/us/p6c-ne/` and this note change. No shared file changes.
@@ -255,3 +256,38 @@ points before multiplying. RI's EITC retains cents. The fixture helper drops two
 are byte-for-byte identical in their original files. `round2-golden.json` adds 11 calculation cases with
 22 numeric expectations for the findings above (CT 3/6, NJ 2/4 and PA 6/12), plus one NH gap.
 The branch now has 216 calculation cases, 434 numeric expectations and eight coverage gaps for 2026.
+
+## Round-four verification against a38d694f
+
+- **Maine property tax fairness.** The 2025 ACS Maine median gross rent is $1,329 per month (B25064, geography
+  `0400000US23`). For one month, PTFC line 5c enters 15% for unknown utilities, $199.35 rounded to $199.
+  Line 5d enters $1,130. Line 5e enters 15% of that, $169.50 rounded to $170. At $3,000 of income, line 10
+  enters $120 (4%), leaving a $50 refundable credit. Carrying $199.35 through the subtraction gives $49.
+  A separate owner case isolates line 10. At $3,013 of income, $120.52 rounds to $121, leaving $49 on $170 paid.
+  [ACS table B25064][me-acs-rent] and [Schedule PTFC/STFC, lines 5–16][me-ptfc].
+- **Massachusetts limited income credit.** A single filer with $9,006 of AGI qualifies for the line 29 worksheet.
+  Subtracting the $8,000 single threshold leaves $1,006. Line 5 enters 10%, or $100.60 rounded to $101.
+  With $196 of supplied tax the credit is $95 and net tax is $101.
+  [Form 1 instructions, line 29 worksheet](https://www.mass.gov/doc/2025-form-1-instructions/download#page=14).
+- **New Jersey age-only EITC.** For an otherwise eligible childless 18-year-old, the IRS table starts at $1.
+  Wages of $0.75 give zero. At $1 and at $19,539.75 (inside the final single-filer row), only age prevents a
+  federal award. NJ applies 40% of the 2026 childless maximum, $664, giving $265.60 rounded to $266.
+  [NJ-1040 line 58][nj-line-58], [IRS EIC table][irs-eic-first] and [final single-filer row][irs-eic-last].
+- **Maine EITC pattern check.** Maine also uses the federal table when recomputing for its age or timely ITIN
+  extension. Passing the original wages and AGI preserves federal row boundaries. At $0.75 there is no row.
+  For a childless ITIN filer earning $49.75, the first row pays $2. At $19,539.75 the final row also pays
+  $2 for a childless filer meeting Maine's age rule. Maine's 50% share gives $1 in each eligible case.
+  The other regional EITCs use the supplied federal award. The form-line audit also checked CT's Schedule 3
+  reduction, PA's Schedule SP entries and award, and the NJ tenant's 18% rent entry on line 40a.
+  [36 MRS §5219-S](https://legislature.maine.gov/statutes/36/title36sec5219-S.html),
+  [IRS EIC table][irs-eic-first] and [final single-filer row][irs-eic-last].
+
+**Golden impact.** All three earlier golden files retain their original bytes. The new 2026 fixture adds nine
+cases and 18 numeric expectations (ME 5/10, MA 1/2, NJ 3/6). Each checks one credit and net tax. Totals are
+225 calculation cases, 452 numeric expectations and eight coverage gaps. Five new EITC cases fail on the prior head.
+
+[me-acs-rent]: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25064.dat
+[me-ptfc]: https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_1040me_sch_ptfc_fillable.pdf
+[nj-line-58]: https://nj.gov/treasury/taxation/pdf/current/1040i.pdf#page=44
+[irs-eic-first]: https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf#page=54
+[irs-eic-last]: https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf#page=57

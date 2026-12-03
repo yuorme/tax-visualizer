@@ -58,12 +58,7 @@ export function extendedEitc(
     })),
     dependents: input.filingUnit.dependents.map(d => ({ ...d, eligibleSsn: options.childItin ? true : d.eligibleSsn })),
   };
-  return earnedIncomeCredit(
-    unit,
-    Math.round(earnedIncome(input)),
-    Math.round(federalLines(input).adjustedGrossIncome),
-    federalData,
-  );
+  return earnedIncomeCredit(unit, earnedIncome(input), federalLines(input).adjustedGrossIncome, federalData);
 }
 
 /** NJ-1040's age-only route uses the national childless maximum, rather than a hypothetical table award. */
@@ -76,8 +71,9 @@ export function newJerseyEitcBase(environment: CreditEnvironment, params: Fields
     !input.filingUnit.adults.some(a => a.age >= number(params, "childless-minimum-age", "years"))
   )
     return 0;
-  const earned = Math.round(earnedIncome(input));
-  if (earned <= 0) return 0;
+  const earned = earnedIncome(input);
+  // Match the federal table's first whole dollar and preserve cents at its exclusive upper limit.
+  if (Math.floor(earned) <= 0) return 0;
   if (!federalData)
     throw new CoverageError("federalData", "State EITC age extension requires bound federal parameters");
   const federal = federalProgram(federalData, "incomeTax", "us-federal-eitc-v1", input.filingUnit.filingStatus);
@@ -94,7 +90,7 @@ export function newJerseyEitcBase(environment: CreditEnvironment, params: Fields
   );
   if (!category) throw new CoverageError("categories", "Missing federal childless EITC category");
   if (
-    Math.max(earned, Math.round(federalLines(input).adjustedGrossIncome)) >=
+    Math.max(earned, federalLines(input).adjustedGrossIncome) >=
     byStatus(category, "phaseout-complete", input.filingUnit.filingStatus)
   )
     return 0;
