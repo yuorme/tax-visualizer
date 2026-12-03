@@ -732,6 +732,36 @@ assertions in one case and two eligibility gaps. Removing the Mississippi releas
 stepchild golden and the foster-child test. Removing the Alabama minor-unmarried assumption failed the age-18
 golden, the federal Single gap-reason control and the relationship/residence test.
 
+### Review controls for issue 512
+
+**Mississippi.** The filer pays more than half the cost of the dependent parent's separate home for the year.
+The federal Head of Household election attests to that upkeep. The parent spent zero months in the filer's home,
+so Mississippi's full-year shared-home test fails. The seven-month EITC-only stepchild adds no exemption, and
+the unadopted stepparent cannot release a claim. For state Single, subtract the $2,300 standard deduction, the
+$6,000 personal exemption and $1,500 for the dependent parent. Taxable income is
+$50,000 − $2,300 − ($6,000 + $1,500) = **$40,200**. [IRS Pub. 501, special rule for parent][irs-r10] and
+[MS Form 80-100, pp. 5–7][ms-r10].
+
+**Alabama.** Both returns have a federally qualifying foster child and an unclaimed 20-year-old full-time
+student who lived with the filer for seven months and has their own EITC qualifying-child flag. Alabama excludes
+the foster child. Test 2 permits a resident unmarried child or a married child who meets its dependency rules.
+On the federal head application, the student's own EITC flag supplies the project's child-specific attestation.
+The filer qualifies for Alabama Head of Family. Neither child adds a state dependent exemption. At $26,000 the
+first deduction reduction gives $5,200 − $135 = $5,065. Taxable income is $26,000 − $5,065 − $3,000 = **$17,935**.
+[ALDOR Test 2][al-status-512], [2026 deduction table][al-table-512] and [Form 40, line 13][al-form-512].
+
+Changing only the federal election to Single leaves taxpayer eligibility, shared-home upkeep and the adult
+child's marital circumstances unresolved. If Head of Family applies, taxable income is $17,935. Otherwise the
+Single standard deduction is $3,000 − $25 = $2,975, and taxable income is $26,000 − $2,975 − $1,500 = **$21,525**.
+The golden checks that the gap requests all three facts. [ALDOR filing statuses][al-status-512] and
+[2026 deduction and exemption instructions][al-table-512].
+
+These three goldens append eight status/dollar assertions and one gap to the 209 cases at `389fac3e`.
+Each control caught its corresponding mutation. Allowing an EITC-only stepchild release when there was no
+full-year resident dependent restored the Mississippi marital gap. Dropping the adult EITC attestation gave
+the Alabama head a child-marital gap. Extending it to federal Single omitted the child's marital facts from
+that filer's gap.
+
 [al-age-512]: https://dhr.alabama.gov/wp-content/uploads/2026/01/OHC-02-Placement-of-Children-.pdf#page=62
 [al-status-512]: https://www.revenue.alabama.gov/individual-corporate/filing-statuses-for-individual-tax-returns/
 [al-table-512]: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/whbooklet_0126.pdf#page=9

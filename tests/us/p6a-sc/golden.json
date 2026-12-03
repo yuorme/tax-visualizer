@@ -3224,5 +3224,71 @@
       "path": "filingUnit.alabamaHeadOfFamilyEligibility",
       "reason": "Alabama Head of Family requires the taxpayer's filing eligibility and shared-home maintenance facts"
     }
+  },
+  {
+    "id": "ms-separately-housed-parent-and-eitc-only-stepchild",
+    "jurisdiction": "US-MS",
+    "wages": [50000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "other",
+        "age": 70,
+        "monthsInHome": 0,
+        "eitcQualifyingChild": false,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true
+      },
+      {
+        "relationship": "stepchild",
+        "monthsInHome": 7,
+        "eitcQualifyingChild": true,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": false
+      }
+    ],
+    "expected": [{ "filingStatus": "single", "deduction": 2300, "exemptions": 7500, "taxableIncome": 40200 }]
+  },
+  {
+    "id": "al-unclaimed-eitc-student-federal-head",
+    "jurisdiction": "US-AL",
+    "wages": [26000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      { "relationship": "foster-child", "childTaxCreditQualifyingChild": true },
+      {
+        "relationship": "child",
+        "age": 20,
+        "fullTimeStudent": true,
+        "monthsInHome": 7,
+        "eitcQualifyingChild": true,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": false
+      }
+    ],
+    "expected": [{ "filingStatus": "head-of-household", "deduction": 5065, "exemptions": 3000, "taxableIncome": 17935 }]
+  },
+  {
+    "id": "al-unclaimed-eitc-student-federal-single",
+    "jurisdiction": "US-AL",
+    "wages": [26000],
+    "status": "single",
+    "dependentFacts": [
+      { "relationship": "foster-child", "childTaxCreditQualifyingChild": true },
+      {
+        "relationship": "child",
+        "age": 20,
+        "fullTimeStudent": true,
+        "monthsInHome": 7,
+        "eitcQualifyingChild": true,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": false
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.alabamaHeadOfFamilyEligibility",
+      "reason": "Alabama Head of Family requires explicit unmarried, surviving-spouse, home-maintenance and child-marital facts"
+    }
   }
 ]
