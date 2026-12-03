@@ -24,6 +24,20 @@
       "calculation": "PA-40 line 12: 5000 × 3.07% = 153.50, rounded up."
     },
     {
+      "id": "pa-binary-half-dollar",
+      "jurisdiction": "US-PA",
+      "taxableIncome": 65000,
+      "expected": { "scheduleTax": 1996, "taxBeforeCredits": 1996 },
+      "calculation": "PA-40 line 12: 65000 × 307 / 10000 is exactly 1995.50, rounded up to 1996."
+    },
+    {
+      "id": "ut-fractional-schedule-tax",
+      "jurisdiction": "US-UT",
+      "taxableIncome": 100,
+      "expected": { "scheduleTax": 4.45, "taxBeforeCredits": 4.45 },
+      "calculation": "Utah Code 59-10-104(2): 100 × 4.45% = 4.45 before credits."
+    },
+    {
       "id": "ma-table-9",
       "jurisdiction": "US-MA",
       "taxableIncome": 9,

@@ -550,10 +550,34 @@ and half-dollar tie, MA's first and adjacent table rows, the $24,000 handoff and
 Six single-change mutations failed their targeted tests. Removing PA liability rounding produced $200.5017.
 Using the MA flat product at $3,901 produced $195. Making table upper bounds exclusive gave $199 at $3,950.
 Extending the zero band through $10 gave zero there. Removing regular-tax rounding passed $196.25 to line 28.
-Removing surtax rounding left $0.48 and $0.52 on line 28b. With the Northeast credit programs from
-`e11b01fe`, the unmutated base, schedule and credit stages gave the $181 PA and $95 MA awards above.
-The three-stage regression uses the credit fixtures and programs from PR #486. In a checkout containing both
-changes, run `fnm exec --using=26 node --import tsx --test tests/us/p6b/credit-rounding.integration.ts`.
+Removing surtax rounding left $0.48 and $0.52 on line 28b. The default test suite now exercises the base,
+schedule and credit stages together for the $181 PA and $95 MA awards and their $20 and $101 balances.
+
+### Review checks with whole-dollar inputs
+
+- PA line 12 rounds each return's tax. At $65,000, multiplying by 307 and dividing by 10,000 gives exactly
+  $1,995.50, which rounds up to $1,996. On a joint return, ($6,500 + $6,531) × 3.07% = $400.0517, or $400.
+  On separate returns, $6,500 × 3.07% = $199.55 and $6,531 × 3.07% = $200.5017, or $200 and $201 respectively.
+  [PA-40 rounding instructions, p. 4][pa-rounding] and [2026 PA rate][pa-rate].
+- Utah's 2026 rate gives $100 × 4.45% = $4.45 at the schedule stage. The new golden checks that amount before
+  credits. [Utah S.B. 60, §3][ut-rate-law].
+- MA's printed zero band gives $0 on $9, and the row over $3,900 through $3,950 gives $196 on $3,917.
+  The schedule needs a positive table width to interpret these bands. With the width missing or zero, the tested
+  result for either income is a coverage gap. [Cached Form 1 instructions, pp. 14 and 38][ma-cached].
+
+The review adds one PA golden and one UT golden, each checking schedule tax and tax before credits.
+The joint/separate, missing-width and zero-width checks exercise the production stages directly.
+The PA mutations remove rounding, use bare binary rounding at the $65,000 tie, sum rounded spouse taxes on
+a joint return, or allocate a rounded joint liability across separate returns. The UT mutation rounds $4.45
+to $4. The MA mutations substitute zero tax for a missing or zero width. Each has a targeted regression above.
+The upstream wage-subtraction examples from the reviews require cent inputs and fall outside the whole-dollar
+input scope. The shared payroll work is tracked in [PR #508][exact-wages].
+
+[pa-rounding]: https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40in.pdf#page=4
+[pa-rate]: https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2026/2026_rev-413i.pdf#page=3
+[ut-rate-law]: https://le.utah.gov/~2026/bills/sbillenr/SB0060.pdf#page=2
+[ma-cached]: ../sources/ma-form-1-2025.txt
+[exact-wages]: https://github.com/yuorme/tax-visualizer/pull/508
 
 [pa-sp]: https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40sp.pdf
 [pa-forgiveness]: https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/tax-forgiveness

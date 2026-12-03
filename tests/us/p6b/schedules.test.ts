@@ -44,6 +44,29 @@ for (const fixture of golden.cases) {
   });
 }
 
+test("MA reports a gap for a missing or zero table width, including in the zero band", () => {
+  for (const taxableIncome of [9, 3917]) {
+    for (const width of ["missing", "zero"] as const) {
+      const input = inputFor({ id: "ma-width", jurisdiction: "US-MA", taxableIncome, calculation: "Form 1 line 22" });
+      const [program] = programs(input.data);
+      if (width === "missing") delete program.params["table-band-width"];
+      else
+        program.params["table-band-width"] = {
+          status: "available",
+          unit: "USD/year",
+          value: 0,
+          evidence: program.evidence,
+        };
+      const result = calculator(input);
+      assert.equal(result.status, "incomplete");
+      assert.match(
+        result.gaps[0].reason,
+        width === "missing" ? /Missing USD\/year parameter/ : /width must be positive/,
+      );
+    }
+  }
+});
+
 test("P6b production loader reads all 51 regional jurisdictions and the pinned pilot", () => {
   assert.equal(data.jurisdictions.length, 51);
   assert.deepEqual(

@@ -1,14 +1,24 @@
 import assert from "node:assert/strict";
-import path from "node:path";
 import test from "node:test";
-import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
 import { calculateStateCredits } from "../../../src/us/engine/state/credits/index.ts";
 import { data as baseData, complete, inputFor } from "../p6a-ne/helpers.ts";
-
+import { data as creditData } from "../p6c-ne/helpers.ts";
 import { calculator, data as scheduleData } from "./helpers.ts";
 
-const creditData = loadYear(2026, path.join(import.meta.dirname, "../p6c-ne/inputs"));
+test("PA rounds line 12 once per joint or separate return", () => {
+  const input = inputFor({ jurisdiction: "US-PA", wages: [6500, 6531] });
+  const data = scheduleData.jurisdictions.find(j => j.jurisdiction === "US-PA");
+  assert.ok(data);
+  for (const [filing, liabilities] of [
+    ["federal-unit", [400]],
+    ["separate-on-one-return", [200, 201]],
+  ] as const) {
+    const bases = complete(calculateStateBase(input, { filing }));
+    const taxes = bases.map((base): number => complete(calculator({ ...input, base, data })).taxBeforeCredits);
+    assert.deepEqual(taxes, liabilities, filing);
+  }
+});
 
 for (const [jurisdiction, program, wages, taxable, liability, award, balance] of [
   ["US-MA", "ma-low-income", 9006, 3917, 196, 95, 101],
