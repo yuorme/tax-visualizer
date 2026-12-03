@@ -180,8 +180,11 @@ function newYork({ input, program, programs, options }: BaseRuleContext): readon
           100,
       )
     : line45 - line46;
-  // IT-196's universal blank-through boundary equals the single-status first-phase start.
-  const blankLine46 = charityOnly || income.adjustedGrossIncome <= number(q, "phaseout-start-single", "USD/year");
+  // Line 46's universal blank-through rule precedes Worksheet 3's strict status threshold.
+  const blankLine46 =
+    charityOnly ||
+    income.adjustedGrossIncome <= number(q, "phaseout-start-single", "USD/year") ||
+    income.adjustedGrossIncome < number(q, `phaseout-start-${status}`, "USD/year");
   return [
     makeBase(
       input,
