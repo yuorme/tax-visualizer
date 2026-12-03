@@ -1,0 +1,183 @@
+[
+  {
+    "id": "OR-local-with-federal-standard",
+    "jurisdiction": "US-OR",
+    "wages": [150000],
+    "stateElection": "itemized",
+    "mortgage": 15000,
+    "ownerTax": 5000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 12500,
+      "localIncomeTaxPaid": 1500
+    },
+    "federalElection": "standard",
+    "expected": [
+      {
+        "deduction": 21500,
+        "taxableIncome": 128500
+      }
+    ]
+  },
+  {
+    "id": "OR-local-excluded-with-federal-sales",
+    "jurisdiction": "US-OR",
+    "wages": [150000],
+    "stateElection": "itemized",
+    "mortgage": 15000,
+    "ownerTax": 5000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 12500,
+      "localIncomeTaxPaid": 1500
+    },
+    "federalElection": "itemized-sales-tax",
+    "expected": [
+      {
+        "deduction": 20000,
+        "taxableIncome": 130000
+      }
+    ]
+  },
+  {
+    "id": "OR-local-and-property-share-SALT-cap",
+    "jurisdiction": "US-OR",
+    "wages": [150000],
+    "stateElection": "itemized",
+    "mortgage": 15000,
+    "ownerTax": 40000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 12500,
+      "localIncomeTaxPaid": 1500
+    },
+    "federalElection": "itemized-income-tax",
+    "expected": [
+      {
+        "deduction": 55400,
+        "taxableIncome": 94600
+      }
+    ]
+  },
+  {
+    "id": "OR-local-section-68-preliminary",
+    "jurisdiction": "US-OR",
+    "wages": [700000],
+    "stateElection": "itemized",
+    "mortgage": 10000,
+    "ownerTax": 1000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 0,
+      "localIncomeTaxPaid": 2000
+    },
+    "federalElection": "itemized-income-tax",
+    "preliminary": true,
+    "expected": [
+      {
+        "deduction": 12297,
+        "taxableIncome": 687703
+      }
+    ]
+  },
+  {
+    "id": "OR-local-section-68-final",
+    "jurisdiction": "US-OR",
+    "wages": [700000],
+    "stateElection": "itemized",
+    "mortgage": 10000,
+    "ownerTax": 1000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 7000,
+      "localIncomeTaxPaid": 2000
+    },
+    "federalElection": "itemized-income-tax",
+    "preliminary": false,
+    "expected": [
+      {
+        "deduction": 12297,
+        "taxableIncome": 687703
+      }
+    ]
+  },
+  {
+    "id": "CO-local-excluded-at-default-near-130k",
+    "jurisdiction": "US-CO",
+    "wages": [129999],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "mortgage": 15000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 4015,
+      "localIncomeTaxPaid": 15
+    },
+    "ownerTax": 5000,
+    "expected": [
+      {
+        "taxableIncome": 109984,
+        "returnLines": {
+          "stateIncomeTaxAddback": 4000
+        }
+      }
+    ]
+  },
+  {
+    "id": "CO-local-excluded-before-SALT-addback-limit",
+    "jurisdiction": "US-CO",
+    "wages": [150000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "mortgage": 15000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 5500,
+      "localIncomeTaxPaid": 1500
+    },
+    "ownerTax": 38000,
+    "expected": [
+      {
+        "taxableIncome": 95500,
+        "returnLines": {
+          "stateIncomeTaxAddback": 900
+        }
+      }
+    ]
+  },
+  {
+    "id": "CO-local-plus-property-exhaust-SALT-cap",
+    "jurisdiction": "US-CO",
+    "wages": [150000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "mortgage": 15000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 5500,
+      "localIncomeTaxPaid": 1500
+    },
+    "ownerTax": 39500,
+    "expected": [
+      {
+        "taxableIncome": 94600,
+        "returnLines": {
+          "stateIncomeTaxAddback": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "CO-standard-benefit-limits-state-tax-after-local-exclusion",
+    "jurisdiction": "US-CO",
+    "wages": [150000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "mortgage": 11000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 5500,
+      "localIncomeTaxPaid": 1500
+    },
+    "ownerTax": 1000,
+    "expected": [
+      {
+        "taxableIncome": 133900,
+        "returnLines": {
+          "stateIncomeTaxAddback": 1400
+        }
+      }
+    ]
+  }
+]

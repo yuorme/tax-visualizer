@@ -21,6 +21,7 @@ import {
   electedTax,
   federalParameters,
   itemizedAfterTaxRemoval,
+  localIncomeTax,
   matchElection,
   roundedRatio,
   scheduleA,
@@ -183,11 +184,11 @@ export const oregon: StateBaseFormula = context => {
   requireElection(input.elections.state, ["standard", "itemized"]);
   const income = conformWages(input, conforming);
   const standard = byStatus(p, "standard-deduction", input.filingUnit.filingStatus);
-  const federal = scheduleA(context);
+  const local = input.elections.federal === "itemized-sales-tax" ? 0 : localIncomeTax(context);
+  // Local tax is already known when the preliminary pass has no combined payment yet.
+  const federal = scheduleA(context, Math.max(electedTax(context), local));
   const property = Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax"));
-  // OR-A excludes Oregon income taxes and all general sales taxes. The supplied combined income
-  // payment is assumed entirely Oregon state tax because P3 has no separate deductible local share.
-  const taxes = Math.min(property, federal.saltCap);
+  const taxes = Math.min(property + local, federal.saltCap);
   const mortgage = Math.round(amount(input.quantities.annualMortgageInterest, "mortgage"));
   const medical = Math.round(medicalExpenses(input));
   const medicalFloor = Math.round(income.adjustedGrossIncome * number(p, "medical-floor", "fraction"));

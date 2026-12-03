@@ -13,7 +13,7 @@ import { rules, westBaseCoverage } from "../../../src/us/engine/state/base/regio
 import { assertExpected, complete, data, type GoldenCase, inputFor } from "./helpers.ts";
 
 type WestCase = Omit<GoldenCase, "expected"> & { expected: GoldenCase["expected"] | "rejected-election" };
-const cases: WestCase[] = ["golden.json", "itemized-golden.json"].flatMap(file =>
+const cases: WestCase[] = ["golden.json", "itemized-golden.json", "local-income-golden.json"].flatMap(file =>
   JSON.parse(fs.readFileSync(path.join(import.meta.dirname, file), "utf8")),
 );
 const variants: (Pick<GoldenCase, "id" | "federalElection" | "stateElection" | "expected"> & { inputFrom: string })[] =

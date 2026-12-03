@@ -28,17 +28,18 @@ function column(stage: string, region: string, code: string) {
   return jurisdictionDataSchema.parse(read(stage, `${region}/${code}`));
 }
 const texas = column("p8a", "south-central", "TX");
+const oregonLocal = parse(gunzipSync(readFileSync(new URL("./core-oregon-local.yaml.gz", import.meta.url))).toString());
+Object.assign(sources, oregonLocal.sources);
 function joined(code: string, region: string, suffix: string): JurisdictionData {
   const base = column(`p6a${suffix}`, region, code);
   const schedule = column("p6b", region, code);
   const credits = column(`p6c${suffix}`, region, code);
   const payroll = column("p7", region, code);
   const defaults = code === "NY" ? column("p8a", region, code) : base;
-  // Regional base/credit projections intentionally omit unrelated stages. These states except AL
-  // have no federal-tax subtraction. The core fixture states that fact explicitly.
+  // Regional base/credit projections intentionally omit unrelated stages.
   assert.equal(base.incomeTax.base.status, "available");
   const federalSubtraction =
-    code === "AL"
+    code === "AL" || code === "OR"
       ? column("p6d", region, code).incomeTax.federalSubtraction
       : {
           status: "inapplicable" as const,
@@ -82,6 +83,8 @@ const columns = [
   joined("NE", "midwest", "-mw"),
   joined("OK", "south-central", "-sc"),
   joined("AL", "south-central", "-sc"),
+  { ...joined("OR", "west", "-w"), localIncome: oregonLocal.localIncome },
+  joined("CO", "west", "-w"),
 ];
 
 Object.assign(sources, read("p5", "sources"));
@@ -113,7 +116,7 @@ function setup(c: (typeof cases)[number]) {
         year: s.year,
         annualPropertyBill: c.property ?? 0,
         combinedSalesPercent: c.salesPercent ?? 0,
-        ...(home === "US-DC"
+        ...(home === "US-DC" || (home === "US-OR" && c.cityPercent === undefined)
           ? {}
           : { countyEffectivePercentOfGross: 0, cityEffectivePercentOfGross: c.cityPercent ?? 0 }),
       },
@@ -128,6 +131,12 @@ for (const c of cases)
     const { data, scenario } = setup(c);
     const [result] = calculateHousehold(scenario, data).results;
     const election = complete(result.incomeTax);
+    if (c.stateDeduction !== undefined) assert.equal(election.stateReturn.bases[0].deduction, c.stateDeduction);
+    if (c.stateIncomeTaxAddback !== undefined)
+      assert.equal(election.stateReturn.bases[0].returnLines.stateIncomeTaxAddback, c.stateIncomeTaxAddback);
+    if (c.stateTaxable !== undefined) assert.equal(election.stateReturn.bases[0].taxableIncome, c.stateTaxable);
+    if (c.cityTax !== undefined)
+      assert.equal(result.tax.lines.find(line => line.id === "city-income")?.amount, c.cityTax);
     assert.deepEqual(complete(result.selectedElections), { federal: c.federal, state: c.state });
     near(election.estimatedStateLocalIncomeTaxPaid.value, c.payment);
     near(election.federal.taxableIncome, c.taxable);
@@ -157,6 +166,24 @@ for (const c of cases)
     if (c.stateCharity !== undefined)
       assert.equal(election.stateReturn.bases[0].returnLines.charityDeduction, c.stateCharity);
   });
+
+test("OR-A rounds the sum of county and city payments once, including fractional cents", () => {
+  const homeowner = cases.find(c => c.home === "US-OR" && c.cityPercent === 0.071);
+  assert.ok(homeowner);
+  const { data, scenario } = setup(homeowner);
+  assert.ok(scenario.homeOverrides);
+  scenario.homeOverrides.countyEffectivePercentOfGross = 0.035501;
+  for (const [cityPercent, cityTax, deduction] of [
+    [0.035498, 53.247, 20106],
+    [0.035499, 53.2485, 20107],
+  ]) {
+    scenario.homeOverrides.cityEffectivePercentOfGross = cityPercent;
+    const [result] = calculateHousehold(scenario, data).results;
+    assert.equal(result.tax.lines.find(line => line.id === "county-income")?.amount, 53.2515);
+    assert.equal(result.tax.lines.find(line => line.id === "city-income")?.amount, cityTax);
+    assert.equal(complete(result.incomeTax).stateReturn.bases[0].deduction, deduction);
+  }
+});
 
 function countReads(params: Fields, key: string, budget: number) {
   const value = params[key];

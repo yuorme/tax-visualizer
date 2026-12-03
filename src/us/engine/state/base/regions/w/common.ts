@@ -15,6 +15,13 @@ import {
 } from "../../shared.ts";
 import type { BaseRuleContext } from "../../types.ts";
 
+declare module "../../types.ts" {
+  interface StateBaseOptions {
+    /** Uncapped local income tax paid, also included in the final combined income-tax payment. */
+    localIncomeTaxPaid?: number;
+  }
+}
+
 export const conforming = { section125: true, traditional401k: true, roth401k: false };
 export const matchElection = ({ input }: BaseRuleContext) =>
   requireElection(input.elections.state, [input.elections.federal === "standard" ? "standard" : "itemized"]);
@@ -51,6 +58,9 @@ export function standard(context: BaseRuleContext) {
 export const electedTax = ({ options }: BaseRuleContext) =>
   finiteAmount(options.itemizedIncomeOrSalesTax ?? 0, "itemizedIncomeOrSalesTax");
 
+export const localIncomeTax = ({ options }: BaseRuleContext) =>
+  Math.round(finiteAmount(options.localIncomeTaxPaid ?? 0, "localIncomeTaxPaid"));
+
 /** Half up for nonnegative integer form entries, retaining a scaled ratio as an integer. */
 export function roundedRatio(numerator: number, denominator: number, multiplier = 1) {
   const dividend = BigInt(numerator) * BigInt(multiplier);
@@ -65,7 +75,7 @@ export function cashGiftDeduction(gifts: number, agi: number, ceilingRate: numbe
 }
 
 /** Reuse P5's supported categories, then enter the rounded Schedule A lines for state worksheets. */
-export function scheduleA(context: BaseRuleContext) {
+export function scheduleA(context: BaseRuleContext, payment = electedTax(context)) {
   const p = federalParameters(context);
   const { input, options } = context;
   if (!options.federalData) throw new CoverageError("federalData", "Federal Schedule A parameters required");
@@ -92,7 +102,7 @@ export function scheduleA(context: BaseRuleContext) {
       estimatedStateLocalIncomeTaxPaid: {
         status: "complete",
         value: {
-          value: electedTax(context),
+          value: payment,
           unit: "USD/year",
           estimated: true,
           method: "preliminary-liabilities-federal-subtraction-disabled",
@@ -101,7 +111,7 @@ export function scheduleA(context: BaseRuleContext) {
       },
       eligibleGeneralSalesTax: {
         status: "available",
-        value: electedTax(context),
+        value: payment,
         unit: "USD/year",
         origin: "User-entered",
         estimated: false,
@@ -125,7 +135,7 @@ export function scheduleA(context: BaseRuleContext) {
   );
   const allowedSalt = Math.min(
     saltCap,
-    Math.round(electedTax(context)) + Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax")),
+    Math.round(payment) + Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax")),
   );
   const medicalDeduction = excess(
     Math.round(medicalExpenses(input)),
@@ -182,13 +192,15 @@ export function itemizedAfterTaxRemoval(
   return excess(allowed, roundedRatio(Math.round(taxBeforeLimitation), scale, ratio));
 }
 
-/** The supported quantities contain no local/state breakdown: treat the supplied income payment as state tax. */
-export function incomeTaxAddback(context: BaseRuleContext) {
+export function incomeTaxAddback(context: BaseRuleContext, deductibleLocalTax = 0) {
   const { input } = context;
   if (input.elections.federal !== "itemized-income-tax") return 0;
   const lines = federalLines(input);
   return Math.min(
-    excess(Math.round(lines.allowedSalt), Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax"))),
+    excess(
+      Math.round(lines.allowedSalt),
+      Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax")) + deductibleLocalTax,
+    ),
     excess(Math.round(lines.deduction), standard(context)),
   );
 }

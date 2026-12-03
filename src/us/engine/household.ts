@@ -15,6 +15,7 @@ import { calculateDefaultTaxes } from "./defaults/taxes.ts";
 import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts";
 import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
+import { decimalSum } from "./wage-arithmetic.ts";
 
 export interface HouseholdOptions {
   salesTaxOverride?: { home: Jurisdiction; year: UsScenario["year"]; eligibleGeneralSalesTax: number };
@@ -144,7 +145,7 @@ function calculateBar(
           data,
           federalData,
           eligibleGeneralSalesTax,
-          localIncomeTax: local.reduce((sum, line) => sum + (line.amount ?? 0), 0),
+          localIncomeTax: decimalSum(...local.map(line => line.amount ?? 0)),
           paymentEvidence: [...stateEvidence, ...local.flatMap(l => (l.status === "missing" ? [] : l.evidence))],
         });
   }

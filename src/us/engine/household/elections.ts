@@ -25,6 +25,7 @@ import {
 import { createStateCreditCalculator } from "../state/credits/index.ts";
 import { calculateFederalSubtraction } from "../state/federal-deduction/index.ts";
 import { calculateStateSchedule } from "../state/schedules/index.ts";
+import { decimalSum } from "../wage-arithmetic.ts";
 import { splitSchedule } from "./dc-schedule.ts";
 
 interface Inputs extends Omit<StateContext, "elections" | "filingUnit"> {
@@ -240,7 +241,7 @@ const pilotStatePlans: Partial<Record<StateContext["data"]["jurisdiction"], read
 
 function estimatedPayment(inputs: Inputs, first: FirstPass, stateTax: number): Covered<EstimatedPayment["value"]> {
   return covered(() => {
-    let value = Math.max(0, stateTax) + inputs.localIncomeTax;
+    let value = decimalSum(Math.max(0, stateTax), inputs.localIncomeTax);
     let evidence = inputs.paymentEvidence;
     const required = pilotStatePlans[first.data.jurisdiction];
     if (first.elections.federal === "itemized-income-tax" && required) {
@@ -260,7 +261,7 @@ function estimatedPayment(inputs: Inputs, first: FirstPass, stateTax: number): C
         });
         for (const line of lines) {
           if (line.status === "missing") throw new CoverageError(line.id, line.reason);
-          value += line.amount ?? 0;
+          value = decimalSum(value, line.amount ?? 0);
           evidence = [...evidence, ...line.evidence];
         }
       }
@@ -337,7 +338,11 @@ function* finishRoute(
       federal: { pass: "final", lines: federal },
       federalTaxSubtraction: subtraction.value,
     };
-    const route = finalRoute(final, { federalData, itemizedIncomeOrSalesTax }, candidate);
+    const route = finalRoute(
+      final,
+      { federalData, itemizedIncomeOrSalesTax, localIncomeTaxPaid: localIncomeTax },
+      candidate,
+    );
     if (route.status === "incomplete") {
       yield route;
       continue;
@@ -407,7 +412,11 @@ function* scoreFederal(inputs: Inputs, federal: ElectionPair["federal"]): Genera
       federal: provisional.value,
       federalTaxSubtraction: subtraction.value,
     };
-    const result = stateBaseCandidates(first, { federalData, itemizedIncomeOrSalesTax });
+    const result = stateBaseCandidates(first, {
+      federalData,
+      itemizedIncomeOrSalesTax,
+      localIncomeTaxPaid: inputs.localIncomeTax,
+    });
     if (result.status === "complete") groups.push({ first, candidates: result.value });
     else if (result.gaps.every(gap => gap.path === "elections.state")) deferred.push(state);
     else {
