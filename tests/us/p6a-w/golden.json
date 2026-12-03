@@ -3236,5 +3236,113 @@
         "taxableIncome": 83900
       }
     ]
+  },
+  {
+    "id": "OR-tax-exclusion-fractional-election",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 500,
+    "mortgage": 2910.75,
+    "options": { "itemizedIncomeOrSalesTax": 1000.6 },
+    "expected": [{ "adjustedGrossIncome": 100000, "deduction": 2911, "exemptions": 0, "taxableIncome": 97089 }]
+  },
+  {
+    "id": "OR-medical-whole-dollar-election",
+    "jurisdiction": "US-OR",
+    "wages": [600005],
+    "stateElection": "itemized",
+    "gifts": 500,
+    "medical": 47911,
+    "options": { "itemizedIncomeOrSalesTax": 15000 },
+    "expected": [{ "adjustedGrossIncome": 600005, "deduction": 2911, "exemptions": 0, "taxableIncome": 597094 }]
+  },
+  {
+    "id": "OR-category-lines-round-independently",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 500,
+    "mortgage": 2000.6,
+    "ownerTax": 909.6,
+    "options": { "itemizedIncomeOrSalesTax": 1000 },
+    "expected": [{ "adjustedGrossIncome": 100000, "deduction": 2911, "exemptions": 0, "taxableIncome": 97089 }]
+  },
+  {
+    "id": "OR-medical-lines-round-independently",
+    "jurisdiction": "US-OR",
+    "wages": [100006],
+    "stateElection": "itemized",
+    "medical": 10410.6,
+    "expected": [{ "adjustedGrossIncome": 100006, "deduction": 2911, "exemptions": 0, "taxableIncome": 97095 }]
+  },
+  {
+    "id": "OR-medical-rounded-floor-standard-equality",
+    "jurisdiction": "US-OR",
+    "wages": [100007],
+    "medical": 10411.4,
+    "expected": [{ "adjustedGrossIncome": 100007, "deduction": 2910, "exemptions": 0, "taxableIncome": 97097 }]
+  },
+  {
+    "id": "OR-medical-rounded-floor-itemized-equality",
+    "jurisdiction": "US-OR",
+    "wages": [100007],
+    "stateElection": "itemized",
+    "medical": 10411.4,
+    "expected": [{ "adjustedGrossIncome": 100007, "deduction": 2910, "exemptions": 0, "taxableIncome": 97097 }]
+  },
+  {
+    "id": "OR-section68-rounded-tax-standard-equality",
+    "jurisdiction": "US-OR",
+    "wages": [650600],
+    "mortgage": 3077,
+    "options": { "itemizedIncomeOrSalesTax": 750 },
+    "expected": [{ "adjustedGrossIncome": 650600, "deduction": 2910, "exemptions": 0, "taxableIncome": 647690 }]
+  },
+  {
+    "id": "OR-section68-rounded-tax-itemized-equality",
+    "jurisdiction": "US-OR",
+    "wages": [650600],
+    "stateElection": "itemized",
+    "mortgage": 3077,
+    "options": { "itemizedIncomeOrSalesTax": 750 },
+    "expected": [{ "adjustedGrossIncome": 650600, "deduction": 2910, "exemptions": 0, "taxableIncome": 647690 }]
+  },
+  {
+    "id": "HI-medical-rounded-floor-standard",
+    "jurisdiction": "US-HI",
+    "wages": [100007],
+    "medical": 15500.4,
+    "expected": [{ "adjustedGrossIncome": 100007, "deduction": 8000, "exemptions": 1144, "taxableIncome": 90863 }]
+  },
+  {
+    "id": "HI-medical-lines-round-independently",
+    "jurisdiction": "US-HI",
+    "wages": [100006],
+    "stateElection": "itemized",
+    "medical": 15500.6,
+    "expected": [{ "adjustedGrossIncome": 100006, "deduction": 8001, "exemptions": 1144, "taxableIncome": 90861 }]
+  },
+  {
+    "id": "ID-salt-rounded-payment-below-ceiling",
+    "jurisdiction": "US-ID",
+    "wages": [620000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 30400.4,
+    "mortgage": 30000,
+    "options": { "itemizedIncomeOrSalesTax": 10000 },
+    "expected": [{ "adjustedGrossIncome": 620000, "deduction": 30000, "exemptions": 0, "taxableIncome": 590000 }]
+  },
+  {
+    "id": "ID-salt-rounded-payment-above-ceiling",
+    "jurisdiction": "US-ID",
+    "wages": [620000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 30400.5,
+    "mortgage": 30000,
+    "options": { "itemizedIncomeOrSalesTax": 10000 },
+    "expected": [{ "adjustedGrossIncome": 620000, "deduction": 40000, "exemptions": 0, "taxableIncome": 580000 }]
   }
 ]

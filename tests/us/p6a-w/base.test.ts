@@ -160,6 +160,22 @@ test("Oregon rejects the smaller deduction through both public APIs", () => {
   }
 });
 
+test("Oregon excludes state tax before rounding eligible lines for the deduction election", () => {
+  for (const facts of [
+    { wages: [100000], gifts: 500, mortgage: 2910.75, options: { itemizedIncomeOrSalesTax: 1000.6 } },
+    { wages: [600005], gifts: 500, medical: 47911, options: { itemizedIncomeOrSalesTax: 15000 } },
+    { wages: [100000], gifts: 500, mortgage: 2000.6, ownerTax: 909.6, options: { itemizedIncomeOrSalesTax: 1000 } },
+    { wages: [100006], medical: 10410.6 },
+  ]) {
+    const input = inputFor({ jurisdiction: "US-OR", stateElection: "standard", ...facts });
+    const opts = { ...facts.options, federalData: data.federal };
+    for (const calculate of [calculateStateBase, regional]) {
+      assert.equal(calculate(input, opts).status, "incomplete", JSON.stringify(facts));
+      assert.equal(calculate.candidates(input, opts).status, "incomplete");
+    }
+  }
+});
+
 test("Hawaii rejects below-standard itemization through both public APIs", () => {
   for (const facts of [
     { mortgage: 7999 },
@@ -171,6 +187,7 @@ test("Hawaii rejects below-standard itemization through both public APIs", () =>
     { medical: 7499 },
     { medical: 7500 },
     { medical: 7501 },
+    { wages: [100007], medical: 15500.4 },
     { wages: [99999], ownerTax: 1000, options: { itemizedIncomeOrSalesTax: 5000 } },
     { ownerTax: 1000, options: { itemizedIncomeOrSalesTax: 5000 } },
     { wages: [100001], ownerTax: 1000, options: { itemizedIncomeOrSalesTax: 5000 } },

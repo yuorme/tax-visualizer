@@ -76,8 +76,9 @@ export const idaho: StateBaseFormula = context => {
     deduction = byStatus(program.params, "standard-deduction", input.filingUnit.filingStatus) + charity;
   } else {
     const federal = scheduleA(context);
-    const tax = electedTax(context);
-    const property = amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax");
+    // Schedule A lines 5a and 5b are dollar entries; line 5d sums those rounded lines.
+    const tax = Math.round(electedTax(context));
+    const property = Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax"));
     const salt = group(federalParameters(context).salt, "salt");
     // Form 40 line 14 branches on Schedule A line 5d, before the MAGI phase-down at line 5e.
     const taxRemoved =
@@ -128,8 +129,10 @@ export const hawaii: StateBaseFormula = context => {
         byStatus(p, "nonitemizer-charity-limit", input.filingUnit.filingStatus),
       );
   } else {
-    const medical = Math.round(
-      excess(medicalExpenses(input), income.adjustedGrossIncome * number(p, "medical-floor", "fraction")),
+    // Worksheet A-1 lines 1 and 3 round separately before the line-4 subtraction.
+    const medical = excess(
+      Math.round(medicalExpenses(input)),
+      Math.round(income.adjustedGrossIncome * number(p, "medical-floor", "fraction")),
     );
     const charity = Math.round(cashGifts(context, "cash-charity-agi-floor"));
     const tax =
@@ -177,13 +180,21 @@ export const oregon: StateBaseFormula = context => {
   const property = amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax");
   // OR-A excludes Oregon income taxes and all general sales taxes. The supplied combined income
   // payment is assumed entirely Oregon state tax because P3 has no separate deductible local share.
-  const total =
-    Math.min(property, federal.saltCap) +
-    amount(input.quantities.annualMortgageInterest, "mortgage") +
-    excess(medicalExpenses(input), income.adjustedGrossIncome * number(p, "medical-floor", "fraction")) +
-    cashGifts(context, "cash-charity-floor");
-  // OR-17's section 68 worksheet carries the tax-removal ratio to three decimal places.
-  const itemized = itemizedAfterTaxRemoval(federal, excess(federal.itemizedBeforeLimitation, total), 3);
+  const taxes = Math.min(property, federal.saltCap);
+  const mortgage = amount(input.quantities.annualMortgageInterest, "mortgage");
+  const medical = medicalExpenses(input);
+  const medicalFloor = income.adjustedGrossIncome * number(p, "medical-floor", "fraction");
+  const charity = cashGifts(context, "cash-charity-floor");
+  const total = taxes + mortgage + excess(medical, medicalFloor) + charity;
+  const itemized =
+    federal.section68Reduction > 0
+      ? // OR-17's section 68 worksheet rounds its tax-removal ratio and removed tax separately.
+        itemizedAfterTaxRemoval(federal, excess(federal.itemizedBeforeLimitation, total), 3)
+      : // OR-A excludes Oregon tax at line 5, before rounding each eligible form line and adding line 23.
+        Math.round(taxes) +
+        Math.round(mortgage) +
+        excess(Math.round(medical), Math.round(medicalFloor)) +
+        Math.round(charity);
   if (
     (input.elections.state === "itemized" && itemized < standard) ||
     (input.elections.state === "standard" && itemized > standard)
