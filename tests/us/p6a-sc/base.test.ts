@@ -315,15 +315,33 @@ test("Alabama preliminary subtraction stays zero and EITC flags do not invent an
   input.jurisdictionInputs.annualOwnerTax = entry(0);
 });
 
-test("Alabama qualifying-person gaps and exclusions are independent of federal single/head status", () => {
-  for (const c of cases.filter(c => c.jurisdiction === "US-AL" && c.dependentFacts?.length)) {
+test("Alabama applicant assumptions preserve the federal unit and respect both deduction elections", () => {
+  for (const stateElection of ["standard", "itemized"] as const) {
     for (const preliminary of [false, true]) {
-      for (const calculator of [calculate, calculateStateBase, calculate.candidates, stateBaseCandidates]) {
-        const single = inputFor({ ...c, status: "single", preliminary });
-        const head = inputFor({ ...c, status: "head-of-household", preliminary });
-        assert.deepEqual(calculator(single, options), calculator(head, options), c.id);
-        assert.equal(single.filingUnit.filingStatus, "single");
-        assert.equal(head.filingUnit.filingStatus, "head-of-household");
+      for (const relationship of ["child", "stepchild", "descendant"] as const) {
+        const input = inputFor({
+          jurisdiction: "US-AL",
+          wages: [26000],
+          status: "head-of-household",
+          stateElection,
+          mortgage: 3076,
+          dependentFacts: [{ relationship, age: 10, monthsInHome: 12 }],
+          preliminary,
+        });
+        const before = structuredClone(input);
+        for (const calculator of [calculate, calculateStateBase]) {
+          assertExpected(complete(calculator(input, options)), [
+            { filingStatus: "head-of-household", deduction: 5065, exemptions: 4000, taxableIncome: 16935 },
+          ]);
+        }
+        for (const candidates of [calculate.candidates, stateBaseCandidates]) {
+          const groups = [...complete(candidates(input, options))];
+          assert.equal(groups.length, 1);
+          assertExpected(groups[0].bases, [
+            { filingStatus: "head-of-household", deduction: 5065, exemptions: 4000, taxableIncome: 16935 },
+          ]);
+        }
+        assert.deepEqual(input, before);
       }
     }
   }

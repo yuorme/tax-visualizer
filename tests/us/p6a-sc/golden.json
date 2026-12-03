@@ -40,11 +40,13 @@
     "jurisdiction": "US-AL",
     "wages": [26000],
     "status": "head-of-household",
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.alabamaHeadOfFamilyQualifyingPerson",
-      "reason": "Alabama Head of Family requires the qualifying person's specific relationship and home-maintenance facts"
-    }
+    "expected": [
+      {
+        "deduction": 5065,
+        "exemptions": 3000,
+        "taxableIncome": 17935
+      }
+    ]
   },
   {
     "id": "al-joint",
@@ -57,44 +59,48 @@
     "jurisdiction": "US-AL",
     "wages": [50000],
     "dependents": 1,
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.alabamaHeadOfFamilyEligibility",
-      "reason": "Alabama Head of Family requires explicit unmarried, surviving-spouse, home-maintenance and child-marital facts"
-    }
+    "expected": [
+      {
+        "exemptions": 2500,
+        "taxableIncome": 45000
+      }
+    ]
   },
   {
     "id": "al-dependent-second-start",
     "jurisdiction": "US-AL",
     "wages": [50001],
     "dependents": 1,
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.alabamaHeadOfFamilyEligibility",
-      "reason": "Alabama Head of Family requires explicit unmarried, surviving-spouse, home-maintenance and child-marital facts"
-    }
+    "expected": [
+      {
+        "exemptions": 2000,
+        "taxableIncome": 45501
+      }
+    ]
   },
   {
     "id": "al-dependent-second-end",
     "jurisdiction": "US-AL",
     "wages": [100000],
     "dependents": 1,
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.alabamaHeadOfFamilyEligibility",
-      "reason": "Alabama Head of Family requires explicit unmarried, surviving-spouse, home-maintenance and child-marital facts"
-    }
+    "expected": [
+      {
+        "exemptions": 2000,
+        "taxableIncome": 95500
+      }
+    ]
   },
   {
     "id": "al-dependent-third-start",
     "jurisdiction": "US-AL",
     "wages": [100001],
     "dependents": 1,
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.alabamaHeadOfFamilyEligibility",
-      "reason": "Alabama Head of Family requires explicit unmarried, surviving-spouse, home-maintenance and child-marital facts"
-    }
+    "expected": [
+      {
+        "exemptions": 1800,
+        "taxableIncome": 95701
+      }
+    ]
   },
   {
     "id": "al-itemized-components",
@@ -1067,11 +1073,14 @@
         "relationship": "child"
       }
     ],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.alabamaHeadOfFamilyEligibility",
-      "reason": "Alabama Head of Family requires explicit unmarried, surviving-spouse, home-maintenance and child-marital facts"
-    }
+    "expected": [
+      {
+        "filingStatus": "head-of-household",
+        "deduction": 2500,
+        "exemptions": 4000,
+        "taxableIncome": 43500
+      }
+    ]
   },
   {
     "id": "al-foster-head-standard-status",
@@ -1352,11 +1361,14 @@
         "otherDependentCreditEligible": false
       }
     ],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.alabamaHeadOfFamilyEligibility",
-      "reason": "Alabama Head of Family requires explicit unmarried, surviving-spouse, home-maintenance and child-marital facts"
-    }
+    "expected": [
+      {
+        "filingStatus": "head-of-household",
+        "deduction": 5065,
+        "exemptions": 3000,
+        "taxableIncome": 17935
+      }
+    ]
   },
   {
     "id": "al-foster-and-nonresident-dependent-sibling",
@@ -1376,11 +1388,14 @@
         "eitcQualifyingChild": false
       }
     ],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.alabamaHeadOfFamilyResidence",
-      "reason": "Alabama Head of Family requires residence for more than half the year or the entire part of the year the qualifying person was alive"
-    }
+    "expected": [
+      {
+        "filingStatus": "single",
+        "deduction": 2975,
+        "exemptions": 2500,
+        "taxableIncome": 20525
+      }
+    ]
   },
   {
     "id": "al-custodial-child-six-months",
@@ -1395,11 +1410,14 @@
         "monthsInHome": 6
       }
     ],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.alabamaHeadOfFamilyResidence",
-      "reason": "Alabama Head of Family requires residence for more than half the year or the entire part of the year the qualifying person was alive"
-    }
+    "expected": [
+      {
+        "filingStatus": "single",
+        "deduction": 2975,
+        "exemptions": 1500,
+        "taxableIncome": 21525
+      }
+    ]
   },
   {
     "id": "al-custodial-child-seven-months",
@@ -1414,11 +1432,14 @@
         "monthsInHome": 7
       }
     ],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.alabamaHeadOfFamilyEligibility",
-      "reason": "Alabama Head of Family requires explicit unmarried, surviving-spouse, home-maintenance and child-marital facts"
-    }
+    "expected": [
+      {
+        "filingStatus": "head-of-household",
+        "deduction": 5065,
+        "exemptions": 3000,
+        "taxableIncome": 17935
+      }
+    ]
   },
   {
     "id": "al-foster-and-resident-dependent-sibling",
@@ -1438,11 +1459,14 @@
         "eitcQualifyingChild": false
       }
     ],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.alabamaHeadOfFamilyEligibility",
-      "reason": "Alabama Head of Family requires explicit unmarried, surviving-spouse, home-maintenance and child-marital facts"
-    }
+    "expected": [
+      {
+        "filingStatus": "head-of-household",
+        "deduction": 5065,
+        "exemptions": 4000,
+        "taxableIncome": 16935
+      }
+    ]
   },
   {
     "id": "ms-federal-single-resident-unrelated-dependent-maintenance-unknown",
@@ -1643,11 +1667,14 @@
         "relationship": "stepchild"
       }
     ],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.alabamaHeadOfFamilyEligibility",
-      "reason": "Alabama Head of Family requires explicit unmarried, surviving-spouse, home-maintenance and child-marital facts"
-    }
+    "expected": [
+      {
+        "filingStatus": "head-of-household",
+        "deduction": 5065,
+        "exemptions": 4000,
+        "taxableIncome": 16935
+      }
+    ]
   },
   {
     "id": "al-grandchild-qualifying-relationship-eligibility-unknown",
@@ -1659,11 +1686,14 @@
         "relationship": "descendant"
       }
     ],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.alabamaHeadOfFamilyEligibility",
-      "reason": "Alabama Head of Family requires explicit unmarried, surviving-spouse, home-maintenance and child-marital facts"
-    }
+    "expected": [
+      {
+        "filingStatus": "head-of-household",
+        "deduction": 5065,
+        "exemptions": 4000,
+        "taxableIncome": 16935
+      }
+    ]
   },
   {
     "id": "al-dependent-relative-lifetime-residence-unknown",
@@ -1680,11 +1710,14 @@
         "eitcQualifyingChild": false
       }
     ],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.alabamaHeadOfFamilyResidence",
-      "reason": "Alabama Head of Family requires residence for more than half the year or the entire part of the year the qualifying person was alive"
-    }
+    "expected": [
+      {
+        "filingStatus": "single",
+        "deduction": 2975,
+        "exemptions": 2500,
+        "taxableIncome": 20525
+      }
+    ]
   },
   {
     "id": "al-joint-dependent-first-end",
@@ -1741,5 +1774,87 @@
         "taxableIncome": 91701
       }
     ]
+  },
+  {
+    "id": "al-ordinary-head-dependent-child-standard",
+    "jurisdiction": "US-AL",
+    "wages": [26000],
+    "status": "head-of-household",
+    "mortgage": 3076,
+    "dependentFacts": [{ "relationship": "child", "age": 10, "monthsInHome": 12 }],
+    "expected": [{ "filingStatus": "head-of-household", "deduction": 5065, "exemptions": 4000, "taxableIncome": 16935 }]
+  },
+  {
+    "id": "al-ordinary-head-dependent-child-itemized",
+    "jurisdiction": "US-AL",
+    "wages": [26000],
+    "status": "head-of-household",
+    "stateElection": "itemized",
+    "mortgage": 3076,
+    "dependentFacts": [{ "relationship": "child", "age": 10, "monthsInHome": 12 }],
+    "expected": [
+      {
+        "filingStatus": "head-of-household",
+        "deduction": 5065,
+        "exemptions": 4000,
+        "taxableIncome": 16935,
+        "returnLines": { "ficaDeduction": 1989 }
+      }
+    ]
+  },
+  {
+    "id": "al-ordinary-head-dependent-child-fica-only",
+    "jurisdiction": "US-AL",
+    "wages": [26000],
+    "status": "head-of-household",
+    "stateElection": "itemized",
+    "dependentFacts": [{ "relationship": "child", "age": 10, "monthsInHome": 12 }],
+    "expected": [
+      {
+        "filingStatus": "head-of-household",
+        "deduction": 1989,
+        "exemptions": 4000,
+        "taxableIncome": 20011,
+        "returnLines": { "ficaDeduction": 1989 }
+      }
+    ]
+  },
+  {
+    "id": "al-joint-two-dependent-children",
+    "jurisdiction": "US-AL",
+    "wages": [25000, 25000],
+    "dependents": 2,
+    "expected": [
+      { "filingStatus": "married-filing-jointly", "deduction": 5000, "exemptions": 5000, "taxableIncome": 40000 }
+    ]
+  },
+  {
+    "id": "al-head-resident-unspecified-relative",
+    "jurisdiction": "US-AL",
+    "wages": [26000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "other",
+        "age": 70,
+        "monthsInHome": 12,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true,
+        "eitcQualifyingChild": false
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.alabamaHeadOfFamilyQualifyingPerson",
+      "reason": "Alabama Head of Family requires the qualifying person's specific relationship and home-maintenance facts"
+    }
+  },
+  {
+    "id": "al-head-known-child-and-newborn",
+    "jurisdiction": "US-AL",
+    "wages": [26000],
+    "status": "head-of-household",
+    "dependentFacts": [{ "age": 10, "monthsInHome": 12 }, { "age": 0, "monthsInHome": 2 }],
+    "expected": [{ "filingStatus": "head-of-household", "deduction": 5065, "exemptions": 5000, "taxableIncome": 15935 }]
   }
 ]

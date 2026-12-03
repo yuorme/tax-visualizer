@@ -21,20 +21,36 @@ function headOfFamilyStatus(input: StateBaseInput) {
   const unit = input.filingUnit;
   if (unit.filingStatus === "married-filing-jointly") return unit.filingStatus;
   const potential = unit.dependents.filter(person => {
-    // ALDOR Test 2: unmarried children need not be dependents. Their marital facts are absent from P3.
+    // ALDOR Test 2 accepts dependent children whether married or unmarried.
+    // An ordinary federal-head applicant attests to an unclaimed child's qualifying circumstances.
     if (["child", "stepchild", "descendant"].includes(person.relationship)) return true;
     return (
       person.relationship === "sibling" && (person.childTaxCreditQualifyingChild || person.otherDependentCreditEligible)
     );
   });
-  // Calendar conversion only. Neither age nor federal qualification establishes the birth/death exception.
-  if (potential.some(person => person.monthsInHome > 12 / 2)) {
-    throw new CoverageError(
-      "filingUnit.alabamaHeadOfFamilyEligibility",
-      "Alabama Head of Family requires explicit unmarried, surviving-spouse, home-maintenance and child-marital facts",
-    );
+  if (unit.filingStatus === "single") {
+    // The ordinary single election is retained, but a nondependent child can establish state-only head status.
+    if (
+      potential.some(
+        person =>
+          person.monthsInHome > 12 / 2 && !person.childTaxCreditQualifyingChild && !person.otherDependentCreditEligible,
+      )
+    ) {
+      throw new CoverageError(
+        "filingUnit.alabamaHeadOfFamilyEligibility",
+        "Alabama Head of Family requires explicit unmarried, surviving-spouse, home-maintenance and child-marital facts",
+      );
+    }
+    return unit.filingStatus;
   }
-  if (potential.length) {
+  // Ordinary applicants attest to unmarried/non-surviving-spouse status and majority shared-home upkeep.
+  // With no supplied qualifying person, retain that common-case attestation without adding an exemption.
+  if (unit.dependents.length === 0) return unit.filingStatus;
+  // Calendar conversion only. One known qualifying person suffices despite another person's unknown facts.
+  if (potential.some(person => person.monthsInHome > 12 / 2)) return unit.filingStatus;
+  // Zero completed years identifies a birth in this calendar year, not a statutory eligibility age limit.
+  // Otherwise assume an ordinary full year of life; do not invent a death from short/zero residence.
+  if (potential.some(person => !person.age)) {
     throw new CoverageError(
       "filingUnit.alabamaHeadOfFamilyResidence",
       "Alabama Head of Family requires residence for more than half the year or the entire part of the year the qualifying person was alive",
@@ -42,7 +58,6 @@ function headOfFamilyStatus(input: StateBaseInput) {
   }
   // "Other" cannot distinguish a parent eligible under Test 1 from an ineligible unrelated person.
   if (
-    (unit.filingStatus === "head-of-household" && unit.dependents.length === 0) ||
     unit.dependents.some(
       person =>
         person.relationship === "other" &&
