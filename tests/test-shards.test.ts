@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -20,13 +21,37 @@ test("the longest files run in separate, deterministic shards and new files are 
 test("test discovery matches the whole suite's recursive TypeScript test glob", t => {
   const root = mkdtempSync(join(tmpdir(), "tax-test-shards-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  const matching = ["tests/root.test.ts", "tests/nested/new file.test.ts"];
+  const canada = ["tests/root.test.ts", "tests/nested/new file.test.ts"];
+  const us = ["tests/us/nested/new.test.ts"];
+  const matching = [...canada, ...us];
   for (const file of [...matching, "tests/helper.ts", "tests/smoke.test.mjs", "tests/node_modules/ignored.test.ts"]) {
     const path = join(root, file);
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, "");
   }
   assert.deepEqual(discoverTests(root).sort(), matching.toSorted());
+  for (const [scope, expected] of [
+    ["ca", canada],
+    ["us", us],
+  ] as const) {
+    const plan = planShards(discoverTests(root, scope));
+    assert.deepEqual(plan.flatMap(shard => shard.files).sort(), expected.toSorted());
+  }
+});
+
+test("empty selections and unfilled shards skip without invoking Node test discovery", t => {
+  const root = mkdtempSync(join(tmpdir(), "tax-test-shards-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  mkdirSync(join(root, "tests/us"), { recursive: true });
+  writeFileSync(join(root, "tests/us/fail.test.ts"), 'throw new Error("must not run");');
+  const script = join(import.meta.dirname, "../scripts/test-shards.ts");
+  for (const [name, scope] of [
+    ["all", "ca"],
+    ["node-tests-2", "us"],
+  ]) {
+    const out = execFileSync(process.execPath, [script, name, scope], { cwd: root, encoding: "utf8" });
+    assert.match(out, /0 test files/);
+  }
 });
 
 test("the coverage guard detects an omitted file", () => {
@@ -39,5 +64,5 @@ test("the coverage guard detects a duplicate that masks an omitted file", () => 
 
 test("the coverage guard rejects files outside the test suite and empty shards", () => {
   assert.throws(() => assertShardCoverage(["a"], [["a", "b"]]), /Unexpected or duplicate Node test file: b/);
-  assert.throws(() => assertShardCoverage(["a"], [["a"], []]), /Empty Node test shard/);
+  assert.throws(() => assertShardCoverage(["a", "b"], [["a", "b"], []]), /Empty Node test shard/);
 });

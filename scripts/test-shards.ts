@@ -1,4 +1,5 @@
 import { globSync } from "node:fs";
+import { sep } from "node:path";
 import { run } from "node:test";
 import { spec } from "node:test/reporters";
 
@@ -21,14 +22,25 @@ const measuredSeconds = new Map([
   ["tests/worktree-cleanup.test.ts", 11],
 ]);
 
-export function discoverTests(cwd = process.cwd()) {
-  return globSync("tests/**/*.test.ts", { cwd, exclude: ["**/node_modules"] });
+export function discoverTests(cwd = process.cwd(), scope = "shared") {
+  const files = globSync("tests/**/*.test.ts", { cwd, exclude: ["**/node_modules"] }).map(file =>
+    file.split(sep).join("/"),
+  );
+  switch (scope) {
+    case "shared":
+      return files;
+    case "us":
+    case "ca":
+      return files.filter(file => file.startsWith("tests/us/") === (scope === "us"));
+    default:
+      throw new Error(`Unknown Node test scope: ${scope}`);
+  }
 }
 
 export function assertShardCoverage(files: readonly string[], shards: readonly (readonly string[])[]) {
   const remaining = new Set(files);
   for (const shard of shards) {
-    if (shard.length === 0) throw new Error("Empty Node test shard");
+    if (shard.length === 0 && files.length >= shards.length) throw new Error("Empty Node test shard");
     for (const file of shard) {
       if (!remaining.delete(file)) throw new Error(`Unexpected or duplicate Node test file: ${file}`);
     }
@@ -53,12 +65,15 @@ export function planShards(files: readonly string[]) {
 }
 
 if (import.meta.main) {
-  const shard = planShards(discoverTests()).find(shard => shard.name === process.argv[2]);
-  if (!shard || process.argv.length !== 3) {
-    throw new Error(`Usage: npm run test:shard -- <${shardNames.join(" | ")}>`);
+  const [name, scope = "shared", ...extra] = process.argv.slice(2);
+  if ((name !== "all" && !shardNames.includes(name)) || extra.length) {
+    throw new Error(`Usage: npm run test:shard -- <all | ${shardNames.join(" | ")}> [us | ca | shared]`);
   }
-  console.log(`Running ${shard.files.length} test files in ${shard.name}`);
-  const stream = run({ files: shard.files, execArgv: ["--import", "tsx"], concurrency: true });
+  const selected = discoverTests(process.cwd(), scope);
+  const files = name === "all" ? selected : planShards(selected)[shardNames.indexOf(name)].files;
+  console.log(`${scope}: ${files.length} test files in ${name}`);
+  if (files.length === 0) process.exit(0);
+  const stream = run({ files, execArgv: ["--import", "tsx"], concurrency: true });
   stream.on("test:summary", summary => {
     if (!summary.file && !summary.success) process.exitCode = 1;
   });
