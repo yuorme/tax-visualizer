@@ -415,13 +415,13 @@ test("VT county-weighted renter estimate applies county eligibility before avera
           total
       );
     }, 0);
-  // Independent decimal calculation from the retained VT tables and Census rows: numerator1121267307.50.
-  assert.equal(dollars(award(0)), 1739.31);
-  assert.equal(dollars(award(40000)), 737.29);
+  // The 2026 full awards times their county populations sum to $1,206,254,345 across 644,663 residents.
+  assert.equal(dollars(award(0)), 1871.14);
+  assert.equal(dollars(award(40000)), 777.48);
   assert.equal(award(100000), 0);
   const addison = counties.find(c => c.county === "Addison");
   assert.ok(addison && Array.isArray(addison["maximum-awards"]));
-  assert.equal(number(addison["maximum-awards"][0]), 1655);
+  assert.equal(number(addison["maximum-awards"][0]), 1686);
 });
 
 test("operative surtaxes and high brackets reconcile independent schedule calculations", () => {
