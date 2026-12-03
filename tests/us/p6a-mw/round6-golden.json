@@ -1,0 +1,117 @@
+[
+  {
+    "id": "mo-worksheet-line6-round-down",
+    "jurisdiction": "US-MO",
+    "wages": [550002],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 20000,
+    "mortgage": 70000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 30000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 550002,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 103324,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 446678
+      }
+    ]
+  },
+  {
+    "id": "mo-worksheet-line6-round-down-lower-cap",
+    "jurisdiction": "US-MO",
+    "wages": [560002],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 20000,
+    "mortgage": 70000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 30000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 560002,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 102359,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 457643
+      }
+    ]
+  },
+  {
+    "id": "mo-worksheet-line6-half-dollar",
+    "jurisdiction": "US-MO",
+    "wages": [550015],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 20000,
+    "mortgage": 70000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 30000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 550015,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 103322,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 446693
+      }
+    ]
+  },
+  {
+    "id": "mo-worksheet-magi-rounds-to-threshold",
+    "jurisdiction": "US-MO",
+    "wages": [505000.49],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 10000,
+    "mortgage": 30000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 10040
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 505000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 61507,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 443493
+      }
+    ]
+  },
+  {
+    "id": "mo-worksheet-magi-rounds-above-threshold",
+    "jurisdiction": "US-MO",
+    "wages": [505000.5],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 10000,
+    "mortgage": 30000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 10040
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 505001,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 61527,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 443474
+      }
+    ]
+  }
+]

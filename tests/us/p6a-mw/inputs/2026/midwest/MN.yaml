@@ -1,0 +1,277 @@
+jurisdiction: US-MN
+name: Minnesota
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: mn-base
+        program: mn-agi-deductions-and-exemptions
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a2
+          sources:
+            - p4-mw-mn-book
+            - p4-mw-mn-itemized
+            - p4-mw-mn-inflation
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Published 2026 indexed amounts; rule worksheets from final-draft 11/13 and 11/4 vendor forms,
+            subject to final publication. No unsupported education or special employment facts assumed.
+        params:
+          starting-point: federal-agi
+          section125: follows-federal-w2
+          traditional401k: follows-federal-w2
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 15300
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-mw-mn-inflation
+                    - p4-mw-mn-schedule
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              head-of-household:
+                status: available
+                value: 23000
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 30600
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 15300
+                unit: USD/year
+                evidence: *a1
+          deduction-limit:
+            fields:
+              first-threshold:
+                status: available
+                value: 244400
+                unit: USD/year
+                evidence: *a1
+              second-threshold:
+                status: available
+                value: 337800
+                unit: USD/year
+                evidence: *a1
+              separate-first-threshold:
+                status: available
+                value: 122200
+                unit: USD/year
+                evidence: *a1
+              separate-second-threshold:
+                status: available
+                value: 168900
+                unit: USD/year
+                evidence: *a1
+              first-rate:
+                status: available
+                value: 0.03
+                unit: fraction
+                evidence: *a2
+              second-rate:
+                status: available
+                value: 0.1
+                unit: fraction
+                evidence: *a2
+              maximum-reduction:
+                status: available
+                value: 0.8
+                unit: fraction
+                evidence: *a2
+              mandatory-reduction-above:
+                status: available
+                value: 1107750
+                unit: USD/year
+                evidence: *a1
+          personal-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          dependent-exemption:
+            status: available
+            value: 5300
+            unit: USD/year
+            evidence: *a1
+          dependent-phaseout-start:
+            fields:
+              single:
+                status: available
+                value: 244500
+                unit: USD/year
+                evidence: *a1
+              head-of-household:
+                status: available
+                value: 305600
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 366700
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 183350
+                unit: USD/year
+                evidence: *a1
+          dependent-phaseout-step:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a2
+          separate-dependent-step:
+            status: available
+            value: 1250
+            unit: USD/year
+            evidence: *a2
+          dependent-reduction-per-step:
+            status: available
+            value: 0.02
+            unit: fraction
+            evidence: *a2
+          dependent-step-rounding: ceil excess divided by step, cap reduction at 100 percent
+          itemized:
+            fields:
+              medical-agi-floor:
+                status: available
+                value: 0.1
+                unit: fraction
+                evidence: *a2
+              property-tax-cap:
+                status: available
+                value: 10000
+                unit: USD/year
+                evidence: *a2
+              separate-property-tax-cap:
+                status: available
+                value: 5000
+                unit: USD/year
+                evidence: *a2
+              eligible: Eligible home mortgage interest, charity and capped real/personal property tax, medical above floor.
+                No income or general sales taxes. Minnesota election independent of federal; both separate
+                spouses must itemize if either does. Charitable gifts first reduced by one percent of
+                Minnesota AGI; this floor also applies when itemizing.
+              phaseout: Apply the same deduction limitation to ordinary mortgage/charity/property deductions; medical,
+                investment interest and casualty exclusions are protected. At the mandatory high-income
+                threshold reduce by 80 percent as worksheet B directs.
+              charity-agi-floor:
+                status: available
+                value: 0.01
+                unit: fraction
+                evidence:
+                  sources:
+                    - p4-mw-r1-mn-itemized
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: "2026 M1SA final-draft lines 18-21: subtract one percent of Minnesota AGI from otherwise eligible
+                    charitable gifts, floored at zero."
+          nonitemizer-charity:
+            fields:
+              agi-floor-rate:
+                status: available
+                value: 0.01
+                unit: fraction
+                evidence:
+                  sources:
+                    - p4-mw-mn-modifications
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: Final-draft 11/20/26 M1M worksheet.
+              floor:
+                status: available
+                value: 500
+                unit: USD/year
+                evidence: &a3
+                  sources:
+                    - p4-mw-mn-modifications
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: Final-draft 11/20/26 M1M rule.
+              rate:
+                status: available
+                value: 0.5
+                unit: fraction
+                evidence: *a3
+              definition: For Minnesota standard-deduction filers, subtract 50 percent of qualifying charitable
+                contributions after a 1-percent AGI reduction and then $500; no double claim with state
+                itemization.
+  schedule: &a4
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a4
+  federalSubtraction: *a4
+employeePayroll: *a4
+housingCredits: *a4
+localIncome: *a4
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  gasoline: *a4

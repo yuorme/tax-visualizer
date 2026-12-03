@@ -19,6 +19,7 @@ import { calculateFederal, calculateWageBases } from "../../../src/us/engine/fed
 import {
   calculateFederalSubtraction,
   federalSubtractionCoverage,
+  missouriPremiumAdjustments,
 } from "../../../src/us/engine/state/federal-deduction/index.ts";
 
 interface Benefits {
@@ -434,4 +435,28 @@ test("P6d Missouri itemization without after-tax premiums does not require unrel
   c.quantities.annualUnreimbursedMedical = { status: "missing", unit: "USD/year", reason: "Unused expenses" };
   c.federal.additionalLines = {};
   assert.equal(complete(calculator(c)), 3500);
+});
+
+test("P6d exported Form 5695 adjustments match the per-worker amounts used by existing goldens", () => {
+  for (const [id, expected] of [
+    ["mo-line6-spouse-premiums-round-before-sum", [251, 251]],
+    ["mo-line17-unequal-shares-exact-half-dollars", [32, 59]],
+  ] as const) {
+    const f = round3Golden.cases.find(f => f.id === id);
+    assert.ok(f);
+    const c = input(f);
+    const adjustments = missouriPremiumAdjustments(c);
+    assert.deepEqual(adjustments, expected);
+    assert.equal(complete(calculator(c)), f.expected);
+    // Removing those exact adjustments from AGI instead of using premiums must preserve P6d's result.
+    const adjusted = {
+      ...c,
+      workers: c.workers.map(worker => ({ ...worker, healthPremium: entry(0) })),
+      federal: {
+        ...c.federal,
+        adjustedGrossIncome: c.federal.adjustedGrossIncome - adjustments.reduce((sum, p) => sum + p, 0),
+      },
+    };
+    assert.equal(complete(calculator(adjusted)), f.expected);
+  }
 });

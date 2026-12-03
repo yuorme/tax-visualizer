@@ -34,7 +34,8 @@ function afterNonrefundableCredits(federal: FederalReturnLines): number {
   return Math.max(0, federal.taxBeforeCredits - federal.nonrefundableCredits);
 }
 
-function missouriAgi(input: StateContext & { federal: FederalReturnLines }): number {
+/** Existing Form 5695 line 17 adjustments, in input.workers order, shared with the state base. */
+export function missouriPremiumAdjustments(input: StateContext & { federal: FederalReturnLines }): readonly number[] {
   validateWorkerIds(input.filingUnit, input.workers);
   // Form 5695: no Social Security income; only accepted, qualified after-tax workplace premiums.
   const afterTaxPremiums = input.workers.map(worker =>
@@ -45,7 +46,7 @@ function missouriAgi(input: StateContext & { federal: FederalReturnLines }): num
   // Lines 6Y/6S and 7Y/7S are separately rounded dollar entries, summed on line 8.
   const premiumEntries = afterTaxPremiums.map(premium => Math.round(premium));
   const premiums = premiumEntries.reduce((sum, premium) => sum + premium, 0);
-  if (premiums === 0) return input.federal.adjustedGrossIncome;
+  if (premiums === 0) return premiumEntries;
 
   let eligible = premiums;
   if (input.elections.federal !== "standard") {
@@ -66,7 +67,11 @@ function missouriAgi(input: StateContext & { federal: FederalReturnLines }): num
   }
   const allowed = Math.min(eligible, Math.round(input.federal.taxableIncome)); // Line 16.
   // Line 9 shares are exact ratios; round each line 17Y/17S entry independently before summing MO-A line 13.
-  const adjustment = premiumEntries.reduce((sum, premium) => sum + roundShare(allowed, premium, premiums), 0);
+  return premiumEntries.map(premium => roundShare(allowed, premium, premiums));
+}
+
+function missouriAgi(input: StateContext & { federal: FederalReturnLines }): number {
+  const adjustment = missouriPremiumAdjustments(input).reduce((sum, premium) => sum + premium, 0);
   return input.federal.adjustedGrossIncome - adjustment;
 }
 

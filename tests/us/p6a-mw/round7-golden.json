@@ -1,0 +1,105 @@
+[
+  {
+    "id": "mo-social-security-rounds-up",
+    "jurisdiction": "US-MO",
+    "wages": [100010],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 10000,
+    "mortgage": 20000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 5000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100010,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 37651,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 62359
+      }
+    ]
+  },
+  {
+    "id": "oh-medical-floor-rounds-up",
+    "jurisdiction": "US-OH",
+    "wages": [100010],
+    "medical": 10000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 97511,
+        "additions": 0,
+        "subtractions": 2499,
+        "deduction": 0,
+        "exemptions": 1900,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 95611
+      }
+    ]
+  },
+  {
+    "id": "ks-medical-floor-rounds-down",
+    "jurisdiction": "US-KS",
+    "wages": [100004],
+    "stateElection": "itemized",
+    "medical": 20000,
+    "mortgage": 10000,
+    "ownerTax": 5000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100004,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 27500,
+        "exemptions": 9160,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 63344
+      }
+    ]
+  },
+  {
+    "id": "mn-medical-floor-rounds-down",
+    "jurisdiction": "US-MN",
+    "wages": [100004],
+    "stateElection": "itemized",
+    "medical": 20000,
+    "mortgage": 10000,
+    "ownerTax": 5000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100004,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 25000,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 75004
+      }
+    ]
+  },
+  {
+    "id": "mo-worksheet-line1-rounds-total",
+    "jurisdiction": "US-MO",
+    "wages": [500000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 19750.4,
+    "mortgage": 70000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 30250.4
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 500000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 107549,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 392451
+      }
+    ]
+  }
+]
