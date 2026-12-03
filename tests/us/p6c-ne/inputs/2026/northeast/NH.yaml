@@ -1,0 +1,589 @@
+jurisdiction: US-NH
+name: New Hampshire
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: nh-dependent-care-inventory
+        program: nh-dependent-care-inventory
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-nh-acfr
+          vintage: 2024 ACFR
+          basis: carry-forward
+          estimated: true
+          derivation: No general wage-income tax or dependent-care wage-tax credit in official tax inventory;2024 ACFR
+            carried to2026.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          state-wage-income-tax-credit:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-nh-acfr
+              vintage: 2024 ACFR
+              basis: carry-forward
+              estimated: true
+              derivation: No general wage-income tax or dependent-care wage-tax credit in official tax inventory;2024 ACFR
+                carried to2026.
+          availability: No personal tax on earned wages, hence no wage-income dependent-care credit. Voluntary employer
+            FMLI BET credit is an employer business-tax item, not a household credit.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: nh-low-moderate-property-relief
+      program: nh-low-moderate-property-relief
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-nh-property-law
+        vintage: current statute
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      params:
+        single-income-cap:
+          status: available
+          value: 37000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-nh-property-law
+            vintage: current statute
+            basis: published
+            estimated: false
+        joint-head-income-cap:
+          status: available
+          value: 47000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-nh-property-law
+            vintage: current statute
+            basis: published
+            estimated: false
+        homestead-equalized-value-cap:
+          status: available
+          value: 220000
+          unit: USD
+          evidence:
+            sources:
+              - p4-ne-nh-property-law
+            vintage: current statute
+            basis: published
+            estimated: false
+        eligibility: Owner occupied homestead on April1 of tax year; statewide education property tax only, not the
+          whole property bill. Income sums all adult household AGIs, including adults not required to file. No
+          renter award.
+        formula: Min(assessed eligible homestead value, 220000*current local equalization ratio) * education tax rate
+          shown on tax bill * relief fraction. Claim filed May1-June30 following final bill. Do not subtract
+          bill-netted credits twice.
+        single-bands:
+          - fields:
+              from:
+                status: available
+                value: 0
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+              rate:
+                status: available
+                value: 100
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+          - fields:
+              from:
+                status: available
+                value: 23100
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+              rate:
+                status: available
+                value: 60
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+          - fields:
+              from:
+                status: available
+                value: 27800
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+              rate:
+                status: available
+                value: 40
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+          - fields:
+              from:
+                status: available
+                value: 32400
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+              rate:
+                status: available
+                value: 20
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+          - fields:
+              from:
+                status: available
+                value: 37001
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+              rate:
+                status: available
+                value: 0
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+        joint-head-bands:
+          - fields:
+              from:
+                status: available
+                value: 0
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+              rate:
+                status: available
+                value: 100
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+          - fields:
+              from:
+                status: available
+                value: 29400
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+              rate:
+                status: available
+                value: 60
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+          - fields:
+              from:
+                status: available
+                value: 35300
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+              rate:
+                status: available
+                value: 40
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+          - fields:
+              from:
+                status: available
+                value: 41100
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+              rate:
+                status: available
+                value: 20
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+          - fields:
+              from:
+                status: available
+                value: 47001
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+              rate:
+                status: available
+                value: 0
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-nh-property-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+        state-education-rate:
+          status: missing
+          unit: fraction
+          reason: Needs town state-education rate from actual bill; aggregate ACS property rate cannot stand in for this
+            component.
+        local-equalization-ratio:
+          status: missing
+          unit: fraction
+          reason: Requires town equalization ratio; no county or town field in household contract.
+        default-award:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-nh-property-law
+            vintage: current statute
+            basis: derived
+            estimated: true
+            derivation: Conservative zero award until town education rate and equalization ratio are known. Positive
+              relief would reduce estimated burden.
+        refundable: true
+    - id: nh-veterans-property-relief
+      program: nh-veterans-property-relief
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-fix-nh-property-exemptions
+          - p4-ne-r2-nh-surviving-spouse-law
+        vintage: 2026 law including explicitly future2027 provisions; Current law,2026 amount and explicitly
+          future2027 amendment
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        standard-veteran-credit:
+          status: available
+          value: 50
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nh-property-exemptions
+            vintage: 2026 law including explicitly future2027 provisions
+            basis: published
+            estimated: false
+        optional-veteran-credit-min:
+          status: available
+          value: 51
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nh-property-exemptions
+            vintage: 2026 law including explicitly future2027 provisions
+            basis: published
+            estimated: false
+        optional-veteran-credit-max-2026:
+          status: available
+          value: 750
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nh-property-exemptions
+            vintage: 2026 law including explicitly future2027 provisions
+            basis: published
+            estimated: false
+        service-connected-disability-credit:
+          status: available
+          value: 700
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nh-property-exemptions
+            vintage: 2026 law including explicitly future2027 provisions
+            basis: published
+            estimated: false
+        optional-disability-credit-min:
+          status: available
+          value: 701
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nh-property-exemptions
+            vintage: 2026 law including explicitly future2027 provisions
+            basis: published
+            estimated: false
+        optional-disability-credit-max:
+          status: available
+          value: 5000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nh-property-exemptions
+            vintage: 2026 law including explicitly future2027 provisions
+            basis: published
+            estimated: false
+        surviving-spouse-service-death-credit:
+          status: available
+          value: 700
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nh-property-exemptions
+            vintage: 2026 law including explicitly future2027 provisions
+            basis: published
+            estimated: false
+        optional-service-death-credit-max:
+          status: available
+          value: 2000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-r2-nh-surviving-spouse-law
+            vintage: Current law,2026 amount and explicitly future2027 amendment
+            basis: published
+            estimated: false
+        blind-assessed-value-exemption:
+          status: available
+          value: 15000
+          unit: USD
+          evidence:
+            sources:
+              - p4-ne-fix-nh-property-exemptions
+            vintage: 2026 law including explicitly future2027 provisions
+            basis: published
+            estimated: false
+        elderly-minimum-assessed-value-exemption:
+          status: available
+          value: 5000
+          unit: USD
+          evidence:
+            sources:
+              - p4-ne-fix-nh-property-exemptions
+            vintage: 2026 law including explicitly future2027 provisions
+            basis: published
+            estimated: false
+        elderly-single-income-threshold-minimum:
+          status: available
+          value: 13400
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nh-property-exemptions
+            vintage: 2026 law including explicitly future2027 provisions
+            basis: published
+            estimated: false
+        elderly-married-income-threshold-minimum:
+          status: available
+          value: 20400
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nh-property-exemptions
+            vintage: 2026 law including explicitly future2027 provisions
+            basis: published
+            estimated: false
+        elderly-assets-threshold-minimum:
+          status: available
+          value: 35000
+          unit: USD
+          evidence:
+            sources:
+              - p4-ne-fix-nh-property-exemptions
+            vintage: 2026 law including explicitly future2027 provisions
+            basis: published
+            estimated: false
+        elderly-age-bands:
+          - status: available
+            value: 65
+            unit: years
+            evidence:
+              sources:
+                - p4-ne-fix-nh-property-exemptions
+              vintage: 2026 law including explicitly future2027 provisions
+              basis: published
+              estimated: false
+          - status: available
+            value: 75
+            unit: years
+            evidence:
+              sources:
+                - p4-ne-fix-nh-property-exemptions
+              vintage: 2026 law including explicitly future2027 provisions
+              basis: published
+              estimated: false
+          - status: available
+            value: 80
+            unit: years
+            evidence:
+              sources:
+                - p4-ne-fix-nh-property-exemptions
+              vintage: 2026 law including explicitly future2027 provisions
+              basis: published
+              estimated: false
+        eligibility: RSA72:28/28b/29a/35/37/39a/39b. Municipal adoption and local thresholds/amounts required; use
+          actual bill net of relief. Optional surviving-spouse service-death credit is701-2000
+          throughout2026;2500 maximum takes effect April1,2027 and is NOT a2026 parameter. Optional veteran
+          increase to1000 also starts April1,2027 and is NOT a2026 parameter.
+        modelled-at-launch: false
+        not-yet-modelled: true
+        launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+          computed. Retain statutory parameters for future implementation.
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

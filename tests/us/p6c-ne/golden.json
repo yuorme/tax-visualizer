@@ -1,0 +1,2523 @@
+{
+  "year": 2026,
+  "method": "Independent official-source calculations documented in docs/verification/2026/us/p6c-ne.md; no engine capture.",
+  "cases": [
+    {
+      "id": "ct-personal-single-first",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 18800,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-single": 750
+      },
+      "net": 250,
+      "status": "single"
+    },
+    {
+      "id": "ct-personal-single-next",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 18801,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-single": 700
+      },
+      "net": 300,
+      "status": "single"
+    },
+    {
+      "id": "ct-personal-single-plateau",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 60000,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-single": 100
+      },
+      "net": 900,
+      "status": "single"
+    },
+    {
+      "id": "ct-personal-single-tail",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 64500,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-single": 10
+      },
+      "net": 990,
+      "status": "single"
+    },
+    {
+      "id": "ct-personal-single-end",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 64501,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-single": 0
+      },
+      "net": 1000,
+      "status": "single"
+    },
+    {
+      "id": "ct-personal-head-of-household-first",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 24000,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-head-of-household": 750
+      },
+      "net": 250,
+      "status": "head-of-household"
+    },
+    {
+      "id": "ct-personal-head-of-household-next",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 24001,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-head-of-household": 700
+      },
+      "net": 300,
+      "status": "head-of-household"
+    },
+    {
+      "id": "ct-personal-head-of-household-plateau",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 74000,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-head-of-household": 100
+      },
+      "net": 900,
+      "status": "head-of-household"
+    },
+    {
+      "id": "ct-personal-head-of-household-tail",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 78500,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-head-of-household": 10
+      },
+      "net": 990,
+      "status": "head-of-household"
+    },
+    {
+      "id": "ct-personal-head-of-household-end",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 78501,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-head-of-household": 0
+      },
+      "net": 1000,
+      "status": "head-of-household"
+    },
+    {
+      "id": "ct-personal-married-filing-jointly-first",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 30000,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-married-filing-jointly": 750
+      },
+      "net": 250,
+      "status": "married-filing-jointly"
+    },
+    {
+      "id": "ct-personal-married-filing-jointly-next",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 30001,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-married-filing-jointly": 700
+      },
+      "net": 300,
+      "status": "married-filing-jointly"
+    },
+    {
+      "id": "ct-personal-married-filing-jointly-plateau",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 96000,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-married-filing-jointly": 100
+      },
+      "net": 900,
+      "status": "married-filing-jointly"
+    },
+    {
+      "id": "ct-personal-married-filing-jointly-tail",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 100500,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-married-filing-jointly": 10
+      },
+      "net": 990,
+      "status": "married-filing-jointly"
+    },
+    {
+      "id": "ct-personal-married-filing-jointly-end",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 100501,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-married-filing-jointly": 0
+      },
+      "net": 1000,
+      "status": "married-filing-jointly"
+    },
+    {
+      "id": "ct-personal-round-down",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 18800.49,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-single": 750
+      },
+      "net": 250
+    },
+    {
+      "id": "ct-personal-round-up",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 18800.5,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-single": 700
+      },
+      "net": 300
+    },
+    {
+      "id": "ct-personal-state-agi",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 100000,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-single": 750
+      },
+      "net": 250,
+      "stateAgi": 18800
+    },
+    {
+      "id": "ct-personal-protect-surcharge",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 18800,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-single": 825
+      },
+      "net": 475,
+      "recapture": 100,
+      "surcharge": 200
+    },
+    {
+      "id": "ct-eitc-childless",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ct-earned-income": 400
+      },
+      "net": 600,
+      "childAges": [],
+      "federalEitc": 1000
+    },
+    {
+      "id": "ct-eitc-one",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ct-earned-income": 650
+      },
+      "net": 350,
+      "childAges": [5],
+      "federalEitc": 1000
+    },
+    {
+      "id": "ct-eitc-two",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ct-earned-income": 650
+      },
+      "net": 350,
+      "childAges": [5, 7],
+      "federalEitc": 1000
+    },
+    {
+      "id": "ct-eitc-ineligible",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ct-earned-income": 0
+      },
+      "net": 1000,
+      "childAges": [5],
+      "federalEitc": 0
+    },
+    {
+      "id": "ct-property-full",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-property-tax-credit"],
+      "income": 49500,
+      "tax": 1000,
+      "expected": {
+        "ct-property-tax-credit": 300
+      },
+      "net": 700,
+      "ownerTax": 2000
+    },
+    {
+      "id": "ct-property-step",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-property-tax-credit"],
+      "income": 49501,
+      "tax": 1000,
+      "expected": {
+        "ct-property-tax-credit": 255
+      },
+      "net": 745,
+      "ownerTax": 2000
+    },
+    {
+      "id": "ct-property-second",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-property-tax-credit"],
+      "income": 59501,
+      "tax": 1000,
+      "expected": {
+        "ct-property-tax-credit": 210
+      },
+      "net": 790,
+      "ownerTax": 2000
+    },
+    {
+      "id": "ct-property-end",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-property-tax-credit"],
+      "income": 109501,
+      "tax": 1000,
+      "expected": {
+        "ct-property-tax-credit": 0
+      },
+      "net": 1000,
+      "ownerTax": 2000
+    },
+    {
+      "id": "ct-property-paid-cap",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-property-tax-credit"],
+      "income": 49501,
+      "tax": 1000,
+      "expected": {
+        "ct-property-tax-credit": 85
+      },
+      "net": 915,
+      "ownerTax": 100
+    },
+    {
+      "id": "ct-property-round-down",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-property-tax-credit"],
+      "income": 49500.49,
+      "tax": 1000,
+      "expected": {
+        "ct-property-tax-credit": 300
+      },
+      "net": 700,
+      "ownerTax": 2000
+    },
+    {
+      "id": "ct-property-round-up",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-property-tax-credit"],
+      "income": 49500.5,
+      "tax": 1000,
+      "expected": {
+        "ct-property-tax-credit": 255
+      },
+      "net": 745,
+      "ownerTax": 2000
+    },
+    {
+      "id": "ct-property-renter",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-property-tax-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ct-property-tax-credit": 0
+      },
+      "net": 1000,
+      "tenure": "renter",
+      "annualRent": 18000
+    },
+    {
+      "id": "ct-order",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit", "ct-property-tax-credit", "ct-earned-income"],
+      "income": 20000,
+      "tax": 100,
+      "expected": {
+        "ct-personal-credit-single": 60,
+        "ct-property-tax-credit": 140,
+        "ct-earned-income": 650
+      },
+      "net": -650,
+      "ownerTax": 2000,
+      "childAges": [5],
+      "federalEitc": 1000,
+      "surcharge": 100
+    },
+    {
+      "id": "ma-nts",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-low-income"],
+      "income": 8000,
+      "tax": 100,
+      "expected": {
+        "ma-low-income": 100
+      },
+      "net": 0
+    },
+    {
+      "id": "ma-nts-round-down",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-low-income"],
+      "income": 8000.49,
+      "tax": 100,
+      "expected": {
+        "ma-low-income": 100
+      },
+      "net": 0
+    },
+    {
+      "id": "ma-nts-round-up",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-low-income"],
+      "income": 8000.5,
+      "tax": 100,
+      "expected": {
+        "ma-low-income": 100
+      },
+      "net": 0
+    },
+    {
+      "id": "ma-lic",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-low-income"],
+      "income": 9000,
+      "tax": 400,
+      "expected": {
+        "ma-low-income": 300
+      },
+      "net": 100
+    },
+    {
+      "id": "ma-lic-negative",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-low-income"],
+      "income": 13000,
+      "tax": 400,
+      "expected": {
+        "ma-low-income": 0
+      },
+      "net": 400
+    },
+    {
+      "id": "ma-lic-ceiling",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-low-income"],
+      "income": 14000,
+      "tax": 1000,
+      "expected": {
+        "ma-low-income": 400
+      },
+      "net": 600
+    },
+    {
+      "id": "ma-lic-over",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-low-income"],
+      "income": 14001,
+      "tax": 1000,
+      "expected": {
+        "ma-low-income": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "ma-head-nts-dependent",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-low-income"],
+      "income": 15400,
+      "tax": 100,
+      "expected": {
+        "ma-low-income": 100
+      },
+      "net": 0,
+      "status": "head-of-household",
+      "childAges": [8]
+    },
+    {
+      "id": "ma-joint-lic-dependent",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-low-income"],
+      "income": 20400,
+      "tax": 300,
+      "expected": {
+        "ma-low-income": 100
+      },
+      "net": 200,
+      "status": "married-filing-jointly",
+      "childAges": [8, 10]
+    },
+    {
+      "id": "ma-state-agi",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-low-income"],
+      "income": 10000,
+      "tax": 400,
+      "expected": {
+        "ma-low-income": 300
+      },
+      "net": 100,
+      "stateAgi": 9000
+    },
+    {
+      "id": "ma-eitc",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ma-earned-income": 400
+      },
+      "net": 600,
+      "federalEitc": 1000
+    },
+    {
+      "id": "ma-family-three",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-child-family"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ma-child-family": 1320
+      },
+      "net": -320,
+      "childAges": [3, 8, 12],
+      "childMonths": [12, 12, 12],
+      "childrenQualify": true
+    },
+    {
+      "id": "ma-family-age13",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-child-family"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ma-child-family": 0
+      },
+      "net": 1000,
+      "childAges": [13],
+      "childMonths": [12],
+      "childrenQualify": true
+    },
+    {
+      "id": "ma-family-residence6",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-child-family"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ma-child-family": 0
+      },
+      "net": 1000,
+      "childAges": [4],
+      "childMonths": [6],
+      "childrenQualify": true
+    },
+    {
+      "id": "ma-family-residence7",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-child-family"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ma-child-family": 440
+      },
+      "net": 560,
+      "childAges": [4],
+      "childMonths": [7],
+      "childrenQualify": true
+    },
+    {
+      "id": "ma-family-not-dependent",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-child-family"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ma-child-family": 0
+      },
+      "net": 1000,
+      "childAges": [4],
+      "childMonths": [12],
+      "childrenQualify": false
+    },
+    {
+      "id": "me-eitc-with-child",
+      "jurisdiction": "US-ME",
+      "programs": ["me-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-earned-income": 250
+      },
+      "net": 750,
+      "federalEitc": 1000,
+      "childAges": [8]
+    },
+    {
+      "id": "me-eitc-childless",
+      "jurisdiction": "US-ME",
+      "programs": ["me-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-earned-income": 500
+      },
+      "net": 500,
+      "federalEitc": 1000
+    },
+    {
+      "id": "me-eitc-age18",
+      "jurisdiction": "US-ME",
+      "programs": ["me-earned-income"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "me-earned-income": 332
+      },
+      "net": 668,
+      "adultAge": 18
+    },
+    {
+      "id": "me-eitc-age17",
+      "jurisdiction": "US-ME",
+      "programs": ["me-earned-income"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "me-earned-income": 0
+      },
+      "net": 1000,
+      "adultAge": 17
+    },
+    {
+      "id": "me-eitc-spouse18",
+      "jurisdiction": "US-ME",
+      "programs": ["me-earned-income"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "me-earned-income": 332
+      },
+      "net": 668,
+      "adultAges": [17, 18],
+      "status": "married-filing-jointly"
+    },
+    {
+      "id": "me-eitc-itin",
+      "jurisdiction": "US-ME",
+      "programs": ["me-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-earned-income": 1107
+      },
+      "net": -107,
+      "eligibleSsn": false,
+      "childEligibleSsns": [true],
+      "childAges": [5]
+    },
+    {
+      "id": "me-dependent-ages",
+      "jurisdiction": "US-ME",
+      "programs": ["me-dependent-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-dependent-credit": 945
+      },
+      "net": 55,
+      "childAges": [5, 6]
+    },
+    {
+      "id": "me-dependent-odc",
+      "jurisdiction": "US-ME",
+      "programs": ["me-dependent-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-dependent-credit": 315
+      },
+      "net": 685,
+      "childAges": [23],
+      "childrenQualify": false,
+      "otherDependents": [true]
+    },
+    {
+      "id": "me-dependent-not-claimed",
+      "jurisdiction": "US-ME",
+      "programs": ["me-dependent-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-dependent-credit": 0
+      },
+      "net": 1000,
+      "childAges": [5],
+      "childrenQualify": false
+    },
+    {
+      "id": "me-dependent-start",
+      "jurisdiction": "US-ME",
+      "programs": ["me-dependent-credit"],
+      "income": 102350,
+      "tax": 1000,
+      "expected": {
+        "me-dependent-credit": 630
+      },
+      "net": 370,
+      "childAges": [5]
+    },
+    {
+      "id": "me-dependent-next",
+      "jurisdiction": "US-ME",
+      "programs": ["me-dependent-credit"],
+      "income": 102351,
+      "tax": 1000,
+      "expected": {
+        "me-dependent-credit": 610
+      },
+      "net": 390,
+      "childAges": [5]
+    },
+    {
+      "id": "me-dependent-step",
+      "jurisdiction": "US-ME",
+      "programs": ["me-dependent-credit"],
+      "income": 102850,
+      "tax": 1000,
+      "expected": {
+        "me-dependent-credit": 610
+      },
+      "net": 390,
+      "childAges": [5]
+    },
+    {
+      "id": "me-dependent-step-next",
+      "jurisdiction": "US-ME",
+      "programs": ["me-dependent-credit"],
+      "income": 102851,
+      "tax": 1000,
+      "expected": {
+        "me-dependent-credit": 590
+      },
+      "net": 410,
+      "childAges": [5]
+    },
+    {
+      "id": "me-dependent-round-down",
+      "jurisdiction": "US-ME",
+      "programs": ["me-dependent-credit"],
+      "income": 102350.49,
+      "tax": 1000,
+      "expected": {
+        "me-dependent-credit": 630
+      },
+      "net": 370,
+      "childAges": [5]
+    },
+    {
+      "id": "me-dependent-round-up",
+      "jurisdiction": "US-ME",
+      "programs": ["me-dependent-credit"],
+      "income": 102350.5,
+      "tax": 1000,
+      "expected": {
+        "me-dependent-credit": 610
+      },
+      "net": 390,
+      "childAges": [5]
+    },
+    {
+      "id": "me-dependent-end",
+      "jurisdiction": "US-ME",
+      "programs": ["me-dependent-credit"],
+      "income": 118351,
+      "tax": 1000,
+      "expected": {
+        "me-dependent-credit": 0
+      },
+      "net": 1000,
+      "childAges": [5]
+    },
+    {
+      "id": "me-dependent-state-agi",
+      "jurisdiction": "US-ME",
+      "programs": ["me-dependent-credit"],
+      "income": 50000,
+      "tax": 1000,
+      "expected": {
+        "me-dependent-credit": 610
+      },
+      "net": 390,
+      "stateAgi": 102351,
+      "childAges": [5]
+    },
+    {
+      "id": "me-sales-single-26050-0",
+      "jurisdiction": "US-ME",
+      "programs": ["me-sales-fairness"],
+      "income": 26050,
+      "tax": 1000,
+      "expected": {
+        "me-sales-fairness-single": 155
+      },
+      "net": 845,
+      "status": "single",
+      "childAges": []
+    },
+    {
+      "id": "me-sales-single-26051-0",
+      "jurisdiction": "US-ME",
+      "programs": ["me-sales-fairness"],
+      "income": 26051,
+      "tax": 1000,
+      "expected": {
+        "me-sales-fairness-single": 145
+      },
+      "net": 855,
+      "status": "single",
+      "childAges": []
+    },
+    {
+      "id": "me-sales-single-33550-0",
+      "jurisdiction": "US-ME",
+      "programs": ["me-sales-fairness"],
+      "income": 33550,
+      "tax": 1000,
+      "expected": {
+        "me-sales-fairness-single": 5
+      },
+      "net": 995,
+      "status": "single",
+      "childAges": []
+    },
+    {
+      "id": "me-sales-single-33551-0",
+      "jurisdiction": "US-ME",
+      "programs": ["me-sales-fairness"],
+      "income": 33551,
+      "tax": 1000,
+      "expected": {
+        "me-sales-fairness-single": 0
+      },
+      "net": 1000,
+      "status": "single",
+      "childAges": []
+    },
+    {
+      "id": "me-sales-head-of-household-39050-1",
+      "jurisdiction": "US-ME",
+      "programs": ["me-sales-fairness"],
+      "income": 39050,
+      "tax": 1000,
+      "expected": {
+        "me-sales-fairness-head-of-household": 220
+      },
+      "net": 780,
+      "status": "head-of-household",
+      "childAges": [8]
+    },
+    {
+      "id": "me-sales-head-of-household-39050-2",
+      "jurisdiction": "US-ME",
+      "programs": ["me-sales-fairness"],
+      "income": 39050,
+      "tax": 1000,
+      "expected": {
+        "me-sales-fairness-head-of-household": 250
+      },
+      "net": 750,
+      "status": "head-of-household",
+      "childAges": [8, 8]
+    },
+    {
+      "id": "me-sales-head-of-household-39050-3",
+      "jurisdiction": "US-ME",
+      "programs": ["me-sales-fairness"],
+      "income": 39050,
+      "tax": 1000,
+      "expected": {
+        "me-sales-fairness-head-of-household": 280
+      },
+      "net": 720,
+      "status": "head-of-household",
+      "childAges": [8, 8, 8]
+    },
+    {
+      "id": "me-sales-head-of-household-39800-2",
+      "jurisdiction": "US-ME",
+      "programs": ["me-sales-fairness"],
+      "income": 39800,
+      "tax": 1000,
+      "expected": {
+        "me-sales-fairness-head-of-household": 235
+      },
+      "net": 765,
+      "status": "head-of-household",
+      "childAges": [8, 8]
+    },
+    {
+      "id": "me-sales-head-of-household-39801-2",
+      "jurisdiction": "US-ME",
+      "programs": ["me-sales-fairness"],
+      "income": 39801,
+      "tax": 1000,
+      "expected": {
+        "me-sales-fairness-head-of-household": 220
+      },
+      "net": 780,
+      "status": "head-of-household",
+      "childAges": [8, 8]
+    },
+    {
+      "id": "me-sales-married-filing-jointly-52100-0",
+      "jurisdiction": "US-ME",
+      "programs": ["me-sales-fairness"],
+      "income": 52100,
+      "tax": 1000,
+      "expected": {
+        "me-sales-fairness-married-filing-jointly": 220
+      },
+      "net": 780,
+      "status": "married-filing-jointly",
+      "childAges": []
+    },
+    {
+      "id": "me-sales-married-filing-jointly-52100-1",
+      "jurisdiction": "US-ME",
+      "programs": ["me-sales-fairness"],
+      "income": 52100,
+      "tax": 1000,
+      "expected": {
+        "me-sales-fairness-married-filing-jointly": 250
+      },
+      "net": 750,
+      "status": "married-filing-jointly",
+      "childAges": [8]
+    },
+    {
+      "id": "me-sales-married-filing-jointly-52100-2",
+      "jurisdiction": "US-ME",
+      "programs": ["me-sales-fairness"],
+      "income": 52100,
+      "tax": 1000,
+      "expected": {
+        "me-sales-fairness-married-filing-jointly": 280
+      },
+      "net": 720,
+      "status": "married-filing-jointly",
+      "childAges": [8, 8]
+    },
+    {
+      "id": "me-sales-married-filing-jointly-52101-2",
+      "jurisdiction": "US-ME",
+      "programs": ["me-sales-fairness"],
+      "income": 52101,
+      "tax": 1000,
+      "expected": {
+        "me-sales-fairness-married-filing-jointly": 260
+      },
+      "net": 740,
+      "status": "married-filing-jointly",
+      "childAges": [8, 8]
+    },
+    {
+      "id": "me-property-owner",
+      "jurisdiction": "US-ME",
+      "programs": ["me-property-fairness"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-property-fairness": 1200
+      },
+      "net": -200,
+      "ownerTax": 2000
+    },
+    {
+      "id": "me-property-cap",
+      "jurisdiction": "US-ME",
+      "programs": ["me-property-fairness"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "me-property-fairness": 1500
+      },
+      "net": -500,
+      "ownerTax": 5000
+    },
+    {
+      "id": "me-property-benefit-base",
+      "jurisdiction": "US-ME",
+      "programs": ["me-property-fairness"],
+      "income": 40000,
+      "tax": 1000,
+      "expected": {
+        "me-property-fairness": 1000
+      },
+      "net": 0,
+      "ownerTax": 5000
+    },
+    {
+      "id": "me-property-no-excess",
+      "jurisdiction": "US-ME",
+      "programs": ["me-property-fairness"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-property-fairness": 0
+      },
+      "net": 1000,
+      "ownerTax": 800
+    },
+    {
+      "id": "me-property-zero-income",
+      "jurisdiction": "US-ME",
+      "programs": ["me-property-fairness"],
+      "income": 0,
+      "tax": 1000,
+      "expected": {
+        "me-property-fairness": 1000
+      },
+      "net": 0,
+      "ownerTax": 1000
+    },
+    {
+      "id": "me-property-renter",
+      "jurisdiction": "US-ME",
+      "programs": ["me-property-fairness"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-property-fairness": 1000
+      },
+      "net": 0,
+      "tenure": "renter",
+      "annualRent": 12000
+    },
+    {
+      "id": "me-property-subsidized",
+      "jurisdiction": "US-ME",
+      "programs": ["me-property-fairness"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-property-fairness": 0
+      },
+      "net": 1000,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "subsidy": "subsidized"
+    },
+    {
+      "id": "me-property-head-higher-base",
+      "jurisdiction": "US-ME",
+      "programs": ["me-property-fairness"],
+      "income": 90000,
+      "tax": 1000,
+      "expected": {
+        "me-property-fairness": 550
+      },
+      "net": 450,
+      "ownerTax": 5000,
+      "status": "head-of-household",
+      "childAges": [8, 10]
+    },
+    {
+      "id": "me-property-joint-childless",
+      "jurisdiction": "US-ME",
+      "programs": ["me-property-fairness"],
+      "income": 90000,
+      "tax": 1000,
+      "expected": {
+        "me-property-fairness": 0
+      },
+      "net": 1000,
+      "ownerTax": 5000,
+      "status": "married-filing-jointly"
+    },
+    {
+      "id": "nh-renter",
+      "jurisdiction": "US-NH",
+      "programs": ["nh-low-moderate-property-relief"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nh-low-moderate-property-relief": 0
+      },
+      "net": 1000,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "reliefIncluded": false
+    },
+    {
+      "id": "nh-over-income",
+      "jurisdiction": "US-NH",
+      "programs": ["nh-low-moderate-property-relief"],
+      "income": 37001,
+      "tax": 1000,
+      "expected": {
+        "nh-low-moderate-property-relief": 0
+      },
+      "net": 1000,
+      "ownerTax": 1000,
+      "reliefIncluded": false
+    },
+    {
+      "id": "nh-net-bill",
+      "jurisdiction": "US-NH",
+      "programs": ["nh-low-moderate-property-relief"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nh-low-moderate-property-relief": 0
+      },
+      "net": 1000,
+      "ownerTax": 1000
+    },
+    {
+      "id": "nj-eitc",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nj-earned-income": 400
+      },
+      "net": 600,
+      "federalEitc": 1000,
+      "childAges": [8]
+    },
+    {
+      "id": "nj-eitc-age18",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-earned-income"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "nj-earned-income": 266
+      },
+      "net": 734,
+      "adultAge": 18
+    },
+    {
+      "id": "nj-eitc-age17",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-earned-income"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "nj-earned-income": 0
+      },
+      "net": 1000,
+      "adultAge": 17
+    },
+    {
+      "id": "nj-eitc-spouse18",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-earned-income"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "nj-earned-income": 266
+      },
+      "net": 734,
+      "adultAges": [17, 18],
+      "status": "married-filing-jointly"
+    },
+    {
+      "id": "nj-eitc-itin-ineligible",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-earned-income"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "nj-earned-income": 0
+      },
+      "net": 1000,
+      "adultAge": 18,
+      "eligibleSsn": false
+    },
+    {
+      "id": "nj-child-band-30000",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 30000,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 1250
+      },
+      "net": -250,
+      "childAges": [5]
+    },
+    {
+      "id": "nj-child-band-30001",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 30001,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 1000
+      },
+      "net": 0,
+      "childAges": [5]
+    },
+    {
+      "id": "nj-child-band-40000",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 40000,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 1000
+      },
+      "net": 0,
+      "childAges": [5]
+    },
+    {
+      "id": "nj-child-band-40001",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 40001,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 750
+      },
+      "net": 250,
+      "childAges": [5]
+    },
+    {
+      "id": "nj-child-band-50000",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 50000,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 750
+      },
+      "net": 250,
+      "childAges": [5]
+    },
+    {
+      "id": "nj-child-band-50001",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 50001,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 500
+      },
+      "net": 500,
+      "childAges": [5]
+    },
+    {
+      "id": "nj-child-band-60000",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 60000,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 500
+      },
+      "net": 500,
+      "childAges": [5]
+    },
+    {
+      "id": "nj-child-band-60001",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 60001,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 250
+      },
+      "net": 750,
+      "childAges": [5]
+    },
+    {
+      "id": "nj-child-band-80000",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 80000,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 250
+      },
+      "net": 750,
+      "childAges": [5]
+    },
+    {
+      "id": "nj-child-band-80001",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 80001,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 0
+      },
+      "net": 1000,
+      "childAges": [5]
+    },
+    {
+      "id": "nj-child-band-30000.49",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 30000.49,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 1250
+      },
+      "net": -250,
+      "childAges": [5]
+    },
+    {
+      "id": "nj-child-band-30000.5",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 30000.5,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 1000
+      },
+      "net": 0,
+      "childAges": [5]
+    },
+    {
+      "id": "nj-child-age6",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 0
+      },
+      "net": 1000,
+      "childAges": [6]
+    },
+    {
+      "id": "nj-child-two",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 2500
+      },
+      "net": -1500,
+      "childAges": [2, 5]
+    },
+    {
+      "id": "nj-child-not-claimed",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 0
+      },
+      "net": 1000,
+      "childAges": [5],
+      "childrenQualify": false
+    },
+    {
+      "id": "nj-child-taxable-income",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 100000,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 1250
+      },
+      "net": -250,
+      "taxableIncome": 30000,
+      "childAges": [5]
+    },
+    {
+      "id": "nj-property-credit",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-property-tax-election"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nj-property-tax-election": 50
+      },
+      "net": 950,
+      "ownerTax": 2000,
+      "propertyElection": 1
+    },
+    {
+      "id": "nj-property-deduction",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-property-tax-election"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nj-property-tax-election": 0
+      },
+      "net": 1000,
+      "ownerTax": 2000,
+      "propertyElection": 0
+    },
+    {
+      "id": "nj-property-renter",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-property-tax-election"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nj-property-tax-election": 50
+      },
+      "net": 950,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "propertyElection": 1
+    },
+    {
+      "id": "nj-property-zero-rent",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-property-tax-election"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nj-property-tax-election": 0
+      },
+      "net": 1000,
+      "tenure": "renter",
+      "propertyElection": 1
+    },
+    {
+      "id": "nj-property-income-threshold",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-property-tax-election"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "nj-property-tax-election": 0
+      },
+      "net": 1000,
+      "ownerTax": 2000
+    },
+    {
+      "id": "nj-property-joint-threshold",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-property-tax-election"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nj-property-tax-election": 0
+      },
+      "net": 1000,
+      "status": "married-filing-jointly",
+      "ownerTax": 2000
+    },
+    {
+      "id": "nj-anchor-full",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-anchor-prior-year-proxy"],
+      "income": 150000,
+      "tax": 1000,
+      "expected": {
+        "nj-anchor-prior-year-proxy": 1500
+      },
+      "net": -500,
+      "ownerTax": 2000,
+      "reliefIncluded": false
+    },
+    {
+      "id": "nj-anchor-reduced",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-anchor-prior-year-proxy"],
+      "income": 150001,
+      "tax": 1000,
+      "expected": {
+        "nj-anchor-prior-year-proxy": 1000
+      },
+      "net": 0,
+      "ownerTax": 2000,
+      "reliefIncluded": false
+    },
+    {
+      "id": "nj-anchor-reduced-end",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-anchor-prior-year-proxy"],
+      "income": 250000,
+      "tax": 1000,
+      "expected": {
+        "nj-anchor-prior-year-proxy": 1000
+      },
+      "net": 0,
+      "ownerTax": 2000,
+      "reliefIncluded": false
+    },
+    {
+      "id": "nj-anchor-over",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-anchor-prior-year-proxy"],
+      "income": 250001,
+      "tax": 1000,
+      "expected": {
+        "nj-anchor-prior-year-proxy": 0
+      },
+      "net": 1000,
+      "ownerTax": 2000,
+      "reliefIncluded": false
+    },
+    {
+      "id": "nj-anchor-paid-cap",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-anchor-prior-year-proxy"],
+      "income": 50000,
+      "tax": 1000,
+      "expected": {
+        "nj-anchor-prior-year-proxy": 700
+      },
+      "net": 300,
+      "ownerTax": 700,
+      "reliefIncluded": false
+    },
+    {
+      "id": "nj-anchor-net-bill",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-anchor-prior-year-proxy"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nj-anchor-prior-year-proxy": 0
+      },
+      "net": 1000,
+      "ownerTax": 2000
+    },
+    {
+      "id": "nj-anchor-tenant",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-anchor-prior-year-proxy"],
+      "income": 150000,
+      "tax": 1000,
+      "expected": {
+        "nj-anchor-prior-year-proxy": 450
+      },
+      "net": 550,
+      "tenure": "renter",
+      "annualRent": 12000
+    },
+    {
+      "id": "nj-anchor-tenant-over",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-anchor-prior-year-proxy"],
+      "income": 150001,
+      "tax": 1000,
+      "expected": {
+        "nj-anchor-prior-year-proxy": 0
+      },
+      "net": 1000,
+      "tenure": "renter",
+      "annualRent": 12000
+    },
+    {
+      "id": "pa-forgiveness-full",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-tax-forgiveness"],
+      "income": 6500,
+      "tax": 100,
+      "expected": {
+        "pa-tax-forgiveness": 100
+      },
+      "net": 0
+    },
+    {
+      "id": "pa-forgiveness-partial",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-tax-forgiveness"],
+      "income": 6501,
+      "tax": 100,
+      "expected": {
+        "pa-tax-forgiveness": 90
+      },
+      "net": 10
+    },
+    {
+      "id": "pa-forgiveness-band-end",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-tax-forgiveness"],
+      "income": 6750,
+      "tax": 100,
+      "expected": {
+        "pa-tax-forgiveness": 90
+      },
+      "net": 10
+    },
+    {
+      "id": "pa-forgiveness-band-next",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-tax-forgiveness"],
+      "income": 6751,
+      "tax": 100,
+      "expected": {
+        "pa-tax-forgiveness": 80
+      },
+      "net": 20
+    },
+    {
+      "id": "pa-forgiveness-last",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-tax-forgiveness"],
+      "income": 8750,
+      "tax": 100,
+      "expected": {
+        "pa-tax-forgiveness": 10
+      },
+      "net": 90
+    },
+    {
+      "id": "pa-forgiveness-zero",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-tax-forgiveness"],
+      "income": 8751,
+      "tax": 100,
+      "expected": {
+        "pa-tax-forgiveness": 0
+      },
+      "net": 100
+    },
+    {
+      "id": "pa-forgiveness-round-down",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-tax-forgiveness"],
+      "income": 6500.49,
+      "tax": 100,
+      "expected": {
+        "pa-tax-forgiveness": 100
+      },
+      "net": 0
+    },
+    {
+      "id": "pa-forgiveness-round-up",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-tax-forgiveness"],
+      "income": 6500.5,
+      "tax": 100,
+      "expected": {
+        "pa-tax-forgiveness": 90
+      },
+      "net": 10
+    },
+    {
+      "id": "pa-published-family-four",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-tax-forgiveness"],
+      "income": 34250,
+      "tax": 1000,
+      "expected": {
+        "pa-tax-forgiveness": 100
+      },
+      "net": 900,
+      "status": "married-filing-jointly",
+      "childAges": [8, 10]
+    },
+    {
+      "id": "pa-published-single-parent",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-tax-forgiveness"],
+      "income": 27750,
+      "tax": 1000,
+      "expected": {
+        "pa-tax-forgiveness": 100
+      },
+      "net": 900,
+      "status": "head-of-household",
+      "childAges": [8, 10]
+    },
+    {
+      "id": "pa-adult-child",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-tax-forgiveness"],
+      "income": 16000,
+      "tax": 100,
+      "expected": {
+        "pa-tax-forgiveness": 100
+      },
+      "net": 0,
+      "childAges": [30],
+      "childrenQualify": false,
+      "otherDependents": [true]
+    },
+    {
+      "id": "pa-unrelated-dependent",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-tax-forgiveness"],
+      "income": 16000,
+      "tax": 100,
+      "expected": {
+        "pa-tax-forgiveness": 0
+      },
+      "net": 100,
+      "childAges": [30],
+      "childrenQualify": false,
+      "otherDependents": [true],
+      "dependentRelationships": ["other"]
+    },
+    {
+      "id": "pa-premium-addback",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-tax-forgiveness"],
+      "income": 6501,
+      "tax": 100,
+      "expected": {
+        "pa-tax-forgiveness": 90
+      },
+      "net": 10,
+      "section125": 1000
+    },
+    {
+      "id": "pa-401k-not-double-counted",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-tax-forgiveness"],
+      "income": 6501,
+      "tax": 100,
+      "expected": {
+        "pa-tax-forgiveness": 90
+      },
+      "net": 10,
+      "traditional401k": 1000
+    },
+    {
+      "id": "pa-working-credit",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-working-pennsylvanians"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "pa-working-pennsylvanians": 100
+      },
+      "net": 900,
+      "federalEitc": 1000
+    },
+    {
+      "id": "ri-eitc",
+      "jurisdiction": "US-RI",
+      "programs": ["ri-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ri-earned-income": 160
+      },
+      "net": 840,
+      "federalEitc": 1000
+    },
+    {
+      "id": "vt-child-full",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-child-credit"],
+      "income": 125000,
+      "tax": 1000,
+      "expected": {
+        "vt-child-credit": 1000
+      },
+      "net": 0,
+      "childAges": [6]
+    },
+    {
+      "id": "vt-child-step",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-child-credit"],
+      "income": 125001,
+      "tax": 1000,
+      "expected": {
+        "vt-child-credit": 980
+      },
+      "net": 20,
+      "childAges": [6]
+    },
+    {
+      "id": "vt-child-step-end",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-child-credit"],
+      "income": 126000,
+      "tax": 1000,
+      "expected": {
+        "vt-child-credit": 980
+      },
+      "net": 20,
+      "childAges": [6]
+    },
+    {
+      "id": "vt-child-step-next",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-child-credit"],
+      "income": 126001,
+      "tax": 1000,
+      "expected": {
+        "vt-child-credit": 960
+      },
+      "net": 40,
+      "childAges": [6]
+    },
+    {
+      "id": "vt-child-two",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-child-credit"],
+      "income": 125001,
+      "tax": 1000,
+      "expected": {
+        "vt-child-credit": 1960
+      },
+      "net": -960,
+      "childAges": [3, 6]
+    },
+    {
+      "id": "vt-child-age7",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-child-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "vt-child-credit": 0
+      },
+      "net": 1000,
+      "childAges": [7]
+    },
+    {
+      "id": "vt-child-end",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-child-credit"],
+      "income": 174001,
+      "tax": 1000,
+      "expected": {
+        "vt-child-credit": 0
+      },
+      "net": 1000,
+      "childAges": [6]
+    },
+    {
+      "id": "vt-child-round-down",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-child-credit"],
+      "income": 125000.49,
+      "tax": 1000,
+      "expected": {
+        "vt-child-credit": 1000
+      },
+      "net": 0,
+      "childAges": [6]
+    },
+    {
+      "id": "vt-child-round-up",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-child-credit"],
+      "income": 125000.5,
+      "tax": 1000,
+      "expected": {
+        "vt-child-credit": 980
+      },
+      "net": 20,
+      "childAges": [6]
+    },
+    {
+      "id": "vt-child-itin",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-child-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "vt-child-credit": 1000
+      },
+      "net": 0,
+      "childAges": [6],
+      "eligibleSsn": false
+    },
+    {
+      "id": "vt-child-residence6",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-child-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "vt-child-credit": 0
+      },
+      "net": 1000,
+      "childAges": [6],
+      "childMonths": [6]
+    },
+    {
+      "id": "vt-child-not-qualified",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-child-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "vt-child-credit": 0
+      },
+      "net": 1000,
+      "childAges": [6],
+      "childrenQualify": false
+    },
+    {
+      "id": "vt-eitc-children",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "vt-earned-income": 380
+      },
+      "net": 620,
+      "federalEitc": 1000,
+      "childAges": [8]
+    },
+    {
+      "id": "vt-eitc-childless",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "vt-earned-income": 1000
+      },
+      "net": 0,
+      "federalEitc": 1000
+    },
+    {
+      "id": "vt-eitc-itin",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "vt-earned-income": 1682
+      },
+      "net": -682,
+      "eligibleSsn": false,
+      "childAges": [8]
+    },
+    {
+      "id": "vt-eitc-child-only-itin",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "vt-earned-income": 1682
+      },
+      "net": -682,
+      "childEligibleSsns": [false],
+      "childAges": [8]
+    },
+    {
+      "id": "vt-eitc-childless-underage",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-earned-income"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "vt-earned-income": 0
+      },
+      "net": 1000,
+      "adultAge": 18,
+      "eligibleSsn": false
+    },
+    {
+      "id": "vt-charity-0",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-general-charitable-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "vt-general-charitable-credit": 0
+      },
+      "net": 1000,
+      "charity": 0
+    },
+    {
+      "id": "vt-charity-1000",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-general-charitable-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "vt-general-charitable-credit": 50
+      },
+      "net": 950,
+      "charity": 1000
+    },
+    {
+      "id": "vt-charity-20000",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-general-charitable-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "vt-general-charitable-credit": 1000
+      },
+      "net": 0,
+      "charity": 20000
+    },
+    {
+      "id": "vt-charity-25000",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-general-charitable-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "vt-general-charitable-credit": 1000
+      },
+      "net": 0,
+      "charity": 25000
+    },
+    {
+      "id": "vt-charity-liability-cap",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-general-charitable-credit"],
+      "income": 20000,
+      "tax": 10,
+      "expected": {
+        "vt-general-charitable-credit": 10
+      },
+      "net": 0,
+      "charity": 1000
+    },
+    {
+      "id": "vt-owner-net-bill",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-owner-property-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "vt-owner-property-credit": 0
+      },
+      "net": 1000,
+      "ownerTax": 2000
+    },
+    {
+      "id": "vt-owner-over-income",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-owner-property-credit"],
+      "income": 109101,
+      "tax": 1000,
+      "expected": {
+        "vt-owner-property-credit": 0
+      },
+      "net": 1000,
+      "ownerTax": 2000,
+      "reliefIncluded": false
+    },
+    {
+      "id": "vt-owner-renter",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-owner-property-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "vt-owner-property-credit": 0
+      },
+      "net": 1000,
+      "tenure": "renter"
+    },
+    {
+      "id": "vt-renter-full-single",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-renter-credit"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "vt-renter-credit": 1739.3076809123527
+      },
+      "net": -739.3076809123527,
+      "tenure": "renter",
+      "annualRent": 12000
+    },
+    {
+      "id": "vt-renter-full-joint",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-renter-credit"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "vt-renter-credit": 2182.8471232256234
+      },
+      "net": -1182.8471232256234,
+      "status": "married-filing-jointly",
+      "tenure": "renter",
+      "annualRent": 12000
+    },
+    {
+      "id": "vt-renter-six-month",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-renter-credit"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "vt-renter-credit": 869.6538404561763
+      },
+      "net": 130.34615954382366,
+      "tenure": "renter",
+      "annualRent": 6000,
+      "months": 6
+    },
+    {
+      "id": "vt-renter-five-month",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-renter-credit"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "vt-renter-credit": 0
+      },
+      "net": 1000,
+      "tenure": "renter",
+      "annualRent": 5000,
+      "months": 5
+    },
+    {
+      "id": "vt-renter-zero-paid",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-renter-credit"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "vt-renter-credit": 0
+      },
+      "net": 1000,
+      "tenure": "renter"
+    },
+    {
+      "id": "vt-renter-high-income",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-renter-credit"],
+      "income": 200000,
+      "tax": 1000,
+      "expected": {
+        "vt-renter-credit": 0
+      },
+      "net": 1000,
+      "tenure": "renter",
+      "annualRent": 12000
+    },
+    {
+      "id": "vt-renter-subsidized",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-renter-credit"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "vt-renter-credit": 750
+      },
+      "net": 250,
+      "tenure": "renter",
+      "annualRent": 6000,
+      "months": 6,
+      "subsidy": "subsidized"
+    },
+    {
+      "id": "vt-renter-subsidized-cap",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-renter-credit"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "vt-renter-credit": 3250
+      },
+      "net": -2250,
+      "tenure": "renter",
+      "annualRent": 30000,
+      "subsidy": "subsidized"
+    },
+    {
+      "id": "vt-renter-independent-30000-1",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-renter-credit"],
+      "income": 30000,
+      "tax": 1000,
+      "expected": {
+        "vt-renter-credit": 1361.094211461498
+      },
+      "net": -361.09421146149793,
+      "status": "single",
+      "childAges": [],
+      "tenure": "renter",
+      "annualRent": 12000
+    },
+    {
+      "id": "vt-renter-independent-50000-1",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-renter-credit"],
+      "income": 50000,
+      "tax": 1000,
+      "expected": {
+        "vt-renter-credit": 177.22728177274482
+      },
+      "net": 822.7727182272552,
+      "status": "single",
+      "childAges": [],
+      "tenure": "renter",
+      "annualRent": 12000
+    },
+    {
+      "id": "vt-renter-independent-60000-2",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-renter-credit"],
+      "income": 60000,
+      "tax": 1000,
+      "expected": {
+        "vt-renter-credit": 159.5485813313476
+      },
+      "net": 840.4514186686524,
+      "status": "married-filing-jointly",
+      "childAges": [],
+      "tenure": "renter",
+      "annualRent": 12000
+    },
+    {
+      "id": "vt-renter-independent-59090-1",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-renter-credit"],
+      "income": 59090,
+      "tax": 1000,
+      "expected": {
+        "vt-renter-credit": 0.0
+      },
+      "net": 1000.0,
+      "status": "single",
+      "childAges": [],
+      "tenure": "renter",
+      "annualRent": 12000
+    },
+    {
+      "id": "vt-renter-independent-20000-8",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-renter-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "vt-renter-credit": 2837.091393099961
+      },
+      "net": -1837.091393099961,
+      "status": "married-filing-jointly",
+      "childAges": [8, 8, 8, 8, 8, 8],
+      "tenure": "renter",
+      "annualRent": 12000
+    },
+    {
+      "id": "vt-subsidy-at-county-limit",
+      "jurisdiction": "US-VT",
+      "programs": ["vt-renter-credit"],
+      "income": 59090,
+      "tax": 1000,
+      "expected": {
+        "vt-renter-credit": 196.74814593050942
+      },
+      "net": 803.2518540694906,
+      "tenure": "renter",
+      "annualRent": 6000,
+      "subsidy": "subsidized"
+    },
+    {
+      "id": "me-property-head-lower-base",
+      "jurisdiction": "US-ME",
+      "programs": ["me-property-fairness"],
+      "income": 80000,
+      "tax": 1000,
+      "expected": {
+        "me-property-fairness": 150
+      },
+      "net": 850,
+      "status": "head-of-household",
+      "childAges": [8],
+      "ownerTax": 5000
+    },
+    {
+      "id": "me-property-joint-dependent-base",
+      "jurisdiction": "US-ME",
+      "programs": ["me-property-fairness"],
+      "income": 80000,
+      "tax": 1000,
+      "expected": {
+        "me-property-fairness": 950
+      },
+      "net": 50,
+      "status": "married-filing-jointly",
+      "childAges": [8],
+      "ownerTax": 5000
+    },
+    {
+      "id": "me-sales-round-down",
+      "jurisdiction": "US-ME",
+      "programs": ["me-sales-fairness"],
+      "income": 26050.49,
+      "tax": 1000,
+      "expected": {
+        "me-sales-fairness-single": 155
+      },
+      "net": 845
+    },
+    {
+      "id": "me-sales-round-up",
+      "jurisdiction": "US-ME",
+      "programs": ["me-sales-fairness"],
+      "income": 26050.5,
+      "tax": 1000,
+      "expected": {
+        "me-sales-fairness-single": 145
+      },
+      "net": 855
+    },
+    {
+      "id": "ct-property-joint",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-property-tax-credit"],
+      "income": 70501,
+      "tax": 1000,
+      "expected": {
+        "ct-property-tax-credit": 255
+      },
+      "net": 745,
+      "status": "married-filing-jointly",
+      "ownerTax": 2000
+    },
+    {
+      "id": "ct-property-head",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-property-tax-credit"],
+      "income": 54501,
+      "tax": 1000,
+      "expected": {
+        "ct-property-tax-credit": 255
+      },
+      "net": 745,
+      "status": "head-of-household",
+      "ownerTax": 2000
+    },
+    {
+      "id": "vt-order",
+      "jurisdiction": "US-VT",
+      "programs": [
+        "vt-general-charitable-credit",
+        "vt-earned-income",
+        "vt-child-credit",
+        "vt-owner-property-credit",
+        "vt-renter-credit"
+      ],
+      "income": 20000,
+      "tax": 100,
+      "expected": {
+        "vt-general-charitable-credit": 100,
+        "vt-earned-income": 380,
+        "vt-child-credit": 1000,
+        "vt-owner-property-credit": 0,
+        "vt-renter-credit": 0
+      },
+      "net": -1380,
+      "charity": 10000,
+      "childAges": [6],
+      "federalEitc": 1000,
+      "ownerTax": 2000
+    },
+    {
+      "id": "ct-personal-separate-first",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 15000,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-married-filing-separately": 750
+      },
+      "net": 250,
+      "stateStatus": "married-filing-separately"
+    },
+    {
+      "id": "ct-personal-separate-next",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 15001,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-married-filing-separately": 700
+      },
+      "net": 300,
+      "stateStatus": "married-filing-separately"
+    },
+    {
+      "id": "ct-personal-separate-tail",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 52500,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-married-filing-separately": 10
+      },
+      "net": 990,
+      "stateStatus": "married-filing-separately"
+    },
+    {
+      "id": "ct-personal-separate-end",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 52501,
+      "tax": 1000,
+      "expected": {
+        "ct-personal-credit-married-filing-separately": 0
+      },
+      "net": 1000,
+      "stateStatus": "married-filing-separately"
+    },
+    {
+      "id": "ct-property-separate-first",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-property-tax-credit"],
+      "income": 35251,
+      "tax": 1000,
+      "expected": {
+        "ct-property-tax-credit": 255
+      },
+      "net": 745,
+      "stateStatus": "married-filing-separately",
+      "ownerTax": 1000
+    },
+    {
+      "id": "ct-property-separate-next",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-property-tax-credit"],
+      "income": 40251,
+      "tax": 1000,
+      "expected": {
+        "ct-property-tax-credit": 210
+      },
+      "net": 790,
+      "stateStatus": "married-filing-separately",
+      "ownerTax": 1000
+    },
+    {
+      "id": "ma-low-income-separate",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-low-income"],
+      "income": 5000,
+      "tax": 1000,
+      "expected": {
+        "ma-low-income": 0
+      },
+      "net": 1000,
+      "stateStatus": "married-filing-separately",
+      "absentCredits": ["ma-low-income"]
+    },
+    {
+      "id": "ma-child-family-separate",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-child-family"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ma-child-family": 0
+      },
+      "net": 1000,
+      "stateStatus": "married-filing-separately",
+      "childAges": [5],
+      "absentCredits": ["ma-child-family"]
+    },
+    {
+      "id": "me-property-separate",
+      "jurisdiction": "US-ME",
+      "programs": ["me-property-fairness"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-property-fairness": 0
+      },
+      "net": 1000,
+      "stateStatus": "married-filing-separately",
+      "ownerTax": 2000,
+      "absentCredits": ["me-property-fairness"]
+    },
+    {
+      "id": "nj-child-separate",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 0
+      },
+      "net": 1000,
+      "stateStatus": "married-filing-separately",
+      "childAges": [5],
+      "absentCredits": ["nj-child-credit"]
+    },
+    {
+      "id": "nj-property-separate",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-property-tax-election"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nj-property-tax-election": 25
+      },
+      "net": 975,
+      "stateStatus": "married-filing-separately",
+      "ownerTax": 2000,
+      "propertyElection": 1
+    },
+    {
+      "id": "nj-child-other-dependent",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 1250
+      },
+      "net": -250,
+      "childAges": [5],
+      "childrenQualify": false,
+      "otherDependents": [true]
+    }
+  ]
+}

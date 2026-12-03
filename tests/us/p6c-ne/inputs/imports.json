@@ -1,0 +1,169 @@
+{
+  "imports": [
+    {
+      "code": "CT",
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/CT.yaml",
+      "sourceSha256": "0e754cdc976137978f098ab8c711296f4c3c697b407df7a12174d648a25f77a3",
+      "selectionSha256": "39a002491d64b2af1b257373c231e068f10379a4905cfdba1b9be67eda8e9078"
+    },
+    {
+      "code": "MA",
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/MA.yaml",
+      "sourceSha256": "a03f40ea91ee3074ce40bf2d9d662b594f7bf499d68b491019be04dc313d83b3",
+      "selectionSha256": "c62e8afa834ea3c4a5e5630ba2e7375719c7aa45d3708e04c9011632f79cedaa"
+    },
+    {
+      "code": "ME",
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/ME.yaml",
+      "sourceSha256": "dd936c116e4f2168a4952b895523d13fe8d170409353ed5947cf89bdf56f2789",
+      "selectionSha256": "0f361f5de3b2bd6915df36b0f75db23040ef1eaaea908b05fd80b4d569387674"
+    },
+    {
+      "code": "NH",
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/NH.yaml",
+      "sourceSha256": "9ab60e19d66680b9e9fbf7f9032b861a236d4ad32d071445f369a184d4b757d6",
+      "selectionSha256": "99a48fc7fd9f5385b4d0d6293b692b7d3f0761393a59f70fb387dadb27c1ee17"
+    },
+    {
+      "code": "NJ",
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/NJ.yaml",
+      "sourceSha256": "9ada489e305a4b1cc9bd9c2b6ea4bb45910e5d9e4587c876dc5a2b50f295b687",
+      "selectionSha256": "ff1cb28e29d1c4915c35bdd3a3b5c68a1f1a0a8a413dbed6f29fc1b551a2ca0d"
+    },
+    {
+      "code": "PA",
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/PA.yaml",
+      "sourceSha256": "532616bb9cccec4ca6fc7235ae09528a20c416dbac0bf44c4f7f03c38f02f6e3",
+      "selectionSha256": "8b2286b989d6833134359bca31bfb4e8ab876ba68f56627e5b4be417cd54ed0b"
+    },
+    {
+      "code": "RI",
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/RI.yaml",
+      "sourceSha256": "2bbf89c9922199fa8fc267c53f994ce862e420b3cf5acb763022fcde057b554a",
+      "selectionSha256": "2c19ff232696577fd769fe8da20b5689f8f5876bcebbc84275756cfbaad17255"
+    },
+    {
+      "code": "VT",
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/VT.yaml",
+      "sourceSha256": "e592b8ec953097e124152b1d521a21c9a66d68e37f4a587c026d2bdcbdd70c47",
+      "selectionSha256": "668bdbd432539722a61f9bc8488c0abe1f579926f237524f321b4e9b6fb5d3f9"
+    }
+  ],
+  "federal": {
+    "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+    "sourcePath": "data/us/2026/federal.yaml",
+    "target": "2026/federal.yaml",
+    "sha256": "6d255e82b24cd887024b0e50d4e079276cbe63961ef6a4f7b7499a67448922d1",
+    "selection": {
+      "programs": [
+        "us-federal-retirement-deferrals-v1",
+        "us-federal-section125-v1",
+        "us-federal-eitc-v1",
+        "us-federal-table-layout-v1"
+      ],
+      "defaults": "health policy strings; traditional401kAnnual, roth401kAnnual; other required fields missing"
+    },
+    "selectionSha256": "3135fc96d1694b4d024c1fa5b1532d7a68c283fc5ba6b61688cb2623dc203f09"
+  },
+  "sourceIndex": {
+    "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+    "sourcePath": "tests/us/p4-ne/sources.json"
+  },
+  "supplements": [
+    {
+      "code": "MA",
+      "id": "ma-low-income",
+      "fields": [
+        "refundable"
+      ]
+    },
+    {
+      "code": "MA",
+      "id": "ma-child-family",
+      "fields": [
+        "child-residence-minimum-months"
+      ]
+    },
+    {
+      "code": "ME",
+      "id": "me-sales-fairness-single",
+      "fields": [
+        "dependent-columns"
+      ]
+    },
+    {
+      "code": "ME",
+      "id": "me-sales-fairness-head-of-household",
+      "fields": [
+        "dependent-columns"
+      ]
+    },
+    {
+      "code": "ME",
+      "id": "me-sales-fairness-married-filing-jointly",
+      "fields": [
+        "dependent-columns"
+      ]
+    },
+    {
+      "code": "ME",
+      "id": "me-property-fairness",
+      "fields": [
+        "head-higher-base-minimum-dependents"
+      ]
+    },
+    {
+      "code": "NH",
+      "id": "nh-low-moderate-property-relief",
+      "fields": [
+        "refundable"
+      ]
+    },
+    {
+      "code": "NJ",
+      "id": "nj-property-tax-election",
+      "fields": [
+        "refundable",
+        "filing-threshold-single-separate",
+        "filing-threshold-joint-head"
+      ]
+    },
+    {
+      "code": "NJ",
+      "id": "nj-anchor-prior-year-proxy",
+      "fields": [
+        "refundable"
+      ]
+    },
+    {
+      "code": "VT",
+      "id": "vt-child-credit",
+      "fields": [
+        "child-residence-minimum-months"
+      ]
+    },
+    {
+      "code": "VT",
+      "id": "vt-owner-property-credit",
+      "fields": [
+        "refundable"
+      ]
+    },
+    {
+      "code": "VT",
+      "id": "vt-renter-credit",
+      "fields": [
+        "refundable",
+        "minimum-rental-months"
+      ]
+    }
+  ]
+}
