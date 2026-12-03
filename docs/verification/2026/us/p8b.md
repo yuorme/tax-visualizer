@@ -360,13 +360,28 @@ for the owner and the IT-213 numeric child-age bound for the family. Separate te
 require the specific gap, a null yearly total and exclusion from ranking. Sales, payroll, property, local and fuel
 still contribute to known subtotals of $14,955.92 and $10,504.66. [P6c credit data provenance][p6c]
 
-**Released dependency claim.** Keep the eight-year-old's federal Form 8332 eligibility, with one month in the
-filing parent's home. The $2,200 federal child credit still leaves $4,843 federal income tax. NY Tax Law
-§606(c-1)(1-a)(D)(ii) requires a shared principal home for more than half the taxable year. One month gives a
-$0 state child credit, restoring $3,877 state tax and **$19,224.66** yearly. Six months also gives $0, seven months
-gives $500. For a December newborn, the EITC qualifying-child flag attests to sharing the home for more than half
-the time alive. The $1,000 NY credit gives $18,224.66 yearly. The birth-year treatment follows §607(a)'s federal
-meaning for comparable terms. [NY §606][pilot-606] · [NY §607][pilot-607] · [IRS dependent instructions][pilot-1040]
+**Both parents after a Form 8332 release.** Use the same joint income and spending for each parent's return.
+The release transfers the federal dependent claim and CTC to the noncustodial parent. NY's $1,000 dependent
+exemption follows the federal claim. For IT-213, §606(c-1)(1-a)(B)–(D) separately tests the child's relationship,
+residence and age, among other qualifications. The eight-year-old meets the support, joint-return and identification
+conditions in these examples. Joint AGI of $95,000 is below the $110,000 phaseout. [NY §606][pilot-606] ·
+[IT-201-I, item H and line 36][pilot-it201] · [IRS dependent instructions, p. 24][pilot-1040]
+
+| Return | Federal income tax | NY income tax | Yearly tax including $10,504.656204 in other taxes |
+| --- | ---: | ---: | ---: |
+| Custodial parent, 11 months | $7,043 − $0 = $7,043 | $3,931 − $500 = $3,431 | **$20,978.66** |
+| Noncustodial parent, 1 month | $7,043 − $2,200 = $4,843 | $3,877 − $0 = $3,877 | **$19,224.66** |
+
+The custodial parent's NY taxable income is $95,000 − $16,050 = $78,950. The joint schedule gives
+round($1,174 + 5.4% × ($78,950 − $27,900)) = $3,931. The noncustodial parent's exemption reduces taxable income
+to $77,950, giving $3,877 as above. Both returns include $1,318.176204 city tax, $7,650 FICA, $449.28 paid leave,
+$62.40 disability and $1,024.80 sales tax. [2026 NY joint schedule, p. 10][ny]
+
+The custodial parent retains the EITC qualifying-child fact after the release even at incomes with zero federal EITC.
+The pilot uses the entered qualifying-child facts for conditions without separate inputs and tests NY relationship,
+age and residence directly. Six months gives $0, seven months gives $500. For a December newborn, the EITC
+qualifying-child fact attests to sharing the home for more than half the time alive. The $1,000 NY credit gives
+$18,224.66 yearly. [NY §606][pilot-606] · [NY §607][pilot-607] · [IRS dependent instructions][pilot-1040]
 
 ### Pilot mutation results
 
@@ -387,6 +402,12 @@ tax alone gave $16,352 in NY and $15,678 in CA. Dispatching verified zero before
 November-ending CA return. Accepting the federal child flag alone paid $500 on the released claim. Accepting exactly
 half a year paid $500 at six months. Removing the birth-year exception lost the December newborn's $1,000 credit.
 
+Four second-review mutations failed. Requiring the federal CTC claim denied the custodial parent's $500 and
+raised yearly tax to $21,478.66. Ignoring relationship gave an unrelated household member a $500 credit.
+Skipping the missing payroll inventory guard incorrectly completed the NY owner's income tax. Skipping the
+required-program check ranked the owner at $29,639.72 ($29,659.92 − $31.20 disability + $11 federal tax).
+Each inventory regression requires its own income-tax gap, a null yearly total and exclusion from ranking.
+
 [pilot-households]: ../../../../tests/us/p8b/households.json
 [pilot-inputs]: ../../../../tests/us/p8a/inputs/imports.json
 [pilot-fica]: https://www.irs.gov/publications/p15
@@ -400,6 +421,7 @@ half a year paid $500 at six months. Removing the birth-year exception lost the 
 [pilot-pfml]: https://www.irs.gov/pub/irs-drop/rr-25-04.pdf
 [pilot-606]: https://www.nysenate.gov/legislation/laws/TAX/606
 [pilot-607]: https://www.nysenate.gov/legislation/laws/TAX/607
+[pilot-it201]: https://www.tax.ny.gov/forms/current-forms/it/it201i.htm
 
 ## Mutation sweep
 

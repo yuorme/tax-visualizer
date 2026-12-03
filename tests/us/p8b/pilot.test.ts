@@ -152,8 +152,62 @@ test("an uncollected NY disability contribution leaves the Schedule A election u
   assert.equal(bar.tax.netYearlyTax, null);
 });
 
+for (const gap of ["employeePayroll", "ny-disability"] as const) {
+  test(`the NY owner is unranked when the payroll inventory lacks ${gap}`, () => {
+    const data = structuredClone(pilot);
+    const ny = data.jurisdictions.find(j => j.jurisdiction === "US-NY");
+    assert.ok(ny);
+    if (gap === "employeePayroll") {
+      ny.employeePayroll = { status: "missing", reason: "Payroll inventory unavailable" };
+    } else {
+      const payroll = ny.employeePayroll;
+      assert.equal(payroll.status, "available");
+      payroll.programs = payroll.programs.filter(p => p.program !== gap);
+    }
+    const { results } = calculateHousehold(savedScenario("ny-owner"), validateYear(data));
+    const bar = results.find(r => r.jurisdiction === ny.jurisdiction);
+    assert.ok(bar);
+    assert.equal(bar.tax.netYearlyTax, null);
+    assert.equal(bar.tax.eligibleForRanking, false);
+    assert.equal(bar.tax.status, "incomplete");
+    assert.equal(bar.incomeTax.status, "incomplete");
+    assert.ok(bar.incomeTax.gaps.some(g => g.path === gap));
+  });
+}
+
+for (const [parent, monthsInHome, federalCredit, federalTax, nyCredit, nyTax, yearlyTax] of [
+  ["custodial", 11, 0, 7043, 500, 3431, 20978.656204298943],
+  ["noncustodial", 1, 2200, 4843, 0, 3877, 19224.656204298943],
+] as const) {
+  test(`NY IT-213 after a Form 8332 release: ${parent} parent`, () => {
+    const scenario = savedScenario("tx-renting-family");
+    Object.assign(scenario.filingUnit.dependents[0], {
+      monthsInHome,
+      childTaxCreditQualifyingChild: parent === "noncustodial",
+      eitcQualifyingChild: parent === "custodial",
+    });
+    const bar = calculateHousehold(scenario, pilot).results.find(r => r.jurisdiction === "US-NY");
+    assert.ok(bar);
+    assert.equal(bar.incomeTax.status, "complete");
+    const { federal, stateTaxes } = bar.incomeTax.value;
+    assert.equal(federal.childTaxCredit, federalCredit);
+    assert.equal(federal.netIncomeTax, federalTax);
+    near(bar.tax.netYearlyTax, yearlyTax, "yearly NY tax");
+    assert.equal(stateTaxes[0].returnLines["credit:ny-empire-child:applied"], nyCredit);
+    assert.equal(stateTaxes[0].netIncomeTax, nyTax);
+  });
+}
+
+test("NY IT-213 requires a qualifying relationship even with a qualifying-child flag", () => {
+  const scenario = savedScenario("tx-renting-family");
+  scenario.filingUnit.dependents[0].relationship = "other";
+  const bar = calculateHousehold(scenario, pilot).results.find(r => r.jurisdiction === "US-NY");
+  assert.ok(bar);
+  assert.equal(bar.incomeTax.status, "complete");
+  assert.equal(bar.incomeTax.value.stateTaxes[0].returnLines["credit:ny-empire-child:applied"], 0);
+});
+
 for (const [label, age, months, eitcQualifyingChild, nyCredit] of [
-  ["Form 8332 released claim", 8, 1, false, 0],
   ["exactly half the year", 8, 6, false, 0],
   ["more than half the year", 8, 7, true, 500],
   ["December newborn living with the parent since birth", 0, 1, true, 1000],
