@@ -2360,7 +2360,7 @@
         "deduction": 17066,
         "exemptions": 0,
         "federalTaxSubtraction": 0,
-        "taxableIncome": 22934,
+        "taxableIncome": 22684,
         "adultIds": ["adult-0"],
         "filingStatus": "married-filing-separately",
         "returnLines": {
@@ -2374,7 +2374,7 @@
         "deduction": 15134,
         "exemptions": 0,
         "federalTaxSubtraction": 0,
-        "taxableIncome": 19866,
+        "taxableIncome": 20116,
         "adultIds": ["adult-1"],
         "filingStatus": "married-filing-separately",
         "returnLines": {
@@ -2395,7 +2395,7 @@
         "deduction": 23506,
         "exemptions": 0,
         "federalTaxSubtraction": 0,
-        "taxableIncome": 56494,
+        "taxableIncome": 56794,
         "adultIds": ["adult-0"],
         "filingStatus": "married-filing-separately",
         "returnLines": {
@@ -2409,7 +2409,7 @@
         "deduction": 8694,
         "exemptions": 0,
         "federalTaxSubtraction": 0,
-        "taxableIncome": 21306,
+        "taxableIncome": 21006,
         "adultIds": ["adult-1"],
         "filingStatus": "married-filing-separately",
         "returnLines": {
@@ -2502,7 +2502,7 @@
         "deduction": 23506,
         "exemptions": 0,
         "federalTaxSubtraction": 2190,
-        "taxableIncome": 54304,
+        "taxableIncome": 54604,
         "adultIds": ["adult-0"],
         "filingStatus": "married-filing-separately",
         "returnLines": {
@@ -2516,7 +2516,7 @@
         "deduction": 8694,
         "exemptions": 0,
         "federalTaxSubtraction": 810,
-        "taxableIncome": 20496,
+        "taxableIncome": 20196,
         "adultIds": ["adult-1"],
         "filingStatus": "married-filing-separately",
         "returnLines": {

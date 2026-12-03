@@ -1,0 +1,590 @@
+[
+  {
+    "id": "ks-legal-smaller-itemized",
+    "jurisdiction": "US-KS",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 9160,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 90840
+      }
+    ],
+    "stateElection": "itemized"
+  },
+  {
+    "id": "ks-legal-smaller-standard",
+    "jurisdiction": "US-KS",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 3605,
+        "exemptions": 9160,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 87235
+      }
+    ],
+    "mortgage": 40000
+  },
+  {
+    "id": "mn-legal-smaller-itemized",
+    "jurisdiction": "US-MN",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 100000
+      }
+    ],
+    "stateElection": "itemized"
+  },
+  {
+    "id": "mn-legal-smaller-standard",
+    "jurisdiction": "US-MN",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 15300,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 84700
+      }
+    ],
+    "mortgage": 40000
+  },
+  {
+    "id": "mo-legal-smaller-itemized",
+    "jurisdiction": "US-MO",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 7650,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 92350
+      }
+    ],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax"
+  },
+  {
+    "id": "mo-legal-smaller-standard",
+    "jurisdiction": "US-MO",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 16100,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 83900
+      }
+    ],
+    "mortgage": 40000,
+    "federalElection": "itemized-income-tax"
+  },
+  {
+    "id": "wi-head-distinct-column",
+    "jurisdiction": "US-WI",
+    "wages": [30000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 30000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 15749,
+        "exemptions": 1400,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 12851
+      }
+    ],
+    "status": "head-of-household",
+    "dependents": 1
+  },
+  {
+    "id": "mo-sales-positive-payment",
+    "jurisdiction": "US-MO",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 53650,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 46350
+      }
+    ],
+    "stateElection": "itemized",
+    "federalElection": "itemized-sales-tax",
+    "ownerTax": 10000,
+    "mortgage": 30000,
+    "cityPercent": 1,
+    "options": {
+      "itemizedIncomeOrSalesTax": 6000
+    }
+  },
+  {
+    "id": "mo-city-tax-retained",
+    "jurisdiction": "US-MO",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 48650,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 51350
+      }
+    ],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 10000,
+    "mortgage": 30000,
+    "cityPercent": 1,
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000
+    }
+  },
+  {
+    "id": "mo-city-tax-before-salt-proration",
+    "jurisdiction": "US-MO",
+    "wages": [605000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 605000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 132025,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 472975
+      }
+    ],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 45000,
+    "mortgage": 100000,
+    "cityPercent": 1,
+    "options": {
+      "itemizedIncomeOrSalesTax": 20000
+    }
+  },
+  {
+    "id": "mo-city-tax-preliminary-zero",
+    "jurisdiction": "US-MO",
+    "wages": [605000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 605000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 134257,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 470743
+      }
+    ],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 45000,
+    "mortgage": 100000,
+    "cityPercent": 1,
+    "options": {
+      "itemizedIncomeOrSalesTax": 20000
+    },
+    "preliminary": true
+  },
+  {
+    "id": "oh-separate-medical-lines-5000.49-32500.49",
+    "jurisdiction": "US-OH",
+    "wages": [500000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 500000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 500000
+      }
+    ],
+    "premiums": [5000.49],
+    "medical": 32500.49,
+    "afterTax": true
+  },
+  {
+    "id": "oh-separate-medical-lines-5000.5-32500.49",
+    "jurisdiction": "US-OH",
+    "wages": [500000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 499999,
+        "additions": 0,
+        "subtractions": 1,
+        "deduction": 0,
+        "exemptions": 1900,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 498099
+      }
+    ],
+    "premiums": [5000.5],
+    "medical": 32500.49,
+    "afterTax": true
+  },
+  {
+    "id": "oh-separate-medical-lines-5000.49-32500.5",
+    "jurisdiction": "US-OH",
+    "wages": [500000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 499999,
+        "additions": 0,
+        "subtractions": 1,
+        "deduction": 0,
+        "exemptions": 1900,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 498099
+      }
+    ],
+    "premiums": [5000.49],
+    "medical": 32500.5,
+    "afterTax": true
+  },
+  {
+    "id": "in-foster-11-months",
+    "jurisdiction": "US-IN",
+    "wages": [75000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 75000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 2000,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 73000
+      }
+    ],
+    "dependentFacts": [
+      {
+        "relationship": "foster-child",
+        "monthsInHome": 11
+      }
+    ]
+  },
+  {
+    "id": "in-foster-12-months",
+    "jurisdiction": "US-IN",
+    "wages": [75000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 75000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 3500,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 71500
+      }
+    ],
+    "dependentFacts": [
+      {
+        "relationship": "foster-child",
+        "monthsInHome": 12
+      }
+    ]
+  },
+  {
+    "id": "mo-exact-14-point-5-percent",
+    "jurisdiction": "US-MO",
+    "wages": [14500, 85500],
+    "expected": [
+      {
+        "adjustedGrossIncome": 14500,
+        "subtractions": 0,
+        "deduction": 4830,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 10170,
+        "unitId": "state-unit:adult-0",
+        "adultIds": ["adult-0"],
+        "filingStatus": "married-filing-separately",
+        "returnLines": {
+          "combinedAdjustedGrossIncome": 100000,
+          "combinedDeduction": 32200,
+          "combinedTaxableSubtotal": 67800,
+          "creditOwner": 1
+        }
+      },
+      {
+        "adjustedGrossIncome": 85500,
+        "subtractions": 0,
+        "deduction": 27370,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 57630,
+        "unitId": "state-unit:adult-1",
+        "adultIds": ["adult-1"],
+        "filingStatus": "married-filing-separately",
+        "returnLines": {
+          "combinedAdjustedGrossIncome": 100000,
+          "combinedDeduction": 32200,
+          "combinedTaxableSubtotal": 67800,
+          "creditOwner": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "mo-qualified-premiums-standard",
+    "jurisdiction": "US-MO",
+    "wages": [75000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 70000,
+        "additions": 0,
+        "subtractions": 5000,
+        "deduction": 16100,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 53900
+      }
+    ],
+    "premiums": [5000],
+    "afterTax": true
+  },
+  {
+    "id": "mo-qualified-premiums-itemizer-state-standard",
+    "jurisdiction": "US-MO",
+    "wages": [75000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 73600,
+        "additions": 0,
+        "subtractions": 1400,
+        "deduction": 16100,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 57500
+      }
+    ],
+    "premiums": [5000],
+    "afterTax": true,
+    "medical": 15000,
+    "federalElection": "itemized-income-tax"
+  },
+  {
+    "id": "mo-qualified-premiums-itemizer-state-itemized",
+    "jurisdiction": "US-MO",
+    "wages": [75000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 73600,
+        "additions": 0,
+        "subtractions": 1400,
+        "deduction": 20113,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 53487
+      }
+    ],
+    "premiums": [5000],
+    "afterTax": true,
+    "medical": 15000,
+    "federalElection": "itemized-income-tax",
+    "stateElection": "itemized"
+  },
+  {
+    "id": "mo-qualified-premiums-federal-taxable-cap",
+    "jurisdiction": "US-MO",
+    "wages": [20000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 16100,
+        "additions": 0,
+        "subtractions": 3900,
+        "deduction": 16100,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 0
+      }
+    ],
+    "premiums": [10000],
+    "afterTax": true
+  },
+  {
+    "id": "mo-premium-second-spouse",
+    "jurisdiction": "US-MO",
+    "wages": [80000, 30000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 80000,
+        "subtractions": 0,
+        "deduction": 24472,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 55328,
+        "unitId": "state-unit:adult-0",
+        "adultIds": ["adult-0"],
+        "filingStatus": "married-filing-separately",
+        "returnLines": {
+          "combinedAdjustedGrossIncome": 105000,
+          "combinedDeduction": 32200,
+          "combinedTaxableSubtotal": 72800,
+          "creditOwner": 1
+        }
+      },
+      {
+        "adjustedGrossIncome": 25000,
+        "subtractions": 5000,
+        "deduction": 7728,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 17472,
+        "unitId": "state-unit:adult-1",
+        "adultIds": ["adult-1"],
+        "filingStatus": "married-filing-separately",
+        "returnLines": {
+          "combinedAdjustedGrossIncome": 105000,
+          "combinedDeduction": 32200,
+          "combinedTaxableSubtotal": 72800,
+          "creditOwner": 0
+        }
+      }
+    ],
+    "premiums": [0, 5000],
+    "afterTax": true
+  },
+  {
+    "id": "mo-premium-first-spouse",
+    "jurisdiction": "US-MO",
+    "wages": [80000, 30000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 75000,
+        "subtractions": 5000,
+        "deduction": 22862,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 51688,
+        "unitId": "state-unit:adult-0",
+        "adultIds": ["adult-0"],
+        "filingStatus": "married-filing-separately",
+        "returnLines": {
+          "combinedAdjustedGrossIncome": 105000,
+          "combinedDeduction": 32200,
+          "combinedTaxableSubtotal": 72800,
+          "creditOwner": 1
+        }
+      },
+      {
+        "adjustedGrossIncome": 30000,
+        "subtractions": 0,
+        "deduction": 9338,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 21112,
+        "unitId": "state-unit:adult-1",
+        "adultIds": ["adult-1"],
+        "filingStatus": "married-filing-separately",
+        "returnLines": {
+          "combinedAdjustedGrossIncome": 105000,
+          "combinedDeduction": 32200,
+          "combinedTaxableSubtotal": 72800,
+          "creditOwner": 0
+        }
+      }
+    ],
+    "premiums": [5000, 0],
+    "afterTax": true
+  },
+  {
+    "id": "mo-premium-negative-first-spouse",
+    "jurisdiction": "US-MO",
+    "wages": [20000, 60000],
+    "premiums": [20000, 0],
+    "traditional": [1000, 0],
+    "afterTax": true,
+    "expected": [
+      {
+        "adjustedGrossIncome": -1000,
+        "subtractions": 20000,
+        "deduction": 0,
+        "taxableIncome": 0,
+        "returnLines": {
+          "combinedAdjustedGrossIncome": 59000,
+          "combinedTaxableSubtotal": 26800,
+          "spouseAgiShare": 0
+        }
+      },
+      {
+        "adjustedGrossIncome": 60000,
+        "subtractions": 0,
+        "deduction": 32200,
+        "taxableIncome": 26800,
+        "returnLines": {
+          "combinedAdjustedGrossIncome": 59000,
+          "combinedTaxableSubtotal": 26800,
+          "spouseAgiShare": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "mo-premium-negative-second-spouse",
+    "jurisdiction": "US-MO",
+    "wages": [60000, 20000],
+    "premiums": [0, 20000],
+    "traditional": [0, 1000],
+    "afterTax": true,
+    "expected": [
+      {
+        "adjustedGrossIncome": 60000,
+        "subtractions": 0,
+        "deduction": 32200,
+        "taxableIncome": 26800,
+        "returnLines": {
+          "combinedAdjustedGrossIncome": 59000,
+          "combinedTaxableSubtotal": 26800,
+          "spouseAgiShare": 1
+        }
+      },
+      {
+        "adjustedGrossIncome": -1000,
+        "subtractions": 20000,
+        "deduction": 0,
+        "taxableIncome": 0,
+        "returnLines": {
+          "combinedAdjustedGrossIncome": 59000,
+          "combinedTaxableSubtotal": 26800,
+          "spouseAgiShare": 0
+        }
+      }
+    ]
+  }
+]

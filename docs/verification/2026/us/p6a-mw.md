@@ -5,10 +5,11 @@ Issue [#462](https://github.com/yuorme/tax-visualizer/issues/462), parent
 Coder: Codex Sol (`gpt-6.1-sol`), effort `xhigh`, class Normal.
 Assigned reviewer: Codex Astra (`gpt-6.2-astra`), effort `high`.
 
-Implements the twelve collected Midwest base programs through the existing regional registry. All edits stay
-in `src/us/engine/state/base/regions/mw/`, `tests/us/p6a-mw/` and this note. Shared conformity, exemption,
-medical-payment, base construction and coverage helpers are reused. No shared rule, production data, existing
-golden, contract, schedule, credit or UI file changes.
+Implements the twelve collected Midwest base programs through the existing regional registry. Regional edits stay
+in `src/us/engine/state/base/regions/mw/`, `tests/us/p6a-mw/` and this note. The orchestrator additionally authorized
+one minimal P6d extraction/export and one P6d-side parity test in round 2. Shared conformity, exemption,
+medical-payment, base construction and coverage helpers are reused. Production data, contracts, schedules,
+credits and UI files are unchanged. The six corrected original golden fields are explained below.
 
 ## Inputs and provenance
 
@@ -36,7 +37,7 @@ Carried, projected and draft evidence flags are unchanged. No final-2026 claim r
 | KS | `agi-less-deductions-and-status-exemptions` | Status standard/exemptions, newborn addition, independent itemization and medical/charitable limits |
 | MI | `agi-minus-personal-and-dependent-exemptions` | No deduction; personal/dependent exemptions |
 | MN | `mn-agi-deductions-and-exemptions` | Independent standard/itemized election, two-band limitation, protected medical, dependent phaseout, nonitemizer charity |
-| MO | `mo-combined-return-proportional-deductions` | Standards, adjusted federal itemization, employee FICA, head exemption, required combined-return spouse bases |
+| MO | `mo-combined-return-proportional-deductions` | Standards, qualified premiums, adjusted federal itemization/FICA/city earnings, head exemption, combined taxable-subtotal allocation |
 | ND | `federal-taxable-income-with-modifications` | Matching federal deduction/election and zero taxable floor |
 | NE | `ne-adjusted-gross-income-deductions` | State standard; federal itemizers use greater state standard/adjusted federal deduction |
 | OH | `agi-less-income-tiered-exemptions-and-medical` | Income-tiered exemptions with cutoff and medical subtraction |
@@ -45,24 +46,33 @@ Carried, projected and draft evidence flags are unchanged. No final-2026 claim r
 
 Use `no-deduction` for IL/IN/MI/OH/SD and `standard` for WI. IA/ND match the federal standard/itemized type.
 KS/MN permit state itemization under either federal election. NE/MO require federal itemization before state
-itemization. Smaller itemization is rejected; NE and KS also reject a standard smaller than permitted itemization.
-Ties are accepted. No formula silently changes the requested election.
+itemization. KS/MN/MO return the elected amount even if it is smaller. KS/MN standard elections do not read
+irrelevant property-tax or other itemized amounts. Nebraska requires the greater permitted deduction and rejects
+a smaller standard or itemized election. No formula silently changes the requested election.
 
 NE removes the uncapped income-tax payment, even when federal SALT was capped. MO prorates that removal by the
-income-tax share of uncapped SALT, retaining property taxes and elected sales taxes. Both start with the actual
+net income-tax share of uncapped SALT, retaining property taxes, elected sales taxes and Kansas City/St Louis
+earnings taxes. The city payment uses P7's gross-wages times resolved city-percent model. Subtract that payment
+from the income-tax numerator before SALT proration; keep total uncapped SALT in the denominator.
+Both start with the actual
 P5 deduction, after SALT phase-down and federal §68. `options.itemizedIncomeOrSalesTax` supplies the payment;
 omission assumes zero, as in the pilot. No payment is inferred from federal tax liability.
 In the preliminary pass, removal is zero regardless of that option: P5 excludes income-tax SALT from its
 preliminary deduction. Sales/property SALT remains present. The final pass consumes the supplied payment.
 
-Positive KS/MN gifts require same-year `options.federalData` in both passes and under either federal election.
+Positive KS itemized gifts and MN gifts require same-year `options.federalData` in both passes and under either
+federal election. Kansas standard does not depend on its gifts.
 KS applies the current IRC §170 cash ceiling and floor; MN uses the same supported cash ceiling and its own
 1% floor. Missing data return a coverage gap. MO itemization requires that dataset for employee Social Security,
 Medicare and Additional Medicare. Source amounts/rates/ages remain in the imported data, never formulas.
 
 MO's ordinary `federal-unit` candidate already contains two spouse bases for a federal joint return. There is no
 alternative joint schedule. The direct `separate-on-one-return` option accepts only that same prescribed allocation.
-Adult-ordered accepted federal wages determine whole-percent AGI shares. Each base has a unique ID, one adult,
+Adult-ordered accepted federal wages, less that adult's Form 5695 premium adjustment, determine whole-percent
+Missouri AGI shares. MO-1040 lines 25–27 subtract combined deductions from combined AGI and then allocate that
+taxable subtotal. Reported deduction/federal-subtraction shares do not determine each spouse's taxable income.
+Exact decimal rounding helpers from P6d handle whole-percent ties and dollar products. Each base has a unique ID,
+one adult,
 separate state status, combined AGI/deduction/federal subtraction, and one `creditOwner`. P8b must score the pair
 together and P6c must reconcile combined-return credits once. The supplied P6d federal subtraction is allocated
 once, separately from the ordinary deduction; the preliminary pass requires zero.
@@ -86,9 +96,15 @@ These follow the brief's direction to document missing individual facts and cont
   is claimed. Housing subsidy and parcel-specific eligibility facts cannot be inferred from the base contract.
 - Mortgage interest is already eligible acquisition-debt interest. Gifts are current-year cash gifts to eligible
   public charities. Noncash gifts, carryovers, special organizations and business contribution bases are excluded.
-- MO assumes zero Kansas City/St Louis earnings-tax payments because their payment breakdown is absent.
-  It also assumes no other MO modifications. In particular, the collector did not parameterize its qualified
-  health-insurance subtraction in this base program; that separate modification remains uncovered here.
+- MO assumes the resolved city-percent model proxies deductible Kansas City/St Louis earnings taxes paid and
+  included in the supplied income-tax payment. It retains only the portion included in that payment. Qualified
+  after-tax workplace premiums use P6d's Form 5695 worksheet, including the federal-itemizer offset and federal
+  taxable-income cap. No other Missouri modifications or premium subsidies/reimbursements are assumed.
+- OH assumes supported workplace health premiums were paid during eligibility for an employer-paid plan,
+  including eligibility through the spouse. Thus after-tax premiums enter worksheet line 3 and face the medical
+  floor, while other medical expenses enter line 4. The contract cannot distinguish premiums paid during periods
+  without employer/Medicare eligibility, which would instead enter line 1 without that floor. Lines 3 and 4 round
+  separately before line 5 adds them. No eligible long-term-care premiums are supplied.
 - WI premiums are employee after-tax medical/dental/vision payments, without above-line federal deductions,
   premium assistance, reimbursements or tax-free distributions. Federal Schedule A alone does not disallow this
   subtraction, as the DOR FAQ distinguishes above-line deductions. The itemized-deduction credit belongs to P6c
@@ -185,9 +201,10 @@ $60,400, and the $605,000 example keeps $110,400. These are separate expectation
 the two passes always have equal deductions.
 
 MO $80,000/$60,000 wages with the second spouse's $10,000 premium and $20,000 deferral become $80,000/$30,000.
-The first share rounds 72.727…% to 73%; $32,200 standard allocates $23,506/$8,694, leaving $56,494/$21,306.
-Supplied federal subtraction $3,000 allocates $2,190/$810, leaving $54,304/$20,496. With $40,000/$35,000
-income the shares are 53%/47%, deductions $17,066/$15,134. Asymmetric and zero-income cases preserve totals;
+The first share rounds 72.727…% to 73%. Combined AGI less the $32,200 standard is $77,800; multiplying by
+73%/27% gives $56,794/$21,006 taxable. With supplied federal subtraction $3,000, the subtotal is $74,800 and
+taxable bases are $54,604/$20,196. With $40,000/$35,000 income the shares are 53%/47% and the $42,800 subtotal
+gives $22,684/$20,116. Reported deductions remain $17,066/$15,134. Asymmetric and zero-income cases preserve totals;
 $10,000.49/$20,000.49 wages reconcile to $10,001/$20,000 before allocating $10,626/$21,574 deductions.
 
 MO itemization at $100,000 adds $6,200 Social Security and $1,450 Medicare to federal $50,000, then removes
@@ -207,8 +224,11 @@ Single $136,000 gives $24 and $136,500 gives zero standard. Joint $159,500 gives
 
 ## Golden mapping and validation
 
-All 154 cases in `tests/us/p6a-mw/golden.json` are new 2026 expectations; existing files are untouched.
-Counts by jurisdiction and asserted numeric/identity fields are in the PR. Multi-rule cases above independently
+All 154 original cases in `tests/us/p6a-mw/golden.json` were new 2026 expectations. Round 2 corrects exactly
+six taxable-income fields across the three Missouri cases worked above; every original input and every other
+expectation is preserved. `round2-golden.json` adds 25 independently calculated cases with 246 asserted fields for
+the reviewed paths, giving 179 cases and 1,415 fields overall. Counts by jurisdiction are in the PR.
+Multi-rule cases above independently
 combine federal SALT/§68, MO FICA/allocation, KS/MN itemized components, or WI premium/table order.
 
 | Changed rule path | Golden/test evidence |
@@ -217,12 +237,97 @@ combine federal SALT/§68, MO FICA/allocation, KS/MN itemized components, or WI 
 | Federal taxable and matching elections | IA/ND standard/cash/itemized/zero floor; illegal pairs rejected eagerly |
 | Personal/dependent rules | IL thresholds/rounding; IN relation/student/newborn; KS newborn/head; MI family; EITC-only flags rejected |
 | Housing caps and Ohio tiers | Below/at/above owner/rent and tier/floor limits; OH published worked case |
-| KS itemization | Independent federal election; medical/gift floors, cash ceiling and standard tie; smaller itemization rejected |
+| KS itemization | Independent federal election; medical/gift floors, cash ceiling, tie and legally smaller elections |
 | MN limits | First/second band, rounding, 80% cap, mandatory switch, protected medical, exemption steps, charitable floors/ceiling |
 | Federal-adjusted itemization | NE/MO income versus sales election, SALT phase-down and §68; missing payroll/charity data rejected |
-| MO combined return | Whole-percent allocation, exclusions on second spouse, zero wages, rounding, prescribed allocation only, candidate completeness |
+| MO combined return | Taxable-subtotal allocation, exact whole-percent ties, spouse-specific premiums, zero wages, unique IDs and candidate completeness |
 | WI and SD | Published table boundaries, premium limit/order and both federal elections; sourced zero through direct/candidate APIs |
 | Two passes and gaps | NE/MO preliminary income-tax removal is zero; other goldens rerun provisionally where SALT is unchanged; missing/illegal facts fail within Covered results |
 
-Validation uses exact `npm ci` pins. Run scoped tests, typecheck and formatting, followed by the required full
-`npm run check` after final edits. The PR records the completed results. No existing expected value was recaptured.
+Validation uses exact `npm ci` pins. All 333 scoped Midwest/P6d tests, typecheck, formatting and documentation
+checks pass. All five reviewed scratch mutations fail their targeted assertions, with source bytes restored.
+The PR records the required full `npm run check` after final edits. No existing expected value was recaptured.
+
+## Round 2: review corrections and independent controls
+
+Review: [Astra high on 90db727](https://github.com/yuorme/tax-visualizer/pull/481#issuecomment-7365439414).
+Coder: Codex Sol (`gpt-6.1-sol`), effort `xhigh`. Regional ownership is unchanged. After P6d merged, the orchestrator
+authorized exporting its existing per-worker premium adjustments and adding one parity test, without new P6d logic.
+
+Missouri allocation follows [MO-1040 lines 25–27](https://dor.mo.gov/forms/MO-1040%20Print%20Only_2025.pdf).
+The collector's `filing-unit` prose on [#452](https://github.com/yuorme/tax-visualizer/pull/452) incorrectly suggests
+subtracting prorated deductions from each spouse's actual AGI. The form instead subtracts total deductions from
+combined AGI, floors the subtotal, then multiplies it by the whole-percent AGI shares. That collector prose needs
+correction by its owner; its pinned input bytes stay intact here.
+
+The three old-case corrections are independently determined as follows. `mo-combined` has $75,000 AGI and
+$32,200 deductions: $42,800 × 53%/47% = $22,684/$20,116, replacing $22,934/$19,866. `mo-73-percent` has
+$110,000 AGI less $32,200: $77,800 × 73%/27% = $56,794/$21,006, replacing $56,494/$21,306.
+`mo-fed-subtraction` further subtracts the supplied $3,000 once: $74,800 × 73%/27% = $54,604/$20,196,
+replacing $54,304/$20,496. Only those six existing expectations change; the last case combines the allocation
+correction with an unchanged supplied federal subtraction. No data, input or tolerance changes justify a recapture.
+The new $14,500/$85,500 case rounds the exact 14.5% tie to 15%, leaving 85% for the spouse. Its $67,800 subtotal
+gives $10,170/$57,630. Binary ratio multiplication that rounds the share to 14% fails this new golden.
+
+[Kansas KSA 79-32,120](https://www.kslegislature.gov/b2025_26/laws/079_000_0000_chapter/079_032_0000_article/079_032_0120_section/079_032_0120_k/),
+[Minnesota §290.0132(19)](https://www.revisor.mn.gov/statutes/cite/290.0132#stat.290.0132.19), and
+[Missouri §143.141](https://revisor.mo.gov/main/OneSection.aspx?section=143.141) permit the elected smaller
+deduction. At $100,000 wages with no itemized expenses, KS itemization is $0, exemptions $9,160 and taxable
+income $90,840; MN itemization is $0 and taxable income $100,000. MO's federal itemizer with no Schedule A
+expenses adds $7,650 employee FICA, leaving $92,350 taxable. Opposite-election controls use $40,000 mortgage
+interest: KS standard still gives $3,605/$87,235 deduction/taxable, MN $15,300/$84,700, and MO $16,100/$83,900.
+Tests exercise direct and candidate APIs and retain MO's federal-itemizer prerequisite. KS/MN standard tests
+also make owner-tax data explicitly missing. Nebraska's larger-deduction rule stays in place and has an explicit
+smaller-standard negative test through both APIs.
+
+Missouri qualified premiums follow [Form 5695](https://dor.mo.gov/forms/5695.pdf), through the existing P6d
+worksheet. `missouriPremiumAdjustments` exports the existing line-17 amounts in worker order; P6d's private
+`missouriAgi` sums that vector exactly as before. No policy or arithmetic changes are made in P6d. One new P6d-side
+test verifies the existing goldens' $251/$251 and $32/$59 adjustments, and checks that subtracting those exact
+amounts from AGI instead of using premiums preserves the original P6d results. Existing P6d goldens are unchanged.
+At $75,000 federal AGI and $5,000 after-tax premiums with federal
+standard, federal taxable income is $58,900; all $5,000 qualifies. Missouri AGI is $70,000, less $16,100 standard
+gives $53,900 taxable. With $15,000 other medical expenses and federal itemization, Schedule A medical is
+$20,000 − $5,625 = $14,375. Form 5695 line 12 rounds $14,375/$20,000 = 71.875% to 72%; the premium offset is
+$3,600 and remaining adjustment $1,400. Missouri AGI is $73,600. State standard leaves $57,500; state itemization
+adds $4,650 Social Security and rounded $1,088 Medicare to $14,375, giving $20,113 and $53,487 taxable.
+At $20,000 wages and $10,000 premiums, federal taxable income caps the adjustment at $3,900; Missouri taxable
+income is zero. These tests distinguish federal and state elections and prevent duplicate premium deductions.
+
+Spouse-specific premium controls use $80,000/$30,000 wages. A $5,000 payment on the second spouse gives
+Missouri AGIs $80,000/$25,000, combined $105,000 and 76%/24% shares. Subtotal $72,800 gives $55,328/$17,472.
+Moving the payment to the first spouse gives $75,000/$30,000 and 71%/29%, producing $51,688/$21,112.
+The adjustment belongs to its paying adult before the AGI share is computed.
+Two further controls exercise MO-1040 line 7's negative-income note. Wages $20,000/$60,000 with the first adult's
+$1,000 traditional deferral and $20,000 after-tax premiums give Missouri AGIs −$1,000/$60,000. The combined
+$59,000 less $32,200 standard leaves $26,800, allocated 0%/100%. Reversing the spouses gives 100%/0%.
+These cases prevent negative or above-100% allocation shares after a premium adjustment.
+
+[MO-A Part 2, lines 9–11 and its worksheet](https://dor.mo.gov/forms/MO-1040%20Instructions_2025.pdf) retain
+deductible city earnings taxes. The $100,000 wage case with 1% resolved city tax has a $1,000 city payment.
+With $10,000 total income-tax payments, $10,000 property and $30,000 interest, federal deduction is $50,000.
+Add $7,650 FICA and remove $9,000 net income tax: $48,650 deduction, $51,350 taxable. At $605,000 wages,
+the city payment is $6,050. Net tax is $20,000 − $6,050 = $13,950; divide by unchanged $65,000 uncapped SALT
+and multiply $10,400 allowed SALT to remove $2,232. Add unchanged FICA $23,857 to federal deduction $110,400:
+$132,025 deduction and $472,975 taxable. Preliminary income-tax removal stays zero: $134,257 deduction.
+A positive sales-tax payment control uses $6,000 sales, $10,000 property, $30,000 interest and $7,650 FICA:
+$53,650 deduction/$46,350 taxable. Neither sales tax nor city tax is removed from a sales-election deduction.
+
+[Ohio's worksheet, page 50](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf#page=50)
+enters employer-plan premiums and other medical expenses on separate lines. At $500,000 AGI, $5,000.49
+premiums round to $5,000 and $32,500.49 other expenses to $32,500. Their $37,500 sum equals the 7.5% floor:
+no subtraction or exemption, $500,000 taxable. Increasing either entry to its half-dollar tie gives a $1 medical
+subtraction, Ohio MAGI $499,999, a $1,900 exemption and $498,099 taxable. Aggregating unrounded lines would
+incorrectly give the latter result even in the first case. Employer eligibility is an explicit assumption above.
+
+[Indiana Bulletin 117](https://secure.in.gov/dor/files/reference/ib117.pdf) and the IT-40 additional-child
+instructions require a foster child to reside with the taxpayer for the entire year for the additional child
+exemption. An otherwise eligible ten-year-old with eleven months receives the basic dependent exemption only:
+$2,000 including the adult, $73,000 taxable on $75,000 wages. Twelve months permits the additional $1,500:
+$3,500 exemptions, $71,500 taxable. Twelve is the calendar conversion from one full year to months.
+
+The five previously surviving mutations are covered by WI's distinct head column at $30,000 (standard $15,749,
+one-dependent total exemptions $1,400, taxable $12,851), MO's positive sales payment, unique MO spouse IDs,
+NE's smaller-standard rejection, and IN's eleven-month foster case. Re-running each scratch mutation makes its
+targeted assertion fail; every source file is restored byte-for-byte afterward. This is additional verification,
+not weakening or replacing the existing golden assertions.

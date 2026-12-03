@@ -1,6 +1,9 @@
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { calculateFederalPayroll } from "../../../../federal/payroll.ts";
+import { missouriPremiumAdjustments } from "../../../federal-deduction/index.ts";
+import { roundPercent, roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
 import {
+  amount,
   byStatus,
   CoverageError,
   federalLines,
@@ -55,30 +58,42 @@ const calculate: StateBaseRuleWithCandidates["calculate"] = context => {
     const federal = federalLines(input);
     const paid = input.elections.federal === "itemized-income-tax" ? incomeTaxPayment(context) : 0;
     const taxes = paid + propertyTax(input);
-    // MO-A worksheet: net income taxes / total uncapped SALT, times allowed SALT; no §68 reversal.
-    const removed = taxes > 0 ? Math.round((paid / taxes) * federal.allowedSalt) : 0;
+    const cityEarnings =
+      paid > 0
+        ? roundProduct(
+            input.workers.reduce((sum, w) => sum + w.grossAnnualWages, 0),
+            amount(input.jurisdictionInputs.cityEffectivePercentOfGross, "cityEffectivePercentOfGross") / 100,
+          )
+        : 0;
+    // MO-A first removes city earnings from the numerator, retaining all uncapped SALT in the denominator.
+    const removed = taxes > 0 ? roundShare(federal.allowedSalt, Math.max(0, paid - cityEarnings), taxes) : 0;
     deduction = Math.max(0, Math.round(federal.deduction) + socialSecurity + Math.round(medicare) - removed);
-    if (deduction < standard)
-      throw new CoverageError("elections.state", "Itemization is smaller than the permitted standard deduction");
   }
   const exemptions =
     input.filingUnit.filingStatus === "head-of-household"
       ? number(p, "head-of-household-additional-exemption", "USD/year")
       : number(p, "personal-exemption", "USD/year");
+  const premiumAdjustments = missouriPremiumAdjustments({ ...input, federal: federalLines(input) });
+  const totalPremiumAdjustment = premiumAdjustments.reduce((sum, premium) => sum + premium, 0);
   if (input.filingUnit.filingStatus !== "married-filing-jointly") {
     if (options.filing === "separate-on-one-return")
       throw new CoverageError("filing", "Combined filing needs two spouses");
-    return [base(context, deduction, exemptions)];
+    return [base(context, deduction, exemptions, totalPremiumAdjustment)];
   }
-  const combined = income(context).adjustedGrossIncome;
+  const combined = income(context).adjustedGrossIncome - totalPremiumAdjustment;
+  const adultAdjustments: number[] = [];
   const incomes = input.filingUnit.adults.map(a => {
-    const worker = input.workers.find(w => w.workerId === a.id);
+    const workerIndex = input.workers.findIndex(w => w.workerId === a.id);
+    const worker = input.workers[workerIndex];
     if (!worker) throw new CoverageError("workers", "Missing spouse wage base");
-    return Math.round(worker.federalIncomeWages);
+    adultAdjustments.push(premiumAdjustments[workerIndex]);
+    return Math.round(worker.federalIncomeWages) - premiumAdjustments[workerIndex];
   });
   incomes[0] += combined - incomes.reduce((sum, value) => sum + value, 0);
-  const firstShare = combined > 0 ? Math.round((incomes[0] / combined) * 100) / 100 : 1;
-  const deductions = [Math.round(deduction * firstShare), 0];
+  // MO-1040 assigns 0%/100% when only one spouse has negative income.
+  const firstPercent = combined > 0 ? Math.min(100, roundPercent(Math.max(0, incomes[0]), combined)) : 100;
+  const firstShare = firstPercent / 100;
+  const deductions = [roundProduct(deduction, firstShare), 0];
   deductions[1] = deduction - deductions[0];
   if (
     options.deductionAllocation &&
@@ -88,21 +103,30 @@ const calculate: StateBaseRuleWithCandidates["calculate"] = context => {
     throw new CoverageError("deductionAllocation", "Only the prescribed AGI allocation is permitted");
   }
   const subtraction = Math.round(finiteAmount(input.federalTaxSubtraction, "federalTaxSubtraction"));
-  const federalShares = [Math.round(subtraction * firstShare), 0];
+  const federalShares = [roundProduct(subtraction, firstShare), 0];
   federalShares[1] = subtraction - federalShares[0];
+  const taxableSubtotal = Math.max(0, combined - deduction - subtraction);
   return incomes.map((agi, i) => ({
     ...makeBase(
       input.pass === "final" ? { ...input, federalTaxSubtraction: federalShares[i] } : input,
-      { adjustedGrossIncome: agi, additions: 0, subtractions: 0, deduction: deductions[i], exemptions: 0 },
+      {
+        adjustedGrossIncome: agi,
+        additions: 0,
+        subtractions: adultAdjustments[i],
+        deduction: deductions[i],
+        exemptions: 0,
+      },
       {
         combinedAdjustedGrossIncome: combined,
         combinedDeduction: deduction,
         combinedFederalTaxSubtraction: subtraction,
-        spouseAgiShare: i === 0 ? firstShare : 1 - firstShare,
+        combinedTaxableSubtotal: taxableSubtotal,
+        spouseAgiShare: (i === 0 ? firstPercent : 100 - firstPercent) / 100,
         separateOnOneReturn: 1,
         creditOwner: i === 0 ? 1 : 0,
       },
     ),
+    taxableIncome: roundProduct(taxableSubtotal, (i === 0 ? firstPercent : 100 - firstPercent) / 100),
     unitId: `state-unit:${input.filingUnit.adults[i].id}`,
     adultIds: [input.filingUnit.adults[i].id],
     filingStatus: "married-filing-separately" as const,

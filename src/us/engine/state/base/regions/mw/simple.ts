@@ -4,12 +4,13 @@ import {
   byStatus,
   CoverageError,
   dependentExemptions,
+  excess,
   federalLines,
   number,
   requireElection,
 } from "../../shared.ts";
 import type { StateBaseFormula } from "../../types.ts";
-import { afterTaxPremiums, base, eligibleDependents, income, medicalDeduction } from "./common.ts";
+import { afterTaxPremiums, base, eligibleDependents, income } from "./common.ts";
 
 export const federalTaxable: StateBaseFormula = context => {
   const { input } = context;
@@ -51,7 +52,9 @@ export const indiana: StateBaseFormula = context => {
     number(p, "personal-exemption", "USD/year"),
   );
   for (const d of eligibleDependents(input)) {
-    const child = ["child", "stepchild", "foster-child"].includes(d.relationship);
+    // Twelve represents a complete calendar year in the contract's month unit.
+    const child =
+      ["child", "stepchild"].includes(d.relationship) || (d.relationship === "foster-child" && d.monthsInHome === 12);
     const young = d.age < number(p, "student-status-required-from-age", "years");
     const student = d.fullTimeStudent && d.age <= number(p, "student-status-required-through-age", "years");
     if (child && (young || student)) {
@@ -74,10 +77,11 @@ export const ohio: StateBaseFormula = context => {
   const { input, program } = context;
   const p = program.params;
   requireElection(input.elections.state, ["no-deduction"]);
-  const medical = medicalDeduction(
-    input,
-    Math.round(federalLines(input).adjustedGrossIncome),
-    number(p, "medical-floor", "fraction"),
+  // Ohio worksheet lines 3 and 4 are distinct dollar entries before line 5 adds them.
+  const medical = excess(
+    afterTaxPremiums(input) +
+      Math.round(amount(input.quantities.annualUnreimbursedMedical, "annualUnreimbursedMedical")),
+    Math.round(Math.round(federalLines(input).adjustedGrossIncome) * number(p, "medical-floor", "fraction")),
   );
   // Ohio MAGI is Ohio AGI plus the business deduction (zero for these wage-only households).
   const agi = income(context).adjustedGrossIncome - medical;

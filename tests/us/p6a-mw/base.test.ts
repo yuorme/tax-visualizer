@@ -11,7 +11,9 @@ import {
 import { rules } from "../../../src/us/engine/state/base/regions/mw/index.ts";
 import { assertExpected, complete, data, type GoldenCase, inputFor } from "./helpers.ts";
 
-const cases = JSON.parse(fs.readFileSync(new URL("./golden.json", import.meta.url), "utf8")) as GoldenCase[];
+const cases = ["golden.json", "round2-golden.json"].flatMap(
+  file => JSON.parse(fs.readFileSync(new URL(file, import.meta.url), "utf8")) as GoldenCase[],
+);
 const regional = createStateBaseCalculator(rules);
 
 for (const c of cases) {
@@ -75,8 +77,8 @@ test("P6a-mw rejects mismatched federal election for IA/ND and unsupported deduc
   }
 });
 
-test("P6a-mw smaller itemization and federal-standard restrictions fail eagerly", () => {
-  for (const jurisdiction of ["US-KS", "US-MN", "US-NE", "US-MO"] as const) {
+test("P6a-mw Nebraska retains its greater-deduction rule and federal-standard restrictions", () => {
+  for (const jurisdiction of ["US-NE"] as const) {
     const input = inputFor({
       jurisdiction,
       wages: [100000],
@@ -90,6 +92,45 @@ test("P6a-mw smaller itemization and federal-standard restrictions fail eagerly"
   for (const jurisdiction of ["US-NE", "US-MO"] as const) {
     const input = inputFor({ jurisdiction, wages: [100000], stateElection: "itemized", mortgage: 40000 });
     assert.equal(calculateStateBase(input, { federalData: data.federal }).status, "incomplete");
+  }
+});
+
+test("P6a-mw KS/MN standard does not read irrelevant missing itemized expenses", () => {
+  for (const jurisdiction of ["US-KS", "US-MN"] as const) {
+    const input = inputFor({ jurisdiction, wages: [100000], mortgage: 40000 });
+    input.jurisdictionInputs.annualOwnerTax = { status: "missing", unit: "USD/year", reason: "No itemized tax fact" };
+    const expected =
+      jurisdiction === "US-KS"
+        ? { deduction: 3605, exemptions: 9160, taxableIncome: 87235 }
+        : { deduction: 15300, exemptions: 0, taxableIncome: 84700 };
+    assertExpected(complete(calculateStateBase(input)), [expected]);
+    const candidates = [...complete(stateBaseCandidates(input))];
+    assert.equal(candidates.length, 1);
+    assertExpected(candidates[0].bases, [expected]);
+  }
+});
+
+test("P6a-mw Nebraska rejects a smaller standard under both entry points", () => {
+  const input = inputFor({
+    jurisdiction: "US-NE",
+    wages: [100000],
+    mortgage: 40000,
+    federalElection: "itemized-income-tax",
+  });
+  assert.equal(calculateStateBase(input).status, "incomplete");
+  assert.equal(stateBaseCandidates(input).status, "incomplete");
+});
+
+test("P6a-mw Missouri spouse IDs remain unique through direct and candidate APIs", () => {
+  for (const c of cases.filter(c => c.jurisdiction === "US-MO" && c.wages.length === 2)) {
+    const input = inputFor(c);
+    const options = { ...c.options, federalData: data.federal };
+    for (const bases of [
+      complete(calculateStateBase(input, options)),
+      ...[...complete(stateBaseCandidates(input, options))].map(c => c.bases),
+    ]) {
+      assert.equal(new Set(bases.map(b => b.unitId)).size, input.filingUnit.adults.length);
+    }
   }
 });
 

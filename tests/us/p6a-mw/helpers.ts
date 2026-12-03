@@ -45,6 +45,7 @@ export interface GoldenCase {
   dependentFacts?: Partial<FilingUnit["dependents"][number]>[];
   renter?: boolean;
   rent?: number;
+  cityPercent?: number;
   federalSubtraction?: number;
   preliminary?: boolean;
   options?: StateBaseOptions;
@@ -147,7 +148,7 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
     jurisdictionInputs: {
       combinedSalesPercent: { ...entry(0), unit: "percent" as const },
       countyEffectivePercentOfGross: { ...entry(0), unit: "percent" as const },
-      cityEffectivePercentOfGross: { ...entry(0), unit: "percent" as const },
+      cityEffectivePercentOfGross: { ...entry(c.cityPercent ?? 0), unit: "percent" as const },
       annualOwnerTax: entry(c.ownerTax ?? 0),
       propertyReliefAlreadyIncluded: false,
       annualQualifyingRent: entry(c.rent ?? 0),
