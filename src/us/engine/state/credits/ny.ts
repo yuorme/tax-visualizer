@@ -55,6 +55,7 @@ export const newYorkCredits: CreditRegistry = {
       const children = input.filingUnit.dependents.filter(
         child =>
           // After a Form 8332 release the custodial parent retains the EITC qualifying-child fact.
+          // Support is unrecorded. The pilot assumes the child pays at most half of their own support.
           (child.eitcQualifyingChild || child.childTaxCreditQualifyingChild) &&
           child.relationship !== "other" &&
           child.age < number(params, "child-age-under", "years") &&

@@ -198,6 +198,26 @@ for (const [parent, monthsInHome, federalCredit, federalTax, nyCredit, nyTax, ye
   });
 }
 
+test("NY IT-213 assumes ordinary support for a 16-year-old with only the EITC child flag", () => {
+  const scenario = savedScenario("tx-renting-family");
+  Object.assign(scenario.filingUnit.dependents[0], {
+    age: 16,
+    monthsInHome: 11,
+    eitcQualifyingChild: true,
+    childTaxCreditQualifyingChild: false,
+    otherDependentCreditEligible: false,
+  });
+  const bar = calculateHousehold(scenario, pilot).results.find(r => r.jurisdiction === "US-NY");
+  assert.ok(bar);
+  assert.equal(bar.incomeTax.status, "complete");
+  const { federal, stateTaxes } = bar.incomeTax.value;
+  assert.equal(federal.adjustedGrossIncome, 95000);
+  assert.equal(federal.netIncomeTax, 7043);
+  assert.equal(stateTaxes[0].returnLines["credit:ny-empire-child:applied"], 500);
+  assert.equal(stateTaxes[0].netIncomeTax, 3431);
+  near(bar.tax.netYearlyTax, 20978.656204298943, "yearly NY tax");
+});
+
 test("NY IT-213 requires a qualifying relationship even with a qualifying-child flag", () => {
   const scenario = savedScenario("tx-renting-family");
   scenario.filingUnit.dependents[0].relationship = "other";

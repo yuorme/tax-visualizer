@@ -378,10 +378,18 @@ to $77,950, giving $3,877 as above. Both returns include $1,318.176204 city tax,
 $62.40 disability and $1,024.80 sales tax. [2026 NY joint schedule, p. 10][ny]
 
 The custodial parent retains the EITC qualifying-child fact after the release even at incomes with zero federal EITC.
-The pilot uses the entered qualifying-child facts for conditions without separate inputs and tests NY relationship,
-age and residence directly. Six months gives $0, seven months gives $500. For a December newborn, the EITC
-qualifying-child fact attests to sharing the home for more than half the time alive. The $1,000 NY credit gives
-$18,224.66 yearly. [NY §606][pilot-606] · [NY §607][pilot-607] · [IRS dependent instructions][pilot-1040]
+The pilot tests NY relationship, age and residence directly. Six months gives $0, seven months gives $500.
+For a December newborn, the EITC qualifying-child fact attests to sharing the home for more than half the time
+alive. The $1,000 NY credit gives $18,224.66 yearly. [NY §606][pilot-606] · [NY §607][pilot-607] ·
+[IRS dependent instructions][pilot-1040]
+
+**Child's share of support.** NY §606(c-1)(1-a)(D)(iv) allows a child to provide at most half of their own support.
+Federal EITC eligibility does not test that share. The household input records no share of support, so the pilot
+assumes an ordinary dependent child provides at most half. For a 16-year-old living with the joint filers for
+11 months, only the EITC qualifying-child flag is set. At $95,000 AGI the modeled NY credit is $500. Yearly tax
+is $7,043 federal + ($3,931 NY − $500) + $10,504.656204 other taxes = **$20,978.66**. If the child actually paid
+over half from savings, the NY credit would be $0 and yearly tax would be **$21,478.66**. Both situations have
+identical household inputs. [NY §606][pilot-606] · [26 USC §32(c)(3)(A)][pilot-32]
 
 ### Pilot mutation results
 
@@ -408,6 +416,9 @@ Skipping the missing payroll inventory guard incorrectly completed the NY owner'
 required-program check ranked the owner at $29,639.72 ($29,659.92 − $31.20 disability + $11 federal tax).
 Each inventory regression requires its own income-tax gap, a null yearly total and exclusion from ranking.
 
+Requiring federal CTC eligibility as evidence of support denied the 16-year-old's $500 NY credit and failed the
+ordinary-support regression.
+
 [pilot-households]: ../../../../tests/us/p8b/households.json
 [pilot-inputs]: ../../../../tests/us/p8a/inputs/imports.json
 [pilot-fica]: https://www.irs.gov/publications/p15
@@ -420,6 +431,7 @@ Each inventory regression requires its own income-tax gap, a null yearly total a
 [pilot-child]: https://www.tax.ny.gov/pit/credits/empire_state_child_credit.htm
 [pilot-pfml]: https://www.irs.gov/pub/irs-drop/rr-25-04.pdf
 [pilot-606]: https://www.nysenate.gov/legislation/laws/TAX/606
+[pilot-32]: https://www.govinfo.gov/link/uscode/26/32
 [pilot-607]: https://www.nysenate.gov/legislation/laws/TAX/607
 [pilot-it201]: https://www.tax.ny.gov/forms/current-forms/it/it201i.htm
 
