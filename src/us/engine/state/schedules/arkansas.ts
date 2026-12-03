@@ -12,7 +12,7 @@ function line7BClaim(person: Dependent): boolean | string {
       if (person.age > 0) return false;
       return "Arkansas needs the foster newborn's residence since birth";
     }
-    // A claimed, non-newborn relative at 7–11 months qualifies by kinship.
+    // For a claimed non-newborn coded `other` at 7–11 months, assume an Arkansas-qualifying relationship.
     if (person.relationship === "other" && (person.age === 0 || person.monthsInHome <= 6))
       return "Arkansas needs the specific relationship or full-year household membership";
   }

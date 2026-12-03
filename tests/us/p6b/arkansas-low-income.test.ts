@@ -26,10 +26,7 @@ interface Example {
     taxable: number;
     line28: number;
     tax: number;
-    personalEntitlement: number;
-    additionalEntitlement: number;
-    net: number;
-  };
+  } & ({ personalEntitlement: number; additionalEntitlement: number; net: number } | { creditGap: string });
 }
 
 const examples = golden as Example[];
@@ -56,7 +53,7 @@ for (const f of examples) {
     }
     const schedule = result.value;
     assert.ok(f.expected, f.id);
-    const { personalEntitlement, additionalEntitlement, net, ...expectedSchedule } = f.expected;
+    const { status, taxable, line28, tax, ...expectedCredit } = f.expected;
     await t.test("base and schedule", () => {
       assert.deepEqual(
         {
@@ -65,11 +62,18 @@ for (const f of examples) {
           line28: schedule.returnLines.arLine28,
           tax: schedule.taxBeforeCredits,
         },
-        expectedSchedule,
+        { status, taxable, line28, tax },
       );
     });
     await t.test("line 7B and net tax", () => {
-      const tax = complete(credits({ ...input, base, schedule }));
+      const result = credits({ ...input, base, schedule });
+      if ("creditGap" in expectedCredit) {
+        assert.equal(result.status, "incomplete");
+        assert.equal(result.gaps[0].path, expectedCredit.creditGap);
+        return;
+      }
+      const tax = complete(result);
+      const { personalEntitlement, additionalEntitlement, net } = expectedCredit;
       assert.equal(tax.returnLines["credit:ar-personal-credit:entitlement"], personalEntitlement);
       assert.equal(tax.returnLines["credit:ar-additional-credit:entitlement"], additionalEntitlement);
       assert.equal(tax.netIncomeTax, net);

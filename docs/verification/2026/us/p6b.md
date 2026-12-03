@@ -628,6 +628,44 @@ Three isolated mutations each failed its base-to-schedule assertion. Counting ev
 $0 instead of $420 on the joint foster return. Reusing ordinary Single status gave $309 instead of $0 for
 the federal head. Counting just the unclaimed adult as a second dependent gave $0 instead of $67.
 
+### Review cases for uncertain claims
+
+- **Joint, $28,000, one possible ITIN claim.** Either zero or one claim uses the same $27,901–$28,000 row.
+  Regular taxable income is $28,000 − 2 × $2,470 = $23,060. The low-income return uses line 28 of $28,000
+  and gives **$420** before credits. Line 7B still needs identification and foreign-dependent eligibility.
+  The personal credit could be $58 or $87, so the gap arises at the credit stage.
+  [Joint table][ar-joint-500], [AR1000F line 7B][ar-form-500] and [2026 credits][ar-es].
+- **Joint, $30,000, one confirmed and one possible ITIN claim.** With one claim, AGI exceeds the $29,000
+  table ceiling. The regular return deducts $4,940, giving line 28 of $25,060. At the projected $25,050
+  midpoint, $5,600 × 2% + $4,800 × 3% + $9,050 × 3.4% = $563.70, rounded to **$564**. The one-claim control
+  owes $564 − $87 − 2 × $60 = **$357**. With two claims, line 28 is $30,000 and the $29,901–$30,000 row gives
+  **$132**, as in the existing two-claim joint golden. The unresolved claim therefore blocks the schedule itself.
+  [Joint table][ar-joint-500], [2026 worksheet][ar-es] and [line 36 worksheet][ar-credit-500].
+- **Head, $20,850, three confirmed children.** Regular taxable income is $20,850 − $2,470 = $18,380.
+  The two-or-more head table takes line 28 of $20,850 and gives **$0** through $24,818. Two head boxes and
+  three child boxes give a $145 personal entitlement. The $60 additional entitlement also faces zero liability.
+  [Head table][ar-tables-500], [2026 personal credits][ar-es] and [line 36 worksheet][ar-credit-500].
+- **Head, $20,850, one confirmed child and a claimed adult coded `other` at six months.** The child establishes
+  head status. The adult's recorded residence falls outside the 7–11 month kinship assumption. The specific
+  relationship could establish a second claim. The one-claim row gives **$67** and the two-plus row gives **$0**.
+  [Dependent definition, printed p. 9][ar] and [head table][ar-tables-500].
+- **Head, $20,850, one confirmed child and a claimed newborn coded `other` at seven months.** Residence for
+  seven months can cover a newborn's whole life. The input establishes neither a qualifying relationship nor
+  residence since birth. One or two claims again give **$67 or $0**, so the schedule needs more information.
+  [DFA Subject 104][ar-dependents-500] and [head table][ar-tables-500].
+
+For a claimed, non-newborn `other` resident 7–11 months, the model assumes an Arkansas-qualifying relationship.
+The specific kinship can matter. A known grandniece fails the state's relationship test, and seven months falls
+short of full-year household membership for someone alive all year. At $28,000 joint with one confirmed child,
+that leaves one claim, $420 before credits and $333 net. Entering the same person as generic `other` yields two
+claims and $0 in the joint table's $0–$29,722 band. [26 CAR § 100-143][ar-kinship-500] and [joint table][ar-joint-500].
+
+Each of the five review mutations failed its matching case. Treating any uncertain claim as a possible second
+claim blocked the $28,000 schedule. Skipping the comparison above the first table's ceiling selected the regular
+schedule at $30,000. Requiring exactly two confirmed claims blocked the three-child return. Moving the six-month
+cutoff or dropping the newborn check resolved the corresponding `other` case to a definitive $0.
+
+[ar-kinship-500]: https://codeofarrules.arkansas.gov/Rules/Rule?chapterID=33&levelType=section&partID=941&sectionID=40250&subChapterID=261&subPartID=6195&titleID=26
 [ar-tables-500]: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=28
 [ar-joint-500]: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=29
 [ar-credit-500]: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=25

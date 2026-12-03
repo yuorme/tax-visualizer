@@ -149,5 +149,98 @@
       }
     ],
     "gap": "US-AR.incomeTax.schedule"
+  },
+  {
+    "id": "joint-lone-itin-claim",
+    "wages": [28000, 0],
+    "dependentFacts": [
+      {
+        "eligibleSsn": false,
+        "childTaxCreditQualifyingChild": false,
+        "eitcQualifyingChild": false,
+        "otherDependentCreditEligible": true
+      }
+    ],
+    "expected": {
+      "status": "married-filing-jointly",
+      "taxable": 23060,
+      "line28": 28000,
+      "tax": 420,
+      "creditGap": "filingUnit.dependents"
+    }
+  },
+  {
+    "id": "joint-second-itin-at-one-claim-table-exit",
+    "wages": [30000, 0],
+    "dependentFacts": [
+      {},
+      {
+        "eligibleSsn": false,
+        "childTaxCreditQualifyingChild": false,
+        "eitcQualifyingChild": false,
+        "otherDependentCreditEligible": true
+      }
+    ],
+    "gap": "US-AR.incomeTax.schedule"
+  },
+  {
+    "id": "joint-one-confirmed-at-table-exit",
+    "wages": [30000, 0],
+    "dependentFacts": [{}],
+    "expected": {
+      "status": "married-filing-jointly",
+      "taxable": 25060,
+      "line28": 25060,
+      "tax": 564,
+      "personalEntitlement": 87,
+      "additionalEntitlement": 120,
+      "net": 357
+    }
+  },
+  {
+    "id": "head-three-confirmed-claims",
+    "wages": [20850],
+    "dependentFacts": [{}, {}, {}],
+    "expected": {
+      "status": "head-of-household",
+      "taxable": 18380,
+      "line28": 20850,
+      "tax": 0,
+      "personalEntitlement": 145,
+      "additionalEntitlement": 60,
+      "net": 0
+    }
+  },
+  {
+    "id": "head-six-month-other-adult",
+    "wages": [20850],
+    "dependentFacts": [
+      {},
+      {
+        "relationship": "other",
+        "childTaxCreditQualifyingChild": false,
+        "eitcQualifyingChild": false,
+        "otherDependentCreditEligible": true,
+        "age": 30,
+        "monthsInHome": 6
+      }
+    ],
+    "gap": "US-AR.incomeTax.schedule"
+  },
+  {
+    "id": "head-seven-month-other-newborn",
+    "wages": [20850],
+    "dependentFacts": [
+      {},
+      {
+        "relationship": "other",
+        "childTaxCreditQualifyingChild": false,
+        "eitcQualifyingChild": false,
+        "otherDependentCreditEligible": true,
+        "age": 0,
+        "monthsInHome": 7
+      }
+    ],
+    "gap": "US-AR.incomeTax.schedule"
   }
 ]
