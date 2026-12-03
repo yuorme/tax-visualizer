@@ -31,7 +31,7 @@ supplements the pinned projections with publisher WI/MN resident tables, AR adju
 HI table cutoff and derived ID filing thresholds. The manifest preserves the upstream subtree hashes and
 records supplemental sources, PDF hashes, row counts and methods. No collector branch or production data changes.
 
-Data integration must carry **all five fixture supplements** into collector data, then run the P6b cases through
+Data integration must carry **all six fixture supplements** into collector data, then run the P6b cases through
 the production loader against those integrated inputs before claiming parity. The pinned collector schedules
 alone still return the superseded WI/MN estimates and incomplete AR/HI/ID coverage. This PR changes fixtures only.
 
@@ -42,6 +42,7 @@ alone still return the superseded WI/MN estimates and incomplete AR/HI/ID covera
 | South Central AR | 29 adjustment bands, two adjoining regular rows from $70,000 and independent range/handoff bounds |
 | West HI | Explicit $100,000 table cutoff independent of surviving rows |
 | West ID | Derived under-65 wage-only filing thresholds and ordinary nonexempt-filer assumption |
+| Northeast MA | Form 1 line 22 table cutoff, zero band and band width for the wage schedule |
 
 Every distinct schedule program ID in these six collections has a golden exercise or an explicit tested
 coverage limit. The suite also compares the measured high-income wage slope against the collectors' independently
@@ -503,6 +504,89 @@ Each mutation was restored before the next, and the temporary tree was removed. 
 Exact-lockfile `npm ci`, lint and typecheck pass under Node 26. The required final command, run after this
 note, is `fnm exec --using=26 npm run check`; its full-suite and browser results are reported in the PR.
 
+## Issue 489 · 2026 return-line rounding
+
+The 51-jurisdiction schedule inventory has one PA flat-wage program and one MA wage schedule. Utah shares
+the former unrounded flat-rate calculation and retains its original treatment. The only existing schedule goldens
+affected by the PA and MA corrections are three MA totals.
+
+**Pennsylvania.** Schedule SP line 12 takes the PA-40 line 12 liability. At $6,531 of single wages,
+3.07% gives $200.5017, entered as $201. With no dependents, Table 1 gives 90% forgiveness. Line 16 rounds
+$180.90 to $181, leaving $20 before other credits. At $5,000, the exact $153.50 liability rounds to $154.
+The existing $100,000 reference still gives $3,070. [PA Schedule SP, pp. 2–3][pa-sp]
+and [PA Department of Revenue forgiveness tables][pa-forgiveness].
+
+**Massachusetts.** On $9,006 single wages, employee FICA rounds to $689. The $4,400 personal exemption leaves
+$3,917 on line 21. The printed line 22 row covers income **over $3,900 through $3,950 inclusive** and gives $196.
+Line 28 carries $196. On the line 29 worksheet, 10% of ($9,006 − $8,000) rounds to $101, so the limited income
+credit is $95. The first taxable dollar in the same row, $3,901, would give only $195 by rounding the flat product.
+[Form 1 worksheets and tax table][ma-form-1].
+
+The 2026 draft Form 1 retains the $24,000 cutoff. The fixture carries forward the 2025 table pending final 2026
+instructions. I compared all 480 printed rows with the rounded 5% tax on the band midpoint. The zero entry covers
+income below $10. The $50 bands include their upper dollar, and exactly $24,000 uses the last printed tax of $1,199.
+At $24,001 line 22 switches to the rate calculation and gives $1,200. The manifest records the source PDF hash.
+[2026 draft Form 1][ma-2026-form] and [Form 1 tax table, p. 38][ma-form-1-table].
+
+Above the table, line 28 adds the whole-dollar regular tax and the separately entered whole-dollar surtax.
+This changes one total per existing MA case. At $1,207,750 the regular tax of $60,387.50 rounds up and
+the $4,000 surtax brings the total to $64,388. At the $1,107,750 threshold, rounding $55,387.50 gives $55,388.
+One dollar above it, $55,387.55 rounds up and the four-cent surtax rounds down, again giving $55,388.
+The last case combines the regular and surtax rounding corrections. [2026 rates][ma-rates] and [Form 1][ma-form-1].
+
+**Filing thresholds moved to #501.** Shared wage arithmetic can put an exact half-dollar below the rounding tie
+before NJ or VA tests its filing threshold. [Issue #501 owns the fix and both regression cases][wage-ties].
+A single NJ worker's $16,384.01 gross less a $6,383.51 traditional deferral leaves
+$10,000.50, entered as $10,001. After the $1,000 exemption the estimated schedule gives $9,001 × 1.4% = $126.014.
+VA wages of $16,384.01 less a $4,434.51 Section 125 premium leave $11,949.50, entered as $11,950.
+The $8,750 standard deduction and $930 exemption leave $2,270. At 2% the $45.40 tax rounds to $45.
+At one cent below either tie the filer is exempt. One cent above gives the same liability as the tie.
+[NJ-1040 instructions][nj-return], [NJ estimated schedule][nj-es] and [2026 draft VA instructions][va-2026].
+
+I compared the complete schedule result for each of the 258 existing schedule and filing-threshold fixtures
+across 51 jurisdictions. Only the three MA cases above differed. The new schedule goldens cover PA's liability
+and half-dollar tie, MA's first and adjacent table rows, the $24,000 handoff and both sides of surtax rounding.
+
+Six single-change mutations failed their targeted tests. Removing PA liability rounding produced $200.5017.
+Using the MA flat product at $3,901 produced $195. Making table upper bounds exclusive gave $199 at $3,950.
+Extending the zero band through $10 gave zero there. Removing regular-tax rounding passed $196.25 to line 28.
+Removing surtax rounding left $0.48 and $0.52 on line 28b. The default test suite now exercises the base,
+schedule and credit stages together for the $181 PA and $95 MA awards and their $20 and $101 balances.
+
+### Review checks with whole-dollar inputs
+
+- PA line 12 rounds each return's tax. At $65,000, multiplying by 307 and dividing by 10,000 gives exactly
+  $1,995.50, which rounds up to $1,996. On a joint return, ($6,500 + $6,531) × 3.07% = $400.0517, or $400.
+  On separate returns, $6,500 × 3.07% = $199.55 and $6,531 × 3.07% = $200.5017, or $200 and $201 respectively.
+  [PA-40 rounding instructions, p. 4][pa-rounding] and [2026 PA rate][pa-rate].
+- Utah's 2026 rate gives $100 × 4.45% = $4.45 at the schedule stage. The new golden checks that amount before
+  credits. [Utah S.B. 60, §3][ut-rate-law].
+- MA's printed zero band gives $0 on $9, and the row over $3,900 through $3,950 gives $196 on $3,917.
+  The schedule needs a positive table width to interpret these bands. With the width missing or zero, the tested
+  result for either income is a coverage gap. [Cached Form 1 instructions, pp. 14 and 38][ma-cached].
+
+The review adds one PA golden and one UT golden, each checking schedule tax and tax before credits.
+The joint/separate, missing-width and zero-width checks exercise the production stages directly.
+The PA mutations remove rounding, use bare binary rounding at the $65,000 tie, sum rounded spouse taxes on
+a joint return, or allocate a rounded joint liability across separate returns. The UT mutation rounds $4.45
+to $4. The MA mutations substitute zero tax for a missing or zero width. Each has a targeted regression above.
+The upstream wage-subtraction examples from the reviews require cent inputs and fall outside the whole-dollar
+input scope. The shared payroll work is tracked in [PR #508][exact-wages].
+
+[pa-rounding]: https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40in.pdf#page=4
+[pa-rate]: https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2026/2026_rev-413i.pdf#page=3
+[ut-rate-law]: https://le.utah.gov/~2026/bills/sbillenr/SB0060.pdf#page=2
+[ma-cached]: ../sources/ma-form-1-2025.txt
+[exact-wages]: https://github.com/yuorme/tax-visualizer/pull/508
+
+[pa-sp]: https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40sp.pdf
+[pa-forgiveness]: https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/tax-forgiveness
+[ma-form-1]: https://www.mass.gov/doc/2025-form-1-instructions/download#page=14
+[ma-form-1-table]: https://www.mass.gov/doc/2025-form-1-instructions/download#page=38
+[ma-2026-form]: https://www.mass.gov/doc/draft-2026-form-1-massachusetts-resident-income-tax-return/download
+[ma-rates]: https://www.mass.gov/info-details/tax-rates
+[va-2026]: https://www.tax.virginia.gov/sites/default/files/taxforms/early-release/2026-individual/instructions/draft-2026-760-instructions-early-release.pdf
+
 [nj-return]: https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf
 [nj-es]: https://www.nj.gov/treasury/taxation/pdf/current/1040esi.pdf
 [va-return]: https://www.tax.virginia.gov/sites/default/files/vatax-pdf/2025-760-instructions.pdf
@@ -535,3 +619,4 @@ note, is `fnm exec --using=26 npm run check`; its full-suite and browser results
 [ct-amt]: https://portal.ct.gov/-/media/drs/forms/2025/income/ct-6251_1225.pdf
 [id]: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
 [ia]: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/filing-status
+[wage-ties]: https://github.com/yuorme/tax-visualizer/issues/501#issuecomment-7378931251

@@ -2599,11 +2599,7 @@
         "eitcQualifyingChild": true
       }
     ],
-    "expected": [],
-    "expectedGap": {
-      "path": "filingUnit.mississippiMaritalStatus",
-      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
-    }
+    "expected": [{ "filingStatus": "head-of-household", "deduction": 3400, "exemptions": 9500, "taxableIncome": 37100 }]
   },
   {
     "id": "ms-parent-and-seven-month-other-dependent-child",
@@ -3142,6 +3138,157 @@
     "expectedGap": {
       "path": "filingUnit.mississippiMaritalStatus",
       "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
+    }
+  },
+  {
+    "id": "ms-parent-and-seven-month-child-possible-released-claim",
+    "jurisdiction": "US-MS",
+    "wages": [50000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "other",
+        "age": 70,
+        "monthsInHome": 12,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true
+      },
+      {
+        "relationship": "child",
+        "monthsInHome": 7,
+        "childTaxCreditQualifyingChild": false,
+        "eitcQualifyingChild": true
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.mississippiMaritalStatus",
+      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
+    }
+  },
+  {
+    "id": "al-foster-and-unclaimed-minor-before-majority",
+    "jurisdiction": "US-AL",
+    "wages": [26000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      { "relationship": "foster-child", "childTaxCreditQualifyingChild": false, "eitcQualifyingChild": false },
+      {
+        "relationship": "child",
+        "age": 18,
+        "monthsInHome": 7,
+        "childTaxCreditQualifyingChild": false,
+        "eitcQualifyingChild": false
+      }
+    ],
+    "expected": [{ "filingStatus": "head-of-household", "deduction": 5065, "exemptions": 3000, "taxableIncome": 17935 }]
+  },
+  {
+    "id": "al-foster-and-unclaimed-child-at-majority",
+    "jurisdiction": "US-AL",
+    "wages": [26000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      { "relationship": "foster-child", "childTaxCreditQualifyingChild": false, "eitcQualifyingChild": false },
+      {
+        "relationship": "child",
+        "age": 19,
+        "monthsInHome": 7,
+        "childTaxCreditQualifyingChild": false,
+        "eitcQualifyingChild": false
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.alabamaHeadOfFamilyEligibility",
+      "reason": "Alabama needs the child's marital status and, if married, whether the other parent claims the child"
+    }
+  },
+  {
+    "id": "al-single-with-unclaimed-resident-minor",
+    "jurisdiction": "US-AL",
+    "wages": [26000],
+    "status": "single",
+    "dependentFacts": [
+      { "relationship": "foster-child", "childTaxCreditQualifyingChild": false, "eitcQualifyingChild": false },
+      {
+        "relationship": "child",
+        "age": 18,
+        "monthsInHome": 7,
+        "childTaxCreditQualifyingChild": false,
+        "eitcQualifyingChild": false
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.alabamaHeadOfFamilyEligibility",
+      "reason": "Alabama Head of Family requires the taxpayer's filing eligibility and shared-home maintenance facts"
+    }
+  },
+  {
+    "id": "ms-separately-housed-parent-and-eitc-only-stepchild",
+    "jurisdiction": "US-MS",
+    "wages": [50000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "other",
+        "age": 70,
+        "monthsInHome": 0,
+        "eitcQualifyingChild": false,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true
+      },
+      {
+        "relationship": "stepchild",
+        "monthsInHome": 7,
+        "eitcQualifyingChild": true,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": false
+      }
+    ],
+    "expected": [{ "filingStatus": "single", "deduction": 2300, "exemptions": 7500, "taxableIncome": 40200 }]
+  },
+  {
+    "id": "al-unclaimed-eitc-student-federal-head",
+    "jurisdiction": "US-AL",
+    "wages": [26000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      { "relationship": "foster-child", "childTaxCreditQualifyingChild": true },
+      {
+        "relationship": "child",
+        "age": 20,
+        "fullTimeStudent": true,
+        "monthsInHome": 7,
+        "eitcQualifyingChild": true,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": false
+      }
+    ],
+    "expected": [{ "filingStatus": "head-of-household", "deduction": 5065, "exemptions": 3000, "taxableIncome": 17935 }]
+  },
+  {
+    "id": "al-unclaimed-eitc-student-federal-single",
+    "jurisdiction": "US-AL",
+    "wages": [26000],
+    "status": "single",
+    "dependentFacts": [
+      { "relationship": "foster-child", "childTaxCreditQualifyingChild": true },
+      {
+        "relationship": "child",
+        "age": 20,
+        "fullTimeStudent": true,
+        "monthsInHome": 7,
+        "eitcQualifyingChild": true,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": false
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.alabamaHeadOfFamilyEligibility",
+      "reason": "Alabama Head of Family requires explicit unmarried, surviving-spouse, home-maintenance and child-marital facts"
     }
   }
 ]

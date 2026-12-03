@@ -1,6 +1,7 @@
 import type { Evidence, ResolvedInput, StateFilingStatus } from "../../../contracts/values.ts";
 import type { Program } from "../../federal/parameters.ts";
 import { amount, CoverageError, type Fields, group, number, positive, rows } from "../../federal/parameters.ts";
+import { totalIncomeWages } from "../../wage-arithmetic.ts";
 import type { CreditDefinition, CreditEnvironment, CreditInput } from "./types.ts";
 
 export { amount, CoverageError, group, number, positive, rows };
@@ -18,7 +19,7 @@ export function federalLines(input: CreditInput) {
   return input.federal.pass === "final" ? input.federal.lines : input.federal.linesBeforeIncomeTaxSalt;
 }
 export function earnedIncome(input: CreditInput): number {
-  return input.workers.reduce((sum, worker) => sum + worker.federalIncomeWages, 0);
+  return totalIncomeWages(input.workers);
 }
 export function qualifyingChildren(input: CreditInput) {
   // Flags attest to the otherwise unrepresented relationship, student, disability and residency tests.
