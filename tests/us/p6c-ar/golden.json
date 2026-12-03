@@ -412,6 +412,29 @@
       "net": [333]
     },
     {
+      "id": "joint-low-income-two-claimed",
+      "wages": [30000, 0],
+      "children": 2,
+      "taxable": [25060],
+      "line28": [30000],
+      "tax": [132],
+      "personal": [116],
+      "additional": [0],
+      "net": [16]
+    },
+    {
+      "id": "head-low-income-one-claimed",
+      "status": "head-of-household",
+      "wages": [22000],
+      "children": 1,
+      "taxable": [19530],
+      "line28": [22000],
+      "tax": [171],
+      "personal": [87],
+      "additional": [60],
+      "net": [24]
+    },
+    {
       "id": "separate-combined",
       "wages": [3470, 42470],
       "children": 2,
@@ -469,21 +492,30 @@
     {
       "id": "itemized-ordinary",
       "election": "itemized",
-      "wages": [28000, 0],
+      "wages": [33000, 0],
       "children": 1,
-      "taxable": [26000],
-      "line28": [26000],
-      "tax": [598],
+      "taxable": [27000],
+      "line28": [27000],
+      "tax": [634],
       "personal": [87],
-      "additional": [120],
-      "net": [391]
+      "additional": [70],
+      "net": [477]
     }
   ],
   "gaps": [
     {
       "id": "low-table-counts-unclaimed-child",
       "sourceReturn": "joint-low-income",
-      "path": "schedule.arLowIncomeTable"
+      "path": "schedule.arLowIncomeTable",
+      "itemizedDeduction": 6000,
+      "itemizedNet": 255
+    },
+    {
+      "id": "head-low-table-counts-unclaimed-child",
+      "sourceReturn": "head-low-income-one-claimed",
+      "path": "schedule.arLowIncomeTable",
+      "itemizedDeduction": 6000,
+      "itemizedNet": 111
     }
   ]
 }

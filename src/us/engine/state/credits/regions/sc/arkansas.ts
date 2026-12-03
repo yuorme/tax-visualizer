@@ -84,9 +84,7 @@ function spouseColumn({ input, selectedUnits }: CreditEnvironment): SelectedCred
     return undefined;
   const spouse = selectedUnits?.find(unit => unit.base.unitId !== input.base.unitId);
   if (
-    !spouse ||
-    input.filingUnit.filingStatus !== "married-filing-jointly" ||
-    spouse.base.filingStatus !== "married-filing-separately" ||
+    spouse?.base.filingStatus !== "married-filing-separately" ||
     input.base.filingStatus !== "married-filing-separately"
   )
     throw new CoverageError("selectedUnits", "Arkansas status 4 needs both selected spouse columns on the same return");

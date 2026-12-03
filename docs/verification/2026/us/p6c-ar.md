@@ -1,10 +1,10 @@
 # Arkansas resident credits for 2026
 
 [Issue #485] restores the Arkansas part of [#483] from `18e7b3b`. The 25 original Arkansas cases retain
-all 79 expected values. Five new credit cases and seven returns through the schedule and credit stages bring
-the total to 37 numeric cases and 154 expected values, plus one cross-stage coverage gap. A separate calculation
-using the printed worksheet bands,
-integer mills for ordinary bracket tax and half-up whole-dollar entries reconciled all 154.
+all 79 expected values. Five new credit cases and nine returns through the schedule and credit stages bring
+the total to 39 numeric cases with 164 expected values. Both cross-stage coverage gaps also have an itemized
+return expectation. A separate calculation checked all 166 numbers using printed table rows, worksheet bands,
+integer mills for ordinary bracket tax and half-up whole-dollar entries.
 
 ## Inputs and coverage
 
@@ -30,8 +30,11 @@ could independently qualify. Both unresolved cases give a gap.
 P6b uses the number of listed dependents to choose between the low-income tables. When it selects a two-plus
 table for a standard-deduction joint or head return but line 7B has fewer claims, P6c reports a schedule gap.
 For example, adding a released EITC-only child to the $28,000 one-child return selects the two-plus table's
-zero-tax row. The applicable zero-or-one table still gives $420 before credits. An ordinary itemized schedule
-for that household can settle normally. Selecting the table from state-qualified dependents belongs in P6b.
+zero-tax row. The applicable zero-or-one table still gives $420 before credits. A $22,000 head return with one
+claimed child and one EITC-only child also gets a gap until P6b selects the table from state-qualified dependents
+in [#500]. With $6,000 itemized, the same two households owe $255 and $111, respectively. Ordinary schedule tax
+is $462 at the $22,050 midpoint for the couple and $258 at the $16,050 midpoint for the head. Both claim $87 on
+line 34. Line 36 gives the couple $120 and the head $60.
 
 Line 7B requests an SSN and p. 9 imposes a foreign-dependent rule. The household's ITIN flag cannot establish
 those facts. A claimed ITIN dependent gives a gap even when a sibling has an eligible SSN. For the ordinary SSN
@@ -50,8 +53,13 @@ Dependent-care expenses and the narrow credits flagged in the collector inventor
 - **Low-income table.** For status 2, one dependent and $28,000 wages, the standard-deduction base is $23,060.
   The table already includes the deduction, so line 27 is zero and line 28 is $28,000. The $27,901–$28,000 row
   on printed p. 25 gives $420. Three boxes give $87 and the additional worksheet gives zero. Line 38 is **$333**.
-  With $2,000 of itemized deductions, the same wages give an ordinary line 28 of $26,000, schedule tax $598 and
-  double the $60 worksheet credit. The household owes $391.
+  With two claimed SSN children and $30,000 wages, the two-plus row for $29,901–$30,000 gives $132. Four boxes
+  give $116 and line 36 gives zero, leaving **$16**. For a head with one claimed child and $22,000 wages, the row
+  for $21,901–$22,000 on printed p. 24 gives $171. Three boxes give $87 and line 36 gives $60, leaving **$24**.
+- **Itemized ordinary schedule.** A joint household earning $33,000 can elect $6,000 of itemized deductions
+  over its $4,940 standard deduction. Line 28 is $27,000. The $27,050 midpoint gives
+  $112 + $144 + $353.60 + $24.05 = $633.65, rounded to $634. Three boxes give $87. The additional worksheet
+  doubles $35 to $70, leaving **$477**.
 - **Combined cap.** For wages $3,470/$42,470, the standard deduction of $2,470 each gives taxable incomes
   $1,000/$40,000. [Act 2] and P6b's carried [midpoint convention] give zero and
   $112 + $144 + $353.60 + $505.05 = $1,114.65, rounded to $1,115. Lines 30–38 combine the taxes before
@@ -76,8 +84,16 @@ Dependent mutations duplicated claims, dropped the other-dependent flag, rejecte
 foster child, or treated the unresolved ITIN claim as zero. The remaining checks caught missing-line fallback,
 mutable group data, lost evidence, a mixed deduction election and acceptance of the wrong dependent table.
 
+The round-one regressions exercise both sides of the two-claim guard and the head-of-household gap. Direct
+group tests cover distinct unit IDs, nonnegative finite spouse liabilities, nonempty columns and overlapping
+adult assignments. Both columns must find the other spouse and both must use separate filing status.
+The household contract guarantees unique adult IDs. Matching the total number of assignments and covering
+every household adult therefore proves each appears once. Two nonempty columns in that partition require two
+adults, which the same contract permits only on a federal joint return.
+
 [Issue #485]: https://github.com/yuorme/tax-visualizer/issues/485
 [#483]: https://github.com/yuorme/tax-visualizer/pull/483#issuecomment-7366638291
+[#500]: https://github.com/yuorme/tax-visualizer/issues/500
 [collector #443]: https://github.com/yuorme/tax-visualizer/pull/443
 [AR1000F]: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_FullYearResidentIndividualIncomeTaxReturn_1.pdf
 [resident instructions]: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf

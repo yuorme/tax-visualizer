@@ -31,7 +31,6 @@ export function bindSelectedUnits(selected: readonly SelectedUnitInput[]) {
       index < 0 ||
       unitIds.size !== units.length ||
       adultIds.length !== input.filingUnit.adults.length ||
-      new Set(adultIds).size !== adultIds.length ||
       !input.filingUnit.adults.every(adult => adultIds.includes(adult.id)) ||
       units.some(
         ({ base, schedule }) =>

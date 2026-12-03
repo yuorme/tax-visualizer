@@ -6,6 +6,7 @@ import test from "node:test";
 import { parse } from "yaml";
 import { validateYear } from "../../../src/us/data/load.ts";
 import { type CreditInput, createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
+import { bindSelectedUnits } from "../../../src/us/engine/state/credits/selected-units.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { complete, type Fixture, input as makeInput, data as region } from "../p6c-sc/helpers.ts";
 
@@ -23,6 +24,7 @@ const data = validateYear({
 });
 interface ReturnExample {
   id: string;
+  status?: Fixture["status"];
   wages: number[];
   children: number;
   election?: "itemized";
@@ -36,7 +38,7 @@ interface ReturnExample {
 const golden: {
   cases: (Fixture & { entitlements?: Record<string, number> })[];
   returns: ReturnExample[];
-  gaps: { id: string; sourceReturn: string; path: string }[];
+  gaps: { id: string; sourceReturn: string; path: string; itemizedDeduction: number; itemizedNet: number }[];
 } = JSON.parse(read("golden.json"));
 const calculate = createStateCreditCalculator();
 
@@ -89,7 +91,7 @@ function scheduleInputs(f: ReturnExample): CreditInput[] {
       taxable,
       stateAgi: split ? f.wages[i] : income,
       childAges: Array(f.children).fill(8),
-      status: "married-filing-jointly",
+      status: f.status ?? "married-filing-jointly",
       ...(split ? { stateStatus: "married-filing-separately", stateAdultIds: [`adult-${i}`] } : {}),
     });
     value.base.deduction = value.base.adjustedGrossIncome - taxable;
@@ -130,10 +132,10 @@ for (const f of golden.gaps) {
     value.schedule = complete(calculateStateSchedule(value));
     gap(calculate(value), f.path);
     value.base.election = value.elections.state = "itemized";
-    value.base.deduction = 2000;
-    value.base.taxableIncome = 26000;
+    value.base.deduction = f.itemizedDeduction;
+    value.base.taxableIncome = value.base.adjustedGrossIncome - f.itemizedDeduction;
     value.schedule = complete(calculateStateSchedule(value));
-    assert.equal(complete(calculate(value)).netIncomeTax, 391);
+    assert.equal(complete(calculate(value)).netIncomeTax, f.itemizedNet);
   });
 }
 
@@ -193,6 +195,29 @@ test("the combined return requires matching columns covering both adults", () =>
   gap(createStateCreditCalculator({ selectedUnits: inputs })(primary), "selectedUnits");
 });
 
+test("two valid spouse pairs must have distinct unit IDs", () => {
+  const [primary, spouse] = scheduleInputs(named(golden.returns, "separate-combined"));
+  spouse.base.unitId = spouse.schedule.unitId = primary.base.unitId;
+  assert.throws(() => bindSelectedUnits([primary, spouse])(primary), { path: "selectedUnits" });
+});
+
+test("a spouse's selected liability must be finite and nonnegative", () => {
+  const [primary, spouse] = scheduleInputs(named(golden.returns, "separate-combined"));
+  for (const liability of [-1, Number.NaN, Infinity]) {
+    spouse.schedule.taxBeforeCredits = liability;
+    assert.throws(() => bindSelectedUnits([primary, spouse])(primary), { path: "selectedUnits" });
+  }
+});
+
+test("each selected pair must contain an adult and the pairs must partition the filing unit", () => {
+  const [primary, spouse] = scheduleInputs(named(golden.returns, "separate-combined"));
+  primary.base.adultIds = primary.filingUnit.adults.map(adult => adult.id);
+  // Coverage of every adult alone would accept the spouse's ID twice.
+  assert.throws(() => bindSelectedUnits([primary, spouse])(primary), { path: "selectedUnits" });
+  spouse.base.adultIds = [];
+  assert.throws(() => bindSelectedUnits([primary, spouse])(primary), { path: "selectedUnits" });
+});
+
 test("a selected group snapshots the candidate, evidence and caller-owned line maps", () => {
   const [primary, spouse] = scheduleInputs(named(golden.returns, "separate-combined"));
   const evidence = { sources: ["spouse-schedule"], vintage: "2026", basis: "published" as const, estimated: false };
@@ -225,7 +250,9 @@ test("a mixed filing status or deduction election cannot settle a combined retur
   const units = scheduleInputs(named(golden.returns, "separate-combined"));
   const [primary, spouse] = units;
   spouse.base.filingStatus = "single";
-  gap(createStateCreditCalculator({ selectedUnits: units })(primary), "selectedUnits");
+  const mixedStatus = createStateCreditCalculator({ selectedUnits: units });
+  gap(mixedStatus(primary), "selectedUnits");
+  gap(mixedStatus(spouse), "selectedUnits");
   spouse.base.filingStatus = "married-filing-separately";
   spouse.base.election = "itemized";
   gap(createStateCreditCalculator({ selectedUnits: units })(primary), "selectedUnits");
