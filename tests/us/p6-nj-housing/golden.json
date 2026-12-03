@@ -1,0 +1,363 @@
+[
+  {
+    "id": "renter-credit-wins-with-tax",
+    "input": { "wages": [16000], "tenure": "renter", "rent": 2777.78 },
+    "medicalDeduction": 0,
+    "routes": [
+      { "elected": 0, "propertyDeduction": 500, "taxableIncome": 14500, "propertyCredit": 0, "netIncomeTax": 203 },
+      { "elected": 1, "propertyDeduction": 0, "taxableIncome": 15000, "propertyCredit": 50, "netIncomeTax": 160 }
+    ]
+  },
+  {
+    "id": "owner-medical-and-deduction-win",
+    "input": {
+      "wages": [204500],
+      "medical": 5090,
+      "ownerTax": 10000
+    },
+    "medicalDeduction": 1000,
+    "routes": [
+      {
+        "elected": 0,
+        "propertyDeduction": 10000,
+        "taxableIncome": 192500,
+        "propertyCredit": 0,
+        "netIncomeTax": 10136
+      },
+      {
+        "elected": 1,
+        "propertyDeduction": 0,
+        "taxableIncome": 202500,
+        "propertyCredit": 50,
+        "netIncomeTax": 10723
+      }
+    ]
+  },
+  {
+    "id": "owner-below-cap",
+    "input": {
+      "wages": [100000],
+      "ownerTax": 14999.49
+    },
+    "medicalDeduction": 0,
+    "routes": [
+      {
+        "elected": 0,
+        "propertyDeduction": 14999,
+        "taxableIncome": 84001,
+        "propertyCredit": 0
+      },
+      {
+        "elected": 1,
+        "propertyDeduction": 0,
+        "taxableIncome": 99000,
+        "propertyCredit": 50
+      }
+    ]
+  },
+  {
+    "id": "owner-rounds-to-cap",
+    "input": {
+      "wages": [100000],
+      "ownerTax": 14999.5
+    },
+    "medicalDeduction": 0,
+    "routes": [
+      {
+        "elected": 0,
+        "propertyDeduction": 15000,
+        "taxableIncome": 84000,
+        "propertyCredit": 0
+      },
+      {
+        "elected": 1,
+        "propertyDeduction": 0,
+        "taxableIncome": 99000,
+        "propertyCredit": 50
+      }
+    ]
+  },
+  {
+    "id": "joint-owner-over-cap",
+    "input": {
+      "wages": [100000, 80000],
+      "ownerTax": 33000
+    },
+    "medicalDeduction": 0,
+    "routes": [
+      {
+        "elected": 0,
+        "propertyDeduction": 15000,
+        "taxableIncome": 163000,
+        "propertyCredit": 0
+      },
+      {
+        "elected": 1,
+        "propertyDeduction": 0,
+        "taxableIncome": 178000,
+        "propertyCredit": 50
+      }
+    ]
+  },
+  {
+    "id": "renter-at-half",
+    "input": {
+      "wages": [45000],
+      "tenure": "renter",
+      "rent": 4025,
+      "ownerTax": 2000
+    },
+    "medicalDeduction": 0,
+    "routes": [
+      {
+        "elected": 0,
+        "propertyDeduction": 725,
+        "taxableIncome": 43275,
+        "propertyCredit": 0
+      },
+      {
+        "elected": 1,
+        "propertyDeduction": 0,
+        "taxableIncome": 44000,
+        "propertyCredit": 50
+      }
+    ]
+  },
+  {
+    "id": "renter-below-half",
+    "input": {
+      "wages": [45000],
+      "tenure": "renter",
+      "rent": 4024.99
+    },
+    "medicalDeduction": 0,
+    "routes": [
+      {
+        "elected": 0,
+        "propertyDeduction": 724,
+        "taxableIncome": 43276,
+        "propertyCredit": 0
+      },
+      {
+        "elected": 1,
+        "propertyDeduction": 0,
+        "taxableIncome": 44000,
+        "propertyCredit": 50
+      }
+    ]
+  },
+  {
+    "id": "renter-over-cap",
+    "input": {
+      "wages": [45000],
+      "tenure": "renter",
+      "rent": 90000
+    },
+    "medicalDeduction": 0,
+    "routes": [
+      {
+        "elected": 0,
+        "propertyDeduction": 15000,
+        "taxableIncome": 29000,
+        "propertyCredit": 0
+      },
+      {
+        "elected": 1,
+        "propertyDeduction": 0,
+        "taxableIncome": 44000,
+        "propertyCredit": 50
+      }
+    ]
+  },
+  {
+    "id": "renter-refundable-at-zero-tax",
+    "input": {
+      "wages": [10001],
+      "premiums": [1000],
+      "medical": 9201,
+      "tenure": "renter",
+      "rent": 12000
+    },
+    "medicalDeduction": 10001,
+    "routes": [
+      {
+        "elected": 0,
+        "propertyDeduction": 2160,
+        "taxableIncome": 0,
+        "propertyCredit": 0,
+        "netIncomeTax": 0
+      },
+      {
+        "elected": 1,
+        "propertyDeduction": 0,
+        "taxableIncome": 0,
+        "propertyCredit": 50,
+        "netIncomeTax": -50
+      }
+    ]
+  },
+  {
+    "id": "head-child-credit-band",
+    "input": {
+      "newbornWithItin": true,
+      "wages": [33000],
+      "status": "head-of-household",
+      "dependents": 1,
+      "tenure": "renter",
+      "rent": 2777.78
+    },
+    "medicalDeduction": 0,
+    "routes": [
+      {
+        "elected": 0,
+        "propertyDeduction": 500,
+        "taxableIncome": 30000,
+        "propertyCredit": 0,
+        "childCredit": 1250
+      },
+      {
+        "elected": 1,
+        "propertyDeduction": 0,
+        "taxableIncome": 30500,
+        "propertyCredit": 50,
+        "childCredit": 1000
+      }
+    ]
+  },
+  {
+    "id": "single-at-gross-threshold",
+    "input": {
+      "wages": [12000],
+      "traditional": [2000],
+      "ownerTax": 1200
+    },
+    "medicalDeduction": 0,
+    "routes": [
+      {
+        "elected": null,
+        "propertyDeduction": 0,
+        "taxableIncome": 9000,
+        "propertyCredit": 0,
+        "netIncomeTax": 0
+      }
+    ]
+  },
+  {
+    "id": "joint-at-gross-threshold",
+    "input": {
+      "wages": [12000, 8000],
+      "ownerTax": 1200
+    },
+    "medicalDeduction": 0,
+    "routes": [
+      {
+        "elected": null,
+        "propertyDeduction": 0,
+        "taxableIncome": 18000,
+        "propertyCredit": 0,
+        "netIncomeTax": 0
+      }
+    ]
+  },
+  {
+    "id": "head-above-gross-threshold",
+    "input": {
+      "wages": [20001],
+      "status": "head-of-household",
+      "dependents": 1,
+      "ownerTax": 17500
+    },
+    "medicalDeduction": 0,
+    "routes": [
+      {
+        "elected": 0,
+        "propertyDeduction": 15000,
+        "taxableIncome": 2501,
+        "propertyCredit": 0
+      },
+      {
+        "elected": 1,
+        "propertyDeduction": 0,
+        "taxableIncome": 17501,
+        "propertyCredit": 50
+      }
+    ]
+  },
+  {
+    "id": "head-at-gross-threshold",
+    "input": {
+      "wages": [20000],
+      "status": "head-of-household",
+      "dependents": 1,
+      "ownerTax": 500
+    },
+    "medicalDeduction": 0,
+    "routes": [
+      {
+        "elected": null,
+        "propertyDeduction": 0,
+        "taxableIncome": 17500,
+        "propertyCredit": 0,
+        "netIncomeTax": 0
+      }
+    ]
+  },
+  {
+    "id": "owner-zero",
+    "input": {
+      "wages": [25000],
+      "ownerTax": 0,
+      "rent": 10000
+    },
+    "medicalDeduction": 0,
+    "routes": [
+      {
+        "elected": null,
+        "propertyDeduction": 0,
+        "taxableIncome": 24000,
+        "propertyCredit": 0
+      }
+    ]
+  },
+  {
+    "id": "renter-rounded-zero",
+    "input": {
+      "wages": [25000],
+      "tenure": "renter",
+      "rent": 2.77,
+      "ownerTax": 2000
+    },
+    "medicalDeduction": 0,
+    "routes": [
+      {
+        "elected": null,
+        "propertyDeduction": 0,
+        "taxableIncome": 24000,
+        "propertyCredit": 0
+      }
+    ]
+  },
+  {
+    "id": "renter-first-dollar",
+    "input": {
+      "wages": [25000],
+      "tenure": "renter",
+      "rent": 2.78
+    },
+    "medicalDeduction": 0,
+    "routes": [
+      {
+        "elected": 0,
+        "propertyDeduction": 1,
+        "taxableIncome": 23999,
+        "propertyCredit": 0
+      },
+      {
+        "elected": 1,
+        "propertyDeduction": 0,
+        "taxableIncome": 24000,
+        "propertyCredit": 50
+      }
+    ]
+  }
+]
