@@ -45,14 +45,16 @@ function claimant(input: CreditInput): boolean {
   const p = set.status === "available" ? set.programs.find(p => p.program === "de-personal-credit-v1") : undefined;
   if (!p) throw new CoverageError("de-personal-credit-v1", "Personal credit is required before the EITC election");
   const otherPersonal =
-    number(p.params, "per-person", "USD/year") +
+    (1 + (other.id === input.filingUnit.adults[0].id ? dependents(input).length : 0)) *
+      number(p.params, "per-person", "USD/year") +
     (other.age >= number(p.params, "additional-age-minimum", "years")
       ? number(p.params, "additional-age-credit", "USD/year")
       : 0);
   const ownAdult = input.filingUnit.adults.find(a => input.base.adultIds.includes(a.id));
   if (!ownAdult) throw new CoverageError("base.adultIds", "Missing Delaware claimant");
   const ownPersonal =
-    number(p.params, "per-person", "USD/year") +
+    (1 + (ownAdult.id === input.filingUnit.adults[0].id ? dependents(input).length : 0)) *
+      number(p.params, "per-person", "USD/year") +
     (ownAdult.age >= number(p.params, "additional-age-minimum", "years")
       ? number(p.params, "additional-age-credit", "USD/year")
       : 0);
@@ -77,7 +79,7 @@ export const eitc: CreditDefinition = {
         const federal = federalLines(input).earnedIncomeCredit;
         const offset = Math.min(available, Math.round(federal * percentage(params, "nonrefundable-federal-percent")));
         const refund = Math.round(federal * percentage(params, "refundable-federal-percent"));
-        return { amount: claimant(input) && offset >= refund ? offset : 0 };
+        return { amount: claimant(input) && offset > refund ? offset : 0 };
       },
     },
     {

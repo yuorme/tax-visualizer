@@ -78,12 +78,17 @@ test("projected input values match pinned selections after removing only declare
   assert.match(manifest.commit, /^[a-f0-9]{40}$/);
   for (const projection of manifest.projections) {
     const raw = parse(fs.readFileSync(path.join(root, projection.target), "utf8"));
-    const selected: { incomeTax: Record<string, unknown>; housingCredits: unknown } = {
-      incomeTax: {},
-      housingCredits: raw.housingCredits,
-    };
+    const selected: { incomeTax: Record<string, unknown>; housingCredits: unknown; housing?: Record<string, unknown> } =
+      {
+        incomeTax: {},
+        housingCredits: raw.housingCredits,
+      };
     for (const key of projection.selection) {
       if (key.startsWith("incomeTax.")) selected.incomeTax[key.split(".")[1]] = raw.incomeTax[key.split(".")[1]];
+      if (key.startsWith("housing.")) {
+        selected.housing ??= {};
+        selected.housing[key.split(".")[1]] = raw.housing[key.split(".")[1]];
+      }
     }
     const programs = [...raw.incomeTax.credits.programs, ...raw.housingCredits.programs];
     for (const supplement of manifest.supplements) {
@@ -144,7 +149,7 @@ test("missing Virginia worksheet brackets report incomplete coverage", () => {
   assert.equal(calculate(value).status, "incomplete");
 });
 
-test("property default evidence follows consumed housing quantities and assumptions", () => {
+test("Maryland default-bill zero retains the consumed bill's evidence", () => {
   const value = input(fixture("md-owner-marginal-bands"));
   const bill = value.jurisdictionInputs.annualOwnerTax;
   if (bill.status !== "available") throw new Error("Missing bill");
@@ -159,7 +164,8 @@ test("property default evidence follows consumed housing quantities and assumpti
           })(),
   };
   const credit = complete(calculate(value)).refundableCredits[0];
-  assert.equal(credit.evidence.estimated, true);
+  assert.equal(credit.amount, 0);
+  assert.equal(credit.evidence.estimated, value.jurisdictionInputs.annualOwnerTax.evidence.estimated);
   for (const source of value.jurisdictionInputs.annualOwnerTax.evidence.sources)
     assert.ok(credit.evidence.sources.includes(source));
 });

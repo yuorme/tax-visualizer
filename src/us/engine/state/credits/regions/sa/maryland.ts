@@ -1,5 +1,6 @@
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { earnedIncomeCredit } from "../../../../federal/tables.ts";
+import { round } from "../../../schedules/parameters.ts";
 import {
   amount,
   CoverageError,
@@ -13,7 +14,7 @@ import {
   resolvedEvidence,
 } from "../../shared.ts";
 import type { CreditDefinition, CreditEnvironment } from "../../types.ts";
-import { assumption, contribution, dependents, familySize, householdSize, housingIncome, poverty } from "./common.ts";
+import { assumption, contribution, dependents, familySize, housingIncome, poverty } from "./common.ts";
 
 function federalReference({ input, federalData }: CreditEnvironment): number {
   const childless = !qualifyingChildren(input).length;
@@ -136,6 +137,9 @@ export const owner: CreditDefinition = {
   calculate: ({ input }, program) => {
     if (input.quantities.tenure !== "owner" || input.jurisdictionInputs.propertyReliefAlreadyIncluded)
       return { amount: 0 };
+    const bill = input.jurisdictionInputs.annualOwnerTax;
+    if (bill.status === "available" && bill.origin === "Default")
+      return { amount: 0, evidence: resolvedEvidence(bill) };
     const { params } = program;
     const income = housingIncome(input);
     if (income > number(params, "household-income-cap", "USD/year")) return { amount: 0 };
@@ -145,12 +149,12 @@ export const owner: CreditDefinition = {
         "quantities.homeValue",
         "A positive home value is required to estimate the eligible assessment share",
       );
-    const eligibleTax = Math.round(
+    const eligibleTax =
       amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax") *
-        Math.min(1, number(params, "taxed-assessment-cap", "USD/year") / value),
-    );
+      Math.min(1, number(params, "taxed-assessment-cap", "USD/year") / value);
+    const excess = round(eligibleTax - contribution(params, income), 2);
     return {
-      amount: Math.max(0, eligibleTax - Math.round(contribution(params, income))),
+      amount: excess < number(params, "minimum-credit", "USD/year") ? 0 : round(excess),
       evidence: [
         ...resolvedEvidence(input.quantities.homeValue, input.jurisdictionInputs.annualOwnerTax),
         ...assumption(
@@ -171,7 +175,8 @@ export const renter: CreditDefinition = {
     const { params } = program;
     const lookback = number(params, "eligibility-age-lookback", "years");
     const older = input.filingUnit.adults.some(a => a.age - lookback >= number(params, "minimum-age", "years"));
-    const residentChild = dependents(input).some(
+    const priorResidents = input.filingUnit.dependents.filter(d => d.age >= lookback && d.monthsInHome > 0);
+    const residentChildren = dependents(input).filter(
       d =>
         d.age - lookback >= 0 &&
         d.age - lookback < number(params, "dependent-age-under", "years") &&
@@ -180,10 +185,11 @@ export const renter: CreditDefinition = {
     const income = housingIncome(input);
     if (
       !older &&
-      (!residentChild ||
+      (!residentChildren.length ||
         income >=
           number(params, "income-first-person", "USD/year") +
-            (householdSize(input) - 1) * number(params, "income-additional-person", "USD/year"))
+            (input.filingUnit.adults.length + priorResidents.length - 1) *
+              number(params, "income-additional-person", "USD/year"))
     )
       return { amount: 0 };
     if (
@@ -191,6 +197,17 @@ export const renter: CreditDefinition = {
       number(params, "minimum-rental-months", "months")
     )
       return { amount: 0 };
+    const rent = round(
+      amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),
+    );
+    const excess = round(
+      Math.min(
+        number(params, "maximum", "USD/year"),
+        rent * percentage(params, "rent-property-tax-percent") - contribution(params, income),
+      ),
+      2,
+    );
+    if (excess < number(params, "minimum-credit", "USD/year")) return { amount: 0 };
     if (input.quantities.housingSubsidyStatus === "subsidized") {
       if (older)
         throw new CoverageError(
@@ -199,23 +216,22 @@ export const renter: CreditDefinition = {
         );
       return { amount: 0 };
     }
+    if (!older && !residentChildren.some(d => d.eligibleSsn))
+      throw new CoverageError(
+        "filingUnit.dependents.eligibleSsn",
+        "RTC-1 requires a child's Social Security card; eligibility using only ITIN documentation is unverified",
+      );
     // No subsidy amount exists for an older renter; use the documented ordinary unsubsidized assumption if unknown.
-    const rent = Math.round(
-      amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),
-    );
     return {
-      amount: Math.max(
-        0,
-        Math.min(
-          number(params, "maximum", "USD/year"),
-          Math.round(rent * percentage(params, "rent-property-tax-percent")) - Math.round(contribution(params, income)),
-        ),
-      ),
+      amount: round(excess),
       evidence: [
         ...resolvedEvidence(input.jurisdictionInputs.annualQualifyingRent, input.quantities.qualifyingRentMonths),
         ...assumption(
           program,
-          "Ordinary renter meets the unrepresented asset/lease/taxable-property tests. Current gross wages, qualifying rent, residence months and household proxy the prior year; unknown subsidy status assumes unsubsidized; rent excludes utilities.",
+          "Ordinary renter meets the unrepresented asset/lease/taxable-property tests. Current gross wages, rent and residence months proxy the prior year; age-known birth-year children are excluded from that household. Unknown subsidy status assumes unsubsidized. " +
+            (input.quantities.rentBasis === "acs-gross-rent-proxy"
+              ? "ACS gross rent is an estimated qualifying-rent proxy and may include utilities; utility adjustments are unavailable."
+              : "Entered qualifying rent excludes utilities and subsidies paid for the applicant."),
         ),
       ],
     };

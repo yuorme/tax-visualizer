@@ -37,10 +37,11 @@
       "sourcePath": "data/us/2026/south-atlantic/MD.yaml",
       "target": "2026/south-atlantic/MD.yaml",
       "sourceSha256": "4029aa4f8af0c1c96cfa8be8ee964a076fa33d69e3a0e90c82e2d37a912e909f",
-      "selectionSha256": "5dc9221f1935383850e0776802f954961c879ad43f6e7cbe134db74b8e8d1a58",
+      "selectionSha256": "089dee9813fded1b48c65a352c853ae87dbed8c6907f8922340aea8c08227a70",
       "selection": [
         "incomeTax.credits",
-        "housingCredits"
+        "housingCredits",
+        "housing.ownerEffectiveRate"
       ]
     },
     {
@@ -115,6 +116,46 @@
       ],
       "source": "p4-sa-md-renter-credit",
       "reason": "Published marginal rent/income contribution formula, absent from collector projection."
+    },
+    {
+      "program": "ga-qualifying-child-under-six-v1",
+      "fields": [
+        "birth-year-age"
+      ],
+      "source": "p4-sa-fix-ga-child-credit",
+      "reason": "Joint returns use the federal birth-year residency exception attested by the qualifying-child fact; separate parents retain more-than-six-month custody."
+    },
+    {
+      "program": "md-homeowners-credit-v1",
+      "fields": [
+        "minimum-credit"
+      ],
+      "source": "p6c-sa-md-owner-statute",
+      "reason": "Tax-Property 9-104: no credit below one dollar, tested before rounding."
+    },
+    {
+      "program": "md-renters-credit-v1",
+      "fields": [
+        "minimum-credit"
+      ],
+      "source": "p6c-sa-md-renter-statute",
+      "reason": "Tax-Property 9-102: no credit below one dollar, tested before rounding."
+    },
+    {
+      "program": "wv-family-tax-credit-v1",
+      "fields": [
+        "separate-threshold-percent"
+      ],
+      "source": "p4-sa-fix-wv-instructions",
+      "reason": "FTC-1 Table 2 uses 50% of the poverty threshold for exemptions on a separate return."
+    },
+    {
+      "program": "wv-homestead-excess-property-tax-credit-v1",
+      "fields": [
+        "minimum-refund"
+      ],
+      "source": "p6c-sa-wv-heptc-law",
+      "reason": "11-21-23(b): an excess credit refund below ten dollars is not paid. The offset against tax remains available."
     }
   ],
   "federal": {

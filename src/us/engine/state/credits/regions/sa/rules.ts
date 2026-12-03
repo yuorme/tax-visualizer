@@ -1,5 +1,5 @@
 import type { Fields } from "../../../../federal/parameters.ts";
-import { bracketTax, ScheduleGap } from "../../../schedules/parameters.ts";
+import { bracketTax, round, ScheduleGap } from "../../../schedules/parameters.ts";
 import {
   amount,
   CoverageError,
@@ -7,13 +7,12 @@ import {
   number,
   percentage,
   positive,
-  propertyExcess,
   requiredCredit,
   resolvedEvidence,
   rows,
 } from "../../shared.ts";
 import type { CreditDefinition, CreditEnvironment } from "../../types.ts";
-import { companion, familySize, householdSize, poverty } from "./common.ts";
+import { companion, dependents, familySize, householdSize, poverty } from "./common.ts";
 
 /** Collected ordinary-household zeros retain their own evidence rather than silently disabling a program. */
 export const ordinaryDefault: CreditDefinition = {
@@ -31,7 +30,9 @@ export const georgiaLowIncome: CreditDefinition = {
     const band = rows(params["per-person-bands"], "per-person-bands").findLast(
       row => income >= number(row, "from", "USD/year"),
     );
-    return { amount: band ? familySize(input) * number(band, "per-person", "USD/year") : 0 };
+    const exemptions =
+      input.filingUnit.adults.length + dependents(input).filter(d => d.relationship === "child").length;
+    return { amount: band ? exemptions * number(band, "per-person", "USD/year") : 0 };
   },
 };
 
@@ -45,7 +46,9 @@ export const georgiaChild: CreditDefinition = {
           d.childTaxCreditQualifyingChild &&
           d.relationship !== "other" &&
           d.age < number(params, "age-under", "years") &&
-          d.monthsInHome > number(params, "custody-months-must-exceed", "months"),
+          (d.monthsInHome > number(params, "custody-months-must-exceed", "months") ||
+            (input.base.filingStatus === "married-filing-jointly" &&
+              d.age === number(params, "birth-year-age", "years"))),
       ).length * number(params, "per-child", "USD/year"),
   }),
 };
@@ -54,7 +57,7 @@ export const southCarolinaTwoEarners: CreditDefinition = {
   order: 10,
   scope: "filing-unit",
   calculate: ({ input }, { params }) => ({
-    amount: Math.round(
+    amount: round(
       Math.min(
         number(params, "credit-cap", "USD/year"),
         Math.min(
@@ -104,7 +107,9 @@ export const virginiaSpouse: CreditDefinition = {
     const split = Math.min(lower, taxable / input.filingUnit.adults.length);
     let combined: number;
     try {
-      combined = bracketTax(schedule.params.brackets, split) + bracketTax(schedule.params.brackets, taxable - split);
+      combined =
+        round(bracketTax(schedule.params.brackets, split)) +
+        round(bracketTax(schedule.params.brackets, taxable - split));
     } catch (error) {
       if (error instanceof ScheduleGap) throw new CoverageError(schedule.id, error.message);
       throw error;
@@ -150,18 +155,16 @@ export const westVirginiaFamily: CreditDefinition = {
   order: 10,
   scope: "filing-unit",
   calculate: ({ input }, { params }) => {
+    if (federalLines(input).alternativeMinimumTax > 0) return { amount: 0 };
     const separate = input.base.filingStatus === "married-filing-separately";
-    // The absent separate-return spouse is included in family size; only that spouse's income is outside this unit.
-    const size = Math.min(
-      number(params, "maximum-family-size", "count"),
-      familySize(input) + (separate && input.filingUnit.adults.length === 1 ? 1 : 0),
-    );
-    const threshold = poverty(params, size) / (separate ? 2 : 1);
+    // FTC-1 uses exemptions on this return; an absent spouse supplies no exemption.
+    const size = Math.min(number(params, "maximum-family-size", "count"), familySize(input));
+    const threshold = poverty(params, size) * (separate ? percentage(params, "separate-threshold-percent") : 1);
     const step = positive(params, separate ? "separate-phaseout-step" : "phaseout-step", "USD/year");
-    const income = Math.round(federalLines(input).adjustedGrossIncome);
+    const income = round(federalLines(input).adjustedGrossIncome + input.base.additions);
     const reduction = Math.ceil(Math.max(0, income - threshold) / step) * percentage(params, "credit-step");
     return {
-      amount: Math.round(
+      amount: round(
         input.schedule.taxBeforeCredits * Math.max(0, percentage(params, "initial-tax-credit") - reduction),
       ),
     };
@@ -171,18 +174,25 @@ export const westVirginiaFamily: CreditDefinition = {
 export const westVirginiaProperty: CreditDefinition = {
   order: 130,
   scope: "filing-unit",
-  calculate: ({ input }, { params }) => {
+  calculate: ({ input, applied }, { params }) => {
     if (input.quantities.tenure !== "owner" || federalLines(input).alternativeMinimumTax > 0) return { amount: 0 };
     const income = Math.round(federalLines(input).adjustedGrossIncome);
     if (income > poverty(params, householdSize(input)) * number(params, "poverty-eligibility-multiplier", "multiplier"))
       return { amount: 0 };
-    return {
-      amount: propertyExcess(
-        Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax")),
-        income,
-        percentage(params, "income-contribution-percent"),
+    const contributionIncome = round(federalLines(input).adjustedGrossIncome + input.base.additions);
+    const credit = Math.max(
+      0,
+      Math.min(
         number(params, "maximum", "USD/year"),
+        round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax")) -
+          round(contributionIncome * percentage(params, "income-contribution-percent")),
       ),
+    );
+    const remaining = Math.max(0, input.schedule.taxBeforeCredits - (applied.get("wv-family-tax-credit-v1") ?? 0));
+    const refund = Math.max(0, credit - remaining);
+    return {
+      // Section 11-21-23(b) restricts the refund, not the amount used to offset remaining tax.
+      amount: refund < number(params, "minimum-refund", "USD/year") ? Math.min(credit, remaining) : credit,
       evidence: resolvedEvidence(input.jurisdictionInputs.annualOwnerTax),
     };
   },

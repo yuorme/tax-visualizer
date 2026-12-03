@@ -993,14 +993,14 @@
       "id": "va-spouse-maximum",
       "jurisdiction": "US-VA",
       "income": 80000,
-      "tax": 3192.5,
+      "tax": 3193,
       "status": "married-filing-jointly",
       "wages": [40000, 40000],
       "taxable": 60000,
       "expected": {
         "va-spouse-tax-adjustment": 259
       },
-      "net": 2933.5
+      "net": 2934
     },
     {
       "id": "va-spouse-low-taxable",
@@ -1313,9 +1313,9 @@
       "tax": 500,
       "tenure": "renter",
       "expected": {
-        "wv-family-tax-credit": 500
+        "wv-family-tax-credit": 0
       },
-      "net": 0,
+      "net": 500,
       "stateStatus": "married-filing-separately"
     },
     {
@@ -1325,9 +1325,9 @@
       "tax": 500,
       "tenure": "renter",
       "expected": {
-        "wv-family-tax-credit": 450
+        "wv-family-tax-credit": 0
       },
-      "net": 50,
+      "net": 500,
       "stateStatus": "married-filing-separately"
     },
     {
@@ -1337,9 +1337,9 @@
       "tax": 500,
       "tenure": "renter",
       "expected": {
-        "wv-family-tax-credit": 450
+        "wv-family-tax-credit": 0
       },
-      "net": 50,
+      "net": 500,
       "stateStatus": "married-filing-separately"
     },
     {
@@ -1349,9 +1349,9 @@
       "tax": 500,
       "tenure": "renter",
       "expected": {
-        "wv-family-tax-credit": 400
+        "wv-family-tax-credit": 0
       },
-      "net": 100,
+      "net": 500,
       "stateStatus": "married-filing-separately"
     },
     {
@@ -1361,9 +1361,9 @@
       "tax": 500,
       "tenure": "renter",
       "expected": {
-        "wv-family-tax-credit": 50
+        "wv-family-tax-credit": 0
       },
-      "net": 450,
+      "net": 500,
       "stateStatus": "married-filing-separately"
     },
     {

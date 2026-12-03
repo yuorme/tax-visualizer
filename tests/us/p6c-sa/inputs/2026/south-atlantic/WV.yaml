@@ -88,6 +88,16 @@ incomeTax:
           refundable: false
           income-base: Modified federal AGI as defined in 11-21-22a, including otherwise nontaxable income. Wage-only
             equals federal AGI; separate returns halve thresholds, not family size.
+          separate-threshold-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence:
+              sources:
+                - p4-sa-fix-wv-instructions
+              vintage: "2026"
+              basis: published
+              estimated: false
       - id: wv-dependent-care-default
         program: wv-dependent-care-default-v1
         stage: state-credit
@@ -267,6 +277,16 @@ housingCredits:
           value: 3
           unit: multiplier
           evidence: *a9
+        minimum-refund:
+          status: available
+          value: 10
+          unit: USD/year
+          evidence:
+            sources:
+              - p6c-sa-wv-heptc-law
+            vintage: "2026"
+            basis: published
+            estimated: false
     - id: wv-disabled-veteran-property-tax-credit
       program: wv-disabled-veteran-property-tax-credit-v1
       stage: housing-credit

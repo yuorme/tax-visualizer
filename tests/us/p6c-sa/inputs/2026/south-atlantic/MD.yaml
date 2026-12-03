@@ -750,6 +750,16 @@ housingCredits:
         unknown-asset-eligibility-default: false
         default-policy: Conservatively ineligible where asset facts are unavailable. Program reduces bill; avoid
           subtracting twice if using actual net property bill or ACS effective owner rate.
+        minimum-credit:
+          status: available
+          value: 1
+          unit: USD/year
+          evidence:
+            sources:
+              - p6c-sa-md-owner-statute
+            vintage: "2026"
+            basis: published
+            estimated: false
     - id: md-renters-credit
       program: md-renters-credit-v1
       stage: housing-credit
@@ -858,6 +868,16 @@ housingCredits:
                 value: 5.5
                 unit: percent
                 evidence: *a20
+        minimum-credit:
+          status: available
+          value: 1
+          unit: USD/year
+          evidence:
+            sources:
+              - p6c-sa-md-renter-statute
+            vintage: "2026"
+            basis: published
+            estimated: false
 localIncome:
   status: inapplicable
   reason: DC is one state-equivalent jurisdiction; separate county/city income components do not apply.
@@ -889,9 +909,17 @@ housing:
     reason: Outside this P6c credit fixture
     unit: USD
   ownerEffectiveRate:
-    status: missing
-    reason: Outside this P6c credit fixture
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 7952609200 / 871583103600; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
     unit: fraction
+    value: 0.009124326948460134
   aggregateOwnerTaxes:
     status: missing
     reason: Outside this P6c credit fixture

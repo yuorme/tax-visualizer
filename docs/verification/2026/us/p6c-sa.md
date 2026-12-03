@@ -28,7 +28,8 @@ collected EITC shapes exactly matches a shared standalone percentage program wit
 Use `createStateCreditCalculator({ federalData })`: MD's complete eligibility calculation requires national data,
 including cases where the federal credit is zero because of an age or SSN rule that Maryland waives.
 
-MD homeowner relief reduces the property bill. It is represented as an uncapped housing benefit in this stage,
+MD homeowner relief reduces an explicitly gross entered property bill. Default ACS bills already include relief.
+It is represented as an uncapped housing benefit in this stage,
 so it can reduce total tax even with no income-tax liability; it is not an income-tax refund on Form 502.
 When `propertyReliefAlreadyIncluded` is true, no extra homeowner award is subtracted. WV HEPTC is a separate
 income-tax refund and still applies to an already-net property bill; no deferred senior/veteran credit is fabricated.
@@ -77,17 +78,24 @@ are assumed. Common home value proxies assessed value, with eligible tax prorate
 These are estimates, not a factual assertion of assets or assessment; the awards carry derived/estimated evidence.
 They supersede the collector's conservative unknown-asset/subsidy zero defaults without changing copied values.
 
-For MD renters, unknown subsidy status assumes ordinary unsubsidized housing; qualifying rent excludes utilities.
+For MD renters, unknown subsidy status assumes ordinary unsubsidized housing.
+Entered qualifying rent excludes utilities.
+ACS gross rent is an estimated proxy that may include utilities; the contract cannot resolve utility adjustments.
+Current-year newborns are excluded from the prior-year household; children born in that prior year are included.
+An under-60 positive award relying only on ITIN child documentation is incomplete pending verification of RTC-1's
+Social Security card requirement. A qualifying SSN child or an older applicant does not need that uncertain route.
 A supplied subsidy disqualifies the under-60 family route. For an older subsidized renter, the actual subsidy and
-taxable-property details cannot be recovered: the result is **incomplete**, with a specific coverage reason.
+taxable-property details cannot be recovered: a positive result is **incomplete**, with a specific coverage reason.
+A known zero from actual qualifying rent remains complete, before those unavailable eligibility facts are requested.
 The disabled-adult rental route is outside the launch household contract. A supplied zero/nonpositive owner value
 also reports incomplete when an assessment share is needed; it is not converted to a guessed assessment.
 
-WV assumes timely paid Class 2 tax on one principal home, all owners income-eligible and no senior/veteran award.
-Supplied federal AMT disqualifies HEPTC. Household residence counts for property eligibility use supplied months,
+WV assumes timely paid Class 2 tax on one principal home and no senior/veteran award.
+Supplied income controls eligibility; federal AMT disqualifies both credits.
+Household residence counts use supplied months,
 including resident dependents who do not qualify for federal credits. WV separate-return family tests halve the
-poverty threshold and step, retaining family size; these are isolated state-unit tests because federal MFS is not
-an accepted launch scenario. No new federal filing status or spouse-income input is introduced.
+poverty threshold and step, counting exemptions on the return without an absent spouse. These are isolated tests:
+federal MFS is not an accepted launch scenario. No new federal filing status or spouse-income input is introduced.
 
 ## Independent sources and calculation map
 
@@ -151,14 +159,15 @@ Wage-base construction still uses the production federal function.
   [IT-140 HEPTC-1](https://tax.wv.gov/Documents/PIT/2025/it140.PersonalIncomeTaxFormsAndInstructions.2025.pdf).
   `wv-family-*` tests every 300-dollar step and its adjoining dollar, the zero tail and eight-person cap.
   Poverty 15960 gives all 500 tax; 15961–16260 gives 450; the next band gives 400; 18660 gives 50;
-  18661 gives zero. `wv-separate-*` tests poverty 10820 and 150-dollar steps for a two-person family.
+  18661 gives zero. Corrected `wv-separate-*` tests use one exemption: poverty 7980 and 150-dollar steps.
   `wv-property-*` independently gives `1800 - .04×25000 = 800`, checks the 1000 maximum, inclusive 300%-poverty
   gate, AMT and tenure, and counts a resident who is not a federal credit qualifier.
 
 ## Golden and validation summary
 
-Only the new regional `golden.json` is added: **123 cases, 259 asserted result values** (named applied credits
-plus net tax). Existing golden files, expected values, inputs and tolerances are unchanged. Counts are for 2026:
+The initial regional `golden.json` contains **123 cases, 259 asserted result values** (named applied credits
+plus net tax). Round 1 corrects six cases below and adds `round1-golden.json` with 54 cases and 118 values.
+Goldens outside this PR, cases unrelated to findings and all tolerances are unchanged. Initial counts for 2026:
 
 | State | New cases | New result values |
 | --- | ---: | ---: |
@@ -176,8 +185,127 @@ SC's two-earner/EITC cap and VA's spouse adjustment/election. The calculations a
 combined result. The targeted tests also reverse inventory order, check missing companions/supplements, assert
 default/source evidence, reject missing federal eligibility data, and verify once-only household allocation.
 
-The regional suite passed **136 tests**. Required final validation is `npm run check`: lint/docs, typecheck,
+The regional suite has **193 tests** after round 1. Required final validation is `npm run check`: lint/docs, typecheck,
 all tests, single-file build, browser inventory and smoke. The final execution result is reported in the PR.
+
+## Round-1 corrections and independent recalculation
+
+Addresses [review 7367565010](https://github.com/yuorme/tax-visualizer/pull/487#issuecomment-7367565010).
+All blocking, should-fix and minor findings are addressed inside the owned region, tests and note.
+No finding is skipped and no shared-rule change is required. The existing P6b VA schedule already rounds its tax.
+Before changing formulas, the minimized review regressions reproduced 31 failures and 17 controls passed.
+Six initially malformed new MFS scenarios were then corrected to isolated state returns, matching the launch contract.
+Expected amounts below were written from official instructions and arithmetic, never captured from this engine.
+
+### Eligibility, income, allocation and rounding
+
+- **GA joint newborns:** [DOR](https://dor.georgia.gov/qualifying-child-credit) limits the extra custody rule to
+  parents filing apart; [Publication 501](https://www.irs.gov/publications/p501) permits birth-year residency
+  based on the child's lifetime. A joint qualifying November newborn receives 250 even with two residence months;
+  an otherwise identical nonjoint claim fails the more-than-six-month test. An older child with two months still
+  fails. The supplied qualifying-child flag attests the unrepresented lifetime/hospital facts. SSN status does not
+  override GA's IRC 24(c) child definition. The new sourced `birth-year-age` datum is zero years.
+- **GA low income:** IT-511 worksheet line 2 counts self, spouse and natural/adopted children, represented by
+  relationship `child`; a sibling, stepchild, foster child or descendant does not add an exemption on this worksheet.
+  At federal AGI 19500, self alone gives 5; self plus a natural/adopted child gives 10. Gross wages 22000 less 1000
+  Section 125 premiums and 1500 traditional 401(k) gives federal AGI 19500 and credit 5. The worksheet's age-65 extra
+  exemption cannot arise in the current shared contract, which limits adults to age 64; no senior coverage is claimed.
+- **MD owner bills:** the original collector's owner rate is now copied from the same pinned commit as the credits,
+  with its source path, selected field and semantic hash in `inputs/imports.json`. Production resolution at value
+  200000 gives 1824.8653896920268, or 1825 on a whole-dollar form, with origin `Default` and relief flag false.
+  That ACS net bill receives no further owner benefit. An explicitly gross entered bill of 1825 instead gives
+  `1825 - (160 + 260 + 810) = 595`; an entered bill marked relief-included gives zero.
+- **MD prior-year residents:** [RTC-1](https://dat.maryland.gov/SDAT%20Forms/2026%20Renters%E2%80%99%20Tax%20Credit%20Application%20RTC-1%20Form.pdf)
+  asks for the prior year's residents. A parent, current six-year-old and current newborn form a two-person prior
+  household, so income 23000 exceeds Chart 2's strict 21150 limit: zero. If the younger child is currently one,
+  the prior household has three people, the limit is 26650 and the award is
+  `12000×.15 - (100 + (23000-8000)×.055) = 875`. Supplied ages override the stable-household proxy.
+- **MD documentation and zeros:** RTC-1's child Social Security card requirement does not establish acceptance of
+  ITIN-only child documents. A positive under-60 claim dependent on that route reports a named coverage gap;
+  another qualifying SSN child resolves it. Older applicants need no child, and a calculated zero needs no uncertain
+  documentation. At income 11000, subsidized older applicants with actual annual rent 0 or 1000 have zero excess
+  over the 265 contribution, so they receive complete zero results. Positive subsidized older claims retain the
+  occupancy/property coverage gap. [COMAR](https://regs.maryland.gov/us/md/exec/comar/18.07.02.02) distinguishes
+  utilities; ACS gross rent is explicitly labelled an estimate that can include them. No utility facts are invented.
+- **MD minimum awards:** [owner §9-104](https://mgaleg.maryland.gov/2026RS/Statute_Web/gtp/9-104.pdf) and
+  [renter §9-102](https://mgaleg.maryland.gov/2026RS/Statute_Web/gtp/9-102.pdf) prohibit credits below 1.
+  At owner income 16005, contribution is `160 + 260 + 5×.09 = 420.45`: bills 421/421.45/422 leave .55/1/1.55,
+  producing 0/1/2 after testing the minimum before whole-dollar rounding. At renter income 11010, contribution is
+  `100 + 3010×.055 = 265.55`: rents 1774/1777 produce excess .55/1 and awards 0/1. Currency subtraction retains
+  cents before comparing the sourced minimum; rounding each contribution first would create the prohibited award.
+- **WV return exemptions:** [FTC-1/Table 2](https://tax.wv.gov/Documents/PIT/2025/it140.PersonalIncomeTaxFormsAndInstructions.2025.pdf)
+  uses exemptions on the return. One separate-return exemption gives `15960×50% = 7980`; the absent spouse adds
+  none. Credit on tax 500 is 500 at 7980, 450 at 7981–8130, 400 at 8131, 50 at 9330 and zero at 9331.
+  The sourced separate-threshold percent is now a parameter. The five prior expectations at 10820 through 12170
+  must all become zero credit and tax 500; their former two-person threshold was the review's identified error.
+- **WV income/AMT/refund:** FTC-1 and HEPTC contribution include supplied increasing modifications. Federal AGI
+  15900 plus additions 100 moves FTC-1 to the 90% band, giving 450 on tax 500; AMT disqualifies FTC-1 as well.
+  Property AGI 25000 plus additions 1000 yields `1800 - .04×26000 = 760`. HEPTC eligibility still uses federal AGI:
+  AGI 47880 qualifies at three times 15960 even with 1000 additions; bill 4000 gives the capped credit 1000.
+  [§11-21-23(b)](https://code.wvlegislature.gov/11-21-23/) prohibits an excess refund below 10, without removing
+  the offset against remaining tax. At AGI 10000, contribution 400, bill 405 and no liability give zero; bill 410
+  gives refund 10. With tax 5, bill 405 offsets 5. With tax 10 and bill 415, offset 10 survives but refund 5 does
+  not. FTC-1 reducing tax 5 to zero also removes the offset room, so the same bill 405 pays no property refund.
+- **Prescribed tax lines:** [SC instructions](https://dor.sc.gov/sites/dor/files/SoftwareDeveloperForms/SC1040Inst.pdf)
+  give lower qualified wage `15500×.007 = 108.50`, rounded 109. Gross lower wage 20000 less 1000 Section 125 and
+  3500 traditional 401(k) gives the same 109; after-tax premiums and Roth contributions leave qualified wages 20000
+  and credit 140. [VA worksheet](https://www.tax.virginia.gov/sites/default/files/vatax-pdf/2025-760-instructions.pdf)
+  with wages 6000/30000, taxable 16640 and tax 702 splits at `6000-930 = 5070`: taxes
+  rounded separately at the worksheet tax lines, as calculated immediately below.
+
+VA's bands are 2% through 3000, 3% on 3000–5000, 5% on 5000–17000, and 5.75% above 17000.
+Thus tax at 5070 is `60 + 60 + 70×.05 = 123.50`, rounded 124; tax at 11570 is
+`60 + 60 + 6570×.05 = 448.50`, rounded 449; adjustment is `702-124-449 = 129`.
+Lower gross wage 8000 less premiums 1000 and traditional 401(k) 1000 supplies the same 6000 net wage.
+At taxable 60000, primary tax is `720 + 43000×.0575 = 3192.50`, rounded 3193; the maximum adjustment remains 259,
+so net tax is 2934. For WV's 30% band on tax 375, `375×.30 = 112.50`, rounded 113. Existing decimal-safe `round`
+is reused on these prescribed lines so binary approximations cannot round a half-dollar credit down.
+
+- **DE election and columns:** [PIT-RSS](https://revenuefiles.delaware.gov/2025/PITForms_Instructions/PIT-RSS_2025-01_PaperInteractiveIPM.pdf)
+  chooses refundable when 4.5% is at least remaining liability. At tax 155 less personal 110, refundable EITC 45
+  wins the exact tie with offset 45; net remains zero. Two separate columns with wages 10000 each, deductions 3250
+  and taxable 6750 use midpoint 6775: `round(66 + 1775×.039) = 135` each. Personal credits leave 25/25; only the
+  first gets refund 45, leaving -20/25. The audit also found dependent personal credits omitted from that column
+  comparison. Adding a newborn dependent to the first column makes its personal entitlement 220, capped at 135;
+  remaining taxes become 0/25, so only the second column gets refund 45, giving 0/-20. The shared P6a launch
+  currently restricts separate columns to childless households; this additional isolated case verifies the formula.
+
+### Cross-state audit and golden changes
+
+Every active state was checked for birth-year children, SSN/ITIN distinctions, the form's income measure,
+combined spouse liability, and incomplete coverage versus known zeros. DE personal, GA child, MD child and WV
+family cases cover ITIN newborns under their own dependency rules; federal EITC matching in DE/SC/VA retains the
+supplied federal eligibility result. MD's statutory ITIN EITC waiver remains separate from RTC-1 child paperwork.
+FL and NC retain ordinary zero results with a supplied ITIN newborn. The form-specific measures are federal AGI
+for GA, state AGI for VA CLI, federal wage bases for SC/VA spouses, gross wages before salary reductions for MD
+housing, and WV's separate federal-AGI eligibility/modified-income contribution. Joint credits use combined
+liability once; DE compares its two remaining columns, and WV's refund minimum uses liability after FTC-1.
+Supplied facts take precedence over ordinary assumptions; existing narrow-population exclusions remain unchanged.
+
+Only six existing PR cases change: WV's five mistaken separate-return cases change ten result values, and VA's
+maximum-spouse case changes one net-tax value and one starting-tax input. No case combines those corrections.
+All other 117 original cases and their expected results remain unchanged. No original MD golden asserted an
+ITIN-only renter award; the review's 275 example is now explicitly covered by the documentation-gap regression.
+
+The separate round-1 file adds these 2026 cases/result values:
+
+| State | Added cases | Added values | Rule paths |
+| --- | ---: | ---: | --- |
+| DE | 5 | 20 | Tied columns, dependent allocation, refundable election tie |
+| FL | 1 | 1 | Ordinary zero with newborn/ITIN facts |
+| GA | 10 | 20 | Joint birth-year residency, relationships, federal AGI after deductions |
+| MD | 12 | 24 | Bill relief, minimums, prior-year household, known zeros, newborn dependency |
+| NC | 1 | 1 | Ordinary zero with newborn/ITIN facts |
+| SC | 4 | 8 | Decimal rounding, actual wage reductions, federal SSN eligibility result |
+| VA | 3 | 7 | Worksheet tax rounding, actual wage reductions, federal SSN eligibility result |
+| WV | 18 | 37 | Return exemptions, additions, AMT, rounding, refund/offset limits, newborns |
+| Total | 54 | 118 | Separate independent expectations |
+
+Combined-rule new values include DE personal/EITC elections and WV FTC-1/property refund ordering, calculated
+above from each statute's sequence. Targeted tests additionally exercise production default bill resolution,
+positive ITIN documentation gaps versus complete zeros, and the estimated ACS utility disclosure.
+All new numeric thresholds have official source evidence and declared supplement entries in `imports.json`.
+The collector must carry those supplements before integration, alongside the original GA custody/MD renter data.
 
 ## Deferred program inventory
 

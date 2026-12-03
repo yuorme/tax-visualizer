@@ -700,3 +700,38 @@ p6c-sa-md-renter-application:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p6c-sa-md-owner-statute:
+  label: Maryland Tax-Property 9-104 homeowners credit
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtp/9-104.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p6c-sa-md-renter-statute:
+  label: Maryland Tax-Property 9-102 renters credit
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtp/9-102.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p6c-sa-wv-heptc-law:
+  label: West Virginia Code 11-21-23
+  publisher: West Virginia Legislature
+  url: https://code.wvlegislature.gov/11-21-23/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p6c-sa-irs-residency:
+  label: "Publication 501: children born or deceased during the year"
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/publications/p501
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-acs-housing:
+  label: ACS 2025 one-year housing totals, median values and gross rent
+  publisher: US Census Bureau
+  url: https://www.census.gov/programs-surveys/acs/data/summary-file.2025.html
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

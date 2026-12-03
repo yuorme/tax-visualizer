@@ -31,6 +31,11 @@ export interface Fixture {
   income: number;
   earned?: number;
   wages?: number[];
+  healthPremiums?: number[];
+  healthTreatments?: ("section125" | "after-tax")[];
+  traditional401k?: number[];
+  roth401k?: number[];
+  additions?: number;
   stateAgi?: number;
   status?: FilingStatus;
   stateStatus?: StateFilingStatus;
@@ -85,7 +90,10 @@ export function input(fixture: Fixture): CreditInput {
         age: fixture.adultAges?.[i] ?? fixture.adultAge ?? 40,
         eligibleSsn: fixture.eligibleSsn ?? true,
         grossAnnualWages,
-        annualHealthPremium: 0,
+        annualHealthPremium: fixture.healthPremiums?.[i] ?? 0,
+        healthPremiumTreatment: fixture.healthTreatments?.[i],
+        traditional401kAnnual: fixture.traditional401k?.[i],
+        roth401kAnnual: fixture.roth401k?.[i],
       })),
       dependents: (fixture.childAges ?? []).map((age, i) => ({
         id: `child-${i}`,
@@ -173,7 +181,7 @@ export function input(fixture: Fixture): CreditInput {
           : [scenario.filingUnit.adults[fixture.stateAdultIndex].id],
       filingStatus: fixture.stateStatus ?? status,
       adjustedGrossIncome: fixture.stateAgi ?? fixture.income,
-      additions: 0,
+      additions: fixture.additions ?? 0,
       subtractions: 0,
       federalTaxSubtraction: 0,
       deduction: fixture.stateDeduction ?? 0,
