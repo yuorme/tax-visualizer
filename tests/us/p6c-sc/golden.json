@@ -1,0 +1,1412 @@
+{
+  "description": "Hand-entered official-source arithmetic. See docs/verification/2026/us/p6c-sc.md; never capture from engine.",
+  "cases": [
+    {
+      "id": "AL-ordinary-zero",
+      "jurisdiction": "US-AL",
+      "income": 30000,
+      "tax": 500,
+      "expected": {
+        "al-common-credit-zero": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "MS-ordinary-zero",
+      "jurisdiction": "US-MS",
+      "income": 30000,
+      "tax": 500,
+      "expected": {
+        "ms-common-case-credits": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "TN-zero",
+      "jurisdiction": "US-TN",
+      "income": 30000,
+      "tax": 0,
+      "expected": {},
+      "net": 0
+    },
+    {
+      "id": "AR-full",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "taxable": 26000,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 60
+      },
+      "net": 411
+    },
+    {
+      "id": "AR-order-cap",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 50,
+      "taxable": 26000,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 21
+      },
+      "net": 0,
+      "entitlements": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 60
+      }
+    },
+    {
+      "id": "AR-personal-cap",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 20,
+      "taxable": 26000,
+      "expected": {
+        "ar-personal-credit": 20,
+        "ar-additional-credit": 0
+      },
+      "net": 0,
+      "entitlements": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 60
+      }
+    },
+    {
+      "id": "AR-head-dependents",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "status": "head-of-household",
+      "childAges": [12, 20],
+      "childOtherDependents": [false, true],
+      "taxable": 26000,
+      "expected": {
+        "ar-personal-credit": 116,
+        "ar-additional-credit": 60
+      },
+      "net": 324
+    },
+    {
+      "id": "AR-joint",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "status": "married-filing-jointly",
+      "childAges": [8, 10],
+      "taxable": 26000,
+      "expected": {
+        "ar-personal-credit": 116,
+        "ar-additional-credit": 120
+      },
+      "net": 264
+    },
+    {
+      "id": "AR-band-26500.49",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "taxable": 26500.49,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 60
+      },
+      "net": 411
+    },
+    {
+      "id": "AR-band-26500.5",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "taxable": 26500.5,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 55
+      },
+      "net": 416
+    },
+    {
+      "id": "AR-band-26600.49",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "taxable": 26600.49,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 55
+      },
+      "net": 416
+    },
+    {
+      "id": "AR-band-26600.5",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "taxable": 26600.5,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 50
+      },
+      "net": 421
+    },
+    {
+      "id": "AR-band-27600.49",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "taxable": 27600.49,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 5
+      },
+      "net": 466
+    },
+    {
+      "id": "AR-band-27600.5",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "taxable": 27600.5,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 0
+      },
+      "net": 471
+    },
+    {
+      "id": "AR-band-90000",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "taxable": 90000,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 0
+      },
+      "net": 471
+    },
+    {
+      "id": "AR-through-26700",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "taxable": 26700,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 50
+      },
+      "net": 421
+    },
+    {
+      "id": "AR-through-26800",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "taxable": 26800,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 45
+      },
+      "net": 426
+    },
+    {
+      "id": "AR-through-26900",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "taxable": 26900,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 40
+      },
+      "net": 431
+    },
+    {
+      "id": "AR-through-27000",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "taxable": 27000,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 35
+      },
+      "net": 436
+    },
+    {
+      "id": "AR-through-27100",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "taxable": 27100,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 30
+      },
+      "net": 441
+    },
+    {
+      "id": "AR-through-27200",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "taxable": 27200,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 25
+      },
+      "net": 446
+    },
+    {
+      "id": "AR-through-27300",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "taxable": 27300,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 20
+      },
+      "net": 451
+    },
+    {
+      "id": "AR-through-27400",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "taxable": 27400,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 15
+      },
+      "net": 456
+    },
+    {
+      "id": "AR-through-27500",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "taxable": 27500,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 10
+      },
+      "net": 461
+    },
+    {
+      "id": "AR-through-27600",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "taxable": 27600,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 5
+      },
+      "net": 466
+    },
+    {
+      "id": "AR-unclaimed-dependent",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "childAges": [10],
+      "childrenQualify": false,
+      "taxable": 26000,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 60
+      },
+      "net": 411
+    },
+    {
+      "id": "KY-single-15960",
+      "jurisdiction": "US-KY",
+      "income": 15960,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 500
+      },
+      "net": 0
+    },
+    {
+      "id": "KY-single-15961",
+      "jurisdiction": "US-KY",
+      "income": 15961,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 450
+      },
+      "net": 50
+    },
+    {
+      "id": "KY-single-16598",
+      "jurisdiction": "US-KY",
+      "income": 16598,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 450
+      },
+      "net": 50
+    },
+    {
+      "id": "KY-single-16599",
+      "jurisdiction": "US-KY",
+      "income": 16599,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 400
+      },
+      "net": 100
+    },
+    {
+      "id": "KY-single-17237",
+      "jurisdiction": "US-KY",
+      "income": 17237,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 400
+      },
+      "net": 100
+    },
+    {
+      "id": "KY-single-17238",
+      "jurisdiction": "US-KY",
+      "income": 17238,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 350
+      },
+      "net": 150
+    },
+    {
+      "id": "KY-single-17875",
+      "jurisdiction": "US-KY",
+      "income": 17875,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 350
+      },
+      "net": 150
+    },
+    {
+      "id": "KY-single-17876",
+      "jurisdiction": "US-KY",
+      "income": 17876,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 300
+      },
+      "net": 200
+    },
+    {
+      "id": "KY-single-18514",
+      "jurisdiction": "US-KY",
+      "income": 18514,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 300
+      },
+      "net": 200
+    },
+    {
+      "id": "KY-single-18515",
+      "jurisdiction": "US-KY",
+      "income": 18515,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 250
+      },
+      "net": 250
+    },
+    {
+      "id": "KY-single-19152",
+      "jurisdiction": "US-KY",
+      "income": 19152,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 250
+      },
+      "net": 250
+    },
+    {
+      "id": "KY-single-19153",
+      "jurisdiction": "US-KY",
+      "income": 19153,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 200
+      },
+      "net": 300
+    },
+    {
+      "id": "KY-single-19790",
+      "jurisdiction": "US-KY",
+      "income": 19790,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 200
+      },
+      "net": 300
+    },
+    {
+      "id": "KY-single-19791",
+      "jurisdiction": "US-KY",
+      "income": 19791,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 150
+      },
+      "net": 350
+    },
+    {
+      "id": "KY-single-20269",
+      "jurisdiction": "US-KY",
+      "income": 20269,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 150
+      },
+      "net": 350
+    },
+    {
+      "id": "KY-single-20270",
+      "jurisdiction": "US-KY",
+      "income": 20270,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 100
+      },
+      "net": 400
+    },
+    {
+      "id": "KY-single-20748",
+      "jurisdiction": "US-KY",
+      "income": 20748,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 100
+      },
+      "net": 400
+    },
+    {
+      "id": "KY-single-20749",
+      "jurisdiction": "US-KY",
+      "income": 20749,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 50
+      },
+      "net": 450
+    },
+    {
+      "id": "KY-single-21227",
+      "jurisdiction": "US-KY",
+      "income": 21227,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 50
+      },
+      "net": 450
+    },
+    {
+      "id": "KY-single-21228",
+      "jurisdiction": "US-KY",
+      "income": 21228,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "KY-round-before-band",
+      "jurisdiction": "US-KY",
+      "income": 15960.49,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 500
+      },
+      "net": 0
+    },
+    {
+      "id": "KY-round-up-before-band",
+      "jurisdiction": "US-KY",
+      "income": 15960.5,
+      "tax": 500,
+      "expected": {
+        "ky-family-size": 450
+      },
+      "net": 50
+    },
+    {
+      "id": "KY-state-agi-controls",
+      "jurisdiction": "US-KY",
+      "income": 15960,
+      "tax": 500,
+      "stateAgi": 18000,
+      "expected": {
+        "ky-family-size": 300
+      },
+      "net": 200
+    },
+    {
+      "id": "KY-joint-two",
+      "jurisdiction": "US-KY",
+      "income": 21640,
+      "tax": 500,
+      "status": "married-filing-jointly",
+      "expected": {
+        "ky-family-size": 500
+      },
+      "net": 0
+    },
+    {
+      "id": "KY-head-three",
+      "jurisdiction": "US-KY",
+      "income": 27320,
+      "tax": 500,
+      "status": "head-of-household",
+      "childAges": [8, 12],
+      "expected": {
+        "ky-family-size": 500
+      },
+      "net": 0
+    },
+    {
+      "id": "KY-family-capped-four",
+      "jurisdiction": "US-KY",
+      "income": 33000,
+      "tax": 500,
+      "status": "married-filing-jointly",
+      "childAges": [8, 12, 16],
+      "expected": {
+        "ky-family-size": 500
+      },
+      "net": 0
+    },
+    {
+      "id": "KY-resident-release",
+      "jurisdiction": "US-KY",
+      "income": 21640,
+      "tax": 500,
+      "childAges": [10],
+      "childrenQualify": false,
+      "eligibleSsn": false,
+      "expected": {
+        "ky-family-size": 500
+      },
+      "net": 0
+    },
+    {
+      "id": "KY-six-months",
+      "jurisdiction": "US-KY",
+      "income": 21640,
+      "tax": 500,
+      "childAges": [10],
+      "childMonths": [6],
+      "expected": {
+        "ky-family-size": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "KY-seven-months",
+      "jurisdiction": "US-KY",
+      "income": 21640,
+      "tax": 500,
+      "childAges": [10],
+      "childMonths": [7],
+      "expected": {
+        "ky-family-size": 500
+      },
+      "net": 0
+    },
+    {
+      "id": "KY-age18",
+      "jurisdiction": "US-KY",
+      "income": 21640,
+      "tax": 500,
+      "childAges": [18],
+      "expected": {
+        "ky-family-size": 500
+      },
+      "net": 0
+    },
+    {
+      "id": "KY-age19",
+      "jurisdiction": "US-KY",
+      "income": 21640,
+      "tax": 500,
+      "childAges": [19],
+      "expected": {
+        "ky-family-size": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "KY-student23",
+      "jurisdiction": "US-KY",
+      "income": 21640,
+      "tax": 500,
+      "childAges": [23],
+      "childStudents": [true],
+      "expected": {
+        "ky-family-size": 500
+      },
+      "net": 0
+    },
+    {
+      "id": "KY-student24",
+      "jurisdiction": "US-KY",
+      "income": 21640,
+      "tax": 500,
+      "childAges": [24],
+      "childStudents": [true],
+      "expected": {
+        "ky-family-size": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "KY-disabled40",
+      "jurisdiction": "US-KY",
+      "income": 21640,
+      "tax": 500,
+      "childAges": [40],
+      "childDisabled": [true],
+      "expected": {
+        "ky-family-size": 500
+      },
+      "net": 0
+    },
+    {
+      "id": "KY-other-relationship",
+      "jurisdiction": "US-KY",
+      "income": 21640,
+      "tax": 500,
+      "childAges": [10],
+      "dependentRelationships": ["other"],
+      "expected": {
+        "ky-family-size": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "KY-younger-adult",
+      "jurisdiction": "US-KY",
+      "income": 21640,
+      "tax": 500,
+      "adultAge": 18,
+      "childAges": [18],
+      "expected": {
+        "ky-family-size": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "LA-match-0",
+      "jurisdiction": "US-LA",
+      "income": 30000,
+      "tax": 20,
+      "federalEitc": 0,
+      "expected": {
+        "la-eitc": 0
+      },
+      "net": 20
+    },
+    {
+      "id": "LA-match-1000",
+      "jurisdiction": "US-LA",
+      "income": 30000,
+      "tax": 20,
+      "federalEitc": 1000,
+      "expected": {
+        "la-eitc": 50
+      },
+      "net": -30
+    },
+    {
+      "id": "LA-match-6500",
+      "jurisdiction": "US-LA",
+      "income": 30000,
+      "tax": 20,
+      "federalEitc": 6500,
+      "expected": {
+        "la-eitc": 325
+      },
+      "net": -305
+    },
+    {
+      "id": "LA-match-1010",
+      "jurisdiction": "US-LA",
+      "income": 30000,
+      "tax": 20,
+      "federalEitc": 1010,
+      "expected": {
+        "la-eitc": 51
+      },
+      "net": -31
+    },
+    {
+      "id": "OK-child-both-lines",
+      "jurisdiction": "US-OK",
+      "income": 30000,
+      "tax": 500,
+      "federalChild": 1200,
+      "federalAdditionalChild": 800,
+      "expected": {
+        "ok-child-credit": 100,
+        "ok-eitc": 0,
+        "ok-sales-relief": 0
+      },
+      "net": 400
+    },
+    {
+      "id": "OK-child-cap",
+      "jurisdiction": "US-OK",
+      "income": 30000,
+      "tax": 50,
+      "federalChild": 2200,
+      "expected": {
+        "ok-child-credit": 50,
+        "ok-eitc": 0,
+        "ok-sales-relief": 0
+      },
+      "net": 0,
+      "entitlements": {
+        "ok-child-credit": 110
+      }
+    },
+    {
+      "id": "OK-child-threshold-round-down",
+      "jurisdiction": "US-OK",
+      "income": 100000.49,
+      "tax": 500,
+      "federalChild": 2200,
+      "expected": {
+        "ok-child-credit": 110,
+        "ok-eitc": 0,
+        "ok-sales-relief": 0
+      },
+      "net": 390
+    },
+    {
+      "id": "OK-child-threshold-round-up",
+      "jurisdiction": "US-OK",
+      "income": 100000.5,
+      "tax": 500,
+      "federalChild": 2200,
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 0,
+        "ok-sales-relief": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "OK-child-prorate",
+      "jurisdiction": "US-OK",
+      "income": 40000,
+      "tax": 500,
+      "stateAgi": 30000,
+      "federalChild": 2200,
+      "expected": {
+        "ok-child-credit": 83,
+        "ok-eitc": 0,
+        "ok-sales-relief": 0
+      },
+      "net": 417
+    },
+    {
+      "id": "OK-frozen-maximum-0",
+      "jurisdiction": "US-OK",
+      "income": 8000,
+      "tax": 500,
+      "childAges": [],
+      "federalEitc": 9000,
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 27,
+        "ok-sales-relief": 40
+      },
+      "net": 433
+    },
+    {
+      "id": "OK-frozen-maximum-1",
+      "jurisdiction": "US-OK",
+      "income": 15000,
+      "tax": 500,
+      "childAges": [10],
+      "federalEitc": 9000,
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 179,
+        "ok-sales-relief": 80
+      },
+      "net": 241
+    },
+    {
+      "id": "OK-frozen-maximum-2",
+      "jurisdiction": "US-OK",
+      "income": 15000,
+      "tax": 500,
+      "childAges": [10, 10],
+      "federalEitc": 9000,
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 296,
+        "ok-sales-relief": 120
+      },
+      "net": 84
+    },
+    {
+      "id": "OK-frozen-maximum-3",
+      "jurisdiction": "US-OK",
+      "income": 15000,
+      "tax": 500,
+      "childAges": [10, 10, 10],
+      "federalEitc": 9000,
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 333,
+        "ok-sales-relief": 160
+      },
+      "net": 7
+    },
+    {
+      "id": "OK-frozen-maximum-4",
+      "jurisdiction": "US-OK",
+      "income": 15000,
+      "tax": 500,
+      "childAges": [10, 10, 10, 10],
+      "federalEitc": 9000,
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 333,
+        "ok-sales-relief": 200
+      },
+      "net": -33
+    },
+    {
+      "id": "OK-IRS-worked-Greys",
+      "jurisdiction": "US-OK",
+      "income": 25525,
+      "tax": 500,
+      "earned": 25000,
+      "status": "married-filing-jointly",
+      "childAges": [8, 10],
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 293,
+        "ok-sales-relief": 160
+      },
+      "net": 47
+    },
+    {
+      "id": "OK-frozen-phase-in",
+      "jurisdiction": "US-OK",
+      "income": 5000,
+      "tax": 500,
+      "childAges": [10],
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 85,
+        "ok-sales-relief": 80
+      },
+      "net": 335
+    },
+    {
+      "id": "OK-frozen-agi-phase-out",
+      "jurisdiction": "US-OK",
+      "income": 30000,
+      "tax": 500,
+      "earned": 15000,
+      "childAges": [10],
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 94,
+        "ok-sales-relief": 80
+      },
+      "net": 326
+    },
+    {
+      "id": "OK-frozen-earned-phase-out",
+      "jurisdiction": "US-OK",
+      "income": 15000,
+      "tax": 500,
+      "earned": 30000,
+      "childAges": [10],
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 94,
+        "ok-sales-relief": 80
+      },
+      "net": 326
+    },
+    {
+      "id": "OK-age24",
+      "jurisdiction": "US-OK",
+      "income": 8000,
+      "tax": 500,
+      "adultAge": 24,
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 0,
+        "ok-sales-relief": 40
+      },
+      "net": 460
+    },
+    {
+      "id": "OK-age25",
+      "jurisdiction": "US-OK",
+      "income": 8000,
+      "tax": 500,
+      "adultAge": 25,
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 27,
+        "ok-sales-relief": 40
+      },
+      "net": 433
+    },
+    {
+      "id": "OK-age64",
+      "jurisdiction": "US-OK",
+      "income": 8000,
+      "tax": 500,
+      "adultAge": 64,
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 27,
+        "ok-sales-relief": 40
+      },
+      "net": 433
+    },
+    {
+      "id": "OK-adult-itin",
+      "jurisdiction": "US-OK",
+      "income": 8000,
+      "tax": 500,
+      "eligibleSsn": false,
+      "childAges": [10],
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 0,
+        "ok-sales-relief": 80
+      },
+      "net": 420
+    },
+    {
+      "id": "OK-child-itin",
+      "jurisdiction": "US-OK",
+      "income": 8000,
+      "tax": 500,
+      "childAges": [10],
+      "childEligibleSsns": [false],
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 27,
+        "ok-sales-relief": 80
+      },
+      "net": 393
+    },
+    {
+      "id": "OK-child-short-residence",
+      "jurisdiction": "US-OK",
+      "income": 8000,
+      "tax": 500,
+      "childAges": [10],
+      "childMonths": [6],
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 27,
+        "ok-sales-relief": 80
+      },
+      "net": 393
+    },
+    {
+      "id": "OK-child-residence",
+      "jurisdiction": "US-OK",
+      "income": 8000,
+      "tax": 500,
+      "childAges": [10],
+      "childMonths": [7],
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 136,
+        "ok-sales-relief": 80
+      },
+      "net": 284
+    },
+    {
+      "id": "OK-child19",
+      "jurisdiction": "US-OK",
+      "income": 8000,
+      "tax": 500,
+      "childAges": [19],
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 27,
+        "ok-sales-relief": 80
+      },
+      "net": 393
+    },
+    {
+      "id": "OK-child-student23",
+      "jurisdiction": "US-OK",
+      "income": 8000,
+      "tax": 500,
+      "childAges": [23],
+      "childStudents": [true],
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 136,
+        "ok-sales-relief": 80
+      },
+      "net": 284
+    },
+    {
+      "id": "OK-child-student24",
+      "jurisdiction": "US-OK",
+      "income": 8000,
+      "tax": 500,
+      "childAges": [24],
+      "childStudents": [true],
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 27,
+        "ok-sales-relief": 80
+      },
+      "net": 393
+    },
+    {
+      "id": "OK-disabled-dependent",
+      "jurisdiction": "US-OK",
+      "income": 8000,
+      "tax": 500,
+      "childAges": [40],
+      "childDisabled": [true],
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 136,
+        "ok-sales-relief": 80
+      },
+      "net": 284
+    },
+    {
+      "id": "OK-other-relationship",
+      "jurisdiction": "US-OK",
+      "income": 8000,
+      "tax": 500,
+      "childAges": [10],
+      "dependentRelationships": ["other"],
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 27,
+        "ok-sales-relief": 80
+      },
+      "net": 393
+    },
+    {
+      "id": "OK-child-flag-false",
+      "jurisdiction": "US-OK",
+      "income": 8000,
+      "tax": 500,
+      "childAges": [10],
+      "childrenQualify": false,
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 27,
+        "ok-sales-relief": 40
+      },
+      "net": 433
+    },
+    {
+      "id": "OK-sales-limit20000",
+      "jurisdiction": "US-OK",
+      "income": 20000,
+      "tax": 500,
+      "adultAge": 24,
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 0,
+        "ok-sales-relief": 40
+      },
+      "net": 460
+    },
+    {
+      "id": "OK-sales-over20000",
+      "jurisdiction": "US-OK",
+      "income": 20001,
+      "tax": 500,
+      "adultAge": 24,
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 0,
+        "ok-sales-relief": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "OK-sales-limit50000",
+      "jurisdiction": "US-OK",
+      "income": 50000,
+      "tax": 500,
+      "adultAge": 24,
+      "childAges": [10],
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 0,
+        "ok-sales-relief": 80
+      },
+      "net": 420
+    },
+    {
+      "id": "OK-sales-over50000",
+      "jurisdiction": "US-OK",
+      "income": 50001,
+      "tax": 500,
+      "adultAge": 24,
+      "childAges": [10],
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 0,
+        "ok-sales-relief": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "OK-sales-premium-is-income",
+      "jurisdiction": "US-OK",
+      "income": 21000,
+      "tax": 500,
+      "adultAge": 24,
+      "premium": 2000,
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 0,
+        "ok-sales-relief": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "OK-sales-retirement-excluded",
+      "jurisdiction": "US-OK",
+      "income": 22000,
+      "tax": 500,
+      "adultAge": 24,
+      "traditional401k": 3000,
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 0,
+        "ok-sales-relief": 40
+      },
+      "net": 460
+    },
+    {
+      "id": "OK-sales-received-eitc-crosses-limit",
+      "jurisdiction": "US-OK",
+      "income": 19000,
+      "tax": 500,
+      "adultAge": 24,
+      "federalEitc": 1001,
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 0,
+        "ok-sales-relief": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "OK-sales-gross-round-down",
+      "jurisdiction": "US-OK",
+      "income": 20000.49,
+      "tax": 500,
+      "adultAge": 24,
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 0,
+        "ok-sales-relief": 40
+      },
+      "net": 460
+    },
+    {
+      "id": "OK-sales-gross-round-up",
+      "jurisdiction": "US-OK",
+      "income": 20000.5,
+      "tax": 500,
+      "adultAge": 24,
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 0,
+        "ok-sales-relief": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "OK-order-entire-return",
+      "jurisdiction": "US-OK",
+      "income": 15000,
+      "tax": 50,
+      "childAges": [10],
+      "federalChild": 2200,
+      "federalEitc": 2000,
+      "expected": {
+        "ok-child-credit": 50,
+        "ok-eitc": 179,
+        "ok-sales-relief": 80
+      },
+      "net": -259,
+      "entitlements": {
+        "ok-child-credit": 110
+      }
+    },
+    {
+      "id": "AR-split-primary",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "status": "married-filing-jointly",
+      "wages": [29000, 30000],
+      "childAges": [8, 10],
+      "stateAdultIds": ["adult-0"],
+      "stateStatus": "married-filing-separately",
+      "taxable": 26500,
+      "expected": {
+        "ar-personal-credit": 87,
+        "ar-additional-credit": 60
+      },
+      "net": 353
+    },
+    {
+      "id": "AR-split-spouse",
+      "jurisdiction": "US-AR",
+      "income": 30000,
+      "tax": 500,
+      "status": "married-filing-jointly",
+      "wages": [29000, 30000],
+      "childAges": [8, 10],
+      "stateAdultIds": ["adult-1"],
+      "stateStatus": "married-filing-separately",
+      "taxable": 26600,
+      "expected": {
+        "ar-personal-credit": 29,
+        "ar-additional-credit": 55
+      },
+      "net": 416
+    },
+    {
+      "id": "KY-split-primary",
+      "jurisdiction": "US-KY",
+      "income": 22000,
+      "tax": 200,
+      "status": "married-filing-jointly",
+      "wages": [12000, 10000],
+      "stateAdultIds": ["adult-0"],
+      "stateStatus": "married-filing-separately",
+      "stateAgi": 12000,
+      "expected": {
+        "ky-family-size": 180
+      },
+      "net": 20
+    },
+    {
+      "id": "KY-split-spouse",
+      "jurisdiction": "US-KY",
+      "income": 22000,
+      "tax": 100,
+      "status": "married-filing-jointly",
+      "wages": [12000, 10000],
+      "stateAdultIds": ["adult-1"],
+      "stateStatus": "married-filing-separately",
+      "stateAgi": 10000,
+      "expected": {
+        "ky-family-size": 90
+      },
+      "net": 10
+    },
+    {
+      "id": "OK-joint-age-either-spouse",
+      "jurisdiction": "US-OK",
+      "income": 8000,
+      "tax": 500,
+      "status": "married-filing-jointly",
+      "adultAges": [24, 25],
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 27,
+        "ok-sales-relief": 80
+      },
+      "net": 393
+    },
+    {
+      "id": "OK-secondary-unit-no-refund",
+      "jurisdiction": "US-OK",
+      "income": 15000,
+      "tax": 500,
+      "status": "married-filing-jointly",
+      "childAges": [10],
+      "stateAdultIds": ["adult-1"],
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 0,
+        "ok-sales-relief": 0
+      },
+      "net": 500
+    },
+    {
+      "id": "LA-secondary-unit-no-refund",
+      "jurisdiction": "US-LA",
+      "income": 15000,
+      "tax": 20,
+      "status": "married-filing-jointly",
+      "federalEitc": 6500,
+      "stateAdultIds": ["adult-1"],
+      "expected": {
+        "la-eitc": 0
+      },
+      "net": 20
+    },
+    {
+      "id": "OK-zero-earned",
+      "jurisdiction": "US-OK",
+      "income": 0,
+      "tax": 500,
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 0,
+        "ok-sales-relief": 40
+      },
+      "net": 460
+    },
+    {
+      "id": "OK-separate-state-status",
+      "jurisdiction": "US-OK",
+      "income": 15000,
+      "tax": 500,
+      "childAges": [10],
+      "stateStatus": "married-filing-separately",
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 0,
+        "ok-sales-relief": 80
+      },
+      "net": 420
+    },
+    {
+      "id": "OK-frozen-high-income-zero",
+      "jurisdiction": "US-OK",
+      "income": 60000,
+      "tax": 500,
+      "childAges": [10, 12, 14],
+      "expected": {
+        "ok-child-credit": 0,
+        "ok-eitc": 0,
+        "ok-sales-relief": 0
+      },
+      "net": 500
+    }
+  ]
+}
