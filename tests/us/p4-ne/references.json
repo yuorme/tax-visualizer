@@ -1,0 +1,148 @@
+{
+  "year": 2026,
+  "scope": "State wage marginal rates before federal tax and credits; local statutory rates separately. Expected values are publisher figures or explicitly identified independent sums, not engine snapshots.",
+  "topWageRates": [
+    {
+      "jurisdiction": "US-CT",
+      "ratePercent": 6.99,
+      "sources": ["p4-ne-ct-estimated-2026"]
+    },
+    {
+      "jurisdiction": "US-ME",
+      "ratePercent": 9.15,
+      "sources": ["p4-ne-me-rates-2026"],
+      "estimated": true,
+      "derivation": "Published 7.15% top schedule rate plus enacted 2% surcharge."
+    },
+    {
+      "jurisdiction": "US-MA",
+      "ratePercent": 9,
+      "sources": ["p4-ne-ma-rates-2026"],
+      "estimated": true,
+      "derivation": "Published 5% wage rate plus enacted 4% surtax."
+    },
+    {
+      "jurisdiction": "US-NH",
+      "ratePercent": 0,
+      "sources": ["p4-ne-fix-nh-acfr"]
+    },
+    {
+      "jurisdiction": "US-RI",
+      "ratePercent": 5.99,
+      "sources": ["p4-ne-ri-rates-2026"]
+    },
+    {
+      "jurisdiction": "US-VT",
+      "ratePercent": 8.75,
+      "sources": ["p4-ne-vt-income-law"]
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "ratePercent": 10.75,
+      "sources": ["p4-ne-nj-estimated-2026"]
+    },
+    {
+      "jurisdiction": "US-NY",
+      "ratePercent": 10.9,
+      "sources": ["p4-ne-ny-estimated-2026"]
+    },
+    {
+      "jurisdiction": "US-PA",
+      "ratePercent": 3.07,
+      "sources": ["p4-ne-pa-estimated-2026"]
+    }
+  ],
+  "publishedCases": [
+    {
+      "id": "ct-single-initial-tax",
+      "jurisdiction": "US-CT",
+      "filingStatus": "single",
+      "taxableIncome": 13000,
+      "initialTax": 335,
+      "sources": ["p4-ne-ct-estimated-2026"],
+      "scope": "CT1040ES line4 before addback, recapture and credits."
+    },
+    {
+      "id": "ct-joint-initial-tax",
+      "jurisdiction": "US-CT",
+      "filingStatus": "married-filing-jointly",
+      "taxableIncome": 22500,
+      "initialTax": 513,
+      "sources": ["p4-ne-ct-estimated-2026"],
+      "scope": "Published line4 whole-dollar rounding."
+    },
+    {
+      "id": "ny-pfl-low-week",
+      "jurisdiction": "US-NY",
+      "weeklyWages": 519,
+      "weeklyPremium": 2.24,
+      "sources": ["p4-ne-ny-pfl-2026", "p4-ne-ny-pfl-examples-2026"]
+    },
+    {
+      "id": "ny-pfl-mid-week",
+      "jurisdiction": "US-NY",
+      "weeklyWages": 1000,
+      "weeklyPremium": 4.32,
+      "sources": ["p4-ne-ny-pfl-2026", "p4-ne-ny-pfl-examples-2026"]
+    },
+    {
+      "id": "me-pfml-annual",
+      "jurisdiction": "US-ME",
+      "annualWages": 50000,
+      "annualPremium": 250,
+      "sources": ["p4-ne-me-pfml-2026", "p4-ne-me-pfml-examples-2026"]
+    },
+    {
+      "id": "me-pfml-capped",
+      "jurisdiction": "US-ME",
+      "annualWages": 200000,
+      "annualPremium": 922.5,
+      "sources": ["p4-ne-me-pfml-2026", "p4-ne-me-pfml-examples-2026"],
+      "scope": "Published 2026 per-worker Social Security base; federal collector owns the production cap."
+    },
+    {
+      "id": "nj-child-low",
+      "jurisdiction": "US-NJ",
+      "taxableIncome": 30000,
+      "creditPerChild": 1250,
+      "sources": ["p4-ne-fix-nj-child-law-2026"],
+      "estimated": false,
+      "derivation": "Enacted 2026 table in P.L.2026,c.26: qualifying child age5 or younger, taxable income30000."
+    },
+    {
+      "id": "nj-child-first-step",
+      "jurisdiction": "US-NJ",
+      "taxableIncome": 30001,
+      "creditPerChild": 1000,
+      "sources": ["p4-ne-fix-nj-child-law-2026"],
+      "estimated": false,
+      "derivation": "Enacted 2026 table in P.L.2026,c.26: first reduced band begins at taxable income30001."
+    },
+    {
+      "id": "vt-child-first-step",
+      "jurisdiction": "US-VT",
+      "adjustedGrossIncome": 126000,
+      "creditPerChild": 980,
+      "sources": ["p4-ne-vt-credit-instructions-2025", "p4-ne-vt-child-law"],
+      "scope": "Published 2025 phaseout table corroborated by current statute; apply to qualifying 2026 child age6 or younger."
+    },
+    {
+      "id": "pa-forgiveness-joint-partial",
+      "jurisdiction": "US-PA",
+      "filingStatus": "married-filing-jointly",
+      "dependentChildren": 2,
+      "eligibilityIncome": 34250,
+      "forgivenessPercent": 10,
+      "sources": ["p4-ne-pa-forgiveness"]
+    },
+    {
+      "id": "pa-forgiveness-parent-partial",
+      "jurisdiction": "US-PA",
+      "filingStatus": "head-of-household",
+      "dependentChildren": 2,
+      "eligibilityIncome": 27750,
+      "forgivenessPercent": 10,
+      "sources": ["p4-ne-pa-forgiveness"]
+    }
+  ]
+}

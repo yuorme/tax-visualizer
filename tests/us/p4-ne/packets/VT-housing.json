@@ -1,0 +1,30 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-VT",
+  "sources": {
+    "p4-ne-vt-acs-2025": {
+      "label": "ACS1 2025 Vermont housing E001",
+      "publisher": "US Census Bureau",
+      "vintage": "2025",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-ne-vt-acs-2025",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-vt-acs-2025.txt",
+      "sha256": "044057089f268b51c3c9e1ba465c636f95f947c987ac4ac098e9df13968ef6d5"
+    }
+  ],
+  "acs": {
+    "source": "p4-ne-vt-acs-2025",
+    "series": "acs1",
+    "ownerUniverse": "Owner-occupied housing units",
+    "B25077_001E": 359800,
+    "B25090_001E": 1214236300,
+    "B25082_001E": 87714311700,
+    "B25064_001E": 1338
+  }
+}

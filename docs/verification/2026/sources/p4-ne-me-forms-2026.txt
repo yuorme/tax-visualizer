@@ -1,0 +1,128 @@
+Title: Individual Income Tax Forms - 2026
+URL: https://www1.maine.gov/revenue/tax-return-forms/individual-income-tax-2026
+Fetched: 2026-12-02
+SHA-256 of the original: b47f2df9cd5f31bf40ab5b4888d759fdb7726f2e0ea7d0bda8eb729b81353d9c
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- Skip to top navigation
+- Skip to side navigation
+- Skip to content
+- Skip to footer
+
+[image: Maine Revenue Services logo]
+
+# Individual Income Tax Forms - 2026
+
+These are forms due in 2027 for income earned in 2026.
+
+## Individual Income Tax Return - Resident, Nonresident, or Part-year Resident
+
+FORM NUMBER | FORM TITLE | INSTRUCTIONS
+1040ME Form (PDF) | Individual Income Tax Return | 1040ME General Instructions (PDF)
+
+## Tax Credits
+
+FORM NUMBER | FORM TITLE | INSTRUCTIONS
+Schedule PTFC/STFC (PDF) | Property Tax Fairness Credit and Sales Tax Fairness Credit | Included
+Schedule A (PDF) | Adjustments to Tax / Child Care Credit Worksheet | See 1040ME General Instructions
+Worksheet for "Other" Tax Credits (PDF) | Other Tax Credits Worksheet Worksheet for Form 1040ME, Schedule A, lines 6 and 20 | Included
+Tax Credit Worksheets | Worksheets for Tax Credits Claimed on Form 1040ME, Schedule A | Included
+Minimum Tax Credit Worksheet (PDF) | Maine Minimum Tax Credit and Carryforward Worksheet for Form 1040ME, Schedule A, line 17 | Included
+
+## Schedules & Worksheets
+
+FORM NUMBER | FORM TITLE | INSTRUCTIONS
+Schedule 1A (PDF) | Income Addition Modifications | See 1040ME General Instructions
+Schedule 1S (PDF) | Income Subtraction Modifications | See 1040ME General Instructions
+Worksheet for "Other" Subtraction Modifications (PDF) | Worksheet for Form 1040ME, Schedule 1S, line 28 | Included
+Schedule ETM (PDF) | Enrolled Tribal Members in Maine - for Calculating Form 1040ME, Schedule 1A, line 9 and Schedule 1S, line 25 | Included
+Schedule 2 (PDF) | Itemized Deductions | Included
+Form 2210ME (PDF) | Underpayment of Estimated Tax Penalty Calculation | Included
+Form 2210ME Annualized (PDF) | Annualized Income Installment Worksheet for Form 2210ME | Included
+Schedule CP (PDF) | Voluntary Contributions and Park Pass Purchases | Included
+Schedule NR (PDF) | Schedule for Calculating the Nonresident Credit | Included
+Schedule NRH (PDF) | Schedule for Apportionment and for Calculating the Nonresident Credit | Included
+Worksheets A & B (PDF) | Residency Information Worksheet and Income Allocation Worksheet | Worksheet B Instructions (PDF)
+Worksheet C (PDF) | Employee Apportionment Worksheet | Included
+
+## Payment Vouchers
+
+FORM NUMBER | FORM TITLE | INSTRUCTIONS
+1040ES-ME (PDF) - Revised July 2026 | Estimated Payment Vouchers | Maine Tax Portal
+Worksheet for Phaseout of Itemized / Standard deductions (PDF) | Worksheet for Calculating Phaseout of Itemized / Standard Deductions | Included
+Worksheet for Phaseout of Personal Exemption Deduction Amount (PDF) | Worksheet for Calculating Phaseout of Personal Exemption Deduction | Included
+1040EXT-ME (PDF) | Extension Payment Voucher | Included
+1040ME-PV (PDF) | Payment voucher for electronically filed returns | Included
+
+## Other
+
+FORM NUMBER | FORM TITLE | INSTRUCTIONS
+Tax Rate Schedules (PDF) - Revised May 20, 2026 | Individual Income Tax Rate Schedules | Included
+Tax Tables (PDF) | Individual Income Tax Tables | Included
+
+### Other Years
+
+- 2027
+- 2026
+- 2025
+- 2024
+- 2023
+- 2022
+- 2021
+- 2020
+
+### Related Info
+
+- Individual Income Tax
+- Guidance Documents
+- Due Dates for Tax Forms & Applications
+- Tax Relief Credits and Programs
+
+To view PDF or Word documents, you will need the free document readers. Alternate formats can be requested via email.
+
+## Credit
+
+[image: InforME logo]
+
+Copyright © 2025
+All rights reserved.
+
+## Divisions
+
+- Income/Estate Tax
+- Office of Tax Policy
+- Property Tax
+- Sales/Use & Service Provider Tax
+- Compliance
+
+## Individual Tax Types
+
+- Estate Tax
+- Fiduciary Income Tax
+- Individual Income Tax
+- Real Estate Withholding
+
+## Business Tax Types
+
+- Corporate Income Tax
+- Employer Withholding
+- Pass-through Entity Withholding
+- Franchise Tax
+- Fuel Tax
+- Sales/Use & Service Provider Tax
+- Other Taxes
+
+## Support
+
+- Help
+- Accessibility
+- Policies
+- Privacy Policy
+
+### Other
+
+- Contact Us
+- MRS Privacy Policy
+- MRS on LinkedIn

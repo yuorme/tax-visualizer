@@ -1,0 +1,308 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-NJ",
+  "sources": {
+    "p4-ne-fix-county-pop2025": {
+      "label": "Census2025 Northeast state/county population selected columns",
+      "publisher": "US Census Bureau",
+      "vintage": "2025",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-ne-fix-census-local-tax": {
+      "label": "Census2024 state/local individual income tax totals, MA and NJ",
+      "publisher": "US Census Bureau",
+      "vintage": "2024 state/local finance, published2026",
+      "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2024/2024_Individual_Unit_Files.zip",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-ne-fix-nj-local-payroll-law": {
+      "label": "P.L. 2018, c.068 A4163 1R",
+      "publisher": "New Jersey Legislature",
+      "vintage": "2018 enacted, current authorization",
+      "url": "https://pub.njleg.state.nj.us/Bills/2018/PL18/68_.HTM",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-ne-fix-county-pop2025",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-fix-county-pop2025.txt",
+      "sha256": "11b93d31ec4eb53d3b8e30831453a6678cc0404ba1355b51dc194602144a4baa"
+    },
+    {
+      "source": "p4-ne-fix-census-local-tax",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-fix-census-local-tax.txt",
+      "sha256": "2ba9c07c4d7dbe7d4ecf0e44dfc52400dac9322ec708bdcc5812e9a2daf86b68"
+    },
+    {
+      "source": "p4-ne-fix-nj-local-payroll-law",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-fix-nj-local-payroll-law.txt",
+      "sha256": "23734e969571300fa2a5bdc65a63eb27c011449cb776bbb5f6311094e683f384"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-ne-fix-census-local-tax"
+  },
+  "populationSource": "p4-ne-fix-county-pop2025",
+  "statePopulation": 9548215,
+  "counties": [
+    {
+      "id": "nj-county-001",
+      "residents": 278657,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-001",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-003",
+      "residents": 977026,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-003",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-005",
+      "residents": 481439,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-005",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-007",
+      "residents": 535799,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-007",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-009",
+      "residents": 93390,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-009",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-011",
+      "residents": 157148,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-011",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-013",
+      "residents": 896379,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-013",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-015",
+      "residents": 312638,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-015",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-017",
+      "residents": 735033,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-017",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-019",
+      "residents": 131781,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-019",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-021",
+      "residents": 399289,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-021",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-023",
+      "residents": 883335,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-023",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-025",
+      "residents": 651035,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-025",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-027",
+      "residents": 524251,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-027",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-029",
+      "residents": 673746,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-029",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-031",
+      "residents": 531624,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-031",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-033",
+      "residents": 66280,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-033",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-035",
+      "residents": 356486,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-035",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-037",
+      "residents": 148063,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-037",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-039",
+      "residents": 601863,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-039",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    },
+    {
+      "id": "nj-county-041",
+      "residents": 112953,
+      "places": [],
+      "areas": [
+        {
+          "id": "nj-untaxed-041",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-fix-census-local-tax"
+        }
+      ]
+    }
+  ],
+  "levies": []
+}

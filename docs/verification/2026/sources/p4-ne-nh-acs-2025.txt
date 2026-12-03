@@ -1,0 +1,24 @@
+Publisher: US Census Bureau
+Vintage: 2025 ACS1
+Retrieved: 2026-12-02
+Extraction: state rows, E001 estimates, from downloadable summary files; no API key.
+
+URL: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25077.dat
+SHA-256 of publisher response text (UTF-8): 7ab895b182348af2e79cb31e45717be5fdcc38ab1e1ad959cb4e0e7e9393b772
+GEO_ID|B25077_E001|B25077_M001
+0400000US33|487100|8193
+
+URL: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+SHA-256 of publisher response text (UTF-8): de416cf2b861cfe14e30ce1278a87d813fa30693450d7f6415e8e1b555a5ecd0
+GEO_ID|B25090_E001|B25090_M001|B25090_E002|B25090_M002|B25090_E003|B25090_M003
+0400000US33|3070737400|68279962|1889221100|67628359|1181516300|49008847
+
+URL: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25082.dat
+SHA-256 of publisher response text (UTF-8): 4db69c6f29eee4d7fe117c5c9dc054be8c1bf7f64cfb6ab29c8a6065b0b9a3c7
+GEO_ID|B25082_E001|B25082_M001|B25082_E002|B25082_M002|B25082_E003|B25082_M003
+0400000US33|224819817900|7231594676|133067284500|4882523543|91752533400|6551269761
+
+URL: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25064.dat
+SHA-256 of publisher response text (UTF-8): 64d6cb88fb9760c558f4255e27e722cf2fccd3b901a062a7155849f460627886
+GEO_ID|B25064_E001|B25064_M001
+0400000US33|1742|39

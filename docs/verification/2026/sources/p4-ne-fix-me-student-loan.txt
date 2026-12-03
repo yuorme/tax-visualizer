@@ -1,0 +1,193 @@
+Title: Student Loan Repayment Tax Credit (SLRTC) FAQ
+URL: https://www1.maine.gov/revenue/faq/student-loan-repayment-tax-credit
+Fetched: 2026-12-02
+SHA-256 of the original: e3c31a8f1a12e92927f5d5dcdd92ce80647071eb81fe4cf1d4d86b9deff41690
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- Skip to top navigation
+- Skip to side navigation
+- Skip to content
+- Skip to footer
+
+[image: Maine Revenue Services logo]
+
+# Student Loan Repayment Tax Credit (SLRTC) FAQ
+
+- Who is a qualified individual that can claim the SLRTC?
+- What are the earned income requirements for claiming the SLRTC?
+- What are eligible education loan payments?
+- How much is the SLRTC?
+- I am a qualified individual. Can I claim the SLRTC for loan amounts paid by others on my behalf?
+- I have made loan payments on behalf of another person who is also a qualifying individual. Can I claim the SLRTC?
+- I made education loan payments that have been refunded by the lender. Can I claim the SLRTC for the refunded payments?
+- Can I claim the SLRTC for loan amounts that I paid even though my employer reimbursed me for the payments?
+- I have obtained more than one associate, bachelor’s, and/or graduate degree. Can I claim the SLRTC for each degree?
+- During the tax year, my education loans were in deferment or forbearance status. However, I have continued to pay my student loans during this time. Can I still claim the SLRTC for these payments?
+- My educational loans are consolidated/refinanced with other debt. Do I qualify for the SLRTC?
+- I am claiming the SLRTC for the first time. What information do I need to provide with my tax return?
+
+1. Who is a qualified individual that can claim the SLRTC?
+
+The SLRTC is available to qualified individuals. A qualified individual is a Maine resident who:
+
+- has obtained an associate, bachelor’s, or graduate degree after 2007 from an accredited Maine or non-Maine community college, college, or university;
+- has a certain amount of earned income during the tax year; and
+- files a Maine individual income tax return.
+
+To qualify for the credit, the resident individual must make eligible education loan payments directly to the lender during the tax year.
+
+Married taxpayers filing jointly: If both spouses are qualified individuals, both may claim the credit based on their earned income and eligible education loan payments made directly to the lender. Each spouse must complete a separate worksheet to claim the credit.
+
+Revised: March 19, 2026
+
+Back to top
+
+2. What are the earned income requirements for claiming the SLRTC?
+
+To qualify for the credit, you must have earned income during the tax year that is at least the state minimum wage as determined on January 1st of the taxable year, multiplied by 936 hours. For tax years beginning in 2025, this amount is $13,712.
+
+Earned income includes wages, salaries, tips, and other employee compensation, but only if the amounts are includible in gross income for the taxable year.
+
+If you are a self-employed individual, include the net earnings from self-employment for the taxable year determined with regard to the deduction for one-half of self-employment taxes.
+
+Revised: March 19, 2026
+
+Back to top
+
+3. What are eligible education loan payments?
+
+Eligible education loan payments include loan payments paid by a qualified individual directly to the lender with respect to loans that are part of the qualified individual’s financial aid package during the part of the tax year that the qualified individual is a Maine resident.
+
+The financial aid package includes financial aid obtained by the qualified individual for attendance at an accredited community college, college, or university to obtain an associate, bachelor’s, or graduate degree after 2007. Loans must be in the name of the qualifying individual.
+
+The financial aid package may include private loans. However, the following loans do not qualify for the credit:
+
+- loans obtained from a person related to the qualified individual;
+- loans obtained from any qualified employer plan; or
+- any loan made under a contract purchased under a qualified employer plan.
+
+Back to top
+
+4. How much is the SLRTC?
+
+The refundable credit is equal to:
+
+- the eligible education loan payments paid by the qualified individual directly to the lender with respect to loans that are part of the qualified individual’s financial aid package during the tax year; plus
+- the amount of unused Educational Opportunity Tax Credit (EOTC) amounts carried forward from prior tax years that does not exceed the 10-year carryforward limit.
+
+The credit is limited to $2,500 annually*, up to $25,000 lifetime, per taxpayer.
+
+*If eligible, up to $3,500 may be claimed in tax years 2022 or 2023 related to loans acquired to obtain a bachelor's or associate degree in science, technology, engineering, or mathematics in 2019, 2020, or 2021. See the tax credit worksheets applicable to tax years 2022 and 2023 for more information on the one-time exception.
+
+Revised: March 19, 2026
+
+Back to top
+
+5. I am a qualified individual. Can I claim the SLRTC for loan amounts paid by others on my behalf?
+
+No. You may only include eligible education loan payments you made directly to the lender. You cannot claim payments that were made to your lender by another individual, even if you advance or reimburse that individual for the payments. Loans must be in the name of the qualifying individual to be considered eligible loans.
+
+Back to top
+
+6. I have made loan payments on behalf of another person who is also a qualifying individual. Can I claim the SLRTC?
+
+No. You may not claim the SLRTC for loan payments you paid on behalf of another individual.
+
+Back to top
+
+7. I made education loan payments that have been refunded by the lender. Can I claim the SLRTC for the refunded payments?
+
+No. Payments that are refunded by the lender are not considered to have been paid for purposes of the SLRTC. If you have filed a Maine individual income tax return and claimed the SLRTC based on education loan payments that have been refunded, you must file an amended Maine individual income tax return to reduce the amount of the credit claimed.
+
+Back to top
+
+8. Can I claim the SLRTC for loan amounts that I paid even though my employer reimbursed me for the payments?
+
+Yes. You can claim the SLRTC for eligible education loan payments that you paid directly to the lender. However, you cannot claim the SLRTC based on any loan amount that your employer paid directly to the lender on your behalf.
+
+Note that your employer will most likely include the amounts reimbursed to you in your taxable income in box 1 of your Form W-2.
+
+Revised: March 19, 2026
+
+Back to top
+
+9. I have obtained more than one associate, bachelor’s, and/or graduate degree. Can I claim the SLRTC for each degree?
+
+You may include in the SLRTC all loan payments you made directly to the lender during the taxable year on all eligible education loans for any eligible degree you obtained, subject to the annual and lifetime limitations.
+
+Back to top
+
+10. During the tax year, my education loans were in deferment or forbearance status. However, I have continued to pay my student loans during this time. Can I still claim the SLRTC for these payments?
+
+Yes. You can claim the credit for eligible education loan payments you paid directly to the lender during the tax year. The SLRTC is not limited to loan payment amounts due.
+
+Back to top
+
+11. My educational loans are consolidated/refinanced with other debt. Do I qualify for the SLRTC?
+
+Payments made on a consolidated or refinanced eligible education loan qualify for the credit to the extent that the consolidated or refinanced loan remains separate from any other type of debt incurred, except for other educational loans.
+
+Revised: March 19, 2026
+
+Back to top
+
+12. I am claiming the SLRTC for the first time. What information do I need to provide with my tax return?
+
+If this is the first year you are claiming the SLRTC, and the documentation has not been previously provided, you must include with your completed Maine individual income tax return (Form 1040ME) and Student Loan Repayment Tax Credit Worksheet:
+
+- a complete copy of your college transcript;
+- documentation that the educational loans qualify for the SLRTC; and
+- documentation showing the actual student loan payments you paid directly to the lender during the tax year.
+
+Maine Revenue Services may request additional documentation supporting your claim.
+
+Revised: March 19, 2026
+
+Back to top
+
+## Credit
+
+[image: InforME logo]
+
+Copyright © 2025
+All rights reserved.
+
+## Divisions
+
+- Income/Estate Tax
+- Office of Tax Policy
+- Property Tax
+- Sales/Use & Service Provider Tax
+- Compliance
+
+## Individual Tax Types
+
+- Estate Tax
+- Fiduciary Income Tax
+- Individual Income Tax
+- Real Estate Withholding
+
+## Business Tax Types
+
+- Corporate Income Tax
+- Employer Withholding
+- Pass-through Entity Withholding
+- Franchise Tax
+- Fuel Tax
+- Sales/Use & Service Provider Tax
+- Other Taxes
+
+## Support
+
+- Help
+- Accessibility
+- Policies
+- Privacy Policy
+
+### Other
+
+- Contact Us
+- MRS Privacy Policy
+- MRS on LinkedIn

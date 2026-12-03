@@ -1,0 +1,727 @@
+Title: Personal income tax: Tax expenditure estimates
+URL: https://www.tax.ny.gov/data/stats/ter/fiscal-year27/personal-income-tax.htm
+Fetched: 2026-12-02
+SHA-256 of the original: b02bc119633ee1d8c5e43cdcbaf05b1f26dc192197566f855e0223935cc6efbc
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Personal income tax: Tax expenditure estimates
+
+## Personal income tax: Tax expenditure estimates
+
+This section provides revenue estimates of New York State personal income tax expenditures for the 2026 tax year. Tax expenditures are first estimated for the 2023 tax year (the latest year for which historical tax data are available) and then projected to the 2026 tax year. This section also provides historical estimates from 2019 through 2023 for comparison. Table 1 lists the income tax provisions for which estimates exist, and the estimates themselves. To provide some perspective, it also shows total personal income tax liability for the 2023 tax year. The data used to generate the estimates do not include late-filed-returns, audited returns, or fiduciary returns because no contemporaneous data exist to make the estimates.
+
+In 2025, New York State mailed over 8.2 million inflation refund checks totaling over $2 billion. Because this is a one-time program, this figure is not included in Table 1.
+
+### Description of tax
+
+The calculation of the New York State personal income tax starts with the federal definition of adjusted gross income. The Internal Revenue Code permits certain exclusions and adjustments in arriving at federal adjusted gross income. New York allows several state specific subtraction modifications and requires certain addition modifications in arriving at New York adjusted gross income. Taxpayers can then reduce their New York adjusted gross income by subtracting the higher of the New York standard deduction or New York itemized deductions. New York itemized deductions generally conform to federal itemized deductions as they existed prior to enactment of Public Law 115-97; however, certain modifications, such as an add-back for income taxes, apply. In addition, an overall New York State deduction limitation applies to upper-income taxpayers. New York taxpayers may also subtract from New York adjusted gross income a $1,000 exemption for each dependent, not including the taxpayer and spouse. After computing taxable income, taxpayers apply a marginal tax rate schedule to compute their tax before credit amount. Eligible refundable and/or nonrefundable credits are then subtracted to determine final New York liability. The chart below shows the calculation from federal adjusted gross income to final New York liability.
+
+[image: Graphic showing how New York tax liability is calculated]
+
+Federal adjusted gross income undergoes New York modifications, resulting in New York adjusted gross income. The New York adjusted gross income branches off into standard deduction and itemed deductions. Both paths lead to dependent exemptions. This leads to New York taxable income, which undergoes a tax table computation. The tax table computation results in a tax liability before credits. Refundable and nonrefundable credits are applied, which results in a New York liability after credits.
+
+Major features of the recent New York State income tax rates are as follows:
+
+- For tax years 2018 through 2023, rate reductions were phased in for middle-class taxpayers. Fully phased in, taxpayers with taxable incomes between $13,900 and $80,650 ($27,900 and $161,550 for joint filers) saw their rates reduced to 5.50 percent and those with taxable incomes between $80,650 and $215,400 ($161,500 and $323,200 for joint filers) saw their rates reduced to 6.00 percent.
+- Beginning with the 2026 tax year, an additional 0.2 percentage point rate reduction will be phased in over two years for all taxpayers with taxable income up to $215,400 ($323,200 for joint filers). The reduction will be fully phased in by tax year 2027 and is permanent for all tax years thereafter.
+- For tax years 2021 through 2032, the top 8.82 marginal tax rate is replaced with three new rates and brackets as follows:
+
+- 9.65 percent on income between $1,077,550 and $5 million ($2,155,350 and $5 million for joint filers),
+- 10.30 percent on income between $5 million and $25 million (all filers), and
+- 10.90 percent on income over $25 million (all filers)
+
+- For tax years 2033 and after, the top rate reverts to 8.82 percent on income over $1,077,550 ($2,155,350 for joint filers).
+- If New York adjusted gross income exceeds $107,650, taxpayers must also compute a supplemental tax that recaptures the tax benefit that results from income in the lower brackets being taxed at rates lower than a taxpayer’s top marginal rate.
+
+The State personal income tax was originally enacted in 1919, but the present system of federal conformity with respect to income and deductions did not begin until 1960. Therefore, the report uses 1960 as the effective date for the provisions existing since the reorganization of the State’s income tax. Many provisions have been amended since their enactment; however, this report does not provide a detailed legislative history of each item covering the entire intervening time frame.
+
+The descriptive paragraph on each income tax expenditure summarizes the provision as it appears in the Tax Law in effect as of January 1, 2026. The listing includes some provisions that were repealed or allowed to sunset prior to 2026 to provide a complete history of the expenditure. Only tax credits specific to the personal income tax are described here. Descriptions of tax credits available under multiple tax articles are contained in the Cross-article tax credits section of the report.
+
+Repealed tax expenditures are removed from the report in the year following the publication of a complete history of the expenditure.
+
+### Data sources
+
+The primary source of data used in this section is:
+
+2023 Personal Income Tax Population Study File—A data file based on 10.8 million personal income tax returns filed with the New York State Department of Taxation and Finance. The file includes micro data pertaining to full-year resident, part-year resident, and nonresident tax returns filed in 2024 for tax year 2023. The file represents the latest settled information as processed by the department’s tax return system and is verified to ensure accuracy and reliability. These data are used in conjunction with a Personal Income Tax Simulation Model, a set of complex computer programs that simulate the various features of the Tax Law and variations thereof for the years being estimated.
+
+### Methodology
+
+For estimating tax expenditures in 2026, components of income, modifications, and itemized deductions on the 2023 population return file are extrapolated to 2026 levels using growth assumptions based on the economic forecast provided by the New York State Division of the Budget during December of 2025. This data file is then used with the Personal Income Tax Simulation Model revised to simulate 2026 Tax Law.
+
+For the best viewing experience in mobile, choose Open in new tab for printing
+
+Table 1: 2026 personal income tax expenditure estimates (in millions of dollars)
+(2023 total personal income tax liability = $50,927 Million)
+Tax item | 2019 | 2020 | 2021 | 2022 | 2023 | Forecast 2026 | Reliability level
+New York modifications
+1. Pension/annuity exclusion | 852.7 | 726.4 | 900.8 | 896.3 | 897.4 | 1,055.0 | 1
+2. Exclusion of Social Security and Tier I railroad retirement benefits (taxable Social Security for federal purposes but New York exempt) | 1,233.9 | 1,241.7 | 1,397.2 | 1,461.5 | 1,656.8 | 2,015.0 | 1
+3. Exclusion of interest on U.S. obligations | 291.3 | 164.9 | 113.5 | 269.2 | 673.1 | 596.0 | 1
+4. Exclusion of pensions, annuities, interest, and lump sum payments received by New York State and municipal retirees | 1,128.6 | 1,134.7 | 1,245.4 | 1,271.3 | 1,292.7 | 1,466.0 | 1
+5. Exclusion of pensions, annuities, interest, and lump sum payments by federal retirement systems | 216.2 | 217.4 | 238.6 | 243.6 | 244.2 | 279.0 | 1
+6. Disability income exclusion | N/A | N/A | N/A | N/A | N/A | N/A | 5
+7. Exclusion of interest or dividends on obligations or securities of a U.S. agency | N/A | N/A | N/A | N/A | N/A | N/A | 5
+8. Exclusion of interest or dividend income on obligations or securities taxable for federal purposes but exempt for New York tax purposes | N/A | N/A | N/A | N/A | N/A | N/A | 5
+9. Exclusion of accelerated death benefits and viatical settlements | * | * | * | * | * | * | 2
+10. Exclusion for contributions to New York State College Choice Tuition Savings Program | 83.3 | 82.5 | 91.5 | 87.3 | 90.8 | 98.0 | 1
+11. Deferral of gain from sale of qualified emerging technology investments | * | * | * | * | * | * | 2
+12. Exclusion of payments to victims of Nazi persecution | * | * | * | * | * | * | 2
+13. Compensation for Members of an Organized Militia | * | * | * | * | * | * | 2
+14. Exclusion for living human organ donors | * | * | * | * | * | -- | 2
+15. Exclusion of compensation for service in a combat zone for members of the armed services | * | * | * | * | * | * | 2
+16. Exclusion of small business and/or farm income | 0.9 | 0.8 | 2.6 | 10.7 | 11.7 | 12.0 | 2
+17. Exclusion of income attributable to the New York State Business Incubator and Innovation Hot Spot Support Act | 0.4 | 0.4 | 0.3 | 0.4 | 0.5 | 0.5 | 2
+18. Exclusion of wages received from an employer located in START-UP New York area | 6.2 | 7.4 | 10.1 | 11.0 | 9.9 | 10.0 | 2
+19. Exclusion of service award for volunteer firefighters and ambulance workers | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.5 | 2
+20. Exclusion of moving expenses and moving expense reimbursements | 1.2 | 0.8 | 1.0 | 1.3 | 1.3 | 1.0 | 2
+21. New York’s COVID-19 pandemic small business recovery grants | -- | -- | 2.6 | 1.5 | -- | -- | 2
+22. Deduction for commercial cannabis activity | -- | -- | -- | 0.7 | 0.3 | 1.0 | 2
+New York itemized deductions and exemptions
+23. Value of standard deductions for those returns with itemized deductions in excess of standard deduction | 1,298.9 | 1,203.2 | 1,190.1 | 1,193.1 | 1,199.5 | 1,189.0 | 1
+24. Itemized deductions
+a. Medical/dental deduction | 102.3 | 91.0 | 97.6 | 102.6 | 104.5 | 120.0 | 1
+b. Interest deduction | 698.2 | 614.4 | 561.0 | 580.8 | 654.6 | 611.0 | 1
+c. Charitable contribution deduction | 613.6 | 672.9 | 883.7 | 688.6 | 726.6 | 732.0 | 1
+d. Casualty/theft deduction | 0.6 | 0.5 | 1.4 | 1.4 | 1.1 | 1.0 | 1
+e. Taxes paid deduction | 704.8 | 664.4 | 638.9 | 653.9 | 677.9 | 638.0 | 1
+f. Miscellaneous deductions subject to 2 Percent of AGI limitation | 119.7 | 104.5 | 100.2 | 112.9 | 104.3 | 97.0 | 1
+g. Other miscellaneous deductions | 36.7 | 23.0 | 42.7 | 47.1 | 48.0 | 46.0 | 1
+h. Union dues deduction | N/A | N/A | N/A | N/A | N/A | N/A | 1
+25. Dependent exemptions | 281.6 | 269.2 | 268.3 | 261.9 | 258.7 | 264.0 | 1
+New York credits
+26. Household credit | 85.3 | 83.3 | 83.2 | 71.1 | 67.7 | 63.0 | 1
+27. Earned income credit | 979.0 | 772.3 | 728.5 | 923.1 | 1,011.0 | 1,180.0 | 1
+28. Real property tax credit (circuit breaker) | 18.6 | 18.7 | 17.2 | 17.9 | 16.9 | 29.0 | 1
+29. Child and dependent care credit | 169.2 | 107.4 | 119.4 | 115.8 | 110.1 | 110.0 | 1
+30. Accumulation distribution credit 2 | 0.1 | 0.1 | 0.1 | 0.2 | 0.3 | 0.3 | 1
+31. Solar energy system equipment credit 2 | 52.8 | 45.4 | 54.5 | 74.4 | 76.2 | 77.5 | 1
+32. College tuition credit 3 | 192.2 | 174.6 | 169.9 | 166.3 | 156.9 | 157.0 | 1
+33. Nursing home assessment tax credit | 20.1 | 17.9 | 16.6 | 18.1 | 19.3 | 18.5 | 1
+34. Empire State child credit 4 | 612.9 | 597.5 | 545.6 | 555.4 | 694.1 | 1,546.9 | 1
+35. Enhanced state earned income tax credit for certain non-custodial parents | 1.9 | 1.2 | 0.7 | 0.9 | 1.0 | 1.0 | 1
+36. Volunteer firefighters and ambulance workers credit | 15.5 | 15.2 | 14.9 | 14.8 | 14.6 | 14.5 | 1
+37. Historic homeownership rehabilitation credit | 3.6 | 3.0 | 4.1 | 4.9 | 6.7 | 9.0 | 1
+38. STAR credit for homeowners | 478.3 | 579.6 | 659.1 | 760.4 | 788.8 | 1,036.6 | 4
+39. STAR credit for New York City residents | 723.8 | 743.7 | 735.8 | 741.9 | 770.2 | 814.5 | 4
+40. Employer compensation expense program wage credit | 0.8 | 2.5 | 9.7 | 5.0 | 11.2 | 18.0 | 1
+41. Pass-through entity tax credit 5 | -- | -- | 11,971.1 | 13,398.0 | 12,439.6 | 16,643.0 | 1
+42. Geothermal energy systems credit | -- | -- | -- | 1.8 | 4.0 | 10.0 | 1
+43. Real property tax relief credit | -- | -- | 49.6 | 62.3 | 75.9 | -- | 1
+44. Organ donation credit 1 | -- | -- | -- | -- | -- | 1.0 | 1
+Cross-article credits
+1. Investment tax credit and employment incentive credit 2 | 29.5 | 32.8 | 45.2 | 66.6 | 200.1 | 225.0 | 1
+2. Investment tax credit for the financial services industry 2 | * | * | 0.0 | 0.0 | 0.0 | * | 1
+3. Special additional mortgage recording tax credit 2 | 13.0 | 9.1 | 11.8 | 14.6 | 8.7 | 11.5 | 1
+4. Empire Zone, Qualified Empire Zone Enterprise, and zone equivalent areas tax credit 2
+a. Empire Zone investment tax credit and employment incentive credit | 2.3 | 1.9 | 5.9 | 2.9 | 2.0 | 3.0 | 1
+b. Empire Zone/zone equivalent areas wage tax credit | 2.1 | 1.5 | 2.2 | 1.3 | 1.3 | 1.5 | 1
+c. Empire Zone capital credit | 0.1 | * | * | * | * | * | 1
+d. Qualified Empire Zone Enterprise real property tax credit | 1.6 | 0.5 | 0.4 | 0.2 | 0.2 | 0.5 | 1
+e. Qualified Empire Zone Enterprise tax reduction credit | 1.5 | 0.3 | * | 0.1 | 0.2 | * | 1
+5. Farmers’ school tax credit | 43.0 | 43.0 | 41.7 | 40.2 | 38.9 | 39.0 | 1
+6. Credit for employment of persons with disabilities 2 | * | * | 0.7 | * | * | * | 1
+7. Qualified emerging technology company credits 2
+a. Qualified emerging technology company capital tax credit | 1.4 | 1.5 | 1.0 | 0.8 | 0.4 | 0.8 | 1
+b. Qualified emerging technology company employment credit | 0.3 | 0.1 | * | 0.2 | 0.3 | 0.2 | 1
+8. Low-income housing credit 2 | * | * | * | * | * | * | 1
+9. Credit for purchase of an automated external defibrillator 2 | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0.2 | 1
+10. Green building credit 2 | * | 0.0 | * | * | * | * | 1
+11. Long-term care insurance credit 2 | 94.0 | 60.7 | 73.6 | 60.6 | 58.8 | 61.0 | 1
+12. Empire State film and commercial production credits
+a. Empire State film production credit 2 | 10.2 | 3.7 | 5.7 | 11.0 | 3.1 | 16.0 | 1
+b. Empire State film post-production credit | 0.6 | 0.1 | 0.2 | 0.4 | * | 1.0 | 1
+c. Empire State commercial production credit | 0.0 | * | 2.0 | 0.5 | 2.5 | 5.0 | 1
+d. Empire State independent film production credit | -- | -- | -- | -- | -- | 10.0 | 4
+13. Security training tax credit 2 | * | 0.1 | * | * | * | * | 1
+14. Brownfields tax credits | 11.0 | 10.2 | 35.0 | 23.9 | 33.3 | 31.0 | 1
+a. Brownfield redevelopment tax credit | 10.6 | 9.9 | 34.4 | 23.7 | 33.0 | 30.5 | 1
+b. Remediated brownfield credit for real property taxes | 0.4 | 0.3 | 0.6 | 0.2 | 0.3 | 0.5 | 1
+c. Environmental remediation insurance credit | 0.0 | 0.0 | 0.0 | * | 0.0 | * | 1
+15. Land conservation easement credit | 1.8 | 1.9 | 1.9 | 2.1 | 2.2 | 2.0 | 1
+16. Clean heating fuel credit | 3.9 | 3.6 | 4.5 | 4.6 | 4.7 | 5.0 | 1
+17. Rehabilitation of historic properties credit | 14.5 | 11.0 | 15.7 | 14.9 | 14.4 | 16.0 | 1
+18. Excelsior Jobs Program tax credits | 2.5 | 2.0 | 3.1 | 2.8 | 2.9 | 30.0 | 1
+19. Credit for companies who provide transportation to individuals with disabilities | 1.5 | 0.3 | 0.7 | 0.9 | 0.8 | 1.0 | 1
+20. Economic Transformation and Facility Redevelopment Program tax credit | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | * | 1
+21. New York Youth Jobs Program tax credit | 20.6 | 19.5 | 28.1 | 31.5 | 30.1 | 20.0 | 1
+22. Empire State Jobs Retention Program credit | 0.6 | 0.7 | 0.4 | 0.9 | 0.6 | 5.0 | 1
+23. Alcoholic beverage production credit (beer production credit) | 1.4 | 1.4 | 1.7 | 1.6 | 3.5 | 5.0 | 1
+24. Alternative fuels and electric vehicle recharging property credit | 0.2 | 0.2 | 0.6 | 1.2 | 1.6 | 1.0 | 1
+25. START-UP NY tax elimination credit | 0.3 | 0.8 | 12.6 | 0.5 | 1.2 | 2.0 | 1
+26. Credit for the excise tax on telecommunication services paid by START-UP NY businesses | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | * | 1
+27. Real property tax relief credit for manufacturing | 9.5 | 10.2 | 10.6 | 10.8 | 11.2 | 11.0 | 1
+28. Hire a vet credit 1 | * | * | * | 0.1 | 0.3 | 0.5 | 1
+29. Musical and theatrical production credit | * | 0.0 | 0.0 | * | * | 2.0 | 1
+30. Workers with disabilities tax credit | * | * | * | * | 0.0 | 1.0 | 1
+31. Employee training incentive credit | 0.0 | 0.0 | * | * | * | 3.0 | 1
+32. Farm workforce retention credit | 7.8 | 6.4 | 9.8 | 20.3 | 21.0 | 21.0 | 1
+33. Empire State apprenticeship tax credit | 0.1 | 0.1 | 0.2 | 0.1 | 0.2 | 3.0 | 1
+34. Life sciences research and development tax credit | 0.0 | 0.3 | 0.1 | * | * | 1.0 | 1
+35. Farm donations to food pantries credit | 0.1 | 0.2 | 0.1 | 0.2 | 0.2 | 0.2 | 1
+36. Employer provided child care credit | -- | 0.2 | 0.4 | 0.4 | 1.1 | 1.0 | 1
+37. Recovery tax credit | -- | * | 0.4 | 0.2 | 0.3 | 1.5 | 1
+38. Restaurant return-to-work tax credit | -- | -- | 4.6 | -- | -- | -- | 1
+39. New York City musical and theatrical production tax credit | -- | -- | 0.0 | 8.9 | 2.7 | 10.0 | 1
+40. Covid-19 capital costs tax credit | -- | -- | -- | 2.5 | 11.8 | -- | 1
+41. Grade number 6 heating oil conversion tax credit | -- | -- | -- | 0.0 | 0.0 | -- | 1
+42. Farm employer overtime credit | -- | -- | -- | -- | -- | 52.0 | 4
+43. Additional restaurant return-to-work tax credit | -- | -- | -- | 0.8 | 0.0 | -- | 1
+44. Empire State digital gaming media production tax credit | -- | -- | -- | -- | 0.0 | 2.5 | 1
+45. Child care creation and expansion credit | -- | -- | -- | -- | * | -- | 1
+46. Newspaper and Broadcast Media Jobs Program credit | -- | -- | -- | -- | -- | 5.0 | 4
+47. Commercial security tax credit | -- | -- | -- | -- | -- | 2.0 | 4
+48. Semiconductor manufacturing workforce training program tax credit 1 | -- | -- | -- | -- | -- | 1.0 | 4
+49. Semiconductor research and development tax credit 1 | -- | -- | -- | -- | -- | * | 4
+
+- A new tax expenditure item or a revision of the methodology or revisions in the data sources resulted in an estimate that better reflects the tax expenditure value.
+- Credit estimates include nonrefundable amounts used to reduce current year tax liability. Figure also includes refundable amounts where applicable.
+- Estimate includes value of itemized deduction and credit.
+- In 2024, a total of $306 million was issued for the one-time payment of the Additional New York State Child Credit payments that is not reflected in this table.
+- Includes credit claims filed with IT-205
+
+Legend
+* | Less than $0.1 million.
+-- | The tax expenditure was not applicable for these years.
+N/A | No data available.
+
+### New York modifications
+
+The New York adjusted gross income of a resident or nonresident individual is defined as federal adjusted gross income with modifications as specified by New York Tax Law, Article 22, § 612.
+
+#### 1. Pension/annuity exclusion
+
+Citation: Tax Law § 612(c)(3-a)
+
+Effective date: Effective for taxable years beginning on or after January 1, 1982
+
+Description: Taxpayers aged 59 ½ and over may exclude from New York adjusted gross income pensions and annuities, to the extent included in federal adjusted gross income, but not in excess of $20,000 ($20,000 each for two married pensioners or annuitants filing jointly).
+
+#### 2. Exclusion of Social Security and Tier 1 railroad retirement benefits (Taxable Social Security for federal purposes but New York exempt)
+
+Citation: Tax Law § 612(c)(3-c)
+
+Effective date: Effective for taxable years beginning after December 31, 1983
+
+Description: Taxpayers may exclude from New York adjusted gross income Social Security and Tier 1 railroad retirement benefits, to the extent included in federal adjusted gross income.
+
+#### 3. Exclusion of interest on U.S. obligations
+
+Citation: Tax Law § 612(c)(1)
+
+Effective date: Effective for taxable years beginning on or after January 1, 1960
+
+Description: Taxpayers may exclude from New York adjusted gross income interest income on obligations of the United States and its possessions, to the extent included in federal adjusted gross income. Federal law prohibits New York from taxing this item.
+
+#### 4. Exclusion of pensions, annuities, interest, and lump sum payments received by New York State and municipal retirees
+
+Citation: Tax Law § 612(c)(3)(i)
+
+Effective date: Effective for taxable years beginning on or after January 1, 1960
+
+Description: Retirement payments received by officers and employees (or their beneficiaries) of New York State and its municipalities (including corporations and authorities), to the extent includable in federal adjusted gross income, may be subtracted in computing New York adjusted gross income. The state Constitution prohibits taxation of this income.
+
+#### 5. Exclusion of pensions, annuities, interest, and lump sum payments by federal retirement systems
+
+Citation: Tax Law § 612(c)(3)(ii)
+
+Effective date: Effective for tax years beginning on or after January 1, 1989
+
+Description: Payments received by officers and employees (and their beneficiaries) from federal retirement systems to the extent includable in federal adjusted gross income, may be subtracted in determining New York adjusted gross income. A 1989 U.S. Supreme Court ruling (Davis v. Michigan Department of Treasury) mandated that states must provide equal tax treatment for federal and state/local pensions.
+
+#### 6. Disability income exclusion
+
+Citation: Tax Law § 612(c)(3-b)
+
+Effective date: Effective for taxable years beginning after December 31, 1983
+
+Description: A taxpayer may subtract up to $5,200 of disability income included in federal adjusted gross income, to the extent that such income would have been excluded from federal gross income prior to January 1, 1984, under the repealed provisions of Internal Revenue Code § 105(d). The total exclusion for disability and pension and annuity income may not exceed $20,000. The exclusion is reduced by the amount that the taxpayer’s adjusted gross income exceeds $15,000.
+
+#### 7. Exclusion of interest or dividends on obligations or securities of a U.S. agency
+
+Citation: Tax Law § 612(c)(2)
+
+Effective date: Effective for taxable years on or after January 1, 1960
+
+Description: Taxpayers may subtract from federal adjusted gross income, interest or dividend income on obligations or securities of a U.S. agency, to the extent that such income has been included in federal adjusted gross income. Federal law prohibits New York from taxing this income.
+
+#### 8. Exclusion of interest or dividend income on obligations or securities taxable for federal purposes but exempt for New York Tax purposes
+
+Citation: Tax Law § 612(c)(6)
+
+Effective date: Effective for taxable years beginning on or after January 1, 1960
+
+Description: The taxpayer may subtract from federal adjusted gross income interest or dividend income on obligations or securities, to the extent that such income is exempt for New York income tax purposes under New York law but is subject to federal income tax.
+
+#### 9. Exclusion of accelerated death benefits and viatical settlements
+
+Citation: Tax Law § 612(c)(30)
+
+Effective date: Effective for taxable years beginning on or after January 1, 1991, for death benefits and for payments received on or after July 27, 1994, on viatical settlements.
+
+Description: Taxpayers may subtract from federal adjusted gross income accelerated payments of part or all of the death benefit or special surrender value of a life insurance policy as a result of certain diagnoses (for example, terminal illnesses), specified in the Insurance Law. Also, taxpayers may subtract the amount received from a viatical settlement company from the sale of a life insurance policy. Persons with catastrophic or life-threatening illnesses are eligible for this subtraction when they sell such policies to a viatical settlement company licensed by the New York State Department of Financial Services.
+
+#### 10. Exclusion for contributions to New York State College Choice Tuition Savings Program
+
+Citation: Tax Law § 612(c)(32)
+
+Effective date: Effective for taxable years beginning after December 31, 1997
+
+Description: Taxpayers may subtract from federal adjusted gross income up to $5,000 per year ($10,000 for married couples filing jointly) of contributions to family tuition accounts, as defined in Education Law Article 14-A to the extent not deductible or eligible for credit for federal tax purposes. The maximum account balance may not exceed $520,000 per beneficiary, and the State Comptroller has authority to increase this figure to reflect increases in higher education costs.
+
+#### 11. Deferral of gain from sale of qualified emerging technology investments
+
+Citation: Tax Law § 612(c)(34)
+
+Effective date: Effective for qualified investments acquired on or after March 12, 1998
+
+Description: Gain from the sale of qualified emerging technology investments may be subtracted from federal adjusted gross income, if reinvested in another qualified emerging technology investment. The amount subtracted must be added to federal adjusted gross income when the reinvestment is sold if the gain is not reinvested in a qualified emerging technology investment.
+
+#### 12. Exclusion of payments to victims of Nazi persecution
+
+Citation: Tax Law §§ 612(c)(35) and (36)
+
+Effective date: Effective for taxable years beginning on or after January 1, 1995
+
+Description: Taxpayers may subtract certain distributions, to the extent included in federal adjusted gross income, made based on their status as a victim of Nazi persecution as defined in Public Law 103-286. The subtraction also applies to distributions received by victims’ spouses and needy descendants. In addition, a subtraction is allowed for items of income included in federal adjusted gross income attributable to assets stolen or hidden from, or otherwise lost by victims of Nazi persecution immediately prior to, during, or after World War II.
+
+#### 13. Exclusion of compensation for members of an organized militia
+
+Citation: Tax Law § 612(c)(8-b) (i)(ii)
+
+Effective date: Effective for taxable years beginning on or after January 1, 2004
+
+Description: An individual who is a member of a New York State organized militia may subtract from federal adjusted gross income compensation received for performing active service within New York State pursuant to active-duty orders issued by the Governor or the federal government.
+
+#### 14. Exclusion for living human organ donors
+
+Citation: Tax Law § 612(c)(38)
+
+Effective date: Effective for taxable years beginning on or after January 1, 2007 and before January 1, 2025
+
+Description: Resident taxpayers may subtract certain unreimbursed expenses from federal adjusted gross income that are incurred by the taxpayer while donating one or more of their human organs, while living, to another human being for human organ transplantation. Unreimbursed expenses include travel expenses, lodging expenses and lost wages. In addition, a human organ is defined as all or part of a liver, pancreas, kidney, intestine, lung, or bone marrow. The subtraction can only be claimed once and must be claimed in the taxable year in which the human organ transplantation occurs. The maximum allowable subtraction is $10,000 per taxpayer.
+
+#### 15. Exclusion of compensation for service in a combat zone for members of the armed services of the United States
+
+Citation: Tax Law § 612(c)(8-c)
+
+Effective date: Effective for taxable years beginning on or after January 1, 2008
+
+Description: An individual who is a member of the armed services of the United States may subtract from federal adjusted gross income compensation received for performing active service in an area designated by the President of the United States by executive order as a combat zone.
+
+#### 16. Exclusion of small business and/or farm income
+
+Citation: Tax Law § 612(c)(39)
+
+Effective date: Effective for taxable years beginning on or after January 1, 2014
+
+Description: Resident taxpayers with small business and/or farm income may subtract 3 percent of the net items of income, gain, loss, and deduction attributable to a business or farm included in federal adjusted gross income (but not less than zero) for tax year 2014. This was increased to 3.75 percent in tax year 2015, 5 percent for tax year 2016 until tax year 2022 where it was increased to 15 percent. Small business is defined as a sole proprietor or a farm business employing one or more persons during the taxable year that has net business income or net farm income of less than $250,000 or non-farm LLCs, partnerships, and S-corporations with less than $1.5 million in New York source gross income.
+
+#### 17. Exclusion of income attributable to the New York State Business Incubator and Innovation Hot Spot Support Act
+
+Citation: Tax Law § 612(c)(39)
+
+Effective date: Effective for taxable years beginning on or after January 1, 2014
+
+Description: The creation of the New York State Business Incubator and Innovation Hot Spot Support Act allows an exclusion for five years beginning with the first tax year a qualified entity becomes a tenant in or part of an innovation hot spot. An individual who is the sole proprietor of a qualified entity, or a member of a limited liability company treated as a partnership, a partner in a partnership, or a shareholder in a New York S corporation, who if taxable under Article 22 is allowed a deduction (in the form of a subtraction modification) for the amount of income or gain included in his or her federal adjusted gross income, only to the extent that the income or gain is attributable to the operations of the qualified entity at (or as part of) an innovation hot spot. The amount of the subtraction modification is determined using books and records.
+
+#### 18. Exclusion of wages received from an employer located in START-UP New York area
+
+Citation: Tax Law § 612(c)(40)
+
+Effective date: Effective for taxable years beginning on or after January 1, 2014
+
+Description: Resident taxpayers may subtract any wages received as an employee of a business located within a tax-free New York area during the first five years of such business's ten-year taxable year period to the extent the wages are included in federal adjusted gross income. During the second five years of such business's ten-year taxable period, resident taxpayers may subtract the first $200,000 of such wages in the case of a taxpayer filing as a single individual, the first $250,000 of such wages in the case of a taxpayer filing as a head of household, and $300,000 of such wages in the case of a taxpayer filing a joint return, to the extent included in federal adjusted gross income.
+
+#### 19. Exclusion of service award for volunteer firefighters and ambulance workers
+
+Citation: Tax Law § 612(c)(41)
+
+Effective date: Effective for taxable years beginning on or after January 1, 2014
+
+Description: Volunteer firefighters and volunteer ambulance workers who have not attained the age of 59 ½ may subtract service awards included in gross income for federal tax purposes. To qualify for the subtraction modification, the service award must be from a length of service defined contribution plan or defined benefit plan as provided for in General Municipal Law Articles 11-A, 11-AA, 11-AAA, and 11-AAAA and be included in the calculation of the taxpayer’s federal adjusted gross income for the tax year. However, a service award will not qualify for the subtraction modification if it is distributed in the form of a lump-sum distribution as defined in Internal Revenue Code, § 402(e)(4)(A) and taxed under New York State Tax Law, § 603.
+
+#### 20. Exclusion of moving expenses and moving expense reimbursements
+
+Citation: Tax Law § 612(x)
+
+Effective date: Effective for taxable years beginning on or after January 1, 2018
+
+Description: Taxpayers may exclude from New York adjusted gross income any applicable moving expenses paid by the taxpayer during the taxable year and any applicable qualified moving expense reimbursement received by the taxpayer during the taxable year. Applicable qualified moving expenses and reimbursements are those deductions allowed under the Internal Revenue Code immediately prior to the enactment of Public Law 115-97.
+
+#### 21. New York’s COVID-19 pandemic small business recovery grants
+
+Citation: Tax Law § 612(c)(45)
+
+Effective date: Taxable years beginning on or after January 1, 2021
+
+Description: Grants received pursuant to New York’s COVID-19 Pandemic Small Business Recovery Grant Program are excluded from taxable income.
+
+#### 22. Deduction for commercial cannabis activity
+
+Citation: Tax Law § 612(c)(46)
+
+Effective date: Taxable years beginning on or after January 1, 2022
+
+Description: A taxpayer engaged in commercial cannabis activity may subtract expenses related to adult-use cannabis products that are disallowed federally under Internal Revenue Code § 280E.
+
+### New York itemized deductions and exemptions
+
+Individual taxpayers who elect not to use the standard deduction may reduce their New York adjusted gross income by their itemized deductions, and all taxpayers are allowed exemptions for dependents who qualify for the federal exemption.
+
+#### 23. Value of standard deductions for those returns with itemized deductions in excess of standard deduction
+
+Citation: Tax Law § 614
+
+Effective date: Effective for taxable years beginning on or after January 1, 1960
+
+Description: Because all taxpayers are entitled to a standard deduction as a minimum, itemizers have their standard deduction built into their total deduction.
+
+#### 24. Itemized deductions
+
+Taxpayers may itemize deductions on their state returns irrespective of actions taken on their federal returns.
+
+New York itemized deductions are freestanding and represent federal law as it existed for tax year 2017. Thus, the citations below reference the Internal Revenue Code prior to the enactment of Public Law 115-97. They are authorized in New York Tax Law, Article 22, § 615. New York limits the availability of itemized deductions for certain high-income taxpayers. The percentage of disallowed deductions varies according to the taxpayer’s New York adjusted gross income and filing status. Itemized deductions for a single taxpayer with New York adjusted gross income in excess of $100,000 are reduced by up to 25 percent. This reduction also applies to married taxpayers filing jointly with New York adjusted gross income in excess of $200,000 and heads of household with New York adjusted gross income exceeding $250,000. For all taxpayers with New York adjusted gross income above $475,000, itemized deductions are reduced by up to an additional 25 percent, equaling 50 percent for all taxpayers with New York adjusted gross income above $525,000. Beginning in tax year 2009 and after, the New York itemized deduction limitation has been revised to further limit a taxpayer’s New York itemized deduction. If a taxpayer’s New York adjusted gross income is more than $1,000,000, but not more than $10 million, the New York itemized deduction is limited to 50 percent of the federal itemized deduction for charitable contributions. For tax years beginning after 2012, if an individual’s New York adjusted gross income is more than $10 million, the itemized deduction is limited to 25 percent of the federal itemized deduction for charitable contributions. All other federal itemized deductions are reduced to zero.
+
+The federal itemized deduction limitation that was in effect prior to enactment of Public Law 115-97 further reduces the value of the deductions.
+
+##### a. Medical/dental deduction
+
+Citation: Internal Revenue Code § 213
+
+Effective date: Effective for taxable years beginning on or after January 1, 1960
+
+Description: Medical and dental expenses paid during the taxable year by and on behalf of the individual or his/her spouse or dependent may be deducted from federal adjusted gross income, as an itemized deduction, to the extent that the expenses (a) exceed 7.5 percent of adjusted gross income, and (b) are not compensated for by insurance or otherwise.
+
+##### b. Interest deduction
+
+Citation: Internal Revenue Code § 163
+
+Effective date: Effective for taxable years beginning on or after January 1, 1960
+
+Description: A taxpayer may deduct mortgage and investment interest paid or accrued during the taxable year on debt owed by the taxpayer. However, interest incurred on loans made to purchase securities, the income from which is tax exempt in New York, is not deductible for New York purposes. Generally, mortgage interest is totally deductible (certain limitations apply).
+
+##### c. Charitable contribution deduction
+
+Citation: Internal Revenue Code § 170
+
+Effective date: Effective for taxable years beginning on or after January 1, 1960
+
+Description: Taxpayers may subtract from federal adjusted gross income contributions made to qualified organizations, up to a limit of 60 percent of their adjusted gross income. In certain cases, lower limits may apply.
+
+##### d. Casualty/theft deduction
+
+Citation: Internal Revenue Code § 165
+
+Effective date: Effective for taxable years beginning on or after January 1, 1960
+
+Description: Individuals may deduct casualty losses. Casualty losses mean uncompensated losses sustained as a result of the total or partial destruction of property, caused by a sudden, unexpected, or unusual event. Losses incurred as a consequence of the theft or embezzlement of the taxpayer’s property may also be deducted from federal gross income. In both cases, a deduction is allowed only with respect to individual losses that exceed $100 and to the extent that total net losses exceed 10 percent of federal adjusted gross income.
+
+##### e. Taxes paid deduction
+
+Citation: Internal Revenue Code §§ 164, 615(c)(1)
+
+Effective date: Effective for taxable years beginning on or after January 1, 1960, for property taxes. Effective for taxable years beginning on or after January 1, 2010, and expiring at the end of tax year 2011 for sales and use taxes.
+
+Description: Individuals may deduct from federal adjusted gross income, real and personal property taxes that have been paid to any state, local or foreign government during the year.
+
+##### f. Miscellaneous deductions subject to 2 percent of adjusted gross income limitation
+
+Citation: Internal Revenue Code §§ 67, 212, 280A
+
+Effective date: Effective for taxable years beginning after December 31, 1986 (§ 67); on or after January 1, 1960 (§ 212); after December 31, 1975 (§ 280A)
+
+Description: Taxpayers may deduct certain miscellaneous expenses. Miscellaneous itemized deductions consist of three broad categories of personal expenses: deductible employee expenses, deductible expenses of producing income, and other deductible expenses (essentially, tax counsel and assistance and appraisal fees). The first two categories include such items as work clothes and uniforms, union dues and expenses, safe deposit box rentals, and malpractice insurance premiums.
+
+##### g. Other miscellaneous deductions
+
+Citation: Internal Revenue Code § 67
+
+Effective date: Effective for taxable years beginning on or after January 1, 1987
+
+Description: Taxpayers may deduct miscellaneous expenses not subject to the 2 percent AGI limitation. These include gambling losses (up to the amount of gambling winnings), impairment-related work expenses, and certain other expenses.
+
+##### h. Union dues deduction
+
+Citation: Tax Law § 615(d)
+
+Effective date: Effective for taxable years beginning on or after January 1, 2018
+
+Description: A taxpayer may deduct the full amount of union dues paid during a tax year to the extent the dues were not allowed as a federal miscellaneous itemized deduction under Internal Revenue Code § 67. In the event that any amount of dues was allowed under Internal Revenue Code § 67, then the amount allowed as a New York State itemized deduction is equal to the amount of union dues disallowed under federal law.
+
+#### 25. Dependent exemptions
+
+Citation: Tax Law § 616
+
+Effective date: Effective for taxable years beginning on or after January 1, 1960
+
+Description: In computing taxable income, taxpayers may deduct $1,000 for each exemption for qualified dependents for which they are entitled a deduction for federal income tax purposes.
+
+### New York credits
+
+Credits are amounts that may be subtracted from the individual’s computed State tax liability. The credits described below are specific to the personal income tax. Descriptions of other tax credits that are available under the personal income tax as well as other tax articles are contained in the Cross-article tax credits section of the report.
+
+#### 26. Household credit
+
+Citation: Tax Law § 606(b)
+
+Credit type: Nonrefundable/non-carryforward
+
+Effective date: Effective for taxable years beginning on or after January 1, 1978
+
+Description: Taxpayers with certain incomes may claim a credit as shown in the table below:
+
+Household credit
+Single filing status if federal adjusted gross income is: | All other filing statuses if federal adjusted gross income is:
+Over | but not over | the credit is | Over | but not over | the credit is | + | for each federal exemption
+$0 | $5,000 | $75 | $0 | $5,000 | $75 | | $15
+5,000 | 6,000 | 60 | 5,000 | 6,000 | 60 | | 15
+6,000 | 7,000 | 50 | 6,000 | 7,000 | 50 | | 15
+7,000 | 20,000 | 45 | 7,000 | 20,000 | 45 | | 15
+20,000 | 25,000 | 40 | 20,000 | 22,000 | 50 | | 10
+25,000 | 28,000 | 20 | 22,000 | 25,000 | 40 | | 10
+28,000 | | No credit | 25,000 | 28,000 | 35 | | 5
+| | | 28,000 | 32,000 | 15 | | 5
+| | | 32,000 | | No credit
+
+#### 27. Earned income credit
+
+Citation: Internal Revenue Code § 32, Tax Law § 606(d)
+
+Credit type: Refundable (residents only)
+
+Effective date: Effective for taxable years beginning after 1993
+
+Description: Taxpayers may claim a credit equal to 30 percent of their federal earned income credit. In previous tax years, the credit equaled the following percentages of the federal credit:
+
+Earned income credit
+1994 | 1995 | 1996–1999 | 2000 | 2001 | 2002 | 2003+
+7.5% | 10% | 20% | 22.5% | 25% | 27.5% | 30%
+
+The table below shows income eligibility parameters and maximum amounts for the 2026 tax year:
+
+Income eligibility parameters and maximum amounts for the 2026 tax year
+Eligibility parameters | Maximum creditable earnings | Federal credit rate | Maximum state credit | Income for start of phase-out (MFJ)* | Others | Income cut-off (MFJ)* | Others
+Taxpayers with 1 child | 13,020 | 34% | 1,328 | 31,160 | 23,890 | 58,863 | 51,593
+Taxpayers with 2 children | 18,290 | 40% | 2,195 | 31,160 | 23,890 | 65,899 | 58,629
+Taxpayers with 3 or more children | 18,290 | 45% | 2,469 | 31,160 | 23,890 | 70,244 | 62,974
+Taxpayers aged 25–64 without children | 8,680 | 7.65% | 199 | 18,140 | 10,860 | 26,820 | 19,540
+
+* Earned income or federal adjusted gross income, whichever is greater.
+
+Taxpayers must subtract the amount of household credit used to reduce tax liability from the earned income credit.
+
+#### 28. Real property tax credit (circuit breaker)
+
+Citation: Tax Law § 606(e)
+
+Credit type: Refundable
+
+Effective date: Effective for taxable years beginning after December 31, 1977
+
+Description: Qualified individuals may claim a credit against excess real property taxes, determined according to the level of income, subject to certain specified conditions and limits. Eligibility for the credit depends on the size of income ($18,000 or less), property use, the value of the property, or the adjusted rent of a tenant. The credit claimant must be a New York resident for the entire taxable year.
+
+Prior to tax year 2025, the credit was equal to 50 percent of excess property taxes capped at certain amounts that varied by household income. For taxpayers aged 65 and over the minimum credit is $86 and the maximum credit is $375 and for taxpayers under age 65 the minimum credit is $41 and the maximum credit is $75.
+
+For tax years beginning on or after January 1, 2025, the credit calculation is simplified by changing the basis of the credit from household income to federal adjusted gross income, condensing the credit brackets, creating a fixed credit amount that varies by income, and increasing the minimum credit amounts to $150 for seniors and $50 for taxpayers under age 65.
+
+#### 29. Child and dependent care credit
+
+Citation: Tax Law § 606(c)
+
+Credit type: Refundable (residents only)
+
+Effective date: Effective for taxable years beginning after December 31, 1976
+
+Description: Taxpayers may claim a credit equal to a percentage of the federal credit for household and dependent care expenses necessary to allow gainful employment. The federal credit is based upon maximum work-related, allowable expenses of a total of $3,000 for one qualifying individual, or $6,000 for two or more qualifying individuals. The maximum credit rate is 35 percent for taxpayers with incomes less than $15,000 and a minimum credit rate of 20 percent for taxpayers with incomes exceeding $43,000.
+
+The New York State credit is refundable and equals varying percentages of the federal credit ranging from 110 percent where New York adjusted gross income is $25,000 or less to 20 percent where New York adjusted gross income exceeds $150,000. In addition, the New York State credit is calculated allowing higher expense maximums for those with more than two qualifying individuals: $7,500 (three qualifying individuals), $8,500 (four), and $9,000 (five or more).
+
+#### 30. Accumulation distribution credit
+
+Citation: Tax Law §§ 621 and 635
+
+Credit type: Nonrefundable/non-carryforward
+
+Effective date: Effective for taxable years beginning on or after January 1, 1962
+
+Description: Beneficiaries of trusts (residents and nonresidents) receiving an accumulation distribution can claim a credit for tax paid by the trust fiduciary on income included in the distribution.
+
+#### 31. Solar energy system equipment credit
+
+Citation: Tax Law § 606(g-1)
+
+Credit type: Nonrefundable/carryforward
+
+Effective date: Effective for property placed in service in taxable years beginning on or after January 1, 1998
+
+Description: Taxpayers may claim a credit equal to 25 percent of qualified solar energy system equipment expenditures that are for the purchase and installation of solar energy system equipment used at a principal residence in New York. Qualified expenditures also include expenditures for the leasing of solar energy systems equipment or the purchase of power generated by qualified systems under a written agreement that spans at least ten years. The credit was expanded in 2008 to apply to members of large multi-unit dwellings like cooperative housing corporations and condominium associations. Qualified expenditures include material and installation costs relating to components utilizing solar radiation to produce energy designed to provide heating, cooling, hot water, or electricity for residential use. The credit was capped at $3,750 for equipment placed in service before September 1, 2006, and $5,000 for equipment placed in service after such date. If the credit exceeds tax liability, taxpayers may carry over the credit for five years.
+
+#### 32. College tuition credit/deduction
+
+Citation: Tax Law §§ 606(t), 615(d)(4)
+
+Credit type: Refundable
+
+Effective date: Effective for tax years beginning on or after January 1, 2001
+
+Description: A credit is permitted for undergraduate college tuition expenses paid by New York residents on behalf of themselves, their spouses, or dependents to attend qualifying in-state or out-of-state institutions of higher education. The credit equals 4 percent of expenses, up to a maximum of $10,000 of expenses per student. The minimum credit equals the lesser of expenses or $200.
+
+In lieu of the credit, both resident and nonresident taxpayers may elect to deduct qualifying expenses as an itemized deduction. The maximum deduction is a maximum of $10,000 of expenses per student.
+
+Qualifying tuition expenses are defined as net of scholarships and financial aid. Qualifying institutions include colleges and business, trade, technical, or other occupational schools recognized and approved by the Regents of the University of the State of New York, or by other nationally recognized accrediting agencies accepted by the Regents that provide study leading to a post-secondary degree, certificate, or diploma. Tuition paid by a dependent student who is claimed on a parent’s New York return is attributed to the parent and used by the parent to claim the credit or deduction.
+
+College tuition credit/deduction in 2023 by New York adjusted gross income
+New York adjusted gross income | Number of claims | Amount claimed (millions $)
+Less than $10,000 | 34,834 | $10.1
+$10,000–$24,999 | 66,071 | $17.7
+$25,000–$49,999 | 92,812 | $24.4
+$50,000–$99,999 | 99,261 | $28.9
+$100,000–$199,999 | 106,383 | $39.4
+$200,000 and over | 84,263 | $36.3
+Total: | 483,624 | $156.9
+
+#### 33. Nursing home assessment tax credit
+
+Citation: Tax Law § 606(hh)
+
+Credit type: Refundable
+
+Effective date: Effective for taxable years beginning on or after January 1, 2005
+
+Description: Taxpayers may claim a nursing home assessment tax credit equal to the assessment imposed on the gross receipts of residential health care facilities under Public Health Law § 2807-d. The credit is allowed in cases where the assessment is paid by the taxpayer and is not covered under Medicaid or private insurance.
+
+Nursing home assessment tax credit in 2023 by New York adjusted gross income
+New York adjusted gross income | Number of claims | Amount claimed (millions $)
+Less than $10,000 | 1,450 | $6.5
+$10,000–$24,999 | 550 | $2.9
+$25,000–$49,999 | 490 | $2.9
+$50,000–$99,999 | 505 | $3.3
+$100,000–$199,999 | 323 | $2.5
+$200,000 and over | 152 | $1.2
+Total: | 3,470 | $19.3
+
+#### 34. Empire State child credit
+
+Citation: Tax Law § 606(c-1)
+
+Credit type: Refundable (residents only)
+
+Effective date: Effective for taxable years beginning on or after January 1, 2006
+
+Description: For tax years prior to 2025, resident taxpayers with children ages four through sixteen may claim a credit equal to the greater of $100 times the number of children who qualify for the federal child tax credit as it existed for tax year 2017, or 33 percent of the taxpayer’s allowed federal child tax credit as it existed for tax year 2017. The federal credit is based on 2017 law and is a maximum of $1,000 per qualifying child. The federal credit phases-out beginning at $110,000 of modified federal adjusted gross income for married taxpayers filing jointly, and $75,000 for others. New York taxpayers with modified federal adjusted gross income above these thresholds may only claim a New York credit equal to 33 percent of their allowed federal credit.
+
+For tax years beginning on or after January 1, 2023, the Empire State child credit was expanded to include children under the age of four.
+
+For tax years 2025 through 2027, the Empire State child credit is temporarily enhanced and decoupled from the 2017 federal credit calculation. In tax years 2025 through 2027, resident taxpayers may claim a $1,000 credit per child under age four. The credit for children ages four through sixteen is $330 per child in tax year 2025 and $500 per child in tax years 2026 and 2027. The credit phases out beginning at $110,000 of federal adjusted gross income for married taxpayers filing jointly; $75,000 for single, head of household, or qualifying surviving spouse; and $55,000 for married filing separate.
+
+#### 35. Enhanced State earned income tax credit for certain non-custodial parents
+
+Citation: Tax Law § 606(d-1)
+
+Credit type: Refundable (residents only)
+
+Effective date: Effective for taxable years beginning on or after January 1, 2006
+
+Description: Certain taxpayers may claim an enhanced New York State earned income tax credit. To qualify for the enhanced credit, claimants must be a resident taxpayer, age 18 and over, and have a minor child with whom they do not reside. The credit is equal to the greater of 20 percent of the federal earned income tax credit that the taxpayer would otherwise be able to claim for one qualifying child (if they were a custodial parent) or two and one-half times the earned income tax credit for taxpayers without qualifying children. Claimants must have a child support order in effect for at least half the tax year and have made required support payments. In addition, unlike the existing state earned income tax credit, the amount of credit allowed is not reduced by the amount of the state household credit used by the taxpayer. Taxpayers are not allowed more than one credit if they have multiple children or support orders.
+
+#### 36. Volunteer firefighters and ambulance workers credit
+
+Citation: Tax Law § 606(e-1)
+
+Credit type: Refundable
+
+Effective date: Effective for taxable years beginning on or after January 1, 2007
+
+Description: Resident taxpayers serving as active volunteer firefighters or volunteer ambulance workers may claim a $200 credit. To receive the credit, the taxpayer must be an active volunteer for the entire taxable year and must not be receiving a real property tax exemption relating to such service. In the case of a taxpayer and spouse filing jointly who both qualify for the credit, the amount of the credit is $400.
+
+#### 37. Historic homeownership rehabilitation credit
+
+Citation: Tax Law § 606(pp)
+
+Credit type: Nonrefundable/carryforward/refundable to certain taxpayers
+
+Effective date: Effective for taxable years beginning on or after January 1, 2007; amended credit effective for taxable years beginning on or after January 1, 2010, and before January 1, 2025
+
+Description: Taxpayers may claim a tax credit for the rehabilitation of historic homes located in New York State. The amount of the credit is equal to 20 percent of qualified rehabilitation expenditures made by the taxpayer with respect to a qualified historic home. A qualified historic home is defined as one located in a targeted area within the meaning of Internal Revenue Code § 143(j) and located in an area of a city, town, or village whose governing body has identified by resolution that such area is an area in need of community renewal, and that has adopted an historic preservation and community renewal program. The taxpayer must own the home and reside there during the taxable year. The credit is limited to $25,000 per residence. For taxable years beginning on or after January 1, 2010, the credit is amended by increasing the credit cap from $25,000 to $50,000, making the credit refundable for taxpayers with New York adjusted gross income that is less than or equal to $60,000, and expanding the definition of eligible properties to include those located within a census tract that is at or below 100 percent of the state median family income in the most recent federal census. After December 31, 2024, the credit reverts back to pre-2010 law.
+
+#### 38. STAR credit for homeowners
+
+Citation: Tax Law § 606(eee)
+
+Credit type: Refundable
+
+Effective date: Effective for taxable years beginning on or after January 1, 2016
+
+Description: Beginning with the 2016-2017 assessment rolls, homeowners enrolled in the STAR program may receive their STAR savings in the form of an advanced refundable personal income tax credit, delivered as a check or direct deposit directly from New York State. First-time homebuyers and homeowners who move may only enroll in the STAR credit program, while homeowners previously enrolled for the STAR exemption have the option of transferring to the credit but are not obligated to do so. STAR registration is only required once, and registered homeowners will continue to automatically receive a STAR credit payment in the future, provided they are eligible.
+
+#### 39. STAR credit for New York City residents
+
+Citation: Tax Law § 606(eee)
+
+Credit type: Refundable
+
+Effective date: Effective for taxable years beginning on or after January 1, 2016
+
+Description: Resident taxpayers in New York City whose incomes are $250,000 or less may claim a refundable School Tax Relief Fixed Amount Credit in the amount of $125 for married taxpayers filing jointly and $62.50 for all others. Effective for taxable years beginning on or after January 1, 2017, the credit is expanded to include a refundable rate reduction amount. City residents whose incomes are $500,000 or less who previously received the benefit of lower New York City personal income tax rates are instead eligible to receive this equivalent state income tax credit.
+
+#### 40. Employer compensation expense program wage credit
+
+Citation: Tax Law § 606(ccc)
+
+Credit type: Nonrefundable/carryforward
+
+Effective date: Effective for taxable years beginning on or after January 1, 2019
+
+Description: Employees working for an employer who elected to participate in the Employer Compensation Expense Program (ECEP) may be entitled to claim the ECEP wage credit. The credit amount is equal to 1.5 percent of eligible wages earned in tax year 2019, increasing to 3 percent in 2020 and 5 percent in tax years 2021 and after. For purposes of claiming the credit, eligible wages are wages and compensation in excess of $40,000 paid by an employer participating in the program. Qualifying taxpayers must reduce the credit amount by their effective personal income tax rate calculated prior to the application of any credits.
+
+#### 41. Pass-through entity tax credit
+
+Citation: Tax Law § 606(kkk)
+
+Credit type: Refundable
+
+Effective date of credit: Effective for tax years beginning on or after January 1, 2021
+
+Description: Taxpayers subject to New York State personal income tax who are direct partners, members or shareholders of a partnership or S corporation that elects to pay an optional pass-through entity tax under New York State Tax Law Article 24-A, add back their share of the pass-through entity tax expense at the federal level as an income modification and then take the pass-through entity tax credit. Each eligible taxpayer’s pass-through entity tax credit is equal to the taxpayer’s direct share of pass-through entity tax that was reported by the electing entity on the entity’s pass-through entity tax annual return.
+
+#### 42. Geothermal energy systems credit
+
+Citation: Tax Law § 606(g-4)
+
+Credit type: Nonrefundable; for tax years beginning on or after January 1, 2026 refundable for certain taxpayers.
+
+Effective date of credit: Effective for tax years beginning on or after January 1, 2022
+
+Description: Taxpayers may claim a credit for 25 percent of costs related to the installation of a qualified geothermal energy system, with the credit capped at $5,000. For qualified systems placed in service on or after July 1, 2025, the credit cap is increased to $10,000. Unused credits may be carried forward up to five years.
+
+Qualified expenditures refer to the purchase or lease of at least 10 years of geothermal equipment installed in a residential property located in state and is the taxpayer’s residence at the time of installation. The expenses include materials, labor allocable to on-site preparation, assembly and original installation, architectural and engineering services, and designs and plans directly related to the construction or installation of the geothermal system equipment. Interest, finance charges, grants, or other costs used for any other credit cannot be used in the calculation of the credit.
+
+In the case of equipment installed in a shared residence, the credit is prorated for each taxpayer based on its share of costs for installing the system. For lease agreements, the credit may only be claimed for 15 years and the 25 percent limit is on the aggregate payments made under the agreement.
+
+For tax years beginning on or after January 1, 2026, the credit will become refundable for taxpayers with a federal adjusted gross income of $180,000 or less if they are filing as married filing jointly or qualified surviving spouse, or a federal adjusted gross income of $90,000 or less if they are filing single, married filing separately, or head of household.
+
+#### 43. Real property tax relief credit
+
+Citation: Tax Law § 606(e-2)
+
+Credit type: Refundable
+
+Effective date of credit: Effective for tax years beginning on or after January 1, 2021, and before January 1, 2024
+
+Description: The credit is computed using the amount of real property tax that exceeds 6 percent of the taxpayer’s income, and a specified rate based on the taxpayer’s income. To claim the credit, the computed amount must exceed $250. The credit cannot exceed $350, no matter the amount of the calculation.
+
+To be eligible for this credit, New York State residents must have: (i) qualified gross income of $250,000 or less; (ii) owned and resided in New York State real property for more than six months; (iii) received either the STAR exemption or school tax relief credit; and (iv) paid real property taxes.
+
+#### 44. Organ donation credit
+
+Citation: Tax Law § 606(ttt)
+
+Credit type: Refundable
+
+Effective date of credit: Effective for taxable years beginning on or after January 1, 2025
+
+Description: Full-year resident taxpayers who, while living, donate one or more of their organs can claim a refundable credit for unreimbursed travel expenses, lodging expenses, and lost wages related to the organ donation that are incurred in the taxable year in which human organ transplantation occurs. The credit is capped at $10,000 and may only be claimed once. The credit may not apply to an organ donation for which the taxpayer received benefits under the Living Donor Support Program administered by the Department of Health (Public Health Law § 4371).
+
+Updated: February 18, 2026

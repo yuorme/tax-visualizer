@@ -1,0 +1,117 @@
+Title: Feb 15 2022  9:00AM
+URL: https://legislature.maine.gov/testimony/resources/JUD20220215%40OPLA132907307239128030.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 79671dd8d32745f3a213ba49bf3079ce33b92f99e7984e46a0f98cefd72bb809
+Publication date modified: 2022-03-02
+PDF pages: 1,14 of 27
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 27 ---
+
+LD 1626
+Office of Policy and Legal Analysis 1
+OFFICE OF POLICY AND LEGAL ANALYSIS
+Bill Analysis
+To: Joint Standing Committee on Judiciary
+From: Janet Stocco, Legislative Analyst
+LD 1626 An Act Implementing the Recommendations of the Task Force on Changes to the Maine Indian Claims Settlement Implementing
+Act (Rep. Talbot Ross)
+Public Hearing Date: Feb. 15, 2022.
+Electronic Committee File: https://legislature.maine.gov/ctl/JUD/02-15-2022?panel=0&time=0&sortdir=1&sortby=1
+SUMMARY
+This bill implements many of the consensus recommendations of the Task Force on Changes to the Maine Indian Claims Settlement Implementing Act.
+The task force report was released on January 14, 2020 and is available online: http://legislature.maine.gov/maine-indian-claims-tf. In this summary, the
+Maine Revised Statutes, Title 30, chapter 601, AN ACT to Implement the Maine Indian Claims Settlement, is referred to as “the Maine Implementing Act”
+or “MIA” and the federal Maine Indian Claims Settlement Act of 1980, Public Law 96-420, is referred to as “the federal Settlement Act.” Among other
+things, the federal Settlement Act ratified the Maine Implementing Act; both have an effective date of October 10, 1980.
+Concerns raised by the Attorney General and amendments proposed by the Tribal Attorneys are included in the summary under each relevant topic
+heading solely to help the committee organize its analysis; the placement of these items is not an indication of analyst agreement or disagreement.
+1. WABANAKI NATIONS AFFECTED BY THE BILL
+The bill addresses the relationship between the State and the Passamaquoddy Tribe, the Penobscot Nation and the Houlton Band of Maliseet Indians,
+referred to in this summary as the “affected Wabanaki Nations.” The bill does not address the relationship between the State and the Mi’kmaq Nation,
+formerly known as the Aroostook Band of Micmacs, which was an issue specifically set aside by the task force.
+2. RIGHTS, PRIVILEGES, POWERS, DUTIES AND IMMUNITIES OF AFFECTED WABANAKI NATIONS
+The bill amends the legislative findings and declaration of policy provision of the MIA to declare that the purpose of the amendments to the MIA set forth
+in LD 1626 “is to establish that the [affected Wabanaki Nations] enjoy rights, privileges, powers, duties and immunities similar to those of other federally
+recognized Indian tribes within the United States.” This legislative purpose is also effectuated by the following amendments MIA that appear in the bill:
+Current Law LD 1626
+• The Passamaquoddy Tribe and the Penobscot Nation
+have the same rights and duties as a municipality of the
+state within their respective Indian territories, except
+that internal tribal matters (including tribal
+• Amends §6206(1) to provide that the State and the affected Wabanaki Nations agree
+under the federal Settlement Act, that all 3 affected Wabanaki Nations and their
+members have and may exercise: “all of the rights, privileges, powers, duties and
+
+--- PDF page 14 of 27 ---
+
+LD 1626
+Office of Policy and Legal Analysis 14
+• The Passamaquoddy Tribe and Penobscot
+Nation, but not Houlton Band of Maliseet
+Indians, may impose taxes to same extent
+as a municipality. (MIA §6206 & §6206-A)
+o Note: municipalities may not impose
+sales or income taxes in Maine.
+entities on their respective tribal lands,
+including entities owned by a tribe or tribal
+member.
+contingences in section 8 of that Act were
+not met.) The tribal attorneys do not assert
+that this prevents the repeal of §6206-A,
+however.
+New MIA §6203(14): defines “tribal entity” as:
+• A business entity (specific types of entities are
+listed) for which > 50% of the ownership
+interests are held by any combination of one of
+the affected Wabanaki Nations and its members.
+• “Member” includes a married couple if one
+spouse is an enrolled tribal member.
+Amended §6203(14):
+• Adds LLCs to the list of business entities
+• Changes the wording of the part of the
+definition describing the >50% ownership
+requirement. [The new phrasing appears
+to clarify that a tribal entity may be owned
+by more than one tribal government?]
+Income tax
+Settlement Fund income: MIA §6208(1)
+• Settlement fund income to Passamaquoddy
+Tribe, Penobscot Nation and tribal
+members is exempt from state income tax.
+Same
+Tribal governments: MIA §6208(3)
+• State income tax applies to the affected
+Wabanaki Nations—except the
+Passamaquoddy Tribe and Penobscot
+Nation are exempt when acting in a
+governmental and not a business capacity.
+Repeals §6208(3) and enacts new §6208(9)(A)(2):
+• All 3 of the affected Wabanaki Nations are
+exempt from state income tax for income
+earned on or from activities on or otherwise
+sourced to their respective tribal lands.
+Amends new §6208(6) in the bill to provide:
+❖ The State and the affected Wabanaki
+Nations agree under the federal Settlement
+Act that state income tax does not apply to
+the affected Wabanaki Nations for income
+earned on their respective tribal lands.
+New 36 M.R.S. §5122(2)(UU): Beginning Jan. 1,
+2022, subtracts from taxable state income:
+• Income of all of the affected Wabanaki Nations
+sourced to Indian territory or trust land.
+Tribal members & tribal entities: MIA §6208(3)
+• Regardless of where the income is earned,
+state income tax applies to members of
+any Indian tribe in the State and to all
+Repeals §6208(3) and enacts new §6208(6) and
+§6208(9)(A)(2), which provide:
+• The State and the affected Wabanaki Nations
+agree under the federal Settlement Act that state
+income tax does not apply to members of
+❖ Amends new §6208(6) to match new
+§6208(9)(A)(2) more closely—by
+changing “live” to “reside” and by
+including tribal entities.

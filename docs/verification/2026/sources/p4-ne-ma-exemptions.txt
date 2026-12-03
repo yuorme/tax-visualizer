@@ -1,0 +1,274 @@
+Title: Personal Income Tax Exemptions
+URL: https://www.mass.gov/info-details/massachusetts-personal-income-tax-exemptions
+Fetched: 2026-12-02
+SHA-256 of the original: 84667a8c6f63d9bd761df150a859b5abc092618902db47f471cce171b72bc107
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- This page, Personal Income Tax Exemptions, is offered by
+- Massachusetts Department of Revenue
+
+# Personal Income Tax Exemptions
+
+You might qualify for Massachusetts personal income tax exemptions.
+
+- Check Your Refund with MassTaxConnect
+- Make a Payment with MassTaxConnect
+
+Updated: October 30, 2026
+
+Skip table of contents
+You skipped the table of contents section.
+
+## Overview
+
+Personal income tax exemptions directly reduce how much tax you owe.
+
+To find out how much your exemptions are as a part-year resident or nonresident of Massachusetts, fill out Line 22 of Form 1-NR/PY:
+
+### Nonresidents
+
+Multiply your total exemptions (Form 1-NR/PY, Line 4g) by the nonresident deduction and exemption ratio (Form 1-NR/PY, Line 14g), to get your exemption amount (Line 22). The ratio is your Massachusetts gross income (from sources in Massachusetts), divided by total gross income from all sources (as if you were a full-year Massachusetts resident).
+
+### Part-year residents
+
+Multiply your total exemptions (Form 1-NR/PY, Line 4g) by the total days as a Massachusetts resident ratio (Form 1-NR/PY, Line 3) to get your exemption amount (Line 22). The ratio is the number of days you were a Massachusetts resident, divided by 365 days.
+
+## Form 1 and 1-NR/PY Exemptions
+
+### Adoption Exemption
+
+You're allowed an exemption for fees you paid to a licensed adoption agency to adopt a minor child. The exemption is for:
+
+- The full amount of the fees paid during the taxable year
+- Includes fees you paid in the taxable year to an adoption agency for the adoption process of a minor child, regardless of whether an adoption actually takes place during the taxable year
+
+You're not allowed an exemption for any parts of expenses that are paid or reimbursed by an employer and excluded from gross income under I.R.C. § 137.
+Learn more about Massachusetts adoption assistance programs.
+
+To report the exemption on your tax return:
+
+- Enter the full amount of fees you paid on Form 1, Line 2f or Form 1-NR/PY, Line 4f.
+
+If you're submitting an abatement/amended tax return, attach:
+
+- A statement listing the name and address of the licensed adoption agency
+- Verification of the adoption fees you paid
+
+### Age 65 or Over Exemption
+
+You're allowed a $700 exemption if you're age 65 or older before the end of the year. If filing a joint return, each spouse may be entitled to 1 exemption if each is age 65 or over on or before December 31 (not January 1 as per federal rule) of the tax year.
+
+To report the exemption on your tax return:
+
+- Fill in the appropriate oval(s) and enter the total number of people who are age 65 or over in the box.
+- Multiply the total by $700 and enter the result on either Form 1 (Line 2c) or Form 1-NR/PY (Line 4c).
+
+If you're submitting an abatement/amended tax return, attach:
+
+- Verification of your age, such as a copy of a license or birth certificate
+
+### Blindness Exemption
+
+You're allowed a $2,200 exemption if you or your spouse is legally blind at the end of the taxable year.
+You're legally blind for Massachusetts purposes if your visual acuity with correction is 20/200 or less in the better eye, or if your peripheral field of vision has been reduced to a 10-degree radius or less.
+You're not legally required to attach a doctor's statement verifying legal blindness to your return, but you should be prepared to submit such a statement upon request.
+
+To report the exemption on your tax return:
+
+- Fill in the appropriate oval(s) on either Form 1 (Line 2d) or Form 1-NR/PY (Line 4d)
+- Enter the total number of blindness exemptions in the small box
+- Multiply the number of exemptions by $2,200 and enter the result on either Form 1 (Line 2d) or Form 1-NR/PY (Line 4d)
+
+If you're submitting an abatement/amended tax return, attach:
+
+- A letter from your doctor to verify legal blindness
+
+### Dependent Exemption
+
+You're allowed a $1,000 exemption for each qualifying dependent you claim. This exemption doesn't include you or your spouse.
+
+Dependent means either:
+
+- A qualifying child
+- A qualifying relative
+
+Federally, dependent exemptions are not allowed for those who would otherwise be dependents but also file their own income tax returns and claim personal exemptions.
+
+For Massachusetts purposes, you may claim dependent exemptions for such people if they meet all of the tests listed below for dependency, even if they claim exemptions on their own returns.
+
+You can only claim an exemption for a qualifying child if all 5 tests are met:
+
+- The child must be your son, daughter, stepchild, eligible foster child, brother, sister, half brother, half sister, stepbrother, stepsister, or any of their descendants.
+- The child must be:
+
+- Under age 19 at the end of the year
+- Under age 24 at the end of the year and a full-time student, or
+- Any age if permanently and totally disabled
+
+- The child must have lived with you for more than half of the year
+- The child must not have provided more than half of their own support for the year
+- If the child meets the rules to be a qualifying child of more than 1 person, you must be the person entitled to claim the child as a qualifying child.
+
+You can only claim an exemption for a qualifying relative if all 4 tests are met:
+
+- The person cannot be your qualifying child or anyone else's qualifying child
+- The person must either be:
+
+- Living with you all year as a member of the household (your relationship must not violate local law), or
+- Must be related to you in 1 of the ways listed below:
+
+- Your child, stepchild, eligible foster child, or any of their descendants. For example, your grandchild. A legally adopted child is considered your child.
+- Your brother, sister, half brother, half sister, stepbrother, or stepsister
+- Your father, mother, grandparent, or other direct ancestors, but not foster parent
+- Your stepfather or stepmother
+- A son or daughter of your brother or sister
+- A brother or sister of your father or mother
+- Your son-in-law, daughter-in-law, father-in-law, mother-in-law, brother-in-law, or sister-in-law
+
+- The person's gross income for the year must be less than an amount determined by the IRS
+- You must provide more than half of the person's total support for the year
+
+To report the exemption on your tax return:
+
+- Enter the number of dependents you reported on U.S. Form 1040 into the box on your Form 1 (Line 2b) or your Form 1-NR/PY (Line 4b)
+- Multiply that amount by $1,000 and enter the total amount on Form 1 (Line 2b) or Form 1-NR/PY (Line 4b)
+
+### Massachusetts Bank Interest
+
+Effective for taxable years beginning on or after January 1, 2024, the deduction previously allowed for a deduction of up to $100 ($200 for joint filers) of interest from Massachusetts banks is repealed.
+
+For tax years 2023 and prior:
+
+You're allowed an exemption of $200 (if married filing jointly) or $100 (for all other filing statuses) for reporting Massachusetts bank interest. Massachusetts bank interest includes the total amount of interest received or credited to deposit accounts (term and time deposits, including certificates of deposit, savings accounts, savings shares, and NOW accounts.)
+
+To report the exemption on your tax return (for tax years 2023 and prior) :
+
+- Enter the exemption amount on Form 1 (Line 5b) or Form 1-NR/PY (Line 7b). If married filing jointly, enter $200. Otherwise, enter $100
+
+### Medical/Dental Exemption
+
+You're allowed an exemption for medical, dental and other expenses paid during the taxable year. You must itemize deductions on your Form 1040 - U.S. Individual Income Tax Returns.
+
+For 2026, if you itemize on U.S. Schedule A (Line 4) and have medical/dental expenses greater than 7.5% of federal AGI, you may claim a medical and dental exemption in Massachusetts equal to the amount you reported on U.S. Schedule A, line 4. If either you or your spouse was born before January 2, 1950, it has to be greater than 7.5% of federal AGI.
+Married taxpayers:
+
+- Married filing joint for federal - File joint in Massachusetts to claim this exemption. Generally, you may include medical expenses paid for yourself, spouses, and dependents claimed on your return
+- Married filing separate for federal - File married filing joint for Massachusetts. If you file separate federal returns but a joint Massachusetts return, complete a pro-forma joint U.S. Schedule A to calculate the proper Massachusetts medical expense exemption. To be allowed the exemption, total itemized deductions must be greater than the standard deduction
+- Married filing separate for both federal and Massachusetts - Each spouse may file their own Schedule A
+
+Massachusetts does not adopt the federal health insurance credit.
+
+You can also include, in medical expenses, part of monthly or lump-sum life-care fees or "founder's fees" you paid to a retirement home under the agreement.
+
+The part of the payment you can include is the cost of medical care. The agreement must have you pay a specific fee as a condition for the home's promise to provide lifetime care that includes medical care. However, you can't deduct the part of the founder's fee used to construct the health facilities.
+
+If the person living in the retirement home chooses to terminate residence, you can include, in gross income, any refund of the founder's fee related to previously allowed deductions.
+
+To report the exemption on your tax return:
+
+- Enter the amount reported on U.S. Schedule A (Line 4) on Form 1 (Line 2e) or Form 1-NR/PY (Line 4e).
+
+If you're submitting an abatement/amended tax return, attach a copy of U.S. Schedule A.
+
+### Personal Exemption
+
+If you file a Massachusetts tax return, you're entitled to a personal exemption regardless of whether you can claim a personal exemption on your federal return or not. The amount of personal exemptions you're allowed depends on the filing status you claimed.
+
+The personal exemption amounts are as follows:
+
+Filing status | Exemption amount
+Single | $4,400
+Married filing separate | $4,400
+Head of household | $6,800
+Married filing joint | $8,800
+
+To report the exemption on your tax return:
+
+- Enter the amount allowed on Form 1 (Line 2a) or Form 1-NR/PY (Line 4a).
+
+## Schedules B and D Excess Exemptions
+
+If your allowable exemption amounts are greater than your Total Income (Form 1, Line 10 or Form 1-NR/PY, Line 12), you can deduct the difference from the income you report on Schedule B and Schedule D.
+
+Claim your exemptions in the following order:
+
+- Against Schedule B income after:
+
+- Deductions for allowable excess trade or business deductions
+- Short-term capital losses
+- Unused long-term capital losses and 50% long-term capital gains deduction (for collectibles and pre-1996 installment sales). The excess exemptions are first applied against adjusted gross interest and dividends and then against adjusted gross capital gains
+
+- Against Schedule D income after:
+
+- Netting long-term gains and losses
+- Applying any excess Schedule D losses against Schedule B income
+- Deducting excess Schedule B losses, and
+- Deducting allowable excess trade or business deductions
+
+You can't carry forward any remaining excess exemptions to the next tax year. Married filing separate taxpayers may not claim excess exemptions either.
+
+To determine if you qualify for excess exemptions:
+
+- If you're a resident, and your total exemption amount (Form 1, Line 18) is more than your income after deductions (Form 1, Line 17) - Complete the "Schedule B, Line 36 and Schedule D, Line 20 Worksheet" section on page 12 of the Form 1 Instructions
+- If you're a nonresident or part-year resident and your total exemption amount (Form 1-NR/PY, Line 22) is more than your income after deductions (Form 1-NR/PY, Line 21) - Complete the "Schedule B, Line 36 and Schedule D, Line 20 Worksheet" section on page 16 of the Form 1-NR/PY Instructions
+
+To report the exemption on your tax returns:
+
+- Enter the amount from Line 5 of the worksheet on Schedule B (Line 36), and enter the amount from Line 8 of the worksheet on Schedule D (Line 20)
+
+## Contact
+
+#### Online
+
+Contact the Massachusetts Department of Revenue
+Log in to MassTaxConnect
+Sign up for DOR updates
+Translation Help
+
+#### Phone
+
+Contact Center Call DOR Contact, Contact Center at (617) 887-6367
+Toll-free in Massachusetts Call DOR Contact, Toll-free in Massachusetts at (800) 392-6089
+
+9 a.m.–4 p.m., Monday through Friday
+
+## Related
+
+- 830 CMR 62.5A.1(7)(a), 1(8)(a): Non-Resident Income Tax
+- Personal Income Tax Guide for Part-Year and Nonresidents
+- TIR 08-24: Changes in the Income Tax Personal Exemption Amounts Effective January 1, 2008
+- IRS Forms, Instructions & Publications
+
+## Contact
+
+### DOR Contact
+
+#### Online
+
+Contact the Massachusetts Department of Revenue
+Log in to MassTaxConnect
+Sign up for DOR updates
+Translation Help
+
+#### Phone
+
+Contact Center Call DOR Contact, Contact Center at (617) 887-6367
+Toll-free in Massachusetts Call DOR Contact, Toll-free in Massachusetts at (800) 392-6089
+
+9 a.m.–4 p.m., Monday through Friday
+
+## Related
+
+- 830 CMR 62.5A.1(7)(a), 1(8)(a): Non-Resident Income Tax
+- Personal Income Tax Guide for Part-Year and Nonresidents
+- TIR 08-24: Changes in the Income Tax Personal Exemption Amounts Effective January 1, 2008
+- IRS Forms, Instructions & Publications
+
+## Help Us Improve Mass.gov with your feedback
+
+Thank you for your website feedback! We will use this information to improve this page.
+
+If you need assistance, please contact us.
+
+If you would like to continue helping us improve Mass.gov, join our user panel to test new features for the site.

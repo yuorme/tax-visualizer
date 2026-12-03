@@ -1,0 +1,47 @@
+Title: Title 36, §5218: Income tax credit for child care expenses
+URL: https://legislature.maine.gov/statutes/36/title36sec5218.html
+Fetched: 2026-12-02
+SHA-256 of the original: 956fefc48449a17c916c6c62fc3bf38f28326267330a35532c82aa6056f9a202
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- §5218 PDF
+- §5218 MS-Word
+- Statute Search
+- Ch. 822 Contents
+- Title 36 Contents
+- List of Titles
+- Maine Law & Disclaimer
+- Revisor's Office
+- Maine Legislature
+
+§5217-F
+Title 36: TAXATION
+Part 8: INCOME TAXES
+Chapter 822: TAX CREDITS
+§5218-A
+
+### §5218. Income tax credit for child care expenses
+
+1. Resident taxpayer. A resident individual is allowed a credit against the tax otherwise due under this Part in the amount of 25% of the federal tax credit allowable for child and dependent care expenses in the same tax year, except that for tax years beginning in 2003, 2004 and 2005, the applicable percentage is 21.5% instead of 25%.
+[PL 2005, c. 519, Pt. DD, §1 (AMD).]
+2. Nonresident taxpayer. A nonresident individual is allowed a credit against the tax otherwise due under this Part in the amount of 25% of the federal tax credit allowable for child and dependent care expenses multiplied by the ratio of the individual's Maine adjusted gross income, as defined in section 5102, subsection 1‑C, paragraph B, to the individual's entire federal adjusted gross income, as modified by section 5122, except that for tax years beginning in 2003, 2004 and 2005, the applicable percentage is 21.5% instead of 25%.
+[PL 2005, c. 519, Pt. DD, §2 (AMD).]
+2-A. Part-year resident taxpayer. An individual who files a return as a part-year resident in accordance with section 5224‑A is allowed a credit against the tax otherwise due under this Part in the amount of 25%, except that for tax years beginning in 2003, 2004 and 2005 the applicable percentage is 21.5%, instead of 25%, of the federal tax credit allowable for child and dependent care expenses multiplied by a ratio, the numerator of which is the individual's Maine adjusted gross income as defined in section 5102, subsection 1‑C, paragraph A for that portion of the taxable year during which the individual was a resident plus the individual's Maine adjusted gross income as defined in section 5102, subsection 1‑C, paragraph B for that portion of the taxable year during which the individual was a nonresident and the denominator of which is the individual's entire federal adjusted gross income, as modified by section 5122.
+[PL 2005, c. 519, Pt. DD, §3 (AMD).]
+3. Quality child care services. The credit provided by subsections 1, 2 and 2‑A doubles in amount if the child care expenses were incurred through the use of quality child care services as defined in section 5219‑Q, subsection 1.
+[PL 2003, c. 391, §10 (AMD).]
+4. Refund. The credit allowed by this section may result in a refund of up to $500 except, in the case of a nonresident individual, the credit may not reduce the Maine income tax to less than zero. In the case of an individual who files a return as a part-year resident in accordance with section 5224‑A, the refundable portion of the credit may not exceed $500 multiplied by a ratio, the numerator of which is the individual's Maine adjusted gross income as defined in section 5102, subsection 1‑C, paragraph A for that portion of the taxable year during which the individual was a resident plus the individual's Maine adjusted gross income as defined in section 5102, subsection 1‑C, paragraph B for that portion of the taxable year during which the individual was a nonresident and the denominator of which is the individual's entire federal adjusted gross income, as modified by section 5122.
+[PL 2015, c. 267, Pt. DD, §24 (AMD); PL 2015, c. 267, Pt. DD, §34 (AFF).]
+SECTION HISTORY
+PL 1987, c. 504, §32 (NEW). PL 1987, c. 772, §40 (AMD). PL 1999, c. 401, §NNN5 (AMD). PL 1999, c. 401, §§NNN8,9 (AFF). PL 1999, c. 521, §B6 (RPR). PL 1999, c. 521, §B11 (AFF). PL 2001, c. 358, §D1 (AFF). PL 2001, c. 396, §38 (RPR). PL 2003, c. 20, §FF1 (AMD). PL 2003, c. 391, §10 (AMD). PL 2005, c. 12, §§L2-4 (AMD). PL 2005, c. 519, §§DD1-3 (AMD). PL 2015, c. 267, Pt. DD, §24 (AMD). PL 2015, c. 267, Pt. DD, §34 (AFF).
+The Revisor's Office cannot provide legal advice or interpretation of Maine law to the public.
+If you need legal advice, please consult a qualified attorney.
+Office of the Revisor of Statutes · 7 State House Station · State House Room 108 · Augusta, Maine 04333-0007
+Data for this page extracted on 10/05/2026 17:28:28.
+Maine Government
+Legislature • Executive • Judicial • Agency Rules
+Visit the State House
+Tour Guide • Accessibility • Security Screening • Directions & Parking
+Email
+Office of the Revisor of Statutes

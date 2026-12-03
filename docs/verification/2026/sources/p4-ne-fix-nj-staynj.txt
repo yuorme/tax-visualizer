@@ -1,0 +1,197 @@
+Title: Official Site of The State of New Jersey
+URL: https://www.nj.gov/treasury/taxation/staynj/index.shtml
+Fetched: 2026-12-02
+SHA-256 of the original: 4c7edfb484ddb9da85a6da415258029d29fa05c7f3eaefa56f18024f975be206
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# [image: State of New Jersey Seal] Official Site of The State of New Jersey
+
+Governor Mikie Sherrill • Lt. Governor Shirley U. Emehelu
+
+- Translate
+
+Translation Disclaimer
+
+- NJ.gov
+- Services
+- Agencies
+- Frequently Asked Questions
+- Get Updates
+- Search
+
+## [image: Taxation Department Logo] Division of Taxation
+
+### Stay NJ – Property Tax Relief for Senior Citizens
+
+The Stay NJ program offers property tax benefits to eligible homeowners. The Fiscal Year 2027 Appropriations Act, signed on June 30, 2026, provides for additional 2026 Stay NJ benefits relating to the 2024 Tax Year, plus benefits to be paid in Fiscal Year 2027 for the current 2025 Tax Year application.
+
+#### Filing Deadline
+
+The deadline to apply for the 2025 application was November 2, 2026.
+
+##### Check 2025 Benefit Status
+
+See the status of your 2025 property tax relief benefit.
+
+##### Print Forms and Instructions
+
+Find property tax relief forms.
+
+#### Other Property Tax Relief Programs
+
+##### Senior Freeze
+
+Learn about the Senior Freeze (Property Tax Reimbursement).
+
+##### ANCHOR
+
+Learn about the ANCHOR benefit for homeowners and renters.
+
+2026 Stay NJ Program (2024 Tax Year)
+
+The Fiscal Year 2027 Appropriations Act, signed into law on June 30, 2026, provides that Stay NJ recipients will receive the payment amount they were set to receive in the third quarter. That payment will be split into two, so beneficiaries will receive half in quarter 3 (August 2026), and half in quarter 4 (November 2026). This change will result in recipients ultimately receiving a lower overall benefit for calendar year 2026. Check our online inquiry system for your benefit details.
+
+2027 Stay NJ Program (2025 Tax Year)
+
+The Fiscal Year 2027 Appropriations Act, signed on June 30, 2026, provides Stay NJ payments for applicants with incomes of $200,000 or less. The maximum Stay NJ benefit is based on income:
+
+Income | 2027 Maximum Benefit*
+$0 - $100,000 | $6,500
+$100,000.01 - $150,000 | $5,000
+$150,000.01 - $200,000 | $4,000
+Over $200,000 | $0
+* Maximum benefit presented on an annualized basis assuming no changes to the Stay NJ Program in the Fiscal Year 2028 budget.
+
+Each applicant will receive a benefit statement showing their Senior Freeze, ANCHOR, and Stay NJ benefit amount(s). Check our online inquiry system for your benefit details.
+
+Eligibility
+
+The Stay NJ program offers property tax benefits to eligible homeowners aged 65 and older. To qualify, you (or your spouse) must have:
+
+- Been age 65 or older during 2025;
+- Owned and lived in a home for the full 12 months of 2025;
+- Resided in a home subject to property taxes or P.I.L.O.T. (Payments-in-Lieu-of-Tax);
+- A total annual income that does not exceed $500,000:
+
+- Income is to be calculated the same as it is for the Senior Freeze program;
+- Income must be combined if you were married or in a civil union and lived in the same home.
+
+Renters, mobile home owners, and Social Security disability benefit recipients under 65 are not eligible for Stay NJ.
+
+Timeline of Benefits
+
+- Senior Freeze payments begin on July 15th and will continue on a payment schedule, depending on when you apply.
+- ANCHOR payments start September 15 and will continue on a rolling basis, with most applicants receiving payment within 90 days, unless additional information is required.
+- Stay NJ is paid in quarterly installments. The remaining 2024 benefit will be paid in August and November 2026. The 2025 benefit will be paid in February and May of 2027.
+
+#### More Information
+
+##### FAQs
+
+Get answers about program eligibility, income limits, applications, and benefit payments.
+
+##### Check Previous Years' Benefit Status
+
+See the status of your prior year property tax relief benefit.
+
+Last Updated: Tuesday, 11/24/26
+
+[image: Biz Mobile Solutions]
+[image: Public Private Partnership P3]
+[image: Get Covered NJ]
+[image: NJFinLit]
+
+### Division of Taxation
+
+##### Filing and Payments
+
+- File, Pay, and Manage Your Taxes
+- New Jersey Tax Portal
+- Forms and Instructions
+
+##### I am a(n)
+
+- Individual
+- Business
+- Nonprofit
+- Estate or Executor/Administrator
+- Tax Professional
+- U.S. Military Personnel/Veteran
+
+##### I Need To
+
+- Manage My Taxes
+- Check Refund Status
+- Respond to a Notice
+- Update My Information
+- Request a Payment Plan
+- Upload Requested Documents
+- Get a Copy of My Tax Return
+- Request an Inheritance Tax Waiver
+- Get Help and Support
+- Frequently Asked Questions
+- Office of the Taxpayer Advocate
+- Tax Resources
+- Events and Community Relations
+- Schedule an Appointment
+- Publications and Guidance
+- Audits and Collections
+- Explore Tax Information
+- Latest News and Updates
+- Property Tax Relief Programs
+- Disaster Relief
+- Tax Laws and Regulations
+- NJ Tax Alert
+- Fraud Prevention
+- Public Auctions
+
+##### Tax Types
+
+- Individual Income Tax
+- Sales and Use Tax
+- Corporation Business Tax
+- Partnerships
+- Employer Withholding (Payroll) Taxes
+- Pass-Through Business Alternative Income Tax (PTE/BAIT)
+- Inheritance and Estate Tax
+- Local Property Tax Administration
+- More Tax Types
+
+##### About Us
+
+##### Contact Us
+
+### Treasury
+
+- State Treasurer - Aaron Binder
+- Treasury Home
+- Legal Notices
+- Press Releases
+- Moderation Policy
+- Job Opportunities
+- Financial Wellness Education
+- Contact Treasury
+
+### Statewide
+
+- Governor Mikie Sherrill
+- Lt. Governor Shirley U. Emehelu
+- NJ.gov
+- Services
+- Agencies
+- FAQs
+- Contact Us
+- Privacy Notice
+- Legal Statement & Disclaimers
+- Accessibility Statement
+
+[image: Digital NJ Logo (the letters N and J with the sillouette of the state of New Jersey knocked out)]
+
+[image: Open Public Records Act (OPRA)]
+[image: My New Jersey Portal]
+Copyright © State of New Jersey, 1996- Department of the Treasury
+Division of Taxation
+PO Box 281
+Trenton, NJ 08695-0281
+Site Maintained by Division of Revenue and Enterprise Services

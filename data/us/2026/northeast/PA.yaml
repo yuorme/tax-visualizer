@@ -1,0 +1,1416 @@
+# Tax year 2026 only. 2026 collection; unmodelled credit programs are explicitly flagged and do not authorize launch computation.
+jurisdiction: US-PA
+name: Pennsylvania
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: pa-gross-compensation
+        program: pa-gross-compensation
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-pa-base
+          vintage: current guide
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          starting-point: PA taxable gross compensation. Qualified Section125 health premium salary reductions excluded
+            to extent federally excluded; traditional401k and Roth401k deferrals included. No standard or
+            general itemized deduction; no general mortgage-interest, medical or cash-charity deduction.
+          standard-deduction:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-pa-base
+              vintage: current guide
+              basis: published
+              estimated: false
+          personal-dependent-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-pa-base
+              vintage: current guide
+              basis: published
+              estimated: false
+          filing-unit: "No PA head-of-household status: federal head uses PA unmarried/single route. Federal married
+            household may use permitted joint/separate PA election; TaxForgiveness eligibility combines
+            spouses incomes unless qualifying separated rules apply."
+          employee-expenses: Only qualifying direct unreimbursed employee business expenses deductible; no such input
+            assumed in ordinary supported wage household.
+  schedule:
+    status: available
+    programs:
+      - id: pa-flat-wages
+        program: pa-flat-wages
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-pa-estimated-2026
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          rate:
+            status: available
+            value: 3.07
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-pa-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          top-wage-rate:
+            status: available
+            value: 3.07
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-pa-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+  credits:
+    status: available
+    programs:
+      - id: pa-tax-forgiveness
+        program: pa-tax-forgiveness
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-pa-forgiveness
+          vintage: current guide
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          unmarried-full-income-cap:
+            status: available
+            value: 6500
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-pa-forgiveness
+              vintage: current guide
+              basis: published
+              estimated: false
+          married-full-income-cap:
+            status: available
+            value: 13000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-pa-forgiveness
+              vintage: current guide
+              basis: published
+              estimated: false
+          per-dependent-child:
+            status: available
+            value: 9500
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-pa-forgiveness
+              vintage: current guide
+              basis: published
+              estimated: false
+          phaseout-step:
+            status: available
+            value: 250
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-pa-forgiveness
+              vintage: current guide
+              basis: published
+              estimated: false
+          reduction-per-step:
+            status: available
+            value: 10
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-pa-forgiveness
+              vintage: current guide
+              basis: published
+              estimated: false
+          partial-last-excess:
+            status: available
+            value: 2250
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-pa-forgiveness
+              vintage: current guide
+              basis: published
+              estimated: false
+          refundable: false
+          eligibility-income: PA taxable income plus listed nontaxable income. Include nontaxable employee125 premiums
+            in employer withholding benefit plan. Do not add traditional401k again, already in PA
+            compensation. One US tax unit with spouses combined where required; separate status alone does not
+            halve married eligibility income.
+          dependent-child: Federal claimed minor/adult child under PA relationship/support criteria; no exemption for
+            unrelated dependent adult.
+          calculation: Reduce PA tax after other-jurisdiction credit by forgiveness percentage.100% up to full-income
+            limit; each250 or fraction above removes10 percentage points, floor zero. Claimed-as-dependent
+            taxpayer requires claimant eligible for forgiveness.
+      - id: pa-working-pennsylvanians
+        program: pa-working-pennsylvanians
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-pa-working-credit
+          vintage: 2025 law, current
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          federal-credit-percent:
+            status: available
+            value: 10
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-pa-working-credit
+              vintage: 2025 law, current
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: Federal EITC recipient with earned income in PA. Apply10% of federal EITC for the SAME tax year.
+            The805 maximum on the current webpage is2025-based; do not carry it as a2026 cap.
+      - id: pa-child-dependent-care
+        program: pa-child-dependent-care
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-pa-care
+            - p4-ne-r2-pa-care-conformity
+            - p4-ne-r2-irs-care-percentages-2022
+          vintage: 2026 law/guidance in force; Current2026 conformity guidance; 2022 Form2441 percentages incorporated
+            by Pennsylvania for2026
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          federal-credit-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-pa-care
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: PA40 ScheduleDC,100% of qualifying credit recomputed using2022 federal percentages under PA
+            conformity guidance. Federal care-credit eligibility and documentation,earned-income and
+            tax-liability limitations still apply; no care expenses assumed. Qualifying child under13 or
+            incapable spouse/dependent; joint-return/living-apart rules. Expenses net of excluded
+            dependent-care benefits,limited to3000/6000;2026 federal rate increase does not change PA
+            percentages.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+          federal-percentage-reference-year:
+            status: available
+            value: 2022
+            unit: count
+            evidence:
+              sources:
+                - p4-ne-fix-pa-care
+                - p4-ne-r2-pa-care-conformity
+                - p4-ne-r2-irs-care-percentages-2022
+              vintage: 2026 law/guidance in force; Current2026 conformity guidance; 2022 Form2441 percentages incorporated
+                by Pennsylvania for2026
+              basis: published
+              estimated: false
+          use-current-year-federal-credit: false
+          federal-maximum-applicable-percent:
+            status: available
+            value: 35
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-pa-care
+                - p4-ne-r2-pa-care-conformity
+                - p4-ne-r2-irs-care-percentages-2022
+              vintage: 2026 law/guidance in force; Current2026 conformity guidance; 2022 Form2441 percentages incorporated
+                by Pennsylvania for2026
+              basis: published
+              estimated: false
+          federal-minimum-applicable-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-pa-care
+                - p4-ne-r2-pa-care-conformity
+                - p4-ne-r2-irs-care-percentages-2022
+              vintage: 2026 law/guidance in force; Current2026 conformity guidance; 2022 Form2441 percentages incorporated
+                by Pennsylvania for2026
+              basis: published
+              estimated: false
+          federal-full-rate-agi-through:
+            status: available
+            value: 15000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-pa-care
+                - p4-ne-r2-pa-care-conformity
+                - p4-ne-r2-irs-care-percentages-2022
+              vintage: 2026 law/guidance in force; Current2026 conformity guidance; 2022 Form2441 percentages incorporated
+                by Pennsylvania for2026
+              basis: published
+              estimated: false
+          federal-rate-agi-step:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-pa-care
+                - p4-ne-r2-pa-care-conformity
+                - p4-ne-r2-irs-care-percentages-2022
+              vintage: 2026 law/guidance in force; Current2026 conformity guidance; 2022 Form2441 percentages incorporated
+                by Pennsylvania for2026
+              basis: published
+              estimated: false
+          federal-rate-reduction-points:
+            status: available
+            value: 1
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-pa-care
+                - p4-ne-r2-pa-care-conformity
+                - p4-ne-r2-irs-care-percentages-2022
+              vintage: 2026 law/guidance in force; Current2026 conformity guidance; 2022 Form2441 percentages incorporated
+                by Pennsylvania for2026
+              basis: published
+              estimated: false
+          round-percentage-phaseout-steps-up: true
+          expense-cap-one:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-pa-care
+                - p4-ne-r2-pa-care-conformity
+                - p4-ne-r2-irs-care-percentages-2022
+              vintage: 2026 law/guidance in force; Current2026 conformity guidance; 2022 Form2441 percentages incorporated
+                by Pennsylvania for2026
+              basis: published
+              estimated: false
+          expense-cap-two-plus:
+            status: available
+            value: 6000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-pa-care
+                - p4-ne-r2-pa-care-conformity
+                - p4-ne-r2-irs-care-percentages-2022
+              vintage: 2026 law/guidance in force; Current2026 conformity guidance; 2022 Form2441 percentages incorporated
+                by Pennsylvania for2026
+              basis: published
+              estimated: false
+          federal-percentage-calculation: Use IRC21(a)(2) percentages frozen at2022:35% through15000 federalAGI,less1
+            percentage point for each2000 or fraction above15000,minimum20%. Do not import the increased2026
+            federal percentages or copy the actual2026 federal credit dollar amount.
+  federalSubtraction:
+    status: available
+    programs:
+      - id: pa-no-federal-tax-subtraction
+        program: verified-zero
+        stage: state-federal-subtraction
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-pa-base
+          vintage: current guide
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          rate:
+            status: available
+            value: 0
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-pa-base
+              vintage: current guide
+              basis: published
+              estimated: false
+          reason: No federal income-tax deduction against compensation.
+employeePayroll:
+  status: available
+  programs:
+    - id: pa-employee-unemployment
+      program: pa-employee-unemployment
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-pa-payroll-2026
+          - p4-ne-fix-pa-uc-wages
+        vintage: 2026; 2026 UCP36 page9, visual chart transcribed
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        rate:
+          status: available
+          value: 0.07
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-pa-payroll-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        wage-base: Covered gross wages include employee-financed qualified cafeteria/flexible benefit plans (UCP36
+          page9 chart); employee traditional401k salary deferrals remain remuneration, employer
+          retirement/insurance payments excluded. Employee tax uncapped; employer10000 base not applicable.
+        annual-cap: Uncapped; employer10000 wage cap excluded from worker calculation.
+        exclude-section-125: false
+        exclude-traditional-401k: false
+housingCredits:
+  status: available
+  programs:
+    - id: pa-property-tax-rent-rebate
+      program: pa-property-tax-rent-rebate
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-fix-pa-ptrr-current
+        vintage: 2025 facts, claims2026
+        basis: carry-forward
+        estimated: true
+        derivation: Carry published2025 benefit-year bands and supplement income cap to2026, pending indexed2026
+          guide. Claim on2026 taxes/rent filed2027; published2026 application actually covers2025 facts.
+          Conservative uninflated estimate explicitly separate from enacted ongoing age/percentage rules.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        ordinary-minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-fix-pa-ptrr-current
+            vintage: 2025 facts, claims2026
+            basis: carry-forward
+            estimated: true
+            derivation: Carry published2025 benefit-year bands and supplement income cap to2026, pending indexed2026
+              guide. Claim on2026 taxes/rent filed2027; published2026 application actually covers2025 facts.
+              Conservative uninflated estimate explicitly separate from enacted ongoing age/percentage rules.
+        widow-widower-minimum-age:
+          status: available
+          value: 50
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-fix-pa-ptrr-current
+            vintage: 2025 facts, claims2026
+            basis: carry-forward
+            estimated: true
+            derivation: Carry published2025 benefit-year bands and supplement income cap to2026, pending indexed2026
+              guide. Claim on2026 taxes/rent filed2027; published2026 application actually covers2025 facts.
+              Conservative uninflated estimate explicitly separate from enacted ongoing age/percentage rules.
+        disabled-minimum-age:
+          status: available
+          value: 18
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-fix-pa-ptrr-current
+            vintage: 2025 facts, claims2026
+            basis: carry-forward
+            estimated: true
+            derivation: Carry published2025 benefit-year bands and supplement income cap to2026, pending indexed2026
+              guide. Claim on2026 taxes/rent filed2027; published2026 application actually covers2025 facts.
+              Conservative uninflated estimate explicitly separate from enacted ongoing age/percentage rules.
+        claim-year:
+          status: available
+          value: 2027
+          unit: count
+          evidence:
+            sources:
+              - p4-ne-fix-pa-ptrr-current
+            vintage: 2025 facts, claims2026
+            basis: carry-forward
+            estimated: true
+            derivation: Carry published2025 benefit-year bands and supplement income cap to2026, pending indexed2026
+              guide. Claim on2026 taxes/rent filed2027; published2026 application actually covers2025 facts.
+              Conservative uninflated estimate explicitly separate from enacted ongoing age/percentage rules.
+        income-bands-through:
+          - fields:
+              income-through:
+                status: available
+                value: 8550
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-pa-ptrr-current
+                  vintage: 2025 facts, claims2026
+                  basis: carry-forward
+                  estimated: true
+                  derivation: Carry published2025 benefit-year bands and supplement income cap to2026, pending indexed2026
+                    guide. Claim on2026 taxes/rent filed2027; published2026 application actually covers2025
+                    facts. Conservative uninflated estimate explicitly separate from enacted ongoing
+                    age/percentage rules.
+              rebate:
+                status: available
+                value: 1000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-pa-ptrr-current
+                  vintage: 2025 facts, claims2026
+                  basis: carry-forward
+                  estimated: true
+                  derivation: Carry published2025 benefit-year bands and supplement income cap to2026, pending indexed2026
+                    guide. Claim on2026 taxes/rent filed2027; published2026 application actually covers2025
+                    facts. Conservative uninflated estimate explicitly separate from enacted ongoing
+                    age/percentage rules.
+          - fields:
+              income-through:
+                status: available
+                value: 16040
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-pa-ptrr-current
+                  vintage: 2025 facts, claims2026
+                  basis: carry-forward
+                  estimated: true
+                  derivation: Carry published2025 benefit-year bands and supplement income cap to2026, pending indexed2026
+                    guide. Claim on2026 taxes/rent filed2027; published2026 application actually covers2025
+                    facts. Conservative uninflated estimate explicitly separate from enacted ongoing
+                    age/percentage rules.
+              rebate:
+                status: available
+                value: 770
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-pa-ptrr-current
+                  vintage: 2025 facts, claims2026
+                  basis: carry-forward
+                  estimated: true
+                  derivation: Carry published2025 benefit-year bands and supplement income cap to2026, pending indexed2026
+                    guide. Claim on2026 taxes/rent filed2027; published2026 application actually covers2025
+                    facts. Conservative uninflated estimate explicitly separate from enacted ongoing
+                    age/percentage rules.
+          - fields:
+              income-through:
+                status: available
+                value: 19240
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-pa-ptrr-current
+                  vintage: 2025 facts, claims2026
+                  basis: carry-forward
+                  estimated: true
+                  derivation: Carry published2025 benefit-year bands and supplement income cap to2026, pending indexed2026
+                    guide. Claim on2026 taxes/rent filed2027; published2026 application actually covers2025
+                    facts. Conservative uninflated estimate explicitly separate from enacted ongoing
+                    age/percentage rules.
+              rebate:
+                status: available
+                value: 460
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-pa-ptrr-current
+                  vintage: 2025 facts, claims2026
+                  basis: carry-forward
+                  estimated: true
+                  derivation: Carry published2025 benefit-year bands and supplement income cap to2026, pending indexed2026
+                    guide. Claim on2026 taxes/rent filed2027; published2026 application actually covers2025
+                    facts. Conservative uninflated estimate explicitly separate from enacted ongoing
+                    age/percentage rules.
+          - fields:
+              income-through:
+                status: available
+                value: 48110
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-pa-ptrr-current
+                  vintage: 2025 facts, claims2026
+                  basis: carry-forward
+                  estimated: true
+                  derivation: Carry published2025 benefit-year bands and supplement income cap to2026, pending indexed2026
+                    guide. Claim on2026 taxes/rent filed2027; published2026 application actually covers2025
+                    facts. Conservative uninflated estimate explicitly separate from enacted ongoing
+                    age/percentage rules.
+              rebate:
+                status: available
+                value: 380
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-pa-ptrr-current
+                  vintage: 2025 facts, claims2026
+                  basis: carry-forward
+                  estimated: true
+                  derivation: Carry published2025 benefit-year bands and supplement income cap to2026, pending indexed2026
+                    guide. Claim on2026 taxes/rent filed2027; published2026 application actually covers2025
+                    facts. Conservative uninflated estimate explicitly separate from enacted ongoing
+                    age/percentage rules.
+        supplement-income-cap:
+          status: available
+          value: 32070
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-pa-ptrr-current
+            vintage: 2025 facts, claims2026
+            basis: carry-forward
+            estimated: true
+            derivation: Carry published2025 benefit-year bands and supplement income cap to2026, pending indexed2026
+              guide. Claim on2026 taxes/rent filed2027; published2026 application actually covers2025 facts.
+              Conservative uninflated estimate explicitly separate from enacted ongoing age/percentage rules.
+        supplement-base-credit-percent:
+          status: available
+          value: 50
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-fix-pa-ptrr-current
+            vintage: 2025 facts, claims2026
+            basis: carry-forward
+            estimated: true
+            derivation: Carry published2025 benefit-year bands and supplement income cap to2026, pending indexed2026
+              guide. Claim on2026 taxes/rent filed2027; published2026 application actually covers2025 facts.
+              Conservative uninflated estimate explicitly separate from enacted ongoing age/percentage rules.
+        eligibility: 2025 income/expense published schedule carried as conservative2026-income claim2027 estimate
+          until indexed2026 table published. Exclude half SocialSecurity income; standard rebate limited to
+          eligible tax/rent per PA1000. Qualifying certain-city seniors or seniors with property taxes
+          exceeding15% income may receive50% supplement; no duplicate award net of other relief.
+        modelled-at-launch: false
+        not-yet-modelled: true
+        launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+          computed. Retain statutory parameters for future implementation.
+localIncome:
+  status: missing
+  reason: Pennsylvania local income and local-services taxes assigned to separate P4-PA collector; intentionally
+    omitted here, not zero.
+sales:
+  stateRate:
+    status: available
+    value: 6
+    unit: percent
+    evidence:
+      sources:
+        - p4-ne-pa-sales
+      vintage: "2026"
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 0.34
+    unit: percent
+    evidence:
+      sources:
+        - p4-ne-sales-2026
+      vintage: 2026-01-01
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January 1 2026 population-weighted local component and combined state average.
+  combinedRate:
+    status: available
+    value: 6.34
+    unit: percent
+    evidence:
+      sources:
+        - p4-ne-sales-2026
+      vintage: 2026-01-01
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January 1 2026 population-weighted local component and combined state average.
+  spending:
+    evidence:
+      basis: carry-forward
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.06. No current combined-rate substitution.
+      estimated: true
+      sources:
+        - p4-ne-irs-2025
+      vintage: "2025"
+    familySizeUnit: count
+    headingRate:
+      evidence:
+        basis: carry-forward
+        derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+          = cell / 0.06. No current combined-rate substitution.
+        estimated: true
+        sources:
+          - p4-ne-irs-2025
+        vintage: "2025"
+      status: available
+      unit: fraction
+      value: 0.06
+    incomeUnit: USD/year
+    method: irs-state-cell
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 351
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 397
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 427
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 449
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 468
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 494
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 474
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 535
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 575
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 605
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 631
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 665
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 534
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 602
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 647
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 681
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 709
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 748
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 583
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 658
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 707
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 743
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 775
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 818
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 626
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 706
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 758
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 798
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 831
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 876
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 664
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 747
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 803
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 846
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 880
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 929
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 698
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 786
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 844
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 889
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 925
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 976
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 729
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 821
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 882
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 928
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 967
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1020
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 758
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 853
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 916
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 965
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1004
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1059
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 795
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 896
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 962
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1013
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1054
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1112
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 843
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 950
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1020
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1073
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1117
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1178
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 887
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 998
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1072
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1128
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1175
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1239
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 926
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1043
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1120
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1179
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1227
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1294
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 963
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1085
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1165
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1226
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1276
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1346
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1000
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1127
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1210
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1274
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1325
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1397
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1041
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1172
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1258
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1324
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1378
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1453
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1078
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1214
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1303
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1371
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1427
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1505
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1112
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1252
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1345
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1416
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1474
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1554
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1311
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1477
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1584
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1668
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1736
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1830
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-ne-pa-acs-2025
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 14778233600
+  aggregateOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-ne-pa-acs-2025
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 1321387827500
+  medianOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-ne-pa-acs-2025
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 292400
+  monthlyGrossRent:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-ne-pa-acs-2025
+      vintage: "2025"
+    status: available
+    unit: USD/month
+    value: 1329
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 14778233600 / 1321387827500; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-ne-pa-acs-2025
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.011183872964805256
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-ne-fhwa-drivers-2024
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 9107421
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 84100387400 miles/year."
+      estimated: true
+      sources:
+        - p4-ne-fhwa-drivers-2024
+        - p4-ne-fhwa-vm2-2024
+        - p4-ne-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 84100387400
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 84100387400 miles/year. Divide 84100387400 by 9107421
+        licensed drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-ne-fhwa-drivers-2024
+        - p4-ne-fhwa-vm2-2024
+        - p4-ne-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 9234.270316481472
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        rate:
+          status: available
+          value: 0.587
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-ne-pa-fuel-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Published2026 gasoline0.576 plus0.011 per-gallon storage-tank fee =0.587. Official state page
+              clarifies fee applies to ordinary gasoline; EIA farm-tank phrasing is not used to exclude it.
+              General sales tax and federal fuel tax excluded.

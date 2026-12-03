@@ -1,0 +1,193 @@
+Title: Official Site of The State of New Jersey
+URL: https://www.nj.gov/treasury/taxation/njit35.shtml
+Fetched: 2026-12-02
+SHA-256 of the original: 3279fcea7bd6a6f635ff02b3810f6a44aafef26e3f88964602ab579ae33b56d0
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# [image: State of New Jersey Seal] Official Site of The State of New Jersey
+
+Governor Mikie Sherrill • Lt. Governor Shirley U. Emehelu
+
+- Translate
+
+Translation Disclaimer
+
+- NJ.gov
+- Services
+- Agencies
+- Frequently Asked Questions
+- Get Updates
+- Search
+
+## [image: Taxation Department Logo] Division of Taxation
+
+### Property Tax Deduction/Credit for Homeowners and Renters
+
+Homeowners and renters who pay property taxes on a primary residence (main home) in New Jersey, either directly or through rent, may qualify for either a deduction or a refundable credit when filing an Income Tax return.
+
+You can claim only one of these benefits on your tax return. If you meet the eligibility requirements, follow the instructions in the New Jersey Resident Income Tax return (Form NJ-1040) to determine if the credit or deduction will give you the greater benefit.
+
+We audit returns to make sure homeowners and renters meet the eligibility requirements.
+
+- Eligibility Requirements
+- Deduction
+- Credit
+- Residents Not Required to File a Return
+- How to Determine the Amount of Property Taxes You Paid
+
+#### Eligibility Requirements
+
+You are eligible for a property tax deduction or a property tax credit only if:
+
+- You were domiciled and maintained a primary residence as a homeowner or tenant in New Jersey during the tax year; and
+- Your primary residence , whether owned or rented, was subject to property taxes, that were paid either as actual property taxes or through rent; and
+- You rented your primary residence , it had its own separate kitchen and bathroom that you did not share with occupants of other units in the building, if there were other units;
+- Your primary residence was a unit in a multi-unit property you owned, the property had no more than four units and no more than one of those was a commercial unit;
+- Your gross income is more than $20,000 ($10,000 if filing status is single or married/CU partner, filing separate return), or you (and/ or your spouse/civil union partner if filing jointly) were 65 or older or blind or disabled on the last day of the tax year.
+
+Residents with gross income of $20,000 or less ($10,000 if filing status is single or married/CU partner, filing separate return) are eligible for a property tax credit only if they were 65 years or older or blind or disabled on the last day of the tax year.
+
+#### Deduction
+
+The property tax deduction reduces your taxable income. You can deduct your property taxes paid or $15,000, whichever is less. For renters, 18% of rent paid during the year is considered property taxes paid. Keep in mind that the amount of property taxes paid that you can deduct depends on a number of factors, such as the number of owners or units. See "Determining the Amount of Property Taxes Paid" below for more information.
+
+#### Credit
+
+The property tax credit reduces your tax due because it is subtracted directly from your tax liability. The benefit is a refundable credit of $50.
+
+#### Residents Not Required to File a Return
+
+Age 65 or Older and/or Disabled. If you (or your spouse/civil union partner, if filing jointly) were 65 or older, or blind or disabled on December 31 of the tax year, your income was below the filing threshold amount for your filing status, and you satisfy the eligibility requirements, you can claim your credit on the New Jersey Resident Income Tax Return, Form NJ-1040, or you can file the Property Tax Credit Application, Form NJ-1040-HW . Do not file both Form NJ-1040 and Form NJ-1040-HW.
+
+Under Age 65 and Not Disabled. If you are not required to file a return because your income was below the filing threshold amount for your filing status, you are not eligible for a property tax credit.
+
+For more information on the property tax deduction or credit, see the New Jersey Resident Income Tax Return instructions .
+
+How to Claim Your Property Tax Credit for 2022 and 2023
+
+#### How to Determine the Amount of Property Taxes You Paid
+
+Multiple Owners. If you owned your principal residence with someone who was not your spouse/civil union partner, only the amount of property taxes that reflects your percentage of ownership in the property, as shown on the deed of record, can be used when calculating the property tax deduction or credit.
+
+Example: You and your spouse owned a single-family home with your sister. You lived in the home with your spouse. Your sister did not live with you, and you and your spouse paid all the property taxes. You can only claim one-half of the taxes paid because you and your spouse owned only one-half (50%) of the property. To determine your share of the property taxes paid, use Worksheet G in the New Jersey Resident Income Tax Return instructions . The taxes must be apportioned even if only one of the owners occupies the property and pays all of the taxes.
+
+Multi-Unit Properties. If you owned a multi-unit property and occupied a portion of the property as your principal residence, only the amount of property taxes paid for the unit that you occupied as your principal residence can be used when calculating the property tax deduction or credit. The taxes must be apportioned equally among the number of units, unless the local tax assessor has determined that the units are not equal in size.
+
+Example: You owned a four-unit property. The units were equal in size, and one of the units was your principal residence. You must enter one-fourth of the taxes paid because you occupied one-fourth (25%) of the property as your principal residence. Use Worksheet G in the New Jersey Resident Income Tax Return instructions to determine the amount. Note: A condominium unit or a unit in a cooperative housing complex or mutual housing corporation is considered a single-family dwelling.
+
+Multiple Tenants. If you occupied and shared rent for an apartment or other rental dwelling unit with someone who was not your spouse/civil union partner, use only your share of the rent constituting property taxes paid when calculating the property tax deduction or credit. To determine the amount, use Worksheet G in the New Jersey Resident Income Tax Return instructions . Note: For tenants, 18% of the rent paid during the year is considered property taxes paid.
+
+Multiple Residences. If you lived in more than one New Jersey residence during the year, you must determine the total amount of property taxes (and/or 18% of rent) to use when calculating the property tax deduction or credit by completing Worksheet G in the New Jersey Resident Income Tax Return instructions .
+
+Part-Year Residents. If you were a part-year New Jersey resident, and you were either a qualified homeowner or tenant, or both a homeowner and a tenant during the part of the year you lived in New Jersey, use the amount of property taxes (or 18% of rent) due and paid during your period of residence. Note: Use Worksheet G and Worksheet H in the New Jersey Resident Income Tax Return instructions to determine the total amount of property taxes to use when calculating the property tax deduction/credit.
+
+File Separate Returns but Maintain Same Principal Residence. If you and your spouse/civil union partner file separate returns but maintain the same principal residence, only one-half of the property taxes (or one-half of 18% of rent) due and paid can be used when calculating the property tax deduction or credit.
+
+Senior Freeze Applicants. When calculating the property tax deduction or credit for Tax Year 2025, do not use the amount of property taxes (or mobile home site fees) paid for 2025. You must use the amount reported on your Property Tax Reimbursement application, Form PAS-1, as follows:
+
+- Use the amount of your base year property taxes as reported on your 2025 Form PAS-1. (For mobile home owners, this is 18% of base year site fees.)
+- First-time applicants use the amount of your 2024 property taxes as reported on your 2025 Form PAS-1. (For mobile home owners, this is 18% of 2024 site fees.)
+
+Additional information on the deduction or credit is contained in the New Jersey Resident Income Tax Return instructions .
+
+Last Updated: Wednesday, 12/02/26
+
+[image: Biz Mobile Solutions]
+[image: Public Private Partnership P3]
+[image: Get Covered NJ]
+[image: NJFinLit]
+
+### Division of Taxation
+
+##### Filing and Payments
+
+- File, Pay, and Manage Your Taxes
+- New Jersey Tax Portal
+- Forms and Instructions
+
+##### I am a(n)
+
+- Individual
+- Business
+- Nonprofit
+- Estate or Executor/Administrator
+- Tax Professional
+- U.S. Military Personnel/Veteran
+
+##### I Need To
+
+- Manage My Taxes
+- Check Refund Status
+- Respond to a Notice
+- Update My Information
+- Request a Payment Plan
+- Upload Requested Documents
+- Get a Copy of My Tax Return
+- Request an Inheritance Tax Waiver
+- Get Help and Support
+- Frequently Asked Questions
+- Office of the Taxpayer Advocate
+- Tax Resources
+- Events and Community Relations
+- Schedule an Appointment
+- Publications and Guidance
+- Audits and Collections
+- Explore Tax Information
+- Latest News and Updates
+- Property Tax Relief Programs
+- Disaster Relief
+- Tax Laws and Regulations
+- NJ Tax Alert
+- Fraud Prevention
+- Public Auctions
+
+##### Tax Types
+
+- Individual Income Tax
+- Sales and Use Tax
+- Corporation Business Tax
+- Partnerships
+- Employer Withholding (Payroll) Taxes
+- Pass-Through Business Alternative Income Tax (PTE/BAIT)
+- Inheritance and Estate Tax
+- Local Property Tax Administration
+- More Tax Types
+
+##### About Us
+
+##### Contact Us
+
+### Treasury
+
+- State Treasurer - Aaron Binder
+- Treasury Home
+- Legal Notices
+- Press Releases
+- Moderation Policy
+- Job Opportunities
+- Financial Wellness Education
+- Contact Treasury
+
+### Statewide
+
+- Governor Mikie Sherrill
+- Lt. Governor Shirley U. Emehelu
+- NJ.gov
+- Services
+- Agencies
+- FAQs
+- Contact Us
+- Privacy Notice
+- Legal Statement & Disclaimers
+- Accessibility Statement
+
+[image: Digital NJ Logo (the letters N and J with the sillouette of the state of New Jersey knocked out)]
+
+[image: Open Public Records Act (OPRA)]
+[image: My New Jersey Portal]
+Copyright © State of New Jersey, 1996- Department of the Treasury
+Division of Taxation
+PO Box 281
+Trenton, NJ 08695-0281
+Site Maintained by Division of Revenue and Enterprise Services
