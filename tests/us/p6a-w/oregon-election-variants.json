@@ -1,0 +1,128 @@
+[
+  {
+    "id": "OR-tax-exclusion-fractional-election-federal-itemized",
+    "inputFrom": "OR-tax-exclusion-fractional-election",
+    "federalElection": "itemized-income-tax",
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 2911,
+        "exemptions": 0,
+        "taxableIncome": 97089
+      }
+    ]
+  },
+  {
+    "id": "OR-tax-exclusion-fractional-election-standard",
+    "inputFrom": "OR-tax-exclusion-fractional-election",
+    "stateElection": "standard",
+    "expected": [
+      {
+        "adjustedGrossIncome": 99500,
+        "additions": 0,
+        "subtractions": 500,
+        "federalTaxSubtraction": 0,
+        "deduction": 2910,
+        "exemptions": 0,
+        "taxableIncome": 96590
+      }
+    ]
+  },
+  {
+    "id": "OR-medical-whole-dollar-election-federal-itemized",
+    "inputFrom": "OR-medical-whole-dollar-election",
+    "federalElection": "itemized-income-tax",
+    "expected": [
+      {
+        "adjustedGrossIncome": 600005,
+        "deduction": 2911,
+        "exemptions": 0,
+        "taxableIncome": 597094
+      }
+    ]
+  },
+  {
+    "id": "OR-medical-whole-dollar-election-standard",
+    "inputFrom": "OR-medical-whole-dollar-election",
+    "stateElection": "standard",
+    "expected": [
+      {
+        "adjustedGrossIncome": 599505,
+        "additions": 0,
+        "subtractions": 500,
+        "federalTaxSubtraction": 0,
+        "deduction": 2910,
+        "exemptions": 0,
+        "taxableIncome": 596595
+      }
+    ]
+  },
+  {
+    "id": "OR-category-lines-round-independently-federal-itemized",
+    "inputFrom": "OR-category-lines-round-independently",
+    "federalElection": "itemized-income-tax",
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "deduction": 2911,
+        "exemptions": 0,
+        "taxableIncome": 97089
+      }
+    ]
+  },
+  {
+    "id": "OR-category-lines-round-independently-standard",
+    "inputFrom": "OR-category-lines-round-independently",
+    "stateElection": "standard",
+    "expected": [
+      {
+        "adjustedGrossIncome": 99500,
+        "additions": 0,
+        "subtractions": 500,
+        "federalTaxSubtraction": 0,
+        "deduction": 2910,
+        "exemptions": 0,
+        "taxableIncome": 96590
+      }
+    ]
+  },
+  {
+    "id": "OR-section68-medical-rounded-lines-itemized-federal-itemized",
+    "inputFrom": "OR-section68-medical-rounded-lines-itemized",
+    "federalElection": "itemized-income-tax",
+    "expected": [
+      {
+        "adjustedGrossIncome": 640610,
+        "deduction": 2910,
+        "exemptions": 0,
+        "taxableIncome": 637700
+      }
+    ]
+  },
+  {
+    "id": "OR-charity-rounded-floor-itemized-federal-itemized",
+    "inputFrom": "OR-charity-rounded-floor-itemized",
+    "federalElection": "itemized-income-tax",
+    "expected": [
+      {
+        "adjustedGrossIncome": 100100,
+        "deduction": 2910,
+        "exemptions": 0,
+        "taxableIncome": 97190
+      }
+    ]
+  },
+  {
+    "id": "OR-charity-rounded-gift-itemized-federal-itemized",
+    "inputFrom": "OR-charity-rounded-gift-itemized",
+    "federalElection": "itemized-income-tax",
+    "expected": [
+      {
+        "adjustedGrossIncome": 100100,
+        "deduction": 2910,
+        "exemptions": 0,
+        "taxableIncome": 97190
+      }
+    ]
+  }
+]

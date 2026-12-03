@@ -931,18 +931,19 @@ head of household, allowed a federal sales-tax itemizer, counted line 10 twice, 
 
 ## Oregon deduction election with code 363 (#506)
 
-For each fixed federal election, compare the two Oregon returns at OR-40 line 19. Code 363 enters OR-ASC
+For each fixed federal election, first reject Oregon itemization if OR-A gives less than the standard
+deduction required by OR-40 line 18. Then compare the eligible returns at line 19. Code 363 enters OR-ASC
 section B and OR-40 line 13 only on the standard path when the federal return also uses standard. This changes
 the income available on line 15 before the deduction on line 18. Each path includes the supplied line 10
 federal tax subtraction and applies the zero floor on line 19. The base calculator accepts the caller's
-election when the two line 19 amounts tie, preserving the West equality rule documented above.
+election when both paths qualify and their line 19 amounts tie.
 The 2026 calculations use the carried OR-17 procedure and OR-40 line numbers from #498, with the published
 2026 amounts. [OR-17, p. 70][or363-guide] · [OR-ASC instructions][or363-asc] · [OR-40, p. 3][or363-return] ·
 [LRO charity provisions][or363-lro] · [2026 standard deductions][or363-standards]
 
 ### New hand calculations
 
-The single filers below have a $1,000 eligible cash gift, deductible mortgage interest and zero on line 10.
+The single filers in the table have a $1,000 eligible cash gift, deductible mortgage interest and zero on line 10.
 At $100,000 wages the gift is below the 60% ceiling. Standard gives a $1,000 subtraction, $99,000 on line 15
 and $99,000 − $2,910 = **$96,090** on line 19. Itemizing gives zero on line 13, $100,000 on line 15 and
 $1,000 − (0.5% × $100,000) = $500 of deductible gifts on OR-A.
@@ -964,14 +965,37 @@ a $3,000 + ($1,000 − $15) = $3,985 deduction and **$0** on line 19. The two di
 negative intermediate amounts lead to the same taxable income. Both elections have goldens.
 [OR-40 lines 15–19][or363-return]
 
+**Line 18 before the zero floor.** At $2,800 wages with $2,850 mortgage interest and no gift, line 15 is
+$2,800. OR-A gives $2,850 on line 16. Line 17 gives $2,910, so line 18 must be $2,910. Standard gives
+max(0, $2,800 − $2,910) = **$0**. Itemization would also reach zero, but fails line 18.
+The `OR-line18-below-standard` pair checks both requests. [OR-40 lines 16–19][or363-return]
+
+**Preliminary and final passes.** The `OR-code-363-preliminary-election` pair uses the issue household.
+Preliminary line 10 is zero. Standard gives $100,000 − $1,000 − $2,910 = **$96,090**.
+Itemization would give $100,000 − ($2,500 + $500) = $97,000, so that request is rejected.
+The `OR-code-363-line10-tie` pair supplies $520 on final line 10 as a base-stage input. At $4,000 wages,
+the $1,000 gift is below the $2,400 cash ceiling. Standard has $3,000 after code 363 alone and $2,480
+on line 15 after line 10. Line 19 floors $2,480 − $2,910 to **$0**. Itemization has $3,480 on line 15.
+OR-A allows $2,500 interest plus $1,000 − $20 in gifts, or $3,480, so line 19 is exactly **$0**.
+Omitting line 10 from the comparison gives $90 standard and $520 itemized and wrongly rejects itemization.
+[OR-17 code 363][or363-guide] · [OR-A][or506-a] · [OR-40 lines 10–19][or363-return]
+
 **Kids Credit.** A single filer with $28,975 wages, $1,000 in gifts and $2,500 interest has $27,975 after
 code 363 and **$25,065 taxable** on standard. Itemizing allows $1,000 − round($144.875) = $855 in gifts
 and $3,355 total, giving $25,620 taxable. The previously selected itemized path gave $28,975 of qualifying
 income on the Kids worksheet. With standard, worksheet line 1 takes $27,975 from OR-40 line 15. There are
-no addbacks. Line 7 rounds $725 / $5,000 = 0.145 to 0.15. Line 9 rounds $1,050 × 0.15 = $157.50 to $158.
-The refundable award is **$892**. Itemization would round $1,725 / $5,000 to 0.35 and $367.50 to $368,
-giving $682. These exact halves arise from whole-dollar inputs.
+no addbacks. Line 7 rounds $725 / $5,000 = 0.145 to 0.15 on standard and $1,725 / $5,000 = 0.345 to 0.35
+on itemized. At $1,050 per child, line 9 gives $157.50 and $367.50 respectively.
 [Corrected Kids worksheet][or363-kids] · [2026 credit figures][or363-report]
+
+**Open Kids Credit rounding question.** The project's existing convention rounds line 9 to $158 or $368
+before subtracting from $1,050. Switching from itemized to standard gives **$682 → $892** under that convention.
+The reviewer reads the explicit rounding instruction on worksheet line 7 and the whole-dollar instruction on
+OR-40 line 38 as retaining cents through worksheet line 10. That gives $1,050 − $367.50 = $682.50 → **$683**
+on itemized and $1,050 − $157.50 = $892.50 → **$893** on standard. Both readings increase the award by $210.
+This PR retains the existing credit convention. The orchestrator will file a separate issue to resolve the
+rounding step across the Oregon credit goldens. [Kids worksheet][or363-kids] · [OR-40 rounding][or506-round] ·
+[Project credit convention](p6c-w.md#round-1-form-bases-taxable-values-and-boundary-regressions)
 
 The four-year-old lived with the filer all year and has an eligible SSN. Birth-year residency does not arise
 for this child. Oregon also accepts qualifying dependents with ITINs. The worksheet establishes a positive
@@ -980,29 +1004,35 @@ award with complete inputs. The credit is refundable, so neither an individual n
 
 ### Existing rounding cases
 
-Six previously accepted federal-standard/Oregon-itemized cases now require Oregon standard. The original
-household facts are exercised on both Oregon paths. Each fixture also runs with federal itemization to keep
-its original OR-A rounding and monetary assertions. In the following calculations the standard deduction
-is $2,910, line 10 is zero, and the itemized path has zero code 363 subtraction.
+Six previously accepted federal-standard/Oregon-itemized fixtures now expect an election rejection for their
+original inputs. Each has a separate control with `-federal-itemized` appended to its ID. Those controls
+carry the original 24 monetary assertions. All six households have zero additions, exemptions and line 10
+subtraction, a $2,910 single standard deduction and zero code 363 on the itemized path.
 
-- **Tax exclusion and category-line rounding.** At $100,000 wages, the $500 gift equals the OR-A floor.
-  One case rounds $2,910.75 mortgage to $2,911. The other rounds $2,000.60 mortgage and $909.60 property
-  separately to $2,001 + $910 = $2,911. Both exclude Oregon income tax. Itemization gave $97,089 taxable.
-  Both now give $100,000 − $500 − $2,910 = **$96,590**.
-- **Medical whole-dollar election.** At $600,005 wages, $47,911 medical less the rounded $45,000 floor
-  gives $2,911. The $500 gift falls below the OR-A floor. Itemization gave $597,094. Standard gives
-  $600,005 − $500 − $2,910 = **$596,595**.
-- **Section 68 medical lines.** At $640,610 wages, medical gives $50,957 − $48,046 = $2,911. With
-  $1,000 of Oregon tax, federal itemization is $3,911 less the rounded $1 limitation. The three-place
-  $3,910 / $3,911 ratio is 1.000, so OR-A removes $1,000, leaving $2,910 and $637,700 taxable. Standard
-  gives $640,610 − $500 − $2,910 = **$637,200**.
-- **Charity floor and gift rounding.** At $100,100 wages, the $3,411 and $3,410.60 gifts both enter OR-A
-  as $3,411. Subtracting the $501 rounded floor gives $2,910 and $97,190 taxable. Both gifts reach the
-  single-filer code 363 cap. Standard gives $100,100 − $1,000 − $2,910 = **$96,190**.
+- `OR-tax-exclusion-fractional-election` excludes Oregon tax, rounds $2,910.75 interest to $2,911 and allows
+  zero itemized gifts after the $500 floor. Itemization gave $97,089 taxable. Code 363 reduces $100,000
+  by $500 to $99,500, leaving **$96,590** after the standard deduction.
+- `OR-category-lines-round-independently` excludes Oregon tax and has the same $500 gift at the floor.
+  Interest of $2,000.60 and property tax of $909.60 round separately to $2,001 + $910 = $2,911.
+  Itemization gave $97,089. Standard gives $100,000 − $500 − $2,910 = **$96,590**.
+- `OR-medical-whole-dollar-election` rounds the 7.5% floor on $600,005 to $45,000. Subtracting the floor
+  from $47,911 gives $2,911. The $500 gift falls below the itemized floor. Itemization gave $597,094. Code 363
+  leaves $599,505 on line 15, giving **$596,595** on standard.
+- `OR-section68-medical-rounded-lines-itemized` rounds the 7.5% floor on $640,610 to $48,046,
+  leaving $50,957 − $48,046 = $2,911. Adding $1,000 of Oregon tax gives $3,911 before the $10 × 2/37
+  limitation, which rounds to $1.
+  The $3,910 / $3,911 ratio rounds to 1.000, so OR-A removes $1,000. Itemization gave $637,700 taxable.
+  Its existing standard counterpart gives $640,610 − $500 − $2,910 = **$637,200**.
+- `OR-charity-rounded-floor-itemized` deducts a $3,411 gift less the $501 rounded floor (0.5% × $100,100). OR-A gives
+  $2,910 and $97,190 taxable. Its existing standard counterpart gives $100,100 − $1,000 − $2,910 = **$96,190**.
+- `OR-charity-rounded-gift-itemized` rounds its $3,410.60 gift to $3,411 before subtracting the $501 floor.
+  Itemization gave $97,190 taxable. Its existing standard counterpart applies the same $1,000 code 363 cap
+  and gives $99,100 − $2,910 = **$96,190**.
 
-For 2026 Oregon, six existing cases gain one corrected-path taxable amount each. All 24 prior numeric checks
-in those six still run on the federal-itemized path. Eight new golden cases add 33 monetary expectations,
-including one credit. Every new household uses whole dollars. [OR-A][or506-a] · [OR-40][or363-return]
+The first three cases have new full winning-base fixtures with `-standard` appended to their IDs.
+The last three reuse the existing `-standard` counterparts for the corresponding `-itemized` IDs.
+The election variants reference their original household inputs, including legacy rounding probes.
+All newly specified money inputs are whole dollars. [OR-A][or506-a] · [OR-40][or363-return]
 
 ### Mutation sweep
 
@@ -1011,5 +1041,11 @@ comparison and comparing bare deductions each failed four cases, including the i
 deductions **with** the gift, before the line 19 floor, failed the zero-income standard tie. Forcing either
 tie direction failed two cases each, at positive and zero taxable income.
 
+The review sweep ran the six line 18, preliminary and line 10 cases above. Removing the line 18 guard
+admitted `OR-line18-below-standard-itemized`. Omitting line 10 from the comparison rejected
+`OR-code-363-line10-tie-itemized`. Skipping the preliminary comparison admitted
+`OR-code-363-preliminary-election-itemized`. Each mutation failed exactly its named test.
+
 [or506-a]: https://www.oregon.gov/dor/forms/FormsPubs/schedule-or-a_101-007_2025.pdf
 [or506-credits]: https://www.oregon.gov/dor/programs/individuals/pages/credits.aspx
+[or506-round]: https://www.oregon.gov/dor/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf#page=14

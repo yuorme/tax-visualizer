@@ -12,10 +12,18 @@ import { itemizedAfterTaxRemoval, roundedRatio } from "../../../src/us/engine/st
 import { rules, westBaseCoverage } from "../../../src/us/engine/state/base/regions/w/index.ts";
 import { assertExpected, complete, data, type GoldenCase, inputFor } from "./helpers.ts";
 
-const cases: (GoldenCase & { taxableIfBothStandard?: number })[] = ["golden.json", "itemized-golden.json"].flatMap(
-  file => JSON.parse(fs.readFileSync(path.join(import.meta.dirname, file), "utf8")),
+type WestCase = Omit<GoldenCase, "expected"> & { expected: GoldenCase["expected"] | "rejected-election" };
+const cases: WestCase[] = ["golden.json", "itemized-golden.json"].flatMap(file =>
+  JSON.parse(fs.readFileSync(path.join(import.meta.dirname, file), "utf8")),
 );
-const options = (c: GoldenCase) => ({ ...c.options, federalData: data.federal });
+const variants: (Pick<GoldenCase, "id" | "federalElection" | "stateElection" | "expected"> & { inputFrom: string })[] =
+  JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "oregon-election-variants.json"), "utf8"));
+for (const { inputFrom, ...variant } of variants) {
+  const original = cases.find(c => c.id === inputFrom);
+  assert.ok(original, inputFrom);
+  cases.push({ ...original, ...variant });
+}
+const options = (c: WestCase) => ({ ...c.options, federalData: data.federal });
 const regional = createStateBaseCalculator(rules);
 
 test("West ratio scaling preserves exact halves when its product exceeds the safe integer range", () => {
@@ -54,6 +62,19 @@ for (const c of cases) {
   test(`West independent golden: ${c.id}`, () => {
     const input = inputFor(c);
     const before = structuredClone(input);
+    if (c.expected === "rejected-election") {
+      for (const calculate of [calculateStateBase, regional]) {
+        for (const result of [calculate(input, options(c)), calculate.candidates(input, options(c))]) {
+          assert.equal(result.status, "incomplete");
+          assert.deepEqual(
+            result.gaps.map(gap => gap.path),
+            ["elections.state"],
+          );
+        }
+      }
+      assert.deepEqual(input, before);
+      return;
+    }
     const result = complete(calculateStateBase(input, options(c)));
     assertExpected(result, c.expected);
     assert.deepEqual(result, complete(regional(input, options(c))), "production registry includes the regional rule");
@@ -71,20 +92,6 @@ for (const c of cases) {
     assert.equal(result[0].election, input.elections.state);
     assert.deepEqual(input, before, "input is immutable");
   });
-
-  // These Oregon rounding fixtures also exercise the original household with a federal standard deduction.
-  if (c.taxableIfBothStandard !== undefined) {
-    test(`Oregon code 363 changes the winning election: ${c.id}`, () => {
-      const input = inputFor({ ...c, federalElection: "standard", stateElection: "standard" });
-      const opts = options(c);
-      const [base] = complete(calculateStateBase(input, opts));
-      assert.equal(base.taxableIncome, c.taxableIfBothStandard);
-      assert.deepEqual([...complete(stateBaseCandidates(input, opts))][0].bases, [base]);
-      const losing = inputFor({ ...c, federalElection: "standard", stateElection: "itemized" });
-      assert.equal(calculateStateBase(losing, opts).status, "incomplete");
-      assert.equal(stateBaseCandidates(losing, opts).status, "incomplete");
-    });
-  }
 }
 
 test("fixtures preserve the twelve-jurisdiction base inventory and pinned source provenance", () => {
@@ -219,9 +226,9 @@ test("Oregon rejects the election with higher taxable income through both public
 
 test("Oregon excludes state tax before rounding eligible lines for the deduction election", () => {
   for (const id of [
-    "OR-tax-exclusion-fractional-election",
-    "OR-medical-whole-dollar-election",
-    "OR-category-lines-round-independently",
+    "OR-tax-exclusion-fractional-election-federal-itemized",
+    "OR-medical-whole-dollar-election-federal-itemized",
+    "OR-category-lines-round-independently-federal-itemized",
     "OR-medical-lines-round-independently",
     "OR-section68-fractional-category-lines",
   ]) {
