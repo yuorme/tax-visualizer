@@ -3,22 +3,30 @@ import { amount, CoverageError, federalLines, number, positive } from "../../sha
 import type { CreditComponentDefinition, CreditInput, CreditRegistry } from "../../types.ts";
 import { claimed, roundedPercentOf, statusSuffix } from "./common.ts";
 
-/** #477 calls this for Worksheet H's credit candidate, before electing deduction versus credit. */
-export function newJerseyPropertyCredit(input: CreditInput, program: Program): number {
+type PropertyInput = Pick<CreditInput, "base" | "quantities" | "jurisdictionInputs">;
+
+function housingPayment(input: PropertyInput): number {
+  const key = input.quantities.tenure === "owner" ? "annualOwnerTax" : "annualQualifyingRent";
+  return amount(input.jurisdictionInputs[key], `jurisdictionInputs.${key}`);
+}
+
+/** Whole-dollar line 40a, including the tenant's rent equivalent. */
+export function newJerseyPropertyTaxPaid(input: PropertyInput, program: Program): number {
+  const payment = housingPayment(input);
+  return input.quantities.tenure === "owner"
+    ? Math.round(payment)
+    : roundedPercentOf(payment, number(program.params, "rent-equivalent-percent", "percent"));
+}
+
+/** Worksheet H's credit entitlement, independent of which column is being evaluated. */
+export function newJerseyPropertyCredit(input: PropertyInput, program: Program): number {
   const { params } = program;
   const suffix =
     input.base.filingStatus === "single" || input.base.filingStatus === "married-filing-separately"
       ? "single-separate"
       : "joint-head";
   if (Math.round(input.base.adjustedGrossIncome) <= number(params, `filing-threshold-${suffix}`, "USD/year")) return 0;
-  const paid =
-    input.quantities.tenure === "owner"
-      ? amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax")
-      : roundedPercentOf(
-          amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),
-          number(params, "rent-equivalent-percent", "percent"),
-        );
-  if (Math.round(paid) <= 0) return 0;
+  if (housingPayment(input) <= 0) return 0;
   return number(
     params,
     input.base.filingStatus === "married-filing-separately" ? "same-home-separate-credit" : "credit",
@@ -36,7 +44,7 @@ const njElection: CreditComponentDefinition = {
     if (election !== 0 && election !== 1)
       throw new CoverageError(
         "base.returnLines.propertyTaxCreditElected",
-        "NJ deduction-or-credit election must be supplied by #477 (0 deduction, 1 credit)",
+        "NJ property tax requires the Worksheet H candidate from the state base (0 deduction, 1 credit)",
       );
     return { amount: election ? credit : 0 };
   },
