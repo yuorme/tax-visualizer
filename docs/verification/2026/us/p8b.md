@@ -464,10 +464,11 @@ payroll gives $23,902.11 in yearly tax. Texas uses its own zero local rate and t
 At $150,000 single wages, the $16,100 standard deduction leaves $133,900 taxable. Federal tax is
 $17,966 + 24% × ($133,900 − $105,700) = $24,734. The owner pays $15,000 mortgage interest and a zero property
 bill. The $17,600 shopping basket at 6.25% costs $1,100 in tax. Actual eligible sales of $1,099 leave itemization
-$1 below standard. At $1,101, itemization wins by $1 of deduction and $0.24 of income tax. Entering zero restores
+$1 below standard. At $1,101, itemization saves $0.24, bringing federal tax to $24,733.76. Entering zero restores
 standard. Clearing the actual expense restores the $1,100 estimate and an exact tie, which selects standard.
 Every yearly total includes $1,100 shopper tax and $11,475 FICA ($150,000 × 7.65%), regardless of the election.
-[Schedule A, lines 5a and 8][schedule-a] · [2026 rate schedules][rp] · [Texas sales tax][fixture-tx-sales]
+[2026 draft Schedule A, lines 5a and 8][fixture-schedule-a] · [2026 rate schedules][rp]
+· [Texas sales tax][fixture-tx-sales]
 
 The high-income owner pays $45,000 property tax and $12,000 eligible mortgage interest. Allowed SALT is the larger
 of $10,000 and $40,400 − 30% × max(0, MAGI − $505,000). At $505,000, the allowance is $40,400. At $505,010 it
@@ -547,6 +548,7 @@ copy, and all 24 passed again after restoration.
 [fixture-ak-input]: https://github.com/yuorme/tax-visualizer/blob/bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4/data/us/2026/west/AK.yaml
 [fixture-population]: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_36.csv
 [fixture-tx-sales]: https://comptroller.texas.gov/taxes/sales/
+[fixture-schedule-a]: https://www.irs.gov/pub/irs-dft/f1040sa--dft.pdf#page=2
 [fixture-salt]: https://www.irs.gov/forms-pubs/correction-to-state-and-local-income-tax-deduction-amount-in-the-2026-form-1040-es
 [fixture-amt]: https://www.irs.gov/forms-pubs/about-form-6251
 [fixture-acs]: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/

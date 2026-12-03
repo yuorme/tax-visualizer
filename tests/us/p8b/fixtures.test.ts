@@ -246,7 +246,9 @@ test("AK taxes shared spending at its local rate when the home rate is explicitl
   input(ak.inputs.eligibleGeneralSalesTax, expected.sales, "Default");
   amount(ak, "ak-unemployment-employee", expected.unemployment);
   assert.equal(ak.incomeTax.status, "incomplete");
+  assert.deepEqual(ak.incomeTax.gaps.map(g => g.path).sort(), ["city-income", "county-income"]);
   assert.equal(ak.tax.status, "incomplete");
+  assert.deepEqual(ak.tax.gaps.map(g => g.path).sort(), ["city-income", "county-income", "income-election"]);
   assert.equal(ak.tax.netYearlyTax, null);
   assert.equal(ak.tax.eligibleForRanking, false);
   near(ak.tax.knownTaxSubtotal, expected.knownSubtotal);
