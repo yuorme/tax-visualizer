@@ -1,0 +1,38 @@
+{
+  "source": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4:data/us/2026/west/AK.yaml",
+  "stateRate": {
+    "status": "available",
+    "value": 0,
+    "unit": "percent",
+    "evidence": {
+      "sources": ["p4-w-ak-income"],
+      "vintage": "2026",
+      "basis": "published",
+      "estimated": false
+    }
+  },
+  "weightedLocalRate": {
+    "status": "available",
+    "value": 1.82,
+    "unit": "percent",
+    "evidence": {
+      "sources": ["p4-w-sales"],
+      "vintage": "2026",
+      "basis": "derived",
+      "estimated": true,
+      "derivation": "Tax Foundation population-weighted local component, January 1 2026; rounded published percent."
+    }
+  },
+  "combinedRate": {
+    "status": "available",
+    "value": 1.82,
+    "unit": "percent",
+    "evidence": {
+      "sources": ["p4-w-sales"],
+      "vintage": "2026",
+      "basis": "derived",
+      "estimated": true,
+      "derivation": "Tax Foundation published population-weighted combined default, January 1 2026; retain publisher rounding rather than summing rounded components."
+    }
+  }
+}

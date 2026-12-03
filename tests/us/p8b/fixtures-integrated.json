@@ -1,0 +1,160 @@
+{
+  "localities": [
+    { "place": "Yonkers", "percent": 0.715, "city": 715, "payment": 4986, "score": 15962, "total": 23902.11 },
+    { "place": "Albany", "percent": 0, "city": 0, "payment": 4271, "score": 15247, "total": 23187.11 },
+    {
+      "place": "clear to NY Basic",
+      "city": 1267.477119518213,
+      "payment": 5538.477119518213,
+      "score": 16514.477119518213,
+      "total": 24454.587119518213
+    }
+  ],
+  "crossover": [
+    {
+      "actualSales": 1099,
+      "eligibleSales": 1099,
+      "election": "standard",
+      "salt": 0,
+      "taxable": 133900,
+      "tax": 24734,
+      "total": 37309
+    },
+    {
+      "actualSales": 1101,
+      "eligibleSales": 1101,
+      "election": "itemized-sales-tax",
+      "salt": 1101,
+      "taxable": 133899,
+      "tax": 24733.76,
+      "total": 37308.76
+    },
+    {
+      "actualSales": 0,
+      "eligibleSales": 0,
+      "election": "standard",
+      "salt": 0,
+      "taxable": 133900,
+      "tax": 24734,
+      "total": 37309
+    },
+    { "eligibleSales": 1100, "election": "standard", "salt": 0, "taxable": 133900, "tax": 24734, "total": 37309 }
+  ],
+  "salt": [
+    { "wages": 505000, "salt": 40400, "taxable": 452600, "tax": 127179.25, "total": 193685.75 },
+    { "wages": 505010, "salt": 40397, "taxable": 452613, "tax": 127183.8, "total": 193690.535 },
+    { "wages": 550000, "salt": 26900, "taxable": 511100, "tax": 147654.25, "total": 215218.25 },
+    { "wages": 606330, "salt": 10001, "taxable": 584329, "tax": 173284.4, "total": 242172.155 },
+    { "wages": 606340, "salt": 10000, "taxable": 584340, "tax": 173288.25, "total": 242176.24 }
+  ],
+  "housing": [
+    {
+      "name": "entered owner bill",
+      "tenure": "owner",
+      "bill": 20000,
+      "property": 20000,
+      "election": "itemized-income-tax",
+      "salt": 20000,
+      "tax": 23798,
+      "total": 55273
+    },
+    {
+      "name": "zero owner bill",
+      "tenure": "owner",
+      "bill": 0,
+      "property": 0,
+      "election": "standard",
+      "salt": 0,
+      "tax": 24734,
+      "total": 36209
+    },
+    {
+      "name": "clear bill to ACS estimate",
+      "tenure": "owner",
+      "property": 3960.957303855353,
+      "election": "standard",
+      "salt": 0,
+      "tax": 24734,
+      "total": 40169.95730385535
+    },
+    {
+      "name": "renter with eight qualifying months",
+      "tenure": "renter",
+      "property": 0,
+      "election": "standard",
+      "salt": 0,
+      "tax": 24734,
+      "total": 36209
+    }
+  ],
+  "driving": [
+    {
+      "name": "gasoline vehicle",
+      "efficiency": 8,
+      "gallons": 425.143707430272,
+      "federal": 78.22644216717,
+      "state": 85.0287414860544,
+      "subtotal": 36372.25518365322
+    },
+    {
+      "name": "unpublished state rate",
+      "efficiency": 8,
+      "missingRate": true,
+      "gallons": 425.143707430272,
+      "federal": 78.22644216717,
+      "subtotal": 36287.22644216717
+    },
+    {
+      "name": "EV with unpublished state rate",
+      "efficiency": 0,
+      "missingRate": true,
+      "gallons": 0,
+      "federal": 0,
+      "state": 0,
+      "subtotal": 36209
+    },
+    {
+      "name": "clear efficiency to fleet default",
+      "gallons": 478.286670859056,
+      "federal": 88.0047474380663,
+      "state": 95.6573341718112,
+      "subtotal": 36392.66208160988
+    }
+  ],
+  "premiums": [
+    {
+      "name": "family default",
+      "paid": 7471,
+      "payerIncomeWages": 190000,
+      "payerFicaWages": 200000,
+      "medicare": 4060,
+      "additional": 270,
+      "tax": 42268,
+      "total": 62997
+    },
+    {
+      "name": "explicit zero",
+      "entered": 0,
+      "paid": 0,
+      "payerIncomeWages": 197471,
+      "payerFicaWages": 207471,
+      "medicare": 4168.3295,
+      "additional": 337.239,
+      "tax": 44061.04,
+      "total": 64965.6085
+    },
+    {
+      "name": "after-tax payment",
+      "entered": 3000,
+      "afterTax": true,
+      "paid": 3000,
+      "payerIncomeWages": 197471,
+      "payerFicaWages": 207471,
+      "medicare": 4168.3295,
+      "additional": 337.239,
+      "tax": 44061.04,
+      "total": 64965.6085
+    }
+  ],
+  "alaskaSales": { "localPercent": 1.82, "sales": 364, "unemployment": 250, "knownSubtotal": 4439, "texasTotal": 7648 }
+}

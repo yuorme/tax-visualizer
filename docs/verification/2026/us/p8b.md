@@ -435,6 +435,133 @@ ordinary-support regression.
 [pilot-607]: https://www.nysenate.gov/legislation/laws/TAX/607
 [pilot-it201]: https://www.tax.ny.gov/forms/current-forms/it/it201i.htm
 
+## Integrated fixtures for #522
+
+The 24 cases run through `calculateHousehold` with 2026 data. Cash inputs are whole dollars. Each scenario holds
+unrelated costs at zero. The expectations below use published rates, form lines and independent arithmetic. The
+New York cases use the pilot's verified-zero federal subtraction and P6c's sourced credit supplements. Before #529,
+all three stopped at the unsupported subtraction program. [Household cases][integrated] · [Pilot inputs][pilot-inputs]
+
+### New York local income and the Texas comparison
+
+The renter earns $100,000. A $2,000 Section 125 premium leaves $98,000 of FICA wages. An $8,000 traditional
+401(k) deferral leaves $90,000 of AGI. Both returns take their standard deductions. Federal taxable income is
+$73,900, with single table tax of round($5,800 + 22% × ($73,925 − $50,400)) = $10,976. New York taxes $82,000 at
+round($4,191 + 5.9% × ($82,000 − $80,650)) = $4,271. Employee FICA is $98,000 × 7.65% = $7,497. New York
+also charges capped family leave of min($100,000 × 0.432%, $411.91) and disability of 52 × $0.60 = $31.20.
+[IT-2105-I, pp. 8–10][ny] · [Federal tax table][pilot-1040] · [Payroll sources][pilot-payroll]
+
+Yonkers worksheet line 22a gives round(16.75% × $4,271) = $715, or 0.715% of gross pay. Albany has zero local
+income tax. Clearing the entry restores the population-weighted estimate. At the pilot's $75,000 benchmark, the
+city dollars are ($2,201 × 8,584,629 NYC residents + $563 × 212,603 Yonkers residents) / 20,002,427 NY residents.
+Scaling to $100,000 gives $1,267.477120. County tax is zero throughout. For each case, add city tax to $4,271 for
+the preliminary payment, then add $10,976 for the income score. The Yonkers score is $15,962. Adding employee
+payroll gives $23,902.11 in yearly tax. Texas uses its own zero local rate and totals $10,976 + $7,497 = $18,473.
+[Yonkers surcharge][ny] · [Census population estimates][fixture-population] · [Local rate derivation][p8a]
+
+### Texas itemization and SALT
+
+At $150,000 single wages, the $16,100 standard deduction leaves $133,900 taxable. Federal tax is
+$17,966 + 24% × ($133,900 − $105,700) = $24,734. The owner pays $15,000 mortgage interest and a zero property
+bill. The $17,600 shopping basket at 6.25% costs $1,100 in tax. Actual eligible sales of $1,099 leave itemization
+$1 below standard. At $1,101, itemization wins by $1 of deduction and $0.24 of income tax. Entering zero restores
+standard. Clearing the actual expense restores the $1,100 estimate and an exact tie, which selects standard.
+Every yearly total includes $1,100 shopper tax and $11,475 FICA ($150,000 × 7.65%), regardless of the election.
+[Schedule A, lines 5a and 8][schedule-a] · [2026 rate schedules][rp] · [Texas sales tax][fixture-tx-sales]
+
+The high-income owner pays $45,000 property tax and $12,000 eligible mortgage interest. Allowed SALT is the larger
+of $10,000 and $40,400 − 30% × max(0, MAGI − $505,000). At $505,000, the allowance is $40,400. At $505,010 it
+falls to $40,397. At $550,000 it is $26,900, and $10 of added wages from $606,330 to $606,340 takes it from
+$10,001 to the $10,000 floor. Mortgage plus SALT exceeds standard throughout. The income and sales routes tie
+on property alone. The first itemized route uses income tax. [26 USC §164(b)(7)][s164] · [2026 limits][fixture-salt]
+
+For each wage W, taxable income is W − $12,000 − allowed SALT. Apply $58,448 + 35% × (taxable − $256,225).
+At $550,000 that gives $147,654.25. For AMT, start at W − $12,000 and subtract the $90,100 exemption reduced
+by half of AMTI above $500,000. Apply 26% on the first $244,500 and 28% above. Tentative minimum tax at $550,000
+is $125,842 and stays below regular tax at each tested wage. The ledger charges the full property bill plus
+6.2% × $184,500, 1.45% × W and 0.9% × (W − $200,000). At $550,000 the total is $215,218.25.
+[Federal and AMT schedules][rp] · [Form 6251][fixture-amt] · [Employee FICA][pilot-fica]
+
+### Texas housing and driving
+
+For the $150,000 worker, standard tax plus FICA is $36,209. An entered $20,000 owner bill makes itemization win.
+Federal tax falls to $17,966 + 24% × ($130,000 − $105,700) = $23,798 and the total becomes $55,273. Entering zero
+leaves $36,209. Clearing the bill restores the ACS estimate. Texas state row 48 in tables B25077, B25090 and
+B25082 gives $318,100 × $36,455,740,200 / $2,927,719,252,700 = $3,960.957304. Standard still wins. For a renter,
+$1,100 × 8 qualifying months = $8,800 of rent, direct property tax is zero and yearly tax is $36,209.
+[ACS 2025 one-year estimates][fixture-acs] · [Schedule A, line 5b][schedule-a] · [Texas housing assumptions][p8a]
+
+At 12,500 miles and 8 L/100 km, consumption is 12,500 × 1.609344 × 8 / 100 / 3.785411784 = 425.143707 US gallons.
+Federal tax adds $78.226442 at $0.184/gallon and Texas tax adds $85.028741 at $0.20/gallon. Clearing efficiency
+restores the 9 L/100 km proxy, multiplying gallons and both taxes by 9/8. With a missing state fuel rate the
+gasoline vehicle has a known subtotal of $36,287.226442, null yearly tax and no ranking. The EV travels the same
+distance at zero L/100 km. Its known zero gallons resolves both taxes to zero and the total to $36,209.
+[NIST units][fixture-units] · [EIA federal rate][fixture-eia] · [Texas fuel rate][fixture-fuel] · [Fleet proxy][p8a]
+
+### Joint payroll and health
+
+Spouses earn $80,000 and $207,471. The higher earner pays the $7,471 KFF family default once through Section 125,
+leaving $200,000 of FICA wages. A $10,000 traditional deferral reduces that worker's income wages to $190,000.
+The first worker's $5,000 Roth deferral leaves both bases at $80,000. The Texas couple has $237,800 taxable after
+the $32,200 joint standard deduction. Tax is $35,932 + 24% × ($237,800 − $211,400) = $42,268. Social Security is
+6.2% × ($80,000 + $184,500) = $16,399. Medicare is 1.45% × $280,000 = $4,060 plus 0.9% × $30,000 = $270.
+The ledger totals $62,997 and reports the $7,471 worker payment separately.
+[KFF worker contributions][fixture-kff] · [Section 125][fixture-fringe] · [401(k) plans][fixture-retirement]
+· [SSA taxable maximum][fixture-ssa] · [Additional Medicare][fixture-medicare] · [Joint tax schedule][rp]
+
+Both an explicit zero premium and a $3,000 after-tax premium leave $287,471 of Medicare wages and $245,271 of
+taxable income. The after-tax payment is below the 7.5% medical floor. Federal tax is $44,061.04. Social Security
+remains capped per worker. Medicare is $4,168.3295 plus $337.239, giving yearly tax of $64,965.6085. The health
+ledger distinguishes the two payments. [Schedule A medical expenses][schedule-a] · [Payroll rates][pilot-fica]
+
+### Alaska local sales with incomplete coverage
+
+A $50,000 Texas renter enters $20,000 taxable spending and a zero home sales rate. The Texas bar totals $3,823
+federal income tax (the $33,925 table midpoint) plus $3,825 FICA. The same spending in Alaska produces
+$20,000 × (0% state + 1.82% average local) = $364 in shopper tax and a $364 estimated sales deduction.
+The three sales rates come from the [pinned Alaska collector][fixture-ak-input]. The P7 projection supplies
+employee UI of 0.5% × $50,000 = $250. Its local-income inventory is missing. The known subtotal is
+$3,825 + $250 + $364 = $4,439. Income scoring and ranking remain incomplete.
+[Alaska Tax Facts][fixture-ak] · [Published sales averages][fixture-sales] · [2026 Alaska UI rates][fixture-ui]
+
+### Fixture mutation results
+
+All 24 cases passed on the merged engine. The suite rejected each of these 11 temporary changes in a separate
+copy, and all 24 passed again after restoration.
+
+| Changed behavior | Fixture that failed |
+| --- | --- |
+| Subtract the traditional deferral from local gross wages | Yonkers surcharge |
+| Replace the winner on an equal income score | Cleared eligible sales at the $16,100 tie |
+| Ignore entered eligible sales | $1,101 crossover |
+| Disable the SALT phase-down | $505,010 MAGI |
+| Remove the SALT floor | $606,340 MAGI |
+| Charge owner tax to renters | Eight qualifying rent months |
+| Convert litres to imperial gallons | 12,500-mile gasoline vehicle |
+| Require a published gasoline rate for an EV | Zero consumption with missing state rate |
+| Assign the default premium to both workers | Joint family default |
+| Subtract the traditional deferral from Social Security wages | Joint worker wage bases |
+| Use the statewide sales rate alone | Alaska's $364 local sales tax |
+
+[integrated]: ../../../../tests/us/p8b/fixtures-integrated.json
+[fixture-ak-input]: https://github.com/yuorme/tax-visualizer/blob/bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4/data/us/2026/west/AK.yaml
+[fixture-population]: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_36.csv
+[fixture-tx-sales]: https://comptroller.texas.gov/taxes/sales/
+[fixture-salt]: https://www.irs.gov/forms-pubs/correction-to-state-and-local-income-tax-deduction-amount-in-the-2026-form-1040-es
+[fixture-amt]: https://www.irs.gov/forms-pubs/about-form-6251
+[fixture-acs]: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+[fixture-units]: https://www.nist.gov/system/files/documents/2023/01/30/appc-23-HB44.pdf
+[fixture-eia]: https://www.eia.gov/tools/faqs/faq.php?id=10&t=10
+[fixture-fuel]: https://comptroller.texas.gov/taxes/fuels/gasoline.php
+[fixture-kff]: https://www.kff.org/health-costs/2026-employer-health-benefits-survey/
+[fixture-fringe]: https://www.irs.gov/pub/irs-prior/p15b--2026.pdf
+[fixture-retirement]: https://www.irs.gov/taxtopics/tc424
+[fixture-ssa]: https://www.ssa.gov/oact/cola/cbb.html
+[fixture-medicare]: https://www.irs.gov/taxtopics/tc560
+[fixture-ak]: https://www.commerce.alaska.gov/web/dcra/officeofthestateassessor/alaskataxfacts
+[fixture-sales]: https://taxfoundation.org/data/all/state/sales-tax-rates/
+[fixture-ui]: https://labor.alaska.gov/estax/2026-experience-rates.html
+
 ## Mutation sweep
 
 Each temporary edit ran against the normal household entry point. The original implementation was restored.
