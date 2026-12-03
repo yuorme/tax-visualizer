@@ -34,6 +34,12 @@ four-bedroom rent convention. Use the eighth income column for households of eig
   The uncapped annual base is `2,745 × 12 × 0.125 = 4,117.50`. At $33,700 the annual award is $3,250. At $53,348,
   multiply $4,117.50 by `19,647 / 39,295` before capping, giving $2,058.697607838147. The county test gives
   Chittenden its own population as the denominator. The ordinary public scenario uses the statewide weighting.
+- **Six exemptions in Chittenden.** The four-bedroom monthly rent is $2,833. The six-person limits are $44,360
+  and $72,350 × 1.3 = $94,055. At $60,925 income, the fraction is (94,055 − 60,925) / (94,055 − 44,360) = 2/3.
+  The full-year partial credit is $2,833 × 12 × 12.5% × 2/3 = **$2,833**.
+- **Ten exemptions in Essex.** The four-bedroom monthly rent is $1,640. The eighth income column gives $55,720
+  and $69,150 × 1.3 = $89,895. At $69,390 income, the fraction is (89,895 − 69,390) / (89,895 − 55,720) = 3/5.
+  The full-year partial credit is $1,640 × 12 × 12.5% × 3/5 = **$1,476**.
 - **Full and partial awards.** At $10,000 income, the one-person weighted numerator is 1,206,254,345, giving
   $1,871.139409272752. Two exemptions give 1,509,466,418 / 644,663. The full four-bedroom numerator is
   1,938,264,421.5, which also applies to the eight-person household at $20,000. For income between the limits,
@@ -114,7 +120,11 @@ the October credit, and ignoring the federal other-dependent line lost the ITIN 
 gave $1,000 in the $20,000 AGI example. Two additional trials dropped the gift floor and truncated the exact
 half-dollar credit. Both failed. Each trial ran the Vermont file against one temporary change, then restored it.
 
-The Vermont file passes 76 golden cases (17 child, 6 EITC, 12 charitable, 10 owner and 31 renter) and three
+Two additional mutations targeted the large-household cases. Falling back to three-bedroom rent for six exemptions
+gave $2,745 in Chittenden. Removing the eight-person income-column limit made the ten-exemption Essex claim report
+a missing parameter. Each new golden failed under its respective mutation and passed with the original rules.
+
+The Vermont file passes 78 golden cases (17 child, 6 EITC, 12 charitable, 10 owner and 33 renter) and three
 additional tests for joint ordering, income and bill coverage, and source propagation. A direct comparison to
 the collector git object matched every selected parameter, including all 14 county rows.
 

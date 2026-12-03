@@ -75,7 +75,7 @@ function fixture(jurisdiction: Fixture["jurisdiction"], programs?: string[]): Fi
 test("production loader validates the seven projected jurisdictions and every referenced source", () => {
   assert.deepEqual(
     data.jurisdictions.map(j => j.jurisdiction),
-    jurisdictions,
+    jurisdictions.filter(state => state !== "US-VT"),
   );
   assert.ok(Object.keys(data.sources).length);
 });
@@ -318,7 +318,7 @@ test("bound hypothetical EITC retains consumed national parameter evidence", () 
 });
 
 test("ordinary complete returns reconcile with disabled inventory present", () => {
-  for (const state of jurisdictions) {
+  for (const { jurisdiction: state } of data.jurisdictions) {
     const value = input({ ...fixture(state), propertyElection: 1, ownerTax: 2000 });
     complete(calculate(value));
   }
@@ -350,11 +350,19 @@ test("entered monthly rent with default months survives the production P8a resol
   assert.equal(complete(calculate(value)).refundableCredits[0].amount, 1000);
 });
 
-test("Vermont is deferred to #488 and has no remaining registered rule or declared coverage", () => {
-  assert.equal(stateCreditCoverage.jurisdictions.includes("US-VT"), false);
-  assert.equal(
-    Object.keys(stateCreditRegistry).some(id => id.startsWith("vt-")),
-    false,
+test("Vermont has five registered credits and a separate 2026 fixture", () => {
+  assert.ok(stateCreditCoverage.jurisdictions.includes("US-VT"));
+  assert.deepEqual(
+    Object.keys(stateCreditRegistry)
+      .filter(id => id.startsWith("vt-"))
+      .sort(),
+    [
+      "vt-child-credit",
+      "vt-earned-income",
+      "vt-general-charitable-credit",
+      "vt-owner-property-credit",
+      "vt-renter-credit",
+    ],
   );
   assert.equal(
     data.jurisdictions.some(j => j.jurisdiction === "US-VT"),

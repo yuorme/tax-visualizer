@@ -529,6 +529,24 @@
       "credit": 2058.697607838147
     },
     {
+      "id": "chittenden-six-exemptions-four-bedroom-rent",
+      "income": 60925,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [6, 8, 10, 12, 14],
+      "county": "Chittenden",
+      "credit": 2833
+    },
+    {
+      "id": "essex-ten-exemptions-eight-person-limit",
+      "income": 69390,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [2, 3, 5, 7, 9, 10, 12, 14, 16],
+      "county": "Essex",
+      "credit": 1476
+    },
+    {
       "id": "chittenden-six-months",
       "income": 33700,
       "tenure": "renter",
