@@ -23,7 +23,13 @@ import { calculate, complete, data, entry, type Fixture, input, near } from "./h
 const golden: { cases: Fixture[] } = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "golden.json"), "utf8"));
 type GapFixture = Omit<Fixture, "expected" | "net"> & { gap: string };
 const gaps: GapFixture[] = [];
-for (const file of ["round1-golden.json", "round2-golden.json", "round3-golden.json", "round4-golden.json"]) {
+for (const file of [
+  "round1-golden.json",
+  "round2-golden.json",
+  "round3-golden.json",
+  "round4-golden.json",
+  "round5-golden.json",
+]) {
   const round: { cases: Fixture[]; gaps: GapFixture[] } = JSON.parse(
     fs.readFileSync(path.join(import.meta.dirname, file), "utf8"),
   );
@@ -221,6 +227,18 @@ test("NJ uses the allowed federal self-only award before consulting age-extensio
     federalEitc: 78,
   });
   assert.equal(complete(calculateStateCredits(value)).refundableCredits[0].amount, 31);
+});
+
+test("only New Jersey extends childless EITC eligibility at the federal upper age limit", () => {
+  for (const [state, program, credit] of [
+    ["US-ME", "me-earned-income", 0],
+    ["US-NJ", "nj-earned-income", 266],
+  ] as const) {
+    const value = input({ ...fixture(state, [program]), income: 10000, tax: 0 });
+    // Isolate the credit rule because the household parser currently caps adult ages at 64.
+    value.filingUnit.adults[0].age = 65;
+    assert.equal(complete(calculate(value)).refundableCredits[0].amount, credit);
+  }
 });
 
 test("CT Schedule 3 rounds line 67 at every bill across the six partial phaseout bands", () => {

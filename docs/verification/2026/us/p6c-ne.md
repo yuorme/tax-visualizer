@@ -1,6 +1,6 @@
 # P6c Northeast state credits — issue #465
 
-Original coder: Codex `gpt-6.1-sol`, effort `xhigh`. Round-three through round-five fixes by Codex `gpt-6.2-astra`,
+Original coder: Codex `gpt-6.1-sol`, effort `xhigh`. Round-three through round-six fixes by Codex `gpt-6.2-astra`,
 effort `high`.
 Tax year **2026 only**.
 Earlier fixes address [Astra's high review of 71db29c](https://github.com/yuorme/tax-visualizer/pull/486#issuecomment-7367264932).
@@ -35,6 +35,13 @@ corrections. The five disabled Vermont inventory entries move with that inventor
 PA requires tax 201 before Schedule SP's 90%, then `round(201×.90)=181` forgiveness. The current P6b output
 instead leads to `round(200.5017×.90)=180`. The orchestrator expressly deferred this shared P6b change.
 No expectation is changed to bless that discrepancy. All other PA behavior remains in this PR.
+
+**MA incoming tax** also depends on [#489](https://github.com/yuorme/tax-visualizer/issues/489), after
+[#499](https://github.com/yuorme/tax-visualizer/pull/499). The limited income worksheet needs the whole-dollar
+Form 1 line 22 tax table entry from the shared schedule.
+
+**ME and NJ at the federal EITC cutoff** depend on [#501](https://github.com/yuorme/tax-visualizer/issues/501)
+for exact payroll subtraction and wage aggregation. A floating-point result just below the cutoff can pay a refund.
 
 **NJ #477 handoff:** import `newJerseyPropertyCredit(input, program)` for Worksheet H's eligible credit
 candidate. Compare deduction savings after P6a/P6b, then set `base.returnLines.propertyTaxCreditElected`
@@ -315,7 +322,7 @@ the three stages together. Simply rounding the flat product works at $3,917 but 
 The CT schedule already rounds its regular tax. PA's separate Schedule SP handoff is described above.
 [Form 1 rounding and line 29 worksheet][ma-form-1] and [line 22 tax table][ma-tax-table].
 
-**Federal wage and AGI handoff.** In decimal dollars, $32,768.02 less $13,228.02 of Section 125 premiums equals
+**Federal wage and AGI handoff for #501.** In decimal dollars, $32,768.02 less $13,228.02 of Section 125 premiums equals
 $19,540.00. The single limit excludes both ME and NJ extensions. Binary subtraction in federal wage bases yields
 $19,539.999999999996. With that value also passed as AGI, ME pays $1 and NJ pays $266. Use exact decimal subtraction
 for Section 125 and traditional deferrals in `federal/wages.ts`, then one exact sum of worker income wages for both
@@ -330,3 +337,23 @@ table, and NJ alone implements a separate age-only income comparison.
 [ma-form-1]: https://www.mass.gov/doc/2025-form-1-instructions/download#page=14
 [ma-tax-table]: https://www.mass.gov/doc/2025-form-1-instructions/download#page=38
 [me-eitc-law]: https://legislature.maine.gov/statutes/36/title36sec5219-S.html
+
+## Round-six verification against 071980ec
+
+**Maine EITC with a claimed other dependent.** A single 30-year-old claims a 20-year-old sibling who is neither
+a full-time student nor permanently disabled. The filer has zero EITC qualifying children. At $10,000 wages and AGI,
+the 2026 IRS table gives $664 in that column. Maine allows 50% of $664, or $332. With zero tax before the refundable
+credit, net tax is −$332. Counting the sibling as an EITC child would halve the state credit to $166.
+[2026 draft IRS EIC table, $10,000 row](https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf#page=55)
+and [36 MRS §5219-S(1-A), (4)][me-eitc-law].
+
+**Age extension and regional audit.** Maine extends childless eligibility to ages 18 through 24. At age 65 with
+the same earnings and no dependents, the federal age test excludes the filer and Maine gives $0. New Jersey's
+exception covers both federal age limits, so its credit is 40% of $664 rounded to $266. A credit-stage test exercises
+this boundary directly because the household parser caps adults at 64. CT also checks EITC child status and requires
+an eligible child SSN for its supplement. MA, PA and RI use the supplied federal EITC for the award.
+[36 MRS §5219-S(5)–(6)][me-eitc-law] and [New Jersey age exception][nj-age-exception].
+
+**Golden impact.** One new 2026 Maine case adds two numeric expectations for the childless percentage and its
+refund. All five earlier golden files match the reviewed commit byte for byte. The regional totals are
+229 calculation cases, 460 numeric expectations and eight coverage gaps.

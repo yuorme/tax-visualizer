@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "id": "me-eitc-childless-rate-with-claimed-other-dependent",
+      "jurisdiction": "US-ME",
+      "programs": ["me-earned-income"],
+      "income": 10000,
+      "adultAge": 30,
+      "childAges": [20],
+      "dependentRelationships": ["sibling"],
+      "childrenQualify": false,
+      "otherDependents": [true],
+      "federalEitc": 664,
+      "tax": 0,
+      "expected": { "me-earned-income": 332 },
+      "net": -332
+    }
+  ],
+  "gaps": []
+}
