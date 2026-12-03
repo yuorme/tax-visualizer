@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { StateBaseInput, StateTaxBase } from "../../../src/us/contracts/stages.ts";
+import { jurisdictionDataSchema } from "../../../src/us/data/schema.ts";
 import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
+import { rows } from "../../../src/us/engine/state/schedules/parameters.ts";
 import { complete, inputFor as northeastInput } from "../p6a-ne/helpers.ts";
-import { inputFor as southAtlanticInput } from "../p6a-sa/helpers.ts";
-import { calculator, type Fixture, inputFor, near, read } from "./helpers.ts";
+import { data as southAtlanticData, inputFor as southAtlanticInput } from "../p6a-sa/helpers.ts";
+import { calculator, data, type Fixture, inputFor, near, programs, read } from "./helpers.ts";
 
 const golden: { year: number; cases: Fixture[] } = read("filing-threshold-golden.json");
 
@@ -77,4 +79,41 @@ test("P6b uses the P6a flag when federal income and state gross income straddle 
       near(complete(calculator(input)).taxBeforeCredits, expectedTax);
     }
   }
+});
+
+for (const pass of ["preliminary", "final"] as const) {
+  test(`P6b exempts a Virginia itemizer below the threshold in the ${pass} pass`, () => {
+    const input = southAtlanticInput({
+      jurisdiction: "US-VA",
+      wages: [11949],
+      ownerTax: 1000,
+      federalElection: "itemized-income-tax",
+      stateElection: "itemized",
+      preliminary: pass === "preliminary",
+    });
+    const [base] = complete(calculateStateBase(input, { federalData: southAtlanticData.federal }));
+    // Form 760 lines 9–15: VAGI less the property tax and one $930 personal exemption.
+    assert.equal(base.adjustedGrossIncome, 11949);
+    assert.equal(base.election, "itemized");
+    assert.equal(base.returnLines.belowFilingThreshold, 1);
+    const scheduleData = data.jurisdictions.find(j => j.jurisdiction === "US-VA");
+    assert.ok(scheduleData);
+    const tax = complete(calculator({ ...input, base, data: scheduleData }));
+    assert.equal(tax.taxBeforeCredits, 0);
+    assert.equal(base.taxableIncome, 10019);
+  });
+}
+
+test("P6b reports an unavailable first-bracket rate on an exempt Virginia return", () => {
+  // Form 760: $11,949 VAGI is exempt; the $8,750 standard deduction and $930 exemption leave $2,269.
+  const fixture = golden.cases.find(f => f.id === "va-single-threshold-below");
+  assert.ok(fixture);
+  const input = inputFor(fixture);
+  const [firstBracket] = rows(programs(input.data)[0].params.brackets);
+  const reason = "First-bracket rate unavailable";
+  firstBracket.rate = { status: "missing", unit: "percent", reason };
+  jurisdictionDataSchema.parse(input.data);
+  const result = calculator(input);
+  assert.equal(result.status, "incomplete");
+  assert.ok(result.gaps.some(gap => gap.reason.includes(reason)));
 });
