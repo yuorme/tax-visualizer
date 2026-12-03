@@ -1448,6 +1448,18 @@
       "net": 4475
     },
     {
+      "id": "OR-kids-three-child-phaseout",
+      "jurisdiction": "US-OR",
+      "programs": ["or-kids-credit"],
+      "income": 30000,
+      "tax": 5000,
+      "childAges": [2, 3, 4],
+      "expected": {
+        "or-kids-credit": 1418
+      },
+      "net": 3582
+    },
+    {
       "id": "OR-kids-32249",
       "jurisdiction": "US-OR",
       "programs": ["or-kids-credit"],

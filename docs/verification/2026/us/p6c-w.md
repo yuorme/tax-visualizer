@@ -564,6 +564,14 @@ itemized and $892 at the standard election's income. Omitting line 7 rounding fa
 final share as a binary floating-point complement paid $976 in the joint case. The exact result is $976.50.
 The engine uses the integer percentage remaining and rounds its share of the full credit once.
 
+**Three-child phaseout.** In `OR-kids-three-child-phaseout`, OR-40 line 15 is $30,000 and worksheet lines 2
+and 3 are zero. Line 7 gives ($30,000 − $27,250) / $5,000 = 0.55. Line 8 totals 3 × $1,050 = $3,150.
+Line 9 gives $3,150 × 0.55 = $1,732.50. Line 10 gives $3,150 − $1,732.50 = $1,417.50, which rounds to
+**$1,418** on OR-40 line 38. Net tax is $5,000 − $1,418 = $3,582. Rounding each child's $472.50 award
+separately paid 3 × $473 = $1,419. Subtracting the binary floating-point product put the combined award just
+below $1,417.50 and paid $1,417. Both mutations failed this golden.
+[Worksheet, p. 23, lines 7–10][or516-worksheet] · [OR-40 rounding, p. 14][or516-rounding]
+
 [or516-worksheet]: https://www.oregon.gov/dor/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf#page=23
 [or516-rounding]: https://www.oregon.gov/dor/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf#page=14
 [or516-residency]: https://www.irs.gov/publications/p501#en_US_2025_publink1000220900
