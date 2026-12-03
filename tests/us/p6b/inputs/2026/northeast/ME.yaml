@@ -1,0 +1,391 @@
+# P6b schedule projection; unused contract fields unavailable. See imports.json.
+jurisdiction: US-ME
+name: Maine
+year: 2026
+incomeTax:
+  base: &a4
+    status: missing
+    reason: Outside this P6b schedule fixture
+  schedule:
+    status: available
+    programs:
+      - id: me-tax-single
+        program: me-brackets-surcharge
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a1
+          sources:
+            - p4-ne-me-rates-2026
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 5.8
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 27400
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 1589
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 6.75
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 64850
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 4117
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 7.15
+                  unit: percent
+                  evidence: *a1
+          surcharge-over-taxable:
+            status: available
+            value: 1000000
+            unit: USD/year
+            evidence: *a1
+          surcharge-rate:
+            status: available
+            value: 2
+            unit: percent
+            evidence: *a1
+          top-wage-rate:
+            status: available
+            value: 9.15
+            unit: percent
+            evidence: &a2
+              sources:
+                - p4-ne-me-rates-2026
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Published base top 7.15 percent plus enacted 2 percent surcharge = 9.15 percent.
+          rounding: Whole-dollar return lines; estimated schedule may differ from final resident tax table at low
+            incomes.
+      - id: me-tax-head-of-household
+        program: me-brackets-surcharge
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a1
+        filingStatuses:
+          - head-of-household
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 5.8
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 41100
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 2384
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 6.75
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 97300
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 6178
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 7.15
+                  unit: percent
+                  evidence: *a1
+          surcharge-over-taxable:
+            status: available
+            value: 1500000
+            unit: USD/year
+            evidence: *a1
+          surcharge-rate:
+            status: available
+            value: 2
+            unit: percent
+            evidence: *a1
+          top-wage-rate:
+            status: available
+            value: 9.15
+            unit: percent
+            evidence: *a2
+          rounding: Whole-dollar return lines; estimated schedule may differ from final resident tax table at low
+            incomes.
+      - id: me-tax-married-filing-jointly
+        program: me-brackets-surcharge
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a1
+        filingStatuses:
+          - married-filing-jointly
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 5.8
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 54850
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 3181
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 6.75
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 129750
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 8237
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 7.15
+                  unit: percent
+                  evidence: *a1
+          surcharge-over-taxable:
+            status: available
+            value: 1500000
+            unit: USD/year
+            evidence: *a1
+          surcharge-rate:
+            status: available
+            value: 2
+            unit: percent
+            evidence: *a1
+          top-wage-rate:
+            status: available
+            value: 9.15
+            unit: percent
+            evidence: *a2
+          rounding: Whole-dollar return lines; estimated schedule may differ from final resident tax table at low
+            incomes.
+      - id: me-tax-married-filing-separately
+        program: me-brackets-surcharge
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a1
+        filingStatuses:
+          - married-filing-separately
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 5.8
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 27400
+                  unit: USD/year
+                  evidence: &a3
+                    sources:
+                      - p4-ne-me-rates-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                tax-at-floor:
+                  status: available
+                  value: 1589
+                  unit: USD/year
+                  evidence: *a3
+                rate:
+                  status: available
+                  value: 6.75
+                  unit: percent
+                  evidence: *a3
+            - fields:
+                from:
+                  status: available
+                  value: 64850
+                  unit: USD/year
+                  evidence: *a3
+                tax-at-floor:
+                  status: available
+                  value: 4117
+                  unit: USD/year
+                  evidence: *a3
+                rate:
+                  status: available
+                  value: 7.15
+                  unit: percent
+                  evidence: *a3
+          surcharge-over-taxable:
+            status: available
+            value: 750000
+            unit: USD/year
+            evidence: *a3
+          surcharge-rate:
+            status: available
+            value: 2
+            unit: percent
+            evidence: *a3
+          top-wage-rate:
+            status: available
+            value: 9.15
+            unit: percent
+            evidence: *a2
+          rounding: Whole-dollar return lines; estimated schedule may differ from final resident tax table at low
+            incomes.
+  credits: *a4
+  federalSubtraction: *a4
+employeePayroll: *a4
+housingCredits:
+  status: missing
+  reason: Outside this P6b schedule fixture
+localIncome: *a4
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6b schedule fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6b schedule fixture

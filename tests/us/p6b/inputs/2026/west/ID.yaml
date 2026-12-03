@@ -1,0 +1,186 @@
+# P6b schedule projection; unused contract fields unavailable. See imports.json.
+jurisdiction: US-ID
+name: Idaho
+year: 2026
+incomeTax:
+  base: &a4
+    status: missing
+    reason: Outside this P6b schedule fixture
+  schedule:
+    status: available
+    programs:
+      - id: id-flat-income-tax
+        program: id-flat-income-tax
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a1
+          sources:
+            - p4-w-id-tax-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          rate:
+            status: available
+            value: 0.053
+            unit: fraction
+            evidence: *a1
+          published-top-wage-rate:
+            status: available
+            value: 5.3
+            unit: percent
+            evidence: *a1
+          rounding: Whole-dollar annual resident return; floor taxable income at zero.
+          zero-tax-band:
+            fields:
+              single:
+                status: available
+                value: 4938
+                unit: USD/year
+                evidence: &a2
+                  sources:
+                    - p4-w-id-tax-law
+                    - p4-w-id-return
+                    - p4-w-bls-cpi
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: Project 2025 published zero-tax thresholds 4811 single and 9622 joint/HOH by official annual CPI-U
+                    321.943 / 313.689 under section 63-3024. Round single to nearest dollar 4938 and retain
+                    statutory double 9876 joint/HOH. Estimated pending Tax Commission 2026 threshold
+                    publication. Withholding table omits this annual-return zero bracket.
+              head-of-household:
+                status: available
+                value: 9876
+                unit: USD/year
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 9876
+                unit: USD/year
+                evidence: *a2
+          calculation: 5.3% × max(0, Idaho taxable income minus filing-status zero-tax band); whole-dollar return
+            rounding.
+      - id: id-permanent-building-fund
+        program: id-permanent-building-fund
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a3
+          sources:
+            - p4-w-id-building-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          annual-charge:
+            status: available
+            value: 10
+            unit: USD/year
+            evidence: *a3
+          condition: One per return only if required to file the resident income tax return; not assessed on voluntary
+            refund/food-credit-only returns below federal filing requirement. Apply after nonrefundable income
+            credits, before refundable payments.
+          wage-only-filing-threshold:
+            fields:
+              single:
+                status: available
+                value: 16100
+                unit: USD/year
+                evidence: &a5
+                  sources:
+                    - p4-w-id-standard
+                    - p4-w-irs-2026-deductions
+                    - p4-w-id-return
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: "Idaho statute adopts IRC section 63 deduction. Apply published IRS 2026 16100/24150/32200; state
+                    derivation pending final 2026 return, not withholding HOH proxy. Ordinary independent
+                    under65 wage-only filer: use the federal mandatory-filing threshold adopted by Idaho, with
+                    no PBF military/assistance/dependent exemptions. Ordinary independent under65 wage-only
+                    filer: use the federal mandatory-filing threshold adopted by Idaho, with no PBF
+                    military/assistance/dependent exemptions. Ordinary independent under65 wage-only filer:
+                    use the federal mandatory-filing threshold adopted by Idaho, with no PBF
+                    military/assistance/dependent exemptions."
+              head-of-household:
+                status: available
+                value: 24150
+                unit: USD/year
+                evidence: *a5
+              married-filing-jointly:
+                status: available
+                value: 32200
+                unit: USD/year
+                evidence: *a5
+  credits: *a4
+  federalSubtraction: *a4
+employeePayroll: *a4
+housingCredits:
+  status: missing
+  reason: Outside this P6b schedule fixture
+localIncome: *a4
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6b schedule fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6b schedule fixture

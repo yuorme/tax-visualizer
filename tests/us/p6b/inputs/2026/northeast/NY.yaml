@@ -1,0 +1,1003 @@
+# P6b schedule projection; unused contract fields unavailable. See imports.json.
+jurisdiction: US-NY
+name: New York
+year: 2026
+incomeTax:
+  base: &a6
+    status: missing
+    reason: Outside this P6b schedule fixture
+  schedule:
+    status: available
+    programs:
+      - id: ny-schedule-single
+        program: ny-schedule-recapture
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a3
+          sources:
+            - p4-ne-ny-estimated-2026
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official enacted 2026 estimated-payment schedules and recapture. Use schedule below 65000 until
+            final resident table; return tax-table rounding can differ.
+        filingStatuses:
+          - single
+          - married-filing-separately
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: &a1
+                    sources:
+                      - p4-ne-ny-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 3.9
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 8500
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 332
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 4.4
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 11700
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 473
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 5.15
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 13900
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 586
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 5.4
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 80650
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 4191
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 5.9
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 215400
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 12141
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 6.85
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 1077550
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 71198
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 9.65
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 5000000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 449714
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 10.3
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 25000000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 2509714
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 10.9
+                  unit: percent
+                  evidence: *a1
+          recapture-width:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a1
+          recapture-fraction-decimals:
+            status: available
+            value: 4
+            unit: count
+            evidence: *a1
+          recapture-rules:
+            - fields:
+                agi-over:
+                  status: available
+                  value: 107650
+                  unit: USD/year
+                  evidence: *a1
+                taxable-through:
+                  status: available
+                  value: 215400
+                  unit: USD/year
+                  evidence: *a1
+                flat-rate-first-worksheet:
+                  status: available
+                  value: 5.9
+                  unit: percent
+                  evidence: *a1
+                recapture-base:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                incremental-benefit:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                agi-over:
+                  status: available
+                  value: 215400
+                  unit: USD/year
+                  evidence: *a1
+                taxable-through:
+                  status: available
+                  value: 1077550
+                  unit: USD/year
+                  evidence: *a1
+                flat-rate-first-worksheet:
+                  status: available
+                  value: 0
+                  unit: percent
+                  evidence: *a1
+                recapture-base:
+                  status: available
+                  value: 567
+                  unit: USD/year
+                  evidence: *a1
+                incremental-benefit:
+                  status: available
+                  value: 2047
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                agi-over:
+                  status: available
+                  value: 1077550
+                  unit: USD/year
+                  evidence: *a1
+                taxable-through:
+                  status: available
+                  value: 5000000
+                  unit: USD/year
+                  evidence: &a2
+                    sources:
+                      - p4-ne-ny-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                flat-rate-first-worksheet:
+                  status: available
+                  value: 0
+                  unit: percent
+                  evidence: *a2
+                recapture-base:
+                  status: available
+                  value: 2614
+                  unit: USD/year
+                  evidence: *a2
+                incremental-benefit:
+                  status: available
+                  value: 30172
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-over:
+                  status: available
+                  value: 5000000
+                  unit: USD/year
+                  evidence: *a2
+                taxable-through:
+                  status: available
+                  value: 25000000
+                  unit: USD/year
+                  evidence: *a2
+                flat-rate-first-worksheet:
+                  status: available
+                  value: 0
+                  unit: percent
+                  evidence: *a2
+                recapture-base:
+                  status: available
+                  value: 32786
+                  unit: USD/year
+                  evidence: *a2
+                incremental-benefit:
+                  status: available
+                  value: 32500
+                  unit: USD/year
+                  evidence: *a2
+          agi-flat-tax-over:
+            status: available
+            value: 25000000
+            unit: USD/year
+            evidence: *a2
+          agi-flat-tax-rate:
+            status: available
+            value: 10.9
+            unit: percent
+            evidence: *a2
+          recapture-instructions: "First worksheet: interpolate schedule tax toward flat tax using fraction rounded to 4
+            places. Later worksheets add recapture base plus incremental benefit times capped rounded
+            fraction. Select by both AGI and taxable-income conditions in pp.3-7. Above AGI limit tax all
+            taxable income at flat rate."
+          below-resident-table-threshold:
+            status: available
+            value: 65000
+            unit: USD/year
+            evidence: *a2
+          resident-table-fallback: Use official 2026 estimated-payment schedule below 65000 until final resident-return
+            table appears; tax-table rounding can differ.
+      - id: ny-schedule-head-of-household
+        program: ny-schedule-recapture
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a3
+        filingStatuses:
+          - head-of-household
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a2
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a2
+                rate:
+                  status: available
+                  value: 3.9
+                  unit: percent
+                  evidence: *a2
+            - fields:
+                from:
+                  status: available
+                  value: 12800
+                  unit: USD/year
+                  evidence: *a2
+                tax-at-floor:
+                  status: available
+                  value: 499
+                  unit: USD/year
+                  evidence: *a2
+                rate:
+                  status: available
+                  value: 4.4
+                  unit: percent
+                  evidence: *a2
+            - fields:
+                from:
+                  status: available
+                  value: 17650
+                  unit: USD/year
+                  evidence: *a2
+                tax-at-floor:
+                  status: available
+                  value: 712
+                  unit: USD/year
+                  evidence: *a2
+                rate:
+                  status: available
+                  value: 5.15
+                  unit: percent
+                  evidence: *a2
+            - fields:
+                from:
+                  status: available
+                  value: 20900
+                  unit: USD/year
+                  evidence: *a2
+                tax-at-floor:
+                  status: available
+                  value: 879
+                  unit: USD/year
+                  evidence: *a2
+                rate:
+                  status: available
+                  value: 5.4
+                  unit: percent
+                  evidence: *a2
+            - fields:
+                from:
+                  status: available
+                  value: 107650
+                  unit: USD/year
+                  evidence: *a2
+                tax-at-floor:
+                  status: available
+                  value: 5564
+                  unit: USD/year
+                  evidence: *a2
+                rate:
+                  status: available
+                  value: 5.9
+                  unit: percent
+                  evidence: *a2
+            - fields:
+                from:
+                  status: available
+                  value: 269300
+                  unit: USD/year
+                  evidence: *a2
+                tax-at-floor:
+                  status: available
+                  value: 15101
+                  unit: USD/year
+                  evidence: *a2
+                rate:
+                  status: available
+                  value: 6.85
+                  unit: percent
+                  evidence: *a2
+            - fields:
+                from:
+                  status: available
+                  value: 1616450
+                  unit: USD/year
+                  evidence: *a2
+                tax-at-floor:
+                  status: available
+                  value: 107381
+                  unit: USD/year
+                  evidence: *a2
+                rate:
+                  status: available
+                  value: 9.65
+                  unit: percent
+                  evidence: *a2
+            - fields:
+                from:
+                  status: available
+                  value: 5000000
+                  unit: USD/year
+                  evidence: *a2
+                tax-at-floor:
+                  status: available
+                  value: 433894
+                  unit: USD/year
+                  evidence: *a2
+                rate:
+                  status: available
+                  value: 10.3
+                  unit: percent
+                  evidence: *a2
+            - fields:
+                from:
+                  status: available
+                  value: 25000000
+                  unit: USD/year
+                  evidence: *a2
+                tax-at-floor:
+                  status: available
+                  value: 2493894
+                  unit: USD/year
+                  evidence: *a2
+                rate:
+                  status: available
+                  value: 10.9
+                  unit: percent
+                  evidence: *a2
+          recapture-width:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a2
+          recapture-fraction-decimals:
+            status: available
+            value: 4
+            unit: count
+            evidence: &a4
+              sources:
+                - p4-ne-ny-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          recapture-rules:
+            - fields:
+                agi-over:
+                  status: available
+                  value: 107650
+                  unit: USD/year
+                  evidence: *a4
+                taxable-through:
+                  status: available
+                  value: 269300
+                  unit: USD/year
+                  evidence: *a4
+                flat-rate-first-worksheet:
+                  status: available
+                  value: 5.9
+                  unit: percent
+                  evidence: *a4
+                recapture-base:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a4
+                incremental-benefit:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a4
+            - fields:
+                agi-over:
+                  status: available
+                  value: 269300
+                  unit: USD/year
+                  evidence: *a4
+                taxable-through:
+                  status: available
+                  value: 1616450
+                  unit: USD/year
+                  evidence: *a4
+                flat-rate-first-worksheet:
+                  status: available
+                  value: 0
+                  unit: percent
+                  evidence: *a4
+                recapture-base:
+                  status: available
+                  value: 787
+                  unit: USD/year
+                  evidence: *a4
+                incremental-benefit:
+                  status: available
+                  value: 2559
+                  unit: USD/year
+                  evidence: *a4
+            - fields:
+                agi-over:
+                  status: available
+                  value: 1616450
+                  unit: USD/year
+                  evidence: *a4
+                taxable-through:
+                  status: available
+                  value: 5000000
+                  unit: USD/year
+                  evidence: *a4
+                flat-rate-first-worksheet:
+                  status: available
+                  value: 0
+                  unit: percent
+                  evidence: *a4
+                recapture-base:
+                  status: available
+                  value: 3346
+                  unit: USD/year
+                  evidence: *a4
+                incremental-benefit:
+                  status: available
+                  value: 45260
+                  unit: USD/year
+                  evidence: *a4
+            - fields:
+                agi-over:
+                  status: available
+                  value: 5000000
+                  unit: USD/year
+                  evidence: *a4
+                taxable-through:
+                  status: available
+                  value: 25000000
+                  unit: USD/year
+                  evidence: *a4
+                flat-rate-first-worksheet:
+                  status: available
+                  value: 0
+                  unit: percent
+                  evidence: *a4
+                recapture-base:
+                  status: available
+                  value: 48606
+                  unit: USD/year
+                  evidence: *a4
+                incremental-benefit:
+                  status: available
+                  value: 32500
+                  unit: USD/year
+                  evidence: *a4
+          agi-flat-tax-over:
+            status: available
+            value: 25000000
+            unit: USD/year
+            evidence: *a4
+          agi-flat-tax-rate:
+            status: available
+            value: 10.9
+            unit: percent
+            evidence: *a4
+          recapture-instructions: "First worksheet: interpolate schedule tax toward flat tax using fraction rounded to 4
+            places. Later worksheets add recapture base plus incremental benefit times capped rounded
+            fraction. Select by both AGI and taxable-income conditions in pp.3-7. Above AGI limit tax all
+            taxable income at flat rate."
+          below-resident-table-threshold:
+            status: available
+            value: 65000
+            unit: USD/year
+            evidence: *a4
+          resident-table-fallback: Use official 2026 estimated-payment schedule below 65000 until final resident-return
+            table appears; tax-table rounding can differ.
+      - id: ny-schedule-married-filing-jointly
+        program: ny-schedule-recapture
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a3
+        filingStatuses:
+          - married-filing-jointly
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a4
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 3.9
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 17150
+                  unit: USD/year
+                  evidence: *a4
+                tax-at-floor:
+                  status: available
+                  value: 669
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 4.4
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 23600
+                  unit: USD/year
+                  evidence: *a4
+                tax-at-floor:
+                  status: available
+                  value: 953
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 5.15
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 27900
+                  unit: USD/year
+                  evidence: *a4
+                tax-at-floor:
+                  status: available
+                  value: 1174
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 5.4
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 161550
+                  unit: USD/year
+                  evidence: *a4
+                tax-at-floor:
+                  status: available
+                  value: 8391
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 5.9
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 323200
+                  unit: USD/year
+                  evidence: *a4
+                tax-at-floor:
+                  status: available
+                  value: 17928
+                  unit: USD/year
+                  evidence: &a5
+                    sources:
+                      - p4-ne-ny-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 6.85
+                  unit: percent
+                  evidence: *a5
+            - fields:
+                from:
+                  status: available
+                  value: 2155350
+                  unit: USD/year
+                  evidence: *a5
+                tax-at-floor:
+                  status: available
+                  value: 143430
+                  unit: USD/year
+                  evidence: *a5
+                rate:
+                  status: available
+                  value: 9.65
+                  unit: percent
+                  evidence: *a5
+            - fields:
+                from:
+                  status: available
+                  value: 5000000
+                  unit: USD/year
+                  evidence: *a5
+                tax-at-floor:
+                  status: available
+                  value: 417939
+                  unit: USD/year
+                  evidence: *a5
+                rate:
+                  status: available
+                  value: 10.3
+                  unit: percent
+                  evidence: *a5
+            - fields:
+                from:
+                  status: available
+                  value: 25000000
+                  unit: USD/year
+                  evidence: *a5
+                tax-at-floor:
+                  status: available
+                  value: 2477939
+                  unit: USD/year
+                  evidence: *a5
+                rate:
+                  status: available
+                  value: 10.9
+                  unit: percent
+                  evidence: *a5
+          recapture-width:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a5
+          recapture-fraction-decimals:
+            status: available
+            value: 4
+            unit: count
+            evidence: *a5
+          recapture-rules:
+            - fields:
+                agi-over:
+                  status: available
+                  value: 107650
+                  unit: USD/year
+                  evidence: *a5
+                taxable-through:
+                  status: available
+                  value: 161550
+                  unit: USD/year
+                  evidence: *a5
+                flat-rate-first-worksheet:
+                  status: available
+                  value: 5.4
+                  unit: percent
+                  evidence: *a5
+                recapture-base:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a5
+                incremental-benefit:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a5
+            - fields:
+                agi-over:
+                  status: available
+                  value: 161550
+                  unit: USD/year
+                  evidence: *a5
+                taxable-through:
+                  status: available
+                  value: 323200
+                  unit: USD/year
+                  evidence: *a5
+                flat-rate-first-worksheet:
+                  status: available
+                  value: 0
+                  unit: percent
+                  evidence: *a5
+                recapture-base:
+                  status: available
+                  value: 333
+                  unit: USD/year
+                  evidence: *a5
+                incremental-benefit:
+                  status: available
+                  value: 807
+                  unit: USD/year
+                  evidence: *a5
+            - fields:
+                agi-over:
+                  status: available
+                  value: 323200
+                  unit: USD/year
+                  evidence: *a5
+                taxable-through:
+                  status: available
+                  value: 2155350
+                  unit: USD/year
+                  evidence: *a5
+                flat-rate-first-worksheet:
+                  status: available
+                  value: 0
+                  unit: percent
+                  evidence: *a5
+                recapture-base:
+                  status: available
+                  value: 1140
+                  unit: USD/year
+                  evidence: *a5
+                incremental-benefit:
+                  status: available
+                  value: 3071
+                  unit: USD/year
+                  evidence: *a5
+            - fields:
+                agi-over:
+                  status: available
+                  value: 2155350
+                  unit: USD/year
+                  evidence: *a5
+                taxable-through:
+                  status: available
+                  value: 5000000
+                  unit: USD/year
+                  evidence: *a5
+                flat-rate-first-worksheet:
+                  status: available
+                  value: 0
+                  unit: percent
+                  evidence: *a5
+                recapture-base:
+                  status: available
+                  value: 4211
+                  unit: USD/year
+                  evidence: *a5
+                incremental-benefit:
+                  status: available
+                  value: 60350
+                  unit: USD/year
+                  evidence: *a5
+            - fields:
+                agi-over:
+                  status: available
+                  value: 5000000
+                  unit: USD/year
+                  evidence: *a5
+                taxable-through:
+                  status: available
+                  value: 25000000
+                  unit: USD/year
+                  evidence: *a5
+                flat-rate-first-worksheet:
+                  status: available
+                  value: 0
+                  unit: percent
+                  evidence: *a5
+                recapture-base:
+                  status: available
+                  value: 64561
+                  unit: USD/year
+                  evidence: *a5
+                incremental-benefit:
+                  status: available
+                  value: 32500
+                  unit: USD/year
+                  evidence: *a5
+          agi-flat-tax-over:
+            status: available
+            value: 25000000
+            unit: USD/year
+            evidence: *a5
+          agi-flat-tax-rate:
+            status: available
+            value: 10.9
+            unit: percent
+            evidence: *a5
+          recapture-instructions: "First worksheet: interpolate schedule tax toward flat tax using fraction rounded to 4
+            places. Later worksheets add recapture base plus incremental benefit times capped rounded
+            fraction. Select by both AGI and taxable-income conditions in pp.3-7. Above AGI limit tax all
+            taxable income at flat rate."
+          below-resident-table-threshold:
+            status: available
+            value: 65000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          resident-table-fallback: Use official 2026 estimated-payment schedule below 65000 until final resident-return
+            table appears; tax-table rounding can differ.
+  credits: *a6
+  federalSubtraction: *a6
+employeePayroll: *a6
+housingCredits:
+  status: missing
+  reason: Outside this P6b schedule fixture
+localIncome: *a6
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6b schedule fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6b schedule fixture

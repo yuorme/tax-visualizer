@@ -1,0 +1,36 @@
+{
+  "ct": {
+    "jurisdiction": "US-CT",
+    "wages": [240000],
+    "status": "head-of-household",
+    "stateElection": "no-deduction",
+    "federalElection": "itemized-income-tax",
+    "options": { "itemizedIncomeOrSalesTax": 50000 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 240000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 240000,
+        "returnLines": {
+          "federalAlternativeMinimumTax": 283,
+          "federalAlternativeMinimumTaxableIncome": 240000,
+          "federalAmtExemption": 90100,
+          "federalTentativeMinimumTax": 38974
+        }
+      }
+    ],
+    "expectedSchedule": { "scheduleTax": 12400, "recapture": 760, "surcharges": 0, "taxBeforeCredits": 13160 },
+    "expectedScheduleLines": { "ct-alternative-minimum-income": 240000, "ct-alternative-minimum-tentative": 7405 }
+  },
+  "ny": [
+    { "status": "head-of-household", "agi": 149999, "line46": null, "deduction": 20000, "taxableIncome": 129999 },
+    { "status": "head-of-household", "agi": 150000, "line46": 0, "deduction": 20000, "taxableIncome": 130000 },
+    { "status": "head-of-household", "agi": 150001, "line46": 0, "deduction": 20000, "taxableIncome": 130001 },
+    { "status": "head-of-household", "agi": 150005, "line46": 1, "deduction": 19999, "taxableIncome": 130006 },
+    { "status": "married-filing-jointly", "agi": 199999, "line46": null, "deduction": 20000, "taxableIncome": 179999 },
+    { "status": "married-filing-jointly", "agi": 200000, "line46": 0, "deduction": 20000, "taxableIncome": 180000 },
+    { "status": "married-filing-jointly", "agi": 200001, "line46": 0, "deduction": 20000, "taxableIncome": 180001 },
+    { "status": "married-filing-jointly", "agi": 200005, "line46": 1, "deduction": 19999, "taxableIncome": 180006 }
+  ]
+}

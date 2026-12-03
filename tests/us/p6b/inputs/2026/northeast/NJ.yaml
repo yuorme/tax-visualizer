@@ -1,0 +1,445 @@
+# P6b schedule projection; unused contract fields unavailable. See imports.json.
+jurisdiction: US-NJ
+name: New Jersey
+year: 2026
+incomeTax:
+  base: &a7
+    status: missing
+    reason: Outside this P6b schedule fixture
+  schedule:
+    status: available
+    programs:
+      - id: nj-schedule-a
+        program: nj-schedule-a
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a2
+          sources:
+            - p4-ne-nj-estimated-2026
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Use2026 estimated-payment schedules; below100000 final resident table lookup may differ by
+            rounding, so schedule fallback is estimated. Numeric published thresholds/rates are retained.
+        filingStatuses:
+          - single
+          - married-filing-separately
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: &a1
+                    sources:
+                      - p4-ne-nj-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: &a3
+                    sources:
+                      - p4-ne-nj-estimated-2026
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor 0
+                      times rate 1.4/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
+                rate:
+                  status: available
+                  value: 1.4
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 20000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 280
+                  unit: USD/year
+                  evidence: &a4
+                    sources:
+                      - p4-ne-nj-estimated-2026
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      20000 times rate 1.75/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
+                rate:
+                  status: available
+                  value: 1.75
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 35000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 542.5
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-nj-estimated-2026
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      35000 times rate 3.5/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
+                rate:
+                  status: available
+                  value: 3.5
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 40000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 717.5
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-nj-estimated-2026
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      40000 times rate 5.525/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
+                rate:
+                  status: available
+                  value: 5.525
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 75000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 2651.25
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-nj-estimated-2026
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      75000 times rate 6.37/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
+                rate:
+                  status: available
+                  value: 6.37
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 500000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 29723.75
+                  unit: USD/year
+                  evidence: &a5
+                    sources:
+                      - p4-ne-nj-estimated-2026
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      500000 times rate 8.97/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
+                rate:
+                  status: available
+                  value: 8.97
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 1000000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 74573.75
+                  unit: USD/year
+                  evidence: &a6
+                    sources:
+                      - p4-ne-nj-estimated-2026
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      1000000 times rate 10.75/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
+                rate:
+                  status: available
+                  value: 10.75
+                  unit: percent
+                  evidence: *a1
+          top-wage-rate:
+            status: available
+            value: 10.75
+            unit: percent
+            evidence: *a1
+      - id: nj-schedule-b
+        program: nj-schedule-b
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a2
+        filingStatuses:
+          - head-of-household
+          - married-filing-jointly
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a3
+                rate:
+                  status: available
+                  value: 1.4
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 20000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 280
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 1.75
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 50000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 805
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-nj-estimated-2026
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      50000 times rate 2.45/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
+                rate:
+                  status: available
+                  value: 2.45
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 70000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 1295.5
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-nj-estimated-2026
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      70000 times rate 3.5/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
+                rate:
+                  status: available
+                  value: 3.5
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 80000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 1645
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-nj-estimated-2026
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      80000 times rate 5.525/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
+                rate:
+                  status: available
+                  value: 5.525
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 150000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 5512.5
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-nj-estimated-2026
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      150000 times rate 6.37/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
+                rate:
+                  status: available
+                  value: 6.37
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 500000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 27807.5
+                  unit: USD/year
+                  evidence: *a5
+                rate:
+                  status: available
+                  value: 8.97
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 1000000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 72657.5
+                  unit: USD/year
+                  evidence: *a6
+                rate:
+                  status: available
+                  value: 10.75
+                  unit: percent
+                  evidence: *a1
+          top-wage-rate:
+            status: available
+            value: 10.75
+            unit: percent
+            evidence: *a1
+  credits: *a7
+  federalSubtraction: *a7
+employeePayroll: *a7
+housingCredits:
+  status: missing
+  reason: Outside this P6b schedule fixture
+localIncome: *a7
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6b schedule fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6b schedule fixture

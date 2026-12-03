@@ -1,0 +1,255 @@
+# P6b schedule projection; unused contract fields unavailable. See imports.json.
+jurisdiction: US-AL
+name: Alabama
+year: 2026
+incomeTax:
+  base: &a3
+    status: missing
+    reason: Outside this P6b schedule fixture
+  schedule:
+    status: available
+    programs:
+      - id: al-single-schedule
+        program: us-marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-separately
+        evidence: &a1
+          sources:
+            - p4-sc-al-rates
+            - p4-sc-al-estimated
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          top-rate-percent:
+            status: available
+            value: 5
+            unit: percent
+            evidence: *a1
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 2
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 500
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 4
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 3000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 5
+                  unit: percent
+                  evidence: *a1
+          annual-table: "2025 Form40 annual table carried forward: $50 bands below $100; $100 bands thereafter through
+            $100,000; use published rounded tax. Above $100,000 add 5% excess to worksheet base."
+          annual-table-band-width:
+            status: available
+            value: 100
+            unit: USD/year
+            evidence: &a2
+              sources:
+                - p4-sc-al-full-return
+                - p4-sc-al-withholding
+              vintage: 2025; 2026
+              basis: derived
+              estimated: true
+              derivation: "Carry 2025 annual filing and deduction shapes into 2026, with fixed standard deduction tiers
+                corroborated by the January 2026 employer booklet. These tiers are statutory, not
+                inflation-indexed. Assume ordinary wages with no tips, qualified overtime, adoption, school
+                transfer, special scholarship gifts or other narrow entitlements; care expenses zero under
+                #425."
+          first-band-width:
+            status: available
+            value: 50
+            unit: USD/year
+            evidence: *a2
+          first-two-band-taxes:
+            - status: available
+              value: 0
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 1
+              unit: USD/year
+              evidence: *a2
+          small-band-ceiling:
+            status: available
+            value: 100
+            unit: USD/year
+            evidence: *a2
+          high-income-threshold:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a2
+          high-income-base-tax:
+            status: available
+            value: 4958
+            unit: USD/year
+            evidence: *a2
+          rounding: whole-dollar annual table; high-income worksheet preserves published $4,958 base
+      - id: al-joint-schedule
+        program: us-marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - married-filing-jointly
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 2
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 1000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 4
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 6000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 5
+                  unit: percent
+                  evidence: *a1
+          annual-table-band-width:
+            status: available
+            value: 100
+            unit: USD/year
+            evidence: *a2
+          first-band-width:
+            status: available
+            value: 50
+            unit: USD/year
+            evidence: *a2
+          first-two-band-taxes:
+            - status: available
+              value: 0
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 1
+              unit: USD/year
+              evidence: *a2
+          small-band-ceiling:
+            status: available
+            value: 100
+            unit: USD/year
+            evidence: *a2
+          high-income-threshold:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a2
+          high-income-base-tax:
+            status: available
+            value: 4918
+            unit: USD/year
+            evidence: *a2
+          rounding: whole-dollar annual table; above $100,000 add 5% excess to published $4,918 worksheet base
+  credits: *a3
+  federalSubtraction: *a3
+employeePayroll: *a3
+housingCredits:
+  status: missing
+  reason: Outside this P6b schedule fixture
+localIncome: *a3
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6b schedule fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6b schedule fixture

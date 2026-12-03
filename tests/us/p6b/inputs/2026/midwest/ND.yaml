@@ -1,0 +1,260 @@
+# P6b schedule projection; unused contract fields unavailable. See imports.json.
+jurisdiction: US-ND
+name: North Dakota
+year: 2026
+incomeTax:
+  base: &a2
+    status: missing
+    reason: Outside this P6b schedule fixture
+  schedule:
+    status: available
+    programs:
+      - id: nd-schedule-single
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+        evidence: &a1
+          sources:
+            - p4-mw-nd-estimated
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 49575
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0195
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 250400
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.025
+                  unit: fraction
+                  evidence: *a1
+          tax-table-rule: Final return uses 50-dollar bands below $100,000; 2026 estimated schedules are exact outside
+            the table. The 2025 table is evidence of rule shape, not a 2026 indexed table.
+      - id: nd-schedule-head-of-household
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - head-of-household
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 66400
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0195
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 277600
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.025
+                  unit: fraction
+                  evidence: *a1
+          tax-table-rule: Final return uses 50-dollar bands below $100,000; 2026 estimated schedules are exact outside
+            the table. The 2025 table is evidence of rule shape, not a 2026 indexed table.
+      - id: nd-schedule-married-filing-jointly
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - married-filing-jointly
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 82800
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0195
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 304850
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.025
+                  unit: fraction
+                  evidence: *a1
+          tax-table-rule: Final return uses 50-dollar bands below $100,000; 2026 estimated schedules are exact outside
+            the table. The 2025 table is evidence of rule shape, not a 2026 indexed table.
+      - id: nd-schedule-married-filing-separately
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - married-filing-separately
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 41400
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0195
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 152425
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.025
+                  unit: fraction
+                  evidence: *a1
+          tax-table-rule: Final return uses 50-dollar bands below $100,000; 2026 estimated schedules are exact outside
+            the table. The 2025 table is evidence of rule shape, not a 2026 indexed table.
+  credits: *a2
+  federalSubtraction: *a2
+employeePayroll: *a2
+housingCredits:
+  status: missing
+  reason: Outside this P6b schedule fixture
+localIncome: *a2
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6b schedule fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6b schedule fixture

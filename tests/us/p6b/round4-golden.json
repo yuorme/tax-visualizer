@@ -1,0 +1,389 @@
+{
+  "year": 2026,
+  "method": "Published AR adjoining rows and independent CO AMT arithmetic; isolated vectors are identified. No engine output captured.",
+  "cases": [
+    {
+      "id": "ar-published-before-80001",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 80000,
+      "election": "itemized",
+      "expected": {
+        "scheduleTax": 2591,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 2591
+      },
+      "calculation": "AR1000ES page 2: 2221 + (80000 - 69999.99) × .037 = 2591.00037, cents 2591.00; adjoining 80001 row also gives 2591.00."
+    },
+    {
+      "id": "ar-raw-before-published-regular-start",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 69999.99,
+      "election": "itemized",
+      "expected": {
+        "scheduleTax": 2221,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 2221
+      },
+      "calculation": "Retained provisional table uses raw-income band 69900–69999.99, midpoint 69950: 112 + 144 + 353.6 + (69950 - 26400) × .037 = 2220.95, rounds 2221. Rounding income first wrongly advances the midpoint to 70050."
+    },
+    {
+      "id": "ar-published-lower-regular-start",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 70000,
+      "election": "itemized",
+      "expected": {
+        "scheduleTax": 2221,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 2221
+      },
+      "calculation": "AR1000ES page 2: 2221 + (70000 - 69999.99) × .037 = 2221.00037, cents 2221.00."
+    },
+    {
+      "id": "ar-published-lower-regular-last-cent",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 80000.99,
+      "election": "itemized",
+      "expected": {
+        "scheduleTax": 2591.04,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 2591.04
+      },
+      "calculation": "AR1000ES page 2: 2221 + (80000.99 - 69999.99) × .037 = 2591.037, cents 2591.04. The source itself resets to 2591.00 at 80001; preserve this four-cent published difference."
+    },
+    {
+      "id": "ar-provisional-exact-schedule-entry",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 100000,
+      "election": "itemized",
+      "expected": {
+        "scheduleTax": 3620,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 3620
+      },
+      "calculation": "At the published 100000 schedule handoff, retain the collector's explicitly provisional high schedule: 4700 × .02 + 95300 × .037 = 3620.10, rounds 3620, matching the existing 100001 golden's 3620. Using a 100050 midpoint at equality instead gives 3622 and creates a two-dollar fall at 100001. This is not the ES worksheet's 3618.00 base."
+    },
+    {
+      "id": "co-property-only-itemized-sales-tax",
+      "jurisdiction": "US-CO",
+      "agi": 400000,
+      "taxableIncome": 399000,
+      "deduction": 25000,
+      "additions": 24000,
+      "election": "itemized",
+      "federalElection": "itemized-sales-tax",
+      "ownerTax": 25000,
+      "returnLines": {
+        "federalAlternativeMinimumTaxableIncome": 400000,
+        "federalAmtExemption": 90100,
+        "highIncomeDeductionAddback": 24000,
+        "stateIncomeTaxAddback": 0
+      },
+      "expected": {
+        "scheduleTax": 17556,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 17556
+      },
+      "expectedLines": {
+        "co-alternative-minimum-tax-income": 309900,
+        "co-alternative-minimum-tax-exemption": 90100,
+        "co-alternative-minimum-tax-tentative": 10754,
+        "creditsCannotOffsetSurcharges": 0
+      },
+      "calculation": "400000 wages less 25000 property deduction plus 24000 CO high-income addback gives 399000 regular taxable, × .044 = 17556. Federal taxable = 399000 - 24000 = 375000; AMTI restores 25000, so exclude min(24000,25000) = 24000. AMT base 400000 - 90100 = 309900; × .0347 = 10753.53, rounds 10754. Both election branches include no elected income/sales tax beyond property."
+    },
+    {
+      "id": "co-property-only-itemized-income-tax",
+      "jurisdiction": "US-CO",
+      "agi": 400000,
+      "taxableIncome": 399000,
+      "deduction": 25000,
+      "additions": 24000,
+      "election": "itemized",
+      "federalElection": "itemized-income-tax",
+      "ownerTax": 25000,
+      "returnLines": {
+        "federalAlternativeMinimumTaxableIncome": 400000,
+        "federalAmtExemption": 90100,
+        "highIncomeDeductionAddback": 24000,
+        "stateIncomeTaxAddback": 0
+      },
+      "expected": {
+        "scheduleTax": 17556,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 17556
+      },
+      "expectedLines": {
+        "co-alternative-minimum-tax-income": 309900,
+        "co-alternative-minimum-tax-exemption": 90100,
+        "co-alternative-minimum-tax-tentative": 10754,
+        "creditsCannotOffsetSurcharges": 0
+      },
+      "calculation": "400000 wages less 25000 property deduction plus 24000 CO high-income addback gives 399000 regular taxable, × .044 = 17556. Federal taxable = 399000 - 24000 = 375000; AMTI restores 25000, so exclude min(24000,25000) = 24000. AMT base 400000 - 90100 = 309900; × .0347 = 10753.53, rounds 10754. Both election branches include no elected income/sales tax beyond property."
+    },
+    {
+      "id": "co-itemized-partial-overlap",
+      "jurisdiction": "US-CO",
+      "agi": 400000,
+      "taxableIncome": 399000,
+      "deduction": 35000,
+      "additions": 34000,
+      "election": "itemized",
+      "federalElection": "itemized-sales-tax",
+      "ownerTax": 25000,
+      "returnLines": {
+        "federalAlternativeMinimumTaxableIncome": 390000,
+        "federalAmtExemption": 90100,
+        "highIncomeDeductionAddback": 34000
+      },
+      "expected": {
+        "scheduleTax": 17556,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 17556
+      },
+      "expectedLines": {
+        "co-alternative-minimum-tax-income": 308900,
+        "co-alternative-minimum-tax-exemption": 90100,
+        "co-alternative-minimum-tax-tentative": 10719,
+        "creditsCannotOffsetSurcharges": 0
+      },
+      "calculation": "25000 property plus 10000 eligible mortgage deduction: federal taxable 365000, AMTI 390000. Only 25000 of the 34000 high-income addback is restored federally; 9000 remains. 390000 - 90100 + 9000 = 308900; × .0347 = 10718.83, rounds 10719. Removing all itemized additions would wrongly remove the retained mortgage component."
+    },
+    {
+      "id": "co-itemized-retained-deductions",
+      "jurisdiction": "US-CO",
+      "agi": 400000,
+      "taxableIncome": 399000,
+      "deduction": 35000,
+      "additions": 34000,
+      "election": "itemized",
+      "federalElection": "itemized-sales-tax",
+      "ownerTax": 0,
+      "returnLines": {
+        "federalAlternativeMinimumTaxableIncome": 365000,
+        "federalAmtExemption": 90100,
+        "highIncomeDeductionAddback": 34000
+      },
+      "expected": {
+        "scheduleTax": 17556,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 17556
+      },
+      "expectedLines": {
+        "co-alternative-minimum-tax-income": 308900,
+        "co-alternative-minimum-tax-exemption": 90100,
+        "co-alternative-minimum-tax-tentative": 10719,
+        "creditsCannotOffsetSurcharges": 0
+      },
+      "calculation": "35000 consists entirely of AMT-retained eligible mortgage, medical and charity deductions (10000 + 10000 + 15000). Federal taxable and AMTI are both 365000; duplicate overlap zero. Keep all 34000 CO addback: 365000 - 90100 + 34000 = 308900; tentative 10719."
+    },
+    {
+      "id": "co-state-tax-and-deduction-overlap",
+      "jurisdiction": "US-CO",
+      "agi": 400000,
+      "taxableIncome": 399000,
+      "deduction": 45000,
+      "additions": 44000,
+      "election": "itemized",
+      "federalElection": "itemized-income-tax",
+      "returnLines": {
+        "federalAlternativeMinimumTaxableIncome": 390000,
+        "federalAmtExemption": 90100,
+        "stateIncomeTaxAddback": 10000,
+        "highIncomeDeductionAddback": 34000
+      },
+      "expected": {
+        "scheduleTax": 17556,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 17556
+      },
+      "expectedLines": {
+        "co-alternative-minimum-tax-income": 308900,
+        "co-alternative-minimum-tax-exemption": 90100,
+        "co-alternative-minimum-tax-tentative": 10719,
+        "creditsCannotOffsetSurcharges": 0
+      },
+      "calculation": "45000 deductions = 10000 state income tax + 25000 property tax + 10000 mortgage. CO separates 10000 state-tax addback and 34000 high-income addback. AMTI 390000 less regular federal taxable 355000 restores 35000; exclude 10000 once and min(34000,35000 - 10000) = 25000. 390000 - 90100 + 44000 - 35000 = 308900; tentative 10719."
+    },
+    {
+      "id": "co-complete-duplicate-total-counted-once",
+      "jurisdiction": "US-CO",
+      "agi": 400000,
+      "taxableIncome": 399000,
+      "deduction": 45000,
+      "additions": 44000,
+      "election": "itemized",
+      "federalElection": "itemized-income-tax",
+      "returnLines": {
+        "federalAlternativeMinimumTaxableIncome": 390000,
+        "federalAmtExemption": 90100,
+        "stateIncomeTaxAddback": 10000,
+        "highIncomeDeductionAddback": 34000,
+        "federalAmtDuplicateAdditions": 35000
+      },
+      "expected": {
+        "scheduleTax": 17556,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 17556
+      },
+      "expectedLines": {
+        "co-alternative-minimum-tax-income": 308900,
+        "co-alternative-minimum-tax-exemption": 90100,
+        "co-alternative-minimum-tax-tentative": 10719,
+        "creditsCannotOffsetSurcharges": 0
+      },
+      "calculation": "Same independent state-tax/property/mortgage vector; complete duplicate total 35000 includes all overlapping additions. Use that total once, without adding the 10000 state-tax exclusion again: 390000 - 90100 + 44000 - 35000 = 308900; tentative 10719."
+    },
+    {
+      "id": "co-overlap-retains-unrelated-net-adjustments",
+      "jurisdiction": "US-CO",
+      "agi": 400000,
+      "taxableIncome": 400500,
+      "deduction": 35000,
+      "additions": 36000,
+      "subtractions": 500,
+      "election": "itemized",
+      "federalElection": "itemized-sales-tax",
+      "returnLines": {
+        "federalAlternativeMinimumTaxableIncome": 390000,
+        "federalAmtExemption": 90100,
+        "highIncomeDeductionAddback": 34000
+      },
+      "expected": {
+        "scheduleTax": 17622,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 17622
+      },
+      "expectedLines": {
+        "co-alternative-minimum-tax-income": 310400,
+        "co-alternative-minimum-tax-exemption": 90100,
+        "co-alternative-minimum-tax-tentative": 10771,
+        "creditsCannotOffsetSurcharges": 0
+      },
+      "calculation": "Isolated state adjustment vector adds 2000 unrelated to the 34000 deduction adjustment and subtracts an unrelated 500. Federal taxable = 400500 - 36000 + 500 = 365000; overlap 25000. AMT base = 390000 - 90100 + 36000 - 25000 - 500 = 310400; × .0347 = 10770.88, rounds 10771. Regular 400500 × .044 = 17622."
+    },
+    {
+      "id": "co-standard-retains-federal-cash-charity-and-state-subtraction",
+      "jurisdiction": "US-CO",
+      "agi": 400000,
+      "taxableIncome": 397500,
+      "deduction": 17100,
+      "additions": 15100,
+      "subtractions": 500,
+      "returnLines": {
+        "federalAlternativeMinimumTaxableIncome": 399000,
+        "federalAmtExemption": 90100,
+        "highIncomeDeductionAddback": 15100
+      },
+      "expected": {
+        "scheduleTax": 17490,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 17490
+      },
+      "expectedLines": {
+        "co-alternative-minimum-tax-income": 308400,
+        "co-alternative-minimum-tax-exemption": 90100,
+        "co-alternative-minimum-tax-tentative": 10701,
+        "creditsCannotOffsetSurcharges": 0
+      },
+      "calculation": "Isolated stage vector: federal 17100 deduction contains 16100 standard plus 1000 nonitemizer cash charity retained in AMTI. Federal taxable = 397500 - 15100 + 500 = 382900; federal AMTI restores 16100, covering all 15100 high-income addback. Keep the separately supplied 500 state charitable subtraction: 399000 - 90100 - 500 = 308400; × .0347 = 10701.48, rounds 10701. This asserts stage treatment of supplied components, not eligibility for a combined charity claim."
+    },
+    {
+      "id": "co-federally-removed-refund-not-subtracted-twice",
+      "jurisdiction": "US-CO",
+      "agi": 141100,
+      "taxableIncome": 10000,
+      "subtractions": 1500,
+      "returnLines": {
+        "federalAlternativeMinimumTaxableIncome": 141100,
+        "federalAmtExemption": 90100,
+        "federalAmtDuplicateSubtractions": 1000
+      },
+      "expected": {
+        "scheduleTax": 440,
+        "recapture": 0,
+        "surcharges": 1312,
+        "taxBeforeCredits": 1752
+      },
+      "expectedLines": {
+        "co-alternative-minimum-tax-income": 50500,
+        "co-alternative-minimum-tax-exemption": 90100,
+        "co-alternative-minimum-tax-tentative": 1752,
+        "creditsCannotOffsetSurcharges": 0
+      },
+      "calculation": "Isolated DR0104AMT vector: federal AMTI already removed a 1000 refund; state subtractions are 1500 including that refund. 141100 - 90100 - 1500 + 1000 = 50500; × .0347 = 1752.35, rounds 1752; less provisional 440 regular gives 1312 additional."
+    },
+    {
+      "id": "co-unfloored-federal-line-controls-overlap",
+      "jurisdiction": "US-CO",
+      "agi": 400000,
+      "taxableIncome": 449000,
+      "deduction": 450000,
+      "additions": 449000,
+      "election": "itemized",
+      "federalElection": "itemized-sales-tax",
+      "returnLines": {
+        "federalAlternativeMinimumTaxableIncome": 100000,
+        "federalAmtExemption": 90100,
+        "highIncomeDeductionAddback": 449000,
+        "federalUnflooredTaxableIncome": -50000
+      },
+      "expected": {
+        "scheduleTax": 19756,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 19756
+      },
+      "expectedLines": {
+        "co-alternative-minimum-tax-income": 308900,
+        "co-alternative-minimum-tax-exemption": 90100,
+        "co-alternative-minimum-tax-tentative": 10719,
+        "creditsCannotOffsetSurcharges": 0
+      },
+      "calculation": "Isolated input vector: 400000 AGI less 450000 deductions (150000 SALT plus 300000 AMT-retained) gives federal raw taxable -50000, clipped to zero before P6a additions. Explicit unfloored line gives restored SALT 100000 - (-50000) = 150000; AMT base 100000 - 90100 + 449000 - 150000 = 308900. Regular is supplied base 449000 × .044 = 19756; this is not an assertion about P6a's own clipping correctness."
+    },
+    {
+      "id": "co-missing-unfloored-federal-line",
+      "jurisdiction": "US-CO",
+      "agi": 400000,
+      "taxableIncome": 449000,
+      "deduction": 450000,
+      "additions": 449000,
+      "election": "itemized",
+      "federalElection": "itemized-sales-tax",
+      "returnLines": {
+        "federalAlternativeMinimumTaxableIncome": 100000,
+        "federalAmtExemption": 90100,
+        "highIncomeDeductionAddback": 449000
+      },
+      "gap": "federalUnflooredTaxableIncome",
+      "calculation": "A clipped zero federal taxable line cannot establish the restored deduction amount; require an unfloored fact or complete duplicate total."
+    },
+    {
+      "id": "co-missing-itemized-deduction-component",
+      "jurisdiction": "US-CO",
+      "taxableIncome": 10000,
+      "additions": 1000,
+      "election": "itemized",
+      "federalElection": "itemized-sales-tax",
+      "returnLines": {
+        "federalAlternativeMinimumTaxableIncome": 141100,
+        "federalAmtExemption": 90100
+      },
+      "gap": "highIncomeDeductionAddback",
+      "calculation": "With itemized-sales-tax additions, missing deduction-overlap facts must not silently become zero; explicit high-income component zero or a complete duplicate total resolves the gap."
+    }
+  ]
+}
