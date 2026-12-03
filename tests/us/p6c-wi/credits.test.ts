@@ -12,16 +12,22 @@ import {
   calculateStateCredits,
   stateCreditCoverage,
 } from "../../../src/us/engine/state/credits/index.ts";
+import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { complete, data, inputFor } from "../p6a-mw/helpers.ts";
 
 const read = (name: string) => readFileSync(new URL(name, import.meta.url), "utf8");
 const wi = data.jurisdictions.find(j => j.jurisdiction === "US-WI");
 assert.ok(wi);
 const { credits, housingCredits } = parse(read("inputs/WI.yaml"));
+const { schedule } = parse(read("../p6b/inputs/2026/midwest/WI.yaml")).incomeTax;
 const [column] = validateYear({
   ...data,
-  sources: { ...data.sources, ...parse(read("inputs/sources.yaml")) },
-  jurisdictions: [{ ...wi, incomeTax: { ...wi.incomeTax, credits }, housingCredits }],
+  sources: {
+    ...data.sources,
+    ...parse(read("../p6b/inputs/2026/sources.yaml")),
+    ...parse(read("inputs/sources.yaml")),
+  },
+  jurisdictions: [{ ...wi, incomeTax: { ...wi.incomeTax, schedule, credits }, housingCredits }],
 }).jurisdictions;
 
 interface Worksheet {
@@ -107,7 +113,6 @@ function input(f: Worksheet): CreditInput {
     incomeTax: { ...column.incomeTax, credits: select(column.incomeTax.credits) },
     housingCredits: select(column.housingCredits),
   };
-  if (f.paidTax !== undefined) base.returnLines = { ...base.returnLines, itemizedIncomeOrSalesTax: f.paidTax };
   return {
     ...value,
     data: state,
@@ -139,6 +144,31 @@ for (const f of cases) {
       f.expected,
     );
     assert.equal(result.netIncomeTax, f.net);
+  });
+}
+
+const returns: {
+  federalElection: FederalElection;
+  wages: number[];
+  gifts: number;
+  ownerTax: number;
+  paidTax: number;
+  expected: { federalSalt: number; scheduleTax: number; itemizedCredit: number; net: number };
+}[] = JSON.parse(read("pease-returns.json"));
+
+for (const f of returns) {
+  test(`Wisconsin Schedule I uses uncapped tax paid with the ${f.federalElection} federal election`, () => {
+    const options = { itemizedIncomeOrSalesTax: f.paidTax };
+    const value = inputFor({ ...f, jurisdiction: "US-WI", options });
+    assert.equal(value.federal.pass, "final");
+    assert.equal(value.federal.lines.allowedSalt, f.expected.federalSalt);
+    const [base] = complete(calculateStateBase(value, options));
+    const state = { ...value, data: column, base };
+    const schedule = complete(calculateStateSchedule(state));
+    assert.equal(schedule.taxBeforeCredits, f.expected.scheduleTax);
+    const result = complete(calculateStateCredits({ ...state, schedule }));
+    assert.equal(result.returnLines["credit:wi-itemized-credit:applied"], f.expected.itemizedCredit);
+    assert.equal(result.netIncomeTax, f.expected.net);
   });
 }
 

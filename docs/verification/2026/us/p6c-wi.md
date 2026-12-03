@@ -7,10 +7,11 @@ Form 1 school tables, age tests, medical ratio precision and the cash-gift ceili
 projection at `5280cc7e`. Residence and Pease parameters have individual sources in the fixture. Production
 data integration needs these worksheet supplements alongside the collector's programs.
 
-The 59 Wisconsin goldens contain 125 independent monetary expectations. They reuse P5 wage calculations
-and the Wisconsin P6a base. Each worksheet supplies its stated Form 1 standard deduction, pre-credit
+The 61 Wisconsin goldens contain 133 independent monetary expectations. The 59 worksheet cases reuse P5
+wage calculations and the Wisconsin P6a base. Each supplies its stated Form 1 standard deduction, pre-credit
 liability and federal EITC reference to isolate the credit. An omitted reference line in these examples is zero.
-Net is the supplied joint or individual liability less the applied credits, including refundable awards.
+Two complete returns also run the federal election, Wisconsin standard deduction, tax schedule and all
+applicable credits using the household's wages, gifts and tax payments.
 
 ## Homestead credit
 
@@ -99,12 +100,27 @@ The allocation carries forward Wisconsin's four-place retained ratio and rounds 
 their respective lines. Recheck these inputs when Wisconsin publishes the supplemental worksheet.
 [2026 forms index][index], [2026 indexed amounts, p. 3][va] and [Wisconsin allocation worksheet, p. 31][prior]
 
-P6c can use federal Schedule A SALT directly when the election itemizes and the cap did not bind.
-Otherwise it needs the uncapped elected tax payment plus the owner bill. The tests supply that payment
-as `base.returnLines.itemizedIncomeOrSalesTax` where specified. The Wisconsin P6a function currently
-receives the payment in its options but does not forward it. A capped or standard federal return with
-positive deductions subject to Pease reports that missing input. Income below the threshold, medical
-expenses alone, and deductions already below the state standard deduction need no payment input.
+Wisconsin P6a forwards the candidate's uncapped income or sales tax payment to Schedule I, including an
+explicit zero. P6c adds the qualifying owner bill once. For older base results without the payment line,
+an uncapped federal Schedule A total can supply both taxes. If the cap binds or the federal election is
+standard, a missing payment matters only when Pease could change the award.
+
+Both complete returns below are single filers with a $700 exemption and a zero Wisconsin standard deduction.
+Form 1 line 12 uses 7.65% of taxable income less $8,422.46. Neither household qualifies for EITC or homestead.
+[Form 1 instructions, pp. 15–16 and 44][f]
+
+- **Federal itemizer.** Wages are $640,340. Of $25,000 income tax and $5,000 property tax paid, federal
+  Schedule A allows $10,000 after the income phase-down. Wisconsin includes all $30,000 in the pool along
+  with $20,000 of gifts. The $299,590 excess over $340,750 gives an $8,988 reduction at 3%, below the
+  $40,000 ceiling. Retain .8202 of the gifts ($16,404). Five percent rounds to an **$820** itemized credit.
+  Tax on $639,640 is $40,510. After the itemized credit and $300 school credit, net tax is **$39,390**.
+  [IRS 2026 SALT correction][salt] and [Wisconsin Schedule I][i]
+- **Federal standard deduction.** Wages are $360,340. The filer paid $3,500 income tax and $2,500 property tax
+  and gave $4,000 to charity.
+  Federal SALT is zero. The $19,590 excess over $340,750 gives a $588 reduction on the $10,000 Wisconsin
+  pool. Retain .9412 of the gifts, or $3,765 after rounding. Five percent gives an **$188** credit.
+  Tax on $359,640 is $19,090. After the itemized credit and $300 school credit, net tax is **$18,602**.
+  [Form 1 instructions, p. 16][f]
 
 ## Married couple credit, EITC and return order
 
@@ -136,6 +152,7 @@ months for everyone failed the three-month newborn case. Each variant was restor
 [i]: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleI.pdf
 [rent]: https://www.revenue.wi.gov/TaxForms2026/2026-RentCertificate.pdf
 [update]: https://www.revenue.wi.gov/Documents/2026-Fall-Tax-Update-Practitioners.pdf
+[salt]: https://www.irs.gov/forms-pubs/correction-to-state-and-local-income-tax-deduction-amount-in-the-2026-form-1040-es
 [index]: https://www.revenue.wi.gov/Pages/Form/2026Individual.aspx
 [va]: https://www.tax.virginia.gov/sites/default/files/taxforms/early-release/2026-individual/instructions/draft-2026-sch-a-instructions-early-release.pdf
 [prior]: https://www.revenue.wi.gov/TaxForms2017through2019/2017-Form1-Inst.pdf

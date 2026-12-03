@@ -1,0 +1,18 @@
+[
+  {
+    "federalElection": "itemized-income-tax",
+    "wages": [640340],
+    "gifts": 20000,
+    "ownerTax": 5000,
+    "paidTax": 25000,
+    "expected": { "federalSalt": 10000, "scheduleTax": 40510, "itemizedCredit": 820, "net": 39390 }
+  },
+  {
+    "federalElection": "standard",
+    "wages": [360340],
+    "gifts": 4000,
+    "ownerTax": 2500,
+    "paidTax": 3500,
+    "expected": { "federalSalt": 0, "scheduleTax": 19090, "itemizedCredit": 188, "net": 18602 }
+  }
+]
