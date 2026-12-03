@@ -1,0 +1,564 @@
+jurisdiction: US-AL
+name: Alabama
+year: 2026
+incomeTax:
+  base: &a1
+    status: missing
+    reason: Outside this credit-only projection
+  schedule: *a1
+  credits:
+    status: available
+    programs:
+      - id: al-common-credit-zero
+        program: verified-zero
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a2
+          sources:
+            - p4-sc-al-full-return
+            - p4-sc-al-withholding
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry 2025 annual filing and deduction shapes into 2026, with fixed standard deduction tiers
+            corroborated by the January 2026 employer booklet. These tiers are statutory, not
+            inflation-indexed. Assume ordinary wages with no tips, qualified overtime, adoption, school
+            transfer, special scholarship gifts or other narrow entitlements; care expenses zero under #425."
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          reason: Assume no adoption, school transfer, scholarship donation, other-state tax or special investment
+            entitlement; no general wage/EITC/child credit identified.
+      - id: al-unused-rural-physician
+        program: unmodelled-rural-physician
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a3
+          sources:
+            - p4-sc-al-credit-schedule
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry fixed statutory credit parameters in the official 2025 resident instructions into 2026; no
+            indexing applies. Not yet modelled at launch: assume no qualifying expenses, donations,
+            certificate, disability, special occupation or cross-state income."
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          amount-per-physician:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a3
+          joint-maximum:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a3
+          refundable: false
+          eligibility: qualifying rural physician, ScheduleOC partD
+      - id: al-unused-adoption
+        program: unmodelled-adoption
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a4
+          sources:
+            - p4-sc-al-adoption-form
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry fixed statutory credit parameters in the official 2025 resident instructions into 2026; no
+            indexing applies. Not yet modelled at launch: assume no qualifying expenses, donations,
+            certificate, disability, special occupation or cross-state income."
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          resident-child-and-parents-amount:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a4
+          other-qualifying-adoption-amount:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a4
+          refundable: true
+          eligibility: qualifying adoption; neither parent biological parent; final adoption year
+      - id: al-unused-storm-shelter
+        program: unmodelled-storm-shelter
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a5
+          sources:
+            - p4-sc-al-storm-credit
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          expense-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a5
+          maximum:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: *a5
+          state-annual-cap:
+            status: available
+            value: 2000000
+            unit: USD/year
+            evidence: *a5
+          refundable: false
+          carryforward: false
+          expires: 2028-12-31
+          certification-required: true
+      - id: al-unused-preceptor
+        program: unmodelled-preceptor
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a6
+          sources:
+            - p4-sc-al-preceptor
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          physician-dentist-optometrist-per-rotation:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a6
+          physician-maximum:
+            status: available
+            value: 6000
+            unit: USD/year
+            evidence: *a6
+          pa-and-nurse-per-rotation:
+            status: available
+            value: 425
+            unit: USD/year
+            evidence: *a6
+          pa-and-nurse-maximum:
+            status: available
+            value: 5100
+            unit: USD/year
+            evidence: *a6
+          maximum-rotations:
+            status: available
+            value: 12
+            unit: count
+            evidence: *a6
+          refundable: false
+          carryforward: false
+          certification-required: true
+      - id: al-unused-volunteer-responder
+        program: unmodelled-volunteer-responder
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a7
+          sources:
+            - p4-sc-al-responder
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          basic-amount:
+            status: available
+            value: 300
+            unit: USD/year
+            evidence: *a7
+          advanced-amount:
+            status: available
+            value: 600
+            unit: USD/year
+            evidence: *a7
+          annual-training-hours:
+            status: available
+            value: 30
+            unit: count
+            evidence: *a7
+          refundable: false
+          expires: 2027-12-31
+      - id: al-unused-sgo-donation
+        program: unmodelled-sgo-donation
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a8
+          sources:
+            - p4-sc-al-credits-current
+            - p4-sc-al-sgo-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          contribution-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a8
+          tax-liability-limit-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a8
+          maximum-per-return:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a8
+          carryforward-years:
+            status: available
+            value: 3
+            unit: count
+            evidence: *a8
+          preallocation-required: true
+          refundable: false
+      - id: al-unused-school-transfer
+        program: unmodelled-school-transfer
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a9
+          sources:
+            - p4-sc-al-credit-instructions
+            - p4-sc-al-credit-schedule
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry fixed statutory credit parameters in the official 2025 resident instructions into 2026; no
+            indexing applies. Not yet modelled at launch: assume no qualifying expenses, donations,
+            certificate, disability, special occupation or cross-state income."
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          average-public-school-cost-percent:
+            status: available
+            value: 80
+            unit: percent
+            evidence: *a9
+          actual-expense-limit: true
+          refundable: true
+          eligibility: "ScheduleAATC: transfer qualifying child from failing school to qualifying nonfailing
+            public/nonpublic school"
+          maximum: lesser of actual qualifying attendance expenses and80% annual state average public K12 cost;
+            final2026 cost figure not located, no credit awarded at launch
+      - id: al-unused-veteran-business-startup
+        program: unmodelled-veteran-business-startup
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a9
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          maximum:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a9
+          ownership-minimum-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a9
+          business-net-profit-minimum:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: *a9
+          one-time: true
+          refundable: false
+          exclusive-with-veteran-hire-credit: true
+      - id: al-unused-veteran-employer
+        program: unmodelled-veteran-employer
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a9
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          amount-per-hire:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a9
+          minimum-hourly-wage: USD14/hour
+          consecutive-employment-months:
+            status: available
+            value: 12
+            unit: count
+            evidence: *a9
+          refundable: false
+      - id: al-unused-agricultural-irrigation
+        program: unmodelled-agricultural-irrigation
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a9
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          expense-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence: *a9
+          maximum:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a9
+          carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence: *a9
+          one-time: true
+          refundable: false
+          approved-system-or-reservoir-not-both: true
+      - id: al-unused-other-state-tax
+        program: unmodelled-other-state-tax
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence:
+          sources:
+            - p4-sc-al-full-return
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry fixed statutory credit parameters in the official 2025 resident instructions into 2026; no
+            indexing applies. Not yet modelled at launch: assume no qualifying expenses, donations,
+            certificate, disability, special occupation or cross-state income."
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          calculation: lesser of qualifying other-state tax or Alabama tax attributable to that income; ScheduleCR
+          refundable: false
+      - id: al-unused-dependent-care-absence
+        program: unmodelled-dependent-care-absence
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence:
+          sources:
+            - p4-sc-al-rates
+            - p4-sc-al-full-return
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          credit-available: false
+          reason: No individual dependent-care credit listed; employer/facility incentives are separate certified
+            business programs.
+      - id: al-unused-certified-credit-inventory
+        program: unmodelled-certified-credit-inventory
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a9
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          entitlements:
+            - school-transfer (ScheduleSG)
+            - historic-rehabilitation
+            - capital-credit
+            - Alabama-Jobs-investment
+            - port-credit
+            - growing-Alabama
+            - innovating-Alabama
+            - workforce-housing
+            - employer-childcare
+            - childcare-facility
+            - rural-hospital
+            - dual-enrollment
+            - basic-skills-training
+            - enterprise-zone
+            - qualified-irrigation
+          amount: Certificate/project-specific; no qualifying business investment, school transfer or contribution in
+            wage household. Official inventory retained for integration; do not award automatically.
+  federalSubtraction: *a1
+employeePayroll: *a1
+housingCredits:
+  status: inapplicable
+  reason: Ordinary homestead relief is already in ACS paid taxes; no separate renter/owner income-tax credit
+    identified for an ordinary working household.
+  evidence: *a2
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture
