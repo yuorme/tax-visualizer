@@ -1,6 +1,7 @@
 import type { Fields } from "../../../../federal/parameters.ts";
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { earnedIncomeCredit } from "../../../../federal/tables.ts";
+import { roundShare } from "../../../federal-deduction/rounding.ts";
 import { amount, CoverageError, earnedIncome, federalEitcMatch, federalLines, number, rows } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment, CreditInput } from "../../types.ts";
 
@@ -18,6 +19,16 @@ export function people(input: CreditInput): number {
 }
 export function grossWages(input: CreditInput): number {
   return Math.round(input.workers.reduce((sum, w) => sum + w.grossAnnualWages, 0));
+}
+/** Preserve the collected decimal rate when subtracting stepped reductions before the form rounds. */
+export function roundedSteppedCredit(full: number, steps: number, rate: number): number {
+  const [coefficient, exponent = "0"] = rate.toString().split("e");
+  const [integer, decimals = ""] = coefficient.split(".");
+  const places = decimals.length - Number(exponent);
+  const numerator = BigInt(integer + decimals) * 10n ** BigInt(Math.max(0, -places));
+  const denominator = 10n ** BigInt(Math.max(0, places));
+  const remaining = denominator - BigInt(steps) * numerator;
+  return remaining <= 0n ? 0 : roundShare(full, Number(remaining), Number(denominator));
 }
 export function federalAgi(input: CreditInput): number {
   return Math.round(federalLines(input).adjustedGrossIncome);

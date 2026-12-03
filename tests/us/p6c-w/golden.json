@@ -527,7 +527,7 @@
       "net": 4790
     },
     {
-      "id": "HI-presence",
+      "id": "HI-food-presence",
       "jurisdiction": "US-HI",
       "programs": ["hi-refundable-food-excise"],
       "income": 10000,
@@ -591,7 +591,7 @@
       "net": 5000
     },
     {
-      "id": "HI-presence",
+      "id": "HI-renter-presence",
       "jurisdiction": "US-HI",
       "programs": ["hi-low-income-renter-credit"],
       "income": 10000,
@@ -666,9 +666,9 @@
       "ownerTax": 1000,
       "homeValue": 418000,
       "expected": {
-        "mt-property-tax-assistance": 800
+        "mt-property-tax-assistance": 805.1948051948052
       },
-      "net": 4200
+      "net": 4194.805194805194
     },
     {
       "id": "MT-ptap-14287",
@@ -679,9 +679,9 @@
       "ownerTax": 1000,
       "homeValue": 418000,
       "expected": {
-        "mt-property-tax-assistance": 500
+        "mt-property-tax-assistance": 493.5064935064935
       },
-      "net": 4500
+      "net": 4506.493506493506
     },
     {
       "id": "MT-ptap-19532",
@@ -692,9 +692,9 @@
       "ownerTax": 1000,
       "homeValue": 418000,
       "expected": {
-        "mt-property-tax-assistance": 500
+        "mt-property-tax-assistance": 493.5064935064935
       },
-      "net": 4500
+      "net": 4506.493506493506
     },
     {
       "id": "MT-ptap-19533",
@@ -705,9 +705,9 @@
       "ownerTax": 1000,
       "homeValue": 418000,
       "expected": {
-        "mt-property-tax-assistance": 300
+        "mt-property-tax-assistance": 298.7012987012987
       },
-      "net": 4700
+      "net": 4701.298701298701
     },
     {
       "id": "MT-ptap-29037",
@@ -718,9 +718,9 @@
       "ownerTax": 1000,
       "homeValue": 418000,
       "expected": {
-        "mt-property-tax-assistance": 300
+        "mt-property-tax-assistance": 298.7012987012987
       },
-      "net": 4700
+      "net": 4701.298701298701
     },
     {
       "id": "MT-ptap-29038",
@@ -744,9 +744,9 @@
       "ownerTax": 1000,
       "homeValue": 836000,
       "expected": {
-        "mt-property-tax-assistance": 400
+        "mt-property-tax-assistance": 366.27906976744185
       },
-      "net": 4600
+      "net": 4633.720930232558
     },
     {
       "id": "MT-ptap-joint",
@@ -757,9 +757,9 @@
       "status": "married-filing-jointly",
       "ownerTax": 1000,
       "expected": {
-        "mt-property-tax-assistance": 800
+        "mt-property-tax-assistance": 802.6315789473684
       },
-      "net": 4200
+      "net": 4197.368421052632
     },
     {
       "id": "MT-ptap-included",
@@ -877,11 +877,11 @@
       "adultAge": 62,
       "ownerTax": 1000,
       "expected": {
-        "mt-property-tax-assistance": 800,
+        "mt-property-tax-assistance": 802.6315789473684,
         "mt-earned-income-credit": 0,
-        "mt-elderly-homeowner-renter-credit": 200
+        "mt-elderly-homeowner-renter-credit": 197
       },
-      "net": 4000
+      "net": 4000.3684210526317
     },
     {
       "id": "MT-elder-reduction",
@@ -1400,9 +1400,9 @@
       "tax": 5000,
       "childAges": [5],
       "expected": {
-        "or-kids-credit": 1040
+        "or-kids-credit": 1039
       },
-      "net": 3960
+      "net": 3961
     },
     {
       "id": "OR-kids-29750",

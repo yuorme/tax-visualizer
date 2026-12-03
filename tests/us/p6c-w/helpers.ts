@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import path from "node:path";
+import { parseScenario } from "../../../src/us/contracts/household.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
+import { calculateWageBases } from "../../../src/us/engine/federal/index.ts";
 import { type CreditInput, createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
-import { type Fixture, input as pilotInput } from "../p6c/helpers.ts";
+import { complete, type Fixture, input as pilotInput } from "../p6c/helpers.ts";
 
 export { complete, entry, near } from "../p6c/helpers.ts";
 export const data = loadYear(2026, path.join(import.meta.dirname, "inputs"));
@@ -21,6 +23,9 @@ export interface WestFixture extends Fixture {
   federalActc?: number;
   county?: string;
   taxableIncome?: number;
+  traditionalDeferrals?: number[];
+  healthPremiums?: number[];
+  federalTaxSubtraction?: number;
 }
 export function input(c: WestFixture): CreditInput {
   const value = pilotInput({ ...c, jurisdiction: "US-TX", programs: undefined });
@@ -58,6 +63,29 @@ export function input(c: WestFixture): CreditInput {
   });
   value.jurisdictionInputs.propertyReliefAlreadyIncluded = c.reliefIncluded ?? false;
   value.base.taxableIncome = c.taxableIncome ?? value.base.taxableIncome;
+  value.base.federalTaxSubtraction = c.federalTaxSubtraction ?? 0;
+  if (c.traditionalDeferrals || c.healthPremiums) {
+    value.filingUnit.adults.forEach((a, i) => {
+      a.traditional401kAnnual = c.traditionalDeferrals?.[i] ?? 0;
+      a.annualHealthPremium = c.healthPremiums?.[i] ?? 0;
+    });
+    value.workers = complete(
+      calculateWageBases(
+        parseScenario({
+          country: "US",
+          year: 2026,
+          home: c.jurisdiction,
+          residenceAndWork: "full-year-same-jurisdiction",
+          employment: "ordinary-covered-private-sector",
+          tenure: c.tenure ?? "owner",
+          household: {},
+          filingUnit: value.filingUnit,
+        }),
+        data.federal,
+      ),
+    );
+    value.quantities.workers = { status: "complete", value: value.workers };
+  }
   value.elections.federal = c.federalElection ?? "standard";
   assert.equal(value.federal.pass, "final");
   if (value.federal.pass === "final") {

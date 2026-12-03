@@ -1,6 +1,7 @@
-import { amount, federalLines, number, requiredCredit, rows } from "../../shared.ts";
+import { amount, earnedIncome, federalLines, number, requiredCredit, rows } from "../../shared.ts";
 import type { CreditRegistry } from "../../types.ts";
 import { alreadyRelieved, arrayNumber, bandRate, federalAgi, grossWages, ownerBill } from "./common.ts";
+import { ptapBenefit } from "./ptap.ts";
 
 export const housingCredits: CreditRegistry = {
   "hi-low-income-renter-credit": {
@@ -18,11 +19,7 @@ export const housingCredits: CreditRegistry = {
       if (rent <= number(p, "rent-minimum-exclusive", "USD/year")) return { amount: 0 };
       const count =
         input.filingUnit.adults.length +
-        input.filingUnit.dependents.filter(
-          d =>
-            d.age === number(p, "birth-year-age", "years") ||
-            d.monthsInHome > number(p, "presence-months-over", "months"),
-        ).length +
+        input.filingUnit.dependents.filter(d => d.monthsInHome > number(p, "presence-months-over", "months")).length +
         input.filingUnit.adults.filter(a => a.age >= number(p, "extra-exemption-age-from", "years")).length;
       return { amount: count * number(p, "per-qualified-person", "USD/year") };
     },
@@ -39,8 +36,7 @@ export const housingCredits: CreditRegistry = {
       );
       if (!rate) return { amount: 0 };
       const value = amount(input.quantities.homeValue, "quantities.homeValue");
-      const fraction = value > 0 ? Math.min(1, number(p, "value-limit", "USD") / value) : 1;
-      return { amount: ownerBill(input) * rate * fraction };
+      return { amount: ptapBenefit(value, ownerBill(input), rate, p) };
     },
   },
   "mt-elderly-homeowner-renter-credit": {
@@ -50,7 +46,7 @@ export const housingCredits: CreditRegistry = {
       if (!input.filingUnit.adults.some(a => a.age >= number(p, "minimum-age", "years"))) return { amount: 0 };
       const f = federalLines(input);
       const income =
-        grossWages(input) +
+        Math.round(earnedIncome(input)) +
         f.earnedIncomeCredit +
         f.additionalChildTaxCredit +
         f.otherRefundableCredits +
@@ -105,7 +101,8 @@ export const housingCredits: CreditRegistry = {
         )
       )
         return { amount: 0 };
-      const income = grossWages(input);
+      // Form 63-0036 starts with federal AGI; unrepresented additions/deductions are assumed absent.
+      const income = federalAgi(input);
       const value = amount(input.quantities.homeValue, "quantities.homeValue");
       const bill = ownerBill(input);
       let total = 0;
@@ -151,7 +148,8 @@ export const housingCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input }, { params: p }) => {
       if (input.quantities.tenure !== "owner" || alreadyRelieved(input)) return { amount: 0 };
-      const income = grossWages(input);
+      // Federal total income is W-2 box 1 in the covered wage-only household; specified other income is absent.
+      const income = Math.round(earnedIncome(input));
       const bill = ownerBill(input);
       let total = 0;
       for (const county of rows(p["county-weights-and-limits"], "county-weights-and-limits")) {

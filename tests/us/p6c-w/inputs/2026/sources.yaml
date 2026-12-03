@@ -814,3 +814,17 @@ p4-w-wy-refund-form:
   vintage: "2025"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p6cw-mt-etr-2026:
+  label: ARM42.19.206 adoption, effective-rate rounding and published PTAP example
+  publisher: Montana Department of Revenue
+  url: https://revenuefiles.mt.gov/files/Posts/rules-hearings/MAR%20Notice%20No.%202025-430.2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p6cw-mt-homestead-2026:
+  label: Montana2026 homestead graduated taxable-value rates
+  publisher: Montana Department of Revenue
+  url: https://revenue.mt.gov/property/property-tax-changes/homesteads-and-long-term-rentals
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

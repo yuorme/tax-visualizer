@@ -350,11 +350,6 @@ housingCredits:
           value: 9
           unit: months
           evidence: *a5
-        birth-year-age:
-          status: available
-          value: 0
-          unit: years
-          evidence: *a5
         extra-exemption-age-from:
           status: available
           value: 65

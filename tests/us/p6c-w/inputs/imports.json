@@ -135,10 +135,9 @@
       "target": "2026/west/HI.yaml",
       "program": "hi-low-income-renter-credit",
       "fields": [
-        "presence-months-over",
-        "birth-year-age"
+        "presence-months-over"
       ],
-      "reason": "N311/ScheduleX presence test; ordinary full-year pregnancy for a newborn.",
+      "reason": "ScheduleX line8 requires over9months presence per person; N311 gestation exception is food-credit-specific.",
       "sources": [
         "p4-w-hi-2025"
       ]
@@ -234,6 +233,19 @@
         "p4-w-wy-median-income",
         "p4-w-wy-median-tax",
         "p4-w-population-west"
+      ]
+    },
+    {
+      "target": "2026/west/MT.yaml",
+      "program": "mt-property-tax-assistance",
+      "fields": [
+        "effective-rate-rounding-increment",
+        "taxable-value-tiers"
+      ],
+      "reason": "Round1: ARM42.19.206 graduated taxable values and separately rounded PTAP/excess ETRs supersede the original market-value proration description. Infer millage from the resolved bill; current AGI remains the prior-income proxy.",
+      "sources": [
+        "p6cw-mt-etr-2026",
+        "p6cw-mt-homestead-2026"
       ]
     }
   ]

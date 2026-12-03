@@ -525,6 +525,62 @@ housingCredits:
           owner tax. No duplicate relief when actual bill says already included. Net owner tax feeds other
           credit/deduction paths."
         refundable: true
+        effective-rate-rounding-increment:
+          status: available
+          value: 0.0001
+          unit: fraction
+          evidence: &a7
+            sources:
+              - p6cw-mt-etr-2026
+              - p6cw-mt-homestead-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        taxable-value-tiers:
+          - fields:
+              from:
+                status: available
+                value: 0
+                unit: USD
+                evidence: *a7
+              rate:
+                status: available
+                value: 0.0076
+                unit: fraction
+                evidence: *a7
+          - fields:
+              from:
+                status: available
+                value: 378000
+                unit: USD
+                evidence: *a7
+              rate:
+                status: available
+                value: 0.009
+                unit: fraction
+                evidence: *a7
+          - fields:
+              from:
+                status: available
+                value: 756000
+                unit: USD
+                evidence: *a7
+              rate:
+                status: available
+                value: 0.011
+                unit: fraction
+                evidence: *a7
+          - fields:
+              from:
+                status: available
+                value: 1512000
+                unit: USD
+                evidence: *a7
+              rate:
+                status: available
+                value: 0.019
+                unit: fraction
+                evidence: *a7
 localIncome:
   status: missing
   reason: Outside this P6c credit fixture

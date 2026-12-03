@@ -1,3 +1,4 @@
+import { roundPercent, roundShare } from "../../../federal-deduction/rounding.ts";
 import {
   byStatus,
   CoverageError,
@@ -19,6 +20,7 @@ import {
   ordinaryMatch,
   ownerBill,
   people,
+  roundedSteppedCredit,
 } from "./common.ts";
 
 export const incomeCredits: CreditRegistry = {
@@ -41,10 +43,7 @@ export const incomeCredits: CreditRegistry = {
           positive(p, "phaseout-step", "USD/year"),
       );
       return {
-        amount: Math.max(
-          0,
-          Math.round(full * Math.max(0, 1 - steps * number(p, "fraction-of-original-reduced-per-step", "fraction"))),
-        ),
+        amount: roundedSteppedCredit(full, steps, number(p, "fraction-of-original-reduced-per-step", "fraction")),
       };
     },
   },
@@ -205,18 +204,18 @@ export const incomeCredits: CreditRegistry = {
         number(p, "maximum-children", "count"),
         qualifyingChildren(input).filter(d => d.age <= number(p, "maximum-age", "years")).length,
       );
-      const reduction = Math.min(
-        1,
-        Math.round(
-          (Math.max(
-            0,
-            Math.round(input.base.adjustedGrossIncome) - number(p, "full-credit-income-through", "USD/year"),
-          ) /
-            positive(p, "phaseout-width", "USD/year")) *
-            100,
-        ) / 100,
+      // OR-40 line 15 includes the separately supplied federal-tax subtraction.
+      const income = Math.round(input.base.adjustedGrossIncome) - Math.round(input.base.federalTaxSubtraction);
+      const reductionPercent = Math.min(
+        100,
+        roundPercent(
+          Math.max(0, income - number(p, "full-credit-income-through", "USD/year")),
+          positive(p, "phaseout-width", "USD/year"),
+        ),
       );
-      return { amount: Math.round(count * number(p, "per-child", "USD/year") * (1 - reduction)) };
+      const full = count * number(p, "per-child", "USD/year");
+      // Worksheet line 9 is rounded before subtracting it on line 10.
+      return { amount: full - roundShare(full, reductionPercent, 100) };
     },
   },
   "ut-taxpayer-credit": {
@@ -233,9 +232,7 @@ export const incomeCredits: CreditRegistry = {
           ? Math.max(0, federal.allowedSalt - (input.quantities.tenure === "owner" ? ownerBill(input) : 0))
           : 0;
       const dependents = input.filingUnit.dependents.filter(
-        d =>
-          (d.childTaxCreditQualifyingChild && d.eligibleSsn && input.filingUnit.adults.some(a => a.eligibleSsn)) ||
-          d.otherDependentCreditEligible,
+        d => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible,
       );
       const count = dependents.reduce(
         (sum, d) =>
@@ -290,7 +287,7 @@ export const incomeCredits: CreditRegistry = {
     calculate: ({ input }, { params: p }) => ({
       amount:
         federalAgi(input) <= number(p, "household-agi-limit", "USD/year") &&
-        input.workers.some(w => w.grossAnnualWages <= number(p, "parent-earned-income-limit", "USD/year"))
+        input.workers.some(w => w.federalIncomeWages <= number(p, "parent-earned-income-limit", "USD/year"))
           ? input.filingUnit.dependents.filter(
               d =>
                 d.childTaxCreditQualifyingChild &&

@@ -17,10 +17,18 @@ const manifest = JSON.parse(fs.readFileSync(path.join(root, "imports.json"), "ut
 const golden: { cases: WestFixture[] } = JSON.parse(
   fs.readFileSync(path.join(import.meta.dirname, "golden.json"), "utf8"),
 );
+const review: { cases: WestFixture[] } = JSON.parse(
+  fs.readFileSync(path.join(import.meta.dirname, "round1-golden.json"), "utf8"),
+);
 const sha = (value: string) => createHash("sha256").update(value).digest("hex");
 const standard: WestFixture = { id: "ordinary", jurisdiction: "US-AZ", income: 20000, tax: 5000, expected: {}, net: 0 };
 
-for (const c of golden.cases)
+test("golden fixture IDs are unique across original and review cases", () => {
+  const ids = [...golden.cases, ...review.cases].map(c => c.id);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+for (const c of [...golden.cases, ...review.cases])
   test(`independent West golden: ${c.id}`, () => {
     const result = complete(calculate(input(c)));
     const actual = [...result.nonrefundableCredits, ...result.refundableCredits];
@@ -127,7 +135,10 @@ test("housing default evidence propagates and an included actual bill suppresses
   };
   value.jurisdictionInputs.propertyReliefAlreadyIncluded = true;
   const result = complete(calculate(value));
-  assert.equal(result.refundableCredits.find(c => c.programId === "mt-property-tax-assistance")?.amount, 800);
+  assert.equal(
+    result.refundableCredits.find(c => c.programId === "mt-property-tax-assistance")?.amount,
+    802.6315789473684,
+  );
   assert.ok(
     result.refundableCredits.find(c => c.programId === "mt-elderly-homeowner-renter-credit")?.evidence.estimated,
   );

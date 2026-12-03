@@ -7,7 +7,7 @@ Assigned reviewer: Codex `gpt-6.2-astra`, effort `high`; the orchestrator runs t
 ## Coverage and integration
 
 Only `src/us/engine/state/credits/regions/w/`, `tests/us/p6c-w/` and this note change. CA remains the pilot's
-responsibility. No production `data/us/`, shared credit formula, contract, UI, or existing golden file changes.
+responsibility. No production `data/us/`, shared credit formula, contract, UI, pilot or Canadian golden changes.
 Every active collected formula is registered; the shared `verified-zero` implementation remains registered once.
 HI/MT ordinary federal matches adapt the collector's fraction datum to the existing shared match implementation.
 Other EITCs reuse the federal table only for state identification-number or childless-age exceptions.
@@ -60,9 +60,11 @@ The collector needs these additive fields before production integration; origina
 
 - CO EITC: numeric ordinary childless minimum age 19 from DR0104TN, rather than an age embedded in prose.
 - OR EITC: numeric young-dependent age bound 3 from SB1507 and the collected rule.
-- HI food/renter: presence over 9 months and birth-year age 0; renter extra adult exemption age 65 from the forms.
+- HI food/renter: presence over 9 months; food-only birth-year age 0; renter extra adult exemption age 65.
 - MT elderly: six-month minimum occupancy from Schedule 2EC.
 - UT at-home-parent: integer infant age 0 from the collected rule.
+- MT PTAP round 1: graduated taxable-value tiers and effective-rate rounding increment from ARM42.19.206 and
+  the published 2026 homestead rates. These supersede the collector's preserved market-value-proration prose.
 - MT PTAP, NM county rebate, WA exemption and WY refund: explicit `refundable: true`, meaning that housing relief
   does not depend on income-tax liability. This metadata is an accounting classification, not a claim that PTAP
   or the WA exemption is legally an income-tax refund.
@@ -117,10 +119,12 @@ available at the pinned collector commit under `docs/verification/2026/sources/`
   [PTAP application](https://revenue.mt.gov/files/Forms/Property_Tax_Assistance_Program_PTAP_Application_Form_PTAP.pdf),
   and [2026 guide](https://revenuefiles.mt.gov/files/Forms/Publication-1/Publication-1-2026.pdf):
   retained 2026 single PTAP bands end at 14,286/19,532/29,037 with reductions 80%/50%/30%; later live editions
-  must not replace these year-specific inputs. At value 836,000, the 418,000 value cap halves the award:
-  `1000 × .80 × .50 = 400`. At age 62 and income 20,000, 2EC net income is 7,400, reduction
+  must not replace these year-specific inputs. At value 836,000, graduated rounded taxable values give
+  `1000 × (7189.6 - 4556.2) / 7189.6 = 366.27906976744185`; see the round-1 calculation below.
+  At age 62 and income 20,000, 2EC net income is 7,400, reduction
   `round(7400 × .035) = 259`; net property bill 600 gives credit 341. At income 10,000 and gross bill 1,000,
-  PTAP gives 800, leaving 200 for 2EC. At 34,000 wages plus federal EITC 1,000 and state EITC 200, gross
+  PTAP gives 802.6315789473684, leaving a rounded net bill of 197 for 2EC. At 34,000 W-2 wages plus federal
+  EITC 1,000 and state EITC 200, gross
   household income is 35,200: `min(1150, 3000 - round(22600 × .05)) × .4 = 460`. Income 40,000/42,500/42,501
   with ample tax gives 345/230/115. Full eligibility ends strictly before 45,000. Adults aged 61 are ineligible;
   renters need at least six qualifying months and use 15% of rent. EITC `round(1001 × .20) = 200`.
@@ -137,11 +141,13 @@ available at the pinned collector commit under `docs/verification/2026/sources/`
   18 is eligible; 17 is not. Other income is absent under the assumptions below.
 - [OR 2026 legislation](https://www.oregon.gov/dor/Pages/2026-summary-of-legislation.aspx),
   [ORS315.273](https://www.oregonlegislature.gov/bills_laws/ors/ors315.html), and
-  [resident instructions](https://www.oregon.gov/dor/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf):
-  use collected 2026 exemption 263 and indexed Kids Credit 1,050/full threshold 27,250. Ordinary/young-dependent
+  [resident instructions](https://www.oregon.gov/dor/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf), and
+  [published 2026 Kids figures][or-published-kids]:
+  use collected 2026 exemption 263 and confirmed Kids Credit 1,050/full threshold 27,250. Ordinary/young-dependent
   EITC rates are 14%/17%. A joint household of three at AGI 200,000 gets exemption 789; single 100,001 gets zero.
-  Kids phase-out divides excess by 5,000 and rounds the ratio to two decimals before applying it: at 27,275,
-  reduction fraction .01 gives `round(1050 × .99) = 1040`; at 29,750 the award is 525. Near the upper edge
+  Kids phase-out uses OR-40 line 15 after the federal subtraction. Divide excess by 5,000 and round the ratio to
+  two decimals. At line-15 income 27,275, reduction .01 gives `1050 - round(1050 × .01) = 1039`; at 29,750
+  the award is 525. Near the upper edge
   32,249, the rounded reduction ratio is 1, giving zero. At most five qualifying children aged through five count.
 - [UT 2026 draft instructions](https://files.tax.utah.gov/tax/forms/drafts/tc-40inst.pdf),
   [child-credit law](https://le.utah.gov/~2026/bills/hbillenr/HB0290.pdf), and
@@ -151,7 +157,7 @@ available at the pinned collector commit under `docs/verification/2026/sources/`
   count as four exemptions: `round((16100 + 4 × 2167) × .06) - 17 = 1469`. Itemized deduction 20,000, SALT
   8,000 and property tax 3,000 removes 5,000 income tax: initial credit 900 minus 17 gives 883. Sales-tax
   election retains all 20,000: credit 1,183. With one child aged five and tax 1,100, taxpayer credit 1,079 leaves
-  21 EITC offset, then zero child offset. A qualifying infant with parent gross wages 3,000 and family AGI 50,000
+  21 EITC offset, then zero child offset. A qualifying infant with parent W-2 wages 3,000 and family AGI 50,000
   gets at-home entitlement 100; parent wages 3,001 or age one gives zero. SSNs required for IRC24 child credit.
 - [WA WFTC statute](https://app.leg.wa.gov/rcw/default.aspx?cite=82.08.0206),
   [ETA3240](https://dor.wa.gov/sites/default/files/2026-07/ETA3240.2026.pdf),
@@ -188,20 +194,22 @@ filing household with no unentered income, assistance, special expenses, carryov
 Dependent eligibility flags attest to federal relationship, age/student/disability and residence exceptions;
 state age and extra presence tests remain separate. NM/OR IRC152(c) child qualification uses the EITC child flag
 without requiring federal CTC age or SSN eligibility. HI dependent presence uses supplied months in home as the
-ordinary presence proxy; a newborn assumes ordinary full-year maternal presence/pregnancy under N-311.
+ordinary presence proxy; food credit alone assumes ordinary maternal presence/pregnancy under N-311 for newborns.
+The renter credit requires each dependent's own presence over nine months, including newborns.
 Rent inputs are out-of-pocket qualifying rent, in ordinary taxable housing. Subsidy exclusions are assumed already
 removed from an actual qualifying-rent entry; ACS gross rent remains an estimated proxy, not a precise net-rent bill.
 
 Owners occupy one principal home for the full year, including MT's seven-month and WY's nine-month tests. MT
 elderly coverage includes ages 62–64; WA includes ages 62–64 under its preceding-year age test. Other special-status
 housing programs remain excluded. MT PTAP uses current federal wage AGI as the collector's 2024-income proxy;
-2EC uses gross wages plus modeled refundable federal/state income credits as the proxy for prior cash receipts,
+2EC uses federal W-2 wages plus modeled refundable federal/state income credits as the proxy for prior cash receipts,
 with no previous housing refund. NM MGI uses gross cash wages before elective payroll deductions, no other cash;
 county absence uses the collector's eligible-population weight. WA/WY county calculations use the collected
-population weights and proxies. WY assumes five-year residence and assets below its per-adult limit. The home
+population weights and proxies. WA starts with federal AGI. WY total income is modeled W-2 wages plus no other
+specified additions; it assumes five-year residence and assets below its per-adult limit. The home
 and retirement savings are not invented as disqualifying assets. UT infant age one can include an exactly
 12-month-old child, but integer ages cannot identify that day: conservatively award only age zero. Full-time
-home care is assumed when an infant's parent meets the supplied wage and household-income tests.
+home care is assumed when an infant's parent meets the W-2 wage and household-income tests.
 
 Every collected disabled program ID is retained below. They are coverage exclusions, not unknown active formulas.
 `ordinary-wage-coverage-assumptions` in AZ/CO/HI/ID/MT/NM/OR/UT is metadata rather than an award.
@@ -243,9 +251,9 @@ The launch coverage display should carry these regional assumptions alongside `s
 
 ## Golden mapping and validation
 
-`tests/us/p6c-w/golden.json` adds 165 cases and 357 asserted credit/net values in 2026; existing years and cases
-are unchanged. Counts by jurisdiction: AK 1, AZ 18, CO 17, HI 16, ID 2, MT 21, NM 31, NV 1, OR 14, UT 19,
-WA 17, WY 8. No captures or expectation changes in any existing golden file.
+`tests/us/p6c-w/golden.json` originally added 165 cases and 357 asserted credit/net values in 2026. Counts by
+jurisdiction: AK 1, AZ 18, CO 17, HI 16, ID 2, MT 21, NM 31, NV 1, OR 14, UT 19, WA 17, WY 8.
+Round-1 corrections to this file are justified below; pilot and Canadian baselines are unchanged.
 
 Case prefixes identify their rules: AZ dependent ages/stepped recapture, family status/count limits, excise SSN
 and caps, and ordering/refund combination; CO age/ITIN exceptions and child bands; HI food bands/presence,
@@ -264,3 +272,104 @@ collection-order invariance and registry coverage are tested separately.
 Targeted tests also verify source projection hashes, every active program's golden coverage, explicit exclusions,
 national-data gaps, prerequisite credit evidence, missing housing inputs, and once-per-household allocation.
 Validation commands: `npm ci`, `npm run check`, and the focused regional test file. The PR reports final outcomes.
+
+## Round 1: form bases, taxable values and boundary regressions
+
+Responds to [review comment 7366695296](https://github.com/yuorme/tax-visualizer/pull/484#issuecomment-7366695296).
+Coder: Codex `gpt-6.1-sol`, effort `xhigh`. Ordinary-household and prior-year proxies above are retained.
+The feedback loop was the regional test file with new, independently calculated review cases: it reproduced
+the reported wrong amounts before changing formulas. Source calculations, not engine output, set expectations.
+
+Income definitions now follow each housing form:
+
+- [MT instructions, Schedule 2EC line 1][mt-2ec-income] take Form 1040 line 1z wage income, after Section125 and
+  traditional deferrals. Refundable federal/state income credits are still the documented prior-cash-receipt
+  proxy. At gross wages 36,000 less a 3,000 traditional deferral, income is 33,000, net income 20,400 and
+  reduction 1,020. A 3,000 bill leaves 1,980 before the 1,150 cap; the income multiplier is 1. Credit is 1,150.
+- [WA Form63-0036][wa-income] starts from federal AGI. Ordinary households have none of its specified extra
+  income or deductions; current AGI remains the prior-income proxy. King income 80,000 after a 6,000 deferral
+  from 86,000 gross remains below 84,000. Its upper-tier exemption on value 100,000 is 358.48179, not zero.
+- [WY application][wy-income] starts with federal total income and specified nontaxable additions. In covered
+  wage-only households, total income is W-2 box1 and other additions are absent. Gross wages 100,000 less a
+  4,000 deferral give 96,000: Albany's full tier pays 750 on a 1,000 bill, instead of the reduced-tier 487.50.
+  This retains the collector's prior-income/bill timing proxies. NM's separate MGI definition is unchanged.
+
+[ARM42.19.206(8)(c)][mt-etr] replaces PTAP market-value proration with graduated taxable values and effective
+rates rounded to two decimal percentage places. [Published homestead rates][mt-tiers] are .76% on the first
+378,000, .90% through 756,000, 1.10% through the next boundary 1,512,000, and 1.90% above. PTAP affects the
+first 418,000. Reduce and round each eligible tier's rate first; sum rounded tier taxable amounts; calculate and
+round separate effective rates for eligible and excess value. Apply those effective rates to their market values.
+Infer parcel millage from the supplied bill and the unreduced taxable value, retaining the bill estimate's evidence.
+
+For the published 618,000 example, unreduced tier values are 2,873 and 2,160, giving rounded effective rate .81%.
+The baseline taxable value is `618000 × .0081 = 5005.80`. With 80% PTAP, eligible tier rates become .15%/.18%,
+tier values 567/72, and eligible effective rate .15%. Eligible taxable value is 627; excess 200,000 at .90% is
+1,800. Reduced taxable value is 2,427. At 600 mills the bill is 3,003.48 and relief is
+`(5005.80 - 2427) × .600 = 1547.28`. A separate two-million-dollar case exercises all four taxable-value tiers:
+unreduced .0119 gives 23,800, eligible value gives 627 and excess .0130 gives 20,566; relief at .600 is 1,564.20.
+No rates, values or ages were added to source code; new parameters and source records are test-input supplements.
+
+Only nine original cases need numeric expectation changes, totaling **19 credit/net values** (MT17, OR2):
+
+- The five `MT-ptap-<income>` cases at 14,286, 14,287, 19,532, 19,533 and 29,037 all have value 418,000 and
+  bill 1,000. The rounded unreduced rate is .77%. PTAP rates are .15%/.39%/.54% in the 80/50/30% bands.
+  Thus their respective relief calculations are `1000 × 62/77`, `1000 × 38/77` (twice), and `1000 × 23/77`
+  (twice). These replace 800/500/500/300/300; each net changes by the opposite credit difference.
+- `MT-ptap-value-cap` has value 836,000. The rounded baseline rate .86% gives taxable value 7,189.60.
+  Eligible .15% gives 627; excess .94% gives 3,929.20, totaling 4,556.20. Relief is
+  `1000 × (7189.60 - 4556.20) / 7189.60 = 366.27906976744185`, replacing 400; net changes accordingly.
+- `MT-ptap-joint` has value 80,000: ordinary .76% and PTAP .15% give `1000 × 61/76 = 802.6315789473684`,
+  replacing 800. `MT-ptap-before-elder` uses the same PTAP calculation, then rounds its net bill
+  `1000 - 802.6315789473684` to 197 for 2EC, replacing 200. The combined net independently subtracts both
+  allowed benefits; this is the sole original case combining a corrected PTAP award with a downstream refund.
+- `OR-kids-27275` must round worksheet line9 separately: .01 times 1,050 is 10.50, entered as 11; line10 is
+  `1050 - 11 = 1039`, replacing 1,040. Net increases by one. No other original OR expectation changes.
+
+The two original `HI-presence` IDs become `HI-food-presence` and `HI-renter-presence`; inputs and expected amounts
+are unchanged. A uniqueness assertion now covers both golden files. All other original inputs, values and
+tolerances remain fixed. The default-bill targeted assertion uses the same independently calculated `1000 × 61/76`.
+
+Additional independent review cases cover:
+
+- OR income after subtractions: 29,750 less federal tax subtraction 1,000 gives line15 income 28,750. Excess
+  1,500/5,000 is .30; credit is `1050 - 315 = 735`. At income 27,975, exact ratio .145 rounds to .15;
+  line9 is `round(1050 × .15) = 158`, leaving 892. Rational decimal arithmetic protects the half-up ties.
+  The [2026 expenditure report][or-published-kids], section1.412, confirms the unchanged 1,050 amount and
+  27,250–32,250 range. Those copied values were projected by the collector but are now independently published;
+  final-form procedures retain their estimate status. This source and the PTAP supplements are collector handoff items.
+- UT [TC-40 line1][ut-dependents] counts federal CTC **or ODC** dependents, including a timely-ITIN child
+  reassigned to ODC by [Schedule8812][irs-odc]. At income 40,000 with one child, initial credit is
+  `round((16100 + 2167) × .06) = 1096`; reduction `round(21304 × .013) = 277`; credit 819, replacing the
+  erroneous 689 in the review probe. A newborn included on TC-40 line1a is also on line1c; two exemptions
+  produce `round((16100 + 2 × 2167) × .06) - 277 = 949`, including an otherwise eligible ITIN newborn.
+- UT [at-home-parent statute][ut-w2] uses W-2 compensation. A parent's 3,500 gross less traditional deferral
+  750 gives box1 2,750. With the other parent's 47,000, AGI is 49,750 and infant entitlement is 100. AGI
+  50,001 separately rejects the award even with a nonworking parent. The full-time-care assumption remains.
+- HI [ScheduleX line8][hi-renter-presence] requires each renter exemption's own presence over nine months.
+  A six-month-old supplied with six presence months does not count: single renter credit is 50. Ten supplied
+  months gives 100. N-311's gestation provision remains food-only and is not imported into the renter formula.
+- WA King large-home cases exercise the lowest-tier percentage and middle-tier maximum: at value 200,000,
+  income 50,000, exempt value is 120,000 and relief 1,367.820732; at value 300,000, income 65,000, the 35%
+  value is capped at 70,000 and relief is `1075.44537 + 379.666672 = 1455.112042`.
+  WY Albany at income 100,000/bill 5,000 caps first at 815.91, then multiplies .65: refund 530.3415.
+- AZ income 213,500 has 14 stepped reductions: decimal multiplier .30 times 125 is 37.50, rounded to 38.
+  Compute the decimal complement exactly before rounding; binary `1 - 14 × .05` must not lower the result.
+
+`round1-golden.json` adds **17 cases / 36 credit-net values**: AZ1, HI2, MT3, OR2, UT4, WA3 and WY2 cases.
+Together the two files now have 182 cases / 393 values; the regional suite has 190 tests. A scratch mutation run
+independently restored each reported bad reading: WA lowest-tier fraction, WA middle-tier cap, WY cap order,
+UT family AGI limit and HI newborn presence. All five were killed by monetary assertions in the new cases.
+The scratch runner restored each source file after its probe; no mutation machinery is shipped.
+
+[or-published-kids]:
+  https://www.oregon.gov/dor/programs/gov-research/Documents/2027-29%20Tax%20Expenditure%20Report.pdf#page=154
+[mt-2ec-income]:
+  https://revenue.mt.gov/files/forms/Montana-Individual-Income-Tax-Return-Form-2-Instructions/2025_Montana_Individual_Income_Tax_Return_Form_2_Instructions.pdf#page=45
+[wa-income]: https://dor.wa.gov/sites/default/files/2022-02/63-0036.pdf
+[wy-income]: https://drive.google.com/uc?export=download&id=1IxtADyKNUYWOPmFh7rh_dtQBkeMScgYm
+[mt-etr]: https://revenuefiles.mt.gov/files/Posts/rules-hearings/MAR%20Notice%20No.%202025-430.2.pdf#page=3
+[mt-tiers]: https://revenue.mt.gov/property/property-tax-changes/homesteads-and-long-term-rentals
+[ut-dependents]: https://files.tax.utah.gov/tax/forms/drafts/tc-40inst.pdf#page=10
+[irs-odc]: https://www.irs.gov/instructions/i1040s8
+[ut-w2]: https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1005_2026050620260506.pdf
+[hi-renter-presence]: https://files.hawaii.gov/tax/forms/current/schx_i.pdf
