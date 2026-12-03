@@ -221,8 +221,10 @@ The $605,000 preliminary income-tax case removes zero, so $110,400 + $23,857 = $
 removes $3,224 as worked above. This catches removal of a payment absent from the preliminary federal deduction.
 
 WI $50,000 minus $5,000 after-tax premiums reaches the $45,000 table row: standard $10,944 and exemption
-$700 leave $33,356 taxable. The federal itemized election produces the same state result. Premiums cannot
-subtract more than income. $49,999/$50,000 rows use $10,404/$10,344; $49,999.50 rounds to the second row.
+$700 leave $33,356 taxable. The federal itemized election produces the same state result. In `wi-premium-limit`,
+the wage stage already limits the $5,000 premium to $1,000 of gross wages. Round 4 exercises Wisconsin's
+separate income limit by deferring wages before the subtraction.
+The $49,999/$50,000 rows use $10,404/$10,344; $49,999.50 rounds to the second row.
 Single $136,000 gives $24 and $136,500 gives zero standard. Joint $159,500 gives $19; $159,690 is above-table zero.
 
 ## Golden mapping and validation
@@ -231,7 +233,8 @@ All 154 original cases in `tests/us/p6a-mw/golden.json` were new 2026 expectatio
 taxable-income fields across three Missouri cases and added 25 separate cases with 246 asserted fields in
 `round2-golden.json`. Round 3 changes only deduction/taxable income in one original case and one round-2 case,
 and adds nine separate cases with 63 asserted fields in `round3-golden.json`. All original inputs and other
-expectations are preserved. The final total is 188 cases and 1,478 fields. Counts by jurisdiction are in the PR.
+expectations are preserved. Round 4 adds 11 cases with 90 fields in `round4-golden.json`, bringing the total to
+199 cases and 1,568 fields. Counts by jurisdiction are in the PR.
 Multi-rule cases above independently
 combine federal SALT/§68, MO FICA/allocation, KS/MN itemized components, or WI premium/table order.
 
@@ -249,8 +252,8 @@ combine federal SALT/§68, MO FICA/allocation, KS/MN itemized components, or WI 
 | WI and SD | Published table boundaries, premium limit/order and both federal elections; sourced zero through direct/candidate APIs |
 | Two passes and gaps | NE/MO preliminary income-tax removal is zero; other goldens rerun provisionally where SALT is unchanged; missing/illegal facts fail within Covered results |
 
-Validation uses exact `npm ci` pins. All 343 scoped Midwest/P6d tests, typecheck, formatting and documentation
-checks pass. All five reviewed scratch mutations fail their targeted assertions, with source bytes restored.
+Round 3 passed all 343 scoped Midwest/P6d tests, typecheck, formatting and documentation checks using exact
+`npm ci` pins. All five scratch mutations from the earlier review failed their targeted assertions.
 The PR records the required full `npm run check` after final edits. No existing expected value was recaptured.
 
 ## Round 2: review corrections and independent controls
@@ -401,3 +404,68 @@ Nine new separate golden cases have 63 asserted fields:
 The diff audit compares parsed old and new goldens against e610c35, requires identical IDs and inputs, and
 permits exactly four changed expectations in two MO cases. No existing golden was recaptured. There are no
 new policy amounts, rates or thresholds in `src/`; worksheet triggers read the federal data.
+
+## Round 4 regression cases
+
+Codex Astra (`gpt-6.2-astra`), high effort. All 11 cases run through the direct and candidate APIs.
+Each of the 12 mutations below was applied separately in a scratch copy and failed its new case.
+
+### Missouri worksheet and wage bases
+
+At both exact thresholds, MO-A Part 2 lines 9–12 remove the income-tax payment directly. Each filer has
+$30,000 of qualifying mortgage interest. The worksheet requires SALT above $40,400 or a required federal
+line 5e worksheet. The federal phase-down starts above $505,000 MAGI.
+[Draft MO-A, Part 2](https://dor.mo.gov/software-vendors/early-release-forms/documents/EarlyReleaseMO-A.pdf#page=2)
+and [IRS 2026 SALT correction](https://www.irs.gov/forms-pubs/correction-to-state-and-local-income-tax-deduction-amount-in-the-2026-form-1040-es).
+
+- At $100,000 wages, $10,050 income tax plus $30,350 property tax totals exactly $40,400. The deduction is
+  $40,400 + $30,000 + $6,200 Social Security + $1,450 Medicare − $10,050 = $68,000, leaving $32,000 taxable.
+  An inclusive SALT trigger removes 25% × $40,400 = $10,100 and returns $67,950.
+- At $505,000 wages, Social Security is 6.2% × $184,500 = $11,439. MO-A line 6 rounds Medicare of
+  $7,322.50 plus 0.9% × $305,000 to $10,068, giving $21,507 FICA. The deduction is $20,040 SALT + $30,000
+  interest + $21,507 − $10,040 = $61,507, leaving $443,493 taxable. An inclusive MAGI trigger removes
+  50% × $20,040 = $10,020 and returns $61,527.
+- At $100,000 wages, a $20,000 traditional deferral leaves $80,000 in box 1. MO-A uses $6,200 Social Security
+  and $1,450 Medicare. The 1% city rate on gross wages accounts for $1,000 of the $10,000 income-tax payment.
+  With $10,000 property tax, the deduction is $50,000 + $7,650 − $9,000 = $48,650, leaving $31,350 taxable.
+  Using box 1 for Social Security gives $47,410. Using it for the city payment gives $48,450.
+- Each $150,000 spouse owes $9,300 Social Security. Joint Medicare is $4,350 + 0.9% × ($300,000 − $250,000)
+  = $4,800. The deduction is $55,000 federal itemized + $18,600 + $4,800 − $15,000 = $63,400. MO-1040
+  lines 25–27 allocate the $236,600 subtotal equally, giving each spouse $118,300 taxable. A shared cap yields
+  $11,439 Social Security and a $56,239 combined deduction ($28,120 and $28,119 after allocation).
+  The partial review quoted $56,240 for this mutation. Both reviews' expected tax results agree with the forms.
+
+Payroll sources are [IRS Publication 15](https://www.irs.gov/pub/irs-prior/p15--2026.pdf) and the
+[Form 8959 instructions](https://www.irs.gov/instructions/i8959).
+
+### Medical floors after a traditional deferral
+
+Each single filer earns $100,000, defers $20,000, and pays $10,000 in unreimbursed medical expenses.
+The three worksheets start from $80,000 AGI. Each gross-wages mutation fails independently.
+
+- Kansas Schedule A allows $10,000 − 7.5% × $80,000 = $4,000 medical. Another $4,000 in mortgage interest
+  gives an $8,000 deduction and $80,000 − $8,000 − $9,160 = $62,840 taxable. Gross wages give a $6,500 deduction.
+  [Kansas Schedule A instructions](https://www.ksrevenue.gov/pdf/ip25.pdf)
+- Minnesota M1SA lines 1–4 allow $10,000 − 10% × $80,000 = $2,000 medical. Adding $4,000 interest gives
+  a $6,000 elected deduction and $74,000 taxable. Gross wages eliminate the medical deduction.
+  [Minnesota M1SA](https://www.revenue.state.mn.us/sites/default/files/2026-11/m1sa-26.pdf)
+- Ohio subtracts $10,000 − 7.5% × $80,000 = $4,000 from AGI. The $76,000 Ohio AGI qualifies for a $2,150
+  exemption, leaving $73,850 taxable. Gross wages give a $2,500 subtraction and $77,500 Ohio AGI.
+  [Ohio IT 1040 draft instructions](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf)
+
+### Housing payments, premiums and dependent eligibility
+
+- Indiana IT-40 Schedule 2 line 2 caps the joint owners' $3,000 property tax at $2,500. Their $40,000 and
+  $35,000 wages less housing and two $1,000 exemptions leave $70,500 taxable. Halving the cap gives $71,750.
+  A single $40,000 owner paying $432.50 uses the booklet's page 6 rounding example. The $433 subtraction and
+  $1,000 exemption leave $38,567 taxable. Rounding down adds $1 to taxable income.
+  [Indiana IT-40 booklet](https://forms.in.gov/Download.aspx?id=16915)
+- Wisconsin income before Schedule SB line 6 is $10,000 wages − $8,000 deferral = $2,000, which limits
+  the $5,000 after-tax premium subtraction to $2,000. The zero-income row gives a $13,960 standard deduction.
+  With the $700 exemption, taxable income floors at zero. Removing the limit sends −$3,000 to the table and
+  returns incomplete coverage. [Wisconsin premium FAQ](https://www.revenue.wi.gov/Pages/faqs/pcs-medins.aspx)
+  and [Form 1 instructions](https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf).
+- Kansas requires a qualifying dependent for the $2,320 newborn addition. With both dependent-credit flags
+  false, a single filer on $75,000 gets the $3,605 standard and $9,160 personal exemption, leaving $62,235 taxable.
+  Checking age alone raises the exemption to $11,480. [Notice 25-07](https://www.ksrevenue.gov/taxnotices/notice25-07.pdf)
+  and [K-40ES](https://www.ksrevenue.gov/pdf/k-40es26.pdf).
