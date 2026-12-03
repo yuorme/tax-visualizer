@@ -13086,22 +13086,6 @@ housingCredits:
           - fields:
               from:
                 status: available
-                value: 250
-                unit: USD/year
-                evidence: *a67
-              through-exclusive:
-                status: available
-                value: 750
-                unit: USD/year
-                evidence: *a67
-              amount:
-                status: available
-                value: 1250
-                unit: USD/year
-                evidence: *a67
-          - fields:
-              from:
-                status: available
                 value: 260
                 unit: USD/year
                 evidence: *a67

@@ -51,6 +51,40 @@ export const stageSchema = z.enum([
   "housing-credit",
 ]);
 
+function homesteadBandBound(parameter: Parameter | undefined) {
+  if (parameter && typeof parameter === "object" && "status" in parameter && parameter.status === "available") {
+    if (parameter.unit === "USD/year") return parameter.value;
+  }
+}
+
+function validateHomesteadBands(table: Parameter | undefined, path: (string | number)[], ctx: z.RefinementCtx) {
+  if (!Array.isArray(table) || table.length === 0) {
+    ctx.addIssue({ code: "custom", path, message: "homestead table requires at least one band" });
+    return;
+  }
+  let expectedFrom = 0;
+  for (const [i, row] of table.entries()) {
+    const fields = typeof row === "object" && "fields" in row ? row.fields : undefined;
+    const from = homesteadBandBound(fields?.from);
+    const end = homesteadBandBound(fields?.["through-exclusive"]);
+    if (from === undefined || end === undefined || end <= from) {
+      ctx.addIssue({ code: "custom", path: [...path, i], message: "band requires increasing USD/year bounds" });
+      return;
+    }
+    if (from !== expectedFrom) {
+      ctx.addIssue({
+        code: "custom",
+        path: [...path, i, "fields", "from"],
+        message: `expected band to start at ${expectedFrom}`,
+      });
+    }
+    expectedFrom = end;
+  }
+  if (expectedFrom !== Number.MAX_SAFE_INTEGER) {
+    ctx.addIssue({ code: "custom", path, message: "last homestead band must cover the open-ended range" });
+  }
+}
+
 export function programSetSchema<Stage extends z.infer<typeof stageSchema>>(stage: Stage) {
   return z.discriminatedUnion("status", [
     z
@@ -73,6 +107,11 @@ export function programSetSchema<Stage extends z.infer<typeof stageSchema>>(stag
       .superRefine((set, ctx) => {
         for (let i = 0; i < set.programs.length; i++) {
           const p = set.programs[i];
+          if (p.program === "wi-homestead-tables") {
+            for (const key of ["table-a", "table-b"]) {
+              validateHomesteadBands(p.params[key], ["programs", i, "params", key], ctx);
+            }
+          }
           if (stage.startsWith("federal-") && p.filingStatuses.includes("married-filing-separately")) {
             ctx.addIssue({
               code: "custom",

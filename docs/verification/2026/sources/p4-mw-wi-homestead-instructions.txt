@@ -1,6 +1,6 @@
 Title: 2026 I-016a Schedule H & H-EZ Instructions - Wisconsin Homestead Credit
 URL: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleH-Inst.pdf
-Fetched: 2026-12-02
+Fetched: 2026-12-03
 SHA-256 of the original: 5dd4e24694d57ba318ee0f74e37ed6f7a83062d53cd17304f29035a0fce21f8c
 Publication date modified: 2026-11-23
 PDF pages: all 26
