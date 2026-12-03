@@ -233,8 +233,9 @@ All 154 original cases in `tests/us/p6a-mw/golden.json` were new 2026 expectatio
 taxable-income fields across three Missouri cases and added 25 separate cases with 246 asserted fields in
 `round2-golden.json`. Round 3 changes only deduction/taxable income in one original case and one round-2 case,
 and adds nine separate cases with 63 asserted fields in `round3-golden.json`. All original inputs and other
-expectations are preserved. Round 4 adds 11 cases with 90 fields in `round4-golden.json`, bringing the total to
-199 cases and 1,568 fields. Counts by jurisdiction are in the PR.
+expectations are preserved. Round 4 adds 11 cases with 90 fields in `round4-golden.json`. Round 5 adds three
+cases with 21 fields in `round5-golden.json`, bringing the total to 202 cases and 1,589 fields.
+Counts by jurisdiction are in the PR.
 Multi-rule cases above independently
 combine federal SALT/§68, MO FICA/allocation, KS/MN itemized components, or WI premium/table order.
 
@@ -312,7 +313,7 @@ $59,000 less $32,200 standard leaves $26,800, allocated 0%/100%. Reversing the s
 These cases prevent negative or above-100% allocation shares after a premium adjustment.
 
 [MO-A Part 2, lines 9–11 and its worksheet](https://dor.mo.gov/forms/MO-1040%20Instructions_2025.pdf) retain
-deductible city earnings taxes. The $100,000 wage case with 1% resolved city tax has a $1,000 city payment.
+deductible city earnings taxes. The fixture's 1% effective rate on $100,000 gross wages gives a $1,000 city payment.
 With $10,000 total income-tax payments, $10,000 property and $30,000 interest, federal deduction is $50,000.
 Add $7,650 FICA and remove $9,000 net income tax: $48,650 deduction, $51,350 taxable. At $605,000 wages,
 the city payment is $6,050. Net tax is $20,000 − $6,050 = $13,950; divide by unchanged $65,000 uncapped SALT
@@ -370,8 +371,9 @@ employee Social Security is $184,500 × 6.2% = $11,439, Medicare is $605,000 × 
 and Additional Medicare is ($605,000 − $200,000) × 0.9% = $3,645. FICA totals $23,857, so the MO-A subtotal
 before income-tax removal is $134,257. These calculations use publications and decimal arithmetic, not engine output.
 
-With a 1% city rate, $6,050 earnings tax is retained. The worksheet uses ($20,000 − $6,050)/$65,000 =
-21.4615…% → 21%. Removal is $10,400 × 21% = $2,184. Deduction is $134,257 − $2,184 = $132,073, and taxable
+With an effective rate of 1% on gross wages, $6,050 earnings tax is retained. The worksheet share is
+($20,000 − $6,050)/$65,000 = 21.4615…% → 21%. Removal is $10,400 × 21% = $2,184.
+Deduction is $134,257 − $2,184 = $132,073, and taxable
 income is $605,000 − $132,073 = $472,927. `mo-city-tax-before-salt-proration` formerly expected $132,025/$472,975;
 the corrected deduction increases $48. Without city tax, $20,000/$65,000 = 30.7692…% → 31%, removal is $3,224,
 deduction is $131,033 and taxable income is $473,967. `mo-salt-phase` formerly expected $131,057/$473,943;
@@ -426,9 +428,11 @@ and [IRS 2026 SALT correction](https://www.irs.gov/forms-pubs/correction-to-stat
   interest + $21,507 − $10,040 = $61,507, leaving $443,493 taxable. An inclusive MAGI trigger removes
   50% × $20,040 = $10,020 and returns $61,527.
 - At $100,000 wages, a $20,000 traditional deferral leaves $80,000 in box 1. MO-A uses $6,200 Social Security
-  and $1,450 Medicare. The 1% city rate on gross wages accounts for $1,000 of the $10,000 income-tax payment.
+  and $1,450 Medicare. The fixture's 1% effective rate on gross wages supplies $1,000 to MO-A Part 2 line 10
+  under the P7 model. Kansas City excludes qualifying traditional deferrals from its statutory earnings-tax base.
   With $10,000 property tax, the deduction is $50,000 + $7,650 − $9,000 = $48,650, leaving $31,350 taxable.
   Using box 1 for Social Security gives $47,410. Using it for the city payment gives $48,450.
+  [Kansas City earnings tax guidance](https://www.kcmo.gov/city-hall/departments/finance/tax-home/tax-faqs)
 - Each $150,000 spouse owes $9,300 Social Security. Joint Medicare is $4,350 + 0.9% × ($300,000 − $250,000)
   = $4,800. The deduction is $55,000 federal itemized + $18,600 + $4,800 − $15,000 = $63,400. MO-1040
   lines 25–27 allocate the $236,600 subtotal equally, giving each spouse $118,300 taxable. A shared cap yields
@@ -469,3 +473,32 @@ The three worksheets start from $80,000 AGI. Each gross-wages mutation fails ind
   false, a single filer on $75,000 gets the $3,605 standard and $9,160 personal exemption, leaving $62,235 taxable.
   Checking age alone raises the exemption to $11,480. [Notice 25-07](https://www.ksrevenue.gov/taxnotices/notice25-07.pdf)
   and [K-40ES](https://www.ksrevenue.gov/pdf/k-40es26.pdf).
+
+## Round 5 regression cases
+
+Each new case is a single filer with wages as the only income, zero dependents and no income adjustments or federal
+tax subtraction. Round 5 preserves all 199 earlier cases and adds the following worksheet and election coverage.
+
+- **Minnesota.** At $1,200,000 AGI, M1SA line 4 allows $150,000 − 10% × $1,200,000 = $30,000 medical.
+  With $50,001 mortgage interest, line 27 totals $80,001. Worksheet B step 2 protects the $30,000.
+  Step 4 rounds 80% × $50,001 = $40,000.80 to $40,001. Subtracting that reduction leaves a $40,000
+  deduction and $1,160,000 taxable. The existing Worksheet A medical case exercises the protection below
+  the $1,107,750 threshold. [2026 M1SA, lines 1–4 and Worksheet B](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1sa-26_0.pdf#page=9)
+- **Federal starting point for Nebraska and Missouri.** Both filers earn $700,000 and elect to deduct income tax.
+  Income tax of $30,000 and property tax of $20,000 total $50,000 on Schedule A line 5d. The $40,400 cap less
+  30% × ($700,000 − $505,000) reaches the $10,000 minimum on line 5e. Adding $70,000 mortgage interest gives
+  $80,000 before §68. The smaller of $80,000 and $700,000 − $640,600 is $59,400. The §68 reduction is
+  $59,400 × 2/37 = $3,210.81 to the cent, leaving $76,789 in whole dollars. The existing sales-election cases
+  also apply §68 and have no state income-tax payment to remove.
+  [IRC §164(b)(7)](https://uscode.house.gov/us/usc/t26/s164/),
+  [2026 single-filer brackets](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill)
+  and [IRC §68](https://uscode.house.gov/us/usc/119-118/t26/s68/).
+- **Nebraska.** Form 1040N lines 7–10 subtract the full $30,000 from Schedule A line 5a. The $46,789 result
+  exceeds the $8,850 single standard deduction, leaving $700,000 − $46,789 = $653,211 taxable.
+  [2026 draft Form 1040N, page 1](https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/drafts/f_1040n.pdf#page=1)
+- **Missouri.** MO-A Part 2 adds $11,439 Social Security (6.2% × $184,500) and $14,650 Medicare
+  (1.45% × $700,000 plus 0.9% × $500,000). With zero city earnings tax, worksheet lines 5–7 remove
+  ($30,000 / $50,000) × $10,000 = $6,000 using the full Schedule A line 5e amount. The deduction is
+  $76,789 + $26,089 − $6,000 = $96,878, leaving $603,122 taxable.
+  [2026 draft MO-A, Part 2](https://dor.mo.gov/software-vendors/early-release-forms/documents/EarlyReleaseMO-A.pdf#page=2)
+  and [IRS payroll rates](https://www.irs.gov/taxtopics/tc751).

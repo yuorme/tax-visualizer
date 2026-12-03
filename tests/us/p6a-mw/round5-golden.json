@@ -1,0 +1,67 @@
+[
+  {
+    "id": "mn-worksheet-b-protected-medical-and-rounded-reduction",
+    "jurisdiction": "US-MN",
+    "wages": [1200000],
+    "stateElection": "itemized",
+    "medical": 150000,
+    "mortgage": 50001,
+    "expected": [
+      {
+        "adjustedGrossIncome": 1200000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 40000,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 1160000
+      }
+    ]
+  },
+  {
+    "id": "ne-section68-income-tax",
+    "jurisdiction": "US-NE",
+    "wages": [700000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 20000,
+    "mortgage": 70000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 30000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 700000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 46789,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 653211
+      }
+    ]
+  },
+  {
+    "id": "mo-section68-income-tax",
+    "jurisdiction": "US-MO",
+    "wages": [700000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 20000,
+    "mortgage": 70000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 30000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 700000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 96878,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 603122
+      }
+    ]
+  }
+]

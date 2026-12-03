@@ -11,9 +11,13 @@ import {
 import { rules } from "../../../src/us/engine/state/base/regions/mw/index.ts";
 import { assertExpected, complete, data, type GoldenCase, inputFor } from "./helpers.ts";
 
-const cases = ["golden.json", "round2-golden.json", "round3-golden.json", "round4-golden.json"].flatMap(
-  file => JSON.parse(fs.readFileSync(new URL(file, import.meta.url), "utf8")) as GoldenCase[],
-);
+const cases = [
+  "golden.json",
+  "round2-golden.json",
+  "round3-golden.json",
+  "round4-golden.json",
+  "round5-golden.json",
+].flatMap(file => JSON.parse(fs.readFileSync(new URL(file, import.meta.url), "utf8")) as GoldenCase[]);
 const regional = createStateBaseCalculator(rules);
 
 for (const c of cases) {
