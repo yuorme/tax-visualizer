@@ -1,0 +1,38 @@
+[
+  {
+    "id": "OR-kids-no-gift",
+    "wages": [29750],
+    "gifts": 0,
+    "expected": [{ "subtractions": 0, "adjustedGrossIncome": 29750, "deduction": 2910, "taxableIncome": 26840 }],
+    "kidsCredit": 525
+  },
+  {
+    "id": "OR-kids-code-363",
+    "wages": [29750],
+    "gifts": 1000,
+    "expected": [{ "subtractions": 1000, "adjustedGrossIncome": 28750, "deduction": 2910, "taxableIncome": 25840 }],
+    "kidsCredit": 735
+  },
+  {
+    "id": "OR-kids-code-363-half-dollar",
+    "wages": [29750],
+    "gifts": 499.5,
+    "expected": [{ "subtractions": 500, "adjustedGrossIncome": 29250, "deduction": 2910, "taxableIncome": 26340 }],
+    "kidsCredit": 630
+  },
+  {
+    "id": "OR-kids-code-363-joint-cap",
+    "wages": [15000, 14750],
+    "gifts": 2001,
+    "expected": [{ "subtractions": 2000, "adjustedGrossIncome": 27750, "deduction": 5820, "taxableIncome": 21930 }],
+    "kidsCredit": 945
+  },
+  {
+    "id": "OR-kids-code-363-head-of-household-cap",
+    "status": "head-of-household",
+    "wages": [29750],
+    "gifts": 2001,
+    "expected": [{ "subtractions": 1000, "adjustedGrossIncome": 28750, "deduction": 4685, "taxableIncome": 24065 }],
+    "kidsCredit": 735
+  }
+]
