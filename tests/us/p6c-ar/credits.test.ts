@@ -38,7 +38,14 @@ interface ReturnExample {
 const golden: {
   cases: (Fixture & { entitlements?: Record<string, number> })[];
   returns: ReturnExample[];
-  gaps: { id: string; sourceReturn: string; path: string; itemizedDeduction: number; itemizedNet: number }[];
+  releasedChildReturns: {
+    id: string;
+    sourceReturn: string;
+    standardTax: number;
+    standardNet: number;
+    itemizedDeduction: number;
+    itemizedNet: number;
+  }[];
 } = JSON.parse(read("golden.json"));
 const calculate = createStateCreditCalculator();
 
@@ -124,13 +131,15 @@ function gap(result: ReturnType<typeof calculate>, path: string) {
   if (result.status === "incomplete") assert.equal(result.gaps[0].path, path);
 }
 
-for (const f of golden.gaps) {
-  test(`Arkansas coverage: ${f.id}`, () => {
+for (const f of golden.releasedChildReturns) {
+  test(`Arkansas released child: ${f.id}`, () => {
     const [value] = scheduleInputs(named(golden.returns, f.sourceReturn));
     const child = value.filingUnit.dependents[0];
     value.filingUnit.dependents.push({ ...child, id: "released-child", childTaxCreditQualifyingChild: false });
     value.schedule = complete(calculateStateSchedule(value));
-    gap(calculate(value), f.path);
+    const result = complete(calculate(value));
+    assert.equal(result.taxBeforeCredits, f.standardTax);
+    assert.equal(result.netIncomeTax, f.standardNet);
     value.base.election = value.elections.state = "itemized";
     value.base.deduction = f.itemizedDeduction;
     value.base.taxableIncome = value.base.adjustedGrossIncome - f.itemizedDeduction;
