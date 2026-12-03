@@ -666,9 +666,9 @@
       "ownerTax": 1000,
       "homeValue": 418000,
       "expected": {
-        "mt-property-tax-assistance": 805.1948051948052
+        "mt-property-tax-assistance": 805.2190121155638
       },
-      "net": 4194.805194805194
+      "net": 4194.780987884436
     },
     {
       "id": "MT-ptap-14287",
@@ -679,9 +679,9 @@
       "ownerTax": 1000,
       "homeValue": 418000,
       "expected": {
-        "mt-property-tax-assistance": 493.5064935064935
+        "mt-property-tax-assistance": 493.63156259707984
       },
-      "net": 4506.493506493506
+      "net": 4506.36843740292
     },
     {
       "id": "MT-ptap-19532",
@@ -692,9 +692,9 @@
       "ownerTax": 1000,
       "homeValue": 418000,
       "expected": {
-        "mt-property-tax-assistance": 493.5064935064935
+        "mt-property-tax-assistance": 493.63156259707984
       },
-      "net": 4506.493506493506
+      "net": 4506.36843740292
     },
     {
       "id": "MT-ptap-19533",
@@ -705,9 +705,9 @@
       "ownerTax": 1000,
       "homeValue": 418000,
       "expected": {
-        "mt-property-tax-assistance": 298.7012987012987
+        "mt-property-tax-assistance": 298.85057471264366
       },
-      "net": 4701.298701298701
+      "net": 4701.149425287356
     },
     {
       "id": "MT-ptap-29037",
@@ -718,9 +718,9 @@
       "ownerTax": 1000,
       "homeValue": 418000,
       "expected": {
-        "mt-property-tax-assistance": 298.7012987012987
+        "mt-property-tax-assistance": 298.85057471264366
       },
-      "net": 4701.298701298701
+      "net": 4701.149425287356
     },
     {
       "id": "MT-ptap-29038",
@@ -744,9 +744,9 @@
       "ownerTax": 1000,
       "homeValue": 836000,
       "expected": {
-        "mt-property-tax-assistance": 366.27906976744185
+        "mt-property-tax-assistance": 366.34214186369957
       },
-      "net": 4633.720930232558
+      "net": 4633.6578581363
     },
     {
       "id": "MT-ptap-joint",

@@ -120,7 +120,7 @@ available at the pinned collector commit under `docs/verification/2026/sources/`
   and [2026 guide](https://revenuefiles.mt.gov/files/Forms/Publication-1/Publication-1-2026.pdf):
   retained 2026 single PTAP bands end at 14,286/19,532/29,037 with reductions 80%/50%/30%; later live editions
   must not replace these year-specific inputs. At value 836,000, graduated rounded taxable values give
-  `1000 × (7189.6 - 4556.2) / 7189.6 = 366.27906976744185`; see the round-1 calculation below.
+  `1000 × (7190 - 4556) / 7190 = 366.34214186369957` after the county's whole-dollar assessment step.
   At age 62 and income 20,000, 2EC net income is 7,400, reduction
   `round(7400 × .035) = 259`; net property bill 600 gives credit 341. At income 10,000 and gross bill 1,000,
   PTAP gives 802.6315789473684, leaving a rounded net bill of 197 for 2EC. At 34,000 W-2 wages plus federal
@@ -302,22 +302,22 @@ round separate effective rates for eligible and excess value. Apply those effect
 Infer parcel millage from the supplied bill and the unreduced taxable value, retaining the bill estimate's evidence.
 
 For the published 618,000 example, unreduced tier values are 2,873 and 2,160, giving rounded effective rate .81%.
-The baseline taxable value is `618000 × .0081 = 5005.80`. With 80% PTAP, eligible tier rates become .15%/.18%,
+The baseline taxable value is `round(618000 × .0081) = 5006`. With 80% PTAP, eligible tier rates become .15%/.18%,
 tier values 567/72, and eligible effective rate .15%. Eligible taxable value is 627; excess 200,000 at .90% is
-1,800. Reduced taxable value is 2,427. At 600 mills the bill is 3,003.48 and relief is
-`(5005.80 - 2427) × .600 = 1547.28`. A separate two-million-dollar case exercises all four taxable-value tiers:
+1,800. Reduced taxable value is 2,427. At 600 mills the bill is 3,003.60 and relief is
+`(5006 - 2427) × .600 = 1547.40`. A separate two-million-dollar case exercises all four taxable-value tiers:
 unreduced .0119 gives 23,800, eligible value gives 627 and excess .0130 gives 20,566; relief at .600 is 1,564.20.
 No rates, values or ages were added to source code; new parameters and source records are test-input supplements.
 
-Only nine original cases need numeric expectation changes, totaling **19 credit/net values** (MT17, OR2):
+Across both reviews, nine original cases change numerically, totaling **19 credit/net values** (MT17, OR2).
 
 - The five `MT-ptap-<income>` cases at 14,286, 14,287, 19,532, 19,533 and 29,037 all have value 418,000 and
   bill 1,000. The rounded unreduced rate is .77%. PTAP rates are .15%/.39%/.54% in the 80/50/30% bands.
-  Thus their respective relief calculations are `1000 × 62/77`, `1000 × 38/77` (twice), and `1000 × 23/77`
-  (twice). These replace 800/500/500/300/300; each net changes by the opposite credit difference.
-- `MT-ptap-value-cap` has value 836,000. The rounded baseline rate .86% gives taxable value 7,189.60.
-  Eligible .15% gives 627; excess .94% gives 3,929.20, totaling 4,556.20. Relief is
-  `1000 × (7189.60 - 4556.20) / 7189.60 = 366.27906976744185`, replacing 400; net changes accordingly.
+  The county rounds the baseline to 3,219 and the reduced values to 627, 1,630 and 2,257.
+  Relief is the 1,000 bill times the difference divided by 3,219. At cent precision the results are 805.22,
+  493.63 (twice) and 298.85 (twice). Each net moves by the opposite credit difference.
+- `MT-ptap-value-cap` has value 836,000. The baseline rounds from 7,189.60 to 7,190, and the excess
+  rounds from 3,929.20 to 3,929. The eligible value is 627. Relief is `1000 × (7190 - 627 - 3929) / 7190`.
 - `MT-ptap-joint` has value 80,000: ordinary .76% and PTAP .15% give `1000 × 61/76 = 802.6315789473684`,
   replacing 800. `MT-ptap-before-elder` uses the same PTAP calculation, then rounds its net bill
   `1000 - 802.6315789473684` to 197 for 2EC, replacing 200. The combined net independently subtracts both
@@ -356,10 +356,58 @@ Additional independent review cases cover:
   Compute the decimal complement exactly before rounding; binary `1 - 14 × .05` must not lower the result.
 
 `round1-golden.json` adds **17 cases / 36 credit-net values**: AZ1, HI2, MT3, OR2, UT4, WA3 and WY2 cases.
-Together the two files now have 182 cases / 393 values; the regional suite has 190 tests. A scratch mutation run
+At the round-1 head the files had 182 cases / 393 values and the regional suite had 190 tests. A scratch mutation run
 independently restored each reported bad reading: WA lowest-tier fraction, WA middle-tier cap, WY cap order,
 UT family AGI limit and HI newborn presence. All five were killed by monetary assertions in the new cases.
 The scratch runner restored each source file after its probe; no mutation machinery is shipped.
+
+## Round 2 review fixes
+
+Codex `gpt-6.2-astra`, effort `high`. [Review 7367763566][round2-review].
+
+Montana first rounds each tier's rate and taxable dollars, then rounds each effective rate to .01 percentage
+points under ARM 42.19.206. Yellowstone County's next step applies the rate to market value and rounds the result
+to the nearest dollar before applying millage. Its 2026 example records 121,000 at .15% as 182. Using the review's
+600 mills, the unreduced .76% gives 920, the bill is 552 and relief is `(920 - 182) × .600 = 442.80`.
+[Montana rule][mt-etr] and [county statement, calculation steps 1–2][mt-county].
+
+An independent decimal worksheet recalculated all 24 previous MT fixtures including the EITC match, 2EC income,
+housing expense, cap and multipliers. Relative to the reviewed head, six original cases change (12 credit/net
+values). The five 418,000 homes and the 836,000 capped home use the rounded values calculated above. The 80,000
+joint and combined cases already had whole-dollar values of 608 and 120. Their PTAP remains 802.63 to the cent
+and the combined case still enters 197 on 2EC. The two-million-dollar fourth-tier case also had integral values.
+The only revised round-1 case is the 618,000 home (two credit/net values). Its 600-mill input bill changes from
+3,003.48 to 3,003.60 because its baseline rounds from 5,005.80 to 5,006. Relief rises from 1,547.28 to 1,547.40.
+
+Two additional Montana cases distinguish the individual rounding steps:
+
+- At income 22,000 and value 398,000, the 30% reduction gives tier rates .53% and .63%. The tier amounts
+  round to 2,003 and 126. Their sum of 2,129 gives an effective rate of .53%. The baseline .77% gives 3,065
+  and the reduced .53% gives 2,109. Relief is `3000 × (3065 - 2109) / 3065 = 935.725938…`.
+  Removing either tier-rate or tier-dollar rounding independently produced 896.57 and failed this golden.
+- At income 22,000 and value 618,050, the eligible 418,000 at .54% gives 2,257.20, and the excess 200,050
+  at .90% gives 1,800.45. Separately rounded, the two sum to 4,057. Rounding their sum would give 4,058.
+  With a baseline of 5,006 and a 600-mill bill, relief is `(5006 - 4057) × .600 = 569.40`.
+
+Washington's Working Families reduction also has a dollar-rounding step. In the two-child test, earned income of
+54,254 exceeds the phaseout start of 53,629 by 625. Using the pinned 2026 projection, `625 × .204 = 127.50`
+rounds to 128 and the 1,020 maximum gives 892. Binary multiplication paid 893. The positive federal EITC input
+isolates this reduction. WA's property exemption and WY's refund apply the county caps before weighting.
+Neither has Montana's tiered assessment step. [WA statute][wa-wftc] and [WY application][wy-income].
+
+West credits that use adjusted wages, AGI or derived return lines carry the resolved traditional deferral and
+Section 125 premium evidence. After-tax premiums and Roth payments do not reduce W-2 income. Tests distinguish
+income-based eligibility exits from tenure and age exits and from the NM gross-wage rebates. In Albany County
+the default 1,672 premium reduces 99,000 to 97,328, within the 98,313 full tier. The 1,000 bill pays 750
+and cites `p4-fed-kff`. With an explicit zero premium, the reduced tier pays `750 × .65 = 487.50`.
+[Regional evidence contract](p6c.md#regional-extension-contract) and [WY application][wy-income].
+
+`round2-golden.json` adds six cases and 12 credit/net values (MT 3/6, WA 1/2, WY 2/4).
+The three files now cover 188 cases and 405 values, with 198 tests in the focused suite.
+
+[round2-review]: https://github.com/yuorme/tax-visualizer/pull/484#issuecomment-7367763566
+[mt-county]: https://www.yellowstonecountymt.gov/treasurer/PropertySearch/csaprop.asp?propid=275361
+[wa-wftc]: https://app.leg.wa.gov/rcw/default.aspx?cite=82.08.0206
 
 [or-published-kids]:
   https://www.oregon.gov/dor/programs/gov-research/Documents/2027-29%20Tax%20Expenditure%20Report.pdf#page=154

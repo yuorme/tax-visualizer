@@ -17,18 +17,18 @@ const manifest = JSON.parse(fs.readFileSync(path.join(root, "imports.json"), "ut
 const golden: { cases: WestFixture[] } = JSON.parse(
   fs.readFileSync(path.join(import.meta.dirname, "golden.json"), "utf8"),
 );
-const review: { cases: WestFixture[] } = JSON.parse(
-  fs.readFileSync(path.join(import.meta.dirname, "round1-golden.json"), "utf8"),
-);
+const cases: WestFixture[] = [...golden.cases];
+for (const file of ["round1-golden.json", "round2-golden.json"])
+  cases.push(...JSON.parse(fs.readFileSync(path.join(import.meta.dirname, file), "utf8")).cases);
 const sha = (value: string) => createHash("sha256").update(value).digest("hex");
 const standard: WestFixture = { id: "ordinary", jurisdiction: "US-AZ", income: 20000, tax: 5000, expected: {}, net: 0 };
 
 test("golden fixture IDs are unique across original and review cases", () => {
-  const ids = [...golden.cases, ...review.cases].map(c => c.id);
+  const ids = cases.map(c => c.id);
   assert.equal(new Set(ids).size, ids.length);
 });
 
-for (const c of [...golden.cases, ...review.cases])
+for (const c of cases)
   test(`independent West golden: ${c.id}`, () => {
     const result = complete(calculate(input(c)));
     const actual = [...result.nonrefundableCredits, ...result.refundableCredits];
@@ -146,6 +146,69 @@ test("housing default evidence propagates and an included actual bill suppresses
   const actual = complete(calculate(value));
   assert.equal(actual.refundableCredits.find(c => c.programId === "mt-property-tax-assistance")?.amount, 0);
   assert.equal(actual.refundableCredits.find(c => c.programId === "mt-elderly-homeowner-renter-credit")?.amount, 1000);
+});
+
+test("Albany refund uses the Section 125 default and cites only deductions that feed taxable wages", () => {
+  const fixture = cases.find(c => c.id === "WY-albany-default-premium");
+  assert.ok(fixture);
+  for (const [premium, treatment, refund] of [
+    [null, "section125", 750],
+    [0, "section125", 487.5],
+    [null, "after-tax", 487.5],
+  ] as const) {
+    const usesPremium = premium === null && treatment === "section125";
+    const value = input({
+      ...fixture,
+      income: usesPremium ? 97328 : 99000,
+      healthPremiums: [premium],
+      healthPremiumTreatment: treatment,
+      traditionalDeferrals: [0],
+    });
+    const credit = complete(calculate(value)).refundableCredits[0];
+    assert.equal(credit.amount, refund);
+    assert.equal(credit.evidence.sources.includes("p4-fed-kff"), usesPremium);
+    assert.ok(!credit.evidence.sources.includes("p4-fed-model-defaults"), "Roth default is outside W-2 income");
+  }
+});
+
+test("payroll-dependent credits carry deductions through wage, AGI, federal match and income-limit paths", () => {
+  for (const [jurisdiction, tenure, age, expected] of [
+    ["US-AZ", "owner", 40, ["az-dependent-credit", "az-family-income-credit", "az-increased-excise-credit"]],
+    ["US-CO", "owner", 40, ["co-earned-income-credit", "co-child-credit"]],
+    ["US-HI", "renter", 40, ["hi-earned-income-credit", "hi-refundable-food-excise", "hi-low-income-renter-credit"]],
+    ["US-ID", "owner", 40, []],
+    [
+      "US-MT",
+      "owner",
+      62,
+      ["mt-property-tax-assistance", "mt-earned-income-credit", "mt-elderly-homeowner-renter-credit"],
+    ],
+    ["US-MT", "renter", 40, ["mt-earned-income-credit"]],
+    ["US-WA", "owner", 62, ["wa-senior-property-exemption", "wa-working-families-credit"]],
+    ["US-WA", "owner", 40, ["wa-working-families-credit"]],
+    ["US-WY", "renter", 62, []],
+    ["US-NM", "owner", 40, ["nm-working-families-credit", "nm-child-income-credit"]],
+    ["US-OR", "owner", 40, ["or-personal-exemption-credit", "or-earned-income-credit", "or-kids-credit"]],
+    ["US-UT", "owner", 40, ["ut-taxpayer-credit", "ut-earned-income-credit", "ut-child-credit", "ut-at-home-parent"]],
+  ] as const) {
+    const value = input({
+      ...standard,
+      jurisdiction,
+      tenure,
+      adultAge: age,
+      wages: [51672],
+      income: 50000,
+      ownerTax: 1000,
+      healthPremiums: [null],
+    });
+    const result = complete(calculate(value));
+    for (const source of ["p4-fed-kff", "p4-fed-model-defaults"]) {
+      const affected = [...result.refundableCredits, ...result.nonrefundableCredits]
+        .filter(c => c.evidence.sources.includes(source))
+        .map(c => c.programId);
+      assert.deepEqual(affected.sort(), [...expected].sort(), `${jurisdiction} ${tenure} ${age} ${source}`);
+    }
+  }
 });
 
 test("missing consumed housing parameters and inputs report gaps", () => {

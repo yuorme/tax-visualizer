@@ -2,8 +2,17 @@ import type { Fields } from "../../../../federal/parameters.ts";
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { earnedIncomeCredit } from "../../../../federal/tables.ts";
 import { roundShare } from "../../../federal-deduction/rounding.ts";
-import { amount, CoverageError, earnedIncome, federalEitcMatch, federalLines, number, rows } from "../../shared.ts";
-import type { CreditComponentDefinition, CreditEnvironment, CreditInput } from "../../types.ts";
+import {
+  amount,
+  CoverageError,
+  earnedIncome,
+  federalEitcMatch,
+  federalLines,
+  number,
+  resolvedEvidence,
+  rows,
+} from "../../shared.ts";
+import type { CreditComponentDefinition, CreditEnvironment, CreditInput, CreditResult } from "../../types.ts";
 
 export function arrayNumber(p: Fields, key: string, index: number, unit: "USD/year" | "fraction"): number {
   const values = p[key];
@@ -33,6 +42,14 @@ export function roundedSteppedCredit(full: number, steps: number, rate: number):
 export function federalAgi(input: CreditInput): number {
   return Math.round(federalLines(input).adjustedGrossIncome);
 }
+/** Wage and return lines arrive as numbers. Carry the resolved defaults behind their payroll deductions. */
+export function payrollEvidence(input: CreditInput) {
+  return input.workers.flatMap(w =>
+    w.healthPremiumTreatment === "section125"
+      ? resolvedEvidence(w.traditional401k, w.healthPremium)
+      : resolvedEvidence(w.traditional401k),
+  );
+}
 export function ownerBill(input: CreditInput): number {
   return amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax");
 }
@@ -55,30 +72,31 @@ export const ordinaryMatch: CreditComponentDefinition = {
       ...program,
       params: { rate: program.params["fraction-of-federal-eitc"] },
     });
-    return { ...result, amount: Math.round(result.amount) };
+    return { amount: Math.round(result.amount), evidence: payrollEvidence(environment.input) };
   },
 };
 
 /** State exceptions reuse the national EITC table rather than approximating a denied federal award. */
-export function notionalEitc(environment: CreditEnvironment, childlessMinimum?: number): number {
+export function notionalEitc(environment: CreditEnvironment, childlessMinimum?: number): CreditResult {
   const { input, federalData } = environment;
   const unit = input.filingUnit;
   const itin =
     unit.adults.some(a => !a.eligibleSsn) || unit.dependents.some(d => d.eitcQualifyingChild && !d.eligibleSsn);
   const childless = !unit.dependents.some(d => d.eitcQualifyingChild);
-  if (!itin && (!childless || childlessMinimum === undefined)) return federalLines(input).earnedIncomeCredit;
+  const federalMatch = () => ({ amount: federalLines(input).earnedIncomeCredit, evidence: payrollEvidence(input) });
+  if (!itin && (!childless || childlessMinimum === undefined)) return federalMatch();
   if (!federalData) throw new CoverageError("federalData", "State EITC exceptions require national parameters");
   const p = federalProgram(federalData, "incomeTax", "us-federal-eitc-v1", unit.filingStatus).params;
   const minimum = number(p, "childless-minimum-age", "years");
   if (!itin && unit.adults.some(a => a.age >= minimum && a.age < number(p, "childless-maximum-age-exclusive", "years")))
-    return federalLines(input).earnedIncomeCredit;
+    return federalMatch();
   const eligibleAge = childlessMinimum ?? minimum;
   if (
     childless &&
     !unit.adults.some(a => a.age >= eligibleAge && a.age < number(p, "childless-maximum-age-exclusive", "years"))
   )
-    return 0;
-  return earnedIncomeCredit(
+    return { amount: 0 };
+  const amount = earnedIncomeCredit(
     {
       ...unit,
       adults: unit.adults.map(a => ({
@@ -92,6 +110,7 @@ export function notionalEitc(environment: CreditEnvironment, childlessMinimum?: 
     federalAgi(input),
     federalData,
   );
+  return { amount, evidence: payrollEvidence(input) };
 }
 
 export function childBand(input: CreditInput, p: Fields, key: string, count: number): number {

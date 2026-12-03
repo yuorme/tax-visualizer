@@ -24,7 +24,8 @@ export interface WestFixture extends Fixture {
   county?: string;
   taxableIncome?: number;
   traditionalDeferrals?: number[];
-  healthPremiums?: number[];
+  healthPremiums?: (number | null)[]; // null selects the household default for this worker
+  healthPremiumTreatment?: "section125" | "after-tax";
   federalTaxSubtraction?: number;
 }
 export function input(c: WestFixture): CreditInput {
@@ -66,8 +67,9 @@ export function input(c: WestFixture): CreditInput {
   value.base.federalTaxSubtraction = c.federalTaxSubtraction ?? 0;
   if (c.traditionalDeferrals || c.healthPremiums) {
     value.filingUnit.adults.forEach((a, i) => {
-      a.traditional401kAnnual = c.traditionalDeferrals?.[i] ?? 0;
-      a.annualHealthPremium = c.healthPremiums?.[i] ?? 0;
+      a.traditional401kAnnual = c.traditionalDeferrals?.[i];
+      a.annualHealthPremium = c.healthPremiums?.[i] === null ? undefined : (c.healthPremiums?.[i] ?? 0);
+      a.healthPremiumTreatment = c.healthPremiumTreatment;
     });
     value.workers = complete(
       calculateWageBases(

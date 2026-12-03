@@ -84,11 +84,11 @@
       "income": 10000,
       "tax": 5000,
       "homeValue": 618000,
-      "ownerTax": 3003.48,
+      "ownerTax": 3003.6,
       "expected": {
-        "mt-property-tax-assistance": 1547.28
+        "mt-property-tax-assistance": 1547.4
       },
-      "net": 3452.7200000000003
+      "net": 3452.6
     },
     {
       "id": "UT-review-w2-parent",

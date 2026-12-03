@@ -1,4 +1,4 @@
-import { roundPercent, roundShare } from "../../../federal-deduction/rounding.ts";
+import { roundPercent, roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
 import {
   byStatus,
   CoverageError,
@@ -19,6 +19,7 @@ import {
   notionalEitc,
   ordinaryMatch,
   ownerBill,
+  payrollEvidence,
   people,
   roundedSteppedCredit,
 } from "./common.ts";
@@ -44,6 +45,7 @@ export const incomeCredits: CreditRegistry = {
       );
       return {
         amount: roundedSteppedCredit(full, steps, number(p, "fraction-of-original-reduced-per-step", "fraction")),
+        evidence: payrollEvidence(input),
       };
     },
   },
@@ -57,6 +59,7 @@ export const incomeCredits: CreditRegistry = {
         ? arrayNumber(limits, status, input.filingUnit.dependents.length, "USD/year")
         : number(limits, status, "USD/year");
       return {
+        evidence: payrollEvidence(input),
         amount:
           Math.round(input.base.adjustedGrossIncome) > limit
             ? 0
@@ -70,27 +73,32 @@ export const incomeCredits: CreditRegistry = {
   "az-increased-excise-credit": {
     order: 100,
     scope: "filing-unit",
-    calculate: ({ input }, { params: p }) => ({
-      amount:
-        !input.filingUnit.adults[0].eligibleSsn ||
-        federalAgi(input) > byStatus(p, "income-limit", input.base.filingStatus)
-          ? 0
-          : Math.min(number(p, "household-cap", "USD/year"), people(input) * number(p, "per-person", "USD/year")),
-    }),
+    calculate: ({ input }, { params: p }) => {
+      if (!input.filingUnit.adults[0].eligibleSsn) return { amount: 0 };
+      return {
+        amount:
+          federalAgi(input) > byStatus(p, "income-limit", input.base.filingStatus)
+            ? 0
+            : Math.min(number(p, "household-cap", "USD/year"), people(input) * number(p, "per-person", "USD/year")),
+        evidence: payrollEvidence(input),
+      };
+    },
   },
   "co-earned-income-credit": {
     order: 100,
     scope: "filing-unit",
-    calculate: (environment, { params: p }) => ({
-      amount: Math.round(
-        notionalEitc(
-          environment,
-          environment.input.filingUnit.adults.every(a => a.eligibleSsn)
-            ? number(p, "ordinary-childless-minimum-age", "years")
-            : undefined,
-        ) * number(p, "fraction-of-federal-eitc", "fraction"),
-      ),
-    }),
+    calculate: (environment, { params: p }) => {
+      const eitc = notionalEitc(
+        environment,
+        environment.input.filingUnit.adults.every(a => a.eligibleSsn)
+          ? number(p, "ordinary-childless-minimum-age", "years")
+          : undefined,
+      );
+      return {
+        amount: Math.round(eitc.amount * number(p, "fraction-of-federal-eitc", "fraction")),
+        evidence: eitc.evidence,
+      };
+    },
   },
   "co-child-credit": {
     order: 110,
@@ -104,6 +112,7 @@ export const incomeCredits: CreditRegistry = {
           d => d.childTaxCreditQualifyingChild && d.age < number(p, "child-age-under", "years"),
         ).length,
       ),
+      evidence: payrollEvidence(input),
     }),
   },
   "hi-earned-income-credit": ordinaryMatch,
@@ -124,6 +133,7 @@ export const incomeCredits: CreditRegistry = {
             d.monthsInHome > number(p, "presence-months-over", "months"),
         ).length;
       return {
+        evidence: payrollEvidence(input),
         amount:
           count *
           arrayNumber(
@@ -144,18 +154,20 @@ export const incomeCredits: CreditRegistry = {
   "nm-working-families-credit": {
     order: 100,
     scope: "filing-unit",
-    calculate: (environment, { params: p }) => ({
-      amount: Math.round(
-        notionalEitc(environment, number(p, "minimum-childless-age", "years")) *
-          number(p, "fraction-of-federal-eitc", "fraction"),
-      ),
-    }),
+    calculate: (environment, { params: p }) => {
+      const eitc = notionalEitc(environment, number(p, "minimum-childless-age", "years"));
+      return {
+        amount: Math.round(eitc.amount * number(p, "fraction-of-federal-eitc", "fraction")),
+        evidence: eitc.evidence,
+      };
+    },
   },
   "nm-child-income-credit": {
     order: 110,
     scope: "filing-unit",
     calculate: ({ input }, { params: p }) => ({
       amount: childBand(input, p, "bands", qualifyingChildren(input).length),
+      evidence: payrollEvidence(input),
     }),
   },
   "nm-low-income-comprehensive-rebate": {
@@ -178,23 +190,28 @@ export const incomeCredits: CreditRegistry = {
         federalAgi(input) > byStatus(p, "agi-maximum", input.base.filingStatus)
           ? 0
           : people(input) * number(p, "per-person", "USD/year"),
+      evidence: payrollEvidence(input),
     }),
   },
   "or-earned-income-credit": {
     order: 100,
     scope: "filing-unit",
-    calculate: (environment, { params: p }) => ({
-      amount: Math.round(
-        notionalEitc(environment) *
-          number(
-            p,
-            environment.input.filingUnit.dependents.some(d => d.age < number(p, "young-dependent-age-under", "years"))
-              ? "youngest-dependent-under3-fraction"
-              : "ordinary-federal-eitc-fraction",
-            "fraction",
-          ),
-      ),
-    }),
+    calculate: (environment, { params: p }) => {
+      const eitc = notionalEitc(environment);
+      return {
+        amount: Math.round(
+          eitc.amount *
+            number(
+              p,
+              environment.input.filingUnit.dependents.some(d => d.age < number(p, "young-dependent-age-under", "years"))
+                ? "youngest-dependent-under3-fraction"
+                : "ordinary-federal-eitc-fraction",
+              "fraction",
+            ),
+        ),
+        evidence: eitc.evidence,
+      };
+    },
   },
   "or-kids-credit": {
     order: 110,
@@ -215,7 +232,7 @@ export const incomeCredits: CreditRegistry = {
       );
       const full = count * number(p, "per-child", "USD/year");
       // Worksheet line 9 is rounded before subtracting it on line 10.
-      return { amount: full - roundShare(full, reductionPercent, 100) };
+      return { amount: full - roundShare(full, reductionPercent, 100), evidence: payrollEvidence(input) };
     },
   },
   "ut-taxpayer-credit": {
@@ -250,20 +267,22 @@ export const incomeCredits: CreditRegistry = {
         Math.max(0, Math.round(input.base.taxableIncome) - byStatus(p, "phaseout-start", input.base.filingStatus)) *
           number(p, "phaseout-rate", "fraction"),
       );
-      return { amount: Math.max(0, initial - reduction) };
+      return { amount: Math.max(0, initial - reduction), evidence: payrollEvidence(input) };
     },
   },
   "ut-earned-income-credit": {
     ...ordinaryMatch,
     order: 20,
-    calculate: (environment, program) => ({
-      amount: Math.min(earnedIncome(environment.input), ordinaryMatch.calculate(environment, program).amount),
-    }),
+    calculate: (environment, program) => {
+      const match = ordinaryMatch.calculate(environment, program);
+      return { ...match, amount: Math.min(earnedIncome(environment.input), match.amount) };
+    },
   },
   "ut-child-credit": {
     order: 30,
     scope: "filing-unit",
     calculate: ({ input }, { params: p }) => ({
+      evidence: payrollEvidence(input),
       amount: Math.max(
         0,
         input.filingUnit.dependents.filter(
@@ -285,6 +304,7 @@ export const incomeCredits: CreditRegistry = {
     order: 40,
     scope: "filing-unit",
     calculate: ({ input }, { params: p }) => ({
+      evidence: payrollEvidence(input),
       amount:
         federalAgi(input) <= number(p, "household-agi-limit", "USD/year") &&
         input.workers.some(w => w.federalIncomeWages <= number(p, "parent-earned-income-limit", "USD/year"))
@@ -302,7 +322,8 @@ export const incomeCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: (environment, { params: p }) => {
       const { input } = environment;
-      if (notionalEitc(environment) <= 0) return { amount: 0 };
+      const eitc = notionalEitc(environment);
+      if (eitc.amount <= 0) return eitc;
       const children = qualifyingChildren(input).length;
       const ceiling = arrayNumber(
         p,
@@ -313,13 +334,16 @@ export const incomeCredits: CreditRegistry = {
         "USD/year",
       );
       const earned = Math.round(earnedIncome(input));
-      if (Math.max(earned, federalAgi(input)) >= ceiling) return { amount: 0 };
+      if (Math.max(earned, federalAgi(input)) >= ceiling) return { amount: 0, evidence: eitc.evidence };
       const maximum = arrayNumber(p, "maximum-by-eitc-children", children, "USD/year");
-      const reduction = Math.round(
-        Math.max(0, earned - ceiling + arrayNumber(p, "phaseout-width-by-children", children, "USD/year")) *
-          arrayNumber(p, "phaseout-rate-by-children", children, "fraction"),
+      const reduction = roundProduct(
+        Math.max(0, earned - ceiling + arrayNumber(p, "phaseout-width-by-children", children, "USD/year")),
+        arrayNumber(p, "phaseout-rate-by-children", children, "fraction"),
       );
-      return { amount: Math.max(number(p, "minimum-positive-refund", "USD/year"), maximum - reduction) };
+      return {
+        amount: Math.max(number(p, "minimum-positive-refund", "USD/year"), maximum - reduction),
+        evidence: eitc.evidence,
+      };
     },
   },
 };

@@ -1,6 +1,14 @@
 import { amount, earnedIncome, federalLines, number, requiredCredit, rows } from "../../shared.ts";
 import type { CreditRegistry } from "../../types.ts";
-import { alreadyRelieved, arrayNumber, bandRate, federalAgi, grossWages, ownerBill } from "./common.ts";
+import {
+  alreadyRelieved,
+  arrayNumber,
+  bandRate,
+  federalAgi,
+  grossWages,
+  ownerBill,
+  payrollEvidence,
+} from "./common.ts";
 import { ptapBenefit } from "./ptap.ts";
 
 export const housingCredits: CreditRegistry = {
@@ -8,20 +16,19 @@ export const housingCredits: CreditRegistry = {
     order: 120,
     scope: "filing-unit",
     calculate: ({ input }, { params: p }) => {
-      if (
-        input.quantities.tenure !== "renter" ||
-        Math.round(input.base.adjustedGrossIncome) >= number(p, "agi-limit-exclusive", "USD/year")
-      )
-        return { amount: 0 };
+      if (input.quantities.tenure !== "renter") return { amount: 0 };
+      const evidence = payrollEvidence(input);
+      if (Math.round(input.base.adjustedGrossIncome) >= number(p, "agi-limit-exclusive", "USD/year"))
+        return { amount: 0, evidence };
       const rent = Math.round(
         amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),
       );
-      if (rent <= number(p, "rent-minimum-exclusive", "USD/year")) return { amount: 0 };
+      if (rent <= number(p, "rent-minimum-exclusive", "USD/year")) return { amount: 0, evidence };
       const count =
         input.filingUnit.adults.length +
         input.filingUnit.dependents.filter(d => d.monthsInHome > number(p, "presence-months-over", "months")).length +
         input.filingUnit.adults.filter(a => a.age >= number(p, "extra-exemption-age-from", "years")).length;
-      return { amount: count * number(p, "per-qualified-person", "USD/year") };
+      return { amount: count * number(p, "per-qualified-person", "USD/year"), evidence };
     },
   },
   "mt-property-tax-assistance": {
@@ -34,9 +41,10 @@ export const housingCredits: CreditRegistry = {
         input.base.filingStatus === "single" ? "single-income-bands" : "joint-hoh-income-bands",
         federalAgi(input),
       );
-      if (!rate) return { amount: 0 };
+      const evidence = payrollEvidence(input);
+      if (!rate) return { amount: 0, evidence };
       const value = amount(input.quantities.homeValue, "quantities.homeValue");
-      return { amount: ptapBenefit(value, ownerBill(input), rate, p) };
+      return { amount: ptapBenefit(value, ownerBill(input), rate, p), evidence };
     },
   },
   "mt-elderly-homeowner-renter-credit": {
@@ -51,7 +59,8 @@ export const housingCredits: CreditRegistry = {
         f.additionalChildTaxCredit +
         f.otherRefundableCredits +
         requiredCredit(applied, "mt-earned-income-credit");
-      if (income >= number(p, "gross-household-income-limit-exclusive", "USD/year")) return { amount: 0 };
+      const evidence = payrollEvidence(input);
+      if (income >= number(p, "gross-household-income-limit-exclusive", "USD/year")) return { amount: 0, evidence };
       const net = Math.max(0, Math.round(income) - number(p, "income-exclusion", "USD/year"));
       const reduction = Math.round(
         net * bandRate(p, "income-reduction-bands", net, number(p, "income-reduction-top-rate", "fraction")),
@@ -62,7 +71,7 @@ export const housingCredits: CreditRegistry = {
           amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths") <
           number(p, "minimum-housing-months", "months")
         )
-          return { amount: 0 };
+          return { amount: 0, evidence };
         tax = Math.round(
           amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent") *
             number(p, "rent-equivalent-fraction", "fraction"),
@@ -73,6 +82,7 @@ export const housingCredits: CreditRegistry = {
           Math.min(number(p, "maximum-credit", "USD/year"), Math.max(0, tax - reduction)) *
             bandRate(p, "credit-multiplier-bands", Math.round(income)),
         ),
+        evidence,
       };
     },
   },
@@ -140,7 +150,7 @@ export const housingCredits: CreditRegistry = {
               Math.max(0, number(county, "local-regular-rate", "fraction") - fullyExempt));
         total += Math.min(bill, exemptTax) * number(county, "weight", "fraction");
       }
-      return { amount: total };
+      return { amount: total, evidence: payrollEvidence(input) };
     },
   },
   "wy-property-tax-refund": {
@@ -163,7 +173,7 @@ export const housingCredits: CreditRegistry = {
           multiplier *
           number(county, "weight", "fraction");
       }
-      return { amount: Math.min(bill, total) };
+      return { amount: Math.min(bill, total), evidence: payrollEvidence(input) };
     },
   },
 };

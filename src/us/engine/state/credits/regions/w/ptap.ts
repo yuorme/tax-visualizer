@@ -8,7 +8,7 @@ export function ptapBenefit(value: number, bill: number, reduction: number, p: F
   const scale = 1 / positive(p, "effective-rate-rounding-increment", "fraction");
   const tiers = rows(p["taxable-value-tiers"], "taxable-value-tiers");
   const remainingPercent = 100 - roundPercent(reduction, 1);
-  function effectiveRateUnits(low: number, high: number, percent: number): number {
+  function assessedTaxableValue(low: number, high: number, percent: number): number {
     if (high <= low) return 0;
     let taxableValue = 0;
     for (let i = 0; i < tiers.length; i++) {
@@ -18,14 +18,14 @@ export function ptapBenefit(value: number, bill: number, reduction: number, p: F
       const rateUnits = roundShare(number(tiers[i], "rate", "fraction"), percent * scale, 100);
       taxableValue += roundShare(through - from, rateUnits, scale);
     }
-    return roundShare(taxableValue, scale, high - low);
+    const marketValue = high - low;
+    const effectiveRateUnits = roundShare(taxableValue, scale, marketValue);
+    return roundShare(marketValue, effectiveRateUnits, scale);
   }
   const eligible = Math.min(value, number(p, "value-limit", "USD"));
-  const baseline = value * effectiveRateUnits(0, value, 100);
+  const baseline = assessedTaxableValue(0, value, 100);
   if (baseline <= 0) return 0;
-  const reduced =
-    eligible * effectiveRateUnits(0, eligible, remainingPercent) +
-    (value - eligible) * effectiveRateUnits(eligible, value, 100);
-  // Infer parcel millage from the supplied bill and its unreduced taxable value. The scale cancels in this ratio.
+  const reduced = assessedTaxableValue(0, eligible, remainingPercent) + assessedTaxableValue(eligible, value, 100);
+  // The county applies millage to whole-dollar taxable values. The supplied bill implies the parcel's millage.
   return Math.min(bill, Math.max(0, (bill * (baseline - reduced)) / baseline));
 }
