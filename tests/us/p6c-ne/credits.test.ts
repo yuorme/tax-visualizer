@@ -18,13 +18,18 @@ import {
   jurisdictions,
   newJerseyPropertyCredit,
 } from "../../../src/us/engine/state/credits/regions/ne/index.ts";
-import { calculate, complete, data, type Fixture, input, near } from "./helpers.ts";
+import { calculate, complete, data, entry, type Fixture, input, near } from "./helpers.ts";
 
 const golden: { cases: Fixture[] } = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "golden.json"), "utf8"));
-const round1: { cases: Fixture[]; gaps: (Omit<Fixture, "expected" | "net"> & { gap: string })[] } = JSON.parse(
-  fs.readFileSync(path.join(import.meta.dirname, "round1-golden.json"), "utf8"),
-);
-golden.cases.push(...round1.cases);
+type GapFixture = Omit<Fixture, "expected" | "net"> & { gap: string };
+const gaps: GapFixture[] = [];
+for (const file of ["round1-golden.json", "round2-golden.json"]) {
+  const round: { cases: Fixture[]; gaps: GapFixture[] } = JSON.parse(
+    fs.readFileSync(path.join(import.meta.dirname, file), "utf8"),
+  );
+  golden.cases.push(...round.cases);
+  gaps.push(...round.gaps);
+}
 for (const fixture of golden.cases) {
   test(`independent Northeast credit golden: ${fixture.id}`, () => {
     const result = complete(calculate(input(fixture)));
@@ -182,7 +187,7 @@ test("Maine default gross rent deducts unknown utilities; qualifying entered ren
   assert.ok(credit.evidence.sources.includes("p4-ne-me-fairness-2025"));
 });
 
-for (const f of round1.gaps)
+for (const f of gaps)
   test(`independent Northeast coverage golden: ${f.id}`, () => {
     const result = calculate(input({ ...f, expected: {}, net: 0 }));
     assert.equal(result.status, "incomplete");
@@ -202,6 +207,89 @@ test("expanded state EITC fails explicitly without national parameters", () => {
       }),
     );
     assert.equal(result.status, "incomplete");
+  }
+});
+
+test("NJ uses the allowed federal self-only award before consulting age-extension parameters", () => {
+  const value = input({
+    ...fixture("US-NJ", ["nj-earned-income"]),
+    income: 1000,
+    adultAge: 20,
+    childAges: [0],
+    childMonths: [3],
+    childEligibleSsns: [false],
+    federalEitc: 78,
+  });
+  assert.equal(complete(calculateStateCredits(value)).refundableCredits[0].amount, 31);
+});
+
+test("CT Schedule 3 rounds line 67 at every bill across the six partial phaseout bands", () => {
+  // Published single-filer line 66 table, selected at the inclusive upper ends.
+  for (const [income, percent] of [
+    [59500, 15],
+    [69500, 30],
+    [79500, 45],
+    [89500, 60],
+    [99500, 75],
+    [109500, 90],
+  ]) {
+    const value = input({ ...fixture("US-CT", ["ct-property-tax-credit"]), income });
+    for (let bill = 1; bill <= 300; bill++) {
+      value.jurisdictionInputs.annualOwnerTax = entry(bill, "USD/year");
+      const reduction = Math.floor((bill * percent + 50) / 100);
+      assert.equal(
+        complete(calculate(value)).nonrefundableCredits[0].amount,
+        bill - reduction,
+        `bill ${bill}, ${percent}%`,
+      );
+    }
+  }
+});
+
+test("CT and NJ still require the missing owner bill on the last eligible income dollar", () => {
+  for (const [state, program, income] of [
+    ["US-CT", "ct-property-tax-credit", 109500],
+    ["US-NJ", "nj-anchor-prior-year-proxy", 250000],
+  ] as const) {
+    const value = input({ ...fixture(state, [program]), income, ownerTax: null, reliefIncluded: false });
+    const result = calculate(value);
+    assert.equal(result.status, "incomplete");
+    if (result.status === "incomplete") assert.equal(result.gaps[0].path, "jurisdictionInputs.annualOwnerTax");
+  }
+});
+
+test("PA Schedule SP retains exact payroll cents until each entry is rounded", () => {
+  // 6500.57 - 2405.07 = 4095.50. Lines 1 and 10 enter 4096 and 2405, selecting 90%.
+  const value = input({
+    ...fixture("US-PA", ["pa-tax-forgiveness"]),
+    income: 4095.5,
+    earned: 6500.57,
+    section125: 2405.07,
+    tax: 100,
+  });
+  assert.equal(complete(calculate(value)).nonrefundableCredits[0].amount, 90);
+});
+
+test("PA allocates one working credit by taxable compensation independent of worker order", () => {
+  // Section 125 premiums reduce PA compensation. Traditional deferrals remain taxable.
+  for (const [wages, section125, traditional401k, claimant] of [
+    [[11000, 10000], 2000, 0, 1],
+    [[11000, 10000], 0, 2000, 0],
+    [[10000, 10000], 0, 0, 0],
+  ] as const) {
+    for (const splitAdult of [0, 1] as const) {
+      const value = input({
+        ...fixture("US-PA", ["pa-working-pennsylvanians"]),
+        status: "married-filing-jointly",
+        wages: [...wages],
+        section125,
+        traditional401k,
+        splitAdult,
+        federalEitc: 664,
+      });
+      value.workers = [...value.workers].reverse();
+      assert.equal(complete(calculate(value)).refundableCredits[0].amount, splitAdult === claimant ? 66 : 0);
+    }
   }
 });
 

@@ -1,7 +1,7 @@
 import type { Program } from "../../../../federal/parameters.ts";
-import { amount, CoverageError, federalLines, number, percentage, positive, propertyExcess } from "../../shared.ts";
+import { amount, CoverageError, federalLines, number, positive } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditInput, CreditRegistry } from "../../types.ts";
-import { claimed, statusSuffix } from "./common.ts";
+import { claimed, roundedPercentOf, statusSuffix } from "./common.ts";
 
 /** #477 calls this for Worksheet H's credit candidate, before electing deduction versus credit. */
 export function newJerseyPropertyCredit(input: CreditInput, program: Program): number {
@@ -14,8 +14,10 @@ export function newJerseyPropertyCredit(input: CreditInput, program: Program): n
   const paid =
     input.quantities.tenure === "owner"
       ? amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax")
-      : amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent") *
-        percentage(params, "rent-equivalent-percent");
+      : roundedPercentOf(
+          amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),
+          number(params, "rent-equivalent-percent", "percent"),
+        );
   if (Math.round(paid) <= 0) return 0;
   return number(
     params,
@@ -55,10 +57,12 @@ export const housingCredits: CreditRegistry = {
             "USD/year",
           ),
       );
+      const reductionPercent = steps * number(params, "phaseout-per-step", "percent");
+      if (reductionPercent >= 100) return { amount: 0 };
       const tax = Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
       // Schedule 3 reduces the smaller of tax paid and maximum; liability caps it AFTER phase-out.
       const full = Math.min(tax, number(params, "maximum-credit", "USD/year"));
-      return { amount: full - Math.round(full * Math.min(1, steps * percentage(params, "phaseout-per-step"))) };
+      return { amount: full - roundedPercentOf(full, reductionPercent) };
     },
   },
   "me-property-fairness": {
@@ -79,7 +83,8 @@ export const housingCredits: CreditRegistry = {
               : "benefit-base-joint-childless";
       const income = Math.round(federalLines(input).adjustedGrossIncome);
       const base = number(params, key, "USD/year");
-      if (Math.round(income * percentage(params, "income-share")) >= base) return { amount: 0 };
+      const incomeShare = roundedPercentOf(income, number(params, "income-share", "percent"));
+      if (incomeShare >= base) return { amount: 0 };
       let tax: number;
       if (input.quantities.tenure === "owner")
         tax = Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
@@ -89,14 +94,12 @@ export const housingCredits: CreditRegistry = {
         );
         // This is the tenant-paid portion, including for subsidized households. Only ACS gross rent has unknown utilities.
         if (input.quantities.rentBasis === "acs-gross-rent-proxy")
-          rent -= Math.round(rent * percentage(params, "unknown-included-utilities-reduction"));
-        tax = Math.round(rent * percentage(params, "rent-equivalent"));
+          rent -= roundedPercentOf(rent, number(params, "unknown-included-utilities-reduction", "percent"));
+        tax = roundedPercentOf(rent, number(params, "rent-equivalent", "percent"));
       }
       return {
-        amount: propertyExcess(
-          Math.min(tax, base),
-          income,
-          percentage(params, "income-share"),
+        amount: Math.min(
+          Math.max(0, Math.min(tax, base) - incomeShare),
           number(params, "maximum-credit-under-65", "USD/year"),
         ),
       };
@@ -111,7 +114,8 @@ export const housingCredits: CreditRegistry = {
       const income = Math.round(federalLines(input).adjustedGrossIncome);
       const cap = number(
         params,
-        input.filingUnit.filingStatus === "head-of-household" ||
+        input.filingUnit.filingStatus === "married-filing-jointly" ||
+          input.filingUnit.filingStatus === "head-of-household" ||
           input.filingUnit.adults.filter(a => a.age >= number(params, "adult-age-from", "years")).length +
             input.filingUnit.dependents.filter(
               d => d.monthsInHome > 0 && d.age >= number(params, "adult-age-from", "years"),
@@ -152,6 +156,7 @@ export const housingCredits: CreditRegistry = {
           : income <= number(params, "owner-reduced-income-through", "USD/year")
             ? number(params, "owner-reduced-cap", "USD/year")
             : 0;
+      if (maximum === 0) return { amount: 0 };
       return {
         amount: Math.min(
           maximum,

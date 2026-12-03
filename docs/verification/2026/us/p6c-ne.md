@@ -1,15 +1,17 @@
 # P6c Northeast state credits — issue #465
 
-Coder: Codex `gpt-6.1-sol`, effort `xhigh`; Normal dispatch. Tax year **2026 only**.
-These fixes address [Astra's high review of 71db29c](https://github.com/yuorme/tax-visualizer/pull/486#issuecomment-7367264932).
+Original coder: Codex `gpt-6.1-sol`, effort `xhigh`. Round-three fixes by Codex `gpt-6.2-astra`, effort `high`.
+Tax year **2026 only**.
+Earlier fixes address [Astra's high review of 71db29c](https://github.com/yuorme/tax-visualizer/pull/486#issuecomment-7367264932).
 No finding is disputed. Only `regions/ne/`, `tests/us/p6c-ne/` and this note change. No shared file changes.
 
 ## Final scope and integration
 
 This extension registers **CT, MA, ME, NH, NJ, PA and RI**. NY remains in the pilot. The inventories contain
 23 active entries mapped to 18 formulas and 26 disabled entries. Formula order is independent of YAML order.
-Filing-unit refunds go to the first adult's state unit once; CT personal/property, MA low-income, NJ property
-and PA forgiveness operate on applicable state returns. Negative state income tax represents a net refund.
+Filing-unit refunds go to the first adult's state unit once. PA assigns its working credit to the higher-tax spouse
+on split returns. CT personal/property, MA low-income, NJ property and PA forgiveness operate per state return.
+Negative state income tax represents a net refund.
 
 | State | Active program IDs |
 | --- | --- |
@@ -122,7 +124,7 @@ its Vermont sections and superseded ME rent/child-ID, MA residence and NJ age-on
   exception; a one-year-old with three months still fails the ordinary test. MA does not import federal
   CTC SSN restrictions: a claimed timely-ITIN/other-dependent newborn qualifies.
   [Form 1 whole-dollar instructions](https://www.mass.gov/doc/2025-form-1-instructions/download) give
-  `round(664×.40)=266`. MA/PA wrap the shared percentage helper with form rounding; RI retains cents.
+  `round(664×.40)=266`. MA and PA enter the percentage in whole dollars. RI retains cents.
 - **NJ age-only EITC:** [official age-only guidance](https://www.nj.gov/treasury/taxation/eitc/knoweitc.shtml)
   and [NJ-1040 line 58](https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf) require the fixed award
   when all federal rules except age are met. Forty percent of the current childless maximum gives
@@ -172,7 +174,7 @@ current-facts proxy for prior-year eligibility; bill relief is not added again w
 CT/ME income-tax credits and NJ's separate return credit remain distinct from property-bill relief.
 ME's recomputation and NJ's age-only route require bound national parameters.
 
-## Golden impact and validation
+## Golden impact and validation at 1076e967
 
 Against **71db29c**, **40 VT cases / 84 numeric expectations** move to #488. Of retained original goldens,
 only **one ME case / two values** change: subsidized-renter award **0 to 1,000**, net **1,000 to 0**,
@@ -193,7 +195,63 @@ The five formerly surviving in-scope mutations now fail their distinguishing new
 confirms the exact removals/correction above. All seven original input selections still pass their hashes;
 67 publisher source records remain after removing VT-only references and adding the six review references.
 
-**Final `npm run check` passed:** lint/docs, typecheck, all **14,563 tests**, build, browser inventory and
+**At 1076e967, `npm run check` passed:** lint/docs, typecheck, all **14,563 tests**, build, browser inventory and
 smoke. Browser coverage: **40 pages, 323 states, 28 contrast scans and four full accessibility scans**,
-including 375/430 px, desktop, light and dark; smoke completed in **594.6 seconds**. The final code also
+including 375/430 px, desktop, light and dark; smoke completed in **594.6 seconds**. That head also
 passes the standalone typecheck and 228-test regional run. No browser expectation or timeout changed.
+
+## Round-three verification against 1076e967
+
+Each numeric golden for the second review checks the form award and the tax after applying it.
+[Round-two findings](https://github.com/yuorme/tax-visualizer/pull/486#issuecomment-7368253543).
+
+- **NJ EITC.** A qualifying newborn with an ITIN allows the self-only federal EITC for the 20-year-old SSN
+  filer. The $1,000–$1,049 row gives $78. NJ line 58 rounds $78 × 40% = $31.20 to **$31**.
+  An allowed federal award settles the claim before the age-only calculation needs national parameters.
+  [IRS Schedule EIC](https://www.irs.gov/pub/irs-prior/f1040sei--2026.pdf#page=2),
+  [2026 draft EIC table](https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf#page=54),
+  [NJ-1040 line 58](https://nj.gov/treasury/taxation/pdf/current/1040i.pdf#page=44).
+- **NH owner relief.** The married ceiling is $47,000 even with a 17-year-old spouse. At $40,000 with a
+  gross $1,000 owner bill, the town education-tax rate and equalization ratio are still needed.
+  [RSA 198:57 III(c)](https://gc.nh.gov/rsa/html/XV/198/198-57.htm).
+- **CT whole dollars.** Single AGI of $19,000 selects .70. The $85 regular tax yields $59.50, entered as
+  **$60**. Single AGI of $75,000 selects .45 on Schedule 3. On $270 paid, line 67 rounds $121.50 to
+  **$122** and line 68 is **$148**. A separate test uses integer cents for all 300 whole-dollar bills
+  across the six partial bands (1,800 comparisons).
+  [2026 personal credit table](https://portal.ct.gov/-/media/drs/forms/2025/income/ct1040es-flat0126.pdf#page=8),
+  [Schedule 3](https://portal.ct.gov/-/media/drs/forms/2025/income/ct-1040_1225.pdf#page=4),
+  [property credit table](https://portal.ct.gov/-/media/drs/forms/2025/income/2025-ct-1040-instructions_1225#page=27).
+- **Owner bills at the income limits.** The CT single-filer reduction reaches 100% at $109,501. The NJ
+  ANCHOR homeowner income limit ends at $250,000. Both credits are zero one dollar above their last
+  eligible income, including with an unavailable gross bill. The last eligible dollar still requires the bill.
+  [CT table](https://portal.ct.gov/-/media/drs/forms/2025/income/2025-ct-1040-instructions_1225#page=27),
+  [NJ ANCHOR eligibility](https://www.nj.gov/treasury/taxation/anchor/eligibility.shtml).
+- **PA Schedule SP award.** Table 2 places $52,600 of combined income with four children in the 30% column
+  (over $52,500 through $52,750). The $50,000 spouse starts with a whole $1,535 of tax. Line 16 rounds
+  $1,535 × 30% = $460.50 to **$461**. This tests the award independently of the incoming-liability work in #489.
+  [PA Schedule SP, table 2 and line 16](https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40sp.pdf).
+- **PA Schedule SP eligibility.** With $6,500.49 gross and $1,000.50 in Section 125 premiums, line 1 rounds
+  $5,499.99 to $5,500 and line 10 rounds the premiums to $1,001. Table 1 at $6,501 gives 90%, or $152 on
+  supplied tax of $169. A second test uses $6,500.57 less $2,405.07 to exercise an exact half on line 1.
+  For two spouses earning $6,500.49 each, joint column A rounds $13,000.98 to $13,001 (90%). Split columns
+  B and C each enter $6,500, totaling $13,000 (100%). The paired goldens use $100 of tax to isolate those bands.
+  [Schedule SP instructions](https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/tax-forgiveness),
+  [PA-40 rounding](https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40in.pdf#page=4).
+- **PA Working Pennsylvanians credit.** On $4,000 and $10,000 wages the respective taxes before credits are
+  $123 and $307 in whole dollars. The federal joint self-only table at $14,000 gives $664. The $10,000 spouse
+  claims the entire **$66** ($664 × 10%, rounded). The two fixtures isolate this refundable program.
+  In the wage-only model both spouses use one flat rate and the same forgiveness band, so the higher PA taxable
+  compensation ranks at least as high on tax otherwise due. Equal taxable bases use the first federal adult
+  as a deterministic tie-break. Separate tests reverse worker order and distinguish taxable from gross wages.
+  [Act 45 §1603-W.2](https://www.palegis.us/legislation/bills/text/HTM/2025/0/HB0416/PN2576),
+  [2026 draft EIC table](https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf#page=56).
+
+The regional audit covered every whole-dollar percentage product, including CT/MA/ME/NJ/PA EITC, MA low-income
+tax, the ME property-fairness rent, utilities and income lines, and NJ rent equivalence. Published fractions and
+percentage points now use the existing exact decimal ratio helpers. CT and PA form stepped rates in percentage
+points before multiplying. RI's EITC retains cents. The fixture helper drops two obsolete Vermont overrides.
+
+**Golden impact.** The 205 earlier calculation cases (412 numeric expectations) and seven earlier NH gaps
+are byte-for-byte identical in their original files. `round2-golden.json` adds 11 calculation cases with
+22 numeric expectations for the findings above (CT 3/6, NJ 2/4 and PA 6/12), plus one NH gap.
+The branch now has 216 calculation cases, 434 numeric expectations and eight coverage gaps for 2026.

@@ -35,6 +35,7 @@ export interface Fixture {
   taxableIncome?: number;
   status?: FilingStatus;
   stateStatus?: StateFilingStatus;
+  splitAdult?: 0 | 1;
   adultAge?: number;
   adultAges?: number[];
   eligibleSsn?: boolean;
@@ -50,9 +51,7 @@ export interface Fixture {
   rentBasis?: SharedHouseholdQuantities["rentBasis"];
   annualRentDefault?: boolean;
   monthsDefault?: boolean;
-  ownerTax?: number;
-  homeValue?: number;
-  charity?: number;
+  ownerTax?: number | null;
   reliefIncluded?: boolean;
   propertyElection?: number;
   subsidy?: "unsubsidized" | "subsidized" | "unknown";
@@ -106,12 +105,15 @@ export function input(fixture: Fixture): CreditInput {
     },
   });
   const workers = complete(calculateWageBases(scenario, data.federal));
+  const adultIds = scenario.filingUnit.adults.map(a => a.id);
+  const splitId = fixture.splitAdult === undefined ? undefined : adultIds[fixture.splitAdult];
+  const unitId = splitId ? `state-unit:${splitId}` : "return";
   const quantities: SharedHouseholdQuantities = {
     tenure: scenario.tenure,
     housingSubsidyStatus: fixture.subsidy ?? "unsubsidized",
     premiumPayer: { workerId: "adult-0", origin: "User-entered" },
     annualTaxableSpending: entry(0, "USD/year"),
-    homeValue: entry(fixture.homeValue ?? 80000, "USD"),
+    homeValue: entry(80000, "USD"),
     monthlyQualifyingRent: entry((fixture.annualRent ?? 0) / (fixture.months ?? 12), "USD/month"),
     qualifyingRentMonths: entry(fixture.months ?? 12, "months"),
     rentBasis: fixture.rentBasis ?? "actual-qualifying-rent",
@@ -119,7 +121,7 @@ export function input(fixture: Fixture): CreditInput {
     litresPer100Km: entry(0, "L/100km"),
     annualGasolineUsGallons: { status: "complete", value: 0 },
     annualMortgageInterest: entry(0, "USD/year"),
-    annualCharitableGifts: entry(fixture.charity ?? 0, "USD/year"),
+    annualCharitableGifts: entry(0, "USD/year"),
     annualUnreimbursedMedical: entry(0, "USD/year"),
     workers: { status: "complete", value: workers },
   };
@@ -181,7 +183,10 @@ export function input(fixture: Fixture): CreditInput {
       combinedSalesPercent: entry(0, "percent"),
       countyEffectivePercentOfGross: entry(0, "percent"),
       cityEffectivePercentOfGross: entry(0, "percent"),
-      annualOwnerTax: entry(fixture.ownerTax ?? 0, "USD/year"),
+      annualOwnerTax:
+        fixture.ownerTax === null
+          ? { status: "missing", unit: "USD/year", reason: "Owner bill unavailable" }
+          : entry(fixture.ownerTax ?? 0, "USD/year"),
       propertyReliefAlreadyIncluded: fixture.reliefIncluded ?? true,
       annualQualifyingRent: fixture.annualRentDefault
         ? {
@@ -194,9 +199,9 @@ export function input(fixture: Fixture): CreditInput {
         : entry(fixture.annualRent ?? 0, "USD/year"),
     },
     base: {
-      unitId: "return",
-      adultIds: scenario.filingUnit.adults.map(a => a.id),
-      filingStatus: fixture.stateStatus ?? status,
+      unitId,
+      adultIds: splitId ? [splitId] : adultIds,
+      filingStatus: splitId ? "married-filing-separately" : (fixture.stateStatus ?? status),
       adjustedGrossIncome: fixture.stateAgi ?? fixture.income,
       additions: 0,
       subtractions: 0,
@@ -208,7 +213,7 @@ export function input(fixture: Fixture): CreditInput {
       returnLines: fixture.propertyElection === undefined ? {} : { propertyTaxCreditElected: fixture.propertyElection },
     },
     schedule: {
-      unitId: "return",
+      unitId,
       scheduleTax: fixture.tax,
       recapture: fixture.recapture ?? 0,
       surcharges: fixture.surcharge ?? 0,

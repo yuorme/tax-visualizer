@@ -2,8 +2,14 @@ import type { FilingUnit } from "../../../../../contracts/household.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { earnedIncomeCredit } from "../../../../federal/tables.ts";
+import { roundShare } from "../../../federal-deduction/rounding.ts";
 import { byStatus, CoverageError, earnedIncome, federalLines, number, qualifyingChildren, rows } from "../../shared.ts";
 import type { CreditEnvironment, CreditInput } from "../../types.ts";
+
+/** A whole-dollar form entry, with the published percentage kept in percentage points. */
+export function roundedPercentOf(amount: number, percent: number): number {
+  return roundShare(amount, percent, 100);
+}
 
 export function statusSuffix(input: CreditInput): string {
   switch (input.base.filingStatus) {
@@ -61,9 +67,10 @@ export function extendedEitc(
 }
 
 /** NJ-1040's age-only route uses the national childless maximum, rather than a hypothetical table award. */
-export function ageOnlyEitc(environment: CreditEnvironment, params: Fields): number {
+export function newJerseyEitcBase(environment: CreditEnvironment, params: Fields): number {
   const { input, federalData } = environment;
-  if (qualifyingChildren(input).some(child => child.eligibleSsn)) return federalLines(input).earnedIncomeCredit;
+  const allowed = federalLines(input).earnedIncomeCredit;
+  if (allowed > 0 || qualifyingChildren(input).length) return allowed;
   if (
     !input.filingUnit.adults.every(a => a.eligibleSsn) ||
     !input.filingUnit.adults.some(a => a.age >= number(params, "childless-minimum-age", "years"))
@@ -81,7 +88,7 @@ export function ageOnlyEitc(environment: CreditEnvironment, params: Fields): num
         a.age < number(federal.params, "childless-maximum-age-exclusive", "years"),
     )
   )
-    return federalLines(input).earnedIncomeCredit;
+    return 0;
   const category = rows(federal.params.categories, "categories").find(
     row => number(row, "qualifying-children", "count") === 0,
   );

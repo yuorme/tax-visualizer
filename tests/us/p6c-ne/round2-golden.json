@@ -1,0 +1,173 @@
+{
+  "cases": [
+    {
+      "id": "nj-allowed-self-only-eitc-with-itin-newborn",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-earned-income"],
+      "income": 1000,
+      "adultAge": 20,
+      "childAges": [0],
+      "childEligibleSsns": [false],
+      "childMonths": [3],
+      "federalEitc": 78,
+      "tax": 0,
+      "expected": {
+        "nj-earned-income": 31
+      },
+      "net": -31
+    },
+    {
+      "id": "ct-personal-credit-exact-half",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-personal-tax-credit"],
+      "income": 19000,
+      "tax": 85,
+      "expected": {
+        "ct-personal-credit-single": 60
+      },
+      "net": 25
+    },
+    {
+      "id": "ct-schedule-3-exact-half",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-property-tax-credit"],
+      "income": 75000,
+      "ownerTax": 270,
+      "tax": 300,
+      "expected": {
+        "ct-property-tax-credit": 148
+      },
+      "net": 152
+    },
+    {
+      "id": "ct-schedule-3-fully-reduced-bill-missing",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-property-tax-credit"],
+      "income": 109501,
+      "ownerTax": null,
+      "tax": 300,
+      "expected": {
+        "ct-property-tax-credit": 0
+      },
+      "net": 300
+    },
+    {
+      "id": "nj-anchor-over-owner-cap-bill-missing",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-anchor-prior-year-proxy"],
+      "income": 250001,
+      "ownerTax": null,
+      "reliefIncluded": false,
+      "tax": 1000,
+      "expected": {
+        "nj-anchor-prior-year-proxy": 0
+      },
+      "net": 1000
+    },
+    {
+      "id": "pa-sp-line-16-exact-half",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-tax-forgiveness"],
+      "income": 52600,
+      "status": "married-filing-jointly",
+      "splitAdult": 0,
+      "wages": [50000, 2600],
+      "taxableIncome": 50000,
+      "childAges": [2, 4, 6, 8],
+      "tax": 1535,
+      "expected": {
+        "pa-tax-forgiveness": 461
+      },
+      "net": 1074
+    },
+    {
+      "id": "pa-sp-lines-1-and-10-round-separately",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-tax-forgiveness"],
+      "income": 5499.99,
+      "earned": 6500.49,
+      "section125": 1000.5,
+      "taxableIncome": 5500,
+      "tax": 169,
+      "expected": {
+        "pa-tax-forgiveness": 152
+      },
+      "net": 17
+    },
+    {
+      "id": "pa-sp-joint-eligibility-columns",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-tax-forgiveness"],
+      "income": 13000.98,
+      "status": "married-filing-jointly",
+      "wages": [6500.49, 6500.49],
+      "taxableIncome": 13001,
+      "tax": 100,
+      "expected": {
+        "pa-tax-forgiveness": 90
+      },
+      "net": 10
+    },
+    {
+      "id": "pa-sp-split-eligibility-columns",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-tax-forgiveness"],
+      "income": 13000.98,
+      "status": "married-filing-jointly",
+      "wages": [6500.49, 6500.49],
+      "splitAdult": 1,
+      "taxableIncome": 6500,
+      "tax": 100,
+      "expected": {
+        "pa-tax-forgiveness": 100
+      },
+      "net": 0
+    },
+    {
+      "id": "pa-working-credit-split-lower-tax",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-working-pennsylvanians"],
+      "income": 14000,
+      "status": "married-filing-jointly",
+      "splitAdult": 0,
+      "wages": [4000, 10000],
+      "taxableIncome": 4000,
+      "federalEitc": 664,
+      "tax": 123,
+      "expected": {
+        "pa-working-pennsylvanians": 0
+      },
+      "net": 123
+    },
+    {
+      "id": "pa-working-credit-split-greater-tax",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-working-pennsylvanians"],
+      "income": 14000,
+      "status": "married-filing-jointly",
+      "splitAdult": 1,
+      "wages": [4000, 10000],
+      "taxableIncome": 10000,
+      "federalEitc": 664,
+      "tax": 307,
+      "expected": {
+        "pa-working-pennsylvanians": 66
+      },
+      "net": 241
+    }
+  ],
+  "gaps": [
+    {
+      "id": "nh-married-with-minor-spouse",
+      "jurisdiction": "US-NH",
+      "programs": ["nh-low-moderate-property-relief"],
+      "income": 40000,
+      "tax": 0,
+      "status": "married-filing-jointly",
+      "adultAges": [40, 17],
+      "ownerTax": 1000,
+      "reliefIncluded": false,
+      "gap": "nh-low-moderate-property-relief"
+    }
+  ]
+}

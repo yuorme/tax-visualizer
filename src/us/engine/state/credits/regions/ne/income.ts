@@ -1,24 +1,51 @@
+import type { WorkerWageBases } from "../../../../../contracts/stages.ts";
+import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import {
   CoverageError,
-  federalEitc,
   federalEitcCredit,
   federalLines,
   number,
-  percentage,
   positive,
   qualifyingChildren,
   regularLiability,
   rows,
 } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditRegistry } from "../../types.ts";
-import { ageOnlyEitc, claimed, extendedEitc, statusSuffix } from "./common.ts";
+import { claimed, extendedEitc, newJerseyEitcBase, roundedPercentOf, statusSuffix } from "./common.ts";
 
 /** State forms enter the shared percentage result in whole dollars; RI retains its existing cent precision. */
 const wholeDollarFederalEitc: CreditComponentDefinition = {
   order: 100,
   scope: "filing-unit",
-  calculate: (environment, program) => ({ amount: Math.round(federalEitc(environment, program.params)) }),
+  calculate: ({ input }, { params }) => ({
+    amount: roundedPercentOf(
+      federalLines(input).earnedIncomeCredit,
+      number(params, "federal-credit-percent", "percent"),
+    ),
+  }),
 };
+
+/** Sum signed payroll components in decimal units, then round the nonnegative PA form entry once. */
+function paFormEntry(amounts: number[]): number {
+  const terms = amounts.map(amount => {
+    const [coefficient, exponent = "0"] = amount.toString().split("e");
+    const [whole, decimals = ""] = coefficient.split(".");
+    return { digits: BigInt(whole + decimals), places: decimals.length - Number(exponent) };
+  });
+  const places = Math.max(0, ...terms.map(term => term.places));
+  const scale = 10n ** BigInt(places);
+  const total = terms.reduce((sum, term) => sum + term.digits * 10n ** BigInt(places - term.places), 0n);
+  return Number((total + scale / 2n) / scale);
+}
+
+/** PA taxable compensation excludes Section 125 premiums and includes traditional deferrals. */
+function paTaxableWages(workers: readonly WorkerWageBases[]): number {
+  return paFormEntry(workers.flatMap(worker => [worker.grossAnnualWages, -worker.section125Reduction]));
+}
+
+function paEligibilityColumn(workers: readonly WorkerWageBases[]): number {
+  return paTaxableWages(workers) + paFormEntry(workers.map(worker => worker.section125Reduction));
+}
 
 export const incomeCredits: CreditRegistry = {
   "ct-personal-tax-credit": {
@@ -31,9 +58,9 @@ export const incomeCredits: CreditRegistry = {
         row => income > number(row, "agi-over", "USD/year") && income <= number(row, "agi-through", "USD/year"),
       );
       return {
-        amount: Math.round(
-          regularLiability(input) *
-            (band ? number(band, "rate", "fraction") : number(params, "over-last-through-fraction", "fraction")),
+        amount: roundProduct(
+          regularLiability(input),
+          band ? number(band, "rate", "fraction") : number(params, "over-last-through-fraction", "fraction"),
         ),
         liabilityLimit: regularLiability(input),
       };
@@ -45,7 +72,10 @@ export const incomeCredits: CreditRegistry = {
     calculate: (environment, { params }) => ({
       amount:
         federalLines(environment.input).earnedIncomeCredit > 0
-          ? Math.round(federalEitc(environment, params)) +
+          ? roundedPercentOf(
+              federalLines(environment.input).earnedIncomeCredit,
+              number(params, "federal-credit-percent", "percent"),
+            ) +
             (qualifyingChildren(environment.input).some(child => child.eligibleSsn)
               ? number(params, "additional-with-one-or-more-qualifying-child", "USD/year")
               : 0)
@@ -74,7 +104,7 @@ export const incomeCredits: CreditRegistry = {
           income <= nts
             ? liability
             : income <= lic
-              ? Math.max(0, liability - Math.round((income - nts) * percentage(params, "lic-tax-on-excess")))
+              ? Math.max(0, liability - roundedPercentOf(income - nts, number(params, "lic-tax-on-excess", "percent")))
               : 0,
         liabilityLimit: liability,
       };
@@ -101,14 +131,13 @@ export const incomeCredits: CreditRegistry = {
     order: 100,
     scope: "filing-unit",
     calculate: (environment, { params }) => ({
-      amount: Math.round(
-        extendedEitc(environment, params, { adultItin: true, childItin: true, expandedAge: true }) *
-          percentage(
-            params,
-            qualifyingChildren(environment.input).length
-              ? "federal-percent-with-children"
-              : "federal-percent-childless",
-          ),
+      amount: roundedPercentOf(
+        extendedEitc(environment, params, { adultItin: true, childItin: true, expandedAge: true }),
+        number(
+          params,
+          qualifyingChildren(environment.input).length ? "federal-percent-with-children" : "federal-percent-childless",
+          "percent",
+        ),
       ),
     }),
   },
@@ -159,7 +188,10 @@ export const incomeCredits: CreditRegistry = {
     order: 100,
     scope: "filing-unit",
     calculate: (environment, { params }) => ({
-      amount: Math.round(ageOnlyEitc(environment, params) * percentage(params, "federal-credit-percent")),
+      amount: roundedPercentOf(
+        newJerseyEitcBase(environment, params),
+        number(params, "federal-credit-percent", "percent"),
+      ),
     }),
   },
   "nj-child-credit": {
@@ -190,22 +222,38 @@ export const incomeCredits: CreditRegistry = {
       const cap =
         number(params, married ? "married-full-income-cap" : "unmarried-full-income-cap", "USD/year") +
         dependents * number(params, "per-dependent-child", "USD/year");
-      // PA excludes traditional 401(k) from neither taxable compensation nor eligibility income.
-      // Schedule SP adds employee Section 125 benefits excluded from taxable compensation.
-      const income = Math.round(
-        input.workers.reduce(
-          (sum, w) => sum + w.federalIncomeWages + w.traditional401kReduction + w.section125Reduction,
-          0,
-        ),
-      );
+      // Schedule SP uses one column on a joint return and separate spouse columns on split returns.
+      const income =
+        input.base.filingStatus === "married-filing-separately"
+          ? input.workers.reduce((sum, worker) => sum + paEligibilityColumn([worker]), 0)
+          : paEligibilityColumn(input.workers);
       const steps = Math.ceil(Math.max(0, income - cap) / positive(params, "phaseout-step", "USD/year"));
       return {
-        amount: Math.round(
-          input.schedule.taxBeforeCredits * Math.max(0, 1 - steps * percentage(params, "reduction-per-step")),
+        amount: roundedPercentOf(
+          input.schedule.taxBeforeCredits,
+          Math.max(0, 100 - steps * number(params, "reduction-per-step", "percent")),
         ),
       };
     },
   },
-  "pa-working-pennsylvanians": wholeDollarFederalEitc,
+  "pa-working-pennsylvanians": {
+    ...wholeDollarFederalEitc,
+    scope: "state-unit",
+    calculate: (environment, program) => {
+      const { input } = environment;
+      if (input.base.filingStatus === "married-filing-separately") {
+        // With one flat rate and the same forgiveness percentage, the larger PA wage base has the
+        // greater tax otherwise due. Use the first federal adult when the taxable bases tie.
+        const claimant = input.workers.reduce((best, worker) => {
+          const difference = paTaxableWages([worker]) - paTaxableWages([best]);
+          return difference > 0 || (difference === 0 && worker.workerId === input.filingUnit.adults[0].id)
+            ? worker
+            : best;
+        });
+        if (!input.base.adultIds.includes(claimant.workerId)) return { amount: 0 };
+      }
+      return wholeDollarFederalEitc.calculate(environment, program);
+    },
+  },
   "ri-earned-income": federalEitcCredit,
 };
