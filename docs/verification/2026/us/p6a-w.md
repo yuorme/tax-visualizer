@@ -82,7 +82,8 @@ The brief authorizes closest reasonable common-case assumptions for individual m
   it does not mean local income tax is legally nondeductible. Sales elections permit neither sales tax
   nor a substituted income-tax payment. No new local/state split or payroll-tax payment is invented.
 - Pass the same year's `options.federalData` for AZ/ID itemization, every OR deduction comparison and
-  CO/MT deduction limits. P5 constructs hypothetical Schedule A even when federal standard is elected.
+  CO/MT deduction limits. P5 constructs hypothetical Schedule A even when federal standard is elected;
+  the West wrapper enters each category and worksheet dollar line before state comparisons.
   AZ applies section 68 to its modified total; ID and OR with active §68 prorate removed tax, using rounded federal
   dollar lines and four-/three-place ratios, respectively, before rounding the removed tax.
   All dollar lines round to nearest whole dollar. CO reconstructs the signed
@@ -231,8 +232,11 @@ $22,125 / $62,125 = 0.3561368209, rounded to 0.3561; $40,400 × 0.3561 = $14,386
 rounded $14,386. Taxable is $63,986. Omitting ratio rounding yields $14,388 and fails the golden.
 With two joint dependents and $30,000 AGI, exemption is four × $2,500 plus $4,000 for the
 second dependent = $14,000. At $30,010, four × $2,499 + $4,000 = $13,996. At single $20,010,
-$2,500 − $10 × 15% = $2,498.50, rounded $2,499. Cases retain maximum-AGI boundaries,
+line 5 enters $10 × 15% = $1.50 as $2; line 6 gives $2,500 − $2 = $2,498.
+Cases retain maximum-AGI boundaries,
 single exclusion from extra-dependent deductions, and joint dependent counts zero/one/two.
+Round 5 corrects that single $20,010 expectation and taxable income to $1,412. The earlier arithmetic
+rounded the net $2,498.50 instead of entering the worksheet reduction first.
 [The Rivera ruling](https://www.tax.newmexico.gov/governments/2020/11/12/floyd-anna-rivera/) and the
 [legislature's §7-2-2(N) presentation, pages 21–22](https://www.nmlegis.gov/handouts/ZFFSS%20073125%20Item%202%20NMTRI-MTC%20Tax%20impacts.pdf)
 also require elected sales-tax addback and distinguish the §63 standard from the separate §170(p)
@@ -262,6 +266,8 @@ Every unmentioned old input, expectation and tolerance is unchanged; no pre-P6a-
 Relative to `0cc983f`, round 3 corrects three cases / six numeric fields and adds six cases / 24 fields.
 All 193 prior cases and every assertion survive; 190 prior cases are unchanged as parsed, with no input changes.
 Relative to `a8bd623`, round 4 adds twelve cases / 48 numeric fields and changes no prior case, input or expectation.
+Relative to `54f6329`, round 5 corrects one NM case / two numeric fields and adds 23 cases / 103 numeric fields.
+All 210 other prior cases and every prior input remain identical as parsed; final total is 234 cases / 1,017 fields.
 
 | Paths | Golden families |
 | --- | --- |
@@ -439,31 +445,39 @@ Removed tax $750 × 0.946 = $709.50 rounds to $710 **before** subtraction, leavi
 Both standard and itemized goldens give $647,690 taxable. Rounding the final difference instead gives $2,911
 and wrongly rejects standard; the new mutation check catches that precise error.
 
-### Complete West rounding inventory
+## Complete West rounding inventory (updated in round 5)
 
-The following inventory covers every explicit regional round, the shared rounds those formulas consume,
-and the raw intermediate calculations intentionally retained for estimation. Form references identify the
-entry being modeled, rather than treating every arithmetic operator as a separate dollar entry.
+The following inventory covers the regional entries and the shared rounds those formulas consume.
+Form references identify the entry being modeled. Source amounts that share one form line are added before
+rounding that entry; distinct form/worksheet dollar entries round before subtraction, allocation or comparison.
 
-- **Common inputs and outputs:** `scheduleA` reuses P5's unrounded supported-category calculations;
-  it does not add a rounding stage. `electedTax` validates the uncapped input without rounding it.
+- **Common inputs and outputs:** `scheduleA` reuses P5's supported categories, with a West wrapper for dollar
+  entries. Schedule A medical lines 1 and 3 round before line 4 subtracts; tax lines 5a and 5b round before
+  line 5d adds. The carried SALT worksheet rounds its phase-down at line 7 before subtracting at line 8,
+  applying the minimum-cap floor and bounding the tax sum. Mortgage and cash gifts enter as dollar lines.
+  IRS Worksheet 2-5 rounds cash gifts, the cash ceiling and the AGI floor before subtracting the floor;
+  the resulting categories sum before the rounded §68 reduction is subtracted. AGI enters rounded first.
+  `electedTax` only validates the uncapped source amount; each consuming form rounds its payment entry.
   `conformWages` rounds state AGI and any federal-taxable starting line. `makeBase` rounds the return's
   deduction, exemptions and supplied federal-tax subtraction independently, then subtracts these integer
   entries and floors taxable income at zero. There is no second rounding of the final taxable total.
   These are the ordinary AGI/deduction/exemption entries on each state's return, not a new federal calculation.
 - **AZ:** [Form 140 instructions](https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140i.pdf),
   preparation instructions and lines 43–44, require nearest-dollar return entries. Standard and its capped
-  gift increase remain raw until their final combined deduction is rounded; the standard itself is integer.
-  Modified itemization keeps medical, mortgage, SALT, gifts and the current §68 calculation at input precision,
-  then rounds the deduction at line 43. No hidden ratio rounding occurs. This remains an estimate of the final
-  deduction, rather than rounding every internal federal/Arizona Schedule A worksheet entry.
+  gift increase round at the final combined deduction; because standard is integer, this equals adding the
+  rounded capped gift increase. Modified itemization uses the rounded Schedule A SALT, mortgage and cash-gift
+  lines. Arizona medical expenses and their state floor enter separately before subtraction. Sum those dollar
+  entries before subtracting the rounded current §68 reduction at line 43. No allocation ratio applies.
 - **CO:** [DR 0104 and DR 0104AD](https://tax.colorado.gov/sites/tax/files/documents/Book104_2025.pdf)
-  require nearest-dollar entries. Round signed federal AGI minus deductions at DR 0104 line 1; round the
+  require nearest-dollar entries. Enter federal AGI and deduction as dollar lines before reconstructing the
+  signed federal start at DR 0104 line 1; round the
   state-tax addback at line 2; use that rounded addback before rounding the high-income addback at line 4.
-  Round the net qualifying-gift subtraction at DR 0104AD line 12 after its AGI and fixed floors.
+  Enter qualifying gifts, cash ceiling and AGI floor separately before subtraction; subtract the integer
+  fixed floor for DR 0104AD line 12. The federal itemized deduction also enters rounded before the high-income
+  limit. Both CO and MT import rounded federal SALT, property and deduction entries before the addback bounds.
   The [tax-addback worksheet](https://tax.colorado.gov/income-tax-topics-state-income-tax-addback) limits
-  the amount before the final line-2 round; no ratio is involved. The signed starting line uses JavaScript's
-  nearest-integer operation; negative half-dollar ties can differ by one dollar from rounding the magnitude.
+  the amount before the final line-2 round; no ratio is involved. The reconstructed signed start subtracts
+  integer entries, including when deductions exceed income.
 - **HI:** [N-11 instructions](https://files.hawaii.gov/tax/forms/current/n11ins.pdf), page 11 and
   Worksheet A-1, require whole-dollar entries and permit adding source amounts before rounding their line total.
   Round the aggregate medical expense at A-1 line 1 and AGI floor at line 3, then subtract at line 4/return 21a.
@@ -481,27 +495,29 @@ entry being modeled, rather than treating every arithmetic operator as a separat
   dollar lines, rounds the ratio to four places, rounds tax before scaling and the scaled removal, and then
   subtracts it for line 15. The four-place rule comes from the last
   [§68 worksheet](https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_10-30-2017.pdf#page=9).
-  Standard plus the actual federal gift allowance rounds at line 16. Health allocation keeps raw premiums
-  and medical excess through the health-first allocation and rounds the result at Form 39R line 18
-  (health worksheet line 10); its reported medical allowance is separately rounded at worksheet line 6.
-  This health calculation retains intermediate precision as an estimate, rather than rounding every
-  worksheet entry. No new election comparison is made from those intermediate health amounts.
+  Standard plus the actual federal gift allowance rounds at line 16; integer standard makes this equivalent
+  to rounding the allowance separately. The health worksheet rounds premiums and other medical at lines 1
+  and 3 before summing line 4; round the AGI floor at line 5 before the line-6 subtraction. Lines 7–10 allocate
+  those integer entries health-first. Standard deducts the rounded premium without an itemized allocation.
 - **MT:** [Form 2 instructions, Worksheet B](https://revenue.mt.gov/files/forms/Montana-Individual-Income-Tax-Return-Form-2-Instructions/2025_Montana_Individual_Income_Tax_Return_Form_2_Instructions.pdf)
   carry the federal starting lines and compute the state-tax addition at Schedule I, Part I, line 4.
-  The formula rounds its federal-taxable starting amount and rounds the minimum allowed addback once
-  at that addition line. SALT/standard-benefit operands retain P5 precision until that round.
+  The formula rounds its federal-taxable starting amount and imports federal SALT, property and deduction
+  as individual dollar entries before subtracting and bounding Worksheet B's addback.
   The resulting base sums integer entries. No decimal allocation ratio applies to this full-year slice.
 - **OR:** Inactive §68 rounds only the eligible OR-A lines described above, including medical lines 1 and 3
-  before line 4, and sums them for line 23. Active §68 uses rounded federal dollar lines, a three-place ratio,
+  before line 4, and sums them for line 23. Cash gifts and their floor also round before subtraction.
+  Active §68 builds the federal total from individually rounded Schedule A entries, then the rounded
+  reduction and allowed federal total, a three-place ratio,
   and separately rounded removed tax under OR-17 page 88, before the exact election comparison.
   Standard plus eligible nonitemizer gifts rounds at the final deduction entry; the P6d subtraction rounds
   independently. The inactive path never reconstructs eligible expenses by subtracting rounded Oregon tax.
 - **NM:** [PIT-1 instructions](https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf), general instructions
   and the line-10 worksheet, prescribe whole-dollar entries and a four-decimal ratio at worksheet line 3.
-  The formula rounds that ratio first, then the bounded tax addback at PIT-1 line 10. The final chosen
-  deduction rounds at line 12. Extra-dependent amounts are integer; low/middle-income phase-down retains
-  intermediate precision through worksheet lines 5–7 and rounds the multiplied total at line 8/PIT-1 line 14.
-  This is an estimate of that return entry; it does not reproduce each interim worksheet dollar rounding.
+  Enter elected tax and property separately as dollar lines before summing the denominator. Round the ratio,
+  import allowed SALT as a dollar entry, then round the product at worksheet line 5 before bounding it by the
+  rounded federal deduction's standard benefit. The final chosen deduction rounds at PIT-1 line 12.
+  Extra-dependent amounts are integer; round the low/middle-income reduction at worksheet line 5 before
+  subtracting it at line 6 and multiplying the integer per-person allowance at line 8/PIT-1 line 14.
   All deduction elections must match federal, independent of these rounding stages.
 - **UT:** [TC-40 draft instructions](https://files.tax.utah.gov/tax/forms/drafts/tc-40inst.pdf),
   “Rounding Off to Whole Dollars,” require nearest-dollar entries. This base rounds AGI through
@@ -510,12 +526,11 @@ entry being modeled, rather than treating every arithmetic operator as a separat
 - **AK/NV/WA/WY:** The shared verified-zero rule returns integer zero bases. There are no expense, ratio,
   deduction or subtraction rounding steps to reproduce in these jurisdictions.
 
-The retained AZ/ID-health/CO/MT/NM precision conventions can differ by small dollar amounts from a full
-paper worksheet. They do not justify changing the locked goldens or adding filing-level cent precision here.
-The Oregon and Hawaii legal-election boundaries and Idaho's large SALT-branch discontinuity receive exact
-tests instead of a relaxed tolerance. The published/carryforward 2026 scope limits remain as recorded above.
+CO/MT/NM consume the supplied P5 federal lines as whole-dollar entries; they do not reconstruct a different
+federal return. P5's internal precision is outside this region's ownership. No specified West worksheet round
+is deferred merely because this is an estimate. The published/carryforward 2026 scope limits remain as above.
 
-### Other audit boundary evidence and validation
+## Round-4 boundary evidence and validation
 
 HI medical $15,500.40 at $100,007 AGI rounds to $15,500 − $7,501 = $7,999, below $8,000 standard.
 Both APIs reject itemization; the new standard golden gives $100,007 − $8,000 − $1,144 = $90,863 taxable.
@@ -532,3 +547,101 @@ Six deliberate mutations are caught: federal reconstruction without §68, roundi
 rounding net medical instead of its lines, moving tax rounding after subtraction, HI's net-medical shortcut,
 and ID's unrounded payment branch. Each source mutation is restored before final `npm run check`.
 No finding is disputed; final full-check results are recorded in the round-4 PR comment.
+
+## Round-5 fixes and verification
+
+Precision policy: the goal is a solid whole-dollar estimate, not cent accuracy. Implement every rounding step
+the forms specify before a comparison; do not defer a known worksheet round as an estimation shortcut.
+A residual difference that appears only in a constructed case within $1 of an exact election tie is **minor,
+not blocking**. This qualification does not relax any golden assertion or tolerance. The reported Oregon and
+Hawaii cases have exact tests for both accepted and rejected elections through direct calculation and reusable
+candidate enumeration. Idaho's $10,000 discontinuity remains material.
+
+### Blocking findings
+
+**Oregon with active §68:** The regional Schedule A wrapper now rounds individual entries before summing
+the federal worksheet, applying the rounded reduction and calculating Oregon's three-place removal ratio.
+The [2026 draft Schedule A, lines 1–5 and 8](https://www.irs.gov/pub/irs-dft/f1040sa--dft.pdf#page=2),
+[IRS Worksheet 2-5](https://www.irs.gov/publications/p505) and the
+[carried Oregon removal worksheet, page 88](https://www.oregon.gov/obtp/Documents/Oregon%20Pub%2017%20-%202017%20Tax%20Year.pdf#page=88)
+identify the separate entries. Rates and thresholds still come exclusively from the pinned data.
+
+At $640,610 wages, medical $50,957, Oregon tax $1,000 and gifts $500, medical line 3 is
+$48,045.75 → $48,046. Eligible medical is $2,911; gifts are below their floor. Federal itemization before
+§68 is $3,911. The $10 threshold excess gives $10 × 2/37 = $0.540540… → $1 reduction, leaving $3,910.
+$3,910 / $3,911 → 1.000; remove $1,000, leaving $2,910. Both elections qualify. Standard plus $500 gifts
+deducts $3,410 and gives **$637,200 taxable**; itemization deducts $2,910 and gives **$637,700**.
+The former implementation rejected standard and gave $637,699 itemized. Two separate goldens preserve both choices.
+
+**Cash-gift floor:** Round the gift, cash ceiling and floor entries before subtraction, following Worksheet 2-5
+lines 3–6 and the states' federal gift definitions. At $100,100 AGI, $500.50 enters as $501.
+Oregon gifts $3,411 leave $2,910, tying standard. Standard plus the $1,000 allowance gives **$96,190 taxable**;
+itemization gives **$97,190**, replacing the erroneous $97,189. Both elections have goldens. Hawaii gifts
+$8,500 leave **$7,999**, so itemization is rejected through both APIs. Its standard counterpart deducts
+$8,000 plus the $1,000 nonitemizer allowance and $1,144 exemption, giving **$89,956 taxable**.
+These calculations follow the confirmed [Hawaii §170 conformity](https://files.hawaii.gov/tax/news/announce/ann26-06.pdf#page=3).
+Fractional-gift controls use Oregon $3,410.60 → $3,411 and Hawaii $8,500.60 → $8,501 before the same $501 floor.
+Oregon still permits both elections; Hawaii's $8,000 itemization now qualifies. Both choices have goldens.
+
+### Should-fix and the complete audit
+
+**Idaho fractional SALT:** The new golden uses $620,000 wages, $30,000 mortgage, $10,000.40 elected tax
+and $30,400.40 property. Individually rounded payments total $40,400, so Form 40 removes $10,000 and leaves
+$30,000 deduction / **$590,000 taxable**. Summing raw payments before rounding incorrectly exceeds the ceiling
+and gives $580,000. The new case catches both that mutation and removing the elected-tax round alone.
+
+The updated inventory above audits every West calculation, including amounts feeding candidate comparisons,
+and removes the previously retained intermediate-precision shortcuts. Additional independent witnesses are:
+
+- **SALT phase-down:** The [carried IRS SALT worksheet, lines 6–10](https://www.irs.gov/pub/irs-pdf/i1040sca.pdf)
+  enters the phase-down separately. At $600,005, $95,005 × 30% = $28,501.50 → $28,502;
+  $40,400 − $28,502 = $11,898. Oregon property $20,000 gives $588,107 taxable. Rounding only the cap gives
+  $11,899 and fails. At active §68, mortgage $3,076.60 → $3,077 and tax $750.60 → $751 sum to $3,828;
+  reduction $206.918918… → $207 leaves $3,621. Ratio 0.946 removes $710, leaving $2,911 and $647,689 taxable.
+  Standard is rejected; the old combined-total rounding falsely produced a $2,910 tie.
+- **AZ/ID gifts and AZ categories:** The same $3,411 − $501 gives $2,910 itemization under both states'
+  federal definitions. Arizona's $2,000.40 mortgage, $909.40 property and $500.40 fully deductible medical
+  enter as $2,000 + $909 + $500 = $3,409, giving $96,691 taxable. A rounded aggregate gives $3,410 instead.
+- **CO/MT imported entries:** Their worksheets import the supplied P5 federal lines as dollar entries.
+  Tax and property of $10,000.40 each supply P5 SALT $20,000.80 → $20,001; property enters $10,000.
+  With $30,000 mortgage, supplied federal deduction $50,000.80 → $50,001 and signed/floored federal start
+  $49,999.20 → $49,999 give a $10,001 addback and $60,000 taxable in each state. Reconstructing a different
+  federal return is outside this region. A CO signed-start control enters AGI $100,100.60 → $100,101 and
+  supplied deduction $16,600.40 → $16,600 separately, giving $83,501. Its charity control gives
+  $1,001 − $501 − $500 = $0 subtraction, not a rounded $0.50 → $1.
+- **ID health:** The health worksheet separately enters premiums $10,000.60 → $10,001 and other medical
+  $4,999.60 → $5,000. At $100,006 AGI, its $7,500.45 floor enters as $7,500; line 6 is $7,501 and the
+  itemized health subtraction is $2,500. Schedule A instead aggregates the expenses on one line:
+  $15,000.20 → $15,000, giving $7,500 itemization. State AGI is $97,506 and taxable is $90,006.
+  Standard takes the full $10,001 premium: AGI $90,005 and taxable $73,905. Both allocations have goldens.
+- **NM ratio and exemption:** Tax $10,004.60 → $10,005 and property $89,995.40 → $89,995 give ratio
+  0.10005 → 0.1001. Allowed SALT $40,400 × 0.1001 = $4,044.04 → $4,044 addback; with $50,400 federal
+  deduction, taxable is $53,644. Raw payments instead give 0.1000 and a $4,040 addback. At joint AGI $30,005,
+  the exemption worksheet enters $0.50 reduction as $1 before subtraction: $2,499 × four people = $9,996,
+  plus the $4,000 extra-dependent deduction gives $13,996. Multiplying the raw per-person net gives $13,998.
+
+**The only changed existing expectation** is `NM-single-phase-20010`: exemption **$2,499 → $2,498** and
+taxable **$1,411 → $1,412**. [PIT-1 instructions, pages 20 and 25](https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf#page=26)
+require whole-dollar entries; low/middle-income worksheet line 5 rounds $10 × 15% = $1.50 to $2 before
+line 6 subtracts from $2,500. This independently verified audit correction changes two fields in one case.
+No existing input, assertion, tolerance or unrelated expectation changes, and no cell combines two corrections.
+
+| 2026 jurisdiction | Existing cases / fields changed | Added cases / fields | Final cases / fields |
+| --- | --- | --- | --- |
+| AZ | 0 / 0 | 2 / 8 | 19 / 76 |
+| CO | 0 / 0 | 3 / 16 | 25 / 135 |
+| HI | 0 / 0 | 3 / 12 | 43 / 178 |
+| ID | 0 / 0 | 4 / 20 | 33 / 146 |
+| MT | 0 / 0 | 1 / 5 | 8 / 38 |
+| NM | 1 / 2 | 2 / 10 | 31 / 133 |
+| OR | 0 / 0 | 8 / 32 | 53 / 214 |
+
+The other five jurisdictions are unchanged. Total: **234 goldens / 1,017 numeric expectations** and
+**243 regional tests**. A parsed comparison against `54f6329` preserves all 211 prior cases and every input,
+with exactly the one correction above. Exact-fraction arithmetic independently verifies all 23 additions
+and that correction without importing engine code. The final regressions fail 20 tests against `54f6329`.
+Twelve deliberate source mutations are caught: raw Schedule A totals; raw gift floor; raw gift entry;
+raw SALT phase-down; late Oregon tax round; raw Idaho elected tax; combined Idaho payment round;
+raw Idaho health floor; raw CO/MT addback operands; rounded-net CO start; raw NM ratio payments;
+and rounded-net NM exemption. Every mutation is restored byte-for-byte before full validation.
+Final full-check results are recorded in the round-5 PR comment. No finding is disputed.

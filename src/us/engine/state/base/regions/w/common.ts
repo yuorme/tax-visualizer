@@ -8,6 +8,7 @@ import {
   federalLines,
   finiteAmount,
   group,
+  medicalExpenses,
   number,
   positive,
   requireElection,
@@ -50,12 +51,17 @@ export function standard(context: BaseRuleContext) {
 export const electedTax = ({ options }: BaseRuleContext) =>
   finiteAmount(options.itemizedIncomeOrSalesTax ?? 0, "itemizedIncomeOrSalesTax");
 
-/** Reuse P5 to construct Schedule A even when the actual federal election is standard. */
+/** Worksheet 2-5 enters gifts, their ceiling and the AGI floor before subtracting dollar lines. */
+export function cashGiftDeduction(gifts: number, agi: number, ceilingRate: number, floorRate: number) {
+  return excess(Math.min(Math.round(gifts), Math.round(agi * ceilingRate)), Math.round(agi * floorRate));
+}
+
+/** Reuse P5's supported categories, then enter the rounded Schedule A lines for state worksheets. */
 export function scheduleA(context: BaseRuleContext) {
-  federalParameters(context);
+  const p = federalParameters(context);
   const { input, options } = context;
   if (!options.federalData) throw new CoverageError("federalData", "Federal Schedule A parameters required");
-  return deductions(
+  const federal = deductions(
     {
       country: "US",
       year: input.data.year,
@@ -99,20 +105,59 @@ export function scheduleA(context: BaseRuleContext) {
     input.filingUnit.filingStatus,
     input.workers,
   );
+  const agi = Math.round(federalLines(input).adjustedGrossIncome);
+  const salt = group(p.salt, "salt");
+  // SALT worksheet lines 6–9: round the phase-down entry before subtracting it from the maximum.
+  const saltCap = Math.max(
+    number(salt, "minimum-cap", "USD/year"),
+    number(salt, "maximum-deduction", "USD/year") -
+      Math.round(
+        excess(agi, number(salt, "magi-phase-down-start", "USD/year")) * number(salt, "phase-down-rate", "fraction"),
+      ),
+  );
+  const allowedSalt = Math.min(
+    saltCap,
+    Math.round(electedTax(context)) + Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax")),
+  );
+  const medicalDeduction = excess(
+    Math.round(medicalExpenses(input)),
+    Math.round(agi * number(group(p.medical, "medical"), "agi-floor-rate", "fraction")),
+  );
+  const charity = group(p.charity, "charity");
+  const charityDeduction = cashGiftDeduction(
+    amount(input.quantities.annualCharitableGifts, "gifts"),
+    agi,
+    number(charity, "cash-agi-ceiling-rate", "fraction"),
+    number(charity, "itemized-agi-floor-rate", "fraction"),
+  );
+  const mortgageDeduction = Math.round(federal.mortgageDeduction);
+  const itemizedBeforeLimitation = allowedSalt + medicalDeduction + charityDeduction + mortgageDeduction;
+  const section68Reduction = section68(context, itemizedBeforeLimitation);
+  return {
+    ...federal,
+    saltCap,
+    allowedSalt,
+    medicalDeduction,
+    charityDeduction,
+    mortgageDeduction,
+    itemizedBeforeLimitation,
+    section68Reduction,
+    deduction: itemizedBeforeLimitation - section68Reduction,
+  };
 }
 
 export function section68(context: BaseRuleContext, total: number) {
   const p = group(federalParameters(context)["high-income-limitation"], "high-income-limitation");
-  return (
+  return Math.round(
     (Math.min(
       total,
       excess(
-        federalLines(context.input).adjustedGrossIncome,
+        Math.round(federalLines(context.input).adjustedGrossIncome),
         byStatus(p, "taxable-income-threshold", context.input.filingUnit.filingStatus),
       ),
     ) *
       number(p, "numerator", "count")) /
-    positive(p, "denominator", "count")
+      positive(p, "denominator", "count"),
   );
 }
 
@@ -135,7 +180,7 @@ export function incomeTaxAddback(context: BaseRuleContext) {
   if (input.elections.federal !== "itemized-income-tax") return 0;
   const lines = federalLines(input);
   return Math.min(
-    excess(lines.allowedSalt, amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax")),
-    excess(lines.deduction, standard(context)),
+    excess(Math.round(lines.allowedSalt), Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax"))),
+    excess(Math.round(lines.deduction), standard(context)),
   );
 }

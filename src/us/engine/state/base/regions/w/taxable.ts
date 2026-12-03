@@ -1,7 +1,14 @@
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { amount, byStatus, conformWages, excess, federalLines, group, makeBase, number } from "../../shared.ts";
 import type { StateBaseFormula } from "../../types.ts";
-import { conforming, federalParameters, incomeTaxAddback, matchElection, standard } from "./common.ts";
+import {
+  cashGiftDeduction,
+  conforming,
+  federalParameters,
+  incomeTaxAddback,
+  matchElection,
+  standard,
+} from "./common.ts";
 
 export const montana: StateBaseFormula = context => {
   matchElection(context);
@@ -30,9 +37,9 @@ export const colorado: StateBaseFormula = context => {
   const federal = federalLines(input);
   const income = conformWages(input, conforming, "federal-taxable");
   // DR 0104 line 1 preserves a loss that P5's liability-facing taxableIncome has already floored.
-  const signedFederalTaxableIncome = Math.round(federal.adjustedGrossIncome - federal.deduction);
+  const signedFederalTaxableIncome = Math.round(federal.adjustedGrossIncome) - Math.round(federal.deduction);
   const stateTax = Math.round(incomeTaxAddback(context));
-  const standardOrItemized = input.elections.federal === "standard" ? standard(context) : federal.deduction;
+  const standardOrItemized = input.elections.federal === "standard" ? standard(context) : Math.round(federal.deduction);
   const highIncome =
     income.adjustedGrossIncome > number(p, "high-income-deduction-addback-agi-over", "USD/year")
       ? Math.round(
@@ -58,8 +65,12 @@ export const colorado: StateBaseFormula = context => {
       );
       charity = Math.round(
         excess(
-          Math.min(gifts, federal.adjustedGrossIncome * number(charitable, "cash-agi-ceiling-rate", "fraction")) -
-            federal.adjustedGrossIncome * number(p, "nonitemizer-charity-agi-floor", "fraction"),
+          cashGiftDeduction(
+            gifts,
+            Math.round(federal.adjustedGrossIncome),
+            number(charitable, "cash-agi-ceiling-rate", "fraction"),
+            number(p, "nonitemizer-charity-agi-floor", "fraction"),
+          ),
           number(p, "nonitemizer-charity-floor", "USD/year"),
         ),
       );

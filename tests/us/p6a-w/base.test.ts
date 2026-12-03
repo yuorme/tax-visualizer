@@ -166,6 +166,7 @@ test("Oregon excludes state tax before rounding eligible lines for the deduction
     { wages: [600005], gifts: 500, medical: 47911, options: { itemizedIncomeOrSalesTax: 15000 } },
     { wages: [100000], gifts: 500, mortgage: 2000.6, ownerTax: 909.6, options: { itemizedIncomeOrSalesTax: 1000 } },
     { wages: [100006], medical: 10410.6 },
+    { wages: [650600], mortgage: 3076.6, options: { itemizedIncomeOrSalesTax: 750.6 } },
   ]) {
     const input = inputFor({ jurisdiction: "US-OR", stateElection: "standard", ...facts });
     const opts = { ...facts.options, federalData: data.federal };
@@ -188,6 +189,7 @@ test("Hawaii rejects below-standard itemization through both public APIs", () =>
     { medical: 7500 },
     { medical: 7501 },
     { wages: [100007], medical: 15500.4 },
+    { wages: [100100], gifts: 8500 },
     { wages: [99999], ownerTax: 1000, options: { itemizedIncomeOrSalesTax: 5000 } },
     { ownerTax: 1000, options: { itemizedIncomeOrSalesTax: 5000 } },
     { wages: [100001], ownerTax: 1000, options: { itemizedIncomeOrSalesTax: 5000 } },
