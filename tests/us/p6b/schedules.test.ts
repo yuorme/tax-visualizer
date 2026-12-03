@@ -12,9 +12,16 @@ const originalGolden: { year: number; cases: Fixture[] } = read("golden.json");
 const round2Golden: { year: number; cases: Fixture[] } = read("round2-golden.json");
 const round3Golden: { year: number; cases: Fixture[] } = read("round3-golden.json");
 const round4Golden: { year: number; cases: Fixture[] } = read("round4-golden.json");
+const roundingGolden: { cases: Fixture[] } = read("schedule-rounding-golden.json");
 const golden = {
   year: originalGolden.year,
-  cases: [...originalGolden.cases, ...round2Golden.cases, ...round3Golden.cases, ...round4Golden.cases],
+  cases: [
+    ...originalGolden.cases,
+    ...round2Golden.cases,
+    ...round3Golden.cases,
+    ...round4Golden.cases,
+    ...roundingGolden.cases,
+  ],
 };
 for (const fixture of golden.cases) {
   test(`P6b golden: ${fixture.id}`, () => {

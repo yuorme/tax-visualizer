@@ -344,11 +344,13 @@
       "sourcePath": "data/us/2026/northeast/MA.yaml",
       "sourceSha256": "a03f40ea91ee3074ce40bf2d9d662b594f7bf499d68b491019be04dc313d83b3",
       "selection": "incomeTax.schedule",
-      "selectionSha256": "918c769919e93ccc16d06ab145d79e4e99787c8d6e727ea8f14f1a285283a3d5",
+      "upstreamSelectionSha256": "918c769919e93ccc16d06ab145d79e4e99787c8d6e727ea8f14f1a285283a3d5",
+      "selectionSha256": "2de0a07e208ad7e60908eabaf0bfb875f9d45cd8bb40a16816a19c9b77b9e559",
       "target": "2026/northeast/MA.yaml",
       "sourceIndexPath": "tests/us/p4-ne/sources.json",
       "sourceIds": [
-        "p4-ne-ma-rates-2026"
+        "p4-ne-ma-rates-2026",
+        "p6b-ma-form-1-table"
       ]
     },
     {
@@ -714,6 +716,16 @@
     "method": "Reuse only unavailable contract scaffolding, removing employeePayroll and all non-schedule payloads; DC local lines stay inapplicable as required by the production schema."
   },
   "supplements": [
+    {
+      "target": "2026/northeast/MA.yaml",
+      "upstreamCommit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "upstreamSourcePath": "data/us/2026/northeast/MA.yaml",
+      "source": "p6b-ma-form-1-table",
+      "pdfSha256": "f99acc9db3a4c83da890b7e2a26fd310f1a0ec6fa9e2744e4f975e32f64dd2cd",
+      "pages": "38",
+      "rowCount": 480,
+      "method": "Carry forward the printed zero band, inclusive upper bound and regular band width. All 480 printed taxes agree with the rounded band midpoint at the published wage rate."
+    },
     {
       "target": "2026/midwest/WI.yaml",
       "upstreamCommit": "7e6fc99f451811a43a971f822c390856815755e0",
