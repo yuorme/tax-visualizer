@@ -4,9 +4,15 @@ import type { FederalData } from "../../../data/schema.ts";
 import type { Program } from "../../federal/parameters.ts";
 
 export type CreditInput = Parameters<StateCreditCalculator>[0];
+export interface SelectedCreditUnit {
+  readonly base: Readonly<CreditInput["base"]>;
+  readonly schedule: Readonly<CreditInput["schedule"]>;
+}
 export interface CreditEnvironment {
   input: CreditInput;
   federalData?: FederalData;
+  /** All selected P6a/P6b units on one return for this candidate, when supplied by the caller. */
+  readonly selectedUnits?: readonly SelectedCreditUnit[];
   /** Statutory entitlements before liability caps, for dependent eligibility such as CA's YCTC. */
   entitlements: ReadonlyMap<string, number>;
   /** Credits actually entered on the return, after liability caps. */
