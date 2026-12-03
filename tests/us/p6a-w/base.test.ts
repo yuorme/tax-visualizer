@@ -12,8 +12,8 @@ import { itemizedAfterTaxRemoval, roundedRatio } from "../../../src/us/engine/st
 import { rules, westBaseCoverage } from "../../../src/us/engine/state/base/regions/w/index.ts";
 import { assertExpected, complete, data, type GoldenCase, inputFor } from "./helpers.ts";
 
-const cases: GoldenCase[] = ["golden.json", "itemized-golden.json"].flatMap(file =>
-  JSON.parse(fs.readFileSync(path.join(import.meta.dirname, file), "utf8")),
+const cases: (GoldenCase & { taxableIfBothStandard?: number })[] = ["golden.json", "itemized-golden.json"].flatMap(
+  file => JSON.parse(fs.readFileSync(path.join(import.meta.dirname, file), "utf8")),
 );
 const options = (c: GoldenCase) => ({ ...c.options, federalData: data.federal });
 const regional = createStateBaseCalculator(rules);
@@ -71,6 +71,20 @@ for (const c of cases) {
     assert.equal(result[0].election, input.elections.state);
     assert.deepEqual(input, before, "input is immutable");
   });
+
+  // These Oregon rounding fixtures also exercise the original household with a federal standard deduction.
+  if (c.taxableIfBothStandard !== undefined) {
+    test(`Oregon code 363 changes the winning election: ${c.id}`, () => {
+      const input = inputFor({ ...c, federalElection: "standard", stateElection: "standard" });
+      const opts = options(c);
+      const [base] = complete(calculateStateBase(input, opts));
+      assert.equal(base.taxableIncome, c.taxableIfBothStandard);
+      assert.deepEqual([...complete(stateBaseCandidates(input, opts))][0].bases, [base]);
+      const losing = inputFor({ ...c, federalElection: "standard", stateElection: "itemized" });
+      assert.equal(calculateStateBase(losing, opts).status, "incomplete");
+      assert.equal(stateBaseCandidates(losing, opts).status, "incomplete");
+    });
+  }
 }
 
 test("fixtures preserve the twelve-jurisdiction base inventory and pinned source provenance", () => {
@@ -176,8 +190,16 @@ test("independent itemization requires current federal parameters; disabled spec
   }
 });
 
-test("Oregon rejects the smaller deduction through both public APIs", () => {
+test("Oregon rejects the election with higher taxable income through both public APIs", () => {
   for (const facts of [
+    { stateElection: "itemized" as const, gifts: 1000, mortgage: 2500 },
+    { stateElection: "standard" as const, gifts: 1000, mortgage: 3411 },
+    {
+      stateElection: "standard" as const,
+      gifts: 1000,
+      mortgage: 2500,
+      federalElection: "itemized-income-tax" as const,
+    },
     { stateElection: "itemized" as const, mortgage: 2909 },
     { stateElection: "itemized" as const, gifts: 499 },
     { stateElection: "itemized" as const, gifts: 500 },
@@ -196,18 +218,19 @@ test("Oregon rejects the smaller deduction through both public APIs", () => {
 });
 
 test("Oregon excludes state tax before rounding eligible lines for the deduction election", () => {
-  for (const facts of [
-    { wages: [100000], gifts: 500, mortgage: 2910.75, options: { itemizedIncomeOrSalesTax: 1000.6 } },
-    { wages: [600005], gifts: 500, medical: 47911, options: { itemizedIncomeOrSalesTax: 15000 } },
-    { wages: [100000], gifts: 500, mortgage: 2000.6, ownerTax: 909.6, options: { itemizedIncomeOrSalesTax: 1000 } },
-    { wages: [100006], medical: 10410.6 },
-    { wages: [650600], mortgage: 3076.6, options: { itemizedIncomeOrSalesTax: 750.6 } },
+  for (const id of [
+    "OR-tax-exclusion-fractional-election",
+    "OR-medical-whole-dollar-election",
+    "OR-category-lines-round-independently",
+    "OR-medical-lines-round-independently",
+    "OR-section68-fractional-category-lines",
   ]) {
-    const input = inputFor({ jurisdiction: "US-OR", stateElection: "standard", ...facts });
-    const opts = { ...facts.options, federalData: data.federal };
+    const c = cases.find(c => c.id === id);
+    assert.ok(c, id);
+    const input = inputFor({ ...c, stateElection: "standard" });
     for (const calculate of [calculateStateBase, regional]) {
-      assert.equal(calculate(input, opts).status, "incomplete", JSON.stringify(facts));
-      assert.equal(calculate.candidates(input, opts).status, "incomplete");
+      assert.equal(calculate(input, options(c)).status, "incomplete", id);
+      assert.equal(calculate.candidates(input, options(c)).status, "incomplete", id);
     }
   }
 });
