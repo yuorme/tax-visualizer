@@ -1981,6 +1981,16 @@ incomeTax:
                   value: 48700
                   unit: USD/year
                   evidence: *a1
+                base-tax:
+                  status: available
+                  value: 2605.45
+                  unit: USD/year
+                  evidence: &mnJointBase
+                    sources: [p6b-mn-table-2026]
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: Printed joint bracket base from page 39 of the final-draft M1 instructions.
                 rate:
                   status: available
                   value: 0.068
@@ -1992,6 +2002,11 @@ incomeTax:
                   value: 193480
                   unit: USD/year
                   evidence: *a1
+                base-tax:
+                  status: available
+                  value: 12450.49
+                  unit: USD/year
+                  evidence: *mnJointBase
                 rate:
                   status: available
                   value: 0.0785
@@ -2003,6 +2018,11 @@ incomeTax:
                   value: 337930
                   unit: USD/year
                   evidence: *a1
+                base-tax:
+                  status: available
+                  value: 23789.82
+                  unit: USD/year
+                  evidence: *mnJointBase
                 rate:
                   status: available
                   value: 0.0985

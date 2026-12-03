@@ -24,7 +24,7 @@ import {
 } from "./worksheets.ts";
 
 /** Program IDs select rule shapes; jurisdiction and year never select a formula. */
-function primaryTax(p: Program, input: ScheduleInput): number | undefined {
+function primaryTax(p: Program, input: ScheduleInput, m1Return: boolean): number | undefined {
   const params = p.params;
   const income = input.base.taxableIncome;
   switch (p.program) {
@@ -56,7 +56,9 @@ function primaryTax(p: Program, input: ScheduleInput): number | undefined {
       if (cutoff !== undefined && income < cutoff) {
         return requiredTable(params["tax-table-rows"], income, input.base.filingStatus);
       }
-      return bracketTax(params.brackets, income);
+      return m1Return
+        ? round(bracketTax(params.brackets, income, "cents-on-base"))
+        : bracketTax(params.brackets, income);
     }
     case "brackets-with-published-base-tax":
       return typeof params.calculation === "string" && params.calculation.includes("whole dollars")
@@ -69,7 +71,9 @@ function primaryTax(p: Program, input: ScheduleInput): number | undefined {
     case "ca-schedule-single":
     case "ca-schedule-head-of-household":
     case "ca-schedule-married-filing-jointly":
-      return income > number(params["use-only-above"]) ? round(bracketTax(params.brackets, income, true)) : undefined;
+      return income > number(params["use-only-above"])
+        ? round(bracketTax(params.brackets, income, "cents-on-excess"))
+        : undefined;
     case "ca-published-tax-table": {
       if (income === 0) return number(params["zero-taxable-income-tax"]);
       const last = rows(params.rows).at(-1);
@@ -100,7 +104,7 @@ function primaryTax(p: Program, input: ScheduleInput): number | undefined {
       return bracketTax(params.brackets, income);
     case "de-resident-schedule-v1": {
       const taxable = income < number(params["table-below"]) ? midpoint(income, number(params["table-bin"])) : income;
-      return round(bracketTax(params.brackets, taxable, true));
+      return round(bracketTax(params.brackets, taxable, "cents-on-excess"));
     }
     case "dc-resident-schedule-v1":
       return income <= number(params["table-through"])
@@ -135,6 +139,15 @@ function calculate(input: ScheduleInput): StateScheduleTax {
     throw new ScheduleGap("State tax base must contain finite, nonnegative taxable income and finite AGI");
   }
   const programs = set.programs.filter(p => p.filingStatuses.includes(input.base.filingStatus));
+  // The Midwest collector originally filed M1MT with credits. Run either data layout here exactly once.
+  const credits = input.data.incomeTax.credits;
+  if (credits.status === "available" && !programs.some(p => p.program === "mn-alternative-minimum-tax")) {
+    for (const p of credits.programs) {
+      if (p.program === "mn-alternative-minimum-tax" && p.filingStatuses.includes(input.base.filingStatus))
+        programs.push({ ...p, stage: "state-schedule" });
+    }
+  }
+  const m1Return = programs.some(p => p.program === "mn-alternative-minimum-tax");
   if (!programs.length) throw new ScheduleGap("No schedule covers the state filing status");
   const begin = `${input.data.year}-01-01`;
   const end = `${input.data.year}-12-31`;
@@ -156,6 +169,7 @@ function calculate(input: ScheduleInput): StateScheduleTax {
     try {
       switch (p.program) {
         case "ca-alternative-minimum-tax":
+        case "mn-alternative-minimum-tax":
         case "co-alternative-minimum-tax":
         case "ct-alternative-minimum":
         case "alternate-net-income-tax":
@@ -220,7 +234,7 @@ function calculate(input: ScheduleInput): StateScheduleTax {
           }
           break;
         default: {
-          const amount = primaryTax(p, input);
+          const amount = primaryTax(p, input, m1Return);
           if (amount === undefined) continue;
           // P6a owns the income measure, filing-status threshold and its inclusive/exclusive boundary.
           result.scheduleTax = input.base.returnLines.belowFilingThreshold === 1 ? 0 : amount;
@@ -259,7 +273,7 @@ function calculate(input: ScheduleInput): StateScheduleTax {
         lines[`${p.id}-income`] = tax.income;
         lines[`${p.id}-exemption`] = tax.exemption;
         lines[`${p.id}-tentative`] = tax.tentative;
-        // CO nonrefundable credits and CT property-tax credits can offset their AMT; CA credits cannot.
+        // Only California protects this surcharge from nonrefundable credits.
         const protectedTax = p.program === "ca-alternative-minimum-tax" ? tax.additional : 0;
         lines.creditsCannotOffsetSurcharges = (lines.creditsCannotOffsetSurcharges ?? 0) + protectedTax;
       }

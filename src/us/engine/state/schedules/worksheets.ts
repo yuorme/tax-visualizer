@@ -1,5 +1,6 @@
 import type { StateContext, StateTaxBase } from "../../../contracts/stages.ts";
 import { arkansasLowIncomeTax } from "./arkansas.ts";
+import { minnesotaMinimumTax } from "./minnesota.ts";
 import {
   bracketTax,
   fields,
@@ -204,6 +205,8 @@ function coloradoDuplicateAdditions(input: ScheduleInput, federalIncome: number)
 export function minimumTax(p: Program, input: ScheduleInput, regular: number) {
   const params = p.params;
   const lines = input.base.returnLines;
+  if (p.program === "mn-alternative-minimum-tax")
+    return minnesotaMinimumTax(input, params, returnLine(lines, "federalAdjustedGrossIncome"), regular);
   if (p.program === "co-alternative-minimum-tax") {
     const federalIncome = returnLine(lines, "federalAlternativeMinimumTaxableIncome");
     const exemption = returnLine(lines, "federalAmtExemption");

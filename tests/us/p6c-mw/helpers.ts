@@ -60,6 +60,7 @@ interface FixtureInputs {
   medical?: number;
   recapture?: number;
   surcharge?: number;
+  m1mtLine29?: number;
 }
 export type Fixture = FixtureInputs & ({ expected: Record<string, number>; net: number } | { gap: string });
 
@@ -155,6 +156,9 @@ export function input(fixture: Fixture): CreditInput {
   const column = fixture.spouseColumn === undefined ? undefined : scenario.filingUnit.adults[fixture.spouseColumn];
   if (fixture.spouseColumn !== undefined) assert.ok(column, fixture.id);
   const unitId = column ? `state-unit:${column.id}` : "return";
+  // A supplied M1MT line 29 accompanies a whole-dollar M1 line 10.
+  const regular = fixture.m1mtLine29 === undefined ? fixture.tax : Math.round(fixture.tax);
+  const surcharges = (fixture.surcharge ?? 0) + (fixture.m1mtLine29 ?? 0);
   return {
     filingUnit: scenario.filingUnit,
     workers,
@@ -185,11 +189,14 @@ export function input(fixture: Fixture): CreditInput {
     },
     schedule: {
       unitId,
-      scheduleTax: fixture.tax,
+      scheduleTax: regular,
       recapture: fixture.recapture ?? 0,
-      surcharges: fixture.surcharge ?? 0,
-      taxBeforeCredits: fixture.tax + (fixture.recapture ?? 0) + (fixture.surcharge ?? 0),
-      returnLines: { upstreamLine: 123 },
+      surcharges,
+      taxBeforeCredits: regular + (fixture.recapture ?? 0) + surcharges,
+      returnLines: {
+        upstreamLine: 123,
+        ...(fixture.m1mtLine29 !== undefined && { "mn-minimum-tax": fixture.m1mtLine29 }),
+      },
     },
     federal: { pass: "final", lines: federal },
   };
