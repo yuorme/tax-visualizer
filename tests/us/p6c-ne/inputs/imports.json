@@ -48,13 +48,6 @@
       "sourcePath": "data/us/2026/northeast/RI.yaml",
       "sourceSha256": "2bbf89c9922199fa8fc267c53f994ce862e420b3cf5acb763022fcde057b554a",
       "selectionSha256": "2c19ff232696577fd769fe8da20b5689f8f5876bcebbc84275756cfbaad17255"
-    },
-    {
-      "code": "VT",
-      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
-      "sourcePath": "data/us/2026/northeast/VT.yaml",
-      "sourceSha256": "e592b8ec953097e124152b1d521a21c9a66d68e37f4a587c026d2bdcbdd70c47",
-      "selectionSha256": "668bdbd432539722a61f9bc8488c0abe1f579926f237524f321b4e9b6fb5d3f9"
     }
   ],
   "federal": {
@@ -89,7 +82,8 @@
       "code": "MA",
       "id": "ma-child-family",
       "fields": [
-        "child-residence-minimum-months"
+        "child-residence-minimum-months",
+        "birth-year-age"
       ]
     },
     {
@@ -124,7 +118,9 @@
       "code": "NH",
       "id": "nh-low-moderate-property-relief",
       "fields": [
-        "refundable"
+        "refundable",
+        "adult-age-from",
+        "household-minimum-adults"
       ]
     },
     {
@@ -142,28 +138,23 @@
       "fields": [
         "refundable"
       ]
+    }
+  ],
+  "evidenceSupplements": [
+    {
+      "code": "CT",
+      "id": "ct-property-tax-credit",
+      "source": "p6c-ne-r1-ct-form"
     },
     {
-      "code": "VT",
-      "id": "vt-child-credit",
-      "fields": [
-        "child-residence-minimum-months"
-      ]
+      "code": "ME",
+      "id": "me-earned-income",
+      "source": "p6c-ne-r1-me-eitc-law"
     },
     {
-      "code": "VT",
-      "id": "vt-owner-property-credit",
-      "fields": [
-        "refundable"
-      ]
-    },
-    {
-      "code": "VT",
-      "id": "vt-renter-credit",
-      "fields": [
-        "refundable",
-        "minimum-rental-months"
-      ]
+      "code": "NJ",
+      "id": "nj-earned-income",
+      "source": "p6c-ne-r1-nj-eitc"
     }
   ]
 }

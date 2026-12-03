@@ -47,6 +47,9 @@ export interface Fixture {
   tenure?: "owner" | "renter";
   months?: number;
   annualRent?: number;
+  rentBasis?: SharedHouseholdQuantities["rentBasis"];
+  annualRentDefault?: boolean;
+  monthsDefault?: boolean;
   ownerTax?: number;
   homeValue?: number;
   charity?: number;
@@ -111,7 +114,7 @@ export function input(fixture: Fixture): CreditInput {
     homeValue: entry(fixture.homeValue ?? 80000, "USD"),
     monthlyQualifyingRent: entry((fixture.annualRent ?? 0) / (fixture.months ?? 12), "USD/month"),
     qualifyingRentMonths: entry(fixture.months ?? 12, "months"),
-    rentBasis: "actual-qualifying-rent",
+    rentBasis: fixture.rentBasis ?? "actual-qualifying-rent",
     annualMiles: entry(0, "miles/year"),
     litresPer100Km: entry(0, "L/100km"),
     annualGasolineUsGallons: { status: "complete", value: 0 },
@@ -123,6 +126,22 @@ export function input(fixture: Fixture): CreditInput {
   const original = data.jurisdictions.find(j => j.jurisdiction === fixture.jurisdiction);
   assert.ok(original);
   const jurisdiction = structuredClone(original);
+  const defaultEvidence = {
+    sources: ["p4-ne-me-fairness-2025"],
+    vintage: "2026",
+    basis: "derived" as const,
+    estimated: true,
+    derivation:
+      "Test monthly qualifying rent multiplied by default qualifying months; rent basis remains independent of provenance.",
+  };
+  if (fixture.monthsDefault)
+    quantities.qualifyingRentMonths = {
+      status: "available",
+      value: fixture.months ?? 12,
+      unit: "months",
+      origin: "Default",
+      evidence: defaultEvidence,
+    };
   if (fixture.programs) {
     for (const collection of [jurisdiction.incomeTax.credits]) {
       assert.equal(collection.status, "available");
@@ -164,7 +183,15 @@ export function input(fixture: Fixture): CreditInput {
       cityEffectivePercentOfGross: entry(0, "percent"),
       annualOwnerTax: entry(fixture.ownerTax ?? 0, "USD/year"),
       propertyReliefAlreadyIncluded: fixture.reliefIncluded ?? true,
-      annualQualifyingRent: entry(fixture.annualRent ?? 0, "USD/year"),
+      annualQualifyingRent: fixture.annualRentDefault
+        ? {
+            status: "available",
+            value: fixture.annualRent ?? 0,
+            unit: "USD/year",
+            origin: "Default",
+            evidence: defaultEvidence,
+          }
+        : entry(fixture.annualRent ?? 0, "USD/year"),
     },
     base: {
       unitId: "return",

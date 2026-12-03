@@ -1,5 +1,4 @@
 import {
-  amount,
   CoverageError,
   federalEitc,
   federalEitcCredit,
@@ -11,8 +10,15 @@ import {
   regularLiability,
   rows,
 } from "../../shared.ts";
-import type { CreditRegistry } from "../../types.ts";
-import { claimed, extendedEitc, residentChild, statusSuffix } from "./common.ts";
+import type { CreditComponentDefinition, CreditRegistry } from "../../types.ts";
+import { ageOnlyEitc, claimed, extendedEitc, statusSuffix } from "./common.ts";
+
+/** State forms enter the shared percentage result in whole dollars; RI retains its existing cent precision. */
+const wholeDollarFederalEitc: CreditComponentDefinition = {
+  order: 100,
+  scope: "filing-unit",
+  calculate: (environment, program) => ({ amount: Math.round(federalEitc(environment, program.params)) }),
+};
 
 export const incomeCredits: CreditRegistry = {
   "ct-personal-tax-credit": {
@@ -40,7 +46,7 @@ export const incomeCredits: CreditRegistry = {
       amount:
         federalLines(environment.input).earnedIncomeCredit > 0
           ? Math.round(federalEitc(environment, params)) +
-            (qualifyingChildren(environment.input).length
+            (qualifyingChildren(environment.input).some(child => child.eligibleSsn)
               ? number(params, "additional-with-one-or-more-qualifying-child", "USD/year")
               : 0)
           : 0,
@@ -74,7 +80,7 @@ export const incomeCredits: CreditRegistry = {
       };
     },
   },
-  "ma-earned-income": federalEitcCredit,
+  "ma-earned-income": wholeDollarFederalEitc,
   "ma-child-family": {
     order: 110,
     scope: "filing-unit",
@@ -86,7 +92,8 @@ export const incomeCredits: CreditRegistry = {
               d =>
                 claimed(d) &&
                 d.age < number(params, "child-age-under", "years") &&
-                d.monthsInHome >= number(params, "child-residence-minimum-months", "months"),
+                (d.monthsInHome >= number(params, "child-residence-minimum-months", "months") ||
+                  d.age === number(params, "birth-year-age", "years")),
             ).length * number(params, "per-qualifying-person", "USD/year"),
     }),
   },
@@ -95,7 +102,7 @@ export const incomeCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: (environment, { params }) => ({
       amount: Math.round(
-        extendedEitc(environment, params, { adultItin: true, expandedAge: true }) *
+        extendedEitc(environment, params, { adultItin: true, childItin: true, expandedAge: true }) *
           percentage(
             params,
             qualifyingChildren(environment.input).length
@@ -152,9 +159,7 @@ export const incomeCredits: CreditRegistry = {
     order: 100,
     scope: "filing-unit",
     calculate: (environment, { params }) => ({
-      amount: Math.round(
-        extendedEitc(environment, params, { expandedAge: true }) * percentage(params, "federal-credit-percent"),
-      ),
+      amount: Math.round(ageOnlyEitc(environment, params) * percentage(params, "federal-credit-percent")),
     }),
   },
   "nj-child-credit": {
@@ -169,11 +174,7 @@ export const incomeCredits: CreditRegistry = {
       );
       if (!band) throw new CoverageError("credit-bands-through", "Missing child credit band");
       const children = input.filingUnit.dependents.filter(
-        d =>
-          claimed(d) &&
-          d.relationship !== "other" &&
-          d.relationship !== "sibling" &&
-          d.age <= number(params, "age-at-most", "years"),
+        d => claimed(d) && d.age <= number(params, "age-at-most", "years"),
       );
       return { amount: children.length * number(band, "credit", "USD/year") };
     },
@@ -205,60 +206,6 @@ export const incomeCredits: CreditRegistry = {
       };
     },
   },
-  "pa-working-pennsylvanians": federalEitcCredit,
+  "pa-working-pennsylvanians": wholeDollarFederalEitc,
   "ri-earned-income": federalEitcCredit,
-  "vt-child-credit": {
-    order: 110,
-    scope: "filing-unit",
-    calculate: ({ input }, { params }) => {
-      const children = input.filingUnit.dependents.filter(
-        d => residentChild(d, params) && d.age <= number(params, "age-at-most", "years"),
-      ).length;
-      const steps = Math.ceil(
-        Math.max(
-          0,
-          Math.round(federalLines(input).adjustedGrossIncome) - number(params, "phaseout-start", "USD/year"),
-        ) / positive(params, "phaseout-step", "USD/year"),
-      );
-      return {
-        amount:
-          children *
-          Math.max(
-            0,
-            number(params, "per-child", "USD/year") -
-              steps * number(params, "reduction-per-step-per-child", "USD/year"),
-          ),
-      };
-    },
-  },
-  "vt-earned-income": {
-    order: 100,
-    scope: "filing-unit",
-    calculate: (environment, { params }) => ({
-      amount: Math.round(
-        extendedEitc(environment, params, { adultItin: true, childItin: true }) *
-          percentage(
-            params,
-            qualifyingChildren(environment.input).length
-              ? "federal-credit-percent-with-children"
-              : "federal-credit-percent-without-children",
-          ),
-      ),
-    }),
-  },
-  "vt-general-charitable-credit": {
-    order: 20,
-    scope: "filing-unit",
-    calculate: ({ input }, { params }) => ({
-      amount: Math.min(
-        number(params, "credit-cap", "USD/year"),
-        Math.round(
-          Math.min(
-            Math.round(amount(input.quantities.annualCharitableGifts, "quantities.annualCharitableGifts")),
-            number(params, "eligible-gift-cap", "USD/year"),
-          ) * percentage(params, "rate"),
-        ),
-      ),
-    }),
-  },
 };

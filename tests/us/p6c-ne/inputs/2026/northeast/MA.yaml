@@ -206,6 +206,18 @@ incomeTax:
               derivation: "Ordinary-household month approximation: more than half a twelve-month year requires seven whole
                 residence months. No birth/death, temporary-absence or noncustodial-release exception is
                 inferred."
+          birth-year-age:
+            status: available
+            value: 0
+            unit: years
+            evidence:
+              sources:
+                - p6c-ne-r1-irs-residence
+              vintage: current statute/instructions
+              basis: derived
+              estimated: true
+              derivation: With integer age at year end, a child born during the tax year is age zero. Qualification flags
+                attest the otherwise unrepresented since-birth residence facts.
       - id: ma-dependent-care-replaced
         program: ma-dependent-care-replaced
         stage: state-credit

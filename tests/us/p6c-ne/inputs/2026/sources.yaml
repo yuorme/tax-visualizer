@@ -287,48 +287,6 @@ p4-ne-fix-ri-lead-draft2026:
   url: https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/2026%20RI-6238_bd.pdf
   retrievedOn: 2026-12-02
   publicationStatus: draft
-p4-ne-fix-vt-care-law:
-  label: 32 V.S.A. § 5828c. Child and dependent care credit
-  publisher: Vermont Legislature
-  vintage: 2026 law/guidance in force
-  url: https://legislature.vermont.gov/statutes/section/32/151/05828c
-  retrievedOn: 2026-12-02
-  publicationStatus: final
-p4-ne-fix-vt-county-pop:
-  label: Census 2025 county population estimates, Vermont rows
-  publisher: US Census Bureau
-  vintage: "2025"
-  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
-  retrievedOn: 2026-12-02
-  publicationStatus: final
-p4-ne-fix-vt-credits-full:
-  label: Vermont individual tax credit inventory including secondary accordion region
-  publisher: Vermont Department of Taxes
-  vintage: 2026 law/guidance in force
-  url: https://tax.vermont.gov/individuals/personal-income-tax/tax-credits
-  retrievedOn: 2026-12-02
-  publicationStatus: final
-p4-ne-fix-vt-renter-awards:
-  label: Calculator and Credit Amounts
-  publisher: Vermont Department of Taxes
-  vintage: 2025 claims filed2026
-  url: https://tax.vermont.gov/individuals/renter-credit/calculator-and-credit-amounts
-  retrievedOn: 2026-12-02
-  publicationStatus: final
-p4-ne-fix-vt-renter-limits:
-  label: Income Eligibility Limits
-  publisher: Vermont Department of Taxes
-  vintage: 2025 claims filed2026
-  url: https://tax.vermont.gov/individuals/renter-credit/income-eligibility-limits
-  retrievedOn: 2026-12-02
-  publicationStatus: final
-p4-ne-fix-vt-veteran-law:
-  label: 32 V.S.A. § 5830g. Vermont veteran tax credit
-  publisher: Vermont Legislature
-  vintage: 2026 law/guidance in force
-  url: https://legislature.vermont.gov/statutes/section/32/151/05830g
-  retrievedOn: 2026-12-02
-  publicationStatus: final
 p4-ne-ma-child:
   label: "Technical Information Release TIR 24-4: Provisions in the 2023 Tax Relief Legislation"
   publisher: Massachusetts Department of Revenue
@@ -469,53 +427,45 @@ p4-ne-ri-income-law:
   url: https://webserver.rilegislature.gov/Statutes/TITLE44/44-30/44-I/44-30-2.6.htm
   retrievedOn: 2026-12-02
   publicationStatus: final
-p4-ne-vt-child-law:
-  label: 32 V.S.A. § 5830f. Vermont child tax credit
-  publisher: Vermont General Assembly
-  vintage: current statute
-  url: https://legislature.vermont.gov/statutes/section/32/151/05830f
-  retrievedOn: 2026-12-02
+p6c-ne-r1-ct-form:
+  label: CT-1040 Schedule 3, whole-dollar reduction before subtraction
+  publisher: Connecticut Department of Revenue Services
+  url: https://portal.ct.gov/-/media/drs/forms/2025/income/ct-1040_1225.pdf
+  vintage: 2025 form carried to 2026
+  retrievedOn: 2026-12-03
   publicationStatus: final
-p4-ne-vt-eitc-law:
-  label: 32 V.S.A. § 5828b. Earned income tax credit
-  publisher: Vermont General Assembly
-  vintage: current statute
-  url: https://legislature.vermont.gov/statutes/section/32/151/05828b
-  retrievedOn: 2026-12-02
-  publicationStatus: final
-p4-ne-vt-housing-law:
-  label: 32 V.S.A. § 6066. Computation of property tax credit and renter credit [Effective until contingency
-    met; see also 32 V.S.A. chapter 154 effective July 1, 2029 if contingency met, set out below]
-  publisher: Vermont General Assembly
-  vintage: current statute
-  url: https://legislature.vermont.gov/statutes/section/32/154/06066
-  retrievedOn: 2026-12-02
-  publicationStatus: final
-p4-ne-vt-income-2025:
-  label: 2025 Form IN-111 Instructions
-  publisher: Vermont Department of Taxes
+p6c-ne-r1-irs-residence:
+  label: Dependent residence and birth-year exception
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/publications/p501
   vintage: "2025"
-  url: https://tax.vermont.gov/sites/tax/files/documents/IN-111-Instr-2025.pdf
-  retrievedOn: 2026-12-02
+  retrievedOn: 2026-12-03
   publicationStatus: final
-p4-ne-vt-income-law:
-  label: 32 V.S.A. § 5822. Tax on income of individuals, trusts, and estates
-  publisher: Vermont General Assembly
+p6c-ne-r1-me-eitc-law:
+  label: 36 MRS 5219-S(7), timely child and adult ITINs
+  publisher: Maine Legislature
+  url: https://legislature.maine.gov/statutes/36/title36sec5219-S.html
   vintage: current statute
-  url: https://legislature.vermont.gov/statutes/section/32/151/05822
-  retrievedOn: 2026-12-02
+  retrievedOn: 2026-12-03
   publicationStatus: final
-p4-ne-vt-legislation-pdf-2026:
-  label: 2026 Legislative Highlights
-  publisher: Vermont Department of Taxes
-  vintage: "2026"
-  url: https://tax.vermont.gov/sites/tax/files/documents/2026%20Legislative%20Highlights.pdf
-  retrievedOn: 2026-12-02
+p6c-ne-r1-nh-adult:
+  label: RSA 21:44, statutory adult definition
+  publisher: New Hampshire General Court
+  url: https://gc.nh.gov/rsa/html/I/21/21-44.htm
+  vintage: current statute
+  retrievedOn: 2026-12-03
   publicationStatus: final
-p4-ne-vt-symposium-2026:
-  label: PowerPoint Presentation
-  publisher: Vermont Department of Taxes
-  vintage: "2026"
-  url: https://tax.vermont.gov/sites/tax/files/documents/2026%20Fall%20Symposium%20-%20All%20Slides%20w%20alt%20text.pdf
-  retrievedOn: 2026-12-02
+p6c-ne-r1-nh-household:
+  label: RSA 198:56, two-adult household definition
+  publisher: New Hampshire General Court
+  url: https://gc.nh.gov/rsa/html/XV/198/198-56.htm
+  vintage: current statute
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p6c-ne-r1-nj-eitc:
+  label: NJ age-only EITC fixed amount and ordinary federal-match route
+  publisher: New Jersey Division of Taxation
+  url: https://www.nj.gov/treasury/taxation/eitc/knoweitc.shtml
+  vintage: 2025 instructions; current age-only rule
+  retrievedOn: 2026-12-03
   publicationStatus: final

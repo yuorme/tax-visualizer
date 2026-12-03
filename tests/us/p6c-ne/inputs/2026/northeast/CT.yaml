@@ -3670,6 +3670,7 @@ housingCredits:
       evidence:
         sources:
           - p4-ne-ct-resident-2025
+          - p6c-ne-r1-ct-form
         vintage: "2025"
         basis: carry-forward
         estimated: true

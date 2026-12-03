@@ -1,40 +1,45 @@
 # P6c Northeast state credits — issue #465
 
 Coder: Codex `gpt-6.1-sol`, effort `xhigh`; Normal dispatch. Tax year **2026 only**.
+These fixes address [Astra's high review of 71db29c](https://github.com/yuorme/tax-visualizer/pull/486#issuecomment-7367264932).
+No finding is disputed. Only `regions/ne/`, `tests/us/p6c-ne/` and this note change. No shared file changes.
 
-This extension registers CT, MA, ME, NH, NJ, PA, RI and VT. NY remains in the pilot. Changes stay in
-`src/us/engine/state/credits/regions/ne/`, `tests/us/p6c-ne/` and this note. No production data, shared
-credit formula, contract, UI or existing golden is changed. Refunds can produce negative state income tax.
-The coverage declarations include the explicit conditional gaps below; they do not promise every owner award.
+## Final scope and integration
 
-## Inventory, eligibility and ordering
+This extension registers **CT, MA, ME, NH, NJ, PA and RI**. NY remains in the pilot. The inventories contain
+23 active entries mapped to 18 formulas and 26 disabled entries. Formula order is independent of YAML order.
+Filing-unit refunds go to the first adult's state unit once; CT personal/property, MA low-income, NJ property
+and PA forgiveness operate on applicable state returns. Negative state income tax represents a net refund.
 
-Each collected program ID is either implemented below or explicitly excluded in the second table.
-The four CT personal entries share one formula and retain their collected filing-status suffixes.
-Formula order is independent of the order of YAML entries. Filing-unit awards go to the first adult's
-state unit once; CT personal/property credits, MA low-income credits, NJ property credits and PA forgiveness
-operate on each applicable state return. PA forgiveness uses combined married eligibility income even on
-separate state returns. Nonrefundable offsets are capped by the production credit pipeline.
-
-| State | Implemented program IDs and statutory sequence |
+| State | Active program IDs |
 | --- | --- |
 | CT | `ct-personal-tax-credit` (four `ct-personal-credit-*` entries), `ct-property-tax-credit`, `ct-earned-income` |
 | MA | `ma-low-income`, `ma-earned-income`, `ma-child-family` |
 | ME | `me-earned-income`, `me-dependent-credit`, `me-sales-fairness` (three status entries), `me-property-fairness` |
 | NH | `nh-low-moderate-property-relief`: known zero or explicit missing-town-facts result |
 | NJ | `nj-earned-income`, `nj-child-credit`, `nj-property-tax-election`, `nj-anchor-prior-year-proxy` |
-| PA | `pa-tax-forgiveness`, `pa-working-pennsylvanians` |
+| PA | `pa-tax-forgiveness`, `pa-working-pennsylvanians`, subject to #489 below |
 | RI | `ri-earned-income` |
-| VT | `vt-general-charitable-credit`, `vt-earned-income`, `vt-child-credit`, owner/renter alternatives below |
 
-MA, PA and RI reuse `federalEitcCredit`. ME/NJ/VT reuse P5's federal EITC lookup for their statutory
-extensions rather than inventing federal amounts. ME expands adult ITIN and childless age eligibility;
-NJ expands childless age eligibility without granting ITIN eligibility; VT permits adult and child ITINs.
-ME retains children's supplied SSN facts. Childless eligibility can come from either joint adult.
-CT adds its child supplement once only when eligible for federal EITC. State rules do not treat a zero
-federal award as entitlement to CT's supplement. Shared percentage credits retain the shared precision policy.
+**All Vermont credit work moves to [#488](https://github.com/yuorme/tax-visualizer/issues/488).** Its child,
+EITC, charitable, owner and renter rules, input projection, sources and 40 goldens are removed here. There is
+no VT credit registration or declared coverage. Everything remains recoverable from **71db29c**. Restoring
+it requires refreshed 2026 HUD renter figures plus the review's owner-income, newborn/ITIN, cap and charitable
+corrections. The five disabled Vermont inventory entries move with that inventory too.
 
-| State | Excluded collected IDs; reason |
+**PA incoming-liability rounding remains a known limitation under
+[#489](https://github.com/yuorme/tax-visualizer/issues/489).** At wages 6,531, `6531×.0307=200.5017`;
+PA requires tax 201 before Schedule SP's 90%, then `round(201×.90)=181` forgiveness. The current P6b output
+instead leads to `round(200.5017×.90)=180`. The orchestrator expressly deferred this shared P6b change.
+No expectation is changed to bless that discrepancy. All other PA behavior remains in this PR.
+
+**NJ #477 handoff:** import `newJerseyPropertyCredit(input, program)` for Worksheet H's eligible credit
+candidate. Compare deduction savings after P6a/P6b, then set `base.returnLines.propertyTaxCreditElected`
+to `1` for credit or `0` for deduction. Deduct property tax only in the deduction candidate's base. Rerun
+credits for each candidate: NJ child bands use **taxable income**, whereas property eligibility uses
+**gross NJ income**. Eligible returns without the marker are incomplete; no double benefit is granted.
+
+| State | Disabled IDs and reason |
 | --- | --- |
 | CT | `ct-dependent-care-inventory`, `ct-stillbirth-credit`, `ct-prior-minimum-tax-credit`, `ct-family-child-care-home-owner`: no care expenses, qualifying stillbirth, prior AMT carryover or licensed business |
 | CT | `ct-senior-disabled-homeowner`, `ct-senior-disabled-renter`: senior/disability/survivor relief outside ordinary working-adult scope |
@@ -47,171 +52,148 @@ federal award as entitlement to CT's supplement. Shared percentage credits retai
 | NJ | `nj-child-dependent-care`, `nj-wounded-warrior-caregiver`, `nj-senior-property-programs`: no care or narrow-population facts |
 | PA | `pa-child-dependent-care`: no care expenses; `pa-property-tax-rent-rebate`: age/disability/widow eligibility outside ordinary scope |
 | RI | `ri-child-dependent-care`, `ri-elderly-disabled-property`, `ri-residential-lead-credit`: no care, age/disability or certified improvement facts |
-| VT | `vt-dependent-care`, `vt-elderly-disabled`, `vt-veteran`, `vt-education-savings`, `vt-farm-income-averaging`: no care, special status, plan contributions or farm income |
 
-These entries retain the collector's disabled flags and parameters. Tests reconcile the entire inventory;
-none becomes an unrecognized active program. This follows the decisions in
-[#425](https://github.com/yuorme/tax-visualizer/issues/425), including its corrected collection-only scope.
+Disabled parameters remain under the decisions in [#425](https://github.com/yuorme/tax-visualizer/issues/425).
+Tests reconcile every surviving program ID. They do not silently treat unknown active programs as zero.
 
-## Pinned inputs and integration requirements
+## Inputs and collector follow-ups
 
-The eight credit/housing subtrees come from collector PR #444, commit
-`b1733b40d325f2fa014f07a9046c434ed817e248`, paths `data/us/2026/northeast/{CT,MA,ME,NH,NJ,PA,RI,VT}.yaml`.
-Only those collections are copied; unrelated required loader fields are explicitly missing scaffolding.
-`inputs/imports.json` records each source path, full commit, original SHA-256 and semantic selection hash.
-Source records come from that commit's `tests/us/p4-ne/sources.json`. The national fixture is the existing
-P6c projection of `data/us/2026/federal.yaml` at `d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97`, selecting
-only retirement deferrals, Section 125, EITC/table layout and the wage-default inputs used here.
-Its semantic selection hash is also verified. All fixtures use production `loadYear`, including source references.
-No upstream git refs are required to run the committed tests.
+The seven credit/housing subtrees are pinned to collector PR #444, commit
+`b1733b40d325f2fa014f07a9046c434ed817e248`, paths `data/us/2026/northeast/{CT,MA,ME,NH,NJ,PA,RI}.yaml`.
+`inputs/imports.json` records source paths, full commits, original SHA-256 and semantic selection hashes.
+Unused loader fields are missing scaffolding. Publisher records come from that commit's
+`tests/us/p4-ne/sources.json`, with the expressly declared review-fix references added.
+The national projection retains retirement deferrals, Section 125, EITC/table layout and used wage defaults
+from `data/us/2026/federal.yaml` at `d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97`.
+Production `loadYear` validates every projection and source reference; tests require no upstream git objects.
 
-The projection makes these **declared supplements**, preserving every original selected field/value:
+Original selected fields remain unchanged apart from declared additions. The hash test removes only those
+manifest-listed parameter/source additions before comparing selections. Production integration needs:
 
-- Refundability: false for `ma-low-income`; true for NH relief, NJ election/ANCHOR and both VT housing programs.
-  The official program descriptions/forms establish refundable payments or liability-only relief.
-- ME sales dependent-column minima: single `[0]`, head `[0,2,3]`, joint `[0,1,2]`, exposing the table headings
-  already collected as text. ME property's higher head-of-household base starts at two dependents.
-- NJ election filing thresholds: single/separate 10,000; joint/head 20,000, from NJ-1040 line 29 and
-  [property-credit eligibility](https://www.nj.gov/treasury/taxation/njit35.shtml).
-- MA/VT ordinary resident-child tests use seven calendar months to express more than half a year;
-  this derived approximation is marked estimated with its calculation. VT renter minimum is six months.
-  The sources and limitations of these month tests are below.
+- Refundability: false for MA low-income; true for NH relief and NJ property/ANCHOR.
+- ME sales dependent-column minima `[0]`, `[0,2,3]`, `[0,1,2]` for single/head/joint; two dependents for
+  the higher head property base. These expose already collected table headings numerically.
+- NJ property filing thresholds 10,000 single/separate and 20,000 joint/head.
+- MA ordinary residence minimum seven whole months, with an explicit age-zero birth-year exception.
+  Both representations are derived/estimated with their calculation and qualification assumptions.
+- NH adult age 18 and household minimum two adults, sourced to RSA 21:44 and 198:56.
 
-Collectors must carry these numeric/boolean fields before production integration; formulas do not embed
-amounts or ages and will report missing parameters instead of guessing. The manifest names every supplement;
-the hash test removes only those fields before verifying the copied selections. No shared-rule change is needed.
+Review evidence adds CT Schedule 3, ME's timely-child-ITIN law and NJ's age-only rule. The collector's old
+text excluding ME subsidized rent and requiring hypothetical NJ age-only EITC also needs correction.
+Preserved collector text does not override the official rules below. Amounts and ages remain in data.
 
-**NJ #477 plug-in:** import `newJerseyPropertyCredit(input, program)` from the NE module for Worksheet H's
-eligible credit amount. It returns the ordinary 50 (25 on a same-home separate return), or zero for insufficient
-gross income/no qualifying tax paid. Compare the candidate tax savings after P6a/P6b, then set the selected
-base's `returnLines.propertyTaxCreditElected` to `1` for credit or `0` for deduction. Apply the deduction only
-in its candidate's base. The registry refuses an eligible return without that explicit decision; it never
-automatically grants both. NJ child-credit bands read the candidate's resulting **taxable income**, so #477
-must rerun credits for each candidate. That can change the optimal election too.
+## Independent corrections and golden mapping
 
-## Ordinary-household assumptions and genuine limits
+Official sources were checked on 2026-12-03 UTC. Expected values come from form/statute calculations,
+never engine snapshots. Synthetic upstream awards/taxes isolate P6c rather than asserting full returns.
+Unchanged baseline reasoning remains in the
+[71db29c note](https://github.com/yuorme/tax-visualizer/blob/71db29c/docs/verification/2026/us/p6c-ne.md);
+its Vermont sections and superseded ME rent/child-ID, MA residence and NJ age-only claims do not apply here.
 
-Adults are not claimed dependents, blind or disabled. There are no other household members, prior disallowances,
-credit carryovers, nonwage receipts, foreign income or business-use portions of the home. Federal qualification
-flags supply unrepresented support, student/disability and relationship tests; `childTaxCreditQualifyingChild`
-or `otherDependentCreditEligible` establishes a claimed dependent. PA excludes sibling/unrelated dependents
-from its child allowance but includes federally claimed adult children, foster children and descendants.
+- **CT child ID and rounding:** [DRS qualifying-child rules](https://portal.ct.gov/DRS/CT---EITC/CT-EITC-Information/CT-Earned-Income-Tax-Credit)
+  require an eligible child SSN. Federal childless award 664 with an otherwise qualifying ITIN child gives
+  `round(664×.40)=266`, without the 250 supplement. A supplied 664 with an eligible-SSN child gives 516.
+  Birth-year cases exercise both ID branches. Existing federal-1,000 cases remain 400/650.
+  [CT-1040 Schedule 3](https://portal.ct.gov/-/media/drs/forms/2025/income/ct-1040_1225.pdf) rounds line 67
+  before line 68 subtraction: paid tax 110, reduction `round(110×.15)=17`, credit **93**. Liability 90
+  then caps the applied amount at 90. `r1-ct-*` catches percentage rounding and the state-AGI measure.
+- **ME child ITIN:** [36 MRS 5219-S(7)](https://legislature.maine.gov/statutes/36/title36sec5219-S.html)
+  substitutes timely ITINs for both filer/spouse and qualifying-child SSNs. Reuse P5's national table with
+  only permitted ID facts changed. The 2026 one-child plateau is 4,427, so `round(4427×.25)=1107` at
+  20,000, including child-only ITIN and newborn cases. Childless age eligibility remains 18, giving 332
+  on its plateau. These national amounts are published in
+  [IRS Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf).
+- **ME tenant-paid rent:** [PTFC/STFC line 5a and instructions](https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_1040me_sch_ptfc_fillable.pdf)
+  exclude government-paid rent, not the tenant's paid portion. At income 20,000, qualifying rent 12,000
+  gives `12000×.15-20000×.04=1000`; tenant-paid rent 6,000 gives 100. Only `acs-gross-rent-proxy`
+  invokes line 5c's unknown-utility adjustment: `12000-1800=10200`, tax equivalent 1,530 less 800 gives
+  **730**. Entered monthly rent 1,000 times default 12 months produces a Default annual total while
+  retaining actual qualifying rent and the **1,000** award. Production P8a integration verifies this.
+  `r1-me-*` covers basis/provenance/subsidy combinations and distinct state/federal incomes for **both**
+  fairness credits. Their federal total ordinary wage income equals federal AGI in this scoped household.
+  The collected indexed single sales table gives **155** through income **26,050**, even with state AGI
+  50,000. Owner tax 2,000 less `20000×.04=800` gives **1,200**, even with state AGI 80,000. The unchanged
+  indexed dependent base 315 times the under-six multiplier two gives a newborn **630**.
+- **MA newborn/EITC:** [IRS Publication 501](https://www.irs.gov/publications/p501) permits birth-year
+  residence when the home was the child's home for more than half the time alive.
+  [MA TIR 24-4](https://www.mass.gov/technical-information-release/tir-24-4-provisions-in-the-2023-tax-relief-legislation)
+  establishes the dependent-based family credit. An October newborn with three residence months gets
+  **440**. A newborn with zero completed whole months also qualifies under the attested since-birth
+  exception; a one-year-old with three months still fails the ordinary test. MA does not import federal
+  CTC SSN restrictions: a claimed timely-ITIN/other-dependent newborn qualifies.
+  [Form 1 whole-dollar instructions](https://www.mass.gov/doc/2025-form-1-instructions/download) give
+  `round(664×.40)=266`. MA/PA wrap the shared percentage helper with form rounding; RI retains cents.
+- **NJ age-only EITC:** [official age-only guidance](https://www.nj.gov/treasury/taxation/eitc/knoweitc.shtml)
+  and [NJ-1040 line 58](https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf) require the fixed award
+  when all federal rules except age are met. Forty percent of the current childless maximum gives
+  `round(664×.40)=266`, including wages **1,000**, rather than a hypothetical low-income table award 31.
+  Positive earnings, adult SSNs and national income limits still apply. Ordinary federal-age-eligible
+  claimants use their supplied actual award. `r1-nj-*` tests flat/table, zero/over-limit earnings and IDs.
+- **NJ claimed children/subsidy:** NJ-1040 line 65 counts dependents on **both lines 10 and 11**.
+  A claimed four-year-old sibling at taxable income 25,000 gets **1,250** under the
+  [2026 bands](https://pub.njleg.state.nj.us/Bills/2026/PL26/26_.HTM). Birth-year/ITIN/other-dependent
+  cases also qualify; a claimed dependent is not discarded merely by relationship label.
+  [Property-credit rules](https://nj.gov/treasury/taxation/questions/propertyd2.shtml) and
+  [ANCHOR FAQ](https://www.nj.gov/treasury/taxation/propertytaxrelieffaq.shtml) turn on taxable property.
+  Under the ordinary taxable-home assumption, subsidized qualifying rent 12,000 supports the **50**
+  credit candidate and **450** ANCHOR proxy. Gross-versus-taxable property-income cases catch that mutation.
+- **NH household/gaps:** [RSA 198:56](https://gc.nh.gov/rsa/html/XV/198/198-56.htm) includes heads of
+  household or two adults sharing the homestead. A nonpaying adult dependent is not a tenant.
+  [RSA 21:44](https://gc.nh.gov/rsa/html/I/21/21-44.htm) supplies age 18. One adult plus a resident
+  adult dependent uses **47,000**; income 40,000 therefore needs missing town facts. Ceilings
+  **37,000** single and **47,000** household are inclusive. Seven eligibility goldens assert a town-data
+  coverage gap, never zero. Minor/nonresident dependents do not create a second resident adult.
+  Supplied adult residents count independently of federal credit flags; a 17-year-old worker is not an
+  adult under RSA 21:44. Existing single income 37,001
+  remains zero; unreported dependent income is assumed absent.
+- **PA EITC rounding:** [PA-40 instructions](https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40in.pdf)
+  give `round(664×.10)=66`, while RI's 16% remains 106.24. Forgiveness preserves the published Schedule
+  SP examples: married/two-child income 34,250 or single-parent/two-child 27,750 gives 10% of supplied tax.
+  Section 125 benefits enter eligibility income; traditional 401(k) is restored once. #489 remains open.
 
-MA households maintain the home and meet the cost/support conditions. MA/VT child tests honor supplied age
-and residence months. Ordinary children must live there more than half the year. Birth/death, temporary absence,
-noncustodial release and special custody exceptions cannot be identified and are outside this month-count
-approximation. MA's official [TIR 24-4](https://www.mass.gov/technical-information-release/tir-24-4-provisions-in-the-2023-tax-relief-legislation)
-allows the noncustodial release exception; no release is assumed. VT's
-[child-credit law](https://legislature.vermont.gov/statutes/section/32/151/05830f) uses IRC 152(c) and permits
-ITINs, so the SSN flag does not bar that state child award. NJ's deduction-based claimed-child test is broader
-than federal CTC eligibility and therefore also accepts a qualifying other-dependent flag for an eligible child.
+## Ordinary assumptions and genuine limits
 
-Homes are ordinary taxable principal residences, fully owned/occupied all year; renters occupy one qualifying
-dwelling, without unrelated roommates. Common housing inputs supply paid qualifying tax/rent. A positive
-user-entered ME rent is already net of utilities/furnishings; the Default ACS gross-rent proxy has unknown
-included utilities, so the form's 15% reduction applies before its 15% tax equivalent. Subsidized ME rent
-is ineligible; unknown subsidy status is a gap where the credit could be positive. VT uses supplied subsidy
-status: subsidized claimants use paid rent and county income eligibility, without a second monthly proration.
-Unknown subsidy is a genuine gap where an award remains possible.
+Adults are not claimed dependents, blind or disabled. Income is the filing unit's ordinary covered wages,
+with no unreported household income, carryovers, prior disallowances or special business/certification facts.
+Homes are ordinary taxable principal residences occupied all year; rent is the tenant-paid qualifying portion.
+Only the labelled ACS gross-rent proxy receives an unknown-utilities reduction.
 
-NH relief requires the town education-tax rate and equalization ratio. VT owner relief requires education and
-municipal bill components, housesite appraisal and town spending adjustment. Neither can be derived from a
-common aggregate bill or home value. Both return an explicit gap for potentially eligible gross bills;
-renters, zero-tax/over-income owners or bills already net of the same relief can establish zero.
-Their collected `default-award: 0` is not used to disguise missing eligibility/calculation facts.
+Qualification flags supply unrepresented support, student/disability and qualifying-residence facts. Claimed
+dependents use child-CTC or other-dependent flags. For MA birth-year children, those flags attest since-birth
+residence; no birth-date input is invented. Older children retain supplied residence-month tests. Other special
+custody/temporary-absence exceptions remain unrepresented. PA retains its narrower child/descendant/foster
+relationship test; NJ's child credit does not copy it. CT requires eligible child SSNs for its supplement;
+ME accepts timely child ITINs; MA/NJ child awards do not inherit federal CTC identification restrictions.
 
-NJ ANCHOR deliberately uses the collector's estimated prior-year proxy: current NJ gross income, tenure and
-tax stand in for the prior-year facts. No actual prior-year history is claimed. Its owner benefit is capped
-by qualifying tax. NH, VT and NJ ANCHOR assume `propertyReliefAlreadyIncluded` means the bill already nets
-that specific property-bill relief; they add no duplicate award. CT and ME income-tax credits and NJ's
-return credit remain separate from bill relief and are not suppressed by that flag. ANCHOR renters assume
-ordinary taxable unsubsidized housing; subsidies whose property-tax status is unknown produce a gap.
+NH needs town education-tax/equalization data for potentially eligible gross bills. Renters, zero tax,
+owners above the correct cap, or entered bills already net of that same relief can establish zero.
+The collected `default-award: 0` never hides missing town facts. ANCHOR retains its expressly estimated
+current-facts proxy for prior-year eligibility; bill relief is not added again when already included.
+CT/ME income-tax credits and NJ's separate return credit remain distinct from property-bill relief.
+ME's recomputation and NJ's age-only route require bound national parameters.
 
-## Independent sources, calculations and golden mapping
+## Golden impact and validation
 
-Official sources were checked 2026-12-02, including the collector's retained publisher extracts. Unpublished
-2026 form structures and indexed projections retain their copied `estimated` evidence. No engine snapshot
-or golden capture supplies an expected value. Synthetic upstream tax/EITC lines isolate these credit rules;
-they are not claims that the chosen schedule tax is an actual full return at those wages.
+Against **71db29c**, **40 VT cases / 84 numeric expectations** move to #488. Of retained original goldens,
+only **one ME case / two values** change: subsidized-renter award **0 to 1,000**, net **1,000 to 0**,
+because line 5a permits tenant-paid rent. Its ID and every input remain intact. All **158 other retained
+original cases** keep every input and expectation. No other assertion/tolerance is removed or weakened.
+The provenance test now asserts actual-basis 1,000 and explicit ACS-basis 730 instead of inferring utilities
+from Default origin; its original 730 check remains on the correct gross-rent basis.
 
-- CT [CT-1040 instructions](https://portal.ct.gov/-/media/drs/forms/2025/income/2025-ct-1040-instructions_1225.pdf),
-  personal Table B and Schedule 3: the `ct-personal-*` groups check all three launch statuses, first/tail/zero
-  rates and state-AGI selection. Income 18,800.49 rounds to 18,800, giving `1000×.75=750`;
-  18,800.50 rounds to 18,801, giving 700. Personal relief cannot offset a surcharge. At regular tax 1,000,
-  recapture 100 and surcharge 200, personal credit is `1100×.75=825`. Property tax 2,000 gives 300 at
-  income 49,500, then `300×.85=255` at 49,501; paid tax 100 gives 85. The combined-order case uses
-  regular tax 100 plus AMT 100: personal `100×.60=60`, property applied 140, EITC 650, net -650.
-  [CT EITC](https://portal.ct.gov/drs/ct---eitc/ct-eitc-information/ct-earned-income-tax-credit) gives
-  `1000×40%+250=650` for either one or two children; no federal eligibility means zero supplement.
-- MA [NTS/LIC guidance](https://www.mass.gov/info-details/no-tax-status-and-limited-income-credit) and
-  TIR 24-4 above: `ma-*` checks NTS, the LIC range/ceiling and dependent additions. Single AGI 9,000 with
-  regular tax 400 gives `400-(9000-8000)×.10=300`. Joint two-dependent NTS is 18,400; AGI 20,400/tax 300
-  gives 100. Child ages 3, 8 and 12 give `3×440=1320`; age 13 gives zero. Seven/six residence months,
-  qualification flags, separate returns and the shared `1000×40%=400` EITC are checked.
-- ME [EIC worksheet](https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_earned_income_cred_fillable.pdf),
-  [dependent law](https://legislature.maine.gov/statutes/36/title36sec5219-SS.html) and
-  [PTFC/STFC form](https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_1040me_sch_ptfc_fillable.pdf):
-  `me-eitc-*` checks 25%/50% routes, age 17/18, spouse eligibility and adult ITIN. The shared 2026 federal
-  maxima in [Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) give childless
-  `664×.50=332`, NJ `round(664×.40)=266`, ME one-child `round(4427×.25)=1107` and VT
-  `round(4427×.38)=1682` on their plateau cases. ME ages 5/6 give `630+315=945`. State AGI 102,351
-  reduces one young child's 630 by 20 once; 102,850 still leaves 610, 102,851 leaves 590. The sales
-  groups check all dependent columns, income steps and rounded lookup boundaries using the collected
-  indexed 2026 tables. Property owner income 20,000/tax 2,000 gives `2000-800=1200`; tax 5,000/income
-  10,000 hits 1,500. Rent 12,000 gives `1800-800=1000`; Default utilities give `1530-800=730`.
-- NJ [2026 child-credit law](https://pub.njleg.state.nj.us/Bills/2026/PL26/26_.HTM), NJ-1040 Worksheet H,
-  [EITC guidance](https://www.nj.gov/treasury/media/njeitc/index.shtml) and
-  [ANCHOR calculation](https://www.nj.gov/treasury/taxation/anchor/calculated.shtml): `nj-child-band-*`
-  checks both sides of every band. Taxable income 30,000 gives 1,250 per eligible child; federal AGI
-  100,000 does not change that if NJ taxable income is 30,000. Age six gives zero. ANCHOR income 150,000
-  gives 1,500, 150,001 gives 1,000, and 250,001 gives zero; owner tax 700 caps the benefit at 700.
-  Tenant income 150,000 gives 450. Property-credit cases check zero rent, filing thresholds and election.
-- PA [Schedule SP tables and published family examples](https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/tax-forgiveness):
-  `pa-forgiveness-*` checks 6,500 full relief through the last partial 8,750 and zero 8,751. The published
-  married/two-child income 34,250 and single-parent/two-child 27,750 examples give 10% forgiveness,
-  not full forgiveness. With supplied tax 1,000 each gives 100. Section 125 reductions are added to
-  eligibility income; traditional 401(k) is restored once. Split-return tests use combined 13,001 and
-  award 90% on both spouses' respective tax. PA/RI percentage cases give 100/160 for federal EITC 1,000.
-- VT [EITC statute](https://legislature.vermont.gov/statutes/section/32/151/05828b), child law above and
-  [charitable credit statute](https://legislature.vermont.gov/statutes/section/32/151/05830c):
-  `vt-child-*` checks ages six/seven, per-child reduction, ITIN and residence. At AGI 125,001 two eligible
-  children receive `2×(1000-20)=1960`; 126,001 reduces each by 40. Gifts 1,000 give 50; 25,000 hit the
-  1,000 cap. Liability 10 limits the applied credit to 10. The full order case gives charity 100, EITC 380,
-  child 1,000 and net -1,380 on tax 100, with no duplicate owner/renter award.
-- VT [county awards](https://tax.vermont.gov/individuals/renter-credit/calculator-and-credit-amounts),
-  [county limits](https://tax.vermont.gov/individuals/renter-credit/income-eligibility-limits) and
-  [2026 legislation](https://tax.vermont.gov/tax-law-and-guidance/tax-legislation/2026) establish the
-  copied 12.5% enhancement for 2026-income claims filed in 2027. Apply each county's own phase-out first,
-  then weight by its residents/644,663. A separate rational-arithmetic calculation gives one-person
-  income 30,000 award 1,361.094211461498 and income 50,000 award 177.22728177274482; two-person
-  income 60,000 gives 159.5485813313476. Full one-person award is 1,739.3076809123527; six months
-  gives 869.6538404561763 and five months is ineligible. Eight-person full award is 2,837.091393099961.
-  At income 59,090 the ordinary single FMR award is zero. A subsidized renter paying 6,000 receives
-  `6000×.125=750` only in eligible Chittenden County, including equality at its ceiling; weighting by
-  `169115/644663` gives 196.74814593050942. No second six-month proration applies to paid annual rent.
-  These last rules follow [32 VSA 6066(b)](https://legislature.vermont.gov/statutes/section/32/154/06066).
+`round1-golden.json` adds **46 calculation cases / 92 numeric expectations** and **seven NH gap cases**.
+Totals: **205 calculation cases / 412 numeric expectations** plus seven gaps; CT 48/98, MA 24/48, ME 56/112,
+NH 7/14 plus seven gaps, NJ 52/104, PA 16/32, RI 2/4. Every implemented rule has golden coverage. No capture
+ran; no Canadian, pilot or other-region golden changes. The original CT combined-order amounts remain intact.
 
-## Validation and baseline impact
+All **228 regional tests** pass, including production P8a rent resolution and the VT coverage-removal assertion.
+All nine temporary mutations were caught and restored: CT EITC rounding/child SSN, both ME fairness income
+measures, ME child ITIN/rent basis, NH inclusive ceiling, NJ property gross income and NJ age-only maximum.
+The five formerly surviving in-scope mutations now fail their distinguishing new cases. The baseline audit
+confirms the exact removals/correction above. All seven original input selections still pass their hashes;
+67 publisher source records remain after removing VT-only references and adding the six review references.
 
-The new golden file has **199 cases / 404 numeric expectations** (credit amounts plus signed nets):
-CT 40/82, MA 18/36, ME 44/88, NH 3/6, NJ 38/76, PA 15/30, RI 1/2 and VT 40/84.
-CT and VT order cases combine only the independently enumerated awards above. No existing golden input,
-expected value, tolerance or assertion changes. Every new implemented program has a golden path; explicit
-gaps, input provenance, disabled inventory, refundability and separate-state-return behavior have targeted tests.
-Four separate-filer zero cases explicitly assert absence of the credit entry, as their collected filing-status
-lists exclude separate returns. Their zero amounts and signed-net expectations remain asserted; no phantom
-zero-valued return line is required. The initial authoring check caught that distinction before publication.
-
-The 215 targeted tests pass. Five temporary mutations were caught: unrounded CT band lookup, NJ federal
-instead of taxable income, omitted PA premium addback, ignored VT child ITINs and excluded subsidized renters
-at a county income ceiling. Every scratch edit was restored. Fixture hashes pass after the final supplements.
-The first full check passed lint/docs, typechecking, tests, build and browser inventory; macOS denied
-Chromium's sandboxed process launch. The final full check uses the repository's browser process permission.
-The direct comparison against original git objects also passes for all eight regional selections, four
-national programs and 74 publisher source records. The original collector's selected values are unchanged.
-
-**Final `npm run check` passed**: lint/docs, typecheck, all **14,550 tests**, build, inventory and browser smoke.
-Browser coverage: **40 pages, 323 states, 28 contrast scans and four full accessibility scans**, including
-375/430 px, desktop, light and dark; smoke completed in 459.3 seconds. The last test-only status assertions
-also pass the final standalone lint, typecheck and 215-test regional run. No browser expectation or timeout
-was changed. The final validation-note edit was followed by lint/docs and whitespace checks before commit.
+**Final `npm run check` passed:** lint/docs, typecheck, all **14,563 tests**, build, browser inventory and
+smoke. Browser coverage: **40 pages, 323 states, 28 contrast scans and four full accessibility scans**,
+including 375/430 px, desktop, light and dark; smoke completed in **594.6 seconds**. The final code also
+passes the standalone typecheck and 228-test regional run. No browser expectation or timeout changed.

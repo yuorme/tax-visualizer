@@ -1,15 +1,5 @@
 import type { Program } from "../../../../federal/parameters.ts";
-import {
-  amount,
-  CoverageError,
-  federalLines,
-  number,
-  percentage,
-  positive,
-  propertyExcess,
-  rows,
-  unsubsidizedRent,
-} from "../../shared.ts";
+import { amount, CoverageError, federalLines, number, percentage, positive, propertyExcess } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditInput, CreditRegistry } from "../../types.ts";
 import { claimed, statusSuffix } from "./common.ts";
 
@@ -24,7 +14,8 @@ export function newJerseyPropertyCredit(input: CreditInput, program: Program): n
   const paid =
     input.quantities.tenure === "owner"
       ? amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax")
-      : unsubsidizedRent(input) * percentage(params, "rent-equivalent-percent");
+      : amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent") *
+        percentage(params, "rent-equivalent-percent");
   if (Math.round(paid) <= 0) return 0;
   return number(
     params,
@@ -66,12 +57,8 @@ export const housingCredits: CreditRegistry = {
       );
       const tax = Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
       // Schedule 3 reduces the smaller of tax paid and maximum; liability caps it AFTER phase-out.
-      return {
-        amount: Math.round(
-          Math.min(tax, number(params, "maximum-credit", "USD/year")) *
-            Math.max(0, 1 - steps * percentage(params, "phaseout-per-step")),
-        ),
-      };
+      const full = Math.min(tax, number(params, "maximum-credit", "USD/year"));
+      return { amount: full - Math.round(full * Math.min(1, steps * percentage(params, "phaseout-per-step"))) };
     },
   },
   "me-property-fairness": {
@@ -97,13 +84,11 @@ export const housingCredits: CreditRegistry = {
       if (input.quantities.tenure === "owner")
         tax = Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
       else {
-        if (input.quantities.housingSubsidyStatus === "subsidized") return { amount: 0 };
-        let rent = Math.round(unsubsidizedRent(input));
-        // User-entered rent is qualifying net rent. ACS default gross rent includes unknown utilities.
-        if (
-          input.jurisdictionInputs.annualQualifyingRent.status === "available" &&
-          input.jurisdictionInputs.annualQualifyingRent.origin === "Default"
-        )
+        let rent = Math.round(
+          amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),
+        );
+        // This is the tenant-paid portion, including for subsidized households. Only ACS gross rent has unknown utilities.
+        if (input.quantities.rentBasis === "acs-gross-rent-proxy")
           rent -= Math.round(rent * percentage(params, "unknown-included-utilities-reduction"));
         tax = Math.round(rent * percentage(params, "rent-equivalent"));
       }
@@ -126,7 +111,14 @@ export const housingCredits: CreditRegistry = {
       const income = Math.round(federalLines(input).adjustedGrossIncome);
       const cap = number(
         params,
-        input.filingUnit.filingStatus === "single" ? "single-income-cap" : "joint-head-income-cap",
+        input.filingUnit.filingStatus === "head-of-household" ||
+          input.filingUnit.adults.filter(a => a.age >= number(params, "adult-age-from", "years")).length +
+            input.filingUnit.dependents.filter(
+              d => d.monthsInHome > 0 && d.age >= number(params, "adult-age-from", "years"),
+            ).length >=
+            number(params, "household-minimum-adults", "count")
+          ? "joint-head-income-cap"
+          : "single-income-cap",
         "USD/year",
       );
       if (income > cap || amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax") === 0)
@@ -146,7 +138,12 @@ export const housingCredits: CreditRegistry = {
       const income = Math.round(input.base.adjustedGrossIncome);
       if (input.quantities.tenure === "renter") {
         if (income > number(params, "tenant-income-through", "USD/year")) return { amount: 0 };
-        return { amount: unsubsidizedRent(input) > 0 ? number(params, "tenant-award", "USD/year") : 0 };
+        return {
+          amount:
+            amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent") > 0
+              ? number(params, "tenant-award", "USD/year")
+              : 0,
+        };
       }
       if (input.jurisdictionInputs.propertyReliefAlreadyIncluded) return { amount: 0 };
       const maximum =
@@ -161,76 +158,6 @@ export const housingCredits: CreditRegistry = {
           Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax")),
         ),
       };
-    },
-  },
-  "vt-owner-property-credit": {
-    order: 130,
-    scope: "filing-unit",
-    calculate: ({ input }, { params }) => {
-      if (input.quantities.tenure !== "owner" || input.jurisdictionInputs.propertyReliefAlreadyIncluded)
-        return { amount: 0 };
-      if (
-        Math.round(federalLines(input).adjustedGrossIncome) > number(params, "income-limit", "USD/year") ||
-        amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax") === 0
-      )
-        return { amount: 0 };
-      throw new CoverageError(
-        "vt-owner-property-credit",
-        "Owner relief requires education/municipal bill split, town spending adjustment and common level of appraisal; aggregate owner tax cannot supply them",
-      );
-    },
-  },
-  "vt-renter-credit": {
-    order: 140,
-    scope: "filing-unit",
-    calculate: ({ input }, program) => {
-      const { params } = program;
-      if (input.quantities.tenure !== "renter") return { amount: 0 };
-      const months = amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
-      if (months < number(params, "minimum-rental-months", "months")) return { amount: 0 };
-      const income = Math.round(federalLines(input).adjustedGrossIncome);
-      const family = input.filingUnit.adults.length + input.filingUnit.dependents.filter(claimed).length;
-      const counties = rows(params["county-schedule"], "county-schedule");
-      const column = (row: ReturnType<typeof rows>[number], key: string, unit: "USD/year") => {
-        const values = row[key];
-        if (!Array.isArray(values) || !values.length)
-          throw new CoverageError(key, "Expected county family-size columns");
-        return number({ selected: values[Math.min(family, values.length) - 1] }, "selected", unit);
-      };
-      const cap = number(params, "credit-cap", "USD/year");
-      const population = positive(params, "population-total", "count");
-      const entireYear = Number(program.effective.through.slice(5, 7)) - Number(program.effective.from.slice(5, 7)) + 1;
-      let award = 0;
-      for (const row of counties) {
-        const upper = column(row, "partial-credit-income-limits", "USD/year");
-        if (income > upper) continue;
-        let countyAward: number;
-        if (input.quantities.housingSubsidyStatus === "unknown")
-          throw new CoverageError("quantities.housingSubsidyStatus", "VT renter credit requires subsidy status");
-        if (input.quantities.housingSubsidyStatus === "subsidized") {
-          // Actual annual out-of-pocket rent already covers only the months paid; no second month proration.
-          countyAward = Math.min(
-            cap,
-            Math.round(
-              amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),
-            ) * percentage(params, "credit-fmr-percent"),
-          );
-        } else {
-          if (amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent") <= 0)
-            continue;
-          const lower = column(row, "full-credit-income-limits", "USD/year");
-          countyAward =
-            (Math.min(
-              cap,
-              column(row, "maximum-awards", "USD/year") * Math.min(1, (upper - income) / (upper - lower)),
-            ) *
-              months) /
-            entireYear;
-        }
-        award += (countyAward * number(row, "residents", "count")) / population;
-      }
-      // County defaults are an expected value, preserving the collector's unrounded population weighting.
-      return { amount: award };
     },
   },
 };

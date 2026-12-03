@@ -7,7 +7,7 @@ export { newJerseyPropertyCredit } from "./housing.ts";
 /** NY pilot formulas are registered separately. */
 export const credits: CreditRegistry = { ...incomeCredits, ...housingCredits };
 
-/** NH/VT town-specific owner relief and NJ's pending election have explicit coverage gaps. */
+/** NH town-specific owner relief and NJ's pending election have explicit coverage gaps. */
 export const jurisdictions: readonly CreditInput["data"]["jurisdiction"][] = [
   "US-CT",
   "US-MA",
@@ -16,5 +16,4 @@ export const jurisdictions: readonly CreditInput["data"]["jurisdiction"][] = [
   "US-NJ",
   "US-PA",
   "US-RI",
-  "US-VT",
 ];

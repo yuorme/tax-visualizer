@@ -2,7 +2,7 @@ import type { FilingUnit } from "../../../../../contracts/household.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { earnedIncomeCredit } from "../../../../federal/tables.ts";
-import { CoverageError, earnedIncome, federalLines, number } from "../../shared.ts";
+import { byStatus, CoverageError, earnedIncome, federalLines, number, qualifyingChildren, rows } from "../../shared.ts";
 import type { CreditEnvironment, CreditInput } from "../../types.ts";
 
 export function statusSuffix(input: CreditInput): string {
@@ -20,13 +20,6 @@ export function statusSuffix(input: CreditInput): string {
 
 export function claimed(person: FilingUnit["dependents"][number]): boolean {
   return person.childTaxCreditQualifyingChild || person.otherDependentCreditEligible;
-}
-
-export function residentChild(person: FilingUnit["dependents"][number], params: Fields): boolean {
-  return (
-    person.childTaxCreditQualifyingChild &&
-    person.monthsInHome >= number(params, "child-residence-minimum-months", "months")
-  );
 }
 
 /** Reuse the national table, altering only the state's expressly expanded eligibility. */
@@ -65,4 +58,38 @@ export function extendedEitc(
     Math.round(federalLines(input).adjustedGrossIncome),
     federalData,
   );
+}
+
+/** NJ-1040's age-only route uses the national childless maximum, rather than a hypothetical table award. */
+export function ageOnlyEitc(environment: CreditEnvironment, params: Fields): number {
+  const { input, federalData } = environment;
+  if (qualifyingChildren(input).some(child => child.eligibleSsn)) return federalLines(input).earnedIncomeCredit;
+  if (
+    !input.filingUnit.adults.every(a => a.eligibleSsn) ||
+    !input.filingUnit.adults.some(a => a.age >= number(params, "childless-minimum-age", "years"))
+  )
+    return 0;
+  const earned = Math.round(earnedIncome(input));
+  if (earned <= 0) return 0;
+  if (!federalData)
+    throw new CoverageError("federalData", "State EITC age extension requires bound federal parameters");
+  const federal = federalProgram(federalData, "incomeTax", "us-federal-eitc-v1", input.filingUnit.filingStatus);
+  if (
+    input.filingUnit.adults.some(
+      a =>
+        a.age >= number(federal.params, "childless-minimum-age", "years") &&
+        a.age < number(federal.params, "childless-maximum-age-exclusive", "years"),
+    )
+  )
+    return federalLines(input).earnedIncomeCredit;
+  const category = rows(federal.params.categories, "categories").find(
+    row => number(row, "qualifying-children", "count") === 0,
+  );
+  if (!category) throw new CoverageError("categories", "Missing federal childless EITC category");
+  if (
+    Math.max(earned, Math.round(federalLines(input).adjustedGrossIncome)) >=
+    byStatus(category, "phaseout-complete", input.filingUnit.filingStatus)
+  )
+    return 0;
+  return number(category, "maximum-credit", "USD/year");
 }

@@ -20,6 +20,7 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-me-eitc-2025
+            - p6c-ne-r1-me-eitc-law
           vintage: "2025"
           basis: carry-forward
           estimated: true

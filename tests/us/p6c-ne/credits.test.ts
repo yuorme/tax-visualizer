@@ -4,7 +4,15 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { parse } from "yaml";
-import { calculateStateCredits, createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
+import { parseScenario } from "../../../src/us/contracts/household.ts";
+import { createHouseholdDefaultsResolver, resolveJurisdictionInputs } from "../../../src/us/engine/defaults/resolve.ts";
+import { calculateWageBases } from "../../../src/us/engine/federal/index.ts";
+import {
+  calculateStateCredits,
+  createStateCreditCalculator,
+  stateCreditCoverage,
+  stateCreditRegistry,
+} from "../../../src/us/engine/state/credits/index.ts";
 import {
   credits,
   jurisdictions,
@@ -13,6 +21,10 @@ import {
 import { calculate, complete, data, type Fixture, input, near } from "./helpers.ts";
 
 const golden: { cases: Fixture[] } = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "golden.json"), "utf8"));
+const round1: { cases: Fixture[]; gaps: (Omit<Fixture, "expected" | "net"> & { gap: string })[] } = JSON.parse(
+  fs.readFileSync(path.join(import.meta.dirname, "round1-golden.json"), "utf8"),
+);
+golden.cases.push(...round1.cases);
 for (const fixture of golden.cases) {
   test(`independent Northeast credit golden: ${fixture.id}`, () => {
     const result = complete(calculate(input(fixture)));
@@ -49,7 +61,7 @@ function fixture(jurisdiction: Fixture["jurisdiction"], programs?: string[]): Fi
   return { id: "target", jurisdiction, programs, income: 20000, tax: 1000, expected: {}, net: 0 };
 }
 
-test("production loader validates the eight projected jurisdictions and every referenced source", () => {
+test("production loader validates the seven projected jurisdictions and every referenced source", () => {
   assert.deepEqual(
     data.jurisdictions.map(j => j.jurisdiction),
     jurisdictions,
@@ -86,6 +98,13 @@ test("credit projections preserve the pinned collector subtrees apart from decla
       assert.ok(program);
       for (const field of supplement.fields) delete program.params[field];
     }
+    for (const supplement of manifest.evidenceSupplements.filter((s: { code: string }) => s.code === projection.code)) {
+      const program = [...selected.incomeCredits.programs, ...selected.housingCredits.programs].find(
+        p => p.id === supplement.id,
+      );
+      assert.ok(program);
+      program.evidence.sources = program.evidence.sources.filter((s: string) => s !== supplement.source);
+    }
     assert.match(projection.commit, /^[a-f0-9]{40}$/);
     assert.equal(createHash("sha256").update(JSON.stringify(selected)).digest("hex"), projection.selectionSha256);
   }
@@ -93,7 +112,7 @@ test("credit projections preserve the pinned collector subtrees apart from decla
   assert.equal(createHash("sha256").update(JSON.stringify(federal)).digest("hex"), manifest.federal.selectionSha256);
 });
 
-for (const state of ["US-NH", "US-VT"] as const) {
+for (const state of ["US-NH"] as const) {
   test(`${state} potentially eligible gross owner bill reports the missing town facts`, () => {
     const value = input({ ...fixture(state), ownerTax: 2000, reliefIncluded: false });
     const result = calculate(value);
@@ -153,6 +172,9 @@ test("Maine default gross rent deducts unknown utilities; qualifying entered ren
     origin: "Default",
     evidence: { ...evidence, sources: [...evidence.sources] },
   };
+  // A derived annual total can still come from entered qualifying monthly rent and default months.
+  assert.equal(complete(calculate(value)).refundableCredits[0].amount, 1000);
+  value.quantities.rentBasis = "acs-gross-rent-proxy";
   const credit = complete(calculate(value)).refundableCredits[0];
   // 12000 - 15% utilities =10200; 15% tax-equivalent1530 less income-share800 =730.
   assert.equal(credit.amount, 730);
@@ -160,15 +182,23 @@ test("Maine default gross rent deducts unknown utilities; qualifying entered ren
   assert.ok(credit.evidence.sources.includes("p4-ne-me-fairness-2025"));
 });
 
+for (const f of round1.gaps)
+  test(`independent Northeast coverage golden: ${f.id}`, () => {
+    const result = calculate(input({ ...f, expected: {}, net: 0 }));
+    assert.equal(result.status, "incomplete");
+    if (result.status === "incomplete") {
+      assert.equal(result.gaps[0].path, f.gap);
+      assert.match(result.gaps[0].reason, /town/);
+    }
+  });
+
 test("expanded state EITC fails explicitly without national parameters", () => {
-  for (const state of ["US-ME", "US-NJ", "US-VT"] as const) {
+  for (const state of ["US-ME", "US-NJ"] as const) {
     const result = calculateStateCredits(
       input({
-        ...fixture(state, [
-          state === "US-ME" ? "me-earned-income" : state === "US-NJ" ? "nj-earned-income" : "vt-earned-income",
-        ]),
+        ...fixture(state, [state === "US-ME" ? "me-earned-income" : "nj-earned-income"]),
         adultAge: 18,
-        eligibleSsn: false,
+        eligibleSsn: state === "US-NJ",
       }),
     );
     assert.equal(result.status, "incomplete");
@@ -176,7 +206,7 @@ test("expanded state EITC fails explicitly without national parameters", () => {
 });
 
 test("bound hypothetical EITC retains consumed national parameter evidence", () => {
-  const value = input({ ...fixture("US-VT", ["vt-earned-income"]), eligibleSsn: false, childAges: [8] });
+  const value = input({ ...fixture("US-ME", ["me-earned-income"]), eligibleSsn: false, childAges: [8] });
   const credit = complete(calculate(value)).refundableCredits[0];
   assert.ok(credit.evidence.sources.some(s => s.startsWith("p4-fed-")));
 });
@@ -186,6 +216,44 @@ test("ordinary complete returns reconcile with disabled inventory present", () =
     const value = input({ ...fixture(state), propertyElection: 1, ownerTax: 2000 });
     complete(calculate(value));
   }
+});
+
+test("entered monthly rent with default months survives the production P8a resolver as qualifying rent", () => {
+  const value = input({ ...fixture("US-ME", ["me-property-fairness"]), tenure: "renter" });
+  const scenario = parseScenario({
+    country: "US",
+    year: 2026,
+    home: "US-ME",
+    residenceAndWork: "full-year-same-jurisdiction",
+    employment: "ordinary-covered-private-sector",
+    tenure: "renter",
+    housingSubsidyStatus: "subsidized",
+    filingUnit: value.filingUnit,
+    household: { monthlyQualifyingRent: 1000 },
+  });
+  const quantities = createHouseholdDefaultsResolver(calculateWageBases)(scenario, data);
+  assert.equal(quantities.rentBasis, "actual-qualifying-rent");
+  assert.ok(quantities.monthlyQualifyingRent.status === "available");
+  assert.ok(quantities.qualifyingRentMonths.status === "available");
+  assert.equal(quantities.monthlyQualifyingRent.origin, "User-entered");
+  assert.equal(quantities.qualifyingRentMonths.origin, "Default");
+  value.quantities = quantities;
+  value.jurisdictionInputs = resolveJurisdictionInputs({ scenario, quantities, data: value.data });
+  assert.ok(value.jurisdictionInputs.annualQualifyingRent.status === "available");
+  assert.equal(value.jurisdictionInputs.annualQualifyingRent.origin, "Default");
+  assert.equal(complete(calculate(value)).refundableCredits[0].amount, 1000);
+});
+
+test("Vermont is deferred to #488 and has no remaining registered rule or declared coverage", () => {
+  assert.equal(stateCreditCoverage.jurisdictions.includes("US-VT"), false);
+  assert.equal(
+    Object.keys(stateCreditRegistry).some(id => id.startsWith("vt-")),
+    false,
+  );
+  assert.equal(
+    data.jurisdictions.some(j => j.jurisdiction === "US-VT"),
+    false,
+  );
 });
 
 test("state-unit forgiveness applies on both PA spouse returns using combined eligibility income", () => {
@@ -200,17 +268,6 @@ test("state-unit forgiveness applies on both PA spouse returns using combined el
     value.base = { ...value.base, filingStatus: "married-filing-separately", adultIds: [adult.id] };
     assert.equal(complete(calculate(value)).nonrefundableCredits[0].amount, 90);
   }
-});
-
-test("Vermont unknown subsidy status is a genuine coverage gap at eligible renter income", () => {
-  const value = input({
-    ...fixture("US-VT", ["vt-renter-credit"]),
-    tenure: "renter",
-    annualRent: 12000,
-    subsidy: "unknown",
-  });
-  const result = calculate(value);
-  assert.equal(result.status, "incomplete");
 });
 
 test("separate MA and ME returns receive no excluded low-income/fairness awards", () => {
