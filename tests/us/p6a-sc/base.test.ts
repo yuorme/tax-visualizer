@@ -347,6 +347,29 @@ test("Alabama applicant assumptions preserve the federal unit and respect both d
   }
 });
 
+test("Alabama validates other dependent relationships before exemptions under every filing status", () => {
+  const c = cases.find(c => c.id === "al-single-resident-unspecified-relative");
+  assert.ok(c?.expectedGap);
+  for (const status of ["single", "head-of-household", "married-filing-jointly"] as const) {
+    for (const stateElection of ["standard", "itemized"] as const) {
+      for (const preliminary of [false, true]) {
+        const input = inputFor({
+          ...c,
+          status,
+          wages: status === "married-filing-jointly" ? [13000, 13000] : [26000],
+          stateElection,
+          preliminary,
+        });
+        const before = structuredClone(input);
+        for (const calculator of [calculate, calculateStateBase, calculate.candidates, stateBaseCandidates]) {
+          assert.deepEqual(calculator(input, options), { status: "incomplete", gaps: [c.expectedGap] });
+        }
+        assert.deepEqual(input, before);
+      }
+    }
+  }
+});
+
 test("Tennessee's sourced inapplicable base has exactly one zero candidate", () => {
   const input = inputFor({ jurisdiction: "US-TN", wages: [100000] });
   const candidates = [...complete(calculate.candidates(input))];
