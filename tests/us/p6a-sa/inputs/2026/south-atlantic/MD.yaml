@@ -1,0 +1,306 @@
+# P6a-sa projection; see imports.json for source and selection.
+jurisdiction: US-MD
+name: Maryland
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: md-resident-base
+        program: md-resident-base-v1
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a2
+          sources:
+            - p4-sa-md-return
+            - p4-sa-md-phaseout
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Resident form structural parameters and enacted itemized phaseout carried to2026; fixed nonindexed
+            amounts unchanged.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          starting-income: federal-adjusted-gross-income
+          section125-treatment: exclude qualifying employee health salary reductions once through federal income wages
+          traditional401k-treatment: exclude qualifying elective deferrals once through federal income wages
+          roth401k-treatment: no deduction
+          national-inputs: Use P4-fed shared KFF premiums, federal wage/credit outputs, retirement limits and
+            deduction-election inputs; do not duplicate national constants.
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 3400
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-sa-md-deduction-law
+                    - p4-sa-bls-chained-cpi
+                  vintage: "2025"
+                  basis: derived
+                  estimated: true
+                  derivation: "2026 IRC 1(f)(3) September-August C-CPI means: 177.2058333333 / 173.0158333333 = 1.0242174367.
+                    Increase each 2025 amount separately and floor the INCREASE to $50: 3350 + 50 = 3400; 6700
+                    + 150 = 6850. Single $3400 independently confirmed by 2026 MW507."
+              head-of-household:
+                status: available
+                value: 6850
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 6850
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 3400
+                unit: USD/year
+                evidence: *a1
+          exemption-bands:
+            fields:
+              single-and-separate:
+                - fields:
+                    agi-above:
+                      status: available
+                      value: 0
+                      unit: USD/year
+                      evidence: *a2
+                    per-person:
+                      status: available
+                      value: 3200
+                      unit: USD/year
+                      evidence: *a2
+                - fields:
+                    agi-above:
+                      status: available
+                      value: 100000
+                      unit: USD/year
+                      evidence: *a2
+                    per-person:
+                      status: available
+                      value: 1600
+                      unit: USD/year
+                      evidence: *a2
+                - fields:
+                    agi-above:
+                      status: available
+                      value: 125000
+                      unit: USD/year
+                      evidence: *a2
+                    per-person:
+                      status: available
+                      value: 800
+                      unit: USD/year
+                      evidence: *a2
+                - fields:
+                    agi-above:
+                      status: available
+                      value: 150000
+                      unit: USD/year
+                      evidence: *a2
+                    per-person:
+                      status: available
+                      value: 0
+                      unit: USD/year
+                      evidence: *a2
+              joint-and-head:
+                - fields:
+                    agi-above:
+                      status: available
+                      value: 0
+                      unit: USD/year
+                      evidence: *a2
+                    per-person:
+                      status: available
+                      value: 3200
+                      unit: USD/year
+                      evidence: *a2
+                - fields:
+                    agi-above:
+                      status: available
+                      value: 150000
+                      unit: USD/year
+                      evidence: *a2
+                    per-person:
+                      status: available
+                      value: 1600
+                      unit: USD/year
+                      evidence: *a2
+                - fields:
+                    agi-above:
+                      status: available
+                      value: 175000
+                      unit: USD/year
+                      evidence: *a2
+                    per-person:
+                      status: available
+                      value: 800
+                      unit: USD/year
+                      evidence: *a2
+                - fields:
+                    agi-above:
+                      status: available
+                      value: 200000
+                      unit: USD/year
+                      evidence: *a2
+                    per-person:
+                      status: available
+                      value: 0
+                      unit: USD/year
+                      evidence: *a2
+          two-income-subtraction-cap:
+            status: available
+            value: 1200
+            unit: USD/year
+            evidence: *a2
+          two-income-subtraction-rule: Joint return, lesser spouse qualifying income, capped at stated amount.
+            Exemptions include taxpayer, spouse and eligible dependents.
+          deduction-election: May use state standard despite federal itemization; itemize only with federal itemization.
+            Remove state/local income taxes. Reduce otherwise allowed itemization by phaseout; floor at zero.
+            No assumed 80% cap.
+          itemized-phaseout-rate:
+            status: available
+            value: 7.5
+            unit: percent
+            evidence: *a2
+          itemized-phaseout-threshold:
+            fields:
+              single:
+                status: available
+                value: 200000
+                unit: USD/year
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 200000
+                unit: USD/year
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 200000
+                unit: USD/year
+                evidence: *a2
+              married-filing-separately:
+                status: available
+                value: 100000
+                unit: USD/year
+                evidence: *a2
+      - id: md-dependent-care-subtraction
+        program: md-dependent-care-subtraction-v1
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-sa-md-return
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Published2025 personal-credit parameters carried forward to2026; fixed nonindexed dollars
+            unchanged. Eligibility is not assumed from age/wages alone.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          one-person-expense-cap:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-md-return
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Published2025 personal-credit parameters carried forward to2026; fixed nonindexed dollars
+                unchanged. Eligibility is not assumed from age/wages alone.
+          two-or-more-person-expense-cap:
+            status: available
+            value: 6000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-md-return
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Published2025 personal-credit parameters carried forward to2026; fixed nonindexed dollars
+                unchanged. Eligibility is not assumed from age/wages alone.
+          rule: Subtract qualifying employment-related care expenses used to determine federal care credit, limited by
+            actual expenses/federal eligibility; distinct from state credit.
+          modelled-at-launch: false
+          not-modelled-reason: No actual qualifying care expenses supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+  schedule: &a3
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a3
+  federalSubtraction: *a3
+employeePayroll: *a3
+housingCredits: *a3
+localIncome:
+  status: missing
+  reason: Outside P6a-sa base fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a3

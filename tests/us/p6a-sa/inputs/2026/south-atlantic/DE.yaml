@@ -1,0 +1,123 @@
+# P6a-sa projection; see imports.json for source and selection.
+jurisdiction: US-DE
+name: Delaware
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: de-resident-base
+        program: de-resident-base-v1
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a1
+          sources:
+            - p4-sa-de-law-base
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          starting-income: federal-adjusted-gross-income
+          section125-treatment: exclude qualifying employee health salary reductions once through federal income wages
+          traditional401k-treatment: exclude qualifying elective deferrals once through federal income wages
+          roth401k-treatment: no deduction
+          national-inputs: Use P4-fed shared KFF premiums, federal wage/credit outputs, retirement limits and
+            deduction-election inputs; do not duplicate national constants.
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 3250
+                unit: USD/year
+                evidence: *a1
+              head-of-household:
+                status: available
+                value: 3250
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 6500
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 3250
+                unit: USD/year
+                evidence: *a1
+          personal-exemption-deduction:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a1
+          deduction-election: State standard or supported itemized; state/local income taxes excluded from itemized;
+            state election independent of federal. Federal joint spouses may elect separate Delaware returns;
+            allocate income, deductions and dependents once.
+  schedule: &a2
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a2
+  federalSubtraction: *a2
+employeePayroll: *a2
+housingCredits: *a2
+localIncome:
+  status: missing
+  reason: Outside P6a-sa base fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a2

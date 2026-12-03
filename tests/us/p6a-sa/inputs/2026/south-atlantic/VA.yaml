@@ -1,0 +1,288 @@
+# P6a-sa projection; see imports.json for source and selection.
+jurisdiction: US-VA
+name: Virginia
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: va-resident-base
+        program: va-resident-base-v1
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a2
+          sources:
+            - p4-sa-va-return
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Resident form structural parameters carried forward unchanged to 2026; no contrary enacted rule
+            located. Unindexed statutory dollars are not inflated.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          starting-income: federal-adjusted-gross-income
+          section125-treatment: exclude qualifying employee health salary reductions once through federal income wages
+          traditional401k-treatment: exclude qualifying elective deferrals once through federal income wages
+          roth401k-treatment: no deduction
+          national-inputs: Use P4-fed shared KFF premiums, federal wage/credit outputs, retirement limits and
+            deduction-election inputs; do not duplicate national constants.
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 8750
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-sa-va-laws
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              head-of-household:
+                status: available
+                value: 8750
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 17500
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 8750
+                unit: USD/year
+                evidence: *a1
+          per-person-exemption:
+            status: available
+            value: 930
+            unit: USD/year
+            evidence: *a2
+          filing-threshold:
+            fields:
+              single:
+                status: available
+                value: 11950
+                unit: USD/year
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 11950
+                unit: USD/year
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 23900
+                unit: USD/year
+                evidence: *a2
+              married-filing-separately:
+                status: available
+                value: 11950
+                unit: USD/year
+                evidence: *a2
+          filing-threshold-rule: Virginia AGI below filing threshold gives no income tax; filing solely for refund permitted.
+          deduction-election: Match federal deduction type. State itemizers recompute ScheduleA using10% medical floor,
+            actual property taxes, and Virginia overall limitation; exclude income SALT proportionately as
+            worksheet requires. Federal joint/state separate deductions not individually traceable allocate by
+            each spouse share of combined federal AGI.
+          medical-agi-floor-percent:
+            status: available
+            value: 10
+            unit: percent
+            evidence: &a3
+              sources:
+                - p4-sa-fix-va-schedule-a
+                - p4-sa-fix-va-a-form
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Official November2026 draft Schedule A and instructions; collected as estimated pending final
+                forms.
+          property-tax-deduction: Actual eligible real and personal property taxes paid; no SALT dollar cap for these
+            categories. Other federal eligibility restrictions still apply.
+          property-tax-salt-cap-applies: false
+          itemized-phaseout-rate:
+            status: available
+            value: 3
+            unit: percent
+            evidence: *a3
+          itemized-phaseout-maximum-percent:
+            status: available
+            value: 80
+            unit: percent
+            evidence: *a3
+          itemized-phaseout-threshold:
+            fields:
+              single:
+                status: available
+                value: 340750
+                unit: USD/year
+                evidence: *a3
+              head-of-household:
+                status: available
+                value: 374800
+                unit: USD/year
+                evidence: *a3
+              married-filing-jointly:
+                status: available
+                value: 408900
+                unit: USD/year
+                evidence: *a3
+              married-filing-separately:
+                status: available
+                value: 204450
+                unit: USD/year
+                evidence: *a3
+          itemized-protected-categories: Medical, investment interest, casualty/theft losses and gambling losses
+            (worksheet line2) are excluded from the amount subject to the80% limit.
+          itemized-limitation-rule: "Use conformity-adjusted federal AGI and FEDERAL filing status. Before removing
+            income SALT: reduction=min(3% excess AGI,80% unprotected deductions); worksheet
+            line11=reduction/unprotected deductions to3decimals. Deduct state/local income tax net of that
+            proportional reduction (lines13-15), not full income SALT a second time. Use actual property taxes
+            separately. Sales SALT election has zero income-tax removal."
+          sales-income-salt-cap:
+            fields:
+              single:
+                status: available
+                value: 40400
+                unit: USD/year
+                evidence: *a3
+              head-of-household:
+                status: available
+                value: 40400
+                unit: USD/year
+                evidence: *a3
+              married-filing-jointly:
+                status: available
+                value: 40400
+                unit: USD/year
+                evidence: *a3
+              married-filing-separately:
+                status: available
+                value: 20200
+                unit: USD/year
+                evidence: *a3
+          salt-cap-rule: Use shared federal2026 MAGI-based SALT cap reduction to determine applicable cap for ScheduleA
+            line5a (sales taxes, or income taxes in the limited-deduction worksheet); never cap actual
+            property taxes.
+      - id: va-dependent-care-deduction
+        program: va-dependent-care-deduction-v1
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a4
+          sources:
+            - p4-sa-fix-va-resident
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official November2026 draft resident instructions; estimated pending final2026 forms.
+        filingStatuses: &a5
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          one-person-expense-cap:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: *a4
+          two-or-more-person-expense-cap:
+            status: available
+            value: 6000
+            unit: USD/year
+            evidence: *a4
+          rule: Deduction101 for employment-related expenses on which federal care credit is based, not the federal
+            credit amount; actual qualifying expenses only.
+          modelled-at-launch: false
+          not-modelled-reason: No paid care expense/provider facts supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: va-foster-care-deduction
+        program: va-foster-care-deduction-v1
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a4
+        filingStatuses: *a5
+        params:
+          per-dependent-deduction:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a4
+          rule: Deduction102 for qualifying permanent foster-care child claimed as dependent.
+          modelled-at-launch: false
+          not-modelled-reason: Permanent foster-care facts not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+  schedule: &a6
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a6
+  federalSubtraction: *a6
+employeePayroll: *a6
+housingCredits: *a6
+localIncome:
+  status: missing
+  reason: Outside P6a-sa base fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a6

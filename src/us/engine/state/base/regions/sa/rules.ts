@@ -1,0 +1,315 @@
+import type { StateTaxBase } from "../../../../../contracts/stages.ts";
+import { rows } from "../../../../federal/parameters.ts";
+import {
+  byStatus,
+  CoverageError,
+  conformWages,
+  dependentExemptions,
+  excess,
+  federalLines,
+  group,
+  limitedItemized,
+  makeBase,
+  number,
+  positive,
+  requireElection,
+} from "../../shared.ts";
+import type { BaseRuleContext } from "../../types.ts";
+import { categories, federalItemized, saltCap, taxPayment } from "./itemized.ts";
+
+const conforming = { section125: true, traditional401k: true, roth401k: false };
+
+function ordinary(context: BaseRuleContext, matchFederal = false, federalItemizationRequired = false) {
+  const { input } = context;
+  requireElection(input.elections.state, ["standard", "itemized"]);
+  const federalStandard = input.elections.federal === "standard";
+  const stateStandard = input.elections.state === "standard";
+  if (
+    (matchFederal && federalStandard !== stateStandard) ||
+    (federalItemizationRequired && federalStandard && !stateStandard)
+  ) {
+    throw new CoverageError("elections.state", "State itemization must follow the permitted federal election");
+  }
+  return conformWages(input, conforming);
+}
+
+function component(context: BaseRuleContext, id: string) {
+  const matches = context.programs.filter(p => p.program === id);
+  if (matches.length !== 1) throw new CoverageError(id, "Expected exactly one companion base program");
+  return matches[0].params;
+}
+
+export function florida({ input, program }: BaseRuleContext): readonly StateTaxBase[] {
+  requireElection(input.elections.state, ["no-deduction"]);
+  const zero = number(program.params, "annual-amount", "USD/year");
+  if (zero !== 0 || input.federalTaxSubtraction !== 0) {
+    throw new CoverageError(program.id, "No-income-tax base requires a sourced zero and no federal subtraction");
+  }
+  return [
+    makeBase(input, {
+      adjustedGrossIncome: zero,
+      additions: zero,
+      subtractions: zero,
+      deduction: zero,
+      exemptions: zero,
+    }),
+  ];
+}
+
+export function delaware(context: BaseRuleContext): readonly StateTaxBase[] {
+  const income = ordinary(context);
+  const { input, program } = context;
+  const itemized = input.elections.state === "itemized" ? federalItemized(context) : undefined;
+  return [
+    makeBase(
+      input,
+      {
+        ...income,
+        deduction: itemized?.deduction ?? byStatus(program.params, "standard-deduction", input.filingUnit.filingStatus),
+        exemptions: number(program.params, "personal-exemption-deduction", "USD/year"),
+      },
+      itemized?.lines,
+    ),
+  ];
+}
+
+export function georgia(context: BaseRuleContext): readonly StateTaxBase[] {
+  const income = ordinary(context, true);
+  const { input, program } = context;
+  const p = program.params;
+  const exclusion = component(context, "ga-retirement-earned-income-exclusion-v1");
+  const minimumAge = number(exclusion, "minimum-age", "years");
+  const cap = number(exclusion, "earned-income-cap", "USD/year");
+  const retirement = Math.round(
+    input.filingUnit.adults.reduce((sum, adult) => {
+      const wages = input.workers.find(w => w.workerId === adult.id)?.federalIncomeWages ?? 0;
+      return sum + (adult.age >= minimumAge ? Math.min(wages, cap) : 0);
+    }, 0),
+  );
+  const itemized = input.elections.state === "itemized" ? federalItemized(context) : undefined;
+  return [
+    makeBase(
+      input,
+      {
+        ...income,
+        adjustedGrossIncome: income.adjustedGrossIncome - retirement,
+        subtractions: income.subtractions + retirement,
+        deduction: itemized?.deduction ?? byStatus(p, "standard-deduction", input.filingUnit.filingStatus),
+        exemptions: dependentExemptions(
+          input,
+          number(p, "dependent-deduction", "USD/year"),
+          number(p, "adult-exemption", "USD/year"),
+        ),
+      },
+      { ...itemized?.lines, retirementEarnedIncomeExclusion: retirement },
+    ),
+  ];
+}
+
+function bandAmount(value: Parameters<typeof rows>[0], agi: number, key: string, multiplier = 1) {
+  const bands = rows(value, key);
+  let selected = bands[0];
+  for (const band of bands) {
+    if (agi > number(band, "agi-above", "USD/year") * multiplier) selected = band;
+  }
+  return number(selected, key, "USD/year");
+}
+
+export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
+  const income = ordinary(context, false, true);
+  const { input, program } = context;
+  const p = program.params;
+  const agi = federalLines(input).adjustedGrossIncome;
+  const status = input.filingUnit.filingStatus;
+  const joint = status === "married-filing-jointly";
+  const lesser = Math.min(...input.workers.map(w => w.federalIncomeWages));
+  const subtraction = joint ? Math.round(Math.min(lesser, number(p, "two-income-subtraction-cap", "USD/year"))) : 0;
+  const bands = group(p["exemption-bands"], "exemption-bands");
+  const perPerson = bandAmount(
+    bands[joint || status === "head-of-household" ? "joint-and-head" : "single-and-separate"],
+    agi,
+    "per-person",
+  );
+  const exemptions = dependentExemptions(input, perPerson, perPerson);
+  let deduction = byStatus(p, "standard-deduction", status);
+  let lines = {};
+  if (input.elections.state === "itemized") {
+    const itemized = federalItemized(context);
+    const reduction = Math.round(
+      (excess(agi, byStatus(p, "itemized-phaseout-threshold", status)) *
+        number(p, "itemized-phaseout-rate", "percent")) /
+        100,
+    );
+    deduction = Math.max(0, itemized.deduction - reduction);
+    lines = { ...itemized.lines, itemizedReduction: reduction };
+  }
+  return [
+    makeBase(
+      input,
+      {
+        ...income,
+        adjustedGrossIncome: income.adjustedGrossIncome - subtraction,
+        subtractions: income.subtractions + subtraction,
+        deduction,
+        exemptions,
+      },
+      { ...lines, twoIncomeSubtraction: subtraction },
+    ),
+  ];
+}
+
+export function northCarolina(context: BaseRuleContext): readonly StateTaxBase[] {
+  const income = ordinary(context);
+  const { input, program } = context;
+  const p = program.params;
+  const status = input.filingUnit.filingStatus;
+  let deduction = byStatus(p, "standard-deduction", status);
+  let lines = {};
+  if (input.elections.state === "itemized") {
+    const c = categories(context);
+    const housing = Math.min(c.property + c.mortgage, number(p, "mortgage-property-tax-itemized-cap", "USD/year"));
+    deduction = housing + c.charity + c.medical;
+    lines = { itemizedHousing: housing, medicalDeduction: c.medical, charityDeduction: c.charity };
+  }
+  const multiplier = number(
+    group(p["child-band-income-multipliers"], "child-band-income-multipliers"),
+    status,
+    "multiplier",
+  );
+  const perChild = bandAmount(
+    p["child-deduction-bands-single"],
+    federalLines(input).adjustedGrossIncome,
+    "per-qualifying-child",
+    multiplier,
+  );
+  const childDeduction = perChild * input.filingUnit.dependents.filter(d => d.childTaxCreditQualifyingChild).length;
+  return [
+    makeBase(
+      input,
+      { ...income, deduction, exemptions: childDeduction + number(p, "personal-exemption", "USD/year") },
+      { ...lines, childDeduction },
+    ),
+  ];
+}
+
+export function southCarolina(context: BaseRuleContext): readonly StateTaxBase[] {
+  const { input, program } = context;
+  requireElection(input.elections.state, ["standard"]);
+  const income = conformWages(input, conforming);
+  const p = program.params;
+  const status = input.filingUnit.filingStatus;
+  const agi = federalLines(input).adjustedGrossIncome;
+  const maximum = byStatus(p, "sciad-maximum", status);
+  const start = byStatus(p, "sciad-phaseout-start", status);
+  const end = byStatus(p, "sciad-phaseout-end", status);
+  if (end <= start) throw new CoverageError("sciad-phaseout-end", "SCIAD phaseout must have positive width");
+  const increment = positive(p, "sciad-rounding-increment", "USD/year");
+  const reduction = Math.floor((maximum * Math.min(1, excess(agi, start) / (end - start))) / increment) * increment;
+  const dependents = input.filingUnit.dependents.filter(
+    d => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible,
+  );
+  // Six is part of this program's fixed under-six rule shape; monetary values remain sourced parameters.
+  const underSix = dependents.filter(d => d.age < 6).length * number(p, "additional-under-six-deduction", "USD/year");
+  return [
+    makeBase(
+      input,
+      {
+        ...income,
+        deduction: maximum - reduction,
+        exemptions:
+          dependentExemptions(
+            input,
+            number(p, "dependent-exemption", "USD/year"),
+            number(p, "adult-exemption", "USD/year"),
+          ) + underSix,
+      },
+      { sciadReduction: reduction, underSixDeduction: underSix },
+    ),
+  ];
+}
+
+export function virginia(context: BaseRuleContext): readonly StateTaxBase[] {
+  const income = ordinary(context, true);
+  const { input, program } = context;
+  const p = program.params;
+  const status = input.filingUnit.filingStatus;
+  let deduction = byStatus(p, "standard-deduction", status);
+  let lines = {};
+  if (input.elections.state === "itemized") {
+    const c = categories(context, number(p, "medical-agi-floor-percent", "percent") / 100);
+    const threshold = byStatus(p, "itemized-phaseout-threshold", status);
+    const agi = federalLines(input).adjustedGrossIncome;
+    const payment = taxPayment(context);
+    const limited = agi > threshold;
+    const sales = input.elections.federal === "itemized-sales-tax";
+    const tax =
+      limited || sales ? Math.min(payment, saltCap(context), byStatus(p, "sales-income-salt-cap", status)) : payment;
+    const total = c.medical + c.charity + c.mortgage + c.property + tax;
+    const result = limitedItemized(
+      total,
+      c.medical,
+      agi,
+      threshold,
+      number(p, "itemized-phaseout-rate", "percent") / 100,
+      number(p, "itemized-phaseout-maximum-percent", "percent") / 100,
+    );
+    // Worksheet line 11 prescribes three decimal places, a representation operation rather than a policy rate.
+    const ratio = total > c.medical ? Math.round((result.reduction / (total - c.medical)) * 1000) / 1000 : 0;
+    const incomeRemoval = sales ? 0 : tax - Math.round(tax * ratio);
+    deduction = Math.max(0, result.deduction - incomeRemoval);
+    lines = {
+      medicalDeduction: c.medical,
+      charityDeduction: c.charity,
+      itemizedBeforeLimitation: total,
+      itemizedReduction: result.reduction,
+      itemizedReductionRatio: ratio,
+      incomeTaxRemoval: incomeRemoval,
+    };
+  }
+  const perPerson = number(p, "per-person-exemption", "USD/year");
+  return [
+    makeBase(
+      input,
+      { ...income, deduction, exemptions: dependentExemptions(input, perPerson, perPerson) },
+      {
+        ...lines,
+        filingThreshold: byStatus(p, "filing-threshold", status),
+        belowFilingThreshold: income.adjustedGrossIncome < byStatus(p, "filing-threshold", status) ? 1 : 0,
+      },
+    ),
+  ];
+}
+
+export function westVirginia(context: BaseRuleContext): readonly StateTaxBase[] {
+  const { input, program } = context;
+  requireElection(input.elections.state, ["no-deduction"]);
+  const income = conformWages(input, conforming);
+  const p = program.params;
+  const q = component(context, "wv-low-income-earned-income-exclusion-v1");
+  const agi = federalLines(input).adjustedGrossIncome;
+  const status = input.filingUnit.filingStatus;
+  const exclusion =
+    agi <= byStatus(q, "agi-eligibility-maximum", status)
+      ? Math.round(
+          Math.min(
+            agi,
+            input.workers.reduce((sum, w) => sum + w.federalIncomeWages, 0),
+            byStatus(q, "exclusion-maximum", status),
+          ),
+        )
+      : 0;
+  const perPerson = number(p, "per-person-exemption", "USD/year");
+  return [
+    makeBase(
+      input,
+      {
+        ...income,
+        adjustedGrossIncome: income.adjustedGrossIncome - exclusion,
+        subtractions: income.subtractions + exclusion,
+        deduction: byStatus(p, "standard-deduction", status),
+        exemptions: dependentExemptions(input, perPerson, perPerson),
+      },
+      { lowIncomeEarnedIncomeExclusion: exclusion },
+    ),
+  ];
+}

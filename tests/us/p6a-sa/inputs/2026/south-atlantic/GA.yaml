@@ -1,0 +1,159 @@
+# P6a-sa projection; see imports.json for source and selection.
+jurisdiction: US-GA
+name: Georgia
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: ga-resident-base
+        program: ga-resident-base-v1
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a1
+          sources:
+            - p4-sa-ga-2026
+            - p4-sa-ga-deductions
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          starting-income: federal-adjusted-gross-income
+          section125-treatment: exclude qualifying employee health salary reductions once through federal income wages
+          traditional401k-treatment: exclude qualifying elective deferrals once through federal income wages
+          roth401k-treatment: no deduction
+          national-inputs: Use P4-fed shared KFF premiums, federal wage/credit outputs, retirement limits and
+            deduction-election inputs; do not duplicate national constants.
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 15000
+                unit: USD/year
+                evidence: *a1
+              head-of-household:
+                status: available
+                value: 15000
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 30000
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 15000
+                unit: USD/year
+                evidence: *a1
+          dependent-deduction:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a1
+          adult-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a1
+          deduction-election: Match federal standard/itemized election. For supported itemization remove state/local
+            income taxes; no separate adult personal exemption after consolidation into standard deduction.
+      - id: ga-retirement-earned-income-exclusion
+        program: ga-retirement-earned-income-exclusion-v1
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a2
+          sources:
+            - p4-sa-fix-ga-age-exclusion
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          minimum-age:
+            status: available
+            value: 62
+            unit: years
+            evidence: *a2
+          earned-income-cap:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a2
+          rule: Retirement-income exclusion includes up to $5000 of earned income per qualifying person, age62+ or
+            permanently and totally disabled. For launch ages62-64 the wage-only exclusion is min(earned
+            wages,5000); spouse eligibility is separate. Nonwage pension amounts remain outside wage scope.
+  schedule: &a3
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a3
+  federalSubtraction: *a3
+employeePayroll: *a3
+housingCredits: *a3
+localIncome:
+  status: missing
+  reason: Outside P6a-sa base fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a3

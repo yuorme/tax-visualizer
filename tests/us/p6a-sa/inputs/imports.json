@@ -1,0 +1,87 @@
+{
+  "files": [
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "data/us/2026/south-atlantic/DE.yaml",
+      "selection": "incomeTax.base and required identity/local-income inapplicability; other sections missing",
+      "fixturePath": "2026/south-atlantic/DE.yaml",
+      "sourceSha256": "9dcd81abfaeedb20c2fb499b81c61ed03b0404557a2350534fa467700331cafb",
+      "fixtureSha256": "5fd6126a88d8adfe42799a05ac13857c7ce4c1adc7f04c47fd505ce4aeb1cb68"
+    },
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "data/us/2026/south-atlantic/FL.yaml",
+      "selection": "incomeTax.base and required identity/local-income inapplicability; other sections missing",
+      "fixturePath": "2026/south-atlantic/FL.yaml",
+      "sourceSha256": "b1bf9155097851e4aab6e09b8f5119e04681ae2eb308c98b92bdb1412701d73e",
+      "fixtureSha256": "331b0036e4421e6b0fc25551cb7e782918b4c77e9923e6ea0d352676e7bdd05a"
+    },
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "data/us/2026/south-atlantic/GA.yaml",
+      "selection": "incomeTax.base and required identity/local-income inapplicability; other sections missing",
+      "fixturePath": "2026/south-atlantic/GA.yaml",
+      "sourceSha256": "46047da8d5b2a5f553d4f48b396727e02e1cec8ca36d173ebacc26db31f2dd48",
+      "fixtureSha256": "19ec4505d73d6c0a0178fd4c7cd3b8eca5f0e36623b6a3253a3d47fafa8742fe"
+    },
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "data/us/2026/south-atlantic/MD.yaml",
+      "selection": "incomeTax.base and required identity/local-income inapplicability; other sections missing",
+      "fixturePath": "2026/south-atlantic/MD.yaml",
+      "sourceSha256": "4029aa4f8af0c1c96cfa8be8ee964a076fa33d69e3a0e90c82e2d37a912e909f",
+      "fixtureSha256": "ee6b107fd4a8cd1ec79f00dc15a3f7442ada5abb01341814b3212c2faf65267d"
+    },
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "data/us/2026/south-atlantic/NC.yaml",
+      "selection": "incomeTax.base and required identity/local-income inapplicability; other sections missing",
+      "fixturePath": "2026/south-atlantic/NC.yaml",
+      "sourceSha256": "501920e68ea2939178701dab64d6046d12d38e897380d8e15ea730e314ee9112",
+      "fixtureSha256": "8050244eb259205772bba13c85e4143c4426420034584130e22f0a6f43623bd8"
+    },
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "data/us/2026/south-atlantic/SC.yaml",
+      "selection": "incomeTax.base and required identity/local-income inapplicability; other sections missing",
+      "fixturePath": "2026/south-atlantic/SC.yaml",
+      "sourceSha256": "637ed951532fafab9540139b2a68f94718a5ad35068eb41eae9de0055428bfc8",
+      "fixtureSha256": "c57bc53263bdb016af8c7bef446092f1ab1efe63655028166ad0297aaf1816ef"
+    },
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "data/us/2026/south-atlantic/VA.yaml",
+      "selection": "incomeTax.base and required identity/local-income inapplicability; other sections missing",
+      "fixturePath": "2026/south-atlantic/VA.yaml",
+      "sourceSha256": "a3c757a60ffaecd2218b4837f10acc348b1da98e6fd0fa9143eef7aec439b990",
+      "fixtureSha256": "4e3488b6bb4fe5a575f62f9fcc46608dc11ab28aa5eb2b7dbae0e908e5ff8373"
+    },
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "data/us/2026/south-atlantic/WV.yaml",
+      "selection": "incomeTax.base and required identity/local-income inapplicability; other sections missing",
+      "fixturePath": "2026/south-atlantic/WV.yaml",
+      "sourceSha256": "ac4e29c6387a017b4a8b011779205d52e3ccae62f359b89467ef2be647666f11",
+      "fixtureSha256": "b4aaf4d90322da2737d28c76ed9a4b4dd187b5a5193382715bb859920941d9b1"
+    },
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "sourcePath": "data/us/2026/federal.yaml",
+      "selection": "entire file",
+      "fixturePath": "2026/federal.yaml",
+      "sourceSha256": "6d255e82b24cd887024b0e50d4e079276cbe63961ef6a4f7b7499a67448922d1",
+      "fixtureSha256": "6d255e82b24cd887024b0e50d4e079276cbe63961ef6a4f7b7499a67448922d1"
+    }
+  ],
+  "sourceIndexes": [
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "tests/us/p4-sa/sources.json"
+    },
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "sourcePath": "data/us/2026/sources.yaml"
+    }
+  ],
+  "sourceIndexSha256": "0821cd61249fe2936fdaea0d7b61468bb5d058d285f39f49410286a230a1b5e4"
+}
