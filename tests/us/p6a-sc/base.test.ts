@@ -49,15 +49,16 @@ for (const c of cases) {
       if (preliminary && c.federalSubtraction) continue;
       const input = inputFor({ ...c, preliminary });
       const selected = { ...options, ...c.options };
+      const expected = preliminary ? (c.expectedPreliminary ?? c.expected) : c.expected;
       if (c.candidateOffset !== undefined) {
         const regional = [...complete(calculate.candidates(input, selected))][c.candidateOffset + 1];
         const production = [...complete(stateBaseCandidates(input, selected))][c.candidateOffset + 1];
-        assertExpected(regional.bases, c.expected);
+        assertExpected(regional.bases, expected);
         assert.deepEqual(regional, production);
         continue;
       }
       const result = complete(calculate(input, selected));
-      assertExpected(result, c.expected);
+      assertExpected(result, expected);
       assert.deepEqual(complete(calculateStateBase(input, selected)), result, "production registration");
       const candidates = complete(
         calculate.candidates(input, { ...options, itemizedIncomeOrSalesTax: c.options?.itemizedIncomeOrSalesTax }),
@@ -108,6 +109,8 @@ test("MS candidates cover every combined offset, conserve amounts, and remain re
   for (const wages of [
     [90000, 30000],
     [100, 1000],
+    [30000, 1000],
+    [1000, 30000],
   ]) {
     const input = inputFor({ jurisdiction: "US-MS", wages, dependents: 1 });
     const candidates = complete(calculate.candidates(input, options));
@@ -119,8 +122,10 @@ test("MS candidates cover every combined offset, conserve amounts, and remain re
       assert.equal(a.deduction + b.deduction, 4600);
       assert.equal(a.exemptions + b.exemptions, 13500);
       assert.equal(a.deduction + a.exemptions, first);
-      assert.equal(a.taxableIncome, Math.max(0, wages[0] - first));
-      assert.equal(b.taxableIncome, Math.max(0, wages[1] - (18100 - first)));
+      const signed = [wages[0] - first, wages[1] - (18100 - first)];
+      const expected = signed.some(value => value < 0) ? [Math.max(0, signed[0] + signed[1]), 0] : signed;
+      assert.equal(a.taxableIncome, expected[0]);
+      assert.equal(b.taxableIncome, expected[1]);
       assert.deepEqual(
         candidate.bases.map(base => base.returnLines.creditOwner),
         [1, 0],
@@ -133,6 +138,49 @@ test("MS candidates cover every combined offset, conserve amounts, and remain re
       { deduction: 0, exemptions: 0 },
       { deduction: 4600, exemptions: 13500 },
     ]);
+  }
+});
+
+test("Mississippi applies the high-income limit under every federal election and in split candidates", () => {
+  for (const preliminary of [false, true]) {
+    for (const federalElection of ["standard", "itemized-income-tax", "itemized-sales-tax"] as const) {
+      const input = inputFor({
+        jurisdiction: "US-MS",
+        wages: [500000, 500000],
+        gifts: 42000,
+        stateElection: "itemized",
+        federalElection,
+        preliminary,
+      });
+      const groups = complete(calculate.candidates(input, options));
+      const iterator = groups[Symbol.iterator]();
+      const joint = iterator.next().value;
+      const split = iterator.next().value;
+      assert.ok(joint && split);
+      assertExpected(joint.bases, [{ deduction: 35000, taxableIncome: 953000 }]);
+      assertExpected(split.bases, [
+        { deduction: 0, taxableIncome: 500000 },
+        { deduction: 35000, taxableIncome: 453000 },
+      ]);
+      assertExpected(complete(calculate(input, { ...options, filing: "separate-on-one-return" })), [
+        { deduction: 17500, taxableIncome: 476500 },
+        { deduction: 17500, taxableIncome: 476500 },
+      ]);
+    }
+  }
+});
+
+test("state filing status is forwarded without rewriting the federal filing unit", () => {
+  for (const jurisdiction of ["US-AL", "US-MS"] as const) {
+    const input = inputFor({
+      jurisdiction,
+      wages: [50000],
+      status: "head-of-household",
+      dependentFacts: [{ relationship: jurisdiction === "US-AL" ? "foster-child" : "other", monthsInHome: 0 }],
+    });
+    assert.equal(complete(calculate(input, options))[0].filingStatus, "single");
+    assert.equal([...complete(stateBaseCandidates(input, options))][0].bases[0].filingStatus, "single");
+    assert.equal(input.filingUnit.filingStatus, "head-of-household");
   }
 });
 

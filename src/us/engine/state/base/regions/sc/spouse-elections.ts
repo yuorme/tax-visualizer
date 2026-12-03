@@ -59,7 +59,7 @@ export const arkansas = fixedCandidates(context => {
       : 0;
   const deduction =
     input.elections.state === "standard"
-      ? byStatus(p, "standard-deduction", input.filingUnit.filingStatus)
+      ? Math.min(income.adjustedGrossIncome, byStatus(p, "standard-deduction", input.filingUnit.filingStatus))
       : medical +
         Math.round(amount(input.quantities.annualMortgageInterest, "mortgage")) +
         Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax")) +
@@ -67,12 +67,16 @@ export const arkansas = fixedCandidates(context => {
   if (options.filing !== "separate-on-one-return")
     return [makeBase(input, { ...income, deduction, exemptions: exemption(context) }, { medicalDeduction: medical })];
   const incomes = spouseIncomes(input);
-  const ratio = income.adjustedGrossIncome > 0 ? Math.round((incomes[0] / income.adjustedGrossIncome) * 100) / 100 : 0;
+  const ratio = income.adjustedGrossIncome > 0 ? Math.round((incomes[0] * 100) / income.adjustedGrossIncome) / 100 : 0;
   const first =
     input.elections.state === "standard"
-      ? byStatus(p, "standard-deduction", "married-filing-separately")
+      ? Math.min(incomes[0], byStatus(p, "standard-deduction", "married-filing-separately"))
       : Math.round(deduction * ratio);
-  const allocations = requireAllocation(options, [first, deduction - first], true);
+  const second =
+    input.elections.state === "standard"
+      ? Math.min(incomes[1], byStatus(p, "standard-deduction", "married-filing-separately"))
+      : deduction - first;
+  const allocations = requireAllocation(options, [first, second], true);
   return splitBases(context, incomes, allocations);
 });
 

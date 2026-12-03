@@ -1,3 +1,4 @@
+import type { StateTaxBase } from "../../../../../contracts/stages.ts";
 import {
   byStatus,
   CoverageError,
@@ -14,6 +15,7 @@ import {
   bothHaveIncome,
   federalComponents,
   federalStandard,
+  highIncomeItemized,
   requireAllocation,
   splitBases,
   spouseIncomes,
@@ -58,12 +60,17 @@ export const oklahoma: StateBaseFormula = context => {
     const federal = federalLines(input);
     const medical = Math.round(finiteAmount(federal.additionalLines.medicalDeduction, "medicalDeduction"));
     const charity = Math.round(finiteAmount(federal.additionalLines.charityDeduction, "charityDeduction"));
-    const paid = finiteAmount(context.options.itemizedIncomeOrSalesTax ?? 0, "itemizedIncomeOrSalesTax");
+    const paid =
+      input.pass === "preliminary" && input.elections.federal === "itemized-income-tax"
+        ? 0
+        : finiteAmount(context.options.itemizedIncomeOrSalesTax ?? 0, "itemizedIncomeOrSalesTax");
     const excluded = Math.round(Math.min(paid, federal.allowedSalt));
     const total = Math.round(federal.deduction) - excluded;
     const subject = excess(total, medical + charity);
     const capped = Math.min(subject, number(program.params, "itemized-cap", "USD/year"));
-    deduction = capped + medical + charity;
+    // Schedule 511-D line 11 carries line 3 unchanged when line 6 does not exceed the cap.
+    deduction =
+      subject > number(program.params, "itemized-cap", "USD/year") ? capped + medical + charity : Math.max(0, total);
     lines = {
       excludedIncomeOrSalesTax: excluded,
       medicalDeduction: medical,
@@ -92,36 +99,76 @@ function mississippiAmounts(context: BaseRuleContext) {
   const { input, program } = context;
   requireElection(input.elections.state, ["standard", "itemized"]);
   const components = input.elections.state === "itemized" ? federalComponents(context) : undefined;
+  // Twelve is the calendar conversion from years to months, not a monetary tax parameter.
+  const residentDependent = input.filingUnit.dependents.some(
+    d => (d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible) && d.monthsInHome === 12,
+  );
+  const filingStatus =
+    input.filingUnit.filingStatus === "head-of-household" && !residentDependent
+      ? "single"
+      : input.filingUnit.filingStatus;
+  const itemized = components
+    ? highIncomeItemized(context, components.medical + components.charity + components.property + components.mortgage)
+    : undefined;
   return {
+    filingStatus,
     ...wageIncome(input),
-    deduction: components
-      ? components.medical + components.charity + components.property + components.mortgage
-      : standard(context),
+    deduction: itemized?.deduction ?? standard(context, filingStatus),
+    itemizedReduction: itemized?.reduction ?? 0,
     exemptions:
-      byStatus(program.params, "personal-exemption", input.filingUnit.filingStatus) +
+      byStatus(program.params, "personal-exemption", filingStatus) +
       dependentExemptions(input, number(program.params, "dependent-exemption", "USD/year")),
   };
 }
 
+function mississippiBase(context: BaseRuleContext, amounts: ReturnType<typeof mississippiAmounts>) {
+  const { filingStatus, itemizedReduction, ...baseAmounts } = amounts;
+  return {
+    ...makeBase(context.input, baseAmounts, { itemizedReduction }),
+    filingStatus,
+  };
+}
+
+/** Line 17 combines opposite signed columns and taxes a positive net in Column A only. */
+function reconcileMississippi(bases: readonly StateTaxBase[]): readonly StateTaxBase[] {
+  const signed = bases.map(base => base.adjustedGrossIncome - base.deduction - base.exemptions);
+  const taxable = signed.some(value => value < 0)
+    ? [
+        Math.max(
+          0,
+          signed.reduce((sum, value) => sum + value, 0),
+        ),
+        0,
+      ]
+    : signed;
+  return bases.map((base, i) => ({
+    ...base,
+    taxableIncome: taxable[i],
+    returnLines: { ...base.returnLines, signedTaxableIncome: signed[i] },
+  }));
+}
+
 const calculateMississippi: StateBaseRuleWithCandidates["calculate"] = context => {
   const amounts = mississippiAmounts(context);
-  if (context.options.filing !== "separate-on-one-return") return [makeBase(context.input, amounts)];
+  if (context.options.filing !== "separate-on-one-return") return [mississippiBase(context, amounts)];
   const incomes = spouseIncomes(context.input);
   if (!bothHaveIncome(context.input))
     throw new CoverageError("filing", "Mississippi combined separate computations require both spouses to have income");
   const half = Math.floor(amounts.deduction / incomes.length);
   const exemptions = Math.floor(amounts.exemptions / incomes.length);
-  return splitBases(context, incomes, requireAllocation(context.options, [half, amounts.deduction - half], false), [
-    exemptions,
-    amounts.exemptions - exemptions,
-  ]);
+  return reconcileMississippi(
+    splitBases(context, incomes, requireAllocation(context.options, [half, amounts.deduction - half], false), [
+      exemptions,
+      amounts.exemptions - exemptions,
+    ]),
+  );
 };
 
 export const mississippi: StateBaseRuleWithCandidates = {
   calculate: calculateMississippi,
   candidates(context) {
     const amounts = mississippiAmounts(context);
-    const joint = { filing: "federal-unit" as const, bases: [makeBase(context.input, amounts)] };
+    const joint = { filing: "federal-unit" as const, bases: [mississippiBase(context, amounts)] };
     if (context.input.filingUnit.filingStatus !== "married-filing-jointly") return [joint];
     const incomes = spouseIncomes(context.input);
     if (!bothHaveIncome(context.input)) return [joint];
@@ -137,12 +184,13 @@ export const mississippi: StateBaseRuleWithCandidates = {
           const e = first - d;
           yield {
             filing: "separate-on-one-return" as const,
-            bases: seed.map((base, i) => ({
-              ...base,
-              deduction: i === 0 ? d : amounts.deduction - d,
-              exemptions: i === 0 ? e : amounts.exemptions - e,
-              taxableIncome: Math.max(0, incomes[i] - (i === 0 ? first : total - first)),
-            })),
+            bases: reconcileMississippi(
+              seed.map((base, i) => ({
+                ...base,
+                deduction: i === 0 ? d : amounts.deduction - d,
+                exemptions: i === 0 ? e : amounts.exemptions - e,
+              })),
+            ),
           };
         }
       },

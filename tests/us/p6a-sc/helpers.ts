@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import path from "node:path";
-import { parseScenario } from "../../../src/us/contracts/household.ts";
+import { type FilingUnit, parseScenario } from "../../../src/us/contracts/household.ts";
 import type { FederalElection, StateBaseInput, StateElection, StateTaxBase } from "../../../src/us/contracts/stages.ts";
 import type { Covered, FilingStatus, Jurisdiction, ResolvedInput } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
@@ -41,6 +41,7 @@ export interface GoldenCase {
   traditional?: number[];
   roth?: number[];
   dependents?: number;
+  dependentFacts?: Partial<FilingUnit["dependents"][number]>[];
   countyRate?: number;
   cityRate?: number;
   federalSubtraction?: number;
@@ -48,6 +49,7 @@ export interface GoldenCase {
   options?: StateBaseOptions;
   candidateOffset?: number;
   expected: (Partial<Omit<StateTaxBase, "returnLines">> & { returnLines?: Record<string, number> })[];
+  expectedPreliminary?: GoldenCase["expected"];
 }
 
 export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput {
@@ -76,7 +78,7 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
         traditional401kAnnual: c.traditional?.[i] ?? 0,
         roth401kAnnual: c.roth?.[i] ?? 0,
       })),
-      dependents: Array.from({ length: c.dependents ?? 0 }, (_, i) => ({
+      dependents: Array.from({ length: c.dependents ?? c.dependentFacts?.length ?? 0 }, (_, i) => ({
         id: `child-${i}`,
         age: 10,
         eligibleSsn: true,
@@ -87,6 +89,7 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
         eitcQualifyingChild: true,
         childTaxCreditQualifyingChild: true,
         otherDependentCreditEligible: false,
+        ...c.dependentFacts?.[i],
       })),
     },
   });

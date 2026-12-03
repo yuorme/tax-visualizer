@@ -22,11 +22,11 @@ Collector estimate flags remain intact: carried 2025 resident-form shapes do not
 
 | Collector program | Implemented launch slice and limits |
 | --- | --- |
-| `al-sliding-standard-or-itemized` | Stepped standard, status/dependent exemptions, 4% medical floor, property cap/phaseout, FICA and occupational taxes; state election independent of federal |
-| `ar-deduction-election` | Standards, 10% medical floor, property/mortgage/gifts, joint or combined separate filing, AR3 whole-percent AGI proration |
+| `al-sliding-standard-or-itemized` | Stepped standard, state status/dependent exemptions excluding foster children, 4% medical floor, property cap/phaseout, FICA and occupational taxes; state election independent of federal |
+| `ar-deduction-election` | Standards capped at each filer's AGI, 10% medical floor, property/mortgage/gifts, joint or combined separate filing, AR3 whole-percent AGI proration |
 | `ky-deduction-election` | One joint standard or one per spouse, mortgage/gifts itemization, combined Schedule A income shares; both spouses must have income for combined separate filing |
 | `la-standard-plus-excess-medical` | State standard always, plus federal Schedule A medical exceeding the federal standard only under federal itemization |
-| `ms-resident-base` | Status standards/exemptions and dependents, independent itemization, joint or combined separate calculations, freely divided deductions/exemptions |
+| `ms-resident-base` | State status from residence facts, standards/exemptions and dependents, independent itemization with high-income limitation, joint or combined separate calculations with signed-column reconciliation |
 | `ok-resident-base` | Mandatory federal/state election match, personal/dependent exemptions, excluded income/sales taxes, capped ordinary itemization with protected medical/gifts |
 | TN inapplicable base | Built-in verified zero, no deduction election, split filing or federal subtraction; supported by the collector's Hall-tax repeal and constitution sources |
 
@@ -44,7 +44,12 @@ Following #423's scope and the brief's common-case instruction:
 
 - Accepted Section 125/traditional deferrals reduce wages, Roth payments do not. No special nonwage adjustments.
 - Mortgage interest is already eligible principal-residence acquisition interest. CTC/other-dependent flags
-  attest to state dependent eligibility, including Alabama's support requirement. EITC qualification alone does not.
+  attest to unrepresented state dependent requirements, including Alabama support. They do not override explicit
+  foster-child or residence facts. EITC qualification alone does not create a dependent exemption. AL excludes
+  foster children from exemptions and Head of Family qualification. The existing unmarried federal-head
+  attestation covers otherwise unrepresented AL head eligibility unless supplied facts contradict it. MS requires
+  a dependent in the home for the full calendar year; zero or eleven months does not satisfy that requirement.
+  State status is passed downstream without changing the federal filing unit.
 - AL FICA paid equals employee liability after refunded excess; additional Medicare withheld equals liability.
   Reuse P5's payroll calculator with `options.federalData`, including its per-worker Social Security ceiling.
   Local occupational payments equal gross wages times the supplied county/city percentages. Actual W-2 amounts,
@@ -53,22 +58,23 @@ Following #423's scope and the brief's common-case instruction:
   Unlike AR3, its instructions do not prescribe whole-percent rounding: calculate the ratio without that rounding,
   round the first deduction to dollars and give the remainder to the second spouse. Actual-payment alternatives
   require new ownership facts and are a coverage limit, not arbitrary reallocations the optimizer may invent.
-- MS carries its Schedule A component worksheet using current sourced federal medical/charity/property limits.
-  Exclude income/sales payments before the property cap; sum components before federal section 68 because MS
-  Schedule A sums its individual lines. This is an explicit 2026 common-case interpretation of carried instructions.
-  State itemization works under either federal election and therefore requires `options.federalData`.
+- MS carries its Schedule A worksheet using current sourced federal component limits and the corresponding
+  federal section 68 limitation, as regulation 35.III.2.11.103 requires. Income/sales payments are excluded before
+  the property cap. State itemization works under either federal election and requires `options.federalData`.
 - OK starts with the supplied federal Schedule A deduction, removes included income/sales tax using
   `min(itemizedIncomeOrSalesTax, allowedSalt)`, separates the supplied medical/gift components and caps the
-  nonnegative remainder. The protected components are restored after the cap. This also defines the common-case
-  treatment if federal section 68 leaves a smaller residual; no uncapped deduction is invented from liability.
+  nonnegative remainder. If that remainder exceeds the cap, line 11 restores protected components after the cap.
+  Otherwise line 11 carries line 3, preserving federal section 68's reduction of the deduction.
   The payment option defaults to zero, as in the shared NY API. P8b must supply its fixed preliminary payment
-  estimate under either federal itemized election. Under a binding SALT cap, this convention assigns the
+  estimate. The preliminary income-tax election includes zero income tax, so excludes none; the sales-tax
+  election still excludes its included sales tax in either pass. Under a binding SALT cap, this convention assigns the
   excluded income/sales tax first; exact alternative attribution is not represented by P3.
 - Form amounts round to whole dollars, half up. Spouse AGI belongs to the actual worker after accepted
   exclusions; any combined-versus-separate rounding difference goes to the first adult.
 
 AR and KY expose their ordinary group and one prescribed split group. KY's split standard totals two standards;
-AR's standard total is unchanged. Invalid direct allocations fail; neither uses free deduction enumeration.
+AR's reported standard is capped at each filer's AGI, including each split column. Invalid direct allocations
+fail; neither uses free deduction enumeration.
 KY/MS combined separate filing requires positive wage income for both spouses. AR permits a zero spouse;
 negative income is outside the launch wage model. Each split base has a unique unit/adult ID, separate status,
 `separateOnOneReturn`, combined AGI/deduction/exemptions, and one `creditOwner`, following the pilot convention.
@@ -78,15 +84,15 @@ MS candidates include the joint group, then every whole-dollar first-spouse comb
 `D + E`. For a first offset `x`, assign first deduction `min(x, D)` and first exemption `x - min(x, D)`;
 the second receives both remainders. All shares are legal, nonnegative and conserved. Any lawful decomposition
 has the same taxable bases as the canonical decomposition with the same `x`, because taxable income depends
-only on the sum of deduction and exemption. Thus every taxable-income vector is represented without the
-equivalent Cartesian product. Schedule scoring must treat each group as one combined return. Credit eligibility
+only on the sum of deduction and exemption. MS line 17 combines signed columns if either is negative before
+flooring, placing any positive combined net in Column A and zero in Column B. This applies to direct calculations
+and every candidate. Thus every taxable-income vector is represented without the equivalent Cartesian product.
+Schedule scoring must treat each group as one combined return. Credit eligibility
 must use the combined facts, not reinterpret the canonical exemption share as dependent ownership.
 The iterable is reusable and validates eagerly. One-earner MS units expose only joint filing.
 
 A direct MS split defaults to equal exemptions and equal deductions unless deduction shares are supplied.
-For exact replay of a candidate's *decomposition*, P3 would need an `exemptionAllocation` option. No shared edit
-is required to score the complete candidate bases; P8b can retain/re-enumerate their stable combined offset.
-This optional shared-interface request is reported for the shared owner; it does not block regional calculation.
+P8b consumes the returned candidate bases directly; no additional exemption-allocation option is needed.
 
 ## Independent sources and calculations
 
@@ -97,6 +103,8 @@ the independent parameters and operations. These primary sources were checked di
 - [AL January 2026 withholding booklet](https://www.revenue.alabama.gov/wp-content/uploads/2026/01/whbooklet_0126.pdf),
   annual standard tables, and [Form 40 booklet](https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf),
   exemptions and Schedule A. The IRS SALT worksheet/law records in the fixture source index supply 2026 limits.
+  Round 2 also checks [AL dependent eligibility](https://www.revenue.alabama.gov/individual-corporate/alabama-dependents/)
+  and the [Head of Family FAQ](https://www.revenue.alabama.gov/faqs/is-the-head-of-family-filing-status-in-alabama-the-same-as-the-head-of-household-filing-status-for-federal-purposes/).
 - [AR 2026 estimated-tax worksheet](https://www.dfa.arkansas.gov/wp-content/uploads/2026_Final_AR1000ES_2.pdf)
   and [2025 resident instructions](https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf),
   filing statuses and AR3 lines 31–35, including explicit whole-percent rounding at line 33.
@@ -107,8 +115,11 @@ the independent parameters and operations. These primary sources were checked di
   [IT-540 instructions](https://dam.ldr.la.gov/taxforms/IT540i-WEB-2025-Revised-7-26.pdf), lines 8–10.
 - [MS resident instructions](https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80100251%202.pdf),
   pp. 5–7 and Schedule A pp. 15–16: free spouse allocation and component worksheet, even after federal standard.
+  [Regulation 35.III.2.11.103](https://www.sos.ms.gov/adminsearch/ACCode/00000158c.pdf#page=20)
+  requires the corresponding federal AGI itemized limitation.
 - [OK 2026 Form 511 instructions](https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/software-developers/Dev511-Pkt-26.pdf),
-  lines 10–11 and Schedule 511-D. TN and IRS primary publications are retained in `inputs/2026/sources.yaml`.
+  lines 10–11, and [Schedule 511-D](https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/software-developers/Dev511-26Grid.pdf#page=5),
+  lines 1–11. TN and IRS primary publications are retained in `inputs/2026/sources.yaml`.
 
 AL standard: below $26,000, a single taxpayer gets $3,000; at $26,000–$26,499 the first $25 reduction gives
 $2,975; at $26,500 the second gives $2,950. At $35,499 it is $2,525; at $35,500 the $2,500 floor applies.
@@ -130,7 +141,7 @@ $20,000 medical allows $10,000; add property $20,000, mortgage $10,000 and gifts
 At medical $10,000/$10,001 the deduction is $0/$1. With spouse AGIs $80,000/$30,000 after second-worker
 health $10,000 and deferral $20,000, AR3 rounds 72.727…% to 73% before multiplying $30,000 deductions.
 The shares $21,900/$8,100 produce taxable $58,100/$21,900. No whole-percent rounding would wrongly give
-$21,818/$8,182. A $1,000/$0 spouse pair with separate standards floors both taxable bases to zero.
+$21,818/$8,182. A $1,000/$0 spouse pair reports capped separate standards of $1,000/$0, leaving zero taxable.
 
 KY standards: $120,000 joint AGI less one $3,360 gives $116,640. Separate $90,000/$30,000 spouses
 each deduct $3,360, leaving $86,640/$26,640. Itemized mortgage $10,000 plus gifts $5,000 gives $15,000;
@@ -164,30 +175,94 @@ With mortgage $20,000, property $10,000, medical $20,000 and gifts $5,000, feder
 are $12,500/$4,500. Remove the separate $2,000 income tax payment; ordinary itemization $30,000 caps to
 $17,000, then protected amounts give $34,000. Taxable is $100,000 − $34,000 − $1,000 = $65,000.
 With property $3,000, mortgage $10,000 and sales tax $4,000, remove sales tax to get deduction $13,000.
-An income-tax-only Schedule A removes all included capped tax and leaves zero deduction.
+An income-tax-only Schedule A removes all included capped tax and leaves zero deduction. Preliminary income-tax
+cases exclude zero income tax; the protected-cap case still deducts $34,000 in both passes.
 
 All six taxable-state conformity goldens start with wages $100,000, accepted health $10,000, traditional
 deferral $20,000 and Roth $4,000: AGI $70,000, additions/subtractions zero. Subtract each sourced state
 standard/exemption to get the recorded taxable amount. After-tax premiums enter medical expenses once;
 pre-tax premiums reduce wages and never also enter medical. Targeted AR calculations distinguish the two.
 
+## Round-2 independent corrections and mutation cases
+
+Review [7363111657](https://github.com/yuorme/tax-visualizer/pull/474#issuecomment-7363111657) found six blocking
+issues and two should-fix items at `fa205e2`. All are accepted; there is no dispute.
+
+MS signed columns: at $30,000/$1,000 wages the standard/exemption offset totals $4,600 + $12,000 = $16,600.
+The first canonical split allocates all offsets to the second spouse: signed amounts $30,000/−$15,600.
+Line 17 combines them to $14,400, taxed in Column A; Column B is zero. A direct $0/$4,600 deduction split
+with equal $6,000 exemptions has signed $24,000/−$9,600 and the same $14,400/$0 result. Reversing the
+income/offset ownership still puts $14,400 in Column A, as instructed. Both-negative columns give zero.
+The exhaustive iterator assertions now test this reconciliation, including both negative-column directions.
+
+MS/OK high income: $1 million AGI and $42,000 cash gifts allow $42,000 − $5,000 = $37,000 before section 68.
+The 2026 federal single threshold is $640,600. The reduction is min($37,000, $359,400) × 2/37 = $2,000;
+deduction is $35,000. MS exempts $6,000, leaving $959,000; OK exempts $1,000, leaving $964,000.
+MS gives the same result after federal standard or itemized elections. OK Schedule D line 6 is −$2,000,
+so its cap does not bind and line 11 copies line 3's $35,000, rather than restoring $37,000 of gifts.
+At exactly $640,600, gifts after the floor are $38,797 and reduction zero. At $640,637 the rounded gift
+allowance remains $38,797; the $37 threshold excess limits reduction to $2, giving $38,795. These threshold
+cases leave MS taxable $595,803/$595,842 and OK taxable $600,803/$600,842. The new MS joint/split test
+also verifies the limited $35,000 deduction under all three federal elections in both passes.
+
+OK preliminary property: property $3,000 plus interest $10,000 gives $13,000 before any income-tax estimate.
+In the preliminary income-tax election, line 2 removes $0. In the final pass, federal itemization includes the
+$4,000 payment estimate and line 2 removes that $4,000: state deduction remains $13,000, taxable $86,000.
+Sales-tax elections still include and remove sales tax in both passes. The existing protected-cap golden keeps
+its final expectations; its explicit preliminary expectations change excluded tax $2,000 → $0, retaining deduction
+$34,000, taxable $65,000, medical $12,500, charity $4,500 and capped itemization $17,000.
+
+AR exact-half tie: whole-dollar first AGI $57,000 × 100 / $200,000 = 28.5 exactly. AR3 rounds to 29% before
+multiplying $30,000 deductions, yielding $8,700/$21,300 and taxable $48,300/$121,700. Multiplication before
+division avoids binary floating-point conversion of 0.285 to 28.499999… . The below-half mutation control
+uses $56,800/$143,200: 28.4% rounds to 28%, deductions $8,400/$21,600 and taxable $48,400/$121,600.
+Always rounding up would wrongly give $8,700/$21,300 in that control. AR instructions line 27 cap each
+standard at column AGI: the existing $1,000/$0 case changes reported deductions $2,470/$2,470 → $1,000/$0;
+taxable values stay zero. New single cases below/at/above $2,470 independently test the same cap.
+
+AL foster children: at $50,000, the sole foster child adds no exemption and cannot establish Head of Family.
+Use single standard $2,500 and personal exemption $1,500: taxable $46,000. The previous federal-head result
+would exempt $4,000 and leave $43,500. A mixed foster/qualifying-child household still qualifies for Head of
+Family, exempts $3,000 + $1,000 = $4,000 and leaves $43,500. At $26,000, the foster-only federal-head case
+uses the single standard $2,975, exemption $1,500 and taxable $21,525, testing status-sensitive standard lookup.
+
+MS residence: a dependent parent elsewhere (zero months), or only eleven months in the household, does not
+establish Head of Family. At $50,000, single standard $2,300 plus exemption $6,000 + $1,500 leaves $40,200,
+instead of the former $37,100. Twelve months preserves head standard $3,400 and exemptions $8,000 + $1,500,
+leaving $37,100. These cases retain the federal head election and assert the distinct downstream state status.
+
+Other surviving-mutation controls: AL gross wages $100,000 with health $10,000/traditional $20,000 gives
+AGI $70,000, but occupational payments remain $100,000 × 1.5% = $1,500. FICA uses $90,000 × 7.65% = $6,885;
+deduction $8,385 and personal exemption $1,500 leave $60,115. MS at $1 million with property paid $20,000
+uses the $10,000 SALT minimum. Section 68 reduces $10,000 by round($10,000 × 2/37) = $541: deduction $9,459
+and taxable $984,541 after $6,000 exemption. OK's tax-first estimate with property/income payments $30,000 each
+caps federal SALT at $40,400, attributes $30,000 to excluded income tax, and leaves $10,400 deduction, taxable
+$88,600. Preliminary income tax is zero, so property $30,000 hits the ordinary state cap: deduction $17,000,
+taxable $82,000. Property-first attribution would wrongly give $17,000 in the final pass.
+
 ## Golden scope, mapping and validation
 
-All 87 cases/278 asserted fields in `golden.json` are new for 2026. No previous golden file or expectation changes.
-Counts by jurisdiction: AL 21/56, AR 12/41, KY 12/40, LA 10/27, MS 21/78, OK 10/32, TN 1/4
-(cases/fields). Selected expectations include combined rule paths; their component arithmetic is worked above.
+All 114 cases are new relative to the pre-P6a baseline. Round 2 preserves all 87 inputs at `fa205e2` and all
+unrelated expectations. Exactly two old cases have source-verified corrections: two AR deduction fields and
+the OK preliminary excluded-tax field described above. There are 27 new cases. Final arrays contain 388 fields;
+three explicit preliminary arrays add 12 fields, for 400 stored expectation fields. Final cases/fields by state:
+AL 26/77, AR 17/55, KY 12/40, LA 10/27, MS 33/138, OK 15/47, TN 1/4. All preliminary-only fields are OK.
+These are independently computed expectations, not engine snapshots. Imported fixtures remain unchanged.
 
 | Changed path | Independent golden/test controls |
 | --- | --- |
 | Standards, exemptions, conformity, zero floor | All six states' statuses and conformity; AL dependent tier edges; KY below/at/above standard; AR zero spouse |
-| AL itemization | All supported components, standard step boundaries, property cap/phase/floor, medical floor, federal subtraction once |
-| AR/KY spouse filing | Joint/split standards, accepted second-spouse exclusions, distinct prescribed income ratios, KY rounding reconciliation |
+| AL itemization/status | All supported components, gross occupational base, standard/tier/property/medical edges, foster exclusion and state status, federal subtraction once |
+| AR/KY spouse filing | AGI-capped AR standards, exact-half/below-half percent rounding, accepted exclusions, prescribed income ratios, KY wage reconciliation |
 | LA excess medical | Below/at/above federal standard, head status, federal election gate, excluded mortgage/gifts |
-| MS worksheet and split | Medical/gift/property boundaries, independent election, canonical endpoints and deduction/exemption transition, every candidate's conservation |
-| OK election/itemization | Both illegal election directions, income/sales exclusions, cap edge and protected categories |
+| MS worksheet/status/split | Federal limitation under all elections, threshold controls, residence status, SALT minimum, both signed-column directions, every candidate's reconciliation and conservation |
+| OK election/itemization | Both illegal election directions, per-pass income versus sales exclusions, tax-first capped attribution, protected-cap and federal-limitation branches |
 | TN and public dispatch | Sourced zero base, exactly one candidate, illegal elections/subtraction rejected, production registry equality |
 | Coverage failures | Missing federal parameters/component lines/medical quantity, illegal spouse allocations and one-earner restrictions |
 
-Regional tests and TypeScript checks pass. The required full `npm run check` is run after this note and the final
-result is recorded in the pull request. No shared-rule change is needed; exact MS exemption-share replay is the
-optional interface request described above. Historical backfill remains an orchestrator-owned follow-up.
+Round-2 regional tests and TypeScript checks pass. The four formerly surviving scratch mutations now fail their
+new golden controls: occupational taxable wages, missing SALT minimum, always-round-up AR ratio, property-first
+OK attribution. Each failure was an assertion failure; all mutations were restored. A throwaway audit compares
+against `fa205e2`, preserving every original input and all expectations except the three verified corrections.
+The required full `npm run check` runs after the final edits and is recorded in the PR fix comment.
+No shared-rule change or exemption-allocation option is needed. Historical backfill remains an orchestrator follow-up.

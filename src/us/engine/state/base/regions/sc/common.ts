@@ -1,4 +1,5 @@
 import type { StateBaseInput } from "../../../../../contracts/stages.ts";
+import type { StateFilingStatus } from "../../../../../contracts/values.ts";
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import {
   amount,
@@ -6,10 +7,12 @@ import {
   CoverageError,
   conformWages,
   excess,
+  federalLines,
   group,
   makeBase,
   medicalExpenses,
   number,
+  positive,
 } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseOptions } from "../../types.ts";
 
@@ -56,6 +59,24 @@ export function federalComponents(context: BaseRuleContext) {
     property: Math.round(Math.min(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax"), cap)),
     mortgage: Math.round(amount(input.quantities.annualMortgageInterest, "mortgage")),
   };
+}
+
+/** MS follows the corresponding federal AGI limitation even when the federal election is standard. */
+export function highIncomeItemized(context: BaseRuleContext, total: number) {
+  const p = federalParameters(context, "us-federal-itemized-deductions-v1");
+  const limit = group(p["high-income-limitation"], "high-income-limitation");
+  const reduction = Math.round(
+    (Math.min(
+      total,
+      excess(
+        federalLines(context.input).adjustedGrossIncome,
+        byStatus(limit, "taxable-income-threshold", context.input.filingUnit.filingStatus),
+      ),
+    ) *
+      number(limit, "numerator", "count")) /
+      positive(limit, "denominator", "count"),
+  );
+  return { deduction: total - reduction, reduction };
 }
 
 export function spouseIncomes(input: StateBaseInput) {
@@ -114,6 +135,6 @@ export function splitBases(
   }));
 }
 
-export function standard(context: BaseRuleContext) {
-  return byStatus(context.program.params, "standard-deduction", context.input.filingUnit.filingStatus);
+export function standard(context: BaseRuleContext, status: StateFilingStatus = context.input.filingUnit.filingStatus) {
+  return byStatus(context.program.params, "standard-deduction", status);
 }

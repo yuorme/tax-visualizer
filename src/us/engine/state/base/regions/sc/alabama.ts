@@ -21,7 +21,13 @@ export const alabama: StateBaseFormula = ({ input, program, options }) => {
   const income = wageIncome(input);
   const agi = income.adjustedGrossIncome;
   const p = program.params;
-  const status = input.filingUnit.filingStatus;
+  // Federal eligibility flags cannot override the state's explicit foster-child exclusion.
+  const dependents = input.filingUnit.dependents.filter(d => d.relationship !== "foster-child");
+  const eligible = dependents.some(d => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible);
+  const status =
+    input.filingUnit.filingStatus === "head-of-household" && input.filingUnit.dependents.length > 0 && !eligible
+      ? "single"
+      : input.filingUnit.filingStatus;
   const tier = rows(p["dependent-exemption-tiers"], "dependent-exemption-tiers").find(
     row =>
       agi >= number(row, "agi-from", "USD/year") &&
@@ -29,7 +35,11 @@ export const alabama: StateBaseFormula = ({ input, program, options }) => {
   );
   if (!tier) throw new CoverageError("dependent-exemption-tiers", "No applicable exemption tier");
   const exemptions =
-    byStatus(p, "personal-exemption", status) + dependentExemptions(input, number(tier, "per-dependent", "USD/year"));
+    byStatus(p, "personal-exemption", status) +
+    dependentExemptions(
+      { ...input, filingUnit: { ...input.filingUnit, dependents } },
+      number(tier, "per-dependent", "USD/year"),
+    );
   let deduction: number;
   let lines = {};
   if (input.elections.state === "standard") {
@@ -84,5 +94,5 @@ export const alabama: StateBaseFormula = ({ input, program, options }) => {
       medicalDeduction: medical,
     };
   }
-  return [makeBase(input, { ...income, deduction, exemptions }, lines)];
+  return [{ ...makeBase(input, { ...income, deduction, exemptions }, lines), filingStatus: status }];
 };
