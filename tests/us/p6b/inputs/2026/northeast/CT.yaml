@@ -1,0 +1,3950 @@
+# P6b schedule projection; unused contract fields unavailable. See imports.json.
+jurisdiction: US-CT
+name: Connecticut
+year: 2026
+incomeTax:
+  base: &a20
+    status: missing
+    reason: Outside this P6b schedule fixture
+  schedule:
+    status: available
+    programs:
+      - id: ct-tax-single
+        program: ct-schedule-addback-recapture
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a1
+          sources:
+            - p4-ne-ct-estimated-2026
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 2
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 10000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 200
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 4.5
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 50000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 2000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 5.5
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 100000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 4750
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 6
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 200000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 10750
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 6.5
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 250000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 14000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 6.9
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 500000
+                  unit: USD/year
+                  evidence: *a1
+                tax-at-floor:
+                  status: available
+                  value: 31250
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 6.99
+                  unit: percent
+                  evidence: *a1
+          addback-agi-over:
+            status: available
+            value: 56500
+            unit: USD/year
+            evidence: *a1
+          addback-step:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a1
+          addback-per-step:
+            status: available
+            value: 25
+            unit: USD/year
+            evidence: *a1
+          addback-steps-maximum:
+            status: available
+            value: 10
+            unit: count
+            evidence: *a1
+          round-addback-up: true
+          recapture-table:
+            - fields:
+                agi-over:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                agi-through:
+                  status: available
+                  value: 105000
+                  unit: USD/year
+                  evidence: *a1
+                amount:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                agi-over:
+                  status: available
+                  value: 105000
+                  unit: USD/year
+                  evidence: *a1
+                agi-through:
+                  status: available
+                  value: 110000
+                  unit: USD/year
+                  evidence: *a1
+                amount:
+                  status: available
+                  value: 25
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                agi-over:
+                  status: available
+                  value: 110000
+                  unit: USD/year
+                  evidence: *a1
+                agi-through:
+                  status: available
+                  value: 115000
+                  unit: USD/year
+                  evidence: *a1
+                amount:
+                  status: available
+                  value: 50
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                agi-over:
+                  status: available
+                  value: 115000
+                  unit: USD/year
+                  evidence: *a1
+                agi-through:
+                  status: available
+                  value: 120000
+                  unit: USD/year
+                  evidence: *a1
+                amount:
+                  status: available
+                  value: 75
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                agi-over:
+                  status: available
+                  value: 120000
+                  unit: USD/year
+                  evidence: *a1
+                agi-through:
+                  status: available
+                  value: 125000
+                  unit: USD/year
+                  evidence: *a1
+                amount:
+                  status: available
+                  value: 100
+                  unit: USD/year
+                  evidence: &a2
+                    sources:
+                      - p4-ne-ct-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                agi-over:
+                  status: available
+                  value: 125000
+                  unit: USD/year
+                  evidence: *a2
+                agi-through:
+                  status: available
+                  value: 130000
+                  unit: USD/year
+                  evidence: *a2
+                amount:
+                  status: available
+                  value: 125
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-over:
+                  status: available
+                  value: 130000
+                  unit: USD/year
+                  evidence: *a2
+                agi-through:
+                  status: available
+                  value: 135000
+                  unit: USD/year
+                  evidence: *a2
+                amount:
+                  status: available
+                  value: 150
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-over:
+                  status: available
+                  value: 135000
+                  unit: USD/year
+                  evidence: *a2
+                agi-through:
+                  status: available
+                  value: 140000
+                  unit: USD/year
+                  evidence: *a2
+                amount:
+                  status: available
+                  value: 175
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-over:
+                  status: available
+                  value: 140000
+                  unit: USD/year
+                  evidence: *a2
+                agi-through:
+                  status: available
+                  value: 145000
+                  unit: USD/year
+                  evidence: *a2
+                amount:
+                  status: available
+                  value: 200
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-over:
+                  status: available
+                  value: 145000
+                  unit: USD/year
+                  evidence: *a2
+                agi-through:
+                  status: available
+                  value: 150000
+                  unit: USD/year
+                  evidence: *a2
+                amount:
+                  status: available
+                  value: 225
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-over:
+                  status: available
+                  value: 150000
+                  unit: USD/year
+                  evidence: *a2
+                agi-through:
+                  status: available
+                  value: 200000
+                  unit: USD/year
+                  evidence: *a2
+                amount:
+                  status: available
+                  value: 250
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-over:
+                  status: available
+                  value: 200000
+                  unit: USD/year
+                  evidence: *a2
+                agi-through:
+                  status: available
+                  value: 205000
+                  unit: USD/year
+                  evidence: *a2
+                amount:
+                  status: available
+                  value: 340
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-over:
+                  status: available
+                  value: 205000
+                  unit: USD/year
+                  evidence: *a2
+                agi-through:
+                  status: available
+                  value: 210000
+                  unit: USD/year
+                  evidence: *a2
+                amount:
+                  status: available
+                  value: 430
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-over:
+                  status: available
+                  value: 210000
+                  unit: USD/year
+                  evidence: *a2
+                agi-through:
+                  status: available
+                  value: 215000
+                  unit: USD/year
+                  evidence: *a2
+                amount:
+                  status: available
+                  value: 520
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-over:
+                  status: available
+                  value: 215000
+                  unit: USD/year
+                  evidence: *a2
+                agi-through:
+                  status: available
+                  value: 220000
+                  unit: USD/year
+                  evidence: *a2
+                amount:
+                  status: available
+                  value: 610
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-over:
+                  status: available
+                  value: 220000
+                  unit: USD/year
+                  evidence: *a2
+                agi-through:
+                  status: available
+                  value: 225000
+                  unit: USD/year
+                  evidence: *a2
+                amount:
+                  status: available
+                  value: 700
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-over:
+                  status: available
+                  value: 225000
+                  unit: USD/year
+                  evidence: *a2
+                agi-through:
+                  status: available
+                  value: 230000
+                  unit: USD/year
+                  evidence: *a2
+                amount:
+                  status: available
+                  value: 790
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-over:
+                  status: available
+                  value: 230000
+                  unit: USD/year
+                  evidence: *a2
+                agi-through:
+                  status: available
+                  value: 235000
+                  unit: USD/year
+                  evidence: *a2
+                amount:
+                  status: available
+                  value: 880
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-over:
+                  status: available
+                  value: 235000
+                  unit: USD/year
+                  evidence: &a3
+                    sources:
+                      - p4-ne-ct-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                agi-through:
+                  status: available
+                  value: 240000
+                  unit: USD/year
+                  evidence: *a3
+                amount:
+                  status: available
+                  value: 970
+                  unit: USD/year
+                  evidence: *a3
+            - fields:
+                agi-over:
+                  status: available
+                  value: 240000
+                  unit: USD/year
+                  evidence: *a3
+                agi-through:
+                  status: available
+                  value: 245000
+                  unit: USD/year
+                  evidence: *a3
+                amount:
+                  status: available
+                  value: 1060
+                  unit: USD/year
+                  evidence: *a3
+            - fields:
+                agi-over:
+                  status: available
+                  value: 245000
+                  unit: USD/year
+                  evidence: *a3
+                agi-through:
+                  status: available
+                  value: 250000
+                  unit: USD/year
+                  evidence: *a3
+                amount:
+                  status: available
+                  value: 1150
+                  unit: USD/year
+                  evidence: *a3
+            - fields:
+                agi-over:
+                  status: available
+                  value: 250000
+                  unit: USD/year
+                  evidence: *a3
+                agi-through:
+                  status: available
+                  value: 255000
+                  unit: USD/year
+                  evidence: *a3
+                amount:
+                  status: available
+                  value: 1240
+                  unit: USD/year
+                  evidence: *a3
+            - fields:
+                agi-over:
+                  status: available
+                  value: 255000
+                  unit: USD/year
+                  evidence: *a3
+                agi-through:
+                  status: available
+                  value: 260000
+                  unit: USD/year
+                  evidence: *a3
+                amount:
+                  status: available
+                  value: 1330
+                  unit: USD/year
+                  evidence: *a3
+            - fields:
+                agi-over:
+                  status: available
+                  value: 260000
+                  unit: USD/year
+                  evidence: *a3
+                agi-through:
+                  status: available
+                  value: 265000
+                  unit: USD/year
+                  evidence: *a3
+                amount:
+                  status: available
+                  value: 1420
+                  unit: USD/year
+                  evidence: *a3
+            - fields:
+                agi-over:
+                  status: available
+                  value: 265000
+                  unit: USD/year
+                  evidence: *a3
+                agi-through:
+                  status: available
+                  value: 270000
+                  unit: USD/year
+                  evidence: *a3
+                amount:
+                  status: available
+                  value: 1510
+                  unit: USD/year
+                  evidence: *a3
+            - fields:
+                agi-over:
+                  status: available
+                  value: 270000
+                  unit: USD/year
+                  evidence: *a3
+                agi-through:
+                  status: available
+                  value: 275000
+                  unit: USD/year
+                  evidence: *a3
+                amount:
+                  status: available
+                  value: 1600
+                  unit: USD/year
+                  evidence: *a3
+            - fields:
+                agi-over:
+                  status: available
+                  value: 275000
+                  unit: USD/year
+                  evidence: *a3
+                agi-through:
+                  status: available
+                  value: 280000
+                  unit: USD/year
+                  evidence: *a3
+                amount:
+                  status: available
+                  value: 1690
+                  unit: USD/year
+                  evidence: *a3
+            - fields:
+                agi-over:
+                  status: available
+                  value: 280000
+                  unit: USD/year
+                  evidence: *a3
+                agi-through:
+                  status: available
+                  value: 285000
+                  unit: USD/year
+                  evidence: *a3
+                amount:
+                  status: available
+                  value: 1780
+                  unit: USD/year
+                  evidence: *a3
+            - fields:
+                agi-over:
+                  status: available
+                  value: 285000
+                  unit: USD/year
+                  evidence: *a3
+                agi-through:
+                  status: available
+                  value: 290000
+                  unit: USD/year
+                  evidence: *a3
+                amount:
+                  status: available
+                  value: 1870
+                  unit: USD/year
+                  evidence: *a3
+            - fields:
+                agi-over:
+                  status: available
+                  value: 290000
+                  unit: USD/year
+                  evidence: *a3
+                agi-through:
+                  status: available
+                  value: 295000
+                  unit: USD/year
+                  evidence: *a3
+                amount:
+                  status: available
+                  value: 1960
+                  unit: USD/year
+                  evidence: *a3
+            - fields:
+                agi-over:
+                  status: available
+                  value: 295000
+                  unit: USD/year
+                  evidence: *a3
+                agi-through:
+                  status: available
+                  value: 300000
+                  unit: USD/year
+                  evidence: *a3
+                amount:
+                  status: available
+                  value: 2050
+                  unit: USD/year
+                  evidence: *a3
+            - fields:
+                agi-over:
+                  status: available
+                  value: 300000
+                  unit: USD/year
+                  evidence: *a3
+                agi-through:
+                  status: available
+                  value: 305000
+                  unit: USD/year
+                  evidence: &a4
+                    sources:
+                      - p4-ne-ct-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                amount:
+                  status: available
+                  value: 2140
+                  unit: USD/year
+                  evidence: *a4
+            - fields:
+                agi-over:
+                  status: available
+                  value: 305000
+                  unit: USD/year
+                  evidence: *a4
+                agi-through:
+                  status: available
+                  value: 310000
+                  unit: USD/year
+                  evidence: *a4
+                amount:
+                  status: available
+                  value: 2230
+                  unit: USD/year
+                  evidence: *a4
+            - fields:
+                agi-over:
+                  status: available
+                  value: 310000
+                  unit: USD/year
+                  evidence: *a4
+                agi-through:
+                  status: available
+                  value: 315000
+                  unit: USD/year
+                  evidence: *a4
+                amount:
+                  status: available
+                  value: 2320
+                  unit: USD/year
+                  evidence: *a4
+            - fields:
+                agi-over:
+                  status: available
+                  value: 315000
+                  unit: USD/year
+                  evidence: *a4
+                agi-through:
+                  status: available
+                  value: 320000
+                  unit: USD/year
+                  evidence: *a4
+                amount:
+                  status: available
+                  value: 2410
+                  unit: USD/year
+                  evidence: *a4
+            - fields:
+                agi-over:
+                  status: available
+                  value: 320000
+                  unit: USD/year
+                  evidence: *a4
+                agi-through:
+                  status: available
+                  value: 325000
+                  unit: USD/year
+                  evidence: *a4
+                amount:
+                  status: available
+                  value: 2500
+                  unit: USD/year
+                  evidence: *a4
+            - fields:
+                agi-over:
+                  status: available
+                  value: 325000
+                  unit: USD/year
+                  evidence: *a4
+                agi-through:
+                  status: available
+                  value: 330000
+                  unit: USD/year
+                  evidence: *a4
+                amount:
+                  status: available
+                  value: 2590
+                  unit: USD/year
+                  evidence: *a4
+            - fields:
+                agi-over:
+                  status: available
+                  value: 330000
+                  unit: USD/year
+                  evidence: *a4
+                agi-through:
+                  status: available
+                  value: 335000
+                  unit: USD/year
+                  evidence: *a4
+                amount:
+                  status: available
+                  value: 2680
+                  unit: USD/year
+                  evidence: *a4
+            - fields:
+                agi-over:
+                  status: available
+                  value: 335000
+                  unit: USD/year
+                  evidence: *a4
+                agi-through:
+                  status: available
+                  value: 340000
+                  unit: USD/year
+                  evidence: *a4
+                amount:
+                  status: available
+                  value: 2770
+                  unit: USD/year
+                  evidence: *a4
+            - fields:
+                agi-over:
+                  status: available
+                  value: 340000
+                  unit: USD/year
+                  evidence: *a4
+                agi-through:
+                  status: available
+                  value: 345000
+                  unit: USD/year
+                  evidence: *a4
+                amount:
+                  status: available
+                  value: 2860
+                  unit: USD/year
+                  evidence: *a4
+            - fields:
+                agi-over:
+                  status: available
+                  value: 345000
+                  unit: USD/year
+                  evidence: *a4
+                agi-through:
+                  status: available
+                  value: 500000
+                  unit: USD/year
+                  evidence: *a4
+                amount:
+                  status: available
+                  value: 2950
+                  unit: USD/year
+                  evidence: *a4
+            - fields:
+                agi-over:
+                  status: available
+                  value: 500000
+                  unit: USD/year
+                  evidence: *a4
+                agi-through:
+                  status: available
+                  value: 505000
+                  unit: USD/year
+                  evidence: *a4
+                amount:
+                  status: available
+                  value: 3000
+                  unit: USD/year
+                  evidence: *a4
+            - fields:
+                agi-over:
+                  status: available
+                  value: 505000
+                  unit: USD/year
+                  evidence: *a4
+                agi-through:
+                  status: available
+                  value: 510000
+                  unit: USD/year
+                  evidence: *a4
+                amount:
+                  status: available
+                  value: 3050
+                  unit: USD/year
+                  evidence: *a4
+            - fields:
+                agi-over:
+                  status: available
+                  value: 510000
+                  unit: USD/year
+                  evidence: *a4
+                agi-through:
+                  status: available
+                  value: 515000
+                  unit: USD/year
+                  evidence: *a4
+                amount:
+                  status: available
+                  value: 3100
+                  unit: USD/year
+                  evidence: *a4
+            - fields:
+                agi-over:
+                  status: available
+                  value: 515000
+                  unit: USD/year
+                  evidence: *a4
+                agi-through:
+                  status: available
+                  value: 520000
+                  unit: USD/year
+                  evidence: *a4
+                amount:
+                  status: available
+                  value: 3150
+                  unit: USD/year
+                  evidence: &a5
+                    sources:
+                      - p4-ne-ct-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                agi-over:
+                  status: available
+                  value: 520000
+                  unit: USD/year
+                  evidence: *a5
+                agi-through:
+                  status: available
+                  value: 525000
+                  unit: USD/year
+                  evidence: *a5
+                amount:
+                  status: available
+                  value: 3200
+                  unit: USD/year
+                  evidence: *a5
+            - fields:
+                agi-over:
+                  status: available
+                  value: 525000
+                  unit: USD/year
+                  evidence: *a5
+                agi-through:
+                  status: available
+                  value: 530000
+                  unit: USD/year
+                  evidence: *a5
+                amount:
+                  status: available
+                  value: 3250
+                  unit: USD/year
+                  evidence: *a5
+            - fields:
+                agi-over:
+                  status: available
+                  value: 530000
+                  unit: USD/year
+                  evidence: *a5
+                agi-through:
+                  status: available
+                  value: 535000
+                  unit: USD/year
+                  evidence: *a5
+                amount:
+                  status: available
+                  value: 3300
+                  unit: USD/year
+                  evidence: *a5
+            - fields:
+                agi-over:
+                  status: available
+                  value: 535000
+                  unit: USD/year
+                  evidence: *a5
+                agi-through:
+                  status: available
+                  value: 540000
+                  unit: USD/year
+                  evidence: *a5
+                amount:
+                  status: available
+                  value: 3350
+                  unit: USD/year
+                  evidence: *a5
+          recapture-last-open-amount:
+            status: available
+            value: 3400
+            unit: USD/year
+            evidence: *a5
+          top-wage-rate:
+            status: available
+            value: 6.99
+            unit: percent
+            evidence: *a5
+      - id: ct-tax-married-filing-jointly
+        program: ct-schedule-addback-recapture
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a5
+        filingStatuses:
+          - married-filing-jointly
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a5
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a5
+                rate:
+                  status: available
+                  value: 2
+                  unit: percent
+                  evidence: *a5
+            - fields:
+                from:
+                  status: available
+                  value: 20000
+                  unit: USD/year
+                  evidence: *a5
+                tax-at-floor:
+                  status: available
+                  value: 400
+                  unit: USD/year
+                  evidence: *a5
+                rate:
+                  status: available
+                  value: 4.5
+                  unit: percent
+                  evidence: *a5
+            - fields:
+                from:
+                  status: available
+                  value: 100000
+                  unit: USD/year
+                  evidence: *a5
+                tax-at-floor:
+                  status: available
+                  value: 4000
+                  unit: USD/year
+                  evidence: *a5
+                rate:
+                  status: available
+                  value: 5.5
+                  unit: percent
+                  evidence: *a5
+            - fields:
+                from:
+                  status: available
+                  value: 200000
+                  unit: USD/year
+                  evidence: *a5
+                tax-at-floor:
+                  status: available
+                  value: 9500
+                  unit: USD/year
+                  evidence: *a5
+                rate:
+                  status: available
+                  value: 6
+                  unit: percent
+                  evidence: *a5
+            - fields:
+                from:
+                  status: available
+                  value: 400000
+                  unit: USD/year
+                  evidence: *a5
+                tax-at-floor:
+                  status: available
+                  value: 21500
+                  unit: USD/year
+                  evidence: *a5
+                rate:
+                  status: available
+                  value: 6.5
+                  unit: percent
+                  evidence: *a5
+            - fields:
+                from:
+                  status: available
+                  value: 500000
+                  unit: USD/year
+                  evidence: *a5
+                tax-at-floor:
+                  status: available
+                  value: 28000
+                  unit: USD/year
+                  evidence: *a5
+                rate:
+                  status: available
+                  value: 6.9
+                  unit: percent
+                  evidence: *a5
+            - fields:
+                from:
+                  status: available
+                  value: 1000000
+                  unit: USD/year
+                  evidence: *a5
+                tax-at-floor:
+                  status: available
+                  value: 62500
+                  unit: USD/year
+                  evidence: *a5
+                rate:
+                  status: available
+                  value: 6.99
+                  unit: percent
+                  evidence: *a5
+          addback-agi-over:
+            status: available
+            value: 100500
+            unit: USD/year
+            evidence: *a5
+          addback-step:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a5
+          addback-per-step:
+            status: available
+            value: 50
+            unit: USD/year
+            evidence: *a5
+          addback-steps-maximum:
+            status: available
+            value: 10
+            unit: count
+            evidence: &a6
+              sources:
+                - p4-ne-ct-estimated-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          round-addback-up: true
+          recapture-table:
+            - fields:
+                agi-over:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a6
+                agi-through:
+                  status: available
+                  value: 210000
+                  unit: USD/year
+                  evidence: *a6
+                amount:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a6
+            - fields:
+                agi-over:
+                  status: available
+                  value: 210000
+                  unit: USD/year
+                  evidence: *a6
+                agi-through:
+                  status: available
+                  value: 220000
+                  unit: USD/year
+                  evidence: *a6
+                amount:
+                  status: available
+                  value: 50
+                  unit: USD/year
+                  evidence: *a6
+            - fields:
+                agi-over:
+                  status: available
+                  value: 220000
+                  unit: USD/year
+                  evidence: *a6
+                agi-through:
+                  status: available
+                  value: 230000
+                  unit: USD/year
+                  evidence: *a6
+                amount:
+                  status: available
+                  value: 100
+                  unit: USD/year
+                  evidence: *a6
+            - fields:
+                agi-over:
+                  status: available
+                  value: 230000
+                  unit: USD/year
+                  evidence: *a6
+                agi-through:
+                  status: available
+                  value: 240000
+                  unit: USD/year
+                  evidence: *a6
+                amount:
+                  status: available
+                  value: 150
+                  unit: USD/year
+                  evidence: *a6
+            - fields:
+                agi-over:
+                  status: available
+                  value: 240000
+                  unit: USD/year
+                  evidence: *a6
+                agi-through:
+                  status: available
+                  value: 250000
+                  unit: USD/year
+                  evidence: *a6
+                amount:
+                  status: available
+                  value: 200
+                  unit: USD/year
+                  evidence: *a6
+            - fields:
+                agi-over:
+                  status: available
+                  value: 250000
+                  unit: USD/year
+                  evidence: *a6
+                agi-through:
+                  status: available
+                  value: 260000
+                  unit: USD/year
+                  evidence: *a6
+                amount:
+                  status: available
+                  value: 250
+                  unit: USD/year
+                  evidence: *a6
+            - fields:
+                agi-over:
+                  status: available
+                  value: 260000
+                  unit: USD/year
+                  evidence: *a6
+                agi-through:
+                  status: available
+                  value: 270000
+                  unit: USD/year
+                  evidence: *a6
+                amount:
+                  status: available
+                  value: 300
+                  unit: USD/year
+                  evidence: *a6
+            - fields:
+                agi-over:
+                  status: available
+                  value: 270000
+                  unit: USD/year
+                  evidence: *a6
+                agi-through:
+                  status: available
+                  value: 280000
+                  unit: USD/year
+                  evidence: *a6
+                amount:
+                  status: available
+                  value: 350
+                  unit: USD/year
+                  evidence: *a6
+            - fields:
+                agi-over:
+                  status: available
+                  value: 280000
+                  unit: USD/year
+                  evidence: *a6
+                agi-through:
+                  status: available
+                  value: 290000
+                  unit: USD/year
+                  evidence: *a6
+                amount:
+                  status: available
+                  value: 400
+                  unit: USD/year
+                  evidence: *a6
+            - fields:
+                agi-over:
+                  status: available
+                  value: 290000
+                  unit: USD/year
+                  evidence: *a6
+                agi-through:
+                  status: available
+                  value: 300000
+                  unit: USD/year
+                  evidence: *a6
+                amount:
+                  status: available
+                  value: 450
+                  unit: USD/year
+                  evidence: *a6
+            - fields:
+                agi-over:
+                  status: available
+                  value: 300000
+                  unit: USD/year
+                  evidence: *a6
+                agi-through:
+                  status: available
+                  value: 400000
+                  unit: USD/year
+                  evidence: *a6
+                amount:
+                  status: available
+                  value: 500
+                  unit: USD/year
+                  evidence: *a6
+            - fields:
+                agi-over:
+                  status: available
+                  value: 400000
+                  unit: USD/year
+                  evidence: *a6
+                agi-through:
+                  status: available
+                  value: 410000
+                  unit: USD/year
+                  evidence: *a6
+                amount:
+                  status: available
+                  value: 680
+                  unit: USD/year
+                  evidence: *a6
+            - fields:
+                agi-over:
+                  status: available
+                  value: 410000
+                  unit: USD/year
+                  evidence: *a6
+                agi-through:
+                  status: available
+                  value: 420000
+                  unit: USD/year
+                  evidence: *a6
+                amount:
+                  status: available
+                  value: 860
+                  unit: USD/year
+                  evidence: *a6
+            - fields:
+                agi-over:
+                  status: available
+                  value: 420000
+                  unit: USD/year
+                  evidence: &a7
+                    sources:
+                      - p4-ne-ct-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                agi-through:
+                  status: available
+                  value: 430000
+                  unit: USD/year
+                  evidence: *a7
+                amount:
+                  status: available
+                  value: 1040
+                  unit: USD/year
+                  evidence: *a7
+            - fields:
+                agi-over:
+                  status: available
+                  value: 430000
+                  unit: USD/year
+                  evidence: *a7
+                agi-through:
+                  status: available
+                  value: 440000
+                  unit: USD/year
+                  evidence: *a7
+                amount:
+                  status: available
+                  value: 1220
+                  unit: USD/year
+                  evidence: *a7
+            - fields:
+                agi-over:
+                  status: available
+                  value: 440000
+                  unit: USD/year
+                  evidence: *a7
+                agi-through:
+                  status: available
+                  value: 450000
+                  unit: USD/year
+                  evidence: *a7
+                amount:
+                  status: available
+                  value: 1400
+                  unit: USD/year
+                  evidence: *a7
+            - fields:
+                agi-over:
+                  status: available
+                  value: 450000
+                  unit: USD/year
+                  evidence: *a7
+                agi-through:
+                  status: available
+                  value: 460000
+                  unit: USD/year
+                  evidence: *a7
+                amount:
+                  status: available
+                  value: 1580
+                  unit: USD/year
+                  evidence: *a7
+            - fields:
+                agi-over:
+                  status: available
+                  value: 460000
+                  unit: USD/year
+                  evidence: *a7
+                agi-through:
+                  status: available
+                  value: 470000
+                  unit: USD/year
+                  evidence: *a7
+                amount:
+                  status: available
+                  value: 1760
+                  unit: USD/year
+                  evidence: *a7
+            - fields:
+                agi-over:
+                  status: available
+                  value: 470000
+                  unit: USD/year
+                  evidence: *a7
+                agi-through:
+                  status: available
+                  value: 480000
+                  unit: USD/year
+                  evidence: *a7
+                amount:
+                  status: available
+                  value: 1940
+                  unit: USD/year
+                  evidence: *a7
+            - fields:
+                agi-over:
+                  status: available
+                  value: 480000
+                  unit: USD/year
+                  evidence: *a7
+                agi-through:
+                  status: available
+                  value: 490000
+                  unit: USD/year
+                  evidence: *a7
+                amount:
+                  status: available
+                  value: 2120
+                  unit: USD/year
+                  evidence: *a7
+            - fields:
+                agi-over:
+                  status: available
+                  value: 490000
+                  unit: USD/year
+                  evidence: *a7
+                agi-through:
+                  status: available
+                  value: 500000
+                  unit: USD/year
+                  evidence: *a7
+                amount:
+                  status: available
+                  value: 2300
+                  unit: USD/year
+                  evidence: *a7
+            - fields:
+                agi-over:
+                  status: available
+                  value: 500000
+                  unit: USD/year
+                  evidence: *a7
+                agi-through:
+                  status: available
+                  value: 510000
+                  unit: USD/year
+                  evidence: *a7
+                amount:
+                  status: available
+                  value: 2480
+                  unit: USD/year
+                  evidence: *a7
+            - fields:
+                agi-over:
+                  status: available
+                  value: 510000
+                  unit: USD/year
+                  evidence: *a7
+                agi-through:
+                  status: available
+                  value: 520000
+                  unit: USD/year
+                  evidence: *a7
+                amount:
+                  status: available
+                  value: 2660
+                  unit: USD/year
+                  evidence: *a7
+            - fields:
+                agi-over:
+                  status: available
+                  value: 520000
+                  unit: USD/year
+                  evidence: *a7
+                agi-through:
+                  status: available
+                  value: 530000
+                  unit: USD/year
+                  evidence: *a7
+                amount:
+                  status: available
+                  value: 2840
+                  unit: USD/year
+                  evidence: *a7
+            - fields:
+                agi-over:
+                  status: available
+                  value: 530000
+                  unit: USD/year
+                  evidence: *a7
+                agi-through:
+                  status: available
+                  value: 540000
+                  unit: USD/year
+                  evidence: *a7
+                amount:
+                  status: available
+                  value: 3020
+                  unit: USD/year
+                  evidence: *a7
+            - fields:
+                agi-over:
+                  status: available
+                  value: 540000
+                  unit: USD/year
+                  evidence: *a7
+                agi-through:
+                  status: available
+                  value: 550000
+                  unit: USD/year
+                  evidence: *a7
+                amount:
+                  status: available
+                  value: 3200
+                  unit: USD/year
+                  evidence: *a7
+            - fields:
+                agi-over:
+                  status: available
+                  value: 550000
+                  unit: USD/year
+                  evidence: *a7
+                agi-through:
+                  status: available
+                  value: 560000
+                  unit: USD/year
+                  evidence: &a8
+                    sources:
+                      - p4-ne-ct-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                amount:
+                  status: available
+                  value: 3380
+                  unit: USD/year
+                  evidence: *a8
+            - fields:
+                agi-over:
+                  status: available
+                  value: 560000
+                  unit: USD/year
+                  evidence: *a8
+                agi-through:
+                  status: available
+                  value: 570000
+                  unit: USD/year
+                  evidence: *a8
+                amount:
+                  status: available
+                  value: 3560
+                  unit: USD/year
+                  evidence: *a8
+            - fields:
+                agi-over:
+                  status: available
+                  value: 570000
+                  unit: USD/year
+                  evidence: *a8
+                agi-through:
+                  status: available
+                  value: 580000
+                  unit: USD/year
+                  evidence: *a8
+                amount:
+                  status: available
+                  value: 3740
+                  unit: USD/year
+                  evidence: *a8
+            - fields:
+                agi-over:
+                  status: available
+                  value: 580000
+                  unit: USD/year
+                  evidence: *a8
+                agi-through:
+                  status: available
+                  value: 590000
+                  unit: USD/year
+                  evidence: *a8
+                amount:
+                  status: available
+                  value: 3920
+                  unit: USD/year
+                  evidence: *a8
+            - fields:
+                agi-over:
+                  status: available
+                  value: 590000
+                  unit: USD/year
+                  evidence: *a8
+                agi-through:
+                  status: available
+                  value: 600000
+                  unit: USD/year
+                  evidence: *a8
+                amount:
+                  status: available
+                  value: 4100
+                  unit: USD/year
+                  evidence: *a8
+            - fields:
+                agi-over:
+                  status: available
+                  value: 600000
+                  unit: USD/year
+                  evidence: *a8
+                agi-through:
+                  status: available
+                  value: 610000
+                  unit: USD/year
+                  evidence: *a8
+                amount:
+                  status: available
+                  value: 4280
+                  unit: USD/year
+                  evidence: *a8
+            - fields:
+                agi-over:
+                  status: available
+                  value: 610000
+                  unit: USD/year
+                  evidence: *a8
+                agi-through:
+                  status: available
+                  value: 620000
+                  unit: USD/year
+                  evidence: *a8
+                amount:
+                  status: available
+                  value: 4460
+                  unit: USD/year
+                  evidence: *a8
+            - fields:
+                agi-over:
+                  status: available
+                  value: 620000
+                  unit: USD/year
+                  evidence: *a8
+                agi-through:
+                  status: available
+                  value: 630000
+                  unit: USD/year
+                  evidence: *a8
+                amount:
+                  status: available
+                  value: 4640
+                  unit: USD/year
+                  evidence: *a8
+            - fields:
+                agi-over:
+                  status: available
+                  value: 630000
+                  unit: USD/year
+                  evidence: *a8
+                agi-through:
+                  status: available
+                  value: 640000
+                  unit: USD/year
+                  evidence: *a8
+                amount:
+                  status: available
+                  value: 4820
+                  unit: USD/year
+                  evidence: *a8
+            - fields:
+                agi-over:
+                  status: available
+                  value: 640000
+                  unit: USD/year
+                  evidence: *a8
+                agi-through:
+                  status: available
+                  value: 650000
+                  unit: USD/year
+                  evidence: *a8
+                amount:
+                  status: available
+                  value: 5000
+                  unit: USD/year
+                  evidence: *a8
+            - fields:
+                agi-over:
+                  status: available
+                  value: 650000
+                  unit: USD/year
+                  evidence: *a8
+                agi-through:
+                  status: available
+                  value: 660000
+                  unit: USD/year
+                  evidence: *a8
+                amount:
+                  status: available
+                  value: 5180
+                  unit: USD/year
+                  evidence: *a8
+            - fields:
+                agi-over:
+                  status: available
+                  value: 660000
+                  unit: USD/year
+                  evidence: *a8
+                agi-through:
+                  status: available
+                  value: 670000
+                  unit: USD/year
+                  evidence: *a8
+                amount:
+                  status: available
+                  value: 5360
+                  unit: USD/year
+                  evidence: *a8
+            - fields:
+                agi-over:
+                  status: available
+                  value: 670000
+                  unit: USD/year
+                  evidence: *a8
+                agi-through:
+                  status: available
+                  value: 680000
+                  unit: USD/year
+                  evidence: *a8
+                amount:
+                  status: available
+                  value: 5540
+                  unit: USD/year
+                  evidence: *a8
+            - fields:
+                agi-over:
+                  status: available
+                  value: 680000
+                  unit: USD/year
+                  evidence: *a8
+                agi-through:
+                  status: available
+                  value: 690000
+                  unit: USD/year
+                  evidence: *a8
+                amount:
+                  status: available
+                  value: 5720
+                  unit: USD/year
+                  evidence: &a9
+                    sources:
+                      - p4-ne-ct-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                agi-over:
+                  status: available
+                  value: 690000
+                  unit: USD/year
+                  evidence: *a9
+                agi-through:
+                  status: available
+                  value: 1000000
+                  unit: USD/year
+                  evidence: *a9
+                amount:
+                  status: available
+                  value: 5900
+                  unit: USD/year
+                  evidence: *a9
+            - fields:
+                agi-over:
+                  status: available
+                  value: 1000000
+                  unit: USD/year
+                  evidence: *a9
+                agi-through:
+                  status: available
+                  value: 1010000
+                  unit: USD/year
+                  evidence: *a9
+                amount:
+                  status: available
+                  value: 6000
+                  unit: USD/year
+                  evidence: *a9
+            - fields:
+                agi-over:
+                  status: available
+                  value: 1010000
+                  unit: USD/year
+                  evidence: *a9
+                agi-through:
+                  status: available
+                  value: 1020000
+                  unit: USD/year
+                  evidence: *a9
+                amount:
+                  status: available
+                  value: 6100
+                  unit: USD/year
+                  evidence: *a9
+            - fields:
+                agi-over:
+                  status: available
+                  value: 1020000
+                  unit: USD/year
+                  evidence: *a9
+                agi-through:
+                  status: available
+                  value: 1030000
+                  unit: USD/year
+                  evidence: *a9
+                amount:
+                  status: available
+                  value: 6200
+                  unit: USD/year
+                  evidence: *a9
+            - fields:
+                agi-over:
+                  status: available
+                  value: 1030000
+                  unit: USD/year
+                  evidence: *a9
+                agi-through:
+                  status: available
+                  value: 1040000
+                  unit: USD/year
+                  evidence: *a9
+                amount:
+                  status: available
+                  value: 6300
+                  unit: USD/year
+                  evidence: *a9
+            - fields:
+                agi-over:
+                  status: available
+                  value: 1040000
+                  unit: USD/year
+                  evidence: *a9
+                agi-through:
+                  status: available
+                  value: 1050000
+                  unit: USD/year
+                  evidence: *a9
+                amount:
+                  status: available
+                  value: 6400
+                  unit: USD/year
+                  evidence: *a9
+            - fields:
+                agi-over:
+                  status: available
+                  value: 1050000
+                  unit: USD/year
+                  evidence: *a9
+                agi-through:
+                  status: available
+                  value: 1060000
+                  unit: USD/year
+                  evidence: *a9
+                amount:
+                  status: available
+                  value: 6500
+                  unit: USD/year
+                  evidence: *a9
+            - fields:
+                agi-over:
+                  status: available
+                  value: 1060000
+                  unit: USD/year
+                  evidence: *a9
+                agi-through:
+                  status: available
+                  value: 1070000
+                  unit: USD/year
+                  evidence: *a9
+                amount:
+                  status: available
+                  value: 6600
+                  unit: USD/year
+                  evidence: *a9
+            - fields:
+                agi-over:
+                  status: available
+                  value: 1070000
+                  unit: USD/year
+                  evidence: *a9
+                agi-through:
+                  status: available
+                  value: 1080000
+                  unit: USD/year
+                  evidence: *a9
+                amount:
+                  status: available
+                  value: 6700
+                  unit: USD/year
+                  evidence: *a9
+          recapture-last-open-amount:
+            status: available
+            value: 6800
+            unit: USD/year
+            evidence: *a9
+          top-wage-rate:
+            status: available
+            value: 6.99
+            unit: percent
+            evidence: *a9
+      - id: ct-tax-married-filing-separately
+        program: ct-schedule-addback-recapture
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a9
+        filingStatuses:
+          - married-filing-separately
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a9
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a9
+                rate:
+                  status: available
+                  value: 2
+                  unit: percent
+                  evidence: *a9
+            - fields:
+                from:
+                  status: available
+                  value: 10000
+                  unit: USD/year
+                  evidence: *a9
+                tax-at-floor:
+                  status: available
+                  value: 200
+                  unit: USD/year
+                  evidence: *a9
+                rate:
+                  status: available
+                  value: 4.5
+                  unit: percent
+                  evidence: *a9
+            - fields:
+                from:
+                  status: available
+                  value: 50000
+                  unit: USD/year
+                  evidence: *a9
+                tax-at-floor:
+                  status: available
+                  value: 2000
+                  unit: USD/year
+                  evidence: *a9
+                rate:
+                  status: available
+                  value: 5.5
+                  unit: percent
+                  evidence: *a9
+            - fields:
+                from:
+                  status: available
+                  value: 100000
+                  unit: USD/year
+                  evidence: &a10
+                    sources:
+                      - p4-ne-ct-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                tax-at-floor:
+                  status: available
+                  value: 4750
+                  unit: USD/year
+                  evidence: *a10
+                rate:
+                  status: available
+                  value: 6
+                  unit: percent
+                  evidence: *a10
+            - fields:
+                from:
+                  status: available
+                  value: 200000
+                  unit: USD/year
+                  evidence: *a10
+                tax-at-floor:
+                  status: available
+                  value: 10750
+                  unit: USD/year
+                  evidence: *a10
+                rate:
+                  status: available
+                  value: 6.5
+                  unit: percent
+                  evidence: *a10
+            - fields:
+                from:
+                  status: available
+                  value: 250000
+                  unit: USD/year
+                  evidence: *a10
+                tax-at-floor:
+                  status: available
+                  value: 14000
+                  unit: USD/year
+                  evidence: *a10
+                rate:
+                  status: available
+                  value: 6.9
+                  unit: percent
+                  evidence: *a10
+            - fields:
+                from:
+                  status: available
+                  value: 500000
+                  unit: USD/year
+                  evidence: *a10
+                tax-at-floor:
+                  status: available
+                  value: 31250
+                  unit: USD/year
+                  evidence: *a10
+                rate:
+                  status: available
+                  value: 6.99
+                  unit: percent
+                  evidence: *a10
+          addback-agi-over:
+            status: available
+            value: 50250
+            unit: USD/year
+            evidence: *a10
+          addback-step:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a10
+          addback-per-step:
+            status: available
+            value: 25
+            unit: USD/year
+            evidence: *a10
+          addback-steps-maximum:
+            status: available
+            value: 10
+            unit: count
+            evidence: *a10
+          round-addback-up: true
+          recapture-table:
+            - fields:
+                agi-over:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a10
+                agi-through:
+                  status: available
+                  value: 105000
+                  unit: USD/year
+                  evidence: *a10
+                amount:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a10
+            - fields:
+                agi-over:
+                  status: available
+                  value: 105000
+                  unit: USD/year
+                  evidence: *a10
+                agi-through:
+                  status: available
+                  value: 110000
+                  unit: USD/year
+                  evidence: *a10
+                amount:
+                  status: available
+                  value: 25
+                  unit: USD/year
+                  evidence: *a10
+            - fields:
+                agi-over:
+                  status: available
+                  value: 110000
+                  unit: USD/year
+                  evidence: *a10
+                agi-through:
+                  status: available
+                  value: 115000
+                  unit: USD/year
+                  evidence: *a10
+                amount:
+                  status: available
+                  value: 50
+                  unit: USD/year
+                  evidence: *a10
+            - fields:
+                agi-over:
+                  status: available
+                  value: 115000
+                  unit: USD/year
+                  evidence: *a10
+                agi-through:
+                  status: available
+                  value: 120000
+                  unit: USD/year
+                  evidence: *a10
+                amount:
+                  status: available
+                  value: 75
+                  unit: USD/year
+                  evidence: *a10
+            - fields:
+                agi-over:
+                  status: available
+                  value: 120000
+                  unit: USD/year
+                  evidence: *a10
+                agi-through:
+                  status: available
+                  value: 125000
+                  unit: USD/year
+                  evidence: *a10
+                amount:
+                  status: available
+                  value: 100
+                  unit: USD/year
+                  evidence: *a10
+            - fields:
+                agi-over:
+                  status: available
+                  value: 125000
+                  unit: USD/year
+                  evidence: *a10
+                agi-through:
+                  status: available
+                  value: 130000
+                  unit: USD/year
+                  evidence: *a10
+                amount:
+                  status: available
+                  value: 125
+                  unit: USD/year
+                  evidence: *a10
+            - fields:
+                agi-over:
+                  status: available
+                  value: 130000
+                  unit: USD/year
+                  evidence: *a10
+                agi-through:
+                  status: available
+                  value: 135000
+                  unit: USD/year
+                  evidence: *a10
+                amount:
+                  status: available
+                  value: 150
+                  unit: USD/year
+                  evidence: *a10
+            - fields:
+                agi-over:
+                  status: available
+                  value: 135000
+                  unit: USD/year
+                  evidence: *a10
+                agi-through:
+                  status: available
+                  value: 140000
+                  unit: USD/year
+                  evidence: *a10
+                amount:
+                  status: available
+                  value: 175
+                  unit: USD/year
+                  evidence: *a10
+            - fields:
+                agi-over:
+                  status: available
+                  value: 140000
+                  unit: USD/year
+                  evidence: &a11
+                    sources:
+                      - p4-ne-ct-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                agi-through:
+                  status: available
+                  value: 145000
+                  unit: USD/year
+                  evidence: *a11
+                amount:
+                  status: available
+                  value: 200
+                  unit: USD/year
+                  evidence: *a11
+            - fields:
+                agi-over:
+                  status: available
+                  value: 145000
+                  unit: USD/year
+                  evidence: *a11
+                agi-through:
+                  status: available
+                  value: 150000
+                  unit: USD/year
+                  evidence: *a11
+                amount:
+                  status: available
+                  value: 225
+                  unit: USD/year
+                  evidence: *a11
+            - fields:
+                agi-over:
+                  status: available
+                  value: 150000
+                  unit: USD/year
+                  evidence: *a11
+                agi-through:
+                  status: available
+                  value: 200000
+                  unit: USD/year
+                  evidence: *a11
+                amount:
+                  status: available
+                  value: 250
+                  unit: USD/year
+                  evidence: *a11
+            - fields:
+                agi-over:
+                  status: available
+                  value: 200000
+                  unit: USD/year
+                  evidence: *a11
+                agi-through:
+                  status: available
+                  value: 205000
+                  unit: USD/year
+                  evidence: *a11
+                amount:
+                  status: available
+                  value: 340
+                  unit: USD/year
+                  evidence: *a11
+            - fields:
+                agi-over:
+                  status: available
+                  value: 205000
+                  unit: USD/year
+                  evidence: *a11
+                agi-through:
+                  status: available
+                  value: 210000
+                  unit: USD/year
+                  evidence: *a11
+                amount:
+                  status: available
+                  value: 430
+                  unit: USD/year
+                  evidence: *a11
+            - fields:
+                agi-over:
+                  status: available
+                  value: 210000
+                  unit: USD/year
+                  evidence: *a11
+                agi-through:
+                  status: available
+                  value: 215000
+                  unit: USD/year
+                  evidence: *a11
+                amount:
+                  status: available
+                  value: 520
+                  unit: USD/year
+                  evidence: *a11
+            - fields:
+                agi-over:
+                  status: available
+                  value: 215000
+                  unit: USD/year
+                  evidence: *a11
+                agi-through:
+                  status: available
+                  value: 220000
+                  unit: USD/year
+                  evidence: *a11
+                amount:
+                  status: available
+                  value: 610
+                  unit: USD/year
+                  evidence: *a11
+            - fields:
+                agi-over:
+                  status: available
+                  value: 220000
+                  unit: USD/year
+                  evidence: *a11
+                agi-through:
+                  status: available
+                  value: 225000
+                  unit: USD/year
+                  evidence: *a11
+                amount:
+                  status: available
+                  value: 700
+                  unit: USD/year
+                  evidence: *a11
+            - fields:
+                agi-over:
+                  status: available
+                  value: 225000
+                  unit: USD/year
+                  evidence: *a11
+                agi-through:
+                  status: available
+                  value: 230000
+                  unit: USD/year
+                  evidence: *a11
+                amount:
+                  status: available
+                  value: 790
+                  unit: USD/year
+                  evidence: *a11
+            - fields:
+                agi-over:
+                  status: available
+                  value: 230000
+                  unit: USD/year
+                  evidence: *a11
+                agi-through:
+                  status: available
+                  value: 235000
+                  unit: USD/year
+                  evidence: *a11
+                amount:
+                  status: available
+                  value: 880
+                  unit: USD/year
+                  evidence: *a11
+            - fields:
+                agi-over:
+                  status: available
+                  value: 235000
+                  unit: USD/year
+                  evidence: *a11
+                agi-through:
+                  status: available
+                  value: 240000
+                  unit: USD/year
+                  evidence: *a11
+                amount:
+                  status: available
+                  value: 970
+                  unit: USD/year
+                  evidence: *a11
+            - fields:
+                agi-over:
+                  status: available
+                  value: 240000
+                  unit: USD/year
+                  evidence: *a11
+                agi-through:
+                  status: available
+                  value: 245000
+                  unit: USD/year
+                  evidence: *a11
+                amount:
+                  status: available
+                  value: 1060
+                  unit: USD/year
+                  evidence: *a11
+            - fields:
+                agi-over:
+                  status: available
+                  value: 245000
+                  unit: USD/year
+                  evidence: *a11
+                agi-through:
+                  status: available
+                  value: 250000
+                  unit: USD/year
+                  evidence: *a11
+                amount:
+                  status: available
+                  value: 1150
+                  unit: USD/year
+                  evidence: *a11
+            - fields:
+                agi-over:
+                  status: available
+                  value: 250000
+                  unit: USD/year
+                  evidence: *a11
+                agi-through:
+                  status: available
+                  value: 255000
+                  unit: USD/year
+                  evidence: &a12
+                    sources:
+                      - p4-ne-ct-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                amount:
+                  status: available
+                  value: 1240
+                  unit: USD/year
+                  evidence: *a12
+            - fields:
+                agi-over:
+                  status: available
+                  value: 255000
+                  unit: USD/year
+                  evidence: *a12
+                agi-through:
+                  status: available
+                  value: 260000
+                  unit: USD/year
+                  evidence: *a12
+                amount:
+                  status: available
+                  value: 1330
+                  unit: USD/year
+                  evidence: *a12
+            - fields:
+                agi-over:
+                  status: available
+                  value: 260000
+                  unit: USD/year
+                  evidence: *a12
+                agi-through:
+                  status: available
+                  value: 265000
+                  unit: USD/year
+                  evidence: *a12
+                amount:
+                  status: available
+                  value: 1420
+                  unit: USD/year
+                  evidence: *a12
+            - fields:
+                agi-over:
+                  status: available
+                  value: 265000
+                  unit: USD/year
+                  evidence: *a12
+                agi-through:
+                  status: available
+                  value: 270000
+                  unit: USD/year
+                  evidence: *a12
+                amount:
+                  status: available
+                  value: 1510
+                  unit: USD/year
+                  evidence: *a12
+            - fields:
+                agi-over:
+                  status: available
+                  value: 270000
+                  unit: USD/year
+                  evidence: *a12
+                agi-through:
+                  status: available
+                  value: 275000
+                  unit: USD/year
+                  evidence: *a12
+                amount:
+                  status: available
+                  value: 1600
+                  unit: USD/year
+                  evidence: *a12
+            - fields:
+                agi-over:
+                  status: available
+                  value: 275000
+                  unit: USD/year
+                  evidence: *a12
+                agi-through:
+                  status: available
+                  value: 280000
+                  unit: USD/year
+                  evidence: *a12
+                amount:
+                  status: available
+                  value: 1690
+                  unit: USD/year
+                  evidence: *a12
+            - fields:
+                agi-over:
+                  status: available
+                  value: 280000
+                  unit: USD/year
+                  evidence: *a12
+                agi-through:
+                  status: available
+                  value: 285000
+                  unit: USD/year
+                  evidence: *a12
+                amount:
+                  status: available
+                  value: 1780
+                  unit: USD/year
+                  evidence: *a12
+            - fields:
+                agi-over:
+                  status: available
+                  value: 285000
+                  unit: USD/year
+                  evidence: *a12
+                agi-through:
+                  status: available
+                  value: 290000
+                  unit: USD/year
+                  evidence: *a12
+                amount:
+                  status: available
+                  value: 1870
+                  unit: USD/year
+                  evidence: *a12
+            - fields:
+                agi-over:
+                  status: available
+                  value: 290000
+                  unit: USD/year
+                  evidence: *a12
+                agi-through:
+                  status: available
+                  value: 295000
+                  unit: USD/year
+                  evidence: *a12
+                amount:
+                  status: available
+                  value: 1960
+                  unit: USD/year
+                  evidence: *a12
+            - fields:
+                agi-over:
+                  status: available
+                  value: 295000
+                  unit: USD/year
+                  evidence: *a12
+                agi-through:
+                  status: available
+                  value: 300000
+                  unit: USD/year
+                  evidence: *a12
+                amount:
+                  status: available
+                  value: 2050
+                  unit: USD/year
+                  evidence: *a12
+            - fields:
+                agi-over:
+                  status: available
+                  value: 300000
+                  unit: USD/year
+                  evidence: *a12
+                agi-through:
+                  status: available
+                  value: 305000
+                  unit: USD/year
+                  evidence: *a12
+                amount:
+                  status: available
+                  value: 2140
+                  unit: USD/year
+                  evidence: *a12
+            - fields:
+                agi-over:
+                  status: available
+                  value: 305000
+                  unit: USD/year
+                  evidence: *a12
+                agi-through:
+                  status: available
+                  value: 310000
+                  unit: USD/year
+                  evidence: *a12
+                amount:
+                  status: available
+                  value: 2230
+                  unit: USD/year
+                  evidence: *a12
+            - fields:
+                agi-over:
+                  status: available
+                  value: 310000
+                  unit: USD/year
+                  evidence: *a12
+                agi-through:
+                  status: available
+                  value: 315000
+                  unit: USD/year
+                  evidence: *a12
+                amount:
+                  status: available
+                  value: 2320
+                  unit: USD/year
+                  evidence: *a12
+            - fields:
+                agi-over:
+                  status: available
+                  value: 315000
+                  unit: USD/year
+                  evidence: *a12
+                agi-through:
+                  status: available
+                  value: 320000
+                  unit: USD/year
+                  evidence: *a12
+                amount:
+                  status: available
+                  value: 2410
+                  unit: USD/year
+                  evidence: &a13
+                    sources:
+                      - p4-ne-ct-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                agi-over:
+                  status: available
+                  value: 320000
+                  unit: USD/year
+                  evidence: *a13
+                agi-through:
+                  status: available
+                  value: 325000
+                  unit: USD/year
+                  evidence: *a13
+                amount:
+                  status: available
+                  value: 2500
+                  unit: USD/year
+                  evidence: *a13
+            - fields:
+                agi-over:
+                  status: available
+                  value: 325000
+                  unit: USD/year
+                  evidence: *a13
+                agi-through:
+                  status: available
+                  value: 330000
+                  unit: USD/year
+                  evidence: *a13
+                amount:
+                  status: available
+                  value: 2590
+                  unit: USD/year
+                  evidence: *a13
+            - fields:
+                agi-over:
+                  status: available
+                  value: 330000
+                  unit: USD/year
+                  evidence: *a13
+                agi-through:
+                  status: available
+                  value: 335000
+                  unit: USD/year
+                  evidence: *a13
+                amount:
+                  status: available
+                  value: 2680
+                  unit: USD/year
+                  evidence: *a13
+            - fields:
+                agi-over:
+                  status: available
+                  value: 335000
+                  unit: USD/year
+                  evidence: *a13
+                agi-through:
+                  status: available
+                  value: 340000
+                  unit: USD/year
+                  evidence: *a13
+                amount:
+                  status: available
+                  value: 2770
+                  unit: USD/year
+                  evidence: *a13
+            - fields:
+                agi-over:
+                  status: available
+                  value: 340000
+                  unit: USD/year
+                  evidence: *a13
+                agi-through:
+                  status: available
+                  value: 345000
+                  unit: USD/year
+                  evidence: *a13
+                amount:
+                  status: available
+                  value: 2860
+                  unit: USD/year
+                  evidence: *a13
+            - fields:
+                agi-over:
+                  status: available
+                  value: 345000
+                  unit: USD/year
+                  evidence: *a13
+                agi-through:
+                  status: available
+                  value: 500000
+                  unit: USD/year
+                  evidence: *a13
+                amount:
+                  status: available
+                  value: 2950
+                  unit: USD/year
+                  evidence: *a13
+            - fields:
+                agi-over:
+                  status: available
+                  value: 500000
+                  unit: USD/year
+                  evidence: *a13
+                agi-through:
+                  status: available
+                  value: 505000
+                  unit: USD/year
+                  evidence: *a13
+                amount:
+                  status: available
+                  value: 3000
+                  unit: USD/year
+                  evidence: *a13
+            - fields:
+                agi-over:
+                  status: available
+                  value: 505000
+                  unit: USD/year
+                  evidence: *a13
+                agi-through:
+                  status: available
+                  value: 510000
+                  unit: USD/year
+                  evidence: *a13
+                amount:
+                  status: available
+                  value: 3050
+                  unit: USD/year
+                  evidence: *a13
+            - fields:
+                agi-over:
+                  status: available
+                  value: 510000
+                  unit: USD/year
+                  evidence: *a13
+                agi-through:
+                  status: available
+                  value: 515000
+                  unit: USD/year
+                  evidence: *a13
+                amount:
+                  status: available
+                  value: 3100
+                  unit: USD/year
+                  evidence: *a13
+            - fields:
+                agi-over:
+                  status: available
+                  value: 515000
+                  unit: USD/year
+                  evidence: *a13
+                agi-through:
+                  status: available
+                  value: 520000
+                  unit: USD/year
+                  evidence: *a13
+                amount:
+                  status: available
+                  value: 3150
+                  unit: USD/year
+                  evidence: *a13
+            - fields:
+                agi-over:
+                  status: available
+                  value: 520000
+                  unit: USD/year
+                  evidence: *a13
+                agi-through:
+                  status: available
+                  value: 525000
+                  unit: USD/year
+                  evidence: *a13
+                amount:
+                  status: available
+                  value: 3200
+                  unit: USD/year
+                  evidence: *a13
+            - fields:
+                agi-over:
+                  status: available
+                  value: 525000
+                  unit: USD/year
+                  evidence: *a13
+                agi-through:
+                  status: available
+                  value: 530000
+                  unit: USD/year
+                  evidence: *a13
+                amount:
+                  status: available
+                  value: 3250
+                  unit: USD/year
+                  evidence: *a13
+            - fields:
+                agi-over:
+                  status: available
+                  value: 530000
+                  unit: USD/year
+                  evidence: *a13
+                agi-through:
+                  status: available
+                  value: 535000
+                  unit: USD/year
+                  evidence: *a13
+                amount:
+                  status: available
+                  value: 3300
+                  unit: USD/year
+                  evidence: *a13
+            - fields:
+                agi-over:
+                  status: available
+                  value: 535000
+                  unit: USD/year
+                  evidence: &a14
+                    sources:
+                      - p4-ne-ct-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                agi-through:
+                  status: available
+                  value: 540000
+                  unit: USD/year
+                  evidence: *a14
+                amount:
+                  status: available
+                  value: 3350
+                  unit: USD/year
+                  evidence: *a14
+          recapture-last-open-amount:
+            status: available
+            value: 3400
+            unit: USD/year
+            evidence: *a14
+          top-wage-rate:
+            status: available
+            value: 6.99
+            unit: percent
+            evidence: *a14
+      - id: ct-tax-head-of-household
+        program: ct-schedule-addback-recapture
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a14
+        filingStatuses:
+          - head-of-household
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a14
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a14
+                rate:
+                  status: available
+                  value: 2
+                  unit: percent
+                  evidence: *a14
+            - fields:
+                from:
+                  status: available
+                  value: 16000
+                  unit: USD/year
+                  evidence: *a14
+                tax-at-floor:
+                  status: available
+                  value: 320
+                  unit: USD/year
+                  evidence: *a14
+                rate:
+                  status: available
+                  value: 4.5
+                  unit: percent
+                  evidence: *a14
+            - fields:
+                from:
+                  status: available
+                  value: 80000
+                  unit: USD/year
+                  evidence: *a14
+                tax-at-floor:
+                  status: available
+                  value: 3200
+                  unit: USD/year
+                  evidence: *a14
+                rate:
+                  status: available
+                  value: 5.5
+                  unit: percent
+                  evidence: *a14
+            - fields:
+                from:
+                  status: available
+                  value: 160000
+                  unit: USD/year
+                  evidence: *a14
+                tax-at-floor:
+                  status: available
+                  value: 7600
+                  unit: USD/year
+                  evidence: *a14
+                rate:
+                  status: available
+                  value: 6
+                  unit: percent
+                  evidence: *a14
+            - fields:
+                from:
+                  status: available
+                  value: 320000
+                  unit: USD/year
+                  evidence: *a14
+                tax-at-floor:
+                  status: available
+                  value: 17200
+                  unit: USD/year
+                  evidence: *a14
+                rate:
+                  status: available
+                  value: 6.5
+                  unit: percent
+                  evidence: *a14
+            - fields:
+                from:
+                  status: available
+                  value: 400000
+                  unit: USD/year
+                  evidence: *a14
+                tax-at-floor:
+                  status: available
+                  value: 22400
+                  unit: USD/year
+                  evidence: *a14
+                rate:
+                  status: available
+                  value: 6.9
+                  unit: percent
+                  evidence: *a14
+            - fields:
+                from:
+                  status: available
+                  value: 800000
+                  unit: USD/year
+                  evidence: *a14
+                tax-at-floor:
+                  status: available
+                  value: 50000
+                  unit: USD/year
+                  evidence: *a14
+                rate:
+                  status: available
+                  value: 6.99
+                  unit: percent
+                  evidence: *a14
+          addback-agi-over:
+            status: available
+            value: 78500
+            unit: USD/year
+            evidence: *a14
+          addback-step:
+            status: available
+            value: 4000
+            unit: USD/year
+            evidence: *a14
+          addback-per-step:
+            status: available
+            value: 40
+            unit: USD/year
+            evidence: *a14
+          addback-steps-maximum:
+            status: available
+            value: 10
+            unit: count
+            evidence: *a14
+          round-addback-up: true
+          recapture-table:
+            - fields:
+                agi-over:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a14
+                agi-through:
+                  status: available
+                  value: 168000
+                  unit: USD/year
+                  evidence: *a14
+                amount:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a14
+            - fields:
+                agi-over:
+                  status: available
+                  value: 168000
+                  unit: USD/year
+                  evidence: *a14
+                agi-through:
+                  status: available
+                  value: 176000
+                  unit: USD/year
+                  evidence: *a14
+                amount:
+                  status: available
+                  value: 40
+                  unit: USD/year
+                  evidence: *a14
+            - fields:
+                agi-over:
+                  status: available
+                  value: 176000
+                  unit: USD/year
+                  evidence: *a14
+                agi-through:
+                  status: available
+                  value: 184000
+                  unit: USD/year
+                  evidence: *a14
+                amount:
+                  status: available
+                  value: 80
+                  unit: USD/year
+                  evidence: *a14
+            - fields:
+                agi-over:
+                  status: available
+                  value: 184000
+                  unit: USD/year
+                  evidence: &a15
+                    sources:
+                      - p4-ne-ct-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                agi-through:
+                  status: available
+                  value: 192000
+                  unit: USD/year
+                  evidence: *a15
+                amount:
+                  status: available
+                  value: 120
+                  unit: USD/year
+                  evidence: *a15
+            - fields:
+                agi-over:
+                  status: available
+                  value: 192000
+                  unit: USD/year
+                  evidence: *a15
+                agi-through:
+                  status: available
+                  value: 200000
+                  unit: USD/year
+                  evidence: *a15
+                amount:
+                  status: available
+                  value: 160
+                  unit: USD/year
+                  evidence: *a15
+            - fields:
+                agi-over:
+                  status: available
+                  value: 200000
+                  unit: USD/year
+                  evidence: *a15
+                agi-through:
+                  status: available
+                  value: 208000
+                  unit: USD/year
+                  evidence: *a15
+                amount:
+                  status: available
+                  value: 200
+                  unit: USD/year
+                  evidence: *a15
+            - fields:
+                agi-over:
+                  status: available
+                  value: 208000
+                  unit: USD/year
+                  evidence: *a15
+                agi-through:
+                  status: available
+                  value: 216000
+                  unit: USD/year
+                  evidence: *a15
+                amount:
+                  status: available
+                  value: 240
+                  unit: USD/year
+                  evidence: *a15
+            - fields:
+                agi-over:
+                  status: available
+                  value: 216000
+                  unit: USD/year
+                  evidence: *a15
+                agi-through:
+                  status: available
+                  value: 224000
+                  unit: USD/year
+                  evidence: *a15
+                amount:
+                  status: available
+                  value: 280
+                  unit: USD/year
+                  evidence: *a15
+            - fields:
+                agi-over:
+                  status: available
+                  value: 224000
+                  unit: USD/year
+                  evidence: *a15
+                agi-through:
+                  status: available
+                  value: 232000
+                  unit: USD/year
+                  evidence: *a15
+                amount:
+                  status: available
+                  value: 320
+                  unit: USD/year
+                  evidence: *a15
+            - fields:
+                agi-over:
+                  status: available
+                  value: 232000
+                  unit: USD/year
+                  evidence: *a15
+                agi-through:
+                  status: available
+                  value: 240000
+                  unit: USD/year
+                  evidence: *a15
+                amount:
+                  status: available
+                  value: 360
+                  unit: USD/year
+                  evidence: *a15
+            - fields:
+                agi-over:
+                  status: available
+                  value: 240000
+                  unit: USD/year
+                  evidence: *a15
+                agi-through:
+                  status: available
+                  value: 320000
+                  unit: USD/year
+                  evidence: *a15
+                amount:
+                  status: available
+                  value: 400
+                  unit: USD/year
+                  evidence: *a15
+            - fields:
+                agi-over:
+                  status: available
+                  value: 320000
+                  unit: USD/year
+                  evidence: *a15
+                agi-through:
+                  status: available
+                  value: 328000
+                  unit: USD/year
+                  evidence: *a15
+                amount:
+                  status: available
+                  value: 540
+                  unit: USD/year
+                  evidence: *a15
+            - fields:
+                agi-over:
+                  status: available
+                  value: 328000
+                  unit: USD/year
+                  evidence: *a15
+                agi-through:
+                  status: available
+                  value: 336000
+                  unit: USD/year
+                  evidence: *a15
+                amount:
+                  status: available
+                  value: 680
+                  unit: USD/year
+                  evidence: *a15
+            - fields:
+                agi-over:
+                  status: available
+                  value: 336000
+                  unit: USD/year
+                  evidence: *a15
+                agi-through:
+                  status: available
+                  value: 344000
+                  unit: USD/year
+                  evidence: *a15
+                amount:
+                  status: available
+                  value: 820
+                  unit: USD/year
+                  evidence: *a15
+            - fields:
+                agi-over:
+                  status: available
+                  value: 344000
+                  unit: USD/year
+                  evidence: *a15
+                agi-through:
+                  status: available
+                  value: 352000
+                  unit: USD/year
+                  evidence: *a15
+                amount:
+                  status: available
+                  value: 960
+                  unit: USD/year
+                  evidence: *a15
+            - fields:
+                agi-over:
+                  status: available
+                  value: 352000
+                  unit: USD/year
+                  evidence: *a15
+                agi-through:
+                  status: available
+                  value: 360000
+                  unit: USD/year
+                  evidence: *a15
+                amount:
+                  status: available
+                  value: 1100
+                  unit: USD/year
+                  evidence: *a15
+            - fields:
+                agi-over:
+                  status: available
+                  value: 360000
+                  unit: USD/year
+                  evidence: *a15
+                agi-through:
+                  status: available
+                  value: 368000
+                  unit: USD/year
+                  evidence: &a16
+                    sources:
+                      - p4-ne-ct-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                amount:
+                  status: available
+                  value: 1240
+                  unit: USD/year
+                  evidence: *a16
+            - fields:
+                agi-over:
+                  status: available
+                  value: 368000
+                  unit: USD/year
+                  evidence: *a16
+                agi-through:
+                  status: available
+                  value: 376000
+                  unit: USD/year
+                  evidence: *a16
+                amount:
+                  status: available
+                  value: 1380
+                  unit: USD/year
+                  evidence: *a16
+            - fields:
+                agi-over:
+                  status: available
+                  value: 376000
+                  unit: USD/year
+                  evidence: *a16
+                agi-through:
+                  status: available
+                  value: 384000
+                  unit: USD/year
+                  evidence: *a16
+                amount:
+                  status: available
+                  value: 1520
+                  unit: USD/year
+                  evidence: *a16
+            - fields:
+                agi-over:
+                  status: available
+                  value: 384000
+                  unit: USD/year
+                  evidence: *a16
+                agi-through:
+                  status: available
+                  value: 392000
+                  unit: USD/year
+                  evidence: *a16
+                amount:
+                  status: available
+                  value: 1660
+                  unit: USD/year
+                  evidence: *a16
+            - fields:
+                agi-over:
+                  status: available
+                  value: 392000
+                  unit: USD/year
+                  evidence: *a16
+                agi-through:
+                  status: available
+                  value: 400000
+                  unit: USD/year
+                  evidence: *a16
+                amount:
+                  status: available
+                  value: 1800
+                  unit: USD/year
+                  evidence: *a16
+            - fields:
+                agi-over:
+                  status: available
+                  value: 400000
+                  unit: USD/year
+                  evidence: *a16
+                agi-through:
+                  status: available
+                  value: 408000
+                  unit: USD/year
+                  evidence: *a16
+                amount:
+                  status: available
+                  value: 1940
+                  unit: USD/year
+                  evidence: *a16
+            - fields:
+                agi-over:
+                  status: available
+                  value: 408000
+                  unit: USD/year
+                  evidence: *a16
+                agi-through:
+                  status: available
+                  value: 416000
+                  unit: USD/year
+                  evidence: *a16
+                amount:
+                  status: available
+                  value: 2080
+                  unit: USD/year
+                  evidence: *a16
+            - fields:
+                agi-over:
+                  status: available
+                  value: 416000
+                  unit: USD/year
+                  evidence: *a16
+                agi-through:
+                  status: available
+                  value: 424000
+                  unit: USD/year
+                  evidence: *a16
+                amount:
+                  status: available
+                  value: 2220
+                  unit: USD/year
+                  evidence: *a16
+            - fields:
+                agi-over:
+                  status: available
+                  value: 424000
+                  unit: USD/year
+                  evidence: *a16
+                agi-through:
+                  status: available
+                  value: 432000
+                  unit: USD/year
+                  evidence: *a16
+                amount:
+                  status: available
+                  value: 2360
+                  unit: USD/year
+                  evidence: *a16
+            - fields:
+                agi-over:
+                  status: available
+                  value: 432000
+                  unit: USD/year
+                  evidence: *a16
+                agi-through:
+                  status: available
+                  value: 440000
+                  unit: USD/year
+                  evidence: *a16
+                amount:
+                  status: available
+                  value: 2500
+                  unit: USD/year
+                  evidence: *a16
+            - fields:
+                agi-over:
+                  status: available
+                  value: 440000
+                  unit: USD/year
+                  evidence: *a16
+                agi-through:
+                  status: available
+                  value: 448000
+                  unit: USD/year
+                  evidence: *a16
+                amount:
+                  status: available
+                  value: 2640
+                  unit: USD/year
+                  evidence: *a16
+            - fields:
+                agi-over:
+                  status: available
+                  value: 448000
+                  unit: USD/year
+                  evidence: *a16
+                agi-through:
+                  status: available
+                  value: 456000
+                  unit: USD/year
+                  evidence: *a16
+                amount:
+                  status: available
+                  value: 2780
+                  unit: USD/year
+                  evidence: *a16
+            - fields:
+                agi-over:
+                  status: available
+                  value: 456000
+                  unit: USD/year
+                  evidence: *a16
+                agi-through:
+                  status: available
+                  value: 464000
+                  unit: USD/year
+                  evidence: *a16
+                amount:
+                  status: available
+                  value: 2920
+                  unit: USD/year
+                  evidence: *a16
+            - fields:
+                agi-over:
+                  status: available
+                  value: 464000
+                  unit: USD/year
+                  evidence: *a16
+                agi-through:
+                  status: available
+                  value: 472000
+                  unit: USD/year
+                  evidence: *a16
+                amount:
+                  status: available
+                  value: 3060
+                  unit: USD/year
+                  evidence: &a17
+                    sources:
+                      - p4-ne-ct-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                agi-over:
+                  status: available
+                  value: 472000
+                  unit: USD/year
+                  evidence: *a17
+                agi-through:
+                  status: available
+                  value: 480000
+                  unit: USD/year
+                  evidence: *a17
+                amount:
+                  status: available
+                  value: 3200
+                  unit: USD/year
+                  evidence: *a17
+            - fields:
+                agi-over:
+                  status: available
+                  value: 480000
+                  unit: USD/year
+                  evidence: *a17
+                agi-through:
+                  status: available
+                  value: 488000
+                  unit: USD/year
+                  evidence: *a17
+                amount:
+                  status: available
+                  value: 3340
+                  unit: USD/year
+                  evidence: *a17
+            - fields:
+                agi-over:
+                  status: available
+                  value: 488000
+                  unit: USD/year
+                  evidence: *a17
+                agi-through:
+                  status: available
+                  value: 496000
+                  unit: USD/year
+                  evidence: *a17
+                amount:
+                  status: available
+                  value: 3480
+                  unit: USD/year
+                  evidence: *a17
+            - fields:
+                agi-over:
+                  status: available
+                  value: 496000
+                  unit: USD/year
+                  evidence: *a17
+                agi-through:
+                  status: available
+                  value: 504000
+                  unit: USD/year
+                  evidence: *a17
+                amount:
+                  status: available
+                  value: 3620
+                  unit: USD/year
+                  evidence: *a17
+            - fields:
+                agi-over:
+                  status: available
+                  value: 504000
+                  unit: USD/year
+                  evidence: *a17
+                agi-through:
+                  status: available
+                  value: 512000
+                  unit: USD/year
+                  evidence: *a17
+                amount:
+                  status: available
+                  value: 3760
+                  unit: USD/year
+                  evidence: *a17
+            - fields:
+                agi-over:
+                  status: available
+                  value: 512000
+                  unit: USD/year
+                  evidence: *a17
+                agi-through:
+                  status: available
+                  value: 520000
+                  unit: USD/year
+                  evidence: *a17
+                amount:
+                  status: available
+                  value: 3900
+                  unit: USD/year
+                  evidence: *a17
+            - fields:
+                agi-over:
+                  status: available
+                  value: 520000
+                  unit: USD/year
+                  evidence: *a17
+                agi-through:
+                  status: available
+                  value: 528000
+                  unit: USD/year
+                  evidence: *a17
+                amount:
+                  status: available
+                  value: 4040
+                  unit: USD/year
+                  evidence: *a17
+            - fields:
+                agi-over:
+                  status: available
+                  value: 528000
+                  unit: USD/year
+                  evidence: *a17
+                agi-through:
+                  status: available
+                  value: 536000
+                  unit: USD/year
+                  evidence: *a17
+                amount:
+                  status: available
+                  value: 4180
+                  unit: USD/year
+                  evidence: *a17
+            - fields:
+                agi-over:
+                  status: available
+                  value: 536000
+                  unit: USD/year
+                  evidence: *a17
+                agi-through:
+                  status: available
+                  value: 544000
+                  unit: USD/year
+                  evidence: *a17
+                amount:
+                  status: available
+                  value: 4320
+                  unit: USD/year
+                  evidence: *a17
+            - fields:
+                agi-over:
+                  status: available
+                  value: 544000
+                  unit: USD/year
+                  evidence: *a17
+                agi-through:
+                  status: available
+                  value: 552000
+                  unit: USD/year
+                  evidence: *a17
+                amount:
+                  status: available
+                  value: 4460
+                  unit: USD/year
+                  evidence: *a17
+            - fields:
+                agi-over:
+                  status: available
+                  value: 552000
+                  unit: USD/year
+                  evidence: *a17
+                agi-through:
+                  status: available
+                  value: 800000
+                  unit: USD/year
+                  evidence: *a17
+                amount:
+                  status: available
+                  value: 4600
+                  unit: USD/year
+                  evidence: *a17
+            - fields:
+                agi-over:
+                  status: available
+                  value: 800000
+                  unit: USD/year
+                  evidence: *a17
+                agi-through:
+                  status: available
+                  value: 808000
+                  unit: USD/year
+                  evidence: *a17
+                amount:
+                  status: available
+                  value: 4680
+                  unit: USD/year
+                  evidence: *a17
+            - fields:
+                agi-over:
+                  status: available
+                  value: 808000
+                  unit: USD/year
+                  evidence: *a17
+                agi-through:
+                  status: available
+                  value: 816000
+                  unit: USD/year
+                  evidence: *a17
+                amount:
+                  status: available
+                  value: 4760
+                  unit: USD/year
+                  evidence: *a17
+            - fields:
+                agi-over:
+                  status: available
+                  value: 816000
+                  unit: USD/year
+                  evidence: &a18
+                    sources:
+                      - p4-ne-ct-estimated-2026
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                agi-through:
+                  status: available
+                  value: 824000
+                  unit: USD/year
+                  evidence: *a18
+                amount:
+                  status: available
+                  value: 4840
+                  unit: USD/year
+                  evidence: *a18
+            - fields:
+                agi-over:
+                  status: available
+                  value: 824000
+                  unit: USD/year
+                  evidence: *a18
+                agi-through:
+                  status: available
+                  value: 832000
+                  unit: USD/year
+                  evidence: *a18
+                amount:
+                  status: available
+                  value: 4920
+                  unit: USD/year
+                  evidence: *a18
+            - fields:
+                agi-over:
+                  status: available
+                  value: 832000
+                  unit: USD/year
+                  evidence: *a18
+                agi-through:
+                  status: available
+                  value: 840000
+                  unit: USD/year
+                  evidence: *a18
+                amount:
+                  status: available
+                  value: 5000
+                  unit: USD/year
+                  evidence: *a18
+            - fields:
+                agi-over:
+                  status: available
+                  value: 840000
+                  unit: USD/year
+                  evidence: *a18
+                agi-through:
+                  status: available
+                  value: 848000
+                  unit: USD/year
+                  evidence: *a18
+                amount:
+                  status: available
+                  value: 5080
+                  unit: USD/year
+                  evidence: *a18
+            - fields:
+                agi-over:
+                  status: available
+                  value: 848000
+                  unit: USD/year
+                  evidence: *a18
+                agi-through:
+                  status: available
+                  value: 856000
+                  unit: USD/year
+                  evidence: *a18
+                amount:
+                  status: available
+                  value: 5160
+                  unit: USD/year
+                  evidence: *a18
+            - fields:
+                agi-over:
+                  status: available
+                  value: 856000
+                  unit: USD/year
+                  evidence: *a18
+                agi-through:
+                  status: available
+                  value: 864000
+                  unit: USD/year
+                  evidence: *a18
+                amount:
+                  status: available
+                  value: 5240
+                  unit: USD/year
+                  evidence: *a18
+          recapture-last-open-amount:
+            status: available
+            value: 5320
+            unit: USD/year
+            evidence: *a18
+          top-wage-rate:
+            status: available
+            value: 6.99
+            unit: percent
+            evidence: *a18
+      - id: ct-alternative-minimum
+        program: ct-alternative-minimum
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a19
+          sources:
+            - p4-ne-ct-amt-2025
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry CT-6251 state percentages to 2026; use current federal tentative AMT context, not the 2025
+            federal exemption constants printed in this form.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          tentative-federal-minimum-tax-share:
+            status: available
+            value: 19
+            unit: percent
+            evidence: *a19
+          adjusted-federal-amti-rate-cap:
+            status: available
+            value: 5.5
+            unit: percent
+            evidence: *a19
+          calculation: Only if federal AMT required. Lesser of state share of adjusted federal TMT and AMTI-rate cap,
+            less CT regular tax before property credits, floored at zero. For modeled wages no federal AMTI
+            state modifications; otherwise apply retained CT6251 adjustments.
+  credits: *a20
+  federalSubtraction: *a20
+employeePayroll: *a20
+housingCredits:
+  status: missing
+  reason: Outside this P6b schedule fixture
+localIncome: *a20
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6b schedule fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6b schedule fixture

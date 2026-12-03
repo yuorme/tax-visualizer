@@ -106,6 +106,7 @@ export function makeBase(
   const federalTaxSubtraction = Math.round(finiteAmount(input.federalTaxSubtraction, "federalTaxSubtraction"));
   const deduction = Math.round(amounts.deduction);
   const exemptions = Math.round(amounts.exemptions);
+  const federal = federalLines(input);
   const { taxableStartingIncome, ...baseAmounts } = amounts;
   return {
     ...baseAmounts,
@@ -120,6 +121,13 @@ export function makeBase(
       (taxableStartingIncome ?? amounts.adjustedGrossIncome) - federalTaxSubtraction - deduction - exemptions,
     ),
     election: input.elections.state,
-    returnLines: { federalAdjustedGrossIncome: federalLines(input).adjustedGrossIncome, ...returnLines },
+    returnLines: {
+      federalAdjustedGrossIncome: federal.adjustedGrossIncome,
+      federalAlternativeMinimumTax: federal.alternativeMinimumTax,
+      federalAlternativeMinimumTaxableIncome: federal.additionalLines.alternativeMinimumTaxableIncome,
+      federalAmtExemption: federal.additionalLines.amtExemption,
+      federalTentativeMinimumTax: federal.additionalLines.tentativeMinimumTax,
+      ...returnLines,
+    },
   };
 }

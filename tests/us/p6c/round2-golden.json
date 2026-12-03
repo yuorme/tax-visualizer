@@ -1,0 +1,414 @@
+{
+  "year": 2026,
+  "method": "Independent corrections and boundary calculations in the round2 verification note; no engine capture.",
+  "cases": [
+    {
+      "id": "ca-rounded-exemption-260778.49",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits"],
+      "income": 260778.49,
+      "tax": 1000,
+      "expected": {
+        "ca-exemption-credits": 158
+      },
+      "net": 842
+    },
+    {
+      "id": "ca-rounded-exemption-260778.5",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits"],
+      "income": 260778.5,
+      "tax": 1000,
+      "expected": {
+        "ca-exemption-credits": 152
+      },
+      "net": 848
+    },
+    {
+      "id": "ca-rounded-exemption-263278.49",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits"],
+      "income": 263278.49,
+      "tax": 1000,
+      "expected": {
+        "ca-exemption-credits": 152
+      },
+      "net": 848
+    },
+    {
+      "id": "ca-rounded-exemption-263278.5",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits"],
+      "income": 263278.5,
+      "tax": 1000,
+      "expected": {
+        "ca-exemption-credits": 146
+      },
+      "net": 854
+    },
+    {
+      "id": "ny-rounded-child-75999.49",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-empire-child"],
+      "income": 75999.49,
+      "tax": 1000,
+      "childAges": [3],
+      "expected": {
+        "ny-empire-child": 1000
+      },
+      "net": 0
+    },
+    {
+      "id": "ny-rounded-child-75999.5",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-empire-child"],
+      "income": 75999.5,
+      "tax": 1000,
+      "childAges": [3],
+      "expected": {
+        "ny-empire-child": 983
+      },
+      "net": 17
+    },
+    {
+      "id": "ca-paid-renter-six-months",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-renter-credit"],
+      "income": 55830,
+      "tax": 1000,
+      "tenure": "renter",
+      "months": 6,
+      "expected": {
+        "ca-renter-credit": 60
+      },
+      "net": 940,
+      "annualRent": 6000
+    },
+    {
+      "id": "ca-paid-renter-five-months",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-renter-credit"],
+      "income": 50000,
+      "tax": 1000,
+      "tenure": "renter",
+      "months": 5,
+      "expected": {
+        "ca-renter-credit": 0
+      },
+      "net": 1000,
+      "annualRent": 5000
+    },
+    {
+      "id": "ca-paid-renter-order",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits", "ca-renter-credit"],
+      "income": 50000,
+      "tax": 200,
+      "tenure": "renter",
+      "surcharge": 50,
+      "expected": {
+        "ca-exemption-credits": 158,
+        "ca-renter-credit": 42
+      },
+      "net": 50,
+      "annualRent": 12000
+    },
+    {
+      "id": "ca-paid-renter-recapture",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-exemption-credits", "ca-renter-credit"],
+      "income": 50000,
+      "tax": 200,
+      "tenure": "renter",
+      "surcharge": 50,
+      "recapture": 20,
+      "expected": {
+        "ca-exemption-credits": 158,
+        "ca-renter-credit": 60
+      },
+      "net": 52,
+      "annualRent": 12000
+    },
+    {
+      "id": "ca-paid-renter-state-agi-over",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-renter-credit"],
+      "income": 50000,
+      "tax": 1000,
+      "tenure": "renter",
+      "months": 6,
+      "expected": {
+        "ca-renter-credit": 0
+      },
+      "net": 1000,
+      "stateAgi": 55831,
+      "annualRent": 6000
+    },
+    {
+      "id": "ca-paid-renter-federal-agi-over",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-renter-credit"],
+      "income": 100000,
+      "tax": 1000,
+      "tenure": "renter",
+      "months": 6,
+      "expected": {
+        "ca-renter-credit": 60
+      },
+      "net": 940,
+      "stateAgi": 55830,
+      "annualRent": 6000
+    },
+    {
+      "id": "ca-spouse-only-age-eligible",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit"],
+      "income": 10000,
+      "tax": 1000,
+      "adultAge": 17,
+      "expected": {
+        "ca-earned-income-credit": 222
+      },
+      "net": 778,
+      "status": "married-filing-jointly",
+      "adultAges": [17, 18]
+    },
+    {
+      "id": "dc-child-only-itin",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-eitc-with-children-v1", "dc-eitc-without-children-v1"],
+      "income": 20000,
+      "tax": 1000,
+      "childAges": [10],
+      "federalEitc": 0,
+      "expected": {
+        "dc-eitc-with-children": 3763,
+        "dc-eitc-without-children": 0
+      },
+      "net": -2763,
+      "childEligibleSsns": [false]
+    },
+    {
+      "id": "dc-full-year-renter",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-schedule-h-v1"],
+      "income": 10000,
+      "tax": 1000,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "expected": {
+        "dc-schedule-h": 1475
+      },
+      "net": -475,
+      "months": 12
+    },
+    {
+      "id": "dc-twelve-months-lower-rent",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-schedule-h-v1"],
+      "income": 10000,
+      "tax": 1000,
+      "tenure": "renter",
+      "annualRent": 11000,
+      "expected": {
+        "dc-schedule-h": 1475
+      },
+      "net": -475,
+      "months": 12
+    },
+    {
+      "id": "dc-pinned-d40-child-refund",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-eitc-with-children-v1"],
+      "income": 20000,
+      "tax": 0,
+      "childAges": [10],
+      "federalEitc": 2000,
+      "expected": {
+        "dc-eitc-with-children": 1700
+      },
+      "net": -1700,
+      "status": "head-of-household"
+    },
+    {
+      "id": "dc-pinned-d40-renter",
+      "jurisdiction": "US-DC",
+      "programs": ["dc-schedule-h-v1"],
+      "income": 20000,
+      "tax": 0,
+      "tenure": "renter",
+      "annualRent": 18000,
+      "expected": {
+        "dc-schedule-h": 1475
+      },
+      "net": -1475,
+      "months": 12
+    },
+    {
+      "id": "ny-property-dependent-age-64",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 18000,
+      "tax": 1000,
+      "ownerTax": 1171,
+      "expected": {
+        "ny-real-property-credit": 50
+      },
+      "net": 950,
+      "childAges": [64],
+      "childrenQualify": false,
+      "dependentRelationships": ["other"]
+    },
+    {
+      "id": "ny-property-dependent-age-65",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 18000,
+      "tax": 1000,
+      "ownerTax": 1171,
+      "expected": {
+        "ny-real-property-credit": 150
+      },
+      "net": 850,
+      "childAges": [65],
+      "childrenQualify": false,
+      "dependentRelationships": ["other"]
+    },
+    {
+      "id": "ny-property-senior-table-cap",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 3000,
+      "tax": 1000,
+      "ownerTax": 106,
+      "expected": {
+        "ny-real-property-credit": 375
+      },
+      "net": 625,
+      "childAges": [65],
+      "childrenQualify": false,
+      "dependentRelationships": ["other"]
+    },
+    {
+      "id": "ny-property-senior-over-income",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 18001,
+      "tax": 1000,
+      "ownerTax": 2000,
+      "expected": {
+        "ny-real-property-credit": 0
+      },
+      "net": 1000,
+      "childAges": [65],
+      "childrenQualify": false,
+      "dependentRelationships": ["other"]
+    },
+    {
+      "id": "ny-property-senior-row-3001",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 3001,
+      "tax": 1000,
+      "ownerTax": 121,
+      "expected": {
+        "ny-real-property-credit": 330
+      },
+      "net": 670,
+      "childAges": [65],
+      "childrenQualify": false,
+      "dependentRelationships": ["other"]
+    },
+    {
+      "id": "ny-property-senior-row-5001",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 5001,
+      "tax": 1000,
+      "ownerTax": 226,
+      "expected": {
+        "ny-real-property-credit": 300
+      },
+      "net": 700,
+      "childAges": [65],
+      "childrenQualify": false,
+      "dependentRelationships": ["other"]
+    },
+    {
+      "id": "ny-property-senior-row-7001",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 7001,
+      "tax": 1000,
+      "ownerTax": 351,
+      "expected": {
+        "ny-real-property-credit": 260
+      },
+      "net": 740,
+      "childAges": [65],
+      "childrenQualify": false,
+      "dependentRelationships": ["other"]
+    },
+    {
+      "id": "ny-property-senior-row-9001",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 9001,
+      "tax": 1000,
+      "ownerTax": 496,
+      "expected": {
+        "ny-real-property-credit": 230
+      },
+      "net": 770,
+      "childAges": [65],
+      "childrenQualify": false,
+      "dependentRelationships": ["other"]
+    },
+    {
+      "id": "ny-property-senior-row-11001",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 11001,
+      "tax": 1000,
+      "ownerTax": 661,
+      "expected": {
+        "ny-real-property-credit": 200
+      },
+      "net": 800,
+      "childAges": [65],
+      "childrenQualify": false,
+      "dependentRelationships": ["other"]
+    },
+    {
+      "id": "ny-property-senior-row-14001",
+      "jurisdiction": "US-NY",
+      "programs": ["ny-real-property-credit"],
+      "income": 14001,
+      "tax": 1000,
+      "ownerTax": 911,
+      "expected": {
+        "ny-real-property-credit": 150
+      },
+      "net": 850,
+      "childAges": [65],
+      "childrenQualify": false,
+      "dependentRelationships": ["other"]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "dc-six-months-rented-six-months-free",
+      "income": 10000,
+      "annualRent": 6000,
+      "months": 6,
+      "path": "quantities.qualifyingRentMonths"
+    },
+    {
+      "id": "dc-eleven-months-tenure-unproved",
+      "income": 10000,
+      "annualRent": 11000,
+      "months": 11,
+      "path": "quantities.qualifyingRentMonths"
+    }
+  ]
+}

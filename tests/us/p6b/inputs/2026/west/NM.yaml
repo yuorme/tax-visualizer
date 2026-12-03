@@ -1,0 +1,333 @@
+# P6b schedule projection; unused contract fields unavailable. See imports.json.
+jurisdiction: US-NM
+name: New Mexico
+year: 2026
+incomeTax:
+  base: &a3
+    status: missing
+    reason: Outside this P6b schedule fixture
+  schedule:
+    status: available
+    programs:
+      - id: nm-schedule-single
+        program: nm-schedule-single
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+        evidence: &a1
+          sources:
+            - p4-w-nm-rate-law
+          vintage: "2024"
+          basis: published
+          estimated: false
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.015
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 5500
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.032
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 16500
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.043
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 33500
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.047
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 66500
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.049
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 210000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.059
+                  unit: fraction
+                  evidence: *a1
+          published-top-wage-rate:
+            status: available
+            value: 5.9
+            unit: percent
+            evidence: *a1
+          calculation: Enacted HB2522024 schedule effective2025 onward, six marginal brackets; HOH shares joint
+            schedule. Use final annual return tax-table rounding where published.
+      - id: nm-schedule-head-of-household
+        program: nm-schedule-head-of-household
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - head-of-household
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.015
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 8000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.032
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 25000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.043
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 50000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.047
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 100000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.049
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 315000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.059
+                  unit: fraction
+                  evidence: *a1
+          published-top-wage-rate:
+            status: available
+            value: 5.9
+            unit: percent
+            evidence: *a1
+          calculation: Enacted HB2522024 schedule effective2025 onward, six marginal brackets; HOH shares joint
+            schedule. Use final annual return tax-table rounding where published.
+      - id: nm-schedule-married-filing-jointly
+        program: nm-schedule-married-filing-jointly
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - married-filing-jointly
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.015
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 8000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.032
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 25000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.043
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 50000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.047
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 100000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.049
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 315000
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.059
+                  unit: fraction
+                  evidence: &a2
+                    sources:
+                      - p4-w-nm-rate-law
+                    vintage: "2024"
+                    basis: published
+                    estimated: false
+          published-top-wage-rate:
+            status: available
+            value: 5.9
+            unit: percent
+            evidence: *a2
+          calculation: Enacted HB2522024 schedule effective2025 onward, six marginal brackets; HOH shares joint
+            schedule. Use final annual return tax-table rounding where published.
+  credits: *a3
+  federalSubtraction: *a3
+employeePayroll: *a3
+housingCredits:
+  status: missing
+  reason: Outside this P6b schedule fixture
+localIncome: *a3
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6b schedule fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6b schedule fixture

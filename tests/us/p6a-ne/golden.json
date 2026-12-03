@@ -1,0 +1,2054 @@
+[
+  {
+    "id": "ct-single-30000",
+    "jurisdiction": "US-CT",
+    "wages": [30000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 30000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 15000,
+        "taxableIncome": 15000
+      }
+    ]
+  },
+  {
+    "id": "ct-single-30001",
+    "jurisdiction": "US-CT",
+    "wages": [30001],
+    "expected": [
+      {
+        "adjustedGrossIncome": 30001,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 14000,
+        "taxableIncome": 16001
+      }
+    ]
+  },
+  {
+    "id": "ct-single-31000",
+    "jurisdiction": "US-CT",
+    "wages": [31000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 31000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 14000,
+        "taxableIncome": 17000
+      }
+    ]
+  },
+  {
+    "id": "ct-single-31001",
+    "jurisdiction": "US-CT",
+    "wages": [31001],
+    "expected": [
+      {
+        "adjustedGrossIncome": 31001,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 13000,
+        "taxableIncome": 18001
+      }
+    ]
+  },
+  {
+    "id": "ct-single-44000",
+    "jurisdiction": "US-CT",
+    "wages": [44000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 44000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 1000,
+        "taxableIncome": 43000
+      }
+    ]
+  },
+  {
+    "id": "ct-single-44001",
+    "jurisdiction": "US-CT",
+    "wages": [44001],
+    "expected": [
+      {
+        "adjustedGrossIncome": 44001,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 44001
+      }
+    ]
+  },
+  {
+    "id": "ct-single-45000",
+    "jurisdiction": "US-CT",
+    "wages": [45000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 45000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 45000
+      }
+    ]
+  },
+  {
+    "id": "ct-joint-48000",
+    "jurisdiction": "US-CT",
+    "wages": [48000, 0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 48000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 24000,
+        "taxableIncome": 24000
+      }
+    ]
+  },
+  {
+    "id": "ct-joint-48001",
+    "jurisdiction": "US-CT",
+    "wages": [48001, 0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 48001,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 23000,
+        "taxableIncome": 25001
+      }
+    ]
+  },
+  {
+    "id": "ct-joint-71000",
+    "jurisdiction": "US-CT",
+    "wages": [71000, 0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 71000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 1000,
+        "taxableIncome": 70000
+      }
+    ]
+  },
+  {
+    "id": "ct-joint-71001",
+    "jurisdiction": "US-CT",
+    "wages": [71001, 0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 71001,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 71001
+      }
+    ]
+  },
+  {
+    "id": "ct-head-38000",
+    "jurisdiction": "US-CT",
+    "wages": [38000],
+    "status": "head-of-household",
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 38000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 19000,
+        "taxableIncome": 19000
+      }
+    ]
+  },
+  {
+    "id": "ct-head-38001",
+    "jurisdiction": "US-CT",
+    "wages": [38001],
+    "status": "head-of-household",
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 38001,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 18000,
+        "taxableIncome": 20001
+      }
+    ]
+  },
+  {
+    "id": "ct-head-56000",
+    "jurisdiction": "US-CT",
+    "wages": [56000],
+    "status": "head-of-household",
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 56000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 1000,
+        "taxableIncome": 55000
+      }
+    ]
+  },
+  {
+    "id": "ct-head-56001",
+    "jurisdiction": "US-CT",
+    "wages": [56001],
+    "status": "head-of-household",
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 56001,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 56001
+      }
+    ]
+  },
+  {
+    "id": "ct-exclusions",
+    "jurisdiction": "US-CT",
+    "wages": [60000],
+    "premiums": [10000],
+    "traditional": [20000],
+    "roth": [5000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 30000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 15000,
+        "taxableIncome": 15000
+      }
+    ]
+  },
+  {
+    "id": "ct-taxable-floor",
+    "jurisdiction": "US-CT",
+    "wages": [1000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 1000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 15000,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "me-standard-102250",
+    "jurisdiction": "US-ME",
+    "wages": [102250],
+    "expected": [
+      {
+        "adjustedGrossIncome": 102250,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 15700,
+        "exemptions": 5300,
+        "taxableIncome": 81250,
+        "returnLines": {
+          "deductionBeforePhaseout": 15700,
+          "deductionPhaseoutRatio": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "me-standard-102251",
+    "jurisdiction": "US-ME",
+    "wages": [102251],
+    "expected": [
+      {
+        "adjustedGrossIncome": 102251,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 15700,
+        "exemptions": 5300,
+        "taxableIncome": 81251,
+        "returnLines": {
+          "deductionBeforePhaseout": 15700,
+          "deductionPhaseoutRatio": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "me-standard-102254",
+    "jurisdiction": "US-ME",
+    "wages": [102254],
+    "expected": [
+      {
+        "adjustedGrossIncome": 102254,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 15698,
+        "exemptions": 5300,
+        "taxableIncome": 81256,
+        "returnLines": {
+          "deductionBeforePhaseout": 15700,
+          "deductionPhaseoutRatio": 0.0001
+        }
+      }
+    ]
+  },
+  {
+    "id": "me-standard-139750",
+    "jurisdiction": "US-ME",
+    "wages": [139750],
+    "expected": [
+      {
+        "adjustedGrossIncome": 139750,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 7850,
+        "exemptions": 5300,
+        "taxableIncome": 126600,
+        "returnLines": {
+          "deductionBeforePhaseout": 15700,
+          "deductionPhaseoutRatio": 0.5
+        }
+      }
+    ]
+  },
+  {
+    "id": "me-standard-177246",
+    "jurisdiction": "US-ME",
+    "wages": [177246],
+    "expected": [
+      {
+        "adjustedGrossIncome": 177246,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 2,
+        "exemptions": 5300,
+        "taxableIncome": 171944,
+        "returnLines": {
+          "deductionBeforePhaseout": 15700,
+          "deductionPhaseoutRatio": 0.9999
+        }
+      }
+    ]
+  },
+  {
+    "id": "me-standard-177250",
+    "jurisdiction": "US-ME",
+    "wages": [177250],
+    "expected": [
+      {
+        "adjustedGrossIncome": 177250,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 5300,
+        "taxableIncome": 171950,
+        "returnLines": {
+          "deductionBeforePhaseout": 15700,
+          "deductionPhaseoutRatio": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "me-standard-177251",
+    "jurisdiction": "US-ME",
+    "wages": [177251],
+    "expected": [
+      {
+        "adjustedGrossIncome": 177251,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 5300,
+        "taxableIncome": 171951,
+        "returnLines": {
+          "deductionBeforePhaseout": 15700,
+          "deductionPhaseoutRatio": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "me-exemption-341000",
+    "jurisdiction": "US-ME",
+    "wages": [341000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 341000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 5300,
+        "taxableIncome": 335700,
+        "returnLines": {
+          "exemptionPhaseoutRatio": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "me-exemption-341001",
+    "jurisdiction": "US-ME",
+    "wages": [341001],
+    "expected": [
+      {
+        "adjustedGrossIncome": 341001,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 5300,
+        "taxableIncome": 335701,
+        "returnLines": {
+          "exemptionPhaseoutRatio": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "me-exemption-341007",
+    "jurisdiction": "US-ME",
+    "wages": [341007],
+    "expected": [
+      {
+        "adjustedGrossIncome": 341007,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 5299,
+        "taxableIncome": 335708,
+        "returnLines": {
+          "exemptionPhaseoutRatio": 0.0001
+        }
+      }
+    ]
+  },
+  {
+    "id": "me-exemption-403500",
+    "jurisdiction": "US-ME",
+    "wages": [403500],
+    "expected": [
+      {
+        "adjustedGrossIncome": 403500,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 2650,
+        "taxableIncome": 400850,
+        "returnLines": {
+          "exemptionPhaseoutRatio": 0.5
+        }
+      }
+    ]
+  },
+  {
+    "id": "me-exemption-465993",
+    "jurisdiction": "US-ME",
+    "wages": [465993],
+    "expected": [
+      {
+        "adjustedGrossIncome": 465993,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 1,
+        "taxableIncome": 465992,
+        "returnLines": {
+          "exemptionPhaseoutRatio": 0.9999
+        }
+      }
+    ]
+  },
+  {
+    "id": "me-exemption-466000",
+    "jurisdiction": "US-ME",
+    "wages": [466000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 466000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 466000,
+        "returnLines": {
+          "exemptionPhaseoutRatio": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "me-head-start",
+    "jurisdiction": "US-ME",
+    "wages": [153400],
+    "status": "head-of-household",
+    "expected": [
+      {
+        "adjustedGrossIncome": 153400,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 23550,
+        "exemptions": 5300,
+        "taxableIncome": 124550
+      }
+    ]
+  },
+  {
+    "id": "me-head-half",
+    "jurisdiction": "US-ME",
+    "wages": [209650],
+    "status": "head-of-household",
+    "expected": [
+      {
+        "adjustedGrossIncome": 209650,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 11775,
+        "exemptions": 5300,
+        "taxableIncome": 192575
+      }
+    ]
+  },
+  {
+    "id": "me-joint-204550",
+    "jurisdiction": "US-ME",
+    "wages": [204550, 0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 204550,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 31400,
+        "exemptions": 10600,
+        "taxableIncome": 162550
+      }
+    ]
+  },
+  {
+    "id": "me-joint-279550",
+    "jurisdiction": "US-ME",
+    "wages": [279550, 0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 279550,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 15700,
+        "exemptions": 10600,
+        "taxableIncome": 253250
+      }
+    ]
+  },
+  {
+    "id": "me-joint-354550",
+    "jurisdiction": "US-ME",
+    "wages": [354550, 0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 354550,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 10600,
+        "taxableIncome": 343950
+      }
+    ]
+  },
+  {
+    "id": "me-joint-409150",
+    "jurisdiction": "US-ME",
+    "wages": [409150, 0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 409150,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 10600,
+        "taxableIncome": 398550
+      }
+    ]
+  },
+  {
+    "id": "me-joint-471650",
+    "jurisdiction": "US-ME",
+    "wages": [471650, 0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 471650,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 5300,
+        "taxableIncome": 466350
+      }
+    ]
+  },
+  {
+    "id": "me-joint-534150",
+    "jurisdiction": "US-ME",
+    "wages": [534150, 0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 534150,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 534150
+      }
+    ]
+  },
+  {
+    "id": "me-itemized-cap-37100",
+    "jurisdiction": "US-ME",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 37100,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 37100,
+        "exemptions": 5300,
+        "taxableIncome": 57600
+      }
+    ]
+  },
+  {
+    "id": "me-itemized-cap-37101",
+    "jurisdiction": "US-ME",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 37101,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 37100,
+        "exemptions": 5300,
+        "taxableIncome": 57600
+      }
+    ]
+  },
+  {
+    "id": "me-protected-medical",
+    "jurisdiction": "US-ME",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 45000,
+    "mortgage": 10000,
+    "medical": 20000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 49600,
+        "exemptions": 5300,
+        "taxableIncome": 45100,
+        "returnLines": {
+          "medicalDeduction": 12500,
+          "deductionBeforePhaseout": 49600
+        }
+      }
+    ]
+  },
+  {
+    "id": "me-removes-itemized-income-tax",
+    "jurisdiction": "US-ME",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 20000,
+    "mortgage": 10000,
+    "medical": 20000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 42500,
+        "exemptions": 5300,
+        "taxableIncome": 52200
+      }
+    ]
+  },
+  {
+    "id": "me-removes-itemized-sales-tax",
+    "jurisdiction": "US-ME",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-sales-tax",
+    "ownerTax": 20000,
+    "mortgage": 10000,
+    "medical": 20000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 42500,
+        "exemptions": 5300,
+        "taxableIncome": 52200
+      }
+    ]
+  },
+  {
+    "id": "me-itemized-phaseout-includes-medical",
+    "jurisdiction": "US-ME",
+    "wages": [139750],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 50000,
+    "medical": 30481.25,
+    "expected": [
+      {
+        "adjustedGrossIncome": 139750,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 28550,
+        "exemptions": 5300,
+        "taxableIncome": 105900,
+        "returnLines": {
+          "medicalDeduction": 20000,
+          "deductionBeforePhaseout": 57100
+        }
+      }
+    ]
+  },
+  {
+    "id": "me-state-standard-federal-itemized",
+    "jurisdiction": "US-ME",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 45000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 15700,
+        "exemptions": 5300,
+        "taxableIncome": 79000
+      }
+    ]
+  },
+  {
+    "id": "me-exclusions",
+    "jurisdiction": "US-ME",
+    "wages": [100000],
+    "premiums": [10000],
+    "traditional": [20000],
+    "roth": [5000],
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 70000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 15700,
+        "exemptions": 5300,
+        "taxableIncome": 49000
+      }
+    ]
+  },
+  {
+    "id": "me-reduction-rounds-before-subtract",
+    "jurisdiction": "US-ME",
+    "wages": [102625],
+    "expected": [
+      {
+        "adjustedGrossIncome": 102625,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 15621,
+        "exemptions": 5300,
+        "taxableIncome": 81704,
+        "returnLines": {
+          "deductionPhaseoutRatio": 0.005
+        }
+      }
+    ]
+  },
+  {
+    "id": "ma-exclusions",
+    "jurisdiction": "US-MA",
+    "wages": [100000],
+    "premiums": [10000],
+    "traditional": [20000],
+    "roth": [5000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 70000,
+        "additions": 0,
+        "subtractions": 30000,
+        "deduction": 2000,
+        "exemptions": 4400,
+        "taxableIncome": 63600
+      }
+    ]
+  },
+  {
+    "id": "ma-own-spouse-caps",
+    "jurisdiction": "US-MA",
+    "wages": [30000, 20000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 50000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 3530,
+        "exemptions": 8800,
+        "taxableIncome": 37670,
+        "returnLines": {
+          "ficaDeductionAdult0": 2000,
+          "ficaDeductionAdult1": 1530
+        }
+      }
+    ]
+  },
+  {
+    "id": "ma-unused-spouse-cap",
+    "jurisdiction": "US-MA",
+    "wages": [100000, 1000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 101000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 2077,
+        "exemptions": 8800,
+        "taxableIncome": 90123,
+        "returnLines": {
+          "ficaDeductionAdult0": 2000,
+          "ficaDeductionAdult1": 77
+        }
+      }
+    ]
+  },
+  {
+    "id": "ma-fica-below-cap",
+    "jurisdiction": "US-MA",
+    "wages": [20000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 20000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 1530,
+        "exemptions": 4400,
+        "taxableIncome": 14070
+      }
+    ]
+  },
+  {
+    "id": "ma-fica-over-cap",
+    "jurisdiction": "US-MA",
+    "wages": [30000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 30000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 2000,
+        "exemptions": 4400,
+        "taxableIncome": 23600
+      }
+    ]
+  },
+  {
+    "id": "ma-gift-49999",
+    "jurisdiction": "US-MA",
+    "wages": [100000],
+    "gifts": 49999,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 51999,
+        "exemptions": 4400,
+        "taxableIncome": 43601
+      }
+    ]
+  },
+  {
+    "id": "ma-gift-50000",
+    "jurisdiction": "US-MA",
+    "wages": [100000],
+    "gifts": 50000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 52000,
+        "exemptions": 4400,
+        "taxableIncome": 43600
+      }
+    ]
+  },
+  {
+    "id": "ma-gift-50001",
+    "jurisdiction": "US-MA",
+    "wages": [100000],
+    "gifts": 50001,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 52000,
+        "exemptions": 4400,
+        "taxableIncome": 43600
+      }
+    ]
+  },
+  {
+    "id": "ma-gifts-federal-itemized",
+    "jurisdiction": "US-MA",
+    "wages": [100000],
+    "gifts": 50001,
+    "federalElection": "itemized-income-tax",
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 52000,
+        "exemptions": 4400,
+        "taxableIncome": 43600
+      }
+    ]
+  },
+  {
+    "id": "ma-rent-7998",
+    "jurisdiction": "US-MA",
+    "wages": [100000],
+    "tenure": "renter",
+    "rent": 7998,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 5999,
+        "exemptions": 4400,
+        "taxableIncome": 89601
+      }
+    ]
+  },
+  {
+    "id": "ma-rent-8000",
+    "jurisdiction": "US-MA",
+    "wages": [100000],
+    "tenure": "renter",
+    "rent": 8000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 6000,
+        "exemptions": 4400,
+        "taxableIncome": 89600
+      }
+    ]
+  },
+  {
+    "id": "ma-rent-8002",
+    "jurisdiction": "US-MA",
+    "wages": [100000],
+    "tenure": "renter",
+    "rent": 8002,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 6000,
+        "exemptions": 4400,
+        "taxableIncome": 89600
+      }
+    ]
+  },
+  {
+    "id": "ma-owner-no-rent",
+    "jurisdiction": "US-MA",
+    "wages": [100000],
+    "rent": 20000,
+    "mortgage": 10000,
+    "ownerTax": 10000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 2000,
+        "exemptions": 4400,
+        "taxableIncome": 93600
+      }
+    ]
+  },
+  {
+    "id": "ma-medical-federal-standard",
+    "jurisdiction": "US-MA",
+    "wages": [100000],
+    "medical": 20000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 2000,
+        "exemptions": 4400,
+        "taxableIncome": 93600
+      }
+    ]
+  },
+  {
+    "id": "ma-medical-federal-itemized",
+    "jurisdiction": "US-MA",
+    "wages": [100000],
+    "medical": 20000,
+    "federalElection": "itemized-income-tax",
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 2000,
+        "exemptions": 16900,
+        "taxableIncome": 81100,
+        "returnLines": {
+          "medicalExemption": 12500
+        }
+      }
+    ]
+  },
+  {
+    "id": "ma-medical-aftertax-premium",
+    "jurisdiction": "US-MA",
+    "wages": [100000],
+    "medical": 10000,
+    "premiums": [10000],
+    "afterTax": true,
+    "federalElection": "itemized-income-tax",
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 2000,
+        "exemptions": 16900,
+        "taxableIncome": 81100
+      }
+    ]
+  },
+  {
+    "id": "ma-medical-pretax-premium",
+    "jurisdiction": "US-MA",
+    "wages": [100000],
+    "medical": 10000,
+    "premiums": [10000],
+    "federalElection": "itemized-income-tax",
+    "expected": [
+      {
+        "adjustedGrossIncome": 90000,
+        "additions": 0,
+        "subtractions": 10000,
+        "deduction": 2000,
+        "exemptions": 7650,
+        "taxableIncome": 80350,
+        "returnLines": {
+          "medicalExemption": 3250
+        }
+      }
+    ]
+  },
+  {
+    "id": "ma-head-dependents",
+    "jurisdiction": "US-MA",
+    "wages": [100000],
+    "status": "head-of-household",
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 2000,
+        "exemptions": 8800,
+        "taxableIncome": 89200
+      }
+    ]
+  },
+  {
+    "id": "ma-zero-floor",
+    "jurisdiction": "US-MA",
+    "wages": [1000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 1000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 77,
+        "exemptions": 4400,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "ri-single-261000",
+    "jurisdiction": "US-RI",
+    "wages": [261000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 261000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 11200,
+        "exemptions": 5250,
+        "taxableIncome": 244550,
+        "returnLines": {
+          "allowanceFraction": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "ri-single-261001",
+    "jurisdiction": "US-RI",
+    "wages": [261001],
+    "expected": [
+      {
+        "adjustedGrossIncome": 261001,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 8960,
+        "exemptions": 4200,
+        "taxableIncome": 247841,
+        "returnLines": {
+          "allowanceFraction": 0.8
+        }
+      }
+    ]
+  },
+  {
+    "id": "ri-single-268450",
+    "jurisdiction": "US-RI",
+    "wages": [268450],
+    "expected": [
+      {
+        "adjustedGrossIncome": 268450,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 8960,
+        "exemptions": 4200,
+        "taxableIncome": 255290,
+        "returnLines": {
+          "allowanceFraction": 0.8
+        }
+      }
+    ]
+  },
+  {
+    "id": "ri-single-268451",
+    "jurisdiction": "US-RI",
+    "wages": [268451],
+    "expected": [
+      {
+        "adjustedGrossIncome": 268451,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 6720,
+        "exemptions": 3150,
+        "taxableIncome": 258581,
+        "returnLines": {
+          "allowanceFraction": 0.6
+        }
+      }
+    ]
+  },
+  {
+    "id": "ri-single-275900",
+    "jurisdiction": "US-RI",
+    "wages": [275900],
+    "expected": [
+      {
+        "adjustedGrossIncome": 275900,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 6720,
+        "exemptions": 3150,
+        "taxableIncome": 266030,
+        "returnLines": {
+          "allowanceFraction": 0.6
+        }
+      }
+    ]
+  },
+  {
+    "id": "ri-single-275901",
+    "jurisdiction": "US-RI",
+    "wages": [275901],
+    "expected": [
+      {
+        "adjustedGrossIncome": 275901,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 4480,
+        "exemptions": 2100,
+        "taxableIncome": 269321,
+        "returnLines": {
+          "allowanceFraction": 0.4
+        }
+      }
+    ]
+  },
+  {
+    "id": "ri-single-283350",
+    "jurisdiction": "US-RI",
+    "wages": [283350],
+    "expected": [
+      {
+        "adjustedGrossIncome": 283350,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 4480,
+        "exemptions": 2100,
+        "taxableIncome": 276770,
+        "returnLines": {
+          "allowanceFraction": 0.4
+        }
+      }
+    ]
+  },
+  {
+    "id": "ri-single-283351",
+    "jurisdiction": "US-RI",
+    "wages": [283351],
+    "expected": [
+      {
+        "adjustedGrossIncome": 283351,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 2240,
+        "exemptions": 1050,
+        "taxableIncome": 280061,
+        "returnLines": {
+          "allowanceFraction": 0.2
+        }
+      }
+    ]
+  },
+  {
+    "id": "ri-single-290800",
+    "jurisdiction": "US-RI",
+    "wages": [290800],
+    "expected": [
+      {
+        "adjustedGrossIncome": 290800,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 2240,
+        "exemptions": 1050,
+        "taxableIncome": 287510,
+        "returnLines": {
+          "allowanceFraction": 0.2
+        }
+      }
+    ]
+  },
+  {
+    "id": "ri-single-290801",
+    "jurisdiction": "US-RI",
+    "wages": [290801],
+    "expected": [
+      {
+        "adjustedGrossIncome": 290801,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 290801,
+        "returnLines": {
+          "allowanceFraction": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "ri-joint-dependent-phase",
+    "jurisdiction": "US-RI",
+    "wages": [200000, 61001],
+    "dependents": 1,
+    "expected": [
+      {
+        "adjustedGrossIncome": 261001,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 17920,
+        "exemptions": 12600,
+        "taxableIncome": 230481
+      }
+    ]
+  },
+  {
+    "id": "ri-head-dependent",
+    "jurisdiction": "US-RI",
+    "wages": [100000],
+    "status": "head-of-household",
+    "dependents": 1,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 16800,
+        "exemptions": 10500,
+        "taxableIncome": 72700
+      }
+    ]
+  },
+  {
+    "id": "ri-exclusions",
+    "jurisdiction": "US-RI",
+    "wages": [100000],
+    "premiums": [10000],
+    "traditional": [20000],
+    "roth": [5000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 70000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 11200,
+        "exemptions": 5250,
+        "taxableIncome": 53550
+      }
+    ]
+  },
+  {
+    "id": "ri-no-itemized-medical",
+    "jurisdiction": "US-RI",
+    "wages": [100000],
+    "medical": 50000,
+    "federalElection": "itemized-income-tax",
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 11200,
+        "exemptions": 5250,
+        "taxableIncome": 83550
+      }
+    ]
+  },
+  {
+    "id": "ri-zero-floor",
+    "jurisdiction": "US-RI",
+    "wages": [1000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 1000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 11200,
+        "exemptions": 5250,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "vt-single-standard",
+    "jurisdiction": "US-VT",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 7850,
+        "exemptions": 5400,
+        "taxableIncome": 86750
+      }
+    ]
+  },
+  {
+    "id": "vt-head-dependent",
+    "jurisdiction": "US-VT",
+    "wages": [100000],
+    "status": "head-of-household",
+    "dependents": 1,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 11800,
+        "exemptions": 10800,
+        "taxableIncome": 77400
+      }
+    ]
+  },
+  {
+    "id": "vt-joint-standard",
+    "jurisdiction": "US-VT",
+    "wages": [60000, 40000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 15700,
+        "exemptions": 10800,
+        "taxableIncome": 73500
+      }
+    ]
+  },
+  {
+    "id": "vt-medical-boundary-20749",
+    "jurisdiction": "US-VT",
+    "wages": [100000],
+    "medical": 20749,
+    "federalElection": "itemized-income-tax",
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 7850,
+        "exemptions": 5400,
+        "taxableIncome": 86750,
+        "returnLines": {
+          "medicalDeduction": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "vt-medical-boundary-20750",
+    "jurisdiction": "US-VT",
+    "wages": [100000],
+    "medical": 20750,
+    "federalElection": "itemized-income-tax",
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 7850,
+        "exemptions": 5400,
+        "taxableIncome": 86750,
+        "returnLines": {
+          "medicalDeduction": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "vt-medical-boundary-20751",
+    "jurisdiction": "US-VT",
+    "wages": [100000],
+    "medical": 20751,
+    "federalElection": "itemized-income-tax",
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 7851,
+        "exemptions": 5400,
+        "taxableIncome": 86749,
+        "returnLines": {
+          "medicalDeduction": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "vt-published-example-adapted-2026",
+    "jurisdiction": "US-VT",
+    "wages": [60000, 40000],
+    "medical": 57500,
+    "federalElection": "itemized-income-tax",
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 39200,
+        "exemptions": 10800,
+        "taxableIncome": 50000,
+        "returnLines": {
+          "medicalDeduction": 23500
+        }
+      }
+    ]
+  },
+  {
+    "id": "vt-medical-standard-ineligible",
+    "jurisdiction": "US-VT",
+    "wages": [60000, 40000],
+    "medical": 57500,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 15700,
+        "exemptions": 10800,
+        "taxableIncome": 73500
+      }
+    ]
+  },
+  {
+    "id": "vt-medical-dependent-offset",
+    "jurisdiction": "US-VT",
+    "wages": [60000, 40000],
+    "medical": 57500,
+    "dependents": 1,
+    "federalElection": "itemized-sales-tax",
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 33800,
+        "exemptions": 16200,
+        "taxableIncome": 50000,
+        "returnLines": {
+          "medicalDeduction": 18100
+        }
+      }
+    ]
+  },
+  {
+    "id": "vt-exclusions",
+    "jurisdiction": "US-VT",
+    "wages": [100000],
+    "premiums": [10000],
+    "traditional": [20000],
+    "roth": [5000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 70000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 7850,
+        "exemptions": 5400,
+        "taxableIncome": 56750
+      }
+    ]
+  },
+  {
+    "id": "vt-zero-floor",
+    "jurisdiction": "US-VT",
+    "wages": [1000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 1000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 7850,
+        "exemptions": 5400,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "nj-pretax-included-medical-once",
+    "jurisdiction": "US-NJ",
+    "wages": [100000],
+    "premiums": [10000],
+    "traditional": [20000],
+    "roth": [5000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 80000,
+        "additions": 0,
+        "subtractions": 20000,
+        "deduction": 8400,
+        "exemptions": 1000,
+        "taxableIncome": 70600
+      }
+    ]
+  },
+  {
+    "id": "nj-aftertax-medical-once",
+    "jurisdiction": "US-NJ",
+    "wages": [100000],
+    "premiums": [10000],
+    "traditional": [20000],
+    "afterTax": true,
+    "expected": [
+      {
+        "adjustedGrossIncome": 80000,
+        "additions": 0,
+        "subtractions": 20000,
+        "deduction": 8400,
+        "exemptions": 1000,
+        "taxableIncome": 70600
+      }
+    ]
+  },
+  {
+    "id": "nj-traditional-only",
+    "jurisdiction": "US-NJ",
+    "wages": [100000],
+    "traditional": [20000],
+    "gifts": 10000,
+    "mortgage": 10000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 80000,
+        "additions": 0,
+        "subtractions": 20000,
+        "deduction": 0,
+        "exemptions": 1000,
+        "taxableIncome": 79000
+      }
+    ]
+  },
+  {
+    "id": "nj-medical-2000",
+    "jurisdiction": "US-NJ",
+    "wages": [100000],
+    "medical": 2000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 1000,
+        "taxableIncome": 99000
+      }
+    ]
+  },
+  {
+    "id": "nj-medical-2001",
+    "jurisdiction": "US-NJ",
+    "wages": [100000],
+    "medical": 2001,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 1,
+        "exemptions": 1000,
+        "taxableIncome": 98999
+      }
+    ]
+  },
+  {
+    "id": "nj-single-threshold-10000",
+    "jurisdiction": "US-NJ",
+    "wages": [10000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 10000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 1000,
+        "taxableIncome": 9000,
+        "returnLines": {
+          "belowFilingThreshold": 1,
+          "grossIncomeFilingThreshold": 10000
+        }
+      }
+    ]
+  },
+  {
+    "id": "nj-single-threshold-10001",
+    "jurisdiction": "US-NJ",
+    "wages": [10001],
+    "expected": [
+      {
+        "adjustedGrossIncome": 10001,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 1000,
+        "taxableIncome": 9001,
+        "returnLines": {
+          "belowFilingThreshold": 0,
+          "grossIncomeFilingThreshold": 10000
+        }
+      }
+    ]
+  },
+  {
+    "id": "nj-joint-threshold-20000",
+    "jurisdiction": "US-NJ",
+    "wages": [20000, 0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 20000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 2000,
+        "taxableIncome": 18000,
+        "returnLines": {
+          "belowFilingThreshold": 1,
+          "grossIncomeFilingThreshold": 20000
+        }
+      }
+    ]
+  },
+  {
+    "id": "nj-joint-threshold-20001",
+    "jurisdiction": "US-NJ",
+    "wages": [20001, 0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 20001,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 2000,
+        "taxableIncome": 18001,
+        "returnLines": {
+          "belowFilingThreshold": 0,
+          "grossIncomeFilingThreshold": 20000
+        }
+      }
+    ]
+  },
+  {
+    "id": "nj-head-threshold-dependent",
+    "jurisdiction": "US-NJ",
+    "wages": [20000],
+    "status": "head-of-household",
+    "dependents": 1,
+    "expected": [
+      {
+        "adjustedGrossIncome": 20000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 2500,
+        "taxableIncome": 17500,
+        "returnLines": {
+          "belowFilingThreshold": 1,
+          "grossIncomeFilingThreshold": 20000
+        }
+      }
+    ]
+  },
+  {
+    "id": "nj-dependent-exemptions",
+    "jurisdiction": "US-NJ",
+    "wages": [50000, 50000],
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 5000,
+        "taxableIncome": 95000
+      }
+    ]
+  },
+  {
+    "id": "nj-zero-floor",
+    "jurisdiction": "US-NJ",
+    "wages": [100],
+    "expected": [
+      {
+        "adjustedGrossIncome": 100,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 1000,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "pa-health-excluded-retirement-included",
+    "jurisdiction": "US-PA",
+    "wages": [100000],
+    "premiums": [10000],
+    "traditional": [20000],
+    "roth": [5000],
+    "medical": 20000,
+    "gifts": 10000,
+    "mortgage": 10000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 90000,
+        "additions": 0,
+        "subtractions": 10000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 90000
+      }
+    ]
+  },
+  {
+    "id": "pa-aftertax-health-included",
+    "jurisdiction": "US-PA",
+    "wages": [100000],
+    "premiums": [10000],
+    "afterTax": true,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 100000
+      }
+    ]
+  },
+  {
+    "id": "pa-head-is-single",
+    "jurisdiction": "US-PA",
+    "wages": [50000],
+    "status": "head-of-household",
+    "dependents": 2,
+    "expected": [
+      {
+        "adjustedGrossIncome": 50000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 50000,
+        "filingStatus": "single"
+      }
+    ]
+  },
+  {
+    "id": "pa-joint-ownership",
+    "jurisdiction": "US-PA",
+    "wages": [90000, 60000],
+    "premiums": [0, 10000],
+    "traditional": [0, 20000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 140000,
+        "additions": 0,
+        "subtractions": 10000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 140000
+      }
+    ]
+  },
+  {
+    "id": "pa-rounding-10000.49",
+    "jurisdiction": "US-PA",
+    "wages": [10000.49, 20000.49],
+    "expected": [
+      {
+        "adjustedGrossIncome": 30001,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 30001
+      }
+    ]
+  },
+  {
+    "id": "pa-rounding-10000.51",
+    "jurisdiction": "US-PA",
+    "wages": [10000.51, 20000.51],
+    "expected": [
+      {
+        "adjustedGrossIncome": 30001,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 30001
+      }
+    ]
+  },
+  {
+    "id": "me-standard-for-income-tax-only",
+    "jurisdiction": "US-ME",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "options": { "itemizedIncomeOrSalesTax": 20000 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 15700,
+        "exemptions": 5300,
+        "taxableIncome": 79000
+      }
+    ]
+  },
+  {
+    "id": "me-standard-when-schedule2-below-standard",
+    "jurisdiction": "US-ME",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 15699,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 15700,
+        "exemptions": 5300,
+        "taxableIncome": 79000
+      }
+    ]
+  },
+  {
+    "id": "me-itemized-equal-to-standard",
+    "jurisdiction": "US-ME",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "stateElection": "itemized",
+    "ownerTax": 15700,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 15700,
+        "exemptions": 5300,
+        "taxableIncome": 79000
+      }
+    ]
+  },
+  {
+    "id": "me-itemized-above-standard",
+    "jurisdiction": "US-ME",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "stateElection": "itemized",
+    "ownerTax": 15701,
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 15701,
+        "exemptions": 5300,
+        "taxableIncome": 78999
+      }
+    ]
+  },
+  {
+    "id": "me-exemption-half-dollar-ratio-tie",
+    "jurisdiction": "US-ME",
+    "wages": [362869],
+    "expected": [
+      {
+        "adjustedGrossIncome": 362869,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 4372,
+        "taxableIncome": 358497,
+        "returnLines": { "exemptionPhaseoutRatio": 0.175 }
+      }
+    ]
+  },
+  {
+    "id": "ma-section125-fica-below-cap",
+    "jurisdiction": "US-MA",
+    "wages": [20000],
+    "premiums": [10000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 10000,
+        "additions": 0,
+        "subtractions": 10000,
+        "deduction": 765,
+        "exemptions": 4400,
+        "taxableIncome": 4835,
+        "returnLines": { "ficaDeduction": 765, "ficaDeductionAdult0": 765 }
+      }
+    ]
+  },
+  {
+    "id": "nh-official-wage-zero",
+    "jurisdiction": "US-NH",
+    "wages": [100000],
+    "expected": [
+      {
+        "adjustedGrossIncome": 0,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "nh-joint-zero",
+    "jurisdiction": "US-NH",
+    "wages": [60000, 40000],
+    "premiums": [10000, 0],
+    "traditional": [20000, 0],
+    "expected": [
+      {
+        "adjustedGrossIncome": 0,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 0
+      }
+    ]
+  }
+]

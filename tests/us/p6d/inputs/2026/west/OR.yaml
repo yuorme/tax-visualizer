@@ -1,0 +1,189 @@
+# Federal-subtraction projection only. See imports.json for pinned provenance.
+jurisdiction: US-OR
+name: Oregon
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+  schedule:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+  credits:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+  federalSubtraction:
+    status: available
+    programs:
+      - id: or-federal-income-tax-subtraction
+        program: or-federal-income-tax-subtraction
+        stage: state-federal-subtraction
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a1
+          sources:
+            - p4-w-or-withholding
+            - p4-w-or-2025
+            - p4-w-or-estimate
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: 2026 DOR8750 maximum and phasedcaps7000/5250/3500/1750/0; preserve annual-return AGI limits/rules,
+            not withholding wage proxies. Nonindexed phaseout bands carry2025; only cap indexed.
+        params:
+          maximum:
+            status: available
+            value: 8750
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-w-or-withholding
+              vintage: "2026"
+              basis: published
+              estimated: false
+          single-band-from:
+            - status: available
+              value: 0
+              unit: USD/year
+              evidence: *a1
+            - status: available
+              value: 125000
+              unit: USD/year
+              evidence: *a1
+            - status: available
+              value: 130000
+              unit: USD/year
+              evidence: *a1
+            - status: available
+              value: 135000
+              unit: USD/year
+              evidence: *a1
+            - status: available
+              value: 140000
+              unit: USD/year
+              evidence: *a1
+            - status: available
+              value: 145000
+              unit: USD/year
+              evidence: *a1
+          joint-hoh-band-from:
+            - status: available
+              value: 0
+              unit: USD/year
+              evidence: *a1
+            - status: available
+              value: 250000
+              unit: USD/year
+              evidence: *a1
+            - status: available
+              value: 260000
+              unit: USD/year
+              evidence: *a1
+            - status: available
+              value: 270000
+              unit: USD/year
+              evidence: *a1
+            - status: available
+              value: 280000
+              unit: USD/year
+              evidence: *a1
+            - status: available
+              value: 290000
+              unit: USD/year
+              evidence: *a1
+          band-maximum:
+            - status: available
+              value: 8750
+              unit: USD/year
+              evidence: *a1
+            - status: available
+              value: 7000
+              unit: USD/year
+              evidence: *a1
+            - status: available
+              value: 5250
+              unit: USD/year
+              evidence: *a1
+            - status: available
+              value: 3500
+              unit: USD/year
+              evidence: *a1
+            - status: available
+              value: 1750
+              unit: USD/year
+              evidence: *a1
+            - status: available
+              value: 0
+              unit: USD/year
+              evidence: *a1
+          rule: Subtract min(max(0,federalincome tax after nonrefundable credits minus applicable refundableincome
+            credits except EITC), AGIbandmaximum). No FICA/NIIT/Medicare/selfemploymenttax/penalties. Follow
+            OR40 subtractionworksheet; ordinary wage case noAOTC/adoption/PTC adjustments. Carry2025AGIbands,
+            use2026caps.
+employeePayroll:
+  status: missing
+  reason: Outside this P6d subtraction fixture
+housingCredits:
+  status: missing
+  reason: Outside this P6d subtraction fixture
+localIncome:
+  status: missing
+  reason: Outside this P6d subtraction fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6d subtraction fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6d subtraction fixture

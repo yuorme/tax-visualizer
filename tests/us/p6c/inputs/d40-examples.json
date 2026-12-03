@@ -1,0 +1,40 @@
+{
+  "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+  "sourcePath": "tests/us/p4-sa/references.json",
+  "selection": "dcD40WorkedCases: child-eitc-refund, schedule-h-renter",
+  "sha256": "dce12a09dce911a65b9eda17acd54329292ae34c2a62c8e3bc2e2dfec4e4358b",
+  "cases": [
+    {
+      "id": "child-eitc-refund",
+      "filingStatus": "head-of-household",
+      "federalAgi": 20000,
+      "dcDeduction": 22500,
+      "taxableIncome": 0,
+      "scheduleTax": 0,
+      "federalEitcGiven": 2000,
+      "nonrefundableCredits": 0,
+      "refundableCredits": 1700,
+      "netIncomeTax": -1700,
+      "estimated": true,
+      "sources": [
+        "p4-sa-dc-notice",
+        "p4-sa-dc-credit-law"
+      ],
+      "derivation": "Independent stage-isolation case: federal EITC2000 is a supplied federal output, not calculated from AGI in this fixture. Taxable=max(0,20000-22500)=0; 2026 refundableDC EITC=85%*2000=1700. Credit reconciled once; no ScheduleH claim or unresolvedCTC included."
+    },
+    {
+      "id": "schedule-h-renter",
+      "filingStatus": "single",
+      "federalAgi": 20000,
+      "annualQualifyingRent": 18000,
+      "rentalSupplements": 0,
+      "credit": 1475,
+      "estimated": true,
+      "sources": [
+        "p4-sa-dc-housing-law",
+        "p4-sa-dc-notice"
+      ],
+      "derivation": "Independent ScheduleH case, eligible private tenant:20%*18000-3%*20000=3000; cap2026=1475. This isolates housing refund and does not assert whole-return EITC eligibility."
+    }
+  ]
+}

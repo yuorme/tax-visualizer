@@ -1,0 +1,137 @@
+# P6b schedule projection; unused contract fields unavailable. See imports.json.
+jurisdiction: US-IA
+name: Iowa
+year: 2026
+incomeTax:
+  base: &a3
+    status: missing
+    reason: Outside this P6b schedule fixture
+  schedule:
+    status: available
+    programs:
+      - id: ia-schedule
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a1
+          sources:
+            - p4-mw-ia-rate
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.038
+                  unit: fraction
+                  evidence: *a1
+      - id: ia-alternate
+        program: alternate-net-income-tax
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a2
+          sources:
+            - p4-mw-ia-book
+            - p4-mw-ia-alternate
+            - p4-mw-ia-reduction
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Final 2025 annual-return rules carried forward to 2026; ordinary under-65 wage household, no
+            special education, adoption or volunteer facts. Federal rolling conformity and annual federal
+            deduction election retained.
+        params:
+          rate:
+            status: available
+            value: 0.043
+            unit: fraction
+            evidence: *a2
+          exclusion:
+            status: available
+            value: 13500
+            unit: USD/year
+            evidence: *a2
+          calculation: For nonsingle statuses, choose lesser of ordinary 3.8-percent tax and 4.3 percent of net income
+            above exclusion, before personal credits. Married separately combines both spouses, then allocates
+            lower alternate tax by adjusted-net-income shares rounded to nearest tenth of a percent. No NOLs
+            assumed.
+  credits: *a3
+  federalSubtraction: *a3
+employeePayroll: *a3
+housingCredits:
+  status: missing
+  reason: Outside this P6b schedule fixture
+localIncome: *a3
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6b schedule fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6b schedule fixture

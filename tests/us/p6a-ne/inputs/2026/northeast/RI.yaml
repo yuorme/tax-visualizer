@@ -1,0 +1,171 @@
+jurisdiction: US-RI
+name: Rhode Island
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: ri-federal-agi-base
+        program: ri-federal-agi-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ri-resident-2026
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Use draft2026 ordinary wage-base description, corroborated by current law and final inflation
+            advisory. Recheck final return instructions.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          starting-point: Federal AGI with RI ScheduleM modifications. Ordinary qualifying125 health and traditional401k
+            exclusions follow federal wage treatment. State itemized deductions not permitted.
+          standard-single-separate:
+            status: available
+            value: 11200
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ri-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          standard-head:
+            status: available
+            value: 16800
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ri-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          standard-joint:
+            status: available
+            value: 22400
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ri-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          personal-dependent-exemption:
+            status: available
+            value: 5250
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ri-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          phaseout-agi-start:
+            status: available
+            value: 261000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ri-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          phaseout-step:
+            status: available
+            value: 7450
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ri-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          phaseout-step-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ri-es
+              vintage: "2026"
+              basis: published
+              estimated: false
+          phaseout-end:
+            status: available
+            value: 290800
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ri-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          phaseout: Both standard deduction and total exemptions retain100/80/60/40/20 percent for0/1/2/3/4 ceiling
+            steps. At exactly290800 retain20%; strictly above290800 both zero. Modified federal AGI, ceiling
+            excess/7450.
+  schedule: &a1
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a1
+  federalSubtraction: *a1
+employeePayroll: *a1
+housingCredits: *a1
+localIncome: *a1
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a1
