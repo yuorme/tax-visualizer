@@ -1,3 +1,4 @@
+import { round } from "../../../schedules/parameters.ts";
 import { amount, byStatus, CoverageError, federalLines, number, positive } from "../../shared.ts";
 import type { CreditRegistry } from "../../types.ts";
 import { afterTaxPremiums, lesserEarnings, worksheetTax } from "./helpers.ts";
@@ -34,9 +35,10 @@ export const worksheetCredits: CreditRegistry = {
       if (income <= split) return { amount: 0 };
       const jointTax = table ? worksheetTax(input, "married-filing-jointly", income) : input.schedule.scheduleTax;
       // The publisher's table algorithm retains cents; direct form lines 12 and 16 are separate dollar entries.
-      const singleA = worksheetTax(input, "single", split);
-      const singleB = worksheetTax(input, "single", income - split);
-      const singles = table ? singleA + singleB : Math.round(singleA) + Math.round(singleB);
+      const brackets = table ? "brackets" : "m1ma-direct-brackets";
+      const singleA = worksheetTax(input, "single", split, brackets);
+      const singleB = worksheetTax(input, "single", income - split, brackets);
+      const singles = table ? singleA + singleB : round(singleA) + round(singleB);
       return { amount: Math.min(number(params, "maximum", "USD/year"), Math.max(0, Math.round(jointTax - singles))) };
     },
   },

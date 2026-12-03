@@ -1,3 +1,4 @@
+import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import { amount, byStatus, CoverageError, federalLines, number, positive, rows } from "../../shared.ts";
 import type { CreditInput, CreditRegistry } from "../../types.ts";
 import { afterTaxPremiums, dependents } from "./helpers.ts";
@@ -46,12 +47,11 @@ export const housingCredits: CreditRegistry = {
       if (!remainingPercent) return { amount: 0 };
       let tax: number;
       if (input.quantities.tenure === "owner") {
-        if (
-          amount(input.quantities.homeValue, "quantities.homeValue") *
-            number(params, "taxable-value-market-value-fraction", "fraction") >
-          number(params, "owner-taxable-value-maximum", "USD")
-        )
-          return { amount: 0 };
+        const taxableValue = roundProduct(
+          amount(input.quantities.homeValue, "quantities.homeValue"),
+          number(params, "taxable-value-market-value-fraction", "fraction"),
+        );
+        if (taxableValue > number(params, "owner-taxable-value-maximum", "USD")) return { amount: 0 };
         tax = ownerTax(input);
       } else tax = Math.round(rent(input) * number(params, "rent-tax-fraction", "fraction"));
       const excess = Math.max(
@@ -90,14 +90,12 @@ export const housingCredits: CreditRegistry = {
       const width = positive(params, "rent-tax-table-width", "USD/year");
       const evaluatedTax = worksheet ? tax : Math.floor(tax / width) * width + width / 2;
       const evaluatedIncome = worksheet ? income : number(row, "income-midpoint", "USD/year");
-      const contribution = evaluatedIncome * number(row, "threshold", "fraction");
+      const threshold = number(row, "threshold", "fraction");
       // Worksheet step 4 is a dollar entry; the published table algorithm retains midpoint precision.
-      const excess = Math.max(0, evaluatedTax - (worksheet ? Math.round(contribution) : contribution));
-      return {
-        amount: Math.round(
-          Math.min(number(row, "maximum", "USD/year"), excess * (1 - number(row, "copay", "fraction"))),
-        ),
-      };
+      const contribution = worksheet ? roundProduct(evaluatedIncome, threshold) : evaluatedIncome * threshold;
+      const excess = Math.max(0, evaluatedTax - contribution);
+      const credit = roundProduct(excess, 1 - number(row, "copay", "fraction"));
+      return { amount: Math.min(number(row, "maximum", "USD/year"), credit) };
     },
   },
   "eligible-property-tax-refund": {

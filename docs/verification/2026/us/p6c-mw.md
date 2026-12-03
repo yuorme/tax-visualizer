@@ -3,7 +3,7 @@
 Issue [#467](https://github.com/yuorme/tax-visualizer/issues/467), parent
 [#425](https://github.com/yuorme/tax-visualizer/issues/425).
 Coder: Codex `gpt-6.1-sol`, effort `xhigh`, Normal dispatch.
-Round 2 coder: Codex `gpt-6.2-astra`, effort `high`.
+Rounds 2 and 3 coder: Codex `gpt-6.2-astra`, effort `high`.
 Round 1 reviewer: Codex `gpt-6.2-astra`, effort `high`; the orchestrator runs that review.
 
 ## Coverage and integration
@@ -43,14 +43,17 @@ published brackets even when the resident return uses an income band.
 
 ### Missouri joint WFTC
 
-The regional match reports a gap for a selected joint WFTC. A raw P6a spouse column has state status MFS.
-The shared calculator filters WFTC out before calling the region. Until a shared pre-selection guard checks
-federal joint status for Missouri, a raw column can still return complete with the credit omitted.
-The permanent fix groups spouse liabilities and applies WFTC once using federal joint status.
-For wages of 42,000 and 5,000 with two children, 20% of the 3,975 federal credit is 795.
-The combined 439 + 6 liability caps the award at 445 and leaves zero owed.
-[Missouri DOR](https://dor.mo.gov/faq/taxation/individual/missouri-working-family-tax-credit.html) ·
-[Shared grouping #485](https://github.com/yuorme/tax-visualizer/issues/485)
+Both raw spouse columns now report a gap before state filing-status selection when the Missouri WFTC is active
+for their federal joint return. The regional match also reports a gap for a selected joint WFTC.
+[#485](https://github.com/yuorme/tax-visualizer/issues/485) owns applying the credit once to combined liability.
+
+With wages of 42,000 and 5,000, the 32,200 standard deduction leaves 14,800. The rounded 89% and 11% shares
+give taxable incomes of 13,172 and 1,628. The two taxes are `263 + (13172 − 9436) × .047` and
+`(1628 − 1348) × .02`, rounded to 439 and 6. The federal 47,000–47,049 joint EIC row gives 3,975 for two
+children. MO-WFTC lines 5–10 cap the 795 entitlement at the combined 445 liability, leaving zero owed.
+[MO-1040ES worksheet and tax chart](https://dor.mo.gov/forms/MO-1040ES_2026.pdf#page=2) ·
+[IRS EIC table](https://www.irs.gov/pub/irs-dft/p1040--dft.pdf#page=24) ·
+[MO-WFTC](https://dor.mo.gov/forms/MO-1040%20Instructions_2025.pdf#page=43)
 
 ### Minnesota AMT
 
@@ -78,8 +81,8 @@ Without the charity subtraction or itemized expenses the tentative tax is 1,816.
 ## Pinned inputs and supplements
 
 `tests/us/p6c-mw/inputs/imports.json` records full commits, original paths, original byte hashes and semantic
-selection hashes. `loadYear` validates the projected year and its 122 source records. A test removes
-only declared supplements and verifies each original selection hash without requiring upstream git objects.
+selection hashes. `loadYear` validates the projected year and its 122 source records. A test reverses the
+declared supplements and renter threshold corrections and verifies each original selection hash.
 
 - Midwest collector PR [#452](https://github.com/yuorme/tax-visualizer/pull/452), commit
   `7e6fc99f451811a43a971f822c390856815755e0`: `data/us/2026/midwest/{IA,IL,IN,KS,MI,MN,MO,ND,NE,OH,SD}.yaml`.
@@ -93,7 +96,8 @@ only declared supplements and verifies each original selection hash without requ
 - Unused jurisdiction fields remain missing scaffolding. Evidence anchors have bounded reuse and validate
   with the production loader's ordinary alias limit.
 
-Original selected values are preserved. Eighteen declared supplements expose missing form metadata in data:
+Nineteen declared supplements expose missing form metadata in data. Seven renter thresholds also restore the
+printed decimal spelling, as described under Round 3.
 
 - IL EITC: numeric child/student age bounds and residence-month threshold, from Pub-132 and its 2026 instructions;
   the young-child credit also exposes the residence-month threshold for a qualifying child not claimed as dependent.
@@ -103,6 +107,7 @@ Original selected values are preserved. Eighteen declared supplements expose mis
   federal birth-year exception; whole-year age zero establishes current-year birth.
 - MN rent: published 25-dollar rent-tax table width and the additional-dependent subtraction of 5,300.
 - MN AMT: medical and charitable deduction floors/ceiling from M1MT/M1SA.
+- MN single schedule: published bracket bases for M1MA direct lines 12 and 16, from the M1 instructions.
 
 The collector/integrator must carry these supplements before production activation; unsupplemented required
 fields yield gaps. No threshold, amount, statutory rate or age is embedded in formula code.
@@ -112,7 +117,7 @@ fields yield gaps. No threshold, amount, statutory rate or age is embedded in fo
 Official publications were checked on 2026-12-02. Blocked direct fetches use the collector's retained official
 extracts, identified by their URLs, retrieval dates and original-download hashes. Existing draft, carried and
 projected evidence remains estimated; it is not promoted to final 2026 guidance. The new `golden.json` contains
-139 independent cases with 344 numeric expectations and four expected gap paths, including eleven whole inventories.
+146 independent cases with 354 numeric expectations and six expected gaps, including eleven whole inventories.
 No capture command ran.
 
 | Rule paths | Independent examples and golden groups |
@@ -123,12 +128,13 @@ No capture command ran.
 | OH eligibility / all four tiers / ordering | `OH-exemption-*`, `OH-joint-*`, six exact tier edges, MAGI/earner limits |
 | IA personal credit / single cap / refund | Four `IA-*` cases including capped personal allowance and HOH |
 | NE personal / federal cap / additions / housing default | Three `NE-*` cases, federal before-credit and both federal passes |
-| MI owner/renter / resources / value / phaseout | Twelve `MI-*` property cases including every material phaseout transition |
+| MI owner/renter / resources / value / phaseout | `MI-*` property cases including the rounded value ceiling and phaseout steps |
 | MN child/older-child / facts / phaseout | Young/older, student/disabled, residence, ITIN, zero earned, greater-income groups |
 | MN renter / dependents / tables / worksheet / limit | Midpoints, sixth dependent, cutoff pair, cap, no rent/owner, income ceiling |
 | MN marriage / ND marriage | Published M1MA cells, direct line rounding/cap; projected ND worksheet and both cutoffs |
 | Verified zeros / deferred scope gate | All eleven `*-whole-inventory` cases, plus exhaustive ID/flag reconciliation |
 | MN AMT stage boundary | Standard and itemized elections, charity, medical, exemption phaseout, line 28 rounding and surcharges |
+| MO joint WFTC | Combined-return gap and separate first- and second-spouse column gaps |
 
 Sources and sample calculations:
 
@@ -235,6 +241,36 @@ keep every input and expected result. The 23 additional cases below add 47 numer
   rounded line 28 and unidentified additions using the M1MT calculations above. The separate surcharge test now
   requires a gap with 1,000 regular tax and 816 unidentified surcharge.
 
+### Round 3 golden additions
+
+All 139 cases at `fa95beb7` retain their inputs and expectations. Seven separate regressions cover the findings.
+The two Missouri cases require the gap calculated above. Michigan adds four numeric expectations across the two
+sides of the rounded ceiling. Minnesota adds six for the direct marriage and renter worksheets.
+
+- At wages of 125,230 each, joint taxable income is 219,860 and each spouse's worksheet income is 109,930.
+  M1MA lines 12 and 16 each give `6958.25 + (109930 − 109430) × .0785 = 6997.50`, rounded to 6,998.
+  Joint tax is `12450.49 + (219860 − 193480) × .0785 = 14521.32`, rounded to 14,521. The credit is 525
+  and the net tax is 13,996. Below the direct cutoff the published marriage table uses midpoint arithmetic.
+  [M1MA](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1ma-26.pdf#page=1) ·
+  [M1 schedules](https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_2.pdf#page=39)
+- At income of 20,750 and rent of 14,706, rent tax rounds to 2,500. Step 4 rounds `20750 × .014 = 290.50`
+  to 291. Step 7 gives `2209 × .85 = 1877.65`, rounded to 1,878. At income of 40,000 and annual rent of
+  19,560, rent tax rounds to 3,325. Subtracting `40000 × .019 = 760` leaves 2,565. Step 7 rounds
+  `2565 × .70 = 1795.50` to 1,796. Neither award reaches its row maximum. The projection restores .011,
+  .013, .014 and .018 in seven rows. All 35 projected income bands agree with the printed step 3 and 6 rates.
+  A separate source comparison checked 1,505 printed table cells and 17,820 direct worksheet calculations.
+  [M1 renter worksheet](https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_2.pdf#page=31)
+- At 339,600.50 market value, the half-value proxy gives 169,800.25. Line 9 rounds to the projected ceiling of
+  169,800. At 30,000 income and 5,000 tax, `(5000 − 30000 × .032) × .60 = 2424` gives the capped 1,900
+  refund. At 339,601, line 9 rounds up to 169,801 and the credit is zero.
+  [MI-1040CR line 9](https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040CR.pdf) ·
+  [Michigan rounding](https://www.michigan.gov/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040-Book.pdf#page=4)
+
+North Dakota also prints single and joint upper-bracket bases. Their reconstructed values of 3,916.0875
+and 4,329.975 round to the printed 3,916.09 and 4,329.98. Increments of .025 per whole dollar of excess
+give the same whole-dollar worksheet entries with either base.
+[ND-1ES schedules](https://www.tax.nd.gov/sites/www/files/documents/forms/software-developer/individual-income-forms/28709-form-nd-1es-2026%20final.pdf#page=2)
+
 ## Exclusions and ordinary-household assumptions
 
 The [scope decisions](https://github.com/yuorme/tax-visualizer/issues/425#issuecomment-7351952312) explicitly defer
@@ -256,6 +292,11 @@ all 72 exclusions in the eleven selected states.
 | NE | Caregiver, readiness provider/staff, emergency volunteer, contributor: agency/certification/business facts |
 | ND | Care absence, family care, planned/education/pregnancy gifts, adoption: special expenses/certification |
 | SD | Care absence, elderly/disability refund: outside ordinary wage-household scope |
+
+Minnesota's separate M1PR Homestead Credit Refund is outside the collected credit inventory. The draft refund
+table gives 1,354 where household income of 50,000 falls in the 49,910–52,169 row and qualifying property tax
+of 3,000 falls in the 3,000–3,024 column. The homeowner estimate omits that refund.
+[M1PR instructions, page 22](https://www.revenue.state.mn.us/sites/default/files/2026-11/m1pr-inst-26.pdf#page=22)
 
 Adults are not dependents, blind or disabled. Income is ordinary covered wages with no investment income,
 credit disallowance, credit carryover, foreign income or special modifications. Timely ITINs are assumed where
@@ -281,4 +322,5 @@ carryover or special limitations. Shared housing/expense and worker-premium evid
 ## Validation
 
 Round 2 uses the exact-pinned `npm ci`, the Midwest test suite, six isolated mutation checks, and `npm run check`.
-The PR fix report records the run results.
+Round 3 uses the pinned install, regional tests, source comparisons and the full check. The PR fix reports record
+the run results.

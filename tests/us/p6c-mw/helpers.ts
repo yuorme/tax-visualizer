@@ -26,6 +26,7 @@ interface FixtureInputs {
   wages?: number[];
   stateAgi?: number;
   status?: FilingStatus;
+  spouseColumn?: 0 | 1;
   adultAge?: number;
   adultAges?: number[];
   eligibleSsn?: boolean;
@@ -151,6 +152,9 @@ export function input(fixture: Fixture): CreditInput {
     netIncomeTax: 0,
     additionalLines: {},
   };
+  const column = fixture.spouseColumn === undefined ? undefined : scenario.filingUnit.adults[fixture.spouseColumn];
+  if (fixture.spouseColumn !== undefined) assert.ok(column, fixture.id);
+  const unitId = column ? `state-unit:${column.id}` : "return";
   return {
     filingUnit: scenario.filingUnit,
     workers,
@@ -166,9 +170,9 @@ export function input(fixture: Fixture): CreditInput {
       annualQualifyingRent: entry(fixture.annualRent ?? 0, "USD/year"),
     },
     base: {
-      unitId: "return",
-      adultIds: scenario.filingUnit.adults.map(a => a.id),
-      filingStatus: status,
+      unitId,
+      adultIds: column ? [column.id] : scenario.filingUnit.adults.map(a => a.id),
+      filingStatus: column ? "married-filing-separately" : status,
       adjustedGrossIncome: fixture.stateAgi ?? fixture.income,
       additions: fixture.additions ?? 0,
       subtractions: fixture.subtractions ?? 0,
@@ -180,7 +184,7 @@ export function input(fixture: Fixture): CreditInput {
       returnLines: {},
     },
     schedule: {
-      unitId: "return",
+      unitId,
       scheduleTax: fixture.tax,
       recapture: fixture.recapture ?? 0,
       surcharges: fixture.surcharge ?? 0,

@@ -1933,6 +1933,100 @@
       "tax": 6000,
       "gap": "mn-alternative-minimum-tax",
       "additions": 10
+    },
+    {
+      "id": "MO-working-family-spouse-column-1",
+      "jurisdiction": "US-MO",
+      "status": "married-filing-jointly",
+      "income": 47000,
+      "wages": [42000, 5000],
+      "childAges": [5, 8],
+      "spouseColumn": 0,
+      "stateAgi": 42000,
+      "taxableIncome": 13172,
+      "tax": 439,
+      "federalEitc": 3975,
+      "gap": "mo-working-family"
+    },
+    {
+      "id": "MO-working-family-spouse-column-2",
+      "jurisdiction": "US-MO",
+      "status": "married-filing-jointly",
+      "income": 47000,
+      "wages": [42000, 5000],
+      "childAges": [5, 8],
+      "spouseColumn": 1,
+      "stateAgi": 5000,
+      "taxableIncome": 1628,
+      "tax": 6,
+      "federalEitc": 3975,
+      "gap": "mo-working-family"
+    },
+    {
+      "id": "MN-marriage-direct-printed-base-tie",
+      "jurisdiction": "US-MN",
+      "programs": ["mn-marriage-penalty-credit"],
+      "status": "married-filing-jointly",
+      "income": 250460,
+      "wages": [125230, 125230],
+      "taxableIncome": 219860,
+      "tax": 14521,
+      "expected": {
+        "mn-marriage": 525
+      },
+      "net": 13996
+    },
+    {
+      "id": "MN-rent-worksheet-contribution-tie",
+      "jurisdiction": "US-MN",
+      "programs": ["mn-renter-income-copay-schedule"],
+      "income": 20750,
+      "tax": 0,
+      "tenure": "renter",
+      "annualRent": 14706,
+      "expected": {
+        "mn-renter-credit": 1878
+      },
+      "net": -1878
+    },
+    {
+      "id": "MN-rent-worksheet-award-tie",
+      "jurisdiction": "US-MN",
+      "programs": ["mn-renter-income-copay-schedule"],
+      "income": 40000,
+      "tax": 0,
+      "tenure": "renter",
+      "annualRent": 19560,
+      "expected": {
+        "mn-renter-credit": 1796
+      },
+      "net": -1796
+    },
+    {
+      "id": "MI-owner-taxable-value-rounds-down",
+      "jurisdiction": "US-MI",
+      "programs": ["mi-homestead-circuit-breaker"],
+      "income": 30000,
+      "tax": 0,
+      "ownerTax": 5000,
+      "homeValue": 339600.5,
+      "expected": {
+        "mi-homestead-credit": 1900
+      },
+      "net": -1900
+    },
+    {
+      "id": "MI-owner-taxable-value-rounds-up",
+      "jurisdiction": "US-MI",
+      "programs": ["mi-homestead-circuit-breaker"],
+      "income": 30000,
+      "tax": 0,
+      "ownerTax": 5000,
+      "homeValue": 339601,
+      "expected": {
+        "mi-homestead-credit": 0
+      },
+      "net": 0
     }
   ]
 }

@@ -60,6 +60,16 @@
       "commit": "7e6fc99f451811a43a971f822c390856815755e0",
       "sourcePath": "data/us/2026/midwest/MN.yaml",
       "target": "2026/midwest/MN.yaml",
+      "renterThresholdCorrections": {
+        "source": "p4-mw-mn-book",
+        "reason": "M1 instructions p. 31 prints decimal fractions for step 3. The collector converted percentages using binary division.",
+        "rows": [
+          { "from": [9060], "collector": 0.011000000000000001, "published": 0.011 },
+          { "from": [15880, 18130], "collector": 0.013000000000000001, "published": 0.013 },
+          { "from": [20410, 22670], "collector": 0.013999999999999999, "published": 0.014 },
+          { "from": [34000, 36260], "collector": 0.018000000000000002, "published": 0.018 }
+        ]
+      },
       "sourceSha256": "99258e807f93f205c0ce0c4aa1748c49b7533dab45f408901e9ccf543e90742c",
       "selectedPaths": [
         "incomeTax.credits",
@@ -146,6 +156,12 @@
     "p6c-mw-child-birth"
   ],
   "supplements": [
+    {
+      "id": "mn-schedule-single",
+      "field": "m1ma-direct-brackets",
+      "reason": "M1MA lines 12 and 16 use the single rate schedule's printed base taxes in M1 instructions p. 39.",
+      "sources": ["p4-mw-mn-book", "p4-mw-mn-marriage"]
+    },
     {
       "id": "ia-single-reduction",
       "field": "refundable",

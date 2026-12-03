@@ -47,7 +47,7 @@ function example(id: string) {
   return input(fixture);
 }
 
-test("credit projections preserve the collector selection after declared supplements are removed", () => {
+test("credit projections reconcile with the collector after reversing declared supplements and corrections", () => {
   const imports = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "inputs/imports.json"), "utf8"));
   for (const item of imports.projections) {
     assert.match(item.commit, /^[a-f0-9]{40}$/);
@@ -58,9 +58,24 @@ test("credit projections preserve the collector selection after declared supplem
       housingCredits: fixture.housingCredits,
       ...(item.selectedPaths.includes("incomeTax.schedule") ? { schedule: fixture.incomeTax.schedule } : {}),
     };
+    const programs = [
+      ...selected.credits.programs,
+      ...selected.housingCredits.programs,
+      ...(selected.schedule?.programs ?? []),
+    ];
     for (const supplement of imports.supplements) {
-      const p = [...selected.credits.programs, ...selected.housingCredits.programs].find(p => p.id === supplement.id);
+      const p = programs.find(p => p.id === supplement.id);
       if (p) delete p.params[supplement.field];
+    }
+    if (item.renterThresholdCorrections) {
+      const { rows } = programs.find(p => p.id === "mn-renter-credit").params;
+      for (const correction of item.renterThresholdCorrections.rows) {
+        for (const from of correction.from) {
+          const row = rows.find((r: { fields: { from: { value: number } } }) => r.fields.from.value === from);
+          assert.equal(row.fields.threshold.value, correction.published);
+          row.fields.threshold.value = correction.collector;
+        }
+      }
     }
     assert.equal(hash(selected), item.selectionSha256, item.sourcePath);
   }
@@ -72,6 +87,7 @@ test("all Midwest programs have registered rules or an explicit collector scope 
   assert.equal(data.jurisdictions.length, 11);
   assert.ok(!jurisdictions.includes("US-WI"));
   assert.ok(midwestCreditCoverage.limits.some(limit => limit.includes("#494")));
+  assert.ok(midwestCreditCoverage.limits.some(limit => limit.includes("M1PR")));
   let deferred = 0;
   for (const state of data.jurisdictions) {
     assert.ok(jurisdictions.includes(state.jurisdiction));
@@ -128,6 +144,19 @@ test("filing-unit refunds are awarded only to the first adult's state unit", () 
   assert.equal(complete(calculate(value)).refundableCredits[0].amount, 0);
 });
 
+test("Missouri spouse columns ignore a WFTC disabled or inapplicable to the federal filing status", () => {
+  const value = example("MO-working-family-spouse-column-1");
+  const collection = value.data.incomeTax.credits;
+  assert.equal(collection.status, "available");
+  const wftc = collection.programs.find(p => p.id === "mo-working-family");
+  assert.ok(wftc);
+  wftc.params["model-enabled"] = false;
+  assert.equal(complete(calculate(value)).netIncomeTax, 439);
+  delete wftc.params["model-enabled"];
+  wftc.filingStatuses = ["single"];
+  assert.equal(complete(calculate(value)).netIncomeTax, 439);
+});
+
 test("Nebraska uses federal liability before credits in either federal pass", () => {
   const value = example("NE-personal-federal-cap-before-refund");
   if (value.federal.pass !== "final") throw new Error("Expected final pass");
@@ -180,6 +209,21 @@ test("unidentified schedule surcharges cannot satisfy Minnesota AMT", () => {
   const result = calculate(value);
   assert.equal(result.status, "incomplete");
   assert.equal(result.gaps[0].path, "mn-alternative-minimum-tax");
+});
+
+test("Minnesota direct marriage worksheet requires printed bracket bases", () => {
+  const value = example("MN-marriage-direct-printed-base-tie");
+  const schedule = value.data.incomeTax.schedule;
+  assert.equal(schedule.status, "available");
+  const single = schedule.programs.find(p => p.id === "mn-schedule-single");
+  const brackets = single?.params["m1ma-direct-brackets"];
+  assert.ok(Array.isArray(brackets));
+  const row = brackets[2];
+  assert.ok(typeof row === "object" && "fields" in row);
+  delete row.fields["base-tax"];
+  const result = calculate(value);
+  assert.equal(result.status, "incomplete");
+  assert.equal(result.gaps[0].path, "m1ma-direct-brackets");
 });
 
 test("marriage worksheets can coexist with an additional AMT schedule program", () => {

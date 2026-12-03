@@ -27,49 +27,88 @@ incomeTax:
         params:
           brackets:
             - fields:
-                from:
+                from: &mn-single-floor-0
                   status: available
                   value: 0
                   unit: USD/year
                   evidence: *a1
-                rate:
+                rate: &mn-single-rate-0
                   status: available
                   value: 0.0535
                   unit: fraction
                   evidence: *a1
             - fields:
-                from:
+                from: &mn-single-floor-1
                   status: available
                   value: 33310
                   unit: USD/year
                   evidence: *a1
-                rate:
+                rate: &mn-single-rate-1
                   status: available
                   value: 0.068
                   unit: fraction
                   evidence: *a1
             - fields:
-                from:
+                from: &mn-single-floor-2
                   status: available
                   value: 109430
                   unit: USD/year
                   evidence: *a1
-                rate:
+                rate: &mn-single-rate-2
                   status: available
                   value: 0.0785
                   unit: fraction
                   evidence: *a1
             - fields:
-                from:
+                from: &mn-single-floor-3
                   status: available
                   value: 203150
                   unit: USD/year
                   evidence: *a1
-                rate:
+                rate: &mn-single-rate-3
                   status: available
                   value: 0.0985
                   unit: fraction
                   evidence: *a1
+          # M1MA lines 12 and 16 use the bases printed on M1 instructions p. 39.
+          m1ma-direct-brackets:
+            - fields:
+                from: *mn-single-floor-0
+                rate: *mn-single-rate-0
+                base-tax:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: &mn-single-bases
+                    sources: [p4-mw-mn-book]
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: Single rate schedule in the November 2026 final-draft M1 instructions, page 39.
+            - fields:
+                from: *mn-single-floor-1
+                rate: *mn-single-rate-1
+                base-tax:
+                  status: available
+                  value: 1782.09
+                  unit: USD/year
+                  evidence: *mn-single-bases
+            - fields:
+                from: *mn-single-floor-2
+                rate: *mn-single-rate-2
+                base-tax:
+                  status: available
+                  value: 6958.25
+                  unit: USD/year
+                  evidence: *mn-single-bases
+            - fields:
+                from: *mn-single-floor-3
+                rate: *mn-single-rate-3
+                base-tax:
+                  status: available
+                  value: 14315.27
+                  unit: USD/year
+                  evidence: *mn-single-bases
           tax-table-rule: Published 100-dollar income lookup below $100,000; rate schedule above. Draft MFS
             third-bracket excess label 96,470 is a typo inconsistent with final inflation threshold 96,740;
             use final inflation bulletin.
@@ -1173,7 +1212,7 @@ housingCredits:
                 evidence: *a12
               threshold:
                 status: available
-                value: 0.011000000000000001
+                value: 0.011
                 unit: fraction
                 evidence: *a12
               copay:
@@ -1278,7 +1317,7 @@ housingCredits:
                 evidence: *a13
               threshold:
                 status: available
-                value: 0.013000000000000001
+                value: 0.013
                 unit: fraction
                 evidence: *a13
               copay:
@@ -1309,7 +1348,7 @@ housingCredits:
                 evidence: *a13
               threshold:
                 status: available
-                value: 0.013000000000000001
+                value: 0.013
                 unit: fraction
                 evidence: *a13
               copay:
@@ -1340,7 +1379,7 @@ housingCredits:
                 evidence: *a13
               threshold:
                 status: available
-                value: 0.013999999999999999
+                value: 0.014
                 unit: fraction
                 evidence: *a13
               copay:
@@ -1371,7 +1410,7 @@ housingCredits:
                 evidence: *a13
               threshold:
                 status: available
-                value: 0.013999999999999999
+                value: 0.014
                 unit: fraction
                 evidence: *a13
               copay:
@@ -1538,7 +1577,7 @@ housingCredits:
                 evidence: *a14
               threshold:
                 status: available
-                value: 0.018000000000000002
+                value: 0.018
                 unit: fraction
                 evidence: *a14
               copay:
@@ -1569,7 +1608,7 @@ housingCredits:
                 evidence: *a14
               threshold:
                 status: available
-                value: 0.018000000000000002
+                value: 0.018
                 unit: fraction
                 evidence: *a14
               copay:
