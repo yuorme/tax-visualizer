@@ -37,7 +37,7 @@
     "id": "owner-below-cap",
     "input": {
       "wages": [100000],
-      "ownerTax": 14999
+      "ownerTax": 14999.49
     },
     "medicalDeduction": 0,
     "routes": [
@@ -52,6 +52,84 @@
         "propertyDeduction": 0,
         "taxableIncome": 99000,
         "propertyCredit": 50
+      }
+    ]
+  },
+  {
+    "id": "owner-rounds-to-cap",
+    "input": {
+      "wages": [100000],
+      "ownerTax": 14999.5
+    },
+    "medicalDeduction": 0,
+    "routes": [
+      {
+        "elected": 0,
+        "propertyDeduction": 15000,
+        "taxableIncome": 84000,
+        "propertyCredit": 0
+      },
+      {
+        "elected": 1,
+        "propertyDeduction": 0,
+        "taxableIncome": 99000,
+        "propertyCredit": 50
+      }
+    ]
+  },
+  {
+    "id": "owner-estimate-below-cap",
+    "input": {
+      "wages": [47500],
+      "status": "head-of-household",
+      "dependents": 1,
+      "newbornWithItin": true,
+      "homeValue": 935963
+    },
+    "estimatedOwnerTax": 14999.4998,
+    "medicalDeduction": 0,
+    "routes": [
+      {
+        "elected": 0,
+        "propertyDeduction": 14999,
+        "taxableIncome": 30001,
+        "propertyCredit": 0,
+        "childCredit": 1000
+      },
+      {
+        "elected": 1,
+        "propertyDeduction": 0,
+        "taxableIncome": 45000,
+        "propertyCredit": 50,
+        "childCredit": 750
+      }
+    ]
+  },
+  {
+    "id": "owner-estimate-rounds-to-cap",
+    "input": {
+      "wages": [47500],
+      "status": "head-of-household",
+      "dependents": 1,
+      "newbornWithItin": true,
+      "homeValue": 935964
+    },
+    "estimatedOwnerTax": 14999.5158,
+    "medicalDeduction": 0,
+    "routes": [
+      {
+        "elected": 0,
+        "propertyDeduction": 15000,
+        "taxableIncome": 30000,
+        "propertyCredit": 0,
+        "childCredit": 1250
+      },
+      {
+        "elected": 1,
+        "propertyDeduction": 0,
+        "taxableIncome": 45000,
+        "propertyCredit": 50,
+        "childCredit": 750
       }
     ]
   },
