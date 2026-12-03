@@ -51,7 +51,15 @@ export function standard(context: BaseRuleContext) {
 export const electedTax = ({ options }: BaseRuleContext) =>
   finiteAmount(options.itemizedIncomeOrSalesTax ?? 0, "itemizedIncomeOrSalesTax");
 
-/** Worksheet 2-5 enters gifts, their ceiling and the AGI floor before subtracting dollar lines. */
+/** Half up for nonnegative integer form entries, retaining a scaled ratio as an integer. */
+export function roundedRatio(numerator: number, denominator: number, multiplier = 1) {
+  const dividend = BigInt(numerator) * BigInt(multiplier);
+  const divisor = BigInt(denominator);
+  const quotient = dividend / divisor;
+  return Number(quotient + ((dividend % divisor) * 2n >= divisor ? 1n : 0n));
+}
+
+/** Pub. 526 Worksheet 2, lines 12–13: cash ceiling; Pub. 505 Worksheet 2-5, lines 3–6: gift floor. */
 export function cashGiftDeduction(gifts: number, agi: number, ceilingRate: number, floorRate: number) {
   return excess(Math.min(Math.round(gifts), Math.round(agi * ceilingRate)), Math.round(agi * floorRate));
 }
@@ -170,8 +178,8 @@ export function itemizedAfterTaxRemoval(
   const before = Math.round(federal.itemizedBeforeLimitation);
   const allowed = Math.round(federal.deduction);
   const scale = 10 ** ratioPlaces;
-  const ratio = before > 0 ? Math.min(1, Math.round((allowed / before) * scale) / scale) : 1;
-  return excess(allowed, Math.round(Math.round(taxBeforeLimitation) * ratio));
+  const ratio = before > 0 ? Math.min(scale, roundedRatio(allowed, before, scale)) : scale;
+  return excess(allowed, roundedRatio(Math.round(taxBeforeLimitation), scale, ratio));
 }
 
 /** The supported quantities contain no local/state breakdown: treat the supplied income payment as state tax. */

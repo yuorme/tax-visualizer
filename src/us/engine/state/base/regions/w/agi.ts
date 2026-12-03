@@ -22,6 +22,7 @@ import {
   federalParameters,
   itemizedAfterTaxRemoval,
   matchElection,
+  roundedRatio,
   scheduleA,
   section68,
 } from "./common.ts";
@@ -234,10 +235,10 @@ export const newMexico: StateBaseFormula = context => {
     const totalTax = tax + Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax"));
     // PIT-1 line 10 explicitly rounds the tax ratio to four decimal places.
     const scale = 10 ** 4;
-    const ratio = totalTax > 0 ? Math.round((tax / totalTax) * scale) / scale : 0;
+    const ratio = totalTax > 0 ? roundedRatio(tax, totalTax, scale) : 0;
     addback = Math.round(
       Math.min(
-        Math.round(Math.round(federal.allowedSalt) * ratio),
+        roundedRatio(Math.round(federal.allowedSalt), scale, ratio),
         excess(Math.round(federal.deduction), byStatus(p, "standard-deduction", input.filingUnit.filingStatus)),
       ),
     );

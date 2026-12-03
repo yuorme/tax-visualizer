@@ -8,12 +8,18 @@ import {
   createStateBaseCalculator,
   stateBaseCandidates,
 } from "../../../src/us/engine/state/base/index.ts";
+import { roundedRatio } from "../../../src/us/engine/state/base/regions/w/common.ts";
 import { rules, westBaseCoverage } from "../../../src/us/engine/state/base/regions/w/index.ts";
 import { assertExpected, complete, data, type GoldenCase, inputFor } from "./helpers.ts";
 
 const cases: GoldenCase[] = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "golden.json"), "utf8"));
 const options = (c: GoldenCase) => ({ ...c.options, federalData: data.federal });
 const regional = createStateBaseCalculator(rules);
+
+test("West ratio scaling preserves exact halves when its product exceeds the safe integer range", () => {
+  // Cancel the common factor 450359962720: 1803 / 20000 × 10000 = 901.5, rounded half up.
+  assert.equal(roundedRatio(811999012784160, 9007199254400000, 10000), 902);
+});
 
 for (const c of cases) {
   test(`West independent golden: ${c.id}`, () => {

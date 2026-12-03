@@ -3496,8 +3496,8 @@
         "adjustedGrossIncome": 100101,
         "deduction": 0,
         "exemptions": 0,
-        "taxableIncome": 83501,
-        "returnLines": { "signedFederalTaxableIncome": 83501 }
+        "taxableIncome": 83500,
+        "returnLines": { "signedFederalTaxableIncome": 83500 }
       }
     ]
   },
@@ -3605,6 +3605,94 @@
         "exemptions": 13996,
         "taxableIncome": 0,
         "returnLines": { "lowMiddleExemption": 9996 }
+      }
+    ]
+  },
+  {
+    "id": "NM-salt-ratio-exact-midpoint-rounds-up",
+    "jurisdiction": "US-NM",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 90984.6,
+    "mortgage": 10000,
+    "options": { "itemizedIncomeOrSalesTax": 9015.4 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 103644,
+        "deduction": 50400,
+        "exemptions": 0,
+        "taxableIncome": 53244,
+        "returnLines": { "stateIncomeTaxAddback": 3644 }
+      }
+    ]
+  },
+  {
+    "id": "OR-charity-binding-rounded-ceiling",
+    "jurisdiction": "US-OR",
+    "wages": [1620086],
+    "stateElection": "itemized",
+    "gifts": 1000000,
+    "expected": [{ "adjustedGrossIncome": 1620086, "deduction": 911846, "exemptions": 0, "taxableIncome": 708240 }]
+  },
+  {
+    "id": "ID-schedule-a-medical-rounded-floor",
+    "jurisdiction": "US-ID",
+    "wages": [100020],
+    "stateElection": "itemized",
+    "medical": 20000,
+    "expected": [{ "adjustedGrossIncome": 100020, "deduction": 12498, "exemptions": 0, "taxableIncome": 87522 }]
+  },
+  {
+    "id": "NM-salt-imported-entry-rounds-before-allocation",
+    "jurisdiction": "US-NM",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 1000.25,
+    "mortgage": 30000,
+    "options": { "itemizedIncomeOrSalesTax": 1000.25 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 101001,
+        "deduction": 32001,
+        "exemptions": 0,
+        "taxableIncome": 69000,
+        "returnLines": { "stateIncomeTaxAddback": 1001 }
+      }
+    ]
+  },
+  {
+    "id": "NM-salt-allocation-product-exact-midpoint-rounds-up",
+    "jurisdiction": "US-NM",
+    "wages": [556333],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 99970,
+    "mortgage": 30000,
+    "options": { "itemizedIncomeOrSalesTax": 30 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 556341,
+        "deduction": 55000,
+        "exemptions": 0,
+        "taxableIncome": 501341,
+        "returnLines": { "stateIncomeTaxAddback": 8 }
+      }
+    ]
+  },
+  {
+    "id": "CO-signed-loss-rounds-net-reconstruction",
+    "jurisdiction": "US-CO",
+    "wages": [10000.4],
+    "gifts": 500.6,
+    "expected": [
+      {
+        "adjustedGrossIncome": 10000,
+        "deduction": 0,
+        "exemptions": 0,
+        "taxableIncome": 0,
+        "returnLines": { "signedFederalTaxableIncome": -6600 }
       }
     ]
   }
