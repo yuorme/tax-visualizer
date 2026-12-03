@@ -143,6 +143,7 @@ export function calculateFederalSubtraction(input: FederalSubtractionInput): Cov
     if (rule.effective.from !== `${input.data.year}-01-01` || rule.effective.through !== `${input.data.year}-12-31`) {
       throw new CoverageError(rule.id, "Partial-year subtraction programs are not implemented");
     }
+    if (rule.program === "verified-zero") return 0;
     if (input.federal.otherRefundableCredits !== 0) {
       throw new CoverageError(
         "federal.otherRefundableCredits",

@@ -55,11 +55,11 @@
     "cityPercent": 1,
     "federal": "itemized-income-tax",
     "state": "itemized",
-    "payment": 4858,
-    "taxable": 69642,
-    "federalTax": 10030,
+    "payment": 5301.11,
+    "taxable": 69198.89,
+    "federalTax": 9931,
     "stateTax": 3858,
-    "score": 14888,
+    "score": 14789,
     "stateCharity": 4500
   },
   {

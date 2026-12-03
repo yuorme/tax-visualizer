@@ -1,0 +1,241 @@
+[
+  {
+    "id": "ny-owner",
+    "unsupplementedNyGap": "ny-real-property-credit",
+    "scenario": {
+      "country": "US",
+      "year": 2026,
+      "home": "US-NY",
+      "employment": "ordinary-covered-private-sector",
+      "residenceAndWork": "full-year-same-jurisdiction",
+      "tenure": "owner",
+      "filingUnit": {
+        "filingStatus": "single",
+        "eligibleForFilingStatus": true,
+        "adults": [
+          {
+            "id": "owner",
+            "age": 40,
+            "eligibleSsn": true,
+            "grossAnnualWages": 101000,
+            "annualHealthPremium": 1000,
+            "healthPremiumTreatment": "section125"
+          }
+        ],
+        "dependents": []
+      },
+      "household": {
+        "annualTaxableSpending": 20000,
+        "homeValue": 400000,
+        "annualMortgageInterest": 18000,
+        "annualMiles": 10000,
+        "litresPer100Km": 8
+      },
+      "homeOverrides": {
+        "home": "US-NY",
+        "year": 2026,
+        "annualPropertyBill": 4000,
+        "cityEffectivePercentOfGross": 1
+      }
+    },
+    "annualHealthPremium": 1000,
+    "commonLines": {
+      "federal-social-security": 6200,
+      "federal-medicare": 1450,
+      "federal-additional-medicare": 0,
+      "federal-gasoline": 62.581153733736,
+      "county-income": 0
+    },
+    "expected": {
+      "US-CA": {
+        "elections": {
+          "federal": "itemized-income-tax",
+          "state": "itemized"
+        },
+        "payment": 4825,
+        "federalTaxable": 74358.7530282075,
+        "stateTaxable": 79184,
+        "score": 14600,
+        "netYearlyTax": 28446.342451186145,
+        "lines": {
+          "federal-income": 11075,
+          "state-income": 3525,
+          "city-income": 0,
+          "sales": 1798,
+          "property": 2816.2469717925,
+          "state-gasoline": 219.514325659907,
+          "ca-state-disability": 1300,
+          "ca-other-employee-payroll-zero": 0
+        }
+      },
+      "US-TX": {
+        "elections": {
+          "federal": "itemized-sales-tax",
+          "state": "no-deduction"
+        },
+        "payment": 0,
+        "federalTaxable": 75379.23004859434,
+        "stateTaxable": 0,
+        "score": 11295,
+        "netYearlyTax": 25696.37409832824,
+        "lines": {
+          "federal-income": 11295,
+          "state-income": 0,
+          "city-income": 0,
+          "sales": 1640,
+          "property": 4980.769951405662,
+          "state-gasoline": 68.022993188844,
+          "tx-employee-payroll-zero": 0
+        }
+      },
+      "US-NY": {
+        "elections": {
+          "federal": "itemized-income-tax",
+          "state": "itemized"
+        },
+        "payment": 5500.11,
+        "federalTaxable": 72499.89,
+        "stateTaxable": 78000,
+        "score": 15714,
+        "netYearlyTax": 29659.922044726132,
+        "lines": {
+          "federal-income": 10657,
+          "state-income": 4047,
+          "city-income": 1010,
+          "sales": 1708,
+          "property": 4000,
+          "state-gasoline": 82.230890992394,
+          "ny-paid-family-leave": 411.91,
+          "ny-disability": 31.2
+        }
+      }
+    }
+  },
+  {
+    "id": "tx-renting-family",
+    "unsupplementedNyGap": "child-age-under",
+    "scenario": {
+      "country": "US",
+      "year": 2026,
+      "home": "US-TX",
+      "employment": "ordinary-covered-private-sector",
+      "residenceAndWork": "full-year-same-jurisdiction",
+      "tenure": "renter",
+      "housingSubsidyStatus": "unsubsidized",
+      "filingUnit": {
+        "filingStatus": "married-filing-jointly",
+        "eligibleForFilingStatus": true,
+        "adults": [
+          {
+            "id": "first",
+            "age": 40,
+            "eligibleSsn": true,
+            "grossAnnualWages": 64000,
+            "annualHealthPremium": 4000,
+            "healthPremiumTreatment": "section125",
+            "traditional401kAnnual": 5000
+          },
+          {
+            "id": "second",
+            "age": 40,
+            "eligibleSsn": true,
+            "grossAnnualWages": 40000,
+            "annualHealthPremium": 0
+          }
+        ],
+        "dependents": [
+          {
+            "id": "child",
+            "age": 8,
+            "eligibleSsn": true,
+            "monthsInHome": 12,
+            "relationship": "child",
+            "fullTimeStudent": false,
+            "permanentlyDisabled": false,
+            "eitcQualifyingChild": true,
+            "childTaxCreditQualifyingChild": true,
+            "otherDependentCreditEligible": false
+          }
+        ]
+      },
+      "household": {
+        "annualTaxableSpending": 12000,
+        "monthlyQualifyingRent": 1500,
+        "qualifyingRentMonths": 12,
+        "annualMiles": 0
+      }
+    },
+    "annualHealthPremium": 4000,
+    "commonLines": {
+      "federal-social-security": 6200,
+      "federal-medicare": 1450,
+      "federal-additional-medicare": 0,
+      "federal-gasoline": 0,
+      "county-income": 0
+    },
+    "expected": {
+      "US-CA": {
+        "elections": {
+          "federal": "standard",
+          "state": "standard"
+        },
+        "payment": 1086,
+        "federalTaxable": 62800,
+        "stateTaxable": 83200,
+        "score": 5929,
+        "netYearlyTax": 15957.8,
+        "lines": {
+          "federal-income": 4843,
+          "state-income": 1086,
+          "city-income": 0,
+          "sales": 1078.8,
+          "property": 0,
+          "state-gasoline": 0,
+          "ca-state-disability": 1300,
+          "ca-other-employee-payroll-zero": 0
+        }
+      },
+      "US-TX": {
+        "elections": {
+          "federal": "standard",
+          "state": "no-deduction"
+        },
+        "payment": 0,
+        "federalTaxable": 62800,
+        "stateTaxable": 0,
+        "score": 4843,
+        "netYearlyTax": 13477,
+        "lines": {
+          "federal-income": 4843,
+          "state-income": 0,
+          "city-income": 0,
+          "sales": 984,
+          "property": 0,
+          "state-gasoline": 0,
+          "tx-employee-payroll-zero": 0
+        }
+      },
+      "US-NY": {
+        "elections": {
+          "federal": "standard",
+          "state": "standard"
+        },
+        "payment": 4695.176204298941,
+        "federalTaxable": 62800,
+        "stateTaxable": 77950,
+        "score": 9538.176204298941,
+        "netYearlyTax": 18724.656204298943,
+        "lines": {
+          "federal-income": 4843,
+          "state-income": 3377,
+          "city-income": 1318.1762042989415,
+          "sales": 1024.8,
+          "property": 0,
+          "state-gasoline": 0,
+          "ny-paid-family-leave": 449.28,
+          "ny-disability": 62.4
+        }
+      }
+    }
+  }
+]
