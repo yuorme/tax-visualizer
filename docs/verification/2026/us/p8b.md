@@ -65,10 +65,31 @@ Omitting local tax from OR-A gave $20,000 in both household tests. Double-counti
 gave $31,195 and $33,966. Omitting the preliminary local component alone raised the fixed federal payment by
 $4 and $148. Both tests failed on each isolated mutation.
 
+**Half-dollar local payments in Oregon and Colorado.** A single filer earns $150,000 and pays 0% to the county
+and 0.071% to the city. The city payment is $150,000 × 71 / 100,000 = $106.50. The local ledger and federal
+payment retain the cents. The state worksheet takes $107 on its local-tax line.
+
+- Oregon adds $107 to $15,000 interest and $5,000 property tax on OR-A. OR-40 taxable income is
+  $150,000 − $20,107 = $129,893. Tax of $10,619 + 9.9% × $4,893 = $11,103.407 rounds to **$11,103**.
+  The $11,209.50 payment gives $118,790.50 federally taxable and $21,107.72 federal tax.
+  [OR-A][or527-a] · [OR-40 rounding][or527-40] · [2026 Oregon rates][or527-lro] · [Federal rates][rp]
+- Colorado uses $14,996 interest and $38,000 property tax. Preliminary taxable income is $97,004, with
+  $4,268 state tax and a $4,374.50 combined payment. Final federal SALT reaches the $40,400 cap, giving
+  $150,000 − $14,996 − $40,400 = $94,604 federally taxable. The $94,600–$94,650 federal table row gives
+  $15,530. Colorado adds back $40,400 − $38,000 − $107 = $2,293, which is below the $39,296 benefit over
+  standard. Tax on $96,897 at 4.4% is $4,263.468, or **$4,263**. [Addback worksheet][co527-worksheet] ·
+  [2026 DR 0104EP, p. 3][co527-rate] · [Federal tax table][pilot-1040]
+
+Two split-rate checks retain $53.2515 of county tax. Adding $53.247 or $53.2485 of city tax gives $106.4985
+or $106.50. OR-A line 5 therefore changes from $106 to $107. Restoring floating-point multiplication failed both
+household goldens. Oregon deducted $20,106 and Colorado added back $2,294, raising each state's tax by $1.
+
 [or527-a]: https://www.oregon.gov/dor/forms/FormsPubs/schedule-or-a-inst_101-007-1_2025.pdf#page=3
 [or527-40]: https://www.oregon.gov/dor/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf#page=15
 [or527-lro]: https://www.oregonlegislature.gov/lro/Documents/Basic%20Facts%202026.pdf#page=21
 [or527-column]: https://github.com/yuorme/tax-visualizer/blob/bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4/data/us/2026/west/OR.yaml
+[co527-worksheet]: https://tax.colorado.gov/income-tax-topics-state-income-tax-addback
+[co527-rate]: https://tax.colorado.gov/sites/default/files/documents/DR_0104EP_2026.pdf#page=3
 
 ### Core household inputs
 

@@ -7,6 +7,7 @@ import type {
 } from "../../contracts/stages.ts";
 import type { Evidence, ResolvedInput } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
+import { decimalSum } from "../wage-arithmetic.ts";
 import { product } from "./resolve.ts";
 
 export interface DefaultTaxesInput {
@@ -99,7 +100,7 @@ export function calculateDefaultTaxes({
     category: TaxLineIdentity["category"],
     jurisdiction: TaxLineIdentity["jurisdiction"] = data.jurisdiction,
   ): TaxLineIdentity => ({ kind: "tax", id, category, jurisdiction });
-  const gross = scenario.filingUnit.adults.reduce((sum, w) => sum + w.grossAnnualWages, 0);
+  const gross = decimalSum(...scenario.filingUnit.adults.map(w => w.grossAnnualWages));
   const wages: ResolvedInput<"USD/year"> = {
     status: "available",
     value: gross,

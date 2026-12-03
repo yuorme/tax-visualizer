@@ -7,6 +7,7 @@ import type {
 } from "../../contracts/stages.ts";
 import type { Covered, Datum, Evidence, ResolvedInput, Unit } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
+import { decimalProduct } from "../wage-arithmetic.ts";
 
 export function resolveInput<U extends Unit>(datum: Datum<U>, entry?: number): ResolvedInput<U> {
   if (entry !== undefined) return entered(entry, datum.unit);
@@ -67,7 +68,7 @@ export function product<U extends Unit>(
   const unavailable = inputs.find(i => i.status !== "available");
   if (!zero && unavailable) return { ...unavailable, unit };
   const defaults = inputs.filter(i => i.status === "available" && i.origin === "Default");
-  const value = zero ? 0 : inputs.reduce((p, i) => p * (i.status === "available" ? i.value : 0), scale);
+  const value = zero ? 0 : decimalProduct(scale, ...inputs.map(i => (i.status === "available" ? i.value : 0)));
   return defaults.length
     ? { status: "available", value, unit, origin: "Default", evidence: derivedEvidence(defaults, derivation) }
     : { status: "available", value, unit, origin: "User-entered", estimated: false };

@@ -360,5 +360,41 @@
     "stateDeduction": 21500,
     "stateTax": 10966,
     "score": 33272.16
+  },
+  {
+    "id": "OR homeowner enters a half-dollar city payment on OR-A",
+    "home": "US-OR",
+    "wages": 150000,
+    "mortgage": 15000,
+    "property": 5000,
+    "cityPercent": 0.071,
+    "cityTax": 106.5,
+    "federal": "itemized-income-tax",
+    "state": "itemized",
+    "payment": 11209.5,
+    "taxable": 118790.5,
+    "federalTax": 21107.72,
+    "stateDeduction": 20107,
+    "stateTaxable": 129893,
+    "stateTax": 11103,
+    "score": 32317.22
+  },
+  {
+    "id": "CO homeowner excludes a half-dollar city payment from the state addback",
+    "home": "US-CO",
+    "wages": 150000,
+    "mortgage": 14996,
+    "property": 38000,
+    "cityPercent": 0.071,
+    "cityTax": 106.5,
+    "federal": "itemized-income-tax",
+    "state": "itemized",
+    "payment": 4374.5,
+    "taxable": 94604,
+    "federalTax": 15530,
+    "stateIncomeTaxAddback": 2293,
+    "stateTaxable": 96897,
+    "stateTax": 4263,
+    "score": 19899.5
   }
 ]

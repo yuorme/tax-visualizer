@@ -84,6 +84,7 @@ const columns = [
   joined("OK", "south-central", "-sc"),
   joined("AL", "south-central", "-sc"),
   { ...joined("OR", "west", "-w"), localIncome: oregonLocal.localIncome },
+  joined("CO", "west", "-w"),
 ];
 
 Object.assign(sources, read("p5", "sources"));
@@ -131,6 +132,11 @@ for (const c of cases)
     const [result] = calculateHousehold(scenario, data).results;
     const election = complete(result.incomeTax);
     if (c.stateDeduction !== undefined) assert.equal(election.stateReturn.bases[0].deduction, c.stateDeduction);
+    if (c.stateIncomeTaxAddback !== undefined)
+      assert.equal(election.stateReturn.bases[0].returnLines.stateIncomeTaxAddback, c.stateIncomeTaxAddback);
+    if (c.stateTaxable !== undefined) assert.equal(election.stateReturn.bases[0].taxableIncome, c.stateTaxable);
+    if (c.cityTax !== undefined)
+      assert.equal(result.tax.lines.find(line => line.id === "city-income")?.amount, c.cityTax);
     assert.deepEqual(complete(result.selectedElections), { federal: c.federal, state: c.state });
     near(election.estimatedStateLocalIncomeTaxPaid.value, c.payment);
     near(election.federal.taxableIncome, c.taxable);
@@ -160,6 +166,24 @@ for (const c of cases)
     if (c.stateCharity !== undefined)
       assert.equal(election.stateReturn.bases[0].returnLines.charityDeduction, c.stateCharity);
   });
+
+test("OR-A rounds the sum of county and city payments once, including fractional cents", () => {
+  const homeowner = cases.find(c => c.home === "US-OR" && c.cityPercent === 0.071);
+  assert.ok(homeowner);
+  const { data, scenario } = setup(homeowner);
+  assert.ok(scenario.homeOverrides);
+  scenario.homeOverrides.countyEffectivePercentOfGross = 0.035501;
+  for (const [cityPercent, cityTax, deduction] of [
+    [0.035498, 53.247, 20106],
+    [0.035499, 53.2485, 20107],
+  ]) {
+    scenario.homeOverrides.cityEffectivePercentOfGross = cityPercent;
+    const [result] = calculateHousehold(scenario, data).results;
+    assert.equal(result.tax.lines.find(line => line.id === "county-income")?.amount, 53.2515);
+    assert.equal(result.tax.lines.find(line => line.id === "city-income")?.amount, cityTax);
+    assert.equal(complete(result.incomeTax).stateReturn.bases[0].deduction, deduction);
+  }
+});
 
 function countReads(params: Fields, key: string, budget: number) {
   const value = params[key];
