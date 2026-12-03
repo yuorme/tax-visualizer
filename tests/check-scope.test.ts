@@ -73,6 +73,24 @@ test("a Canadian results change runs the P2 adapter and build tests locally and 
   }
 });
 
+test("renaming the P2 adapter within the US tree still runs the membership guards", t => {
+  const f = fixture(t);
+  const guards = ["tests/check-scope.test.ts", "tests/test-shards.test.ts"];
+  for (const file of [...guards, "tests/us/p2/adapter.test.ts"]) f.write(file, "");
+  const before = f.commit();
+  f.git("mv", "tests/us/p2/adapter.test.ts", "tests/us/p2/renamed.test.ts");
+  const us = f.run([before, "HEAD"]);
+  assert.equal(us, "us");
+  for (const scope of [us, "ca", "shared"]) {
+    const selected = discoverTests(f.repo, scope);
+    const sharded = planShards(selected).flatMap(shard => shard.files);
+    for (const guard of guards) {
+      assert.ok(selected.includes(guard), `${scope}: ${guard}`);
+      assert.equal(sharded.filter(file => file === guard).length, 1, `${scope}: ${guard}`);
+    }
+  }
+});
+
 test("root, nested docs and agent Markdown additions, edits, deletions and renames use the fast path", t => {
   const f = fixture(t);
   f.write("CLAUDE.md");
@@ -103,6 +121,8 @@ const ownedPaths = {
     "tests/e2e/smoke.mjs",
   ],
   shared: [
+    "tests/check-scope.test.ts",
+    "tests/test-shards.test.ts",
     "tests/fixture.md",
     "scripts/new.mjs",
     ".github/workflows/ci.yml",

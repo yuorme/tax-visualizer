@@ -17,6 +17,7 @@ const sha = value => typeof value === "string" && /^[a-f0-9]{40}$/.test(value);
 function pathScope(file) {
   if (/^(?:[^/]+|docs\/.+|\.claude\/agents\/[^/]+)\.md$/s.test(file)) return "docs";
   if (/^(?:src|tests|data)\/us\//.test(file)) return "us";
+  if (/^tests\/(?:check-scope|test-shards)\.test\.ts$/.test(file)) return "shared";
   if (
     /^(?:src\/(?:engine|canada|ui)|tests\/(?:golden|reference|e2e))\//.test(file) ||
     /^tests\/[^/]+\.test\.ts$/.test(file) ||

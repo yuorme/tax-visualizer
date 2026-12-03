@@ -59,6 +59,27 @@ test("empty selections and unfilled shards skip without invoking Node test disco
   }
 });
 
+test("computed URL imports keep the P2 adapter and its callers in both countries' shards", t => {
+  const root = mkdtempSync(join(tmpdir(), "tax-test-shards-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const adapter = "tests/us/p2/adapter.test.ts";
+  const caller = "tests/us/p2/caller.test.ts";
+  const reverse = "tests/reverse.test.ts";
+  mkdirSync(join(root, "tests/us/p2"), { recursive: true });
+  writeFileSync(join(root, adapter), 'await import(new URL("../../../src/canada/results.ts", import.meta.url).href);');
+  writeFileSync(join(root, caller), 'import "./adapter.test.ts";');
+  writeFileSync(join(root, reverse), 'await import(new URL("./us/p2/helper.ts", import.meta.url).href);');
+  writeFileSync(join(root, "tests/us/p2/us-only.test.ts"), "");
+  writeFileSync(join(root, "tests/ca-only.test.ts"), "");
+  for (const [scope, countryOnly] of [
+    ["us", "tests/us/p2/us-only.test.ts"],
+    ["ca", "tests/ca-only.test.ts"],
+  ]) {
+    const shards = planShards(discoverTests(root, scope));
+    assert.deepEqual(shards.flatMap(shard => shard.files).sort(), [adapter, caller, reverse, countryOnly].sort());
+  }
+});
+
 test("the coverage guard detects an omitted file", () => {
   assert.throws(() => assertShardCoverage(["a", "b", "c"], [["a"], ["b"]]), /Unassigned Node test files:\nc/);
 });
