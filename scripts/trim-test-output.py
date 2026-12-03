@@ -76,7 +76,8 @@ def test_command(command, cwd):
             (exe == "node" and "--test" in rest)
             or (exe == "npm" and (
                 rest[:1] in (["test"], ["t"])
-                or (rest[:1] == ["run"] and len(rest) > 1 and rest[1] in ("test", "check"))
+                or (rest[:1] == ["run"] and len(rest) > 1
+                    and rest[1] in ("test", "check", "check:auto", "check:us", "check:ca"))
             ))
         )
         if exe == "npm" and any(

@@ -6,6 +6,7 @@ import path from "node:path";
 import { type TestContext, test } from "node:test";
 import vm from "node:vm";
 import { parse } from "yaml";
+import { discoverTests, planShards } from "../scripts/test-shards.ts";
 
 const script = path.resolve(import.meta.dirname, "../scripts/check-scope.mjs");
 function fixture(t: TestContext) {
@@ -58,6 +59,19 @@ function fixture(t: TestContext) {
   const push = (before = base, after = git("rev-parse", "HEAD")) => run(["--event"], "push", { before, after });
   return { repo, git, write, commit, base, run, pr, push };
 }
+
+test("a Canadian results change runs the P2 adapter and build tests locally and in CI shards", t => {
+  const f = fixture(t);
+  f.write("src/canada/results.ts");
+  const scope = f.run([f.base, "HEAD"]);
+  assert.equal(scope, "ca");
+  const selected = discoverTests(path.resolve(import.meta.dirname, ".."), scope);
+  const sharded = planShards(selected).flatMap(shard => shard.files);
+  for (const file of ["tests/us/p2/adapter.test.ts", "tests/us/p2/build.test.ts"]) {
+    assert.ok(selected.includes(file), file);
+    assert.equal(sharded.filter(entry => entry === file).length, 1, file);
+  }
+});
 
 test("root, nested docs and agent Markdown additions, edits, deletions and renames use the fast path", t => {
   const f = fixture(t);

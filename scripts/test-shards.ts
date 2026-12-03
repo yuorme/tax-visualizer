@@ -1,7 +1,8 @@
 import { globSync } from "node:fs";
-import { sep } from "node:path";
+import { resolve, sep } from "node:path";
 import { run } from "node:test";
 import { spec } from "node:test/reporters";
+import { buildSync } from "esbuild";
 
 const shardNames = ["node-tests-1", "node-tests-2", "node-tests-3"];
 
@@ -26,15 +27,39 @@ export function discoverTests(cwd = process.cwd(), scope = "shared") {
   const files = globSync("tests/**/*.test.ts", { cwd, exclude: ["**/node_modules"] }).map(file =>
     file.split(sep).join("/"),
   );
-  switch (scope) {
-    case "shared":
-      return files;
-    case "us":
-    case "ca":
-      return files.filter(file => file.startsWith("tests/us/") === (scope === "us"));
-    default:
-      throw new Error(`Unknown Node test scope: ${scope}`);
-  }
+  if (scope === "shared") return files;
+  if (scope !== "us" && scope !== "ca") throw new Error(`Unknown Node test scope: ${scope}`);
+  const inLocalTree = (file: string) => file.startsWith("tests/us/") === (scope === "us");
+  const other = files.filter(file => !inLocalTree(file));
+  if (!other.length) return files;
+
+  // Keep each country's own tests. Include tests from the other tree when their runtime imports reach this
+  // country's code, data or fixtures, including through helpers. Inspect the input graph before tree shaking.
+  const countryInput = scope === "us" ? /^(?:src|data|tests|scripts)\/us\// : /^(?:src|data|tests)\/(?!us\/)/;
+  const { metafile } = buildSync({
+    absWorkingDir: resolve(cwd),
+    entryPoints: other,
+    bundle: true,
+    splitting: true,
+    packages: "external",
+    platform: "node",
+    format: "esm",
+    outdir: "out",
+    write: false,
+    metafile: true,
+  });
+  return files.filter(entry => {
+    if (inLocalTree(entry)) return true;
+    const reachable = new Set([entry]);
+    // Set iteration visits newly added modules once, including in cyclic graphs.
+    for (const file of reachable) {
+      if (countryInput.test(file)) return true;
+      for (const dep of metafile.inputs[file].imports) {
+        if (!dep.external) reachable.add(dep.path);
+      }
+    }
+    return false;
+  });
 }
 
 export function assertShardCoverage(files: readonly string[], shards: readonly (readonly string[])[]) {

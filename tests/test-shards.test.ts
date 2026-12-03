@@ -23,19 +23,24 @@ test("test discovery matches the whole suite's recursive TypeScript test glob", 
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const canada = ["tests/root.test.ts", "tests/nested/new file.test.ts"];
   const us = ["tests/us/nested/new.test.ts"];
-  const matching = [...canada, ...us];
+  const both = ["tests/local.test.ts", "tests/us/nested/adapter.test.ts"];
+  const matching = [...canada, ...us, ...both];
   for (const file of [...matching, "tests/helper.ts", "tests/smoke.test.mjs", "tests/node_modules/ignored.test.ts"]) {
     const path = join(root, file);
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, "");
   }
+  writeFileSync(join(root, both[0]), 'await import("./us/helper.ts");');
+  writeFileSync(join(root, "tests/us/helper.ts"), "export const value = 1;");
+  writeFileSync(join(root, both[1]), 'import "./bridge.ts";');
+  writeFileSync(join(root, "tests/us/nested/bridge.ts"), 'export * from "../../helper.ts";');
   assert.deepEqual(discoverTests(root).sort(), matching.toSorted());
   for (const [scope, expected] of [
     ["ca", canada],
     ["us", us],
   ] as const) {
     const plan = planShards(discoverTests(root, scope));
-    assert.deepEqual(plan.flatMap(shard => shard.files).sort(), expected.toSorted());
+    assert.deepEqual(plan.flatMap(shard => shard.files).sort(), [...expected, ...both].sort());
   }
 });
 
