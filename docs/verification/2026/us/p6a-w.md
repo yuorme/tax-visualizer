@@ -72,15 +72,11 @@ The brief authorizes closest reasonable common-case assumptions for individual m
   Federal standard plus independent state itemization treats the supplied payment as income tax.
   This preserves an explicit common-case route despite the absence of a separate state sales-tax election.
   Oregon excludes supplied sales tax under ORS 316.821, including when elected federally.
-- CO/MT need state versus local tax separation that P3 does not supply. Treat the input income payment
-  as state tax, with no local component or payroll deductions supplied as SALT. This can overstate an
-  addback when a caller instead supplies local occupational/income taxes. Do not infer payments from liabilities.
-- [Schedule OR-A, pages 2–3](https://www.oregon.gov/dor/forms/FormsPubs/schedule-or-a-inst_101-007-1_2025.pdf)
-  permits local income taxes paid within Oregon, including Portland Arts Tax, while excluding Oregon state tax.
-  P3 supplies a combined state/local payment without its breakdown. Assume its local portion is zero and
-  the whole income payment is Oregon state tax. This can understate itemization for local-tax payers;
-  it does not mean local income tax is legally nondeductible. Sales elections permit neither sales tax
-  nor a substituted income-tax payment. No new local/state split or payroll-tax payment is invented.
+- `options.localIncomeTaxPaid` supplies the local income tax paid in either pass. Omission assumes zero.
+  Colorado excludes the local share from its state-tax addback. Montana has no local wage income tax.
+- Oregon includes the rounded local payment on OR-A line 5 under federal standard or income-tax itemization.
+  A federal sales-tax election requires zero on line 5. Line 9 caps the sum of local and property tax.
+  [Schedule OR-A instructions, pp. 2–3][or363-sales]
 - Pass the same year's `options.federalData` for AZ/ID itemization, every OR deduction comparison and
   CO/MT deduction limits. P5 constructs hypothetical Schedule A even when federal standard is elected;
   the West wrapper enters each category and worksheet dollar line before state comparisons.
@@ -1046,3 +1042,32 @@ admitted `OR-line18-below-standard-itemized`. Omitting line 10 from the comparis
 [or506-a]: https://www.oregon.gov/dor/forms/FormsPubs/schedule-or-a_101-007_2025.pdf
 [or506-credits]: https://www.oregon.gov/dor/programs/individuals/pages/credits.aspx
 [or506-round]: https://www.oregon.gov/dor/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf#page=14
+
+## Oregon local deduction and Colorado addback (#527)
+
+The [two household goldens](p8b.md#oregon-homeowner) exercise both state passes. The West base cases also
+cover a $1,500 local payment with $5,000 property tax and $15,000 interest. Federal standard gives a $21,500
+Oregon deduction. Federal sales-tax itemization gives $20,000. Raising property tax to $40,000 on the income-tax
+election gives $15,000 + min($40,400, $41,500) = $55,400. [OR-A lines 5–11][or363-sales]
+
+At $700,000 AGI, $10,000 interest, $1,000 property tax and $2,000 local tax give $13,000 before §68.
+The preliminary Oregon worksheet reduces that by round($13,000 × 2/37) = $703. With a final combined payment
+of $7,000, the federal total is $18,000. The $973 reduction leaves $17,027. The OR-17 ratio rounds to 0.946,
+so the state portion removed is $5,000 × 0.946 = $4,730. Both passes give $12,297 after the limitation.
+[OR-17 worksheet procedure](#oregon-exclude-tax-before-rounding-eligible-lines) ·
+[IRC §68](https://uscode.house.gov/us/usc/119-124/t26/s68/)
+
+Colorado's worksheet subtracts local tax and property tax from allowed federal SALT. At $129,999 wages, the
+collector's 0.011521111885600828% effective rate gives $14.98, or $15 on line 2. With $5,000 property tax,
+$15,000 interest and $4,015 combined income tax paid, federal taxable income is $105,984. The state adds back
+$4,000, giving $109,984. The former $15 overstatement costs $0.66 before whole-dollar tax rounding at 4.4%.
+[Colorado addback worksheet, lines 1–9][co527-addback] · [2026 rate][co527-rate] · [Collector rates][w527-rates]
+
+At $150,000 wages with a $5,500 combined payment ($1,500 local) and $15,000 interest, $38,000 property tax
+gives an addback of $40,400 − $38,000 − $1,500 = $900. With $39,500 property tax the addback floors at zero.
+With $1,000 property tax and $11,000 interest, the $17,500 itemized total exceeds standard by only $1,400.
+That benefit limits the $4,000 state-tax component to a $1,400 addback. [Colorado worksheet][co527-addback]
+
+[co527-addback]: https://tax.colorado.gov/income-tax-topics-state-income-tax-addback
+[co527-rate]: https://content.leg.colorado.gov/sites/default/files/2026-bluebook-english-accessible_1.pdf
+[w527-rates]: https://github.com/yuorme/tax-visualizer/tree/bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4/data/us/2026/west

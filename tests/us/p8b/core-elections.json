@@ -329,5 +329,36 @@
     "stateTax": 7019,
     "score": 18619,
     "deductionShares": [29995, 5]
+  },
+  {
+    "id": "OR homeowner deducts the default local income tax on OR-A",
+    "home": "US-OR",
+    "wages": 150000,
+    "mortgage": 15000,
+    "property": 5000,
+    "federal": "itemized-income-tax",
+    "state": "itemized",
+    "payment": 11152.44650277308,
+    "taxable": 118847.55349722692,
+    "federalTax": 21121.41283933446,
+    "stateDeduction": 20042,
+    "stateTax": 11110,
+    "score": 32273.85934210754
+  },
+  {
+    "id": "OR homeowner deducts a 1% city income tax on OR-A",
+    "home": "US-OR",
+    "wages": 150000,
+    "mortgage": 15000,
+    "property": 5000,
+    "cityPercent": 1,
+    "federal": "itemized-income-tax",
+    "state": "itemized",
+    "payment": 12466,
+    "taxable": 117534,
+    "federalTax": 20806.16,
+    "stateDeduction": 21500,
+    "stateTax": 10966,
+    "score": 33272.16
   }
 ]

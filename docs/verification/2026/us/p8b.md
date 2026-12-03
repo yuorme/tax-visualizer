@@ -2,7 +2,7 @@
 
 [Issue #520](https://github.com/yuorme/tax-visualizer/issues/520) implements the calculation core in
 [#429](https://github.com/yuorme/tax-visualizer/issues/429). The shared pilot and broader fixture suites belong
-to #521 and #522. The [core goldens][golden] include 16 original households and five DC cases from #528.
+to #521 and #522. The [core goldens][golden] include two Oregon local-tax cases from #527.
 
 ## Interface and coverage
 
@@ -33,11 +33,44 @@ payment. The lowest sum of final federal, state and local income tax wins. Exact
 including NJ column A. [State base conventions][p6a] · [P6c credits][p6c] · [Local and housing inputs][p8a]
 
 An illegal state election is skipped. A coverage gap in a potentially winning route leaves the election and full
-tax total incomplete. Known ledger amounts still contribute to the subtotal. Under the P6a West contract, CO/MT
-and OR currently treat the combined income payment as state tax where their forms distinguish local payments.
-This existing approximation can affect itemizers with local taxes. [West coverage assumptions][west]
+tax total incomplete. Known ledger amounts still contribute to the subtotal. Both state passes receive the local
+income tax paid. Oregon includes it on eligible OR-A returns and Colorado excludes it from the addback.
+Federal income-tax itemization uses the combined payment once. [West coverage assumptions][west]
 
 ## Independent calculations
+
+### Oregon homeowner
+
+A single Oregon owner earns $150,000, pays $5,000 property tax and $15,000 mortgage interest, and has zero
+federal tax subtraction and personal exemption credit at this AGI. OR-A rounds local income tax on line 5,
+adds property on line 6 and includes interest on line 23. OR-40 lines 16–19 carry the resulting deduction.
+Omitting local tax gave $130,000 taxable and $10,619 + 9.9% × $5,000 = $11,114 of Oregon tax.
+[OR-A instructions, pp. 2–3][or527-a] · [OR-40, pp. 15–17][or527-40] · [2026 LRO schedule, p. 21][or527-lro]
+
+| Local rate | Local tax on OR-A | OR-A deduction | OR taxable income | OR tax after rounding |
+| --- | ---: | ---: | ---: | ---: |
+| Default 0.02829766851538731% | $42 | $20,042 | $129,958 | $10,619 + 9.9% × $4,958 → $11,110 |
+| Entered 1% of wages | $1,500 | $21,500 | $128,500 | $10,619 + 9.9% × $3,500 → $10,966 |
+
+The default test uses the West collector's Oregon local-income record and six referenced source entries
+at `bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4` in `core-oregon-local.yaml.gz`. The 1% case overrides the
+city rate on the same record. Both use the P6d Oregon subtraction data. [Collector Oregon column][or527-column]
+
+Federal income-tax itemization wins both elections. The fixed payments are $11,110 + $42.44650277308 and
+$10,966 + $1,500. Subtracting each payment and $20,000 of interest and property from wages gives federal taxable
+income of $118,847.55349722692 and $117,534. The single schedule charges $17,966 plus 24% of the excess over
+$105,700. Adding the Oregon and local taxes gives combined scores of $32,273.86 and $33,272.16. [Federal rates][rp]
+
+Omitting local tax from OR-A gave $20,000 in both household tests. Double-counting the combined payment on OR-A
+gave $31,195 and $33,966. Omitting the preliminary local component alone raised the fixed federal payment by
+$4 and $148. Both tests failed on each isolated mutation.
+
+[or527-a]: https://www.oregon.gov/dor/forms/FormsPubs/schedule-or-a-inst_101-007-1_2025.pdf#page=3
+[or527-40]: https://www.oregon.gov/dor/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf#page=15
+[or527-lro]: https://www.oregonlegislature.gov/lro/Documents/Basic%20Facts%202026.pdf#page=21
+[or527-column]: https://github.com/yuorme/tax-visualizer/blob/bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4/data/us/2026/west/OR.yaml
+
+### Core household inputs
 
 All inputs are whole dollars. Decimals below are computed liabilities. Fixtures join the committed P5, P6a–d, P7
 and P8a data projections and validate the joined year with the production schema and source index. A projected

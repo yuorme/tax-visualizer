@@ -337,7 +337,11 @@ function* finishRoute(
       federal: { pass: "final", lines: federal },
       federalTaxSubtraction: subtraction.value,
     };
-    const route = finalRoute(final, { federalData, itemizedIncomeOrSalesTax }, candidate);
+    const route = finalRoute(
+      final,
+      { federalData, itemizedIncomeOrSalesTax, localIncomeTaxPaid: localIncomeTax },
+      candidate,
+    );
     if (route.status === "incomplete") {
       yield route;
       continue;
@@ -407,7 +411,11 @@ function* scoreFederal(inputs: Inputs, federal: ElectionPair["federal"]): Genera
       federal: provisional.value,
       federalTaxSubtraction: subtraction.value,
     };
-    const result = stateBaseCandidates(first, { federalData, itemizedIncomeOrSalesTax });
+    const result = stateBaseCandidates(first, {
+      federalData,
+      itemizedIncomeOrSalesTax,
+      localIncomeTaxPaid: inputs.localIncomeTax,
+    });
     if (result.status === "complete") groups.push({ first, candidates: result.value });
     else if (result.gaps.every(gap => gap.path === "elections.state")) deferred.push(state);
     else {

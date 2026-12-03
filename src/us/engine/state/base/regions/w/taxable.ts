@@ -6,6 +6,7 @@ import {
   conforming,
   federalParameters,
   incomeTaxAddback,
+  localIncomeTax,
   matchElection,
   standard,
 } from "./common.ts";
@@ -47,7 +48,7 @@ export const colorado: StateBaseFormula = context => {
   const federal = federalLines(input);
   const income = conformWages(input, conforming, "federal-taxable");
   const signedFederalTaxableIncome = coloradoFederalStart(federal);
-  const stateTax = Math.round(incomeTaxAddback(context));
+  const stateTax = Math.round(incomeTaxAddback(context, localIncomeTax(context)));
   const standardOrItemized = input.elections.federal === "standard" ? standard(context) : Math.round(federal.deduction);
   const highIncome =
     income.adjustedGrossIncome > number(p, "high-income-deduction-addback-agi-over", "USD/year")
