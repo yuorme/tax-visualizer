@@ -364,3 +364,17 @@ p4-sa-wv-return:
   vintage: "2025"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p6a-sa-ga-code:
+  label: Georgia Code section 48-7-27(b)(3), official 2024 code volume 37
+  publisher: Georgia General Assembly
+  url: https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t48-ch7-8-(v37)-2024-pdf.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p6a-sa-ga-it511:
+  label: 2025 IT-511 instructions, Form 500 line 12b
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/document/document/2025-it-511-individual-income-tax-booklet/download
+  vintage: "2025"
+  retrievedOn: 2026-12-03
+  publicationStatus: final

@@ -1,0 +1,96 @@
+[
+  {
+    "id": "de-childless-combined-separate",
+    "jurisdiction": "US-DE",
+    "wages": [70000, 30000],
+    "expectedGroups": [
+      {
+        "filing": "federal-unit",
+        "bases": [
+          {
+            "deduction": 6500,
+            "taxableIncome": 93500
+          }
+        ]
+      },
+      {
+        "filing": "separate-on-one-return",
+        "bases": [
+          {
+            "adjustedGrossIncome": 70000,
+            "deduction": 3250,
+            "taxableIncome": 66750
+          },
+          {
+            "adjustedGrossIncome": 30000,
+            "deduction": 3250,
+            "taxableIncome": 26750
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "de-zero-wage-spouse",
+    "jurisdiction": "US-DE",
+    "wages": [70000, 0],
+    "expectedGroups": [
+      {
+        "filing": "federal-unit",
+        "bases": [
+          {
+            "deduction": 6500,
+            "taxableIncome": 63500
+          }
+        ]
+      },
+      {
+        "filing": "separate-on-one-return",
+        "bases": [
+          {
+            "deduction": 3250,
+            "taxableIncome": 66750
+          },
+          {
+            "deduction": 3250,
+            "taxableIncome": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "de-spouse-owned-accepted-wages",
+    "jurisdiction": "US-DE",
+    "wages": [70000.4, 30000.4],
+    "premiums": [10000, 0],
+    "traditional": [0, 5000],
+    "expectedGroups": [
+      {
+        "filing": "federal-unit",
+        "bases": [
+          {
+            "adjustedGrossIncome": 85001,
+            "deduction": 6500,
+            "taxableIncome": 78501
+          }
+        ]
+      },
+      {
+        "filing": "separate-on-one-return",
+        "bases": [
+          {
+            "adjustedGrossIncome": 60001,
+            "deduction": 3250,
+            "taxableIncome": 56751
+          },
+          {
+            "adjustedGrossIncome": 25000,
+            "deduction": 3250,
+            "taxableIncome": 21750
+          }
+        ]
+      }
+    ]
+  }
+]

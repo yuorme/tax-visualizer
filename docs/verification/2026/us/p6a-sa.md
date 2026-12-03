@@ -13,12 +13,14 @@ The eight jurisdiction inputs select `incomeTax.base` from collector PR #445 at
 inapplicability remain; unrelated sections explicitly report missing. The full federal input comes from
 `d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97`, matching the pilot's P5 input.
 `tests/us/p6a-sa/inputs/imports.json` records paths, commits, original and selected SHA-256 hashes and source indexes.
-The production `loadYear` validates these fixtures. Base program objects retain the collector's parsed contents.
+The production `loadYear` validates these fixtures. Base program objects retain the collector's parsed contents
+except the explicit review supplements in the manifest: GA's SALT cap/election correction and SC's age cutoff.
+Their original collector hashes remain recorded separately from the corrected fixture hashes.
 Only source records referenced by the selected files remain. Formatting is disabled inside the input directory.
 
 | Collected program ID | Implemented behavior or coverage limit |
 | --- | --- |
-| `de-resident-base-v1` | Conforming wages, independent standard/itemized election, income-tax removal; ordinary federal unit |
+| `de-resident-base-v1` | Conforming wages, independent deductions, income-tax removal; childless standard combined-separate candidate |
 | `fl-no-income-base-v1` | Sourced zero base, only `no-deduction`; no split or federal subtraction |
 | `ga-resident-base-v1` | Federal deduction-type match, standard/itemized deductions, dependent exemption |
 | `ga-retirement-earned-income-exclusion-v1` | Per-adult qualifying wage exclusion, including cap and age boundary |
@@ -41,32 +43,44 @@ it does not claim their statutory benefit is zero. Ten of fourteen collected IDs
 
 - Follow the pilot's ordinary, full-year private-sector wage scope and accepted Section 125/traditional/Roth treatment.
   Mortgage entries are already eligible acquisition-debt interest. Gifts are current-year eligible cash gifts.
-  CTC/other-dependent flags attest to ordinary exemption eligibility; NC counts only CTC children.
-- DE's federal-joint/state-separate returns and VA's corresponding separate-return allocation are coverage limits.
-  The contract lacks separately owned household expenses and a dependent-claim allocation. Other independent
-  spouse filing choices, married-separate federal households and dependent-taxpayer deductions are also outside
-  this implementation. The candidate iterable contains the ordinary federal unit only. A direct split request
-  reports incomplete coverage, rather than silently reusing a joint base. P8b must preserve this limit when
-  describing election optimization; it cannot claim a complete legal optimum for these joint households.
+  CTC/other-dependent flags attest to ordinary exemption eligibility. NC also enforces P5's filer/child SSN and
+  sourced CTC age conditions; an ITIN child receiving only ODC does not qualify for the NC child deduction.
+- DE childless federal-joint households taking the state standard deduction get both joint and combined-separate
+  candidates. Each spouse owns accepted federal wages and the separate standard; any rounding reconciliation
+  belongs to the first adult. DE itemized/dependent allocations remain coverage limits. VA's two independent
+  returns are tracked in [#480](https://github.com/yuorme/tax-visualizer/issues/480), explicitly including the
+  financially expressible childless standard case. Other independent spouse choices, federal married-separate
+  households and dependent-taxpayer deductions remain outside scope. P8b must preserve these limits.
+- DE §1106(b)(2)'s low-income age/disability subtraction is a coverage limit: its eligibility thresholds and
+  amount are not collected in #445. A qualifying age-62 single worker with $2,400 wages should subtract $2,000;
+  this implementation omits it. The zero taxable result from the ordinary standard deduction does not establish
+  correct AGI. Collector and engine follow-up must add the sourced parameters and boundary cases.
 - All state itemization needs `options.federalData`. The region reads already sourced federal medical, charity,
   SALT and section 68 parameters, including when DE/NC itemize under a federal standard election.
+  NC also needs this data when a possible CTC child could receive a positive standard-election child deduction.
   Current federal cash-gift ceiling/floor rules are the common-case conformity assumption for these fixtures;
   carried 2025 state descriptions are not treated as a separately sourced 2026 federal parameter set.
 - `options.itemizedIncomeOrSalesTax` supplies the fixed uncapped payment estimate, or eligible sales tax when
   the federal candidate elects sales tax. Omission assumes zero, as in the pilot. Under a federal standard
   election DE assumes income tax, since there is no separate hypothetical tax-category election in the contract.
-- DE/GA/MD use federal-category itemization. Allocate capped SALT to property first; remove only income tax
+- DE/MD use federal-category itemization. Allocate capped SALT to property first; remove only income tax
   surviving that allocation and its proportional section 68 limitation. This is an explicit common-case allocation
   convention where the contract lacks the underlying tax-payment worksheet. Sales tax remains deductible.
+- GA uses its sourced $10,000 SALT cap and retains Georgia income taxes. In this full-year same-jurisdiction
+  wage model, the supplied income-tax estimate is Georgia income tax; foreign/other-state payments are outside
+  scope. NC caps property taxes under §164, including MAGI phase-down, before its combined housing cap.
 - No disability, blindness, other business/nonwage modifications, special adoption/foster status or care costs
   are inferred. GA's age-based wage exclusion is supported through the launch adult-age range, including ages 62–64;
-  disability-based eligibility is absent. SC's fixed under-six condition is encoded by that collected rule's name.
+  disability-based eligibility is absent. SC reads `additional-dependent-age-exclusive` from the fixture data.
+  Collector #445 needs that published age-six field and GA's cap/election correction; neither belongs in code.
 - SC uses the state `standard` election label for mandatory SCIAD, independently of federal deduction type.
   There is no state itemized alternative. WV and FL use `no-deduction` under either federal deduction type.
 - Form amounts round half up to whole dollars; SC floors the reduction to its sourced increment. VA rounds its
   worksheet ratio to the prescribed three decimal places before removing proportional income tax.
+- NC/MD band comparisons and WV exclusion eligibility use rounded form AGI. WV preserves line 4 AGI before
+  the line 5 exclusion; the exclusion enters taxable income once through the separate taxable starting amount.
 - VA preserves statutory taxable income and reports `filingThreshold` and `belowFilingThreshold` return lines.
-  P6b must zero schedule tax below this AGI threshold, even when taxable income is positive. PR #471 at
+  P6b must zero schedule tax below this AGI threshold, even when taxable income is positive; #476 tracks it. PR #471 at
   `0810a6dd6409fc918c1262ea216f47d360acf057` did not yet consume that flag. This is an integration requirement
   for its owner, not an edit to shared files here. At $11,949 AGI, taxable income is $2,269 but tax must be zero;
   at $11,950 the ordinary schedule applies. No change to the existing shared base helpers is required.
@@ -82,9 +96,10 @@ Cached collector extracts at the commit above preserve publications that a live 
 
 | Independent source | Golden rule paths |
 | --- | --- |
-| [DE Code §§1105–1109](https://delcode.delaware.gov/title30/c011/sc02/index.html) | Wage base, standards, hypothetical federal itemization and tax removal |
+| [DE Code §§1105–1109](https://delcode.delaware.gov/title30/c011/sc02/index.html), [PIT-RES instructions](https://revenuefiles.delaware.gov/2025/PITForms_Instructions/Instructions/PIT-RES_Instructions_2025-01.pdf), filing status 4 | Wage base, standards, hypothetical itemization and combined-separate returns |
 | [FL DOR resident brochure](https://floridarevenue.com/Forms_library/current/brochure/gt800025.pdf) | Sourced no-income-tax base |
 | [GA 2026 enacted changes](https://gov.georgia.gov/press-releases/2026-05-11/gov-kemp-signs-legislation-lowering-taxes-and-supporting-economic-growth), [GA DOR exclusion](https://dor.georgia.gov/retirement-income-exclusion) | Standard/dependent amounts and separately capped spouse wages |
+| [GA Code §48-7-27(b)(3)](https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t48-ch7-8-%28v37%29-2024-pdf.pdf), [IT-511](https://dor.georgia.gov/document/document/2025-it-511-individual-income-tax-booklet/download), line 12b | GA SALT cap and retention of Georgia income tax |
 | [MD resident booklet](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf), instructions 10, 13D, 14A | Exemption-band boundaries and lesser-spouse subtraction |
 | [MD deduction alert](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/alerts/tax-alert-changes-to-standard-and-itemized-deductions-and-to-state-and-local-income-tax-rates-from-the-2025-legislative-session.pdf), examples 1–2 | Official $6,250/$2,250/$35,000 itemized results |
 | [NC deductions](https://www.ncdor.gov/taxes-forms/individual-income-tax/filing-topics/north-carolina-standard-deduction-or-north-carolina-itemized-deductions), [child deduction](https://www.ncdor.gov/taxes-forms/individual-income-tax/filing-topics/north-carolina-child-deduction) | Housing cap and each child-band boundary, status multipliers |
@@ -132,17 +147,64 @@ At $1 million, $10,000 protected medical plus $20,000 property loses only $16,00
 At $600,000 AGI, elected sales tax is capped to $40,400 − .30 × $95,000 = $11,900; the $7,777.50
 reduction rounds to $7,778, leaving $4,122. Threshold and small-reduction cases verify worksheet entry and rounding.
 
-WV: federal AGI $10,000 is wholly excluded; $10,001 loses the exclusion entirely and subtracts only exemptions.
+WV: line 4 AGI remains $10,000, with $10,000 excluded on line 5; $10,001 loses the exclusion entirely.
 Joint $80,000 with two dependent children subtracts four $2,000 exemptions, leaving $72,000.
 DE/GA/MD high-income cases use $1 million AGI, $1,000 property and $200,000 mortgage: $201,000 itemization
 less $201,000 × 2/37 gives $190,135 after rounding. MD additionally removes $60,000, leaving $130,135.
 With another $1,000 income-tax payment, total itemization becomes $202,000; removing only $945.946…
 remaining income tax after section 68 still permits $190,135. Fractional-wage cases verify whole-dollar
-subtractions reconcile with the rounded AGI. No existing expected result was changed.
+subtractions reconcile with the rounded AGI.
+
+## Round-2 corrections and new evidence
+
+Reviewer: Codex Astra (`gpt-6.2-astra`), effort `high`, verdict on `d436d6e`.
+The original run reproduced six failing regression tests; the corrected rules pass them through the public
+calculator and candidate entry points. No reviewer finding is disputed.
+
+Exactly five existing expected fields change, all 2026 WV AGI. Single and joint inputs at $9,999/$10,000
+now retain those amounts on IT-140 line 4 rather than zero. The $9,999.40 single case retains $9,999 after
+rounding. Line 5 still excludes the same amount, so all five taxable-income expectations remain zero.
+All other original cases and expected fields are preserved. This corrects the return-line interpretation;
+no golden is recaptured from the engine. At $10,000.49, rounded AGI is $10,000 and the exclusion applies;
+at $10,000.50, rounded AGI is $10,001, exclusion is zero and taxable income is $8,001 after the exemption.
+
+GA's official cap gives $10,000 deduction for $30,000 property taxes, hence $90,000 taxable on $100,000 AGI.
+With $20,000 mortgage and $5,000 Georgia income tax, all $5,000 is retained: deduction $25,000, taxable $75,000.
+These two new cases distinguish the state's cap and income-tax treatment from DE/MD's federal itemization.
+The cap is a sourced carry-forward in the fixture; the collector must integrate the correction before activation.
+
+NC §105-153.5(a)(2)(b) requires §164 eligibility first: at $600,000 MAGI, the cap is
+$40,400 − .30 × ($600,000 − $505,000) = $11,900. Property tax $20,000 with no mortgage therefore permits
+$11,900, below the NC housing cap, leaving $588,100 taxable. An ITIN child, an age-17 child, or a household
+without a qualifying filer SSN receives no NC child deduction in the new $40,000 cases: taxable $27,250.
+At $20,000.49/$20,000.50 with one eligible child, rounded NC income is $20,000/$20,001, allowing $3,000/$2,500
+and leaving $4,250/$4,751. MD's corresponding $100,000.49/$100,000.50 one-child examples allow
+$6,400/$3,200 total exemptions and leave $90,200/$93,401 after its $3,400 standard.
+
+DE filing status 4 owns income by spouse and gives each the $3,250 separate standard. Thus $70,000/$30,000
+wages yield $66,750/$26,750 separately alongside the original $93,500 joint base. The zero-wage spouse case
+retains a zero floor; accepted $10,000 health and $5,000 traditional deductions on fractional wages leave
+$60,001/$25,000 spouse AGI after reconciliation, then $56,751/$21,750 taxable. Itemized or dependent cases
+still require unsupported ownership/allocation facts and are explicitly limited. VA's independent returns
+are tracked in #480; its childless $70,000/$30,000 standard case should yield $60,320/$20,320.
+
+SC's exact HOH reduction at $62,970 is $22,500 × $2,970 / $82,500 = $810, leaving $21,690 SCIAD and
+$41,280 taxable. Integer multiplication before division avoids the previous $800 reduction from binary
+floating-point flooring. A BigInt rational oracle checks every whole-dollar HOH income from $60,000 through
+$142,500 (82,501 incomes) through both public entry points, including all 45 affected incomes. The sourced
+age-six cutoff is tested at ages five/six and by changing the fixture parameter, with missing data rejected.
+
+The surviving §68 mutation is covered at $641,600 AGI/$20,000 mortgage: the income excess is $1,000,
+so reduction is min($20,000, $1,000) × 2/37 = $54.054..., rounded $54; deduction $19,946 and taxable
+$621,654. The second mutation is caught by explicitly rejecting a final nonzero federal subtraction for FL
+through both public entry points. Neither test weakens an existing expectation.
+Both formerly surviving mutations were temporarily applied and killed by these tests; the source files were
+then restored byte-for-byte before the final validation.
 
 ## Validation
 
-New goldens cover 100 cases across eight jurisdictions. Targeted tests also check legal election pairs,
+Goldens cover 114 ordinary cases and three independent filing cases across eight jurisdictions. Targeted tests
+also check legal election pairs,
 provisional/final passes, after-tax medical premiums, worker-order independence, dependent definitions,
 missing facts, parameter-driven dispatch, fixture hashes and the complete program inventory.
 `npm ci` uses the exact pins under Node 26. Required final check results are reported in the PR.

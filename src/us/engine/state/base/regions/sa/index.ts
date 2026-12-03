@@ -1,9 +1,18 @@
 import type { StateBaseRegistry } from "../../types.ts";
-import { delaware, florida, georgia, maryland, northCarolina, southCarolina, virginia, westVirginia } from "./rules.ts";
+import {
+  delawareRule,
+  florida,
+  georgia,
+  maryland,
+  northCarolina,
+  southCarolina,
+  virginia,
+  westVirginia,
+} from "./rules.ts";
 
 /** #461 adds South Atlantic rules here; the DC pilot is already registered. */
 export const rules: StateBaseRegistry = {
-  "de-resident-base-v1": delaware,
+  "de-resident-base-v1": delawareRule,
   "fl-no-income-base-v1": florida,
   "ga-resident-base-v1": georgia,
   "ga-retirement-earned-income-exclusion-v1": "component",

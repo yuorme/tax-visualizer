@@ -14,8 +14,8 @@ import {
   positive,
   requireElection,
 } from "../../shared.ts";
-import type { BaseRuleContext } from "../../types.ts";
-import { categories, federalItemized, saltCap, taxPayment } from "./itemized.ts";
+import type { BaseRuleContext, StateBaseRuleWithCandidates } from "../../types.ts";
+import { categories, federalItemized, federalParameters, saltCap, taxPayment } from "./itemized.ts";
 
 const conforming = { section125: true, traditional401k: true, roth401k: false };
 
@@ -58,7 +58,55 @@ export function florida({ input, program }: BaseRuleContext): readonly StateTaxB
 
 export function delaware(context: BaseRuleContext): readonly StateTaxBase[] {
   const income = ordinary(context);
-  const { input, program } = context;
+  const { input, program, options } = context;
+  if (options.filing === "separate-on-one-return") {
+    if (
+      input.filingUnit.filingStatus !== "married-filing-jointly" ||
+      input.elections.state !== "standard" ||
+      input.filingUnit.dependents.length
+    ) {
+      throw new CoverageError(
+        "filing",
+        "Delaware combined-separate currently covers childless joint households taking the state standard deduction",
+      );
+    }
+    const deduction = byStatus(program.params, "standard-deduction", "married-filing-separately");
+    if (
+      options.deductionAllocation &&
+      (options.deductionAllocation.length !== input.filingUnit.adults.length ||
+        options.deductionAllocation.some(share => share !== deduction))
+    ) {
+      throw new CoverageError("deductionAllocation", "Delaware standard deduction is fixed per spouse");
+    }
+    const incomes = input.filingUnit.adults.map(adult =>
+      Math.round(input.workers.find(w => w.workerId === adult.id)?.federalIncomeWages ?? 0),
+    );
+    incomes[0] += income.adjustedGrossIncome - incomes.reduce((sum, value) => sum + value, 0);
+    return input.filingUnit.adults.map((adult, i) => {
+      const spouseInput =
+        input.pass === "final" ? { ...input, federalTaxSubtraction: i === 0 ? input.federalTaxSubtraction : 0 } : input;
+      return {
+        ...makeBase(
+          spouseInput,
+          {
+            ...income,
+            adjustedGrossIncome: incomes[i],
+            deduction,
+            exemptions: number(program.params, "personal-exemption-deduction", "USD/year"),
+          },
+          {
+            combinedAdjustedGrossIncome: income.adjustedGrossIncome,
+            combinedDeduction: deduction * input.filingUnit.adults.length,
+            separateOnOneReturn: 1,
+            creditOwner: i === 0 ? 1 : 0,
+          },
+        ),
+        unitId: `state-unit:${adult.id}`,
+        adultIds: [adult.id],
+        filingStatus: "married-filing-separately" as const,
+      };
+    });
+  }
   const itemized = input.elections.state === "itemized" ? federalItemized(context) : undefined;
   return [
     makeBase(
@@ -73,6 +121,26 @@ export function delaware(context: BaseRuleContext): readonly StateTaxBase[] {
   ];
 }
 
+export const delawareRule: StateBaseRuleWithCandidates = {
+  calculate: delaware,
+  candidates(context) {
+    const joint = { filing: "federal-unit" as const, bases: delaware(context) };
+    if (
+      context.input.filingUnit.filingStatus !== "married-filing-jointly" ||
+      context.input.elections.state !== "standard" ||
+      context.input.filingUnit.dependents.length
+    )
+      return [joint];
+    return [
+      joint,
+      {
+        filing: "separate-on-one-return",
+        bases: delaware({ ...context, options: { ...context.options, filing: "separate-on-one-return" } }),
+      },
+    ];
+  },
+};
+
 export function georgia(context: BaseRuleContext): readonly StateTaxBase[] {
   const income = ordinary(context, true);
   const { input, program } = context;
@@ -86,7 +154,10 @@ export function georgia(context: BaseRuleContext): readonly StateTaxBase[] {
       return sum + (adult.age >= minimumAge ? Math.min(wages, cap) : 0);
     }, 0),
   );
-  const itemized = input.elections.state === "itemized" ? federalItemized(context) : undefined;
+  const itemized =
+    input.elections.state === "itemized"
+      ? federalItemized(context, byStatus(p, "itemized-salt-cap", input.filingUnit.filingStatus))
+      : undefined;
   return [
     makeBase(
       input,
@@ -110,7 +181,7 @@ function bandAmount(value: Parameters<typeof rows>[0], agi: number, key: string,
   const bands = rows(value, key);
   let selected = bands[0];
   for (const band of bands) {
-    if (agi > number(band, "agi-above", "USD/year") * multiplier) selected = band;
+    if (Math.round(agi) > number(band, "agi-above", "USD/year") * multiplier) selected = band;
   }
   return number(selected, key, "USD/year");
 }
@@ -119,7 +190,7 @@ export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
   const income = ordinary(context, false, true);
   const { input, program } = context;
   const p = program.params;
-  const agi = federalLines(input).adjustedGrossIncome;
+  const agi = Math.round(federalLines(input).adjustedGrossIncome);
   const status = input.filingUnit.filingStatus;
   const joint = status === "married-filing-jointly";
   const lesser = Math.min(...input.workers.map(w => w.federalIncomeWages));
@@ -167,7 +238,10 @@ export function northCarolina(context: BaseRuleContext): readonly StateTaxBase[]
   let lines = {};
   if (input.elections.state === "itemized") {
     const c = categories(context);
-    const housing = Math.min(c.property + c.mortgage, number(p, "mortgage-property-tax-itemized-cap", "USD/year"));
+    const housing = Math.min(
+      Math.min(c.property, saltCap(context)) + c.mortgage,
+      number(p, "mortgage-property-tax-itemized-cap", "USD/year"),
+    );
     deduction = housing + c.charity + c.medical;
     lines = { itemizedHousing: housing, medicalDeduction: c.medical, charityDeduction: c.charity };
   }
@@ -182,7 +256,15 @@ export function northCarolina(context: BaseRuleContext): readonly StateTaxBase[]
     "per-qualifying-child",
     multiplier,
   );
-  const childDeduction = perChild * input.filingUnit.dependents.filter(d => d.childTaxCreditQualifyingChild).length;
+  const filerEligible = input.filingUnit.adults.some(a => a.eligibleSsn);
+  const possibleChildren = input.filingUnit.dependents.filter(
+    d => filerEligible && d.childTaxCreditQualifyingChild && d.eligibleSsn,
+  );
+  const childAge =
+    perChild > 0 && possibleChildren.length
+      ? number(federalParameters(context, "us-federal-child-credits-v1"), "child-age-exclusive", "years")
+      : 0;
+  const childDeduction = perChild * possibleChildren.filter(d => d.age < childAge).length;
   return [
     makeBase(
       input,
@@ -198,18 +280,24 @@ export function southCarolina(context: BaseRuleContext): readonly StateTaxBase[]
   const income = conformWages(input, conforming);
   const p = program.params;
   const status = input.filingUnit.filingStatus;
-  const agi = federalLines(input).adjustedGrossIncome;
+  const agi = Math.round(federalLines(input).adjustedGrossIncome);
   const maximum = byStatus(p, "sciad-maximum", status);
   const start = byStatus(p, "sciad-phaseout-start", status);
   const end = byStatus(p, "sciad-phaseout-end", status);
   if (end <= start) throw new CoverageError("sciad-phaseout-end", "SCIAD phaseout must have positive width");
   const increment = positive(p, "sciad-rounding-increment", "USD/year");
-  const reduction = Math.floor((maximum * Math.min(1, excess(agi, start) / (end - start))) / increment) * increment;
+  const numerator = maximum * Math.min(end - start, excess(agi, start));
+  const denominator = (end - start) * increment;
+  if (!Number.isSafeInteger(numerator) || !Number.isSafeInteger(denominator)) {
+    throw new CoverageError("sciad", "SCIAD whole-dollar arithmetic exceeds exact integer representation");
+  }
+  const reduction = Math.floor(numerator / denominator) * increment;
   const dependents = input.filingUnit.dependents.filter(
     d => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible,
   );
-  // Six is part of this program's fixed under-six rule shape; monetary values remain sourced parameters.
-  const underSix = dependents.filter(d => d.age < 6).length * number(p, "additional-under-six-deduction", "USD/year");
+  const underSix =
+    dependents.filter(d => d.age < number(p, "additional-dependent-age-exclusive", "years")).length *
+    number(p, "additional-under-six-deduction", "USD/year");
   return [
     makeBase(
       input,
@@ -286,7 +374,7 @@ export function westVirginia(context: BaseRuleContext): readonly StateTaxBase[] 
   const income = conformWages(input, conforming);
   const p = program.params;
   const q = component(context, "wv-low-income-earned-income-exclusion-v1");
-  const agi = federalLines(input).adjustedGrossIncome;
+  const agi = Math.round(federalLines(input).adjustedGrossIncome);
   const status = input.filingUnit.filingStatus;
   const exclusion =
     agi <= byStatus(q, "agi-eligibility-maximum", status)
@@ -304,7 +392,7 @@ export function westVirginia(context: BaseRuleContext): readonly StateTaxBase[] 
       input,
       {
         ...income,
-        adjustedGrossIncome: income.adjustedGrossIncome - exclusion,
+        taxableStartingIncome: income.adjustedGrossIncome - exclusion,
         subtractions: income.subtractions + exclusion,
         deduction: byStatus(p, "standard-deduction", status),
         exemptions: dependentExemptions(input, perPerson, perPerson),

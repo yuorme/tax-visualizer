@@ -39,6 +39,8 @@ export interface GoldenCase {
   premiums?: number[];
   ages?: number[];
   dependentAges?: number[];
+  adultSsn?: boolean[];
+  dependentSsn?: boolean[];
   afterTax?: boolean;
   traditional?: number[];
   roth?: number[];
@@ -68,7 +70,7 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
       adults: c.wages.map((grossAnnualWages, i) => ({
         id: `adult-${i}`,
         age: c.ages?.[i] ?? 40,
-        eligibleSsn: true,
+        eligibleSsn: c.adultSsn?.[i] ?? true,
         grossAnnualWages,
         annualHealthPremium: c.premiums?.[i] ?? 0,
         healthPremiumTreatment: c.afterTax ? "after-tax" : "section125",
@@ -78,7 +80,7 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
       dependents: Array.from({ length: c.dependents ?? c.dependentAges?.length ?? 0 }, (_, i) => ({
         id: `child-${i}`,
         age: c.dependentAges?.[i] ?? 10,
-        eligibleSsn: true,
+        eligibleSsn: c.dependentSsn?.[i] ?? true,
         monthsInHome: 12,
         relationship: "child",
         fullTimeStudent: false,

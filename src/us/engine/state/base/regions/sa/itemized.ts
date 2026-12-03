@@ -13,14 +13,9 @@ import {
 } from "../../shared.ts";
 import type { BaseRuleContext } from "../../types.ts";
 
-export function federalParameters({ input, options }: BaseRuleContext) {
-  if (!options.federalData) throw new CoverageError("federalData", "Sourced federal itemized parameters required");
-  return federalProgram(
-    options.federalData,
-    "incomeTax",
-    "us-federal-itemized-deductions-v1",
-    input.filingUnit.filingStatus,
-  ).params;
+export function federalParameters({ input, options }: BaseRuleContext, id = "us-federal-itemized-deductions-v1") {
+  if (!options.federalData) throw new CoverageError("federalData", "Sourced federal parameters required");
+  return federalProgram(options.federalData, "incomeTax", id, input.filingUnit.filingStatus).params;
 }
 
 /** Recompute supported categories even when the federal candidate uses its standard deduction. */
@@ -64,13 +59,16 @@ export function saltCap(context: BaseRuleContext) {
   );
 }
 
-/** Federal SALT is allocated to property first; income removal cannot exceed remaining allowed SALT. */
-export function federalItemized(context: BaseRuleContext) {
+/** DE/MD remove income tax after federal SALT allocation; a sourced resident-state cap retains resident income tax. */
+export function federalItemized(context: BaseRuleContext, stateSaltCap?: number) {
   const c = categories(context);
-  const cap = saltCap(context);
+  const cap = stateSaltCap ?? saltCap(context);
   const tax = taxPayment(context);
   const allowedSalt = Math.min(cap, c.property + tax);
-  const incomeTax = context.input.elections.federal === "itemized-sales-tax" ? 0 : excess(allowedSalt, c.property);
+  const incomeTax =
+    stateSaltCap !== undefined || context.input.elections.federal === "itemized-sales-tax"
+      ? 0
+      : excess(allowedSalt, c.property);
   const total = allowedSalt + c.medical + c.charity + c.mortgage;
   const p = group(federalParameters(context)["high-income-limitation"], "high-income-limitation");
   const reduction =

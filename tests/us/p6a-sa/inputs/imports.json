@@ -22,7 +22,7 @@
       "selection": "incomeTax.base and required identity/local-income inapplicability; other sections missing",
       "fixturePath": "2026/south-atlantic/GA.yaml",
       "sourceSha256": "46047da8d5b2a5f553d4f48b396727e02e1cec8ca36d173ebacc26db31f2dd48",
-      "fixtureSha256": "19ec4505d73d6c0a0178fd4c7cd3b8eca5f0e36623b6a3253a3d47fafa8742fe"
+      "fixtureSha256": "4a23e0864a68c93f027193cc1fedc139c8254988441d796ded8bc4d3aae5f749"
     },
     {
       "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
@@ -46,7 +46,7 @@
       "selection": "incomeTax.base and required identity/local-income inapplicability; other sections missing",
       "fixturePath": "2026/south-atlantic/SC.yaml",
       "sourceSha256": "637ed951532fafab9540139b2a68f94718a5ad35068eb41eae9de0055428bfc8",
-      "fixtureSha256": "c57bc53263bdb016af8c7bef446092f1ab1efe63655028166ad0297aaf1816ef"
+      "fixtureSha256": "18f89c3ca959efd0aa09881d95fdc7245bc2112638a1c38827bd586b502380fd"
     },
     {
       "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
@@ -83,5 +83,29 @@
       "sourcePath": "data/us/2026/sources.yaml"
     }
   ],
-  "sourceIndexSha256": "0821cd61249fe2936fdaea0d7b61468bb5d058d285f39f49410286a230a1b5e4"
+  "sourceIndexSha256": "30bbcc10846c05e7f017e0e42c8cd324897d4007d6b8462b4d570205f5224b6a",
+  "supplements": [
+    {
+      "fixturePath": "2026/south-atlantic/GA.yaml",
+      "paths": [
+        "incomeTax.base.programs[0].params.itemized-salt-cap",
+        "incomeTax.base.programs[0].params.deduction-election"
+      ],
+      "sources": [
+        "p6a-sa-ga-code",
+        "p6a-sa-ga-it511"
+      ],
+      "reason": "Review correction: cap SALT and retain Georgia income tax. Collector #445 needs these corrections."
+    },
+    {
+      "fixturePath": "2026/south-atlantic/SC.yaml",
+      "paths": [
+        "incomeTax.base.programs[0].params.additional-dependent-age-exclusive"
+      ],
+      "sources": [
+        "p4-sa-fix-sc-instructions"
+      ],
+      "reason": "Structured age-six cutoff read from published SC1040 instructions. Collector #445 needs the field."
+    }
+  ]
 }

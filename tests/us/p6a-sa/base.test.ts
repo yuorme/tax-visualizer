@@ -26,7 +26,16 @@ for (const c of golden) {
     const input = inputFor(c);
     assertExpected(complete(calculateStateBase(input, options)), c.expected);
     const candidates = [...complete(stateBaseCandidates(input, options))];
-    assert.equal(candidates.length, 1);
+    assert.equal(
+      candidates.length,
+      c.jurisdiction === "US-DE" &&
+        c.wages.length === 2 &&
+        (c.stateElection ?? "standard") === "standard" &&
+        !c.dependents &&
+        !c.dependentAges?.length
+        ? 2
+        : 1,
+    );
     assert.equal(candidates[0].filing, "federal-unit");
     assertExpected(candidates[0].bases, c.expected);
   });
@@ -109,8 +118,8 @@ test("permitted federal/state deduction pairs remain explicit, without automatic
   );
 });
 
-test("separate state returns remain an explicit coverage limit; invalid allocations never masquerade as joint filing", () => {
-  for (const jurisdiction of ["US-DE", "US-FL", "US-GA", "US-MD", "US-NC", "US-SC", "US-VA", "US-WV"] as const) {
+test("unsupported separate state returns retain coverage gaps; invalid allocations never masquerade as joint filing", () => {
+  for (const jurisdiction of ["US-FL", "US-GA", "US-MD", "US-NC", "US-SC", "US-VA", "US-WV"] as const) {
     const input = inputFor({ jurisdiction, wages: [70000, 30000] });
     assert.equal(calculateStateBase(input, { filing: "separate-on-one-return" }).status, "incomplete");
     assert.equal(calculateStateBase(input, { deductionAllocation: [1, 2] }).status, "incomplete");
