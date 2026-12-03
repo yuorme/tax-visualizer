@@ -721,3 +721,84 @@ cutoff or dropping the newborn check resolved the corresponding `other` case to 
 [id]: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
 [ia]: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/filing-status
 [wage-ties]: https://github.com/yuorme/tax-visualizer/issues/501#issuecomment-7378931251
+
+## Minnesota alternative minimum tax (2026 only, #495)
+
+For a full-year resident wage return, M1MT starts with federal AGI. The wage model has no federal 6251
+lines 2c–3 preferences, business adjustments or bond interest. It carries the standard filer's M1M line 13
+charitable subtraction to M1MT line 18. An itemizer instead carries M1SA medical and charitable deductions to
+lines 9 and 11. Property tax, mortgage interest, the standard deduction and dependent exemptions reduce only
+regular income. Unidentified additions or an itemizer's unidentified M1M subtractions require more information.
+The projections assume eligible current-year cash gifts and no prior-year AMT credit.
+[M1MT and instructions][mn-amt-495], [M1M][mn-m1m-495] and [M1SA][mn-m1sa-495].
+
+Line 24 rounds 25% of positive income over the filing-status threshold. Line 25 subtracts that reduction from
+the exemption, down to zero. Tentative liability is 6.75% of positive income after the remaining exemption.
+Line 29 charges only tentative tax above whole-dollar regular tax on M1 line 10. Both taxes are rounded before
+the comparison. Net tax before credits is M1 lines 10 and 11 added together. [M1MT, lines 20–29][mn-amt-495].
+
+The following calculations use the department's 2026 final-draft forms and M1 instructions. The Midwest credit
+projection supplies the sourced M1MT parameters, including its M1SA floors and ceiling. P6b accepts the original
+credit inventory location and the schedule location. Integration must retain the credit projection's supplements
+and the printed joint bracket bases from page 39. M1MA's direct calculation also uses the existing printed
+single bases. [M1 instructions, pp. 11–13, 32–39][mn] and [M1MA][mn-m1ma-495].
+
+- **Head, four dependents, $203,000 wages and $5,000 gifts.** M1M line 13 gives
+  ($5,000 − $2,030 − $500) × 50% = $1,235. M1 taxable income is $201,765 − $23,000 − 4 × $5,300 = $157,565.
+  Line 10 is $2,194.04 + ($157,565 − $41,010) × 6.8% = $10,119.78, rounded to $10,120.
+  AMT income is $201,765. The $89,265 excess reduces the $73,100 exemption by $22,316 to $50,784.
+  Tentative tax is $150,981 × 6.75% = $10,191.2175, rounded to $10,191. **Additional tax is $71.**
+  The existing Midwest credit-stage gap now yields $10,191 net with its AMT credit entry at zero.
+- **Single phaseout boundary.** At $112,499, $112,500 and $112,502 of wages, the $15,300 standard deduction
+  leaves $97,199, $97,200 and $97,202 taxable. The printed base of $1,782.09 plus 6.8% of income over $33,310
+  gives $6,126.542, $6,126.610 and $6,126.746. Each rounds to $6,127. AMT income equals wages. The first two
+  keep the $73,100 exemption. The last loses round($2 × 25%) = $1. Applying 6.75% to $39,399, $39,400 and
+  $39,403 gives tentative tax of $2,659, $2,660 and $2,660. Line 29 is zero for all three.
+- **Joint at $150,000.** Taxable income is $150,000 − $30,600 = $119,400. Regular tax is
+  $2,605.45 + $70,700 × 6.8% = $7,413.05, rounded to $7,413. AMT income is exactly the joint threshold.
+  The full $97,470 exemption leaves $52,530 × 6.75% = $3,546 rounded. Additional tax is zero.
+- **Joint at $300,000, eight dependents.** The standard deduction loses ($300,000 − $244,400) × 3% = $1,668.
+  Taxable income is $300,000 − $28,932 − $42,400 = $228,668. Regular tax is $12,450.49 + $35,188 × 7.85%
+  = $15,213 rounded. AMT income of $300,000 reduces the joint exemption by $37,500 to $59,970.
+  $240,030 × 6.75% rounds to $16,202. The $989 difference brings tax before credits to $16,202.
+- **Single, exhausted exemption.** At $405,000 the standard deduction loses $93,400 × 3% + $67,200 × 10% =
+  $9,522. Taxable income is $405,000 − $5,778 = $399,222. The printed $14,315.27 plus $196,072 × 9.85%
+  rounds to $33,628. The AMT exemption floors at zero because $292,500 × 25% exceeds $73,100.
+  $405,000 × 6.75% rounds to $27,338, leaving zero additional tax.
+- **Single itemizer at $200,000.** Medical expenses of $28,000 and $4,000 of after-tax premiums exceed the
+  $20,000 floor by $12,000. Gifts of $6,000 exceed the $2,000 floor by $4,000. Regular deductions also include
+  $60,000 mortgage interest and $10,000 property tax. The resulting $114,000 taxable income gives
+  $6,958.25 + $4,570 × 7.85% = $7,316.995, rounded to $7,317. Only $16,000 carries to M1MT. On $184,000
+  of AMT income the exemption is $73,100 − $71,500 × 25% = $55,225. Tentative tax on $128,775 is $8,692
+  rounded, giving $1,375 additional tax.
+- **Itemized cash ceiling and pretax premiums.** $104,000 gross less $4,000 in section 125 premiums gives
+  $100,000 AGI. The $10,000 medical expense equals the floor. The $80,000 cash gift is capped at $60,000,
+  then reduced by $1,000. Both income measures are $41,000. The M1 single table cell is $2,308, and the
+  full $73,100 exemption leaves zero tentative and additional tax.
+- **Joint marriage-credit tie.** Wages of $213,041 and $150,948 total $363,989. The standard deduction loses
+  $2,802 + round($26,189 × 10%) = $5,421. Joint taxable income is $363,989 − $25,179 = $338,810.
+  The printed joint base of $23,789.82 plus $880 × 9.85% is $23,876.50, rounded to $23,877.
+  AMT income of $363,989 reduces the exemption by round($213,989 × 25%) = $53,497 to $43,973.
+  Tentative tax on $320,016 rounds to $21,601, leaving zero additional tax. M1MA splits taxable income at
+  $150,948 − $15,300 = $135,648. The two single taxes are $6,958.25 + $26,218 × 7.85% = $9,016 rounded
+  and $14,315.27 + $12 × 9.85% = $14,316 rounded. The credit is $23,877 − $23,332 = **$545**.
+  The credit brings the test return to $23,332 net. [M1MA, lines 9–19][mn-m1ma-495].
+- **Standard medical-expense credit-stage fixture.** Its supplied regular tax is $871. The standard election
+  leaves AMT income at $100,000 despite $18,000 of medical costs and $2,000 of after-tax premiums. The
+  $73,100 exemption leaves $26,900 × 6.75% = $1,815.75, rounded to $1,816. The second existing Midwest
+  gap therefore becomes $945 of additional tax and $1,816 net, with zero AMT credit. At a supplied $1,816 of
+  regular tax, the same worksheet yields zero additional tax.
+- **Separate state-unit schedule.** The isolated MFS input supplies $150,000 AGI and a regular taxable base of
+  $135,534. The regular tax is $6,225.25 + ($135,534 − $96,740) × 7.85% = $9,271 rounded. The $75,000
+  AMT phaseout threshold leaves an exemption of $48,740 − $18,750 = $29,990. Tentative tax on $120,010
+  rounds to $8,101 and line 29 is zero. Federal separate-return filing remains outside launch coverage.
+
+Seven isolated mutations each failed an M1MT assertion. Dropping the phaseout, changing 6.75% to 6.5%,
+allowing the regular deduction, charging all tentative tax, and omitting the standard charitable subtraction
+each failed the $71 head case. Omitting medical expenses raised the itemizer’s additional tax from $1,375
+to $2,388. Removing the cash ceiling changed the $41,000 AMT income in the pretax-premium case.
+
+[mn-amt-495]: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1mt-26.pdf
+[mn-m1m-495]: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1m-26.pdf
+[mn-m1sa-495]: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1sa-26.pdf
+[mn-m1ma-495]: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1ma-26.pdf

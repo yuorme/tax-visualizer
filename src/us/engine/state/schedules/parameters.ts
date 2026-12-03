@@ -50,7 +50,11 @@ export const round = (value: number, places = 0): number => {
 };
 
 /** Both marginal bands and published (sometimes rounded) bracket base amounts are supported. */
-export function bracketTax(value: Parameter | undefined, income: number, centsOnExcess = false): number {
+export function bracketTax(
+  value: Parameter | undefined,
+  income: number,
+  rounding?: "cents-on-base" | "cents-on-excess",
+): number {
   const brackets = rows(value);
   let tax = 0;
   let previous = -Infinity;
@@ -74,7 +78,11 @@ export function bracketTax(value: Parameter | undefined, income: number, centsOn
     if (income <= through && income >= from) {
       const base = bracket["base-tax"] ?? bracket["tax-at-floor"];
       const excess = (income - from) * bracketRate;
-      return (base === undefined ? tax : number(base)) + (centsOnExcess ? round(excess, 2) : excess);
+      const baseTax = base === undefined ? tax : number(base);
+      return (
+        (rounding === "cents-on-base" ? round(baseTax, 2) : baseTax) +
+        (rounding === "cents-on-excess" ? round(excess, 2) : excess)
+      );
     }
     tax += Math.max(0, through - from) * bracketRate;
     ended = through === Infinity;
