@@ -1358,5 +1358,29 @@
     "url": "https://gc.nh.gov/rsa/html/V/72/72-29-a.htm",
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
+  },
+  "p4-ne-vt-renter-definitions": {
+    "label": "32 V.S.A. § 6061 — renter income limits and fair market rent",
+    "publisher": "Vermont General Assembly",
+    "vintage": "2026 statute",
+    "url": "https://legislature.vermont.gov/statutes/section/32/154/06061",
+    "retrievedOn": "2026-12-03",
+    "publicationStatus": "final"
+  },
+  "p4-ne-vt-hud-limits-2026": {
+    "label": "HUD FY 2026 Section 8 income limits, Vermont",
+    "publisher": "U.S. Department of Housing and Urban Development",
+    "vintage": "FY 2026",
+    "url": "https://www.huduser.gov/portal/datasets/il/il26/Section8-IncomeLimits-FY26.pdf",
+    "retrievedOn": "2026-12-03",
+    "publicationStatus": "final"
+  },
+  "p4-ne-vt-hud-rents-2026": {
+    "label": "HUD FY 2026 fair market rents, Vermont",
+    "publisher": "U.S. Department of Housing and Urban Development",
+    "vintage": "FY 2026",
+    "url": "https://www.huduser.gov/portal/datasets/fmr/fmr2026/FY2026_FMR_Schedule.pdf",
+    "retrievedOn": "2026-12-03",
+    "publicationStatus": "final"
   }
 }
