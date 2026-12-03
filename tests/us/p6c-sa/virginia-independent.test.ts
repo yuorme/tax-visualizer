@@ -22,6 +22,12 @@ for (const c of cases) {
     const { input, selectedUnits } = returns(c);
     assert.equal(input.federal.pass, "final");
     assert.equal(input.federal.lines.earnedIncomeCredit, c.federalEitc);
+    if (c.jointScore !== undefined) {
+      const [base] = complete(calculateStateBase(input));
+      const schedule = complete(calculateStateSchedule({ ...input, base }));
+      const joint = complete(createStateCreditCalculator()({ ...input, base, schedule }));
+      assert.equal(joint.netIncomeTax + input.federal.lines.netIncomeTax, c.jointScore);
+    }
     const credits = createStateCreditCalculator({ selectedUnits });
     for (const [i, unit] of selectedUnits.entries()) {
       const tax = complete(credits({ ...input, ...unit }));
@@ -34,10 +40,12 @@ for (const c of cases) {
 }
 
 test("Virginia requires the sibling liability only when the household credit choice needs it", () => {
-  const { input, selectedUnits } = returns({ wages: [0, 21640], adultSsn: [true, false] });
   const unbound = createStateCreditCalculator();
-  assert.equal(complete(unbound({ ...input, ...selectedUnits[0] })).netIncomeTax, 0);
-  assert.equal(complete(unbound({ ...input, ...selectedUnits[1] })).netIncomeTax, 168);
+  for (const secondSsn of [false, true]) {
+    const { input, selectedUnits } = returns({ wages: [0, 21640], adultSsn: [true, secondSsn] });
+    assert.equal(complete(unbound({ ...input, ...selectedUnits[0] })).netIncomeTax, 0);
+    assert.equal(complete(unbound({ ...input, ...selectedUnits[1] })).netIncomeTax, 168);
+  }
   const eligible = returns({ wages: [2000, 19640] });
   const unknown = unbound({ ...eligible.input, ...eligible.selectedUnits[0] });
   assert.equal(unknown.status, "incomplete");

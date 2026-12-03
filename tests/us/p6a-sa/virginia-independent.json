@@ -38,6 +38,18 @@
     "below": [1, 0]
   },
   {
+    "id": "whole-dollar Schedule A medical floor",
+    "wages": [70015, 29990],
+    "itemized": true,
+    "premiums": [0, 14000],
+    "jointTaxable": 94146,
+    "agi": [70015, 29990],
+    "deductions": [0, 3999],
+    "taxable": [69085, 25061],
+    "below": [0, 0],
+    "schedule": [3715, 1184]
+  },
+  {
     "id": "traceable after-tax medical premium",
     "wages": [70000, 30000],
     "itemized": true,

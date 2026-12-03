@@ -117,7 +117,7 @@ const registries = [pilotRules, west, southCentral, northeast, southAtlantic, mi
 /** One P3 candidate, preserving its federal/state deduction pair; default filing follows the federal unit. */
 export const calculateStateBase = createStateBaseCalculator(...registries) satisfies StateBaseCalculator;
 
-/** P8b scores each rule-supplied group as one return and reconciles its credits once. */
+/** P8b scores one filing arrangement at a time, including combined returns and independent spouse returns. */
 export const stateBaseCandidates = calculateStateBase.candidates;
 
 export const stateBaseCoverage = {

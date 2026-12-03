@@ -18,15 +18,34 @@
     "net": [0, 168]
   },
   {
-    "id": "exact-half federal EITC share above the family limit",
+    "id": "apply the unrounded EITC to each spouse's accepted wages",
     "wages": [4877, 23769],
     "premiums": [2000, 0],
     "traditional": [0, 5000],
     "federalEitc": 397,
     "schedule": [0, 324],
     "cli": [0, 0],
-    "refund": [11, 68],
-    "net": [-11, 256]
+    "refund": [11, 69],
+    "net": [-11, 255]
+  },
+  {
+    "id": "two half-dollar EITC shares round up independently",
+    "wages": [12125, 12125],
+    "federalEitc": 195,
+    "schedule": [49, 49],
+    "cli": [0, 0],
+    "refund": [20, 20],
+    "jointScore": -136,
+    "net": [29, 29]
+  },
+  {
+    "id": "single CLI beats the sum of the separate rounded refunds",
+    "wages": [2090, 14930],
+    "federalEitc": 664,
+    "schedule": [0, 133],
+    "cli": [0, 133],
+    "refund": [0, 0],
+    "net": [0, 0]
   },
   {
     "id": "spouse liabilities straddle the filing threshold",

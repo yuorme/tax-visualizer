@@ -28,7 +28,7 @@ export function categories(context: BaseRuleContext, medicalFloor?: number) {
     medical: Math.round(
       excess(
         medicalExpenses(input),
-        agi * (medicalFloor ?? number(group(p.medical, "medical"), "agi-floor-rate", "fraction")),
+        medicalFloor ?? agi * number(group(p.medical, "medical"), "agi-floor-rate", "fraction"),
       ),
     ),
     charity: Math.round(

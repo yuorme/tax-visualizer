@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { calculateStateBase, stateBaseCandidates } from "../../../src/us/engine/state/base/index.ts";
+import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
+import { data as creditData } from "../p6c-sa/helpers.ts";
 import { assertExpected, complete, data, inputFor } from "./helpers.ts";
 import cases from "./virginia-independent.json" with { type: "json" };
 
@@ -37,6 +39,14 @@ for (const c of cases) {
           })),
         );
         for (const base of bases) assert.equal(base.returnLines.separateOnOneReturn, undefined);
+        if (c.schedule) {
+          const va = creditData.jurisdictions.find(j => j.jurisdiction === "US-VA");
+          assert.ok(va);
+          assert.deepEqual(
+            bases.map(base => complete(calculateStateSchedule({ ...input, data: va, base })).taxBeforeCredits),
+            c.schedule,
+          );
+        }
       }
     }
   });

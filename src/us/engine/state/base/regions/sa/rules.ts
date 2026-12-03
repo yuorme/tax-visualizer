@@ -1,5 +1,6 @@
 import type { StateTaxBase } from "../../../../../contracts/stages.ts";
 import { rows } from "../../../../federal/parameters.ts";
+import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import {
   byStatus,
   CoverageError,
@@ -339,9 +340,11 @@ export function virginia(context: BaseRuleContext): readonly StateTaxBase[] {
   let deduction = byStatus(p, "standard-deduction", status);
   let lines = {};
   if (input.elections.state === "itemized") {
-    const c = categories(context, number(p, "medical-agi-floor-percent", "percent") / 100);
-    const threshold = byStatus(p, "itemized-phaseout-threshold", status);
     const agi = federalLines(input).adjustedGrossIncome;
+    // Virginia Schedule A enters the whole-dollar floor on line 3 before subtraction on line 4.
+    const medicalFloor = roundProduct(agi, number(p, "medical-agi-floor-percent", "percent") / 100);
+    const c = categories(context, medicalFloor);
+    const threshold = byStatus(p, "itemized-phaseout-threshold", status);
     const payment = taxPayment(context);
     const limited = agi > threshold;
     const sales = input.elections.federal === "itemized-sales-tax";

@@ -1,6 +1,6 @@
 import type { Fields } from "../../../../federal/parameters.ts";
-import { totalIncomeWages } from "../../../../wage-arithmetic.ts";
-import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
+import { decimalProduct, totalIncomeWages } from "../../../../wage-arithmetic.ts";
+import { roundShare } from "../../../federal-deduction/rounding.ts";
 import { bracketTax, round, ScheduleGap } from "../../../schedules/parameters.ts";
 import {
   amount,
@@ -128,8 +128,16 @@ export const virginiaSpouse: CreditDefinition = {
   },
 };
 
-function independentVirginiaElection(environment: CreditEnvironment, params: Fields, refundable: number) {
+function independentVirginiaElection(environment: CreditEnvironment, params: Fields, unroundedCredit: number) {
   const { input } = environment;
+  const earned = totalIncomeWages(input.workers);
+  let familyRefund = 0;
+  let refundable = 0;
+  for (const worker of input.workers) {
+    const share = unroundedCredit === 0 ? 0 : roundShare(unroundedCredit, worker.federalIncomeWages, earned);
+    familyRefund += share;
+    if (worker.workerId === input.base.adultIds[0]) refundable = share;
+  }
   if (!refundable && input.schedule.taxBeforeCredits === 0) return { cli: 0, refundable: 0 };
   const familyAgi = input.base.returnLines.familyVirginiaAgi;
   if (!Number.isFinite(familyAgi)) throw new CoverageError("familyVirginiaAgi", "Missing family Virginia AGI");
@@ -158,21 +166,21 @@ function independentVirginiaElection(environment: CreditEnvironment, params: Fie
       Math.min(schedule.taxBeforeCredits, (base.exemptions / personal) * perPerson),
     );
     const best = amounts.indexOf(Math.max(...amounts));
-    if (amounts[best] > refundable)
+    if (amounts[best] > familyRefund)
       return { cli: units[best].base.unitId === input.base.unitId ? amounts[best] : 0, refundable: 0 };
   }
-  if (!refundable) return { cli: 0, refundable: 0 };
-  const first = input.workers.find(w => w.workerId === input.filingUnit.adults[0].id);
-  if (!first) throw new CoverageError("workers", "Missing first spouse's share of federal earned income");
-  const share = roundShare(refundable, first.federalIncomeWages, totalIncomeWages(input.workers));
-  return { cli: 0, refundable: input.base.adultIds.includes(first.workerId) ? share : refundable - share };
+  return { cli: 0, refundable };
 }
 
 function virginiaElection(environment: CreditEnvironment, params: Fields) {
   const { input, applied } = environment;
-  const refundable = roundProduct(federalLines(input).earnedIncomeCredit, percentage(params, "federal-eitc-percent"));
+  const unroundedCredit = decimalProduct(
+    federalLines(input).earnedIncomeCredit,
+    percentage(params, "federal-eitc-percent"),
+  );
   if (input.base.returnLines.independentReturn === 1)
-    return independentVirginiaElection(environment, params, refundable);
+    return independentVirginiaElection(environment, params, unroundedCredit);
+  const refundable = Math.round(unroundedCredit);
   const spouse =
     input.base.filingStatus === "married-filing-jointly" ? requiredCredit(applied, "va-spouse-tax-adjustment-v1") : 0;
   const available = Math.max(0, input.schedule.taxBeforeCredits - spouse);

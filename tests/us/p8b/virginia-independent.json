@@ -20,6 +20,16 @@
     "score": 6697
   },
   {
+    "id": "independent half-dollar credits change the winning return",
+    "wages": 12125,
+    "secondWages": 12125,
+    "filing": "independent-returns",
+    "stateTaxes": [29, 29],
+    "federalTax": -195,
+    "payment": 58,
+    "score": -137
+  },
+  {
     "id": "individual threshold and one spouse refund",
     "wages": 11949,
     "secondWages": 11951,

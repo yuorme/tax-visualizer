@@ -273,7 +273,7 @@ each spouse an $8,750 standard deduction and a $930 personal exemption. Line 15 
 Line 9 VAGI determines the filing threshold independently of line 15. The first spouse's rounded wages and the
 second spouse's remainder reconcile to joint FAGI. [Form 760][va480-form] · [Resident instructions][va480-resident]
 
-The five [base goldens][va480-base] exercise direct filing and candidate enumeration in both passes.
+The six [base goldens][va480-base] exercise direct filing and candidate enumeration in both passes.
 
 | Wages or expense | Independent worksheet |
 | --- | --- |
@@ -282,6 +282,13 @@ The five [base goldens][va480-base] exercise direct filing and candidate enumera
 | $70,000 and $0 | The two bases are $60,320 and $0. On a joint return both deductions and exemptions apply, leaving $50,640. |
 | $11,949 and $11,950 | Bases are $2,269 and $2,270. Only the second meets the $11,950 filing threshold. Joint taxable is $4,539, with joint VAGI $1 below $23,900. |
 | $70,000 and $30,000, second spouse pays $14,000 after tax | Schedule A lines 1–4 give $14,000 − 10% × $100,000 = $4,000. The identified payer claims it. After personal exemptions, taxable incomes are $69,070 and $25,070. Joint taxable is $94,140. |
+
+At $70,015/$29,990 with the same $14,000 premium, Schedule A line 2 is $100,005. Line 3 is
+round(10% × $100,005) = $10,001. Line 4 is $14,000 − $10,001 = $3,999, all on the payer's return.
+Subtracting each $930 exemption gives taxable incomes of $69,085 and $25,061. At $720 plus 5.75% of the
+excess over $17,000, their schedule taxes are round($3,714.8875) = $3,715 and round($1,183.5075) = $1,184.
+Joint taxable is $100,005 − $3,999 − $1,860 = $94,146. [Schedule A lines 1–4][va480-sch-form]
+· [Form 760 instructions, pp. 10 and 36][va480-resident]
 
 Both spouses follow the federal deduction type. Income tax alone gives zero on Form 760 line 10.
 Separately accounted expenses follow their owner. Expenses that cannot be accounted for separately use each
@@ -299,6 +306,7 @@ newborn with one month in the home or an ITIN child claimed for the federal othe
 [Resident instructions, p. 10][va480-resident] · [Code of Virginia §58.1-324(C)–(D)][va480-statute]
 
 [va480-base]: ../../../../tests/us/p6a-sa/virginia-independent.json
+[va480-sch-form]: https://github.com/yuorme/tax-visualizer/blob/e5c15f62c23d13b2a32b29edd7386f59c5392011/docs/verification/2026/sources/p4-sa-fix-va-a-form.txt
 [va480-form]: https://www.tax.virginia.gov/sites/default/files/taxforms/early-release/2026-individual/draft-2026-760-early-release.pdf
 [va480-resident]: https://github.com/yuorme/tax-visualizer/blob/e5c15f62c23d13b2a32b29edd7386f59c5392011/docs/verification/2026/sources/p4-sa-fix-va-resident.txt
 [va480-sch-a]: https://github.com/yuorme/tax-visualizer/blob/e5c15f62c23d13b2a32b29edd7386f59c5392011/docs/verification/2026/sources/p4-sa-fix-va-schedule-a.txt
