@@ -455,9 +455,27 @@ $3,076 + FICA $1,989 = $5,065 deduction; taxable is $26,000 − $5,065 − $4,00
 checked control prevents turning every mixed household into a gap. The same sourced tables and payroll rates
 used in round 5 apply; no policy amounts, rates or age thresholds were added to code.
 
+## Round 7 Alabama dependent exemption after head status is settled
+
+In `al-head-known-child-and-other-child-tax-credit`, the first resident child qualifies the taxpayer for Head
+of Family. The second resident child has relationship `other` and only the child tax credit flag. Alabama needs
+the precise relationship to decide whether to allow a second dependent exemption.
+[ALDOR filing-status tests](https://www.revenue.alabama.gov/individual-corporate/filing-statuses-for-individual-tax-returns/)
+and [dependent rules](https://www.revenue.alabama.gov/individual-corporate/alabama-dependents/).
+
+At $26,000 AGI, subtracting the $5,065 standard deduction, $3,000 head exemption and $1,000 for the known
+child leaves $16,935. A second eligible relationship would reduce this by $1,000 to $15,935. The golden
+therefore expects `filingUnit.alabamaHeadOfFamilyQualifyingPerson` in both passes.
+[2026 standard deduction table, printed p. 8](https://www.revenue.alabama.gov/wp-content/uploads/2026/01/whbooklet_0126.pdf#page=9)
+
+Skipping relationship validation once head status was settled and checking only the other-dependent credit flag
+each produced $15,935 in both passes and failed the new golden. The mixed foster/adult-child gap now asks about
+the child's marital status and the other parent's claim if the child is married. The exemption gap asks how the
+dependent is related to the taxpayer, including on a joint return.
+
 ## Golden scope, mapping and validation
 
-All 146 cases are new relative to the pre-P6a baseline. Round 2 preserved all 87 inputs at `fa205e2` and all
+All 147 cases are new relative to the pre-P6a baseline. Round 2 preserved all 87 inputs at `fa205e2` and all
 unrelated expectations, correcting two AR deduction fields and the OK preliminary excluded-tax field.
 Round 3 added eleven cases and preserved all 114 prior objects at `11edd40` exactly.
 Round 4 preserved all 125 inputs at `693450d` but replaced eleven numeric expectations with gaps.
@@ -466,9 +484,10 @@ order; 121 complete objects remained unchanged. Fourteen existing AL gaps became
 (the eleven restored cases plus stepchild, grandchild and older two-month sibling). Six new AL cases add
 22 fields and one relationship gap. Round 6 preserves all 141 round-5 objects and their order exactly, including
 every input, numeric assertion and gap object. Five additional AL cases add eight numeric/status fields and
-three gaps. Final arrays contain 486 fields; three explicit OK preliminary arrays add 12 (498 stored fields).
-Final cases/fields: AL 53/159, AR 18/59, KY 12/40, LA 10/27, MS 37/150, OK 15/47, TN 1/4.
-Counts include eight gap cases (seven AL, one MS).
+three gaps. Round 7 appends one Alabama gap to the 146 existing golden objects. Four existing cases assert
+revised message text in the regional test. Final arrays contain 486 fields plus 12 explicit OK preliminary fields.
+Final cases/fields: AL 54/159, AR 18/59, KY 12/40, LA 10/27, MS 37/150, OK 15/47, TN 1/4.
+Counts include nine gap cases (eight AL, one MS).
 Expectations are independently derived, not engine snapshots. Imported fixtures remain unchanged.
 
 | Changed path | Independent golden/test controls |

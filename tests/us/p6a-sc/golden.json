@@ -1958,5 +1958,26 @@
       { "relationship": "child", "age": 10, "monthsInHome": 12 }
     ],
     "expected": [{ "filingStatus": "head-of-household", "deduction": 5065, "exemptions": 4000, "taxableIncome": 16935 }]
+  },
+  {
+    "id": "al-head-known-child-and-other-child-tax-credit",
+    "jurisdiction": "US-AL",
+    "wages": [26000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      { "relationship": "child", "monthsInHome": 12 },
+      {
+        "relationship": "other",
+        "monthsInHome": 12,
+        "childTaxCreditQualifyingChild": true,
+        "otherDependentCreditEligible": false,
+        "eitcQualifyingChild": false
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.alabamaHeadOfFamilyQualifyingPerson",
+      "reason": "Alabama needs the dependent's relationship to the taxpayer to determine the dependent exemption"
+    }
   }
 ]

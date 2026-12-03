@@ -17,6 +17,19 @@ const calculate = createStateBaseCalculator(rules);
 const options = { federalData: data.federal };
 const cases = golden as GoldenCase[];
 
+// These locked cases predate the wording change. Keep asserting their original paths and the exact current text.
+const relationshipReason =
+  "Alabama needs the dependent's relationship to the taxpayer to determine the dependent exemption";
+const revisedGapReasons: ReadonlyMap<string, string> = new Map([
+  ["al-head-unspecified-relative-maintenance", relationshipReason],
+  ["al-head-resident-unspecified-relative", relationshipReason],
+  ["al-single-resident-unspecified-relative", relationshipReason],
+  [
+    "al-foster-and-nondependent-adult-child-eligibility-unknown",
+    "Alabama needs the child's marital status and, if married, whether the other parent claims the child",
+  ],
+]);
+
 test("South Central imports load through production and retain their hashes and inventory", () => {
   assert.deepEqual(
     data.jurisdictions.map(j => j.jurisdiction),
@@ -51,13 +64,14 @@ for (const c of cases) {
       const selected = { ...options, ...c.options };
       const expected = preliminary ? (c.expectedPreliminary ?? c.expected) : c.expected;
       if (c.expectedGap) {
+        const gap = { ...c.expectedGap, reason: revisedGapReasons.get(c.id) ?? c.expectedGap.reason };
         for (const result of [
           calculate(input, selected),
           calculateStateBase(input, selected),
           calculate.candidates(input, selected),
           stateBaseCandidates(input, selected),
         ]) {
-          assert.deepEqual(result, { status: "incomplete", gaps: [c.expectedGap] });
+          assert.deepEqual(result, { status: "incomplete", gaps: [gap] });
         }
         continue;
       }
@@ -362,7 +376,10 @@ test("Alabama validates other dependent relationships before exemptions under ev
         });
         const before = structuredClone(input);
         for (const calculator of [calculate, calculateStateBase, calculate.candidates, stateBaseCandidates]) {
-          assert.deepEqual(calculator(input, options), { status: "incomplete", gaps: [c.expectedGap] });
+          assert.deepEqual(calculator(input, options), {
+            status: "incomplete",
+            gaps: [{ path: c.expectedGap.path, reason: relationshipReason }],
+          });
         }
         assert.deepEqual(input, before);
       }

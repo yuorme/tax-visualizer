@@ -39,7 +39,9 @@ function headOfFamilyStatus(input: StateBaseInput) {
   if (unclaimedChild && (unit.filingStatus === "single" || !knownQualifier)) {
     throw new CoverageError(
       "filingUnit.alabamaHeadOfFamilyEligibility",
-      "Alabama Head of Family requires explicit unmarried, surviving-spouse, home-maintenance and child-marital facts",
+      unit.filingStatus === "head-of-household"
+        ? "Alabama needs the child's marital status and, if married, whether the other parent claims the child"
+        : "Alabama Head of Family requires explicit unmarried, surviving-spouse, home-maintenance and child-marital facts",
     );
   }
   if (unit.filingStatus === "single") return unit.filingStatus;
@@ -73,7 +75,7 @@ export const alabama: StateBaseFormula = ({ input, program, options }) => {
     ) {
       throw new CoverageError(
         "filingUnit.alabamaHeadOfFamilyQualifyingPerson",
-        "Alabama Head of Family requires the qualifying person's specific relationship and home-maintenance facts",
+        "Alabama needs the dependent's relationship to the taxpayer to determine the dependent exemption",
       );
     }
     return person.relationship !== "foster-child";
