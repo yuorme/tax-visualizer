@@ -40,7 +40,7 @@ income-tax refund and still applies to an already-net property bill; no deferred
 `tests/us/p6c-sa/inputs/imports.json` pins PR #445 commit
 `e5c15f62c23d13b2a32b29edd7386f59c5392011`, each original
 `data/us/2026/south-atlantic/{DE,FL,GA,MD,NC,SC,VA,WV}.yaml` path, original file hash and selected semantic hash.
-The projection includes income/housing credits, DE/VA schedules, VA base data and MD's owner effective rate.
+The projection includes income/housing credits, DE/VA schedules, VA base data and MD's owner rate and monthly rent.
 Deferred inventories exercise the production launch-scope gate. Unused contract fields are explicit missing
 scaffolding. Federal wage/EITC inputs reuse the pilot's entire federal fixture, pinned to original
 `data/us/2026/federal.yaml` at `d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97`.
@@ -94,6 +94,7 @@ Social Security card requirement. A qualifying SSN child or an older applicant d
 A supplied subsidy disqualifies the under-60 family route. For an older subsidized renter, the actual subsidy and
 taxable-property details cannot be recovered: a positive result is **incomplete**, with a specific coverage reason.
 Actual qualifying rent can establish a zero. An ACS estimate alone cannot resolve a subsidized older applicant's claim.
+For an ordinary unsubsidized household, a zero from the ACS rent estimate is complete and carries its survey evidence.
 The disabled-adult rental route is outside the launch household contract. A supplied zero/nonpositive owner value
 also reports incomplete when an assessment share is needed; it is not converted to a guessed assessment.
 
@@ -380,6 +381,42 @@ evidence, and the active and deferred inventories across the eight states. The S
 rejected a gross-wage substitution ($140 versus $109). MD owner proration and the renter documentation check
 had related rounding and proxy issues, now covered. The collector checklist above includes the GA program and
 each required MD and WV threshold. All changes fit within #466's regional ownership.
+
+## Round-3 corrections
+
+All three findings concern Maryland's 2026 housing credits. Seven new cases in `round3-golden.json` assert the award
+and net tax, adding 14 results. Each case isolates one refundable credit against zero starting liability.
+The 190 earlier cases retain their original inputs and 405 results because none exercised the reported errors.
+One targeted test had asserted incomplete coverage for an unsubsidized renter with a zero ACS estimate. It now
+requires a complete zero. [Round-3 review](https://github.com/yuorme/tax-visualizer/pull/487#issuecomment-7370315480)
+
+**Unsubsidized rent estimate.** Two adults and three prior-year resident children with $37,500 of wages fall below
+the five-person Chart 2 limit of $37,650. Maryland's 2025 ACS median monthly gross rent is $1,822
+(B25064, geography 0400000US24). Six qualifying months give $10,932 rent and $1,639.80 assumed property tax.
+The contribution is `4,000 × 2.5% + 29,500 × 5.5% = 1,722.50`. The award is zero even if all three ITIN-only
+children could document eligibility. The test resolves the collector's monthly default through both production
+resolvers and checks its source on the credit. An older subsidized renter still needs actual rent for a rent-based zero.
+[RTC-1, p. 3](https://dat.maryland.gov/SDAT%20Forms/2026%20Renters%E2%80%99%20Tax%20Credit%20Application%20RTC-1%20Form.pdf#page=3),
+[ACS B25064](https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25064.dat)
+
+**Owner assessment and income.** The eligible share of a $700,000 assessment is $300,000 / $700,000, or 3/7.
+A $68.60 gross bill therefore yields $29.40 of eligible tax. At $8,710 income, the contribution is
+`710 × 4% = 28.40`, leaving exactly the $1 minimum. Joint wages of $4,300.11 and $4,409.90 raise the contribution
+to $28.4004 and put the excess below the minimum. At $8,708.75 income and a $69.65 bill, the excess is
+`29.85 − 28.35 = 1.50`, which rounds to $2. The owner income gate also uses combined gross wages, so $60,000.01
+exceeds the $60,000 cap. [Tax–Property §9-104(a)(14), (g), (j)](https://mgaleg.maryland.gov/2026RS/Statute_Web/gtp/9-104.pdf)
+
+**Renter income.** At $11,010.49 income and $1,777.01 annual qualifying rent, the exact excess is
+`266.5515 − (100 + 3,010.49 × 5.5%) = 0.97455`. Section 9-102(i) therefore gives zero. The same wage precision
+applies to Chart 2. A parent and child with $21,149.99 of wages fall below its $21,150 limit. On $12,000 rent,
+their excess is `1,800 − (100 + 13,149.99 × 5.5%) = 976.75055`, giving $977.
+[Tax–Property §9-102(a), (h), (i)](https://mgaleg.maryland.gov/2026RS/Statute_Web/gtp/9-102.pdf),
+[RTC-1, Chart 2](https://dat.maryland.gov/SDAT%20Forms/2026%20Renters%E2%80%99%20Tax%20Credit%20Application%20RTC-1%20Form.pdf#page=3)
+
+The regional audit traced gross-wage rounding, assessment proration, minimum comparisons and eligibility gaps.
+Only Maryland uses these household housing worksheets or ACS rent for a credit. WV HEPTC uses whole-dollar
+return lines and tests the refund after the liability offset. The other states' credits use return amounts or
+verified ordinary zeros. No collector policy values changed. The monthly rent and evidence come from the existing pin.
 
 ## Deferred program inventory
 

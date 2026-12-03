@@ -11,6 +11,7 @@ import type {
   Unit,
 } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
+import { createHouseholdDefaultsResolver, resolveJurisdictionInputs } from "../../../src/us/engine/defaults/resolve.ts";
 import { calculateWageBases } from "../../../src/us/engine/federal/index.ts";
 import { type CreditInput, createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 
@@ -56,6 +57,7 @@ export interface Fixture {
   tenure?: "owner" | "renter";
   months?: number;
   annualRent?: number;
+  useDefaultRent?: boolean;
   ownerTax?: number;
   homeValue?: number;
   federalEitc?: number;
@@ -82,7 +84,8 @@ export function input(fixture: Fixture): CreditInput {
     residenceAndWork: "full-year-same-jurisdiction",
     employment: "ordinary-covered-private-sector",
     tenure: fixture.tenure ?? "owner",
-    household: {},
+    housingSubsidyStatus: fixture.subsidy,
+    household: { qualifyingRentMonths: fixture.months },
     filingUnit: {
       filingStatus: status,
       eligibleForFilingStatus: true,
@@ -111,23 +114,25 @@ export function input(fixture: Fixture): CreditInput {
     },
   });
   const workers = complete(calculateWageBases(scenario, data.federal));
-  const quantities: SharedHouseholdQuantities = {
-    tenure: scenario.tenure,
-    housingSubsidyStatus: fixture.subsidy ?? "unsubsidized",
-    premiumPayer: { workerId: "adult-0", origin: "User-entered" },
-    annualTaxableSpending: entry(0, "USD/year"),
-    homeValue: entry(fixture.homeValue ?? 80000, "USD"),
-    monthlyQualifyingRent: entry((fixture.annualRent ?? 0) / (fixture.months ?? 12), "USD/month"),
-    qualifyingRentMonths: entry(fixture.months ?? 12, "months"),
-    rentBasis: "actual-qualifying-rent",
-    annualMiles: entry(0, "miles/year"),
-    litresPer100Km: entry(0, "L/100km"),
-    annualGasolineUsGallons: { status: "complete", value: 0 },
-    annualMortgageInterest: entry(0, "USD/year"),
-    annualCharitableGifts: entry(0, "USD/year"),
-    annualUnreimbursedMedical: entry(0, "USD/year"),
-    workers: { status: "complete", value: workers },
-  };
+  const quantities: SharedHouseholdQuantities = fixture.useDefaultRent
+    ? createHouseholdDefaultsResolver(calculateWageBases)(scenario, data)
+    : {
+        tenure: scenario.tenure,
+        housingSubsidyStatus: fixture.subsidy ?? "unsubsidized",
+        premiumPayer: { workerId: "adult-0", origin: "User-entered" },
+        annualTaxableSpending: entry(0, "USD/year"),
+        homeValue: entry(fixture.homeValue ?? 80000, "USD"),
+        monthlyQualifyingRent: entry((fixture.annualRent ?? 0) / (fixture.months ?? 12), "USD/month"),
+        qualifyingRentMonths: entry(fixture.months ?? 12, "months"),
+        rentBasis: "actual-qualifying-rent",
+        annualMiles: entry(0, "miles/year"),
+        litresPer100Km: entry(0, "L/100km"),
+        annualGasolineUsGallons: { status: "complete", value: 0 },
+        annualMortgageInterest: entry(0, "USD/year"),
+        annualCharitableGifts: entry(0, "USD/year"),
+        annualUnreimbursedMedical: entry(0, "USD/year"),
+        workers: { status: "complete", value: workers },
+      };
   const original = data.jurisdictions.find(j => j.jurisdiction === fixture.jurisdiction);
   assert.ok(original);
   const jurisdiction = structuredClone(original);
@@ -169,14 +174,16 @@ export function input(fixture: Fixture): CreditInput {
       federal: fixture.election === "itemized" ? "itemized-income-tax" : "standard",
       state: fixture.election ?? "standard",
     },
-    jurisdictionInputs: {
-      combinedSalesPercent: entry(0, "percent"),
-      countyEffectivePercentOfGross: entry(0, "percent"),
-      cityEffectivePercentOfGross: entry(0, "percent"),
-      annualOwnerTax: entry(fixture.ownerTax ?? 0, "USD/year"),
-      propertyReliefAlreadyIncluded: fixture.reliefIncluded ?? true,
-      annualQualifyingRent: entry(fixture.annualRent ?? 0, "USD/year"),
-    },
+    jurisdictionInputs: fixture.useDefaultRent
+      ? resolveJurisdictionInputs({ scenario, quantities, data: jurisdiction })
+      : {
+          combinedSalesPercent: entry(0, "percent"),
+          countyEffectivePercentOfGross: entry(0, "percent"),
+          cityEffectivePercentOfGross: entry(0, "percent"),
+          annualOwnerTax: entry(fixture.ownerTax ?? 0, "USD/year"),
+          propertyReliefAlreadyIncluded: fixture.reliefIncluded ?? true,
+          annualQualifyingRent: entry(fixture.annualRent ?? 0, "USD/year"),
+        },
     base: {
       unitId: "return",
       adultIds:

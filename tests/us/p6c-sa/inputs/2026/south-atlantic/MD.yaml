@@ -929,9 +929,16 @@ housing:
     reason: Outside this P6c credit fixture
     unit: USD
   monthlyGrossRent:
-    status: missing
-    reason: Outside this P6c credit fixture
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
     unit: USD/month
+    value: 1822
 driving:
   milesPerDriver:
     status: missing

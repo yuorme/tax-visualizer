@@ -1,6 +1,5 @@
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { earnedIncomeCredit } from "../../../../federal/tables.ts";
-import { round } from "../../../schedules/parameters.ts";
 import {
   amount,
   CoverageError,
@@ -14,7 +13,8 @@ import {
   resolvedEvidence,
 } from "../../shared.ts";
 import type { CreditDefinition, CreditEnvironment } from "../../types.ts";
-import { assumption, contribution, dependents, familySize, housingIncome, poverty } from "./common.ts";
+import { assumption, dependents, familySize, poverty } from "./common.ts";
+import { contribution, decimal, housingAward, housingIncome } from "./maryland-housing.ts";
 
 function federalReference({ input, federalData }: CreditEnvironment): number {
   const childless = !qualifyingChildren(input).length;
@@ -130,12 +130,6 @@ export const child: CreditDefinition = {
   },
 };
 
-// Test the unrounded excess against the minimum. Correct only floating-point error in the subtraction.
-function housingAward(eligibleTax: number, requiredContribution: number, minimum: number): number {
-  const excess = eligibleTax - requiredContribution + Number.EPSILON * Math.max(eligibleTax, requiredContribution);
-  return excess < minimum ? 0 : round(excess);
-}
-
 export const owner: CreditDefinition = {
   order: 130,
   scope: "filing-unit",
@@ -148,10 +142,10 @@ export const owner: CreditDefinition = {
       return { amount: 0, evidence: resolvedEvidence(bill) };
     const { params } = program;
     const income = housingIncome(input);
-    if (income > number(params, "household-income-cap", "USD/year")) return { amount: 0 };
-    const grossTax = amount(bill, "jurisdictionInputs.annualOwnerTax");
+    if (income.compare(decimal(number(params, "household-income-cap", "USD/year"))) > 0n) return { amount: 0 };
+    const grossTax = decimal(amount(bill, "jurisdictionInputs.annualOwnerTax"));
     const requiredContribution = contribution(params, income);
-    const minimum = number(params, "minimum-credit", "USD/year");
+    const minimum = decimal(number(params, "minimum-credit", "USD/year"));
     // Even an entirely eligible assessment cannot increase the credit beyond this amount.
     if (housingAward(grossTax, requiredContribution, minimum) === 0) return { amount: 0 };
     const value = amount(input.quantities.homeValue, "quantities.homeValue");
@@ -160,7 +154,7 @@ export const owner: CreditDefinition = {
         "quantities.homeValue",
         "A positive home value is required to estimate the eligible assessment share",
       );
-    const eligibleTax = grossTax * Math.min(1, number(params, "taxed-assessment-cap", "USD/year") / value);
+    const eligibleTax = grossTax.scaleBy(Math.min(value, number(params, "taxed-assessment-cap", "USD/year")), value);
     return {
       amount: housingAward(eligibleTax, requiredContribution, minimum),
       evidence: [
@@ -193,39 +187,38 @@ export const renter: CreditDefinition = {
         d.monthsInHome > 0,
     );
     const income = housingIncome(input);
-    if (
-      !older &&
-      (!residentChildren.length ||
-        income >=
-          number(params, "income-first-person", "USD/year") +
-            (input.filingUnit.adults.length + priorResidents.length - 1) *
-              number(params, "income-additional-person", "USD/year"))
-    )
-      return { amount: 0 };
+    if (!older) {
+      if (!residentChildren.length) return { amount: 0 };
+      const householdSize = input.filingUnit.adults.length + priorResidents.length;
+      const incomeLimit =
+        number(params, "income-first-person", "USD/year") +
+        (householdSize - 1) * number(params, "income-additional-person", "USD/year");
+      if (income.compare(decimal(incomeLimit)) >= 0n) return { amount: 0 };
+    }
     const months = input.quantities.qualifyingRentMonths;
     if (months.status === "available" && months.value < number(params, "minimum-rental-months", "months"))
       return { amount: 0 };
     const rent = amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent");
     const award = housingAward(
-      (rent * number(params, "rent-property-tax-percent", "percent")) / 100,
+      decimal(rent).scaleBy(number(params, "rent-property-tax-percent", "percent"), 100),
       contribution(params, income),
-      number(params, "minimum-credit", "USD/year"),
+      decimal(number(params, "minimum-credit", "USD/year")),
     );
-    if (award === 0 && input.quantities.rentBasis === "actual-qualifying-rent") return { amount: 0 };
-    if (months.status !== "available") throw new CoverageError("quantities.qualifyingRentMonths", months.reason);
-    if (subsidized)
+    if (award > 0 && months.status !== "available")
+      throw new CoverageError("quantities.qualifyingRentMonths", months.reason);
+    if (subsidized && (award > 0 || input.quantities.rentBasis !== "actual-qualifying-rent"))
       throw new CoverageError(
         "quantities.housingSubsidyStatus",
         "An older subsidized renter needs actual occupancy rent and taxable-property eligibility to establish the credit",
       );
-    if (!older && !residentChildren.some(d => d.eligibleSsn))
+    if (award > 0 && !older && !residentChildren.some(d => d.eligibleSsn))
       throw new CoverageError(
         "filingUnit.dependents.eligibleSsn",
         "RTC-1 requires a child's Social Security card; eligibility using only ITIN documentation is unverified",
       );
     // No subsidy amount exists for an older renter; use the documented ordinary unsubsidized assumption if unknown.
     return {
-      amount: Math.min(award, number(params, "maximum", "USD/year")),
+      amount: award === 0 ? 0 : Math.min(award, number(params, "maximum", "USD/year")),
       evidence: [
         ...resolvedEvidence(input.jurisdictionInputs.annualQualifyingRent, input.quantities.qualifyingRentMonths),
         ...assumption(

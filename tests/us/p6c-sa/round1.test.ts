@@ -7,7 +7,7 @@ import { resolveJurisdictionInputs } from "../../../src/us/engine/defaults/resol
 import { renter } from "../../../src/us/engine/state/credits/regions/sa/maryland.ts";
 import { calculate, complete, type Fixture, input, near } from "./helpers.ts";
 
-const cases = ["round1-golden.json", "round2-golden.json"].flatMap(file => {
+const cases = ["round1-golden.json", "round2-golden.json", "round3-golden.json"].flatMap(file => {
   const golden: { cases: Fixture[] } = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, file), "utf8"));
   return golden.cases;
 });
@@ -15,12 +15,19 @@ const cases = ["round1-golden.json", "round2-golden.json"].flatMap(file => {
 for (const c of cases)
   test(`independent regional regression: ${c.id}`, () => {
     const value = input(c);
+    if (c.useDefaultRent) {
+      assert.equal(value.quantities.rentBasis, "acs-gross-rent-proxy");
+      const rent = value.jurisdictionInputs.annualQualifyingRent;
+      assert.ok(rent.status === "available" && rent.origin === "Default");
+      assert.equal(rent.value, c.annualRent);
+    }
     const result = complete(calculate(value));
     const all = [...result.nonrefundableCredits, ...result.refundableCredits];
     for (const [id, expected] of Object.entries(c.expected)) {
       const credit = all.find(p => p.programId === id);
       assert.ok(credit, id);
       near(credit.amount, expected, `${c.id}: ${id}`);
+      if (c.useDefaultRent) assert.ok(credit.evidence.sources.includes("p4-sa-acs-housing"));
     }
     for (const credit of all) if (credit.amount !== 0) assert.ok(credit.programId in c.expected, credit.programId);
     near(result.netIncomeTax, c.net, c.id);
@@ -50,7 +57,7 @@ test("MD under-60 child documentation is a gap only when an ITIN-only child is n
   const zero = input({ ...c, annualRent: 0, childEligibleSsns: [false, false] });
   assert.equal(calculate(zero).status, "complete");
   zero.quantities.rentBasis = "acs-gross-rent-proxy";
-  assert.equal(calculate(zero).status, "incomplete");
+  assert.equal(complete(calculate(zero)).refundableCredits[0].amount, 0);
 });
 
 test("MD ACS gross-rent estimates disclose the possible utility component", () => {

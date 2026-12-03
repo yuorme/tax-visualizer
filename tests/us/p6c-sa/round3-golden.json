@@ -1,0 +1,111 @@
+{
+  "year": 2026,
+  "expectations": "Maryland statutes and RTC-1 calculations in the round-3 section of docs/verification/2026/us/p6c-sa.md.",
+  "cases": [
+    {
+      "id": "md-renter-acs-zero-itin-family",
+      "jurisdiction": "US-MD",
+      "programs": ["md-renters-credit-v1"],
+      "tenure": "renter",
+      "income": 37500,
+      "status": "married-filing-jointly",
+      "childAges": [4, 7, 11],
+      "childEligibleSsns": [false, false, false],
+      "useDefaultRent": true,
+      "annualRent": 10932,
+      "months": 6,
+      "subsidy": "unsubsidized",
+      "tax": 0,
+      "expected": {
+        "md-renters-credit": 0
+      },
+      "net": 0
+    },
+    {
+      "id": "md-owner-three-sevenths-minimum",
+      "jurisdiction": "US-MD",
+      "programs": ["md-homeowners-credit-v1"],
+      "income": 8710,
+      "ownerTax": 68.6,
+      "homeValue": 700000,
+      "reliefIncluded": false,
+      "tax": 0,
+      "expected": {
+        "md-homeowners-credit": 1
+      },
+      "net": -1
+    },
+    {
+      "id": "md-owner-three-sevenths-fractional-wages",
+      "jurisdiction": "US-MD",
+      "programs": ["md-homeowners-credit-v1"],
+      "income": 8710.01,
+      "status": "married-filing-jointly",
+      "wages": [4300.11, 4409.9],
+      "ownerTax": 68.6,
+      "homeValue": 700000,
+      "reliefIncluded": false,
+      "tax": 0,
+      "expected": {
+        "md-homeowners-credit": 0
+      },
+      "net": 0
+    },
+    {
+      "id": "md-owner-three-sevenths-half-dollar",
+      "jurisdiction": "US-MD",
+      "programs": ["md-homeowners-credit-v1"],
+      "income": 8708.75,
+      "ownerTax": 69.65,
+      "homeValue": 700000,
+      "reliefIncluded": false,
+      "tax": 0,
+      "expected": {
+        "md-homeowners-credit": 2
+      },
+      "net": -2
+    },
+    {
+      "id": "md-owner-one-cent-over-income-cap",
+      "jurisdiction": "US-MD",
+      "programs": ["md-homeowners-credit-v1"],
+      "income": 60000.01,
+      "ownerTax": 10000,
+      "homeValue": 200000,
+      "reliefIncluded": false,
+      "tax": 0,
+      "expected": {
+        "md-homeowners-credit": 0
+      },
+      "net": 0
+    },
+    {
+      "id": "md-renter-fractional-wages-below-minimum",
+      "jurisdiction": "US-MD",
+      "programs": ["md-renters-credit-v1"],
+      "tenure": "renter",
+      "income": 11010.49,
+      "adultAge": 61,
+      "annualRent": 1777.01,
+      "tax": 0,
+      "expected": {
+        "md-renters-credit": 0
+      },
+      "net": 0
+    },
+    {
+      "id": "md-renter-just-under-chart-two-limit",
+      "jurisdiction": "US-MD",
+      "programs": ["md-renters-credit-v1"],
+      "tenure": "renter",
+      "income": 21149.99,
+      "childAges": [7],
+      "annualRent": 12000,
+      "tax": 0,
+      "expected": {
+        "md-renters-credit": 977
+      },
+      "net": -977
+    }
+  ]
+}
