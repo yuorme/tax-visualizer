@@ -2,9 +2,16 @@ import type { CreditInput, CreditRegistry } from "../../types.ts";
 import { familyCredits } from "./family.ts";
 import { housingCredits } from "./housing.ts";
 import { incomeCredits } from "./income.ts";
+import { wisconsinCredits } from "./wisconsin.ts";
 import { worksheetCredits } from "./worksheets.ts";
 
-export const credits: CreditRegistry = { ...incomeCredits, ...familyCredits, ...housingCredits, ...worksheetCredits };
+export const credits: CreditRegistry = {
+  ...incomeCredits,
+  ...familyCredits,
+  ...housingCredits,
+  ...worksheetCredits,
+  ...wisconsinCredits,
+};
 
 export const jurisdictions: readonly CreditInput["data"]["jurisdiction"][] = [
   "US-IA",
@@ -18,6 +25,7 @@ export const jurisdictions: readonly CreditInput["data"]["jurisdiction"][] = [
   "US-NE",
   "US-OH",
   "US-SD",
+  "US-WI",
 ];
 
 /** P8b should expose this regional coverage copy alongside the common P6c assumptions. */
@@ -31,10 +39,12 @@ export const midwestCreditCoverage = {
     "Owner bills are steady-state qualifying paid-tax proxies. Michigan taxable value is the collected conservative market-value fraction; a long-term owner's capped taxable value can be lower, excluding the entire projected homestead credit.",
     "Nebraska's community-college share defaults to the collected estimated zero because the total bill does not identify eligible levies; this is not a statutory zero credit.",
     "Charitable gifts are eligible current-year cash gifts, with no carryovers or special limitations.",
+    "Wisconsin renters are assumed to have heat included. At $6,000 tenant-paid rent the school credit is $145 with heat included and $182 with heat billed separately. Schedule H uses the same heat assumption.",
+    "Wisconsin Schedule H counts qualifying newborns from birth. Other short stays assume no current-year death, adoption, placement for adoption or new stepchild relationship. Residence months include temporary absences.",
   ],
   limits: [
     "Dependent-care and explicitly deferred narrow-population entries remain inventory only under #425.",
-    "Wisconsin credits and their collector corrections are tracked in #494.",
+    "Wisconsin Schedule I uses projected indexed Pease thresholds and the prior Wisconsin allocation worksheet pending publication of the 2026 supplemental instructions.",
     "Minnesota homeowners file the Homestead Credit Refund separately on Form M1PR. The estimate excludes that refund.",
     "Missouri joint returns with positive federal EITC report a WFTC coverage gap pending combined-liability settlement in #485.",
     "Federal married-separate filing and spouse separation/household histories are outside the launch household contract.",

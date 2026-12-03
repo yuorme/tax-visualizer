@@ -91,8 +91,8 @@ test("credit projections reconcile with the collector after reversing declared s
 
 test("all Midwest programs have registered rules or an explicit collector scope exclusion", () => {
   assert.equal(data.jurisdictions.length, 11);
-  assert.ok(!jurisdictions.includes("US-WI"));
-  assert.ok(midwestCreditCoverage.limits.some(limit => limit.includes("#494")));
+  assert.ok(jurisdictions.includes("US-WI"));
+  assert.ok(stateCreditCoverage.jurisdictions.includes("US-WI"));
   assert.ok(midwestCreditCoverage.limits.some(limit => limit.includes("M1PR")));
   let deferred = 0;
   for (const state of data.jurisdictions) {
