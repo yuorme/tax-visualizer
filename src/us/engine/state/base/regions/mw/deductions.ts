@@ -22,7 +22,7 @@ export const kansas: StateBaseFormula = context => {
     input.elections.state === "standard"
       ? standard
       : mortgage(input) +
-        propertyTax(input) +
+        Math.round(propertyTax(input)) +
         cashGifts(context, true) +
         medicalDeduction(input, agi, number(p, "medical-floor", "fraction"));
   const exemptions =
@@ -58,7 +58,7 @@ export const minnesota: StateBaseFormula = context => {
     deduction = limited(
       medical +
         mortgage(input) +
-        Math.min(propertyTax(input), number(item, "property-tax-cap", "USD/year")) +
+        Math.min(Math.round(propertyTax(input)), number(item, "property-tax-cap", "USD/year")) +
         excess(cashGifts(context, false), Math.round(agi * number(item, "charity-agi-floor", "fraction"))),
       medical,
     );
@@ -95,7 +95,7 @@ export const nebraska: StateBaseFormula = context => {
   const itemized = Math.max(
     0,
     Math.round(federalLines(input).deduction) -
-      (input.elections.federal === "itemized-income-tax" ? incomeTaxPayment(context) : 0),
+      (input.elections.federal === "itemized-income-tax" ? Math.round(incomeTaxPayment(context)) : 0),
   );
   return [
     base(

@@ -23,8 +23,7 @@ export function income({ input, program }: BaseRuleContext) {
   return conformWages(input, { section125: true, traditional401k: true, roth401k: false });
 }
 
-export const propertyTax = (input: StateBaseInput) =>
-  Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "annualOwnerTax"));
+export const propertyTax = (input: StateBaseInput) => amount(input.jurisdictionInputs.annualOwnerTax, "annualOwnerTax");
 export const mortgage = (input: StateBaseInput) =>
   Math.round(amount(input.quantities.annualMortgageInterest, "annualMortgageInterest"));
 export const gifts = (input: StateBaseInput) =>
@@ -67,7 +66,7 @@ export function largerElection(context: BaseRuleContext, standard: number, itemi
 }
 
 export function incomeTaxPayment(context: BaseRuleContext) {
-  const paid = Math.round(finiteAmount(context.options.itemizedIncomeOrSalesTax ?? 0, "itemizedIncomeOrSalesTax"));
+  const paid = finiteAmount(context.options.itemizedIncomeOrSalesTax ?? 0, "itemizedIncomeOrSalesTax");
   // P5 deliberately excludes income-tax SALT from its preliminary deduction; there is none to remove.
   return context.input.pass === "preliminary" ? 0 : paid;
 }

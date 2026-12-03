@@ -57,8 +57,10 @@ const calculate: StateBaseRuleWithCandidates["calculate"] = context => {
       medicare += line.amount;
     }
     const federal = federalLines(input);
-    const paid = input.elections.federal === "itemized-income-tax" ? incomeTaxPayment(context) : 0;
-    const taxes = paid + propertyTax(input);
+    const incomeTax = input.elections.federal === "itemized-income-tax" ? incomeTaxPayment(context) : 0;
+    // MO-A worksheet lines 1 and 2 transfer Schedule A lines 5d (total taxes) and 5a (income tax) separately.
+    const taxes = Math.round(incomeTax + propertyTax(input));
+    const paid = Math.round(incomeTax);
     const cityEarnings =
       paid > 0
         ? roundShare(

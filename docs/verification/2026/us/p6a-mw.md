@@ -235,7 +235,8 @@ taxable-income fields across three Missouri cases and added 25 separate cases wi
 and adds nine separate cases with 63 asserted fields in `round3-golden.json`. All original inputs and other
 expectations are preserved. Round 4 adds 11 cases with 90 fields in `round4-golden.json`. Round 5 adds three
 cases with 21 fields in `round5-golden.json`. Round 6 adds five Missouri cases with 35 fields in
-`round6-golden.json`, bringing the total to 207 cases and 1,624 fields.
+`round6-golden.json`. Round 7 adds five cases with 35 fields in `round7-golden.json`,
+bringing the total to 212 cases and 1,659 fields.
 Counts by jurisdiction are in the PR.
 Multi-rule cases above independently
 combine federal SALT/§68, MO FICA/allocation, KS/MN itemized components, or WI premium/table order.
@@ -508,8 +509,8 @@ tax subtraction. Round 5 preserves all 199 earlier cases and adds the following 
 
 MO-A Part 2 uses Schedule A line 5e as a whole-dollar entry on worksheet line 6. Line 7 multiplies that entry by
 the whole percent on line 5 and rounds the product. The same whole-dollar convention applies when comparing MAGI
-with the federal worksheet threshold. The other trigger compares the sum of the entered income and property taxes
-with the SALT cap. Both payments already round to dollars, as does the city earnings tax used in the numerator.
+with the federal worksheet threshold. The other trigger compares the whole-dollar Schedule A line 5d total with
+the SALT cap. Round 7 below covers the transfer when both payments include cents.
 [2026 draft MO-A, page 2](https://dor.mo.gov/software-vendors/early-release-forms/documents/EarlyReleaseMO-A.pdf#page=2)
 and [MO-1040 rounding instructions, page 4](https://dor.mo.gov/forms/MO-1040%20Instructions_2025.pdf#page=4).
 
@@ -536,3 +537,39 @@ The worksheet removes 50% of $20,040 = $10,020, giving a $61,527 deduction and $
 
 All five cases run through the direct and candidate APIs. The prior code failed the three fractional line 6
 cases and the $505,000.49 trigger case. The 202 earlier cases required no expectation changes.
+
+## Round 7 worksheet entries
+
+Each case uses a single filer with wages as the only income. The five cases add 35 assertions across the
+direct and candidate APIs. The 207 earlier cases and their 1,624 asserted fields match `dad11104` byte for byte.
+
+- **Missouri Social Security.** MO-A Part 2 lines 2 and 3 take each spouse's Social Security separately.
+  At $100,010 wages the filer's entry is 6.2% × $100,010 = $6,200.62 → $6,201. Medicare is
+  1.45% × $100,010 = $1,450.145 → $1,450. Federal itemization totals $5,000 income tax, $10,000 property tax
+  and $20,000 interest. Removing the $5,000 directly gives $35,000 + $6,201 + $1,450 − $5,000 = $37,651,
+  leaving $62,359 taxable. Rounding Social Security down gives $37,650.
+  [2026 draft MO-A, Part 2](https://dor.mo.gov/software-vendors/early-release-forms/documents/EarlyReleaseMO-A.pdf#page=2)
+  and [IRS Publication 15, section 7](https://www.irs.gov/publications/p15).
+- **Ohio medical subtraction.** On the page 50 worksheet, line 7 is 7.5% × $100,010 = $7,500.75 → $7,501.
+  Line 8 allows $10,000 − $7,501 = $2,499. Ohio AGI is $97,511, so the page 20 exemption of $1,900
+  leaves $95,611 taxable. Rounding line 7 down increases the subtraction to $2,500.
+  [2026 draft Ohio IT 1040 instructions](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf#page=50).
+- **Kansas and Minnesota medical deductions.** Both filers have $100,004 AGI, $20,000 medical expenses,
+  $10,000 interest and $5,000 property tax. Kansas Schedule A line 3 is 7.5% × $100,004 = $7,500.30 → $7,500.
+  The $12,500 eligible medical expense brings the deduction to $27,500. The $9,160 single exemption leaves
+  $63,344 taxable. Minnesota M1SA line 3 is 10% × $100,004 = $10,000.40 → $10,000. The $10,000 eligible
+  medical expense brings the deduction to $25,000, leaving $75,004 taxable. Rounding the shared floor upward
+  reduces each deduction by $1.
+  [Kansas Schedule A](https://www.ksrevenue.gov/pdf/scha25.pdf),
+  [Kansas exemption notice](https://www.ksrevenue.gov/taxnotices/notice24-08.pdf#page=2)
+  and [2026 Minnesota M1SA](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1sa-26_0.pdf#page=1).
+- **Missouri income-tax worksheet.** At $500,000 wages, worksheet line 1 transfers Schedule A line 5d as
+  $30,250.40 + $19,750.40 = $50,000.80 → $50,001. Line 2 transfers $30,250 and city earnings tax is zero.
+  The share on line 5 is 100 × 30,250 / 50,001 = 60.4988% → 60%. Line 7 removes 60% × $40,400 = $24,240.
+  Federal itemization is $70,000 interest + $40,400 SALT = $110,400. Social Security is 6.2% × $184,500 =
+  $11,439. Medicare is 1.45% × $500,000 + 0.9% × $300,000 = $9,950. The Missouri deduction is
+  $110,400 + $11,439 + $9,950 − $24,240 = $107,549, leaving $392,451 taxable. Rounding each payment first
+  makes line 1 $50,000, raises the share to 61% at the exact 60.5% tie and lowers the deduction to $107,145.
+  [2026 draft MO-A worksheet](https://dor.mo.gov/software-vendors/early-release-forms/documents/EarlyReleaseMO-A.pdf#page=2),
+  [IRS whole-dollar rounding](https://www.irs.gov/instructions/i1040gi#en_US_2025_publink1000201066)
+  and [IRS 2026 SALT correction](https://www.irs.gov/forms-pubs/correction-to-state-and-local-income-tax-deduction-amount-in-the-2026-form-1040-es).
