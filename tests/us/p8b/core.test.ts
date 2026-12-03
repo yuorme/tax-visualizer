@@ -77,6 +77,9 @@ const columns = [
   joined("NY", "northeast", ""),
   joined("DC", "south-atlantic", ""),
   joined("IA", "midwest", "-mw"),
+  joined("MS", "south-central", "-sc"),
+  joined("NE", "midwest", "-mw"),
+  joined("OK", "south-central", "-sc"),
   joined("AL", "south-central", "-sc"),
 ];
 
@@ -141,9 +144,34 @@ for (const c of cases)
     assert.equal(election.stateReturn.bases[0].returnLines.propertyTaxCreditElected, c.propertyCreditElected);
     assert.equal(complete(result.healthCost).annualEmployeePremium, c.premium ?? 0);
     if (c.home === "US-AL") assert.equal(election.stateReturn.bases[0].federalTaxSubtraction, 22404);
+    if (c.home === "US-OK") assert.equal(election.stateReturn.bases[0].returnLines.excludedIncomeOrSalesTax, 10000);
+    if (c.home === "US-NE") near(election.federal.additionalLines.section68Reduction, (9400 * 2) / 37);
     if (c.stateCharity !== undefined)
       assert.equal(election.stateReturn.bases[0].returnLines.charityDeduction, c.stateCharity);
   });
+
+test("DC and MS prune equivalent spouse allocations before pricing federal returns", () => {
+  for (const home of ["US-DC", "US-MS"]) {
+    const c = cases.find(c => c.home === home && c.secondWages !== undefined);
+    assert.ok(c);
+    const { data, scenario } = setup(c);
+    const national = structuredClone(data.federal);
+    assert.equal(national.incomeTax.status, "available");
+    const amt = national.incomeTax.programs.find(program => program.program === "us-federal-amt-v1");
+    assert.ok(amt);
+    // Every P5 return reads this AMT parameter. Count work independently of host speed.
+    const boundary = amt.params["upper-rate-start"];
+    let calls = 0;
+    Object.defineProperty(amt.params, "upper-rate-start", {
+      get() {
+        assert.ok(++calls < 2000, `${home} priced at least 2,000 federal returns`);
+        return boundary;
+      },
+    });
+    near(complete(calculateHousehold(scenario, { ...data, federal: national }).results[0].incomeTax).score, c.score);
+    assert.ok(calls > 0);
+  }
+});
 
 test("TX actual-expense default, explicit zero, clearing and home-only application", () => {
   const { scenario } = setup(cases[0]);
@@ -156,6 +184,14 @@ test("TX actual-expense default, explicit zero, clearing and home-only applicati
   assert.equal(deduction.value, 4000);
   assert.equal(deduction.evidence.estimated, true);
   assert.match(deduction.evidence.derivation ?? "", /sales tax/);
+  assert.match(deduction.evidence.derivation ?? "", /understate.*optional table/);
+  assert.deepEqual(
+    tx.tax.lines.filter(line => line.category === "income").map(line => [line.id, line.status]),
+    [
+      ["federal-income", "estimated"],
+      ["state-income", "estimated"],
+    ],
+  );
   near(complete(tx.incomeTax).score, 24038);
   assert.equal(tx.tax.netYearlyTax, 39513);
   const override = { home: scenario.home, year: scenario.year, eligibleGeneralSalesTax: 0 };
@@ -191,4 +227,16 @@ test("a missing legal route prevents election selection and preserves known payr
   assert.equal(bar.tax.netYearlyTax, null);
   assert.equal(bar.tax.eligibleForRanking, false);
   assert.equal(bar.tax.knownTaxSubtotal, 11475);
+});
+
+test("unresolved local income prevents income election scoring", () => {
+  const { scenario } = setup(cases[0]);
+  delete scenario.homeOverrides?.cityEffectivePercentOfGross;
+  const [bar] = calculateHousehold(
+    scenario,
+    year({ ...texas, localIncome: { status: "missing", reason: "Local rate unavailable" } }),
+  ).results;
+  assert.equal(bar.incomeTax.status, "incomplete");
+  assert.ok(bar.incomeTax.gaps.some(gap => gap.path === "city-income"));
+  assert.equal(bar.tax.eligibleForRanking, false);
 });

@@ -45,7 +45,8 @@ function salesDeduction(sales: TaxLine, year: UsScenario["year"], actual?: numbe
       basis: "derived",
       estimated: true,
       derivation:
-        "Estimated Schedule A actual expenses equal modeled state and local general sales tax on shared taxable spending.",
+        "Modeled state and local sales tax on shared taxable spending estimates Schedule A actual expenses. " +
+        "The default can understate the deduction when the IRS optional table allows more.",
     },
   };
 }
