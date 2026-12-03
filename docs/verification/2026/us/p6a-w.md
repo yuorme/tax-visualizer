@@ -988,14 +988,11 @@ no addbacks. Line 7 rounds $725 / $5,000 = 0.145 to 0.15 on standard and $1,725 
 on itemized. At $1,050 per child, line 9 gives $157.50 and $367.50 respectively.
 [Corrected Kids worksheet][or363-kids] · [2026 credit figures][or363-report]
 
-**Open Kids Credit rounding question.** The project's existing convention rounds line 9 to $158 or $368
-before subtracting from $1,050. Switching from itemized to standard gives **$682 → $892** under that convention.
-The reviewer reads the explicit rounding instruction on worksheet line 7 and the whole-dollar instruction on
-OR-40 line 38 as retaining cents through worksheet line 10. That gives $1,050 − $367.50 = $682.50 → **$683**
-on itemized and $1,050 − $157.50 = $892.50 → **$893** on standard. Both readings increase the award by $210.
-This PR retains the existing credit convention. The orchestrator will file a separate issue to resolve the
-rounding step across the Oregon credit goldens. [Kids worksheet][or363-kids] · [OR-40 rounding][or506-round] ·
-[Project credit convention](p6c-w.md#round-1-form-bases-taxable-values-and-boundary-regressions)
+Worksheet line 10 subtracts the line 9 reduction with cents intact. On the itemized path,
+$1,050 − $367.50 = $682.50 rounds to **$683** on OR-40 line 38. On standard, $1,050 − $157.50 = $892.50
+rounds to **$893**, increasing the refundable credit by $210.
+[Corrected worksheet, p. 2, lines 7–10][or363-kids] · [OR-40 rounding, p. 14][or506-round] ·
+[Issue #516 golden calculations](p6c-w.md#oregon-kids-credit-rounding-516)
 
 The four-year-old lived with the filer all year and has an eligible SSN. Birth-year residency does not arise
 for this child. Oregon also accepts qualifying dependents with ITINs. The worksheet establishes a positive

@@ -107,6 +107,34 @@ test("nonrefundable entitlement is preserved separately from the allowed offset"
   assert.equal(result.netIncomeTax, -50);
 });
 
+test("Oregon Kids Credit rounds the line 7 ratio before the line 38 award", () => {
+  for (const [income, award] of [
+    [27974, 903],
+    [27975, 893],
+    [27976, 893],
+    [32250, 0],
+  ]) {
+    const value = input({ ...standard, jurisdiction: "US-OR", programs: ["or-kids-credit"], income, childAges: [4] });
+    assert.equal(complete(calculate(value)).refundableCredits[0].amount, award);
+  }
+});
+
+test("a missing Oregon phaseout width reports a gap for a child in the phaseout band", () => {
+  const value = input({
+    ...standard,
+    jurisdiction: "US-OR",
+    programs: ["or-kids-credit"],
+    income: 27975,
+    childAges: [4],
+  });
+  const credits = value.data.incomeTax.credits;
+  assert.ok(credits.status === "available");
+  delete credits.programs[0].params["phaseout-width"];
+  const result = calculate(value);
+  assert.ok(result.status === "incomplete");
+  assert.equal(result.gaps[0].path, "phaseout-width");
+});
+
 test("notional EITC requires national data and respects the child's own eligibility fact", () => {
   const value = input({
     ...standard,
