@@ -7,6 +7,7 @@ Before you start:
   you expect to touch and stay inside that set. Tests and helpers that encode the behaviour you're changing are in
   scope: edit them and list them in the pull request. For anything else outside it, report back.
 - In the first round, follow AGENTS.md's Validation section and run `check:auto` against the PR base.
+- For US engine changes, follow the [US engine checklist](us-engine.md) before opening the pull request.
 
 While working:
 - Keep amounts, rates and thresholds in `data/years/`, never in code. Add sources; mark estimates `estimated: true`.

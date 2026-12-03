@@ -11,3 +11,15 @@ Each change should also remove or merge a rule where it can. Drop a rule that a 
 Aim for 200 lines across the always-loaded `AGENTS.md` and `CLAUDE.md` and under about 100 per `docs/agents/` role file.
 If adding a rule would exceed a budget, move a section to its role file, skill or `docs/` and preserve its wording.
 Rules can cite their retro for reasoning. See [Claude Code's guidance](https://code.claude.com/docs/en/memory.md).
+
+## Recording CI times
+
+- For each issue's pull request, log the final head's required `check` time in the dispatch log alongside the token
+  totals. Skip docs-only runs. Find the latest successful `CI` workflow run for the pull request's final head SHA
+  with `gh run list --workflow ci.yml --commit <sha> --json databaseId,conclusion`, then use
+  `gh run view <id> --json jobs`. If the run was re-run, use the latest attempt.
+  Measure wall time from the first job's start to the `check` job's completion, excluding queue time before the
+  first job starts. Record each job's name and duration so the milestone retro can compare median durations by job.
+- Tell the user and file an issue if the required `check` time exceeds 10 minutes or is more than 25% above the
+  last retro's median when available. A check time that crosses either threshold qualifies as a number to tie a
+  process change to in the milestone retro.

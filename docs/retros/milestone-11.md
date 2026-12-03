@@ -30,7 +30,8 @@ a full coder total and 8 lack a full review total.
   - New York child-credit residence.
 
   The household files then forced #528, #529, #527 and #480 to run one at a time.
-- **Test partitioning by country (#515)** cut the local US check from 10–11.5 minutes to about 1m20s. The user merged it.
+- **Test partitioning by country (#515)** cut the local US check from 10–11.5 minutes to about 1m20s.
+  The user merged it.
 
 ## Per issue (summary)
 
@@ -38,7 +39,7 @@ a full coder total and 8 lack a full review total.
 | --- | ---: | --- | --- | ---: | --- |
 | Phases P5–P8 (#455–#457, #468–#471) | 7 | Sol 6.1 `xhigh` | Astra `high` | 4 | 3–6 |
 | Regional base P6a (#473–#475, #479, #481) | 5 | Sol 6.1 `xhigh` → Astra `high` | Astra, Opus, Sol 6.2 | 7 | 3–11 |
-| Regional credits P6c (#483, #484, #486, #487, #490) | 5 | Sol 6.1 `xhigh` → Astra `high` | Astra, Opus, Sol 6.2 | 5 | 2–7 |
+| Credits P6c (#483, #484, #486, #487, #490) | 5 | Sol 6.1 `xhigh` → Astra `high` | Astra, Opus, Sol 6.2 | 5 | 2–7 |
 | Split-outs and follow-ups (#482–#534 rest) | 24 | Astra `high` (3 Sol `high`) | Sol 6.2 `max`, Opus `high` | 2 | 1–4 |
 
 Across all 41: 142 verdicts, median 3, maximum 11 (#474). Classes were Normal except #472, #476, #491, #492 and
@@ -115,11 +116,12 @@ Seven PRs had reviews from more than one model on the same head. The full compar
 
 ## Time lost
 
-| Interval (PST) | Length | What happened |
-| --- | --- | --- |
-| Dec 3, ~04:00–04:50 | ~50 min | Fully idle: Claude's five-hour limit stopped the orchestrator with no resume wake. It wasn't watching `rate-limits.json` and had started four Opus reviews at once. About $20 of extra-usage credit was spent overnight without avoiding the stall. |
-| Dec 2, 20:20–23:21; Dec 3, 07:34–09:41 | — | New Claude work was held while Codex continued. About 43 min of the 07:34 hold had nothing finishing. |
-| ~1 hour | — | The orchestrator read a stale Codex weekly figure: 8% while usage rose from 9% to 14%. |
+- **Dec 3, ~04:00–04:50 PST.** Claude's five-hour limit stopped the orchestrator for about 50 minutes with no
+  resume wake. It wasn't watching `rate-limits.json` and had started four Opus reviews at once. About $20 of
+  extra-usage credit was spent overnight without avoiding the stall.
+- **Dec 2, 20:20–23:21 and Dec 3, 07:34–09:41 PST.** New Claude work was held while Codex continued.
+  About 43 minutes of the 07:34 hold had nothing finishing.
+- **About one hour.** The orchestrator read a stale Codex weekly figure of 8% while usage rose from 9% to 14%.
 
 ## Precision
 
@@ -131,8 +133,7 @@ Seven PRs had reviews from more than one model on the same head. The full compar
 
 ## Proposed process changes
 
-The user lifted the three-change limit for this retro. Each change below is tied to a number above. The rule edits
-follow in this pull request once the user picks which to keep.
+The user lifted the three-change limit for this retro and approved all nine proposals.
 
 1. **Size engine issues at 1–3 jurisdictions.** One-state and two-state PRs had a median of 2 verdicts; PRs with seven
    or more states had a median of 5–9. State the principle in `orchestrator.md`, with a hard state on its own and
@@ -177,3 +178,19 @@ follow in this pull request once the user picks which to keep.
    - give each review its own scratch directory (two reviewers once collided);
    - check Blocked-by before dispatch (#501);
    - recommend orchestrator effort `high` for milestones with many agents.
+
+## Changes made
+
+- `orchestrator.md` replaces regional engine batches with 1–3 jurisdictions, single hard states and stuck-state splits.
+- `AGENTS.md` replaces Sol coding and case-by-case escalation for Normal engine work with Astra `high` for Normal
+  and Complex engine work. Reviewer selection now uses Claude's two windows and a paired Complex review each milestone.
+- `us-engine.md` replaces repeated brief text with one credit checklist, hand-computed goldens, one worked example
+  per state and a coder mutation sweep. Coder briefs and both role files point to it.
+- `reviewer.md` replaces scattered tolerances with whole-dollar inputs and a reachable $1 rounding threshold.
+  It and `orchestrator.md` limit re-reviews to the fix and its effects, with unrelated test gaps filed separately.
+- `CLAUDE.md` replaces the 90% wait rule with a usage ladder. The limits and wait scripts read current usage.
+  The PreToolUse guard in `.claude/settings.json` enforces the Agent and Codex Bash cutoffs.
+- `orchestrator.md` moves split file ownership into the parent issue before dispatch and adds model ID output,
+  blocker checks, per-review scratch space and multi-agent effort guidance to the dispatch steps.
+- `.claude/settings.json` sets auto-compaction at 420,000 tokens. The orchestrator now updates the retro and dispatch
+  log after merges, splits and decisions, and refreshes handoff notes after dispatch rounds.

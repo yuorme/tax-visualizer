@@ -1,0 +1,147 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { type TestContext, test } from "node:test";
+
+function fixture(t: TestContext) {
+  const home = mkdtempSync(join(tmpdir(), "tax-usage-"));
+  t.after(() => rmSync(home, { recursive: true, force: true }));
+  const write = (name: string, contents: string) => {
+    const path = join(home, name);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, contents);
+    return path;
+  };
+  const reset = Math.floor(Date.now() / 1000) + 300;
+  const claude = (used: number, resets_at = reset) =>
+    write(
+      ".claude/rate-limits.json",
+      JSON.stringify({
+        five_hour: { used_percentage: used, resets_at },
+        seven_day: { used_percentage: 90, resets_at: reset },
+      }),
+    );
+  const env = { ...process.env, TAX_LIMITS_HOME: home };
+  const run = (name: string, args: string[] = [], input = "", nodeArgs: string[] = []) =>
+    execFileSync(process.execPath, [...nodeArgs, resolve(import.meta.dirname, `../scripts/${name}.mjs`), ...args], {
+      env,
+      input,
+      encoding: "utf8",
+      timeout: 5000,
+    }).trim();
+  return { write, reset, claude, run, env };
+}
+
+test("limits selects the last weekly window from the rollout with the newest mtime", t => {
+  const f = fixture(t);
+  const record = (used_percent: number, window_minutes: number, slot: string) =>
+    JSON.stringify({ payload: { rate_limits: { [slot]: { used_percent, window_minutes, resets_at: f.reset } } } });
+  const newerName = f.write(".codex/sessions/2026/rollout-z.jsonl", record(91, 10080, "primary"));
+  utimesSync(newerName, 200, 200);
+  const latest = f.write(
+    ".codex/sessions/2025/12/rollout-a.jsonl",
+    [record(1, 10080, "primary"), record(19, 10080, "secondary"), record(99, 300, "primary"), '{"rate_limits":'].join(
+      "\n",
+    ),
+  );
+  utimesSync(latest, 300, 300);
+  f.write(".codex/sessions/ignore.jsonl", record(98, 10080, "primary"));
+  f.write(
+    ".codex/models_cache.json",
+    JSON.stringify({
+      models: ["gpt-6.9-sol", "gpt-6.10-sol", "gpt-7-sol-preview", "gpt-6.1-astra"].map(slug => ({ slug })),
+    }),
+  );
+  f.claude(100, 100);
+  const state = JSON.parse(f.run("limits", ["--json"]));
+  assert.deepEqual(state.claude, {
+    five_hour: { used_percentage: 0, resets_at: 100 },
+    seven_day: { used_percentage: 90, resets_at: f.reset },
+  });
+  assert.deepEqual(state.codex, {
+    weekly: { used_percentage: 19, resets_at: f.reset },
+    models: { sol: "gpt-6.10-sol", astra: "gpt-6.1-astra" },
+  });
+  assert.ok(f.run("limits").includes(`Codex weekly: 19% (resets ${new Date(f.reset * 1000).toISOString()})`));
+  f.write(".codex/sessions/rollout-empty.jsonl", record(99, 300, "primary"));
+  assert.equal(JSON.parse(f.run("limits", ["--json"])).codex.weekly, null);
+});
+
+test("missing or unreadable usage is unknown and leaves tools available", t => {
+  const f = fixture(t);
+  const agent = JSON.stringify({ tool_name: "Agent" });
+  for (const corrupt of [false, true]) {
+    if (corrupt) f.write(".claude/rate-limits.json", "{");
+    assert.match(f.run("limits"), /Claude five-hour: unknown\nClaude seven-day: unknown\nCodex weekly: unknown/);
+    assert.match(f.run("wait-limits"), /unknown/);
+    assert.equal(f.run("usage-guard", [], agent), "");
+  }
+});
+
+test("wait exits below the threshold and prints fresh usage at reset plus 60 seconds", t => {
+  const f = fixture(t);
+  // Advance the child clock by exactly the requested sleep, without a real five-minute wait.
+  const preload = f.write(
+    "clock.cjs",
+    `
+    const timers = require("node:timers/promises");
+    Date.now = () => ${(f.reset - 300) * 1000};
+    timers.setTimeout = async delay => {
+      require("node:assert/strict").equal(delay, 360000);
+      Date.now = () => ${(f.reset + 60) * 1000};
+    };
+    require("node:module").syncBuiltinESMExports();
+  `,
+  );
+  for (const [threshold, args] of [
+    [85, []],
+    [60, ["60"]],
+  ] as const) {
+    f.claude(threshold - 0.01);
+    assert.equal(f.run("wait-limits", [...args], "", ["--require", preload]), "");
+    f.claude(threshold);
+    assert.match(f.run("wait-limits", [...args], "", ["--require", preload]), /Claude five-hour: 0%/);
+  }
+  f.claude(100, 1);
+  assert.equal(f.run("wait-limits"), "");
+});
+
+test("registered PreToolUse guard enforces the Agent and Codex Bash boundaries from a subdirectory", t => {
+  const f = fixture(t);
+  const config = JSON.parse(readFileSync(resolve(import.meta.dirname, "../.claude/settings.json"), "utf8"));
+  const [{ matcher, hooks }] = config.hooks.PreToolUse;
+  const run = (tool_name: string, command?: string) => {
+    assert.match(tool_name, new RegExp(matcher));
+    return execFileSync("sh", ["-c", hooks[0].command], {
+      cwd: import.meta.dirname,
+      env: f.env,
+      input: JSON.stringify({ tool_name, tool_input: { command } }),
+      encoding: "utf8",
+    }).trim();
+  };
+  const codex = "fnm exec --using=26 codex exec resume 123";
+  for (const used of [59.99, 60, 84.99, 85, 99.99, 100]) {
+    f.claude(used);
+    for (const [tool, command, denied] of [
+      ["Agent", undefined, used >= 85],
+      ["Bash", codex, used >= 100],
+      ["Bash", "npm run wait:limits", false],
+    ] as const) {
+      const output = run(tool, command);
+      if (!denied) {
+        assert.equal(output, "");
+        continue;
+      }
+      const { hookSpecificOutput: decision } = JSON.parse(output);
+      assert.equal(decision.hookEventName, "PreToolUse");
+      assert.equal(decision.permissionDecision, "deny");
+      assert.ok(decision.permissionDecisionReason.includes(`${used}%`));
+      assert.ok(decision.permissionDecisionReason.includes(new Date(f.reset * 1000).toISOString()));
+    }
+  }
+  f.claude(100, 1);
+  assert.equal(run("Agent"), "");
+  assert.equal(run("Bash", codex), "");
+});
