@@ -211,9 +211,9 @@
       "tax": 5000,
       "childAges": [5],
       "expected": {
-        "or-kids-credit": 892
+        "or-kids-credit": 893
       },
-      "net": 4108
+      "net": 4107
     },
     {
       "id": "UT-review-itin-newborn-classification",
