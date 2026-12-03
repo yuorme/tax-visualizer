@@ -1,0 +1,141 @@
+# P6a-sc selection from collector; see imports.json.
+jurisdiction: US-LA
+name: Louisiana
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: la-base
+        program: la-standard-plus-excess-medical
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence:
+          sources:
+            - p4-sc-la-return
+            - p4-sc-la-reform
+            - p4-sc-la-2026-final
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry resident wage-base and excess-medical shape into 2026 with final RIB26-019 standard
+            deductions. Assume no private-school/homeschool expenses, qualifying school-readiness employment,
+            certified roof improvements, specialized investment credits or other narrow entitlements absent
+            from the household contract; no care expenses under #425."
+        params:
+          wage-starting-point: federal-adjusted-gross-income
+          section125-excluded: true
+          traditional401k-excluded: true
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 12838
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-sc-la-2026-final
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              head-of-household:
+                status: available
+                value: 25676
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 25676
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 12838
+                unit: USD/year
+                evidence: *a1
+          personal-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: &a2
+              sources:
+                - p4-sc-la-reform
+              vintage: "2025"
+              basis: published
+              estimated: false
+          dependent-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          state-election: standard-always
+          excess-medical: only-if-federal-itemized;
+            max(0,allowed-federal-schedule-a-medical-minus-federal-standard-deduction-for-status)
+          mortgage-and-charitable-state-deduction: false
+          assume-no-special-school-expenses: true
+  schedule: &a3
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a3
+  federalSubtraction: *a3
+employeePayroll: *a3
+housingCredits: *a3
+localIncome: *a3
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  gasoline: *a3

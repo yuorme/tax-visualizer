@@ -1,0 +1,127 @@
+# P6a-sc selection from collector; see imports.json.
+jurisdiction: US-KY
+name: Kentucky
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: ky-base
+        program: ky-deduction-election
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a2
+          sources:
+            - p4-sc-ky-efile
+            - p4-sc-ky-schedule-a
+            - p4-sc-ky-return
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: 2026 rate, standard deduction and conformity rules are published final in KY-1345. Carry 2025
+            resident itemization and separate-spouse election shape, marked estimated. Assume ordinary wages,
+            no tips/overtime/vehicle-loan deduction, no postsecondary tuition, care expenses, historic
+            rehabilitation, investment or narrow occupational entitlements.
+        params:
+          wage-starting-point: federal-adjusted-gross-income; add-back-federal-amounts-not-conforming-to-Kentucky
+          section125-excluded: true
+          traditional401k-excluded: true
+          standard-deduction-per-return:
+            status: available
+            value: 3360
+            unit: USD/year
+            evidence: &a1
+              sources:
+                - p4-sc-ky-efile
+              vintage: "2026"
+              basis: published
+              estimated: false
+          separate-combined-standard-per-spouse:
+            status: available
+            value: 3360
+            unit: USD/year
+            evidence: *a1
+          joint-standard-is-one-deduction: true
+          spouse-election: compare-joint-one-deduction-with-separate-on-combined-return-one-per-spouse;
+            same-itemization-election; allocate-itemized-by-actual-payment-or-AGI-share
+          state-election-independent-of-federal: true
+          personal-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          dependent-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          itemized: "KY Schedule A: principal-residence mortgage interest, investment interest, charity, casualty/theft
+            and limited gambling losses; no medical, state/local income tax or property tax deduction"
+          mortgage-only-principal-residence: true
+          assume-no-special-adjustments: true
+  schedule: &a3
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a3
+  federalSubtraction: *a3
+employeePayroll: *a3
+housingCredits: *a3
+localIncome: *a3
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  gasoline: *a3
