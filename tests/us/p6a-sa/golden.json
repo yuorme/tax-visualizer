@@ -1706,5 +1706,39 @@
     ],
     "stateElection": "itemized",
     "mortgage": 20000
+  },
+  {
+    "id": "nc-joint-ssn-first",
+    "jurisdiction": "US-NC",
+    "wages": [20000, 20000],
+    "dependents": 1,
+    "adultSsn": [true, false],
+    "expected": [
+      {
+        "deduction": 25500,
+        "exemptions": 3000,
+        "taxableIncome": 11500,
+        "returnLines": {
+          "childDeduction": 3000
+        }
+      }
+    ]
+  },
+  {
+    "id": "nc-joint-ssn-second",
+    "jurisdiction": "US-NC",
+    "wages": [20000, 20000],
+    "dependents": 1,
+    "adultSsn": [false, true],
+    "expected": [
+      {
+        "deduction": 25500,
+        "exemptions": 3000,
+        "taxableIncome": 11500,
+        "returnLines": {
+          "childDeduction": 3000
+        }
+      }
+    ]
   }
 ]

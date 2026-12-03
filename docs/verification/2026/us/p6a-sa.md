@@ -20,7 +20,7 @@ Only source records referenced by the selected files remain. Formatting is disab
 
 | Collected program ID | Implemented behavior or coverage limit |
 | --- | --- |
-| `de-resident-base-v1` | Conforming wages, independent deductions, income-tax removal; childless standard combined-separate candidate |
+| `de-resident-base-v1` | Conforming wages, independent deductions, income-tax removal; childless standard/itemized combined-separate candidates |
 | `fl-no-income-base-v1` | Sourced zero base, only `no-deduction`; no split or federal subtraction |
 | `ga-resident-base-v1` | Federal deduction-type match, standard/itemized deductions, dependent exemption |
 | `ga-retirement-earned-income-exclusion-v1` | Per-adult qualifying wage exclusion, including cap and age boundary |
@@ -45,9 +45,12 @@ it does not claim their statutory benefit is zero. Ten of fourteen collected IDs
   Mortgage entries are already eligible acquisition-debt interest. Gifts are current-year eligible cash gifts.
   CTC/other-dependent flags attest to ordinary exemption eligibility. NC also enforces P5's filer/child SSN and
   sourced CTC age conditions; an ITIN child receiving only ODC does not qualify for the NC child deduction.
-- DE childless federal-joint households taking the state standard deduction get both joint and combined-separate
-  candidates. Each spouse owns accepted federal wages and the separate standard; any rounding reconciliation
-  belongs to the first adult. DE itemized/dependent allocations remain coverage limits. VA's two independent
+- DE childless federal-joint households get joint and combined-separate candidates under either state deduction.
+  Each spouse owns accepted federal wages and the separate standard. Unknown itemized expense ownership uses
+  the PIT-RES line 13 income ratio; explicit direct-filing shares attest separately owned eligible expenses.
+  Rounding reconciliation of wages belongs to the first adult; deduction shares total the one combined deduction.
+  With zero combined income, the default uses equal shares, an explicit convention immaterial to the zero taxable
+  bases. DE dependent-claim allocations remain a coverage limit. VA's two independent
   returns are tracked in [#480](https://github.com/yuorme/tax-visualizer/issues/480), explicitly including the
   financially expressible childless standard case. Other independent spouse choices, federal married-separate
   households and dependent-taxpayer deductions remain outside scope. P8b must preserve these limits.
@@ -184,8 +187,8 @@ $6,400/$3,200 total exemptions and leave $90,200/$93,401 after its $3,400 standa
 DE filing status 4 owns income by spouse and gives each the $3,250 separate standard. Thus $70,000/$30,000
 wages yield $66,750/$26,750 separately alongside the original $93,500 joint base. The zero-wage spouse case
 retains a zero floor; accepted $10,000 health and $5,000 traditional deductions on fractional wages leave
-$60,001/$25,000 spouse AGI after reconciliation, then $56,751/$21,750 taxable. Itemized or dependent cases
-still require unsupported ownership/allocation facts and are explicitly limited. VA's independent returns
+$60,001/$25,000 spouse AGI after reconciliation, then $56,751/$21,750 taxable. Round 3 below adds itemized
+proration when ownership is unknown; dependent allocations remain limited. VA's independent returns
 are tracked in #480; its childless $70,000/$30,000 standard case should yield $60,320/$20,320.
 
 SC's exact HOH reduction at $62,970 is $22,500 × $2,970 / $82,500 = $810, leaving $21,690 SCIAD and
@@ -201,9 +204,49 @@ through both public entry points. Neither test weakens an existing expectation.
 Both formerly surviving mutations were temporarily applied and killed by these tests; the source files were
 then restored byte-for-byte before the final validation.
 
+## Round-3 itemized filing and regression coverage
+
+Reviewer: Codex Astra (`gpt-6.2-astra`), effort `high`, verdict on `e50b0a2`.
+No existing golden case or expectation changes in this round. Add three DE filing cases with 26 numeric
+expectations and two NC joint cases with eight numeric expectations, all independently calculated for 2026.
+
+[Delaware PIT-RES instructions](https://revenuefiles.delaware.gov/2025/PITForms_Instructions/Instructions/PIT-RES_Instructions_2025-01.pdf),
+page 7, Section C line 13, direct spouses unable to identify expense ownership to prorate itemized deductions
+by separate income divided by total joint income. The ratio uses full precision; unlike the Arkansas example,
+the source does not prescribe rounding the ratio to a whole percent. Whole-dollar deduction shares reconcile
+to the single combined deduction. Direct filing also accepts whole-dollar, nonnegative ownership allocations
+that total that deduction. Standard shares stay fixed per spouse. Dependent allocations remain outside coverage.
+
+At accepted wages $70,000/$30,000 and eligible mortgage interest $20,000, combined itemization is $20,000:
+no supported medical, charity or SALT expense is entered, and the federal limitation is inactive. The 70%/30%
+shares are $14,000/$6,000; separate taxable incomes are $56,000/$24,000. Joint taxable income remains $80,000.
+Both public entry points produce the prorated pair, and direct filing accepts the explicit $14,000/$6,000 pair.
+An explicit known-ownership $6,000/$14,000 pair produces $64,000/$16,000. Invalid counts, fractional/negative
+shares, nonfinite shares and totals inconsistent with the combined deduction return incomplete coverage.
+
+The wage-rounding case starts from $70,000.40/$30,000.40 gross wages, $10,000 first-spouse health exclusion
+and $5,000 second-spouse traditional deferral. Combined accepted wages round to $85,001; separate amounts
+reconcile to $60,001/$25,000. Exact rational arithmetic gives $20,000 × $60,001 / $85,001 = $14,117.716...,
+rounded $14,118; the second share is $5,882. Separate taxable incomes are $45,883/$19,118, totaling the joint
+$65,001. For zero wages and $20,001 mortgage, both taxable bases are zero under any allocation; the documented
+equal-share convention assigns $10,001/$10,000 after whole-dollar reconciliation.
+
+The [IRS CTC eligibility rule](https://www.irs.gov/credits-deductions/individuals/child-tax-credit-and-credit-for-other-dependents)
+accepts either spouse's valid SSN for a joint return. The
+[NC child-deduction table](https://www.ncdor.gov/taxes-forms/individual-income-tax/filing-topics/north-carolina-child-deduction)
+allows $3,000 per qualifying child through $40,000 joint AGI. Thus $20,000/$20,000 wages with one qualifying
+child, one SSN spouse and one ITIN spouse give $40,000 − $25,500 standard − $3,000 child deduction = $11,500
+taxable, in either spouse order. The existing `some` eligibility rule already handles both; the new tests
+protect it against a both-spouses requirement.
+
+Direct and enumerated DE standard/itemized results assert distinct `state-unit:<adult-id>` identifiers and
+matching singleton adult IDs, including reversed worker order. Both formerly surviving review mutations
+(NC `some` to `every`, and duplicate DE spouse unit IDs) are killed by the new tests. Source is restored
+byte-for-byte before final validation. No finding is disputed.
+
 ## Validation
 
-Goldens cover 114 ordinary cases and three independent filing cases across eight jurisdictions. Targeted tests
+Goldens cover 116 ordinary cases and six independent filing cases across eight jurisdictions. Targeted tests
 also check legal election pairs,
 provisional/final passes, after-tax medical premiums, worker-order independence, dependent definitions,
 missing facts, parameter-driven dispatch, fixture hashes and the complete program inventory.

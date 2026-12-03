@@ -59,29 +59,43 @@ export function florida({ input, program }: BaseRuleContext): readonly StateTaxB
 export function delaware(context: BaseRuleContext): readonly StateTaxBase[] {
   const income = ordinary(context);
   const { input, program, options } = context;
+  const itemized = input.elections.state === "itemized" ? federalItemized(context) : undefined;
   if (options.filing === "separate-on-one-return") {
-    if (
-      input.filingUnit.filingStatus !== "married-filing-jointly" ||
-      input.elections.state !== "standard" ||
-      input.filingUnit.dependents.length
-    ) {
+    if (input.filingUnit.filingStatus !== "married-filing-jointly" || input.filingUnit.dependents.length) {
       throw new CoverageError(
         "filing",
-        "Delaware combined-separate currently covers childless joint households taking the state standard deduction",
+        "Delaware combined-separate currently covers childless federal joint households",
       );
-    }
-    const deduction = byStatus(program.params, "standard-deduction", "married-filing-separately");
-    if (
-      options.deductionAllocation &&
-      (options.deductionAllocation.length !== input.filingUnit.adults.length ||
-        options.deductionAllocation.some(share => share !== deduction))
-    ) {
-      throw new CoverageError("deductionAllocation", "Delaware standard deduction is fixed per spouse");
     }
     const incomes = input.filingUnit.adults.map(adult =>
       Math.round(input.workers.find(w => w.workerId === adult.id)?.federalIncomeWages ?? 0),
     );
     incomes[0] += income.adjustedGrossIncome - incomes.reduce((sum, value) => sum + value, 0);
+    const standard = itemized ? 0 : byStatus(program.params, "standard-deduction", "married-filing-separately");
+    const combinedDeduction = itemized?.deduction ?? standard * incomes.length;
+    // PIT-RES line 13 uses the full income ratio; reconcile whole-dollar shares to the one combined deduction.
+    // With no income, equal shares are immaterial to taxable income because each spouse already has a zero base.
+    const first = itemized
+      ? Math.round(
+          income.adjustedGrossIncome > 0
+            ? (combinedDeduction * incomes[0]) / income.adjustedGrossIncome
+            : combinedDeduction / incomes.length,
+        )
+      : standard;
+    let deductions = [first, combinedDeduction - first];
+    if (
+      options.deductionAllocation &&
+      (options.deductionAllocation.length !== input.filingUnit.adults.length ||
+        options.deductionAllocation.some(share => !Number.isInteger(share) || share < 0) ||
+        options.deductionAllocation.reduce((sum, share) => sum + share, 0) !== combinedDeduction ||
+        (!itemized && options.deductionAllocation.some(share => share !== standard)))
+    ) {
+      throw new CoverageError(
+        "deductionAllocation",
+        "Delaware shares must be nonnegative whole dollars totaling the combined deduction; standard shares are fixed per spouse",
+      );
+    }
+    if (options.deductionAllocation) deductions = [...options.deductionAllocation];
     return input.filingUnit.adults.map((adult, i) => {
       const spouseInput =
         input.pass === "final" ? { ...input, federalTaxSubtraction: i === 0 ? input.federalTaxSubtraction : 0 } : input;
@@ -91,12 +105,12 @@ export function delaware(context: BaseRuleContext): readonly StateTaxBase[] {
           {
             ...income,
             adjustedGrossIncome: incomes[i],
-            deduction,
+            deduction: deductions[i],
             exemptions: number(program.params, "personal-exemption-deduction", "USD/year"),
           },
           {
             combinedAdjustedGrossIncome: income.adjustedGrossIncome,
-            combinedDeduction: deduction * input.filingUnit.adults.length,
+            combinedDeduction,
             separateOnOneReturn: 1,
             creditOwner: i === 0 ? 1 : 0,
           },
@@ -107,7 +121,6 @@ export function delaware(context: BaseRuleContext): readonly StateTaxBase[] {
       };
     });
   }
-  const itemized = input.elections.state === "itemized" ? federalItemized(context) : undefined;
   return [
     makeBase(
       input,
@@ -127,7 +140,6 @@ export const delawareRule: StateBaseRuleWithCandidates = {
     const joint = { filing: "federal-unit" as const, bases: delaware(context) };
     if (
       context.input.filingUnit.filingStatus !== "married-filing-jointly" ||
-      context.input.elections.state !== "standard" ||
       context.input.filingUnit.dependents.length
     )
       return [joint];

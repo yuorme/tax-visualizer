@@ -92,5 +92,108 @@
         ]
       }
     ]
+  },
+  {
+    "id": "de-childless-itemized-proration",
+    "jurisdiction": "US-DE",
+    "wages": [70000, 30000],
+    "stateElection": "itemized",
+    "mortgage": 20000,
+    "expectedGroups": [
+      {
+        "filing": "federal-unit",
+        "bases": [
+          {
+            "deduction": 20000,
+            "taxableIncome": 80000
+          }
+        ]
+      },
+      {
+        "filing": "separate-on-one-return",
+        "bases": [
+          {
+            "adjustedGrossIncome": 70000,
+            "deduction": 14000,
+            "taxableIncome": 56000
+          },
+          {
+            "adjustedGrossIncome": 30000,
+            "deduction": 6000,
+            "taxableIncome": 24000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "de-itemized-rounding-reconciliation",
+    "jurisdiction": "US-DE",
+    "wages": [70000.4, 30000.4],
+    "premiums": [10000, 0],
+    "traditional": [0, 5000],
+    "stateElection": "itemized",
+    "mortgage": 20000,
+    "expectedGroups": [
+      {
+        "filing": "federal-unit",
+        "bases": [
+          {
+            "adjustedGrossIncome": 85001,
+            "deduction": 20000,
+            "taxableIncome": 65001
+          }
+        ]
+      },
+      {
+        "filing": "separate-on-one-return",
+        "bases": [
+          {
+            "adjustedGrossIncome": 60001,
+            "deduction": 14118,
+            "taxableIncome": 45883
+          },
+          {
+            "adjustedGrossIncome": 25000,
+            "deduction": 5882,
+            "taxableIncome": 19118
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "de-itemized-zero-income-convention",
+    "jurisdiction": "US-DE",
+    "wages": [0, 0],
+    "stateElection": "itemized",
+    "mortgage": 20001,
+    "expectedGroups": [
+      {
+        "filing": "federal-unit",
+        "bases": [
+          {
+            "adjustedGrossIncome": 0,
+            "deduction": 20001,
+            "taxableIncome": 0
+          }
+        ]
+      },
+      {
+        "filing": "separate-on-one-return",
+        "bases": [
+          {
+            "adjustedGrossIncome": 0,
+            "deduction": 10001,
+            "taxableIncome": 0
+          },
+          {
+            "adjustedGrossIncome": 0,
+            "deduction": 10000,
+            "taxableIncome": 0
+          }
+        ]
+      }
+    ]
   }
 ]
