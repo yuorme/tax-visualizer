@@ -9,7 +9,7 @@ Implements the twelve collected Midwest base programs through the existing regio
 in `src/us/engine/state/base/regions/mw/`, `tests/us/p6a-mw/` and this note. The orchestrator additionally authorized
 one minimal P6d extraction/export and one P6d-side parity test in round 2. Shared conformity, exemption,
 medical-payment, base construction and coverage helpers are reused. Production data, contracts, schedules,
-credits and UI files are unchanged. The six corrected original golden fields are explained below.
+credits and UI files are unchanged. The round-specific golden corrections are explained below.
 
 ## Inputs and provenance
 
@@ -50,10 +50,12 @@ itemization. KS/MN/MO return the elected amount even if it is smaller. KS/MN sta
 irrelevant property-tax or other itemized amounts. Nebraska requires the greater permitted deduction and rejects
 a smaller standard or itemized election. No formula silently changes the requested election.
 
-NE removes the uncapped income-tax payment, even when federal SALT was capped. MO prorates that removal by the
-net income-tax share of uncapped SALT, retaining property taxes, elected sales taxes and Kansas City/St Louis
-earnings taxes. The city payment uses P7's gross-wages times resolved city-percent model. Subtract that payment
-from the income-tax numerator before SALT proration; keep total uncapped SALT in the denominator.
+NE removes the uncapped income-tax payment, even when federal SALT was capped. MO's required worksheet rounds
+the net income-tax share of uncapped SALT to a whole percent, then multiplies allowed SALT by that percentage.
+Without a required worksheet, MO directly removes net income tax. This retains property taxes, elected sales
+taxes and Kansas City/St Louis earnings taxes. The city payment uses P7's gross-wages times resolved city-percent
+model, preserving the decimal percent through exact dollar rounding. Subtract that payment from the income-tax
+numerator before SALT proration; keep total uncapped SALT in the denominator.
 Both start with the actual
 P5 deduction, after SALT phase-down and federal §68. `options.itemizedIncomeOrSalesTax` supplies the payment;
 omission assumes zero, as in the pilot. No payment is inferred from federal tax liability.
@@ -133,7 +135,7 @@ The collector's retained official extracts at its pinned commit provide the full
 | [Kansas K-40ES](https://www.ksrevenue.gov/pdf/k-40es26.pdf), [Notice 25-07](https://www.ksrevenue.gov/taxnotices/notice25-07.pdf), [instructions](https://www.ksrevenue.gov/pdf/ip25.pdf), [KSA 79-32,120](https://www.kslegislature.gov/b2025_26/laws/079_000_0000_chapter/079_032_0000_article/079_032_0120_section/079_032_0120_k/) | Standards/exemptions and current §170 allowance before state itemization |
 | [Michigan calendar-year parameters](https://www.michigan.gov/taxes/business-taxes/withholding/calendar-year-tax-information) | 2026 exemption amounts |
 | [MN inflation bulletin](https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf), [M1 instructions](https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_2.pdf), [M1SA](https://www.revenue.state.mn.us/sites/default/files/2026-11/m1sa-26.pdf), [M1M](https://www.revenue.state.mn.us/sites/default/files/2026-11/m1m-26.pdf) | Standards, two-band/protected reductions, dependent phaseout, 1% charity floor and nonitemizer worksheet |
-| [MO-1040 instructions](https://dor.mo.gov/forms/MO-1040%20Instructions_2025.pdf), [2026 standards](https://dor.mo.gov/forms/Withholding%20Formula_2026.pdf) | MO-A FICA/SALT adjustments and whole-percent spouse allocation |
+| [MO-1040 instructions](https://dor.mo.gov/forms/MO-1040%20Instructions_2025.pdf), [calculating return](https://dor.mo.gov/forms/MO-1040%20Fillable%20Calculating_2025.pdf#page=7), [2026 MO-A draft](https://dor.mo.gov/software-vendors/early-release-forms/documents/EarlyReleaseMO-A.pdf#page=2), [2026 standards](https://dor.mo.gov/forms/Withholding%20Formula_2026.pdf) | MO-A FICA/SALT adjustments, whole-percent SALT share and spouse allocation |
 | [Nebraska instructions](https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_Individual_Income_Tax_Booklet.pdf), lines 6–10, and collector's 2026 ES table | Uncapped income-tax removal and larger permitted deduction |
 | [Ohio draft instructions](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf), [exemption statute](https://codes.ohio.gov/ohio-revised-code/section-5747.025) | Published John/Mary/Patrick example, tier boundaries and medical floor |
 | [SD sales/use guide](https://dor.sd.gov/media/avyep2sr/2026-7_sales-use-tax-guide.pdf) | Verified absence of personal income tax |
@@ -208,14 +210,15 @@ gives $22,684/$20,116. Reported deductions remain $17,066/$15,134. Asymmetric an
 $10,000.49/$20,000.49 wages reconcile to $10,001/$20,000 before allocating $10,626/$21,574 deductions.
 
 MO itemization at $100,000 adds $6,200 Social Security and $1,450 Medicare to federal $50,000, then removes
-$10,000 income tax, leaving $47,650. At $605,000, remove $20,000/$65,000 × $10,400 = $3,200 and add
-$11,439 SS + $8,773 Medicare + $3,645 Additional Medicare = $23,857: $110,400 + $23,857 − $3,200 = $131,057.
+$10,000 income tax, leaving $47,650. At $605,000, round $20,000/$65,000 = 30.769…% to 31%, then remove
+31% × $10,400 = $3,224. Add $11,439 SS + $8,773 Medicare + $3,645 Additional Medicare = $23,857:
+$110,400 + $23,857 − $3,224 = $131,033 deduction, $473,967 taxable.
 At $1 million with sales election, federal deduction $104,054 plus $11,439 + $14,500 + $7,200 leaves $137,193.
 Separate rounding controls use $10,008/$20,008 wages: SS rounds to $620/$1,240 separately, Medicare to $435,
 so $40,000 federal itemization becomes $42,295, allocated $13,957/$28,338. At $200,022, Medicare plus Additional
 Medicare is $2,900.319 + $0.198, rounding to $2,901 together; with $11,439 SS the deduction becomes $54,340.
 The $605,000 preliminary income-tax case removes zero, so $110,400 + $23,857 = $134,257. Its final counterpart
-removes $3,200 as worked above. This catches removal of a payment absent from the preliminary federal deduction.
+removes $3,224 as worked above. This catches removal of a payment absent from the preliminary federal deduction.
 
 WI $50,000 minus $5,000 after-tax premiums reaches the $45,000 table row: standard $10,944 and exemption
 $700 leave $33,356 taxable. The federal itemized election produces the same state result. Premiums cannot
@@ -224,10 +227,11 @@ Single $136,000 gives $24 and $136,500 gives zero standard. Joint $159,500 gives
 
 ## Golden mapping and validation
 
-All 154 original cases in `tests/us/p6a-mw/golden.json` were new 2026 expectations. Round 2 corrects exactly
-six taxable-income fields across the three Missouri cases worked above; every original input and every other
-expectation is preserved. `round2-golden.json` adds 25 independently calculated cases with 246 asserted fields for
-the reviewed paths, giving 179 cases and 1,415 fields overall. Counts by jurisdiction are in the PR.
+All 154 original cases in `tests/us/p6a-mw/golden.json` were new 2026 expectations. Round 2 corrected six
+taxable-income fields across three Missouri cases and added 25 separate cases with 246 asserted fields in
+`round2-golden.json`. Round 3 changes only deduction/taxable income in one original case and one round-2 case,
+and adds nine separate cases with 63 asserted fields in `round3-golden.json`. All original inputs and other
+expectations are preserved. The final total is 188 cases and 1,478 fields. Counts by jurisdiction are in the PR.
 Multi-rule cases above independently
 combine federal SALT/§68, MO FICA/allocation, KS/MN itemized components, or WI premium/table order.
 
@@ -240,11 +244,12 @@ combine federal SALT/§68, MO FICA/allocation, KS/MN itemized components, or WI 
 | KS itemization | Independent federal election; medical/gift floors, cash ceiling, tie and legally smaller elections |
 | MN limits | First/second band, rounding, 80% cap, mandatory switch, protected medical, exemption steps, charitable floors/ceiling |
 | Federal-adjusted itemization | NE/MO income versus sales election, SALT phase-down and §68; missing payroll/charity data rejected |
+| MO SALT worksheet | Below/at/above half-percent share, cap-only and phase-down triggers, direct subtraction, minimum-cap exception and exact city-dollar tie |
 | MO combined return | Taxable-subtotal allocation, exact whole-percent ties, spouse-specific premiums, zero wages, unique IDs and candidate completeness |
 | WI and SD | Published table boundaries, premium limit/order and both federal elections; sourced zero through direct/candidate APIs |
 | Two passes and gaps | NE/MO preliminary income-tax removal is zero; other goldens rerun provisionally where SALT is unchanged; missing/illegal facts fail within Covered results |
 
-Validation uses exact `npm ci` pins. All 333 scoped Midwest/P6d tests, typecheck, formatting and documentation
+Validation uses exact `npm ci` pins. All 343 scoped Midwest/P6d tests, typecheck, formatting and documentation
 checks pass. All five reviewed scratch mutations fail their targeted assertions, with source bytes restored.
 The PR records the required full `npm run check` after final edits. No existing expected value was recaptured.
 
@@ -308,8 +313,9 @@ deductible city earnings taxes. The $100,000 wage case with 1% resolved city tax
 With $10,000 total income-tax payments, $10,000 property and $30,000 interest, federal deduction is $50,000.
 Add $7,650 FICA and remove $9,000 net income tax: $48,650 deduction, $51,350 taxable. At $605,000 wages,
 the city payment is $6,050. Net tax is $20,000 − $6,050 = $13,950; divide by unchanged $65,000 uncapped SALT
-and multiply $10,400 allowed SALT to remove $2,232. Add unchanged FICA $23,857 to federal deduction $110,400:
-$132,025 deduction and $472,975 taxable. Preliminary income-tax removal stays zero: $134,257 deduction.
+to obtain 21.4615…%, round to 21%, then multiply $10,400 allowed SALT to remove $2,184.
+Add unchanged FICA $23,857 to federal deduction $110,400: $132,073 deduction and $472,927 taxable after
+round 3's whole-percent correction below. Preliminary income-tax removal stays zero: $134,257 deduction.
 A positive sales-tax payment control uses $6,000 sales, $10,000 property, $30,000 interest and $7,650 FICA:
 $53,650 deduction/$46,350 taxable. Neither sales tax nor city tax is removed from a sales-election deduction.
 
@@ -331,3 +337,67 @@ one-dependent total exemptions $1,400, taxable $12,851), MO's positive sales pay
 NE's smaller-standard rejection, and IN's eleven-month foster case. Re-running each scratch mutation makes its
 targeted assertion fail; every source file is restored byte-for-byte afterward. This is additional verification,
 not weakening or replacing the existing golden assertions.
+
+## Round 3: SALT share rounding
+
+Review: [Astra high on e610c35](https://github.com/yuorme/tax-visualizer/pull/481#issuecomment-7366226824).
+Coder: Codex Sol (`gpt-6.1-sol`), effort `xhigh`. Only Midwest paths change in this round.
+
+The [2026 draft MO-A, page 2](https://dor.mo.gov/software-vendors/early-release-forms/documents/EarlyReleaseMO-A.pdf#page=2)
+requires the Part 2 worksheet when total SALT exceeds $40,400 or the federal SALT worksheet is required.
+The [IRS Schedule A instructions, line 5e](https://www.irs.gov/instructions/i1040sca#en_US_2025_publink100053408)
+require that worksheet above the MAGI threshold, except when SALT is at most the minimum cap. Their 2025 rule
+shape is carried into the 2026 MO-A draft, using the imported 2026 amounts: $505,000 MAGI and $10,000 minimum.
+Thus phase-down can require MO's worksheet even when all paid SALT is deductible. Otherwise lines 9–11 directly
+subtract net income tax; no percentage rounding applies.
+
+I independently inspected the JavaScript embedded in the
+[official calculating return, page 7](https://dor.mo.gov/forms/MO-1040%20Fillable%20Calculating_2025.pdf#page=7).
+`moa_wks5` assigns `Math.round(d.value/a*100)` and `moa_wks7` uses that entered percentage. The old regional
+calculation instead carried the exact ratio into the dollar product. The regression command
+`fnm exec --using=26 node --import tsx --test --test-name-pattern='rounds the capped-SALT' tests/us/p6a-mw/base.test.ts`
+failed before the fix with $132,025 versus $132,073. Exact decimal helpers now round each worksheet step.
+
+Both corrected cases have $605,000 wages, $20,000 income taxes, $45,000 property taxes and $100,000 interest.
+The [IRS 2026 SALT correction](https://www.irs.gov/forms-pubs/correction-to-state-and-local-income-tax-deduction-amount-in-the-2026-form-1040-es)
+and §164 give $40,400 − 30% × ($605,000 − $505,000) = $10,400 allowed SALT, above the $10,000 floor.
+Federal itemization is $110,400; §68 does not reduce it at this income. Under
+[2026 Publication 15](https://www.irs.gov/pub/irs-prior/p15--2026.pdf) and the imported Additional Medicare rule,
+employee Social Security is $184,500 × 6.2% = $11,439, Medicare is $605,000 × 1.45% = $8,772.50 → $8,773,
+and Additional Medicare is ($605,000 − $200,000) × 0.9% = $3,645. FICA totals $23,857, so the MO-A subtotal
+before income-tax removal is $134,257. These calculations use publications and decimal arithmetic, not engine output.
+
+With a 1% city rate, $6,050 earnings tax is retained. The worksheet uses ($20,000 − $6,050)/$65,000 =
+21.4615…% → 21%. Removal is $10,400 × 21% = $2,184. Deduction is $134,257 − $2,184 = $132,073, and taxable
+income is $605,000 − $132,073 = $472,927. `mo-city-tax-before-salt-proration` formerly expected $132,025/$472,975;
+the corrected deduction increases $48. Without city tax, $20,000/$65,000 = 30.7692…% → 31%, removal is $3,224,
+deduction is $131,033 and taxable income is $473,967. `mo-salt-phase` formerly expected $131,057/$473,943;
+the corrected deduction decreases $24. Only these two cases' deduction/taxable fields change relative to e610c35.
+Their inputs and all other expectations, including P6d's golden files, remain byte-identical.
+
+Nine new separate golden cases have 63 asserted fields:
+
+- Three $605,000 controls hold total SALT at $100,000 and vary income tax through $21,490/$21,500/$21,510.
+  Shares 21.49%/21.50%/21.51% enter as 21%/22%/22%. Removals are $2,184/$2,288/$2,288, deductions
+  $132,073/$131,969/$131,969 and taxable income $472,927/$473,031/$473,031. The targeted test independently
+  asserts each removal through direct and candidate APIs, distinguishing percentage rounding from dollar rounding.
+- At $100,000 wages, $10,040 income tax, $10,000 property and $30,000 interest, no worksheet is required.
+  Direct removal gives $50,040 + $7,650 FICA − $10,040 = $47,650 deduction and $52,350 taxable. Raising property
+  to $40,000 requires the worksheet even without phase-down: $10,040/$50,040 → 20%; $40,400 × 20% = $8,080
+  removal. Deduction is $70,400 + $7,650 − $8,080 = $69,970; taxable income is $30,030.
+- At $506,000 wages, $10,040 income tax and $10,000 property, federal cap $40,100 exceeds all $20,040 SALT.
+  A required federal worksheet still invokes MO's worksheet: 50.0998…% → 50%, removal $10,020. With $30,000
+  interest and FICA $11,439 + $7,337 + $2,754 = $21,530, deduction is $61,550 and taxable income $444,450.
+- At the same wages with $4,040 income tax and $5,960 property, total SALT is exactly $10,000. The minimum-cap
+  exception permits direct removal: $40,000 + $21,530 − $4,040 = $57,490 deduction, $448,510 taxable. Increasing
+  property by $1 requires the worksheet: $4,040/$10,001 → 40%, removal $4,000. Deduction is
+  $40,001 + $21,530 − $4,000 = $57,531; taxable income is $448,469.
+- At $100,500 wages with a 0.7% city override, $703.50 rounds to $704. With $10,000 income tax, $10,000 property
+  and $30,000 interest, direct removal is $9,296. FICA is $6,231 + $1,457 = $7,688; deduction is
+  $50,000 + $7,688 − $9,296 = $48,392 and taxable income $52,108. Dividing the percent before the exact
+  product previously lost $1 at this tie. Both APIs now retain $704. The existing illegal-election test also
+  checks the candidate API's rejection of MO itemization under a federal standard election.
+
+The diff audit compares parsed old and new goldens against e610c35, requires identical IDs and inputs, and
+permits exactly four changed expectations in two MO cases. No existing golden was recaptured. There are no
+new policy amounts, rates or thresholds in `src/`; worksheet triggers read the federal data.

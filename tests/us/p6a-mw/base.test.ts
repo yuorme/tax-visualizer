@@ -11,7 +11,7 @@ import {
 import { rules } from "../../../src/us/engine/state/base/regions/mw/index.ts";
 import { assertExpected, complete, data, type GoldenCase, inputFor } from "./helpers.ts";
 
-const cases = ["golden.json", "round2-golden.json"].flatMap(
+const cases = ["golden.json", "round2-golden.json", "round3-golden.json"].flatMap(
   file => JSON.parse(fs.readFileSync(new URL(file, import.meta.url), "utf8")) as GoldenCase[],
 );
 const regional = createStateBaseCalculator(rules);
@@ -92,6 +92,7 @@ test("P6a-mw Nebraska retains its greater-deduction rule and federal-standard re
   for (const jurisdiction of ["US-NE", "US-MO"] as const) {
     const input = inputFor({ jurisdiction, wages: [100000], stateElection: "itemized", mortgage: 40000 });
     assert.equal(calculateStateBase(input, { federalData: data.federal }).status, "incomplete");
+    assert.equal(stateBaseCandidates(input, { federalData: data.federal }).status, "incomplete");
   }
 });
 
@@ -119,6 +120,41 @@ test("P6a-mw Nebraska rejects a smaller standard under both entry points", () =>
   });
   assert.equal(calculateStateBase(input).status, "incomplete");
   assert.equal(stateBaseCandidates(input).status, "incomplete");
+});
+
+test("P6a-mw Missouri rounds the capped-SALT net-income-tax share before multiplying", () => {
+  const c = cases.find(c => c.id === "mo-city-tax-before-salt-proration");
+  assert.ok(c);
+  const input = inputFor(c);
+  const options = { ...c.options, federalData: data.federal };
+  const expected = [{ deduction: 132073, taxableIncome: 472927 }];
+  assertExpected(complete(calculateStateBase(input, options)), expected);
+  for (const candidate of complete(stateBaseCandidates(input, options))) {
+    assertExpected(candidate.bases, expected);
+  }
+  // MO-A worksheet line 5 enters 21%, 22%, 22%; line 7 multiplies the $10,400 allowed SALT.
+  for (const [paid, removed] of [
+    [21490, 2184],
+    [21500, 2288],
+    [21510, 2288],
+  ]) {
+    const boundaryInput = inputFor({
+      jurisdiction: "US-MO",
+      wages: [605000],
+      stateElection: "itemized",
+      federalElection: "itemized-income-tax",
+      ownerTax: 100000 - paid,
+      mortgage: 100000,
+      options: { itemizedIncomeOrSalesTax: paid },
+    });
+    const boundaryOptions = { federalData: data.federal, itemizedIncomeOrSalesTax: paid };
+    const direct = complete(calculateStateBase(boundaryInput, boundaryOptions));
+    const candidates = [...complete(stateBaseCandidates(boundaryInput, boundaryOptions))];
+    assert.equal(candidates.length, 1);
+    for (const bases of [direct, candidates[0].bases]) {
+      assert.equal(134257 - bases[0].deduction, removed);
+    }
+  }
 });
 
 test("P6a-mw Missouri spouse IDs remain unique through direct and candidate APIs", () => {

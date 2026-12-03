@@ -178,10 +178,10 @@
         "adjustedGrossIncome": 605000,
         "additions": 0,
         "subtractions": 0,
-        "deduction": 132025,
+        "deduction": 132073,
         "exemptions": 0,
         "federalTaxSubtraction": 0,
-        "taxableIncome": 472975
+        "taxableIncome": 472927
       }
     ],
     "stateElection": "itemized",

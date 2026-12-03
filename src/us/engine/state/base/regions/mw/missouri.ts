@@ -8,6 +8,7 @@ import {
   CoverageError,
   federalLines,
   finiteAmount,
+  group,
   makeBase,
   number,
   requireElection,
@@ -60,13 +61,30 @@ const calculate: StateBaseRuleWithCandidates["calculate"] = context => {
     const taxes = paid + propertyTax(input);
     const cityEarnings =
       paid > 0
-        ? roundProduct(
+        ? roundShare(
             input.workers.reduce((sum, w) => sum + w.grossAnnualWages, 0),
-            amount(input.jurisdictionInputs.cityEffectivePercentOfGross, "cityEffectivePercentOfGross") / 100,
+            amount(input.jurisdictionInputs.cityEffectivePercentOfGross, "cityEffectivePercentOfGross"),
+            100,
           )
         : 0;
-    // MO-A first removes city earnings from the numerator, retaining all uncapped SALT in the denominator.
-    const removed = taxes > 0 ? roundShare(federal.allowedSalt, Math.max(0, paid - cityEarnings), taxes) : 0;
+    const salt = group(
+      federalProgram(
+        options.federalData,
+        "incomeTax",
+        "us-federal-itemized-deductions-v1",
+        input.filingUnit.filingStatus,
+      ).params.salt,
+      "salt",
+    );
+    const worksheetRequired =
+      taxes > number(salt, "maximum-deduction", "USD/year") ||
+      (taxes > number(salt, "minimum-cap", "USD/year") &&
+        federal.modifiedAdjustedGrossIncome > number(salt, "magi-phase-down-start", "USD/year"));
+    const netIncomeTax = Math.max(0, paid - cityEarnings);
+    // MO-A worksheet line 5 rounds the net-income-tax share to a whole percent before line 7 multiplies.
+    const removed = worksheetRequired
+      ? roundShare(federal.allowedSalt, roundPercent(netIncomeTax, taxes), 100)
+      : netIncomeTax;
     deduction = Math.max(0, Math.round(federal.deduction) + socialSecurity + Math.round(medicare) - removed);
   }
   const exemptions =
