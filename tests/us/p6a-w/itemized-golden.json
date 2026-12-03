@@ -1,0 +1,59 @@
+[
+  {
+    "id": "CO-itemizer-gifts-no-state-subtraction",
+    "jurisdiction": "US-CO",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "mortgage": 20000,
+    "gifts": 2000,
+    "expected": [
+      {
+        "returnLines": { "charitableSubtraction": 0, "signedFederalTaxableIncome": 78500 },
+        "taxableIncome": 78500
+      }
+    ]
+  },
+  {
+    "id": "OR-section68-capped-oregon-tax",
+    "jurisdiction": "US-OR",
+    "wages": [1000000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "mortgage": 30000,
+    "options": { "itemizedIncomeOrSalesTax": 30000 },
+    "expected": [{ "deduction": 28378, "taxableIncome": 971622 }]
+  },
+  {
+    "id": "ID-below-ceiling-elected-tax-exceeds-allowed-salt",
+    "jurisdiction": "US-ID",
+    "wages": [620000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 5000,
+    "mortgage": 30000,
+    "options": { "itemizedIncomeOrSalesTax": 20000 },
+    "expected": [{ "deduction": 20000, "taxableIncome": 600000 }]
+  },
+  {
+    "id": "AZ-section68-includes-state-medical",
+    "jurisdiction": "US-AZ",
+    "wages": [1000000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 20000,
+    "mortgage": 30000,
+    "medical": 50000,
+    "expected": [{ "deduction": 85135, "taxableIncome": 914865 }]
+  },
+  {
+    "id": "MT-zero-federal-taxable-before-addback",
+    "jurisdiction": "US-MT",
+    "wages": [20000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "mortgage": 20000,
+    "options": { "itemizedIncomeOrSalesTax": 5000 },
+    "expected": [{ "returnLines": { "stateIncomeTaxAddback": 5000 }, "taxableIncome": 5000 }]
+  }
+]

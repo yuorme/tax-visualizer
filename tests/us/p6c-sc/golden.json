@@ -1179,6 +1179,33 @@
         "ok-sales-relief": 0
       },
       "net": 500
+    },
+    {
+      "id": "OK-child-round-before-prorate",
+      "jurisdiction": "US-OK",
+      "income": 10300,
+      "tax": 500,
+      "stateAgi": 5150,
+      "childAges": [10],
+      "federalAdditionalChild": 1170,
+      "programs": ["ok-federal-child-credit"],
+      "expected": {
+        "ok-child-credit": 30
+      },
+      "net": 470
+    },
+    {
+      "id": "OK-frozen-round-before-prorate",
+      "jurisdiction": "US-OK",
+      "income": 8500,
+      "tax": 500,
+      "stateAgi": 4250,
+      "childAges": [10],
+      "programs": ["ok-frozen-federal-eitc"],
+      "expected": {
+        "ok-eitc": 73
+      },
+      "net": 427
     }
   ]
 }

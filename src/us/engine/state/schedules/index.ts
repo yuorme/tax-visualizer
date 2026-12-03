@@ -178,9 +178,12 @@ function calculate(input: ScheduleInput): StateScheduleTax {
         case "ct-schedule-addback-recapture":
           Object.assign(result, addbackTax(p, input));
           break;
-        case "ar-two-schedules-and-low-income-table":
-          Object.assign(result, dualScheduleTax(p, input));
+        case "ar-two-schedules-and-low-income-table": {
+          const { line28, ...amounts } = dualScheduleTax(p, input);
+          lines.arLine28 = line28;
+          Object.assign(result, amounts);
           break;
+        }
         case "ma-wage-schedule":
           result.scheduleTax = input.base.taxableIncome * rate(p.params["wage-rate"]);
           result.surcharges =
@@ -210,7 +213,8 @@ function calculate(input: ScheduleInput): StateScheduleTax {
         default: {
           const amount = primaryTax(p, input);
           if (amount === undefined) continue;
-          result.scheduleTax = amount;
+          // P6a owns the income measure, filing-status threshold and its inclusive/exclusive boundary.
+          result.scheduleTax = input.base.returnLines.belowFilingThreshold === 1 ? 0 : amount;
         }
       }
       primaries++;

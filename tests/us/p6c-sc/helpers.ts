@@ -65,7 +65,7 @@ export interface Fixture {
 }
 
 /** Synthetic P6a/P6b lines isolate P6c arithmetic. Wage bases still use the production P5 function. */
-export function input(fixture: Fixture): CreditInput {
+export function input(fixture: Fixture, year = data): CreditInput {
   const earned = fixture.earned ?? fixture.income;
   const status = fixture.status ?? "single";
   const wages = fixture.wages ?? (status === "married-filing-jointly" ? [earned, 0] : [earned]);
@@ -103,7 +103,7 @@ export function input(fixture: Fixture): CreditInput {
       })),
     },
   });
-  const workers = complete(calculateWageBases(scenario, data.federal));
+  const workers = complete(calculateWageBases(scenario, year.federal));
   const quantities: SharedHouseholdQuantities = {
     tenure: scenario.tenure,
     housingSubsidyStatus: "unsubsidized",
@@ -121,7 +121,7 @@ export function input(fixture: Fixture): CreditInput {
     annualUnreimbursedMedical: entry(0, "USD/year"),
     workers: { status: "complete", value: workers },
   };
-  const original = data.jurisdictions.find(j => j.jurisdiction === fixture.jurisdiction);
+  const original = year.jurisdictions.find(j => j.jurisdiction === fixture.jurisdiction);
   assert.ok(original);
   const jurisdiction = structuredClone(original);
   if (fixture.programs) {

@@ -1,0 +1,170 @@
+{
+  "year": 2026,
+  "method": "Source calculations in p6c-w.md, round 4.",
+  "cases": [
+    {
+      "id": "AZ-joint-final-dependent-band",
+      "jurisdiction": "US-AZ",
+      "programs": ["az-family-income-credit"],
+      "income": 31000,
+      "tax": 5000,
+      "status": "married-filing-jointly",
+      "childAges": [2, 4, 6, 8, 10],
+      "expected": {
+        "az-family-income-credit": 240
+      },
+      "net": 4760
+    },
+    {
+      "id": "AZ-head-final-dependent-band",
+      "jurisdiction": "US-AZ",
+      "programs": ["az-family-income-credit"],
+      "income": 26575,
+      "tax": 5000,
+      "status": "head-of-household",
+      "childAges": [2, 4, 6, 8, 10, 12],
+      "expected": {
+        "az-family-income-credit": 240
+      },
+      "net": 4760
+    },
+    {
+      "id": "HI-joint-food-ceiling",
+      "jurisdiction": "US-HI",
+      "programs": ["hi-refundable-food-excise"],
+      "income": 60000,
+      "tax": 5000,
+      "status": "married-filing-jointly",
+      "expected": {
+        "hi-refundable-food-excise": 0
+      },
+      "net": 5000
+    },
+    {
+      "id": "MT-zero-bill-missing-value",
+      "jurisdiction": "US-MT",
+      "programs": ["mt-property-tax-assistance"],
+      "income": 10000,
+      "tax": 5000,
+      "ownerTax": 0,
+      "missingValue": true,
+      "expected": {
+        "mt-property-tax-assistance": 0
+      },
+      "net": 5000
+    },
+    {
+      "id": "MT-zero-value-missing-bill",
+      "jurisdiction": "US-MT",
+      "programs": ["mt-property-tax-assistance"],
+      "income": 10000,
+      "tax": 5000,
+      "homeValue": 0,
+      "missingBill": true,
+      "expected": {
+        "mt-property-tax-assistance": 0
+      },
+      "net": 5000
+    },
+    {
+      "id": "WA-zero-bill-missing-value",
+      "jurisdiction": "US-WA",
+      "programs": ["wa-senior-property-exemption"],
+      "income": 80000,
+      "tax": 5000,
+      "county": "county-033",
+      "adultAge": 62,
+      "ownerTax": 0,
+      "missingValue": true,
+      "expected": {
+        "wa-senior-property-exemption": 0
+      },
+      "net": 5000
+    },
+    {
+      "id": "WA-zero-value-missing-bill",
+      "jurisdiction": "US-WA",
+      "programs": ["wa-senior-property-exemption"],
+      "income": 80000,
+      "tax": 5000,
+      "county": "county-033",
+      "adultAge": 62,
+      "homeValue": 0,
+      "missingBill": true,
+      "expected": {
+        "wa-senior-property-exemption": 0
+      },
+      "net": 5000
+    },
+    {
+      "id": "WA-county-payroll-49-cents",
+      "jurisdiction": "US-WA",
+      "programs": ["wa-senior-property-exemption"],
+      "income": 84000.49,
+      "tax": 5000,
+      "county": "county-033",
+      "adultAge": 62,
+      "homeValue": 100000,
+      "ownerTax": 100,
+      "agiFromPayroll": true,
+      "wages": [84030.53],
+      "traditionalDeferrals": [20.02],
+      "healthPremiums": [10.02],
+      "expected": {
+        "wa-senior-property-exemption": 100
+      },
+      "net": 4900
+    },
+    {
+      "id": "WA-county-payroll-50-cents",
+      "jurisdiction": "US-WA",
+      "programs": ["wa-senior-property-exemption"],
+      "income": 84000.5,
+      "tax": 5000,
+      "county": "county-033",
+      "adultAge": 62,
+      "homeValue": 100000,
+      "ownerTax": 100,
+      "agiFromPayroll": true,
+      "wages": [84030.54],
+      "traditionalDeferrals": [20.02],
+      "healthPremiums": [10.02],
+      "expected": {
+        "wa-senior-property-exemption": 0
+      },
+      "net": 5000
+    },
+    {
+      "id": "WY-county-payroll-49-cents",
+      "jurisdiction": "US-WY",
+      "programs": ["wy-property-tax-refund"],
+      "income": 114043.49,
+      "tax": 5000,
+      "county": "county-001",
+      "ownerTax": 1000,
+      "wages": [114073.53],
+      "traditionalDeferrals": [20.02],
+      "healthPremiums": [10.02],
+      "expected": {
+        "wy-property-tax-refund": 487.5
+      },
+      "net": 4512.5
+    },
+    {
+      "id": "WY-county-payroll-50-cents",
+      "jurisdiction": "US-WY",
+      "programs": ["wy-property-tax-refund"],
+      "income": 114043.5,
+      "tax": 5000,
+      "county": "county-001",
+      "ownerTax": 1000,
+      "wages": [114073.54],
+      "traditionalDeferrals": [20.02],
+      "healthPremiums": [10.02],
+      "expected": {
+        "wy-property-tax-refund": 0
+      },
+      "net": 5000
+    }
+  ]
+}

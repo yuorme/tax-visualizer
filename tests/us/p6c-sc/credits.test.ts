@@ -4,7 +4,7 @@ import path from "node:path";
 import test from "node:test";
 import { stateCreditCoverage, stateCreditRegistry } from "../../../src/us/engine/state/credits/index.ts";
 import { credits, jurisdictions } from "../../../src/us/engine/state/credits/regions/sc/index.ts";
-import { calculate, complete, type Fixture, input } from "./helpers.ts";
+import { calculate, complete, data, type Fixture, input } from "./helpers.ts";
 
 const golden: { cases: (Fixture & { entitlements?: Record<string, number> })[] } = JSON.parse(
   fs.readFileSync(path.join(import.meta.dirname, "golden.json"), "utf8"),
@@ -31,9 +31,9 @@ for (const example of golden.cases) {
   });
 }
 
-test("South Central definitions and all six jurisdictions are wired into the production registry", () => {
+test("South Central definitions and all seven jurisdictions are wired into the production registry", () => {
   for (const [id, definition] of Object.entries(credits)) assert.equal(stateCreditRegistry[id], definition);
-  assert.deepEqual(jurisdictions, ["US-AL", "US-KY", "US-LA", "US-MS", "US-OK", "US-TN"]);
+  assert.deepEqual(jurisdictions, ["US-AL", "US-AR", "US-KY", "US-LA", "US-MS", "US-OK", "US-TN"]);
   for (const code of jurisdictions) assert.ok(stateCreditCoverage.jurisdictions.includes(code));
 });
 
@@ -144,7 +144,7 @@ test("missing required numeric eligibility parameters produce a gap", () => {
 });
 
 test("disabled inventories are ignored; re-enabling an unknown program cannot silently award zero", () => {
-  for (const code of jurisdictions) {
+  for (const { jurisdiction: code } of data.jurisdictions) {
     const value = input({ ...fixture("AL-ordinary-zero"), jurisdiction: code });
     const active = complete(calculate(value));
     for (const set of [value.data.incomeTax.credits, value.data.housingCredits]) {
@@ -160,7 +160,7 @@ test("disabled inventories are ignored; re-enabling an unknown program cannot si
 });
 
 test("inventory property programs never deduct relief from the common housing bill a second time", () => {
-  for (const code of jurisdictions) {
+  for (const { jurisdiction: code } of data.jurisdictions) {
     const owner = input({ ...fixture("AL-ordinary-zero"), jurisdiction: code, ownerTax: 6000, homeValue: 400000 });
     const before = calculate(owner);
     owner.jurisdictionInputs.propertyReliefAlreadyIncluded = false;
