@@ -507,8 +507,8 @@ note, is `fnm exec --using=26 npm run check`; its full-suite and browser results
 ## Issue 489 · 2026 return-line rounding
 
 The 51-jurisdiction schedule inventory has one PA flat-wage program and one MA wage schedule. Utah shares
-the former unrounded flat-rate calculation and retains its original treatment. NJ and VA are the two producers
-of the filing-threshold flag. The existing schedule goldens affected by these four state paths are three MA totals.
+the former unrounded flat-rate calculation and retains its original treatment. The only existing schedule goldens
+affected by the PA and MA corrections are three MA totals.
 
 **Pennsylvania.** Schedule SP line 12 takes the PA-40 line 12 liability. At $6,531 of single wages,
 3.07% gives $200.5017, entered as $201. With no dependents, Table 1 gives 90% forgiveness. Line 16 rounds
@@ -534,7 +534,9 @@ the $4,000 surtax brings the total to $64,388. At the $1,107,750 threshold, roun
 One dollar above it, $55,387.55 rounds up and the four-cent surtax rounds down, again giving $55,388.
 The last case combines the regular and surtax rounding corrections. [2026 rates][ma-rates] and [Form 1][ma-form-1].
 
-**Filing thresholds.** A single NJ worker's $16,384.01 gross less a $6,383.51 traditional deferral leaves
+**Filing thresholds moved to #501.** Shared wage arithmetic can put an exact half-dollar below the rounding tie
+before NJ or VA tests its filing threshold. [Issue #501 owns the fix and both regression cases][wage-ties].
+A single NJ worker's $16,384.01 gross less a $6,383.51 traditional deferral leaves
 $10,000.50, entered as $10,001. After the $1,000 exemption the estimated schedule gives $9,001 × 1.4% = $126.014.
 VA wages of $16,384.01 less a $4,434.51 Section 125 premium leave $11,949.50, entered as $11,950.
 The $8,750 standard deduction and $930 exemption leave $2,270. At 2% the $45.40 tax rounds to $45.
@@ -544,13 +546,14 @@ At one cent below either tie the filer is exempt. One cent above gives the same 
 I compared the complete schedule result for each of the 258 existing schedule and filing-threshold fixtures
 across 51 jurisdictions. Only the three MA cases above differed. The new schedule goldens cover PA's liability
 and half-dollar tie, MA's first and adjacent table rows, the $24,000 handoff and both sides of surtax rounding.
-The six new filing-threshold cases check AGI, taxable income, the exemption flag and tax in both passes.
 
 Six single-change mutations failed their targeted tests. Removing PA liability rounding produced $200.5017.
 Using the MA flat product at $3,901 produced $195. Making table upper bounds exclusive gave $199 at $3,950.
 Extending the zero band through $10 gave zero there. Removing regular-tax rounding passed $196.25 to line 28.
 Removing surtax rounding left $0.48 and $0.52 on line 28b. With the Northeast credit programs from
 `e11b01fe`, the unmutated base, schedule and credit stages gave the $181 PA and $95 MA awards above.
+The three-stage regression uses the credit fixtures and programs from PR #486. In a checkout containing both
+changes, run `fnm exec --using=26 node --import tsx --test tests/us/p6b/credit-rounding.integration.ts`.
 
 [pa-sp]: https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40sp.pdf
 [pa-forgiveness]: https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/tax-forgiveness
@@ -592,3 +595,4 @@ Removing surtax rounding left $0.48 and $0.52 on line 28b. With the Northeast cr
 [ct-amt]: https://portal.ct.gov/-/media/drs/forms/2025/income/ct-6251_1225.pdf
 [id]: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
 [ia]: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/filing-status
+[wage-ties]: https://github.com/yuorme/tax-visualizer/issues/501#issuecomment-7378931251
