@@ -26,5 +26,13 @@
     "gifts": 2001,
     "expected": [{ "subtractions": 2000, "adjustedGrossIncome": 27750, "deduction": 5820, "taxableIncome": 21930 }],
     "kidsCredit": 945
+  },
+  {
+    "id": "OR-kids-code-363-head-of-household-cap",
+    "status": "head-of-household",
+    "wages": [29750],
+    "gifts": 2001,
+    "expected": [{ "subtractions": 1000, "adjustedGrossIncome": 28750, "deduction": 4685, "taxableIncome": 24065 }],
+    "kidsCredit": 735
   }
 ]

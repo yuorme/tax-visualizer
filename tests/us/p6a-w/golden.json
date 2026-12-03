@@ -3731,5 +3731,70 @@
         "returnLines": { "signedFederalTaxableIncome": -501, "stateIncomeTaxAddback": 9000 }
       }
     ]
+  },
+  {
+    "id": "OR-code-363-below-half-dollar",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "gifts": 999.49,
+    "expected": [{ "subtractions": 999, "adjustedGrossIncome": 99001, "deduction": 2910, "taxableIncome": 96091 }]
+  },
+  {
+    "id": "OR-code-363-preliminary",
+    "jurisdiction": "US-OR",
+    "wages": [29750],
+    "gifts": 1000,
+    "preliminary": true,
+    "expected": [
+      { "subtractions": 1000, "federalTaxSubtraction": 0, "adjustedGrossIncome": 28750, "taxableIncome": 25840 }
+    ]
+  },
+  {
+    "id": "OR-code-363-ceiling-after-deferral",
+    "jurisdiction": "US-OR",
+    "wages": [5000],
+    "traditional": [4000],
+    "gifts": 1000,
+    "expected": [
+      {
+        "returnLines": { "federalAdjustedGrossIncome": 1000 },
+        "subtractions": 600,
+        "adjustedGrossIncome": 400,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "OR-code-363-whole-dollar-agi-ceiling",
+    "jurisdiction": "US-OR",
+    "wages": [1000.8],
+    "gifts": 1500,
+    "expected": [{ "subtractions": 601, "adjustedGrossIncome": 400, "taxableIncome": 0 }]
+  },
+  {
+    "id": "OR-code-363-federal-sales-tax-itemizer",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "federalElection": "itemized-sales-tax",
+    "stateElection": "standard",
+    "options": { "itemizedIncomeOrSalesTax": 20000 },
+    "gifts": 1000,
+    "expected": [{ "subtractions": 0, "adjustedGrossIncome": 100000, "deduction": 2910, "taxableIncome": 97090 }]
+  },
+  {
+    "id": "OR-code-363-separate-federal-subtraction",
+    "jurisdiction": "US-OR",
+    "wages": [100000],
+    "gifts": 999.5,
+    "federalSubtraction": 8000.5,
+    "expected": [
+      {
+        "federalTaxSubtraction": 8001,
+        "subtractions": 1000,
+        "adjustedGrossIncome": 99000,
+        "deduction": 2910,
+        "taxableIncome": 88089
+      }
+    ]
   }
 ]

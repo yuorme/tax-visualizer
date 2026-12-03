@@ -8,9 +8,8 @@ import { createStateCreditCalculator } from "../../../src/us/engine/state/credit
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { assertExpected, complete, data, type GoldenCase, inputFor } from "./helpers.ts";
 
-const cases: (Pick<GoldenCase, "id" | "wages" | "gifts" | "expected"> & { kidsCredit: number })[] = JSON.parse(
-  fs.readFileSync(new URL("./oregon-charity-golden.json", import.meta.url), "utf8"),
-);
+type KidsCase = Pick<GoldenCase, "id" | "status" | "wages" | "gifts" | "expected"> & { kidsCredit: number };
+const cases: KidsCase[] = JSON.parse(fs.readFileSync(new URL("./oregon-charity-golden.json", import.meta.url), "utf8"));
 
 function oregonData(suite: string) {
   const file = new URL(`../${suite}/inputs/2026/west/OR.yaml`, import.meta.url);
