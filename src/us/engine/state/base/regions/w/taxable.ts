@@ -29,6 +29,8 @@ export const colorado: StateBaseFormula = context => {
   const p = program.params;
   const federal = federalLines(input);
   const income = conformWages(input, conforming, "federal-taxable");
+  // DR 0104 line 1 preserves a loss that P5's liability-facing taxableIncome has already floored.
+  const signedFederalTaxableIncome = Math.round(federal.adjustedGrossIncome - federal.deduction);
   const stateTax = Math.round(incomeTaxAddback(context));
   const standardOrItemized = input.elections.federal === "standard" ? standard(context) : federal.deduction;
   const highIncome =
@@ -68,13 +70,18 @@ export const colorado: StateBaseFormula = context => {
       input,
       {
         ...income,
-        taxableStartingIncome: (income.taxableStartingIncome ?? 0) + stateTax + highIncome - charity,
+        taxableStartingIncome: signedFederalTaxableIncome + stateTax + highIncome - charity,
         additions: income.additions + stateTax + highIncome,
         subtractions: income.subtractions + charity,
         deduction: 0,
         exemptions: 0,
       },
-      { stateIncomeTaxAddback: stateTax, highIncomeDeductionAddback: highIncome, charitableSubtraction: charity },
+      {
+        signedFederalTaxableIncome,
+        stateIncomeTaxAddback: stateTax,
+        highIncomeDeductionAddback: highIncome,
+        charitableSubtraction: charity,
+      },
     ),
   ];
 };

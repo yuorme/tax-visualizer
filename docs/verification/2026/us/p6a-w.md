@@ -6,7 +6,7 @@ Coder: Codex Sol (`gpt-6.1-sol`), effort `xhigh`, class Normal.
 Assigned reviewer: Codex Astra (`gpt-6.2-astra`), effort `high`.
 
 Changes stay within `src/us/engine/state/base/regions/w/`, `tests/us/p6a-w/` and this note.
-CA remains the shared pilot's responsibility. No production data, shared engine files, existing golden,
+CA remains the shared pilot's responsibility. No production data, shared engine files, pre-P6a-W golden,
 schedule, credit or federal-subtraction rule changes. Older years are unsupported.
 
 ## Imported evidence and coverage
@@ -30,12 +30,17 @@ assert the exact twelve-jurisdiction and sixteen-program inventory.
 | ID | `id-resident-base`, `id-aftertax-health-deduction` | Independent elections; remove income/sales SALT; premium subtraction without duplication |
 | MT | `mt-federal-taxable-base` | Federal taxable start and election; tax addback limited by SALT and standard benefit |
 | NM | `nm-resident-base` | Federal deduction match; prorated income-tax addback; extra dependents and low/middle exemption |
-| OR | `or-resident-base` | Independent elections; income tax excluded, sales/property retained; charity; P6d consumed once |
+| OR | `or-resident-base` | Larger state deduction required; Oregon income/sales taxes excluded; property retained; prorated §68 |
 | UT | `ut-resident-agi-base` | AGI base; matched election for downstream credit; qualified-exempt threshold forwarded |
 
-All West filing units follow the federal single, head-of-household or joint unit. Separate-on-one-return
-and deduction allocations are illegal here. Each public candidate iterable is complete, reusable and has
-one group. Tests compare isolated West registration with production dispatch without mutating inputs.
+The supported West filing units follow the federal single, head-of-household or joint unit.
+Separate-on-one-return and deduction allocations are rejected. This is a coverage statement, not a claim
+that every state forbids separate returns: [Arizona permits separate state returns after a federal joint
+return](https://azdor.gov/individuals), with community-property income, deduction and dependent allocation.
+Those separate returns are outside P3's supported filing arrangements and this implementation.
+Each supported public candidate iterable is reusable and has one group for a permitted deduction pair.
+Oregon's smaller deduction pair returns a coverage gap through calculation and candidate enumeration.
+Tests compare isolated West registration with production dispatch without mutating inputs.
 
 Six collector-disabled program IDs are registered as components under the ordinary-household assumption.
 They remain **unimplemented coverage limits**, listed explicitly by `westBaseCoverage.limits`:
@@ -49,7 +54,8 @@ They remain **unimplemented coverage limits**, listed explicitly by `westBaseCov
 | `id-dependent-care-deduction-unmodelled` | Care expenses, benefits and federal care credit |
 | `id-adoption-deduction-unmodelled` | Eligible adoption costs and finalization |
 
-Activating a disabled inventory returns an explicit coverage gap. The Idaho health component is required;
+Activating a disabled inventory returns an explicit coverage gap, guarded by its program ID even if
+`model-status` is removed or changed. A missing `model-enabled: false` also fails. The health component is required;
 missing parameters, wrong units, unknown IDs, invalid payment amounts and illegal elections also fail explicitly.
 
 ## Assumptions and integration
@@ -65,16 +71,33 @@ The brief authorizes closest reasonable common-case assumptions for individual m
 - `options.itemizedIncomeOrSalesTax` supplies an uncapped elected payment; omission assumes zero.
   Federal standard plus independent state itemization treats the supplied payment as income tax.
   This preserves an explicit common-case route despite the absence of a separate state sales-tax election.
-  Oregon can retain supplied sales tax when the federal election is `itemized-sales-tax`.
+  Oregon excludes supplied sales tax under ORS 316.821, including when elected federally.
 - CO/MT need state versus local tax separation that P3 does not supply. Treat the input income payment
   as state tax, with no local component or payroll deductions supplied as SALT. This can overstate an
   addback when a caller instead supplies local occupational/income taxes. Do not infer payments from liabilities.
-- Pass the same year's `options.federalData` for AZ/ID/OR independent itemization and CO/MT deduction-limit
-  calculations. P5's deduction helper constructs Schedule A under either federal election. AZ/OR apply
-  current federal section 68 to their modified itemized totals; ID subtracts disallowed taxes from the
-  federally limited deduction and floors the remainder. Dollar lines round to nearest whole dollar.
-- HI/OR nonitemizer charity, carried structural rules and projected/adopted state values retain the
-  collector's estimate flags. Final 2026 resident forms remain refresh work. UT instructions are draft.
+- [Schedule OR-A, pages 2–3](https://www.oregon.gov/dor/forms/FormsPubs/schedule-or-a-inst_101-007-1_2025.pdf)
+  permits local income taxes paid within Oregon, including Portland Arts Tax, while excluding Oregon state tax.
+  P3 supplies a combined state/local payment without its breakdown. Assume its local portion is zero and
+  the whole income payment is Oregon state tax. This can understate itemization for local-tax payers;
+  it does not mean local income tax is legally nondeductible. Sales elections permit neither sales tax
+  nor a substituted income-tax payment. No new local/state split or payroll-tax payment is invented.
+- Pass the same year's `options.federalData` for AZ/ID itemization, every OR deduction comparison and
+  CO/MT deduction limits. P5 constructs hypothetical Schedule A even when federal standard is elected.
+  AZ applies section 68 to its modified total; ID/OR prorate the existing federal limitation across
+  retained categories. All dollar lines round to nearest whole dollar. CO reconstructs the signed
+  federal AGI-minus-deductions amount before state adjustments and the final taxable-income floor.
+- OR charity follows the state election: state itemization uses the current cash ceiling/floor;
+  state standard uses the nonitemizer allowance once. Federal itemization does not eliminate this modeled
+  state-standard allowance, and federal standard does not add a second allowance to state itemization.
+  The basis is ORS 316.695's independent deductions, OR-A's federal definitions with state modifications,
+  and the [DOR 2027–29 Tax Expenditure Report, charitable contributions](https://www.oregon.gov/dor/programs/gov-research/Documents/2027-29%20Tax%20Expenditure%20Report.pdf).
+  The precise treatment of mismatched elections remains an explicit common-case interpretation pending
+  final 2026 return instructions. Paired-election goldens test this convention rather than claiming final forms.
+- [HI Announcement 2026-06, Act 35, pages 2–3](https://files.hawaii.gov/tax/news/announce/ann26-06.pdf)
+  expressly confirms section 170 nonitemizer deductions and the itemizer floor for 2026. The substantive
+  conformity is published, not merely inferred. Imported collector estimate metadata is preserved byte-for-byte;
+  carried form procedures, projections and OR mismatched-election conventions still await final forms.
+  UT instructions remain draft.
 - UT's threshold is returned as `qualifiedExemptThreshold`; deductions/exemptions reduce its taxpayer
   credit downstream rather than its taxable base. P6b/P6c must apply the qualified-exempt rule inclusively.
   CO/MT retain state AGI separately from their federal-taxable starting point for downstream calculations.
@@ -133,32 +156,58 @@ $10,000 premium even with federal itemization: $90,000 − $16,100 = $73,900.
 Pre-tax premiums instead reduce wage AGI and produce no second subtraction.
 Property $30,000 plus elected tax $30,000 retains $30,000 after the SALT adjustment; property
 $50,000 retains the entire $40,400 cap. Federal section 68 cannot create a negative state deduction.
+For §68, [Idaho Rule 121.02](https://files.dfm.idaho.gov/dfm-admin-website/rules/current/35/350101.pdf#page=20)
+scales the removed tax by allowed federal itemization divided by itemization before §68.
+Form 40 line 14 first branches on the uncapped tax total: at/below the ceiling, remove line 5a;
+above it, remove the positive difference between allowed SALT and property tax. At AGI $620,000,
+$15,000 property + $10,000 state tax is below the adopted 2026 $40,400 ceiling, while MAGI
+reduces allowed SALT to $10,000. A $30,000 mortgage gives $40,000 federal itemization, less the
+full $10,000 line-5a tax = $30,000 state deduction. At property $30,400 the same branch applies;
+at $30,401 the above-ceiling branch removes zero and retains $40,000. These discontinuities follow
+the cited Form 40 worksheet; no superseding final 2026 instruction was located. Its structural procedure
+is carried to 2026 with the current IRC ceiling, explicitly pending final forms.
+
+Idaho's [conformity statute](https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3004/)
+and [earlier nonitemizer instructions](https://tax.idaho.gov/taxes/income-tax/individual-income/instruction-2021/)
+support carrying the actual federal nonitemizer gift allowance to the state standard line. With $100,000
+AGI, $1,000 gifts and federal/state standard elections, $16,100 + $1,000 gives $82,900 taxable.
+When federal itemization is elected, its nonitemizer allowance is absent: state standard remains $16,100,
+giving $83,900. With a $30,000 mortgage and state itemization, either federal election gives
+$30,000 + $500 allowed gifts = $30,500 deduction and $69,500 taxable, without a second $1,000 allowance.
+The carried historical instruction supports this implementation convention; it is not a final 2026 worksheet.
 
 **HI:** [2026 official outline](https://files.hawaii.gov/tax/news/pubs/26outline.pdf) supplies
 $8,000/$12,000/$16,000 standards and $1,144 per person.
 [N-11 instructions](https://files.hawaii.gov/tax/forms/current/n11ins.pdf), lines 21–26 and the
 total-itemized worksheet, supply the carried tax cutoff and Pease procedure. Single AGI
-$99,999/$100,000/$100,001 with $5,000 income tax and $1,000 property gives deductions
-$6,000/$1,000/$1,000. The cutoff is strict; property survives. Pease at $166,799/$166,800/$166,801
+$99,999/$100,000/$100,001 with $5,000 income tax, $1,000 property and $10,000 mortgage gives deductions
+$16,000/$11,000/$11,000. The cutoff is strict; property survives. Pease at $166,799/$166,800/$166,801
 rounds to zero on $10,000 subject deductions; at $166,850, $50 × 3% = $1.50 rounds to $2.
 At AGI $1 million, $85,000 medical gives $10,000 protected deduction; $1,000 property is
 reduced by the $800 subject cap, leaving $10,200 and taxable $988,656 after the exemption.
-The inferred current gift ceiling/floor gives $59,500 from $100,000 gifts at $100,000 AGI.
+The confirmed current gift ceiling/floor gives $59,500 from $100,000 gifts at $100,000 AGI.
+N-11 page 15 directs ordinary filers to standard when itemized expenses are smaller. The nine old
+below-standard worksheet probes now include $10,000 qualifying mortgage interest so the examples
+also support normal itemized filing. No claim that these former smaller deductions are optimal remains.
 
 **OR:** [OR-40 instructions](https://www.oregon.gov/dor/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf),
-deduction section, and the collector's 2026 LRO standards supply the independent state election.
+deduction section, [ORS 316.695 and 316.821](https://www.oregonlegislature.gov/bills_laws/ors/ors316.html),
+and the collector's 2026 LRO standards supply the independent state deduction calculation.
 At $100,000 AGI, $2,000 property + $10,000 mortgage gives $12,000 itemization; $7,000 income tax
-adds nothing, while the sales election gives $19,000. Gifts $499/$500/$501 give $0/$0/$1 under
-the current floor; $60,000/$60,001 both give $59,500 under the cash ceiling. The same gift/medical
-boundaries are isolated for HI. Single standard plus $2,000 gifts gives $2,910 + $1,000 = $3,910.
+adds nothing, and the sales election also gives $12,000. Smaller itemized candidates are rejected;
+standard is also rejected if supported itemization is larger. Equality permits either pair.
+Gifts $499/$500/$501 give $0/$0/$1 before adding $5,000 eligible mortgage interest, leaving legal
+$5,000/$5,000/$5,001 itemized deductions. Gifts $60,000/$60,001 both give $59,500 under the cash ceiling.
+The same gift/medical boundaries are isolated for HI with its $10,000 mortgage control.
+Single standard plus $2,000 gifts gives $2,910 + $1,000 = $3,910.
 The supplied $8,000 final P6d subtraction gives $100,000 − $2,910 − $8,000 = $89,090;
 preliminary zero gives $97,090. P6a does not calculate the subtraction.
 
 **Federal high-income limitation:** P5's pinned official federal parameters supply 2/37 and current
 thresholds. At AGI $1 million and modified itemized total $40,000, the reduction is
 $40,000 × 2/37 = $2,162.162162. AZ/OR final deduction rounds to $37,838; taxable is $962,162.
-ID with only $10,000 income tax has federal deduction $9,459.459459; removing $10,000
-floors the state deduction at zero. These cases isolate ordering rather than snapshot federal output.
+ID with only $10,000 income tax has federal deduction $9,459.459459; its prorated removed tax
+is also $9,459.459459, leaving zero. These cases isolate ordering rather than snapshot federal output.
 
 **NM:** [PIT-1 instructions](https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf), pages PIT-1-23–26,
 give the line-10 four-decimal ratio, extra-dependent rule and low/middle-income worksheet.
@@ -171,6 +220,12 @@ With two joint dependents and $30,000 AGI, exemption is four × $2,500 plus $4,0
 second dependent = $14,000. At $30,010, four × $2,499 + $4,000 = $13,996. At single $20,010,
 $2,500 − $10 × 15% = $2,498.50, rounded $2,499. Cases retain maximum-AGI boundaries,
 single exclusion from extra-dependent deductions, and joint dependent counts zero/one/two.
+[The Rivera ruling](https://www.tax.newmexico.gov/governments/2020/11/12/floyd-anna-rivera/) and the
+[legislature's §7-2-2(N) presentation, pages 21–22](https://www.nmlegis.gov/handouts/ZFFSS%20073125%20Item%202%20NMTRI-MTC%20Tax%20impacts.pdf)
+also require elected sales-tax addback and distinguish the §63 standard from the separate §170(p)
+gift allowance. Thus the $20,000 itemization/$16,100 standard witness has a $3,900 addback under
+either income or sales election; taxable is $83,900. On $60,000 wages with standard and gifts,
+NM deducts $16,100, not P5's $17,100 combined amount, leaving $43,900 taxable.
 
 **UT:** [2026 TC-40 draft](https://files.tax.utah.gov/tax/forms/drafts/tc-40inst.pdf), lines 7–19,
 keeps taxable income at AGI and places deductions/dependents in the credit calculation. Goldens cover
@@ -184,11 +239,13 @@ have separately sourced single, head and joint goldens and reject a federal subt
 
 ## Golden mapping and validation
 
-All **159 cases / 696 asserted numeric fields** are new, under `tests/us/p6a-w/golden.json`.
-No existing baseline changes. Counts by 2026 jurisdiction, as cases/fields: AK 3/12, AZ 17/68,
-CO 19/100, HI 27/114, ID 16/74, MT 7/33, NM 27/112, NV 3/12, OR 24/98, UT 10/49,
-WA 3/12 and WY 3/12. Prior values do not exist; representative new values and their derivations are above.
-The regional suite has 164 tests, including source hashes, inventory and rejection controls.
+The final file has **193 cases / 842 asserted numeric fields**, all introduced by this PR.
+Counts by 2026 jurisdiction, as cases/fields: AK 3/12, AZ 17/68, CO 22/119, HI 34/142,
+ID 26/114, MT 7/33, NM 29/123, NV 3/12, OR 36/146, UT 10/49, WA 3/12 and WY 3/12.
+The regional suite has 200 tests, including source hashes, inventory and rejection controls.
+Relative to reviewed head `f166812`, round 2 corrects 18 cases / 37 numeric fields, changes inputs
+in 16 cases, and adds 34 cases / 146 numeric fields. No case or assertion is deleted or weakened.
+Every unmentioned old input, expectation and tolerance is unchanged; no pre-P6a-W golden changes.
 
 | Paths | Golden families |
 | --- | --- |
@@ -200,7 +257,7 @@ The regional suite has 164 tests, including source hashes, inventory and rejecti
 | ID health-first ordering and SALT | Premium allocation, independent standard, pre-tax, property-cap and section-68 cases |
 | HI cutoff and protected limitation | Cutoff/Pease boundaries and protected-medical-cap case |
 | HI/OR current charitable and medical limits | Gift boundaries, standard-gift caps, medical-floor cases |
-| OR pass and P6d handoff | Final subtraction once, preliminary zero, excluded-income/preserved-sales and section-68 cases |
+| OR pass, deduction legality and P6d handoff | Final subtraction once, preliminary zero, income/sales exclusion, equality and smaller-election rejections |
 | NM ratios, exemptions and dependents | Prorated SALT, four-decimal witness, status/phase/count cases |
 | UT base/credit seam | All threshold/status boundaries and itemized credit-only case |
 
@@ -208,9 +265,70 @@ Combined-rule witnesses are independently worked above: AZ full medical plus cas
 high-income addbacks, HI protected medical plus reduction/exemption, ID medical/premium allocation,
 and NM deduction/exemption/addback ordering. No result is captured by running the engine.
 
-Targeted tests, typecheck and scoped formatting pass. Six deliberate wrong readings are caught by
+Targeted tests, typecheck and scoped formatting pass. Six original deliberate wrong readings are caught by
 the relevant goldens: skipping NM four-decimal ratio rounding, removing HI medical protection,
 deducting ID premiums twice, retaining OR income taxes, ignoring AZ's SALT cap, and applying CO's
 high-income addback at the threshold. All mutations are restored before final validation.
-After incorporating merged P6d from `origin/main`, exact `npm ci` pins are reinstalled and full
-`npm run check` runs on the final tree. Final results are recorded in the PR.
+Round-2 mutation checks also catch all five previously surviving groups: HI status cutoffs,
+OR binding SALT cap, NM zero denominator, HI/OR nonitemizer AGI ceiling, and partial §68.
+All eleven mutations are restored before final validation. `npm run check` runs after the final note edit;
+the final result is recorded in the round-2 PR comment.
+
+## Round-2 independent audit and corrected expectations
+
+Before changing any project file, recomputed **all 113** reviewed OR/ID/CO/NM/HI goldens using
+the official sources above and Python `Fraction` arithmetic. No project code, production formula or
+engine output was imported. The audited input file SHA-256 was
+`c5333e06cf89602f4c46028e06335c8da95f18fe02bd4a9083a723a4c1b93e32`.
+Coverage was OR 24, ID 16, CO 19, NM 27 and HI 27, including every asserted return-line intermediate.
+The three numerical contradictions and election/example problems were identified before implementation.
+The same independent arithmetic checks all 147 current cases in these states, including new mixed-category
+and signed-income cases. The detailed scratch calculations are not committed as a cell list.
+
+These are the complete corrected families relative to `f166812`:
+
+- `OR-sales-tax-preserved` is renamed `OR-sales-tax-excluded`, preserving its facts. Deduction
+  $19,000 → $12,000 and taxable $81,000 → $88,000: only property plus mortgage survives.
+- `NM-sales-no-addback` is renamed `NM-sales-tax-addback`, preserving its facts. Additions
+  $0 → $3,900, adjusted income $100,000 → $103,900 and taxable $80,000 → $83,900; deduction stays $20,000.
+- `NM-nonitemizer-charity`: deduction $17,100 → $16,100 and taxable $42,900 → $43,900, because
+  §170(p) is separate from the §63 deduction NM adopts.
+- The three OR gift-floor cases ($499/$500/$501) and three medical-floor cases ($7,499/$7,500/$7,501)
+  retain their boundary facts and add $5,000 eligible mortgage interest. Deductions
+  $0/$0/$1 → $5,000/$5,000/$5,001; taxable $100,000/$100,000/$99,999 → $95,000/$95,000/$94,999.
+  Their original smaller-expense facts remain rejection regressions through both public APIs.
+- The three HI gift-floor and three HI medical-floor cases retain those same boundary facts and
+  add $10,000 eligible mortgage interest. Deductions $0/$0/$1 → $10,000/$10,000/$10,001;
+  taxable $98,856/$98,856/$98,855 → $88,856/$88,856/$88,855. The $1,144 exemption is unchanged.
+- The three HI single tax-cutoff cases add $10,000 eligible mortgage interest, preserving all cutoff
+  facts. Deductions $6,000/$1,000/$1,000 → $16,000/$11,000/$11,000; taxable
+  $92,855/$97,856/$97,857 → $82,855/$87,856/$87,857. This aligns the examples with N-11 page 15.
+- `OR-standard-after-federal-itemized` changes only mortgage $25,000 → $2,000, so Oregon standard
+  is actually the larger deduction. Its $2,910 deduction and $97,090 taxable expectation do not change.
+  The former $25,000 fact is retained in a rejected-standard regression. No other input changes.
+
+New rule witnesses independently establish the previously untested corrections:
+
+- **ID/OR §68:** $10,000 tax plus $30,000 mortgage is $40,000 federal itemization before §68.
+  At $1 million AGI, allowed fraction is 35/37; $30,000 × 35/37 = $28,378.378378, rounded $28,378.
+  ID's old computation gives $27,838. At $650,600 AGI, federal reduction is $10,000 × 2/37 =
+  $540.540541, so allowed fraction is $39,459.459459 / $40,000. Multiplying retained $30,000
+  gives $29,594.594595, rounded $29,595, versus the old $29,459. Both states have full and partial
+  mixed-category cases, and OR has no-tax controls below/at/above the $640,600 limitation start.
+- **CO signed amount:** wages $19,000/$20,000/$21,000 minus $25,000 federal itemization give
+  −$6,000/−$5,000/−$4,000. Add back $5,000, then floor at zero: taxable $0/$0/$1,000.
+  The reviewer's $20,000 case formerly returned $5,000. These are new cases, not changed baselines.
+- **HI status limits:** HOH $149,999/$150,000/$150,001 with $20,000 mortgage, $1,000 property,
+  $5,000 income tax and one dependent gives deductions $26,000/$21,000/$21,000 and taxable
+  $121,711/$126,712/$126,713 after $2,288 exemptions. Joint $199,999/$200,000/$200,001
+  with $30,000 mortgage gives $35,004/$30,004/$30,004 after rounded Pease reduction $996;
+  taxable is $162,707/$167,708/$167,709 after $2,288 exemptions.
+- **Remaining mutation witnesses:** OR property $60,000 at AGI $100,000/$620,000 permits only
+  $40,400/$10,000, respectively; NM's zero tax denominator gives zero addback and $70,000 taxable
+  with a $30,000 mortgage; HI/OR gifts $5,000 at AGI $1,000 permit only $600 nonitemizer charity.
+  Those standards become $8,600/$3,510 and final taxable is zero; asserting the deductions catches
+  a missing cash AGI ceiling despite the identical final zero. NM's sales/capped-tax mix also has
+  the independently derived $20,200 addback and $69,800 taxable from the existing income-tax calculation.
+
+No blocking or should-fix finding is disputed. The explicit OR local-payment and mismatched-charity
+assumptions, ID carried Form 40 threshold procedure and six special-fact limits remain coverage constraints.

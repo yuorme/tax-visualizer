@@ -6,7 +6,7 @@ import { colorado, montana } from "./taxable.ts";
 function ordinary(rule: StateBaseFormula): StateBaseFormula {
   return context => {
     for (const program of context.programs) {
-      if (program.params["model-status"] === "not-yet-modelled" && program.params["model-enabled"] !== false) {
+      if (Object.hasOwn(westBaseCoverage.limits, program.program) && program.params["model-enabled"] !== false) {
         throw new CoverageError(program.program, "Special-fact inventory must remain disabled for ordinary households");
       }
     }
@@ -49,8 +49,11 @@ export const westBaseCoverage = {
     "Current eligible cash gifts have no carryovers or state charitable credit offsets; mortgage interest is state eligible.",
     "itemizedIncomeOrSalesTax is the uncapped elected payment; omission assumes zero. Federal standard plus state itemization treats it as income tax.",
     "CO/MT lack state/local payment separation: supplied income tax is assumed state tax; employee payroll payments are not supplied as SALT.",
-    "Independent Schedule A reconstruction and federal-taxable addbacks need options.federalData for the same year.",
-    "HI/OR nonitemizer charity and carried structural rules retain collector estimates pending final 2026 instructions.",
+    "OR supplied combined state/local income payments are assumed entirely Oregon state tax. Otherwise deductible local income tax cannot be separated; sales tax is excluded.",
+    "AZ separate state returns, including community-property allocation, are outside supported filing arrangements even after a federal joint return.",
+    "Independent Schedule A reconstruction, Oregon election comparison and federal-taxable addbacks need options.federalData for the same year.",
+    "OR charity follows the state deduction election without duplicating the federal nonitemizer allowance; this mismatched-election convention awaits final 2026 forms.",
+    "HI Announcement 2026-06 confirms charitable conformity. Imported carried-form metadata and OR nonitemizer assumptions remain estimates pending final instructions.",
     "UT base is AGI; the qualified-exempt threshold is forwarded for the schedule/credit stages, without subtracting it from income.",
   ],
 } as const;

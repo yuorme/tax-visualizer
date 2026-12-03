@@ -141,6 +141,44 @@ test("independent itemization requires current federal parameters; disabled spec
   }
 });
 
+test("Oregon rejects the smaller deduction through both public APIs", () => {
+  for (const facts of [
+    { stateElection: "itemized" as const, mortgage: 2909 },
+    { stateElection: "itemized" as const, gifts: 499 },
+    { stateElection: "itemized" as const, gifts: 500 },
+    { stateElection: "itemized" as const, gifts: 501 },
+    { stateElection: "itemized" as const, medical: 7499 },
+    { stateElection: "itemized" as const, medical: 7500 },
+    { stateElection: "itemized" as const, medical: 7501 },
+    { stateElection: "standard" as const, mortgage: 25000, federalElection: "itemized-income-tax" as const },
+  ]) {
+    const input = inputFor({ jurisdiction: "US-OR", wages: [100000], ...facts });
+    for (const calculate of [calculateStateBase, regional]) {
+      assert.equal(calculate(input, { federalData: data.federal }).status, "incomplete", JSON.stringify(facts));
+      assert.equal(calculate.candidates(input, { federalData: data.federal }).status, "incomplete");
+    }
+  }
+});
+
+test("every unsupported program is guarded by program ID after its descriptive metadata is removed", () => {
+  for (const j of data.jurisdictions) {
+    if (j.incomeTax.base.status !== "available") throw Error("fixture");
+    for (const p of j.incomeTax.base.programs.filter(p => Object.hasOwn(westBaseCoverage.limits, p.program))) {
+      const input = inputFor({ jurisdiction: j.jurisdiction, wages: [100000] });
+      if (input.data.incomeTax.base.status !== "available") throw Error("fixture");
+      const unsupported = input.data.incomeTax.base.programs.find(program => program.program === p.program);
+      assert.ok(unsupported);
+      delete unsupported.params["model-status"];
+      unsupported.params["model-enabled"] = true;
+      assert.equal(calculateStateBase(input, { federalData: data.federal }).status, "incomplete", p.program);
+      assert.equal(stateBaseCandidates(input, { federalData: data.federal }).status, "incomplete", p.program);
+      delete unsupported.params["model-enabled"];
+      assert.equal(calculateStateBase(input, { federalData: data.federal }).status, "incomplete", p.program);
+      assert.equal(stateBaseCandidates(input, { federalData: data.federal }).status, "incomplete", p.program);
+    }
+  }
+});
+
 test("unknown rules, missing health component, wrong units and invalid payment facts are explicit gaps", () => {
   const input = inputFor({ jurisdiction: "US-ID", wages: [100000] });
   if (input.data.incomeTax.base.status !== "available") throw Error("fixture");

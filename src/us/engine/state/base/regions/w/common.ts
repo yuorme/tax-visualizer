@@ -116,6 +116,13 @@ export function section68(context: BaseRuleContext, total: number) {
   );
 }
 
+/** ID Rule 121.02 and ORS 316.695 allocate the existing federal limitation across retained categories. */
+export function prorateItemized(federal: ReturnType<typeof scheduleA>, retainedBeforeLimitation: number) {
+  const allowedFraction =
+    federal.itemizedBeforeLimitation > 0 ? federal.deduction / federal.itemizedBeforeLimitation : 1;
+  return Math.max(0, retainedBeforeLimitation * allowedFraction);
+}
+
 /** The supported quantities contain no local/state breakdown: treat the supplied income payment as state tax. */
 export function incomeTaxAddback(context: BaseRuleContext) {
   const { input } = context;
