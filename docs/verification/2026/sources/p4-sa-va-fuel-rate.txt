@@ -1,0 +1,45 @@
+Title: Fuels Tax Rates and Alternative Fuels Conversion
+URL: https://www.dmv.virginia.gov/businesses/tax-act/fuels/tax-rates
+Fetched: 2026-12-02
+SHA-256 of the original: 5fe75e2f2187996be052702b0405f493f738a0cd43daafe7c9fa7d427306201b
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Fuels Tax Rates and Alternative Fuels Conversion
+
+- Motor Fuels Tax Program
+
+- Fuels Tax Rates and Alternative Fuels Conversion
+- Convert Alternative Fuels to Gasoline Gallon Equivalents (GGE)
+- Fuels Tax - Licensing
+- Fuels Tax - Reporting
+- Fuels Tax Rates for Prior Periods
+- Paying Fuels Tax
+- Fuels Tax Security
+- Fuels Tax Discounts
+- Fuels Tax - Diversions
+- Drive-Aways Will Pay
+- Fuels Tax - Frequently Asked Questions (FAQs)
+- Fuels Tax Downloadable Forms
+- Fuels Tax Information and News
+
+## Fuels Tax Rates
+
+In accordance with Va. Code § 58.1-2217, the DMV is required to levy an excise tax on motor fuels. In addition to the tax, the code requires a storage tank fee to be imposed on motor fuels sold and delivered or used in the Commonwealth.
+
+Fuel Type | Rates per Gallon July 1, 2025 to June 30, 2026 | Rates per Gallon July 1, 2026 to June 30, 2027
+Gasoline | 31.7 cents | 32.6 cents
+Diesel | 32.7 cents | 33.6 cents
+Blended Fuels (Gasoline) | 31.7 cents | 32.6 cents
+Blended Fuels (Diesel) | 32.7 cents | 33.6 cents
+Aviation Fuels | 5.0 cents | 5.0 cents
+Alternative Fuels (see below) | 31.7 cents per gasoline gallon equivalent (GGE) | 32.6 cents per gasoline gallon equivalent (GGE)
+Storage Tank Fee | 0.6 cents per gallon | 0.2 cents per gallon
+
+## Previous Fuels Tax Rates
+
+To view previous tax rates, refer to Tax Rates for Prior Periods.
+
+## Alternative Fuels Conversion
+
+All Alternative Fuels are required to be converted to the Gasoline Gallon Equivalent (GGE) before reporting. A list of alternative fuels and their conversion formulas, along with a conversion tool, is available on Converting Alternative Fuels to GGE.

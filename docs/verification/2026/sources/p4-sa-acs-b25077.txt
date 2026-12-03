@@ -1,0 +1,19 @@
+Title: acs-b25077
+Publisher: US Census Bureau
+URL: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25077.dat
+Vintage: 2025
+Retrieved: 2026-12-02
+Publisher response SHA-256: 7ab895b182348af2e79cb31e45717be5fdcc38ab1e1ad959cb4e0e7e9393b772
+Selection: Header and nine South Atlantic state GEO_ID rows; E001 is API _001E.
+Extraction: selected plain-text rows; XLSX decoded with Python zipfile/XML; large bulk files exceed fetch-source size support.
+
+GEO_ID|B25077_E001|B25077_M001
+0400000US10|392600|7385
+0400000US11|715500|24713
+0400000US12|396700|2125
+0400000US13|346500|2425
+0400000US24|445800|3662
+0400000US37|342800|2737
+0400000US45|306200|3027
+0400000US51|422600|3315
+0400000US54|176300|4940

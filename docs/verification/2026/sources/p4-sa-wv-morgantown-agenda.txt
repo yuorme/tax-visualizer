@@ -1,0 +1,32 @@
+Title: AGENDA
+URL: https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_02242026-3669
+Fetched: 2026-12-02
+SHA-256 of the original: bfbf7c7a11d568d84644bc41f8b068c32ddae437534ce757c778e0d9b70cd1be
+Publication date modified: 2026-02-19
+PDF pages: 8 of 118
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 8 of 118 ---
+
+6
+The Safe Streets and Safe Community Municipal Fee: The Safe Streets & Safe Community Municipal
+Fee (Municipal Service Fee) was implemented on January , 2016, with the goal of enhancing the safety and
+maintenance of the City's streets and improving police protection. This fee is $3.00 per week for individuals
+working within city limits. The rate has not been modified since initial implementation. When implemented,
+the projected revenue from this fee was approximately $4.68M. Pre-COVID, these projections were
+accurate but a decline in this revenue has been resulted since COVID.
+This fee is expected to generate approximately $4.125 million in FY27. Of this amount, $1,776,750 will be
+allocated to the Capital Escrow for right-of-way improvements, streets, and public safety equipment
+purchases.
+Figure 5: Municipal Service Fee FY27 Proposed Budget by Impact
+Fire Protection Service Fee: Fire Protection Service Fees represent a dedicated funding source that
+supports the City of Morgantown’s fire protection operations. These fees are assessed citywide based on
+the square footage of structures receiving fire protection services and are designed to ensure that the cost
+of providing these services is distributed equitably among users.
+For Fiscal Year 2027, Fire Protection Service Charges revenues are projected at $4,881,175, reflecting the
+ongoing impact of recent rate adjustments and current service demands.
+Revenue from Fire Protection Service Charges is used to support the Fire Department’s operational needs,
+including staffing, training, equipment replacement, and maintenance of existing apparatus. These funds
+8
+Item 1A.

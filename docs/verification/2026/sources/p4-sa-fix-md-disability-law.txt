@@ -1,0 +1,52 @@
+Title: Article - Education, Section 8-401
+URL: https://mgaleg.maryland.gov/2026RS/Statute_Web/ged/8-401.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 3328672885cede7816ef49b9341937cfbd5bfbde58f691219a98d0138877db2a
+Publication date modified: 2025-12-20
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+- 1 -
+Article - Education
+[Previous][Next]
+§8–401.
+(a) (1) In this subtitle the following words have the meanings indicated.
+(2) “Child with a disability” means a child who has been determined
+through appropriate assessment as having autism, deaf–blindness, hearing
+impairment, including deafness, emotional disability, intellectual disability, multiple
+disabilities, orthopedic impairment, other health impairment, specific learning
+disability, speech or language impairment, traumatic brain injury, visual
+impairment, including blindness, and who because of that impairment needs special
+education and related services.
+(3) “Free appropriate public education” means special education and
+related services that:
+(i) Are provided at public expense, under public supervision
+and direction, at no cost to the parents;
+(ii) Meet the standards of the State Board regulations and the
+Individuals with Disabilities Education Act (20 U.S.C. 1400 et seq.);
+(iii) Includes preschool, elementary, and secondary education;
+and
+(iv) Are provided in conformance with the requirements of the
+child’s individualized education program.
+(4) (i) “Related services” means transportation and such
+developmental, corrective, and other supportive services as may be required to assist
+a child with a disability to benefit from special education.
+(ii) “Related services” includes the early identification and
+assessment of disabling conditions in children.
+(iii) “Related services” does not include a surgically implanted
+medical device or the replacement of the device.
+(5) “Special education” means specially designed instruction, at no
+cost to parents, to meet the unique needs of a child with a disability, including:
+
+--- PDF page 2 of 2 ---
+
+- 2 -
+(i) Instruction in the classroom, in the home, in hospitals and
+institutions, and in other settings; and
+(ii) Instruction in physical education.
+(b) In this subtitle the domicile of a child with a disability is the county in
+which the parent or guardian who has legal custody of the child is domiciled.
+[Previous][Next]

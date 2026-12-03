@@ -1,0 +1,227 @@
+Title: Qualified Education Expense Tax Credit
+URL: https://www.open.ga.gov/openga/report/downloadFile?rid=29827
+Fetched: 2026-12-02
+SHA-256 of the original: 4e4bb6c902915bfccc4b4ce1a8269b80b58d724e1932e130254de283a1be5a7c
+Publication date modified: 2024-03-06
+PDF pages: 1-8 of 31
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 31 ---
+
+Qualified Education Expense Tax Credit
+Economic Analysis
+Greg S. Griffin | State Auditor
+Lisa Kieffer | Director
+SPECIAL REPORT • REPORT NUMBER 22-10 • JUNE 2023
+
+--- PDF page 2 of 31 ---
+
+This page intentionally left blank
+
+--- PDF page 3 of 31 ---
+
+270 Washington Street, SW, Suite 4-101 Atlanta, Georgia 30334 | Phone 404.656.2180 | audits.ga.gov
+Performance Audit Division
+Greg S. Griffin, State Auditor
+Lisa Kieffer, Director
+June 2023
+Special Report: Qualified Education Expense Tax Credit
+Economic Analysis
+What we found
+The Qualified Education Expense Tax Credit (QEEC) allows Georgia’s corporate and individual
+taxpayers to earn a dollar-for-dollar tax credit when they donate funds to organizations that award
+scholarships to students attending private schools. Statute created Student Scholarship Organizations
+(SSOs) to manage donations and award scholarships to eligible students. In addition, state law
+established oversight responsibilities for the Georgia Department of Revenue (DOR) and the Georgia
+Department of Education (GaDOE).
+In calendar year 2022, 18,743 scholarships were awarded to private school students. The average award
+amount was approximately $4,400, though amounts varied by SSO. For example, in 2022 one SSO
+provided scholarships averaging more than $10,000 per student, while another provided scholarship
+amounts averaging less than $1,000. Lower income students were more likely to receive scholarships
+from an SSO in 2019-2022; however, average scholarships were generally consistent across income
+groups until 2022, when lower income groups generally saw higher scholarship averages.
+The QEEC reduces the state’s revenue when credits are claimed by taxpayers, and state expenditures
+decrease with potential reductions in education funding. In addition, the QEEC may create potential
+economic impacts and public benefits. These are further discussed in the sections below.
+Net Fiscal Impact
+The QEEC’s fiscal impact is driven by expenditure reductions resulting from fewer students in public
+schools, which offsets the forgone tax revenue. Because the portion of scholarship recipients who would
+have attended a public school without an SSO scholarship (i.e., the “switcher rate”) is unknown, the
+exact fiscal impact cannot be determined. However, research and SSO policies indicate that there are
+possible state cost savings and certain local cost savings.
+We estimate for the state to break even on the QEEC tax credit for 2021 contributions, the switcher rate
+would need to be 67%. This rate is based on our estimates of the number of scholarships resulting from
+2021 contributions and the taxpayer use of credits. The break-even rate will vary due to changes in the
+credit amount issued, the number of resulting scholarships, and state costs for public education. If 67%
+of the students switched from public to private school due to the scholarship, the state would save
+approximately $81 million in public education costs, which would fully offset the forgone revenue of
+$81 million projected for calendar year 2021 contributions. If the switcher rate is 90%, as empirical
+studies of other states’ programs have found, the QEEC would result in an expenditure reduction of
+approximately $109 million and a net cost savings of approximately $28 million.
+In addition, there are certain local cost savings due to the QEEC. With a switcher rate of 67% for 2021
+contributions, local cost savings would total $24.8 million. Calculating based on the 90% switcher rate
+taken from research, local cost savings would total $33.4 million. It should be noted that local
+expenditure reductions depend on the number of students receiving an SSO scholarship in each school
+system.
+
+--- PDF page 4 of 31 ---
+
+Economic Impact & Public Benefits
+Though research on academic and attainment outcomes is mixed, numerous empirical studies have
+found that school choice programs (such as private school tax scholarships and vouchers) have
+correlated with positive impacts on student test scores and college attainment, providing potential
+public benefits. Additionally, because college enrollment and degree completion are correlated with
+higher lifetime wages, increased college attainment is expected to generate long-term economic impacts
+through increased tax revenue. Economic benefits are also closely aligned with the overall public
+benefit. However, some evaluations of other states’ voucher programs found negative impacts to
+student achievement.
+Tax scholarship/voucher program design may affect academic and attainment outcomes and related
+impacts. In addition, the magnitude of these impacts (positive or negative) also depends on the true
+switcher rate of students from public to private schools because students who would have attended
+private schools even without a scholarship do not represent impacts that are attributable to the QEEC.
+What we recommend
+This report is intended to document the fiscal, economic, and public benefit impacts for the QEEC and
+does not contain recommendations.
+We provided a draft of the report to DOR, GaDOE, and researchers from Georgia State University and
+Kennesaw State University and made technical corrections based on their responses.
+Why we did this review
+O.C.G.A. § 20-2A-2 charges the state auditor to issue an economic analysis report on the performance
+of this tax credit to the chairpersons of the House Committee on Ways and Means and the Senate
+Finance Committee.
+This report provides an overview of the potential fiscal, economic, and public benefit impacts of the
+QEEC to the state.
+
+--- PDF page 5 of 31 ---
+
+Table of Contents
+Background 1
+QEEC Overview 1
+Credit Limits 1
+Student Scholarship Organizations 2
+Scholarships 3
+Agencies Involved in the QEEC 4
+Fiscal Impact – State Revenue and Expenditures 5
+Overall Fiscal Impact 5
+Forgone Tax Revenue 6
+Expenditure Reductions 7
+Economic Impact and Public Benefits 11
+Academic Achievement 11
+Academic Attainment 12
+Impact on Wages 13
+Other Economic and Public Benefits 13
+Appendix A – Objectives, Scope, and Methodology 15
+Appendix B – Calendar Year 2021 SSO Students & Average Scholarships by Federal
+Poverty Level 17
+Appendix C – Calendar Year 2022 SSO Students & Average Student Scholarships by
+Federal Poverty Level 19
+Appendix D – Public School Funding in Georgia 21
+Appendix E – Economic Impact and Public Benefit Research Bibliography 23
+
+--- PDF page 6 of 31 ---
+
+This page intentionally left blank
+
+--- PDF page 7 of 31 ---
+
+Qualified Education Expense Tax Credit 1
+QEEC Overview
+In 2008, House Bill 1133 created the Qualified Education Expense Credit (QEEC), which allows
+Georgia’s corporate and individual taxpayers to earn a tax credit when they donate funds to
+organizations that award scholarships to students attending private schools. The QEEC is a full tax
+credit, which means contributors receive a dollar-for-dollar credit against their state income taxes.
+State law does not explicitly identify the “intent” of the scholarship program, but the originating bill
+states that the QEEC provides funding “for a program of education improvement.” Proponents have
+also lauded the QEEC as a way to provide school choice for students who could not access private school
+due to cost constraints.
+O.C.G.A. § 48-7-29.16 and Chapter 20-2A outline the donation and claims processes, including
+individual and aggregate limits on donations as well as the eligibility criteria for prospective students
+and schools. Additionally, these sections created Student Scholarship Organizations (SSOs) to manage
+donations and award scholarships to eligible students; taxpayers are required to donate through an
+SSO. Finally, statute established oversight responsibilities for the Georgia Department of Revenue
+(DOR) and the Georgia Department of Education (GaDOE).
+Credit Limits
+The initial annual aggregate cap on annual tax credits was $50 million before increasing to $58 million
+in 2013 (see Exhibit 1). The aggregate cap increased again to $100 million in 2019 and then to $120
+million in 2023. The tax credit given to taxpayers is equal to 100% of the contribution taxpayers make
+to an SSO, up to certain caps.
+Exhibit 1
+Aggregate Limit on Donations Has Increased
+Aggregate Limit 2013-2018 2019-2022 2023 Onward
+Aggregate
+(All Taxpayers) $58 Million $100 Million $120 million
+Taxpayer Credit Limits 2013-2022 2023 Onward
+Individual
+100% of amount expended
+$1,000 for Individuals
+$2,500 Married couples filing jointly
+100% of amount expended
+$2,500 for Individuals
+$5,000 Married couples filing jointly
+C-Corporate 100% of amount expended, or 75% of the
+corporation’s tax liability, whichever is less
+100% of amount expended, or 75% of the corporation’s
+tax liability, whichever is less
+For insurance companies, 100% of amount expended or
+75% of their premium tax liability, whichever is less2
+S-Corporations
+(And other pass-
+through entities)
+100% of the portion of income on which such tax
+was actually paid by S-Corporation member, up
+to a maximum of $10,0001
+100% of the portion of income on which such tax was
+actually paid by S-Corporation member, up to a
+maximum of $25,000
+1 Presuming a tax liability of at least the amount claimed.
+2 The aggregate amount of tax credits to all business enterprises for state insurance premium tax liability shall not exceed $6 million for any year.
+Source: O.C.G.A. and legislative changes
+
+--- PDF page 8 of 31 ---
+
+Qualified Education Expense Tax Credit 2
+Individual and S-Corporate limits remained the same until 2023. As shown in Exhibit 1, the maximum
+annual credit was initially $1,000 for individuals and $2,500 for married couples filing jointly. For C-
+Corporations, the maximum credit remains equal to the actual contribution amount or 75% of the
+corporation’s state income tax liability, whichever is less. For those with an ownership interest in S-
+Corporations and other pass-through entities, the maximum credit was equal to the actual amount
+expended or $10,000, whichever was less.1 In 2023, these limits increased to $2,500 for individuals,
+$5,000 for married couples, and $25,000 for S-Corporations and other pass-through entities. In
+addition, new provisions were established for business enterprises, which can claim a credit in the
+amount equal to its qualified education expenses or 75% of its state insurance premium tax liability,
+whichever is less. Taxpayers have up to five tax years after the contribution year to claim the tax credit
+against a year’s state income tax liability.
+Student Scholarship Organizations
+With the creation of the QEEC, SSOs were established as charitable 501(c)(3) organizations authorized
+to collect and manage taxpayer donations, which are then awarded as scholarships to eligible students
+who attend private schools.2 As of March 2023, GaDOE listed 28 active SSOs.
+State law outlines operational requirements, prohibitions, and reporting requirements for SSOs. For
+example, SSOs must have an annual audit of their accounts verifying statutory compliance and report
+the results to DOR. SSOs must also report summary information such as the total number of
+contributions and scholarship recipients, as well as the average scholarship amount awarded to each
+recipient family’s Federal Poverty Level (FPL) category and the number of awards in each category. In
+addition, House Bill 517 (passed during the 2022 legislative session) added requirements for SSOs to
+report the total number of scholarship recipients and the average scholarship dollar amount by each
+county within which any scholarship recipient resides. The bill also requires SSOs to annually submit
+copies of Form 990s to DOR.
+State law also establishes a set of minimum percentages SSOs must obligate toward scholarships based on
+the annual revenue they receive from donations. As shown in Exhibit 2, percentages vary based on the
+total amount of annual donations an individual SSO receives and marginally decrease as they collect more
+in donations. As a result, SSOs must obligate a larger percentage of donations to scholarships as total
+donations increase. House Bill 517 added requirements for SSOs to include in minimum scholarship
+calculations interest earned on deposits and investments of scholarship funds or tuition grants.
+Exhibit 2
+SSOs Must Obligate between 92% and 96% of Donation Revenue for Scholarships
+1 Individuals have been allowed to claim the higher credit limit through income from ownership interests in pass-through
+entities since January 2013.
+2 State law prohibits SSOs from limiting scholarships to students from one school.
+Annual Donations Collected1 Minimum % to Obligate
+for Scholarships
+Corresponding Maximum Allowable
+Administrative Fee %
+Up to $1.5 Million 92% 8%
+Between $1.5 Million and $10 Million 94% 6%
+Between $10 Million and $20 Million 95% 5%
+Above $20 Million 96% 4%
+1 Includes interest earned on deposits and investments of scholarship funds or tuition grants
+Source: O.C.G.A.§ 20-2A-2

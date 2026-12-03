@@ -1,0 +1,33 @@
+Title: Disabled Person Home Purchase or Retrofit Credit
+URL: https://dor.georgia.gov/disabled-person-home-purchase-or-retrofit-credit
+Fetched: 2026-12-02
+SHA-256 of the original: 5ed478858dd8fb648ed6d5ca7e18e2419e4ed127021989e71c4dccf05773813e
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Disabled Person Home Purchase or Retrofit Credit
+
+On this page find instructions and information on the Disabled Person Home Purchase or Retrofit Credit.
+
+- Tax Credit Code: 201
+
+## Summary
+
+O.C.G.A. §48-7-29.1 provides a disabled person credit equal to the lesser of $500 per residence or the taxpayer’s income tax liability for the purchase of a new single-family home that contains all of the accessibility features listed below. It also provides a credit equal to the lesser of the cost or $125 to retrofit an existing single-family home with one or more of these features. The disabled person must be the taxpayer or the taxpayer’s spouse if a joint return is filed.
+
+Qualified features are:
+
+- One no-step entrance allowing access into the residence.
+- Interior passage doors providing at least a 32-inch- wide opening.
+- Reinforcements in bathroom walls allowing installation of grab bars around the toilet, tub, and shower, where such facilities are provided.
+- Light switches and outlets placed in accessible locations.
+
+## How to Claim this Credit
+
+To qualify for this credit, the disabled person must be permanently disabled and issued a permanent parking permit by the Department of Revenue or have been issued a special permanent parking permit by the Department of Revenue. This credit can be carried forward three years.
+
+## Relevant Links
+
+O.C.G.A. § 48-7-29.1
+
+Revenue Regulation 560-7-8-.44

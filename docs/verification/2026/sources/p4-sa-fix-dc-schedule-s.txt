@@ -1,0 +1,151 @@
+Title: Government of the
+URL: https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_Schedule_S_0002_030526.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 0af0dac638f0d02369ace4271f631d6a27f37e9ef76315318481259404a605cb
+Publication date modified: 2026-03-05
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Government of the
+District of Columbia ÓäÓ5
+Revised 11/2025
+Unless instructed otherwise –
+If you fill in any part of this schedule, attach it to your D-40.
+Print in CAPITAL letters using black ink.
+Enter your last name Enter your TIN
+First name of qualifying non-dependent person M.I. Last Name
+TIN of qualifying non-dependent person Date of Birth of qualifying non-dependent person (MMDDYYYY)
+Dependents If you have more than 8 dependents, list them on an attachment.
+First name M.I. Last Name
+Taxpayer identification number Relationship Date of Birth (MMDDYYYY)
+First name M.I. Last Name
+Taxpayer identification number Relationship Date of Birth (MMDDYYYY)
+First name M.I. Last Name
+Taxpayer identification number Relationship Date of Birth (MMDDYYYY)
+First name M.I. Last Name
+Taxpayer identification number Relationship Date of Birth (MMDDYYYY)
+First name M.I. Last Name
+Taxpayer identification number Relationship Date of Birth (MMDDYYYY)
+First name M.I. Last Name
+Taxpayer identification number Relationship Date of Birth (MMDDYYYY)
+First name M.I. Last Name
+Taxpayer identification number Relationship Date of Birth (MMDDYYYY)
+First name M.I. Last Name
+Taxpayer identification number Relationship Date of Birth (MMDDYYYY)
+OFFICIAL USE ONLY
+Vendor ID#0002
+* 50400 30002*
+SCHEDULE S Supplemental
+Information and Dependents
+Head of household filers
+or qualifying widow(er)
+Do not enter information
+
+--- PDF page 2 of 2 ---
+
+* 50400 40002*
+Revised 11/2025
+Last name and TIN
+SCHEDULE S PAGE 2
+Calculation G-1 Computation of Standard Deduction
+g
+h Total standard deduction. Add Lines a and g, enter here and on D-40, Line 1n.
+i Total number of dependents
+You Your spouse/registered domestic partner
+$ Total tax
+List TINs associated with Income Ài«ÀÌi`Ê>`ÊÌ>Ýi`Êon Franchise and Fiduciary Returns for the amount listed Ê {ä]ÊiÊ££°
+a
+d
+g
+b
+e
+h
+c
+f
+i
+Fill in if loss
+Fill in if loss
+Fill in if loss
+Fill in if loss
+$ .00
+.00$
+$
+$
+$
+$
+.00$
+$
+$
+$
+$
+a
+b
+c
+d
+e
+f
+g
+h
+i
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+$ .00
+$ .00
+$ .00
+Calculation J Tax computation for married or registered domestic partners filing separately on the same DC return.
+Enter separate amounts in each column. Combine amounts on Line .
+a Federal adjusted gross income (AGI). a
+If you and your spouse filed a joint federal return, enter each person’s
+portion of federal adjusted gross income. Registered domestic partners
+should enter the federal AGI reported on their separate federal returns.
+b Total additions to federal adjusted gross income. b
+Enter each person’s portion of additions entered on D-40, Lines x and È.
+c Add Lines a and b. c
+d Total subtractions from federal adjusted gross income. d
+Enter each person’s portion of subtractions entered on D-40, Line 1x.
+e DC adjusted gross income. Subtract Line d from Line c.
+f Deduction amount.
+h
+Enter each person’s portion of the amount entered on D-40, Line 1n.
+(You may allocate this amount as you wish.)
+g Taxable income. Subtract Line f froÊiÊi°
+i Add the amounts on Line , enter here and on D-40, Line Óä° i
+$
+$
+$
+$
+$
+$
+.00
+.00
+.00 .00
+.00
+.00
+e
+f
+g
+h Tax. If Line } is $100,000 or less, use tax tables.
+If more than $100,000, use Calculation  in instructions.
+* If you were born before January 2, 1961, you are considered to be age 65 at the end of 2025
+b Enter 1 if you are age 65 or over *
+c Enter 1 if you are blind
+d Enter 1 if you are married or are a registered domestic partner filing jointly or filing separately on same return
+and your spouse or registered domestic partner is 65 or over *
+e Enter 1 if you are married or are a registered domestic partner filing jointly or filing separately on same return
+and your spouse or registered domestic partner is blind
+f Total number of additions to standard deductions. Add Lines b through e.
+Additional standard deduction amount. Multiply $1,600 ($2,000 if your filing status is single, head of
+household, or dependent claimed by someone else and are not married) LÞÊthe number on Line f.
+-iiÊÃÌÀÕVÌÃ°
+Calculation G-1 must be completed and submitted with the return.
+a Basic standard deduction amount. See instructions.
+if you are married and your filing status is dependent claimed by someone elseFill in

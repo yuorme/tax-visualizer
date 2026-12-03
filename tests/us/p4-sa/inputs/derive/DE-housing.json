@@ -1,0 +1,30 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-DE",
+  "sources": {
+    "p4-sa-acs-housing": {
+      "label": "ACS 2025 one-year housing totals, median values and gross rent",
+      "publisher": "US Census Bureau",
+      "url": "https://www.census.gov/programs-surveys/acs/data/summary-file.2025.html",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-sa-acs-housing",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-acs-housing.txt",
+      "sha256": "68fba1304a3fb1ac58dde6760a5235ab365a3c328348cce07903f0b4b728ceb2"
+    }
+  ],
+  "acs": {
+    "source": "p4-sa-acs-housing",
+    "series": "acs1",
+    "ownerUniverse": "Owner-occupied housing units",
+    "B25077_001E": 392600,
+    "B25090_001E": 673193200,
+    "B25082_001E": 136561101900,
+    "B25064_001E": 1614
+  }
+}

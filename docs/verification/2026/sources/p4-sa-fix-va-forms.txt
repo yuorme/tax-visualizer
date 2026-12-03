@@ -1,0 +1,153 @@
+Title: Early Release Forms
+URL: https://www.tax.virginia.gov/early-release-forms
+Fetched: 2026-12-02
+SHA-256 of the original: 59d4daf511b4adbd4f954f4971ee752c5b320a283689c04520cecd9191060a74
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Early Release Forms
+
+## Early Release Forms
+
+Early release versions of the 2026 annual forms are available below. Circumstances may require modification to these documents prior to their official release in December. We will update this page with new forms and instructions when available.
+
+Download current and past years forms and instructions.
+
+Individual Income Tax
+
+Form | Last updated
+2026 760 Resident Individual Income Tax Return | June 29, 2026
+2026 760 Resident Individual Income Tax Instructions | November 18, 2026
+2026 760PY Part-Year Resident Individual Income Tax Return | August 6. 2026
+2026 760PY Part-Year Resident Individual Income Tax Instructions | November 18, 2026
+2026 763 Nonresident Individual Income Tax Return | October 7, 2026
+2026 763 Nonresident Individual Income Tax Instructions | November 18, 2026
+2026 Schedule A Virginia Itemized Deductions | October 27, 2026
+2026 Schedule A Virginia Itemized Deductions Instructions | Nov. 10, 2026
+2026 Schedule ADJ Schedule of Adjustments | Nov. 16. 2026
+2026 Schedule ADJS Supplemental Schedule of Adjustments | June 30, 2026
+2026 Schedule 760PY ADJ Schedule of Adjustments for Part-Year Residents | Sept. 24, 2026
+2026 Schedule PY ADJS Supplemental Schedule of Adjustments for Part-Year Residents | August 6. 2026
+2026 Schedule 763 ADJ Schedule of Adjustments for Nonresidents | July 16, 2026
+2026 763-S Claim for Individual Income Tax Withheld | July 15, 2026
+2026 Schedule CR Credit Computation Schedule | July 7, 2026
+2026 Schedule CR Credit Computation Instructions | August 18, 2026
+2026 Schedule HCI Health Care Information Schedule | August 13, 2026
+2026 Schedule INC Schedule of Income | July 14, 2026
+2026 Schedule OSC Credit for Tax Paid to Another State | July 1, 2026
+2026 Schedule VAC Contributions Schedule | June 30, 2026
+2026 Schedule VACS Supplemental Contributions Schedule | June 30, 2026
+2026 760-PMT Payment Coupon for Previously Filed Individual Income Tax Return | July 8, 2026
+2026 760IP Virginia Automatic Extension Payment | October 1. 2026
+2026 760PFF Payment Coupon for Previously Filed Individual Income Tax Returns by Farmers, Fishermen, and Merchant Seamen | Sept. 28, 2026
+2027 760ES Virginia Estimated Income Tax Payment Vouchers and Instructions for Individuals | Nov. 10, 2026
+2027 762 Return of Tangible Personal Property, Machinery and Tools, and Merchant's Capital | Sept. 15, 2026
+
+Fiduciary Income Tax
+
+Form | Last updated
+2026 Form 770 Virginia Fiduciary Income Tax Return | August 6, 2026
+2026 Form 770 Virginia Fiduciary Income Tax Instructions | October 2, 2026
+2026 Form 770-PMT Payment Coupon for Previously Filed Fiduciary Income Tax Returns | October 5, 2026
+2026 Form 770IP Virginia Fiduciary and Unified Nonresident Automatic Extension Payment | October 14, 2026
+2027 Form 770ES Estimated Payment Vouchers for Estates, Trusts, and Unified Nonresidents | August 3, 2026
+
+Corporation Income Tax
+
+Form | Last updated
+2026 Form 500 Corporation Income Tax | June 8, 2026
+2026 Form 500 Corporation Income Tax Instructions | Sept. 2, 2026
+2026 Form 500C Underpayment Estimated Tax by Corporations | August 6, 2026
+2026 Form 500C Underpayment of Estimated Tax by Corporations Instructions | June 16, 2026
+2026 Form 500CP Corporate Income Tax Automatic Extension Payment Voucher | Sept. 30, 2026
+2026 500EC Electric Cooperative Modified Net Income Tax Return | June 16, 2026
+2026 500EC Electric Cooperative Modified Net Income Tax Instructions | August 20, 2026
+2026 Form 500HS Home Service Contract Provider Minimum Tax Computation | Sept. 24, 2026
+2026 Form 500HS Home Service Contract Provider Minimum Tax Computation Instructions | June 22, 2026
+2026 Form 500NOLD Corporation Application for Refund Carryback of Net Operating Loss | June 23, 2026
+2026 Form 500NOLD Corporation Application for Refund Carryback of Net Operating Loss Instructions | August 22, 2026
+2026 Form 500T Telecommunications Companies Minimum Tax | June 23, 2026
+2026 Form 500T Telecommunications Companies Minimum Tax Instructions | August 24, 2026
+2026 Form 500V Corporation Income Tax Payment Voucher | June 25, 2026
+2026 Schedule 500A Corporation Allocation and Apportionment of Income | June 8, 2026
+2026 Schedule 500A Corporation Allocation and Apportionment of Income Instructions | August 19, 2026
+2026 Schedule 500AB Schedule of Related Entity Add Backs and Exceptions | August 6, 2026
+2026 Schedule 500AB Schedule of Related Entity Add Backs and Exceptions Instructions | August 18, 2026
+2026 Schedule 500AC Affiliated Corporations Consolidated and Combined Filers | Sept. 24, 2026
+2026 Schedule 500ADJ Corporation Schedule of Adjustments | Sept. 23, 2026
+2026 Schedule 500ADJS Corporation Income Tax Supplemental Schedule of Adjustments | June 15, 2026
+2026 Schedule 500CR Credit Computation Schedule for Corporations | June 17, 2026
+2026 Schedule 500CR Credit Computation Schedule for Corporations Instructions | August 21, 2026
+2026 Schedule 500EL Electric Suppliers Corporation Minimum Tax and Credit Schedule | June 17, 2026
+2026 Schedule 500EL Electric Suppliers Corporation Minimum Tax and Credit Schedule Instructions | August 21, 2026
+2026 Schedule 500FED Corporation Schedule of Federal Line Items | June 22, 2026
+2026 Schedule 500MT Electric Cooperatives Minimum Tax and Credit Schedule | June 25, 2026
+2026 Schedule 500MT Electric Cooperatives Minimum Tax and Credit Schedule Instructions | August 21, 2026
+2027 Form 500ES Corporation Estimated Income Tax Vouchers | June 25, 2026
+
+Bank Franchise Tax
+
+Form | Last updated
+2027 Bank Franchise Tax Instructions for Form 64 and Schedules | August 18, 2026
+2027 Virginia Bank Franchise Tax Payment Voucher | August 18, 2026
+
+Pass-through Entity Returns and Schedules
+
+Form | Last updated
+2026 Form 502 Pass-Through Entity Return of Income | August 11, 2026
+2026 Form 502 Pass-Through Entity Return of Income Instructions | Sept. 2, 2026
+2026 Form 502V Virginia Pass-Through Entity Tax Payment Voucher | July 22, 2026
+2026 502A Multistate Pass-Through Entity | July 18, 2026
+2026 502ADJ Pass-Through Entity Schedule of Adjustments | July 21, 2026
+2026 502ADJS Pass-Through Entity Supplemental Schedule of Adjustments | July 21, 2026
+2026 Form 502FED-1 Virginia Partnership-Level Federal Adjustments Report - Summary of Partnership-Level Changes | July 30, 2026
+2026 Form 502FED-2 Virginia Partnership-Level Federal Adjustments Report - Partnership Pays Elections Computation | July 31, 2026
+2026 Instructions for Forms 1 & 2 Partnership-Level Federal Adjustments Reports | July 31, 2026
+2026 502W Pass-Through Entity Withholding Tax Payment Voucher and Instructions | July 23, 2026
+2026 502 VK-1 Owner's Share of Income and Virginia Modifications and Credits | July 22, 2026
+2026 502 SVK-1 Supplemental Schedule of Owner's Share of Virginia Modifications | July 23, 2026
+2026 Form 502PTET Instruction Package | August 12, 2026
+2026 Form 502PTET Instructions | August 12, 2026
+2026 765 Unified Nonresident Individual Income Tax Return | July 24, 2026
+2026 765 Unified Nonresident Individual Income Tax Instructions | Sept 16, 2026
+2026 765 Schedule L Unified Nonresident Individual Income Tax Return List of Participants | July 23, 2026
+
+Insurance Premiums License Tax
+
+Form | Last updated
+2026 Form 800 Insurance Premiums License Tax Return | July 28, 2026
+2026 Form 800 Insurance Premiums License Tax Instructions | August 19, 2026
+2026 800A Insurance Premiums License Tax Worksheet | July 29, 2026
+2026 800ADJ Insurance Premiums License Tax Schedule of Adjustments | July 29, 2026
+2026 800B Guaranty Fund Assessment Credit Worksheet | July 31, 2026
+2026 800C Underpayment of Estimated Insurance Premiums License Tax | August 4, 2026
+2026 800CR Insurance Premiums License Tax Credit Schedule | August 5, 2026
+2026 800RET Retaliatory Tax Report | August 5, 2026
+2026 800RET CR Application for Retaliatory Costs Tax Credit | August 3, 2026
+2026 800V Insurance Premiums License Payment Voucher | Sept. 30, 2026
+2026 Form 801 Surplus Lines Brokers Quarterly Tax Report | August 10, 2026
+2026 Form 802 Surplus Lines Brokers Annual Reconciliation Tax | August 11, 2026
+2026 844 Statement of Exemption | August 6, 2026
+2027 800ES Insurance Premiums License Tax Estimated Payment Vouchers | August 12, 2026
+
+Credit Schedules
+
+Form | Last updated
+2026 Form ABM Agricultural Best Management Practices Tax Credit Application | August 26, 2026
+2026 Form AEC Conservation Tillage and Precision Agricultural Equipment Tax Credit Application | August 19, 2026
+2026 Form BFC Biodiesel and Green Diesel Fuel Producers Tax Credit Application | August 13, 2026
+2026 Forms FCD-1/FCD-2 Food Donation Tax Credit Application and Donation Certification | August 17, 2026
+2026 Form FSD Application for Firearm Safety Device Tax Credit | May 24, 2026
+2026 Form FWV Farm Wineries and Vineyards Tax Credit Application | August 14, 2026
+2026 Form LPC-1 Application for a Land Preservation Tax Credit | August 27, 2026
+2026 Form LPC-1 Schedule A Land Preservation Credit - Allocation Schedule and Calculation of Fee | August 28, 2026
+2026 Form MPC Virginia Motion Picture Production Tax Credit Refund Application | August 18, 2026
+2026 Form RMC Application for Recycling Materials Processing Equipment | August 25, 2026
+2026 Form TCA Pass-through Tax Credit Allocation Form | August 20, 2026
+2026 Form TMR Designation of Tax Matters Representative for Agricultural Best Management Practices Credit | August 27, 2026
+
+##### Sign up for email updates
+
+Get Virginia tax filing reminders and tax news for individuals and businesses.
+
+Subscribe

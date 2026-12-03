@@ -1,0 +1,1458 @@
+# 2026 only. Sources staged in tests/us/p4-sa/sources.json for P4-fed integration.
+# Collected rule definitions; P6/P7 implement the engine.
+jurisdiction: US-VA
+name: Virginia
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: va-resident-base
+        program: va-resident-base-v1
+        stage: state-base
+        effective: &a6
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a2
+          sources:
+            - p4-sa-va-return
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Resident form structural parameters carried forward unchanged to 2026; no contrary enacted rule
+            located. Unindexed statutory dollars are not inflated.
+        filingStatuses: &a7
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          starting-income: federal-adjusted-gross-income
+          section125-treatment: exclude qualifying employee health salary reductions once through federal income wages
+          traditional401k-treatment: exclude qualifying elective deferrals once through federal income wages
+          roth401k-treatment: no deduction
+          national-inputs: Use P4-fed shared KFF premiums, federal wage/credit outputs, retirement limits and
+            deduction-election inputs; do not duplicate national constants.
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 8750
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-sa-va-laws
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              head-of-household:
+                status: available
+                value: 8750
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 17500
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 8750
+                unit: USD/year
+                evidence: *a1
+          per-person-exemption:
+            status: available
+            value: 930
+            unit: USD/year
+            evidence: *a2
+          filing-threshold:
+            fields:
+              single:
+                status: available
+                value: 11950
+                unit: USD/year
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 11950
+                unit: USD/year
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 23900
+                unit: USD/year
+                evidence: *a2
+              married-filing-separately:
+                status: available
+                value: 11950
+                unit: USD/year
+                evidence: *a2
+          filing-threshold-rule: Virginia AGI below filing threshold gives no income tax; filing solely for refund permitted.
+          deduction-election: Match federal deduction type. State itemizers recompute ScheduleA using10% medical floor,
+            actual property taxes, and Virginia overall limitation; exclude income SALT proportionately as
+            worksheet requires. Federal joint/state separate deductions not individually traceable allocate by
+            each spouse share of combined federal AGI.
+          medical-agi-floor-percent:
+            status: available
+            value: 10
+            unit: percent
+            evidence: &a3
+              sources:
+                - p4-sa-fix-va-schedule-a
+                - p4-sa-fix-va-a-form
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Official November2026 draft Schedule A and instructions; collected as estimated pending final
+                forms.
+          property-tax-deduction: Actual eligible real and personal property taxes paid; no SALT dollar cap for these
+            categories. Other federal eligibility restrictions still apply.
+          property-tax-salt-cap-applies: false
+          itemized-phaseout-rate:
+            status: available
+            value: 3
+            unit: percent
+            evidence: *a3
+          itemized-phaseout-maximum-percent:
+            status: available
+            value: 80
+            unit: percent
+            evidence: *a3
+          itemized-phaseout-threshold:
+            fields:
+              single:
+                status: available
+                value: 340750
+                unit: USD/year
+                evidence: *a3
+              head-of-household:
+                status: available
+                value: 374800
+                unit: USD/year
+                evidence: *a3
+              married-filing-jointly:
+                status: available
+                value: 408900
+                unit: USD/year
+                evidence: *a3
+              married-filing-separately:
+                status: available
+                value: 204450
+                unit: USD/year
+                evidence: *a3
+          itemized-protected-categories: Medical, investment interest, casualty/theft losses and gambling losses
+            (worksheet line2) are excluded from the amount subject to the80% limit.
+          itemized-limitation-rule: "Use conformity-adjusted federal AGI and FEDERAL filing status. Before removing
+            income SALT: reduction=min(3% excess AGI,80% unprotected deductions); worksheet
+            line11=reduction/unprotected deductions to3decimals. Deduct state/local income tax net of that
+            proportional reduction (lines13-15), not full income SALT a second time. Use actual property taxes
+            separately. Sales SALT election has zero income-tax removal."
+          sales-income-salt-cap:
+            fields:
+              single:
+                status: available
+                value: 40400
+                unit: USD/year
+                evidence: *a3
+              head-of-household:
+                status: available
+                value: 40400
+                unit: USD/year
+                evidence: *a3
+              married-filing-jointly:
+                status: available
+                value: 40400
+                unit: USD/year
+                evidence: *a3
+              married-filing-separately:
+                status: available
+                value: 20200
+                unit: USD/year
+                evidence: *a3
+          salt-cap-rule: Use shared federal2026 MAGI-based SALT cap reduction to determine applicable cap for ScheduleA
+            line5a (sales taxes, or income taxes in the limited-deduction worksheet); never cap actual
+            property taxes.
+      - id: va-dependent-care-deduction
+        program: va-dependent-care-deduction-v1
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a4
+          sources:
+            - p4-sa-fix-va-resident
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official November2026 draft resident instructions; estimated pending final2026 forms.
+        filingStatuses: &a5
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          one-person-expense-cap:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: *a4
+          two-or-more-person-expense-cap:
+            status: available
+            value: 6000
+            unit: USD/year
+            evidence: *a4
+          rule: Deduction101 for employment-related expenses on which federal care credit is based, not the federal
+            credit amount; actual qualifying expenses only.
+          modelled-at-launch: false
+          not-modelled-reason: No paid care expense/provider facts supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: va-foster-care-deduction
+        program: va-foster-care-deduction-v1
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a4
+        filingStatuses: *a5
+        params:
+          per-dependent-deduction:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a4
+          rule: Deduction102 for qualifying permanent foster-care child claimed as dependent.
+          modelled-at-launch: false
+          not-modelled-reason: Permanent foster-care facts not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+  schedule:
+    status: available
+    programs:
+      - id: va-resident-schedule
+        program: va-resident-schedule-v1
+        stage: state-schedule
+        effective: *a6
+        evidence: &a8
+          sources:
+            - p4-sa-va-rates
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a7
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a8
+                rate:
+                  status: available
+                  value: 2
+                  unit: percent
+                  evidence: *a8
+            - fields:
+                from:
+                  status: available
+                  value: 3000
+                  unit: USD/year
+                  evidence: *a8
+                rate:
+                  status: available
+                  value: 3
+                  unit: percent
+                  evidence: *a8
+            - fields:
+                from:
+                  status: available
+                  value: 5000
+                  unit: USD/year
+                  evidence: *a8
+                rate:
+                  status: available
+                  value: 5
+                  unit: percent
+                  evidence: *a8
+            - fields:
+                from:
+                  status: available
+                  value: 17000
+                  unit: USD/year
+                  evidence: *a8
+                rate:
+                  status: available
+                  value: 5.75
+                  unit: percent
+                  evidence: *a8
+          tax-method: Form760 line16 permits either the table or the rate schedule at all taxable incomes. Use the
+            published rate schedule; no fabricated $3 bins.
+  credits:
+    status: available
+    programs:
+      - id: va-spouse-tax-adjustment
+        program: va-spouse-tax-adjustment-v1
+        stage: state-credit
+        effective: *a6
+        evidence: *a2
+        filingStatuses:
+          - married-filing-jointly
+        params:
+          maximum:
+            status: available
+            value: 259
+            unit: USD/year
+            evidence: *a2
+          split-threshold:
+            status: available
+            value: 17000
+            unit: USD/year
+            evidence: *a2
+          joint-threshold:
+            status: available
+            value: 34000
+            unit: USD/year
+            evidence: *a2
+          rule: Joint two-earner return. Worksheet uses each spouse VAGI less own personal exemption; split joint
+            taxable income at min(lower spouse net income, half taxable income); adjustment=joint schedule tax
+            - sum of tax on split amounts, limited to $259. Special shortcut when lower spouse net>17000 and
+            joint taxable>34000.
+          joint-taxable-income-must-exceed:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-fix-va-resident
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Official2026 draft Form760 instructions; estimated pending final.
+      - id: va-low-income-credit-election
+        program: va-low-income-credit-election-v1
+        stage: state-credit
+        effective: *a6
+        evidence: *a2
+        filingStatuses: *a7
+        params:
+          federal-eitc-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence: *a2
+          low-income-per-person:
+            status: available
+            value: 300
+            unit: USD/year
+            evidence: *a2
+          poverty-first-person:
+            status: available
+            value: 15960
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-poverty
+              vintage: "2026"
+              basis: published
+              estimated: false
+          poverty-additional-person:
+            status: available
+            value: 5680
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-poverty
+              vintage: "2026"
+              basis: published
+              estimated: false
+          rule: Choose either 20% federal EITC refundable (enacted for 2025/2026), 20% nonrefundable, or nonrefundable
+            low-income individuals credit; cannot combine. CLI requires family Virginia AGI no more than
+            family-size poverty guideline. Use 2026 HHS guide as estimated current-year table until 2026
+            Form760 is final.
+      - id: va-livable-home-credit
+        program: va-livable-home-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a9
+          sources:
+            - p4-sa-fix-va-credits
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official November2026 draft ScheduleCR instructions; estimated pending final2026 forms.
+        filingStatuses: *a5
+        params:
+          new-home-cap:
+            status: available
+            value: 6500
+            unit: USD/year
+            evidence: *a9
+          retrofit-expense-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a9
+          retrofit-cap:
+            status: available
+            value: 6500
+            unit: USD/year
+            evidence: *a9
+          carryforward-years:
+            status: available
+            value: 7
+            unit: years
+            evidence: *a9
+          refundable: false
+          rule: DHCD-approved accessible new home or existing-home retrofit; statewide allocation may prorate awards.
+          modelled-at-launch: false
+          not-modelled-reason: Certified project, donation, specialized purchase or disability facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: va-historic-rehabilitation-credit
+        program: va-historic-rehabilitation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a9
+        filingStatuses: *a5
+        params:
+          expense-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence: *a9
+          annual-claim-cap:
+            status: available
+            value: 7500000
+            unit: USD/year
+            evidence: *a9
+          carryforward-years:
+            status: available
+            value: 10
+            unit: years
+            evidence: *a9
+          refundable: false
+          rule: DHR-certified historic rehabilitation; project and cost eligibility;2026annual claim cap includes
+            carryovers.
+          modelled-at-launch: false
+          not-modelled-reason: Certified project, donation, specialized purchase or disability facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: va-land-preservation-credit
+        program: va-land-preservation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a9
+        filingStatuses: *a5
+        params:
+          fair-market-value-percent:
+            status: available
+            value: 40
+            unit: percent
+            evidence: *a9
+          annual-claim-cap:
+            status: available
+            value: 20000
+            unit: USD/year
+            evidence: *a9
+          carryforward-years:
+            status: available
+            value: 10
+            unit: years
+            evidence: *a9
+          refundable: false
+          rule: Qualified perpetual conservation conveyance, appraisal, certification and annual allocation; transfer
+            restrictions.
+          modelled-at-launch: false
+          not-modelled-reason: Certified project, donation, specialized purchase or disability facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: va-riparian-buffer-credit
+        program: va-riparian-buffer-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a9
+        filingStatuses: *a5
+        params:
+          timber-value-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence: *a9
+          annual-cap:
+            status: available
+            value: 17500
+            unit: USD/year
+            evidence: *a9
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a9
+          refundable: false
+          rule: DOF-approved riparian buffer, stewardship plan, annual certification and15-year protection.
+          modelled-at-launch: false
+          not-modelled-reason: Certified project, donation, specialized purchase or disability facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: va-education-scholarship-donation-credit
+        program: va-education-scholarship-donation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a9
+        filingStatuses: *a5
+        params:
+          donation-percent:
+            status: available
+            value: 65
+            unit: percent
+            evidence: *a9
+          minimum-donation:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a9
+          maximum-individual-donation:
+            status: available
+            value: 125000
+            unit: USD/year
+            evidence: *a9
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a9
+          refundable: false
+          rule: Approved scholarship foundation contribution, preauthorization and certificate; annual statewide
+            allocation.
+          modelled-at-launch: false
+          not-modelled-reason: Certified project, donation, specialized purchase or disability facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: va-firearm-safety-device-credit
+        program: va-firearm-safety-device-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a9
+        filingStatuses: *a5
+        params:
+          annual-cap:
+            status: available
+            value: 300
+            unit: USD/year
+            evidence: *a9
+          refundable: false
+          rule: Qualified firearm safety device purchase from federally licensed dealer; tax liability and annual
+            allocation limits;2023-2027.
+          modelled-at-launch: false
+          not-modelled-reason: Certified project, donation, specialized purchase or disability facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: va-neighborhood-assistance-credit
+        program: va-neighborhood-assistance-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a9
+        filingStatuses: *a5
+        params:
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a9
+          refundable: false
+          rule: Certified donation to preapproved NAP organization; credit is certified amount from state agency; do not
+            substitute ordinary charity deduction amount.
+          modelled-at-launch: false
+          not-modelled-reason: Certified project, donation, specialized purchase or disability facts absent at launch.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+          maximum-donation-percent:
+            status: available
+            value: 65
+            unit: percent
+            evidence: &a10
+              sources:
+                - p4-sa-fix-va-neighborhood
+              vintage: "2026"
+              basis: published
+              estimated: false
+          minimum-individual-donation:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a10
+          maximum-individual-donation:
+            status: available
+            value: 125000
+            unit: USD/year
+            evidence: *a10
+          rate-rule: Up to65%, subject to approved organization allocation and actual certified rate; donor may elect
+            lower credit.
+  federalSubtraction:
+    status: available
+    programs:
+      - id: va-no-federal-tax-subtraction
+        program: va-no-federal-tax-subtraction-v1
+        stage: state-federal-subtraction
+        effective: *a6
+        evidence: &a11
+          sources:
+            - p4-sa-va-return
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Resident deduction/subtraction inventory contains no deduction for federal income tax in the
+            scoped ordinary wage calculation; assume zero, not a deduction inferred from federal SALT.
+        filingStatuses: *a7
+        params:
+          annual-amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a11
+          explanation: No federal income-tax subtraction in ordinary resident wage route.
+employeePayroll:
+  status: available
+  programs:
+    - id: va-no-2026-paid-leave-contribution
+      program: va-no-2026-paid-leave-contribution-v1
+      stage: employee-payroll
+      effective: *a6
+      evidence: &a12
+        sources:
+          - p4-sa-va-leave
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a7
+      params:
+        annual-amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a12
+        explanation: Virginia enacted paid leave starts contributions April2028; no2026 contribution.
+housingCredits:
+  status: available
+  programs:
+    - id: va-ordinary-housing-relief-default
+      program: va-ordinary-housing-relief-default-v1
+      stage: housing-credit
+      effective: *a6
+      evidence: &a13
+        sources:
+          - p4-sa-va-return
+          - p4-sa-collection-assumptions
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Adults under65 and ordinary wage household; unknown disability, veteran, local relief, asset and
+          special qualifying facts assumed ineligible conservatively. ACS owner tax numerator already reflects
+          reductions in reported bills, so do not subtract bill-level relief again.
+      filingStatuses: *a7
+      params:
+        annual-amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a13
+        explanation: No additional ordinary-housing income-tax refund assumed. Do not treat this as verified absence
+          of every local property-relief program.
+localIncome:
+  status: available
+  countyEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: &a14
+      sources:
+        - p4-sa-va-return
+        - p4-sa-collection-assumptions
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: No ordinary resident employee local income levy located in official statewide resident/UI
+        inventory. Authorized common-case assumption is zero; this is not a verified statewide ordinance
+        census.
+  cityEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a14
+  basicEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a14
+sales:
+  stateRate:
+    status: available
+    value: 5.3
+    unit: percent
+    evidence:
+      sources:
+        - p4-sa-va-sales
+      vintage: "2026"
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 0.47
+    unit: percent
+    evidence:
+      sources:
+        - p4-sa-sales-defaults
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January1,2026 population-weighted local sales component, published January20.
+        Survey-weighted default held for2026; Virginia mandatory1%local levy is included in5.3%state component
+        by publisher convention.
+  combinedRate:
+    status: available
+    value: 5.77
+    unit: percent
+    evidence:
+      sources:
+        - p4-sa-sales-defaults
+      vintage: "2026"
+      basis: published
+      estimated: false
+  spending:
+    evidence:
+      basis: carry-forward
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.043. No current combined-rate substitution.
+      estimated: true
+      sources:
+        - p4-sa-irs-cells
+      vintage: "2025"
+    familySizeUnit: count
+    headingRate:
+      evidence:
+        basis: carry-forward
+        derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+          = cell / 0.043. No current combined-rate substitution.
+        estimated: true
+        sources:
+          - p4-sa-irs-cells
+        vintage: "2025"
+      status: available
+      unit: fraction
+      value: 0.043
+    incomeUnit: USD/year
+    method: irs-state-cell
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 241
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 276
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 301
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 319
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 334
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 356
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 332
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 381
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 414
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 440
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 461
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 491
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 377
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 433
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 470
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 499
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 523
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 557
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 414
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 475
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 516
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 548
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 575
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 611
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 447
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 513
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 557
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 591
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 619
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 660
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 475
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 545
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 592
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 630
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 659
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 702
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 502
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 575
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 625
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 663
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 696
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 740
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 525
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 602
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 655
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 696
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 729
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 776
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 547
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 628
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 682
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 724
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 760
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 808
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 577
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 661
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 719
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 763
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 800
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 851
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 613
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 704
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 765
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 812
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 851
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 907
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 648
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 743
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 807
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 857
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 899
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 957
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 678
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 779
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 846
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 899
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 941
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1002
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 708
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 811
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 883
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 936
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 982
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1045
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 737
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 846
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 919
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 976
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1023
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1089
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 769
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 883
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 959
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1018
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1066
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1135
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 798
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 916
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 995
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1056
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1107
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1179
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 826
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 948
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1030
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1093
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1146
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1220
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 985
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1129
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1227
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1303
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1366
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1453
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 9422815200
+  aggregateOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 1245632235700
+  medianOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 422600
+  monthlyGrossRent:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD/month
+    value: 1734
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 9422815200 / 1245632235700; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.007564684768056537
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-sa-drivers
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 5994059
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 81530884800 miles/year."
+      estimated: true
+      sources:
+        - p4-sa-drivers
+        - p4-sa-vm2
+        - p4-sa-vm4
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 81530884800
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 81530884800 miles/year. Divide 81530884800 by 5994059
+        licensed drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-sa-drivers
+        - p4-sa-vm2
+        - p4-sa-vm4
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 13601.948996498033
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective:
+          from: 2026-01-01
+          through: 2026-06-30
+        rate:
+          status: available
+          value: 0.416
+          unit: USD/US-gallon
+          evidence: &a15
+            sources:
+              - p4-sa-eia-fuel
+              - p4-sa-va-fuel-rate
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Jan31.7cents excise+.6cent storage+9.3cent statewide regionalwholesale=.416. July32.6+.2+9.6=.424.
+              Fuel-specific wholesale levies retained; general retail sales excluded. No arbitrary local
+              retail sales added.
+      - effective:
+          from: 2026-07-01
+          through: 2026-12-31
+        rate:
+          status: available
+          value: 0.424
+          unit: USD/US-gallon
+          evidence: *a15
