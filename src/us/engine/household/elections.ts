@@ -278,7 +278,7 @@ function estimatedPayment(inputs: Inputs, first: FirstPass, stateTax: number): C
 
 function priceRoute(
   inputs: Inputs,
-  { first, units }: PreliminaryRoute,
+  { first, candidate, units }: PreliminaryRoute,
 ): Covered<{
   federal: FederalReturnLines;
   payment: EstimatedPayment;
@@ -288,7 +288,11 @@ function priceRoute(
   const preliminary = stateTaxes(first, units, federalData);
   if (preliminary.status === "incomplete") return preliminary;
   const preliminaryStateTax = preliminary.value.reduce((sum, unit) => sum + unit.netIncomeTax, 0);
-  const payment = estimatedPayment(inputs, first, preliminaryStateTax);
+  const statePayment =
+    candidate.filing === "independent-returns"
+      ? preliminary.value.reduce((sum, unit) => sum + Math.max(0, unit.netIncomeTax), 0)
+      : preliminaryStateTax;
+  const payment = estimatedPayment(inputs, first, statePayment);
   if (payment.status === "incomplete") return payment;
   const federal = calculateFederal({
     scenario,

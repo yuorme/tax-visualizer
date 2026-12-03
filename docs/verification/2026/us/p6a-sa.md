@@ -264,3 +264,42 @@ also check legal election pairs,
 provisional/final passes, after-tax medical premiums, worker-order independence, dependent definitions,
 missing facts, parameter-driven dispatch, fixture hashes and the complete program inventory.
 `npm ci` uses the exact pins under Node 26. Required final check results are reported in the PR.
+
+## Virginia independent resident returns (#480)
+
+For 2026 a jointly filing federal couple can choose two Virginia Forms 760, each using status 3.
+Line 1 follows the spouse who earned the wages after accepted pre-tax deductions. Lines 11 and 12 allow
+each spouse an $8,750 standard deduction and a $930 personal exemption. Line 15 floors at zero on each form.
+Line 9 VAGI determines the filing threshold independently of line 15. The first spouse's rounded wages and the
+second spouse's remainder reconcile to joint FAGI. [Form 760][va480-form] · [Resident instructions][va480-resident]
+
+The five [base goldens][va480-base] exercise direct filing and candidate enumeration in both passes.
+
+| Wages or expense | Independent worksheet |
+| --- | --- |
+| $70,000 and $30,000 | Subtract $9,680 each for $60,320 and $20,320 taxable. Joint taxable is $100,000 − $17,500 − $1,860 = $80,640. |
+| $72,000 and $35,000 | The first spouse's $2,000 Section 125 premium and the second's $5,000 traditional deferral give the same $70,000 and $30,000, even with worker records reversed. |
+| $70,000 and $0 | The two bases are $60,320 and $0. On a joint return both deductions and exemptions apply, leaving $50,640. |
+| $11,949 and $11,950 | Bases are $2,269 and $2,270. Only the second meets the $11,950 filing threshold. Joint taxable is $4,539, with joint VAGI $1 below $23,900. |
+| $70,000 and $30,000, second spouse pays $14,000 after tax | Schedule A lines 1–4 give $14,000 − 10% × $100,000 = $4,000. The identified payer claims it. After personal exemptions, taxable incomes are $69,070 and $25,070. Joint taxable is $94,140. |
+
+Both spouses follow the federal deduction type. Income tax alone gives zero on Form 760 line 10.
+Separately accounted expenses follow their owner. Expenses that cannot be accounted for separately use each
+spouse's share of joint FAGI. A household total alone cannot establish which treatment applies. At the same
+$70,000/$30,000 incomes, $20,000 of mortgage interest gives $78,140 of joint taxable income. With wholly
+untraceable payments the deduction split would be $14,000/$6,000, while a documented sole payer could claim all
+$20,000. The independent route reports the missing allocation. [Schedule A instructions][va480-sch-a]
+
+Spouses claim each dependent exemption once and in whole units. The instructions direct status 3 filers to
+determine their exemptions as on separate federal returns and describe income-based allocation for exemptions
+that cannot be accounted for separately. The household records joint dependent eligibility but lacks the
+separate-return claim or spouses' allocation agreement. One dependent gives $2,790 of joint exemptions and
+$79,710 of joint taxable income. The engine reports a separate-return claimant gap, including for an attested
+newborn with one month in the home or an ITIN child claimed for the federal other-dependent credit.
+[Resident instructions, p. 10][va480-resident] · [Code of Virginia §58.1-324(C)–(D)][va480-statute]
+
+[va480-base]: ../../../../tests/us/p6a-sa/virginia-independent.json
+[va480-form]: https://www.tax.virginia.gov/sites/default/files/taxforms/early-release/2026-individual/draft-2026-760-early-release.pdf
+[va480-resident]: https://github.com/yuorme/tax-visualizer/blob/e5c15f62c23d13b2a32b29edd7386f59c5392011/docs/verification/2026/sources/p4-sa-fix-va-resident.txt
+[va480-sch-a]: https://github.com/yuorme/tax-visualizer/blob/e5c15f62c23d13b2a32b29edd7386f59c5392011/docs/verification/2026/sources/p4-sa-fix-va-schedule-a.txt
+[va480-statute]: https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-324/

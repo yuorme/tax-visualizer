@@ -1,0 +1,32 @@
+[
+  {
+    "id": "two earners with the joint spouse adjustment",
+    "wages": 70000,
+    "secondWages": 30000,
+    "filing": "federal-unit",
+    "stateTaxes": [4120],
+    "federalTax": 7643,
+    "payment": 4120,
+    "score": 11763
+  },
+  {
+    "id": "unused separate standard deduction",
+    "wages": 70000,
+    "secondWages": 0,
+    "filing": "federal-unit",
+    "stateTaxes": [2654],
+    "federalTax": 4043,
+    "payment": 2654,
+    "score": 6697
+  },
+  {
+    "id": "individual threshold and one spouse refund",
+    "wages": 11949,
+    "secondWages": 11951,
+    "filing": "independent-returns",
+    "stateTaxes": [-22, 23],
+    "federalTax": -221,
+    "payment": 23,
+    "score": -220
+  }
+]

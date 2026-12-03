@@ -1,0 +1,40 @@
+[
+  {
+    "id": "separate schedules without joint spouse adjustment",
+    "wages": [70000, 30000],
+    "federalEitc": 0,
+    "schedule": [3211, 911],
+    "cli": [0, 0],
+    "refund": [0, 0],
+    "net": [3211, 911]
+  },
+  {
+    "id": "CLI on the second return at the family limit",
+    "wages": [0, 21640],
+    "federalEitc": 397,
+    "schedule": [0, 468],
+    "cli": [0, 300],
+    "refund": [0, 0],
+    "net": [0, 168]
+  },
+  {
+    "id": "exact-half federal EITC share above the family limit",
+    "wages": [4877, 23769],
+    "premiums": [2000, 0],
+    "traditional": [0, 5000],
+    "federalEitc": 397,
+    "schedule": [0, 324],
+    "cli": [0, 0],
+    "refund": [11, 68],
+    "net": [-11, 256]
+  },
+  {
+    "id": "spouse liabilities straddle the filing threshold",
+    "wages": [11949, 11951],
+    "federalEitc": 221,
+    "schedule": [0, 45],
+    "cli": [0, 0],
+    "refund": [22, 22],
+    "net": [-22, 23]
+  }
+]

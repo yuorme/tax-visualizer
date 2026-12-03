@@ -11,6 +11,7 @@ import { type Fields, number, rows } from "../../../src/us/engine/federal/parame
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { child, complete, data as federal, scenario } from "../p5/helpers.ts";
 import cases from "./core-elections.json" with { type: "json" };
+import virginiaCases from "./virginia-independent.json" with { type: "json" };
 
 const sources: UsYearData["sources"] = {};
 const stages = new Set<string>();
@@ -78,6 +79,7 @@ const columns = [
   joined("MA", "northeast", "-ne"),
   joined("NY", "northeast", ""),
   joined("DC", "south-atlantic", ""),
+  joined("VA", "south-atlantic", "-sa"),
   joined("IA", "midwest", "-mw"),
   joined("MS", "south-central", "-sc"),
   joined("NE", "midwest", "-mw"),
@@ -92,7 +94,7 @@ const fixture = validateYear({ year: 2026, federal, sources, jurisdictions: colu
 function year(...jurisdictions: JurisdictionData[]): UsYearData {
   return { ...fixture, jurisdictions };
 }
-function setup(c: (typeof cases)[number]) {
+function setup(c: Pick<(typeof cases)[number], "home" | "wages"> & Partial<(typeof cases)[number]>) {
   const home = jurisdictionSchema.parse(c.home);
   const column = columns.find(j => j.jurisdiction === home);
   assert.ok(column);
@@ -126,6 +128,30 @@ function setup(c: (typeof cases)[number]) {
 function near(actual: number, expected: number) {
   assert.ok(Math.abs(actual - expected) < 1e-8, `${actual} differs from ${expected}`);
 }
+for (const c of virginiaCases) {
+  test(`Virginia household: ${c.id}`, () => {
+    const { scenario, data } = setup({ ...c, home: "US-VA" });
+    const [bar] = calculateHousehold(scenario, data).results;
+    const winner = complete(bar.incomeTax);
+    assert.deepEqual(winner.elections, { federal: "standard", state: "standard" });
+    assert.equal(winner.stateReturn.filing, c.filing);
+    assert.deepEqual(
+      winner.stateTaxes.map(t => t.netIncomeTax),
+      c.stateTaxes,
+    );
+    assert.equal(winner.estimatedStateLocalIncomeTaxPaid.value, c.payment);
+    assert.equal(winner.federal.netIncomeTax, c.federalTax);
+    assert.equal(winner.score, c.score);
+  });
+}
+test("Virginia household preserves a material dependent allocation gap", () => {
+  const { scenario, data } = setup({ home: "US-VA", wages: 70000, secondWages: 30000 });
+  scenario.filingUnit.dependents.push(child("child"));
+  const [bar] = calculateHousehold(scenario, data).results;
+  assert.equal(bar.incomeTax.status, "incomplete");
+  assert.ok(bar.incomeTax.gaps.some(g => g.path === "virginia.dependentAllocation"));
+  assert.equal(bar.tax.eligibleForRanking, false);
+});
 for (const c of cases)
   test(c.id, () => {
     const { data, scenario } = setup(c);

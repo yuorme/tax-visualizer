@@ -1,0 +1,51 @@
+[
+  {
+    "id": "joint federal wages",
+    "wages": [70000, 30000],
+    "jointTaxable": 80640,
+    "agi": [70000, 30000],
+    "deductions": [8750, 8750],
+    "taxable": [60320, 20320],
+    "below": [0, 0]
+  },
+  {
+    "id": "owned premium and deferral",
+    "wages": [72000, 35000],
+    "premiums": [2000, 0],
+    "traditional": [0, 5000],
+    "jointTaxable": 80640,
+    "agi": [70000, 30000],
+    "deductions": [8750, 8750],
+    "taxable": [60320, 20320],
+    "below": [0, 0]
+  },
+  {
+    "id": "zero income spouse",
+    "wages": [70000, 0],
+    "jointTaxable": 50640,
+    "agi": [70000, 0],
+    "deductions": [8750, 8750],
+    "taxable": [60320, 0],
+    "below": [0, 1]
+  },
+  {
+    "id": "below and at the threshold",
+    "wages": [11949, 11950],
+    "jointTaxable": 4539,
+    "agi": [11949, 11950],
+    "deductions": [8750, 8750],
+    "taxable": [2269, 2270],
+    "below": [1, 0]
+  },
+  {
+    "id": "traceable after-tax medical premium",
+    "wages": [70000, 30000],
+    "itemized": true,
+    "premiums": [0, 14000],
+    "jointTaxable": 94140,
+    "agi": [70000, 30000],
+    "deductions": [0, 4000],
+    "taxable": [69070, 25070],
+    "below": [0, 0]
+  }
+]
