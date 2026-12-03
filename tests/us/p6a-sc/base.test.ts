@@ -393,6 +393,14 @@ test("zero completed months can include the whole federal birth or placement per
   }
 });
 
+test("Mississippi distinguishes a foster placement from an adoption for a released claim", () => {
+  const c = cases.find(c => c.id === "ms-parent-and-seven-month-stepchild-possible-released-claim");
+  assert.ok(c?.dependentFacts);
+  const [parent, child] = c.dependentFacts;
+  const input = inputFor({ ...c, dependentFacts: [parent, { ...child, relationship: "foster-child" }] });
+  assertExpected(complete(calculateStateBase(input, options)), c.expected);
+});
+
 test("Louisiana and Oklahoma carry the federal Schedule A medical line and federal head status", () => {
   for (const jurisdiction of ["US-LA", "US-OK"] as const) {
     for (const preliminary of [false, true]) {
@@ -513,6 +521,22 @@ test("Alabama applicant assumptions preserve the federal unit and respect both d
         }
         assert.deepEqual(input, before);
       }
+    }
+  }
+});
+
+test("Alabama's unmarried-minor assumption applies only to qualifying resident child relationships", () => {
+  const c = cases.find(c => c.id === "al-foster-and-unclaimed-minor-before-majority");
+  assert.ok(c?.dependentFacts);
+  const [foster, child] = c.dependentFacts;
+  const single: GoldenCase["expected"] = [
+    { filingStatus: "single", deduction: 2975, exemptions: 1500, taxableIncome: 21525 },
+  ];
+  for (const relationship of ["child", "stepchild", "descendant", "sibling", "foster-child"] as const) {
+    for (const monthsInHome of [6, 7]) {
+      const input = inputFor({ ...c, dependentFacts: [foster, { ...child, relationship, monthsInHome, age: 10 }] });
+      const qualifies = monthsInHome === 7 && ["child", "stepchild", "descendant"].includes(relationship);
+      assertExpected(complete(calculateStateBase(input, options)), qualifies ? c.expected : single);
     }
   }
 });

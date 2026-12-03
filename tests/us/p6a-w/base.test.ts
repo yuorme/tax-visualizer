@@ -12,10 +12,18 @@ import { itemizedAfterTaxRemoval, roundedRatio } from "../../../src/us/engine/st
 import { rules, westBaseCoverage } from "../../../src/us/engine/state/base/regions/w/index.ts";
 import { assertExpected, complete, data, type GoldenCase, inputFor } from "./helpers.ts";
 
-const cases: GoldenCase[] = ["golden.json", "itemized-golden.json"].flatMap(file =>
+type WestCase = Omit<GoldenCase, "expected"> & { expected: GoldenCase["expected"] | "rejected-election" };
+const cases: WestCase[] = ["golden.json", "itemized-golden.json"].flatMap(file =>
   JSON.parse(fs.readFileSync(path.join(import.meta.dirname, file), "utf8")),
 );
-const options = (c: GoldenCase) => ({ ...c.options, federalData: data.federal });
+const variants: (Pick<GoldenCase, "id" | "federalElection" | "stateElection" | "expected"> & { inputFrom: string })[] =
+  JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "oregon-election-variants.json"), "utf8"));
+for (const { inputFrom, ...variant } of variants) {
+  const original = cases.find(c => c.id === inputFrom);
+  assert.ok(original, inputFrom);
+  cases.push({ ...original, ...variant });
+}
+const options = (c: WestCase) => ({ ...c.options, federalData: data.federal });
 const regional = createStateBaseCalculator(rules);
 
 test("West ratio scaling preserves exact halves when its product exceeds the safe integer range", () => {
@@ -54,6 +62,19 @@ for (const c of cases) {
   test(`West independent golden: ${c.id}`, () => {
     const input = inputFor(c);
     const before = structuredClone(input);
+    if (c.expected === "rejected-election") {
+      for (const calculate of [calculateStateBase, regional]) {
+        for (const result of [calculate(input, options(c)), calculate.candidates(input, options(c))]) {
+          assert.equal(result.status, "incomplete");
+          assert.deepEqual(
+            result.gaps.map(gap => gap.path),
+            ["elections.state"],
+          );
+        }
+      }
+      assert.deepEqual(input, before);
+      return;
+    }
     const result = complete(calculateStateBase(input, options(c)));
     assertExpected(result, c.expected);
     assert.deepEqual(result, complete(regional(input, options(c))), "production registry includes the regional rule");
@@ -176,8 +197,16 @@ test("independent itemization requires current federal parameters; disabled spec
   }
 });
 
-test("Oregon rejects the smaller deduction through both public APIs", () => {
+test("Oregon rejects the election with higher taxable income through both public APIs", () => {
   for (const facts of [
+    { stateElection: "itemized" as const, gifts: 1000, mortgage: 2500 },
+    { stateElection: "standard" as const, gifts: 1000, mortgage: 3411 },
+    {
+      stateElection: "standard" as const,
+      gifts: 1000,
+      mortgage: 2500,
+      federalElection: "itemized-income-tax" as const,
+    },
     { stateElection: "itemized" as const, mortgage: 2909 },
     { stateElection: "itemized" as const, gifts: 499 },
     { stateElection: "itemized" as const, gifts: 500 },
@@ -196,18 +225,19 @@ test("Oregon rejects the smaller deduction through both public APIs", () => {
 });
 
 test("Oregon excludes state tax before rounding eligible lines for the deduction election", () => {
-  for (const facts of [
-    { wages: [100000], gifts: 500, mortgage: 2910.75, options: { itemizedIncomeOrSalesTax: 1000.6 } },
-    { wages: [600005], gifts: 500, medical: 47911, options: { itemizedIncomeOrSalesTax: 15000 } },
-    { wages: [100000], gifts: 500, mortgage: 2000.6, ownerTax: 909.6, options: { itemizedIncomeOrSalesTax: 1000 } },
-    { wages: [100006], medical: 10410.6 },
-    { wages: [650600], mortgage: 3076.6, options: { itemizedIncomeOrSalesTax: 750.6 } },
+  for (const id of [
+    "OR-tax-exclusion-fractional-election-federal-itemized",
+    "OR-medical-whole-dollar-election-federal-itemized",
+    "OR-category-lines-round-independently-federal-itemized",
+    "OR-medical-lines-round-independently",
+    "OR-section68-fractional-category-lines",
   ]) {
-    const input = inputFor({ jurisdiction: "US-OR", stateElection: "standard", ...facts });
-    const opts = { ...facts.options, federalData: data.federal };
+    const c = cases.find(c => c.id === id);
+    assert.ok(c, id);
+    const input = inputFor({ ...c, stateElection: "standard" });
     for (const calculate of [calculateStateBase, regional]) {
-      assert.equal(calculate(input, opts).status, "incomplete", JSON.stringify(facts));
-      assert.equal(calculate.candidates(input, opts).status, "incomplete");
+      assert.equal(calculate(input, options(c)).status, "incomplete", id);
+      assert.equal(calculate.candidates(input, options(c)).status, "incomplete", id);
     }
   }
 });
