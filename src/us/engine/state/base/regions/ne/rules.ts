@@ -306,6 +306,7 @@ export const newJersey: StateBaseRuleWithCandidates = {
         bases: [
           {
             ...base,
+            unitId: `${base.unitId}:nj-property-deduction`,
             deduction: base.deduction + deduction,
             taxableIncome: excess(base.taxableIncome, deduction),
             returnLines: { ...base.returnLines, propertyTaxDeduction: deduction, propertyTaxCreditElected: 0 },
@@ -315,7 +316,11 @@ export const newJersey: StateBaseRuleWithCandidates = {
       {
         filing: "federal-unit",
         bases: [
-          { ...base, returnLines: { ...base.returnLines, propertyTaxDeduction: 0, propertyTaxCreditElected: 1 } },
+          {
+            ...base,
+            unitId: `${base.unitId}:nj-property-credit`,
+            returnLines: { ...base.returnLines, propertyTaxDeduction: 0, propertyTaxCreditElected: 1 },
+          },
         ],
       },
     ];

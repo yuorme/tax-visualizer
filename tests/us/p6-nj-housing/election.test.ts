@@ -130,8 +130,37 @@ test("an unresolved line 39 base cannot be scored for eligible housing", () => {
   assert.equal(missing.gaps[0].path, "housingCredits");
 });
 
+test("NJ rejects crossed Worksheet H bases and schedules in both passes", () => {
+  const owner = cases.find(c => c.id === "owner-medical-and-deduction-win");
+  assert.ok(owner);
+  const idsByPass = [];
+  for (const preliminary of [true, false]) {
+    const input = inputWithHousing({ ...owner.input, preliminary });
+    const [deduction, credit] = [...complete(stateBaseCandidates(input))].map(c => c.bases[0]);
+    for (const [base, other] of [
+      [credit, deduction],
+      [deduction, credit],
+    ]) {
+      const schedule = complete(calculateStateSchedule({ ...input, base: other }));
+      const crossed = calculateCredits({ ...input, base, schedule });
+      assert.equal(crossed.status, "incomplete");
+      assert.equal(crossed.gaps[0].path, "base.unitId");
+    }
+    idsByPass.push([deduction.unitId, credit.unitId]);
+  }
+  assert.deepEqual(idsByPass[0], idsByPass[1]);
+});
+
 test("candidate enumeration requires one active full-year housing formula for the filing status", () => {
-  for (const invalid of ["missing", "duplicate", "other-status", "partial", "disabled", "missing-cap"]) {
+  for (const invalid of [
+    "missing",
+    "duplicate",
+    "other-status",
+    "early-end",
+    "late-start",
+    "disabled",
+    "missing-cap",
+  ]) {
     const input = inputWithHousing({ wages: [35000], ownerTax: 100 });
     const set = input.data.housingCredits;
     assert.equal(set.status, "available");
@@ -139,10 +168,13 @@ test("candidate enumeration requires one active full-year housing formula for th
     if (invalid === "missing") set.programs = [];
     if (invalid === "duplicate") set.programs.push({ ...program, id: "duplicate" });
     if (invalid === "other-status") program.filingStatuses = ["head-of-household"];
-    if (invalid === "partial") program.effective.through = "2026-06-30";
+    if (invalid === "early-end") program.effective.through = "2026-06-30";
+    if (invalid === "late-start") program.effective.from = "2026-07-01";
     if (invalid === "disabled") program.params["model-enabled"] = false;
     if (invalid === "missing-cap") delete program.params["deduction-cap"];
-    assert.equal(stateBaseCandidates(input).status, "incomplete", invalid);
+    const result = stateBaseCandidates(input);
+    assert.equal(result.status, "incomplete", invalid);
+    if (invalid === "late-start" || invalid === "early-end") assert.equal(result.gaps[0].path, election);
   }
 });
 
@@ -151,11 +183,16 @@ test("NJ keeps both housing routes on the same federal filing unit", () => {
   assert.equal(calculateStateBase(input, { filing: "separate-on-one-return" }).status, "incomplete");
   const candidates = [...complete(stateBaseCandidates(input))];
   assert.equal(candidates.length, 2);
-  for (const candidate of candidates) {
+  for (const [index, candidate] of candidates.entries()) {
     assert.equal(candidate.bases.length, 1);
+    const [base] = candidate.bases;
     assert.deepEqual(
-      candidate.bases[0].adultIds,
+      base.adultIds,
       input.filingUnit.adults.map(adult => adult.id),
     );
+    assert.equal(base.deduction, [500, 0][index]);
+    const schedule = complete(calculateStateSchedule({ ...input, base }));
+    const result = complete(calculateCredits({ ...input, base, schedule }));
+    assert.equal(result.refundableCredits.find(c => c.programId === election)?.amount, [0, 50][index]);
   }
 });

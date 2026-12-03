@@ -330,11 +330,26 @@
     "medicalDeduction": 0,
     "routes": [
       {
-        "elected": null,
+        "elected": 0,
         "propertyDeduction": 0,
         "taxableIncome": 24000,
         "propertyCredit": 0
+      },
+      {
+        "elected": 1,
+        "propertyDeduction": 0,
+        "taxableIncome": 24000,
+        "propertyCredit": 50
       }
+    ]
+  },
+  {
+    "id": "renter-whole-dollar-rounded-zero",
+    "input": { "wages": [25000], "tenure": "renter", "rent": 2 },
+    "medicalDeduction": 0,
+    "routes": [
+      { "elected": 0, "propertyDeduction": 0, "taxableIncome": 24000, "propertyCredit": 0 },
+      { "elected": 1, "propertyDeduction": 0, "taxableIncome": 24000, "propertyCredit": 50 }
     ]
   },
   {

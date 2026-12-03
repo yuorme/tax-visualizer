@@ -5,14 +5,17 @@ import { claimed, roundedPercentOf, statusSuffix } from "./common.ts";
 
 type PropertyInput = Pick<CreditInput, "base" | "quantities" | "jurisdictionInputs">;
 
-/** Whole-household property taxes paid, including the tenant's rent equivalent. */
+function housingPayment(input: PropertyInput): number {
+  const key = input.quantities.tenure === "owner" ? "annualOwnerTax" : "annualQualifyingRent";
+  return amount(input.jurisdictionInputs[key], `jurisdictionInputs.${key}`);
+}
+
+/** Whole-dollar line 40a, including the tenant's rent equivalent. */
 export function newJerseyPropertyTaxPaid(input: PropertyInput, program: Program): number {
+  const payment = housingPayment(input);
   return input.quantities.tenure === "owner"
-    ? Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"))
-    : roundedPercentOf(
-        amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),
-        number(program.params, "rent-equivalent-percent", "percent"),
-      );
+    ? Math.round(payment)
+    : roundedPercentOf(payment, number(program.params, "rent-equivalent-percent", "percent"));
 }
 
 /** Worksheet H's credit entitlement, independent of which column is being evaluated. */
@@ -23,7 +26,7 @@ export function newJerseyPropertyCredit(input: PropertyInput, program: Program):
       ? "single-separate"
       : "joint-head";
   if (Math.round(input.base.adjustedGrossIncome) <= number(params, `filing-threshold-${suffix}`, "USD/year")) return 0;
-  if (newJerseyPropertyTaxPaid(input, program) <= 0) return 0;
+  if (housingPayment(input) <= 0) return 0;
   return number(
     params,
     input.base.filingStatus === "married-filing-separately" ? "same-home-separate-credit" : "credit",

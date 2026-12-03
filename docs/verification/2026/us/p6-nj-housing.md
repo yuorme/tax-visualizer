@@ -11,8 +11,9 @@ and [2025 NJ-1040, pp. 25–30][worksheet].
 For each federal election, call `stateBaseCandidates` with the ordinary NJ state election (`no-deduction`)
 in both passes. For an eligible household the first candidate deducts line 41 and carries
 `propertyTaxCreditElected = 0`. The second preserves line 39 taxable income and carries
-`propertyTaxCreditElected = 1`. Match the marker across passes, run P6b and P6c on each base, and score
-the completed returns. Both alternatives describe the same filing unit. On equal savings, Worksheet H
+`propertyTaxCreditElected = 1`. Each column has a distinct unit ID that stays the same across passes.
+P6b copies that ID to its schedule. P6c requires the schedule and base IDs to match before applying credits.
+Both alternatives describe the same filing unit. On equal savings, Worksheet H
 line 8 directs the filer to column A. [Worksheet H][worksheet].
 
 Direct `calculateStateBase` still supplies the unelected line 39 base. A base-only data projection can produce
@@ -40,7 +41,8 @@ property election, adding the child credit in the band-crossing case. [2026 esti
 - **Deduction wins.** At $204,500 single wages, $5,090 medical less $4,090 leaves a $1,000 medical deduction.
   After the personal exemption, line 39 is $202,500. The $10,000 owner bill reduces column A to $192,500.
   Schedule A multiplies each by 0.0637 and subtracts $2,126.25. Net tax is $10,136 for the deduction and
-  $10,773 − $50 = $10,723 for the credit. [2026 Schedule A][es].
+  $10,773 − $50 = $10,723 for the credit. Crossing A's schedule with B's base would give $10,136 − $50 =
+  $10,086 and award both benefits. The pairing test rejects both crossed schedules. [2026 Schedule A][es].
 - **Credit wins.** At $16,000 single wages, $2,777.78 of rent gives $500 on line 40a. Tax on $14,500 is
   $203, while tax on $15,000 is $210. The credit brings the latter to $160. These resident table entries also
   match the 2026 estimated schedule. P6b uses the estimated schedule below $100,000, so other low-income
@@ -57,32 +59,47 @@ property election, adding the child credit in the band-crossing case. [2026 esti
 
 ## Golden coverage
 
-The separate 2026 NJ fixture adds 17 households, 29 candidate outcomes and 139 numeric expectations.
-Each runs in both passes. All earlier golden cases and expectations retain their original values.
+The separate 2026 NJ fixture adds 18 households, 32 candidate outcomes and 153 numeric expectations.
+Each runs in both passes. All goldens predating this PR retain their original values.
 
 | Rule | New golden coverage |
 | --- | --- |
 | Owner payment, rounding and shared cap | `owner-below-cap`, `owner-rounds-to-cap`, `joint-owner-over-cap` |
 | Tenant percentage, half-dollar and cap | `renter-at-half`, `renter-below-half`, `renter-over-cap` |
-| Positive rent-equivalent line | `renter-rounded-zero`, `renter-first-dollar`, `owner-zero` |
+| Payment eligibility before rounding | `renter-rounded-zero`, `renter-whole-dollar-rounded-zero`, `renter-first-dollar`, `owner-zero` |
 | Gross-income gates and filing status | `single-at-gross-threshold`, `joint-at-gross-threshold`, both `head-*-gross-threshold` cases |
 | Mutually exclusive benefits and existing deductions | `owner-medical-and-deduction-win`, `renter-credit-wins-with-tax` |
 | Zero taxable income and refund | `renter-refundable-at-zero-tax` |
 | Recompute other credits per candidate | `head-child-credit-band` |
 
 For the rounding pair, $4,025 × 18% = $724.50 becomes $725, and $4,024.99 × 18% = $724.4982 becomes $724.
-For the zero boundary, $2.77 × 18% = $0.4986 and $2.78 × 18% = $0.5004 give $0 and $1. For owners,
-$14,999.49 rounds down and $14,999.50 reaches the cap. On a joint return the two adults share the single
-$15,000 maximum. [Rounding][rounding] and [NJ property deduction][overview].
+For owners, $14,999.49 rounds down and $14,999.50 reaches the cap. [Rounding][rounding].
 
-All 21 single-rule mutations failed the housing tests in an isolated checkout. They changed the filing unit,
+**Payment at the zero-dollar deduction boundary.** The single renter pays $2 in annual qualifying rent.
+Its 18% equivalent is $0.36 and line 40a rounds to $0. Both columns have $25,000 − $1,000 = $24,000 taxable.
+Worksheet H line 7 gives $0 tax savings, so column B's $50 credit wins. The existing $2.77 fixture has the
+same result ($0.4986 before rounding). Its loss of the credit was the sole golden correction in review.
+At $2.78 the equivalent is $0.5004, so column A deducts $1. [Eligibility on payment][eligibility]
+and [Worksheet H][worksheet].
+
+**Joint bill below the cap.** Spouses earning $45,000 and $35,000 file one return. Their two exemptions
+leave $78,000 on line 39. Column A deducts their full $500 bill, leaving $77,500 taxable and $0 property
+credit. Column B retains $78,000 taxable and claims one $50 credit. [Worksheet H][worksheet].
+
+The initial 21 single-rule mutations failed the housing tests in an isolated checkout. They changed the filing unit,
 program selection or coverage, gross-income eligibility, tenure, payment rounding, cap, taxable-income floor,
 medical deduction, election markers and credit application. The missing-bill mutant returned a definitive
 zero and failed the above-threshold owner case.
 
+The review sweep separately restored shared column IDs, gated eligibility on rounded line 40a, halved the
+joint bill, and removed the program start-date check. The corresponding tests rejected the crossed schedule,
+detected the lost $50 credit on $2 rent, required the full $500 joint deduction, and required a housing
+coverage gap for a program effective July 1 through December 31.
+
 [#477]: https://github.com/yuorme/tax-visualizer/issues/477
 [#429]: https://github.com/yuorme/tax-visualizer/issues/429
 [overview]: https://www.nj.gov/treasury/taxation/njit35.shtml
+[eligibility]: https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf#page=27
 [worksheet]: https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf#page=31
 [rounding]: https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf#page=6
 [tax-table]: https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf#page=57
