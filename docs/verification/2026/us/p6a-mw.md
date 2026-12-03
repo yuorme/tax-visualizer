@@ -51,7 +51,7 @@ irrelevant property-tax or other itemized amounts. Nebraska requires the greater
 a smaller standard or itemized election. No formula silently changes the requested election.
 
 NE removes the uncapped income-tax payment, even when federal SALT was capped. MO's required worksheet rounds
-the net income-tax share of uncapped SALT to a whole percent, then multiplies allowed SALT by that percentage.
+the net income-tax share of uncapped SALT to a whole percent, then multiplies whole-dollar allowed SALT by that share.
 Without a required worksheet, MO directly removes net income tax. This retains property taxes, elected sales
 taxes and Kansas City/St Louis earnings taxes. The city payment uses P7's gross-wages times resolved city-percent
 model, preserving the decimal percent through exact dollar rounding. Subtract that payment from the income-tax
@@ -234,7 +234,8 @@ taxable-income fields across three Missouri cases and added 25 separate cases wi
 `round2-golden.json`. Round 3 changes only deduction/taxable income in one original case and one round-2 case,
 and adds nine separate cases with 63 asserted fields in `round3-golden.json`. All original inputs and other
 expectations are preserved. Round 4 adds 11 cases with 90 fields in `round4-golden.json`. Round 5 adds three
-cases with 21 fields in `round5-golden.json`, bringing the total to 202 cases and 1,589 fields.
+cases with 21 fields in `round5-golden.json`. Round 6 adds five Missouri cases with 35 fields in
+`round6-golden.json`, bringing the total to 207 cases and 1,624 fields.
 Counts by jurisdiction are in the PR.
 Multi-rule cases above independently
 combine federal SALT/§68, MO FICA/allocation, KS/MN itemized components, or WI premium/table order.
@@ -248,7 +249,7 @@ combine federal SALT/§68, MO FICA/allocation, KS/MN itemized components, or WI 
 | KS itemization | Independent federal election; medical/gift floors, cash ceiling, tie and legally smaller elections |
 | MN limits | First/second band, rounding, 80% cap, mandatory switch, protected medical, exemption steps, charitable floors/ceiling |
 | Federal-adjusted itemization | NE/MO income versus sales election, SALT phase-down and §68; missing payroll/charity data rejected |
-| MO SALT worksheet | Below/at/above half-percent share, cap-only and phase-down triggers, direct subtraction, minimum-cap exception and exact city-dollar tie |
+| MO SALT worksheet | Whole-percent share, whole-dollar line 6 and MAGI, cap and phase-down triggers, direct subtraction, minimum-cap exception and city-dollar tie |
 | MO combined return | Taxable-subtotal allocation, exact whole-percent ties, spouse-specific premiums, zero wages, unique IDs and candidate completeness |
 | WI and SD | Published table boundaries, premium limit/order and both federal elections; sourced zero through direct/candidate APIs |
 | Two passes and gaps | NE/MO preliminary income-tax removal is zero; other goldens rerun provisionally where SALT is unchanged; missing/illegal facts fail within Covered results |
@@ -360,7 +361,7 @@ I independently inspected the JavaScript embedded in the
 `moa_wks5` assigns `Math.round(d.value/a*100)` and `moa_wks7` uses that entered percentage. The old regional
 calculation instead carried the exact ratio into the dollar product. The regression command
 `fnm exec --using=26 node --import tsx --test --test-name-pattern='rounds the capped-SALT' tests/us/p6a-mw/base.test.ts`
-failed before the fix with $132,025 versus $132,073. Exact decimal helpers now round each worksheet step.
+failed before the fix with $132,025 versus $132,073. Exact decimal helpers round the share and its dollar product.
 
 Both corrected cases have $605,000 wages, $20,000 income taxes, $45,000 property taxes and $100,000 interest.
 The [IRS 2026 SALT correction](https://www.irs.gov/forms-pubs/correction-to-state-and-local-income-tax-deduction-amount-in-the-2026-form-1040-es)
@@ -502,3 +503,36 @@ tax subtraction. Round 5 preserves all 199 earlier cases and adds the following 
   $76,789 + $26,089 − $6,000 = $96,878, leaving $603,122 taxable.
   [2026 draft MO-A, Part 2](https://dor.mo.gov/software-vendors/early-release-forms/documents/EarlyReleaseMO-A.pdf#page=2)
   and [IRS payroll rates](https://www.irs.gov/taxtopics/tc751).
+
+## Round 6 Missouri worksheet rounding
+
+MO-A Part 2 uses Schedule A line 5e as a whole-dollar entry on worksheet line 6. Line 7 multiplies that entry by
+the whole percent on line 5 and rounds the product. The same whole-dollar convention applies when comparing MAGI
+with the federal worksheet threshold. The other trigger compares the sum of the entered income and property taxes
+with the SALT cap. Both payments already round to dollars, as does the city earnings tax used in the numerator.
+[2026 draft MO-A, page 2](https://dor.mo.gov/software-vendors/early-release-forms/documents/EarlyReleaseMO-A.pdf#page=2)
+and [MO-1040 rounding instructions, page 4](https://dor.mo.gov/forms/MO-1040%20Instructions_2025.pdf#page=4).
+
+Each filer is single, with wages as the only income and zero additions, subtractions, exemptions and federal
+tax subtraction. Social Security is 6.2% × $184,500 = $11,439. The Medicare entry combines 1.45% of wages
+with 0.9% of wages above $200,000, then rounds the sum. Taxable income is whole-dollar wages less the deduction.
+[IRS Publication 15, section 7](https://www.irs.gov/publications/p15).
+
+The first three filers pay $30,000 income tax, $20,000 property tax and $70,000 mortgage interest. Their
+worksheet share is 60%. Allowed SALT is $40,400 less 30% of MAGI over $505,000. The state deduction adds
+the interest, Social Security and Medicare to whole-dollar SALT and subtracts line 7.
+[IRC §164(b)(7)](https://uscode.house.gov/us/usc/t26/s164/).
+
+| Wages | Allowed SALT → line 6 | 60% of line 6 → line 7 | Medicare | Deduction | Taxable income |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $550,002 | $26,899.40 → $26,899 | $16,139.40 → $16,139 | $11,125 | $103,324 | $446,678 |
+| $560,002 | $23,899.40 → $23,899 | $14,339.40 → $14,339 | $11,360 | $102,359 | $457,643 |
+| $550,015 | $26,895.50 → $26,896 | $16,137.60 → $16,138 | $11,125 | $103,322 | $446,693 |
+
+At $505,000.49 and $505,000.50 wages, both filers pay $10,040 income tax, $10,000 property tax and $30,000
+interest. Both have $50,040 federal itemized deductions and $21,507 FICA. The first enters $505,000 MAGI,
+so direct removal of $10,040 gives a $61,507 deduction and $443,493 taxable. The second enters $505,001 MAGI.
+The worksheet removes 50% of $20,040 = $10,020, giving a $61,527 deduction and $443,474 taxable.
+
+All five cases run through the direct and candidate APIs. The prior code failed the three fractional line 6
+cases and the $505,000.49 trigger case. The 202 earlier cases required no expectation changes.

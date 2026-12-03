@@ -17,6 +17,7 @@ const cases = [
   "round3-golden.json",
   "round4-golden.json",
   "round5-golden.json",
+  "round6-golden.json",
 ].flatMap(file => JSON.parse(fs.readFileSync(new URL(file, import.meta.url), "utf8")) as GoldenCase[]);
 const regional = createStateBaseCalculator(rules);
 

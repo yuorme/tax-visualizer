@@ -79,11 +79,11 @@ const calculate: StateBaseRuleWithCandidates["calculate"] = context => {
     const worksheetRequired =
       taxes > number(salt, "maximum-deduction", "USD/year") ||
       (taxes > number(salt, "minimum-cap", "USD/year") &&
-        federal.modifiedAdjustedGrossIncome > number(salt, "magi-phase-down-start", "USD/year"));
+        Math.round(federal.modifiedAdjustedGrossIncome) > number(salt, "magi-phase-down-start", "USD/year"));
     const netIncomeTax = Math.max(0, paid - cityEarnings);
-    // MO-A worksheet line 5 rounds the net-income-tax share to a whole percent before line 7 multiplies.
+    // MO-A worksheet line 7 multiplies the whole-dollar SALT on line 6 by the whole percent on line 5.
     const removed = worksheetRequired
-      ? roundShare(federal.allowedSalt, roundPercent(netIncomeTax, taxes), 100)
+      ? roundShare(Math.round(federal.allowedSalt), roundPercent(netIncomeTax, taxes), 100)
       : netIncomeTax;
     deduction = Math.max(0, Math.round(federal.deduction) + socialSecurity + Math.round(medicare) - removed);
   }
