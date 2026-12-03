@@ -1,6 +1,7 @@
 import type { StateBaseInput, StateElection, StateTaxBase } from "../../../contracts/stages.ts";
 import type { StateFilingStatus } from "../../../contracts/values.ts";
 import { amount, CoverageError, type Fields, group, number } from "../../federal/parameters.ts";
+import { decimalSum } from "../../wage-arithmetic.ts";
 
 export { amount, CoverageError, covered, group, number, positive } from "../../federal/parameters.ts";
 
@@ -28,33 +29,24 @@ export function conformWages(
   startingPoint: "federal-agi" | "federal-taxable" | "gross-wages" = "federal-agi",
 ) {
   const federal = federalLines(input);
-  const gross = input.workers.reduce((sum, w) => sum + w.grossAnnualWages, 0);
-  const health = input.workers.reduce((sum, w) => sum + w.section125Reduction, 0);
-  const traditional = input.workers.reduce((sum, w) => sum + w.traditional401kReduction, 0);
-  const roth = input.workers.reduce((sum, w) => sum + w.roth401kPayment, 0);
-  const additions =
-    startingPoint === "gross-wages"
-      ? 0
-      : (exclusions.section125 ? 0 : health) + (exclusions.traditional401k ? 0 : traditional);
-  const subtractions =
-    (exclusions.roth401k ? roth : 0) +
-    (startingPoint === "gross-wages"
-      ? (exclusions.section125 ? health : 0) + (exclusions.traditional401k ? traditional : 0)
-      : 0);
-  const startingIncome =
-    startingPoint === "gross-wages"
-      ? gross
-      : startingPoint === "federal-taxable"
-        ? federal.taxableIncome
-        : federal.adjustedGrossIncome;
+  const fromGross = startingPoint === "gross-wages";
+  const additions = input.workers.flatMap(w => [
+    !fromGross && !exclusions.section125 ? w.section125Reduction : 0,
+    !fromGross && !exclusions.traditional401k ? w.traditional401kReduction : 0,
+  ]);
+  const subtractions = input.workers.flatMap(w => [
+    fromGross && exclusions.section125 ? w.section125Reduction : 0,
+    fromGross && exclusions.traditional401k ? w.traditional401kReduction : 0,
+    exclusions.roth401k ? w.roth401kPayment : 0,
+  ]);
+  const adjustments = [...additions, ...subtractions.map(amount => -amount)];
+  const startingWages = fromGross ? input.workers.map(w => w.grossAnnualWages) : [federal.adjustedGrossIncome];
   return {
-    adjustedGrossIncome: Math.round(
-      (startingPoint === "gross-wages" ? gross : federal.adjustedGrossIncome) + additions - subtractions,
-    ),
-    additions,
-    subtractions,
+    adjustedGrossIncome: Math.round(decimalSum(...startingWages, ...adjustments)),
+    additions: decimalSum(...additions),
+    subtractions: decimalSum(...subtractions),
     ...(startingPoint === "federal-taxable"
-      ? { taxableStartingIncome: Math.round(startingIncome + additions - subtractions) }
+      ? { taxableStartingIncome: Math.round(decimalSum(federal.taxableIncome, ...adjustments)) }
       : {}),
   };
 }

@@ -88,7 +88,7 @@ The brief authorizes closest reasonable common-case assumptions for individual m
   dollar lines and four-/three-place ratios, respectively, before rounding the removed tax.
   All dollar lines round to nearest whole dollar. CO reconstructs the signed
   federal AGI-minus-deductions amount before state adjustments and the final taxable-income floor.
-- OR's nonitemizer allowance requires both federal and state standard elections, following
+- OR subtracts the eligible nonitemizer gift before OR-40 line 15 when both returns elect standard, following
   [OR-17 (2021), code 363, page 70](https://www.oregon.gov/dor/forms/FormsPubs/publication-or-17_101-431_2021.pdf#page=70).
   Oregon itemization uses the current cash ceiling/floor under either federal election, with no second allowance.
   The [LRO analysis, page 5](https://www.oregonlegislature.gov/lro/Documents/The%20Impact%20of%20Title%20VII%20%28of%20H.R.%201%29%20on%20General%20Fund%20Revenue%20RR3_25.pdf#page=6)
@@ -141,7 +141,7 @@ The HOH limit uses the collector's single-status assumption.
 
 The [Colorado charity publication](https://tax.colorado.gov/income-tax-topics-charitable-contributions)
 works $20,000 gifts less $7,500 state credit offsets = $12,500 eligible gifts. At $500,000 AGI,
-subtract $2,500 AGI floor then $500, yielding its published $9,500 subtraction. Our fixture enters
+subtract $2,500 AGI floor then $500, yielding its published $9,500 subtraction. The fixture enters
 the net $12,500 because credit offsets are absent from P3. With federal $17,100 deduction and
 $15,100 standard addback, taxable is $488,500. Gifts $999/$1,000/$1,001 at $100,000
 give state subtractions $0/$0/$1, independently covering both floors. The federal nonitemizer
@@ -211,7 +211,7 @@ standard is also rejected if supported itemization is larger. Equality permits e
 Gifts $499/$500/$501 give $0/$0/$1 before adding $5,000 eligible mortgage interest, leaving legal
 $5,000/$5,000/$5,001 itemized deductions. Gifts $60,000/$60,001 both give $59,500 under the cash ceiling.
 The same gift/medical boundaries are isolated for HI with its $10,000 mortgage control.
-Single standard plus $2,000 gifts gives $2,910 + $1,000 = $3,910 only with federal standard too.
+With both standard elections, a single filer's $2,000 gift reduces AGI to $99,000 before the $2,910 deduction.
 Federal itemization leaves only $2,910 and taxable $97,090. At $2,910 mortgage interest, both state
 elections give $97,090 taxable; calculation and candidate enumeration cover each side of equality.
 The supplied $8,000 final P6d subtraction gives $100,000 − $2,910 − $8,000 = $89,090;
@@ -351,8 +351,8 @@ New rule witnesses independently establish the previously untested corrections:
 - **Remaining mutation witnesses:** OR property $60,000 at AGI $100,000/$620,000 permits only
   $40,400/$10,000, respectively; NM's zero tax denominator gives zero addback and $70,000 taxable
   with a $30,000 mortgage; HI/OR gifts $5,000 at AGI $1,000 permit only $600 nonitemizer charity.
-  Those standards become $8,600/$3,510 and final taxable is zero; asserting the deductions catches
-  a missing cash AGI ceiling despite the identical final zero. NM's sales/capped-tax mix also has
+  Hawaii's deduction becomes $8,600. Oregon's AGI falls to $400 before the $2,910 standard deduction.
+  Both have zero taxable income. The intermediate lines detect a missing ceiling. NM's sales/capped-tax mix also has
   the independently derived $20,200 addback and $69,800 taxable from the existing income-tax calculation.
 
 ## Round-3 worksheet corrections and regression evidence
@@ -513,8 +513,8 @@ rounding that entry; distinct form/worksheet dollar entries round before subtrac
   Active §68 builds the federal total from individually rounded Schedule A entries, then the rounded
   reduction and allowed federal total, a three-place ratio,
   and separately rounded removed tax under OR-17 page 88, before the exact election comparison.
-  Standard plus eligible nonitemizer gifts rounds at the final deduction entry; the P6d subtraction rounds
-  independently. The inactive path never reconstructs eligible expenses by subtracting rounded Oregon tax.
+  The eligible nonitemizer gift rounds on OR-ASC. The P6d federal tax subtraction rounds on its own line.
+  The inactive path never reconstructs eligible expenses by subtracting rounded Oregon tax.
 - **NM:** [PIT-1 instructions](https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf), general instructions
   and the line-10 worksheet, prescribe whole-dollar entries and a four-decimal ratio at worksheet line 3.
   Enter elected tax and property separately as dollar lines before summing the denominator. Round the ratio,
@@ -576,15 +576,16 @@ identify the separate entries. Rates and thresholds still come exclusively from 
 At $640,610 wages, medical $50,957, Oregon tax $1,000 and gifts $500, medical line 3 is
 $48,045.75 → $48,046. Eligible medical is $2,911; gifts are below their floor. Federal itemization before
 §68 is $3,911. The $10 threshold excess gives $10 × 2/37 = $0.540540… → $1 reduction, leaving $3,910.
-$3,910 / $3,911 → 1.000; remove $1,000, leaving $2,910. Both elections qualify. Standard plus $500 gifts
-deducts $3,410 and gives **$637,200 taxable**; itemization deducts $2,910 and gives **$637,700**.
+$3,910 / $3,911 → 1.000; remove $1,000, leaving $2,910. Both elections qualify. Code 363 subtracts $500
+before the $2,910 standard deduction, giving **$637,200 taxable**. Itemization gives **$637,700**.
 The former implementation rejected standard and gave $637,699 itemized. Two separate goldens preserve both choices.
 
 **Cash-gift floor:** Round the gift and floor entries before subtraction, following Publication 505
 Worksheet 2-5, lines 3–6. Publication 526 Worksheet 2, lines 12–13 supplies the separate cash ceiling.
 The states use these federal gift definitions. At $100,100 AGI, $500.50 enters as $501.
-Oregon gifts $3,411 leave $2,910, tying standard. Standard plus the $1,000 allowance gives **$96,190 taxable**;
-itemization gives **$97,190**, replacing the erroneous $97,189. Both elections have goldens. Hawaii gifts
+Oregon gifts of $3,411 leave $2,910 on OR-A, tying standard. Under standard, code 363 reduces line 15 to
+$99,100. Subtracting $2,910 on line 18 gives **$96,190 taxable**. Itemization gives **$97,190**,
+replacing the erroneous $97,189. Both elections have goldens. Hawaii gifts
 $8,500 leave **$7,999**, so itemization is rejected through both APIs. Its standard counterpart deducts
 $8,000 plus the $1,000 nonitemizer allowance and $1,144 exemption, giving **$89,956 taxable**.
 These calculations follow the confirmed [Hawaii §170 conformity](https://files.hawaii.gov/tax/news/announce/ann26-06.pdf#page=3).
@@ -836,3 +837,94 @@ matching new case failed. All 259 West tests passed on the production source.
 | ID | Limit the below-ceiling line 5a removal to allowed SALT | $30,000 deduction | $20,000 |
 | AZ | Use the federal §68 reduction on the Arizona return | $87,838 deduction | $85,135 |
 | MT | Carry the signed federal loss into the addback | $0 taxable | $5,000 |
+
+## Oregon code 363 and the Kids Credit (#498)
+
+The 2021 OR-17 assigns eligible cash gifts to subtraction code 363 when both returns use the standard deduction.
+Oregon's Legislative Revenue Office describes the 2026 provision as reinstating the deduction with caps of
+$1,000 per return and $2,000 for joint filers. On December 3, 2026, the DOR forms catalog listed 2025 as the
+newest full-year OR-40. Applying code 363 to 2026 therefore carries the published procedure forward.
+[OR-17, p. 70][or363-guide] · [LRO, p. 5][or363-lro] · [DOR forms catalog][or363-library]
+
+Round the eligible gift on Schedule OR-ASC. It enters OR-40 line 13 and reduces income on line 15.
+The federal tax subtraction enters separately on line 10. Oregon takes the larger of the standard and itemized
+deductions on line 18 and floors taxable income at zero on line 19. The corrected Kids Credit worksheet starts
+at line 15. Its addbacks do not include code 363. The published 2026 credit is $1,050 per eligible child and
+phases out between $27,250 and $32,250.
+[OR-ASC instructions][or363-asc] · [OR-40, p. 3][or363-return] · [Kids worksheet, p. 2][or363-kids] ·
+[2026 credit figures, §1.412][or363-report]
+
+**Existing goldens.** Eight single-filer Oregon cases change two expectations each. Each gift moves from the
+deduction to AGI. Line 17 is $2,910 in all eight. At $100,000 wages, the $999 gift leaves $99,001, and the
+$1,000, $1,001 and $2,000 gifts each leave $99,000 after the filing-status cap. At $1,000 wages, the 60% cash
+ceiling limits the $5,000 gift to $600, leaving $400. At the §68 election tie, $640,610 less the $500 gift
+leaves $640,110. At both cash-floor ties, the $3,411 and $3,410.60 gifts each reach the $1,000 cap, leaving
+$99,100 of $100,100. Subtracting $2,910 from each result and flooring at zero reproduces every original
+taxable-income expectation. The existing mixed-election cases cover itemizers on either return.
+[2026 standard deductions][or363-standards] · [IRS cash contribution ceiling][or363-cash]
+
+**New goldens.** Four base-to-credit cases each assert state subtractions, AGI, deduction, taxable income and
+the refundable award. Each household has $29,750 of wages, one four-year-old and zero federal tax subtraction.
+The single filer's $1,000 gift gives $28,750 on line 15 and $25,840 taxable. The reduction is
+($28,750 − $27,250) / $5,000 = 30%, yielding $1,050 − $315 = **$735**. With no gift the reduction is 50%
+and the award is $525. A $499.50 gift enters as $500, giving a 40% reduction and $630. On a joint return,
+a $2,001 gift enters as $2,000. The $5,820 standard deduction leaves $21,930 taxable, and the 10% reduction
+gives $945. The test passes the calculated base through the Oregon schedule and credit calculators.
+
+All nine single-rule mutations failed monetary assertions. They omitted the AGI reduction, omitted the reported
+subtraction, also deducted the gift on line 18, rounded down, bypassed either election, ignored either cap,
+or applied the single cap to the joint return. The original engine reproduced $525 in the $735 regression.
+
+### PR #504 review cases
+
+These seven 2026 Oregon cases add 29 numeric expectations to the reviewed head. Six exercise the base directly.
+The head-of-household case also exercises the refundable Kids Credit.
+
+- **Gift below the half dollar.** On $100,000 of wages, the $999.49 gift enters line 13 as $999.
+  Line 15 is $99,001. The $2,910 single standard deduction leaves $96,091 taxable. [OR-ASC rounding][or363-asc]
+- **Preliminary return.** The preliminary pass supplies zero for the federal tax subtraction on line 10.
+  Code 363 on line 13 still gives $1,000. Line 15 is $29,750 − $1,000 = $28,750. Line 19 is
+  $28,750 − $2,910 = $25,840, as on a final pass with the same line 10. [OR-40 lines 10–19][or363-return]
+- **Ceiling after a payroll deferral.** A $4,000 traditional 401(k) deferral reduces $5,000 of gross wages
+  to $1,000 of federal AGI. For a $1,000 cash gift, the 60% ceiling gives $600 on line 13 and $400 on
+  line 15. Subtracting $2,910 floors taxable income at zero. [IRS wage treatment][or363-wages] ·
+  [IRS cash ceiling][or363-cash]
+- **Rounding at the ceiling.** The Oregon base assumes federal whole-dollar reporting. With $1,000.80 of
+  wages, the AGI entry is $1,001. For a $1,500 gift, 60% × $1,001 = $600.60, so line 13 is $601 and
+  line 15 is $400. The standard deduction reduces taxable income to zero. Carrying cents through the federal
+  calculation would give $600.48 and a $600 OR-ASC entry. [IRS rounding convention][or363-federal-rounding] ·
+  [OR-ASC rounding][or363-asc]
+- **Federal sales-tax itemizer.** The filer itemizes $20,000 of sales tax federally. OR-A line 5 excludes
+  that payment. The $1,000 gift less the 0.5% floor on $100,000 leaves only $500 of Oregon itemization,
+  below the $2,910 standard deduction. Code 363 requires both returns to use standard. Either federal
+  itemization election disqualifies the gift, so line 13 is zero, line 15 is $100,000 and line 19 is
+  $97,090. [OR-17 code 363][or363-guide] · [OR-40 instructions, lines 13–17][or363-instructions] ·
+  [OR-A sales-tax instructions][or363-sales]
+- **Two subtractions.** The supplied federal tax subtraction of $8,000.50 enters line 10 as $8,001.
+  The $999.50 gift enters line 13 as $1,000, leaving $99,000 after the gift alone. Line 14 totals $9,001.
+  From $100,000 of wages, line 15 is $90,999 and line 19 is $90,999 − $2,910 = $88,089.
+  [OR-ASC rounding][or363-asc] · [OR-40 lines 10–19][or363-return]
+- **Head of household.** The $2,001 gift reaches the $1,000 nonjoint cap. Line 15 is $29,750 − $1,000 =
+  $28,750. The $4,685 standard deduction leaves $24,065 taxable. The four-year-old dependent has an eligible SSN
+  and lived with the sole filer all year. There are no Kids worksheet addbacks. Line 7 gives
+  ($28,750 − $27,250) / $5,000 = 0.30 exactly. Line 9 gives $315 and the refundable award is $735,
+  independent of tax liability. [2026 standard deductions][or363-standards] · [Kids worksheet][or363-kids] ·
+  [2026 credit figures][or363-report]
+
+All eight review mutations failed a new monetary assertion. They rounded the gift up unconditionally, dropped
+it from the preliminary pass, used gross wages or unrounded AGI for the ceiling, used the joint cap for a
+head of household, allowed a federal sales-tax itemizer, counted line 10 twice, or rounded lines 10 and 13 together.
+
+[or363-wages]: https://www.irs.gov/taxtopics/tc424
+[or363-federal-rounding]: https://www.irs.gov/instructions/i1040gi#en_US_2025_publink24811vd0e4579
+[or363-instructions]: https://www.oregon.gov/dor/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf#page=15
+[or363-sales]: https://www.oregon.gov/dor/forms/FormsPubs/schedule-or-a-inst_101-007-1_2025.pdf#page=3
+[or363-guide]: https://www.oregon.gov/dor/forms/FormsPubs/publication-or-17_101-431_2021.pdf#page=70
+[or363-lro]: https://www.oregonlegislature.gov/lro/Documents/The%20Impact%20of%20Title%20VII%20%28of%20H.R.%201%29%20on%20General%20Fund%20Revenue%20RR3_25.pdf#page=6
+[or363-library]: https://www.oregon.gov/dor/forms/pages/default.aspx
+[or363-asc]: https://www.oregon.gov/dor/forms/FormsPubs/sch_or-asc_or-asc-np-inst_101-063-1_2025.pdf#page=1
+[or363-return]: https://www.oregon.gov/dor/forms/FormsPubs/form-or-40_101-040_2025.pdf#page=3
+[or363-kids]: https://www.oregon.gov/dor/programs/individuals/Documents/Errata%20for%20Full-Year%20Printed%20Booklet%2001-29-2026%20accessible.pdf#page=2
+[or363-report]: https://www.oregon.gov/dor/programs/gov-research/Documents/2027-29%20Tax%20Expenditure%20Report.pdf#page=154
+[or363-standards]: https://www.oregonlegislature.gov/lro/Documents/Basic%20Facts%202026.pdf#page=21
+[or363-cash]: https://www.irs.gov/publications/p526
