@@ -11,8 +11,10 @@ tool-specific notes are at the end. Work is tracked in GitHub Issues, scope deci
 verification work in `docs/verification/`.
 
 ## Commands
-- `npm run check` — lint, typecheck, tests, build, browser smoke test. Required except for the Markdown-only path
-  under Validation.
+- `npm run check:auto` — selects the PR's check as described under Validation.
+- `npm run check:us` and `npm run check:ca` — full lint, typecheck, build and inventory with country-specific
+  Node tests. Both run cross-country tests. Canada also runs browser smoke.
+- `npm run check` — full suite for shared changes.
 - `npm run format` — apply Biome's formatting and safe lint fixes. `npm run lint` also fails Markdown prose lines
   over 120 characters.
 - `npm test` — data validation, golden results, published reference values (Node's built-in test runner). Runs
@@ -25,12 +27,13 @@ verification work in `docs/verification/`.
 - `year-diff`, `fetch-source`, `worktree:cleanup`, `golden:capture-legacy` and the rest: README.md's table.
 
 ## Validation
-Markdown-only changes in root `*.md`, `docs/**/*.md` and `.claude/agents/*.md` use lightweight validation:
-run `node scripts/check-scope.mjs origin/<base> HEAD`; when it reports `docs_only=true`, run
-`node scripts/check-docs.mjs` instead of installing dependencies or running `npm run check`. The scope check
-includes local edits and untracked files. Any other path, mixed change, empty diff or unknown comparison uses
-`npm ci` and `npm run check`. CI keeps the required `check` job, validates Markdown, and skips application checks
-and deployment for Markdown-only PRs and pushes. Independent review and human-merge conditions still apply.
+Run `node scripts/check-scope.mjs origin/<base> HEAD` to include committed, staged, unstaged and untracked changes.
+Install with `npm ci` for every scope except `docs`. Run `npm run check:auto -- origin/<base> HEAD` for the PR.
+The default base is `origin/main` and the default head is `HEAD`.
+
+Markdown in root `*.md`, `docs/**/*.md` and `.claude/agents/*.md` alone runs the dependency-free Markdown check.
+It can accompany either country's paths. Mixed countries, unlisted paths, and empty or unavailable diffs run
+the full suite. CI requires `check` for every scope and skips deployment for docs-only pushes.
 
 ## Toolchain
 Agent shells use `fnm exec --using=26 <cmd>` (system Node v16). Install exact pins (`npm ci`). [Docs](docs/toolchain.md)

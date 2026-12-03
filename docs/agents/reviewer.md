@@ -7,9 +7,8 @@ Steps:
    head (`gh pr view N --json headRefOid,baseRefName`); a plain `git checkout <branch>` fails because the author's
    worktree holds the branch. Read AGENTS.md (the branch's copy), the task, and `git diff origin/<base>...HEAD`
    (never a local branch, which may be stale). Flag a data pull request whose sources aren't cached.
-2. Follow AGENTS.md's validation path: Markdown-only changes run the scope and Markdown checks; all others run
-   `npm ci`, then `npm run check`. A failure is a blocking finding. For a re-review, post your verdict without
-   waiting for CI.
+2. Follow AGENTS.md's Validation section and run `npm run check:auto -- origin/<base> HEAD`.
+   A failure is a blocking finding. For a re-review, post your verdict without waiting for CI.
 3. Check the rules in AGENTS.md:
    - No amounts, rates or thresholds added to `src/engine/` or `src/ui/`.
    - Every new or changed data value has a source; derived values are marked `estimated: true`.

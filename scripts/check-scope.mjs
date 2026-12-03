@@ -1,21 +1,44 @@
 // Select the validation path without dependencies. Renames count as deletion + addition so both paths are checked.
 // Local: node scripts/check-scope.mjs <base-ref> <head-ref> (also includes working-tree and untracked changes).
+// npm run check:auto -- [<base-ref> <head-ref>] also runs the selected check (defaults to origin/main HEAD).
 // CI:    node scripts/check-scope.mjs --event (PR merge-base diff, or the entire before/after push).
 // Pages: node scripts/check-scope.mjs --deploy <artifact-commit> <current-main>.
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import { setTimeout as delay } from "node:timers/promises";
 
 const git = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
 const paths = output => output.split("\0").filter(Boolean);
 const commit = ref => git("rev-parse", "--verify", "--end-of-options", `${ref}^{commit}`).trim();
-const markdown = file => /^(?:[^/]+|docs\/.+|\.claude\/agents\/[^/]+)\.md$/s.test(file);
 const changedPaths = (...refs) => paths(git("diff", "--no-renames", "--name-only", "-z", ...refs, "--"));
-const docsOnlyPaths = changed => changed.length > 0 && changed.every(markdown);
 const sha = value => typeof value === "string" && /^[a-f0-9]{40}$/.test(value);
-const pushIsDocsOnly = (before, after) => docsOnlyPaths(changedPaths(commit(before), commit(after)));
 
-function docsOnly(args) {
+// Change ownership follows the country module, data loader and test directories. Unlisted paths are shared.
+function pathScope(file) {
+  if (/^(?:[^/]+|docs\/.+|\.claude\/agents\/[^/]+)\.md$/s.test(file)) return "docs";
+  if (/^(?:src|tests|data)\/us\//.test(file)) return "us";
+  if (/^tests\/(?:check-scope|test-shards)\.test\.ts$/.test(file)) return "shared";
+  if (
+    /^(?:src\/(?:engine|canada|ui)|tests\/(?:golden|reference|e2e))\//.test(file) ||
+    /^tests\/[^/]+\.test\.ts$/.test(file) ||
+    /^data\/years\/\d{4}\/(?:federal|provinces\/[^/]+)\.yaml$/.test(file) ||
+    file === "data/cpi.yaml"
+  )
+    return "ca";
+  return "shared";
+}
+
+function classify(changed) {
+  if (!changed.length) return "shared";
+  const scopes = new Set(changed.map(pathScope));
+  scopes.delete("docs");
+  if (!scopes.size) return "docs";
+  return scopes.size === 1 ? scopes.values().next().value : "shared";
+}
+
+const pushScope = (before, after) => classify(changedPaths(commit(before), commit(after)));
+
+function changeScope(args) {
   const eventMode = args.length === 1 && args[0] === "--event";
   let base;
   let head;
@@ -26,7 +49,7 @@ function docsOnly(args) {
       head = event.pull_request?.head?.sha;
     } else if (process.env.GITHUB_EVENT_NAME === "push") {
       if (!sha(event.before) || !sha(event.after)) throw new Error("Missing event commit IDs");
-      return pushIsDocsOnly(event.before, event.after);
+      return pushScope(event.before, event.after);
     } else throw new Error("Unsupported event");
     if (!sha(base) || !sha(head)) throw new Error("Missing event commit IDs");
   } else {
@@ -39,7 +62,7 @@ function docsOnly(args) {
     changed.push(...changedPaths(commit(head)));
     changed.push(...paths(git("ls-files", "--others", "--exclude-standard", "-z")));
   }
-  return docsOnlyPaths(changed);
+  return classify(changed);
 }
 
 function github(endpoint, ...args) {
@@ -189,7 +212,7 @@ async function mayDeploy([baseRef, headRef, ...extra]) {
     if (git("merge-base", base, head).trim() !== base) return false;
     const before = await pushedFrom(head);
     if (git("merge-base", before, head).trim() !== before) throw new Error(`Non-fast-forward main push to ${head}`);
-    if (!pushIsDocsOnly(before, head)) return false;
+    if (pushScope(before, head) !== "docs") return false;
     head = before;
   }
   return true;
@@ -205,14 +228,22 @@ if (mode === "--deploy") {
     process.exitCode = 1;
   }
 } else {
-  let docs = false;
+  let scope = "shared";
   try {
     process.chdir(git("rev-parse", "--show-toplevel").trim());
-    docs = docsOnly(process.argv.slice(2));
+    const args = mode === "--run" ? (rest.length ? rest : ["origin/main", "HEAD"]) : process.argv.slice(2);
+    scope = changeScope(args);
   } catch (error) {
     console.error(`Scope unavailable; using full validation: ${error.message}`);
   }
-  const result = `docs_only=${docs}\n`;
+  const result = `scope=${scope}\n`;
   process.stdout.write(result);
   if (mode === "--event" && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, result);
+  if (mode === "--run") {
+    const command = { us: "check:us", ca: "check:ca", shared: "check" }[scope];
+    const args = scope === "docs" ? ["scripts/check-docs.mjs"] : [process.env.npm_execpath, "run", command];
+    const child = spawnSync(process.execPath, args, { stdio: "inherit" });
+    if (child.error) throw child.error;
+    process.exitCode = child.status ?? 1;
+  }
 }

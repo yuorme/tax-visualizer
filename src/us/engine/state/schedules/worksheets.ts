@@ -1,4 +1,5 @@
 import type { StateContext, StateTaxBase } from "../../../contracts/stages.ts";
+import { arkansasLowIncomeTax } from "./arkansas.ts";
 import {
   bracketTax,
   fields,
@@ -6,7 +7,6 @@ import {
   number,
   type Program,
   rate,
-  requiredTable,
   resolvedAmount,
   returnLine,
   round,
@@ -138,26 +138,11 @@ export function dualScheduleTax(p: Program, input: ScheduleInput): Amounts & { l
     tax = number(published.tax) - recapture;
   }
   // Low-income lookup embeds the standard deduction and replaces ordinary tax; never deduct it again.
-  if (input.base.election !== "itemized" && input.base.filingStatus !== "married-filing-separately") {
-    const dependents = input.filingUnit.dependents.length;
-    const group =
-      input.base.filingStatus === "single"
-        ? "single"
-        : input.base.filingStatus === "head-of-household"
-          ? dependents < 2
-            ? "head-of-household-zero-or-one-dependent"
-            : "head-of-household-two-plus-dependents"
-          : dependents < 2
-            ? "joint-zero-or-one-dependent"
-            : "joint-two-plus-dependents";
-    const table = rows(params["low-income-tables"]).find(table => table.group === group);
-    if (!table) throw new ScheduleGap("Missing eligible low-income table");
-    const entries = rows(table.rows);
-    if (agi <= number(entries.at(-1)?.through)) {
-      tax = requiredTable(table.rows, agi);
-      recapture = 0;
-      line28 = agi;
-    }
+  const lowIncomeTax = arkansasLowIncomeTax(p, input, agi);
+  if (lowIncomeTax !== undefined) {
+    tax = lowIncomeTax;
+    recapture = 0;
+    line28 = agi;
   }
   return { scheduleTax: tax, recapture, surcharges: 0, line28 };
 }
