@@ -186,8 +186,8 @@ function coloradoDuplicateAdditions(input: ScheduleInput, federalIncome: number)
       ? duplicateComponent(lines, "stateIncomeTaxAddback", input.base.additions)
       : 0;
   if (
-    input.elections.federal === "itemized-sales-tax" &&
-    input.base.additions !== 0 &&
+    input.base.election === "itemized" &&
+    input.base.additions > stateTax &&
     lines.highIncomeDeductionAddback === undefined
   ) {
     throw new ScheduleGap("Missing highIncomeDeductionAddback or complete federalAmtDuplicateAdditions");

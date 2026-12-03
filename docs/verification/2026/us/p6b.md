@@ -272,12 +272,14 @@ lines under income-tax and sales-tax itemized elections, with explicit zero elec
 | State-income-tax refunds | Federally removed by line 2b; exclude duplicate state subtraction |
 | Government interest | Keep state subtraction if still in AMTI; omit any component already federally removed |
 | Private-activity bond interest | A line-2g federal preference can duplicate a state addition; use an explicit complete total |
-| Overtime / tips / enhanced senior deduction | Line 1a removes only Schedule 1-A line 37 (seniors), not all of Schedule 1-A |
+| Overtime / tips / senior deduction | Line 1a removes the senior line only; see the year-specific references below |
 | QBI, NOL, business expenses/depreciation and other preferences | Require their own AMT facts; absent from ordinary wage scope |
 
 [IRS Form 6251 and its instructions][irs-6251-instructions] identify the refund, interest and other federal
 adjustments. Overtime deductions, if separately modeled, remain in AMTI and their CO addback therefore remains;
-tips have no CO addback. The enhanced senior deduction is restored federally but is outside this under-65 path.
+tips have no CO addback. Form 6251 line 1a references **2025 Schedule 1-A line 37**; the
+[2026 draft Form 6251][irs-6251-draft] references **2026 draft Schedule 1-A line 43**. The enhanced senior
+deduction is restored federally but is outside this under-65 path.
 Other statutory CO additions (including savings-account recaptures) and subtractions remain as supplied unless
 the producer identifies a duplicate. This audit does not add nonwage income or eligibility formulas to P6b.
 
@@ -306,8 +308,9 @@ For other or ambiguous adjustments, optional `federalAmtDuplicateAdditions` and
 An additions total includes state-tax/standard/high-income overlap and replaces the component calculation;
 it is never added to those components again. Each total must be finite and between zero and its state total.
 The refund case locks the subtraction sign. Ordinary wage returns have no refund/bond/preference components;
-future producers must identify them before extending coverage. Itemized-sales-tax additions require either
-the high-income component (explicitly zero if unrelated) or a complete duplicate total.
+future producers must identify them before extending coverage. State-itemized returns with additions remaining
+after the known state-tax component require either the high-income component (explicitly zero if unrelated)
+or a complete duplicate total under both federal itemized elections.
 
 If the recovered federal taxable line is zero, it may hide a negative raw line. Require
 `federalUnflooredTaxableIncome` or a complete duplicate total rather than assuming the floor is the raw amount.
@@ -421,6 +424,13 @@ reported cases, other CO adjustment classes, missing/invalid overlap facts, raw 
 transitions and missing adjoining rows. No earlier input, expected amount, assertion or tolerance is changed.
 Final validation uses Node 26 `npm run check` after all edits, including this note.
 
+Round 5 removes only `highIncomeDeductionAddback` from the existing property-only income-tax-election input,
+retaining `stateIncomeTaxAddback: 0`. The missing component must report incomplete coverage instead of the
+incorrect $333,900 AMT base / $11,586 tentative tax. Three new regressions cover both itemized elections,
+the complete-total alternative, explicit zero and the boundary where known state tax exhausts additions.
+All four golden files, including every existing input, expectation and tolerance, remain unchanged.
+The senior-deduction line citation is qualified by publication year; its tax treatment is unchanged.
+
 [ca]: https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf
 [ny]: https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf
 [ct]: https://portal.ct.gov/-/media/drs/forms/2025/income/ct1040es-flat0126.pdf
@@ -442,6 +452,7 @@ Final validation uses Node 26 `npm run check` after all edits, including this no
 [co-return]: https://tax.colorado.gov/sites/default/files/documents/DR0104_2025.pdf
 [co-table]: https://tax.colorado.gov/sites/default/files/documents/Book104_2025.pdf
 [irs-6251]: https://www.irs.gov/pub/irs-pdf/f6251.pdf
+[irs-6251-draft]: https://www.irs.gov/pub/irs-dft/f6251--dft.pdf
 [irs-6251-instructions]: https://www.irs.gov/instructions/i6251
 [usc-56]: https://uscode.house.gov/us/usc/t26/subtitleA-chapter1-subchapterA-partVI.html
 [ct-return]: https://portal.ct.gov/-/media/drs/forms/2025/income/ct-1040_1225.pdf
