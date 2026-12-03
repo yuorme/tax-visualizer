@@ -1,0 +1,34 @@
+import type { StateCreditCalculator } from "../../../contracts/stages.ts";
+import type { Evidence } from "../../../contracts/values.ts";
+import type { FederalData } from "../../../data/schema.ts";
+import type { Program } from "../../federal/parameters.ts";
+
+export type CreditInput = Parameters<StateCreditCalculator>[0];
+export interface CreditEnvironment {
+  input: CreditInput;
+  federalData?: FederalData;
+  /** Statutory entitlements before liability caps, for dependent eligibility such as CA's YCTC. */
+  entitlements: ReadonlyMap<string, number>;
+  /** Credits actually entered on the return, after liability caps. */
+  applied: ReadonlyMap<string, number>;
+}
+export interface CreditResult {
+  amount: number;
+  evidence?: readonly Evidence[];
+  /** Nonrefundable credits may be barred from offsetting AMT or a surcharge. */
+  liabilityLimit?: number;
+}
+export interface CreditComponentDefinition {
+  /** Statutory ordering belongs to the formula, never to YAML array order. */
+  order: number;
+  /** Defaults to the entry's params.refundable. Composite shapes may read their named component metadata. */
+  refundability?: (program: Program) => boolean;
+  scope: "filing-unit" | "state-unit";
+  calculate: (environment: CreditEnvironment, program: Program) => CreditResult;
+}
+export type CreditDefinition =
+  | CreditComponentDefinition
+  | {
+      components: readonly (CreditComponentDefinition & { id: string })[];
+    };
+export type CreditRegistry = Readonly<Record<string, CreditDefinition>>;
