@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "id": "nj-age-only-single-at-childless-income-limit",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-earned-income"],
+      "income": 19540,
+      "adultAge": 18,
+      "tax": 0,
+      "expected": { "nj-earned-income": 0 },
+      "net": 0
+    },
+    {
+      "id": "nj-age-only-joint-last-cent-before-childless-income-limit",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-earned-income"],
+      "status": "married-filing-jointly",
+      "income": 26819.99,
+      "adultAge": 18,
+      "tax": 0,
+      "expected": { "nj-earned-income": 266 },
+      "net": -266
+    },
+    {
+      "id": "nj-age-only-joint-at-childless-income-limit",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-earned-income"],
+      "status": "married-filing-jointly",
+      "income": 26820,
+      "adultAge": 18,
+      "tax": 0,
+      "expected": { "nj-earned-income": 0 },
+      "net": 0
+    }
+  ],
+  "gaps": []
+}

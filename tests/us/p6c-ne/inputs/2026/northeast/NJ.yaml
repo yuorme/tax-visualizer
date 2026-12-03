@@ -1,0 +1,943 @@
+jurisdiction: US-NJ
+name: New Jersey
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: nj-earned-income
+        program: nj-earned-income
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-nj-eitc-current
+            - p6c-ne-r1-nj-eitc
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          federal-credit-percent:
+            status: available
+            value: 40
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-nj-eitc-current
+              vintage: "2026"
+              basis: published
+              estimated: false
+          refundable: true
+          childless-minimum-age:
+            status: available
+            value: 18
+            unit: years
+            evidence:
+              sources:
+                - p4-ne-nj-eitc-current
+              vintage: "2026"
+              basis: published
+              estimated: false
+          eligibility: Eligible federal EITC; NJ expands childless age eligibility to18 and removes federal upper-age
+            bar. Compute hypothetical federal credit using current federal parameters for NJ-only age
+            eligibility.
+      - id: nj-child-credit
+        program: nj-child-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-nj-child-law-2026
+          vintage: 2026 enacted June30
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        params:
+          age-at-most:
+            status: available
+            value: 5
+            unit: years
+            evidence:
+              sources:
+                - p4-ne-nj-child
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
+                publication separately.
+          refundable: true
+          taxable-income-cap:
+            status: available
+            value: 80000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-nj-child
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
+                publication separately.
+          credit-bands-through:
+            - fields:
+                through:
+                  status: available
+                  value: 30000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-nj-child
+                    vintage: "2025"
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
+                      publication separately.
+                credit:
+                  status: available
+                  value: 1250
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-child-law-2026
+                    vintage: 2026 enacted June30
+                    basis: published
+                    estimated: false
+            - fields:
+                through:
+                  status: available
+                  value: 40000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-nj-child
+                    vintage: "2025"
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
+                      publication separately.
+                credit:
+                  status: available
+                  value: 1000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-child-law-2026
+                    vintage: 2026 enacted June30
+                    basis: published
+                    estimated: false
+            - fields:
+                through:
+                  status: available
+                  value: 50000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-nj-child
+                    vintage: "2025"
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
+                      publication separately.
+                credit:
+                  status: available
+                  value: 750
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-child-law-2026
+                    vintage: 2026 enacted June30
+                    basis: published
+                    estimated: false
+            - fields:
+                through:
+                  status: available
+                  value: 60000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-nj-child
+                    vintage: "2025"
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
+                      publication separately.
+                credit:
+                  status: available
+                  value: 500
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-child-law-2026
+                    vintage: 2026 enacted June30
+                    basis: published
+                    estimated: false
+            - fields:
+                through:
+                  status: available
+                  value: 80000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-nj-child
+                    vintage: "2025"
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
+                      publication separately.
+                credit:
+                  status: available
+                  value: 250
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-child-law-2026
+                    vintage: 2026 enacted June30
+                    basis: published
+                    estimated: false
+          income-definition: NJ taxable income, not federal AGI; nonnegative eligible credit per claimed child. Separate
+            filers ineligible.
+      - id: nj-child-dependent-care
+        program: nj-child-dependent-care
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-nj-care
+            - p4-ne-fix-nj-credits2026-report
+          vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+          basis: carry-forward
+          estimated: true
+          derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+            ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026 expansion
+            bills as law.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          taxable-income-cap:
+            status: available
+            value: 150000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-nj-care
+                - p4-ne-fix-nj-credits2026-report
+              vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+              basis: carry-forward
+              estimated: true
+              derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                expansion bills as law.
+          federal-credit-bands-through:
+            - fields:
+                income-through:
+                  status: available
+                  value: 30000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+                federal-credit-percent:
+                  status: available
+                  value: 50
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+            - fields:
+                income-through:
+                  status: available
+                  value: 60000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+                federal-credit-percent:
+                  status: available
+                  value: 40
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+            - fields:
+                income-through:
+                  status: available
+                  value: 90000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+                federal-credit-percent:
+                  status: available
+                  value: 30
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+            - fields:
+                income-through:
+                  status: available
+                  value: 120000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+                federal-credit-percent:
+                  status: available
+                  value: 20
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+            - fields:
+                income-through:
+                  status: available
+                  value: 150000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+                federal-credit-percent:
+                  status: available
+                  value: 10
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+          refundable: true
+          eligibility: NJ resident eligible for federal IRC21; child under13 or incapable spouse/dependent,
+            work/search-for-work care. Use2026 federal credit, no stale1050/2100 federal maximum.
+            Published2025 NJ bands carried pending2026 instructions; no separate dollar cap.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+      - id: nj-wounded-warrior-caregiver
+        program: nj-wounded-warrior-caregiver
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-nj-caregiver
+          vintage: 2026 law/guidance in force
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          compensation-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-nj-caregiver
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          credit-cap:
+            status: available
+            value: 675
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-nj-caregiver
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          income-single-separate:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-nj-caregiver
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          income-joint-head-survivor:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-nj-caregiver
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: Qualified relative caregiver of service member disabled by service on/after September11,2001;
+            lesser federal veteran disability compensation or675. Multiple caregivers allocate by care expense
+            share. File NJ1040HW if no return otherwise required.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: nj-property-tax-election
+      program: nj-property-tax-election
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a1
+        sources:
+          - p4-ne-nj-property-overview
+        vintage: "2025"
+        basis: carry-forward
+        estimated: true
+        derivation: Carry final2025 property-tax deduction/credit election to2026; do not claim both.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        deduction-cap:
+          status: available
+          value: 15000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-nj-property-overview
+            vintage: "2025"
+            basis: carry-forward
+            estimated: true
+            derivation: Carry final2025 property-tax deduction/credit election to2026; do not claim both.
+        same-home-separate-deduction-cap:
+          status: available
+          value: 7500
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-nj-property-overview
+            vintage: "2025"
+            basis: carry-forward
+            estimated: true
+            derivation: Carry final2025 property-tax deduction/credit election to2026; do not claim both.
+        credit:
+          status: available
+          value: 50
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-nj-property-overview
+            vintage: "2025"
+            basis: carry-forward
+            estimated: true
+            derivation: Carry final2025 property-tax deduction/credit election to2026; do not claim both.
+        same-home-separate-credit:
+          status: available
+          value: 25
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-nj-property-overview
+            vintage: "2025"
+            basis: carry-forward
+            estimated: true
+            derivation: Carry final2025 property-tax deduction/credit election to2026; do not claim both.
+        rent-equivalent-percent:
+          status: available
+          value: 18
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-nj-property-overview
+            vintage: "2025"
+            basis: carry-forward
+            estimated: true
+            derivation: Carry final2025 property-tax deduction/credit election to2026; do not claim both.
+        eligibility: Main NJ residence, taxable property owner or tenant at a property subject to property tax.
+          Under65 non-disabled taxpayers generally need gross income above return filing threshold. Choose
+          greater tax savings or credit once; property deduction is a state-base election, not a second ledger
+          credit. Unsubsidized full-year ordinary home; spouse allocation per return rules.
+        refundable: true
+        filing-threshold-single-separate:
+          status: available
+          value: 10000
+          unit: USD/year
+          evidence: *a1
+        filing-threshold-joint-head:
+          status: available
+          value: 20000
+          unit: USD/year
+          evidence: *a1
+    - id: nj-anchor-prior-year-proxy
+      program: nj-anchor-prior-year-proxy
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-fix-nj-anchor
+        vintage: 2025 benefit facts
+        basis: derived
+        estimated: true
+        derivation: Published2025 ANCHOR schedule applied to2026 current household facts as a timing proxy; actual
+          benefit uses2025 NJ gross income, tenure and age. Under65 owner1500/1000 and tenant450 are
+          published, not inferred from appropriations. Do not duplicate same-year bill relief.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        owner-full-income-through:
+          status: available
+          value: 150000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+            vintage: 2025 benefit facts
+            basis: derived
+            estimated: true
+            derivation: Published2025 ANCHOR schedule applied to2026 current household facts as a timing proxy; actual
+              benefit uses2025 NJ gross income, tenure and age. Under65 owner1500/1000 and tenant450 are
+              published, not inferred from appropriations. Do not duplicate same-year bill relief.
+        owner-full-cap:
+          status: available
+          value: 1500
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+            vintage: 2025 benefit facts
+            basis: derived
+            estimated: true
+            derivation: Published2025 ANCHOR schedule applied to2026 current household facts as a timing proxy; actual
+              benefit uses2025 NJ gross income, tenure and age. Under65 owner1500/1000 and tenant450 are
+              published, not inferred from appropriations. Do not duplicate same-year bill relief.
+        owner-reduced-income-through:
+          status: available
+          value: 250000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+            vintage: 2025 benefit facts
+            basis: derived
+            estimated: true
+            derivation: Published2025 ANCHOR schedule applied to2026 current household facts as a timing proxy; actual
+              benefit uses2025 NJ gross income, tenure and age. Under65 owner1500/1000 and tenant450 are
+              published, not inferred from appropriations. Do not duplicate same-year bill relief.
+        owner-reduced-cap:
+          status: available
+          value: 1000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+            vintage: 2025 benefit facts
+            basis: derived
+            estimated: true
+            derivation: Published2025 ANCHOR schedule applied to2026 current household facts as a timing proxy; actual
+              benefit uses2025 NJ gross income, tenure and age. Under65 owner1500/1000 and tenant450 are
+              published, not inferred from appropriations. Do not duplicate same-year bill relief.
+        tenant-income-through:
+          status: available
+          value: 150000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+            vintage: 2025 benefit facts
+            basis: derived
+            estimated: true
+            derivation: Published2025 ANCHOR schedule applied to2026 current household facts as a timing proxy; actual
+              benefit uses2025 NJ gross income, tenure and age. Under65 owner1500/1000 and tenant450 are
+              published, not inferred from appropriations. Do not duplicate same-year bill relief.
+        tenant-award:
+          status: available
+          value: 450
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+            vintage: 2025 benefit facts
+            basis: derived
+            estimated: true
+            derivation: Published2025 ANCHOR schedule applied to2026 current household facts as a timing proxy; actual
+              benefit uses2025 NJ gross income, tenure and age. Under65 owner1500/1000 and tenant450 are
+              published, not inferred from appropriations. Do not duplicate same-year bill relief.
+        rule: Under65 ordinary household. Owner award no more than qualifying property taxes paid; tenant flat award.
+          Prior-year NJ gross income and principal-residence tenure determine eligibility;2026 proxy
+          explicitly estimated. Exclude senior250 supplement, StayNJ and SeniorFreeze in ordinary under65
+          non-disabled scope. Do not subtract if bill already nets same award.
+        refundable: true
+    - id: nj-senior-property-programs
+      program: nj-senior-property-programs
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-fix-nj-anchor
+          - p4-ne-fix-nj-freeze
+          - p4-ne-fix-nj-staynj
+        vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        anchor-age65-supplement:
+          status: available
+          value: 250
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+              - p4-ne-fix-nj-freeze
+              - p4-ne-fix-nj-staynj
+            vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+            basis: published
+            estimated: false
+        anchor-age65-tenant:
+          status: available
+          value: 700
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+              - p4-ne-fix-nj-freeze
+              - p4-ne-fix-nj-staynj
+            vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+            basis: published
+            estimated: false
+        senior-freeze-income-2025:
+          status: available
+          value: 172475
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+              - p4-ne-fix-nj-freeze
+              - p4-ne-fix-nj-staynj
+            vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+            basis: published
+            estimated: false
+        senior-freeze-income-2024:
+          status: available
+          value: 168268
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+              - p4-ne-fix-nj-freeze
+              - p4-ne-fix-nj-staynj
+            vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+            basis: published
+            estimated: false
+        staynj-age-minimum:
+          status: available
+          value: 65
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+              - p4-ne-fix-nj-freeze
+              - p4-ne-fix-nj-staynj
+            vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+            basis: published
+            estimated: false
+        staynj-original-property-share:
+          status: available
+          value: 50
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+              - p4-ne-fix-nj-freeze
+              - p4-ne-fix-nj-staynj
+            vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+            basis: published
+            estimated: false
+        staynj-original-cap:
+          status: available
+          value: 6500
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+              - p4-ne-fix-nj-freeze
+              - p4-ne-fix-nj-staynj
+            vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+            basis: published
+            estimated: false
+        staynj-2026-payment-fraction:
+          status: available
+          value: 75
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-fix-nj-staynj
+            vintage: 2026/2027 payment-year guidance
+            basis: derived
+            estimated: true
+            derivation: 2026 original quarterly award paid full Q1 andQ2; Q3 entitlement split halfQ3/halfQ4, total3
+              original quarters =75%. A payment-year conversion, not2026 tax-year entitlement.
+        staynj-2027-payment-income-cap:
+          status: available
+          value: 200000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+              - p4-ne-fix-nj-freeze
+              - p4-ne-fix-nj-staynj
+            vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+            basis: published
+            estimated: false
+        staynj-2027-payment-bands:
+          - fields:
+              income-through:
+                status: available
+                value: 100000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-nj-anchor
+                    - p4-ne-fix-nj-freeze
+                    - p4-ne-fix-nj-staynj
+                  vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+                  basis: published
+                  estimated: false
+              cap:
+                status: available
+                value: 6500
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-nj-anchor
+                    - p4-ne-fix-nj-freeze
+                    - p4-ne-fix-nj-staynj
+                  vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+                  basis: published
+                  estimated: false
+          - fields:
+              income-through:
+                status: available
+                value: 150000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-nj-anchor
+                    - p4-ne-fix-nj-freeze
+                    - p4-ne-fix-nj-staynj
+                  vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+                  basis: published
+                  estimated: false
+              cap:
+                status: available
+                value: 5000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-nj-anchor
+                    - p4-ne-fix-nj-freeze
+                    - p4-ne-fix-nj-staynj
+                  vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+                  basis: published
+                  estimated: false
+          - fields:
+              income-through:
+                status: available
+                value: 200000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-nj-anchor
+                    - p4-ne-fix-nj-freeze
+                    - p4-ne-fix-nj-staynj
+                  vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+                  basis: published
+                  estimated: false
+              cap:
+                status: available
+                value: 4000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-nj-anchor
+                    - p4-ne-fix-nj-freeze
+                    - p4-ne-fix-nj-staynj
+                  vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+                  basis: published
+                  estimated: false
+        eligibility: Retain payment-year2026 rules and published2025-fact application paid2027; no assertion
+          of2026-income schedule. SeniorFreeze reimburses qualifying increase over base-year net tax;
+          principal-home ownership sinceDec31,2022,65+ or eligible disability. StayNJ net of
+          ANCHOR/Freeze/other same-year property relief and taxes, age65+, excludes mobile homes/renters.
+          Future2026-income indexed Freeze limit not published; no invented value.
+        modelled-at-launch: false
+        not-yet-modelled: true
+        launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+          computed. Retain statutory parameters for future implementation.
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

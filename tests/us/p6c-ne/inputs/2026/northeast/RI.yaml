@@ -1,0 +1,471 @@
+jurisdiction: US-RI
+name: Rhode Island
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: ri-earned-income
+        program: ri-earned-income
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ri-income-law
+          vintage: current statute
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          federal-credit-percent:
+            status: available
+            value: 16
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ri-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: Entitled to federal EITC; use current statutory refundable credit, not pre2015 rates.
+      - id: ri-child-dependent-care
+        program: ri-child-dependent-care
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ri-income-law
+          vintage: current statute
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          federal-credit-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ri-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
+          refundable: false
+          eligibility: Allowed federal child/dependent-care credit, limited by RI regular tax; no expense assumed when
+            household supplies no childcare input.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: ri-elderly-disabled-property
+      program: ri-elderly-disabled-property
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-ri-housing-2026
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+          estimates pending final form.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-ri-housing-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+              estimates pending final form.
+        disability-alternative: true
+        income-limit:
+          status: available
+          value: 41425
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-ri-housing-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+              estimates pending final form.
+        credit-cap:
+          status: available
+          value: 715
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-ri-housing-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+              estimates pending final form.
+        rent-tax-equivalent:
+          status: available
+          value: 20
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-ri-housing-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+              estimates pending final form.
+        income-share-through:
+          - fields:
+              income-through:
+                status: available
+                value: 7105
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              one-person:
+                status: available
+                value: 3
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              two-plus-persons:
+                status: available
+                value: 3
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+          - fields:
+              income-through:
+                status: available
+                value: 10655
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              one-person:
+                status: available
+                value: 4
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              two-plus-persons:
+                status: available
+                value: 4
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+          - fields:
+              income-through:
+                status: available
+                value: 14205
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              one-person:
+                status: available
+                value: 5
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              two-plus-persons:
+                status: available
+                value: 5
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+          - fields:
+              income-through:
+                status: available
+                value: 17755
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              one-person:
+                status: available
+                value: 6
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              two-plus-persons:
+                status: available
+                value: 5
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+          - fields:
+              income-through:
+                status: available
+                value: 41425
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              one-person:
+                status: available
+                value: 6
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+              two-plus-persons:
+                status: available
+                value: 6
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-ri-housing-2026
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 RI1040H is visibly draft, posted2026-11-06; collect stated2026 parameters as provisional
+                    estimates pending final form.
+        refundable: true
+        eligibility: Full-year domiciliary, property taxable and rent/tax current, taxpayer/spouse65+ or receiving
+          qualifyingSocialSecurity disability. Household income includes nontaxable resources; credit positive
+          owner tax or20% rent less income-share, cap715; owner and renter awards are alternatives.
+        modelled-at-launch: false
+        not-yet-modelled: true
+        launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+          computed. Retain statutory parameters for future implementation.
+    - id: ri-residential-lead-credit
+      program: ri-residential-lead-credit
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-fix-ri-lead-draft2026
+        vintage: 2026 draft posted2026-11-06
+        basis: carry-forward
+        estimated: true
+        derivation: 2026 RI6238 visibly draft posted2026-11-06; collect stated2026 parameters provisionally pending
+          final form.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        mitigation-per-unit-cap:
+          status: available
+          value: 1500
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ri-lead-draft2026
+            vintage: 2026 draft posted2026-11-06
+            basis: carry-forward
+            estimated: true
+            derivation: 2026 RI6238 visibly draft posted2026-11-06; collect stated2026 parameters provisionally pending
+              final form.
+        abatement-per-unit-cap:
+          status: available
+          value: 5000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ri-lead-draft2026
+            vintage: 2026 draft posted2026-11-06
+            basis: carry-forward
+            estimated: true
+            derivation: 2026 RI6238 visibly draft posted2026-11-06; collect stated2026 parameters provisionally pending
+              final form.
+        household-income-priority-limit:
+          status: available
+          value: 60350
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ri-lead-draft2026
+            vintage: 2026 draft posted2026-11-06
+            basis: carry-forward
+            estimated: true
+            derivation: 2026 RI6238 visibly draft posted2026-11-06; collect stated2026 parameters provisionally pending
+              final form.
+        refundable: true
+        eligibility: Certified qualifying residential unit, actual paid lead removal/mitigation net aid; owner/tenant
+          categories and household-income ordering under RI6238.60350 is priority income threshold, not
+          universal disqualification. State appropriations/payments may prioritize low-income owner/tenant
+          claims; no launch improvement facts.
+        modelled-at-launch: false
+        not-yet-modelled: true
+        launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+          computed. Retain statutory parameters for future implementation.
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture
