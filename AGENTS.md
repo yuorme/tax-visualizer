@@ -91,25 +91,22 @@ compared numerically (6.10 > 6.9). Record the exact ID used.
 | Complex | engine refactors | Codex Astra `high` |
 | Complex | complicated UI changes | Codex Astra `xhigh` |
 
-**Reviews cross models.** Use Claude `opus` `high` when Claude's five-hour usage is below 60% and seven-day usage
-is below 90%. Otherwise use Codex Sol `max`. If Opus wrote the branch, use Sol. If Sol wrote it and Opus is
-unavailable under the usage rule, use Astra `high` (Sol and Astra are different models). Pair Opus and Sol on the
-same Complex head once per milestone while usage permits both.
-Reserve Opus for reviews and outage fallbacks. Effort defaults to `high`, with the coding and review exceptions above.
+**Reviews cross models.** Exclude every model that authored any part of the branch from single, paired and fallback
+reviews. Sol and Astra are distinct models. Consider Opus `high` only below both Claude usage cutoffs (60% five-hour,
+90% seven-day). From the remaining models, choose Opus `high` first, then Sol `max`, then Astra `high`. Wait if none
+qualifies. Once per milestone, pair Opus and Sol on a Complex head that neither authored while usage permits both.
+Reserve Opus for reviews and outage fallbacks. Effort defaults to `high` and is capped there except where listed above.
 Use `medium` only for Markdown or mechanical work. Pick the higher class if unsure.
 Retros report class, model and effort per issue.
 
 ### When an agent or model is out
 An agent or model is unavailable when it is down, its plugin fails, or a usage limit won't reset before the work is
-needed. If a limit resets within a few hours and nothing is waiting on the work, wait instead. When the model a task's
-tier calls for is out, stay on the same agent and say so in the dispatch:
+needed. If a limit resets within a few hours and nothing is waiting on the work, wait instead. Apply outage rules
+after selecting an eligible model by class or usage. Stay on the same agent where possible and record the fallback:
 - Standard work, including Standard reviews, moves up to Strong;
 - coding may step down from Strong to Standard;
-- a Strong review never steps down. If the reviewing agent has no model at or above the review's tier, treat that
-  agent as unavailable.
-
-When no other model is available, a fresh session of the author's model reviews with no shared coder context, at
-`high` effort. Every same-model review's verdict header says "same-model review".
+- if the selected Strong reviewer is out, use another eligible Strong reviewer or wait. Selecting Sol at the Claude
+  usage cutoff is the normal assignment.
 
 ## Running agents
 The orchestrator gives each agent one issue, its role file and an explicit list of files it owns; never run two agents

@@ -37,8 +37,9 @@ Steps:
    changed rule paths the way a plausible misreading would, and run only the affected test files. Start with paths no
    golden case locks. A survivor is a should-fix unless no supported year can reach it. Stop at the budget and say
    which changed paths weren't tried.
-7. Check scope using whole-dollar money inputs. Findings requiring cent inputs or unrealistic precision in rates
-   or overrides are out of scope. Computed rounding that moves a result by $1 or more on a reachable input blocks.
+7. Check that the change satisfies the task specification and stays within its scope. For rounding findings, use
+   whole-dollar money inputs and rate or override precision reachable through supported inputs. A computed rounding
+   error that moves a result by $1 or more on such an input blocks.
    Sub-dollar differences, including display rounding, are minor unless they reorder a comparison.
 
 Throwaway scripts go in files under `$TMPDIR`, not heredocs. Send long output to a file and read only its summary
@@ -49,5 +50,4 @@ refactors). Report findings, what was checked and counts, without reproducing a 
 Lead with the verdict (approve or request changes) and the commit reviewed, then findings grouped
 as blocking / should fix / minor, each with file, line and a suggested fix. Post the same report as a comment on
 the pull request (`gh pr comment <N> --body-file <file>`), headed
-"Reviewer verdict (<your actual model>, <effort>)", adding ", same-model review" when the brief says your model wrote
-the branch, and return it.
+"Reviewer verdict (<your actual model>, <effort>)", and return it.

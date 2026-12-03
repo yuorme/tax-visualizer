@@ -12,7 +12,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "repo_root=$(git rev-parse --show-toplevel) && node \"$repo_root/scripts/usage-guard.mjs\"",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/usage-guard.mjs\"",
             "timeout": 5
           }
         ]

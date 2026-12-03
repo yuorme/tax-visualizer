@@ -31,7 +31,7 @@ function fixture(t: TestContext) {
       encoding: "utf8",
       timeout: 5000,
     }).trim();
-  return { write, reset, claude, run, env };
+  return { home, write, reset, claude, run, env };
 }
 
 test("limits selects the last weekly window from the rollout with the newest mtime", t => {
@@ -80,6 +80,19 @@ test("missing or unreadable usage is unknown and leaves tools available", t => {
   }
 });
 
+test("a status file with only seven-day usage reports a reset five-hour window", t => {
+  const f = fixture(t);
+  const sevenDay = { used_percentage: 90, resets_at: f.reset };
+  f.write(".claude/rate-limits.json", JSON.stringify({ seven_day: sevenDay }));
+  assert.deepEqual(JSON.parse(f.run("limits", ["--json"])).claude, {
+    five_hour: { used_percentage: 0, resets_at: null },
+    seven_day: sevenDay,
+  });
+  assert.match(f.run("limits"), /^Claude five-hour: 0%\n/);
+  assert.equal(f.run("wait-limits"), "Claude five-hour: 0%");
+  assert.equal(f.run("usage-guard", [], JSON.stringify({ tool_name: "Agent" })), "");
+});
+
 test("wait exits below the threshold and prints fresh usage at reset plus 60 seconds", t => {
   const f = fixture(t);
   // Advance the child clock by exactly the requested sleep, without a real five-minute wait.
@@ -108,15 +121,16 @@ test("wait exits below the threshold and prints fresh usage at reset plus 60 sec
   assert.equal(f.run("wait-limits"), "");
 });
 
-test("registered PreToolUse guard enforces the Agent and Codex Bash boundaries from a subdirectory", t => {
+test("registered PreToolUse guard enforces its boundaries from any working directory", t => {
   const f = fixture(t);
-  const config = JSON.parse(readFileSync(resolve(import.meta.dirname, "../.claude/settings.json"), "utf8"));
+  const project = resolve(import.meta.dirname, "..");
+  const config = JSON.parse(readFileSync(join(project, ".claude/settings.json"), "utf8"));
   const [{ matcher, hooks }] = config.hooks.PreToolUse;
-  const run = (tool_name: string, command?: string) => {
+  const run = (tool_name: string, command?: string, cwd = import.meta.dirname) => {
     assert.match(tool_name, new RegExp(matcher));
     return execFileSync("sh", ["-c", hooks[0].command], {
-      cwd: import.meta.dirname,
-      env: f.env,
+      cwd,
+      env: { ...f.env, CLAUDE_PROJECT_DIR: project },
       input: JSON.stringify({ tool_name, tool_input: { command } }),
       encoding: "utf8",
     }).trim();
@@ -139,6 +153,26 @@ test("registered PreToolUse guard enforces the Agent and Codex Bash boundaries f
       assert.equal(decision.permissionDecision, "deny");
       assert.ok(decision.permissionDecisionReason.includes(`${used}%`));
       assert.ok(decision.permissionDecisionReason.includes(new Date(f.reset * 1000).toISOString()));
+    }
+  }
+  const repo = join(f.home, "repo");
+  const worktree = join(f.home, "older worktree");
+  const git = (...args: string[]) =>
+    execFileSync("git", ["-c", "user.name=fixture", "-c", "user.email=fixture@example.com", ...args], {
+      cwd: f.home,
+      env: { ...f.env, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" },
+      stdio: "pipe",
+    });
+  git("init", repo);
+  git("-C", repo, "commit", "--allow-empty", "-m", "Before the usage guard");
+  git("-C", repo, "worktree", "add", "--detach", worktree);
+  f.claude(100);
+  for (const cwd of [worktree, f.home]) {
+    for (const [tool, command] of [
+      ["Agent", undefined],
+      ["Bash", codex],
+    ] as const) {
+      assert.equal(JSON.parse(run(tool, command, cwd)).hookSpecificOutput.permissionDecision, "deny");
     }
   }
   f.claude(100, 1);

@@ -7,8 +7,9 @@ output out of it. Prefer orchestrator effort `high` for multi-agent milestones.
 Access comes first:
 - Before the first dispatch, check that agents can reach what they need: `gh auth status`, `git ls-remote origin`,
   and each agent's CLI starts and is logged in (`codex login status`).
-- If a check fails, or an agent can't reach a key tool (`gh`, `git commit` or push, `npm`, network, the browser, a
-  model) or is denied a permission, stop orchestrating; don't relay its steps, work around the block or switch agents.
+- On an expected usage-guard denial, follow CLAUDE.md's usage ladder and start or reuse the background reset wait.
+- For other permission denials, failed access checks or unavailable tools (`gh`, git, `npm`, network, browser or model),
+  stop orchestrating. Keep the blocked steps with their assigned agent.
   Tell the user what is blocked, the exact error and the fix, then wait for their go-ahead. Outages follow AGENTS.md.
 - At a usage limit, AGENTS.md decides between waiting and the fallback; at Codex's, Claude takes over only in-flight
   issues, fix rounds and reviews, never new ones. Hand off only once the running round has pushed. To wait,

@@ -22,8 +22,15 @@ function windowUsage(percentage, reset) {
 
 export function claudeLimits() {
   const data = readJson(join(home, ".claude/rate-limits.json"));
-  const usage = w => windowUsage(w?.used_percentage, w?.resets_at);
-  return { five_hour: usage(data?.five_hour), seven_day: usage(data?.seven_day) };
+  const five = data?.five_hour;
+  const seven = data?.seven_day;
+  // The status line omits the five-hour window after reset until usage resumes.
+  const omitted =
+    data !== null && typeof data === "object" && !Array.isArray(data) && !Object.hasOwn(data, "five_hour");
+  return {
+    five_hour: omitted ? { used_percentage: 0, resets_at: null } : windowUsage(five?.used_percentage, five?.resets_at),
+    seven_day: windowUsage(seven?.used_percentage, seven?.resets_at),
+  };
 }
 
 async function codexWeekly() {
@@ -68,6 +75,12 @@ function newestModels() {
   return Object.fromEntries(["sol", "astra"].map(family => [family, slugs.find(s => s.endsWith(family)) ?? null]));
 }
 
+export function displayWindow(w) {
+  if (!w) return "unknown";
+  if (w.resets_at === null) return `${w.used_percentage}%`;
+  return `${w.used_percentage}% (resets ${new Date(w.resets_at * 1000).toISOString()})`;
+}
+
 export async function printLimits(json = false) {
   const claude = claudeLimits();
   const weekly = await codexWeekly();
@@ -76,10 +89,11 @@ export async function printLimits(json = false) {
     console.log(JSON.stringify({ claude, codex: { weekly, models } }));
     return;
   }
-  const display = w => (w ? `${w.used_percentage}% (resets ${new Date(w.resets_at * 1000).toISOString()})` : "unknown");
-  console.log(`Claude five-hour: ${display(claude.five_hour)}\nClaude seven-day: ${display(claude.seven_day)}`);
   console.log(
-    `Codex weekly: ${display(weekly)}\nCodex models: Sol ${models.sol ?? "unknown"}, Astra ${models.astra ?? "unknown"}`,
+    `Claude five-hour: ${displayWindow(claude.five_hour)}\nClaude seven-day: ${displayWindow(claude.seven_day)}`,
+  );
+  console.log(
+    `Codex weekly: ${displayWindow(weekly)}\nCodex models: Sol ${models.sol ?? "unknown"}, Astra ${models.astra ?? "unknown"}`,
   );
 }
 

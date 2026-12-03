@@ -133,7 +133,7 @@ Seven PRs had reviews from more than one model on the same head. The full compar
 
 ## Proposed process changes
 
-The user lifted the three-change limit for this retro and approved all nine proposals.
+The user lifted the three-change limit for this retro and approved all ten proposals.
 
 1. **Size engine issues at 1–3 jurisdictions.** One-state and two-state PRs had a median of 2 verdicts; PRs with seven
    or more states had a median of 5–9. State the principle in `orchestrator.md`, with a hard state on its own and
@@ -178,6 +178,8 @@ The user lifted the three-change limit for this retro and approved all nine prop
    - give each review its own scratch directory (two reviewers once collided);
    - check Blocked-by before dispatch (#501);
    - recommend orchestrator effort `high` for milestones with many agents.
+10. **Keep handoff notes current before auto-compaction.** Set the window to 420,000 tokens. After each merge, split
+    or decision, append to the retro draft and dispatch log. Refresh handoff notes after each dispatch round.
 
 ## Changes made
 

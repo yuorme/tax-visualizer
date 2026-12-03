@@ -40,7 +40,9 @@ Run `npm run limits` before each dispatch and fix round. Follow Claude's five-ho
 - At 100% (extra-usage credits), pause all new tasks, including Codex dispatches and fix rounds. Run only the wait.
   Acknowledge notifications in one line and handle them after reset.
 
-The background wait replaces the hourly check-in. Resume from the limits it prints 60 seconds after reset.
+At 95% or higher Codex weekly usage, hold Codex dispatches and fix rounds. If the Claude wait is idle, start a
+background Bash call that sleeps until the Codex weekly reset plus 60 seconds, then runs `npm run limits`.
+Either wait replaces the hourly check-in. Recheck both windows on wake before resuming.
 
 ## Permissions
 `.claude/settings.json` allows `gh pr merge *`. If auto mode denies a merge, the rule is missing: tell the user rather
