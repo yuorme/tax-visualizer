@@ -7,7 +7,6 @@ import {
   group,
   number,
   percentage,
-  positive,
   requiredCredit,
   rows,
 } from "../../shared.ts";
@@ -21,9 +20,12 @@ function claimedDependent(child: Dependent): boolean {
 }
 
 function residentChild(input: CreditInput, child: Dependent, params: Fields): boolean {
+  // For a newborn, the EITC qualifying-child fact attests to residence for over half the time alive.
+  // A released CTC claim alone cannot establish which parent the child lived with.
+  const qualifyingNewborn = child.age === 0 && child.eitcQualifyingChild;
   return (
     child.relationship !== "other" &&
-    child.monthsInHome > number(params, "qualifying-child-residence-over", "months") &&
+    (child.monthsInHome > number(params, "qualifying-child-residence-over", "months") || qualifyingNewborn) &&
     (child.permanentlyDisabled ||
       (input.filingUnit.adults.some(adult => adult.age > child.age) &&
         (child.age < number(params, "qualifying-child-age-under", "years") ||
@@ -31,58 +33,12 @@ function residentChild(input: CreditInput, child: Dependent, params: Fields): bo
   );
 }
 
-export const personal: CreditComponentDefinition = {
-  order: 10,
-  scope: "state-unit",
-  calculate: ({ input }, { params }) => {
-    const status = input.base.filingStatus;
-    const adult = number(
-      params,
-      status === "married-filing-jointly"
-        ? "joint-adult-credit"
-        : status === "head-of-household"
-          ? "head-of-household-adult-credit"
-          : "adult-credit",
-      "USD/year",
-    );
-    // Separate-on-combined units claim each adult once; assign the children's credits to the primary unit.
-    const dependents = input.base.adultIds.includes(input.filingUnit.adults[0].id)
-      ? input.filingUnit.dependents.filter(claimedDependent).length
-      : 0;
-    return { amount: adult + dependents * number(params, "dependent-credit", "USD/year") };
-  },
-};
-
-export const additionalLowIncome: CreditComponentDefinition = {
-  order: 20,
-  scope: "state-unit",
-  calculate: ({ input }, { params }) => {
-    // AR1000F line 28 is rounded BEFORE looking up AR1000TC worksheet's inclusive income bands.
-    const income = Math.round(input.base.taxableIncome);
-    if (income > number(params, "zero-above", "USD/year")) return { amount: 0 };
-    const steps = Math.ceil(
-      Math.max(0, income - number(params, "full-credit-through", "USD/year")) /
-        positive(params, "phaseout-step", "USD/year"),
-    );
-    const credit = Math.max(
-      0,
-      number(params, "maximum", "USD/year") - steps * number(params, "reduction-per-step", "USD/year"),
-    );
-    return {
-      amount:
-        credit *
-        (input.base.filingStatus === "married-filing-jointly" ? positive(params, "joint-multiplier", "multiplier") : 1),
-    };
-  },
-};
-
 export const familySize: CreditComponentDefinition = {
   order: 30,
   scope: "state-unit",
   calculate: ({ input }, { params }) => {
     // KY follows section 152(c), including resident children released to the noncustodial parent.
-    // Federal CTC/EITC flags cannot substitute for this state test. Unrepresented support/joint-return facts
-    // assume ordinary dependent children; the supplied age, student, disability and residence facts prevail.
+    // Assume ordinary support and joint-return facts for these children.
     const family = Math.min(
       number(params, "family-size-maximum", "count"),
       input.filingUnit.adults.length +
@@ -135,9 +91,12 @@ export const frozenEitc: CreditComponentDefinition = {
       input.filingUnit.adults.some(adult => !adult.eligibleSsn)
     )
       return { amount: 0 };
-    const children = input.filingUnit.dependents.filter(
-      child => child.eitcQualifyingChild && child.eligibleSsn && residentChild(input, child, params),
-    ).length;
+    const qualifying = input.filingUnit.dependents.filter(
+      child => child.eitcQualifyingChild && residentChild(input, child, params),
+    );
+    const children = qualifying.filter(child => child.eligibleSsn).length;
+    // In 2020, §32(c)(1)(F) barred the childless credit when every otherwise qualifying child lacked an eligible SSN.
+    if (qualifying.length > 0 && children === 0) return { amount: 0 };
     if (
       !children &&
       !input.filingUnit.adults.some(

@@ -31,37 +31,21 @@ for (const example of golden.cases) {
   });
 }
 
-test("South Central definitions and all seven jurisdictions are wired into the production registry", () => {
+test("South Central definitions and all six jurisdictions are wired into the production registry", () => {
   for (const [id, definition] of Object.entries(credits)) assert.equal(stateCreditRegistry[id], definition);
-  assert.deepEqual(jurisdictions, ["US-AL", "US-AR", "US-KY", "US-LA", "US-MS", "US-OK", "US-TN"]);
+  assert.deepEqual(jurisdictions, ["US-AL", "US-KY", "US-LA", "US-MS", "US-OK", "US-TN"]);
   for (const code of jurisdictions) assert.ok(stateCreditCoverage.jurisdictions.includes(code));
 });
 
-test("AR return order controls caps independently of collected order", () => {
-  const value = input(fixture("AR-order-cap"));
-  const before = calculate(value);
-  assert.equal(value.data.incomeTax.credits.status, "available");
-  if (value.data.incomeTax.credits.status === "available") value.data.incomeTax.credits.programs.reverse();
-  assert.deepEqual(calculate(value), before);
-});
-
-test("AR separate-on-combined returns claim adults and children once and use each spouse's taxable income", () => {
-  const whole = input({ ...fixture("AR-joint"), wages: [29000, 30000] });
-  const first = structuredClone(whole);
-  first.base.adultIds = ["adult-0"];
-  first.base.filingStatus = "married-filing-separately";
-  first.base.taxableIncome = 26500;
-  const second = structuredClone(first);
-  second.base.unitId = second.schedule.unitId = "spouse";
-  second.base.adultIds = ["adult-1"];
-  second.base.taxableIncome = 26600;
-  const a = complete(calculate(first));
-  const b = complete(calculate(second));
-  assert.equal(a.returnLines["credit:ar-personal-credit:applied"], 87);
-  assert.equal(b.returnLines["credit:ar-personal-credit:applied"], 29);
-  assert.equal(a.returnLines["credit:ar-additional-credit:applied"], 60);
-  assert.equal(b.returnLines["credit:ar-additional-credit:applied"], 55);
-  assert.equal(a.netIncomeTax + b.netIncomeTax, 769);
+test("KY uses the newborn residence attestation even when the other parent claims the child tax credit", () => {
+  const value = input(fixture("KY-october-newborn"));
+  const child = value.filingUnit.dependents[0];
+  child.childTaxCreditQualifyingChild = false;
+  assert.equal(complete(calculate(value)).netIncomeTax, 0);
+  // A noncustodial parent with only the released CTC claim cannot count the same newborn.
+  child.childTaxCreditQualifyingChild = true;
+  child.eitcQualifyingChild = false;
+  assert.equal(complete(calculate(value)).netIncomeTax, 500);
 });
 
 test("KY separate units use the same combined household family size and income", () => {
@@ -89,6 +73,12 @@ test("Oklahoma's frozen EITC retains the pre-2021 separate-filing prohibition", 
   assert.equal(complete(calculate(value)).returnLines["credit:ok-eitc:applied"], 0);
 });
 
+test("OK denies the frozen EITC when one spouse lacks an eligible SSN even if the child has one", () => {
+  const value = input({ ...fixture("OK-frozen-maximum-1"), status: "married-filing-jointly" });
+  value.filingUnit.adults[1].eligibleSsn = false;
+  assert.equal(complete(calculate(value)).returnLines["credit:ok-eitc:applied"], 0);
+});
+
 test("a joint childless couple qualifies if either spouse is within the frozen age range", () => {
   const value = input({ ...fixture("OK-age24"), status: "married-filing-jointly", adultAges: [24, 25] });
   assert.equal(complete(calculate(value)).returnLines["credit:ok-eitc:applied"], 27);
@@ -110,6 +100,14 @@ test("OK/LA filing-unit refunds are allocated once when a joint filing unit is s
   }
 });
 
+test("OK sales relief follows the state EITC even when the collector lists sales relief first", () => {
+  const value = input(fixture("OK-sales-state-eitc-crosses-limit"));
+  const set = value.data.incomeTax.credits;
+  assert.ok(set.status === "available");
+  set.programs.reverse();
+  assert.equal(complete(calculate(value)).netIncomeTax, 473);
+});
+
 test("OK sales relief requires the applied state EITC and inherits its evidence", () => {
   const value = input(fixture("OK-frozen-maximum-1"));
   const set = value.data.incomeTax.credits;
@@ -129,7 +127,6 @@ test("OK sales relief requires the applied state EITC and inherits its evidence"
 
 test("missing required numeric eligibility parameters produce a gap", () => {
   for (const [id, program, key] of [
-    ["AR-joint", "ar-additional-low-income-credit", "joint-multiplier"],
     ["KY-seven-months", "ky-family-size-tax-credit", "qualifying-child-residence-over"],
     ["OK-child-residence", "ok-frozen-federal-eitc", "qualifying-child-age-under"],
   ]) {

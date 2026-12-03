@@ -12,7 +12,7 @@ const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(valu
 
 test("production loader validates all selected credit collections and source references", () => {
   assert.equal(data.year, 2026);
-  assert.equal(data.jurisdictions.length, 7);
+  assert.equal(data.jurisdictions.length, 6);
   assert.match(manifest.commit, /^[a-f0-9]{40}$/);
   assert.equal(manifest.sourceRegistry, "tests/us/p4-sc/sources.yaml");
   assert.equal(hash(data.federal), manifest.federal.sha256);

@@ -1,10 +1,8 @@
 import { federalEitc } from "../../shared.ts";
 import type { CreditInput, CreditRegistry } from "../../types.ts";
-import { additionalLowIncome, childCredit, familySize, frozenEitc, personal, salesRelief } from "./rules.ts";
+import { childCredit, familySize, frozenEitc, salesRelief } from "./rules.ts";
 
 export const credits: CreditRegistry = {
-  "ar-personal-tax-credit": personal,
-  "ar-additional-low-income-credit": additionalLowIncome,
   "ky-family-size-tax-credit": familySize,
   "us-federal-eitc-percentage": {
     order: 100,
@@ -21,7 +19,6 @@ export const credits: CreditRegistry = {
 
 export const jurisdictions: readonly CreditInput["data"]["jurisdiction"][] = [
   "US-AL",
-  "US-AR",
   "US-KY",
   "US-LA",
   "US-MS",
