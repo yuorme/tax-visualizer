@@ -12,7 +12,9 @@ import { itemizedAfterTaxRemoval, roundedRatio } from "../../../src/us/engine/st
 import { rules, westBaseCoverage } from "../../../src/us/engine/state/base/regions/w/index.ts";
 import { assertExpected, complete, data, type GoldenCase, inputFor } from "./helpers.ts";
 
-const cases: GoldenCase[] = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "golden.json"), "utf8"));
+const cases: GoldenCase[] = ["golden.json", "itemized-golden.json"].flatMap(file =>
+  JSON.parse(fs.readFileSync(path.join(import.meta.dirname, file), "utf8")),
+);
 const options = (c: GoldenCase) => ({ ...c.options, federalData: data.federal });
 const regional = createStateBaseCalculator(rules);
 

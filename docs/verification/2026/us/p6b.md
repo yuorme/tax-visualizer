@@ -54,7 +54,7 @@ the full annual reference suite and Tax Foundation reconciliation required by th
 
 ## Independent expectations
 
-The four P6b golden files contain 234 cases: 227 numeric cases and seven missing-input guard cases, with 548
+The five P6b golden files contain 258 cases: 251 numeric cases and seven missing-input guard cases, with 644
 expected numeric fields including AMT and credit-order return lines. Expectations are handwritten publisher
 cases and arithmetic, never a capture of this engine. The inventory contains 56 distinct program IDs across
 110 pinned program records. Each case includes its calculation. Golden files outside P6b are unchanged.
@@ -179,6 +179,7 @@ of the excess over $39,900; and Ohio's discontinuous $332 base tax immediately a
 | Published resident tables | CA/HI status columns; DC/WI/MN cutoffs; MD/SC cells; projected WV cell |
 | Midpoint annual tables | AL first/last bands, DE publisher examples, OK cutoff and AR adjustment cases |
 | Filing-status selection | CA/HI/MT/NM/OR/VT status cases; NJ B, MD joint, WV separate and MS split unit |
+| P6a filing exclusions | NJ inclusive gross-income gate and VA exclusive VAGI gate, all four statuses, below/at/above |
 | NY recapture | First worksheet all three statuses; four-place rounding, later start/cap and flat-AGI case |
 | CT addback/recapture | Threshold, first step, step edge, maximum, final open interval and joint initial tax |
 | AR schedules/adjustments | Regular ceiling; exact published first/final endpoints and cents; outside final row |
@@ -437,6 +438,74 @@ In a temporary copy, weakening the guard to accept any positive state-tax compon
 it returns complete with a $333,900 AMT base and $11,586 tentative tax. The temporary source was restored and
 removed; working-tree source and all existing expectations remain unchanged. All four round-5 tests pass with
 the original guard. Final validation uses Node 26 `npm run check` after this note.
+
+## Issue #476: NJ and VA filing thresholds
+
+Coder: Codex Sol (`gpt-6.1-sol`), effort `high`, class Simple. Tax year 2026 only.
+
+P6b now consumes P6a's `belowFilingThreshold` return line when calculating ordinary primary schedule liability.
+The generic flag avoids jurisdiction checks and policy amounts in source. P6a retains ownership of income
+conformity, filing-status selection and boundary comparison. The schedule still validates its parameters;
+only its regular tax amount becomes zero. Taxable income, base return lines and the unit ID survive for P6c.
+An absent flag retains the existing schedule-only behavior. No credit or housing election is implemented here.
+
+Virginia is included: merged #461 / #479 already emits the flag from VAGI with a strict `<` comparison.
+New Jersey emits it from gross income with inclusive `<=`. Both producers were previously ignored by P6b.
+No P6a source, copied data, prior golden input, expectation, assertion or tolerance changes in this follow-up.
+The existing NJ and VA P6b cases all exceed their thresholds; existing corrected cases/cells are **0/0**.
+
+`filing-threshold-golden.json` adds **24 cases / 96 expected schedule amounts**, split as **12/48 for NJ**
+and **12/48 for VA**, all in 2026. Each state covers single, head of household, joint and separate schedule
+statuses one dollar below, at and one dollar above its threshold. HOH has one qualifying dependent;
+joint has two adults, one earning all wages. Direct federal MFS remains outside P3: its six cases exercise
+the schedule seam only, not a newly supported federal election. The other eighteen cases also run through
+the production P6a registry into P6b in both preliminary and final passes, independently asserting AGI,
+taxable income, threshold and flag. Every case checks zero recapture/surcharges, the schedule program line,
+and input preservation. A premium control checks NJ gross income versus federal wages and VA VAGI versus
+gross wages, so neither taxable income nor the wrong wage measure can substitute for the supplied flag.
+
+### Publisher evidence and independent arithmetic
+
+- [2025 NJ-1040 instructions][nj-return], printed pages 3 and 20, place single/separate gross income of
+  $10,000 and joint/HOH gross income of $20,000 within the exemption. Refund claims remain permitted.
+  Pages 6–7 give $1,000 per adult and $1,500 per qualifying dependent. Thus the first taxable dollar above
+  the threshold is $9,001 single/separate, $18,001 joint and $17,501 HOH. The published schedule on page 63
+  and [2026 NJ-1040-ES instructions][nj-es] apply 1.4% in this first band: independently calculated
+  $126.014, $252.014 and $245.014 respectively. At/below the gross threshold regular liability is exactly zero,
+  even though these exemptions leave positive taxable income. The retained P6b collector schedule is explicitly
+  estimated below $100,000; these positive amounts test that fallback, not the final resident-table amounts
+  prescribed on page 54. This issue does not replace the collector's estimated fallback or its precision.
+- [2025 Virginia Form 760 instructions][va-return], printed page 11, line 9, direct zero tax when VAGI is
+  strictly below $11,950 single/separate or $23,900 joint. HOH uses Virginia's single category.
+  Page 13, lines 15–16, permits either the table or page 35's rate schedule. The 2026 P6a fixture supplies
+  standard deductions of $8,750 single/HOH/separate and $17,500 joint, with $930 per-person exemptions.
+  Single/separate taxable income is therefore $2,269/$2,270/$2,271, HOH $1,339/$1,340/$1,341 and joint
+  $4,539/$4,540/$4,541. Below-threshold tax is zero. At/above, single/separate gives $45.40/$45.42 -> $45;
+  HOH $26.80/$26.82 -> $27; joint gives $60 + $1,540/$1,541 x 3% = $106.20/$106.23 -> $106.
+  The threshold/per-person parameters retain P6a's documented 2025 carry-forward estimate status for 2026.
+- With $10,001 NJ gross wages and a $2 Section 125 premium, federal wages are $9,999 but NJ gross income
+  stays $10,001. The premium does not exceed the medical floor; taxable income remains $9,001 and regular
+  schedule tax $126.014. With $11,951 VA gross wages and the same premium, VAGI is $11,949 and regular
+  tax is zero despite positive taxable income. Both controls run in both passes.
+
+Rule mapping: NJ schedules A/B consume the inclusive flag in all twelve NJ cases; VA's resident schedule
+consumes the exclusive flag in all twelve VA cases. The first-dollar cases also prevent substituting taxable
+income for the P6a flag. No expectation combines unrelated rule corrections or comes from an engine capture.
+
+### Mutation and validation evidence
+
+All 25 new tests pass. In an isolated temporary copy, ignoring the P6a flag fails thirteen tests: eight NJ
+below/equality cases, four VA below-threshold cases and the income-measure control. Changing only NJ's
+producer comparison from `<=` to `<` fails its three launch-status equality cases (22 pass, three fail).
+Changing only VA's producer from `<` to `<=` similarly fails its three launch-status equality cases.
+Each mutation was restored before the next, and the temporary tree was removed. Working-tree P6a is unchanged.
+
+Exact-lockfile `npm ci`, lint and typecheck pass under Node 26. The required final command, run after this
+note, is `fnm exec --using=26 npm run check`; its full-suite and browser results are reported in the PR.
+
+[nj-return]: https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf
+[nj-es]: https://www.nj.gov/treasury/taxation/pdf/current/1040esi.pdf
+[va-return]: https://www.tax.virginia.gov/sites/default/files/vatax-pdf/2025-760-instructions.pdf
 
 [ca]: https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf
 [ny]: https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf

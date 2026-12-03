@@ -1,0 +1,245 @@
+{
+  "year": 2026,
+  "method": "Official round-1 form calculations in p6c-w.md; independent expectations, no engine capture.",
+  "cases": [
+    {
+      "id": "MT-review-payroll-income",
+      "jurisdiction": "US-MT",
+      "programs": ["mt-property-tax-assistance", "mt-earned-income-credit", "mt-elderly-homeowner-renter-credit"],
+      "income": 33000,
+      "tax": 5000,
+      "wages": [36000],
+      "traditionalDeferrals": [3000],
+      "adultAge": 62,
+      "ownerTax": 3000,
+      "expected": {
+        "mt-elderly-homeowner-renter-credit": 1150,
+        "mt-property-tax-assistance": 0,
+        "mt-earned-income-credit": 0
+      },
+      "net": 3850
+    },
+    {
+      "id": "WA-review-payroll-income",
+      "jurisdiction": "US-WA",
+      "programs": ["wa-senior-property-exemption"],
+      "income": 80000,
+      "tax": 5000,
+      "wages": [86000],
+      "traditionalDeferrals": [6000],
+      "adultAge": 62,
+      "homeValue": 100000,
+      "ownerTax": 2000,
+      "county": "county-033",
+      "expected": {
+        "wa-senior-property-exemption": 358.48179
+      },
+      "net": 4641.51821
+    },
+    {
+      "id": "WY-review-payroll-income",
+      "jurisdiction": "US-WY",
+      "programs": ["wy-property-tax-refund"],
+      "income": 96000,
+      "tax": 5000,
+      "wages": [100000],
+      "traditionalDeferrals": [4000],
+      "ownerTax": 1000,
+      "county": "county-001",
+      "expected": {
+        "wy-property-tax-refund": 750
+      },
+      "net": 4250
+    },
+    {
+      "id": "OR-review-federal-subtraction",
+      "jurisdiction": "US-OR",
+      "programs": ["or-kids-credit"],
+      "income": 29750,
+      "tax": 5000,
+      "federalTaxSubtraction": 1000,
+      "childAges": [5],
+      "expected": {
+        "or-kids-credit": 735
+      },
+      "net": 4265
+    },
+    {
+      "id": "UT-review-itin-dependent",
+      "jurisdiction": "US-UT",
+      "programs": ["ut-taxpayer-credit"],
+      "income": 40000,
+      "tax": 5000,
+      "childAges": [5],
+      "childEligibleSsns": [false],
+      "expected": {
+        "ut-taxpayer-credit": 819
+      },
+      "net": 4181
+    },
+    {
+      "id": "MT-review-published-618k",
+      "jurisdiction": "US-MT",
+      "programs": ["mt-property-tax-assistance"],
+      "income": 10000,
+      "tax": 5000,
+      "homeValue": 618000,
+      "ownerTax": 3003.6,
+      "expected": {
+        "mt-property-tax-assistance": 1547.4
+      },
+      "net": 3452.6
+    },
+    {
+      "id": "UT-review-w2-parent",
+      "jurisdiction": "US-UT",
+      "programs": ["ut-at-home-parent"],
+      "income": 49750,
+      "tax": 5000,
+      "status": "married-filing-jointly",
+      "wages": [47000, 3500],
+      "traditionalDeferrals": [0, 750],
+      "childAges": [0],
+      "expected": {
+        "ut-at-home-parent": 100
+      },
+      "net": 4900
+    },
+    {
+      "id": "HI-review-newborn-presence",
+      "jurisdiction": "US-HI",
+      "programs": ["hi-low-income-renter-credit"],
+      "income": 20000,
+      "tax": 5000,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [0],
+      "childMonths": [6],
+      "expected": {
+        "hi-low-income-renter-credit": 50
+      },
+      "net": 4950
+    },
+    {
+      "id": "HI-review-newborn-ten-months",
+      "jurisdiction": "US-HI",
+      "programs": ["hi-low-income-renter-credit"],
+      "income": 20000,
+      "tax": 5000,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [0],
+      "childMonths": [10],
+      "expected": {
+        "hi-low-income-renter-credit": 100
+      },
+      "net": 4900
+    },
+    {
+      "id": "UT-review-family-over-limit",
+      "jurisdiction": "US-UT",
+      "programs": ["ut-at-home-parent"],
+      "income": 50001,
+      "tax": 5000,
+      "status": "married-filing-jointly",
+      "childAges": [0],
+      "expected": {
+        "ut-at-home-parent": 0
+      },
+      "net": 5000
+    },
+    {
+      "id": "WY-review-cap-before-reduced-tier",
+      "jurisdiction": "US-WY",
+      "programs": ["wy-property-tax-refund"],
+      "income": 100000,
+      "tax": 5000,
+      "ownerTax": 5000,
+      "county": "county-001",
+      "expected": {
+        "wy-property-tax-refund": 530.3415
+      },
+      "net": 4469.6585
+    },
+    {
+      "id": "WA-review-large-low-tier",
+      "jurisdiction": "US-WA",
+      "programs": ["wa-senior-property-exemption"],
+      "income": 50000,
+      "tax": 5000,
+      "adultAge": 62,
+      "homeValue": 200000,
+      "ownerTax": 5000,
+      "county": "county-033",
+      "expected": {
+        "wa-senior-property-exemption": 1367.820732
+      },
+      "net": 3632.179268
+    },
+    {
+      "id": "WA-review-large-middle-tier",
+      "jurisdiction": "US-WA",
+      "programs": ["wa-senior-property-exemption"],
+      "income": 65000,
+      "tax": 5000,
+      "adultAge": 62,
+      "homeValue": 300000,
+      "ownerTax": 5000,
+      "county": "county-033",
+      "expected": {
+        "wa-senior-property-exemption": 1455.112042
+      },
+      "net": 3544.8879580000003
+    },
+    {
+      "id": "AZ-review-decimal-tie",
+      "jurisdiction": "US-AZ",
+      "programs": ["az-dependent-credit"],
+      "income": 213500,
+      "tax": 5000,
+      "childAges": [5],
+      "expected": {
+        "az-dependent-credit": 38
+      },
+      "net": 4962
+    },
+    {
+      "id": "OR-review-decimal-ratio-tie",
+      "jurisdiction": "US-OR",
+      "programs": ["or-kids-credit"],
+      "income": 27975,
+      "tax": 5000,
+      "childAges": [5],
+      "expected": {
+        "or-kids-credit": 892
+      },
+      "net": 4108
+    },
+    {
+      "id": "UT-review-itin-newborn-classification",
+      "jurisdiction": "US-UT",
+      "programs": ["ut-taxpayer-credit"],
+      "income": 40000,
+      "tax": 5000,
+      "childAges": [0],
+      "childEligibleSsns": [false],
+      "expected": {
+        "ut-taxpayer-credit": 949
+      },
+      "net": 4051
+    },
+    {
+      "id": "MT-review-fourth-taxable-value-tier",
+      "jurisdiction": "US-MT",
+      "programs": ["mt-property-tax-assistance"],
+      "income": 10000,
+      "tax": 5000,
+      "homeValue": 2000000,
+      "ownerTax": 14280,
+      "expected": {
+        "mt-property-tax-assistance": 1564.2
+      },
+      "net": 3435.8
+    }
+  ]
+}

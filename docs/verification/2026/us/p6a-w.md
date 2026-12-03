@@ -789,3 +789,50 @@ Restoring the earlier divide-before-scale calculation makes the test fail with $
 The two new 2026 Colorado goldens add 12 numeric expectations, bringing Colorado to 28 cases and 152
 expectations. Both public APIs exercise both goldens. All 240 prior West goldens match `091eba4` in full.
 West now has **242 goldens, 1,057 numeric expectations and 254 tests**.
+
+## Issue #492 — five itemized deduction cases for 2026
+
+Each case uses a single filer with wages as the only income and itemizes on both returns. For 2026,
+the federal SALT cap is the greater of $10,000 and $40,400 less 30% of MAGI over $505,000. The
+§68 reduction is 2/37 of the smaller of eligible deductions and income above $640,600 before itemizing.
+[IRS Publication 505, worksheets 2-5 and 2-6](https://www.irs.gov/publications/p505) ·
+[26 USC §164(b)(7)](https://uscode.house.gov/us/usc/119-120/t26/s164/) ·
+[26 USC §68](https://uscode.house.gov/us/usc/119-120/t26/s68/)
+
+- **Colorado.** At $100,000 AGI, the federal cash gift deduction is $2,000 − (0.5% × $100,000) = $1,500.
+  With $20,000 mortgage interest, federal taxable income is $78,500. The federal itemizer receives **$0** on
+  DR 0104AD for the same gifts, leaving **$78,500 taxable** on the Colorado return.
+  [Colorado DOR, charitable contributions](https://tax.colorado.gov/income-tax-topics-charitable-contributions)
+- **Oregon.** At $1 million AGI, only $10,000 of the $30,000 Oregon income tax enters federal SALT. With
+  $30,000 mortgage interest, the §68 reduction of $40,000 × 2/37 rounds to $2,162, leaving $37,838.
+  OR-A excludes Oregon income tax. Applying the three-place ratio from the 2017 OR-17 worksheet gives
+  $37,838 / $40,000 → 0.946. Remove $10,000 × 0.946 = $9,460 for a **$28,378 deduction** and **$971,622 taxable**.
+  [Schedule OR-A, line 5](https://www.oregon.gov/dor/forms/FormsPubs/schedule-or-a_101-007_2025.pdf) ·
+  [OR-17, page 88](https://www.oregon.gov/obtp/Documents/Oregon%20Pub%2017%20-%202017%20Tax%20Year.pdf#page=88)
+- **Idaho.** At $620,000 AGI, $40,400 − 30% × ($620,000 − $505,000) = $5,900, so the $10,000 SALT minimum applies.
+  Adding $30,000 mortgage interest gives $40,000 of federal deductions. Schedule A line 5d is $20,000 income tax
+  plus $5,000 property tax, below both the 2025 worksheet ceiling and its indexed 2026 value. In this branch,
+  Form 40 line 14 removes the full $20,000 from line 5a. That gives a **$20,000 deduction** and **$600,000 taxable**.
+  [2025 Form 40 instructions, lines 13–16](https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf#page=10)
+- **Arizona.** At $1 million AGI, the $50,000 medical expense falls below the $75,000 federal floor.
+  Arizona allows the full $50,000. Of the $20,000 property tax, $10,000 is deductible. With $30,000 mortgage
+  interest, Arizona applies §68 to $90,000. The reduction rounds to $4,865, giving an **$85,135 deduction**
+  and **$914,865 taxable**.
+  [Arizona Schedule A](https://azdor.gov/forms/individual/itemized-deduction-adjustments-form) ·
+  [ARS §43-1042(A), (B) and (D)](https://www.azleg.gov/ars/43/01042.htm)
+- **Montana.** With $20,000 wages, $20,000 mortgage interest and $5,000 state income tax, Form 2 line 3 floors
+  $20,000 − $25,000 at zero. Worksheet B takes the smaller of $5,000 state tax and the $8,900 itemized excess
+  over the $16,100 standard deduction. Line 4 adds $5,000 to line 3, giving **$5,000 taxable** on line 7.
+  [Montana Form 2, lines 1–7](https://revenue.mt.gov/files/Forms/Montana-Individual-Income-Tax-Return-Form-2/2025_Montana_Individual_Income_Tax_Return_Form_2.pdf#page=1) ·
+  [Form 2 instructions, Worksheet B](https://revenue.mt.gov/files/forms/Montana-Individual-Income-Tax-Return-Form-2-Instructions/2025_Montana_Individual_Income_Tax_Return_Form_2_Instructions.pdf#page=22)
+
+Each row below is a separate run of the West suite against a temporary engine copy. In each run, only the
+matching new case failed. All 259 West tests passed on the production source.
+
+| State | Rule mutation | Observed | Expected |
+| --- | --- | ---: | ---: |
+| CO | Allow the state charity subtraction for a federal itemizer | $1,000 subtraction | $0 |
+| OR | Prorate the entire Oregon tax payment | $9,458 deduction | $28,378 |
+| ID | Limit the below-ceiling line 5a removal to allowed SALT | $30,000 deduction | $20,000 |
+| AZ | Use the federal §68 reduction on the Arizona return | $87,838 deduction | $85,135 |
+| MT | Carry the signed federal loss into the addback | $0 taxable | $5,000 |
