@@ -4,6 +4,7 @@ import type { FederalData } from "../../../data/schema.ts";
 import { covered, type Program, validateWorkerIds } from "../../federal/parameters.ts";
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
 import { stateCreditJurisdictions, stateCreditRegistry } from "./registry.ts";
+import { bindSelectedUnits, type SelectedUnitInput } from "./selected-units.ts";
 import { CoverageError, dataRefundability, federalLines } from "./shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment, CreditRegistry } from "./types.ts";
 
@@ -15,6 +16,7 @@ export type {
   CreditInput,
   CreditRegistry,
   CreditResult,
+  SelectedCreditUnit,
 } from "./types.ts";
 
 /** Integration/UI copy: consumers should expose these with the supported coverage. */
@@ -39,12 +41,16 @@ function unmodelled(program: Program): boolean {
 
 /** Bind shared national parameters once, then call the unchanged P3 StateCreditCalculator per state unit. */
 export function createStateCreditCalculator(
-  options: { federalData?: FederalData; registry?: CreditRegistry } = {},
+  options: { federalData?: FederalData; registry?: CreditRegistry; selectedUnits?: readonly SelectedUnitInput[] } = {},
 ): StateCreditCalculator {
   const registry = options.registry ?? stateCreditRegistry;
+  const groupFor = options.selectedUnits && bindSelectedUnits(options.selectedUnits);
   return input =>
     covered(() => {
       validateWorkerIds(input.filingUnit, input.workers);
+      const group = groupFor?.(input);
+      // Use the same bound values for the per-unit cap as the regional rule uses for the whole return.
+      if (group) input = { ...input, ...structuredClone(group.current) };
       if (
         input.base.unitId !== input.schedule.unitId ||
         !input.base.adultIds.length ||
@@ -119,6 +125,10 @@ export function createStateCreditCalculator(
         const environment: CreditEnvironment = {
           input: trackEvidence(input, used),
           federalData: trackEvidence(options.federalData, used),
+          get selectedUnits() {
+            for (const evidence of group?.evidence ?? []) used.add(evidence);
+            return group?.units;
+          },
           entitlements: trackCreditMap(entitlements, creditEvidence, used),
           applied: trackCreditMap(applied, creditEvidence, used),
         };

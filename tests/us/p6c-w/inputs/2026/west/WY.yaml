@@ -1,0 +1,795 @@
+jurisdiction: US-WY
+name: Wyoming
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: wy-no-wage-income-credit
+        program: verified-zero
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a1
+          sources:
+            - p4-w-wy-income
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Official 2025 no-income/earnings-tax statement carried forward to2026; no later imposition
+            identified. This is a continuity estimate, not a2026 publication.
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a1
+          reason: No personal income-tax return; property refund is housing credit.
+      - id: wy-dependent-care-income-credit-unmodelled
+        program: wy-dependent-care-income-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a2
+          sources:
+            - p4-w-wy-income
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: No state personal wage-income tax in2026, so no personal income-tax credit in this category.
+            Separate housing relief is retained in housingCredits; this entry does not declare municipal
+            property exemptions absent. No-income statutory continuation/default is estimated where the source
+            predates2026.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          rule: No state personal wage-income tax in2026, so no personal income-tax credit in this category. Separate
+            housing relief is retained in housingCredits; this entry does not declare municipal property
+            exemptions absent. No-income statutory continuation/default is estimated where the source
+            predates2026.
+      - id: wy-narrow-population-income-credit-unmodelled
+        program: wy-narrow-population-income-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a2
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          rule: No state personal wage-income tax in2026, so no personal income-tax credit in this category. Separate
+            housing relief is retained in housingCredits; this entry does not declare municipal property
+            exemptions absent. No-income statutory continuation/default is estimated where the source
+            predates2026.
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: wy-property-tax-refund
+      program: wy-property-tax-refund
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence: &a3
+        sources:
+          - p4-w-wy-refund-form
+          - p4-w-wy-refund
+          - p4-w-wy-median-income
+          - p4-w-wy-median-tax
+          - p4-w-population-west
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: "Use official2026 application for tax bills2025, county2025 income/cap tables and2025 Census
+          county populations as2026 housing-refund proxy. Current gross cash wages proxy all household
+          taxable+nontaxable income. Assume ordinary established resident meets5year/9month ownership and
+          asset test, timely tax payment/application, no outside household income. Form asset169866 overrides
+          stale overview156900. County unknown: apply each county rule then weight by county/state residents,
+          never apply rule to averaged thresholds."
+      params:
+        owner-only: true
+        asset-limit-per-adult:
+          status: available
+          value: 169866
+          unit: USD
+          evidence:
+            sources:
+              - p4-w-wy-refund-form
+            vintage: "2025"
+            basis: derived
+            estimated: true
+            derivation: Official2025 publication parameter carried into2026 pendingfinal2026 evidence;
+              unchangednonindexedrule assumed. 2026refundapplication concerns2025bills; parameters
+              proxy2026bill-year relief.
+        county-weights-and-limits:
+          - fields:
+              county: county-001
+              weight:
+                status: available
+                value: 0.06549096140486757
+                unit: fraction
+                evidence: *a3
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a3
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a3
+              refund-cap:
+                status: available
+                value: 815.91
+                unit: USD/year
+                evidence: *a3
+          - fields:
+              county: county-003
+              weight:
+                status: available
+                value: 0.020422825870950977
+                unit: fraction
+                evidence: *a3
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a3
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a3
+              refund-cap:
+                status: available
+                value: 436.79
+                unit: USD/year
+                evidence: *a3
+          - fields:
+              county: county-005
+              weight:
+                status: available
+                value: 0.08177453023593935
+                unit: fraction
+                evidence: *a3
+              full-refund-income-through:
+                status: available
+                value: 116775
+                unit: USD/year
+                evidence: *a3
+              reduced-refund-income-through:
+                status: available
+                value: 135459
+                unit: USD/year
+                evidence: *a3
+              refund-cap:
+                status: available
+                value: 645.91
+                unit: USD/year
+                evidence: *a3
+          - fields:
+              county: county-007
+              weight:
+                status: available
+                value: 0.02380115260559182
+                unit: fraction
+                evidence: *a3
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a3
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a3
+              refund-cap:
+                status: available
+                value: 412.3
+                unit: USD/year
+                evidence: *a3
+          - fields:
+              county: county-009
+              weight:
+                status: available
+                value: 0.023480135133069385
+                unit: fraction
+                evidence: *a3
+              full-refund-income-through:
+                status: available
+                value: 107138
+                unit: USD/year
+                evidence: *a3
+              reduced-refund-income-through:
+                status: available
+                value: 124280
+                unit: USD/year
+                evidence: *a3
+              refund-cap:
+                status: available
+                value: 563.73
+                unit: USD/year
+                evidence: &a4
+                  sources:
+                    - p4-w-wy-refund-form
+                    - p4-w-wy-refund
+                    - p4-w-wy-median-income
+                    - p4-w-wy-median-tax
+                    - p4-w-population-west
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: "Use official2026 application for tax bills2025, county2025 income/cap tables and2025 Census
+                    county populations as2026 housing-refund proxy. Current gross cash wages proxy all
+                    household taxable+nontaxable income. Assume ordinary established resident
+                    meets5year/9month ownership and asset test, timely tax payment/application, no outside
+                    household income. Form asset169866 overrides stale overview156900. County unknown: apply
+                    each county rule then weight by county/state residents, never apply rule to averaged
+                    thresholds."
+          - fields:
+              county: county-011
+              weight:
+                status: available
+                value: 0.01333666240341875
+                unit: fraction
+                evidence: *a4
+              full-refund-income-through:
+                status: available
+                value: 108175
+                unit: USD/year
+                evidence: *a4
+              reduced-refund-income-through:
+                status: available
+                value: 125483
+                unit: USD/year
+                evidence: *a4
+              refund-cap:
+                status: available
+                value: 585.79
+                unit: USD/year
+                evidence: *a4
+          - fields:
+              county: county-013
+              weight:
+                status: available
+                value: 0.0670298070668005
+                unit: fraction
+                evidence: *a4
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a4
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a4
+              refund-cap:
+                status: available
+                value: 650.2
+                unit: USD/year
+                evidence: *a4
+          - fields:
+              county: county-015
+              weight:
+                status: available
+                value: 0.021469105040653722
+                unit: fraction
+                evidence: *a4
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a4
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a4
+              refund-cap:
+                status: available
+                value: 456.62
+                unit: USD/year
+                evidence: *a4
+          - fields:
+              county: county-017
+              weight:
+                status: available
+                value: 0.007813123669858158
+                unit: fraction
+                evidence: *a4
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a4
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a4
+              refund-cap:
+                status: available
+                value: 446.99
+                unit: USD/year
+                evidence: *a4
+          - fields:
+              county: county-019
+              weight:
+                status: available
+                value: 0.015130283837194884
+                unit: fraction
+                evidence: *a4
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a4
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a4
+              refund-cap:
+                status: available
+                value: 736.5
+                unit: USD/year
+                evidence: &a5
+                  sources:
+                    - p4-w-wy-refund-form
+                    - p4-w-wy-refund
+                    - p4-w-wy-median-income
+                    - p4-w-wy-median-tax
+                    - p4-w-population-west
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: "Use official2026 application for tax bills2025, county2025 income/cap tables and2025 Census
+                    county populations as2026 housing-refund proxy. Current gross cash wages proxy all
+                    household taxable+nontaxable income. Assume ordinary established resident
+                    meets5year/9month ownership and asset test, timely tax payment/application, no outside
+                    household income. Form asset169866 overrides stale overview156900. County unknown: apply
+                    each county rule then weight by county/state residents, never apply rule to averaged
+                    thresholds."
+          - fields:
+              county: county-021
+              weight:
+                status: available
+                value: 0.17484072267996936
+                unit: fraction
+                evidence: *a5
+              full-refund-income-through:
+                status: available
+                value: 105938
+                unit: USD/year
+                evidence: *a5
+              reduced-refund-income-through:
+                status: available
+                value: 122888
+                unit: USD/year
+                evidence: *a5
+              refund-cap:
+                status: available
+                value: 796.72
+                unit: USD/year
+                evidence: *a5
+          - fields:
+              county: county-023
+              weight:
+                status: available
+                value: 0.03597433898425995
+                unit: fraction
+                evidence: *a5
+              full-refund-income-through:
+                status: available
+                value: 121638
+                unit: USD/year
+                evidence: *a5
+              reduced-refund-income-through:
+                status: available
+                value: 141100
+                unit: USD/year
+                evidence: *a5
+              refund-cap:
+                status: available
+                value: 800.47
+                unit: USD/year
+                evidence: *a5
+          - fields:
+              county: county-025
+              weight:
+                status: available
+                value: 0.13677382535630392
+                unit: fraction
+                evidence: *a5
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a5
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a5
+              refund-cap:
+                status: available
+                value: 608.35
+                unit: USD/year
+                evidence: *a5
+          - fields:
+              county: county-027
+              weight:
+                status: available
+                value: 0.003976200545899554
+                unit: fraction
+                evidence: *a5
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a5
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a5
+              refund-cap:
+                status: available
+                value: 229.44
+                unit: USD/year
+                evidence: *a5
+          - fields:
+              county: county-029
+              weight:
+                status: available
+                value: 0.05294410389416275
+                unit: fraction
+                evidence: *a5
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a5
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a5
+              refund-cap:
+                status: available
+                value: 965.46
+                unit: USD/year
+                evidence: &a6
+                  sources:
+                    - p4-w-wy-refund-form
+                    - p4-w-wy-refund
+                    - p4-w-wy-median-income
+                    - p4-w-wy-median-tax
+                    - p4-w-population-west
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: "Use official2026 application for tax bills2025, county2025 income/cap tables and2025 Census
+                    county populations as2026 housing-refund proxy. Current gross cash wages proxy all
+                    household taxable+nontaxable income. Assume ordinary established resident
+                    meets5year/9month ownership and asset test, timely tax payment/application, no outside
+                    household income. Form asset169866 overrides stale overview156900. County unknown: apply
+                    each county rule then weight by county/state residents, never apply rule to averaged
+                    thresholds."
+          - fields:
+              county: county-031
+              weight:
+                status: available
+                value: 0.014664893427294637
+                unit: fraction
+                evidence: *a6
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a6
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a6
+              refund-cap:
+                status: available
+                value: 484.08
+                unit: USD/year
+                evidence: *a6
+          - fields:
+              county: county-033
+              weight:
+                status: available
+                value: 0.05646000954559892
+                unit: fraction
+                evidence: *a6
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a6
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a6
+              refund-cap:
+                status: available
+                value: 894.84
+                unit: USD/year
+                evidence: *a6
+          - fields:
+              county: county-035
+              weight:
+                status: available
+                value: 0.015165952445252933
+                unit: fraction
+                evidence: *a6
+              full-refund-income-through:
+                status: available
+                value: 112663
+                unit: USD/year
+                evidence: *a6
+              reduced-refund-income-through:
+                status: available
+                value: 130689
+                unit: USD/year
+                evidence: *a6
+              refund-cap:
+                status: available
+                value: 720.95
+                unit: USD/year
+                evidence: *a6
+          - fields:
+              county: county-037
+              weight:
+                status: available
+                value: 0.07009221184435578
+                unit: fraction
+                evidence: *a6
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a6
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a6
+              refund-cap:
+                status: available
+                value: 606.29
+                unit: USD/year
+                evidence: *a6
+          - fields:
+              county: county-039
+              weight:
+                status: available
+                value: 0.0396312205627827
+                unit: fraction
+                evidence: *a6
+              full-refund-income-through:
+                status: available
+                value: 175650
+                unit: USD/year
+                evidence: *a6
+              reduced-refund-income-through:
+                status: available
+                value: 203754
+                unit: USD/year
+                evidence: *a6
+              refund-cap:
+                status: available
+                value: 4369.55
+                unit: USD/year
+                evidence: &a7
+                  sources:
+                    - p4-w-wy-refund-form
+                    - p4-w-wy-refund
+                    - p4-w-wy-median-income
+                    - p4-w-wy-median-tax
+                    - p4-w-population-west
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: "Use official2026 application for tax bills2025, county2025 income/cap tables and2025 Census
+                    county populations as2026 housing-refund proxy. Current gross cash wages proxy all
+                    household taxable+nontaxable income. Assume ordinary established resident
+                    meets5year/9month ownership and asset test, timely tax payment/application, no outside
+                    household income. Form asset169866 overrides stale overview156900. County unknown: apply
+                    each county rule then weight by county/state residents, never apply rule to averaged
+                    thresholds."
+          - fields:
+              county: county-041
+              weight:
+                status: available
+                value: 0.035206614658439106
+                unit: fraction
+                evidence: *a7
+              full-refund-income-through:
+                status: available
+                value: 103750
+                unit: USD/year
+                evidence: *a7
+              reduced-refund-income-through:
+                status: available
+                value: 120350
+                unit: USD/year
+                evidence: *a7
+              refund-cap:
+                status: available
+                value: 566.42
+                unit: USD/year
+                evidence: *a7
+          - fields:
+              county: county-043
+              weight:
+                status: available
+                value: 0.01290354359128531
+                unit: fraction
+                evidence: *a7
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a7
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a7
+              refund-cap:
+                status: available
+                value: 509.54
+                unit: USD/year
+                evidence: *a7
+          - fields:
+              county: county-045
+              weight:
+                status: available
+                value: 0.011617775196049956
+                unit: fraction
+                evidence: *a7
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a7
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a7
+              refund-cap:
+                status: available
+                value: 438.28
+                unit: USD/year
+                evidence: *a7
+        fraction-of-bill:
+          status: available
+          value: 0.75
+          unit: fraction
+          evidence: *a7
+        upper-tier-multiplier:
+          status: available
+          value: 0.65
+          unit: fraction
+          evidence: *a7
+        rule: "For each county: gross cash household wages<=full threshold refund=min(.75×resolved actual-or-default
+          property bill, county cap); above full through reduced threshold multiply that refund by.65; above
+          reduced0. Sum county refund×weight; never exceed bill. Assume assets below limit (unless
+          propertytax>10%income exemption),5year residency,9month primary ownership, timely filing/payment.
+          Renter0. Local optional county supplement assumed absent. Actual annual property-tax bill overrides
+          the ACS-derived bill. If override already includes this relief, do not subtract again."
+        bill-basis: resolved-actual-override-or-acs-default
+        skip-if-actual-bill-includes-relief: true
+        refundable: true
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture
