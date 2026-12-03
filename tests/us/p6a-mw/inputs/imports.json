@@ -1,0 +1,119 @@
+{
+  "files": [
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/IA.yaml",
+      "selection": "incomeTax.base; other contract sections missing (SD localIncome required by schema)",
+      "fixturePath": "2026/midwest/IA.yaml",
+      "sourceSha256": "55765e37f31dabbf84253e3b4e7e7f6c2b85423e5bece9a9aacc69d3f8fed91b",
+      "fixtureSha256": "12794dee387d32338651042a23fadc103e96803c88f9cf00ae1509c0897ba4eb"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/IL.yaml",
+      "selection": "incomeTax.base; other contract sections missing (SD localIncome required by schema)",
+      "fixturePath": "2026/midwest/IL.yaml",
+      "sourceSha256": "2d3e4c12b43618142a2ed03aa5988c4ab377c4b549f78a93d5da14826f4f4a41",
+      "fixtureSha256": "6311525c4ba0b5e8493bf219d3da6e5fcaaf19c85bf5559c13df73cb6425efac"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/IN.yaml",
+      "selection": "incomeTax.base; other contract sections missing (SD localIncome required by schema)",
+      "fixturePath": "2026/midwest/IN.yaml",
+      "sourceSha256": "1a3522a1bdf3968bfd91b3d5b57d377875a30c94fca75eccd7bb792544f9fada",
+      "fixtureSha256": "2ad49f926f0d51d9f0f83acdc4985bf7101125aa9e83653a80b9ef401c47c8d8"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/KS.yaml",
+      "selection": "incomeTax.base; other contract sections missing (SD localIncome required by schema)",
+      "fixturePath": "2026/midwest/KS.yaml",
+      "sourceSha256": "0d6f42a3d29347c4719b2147e5ef74bd3561778e293ab73f6989ba24207c245d",
+      "fixtureSha256": "52fa7a152409ac6c435596da85ed079f98c740d260367abd15d59e46e325a647"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/MI.yaml",
+      "selection": "incomeTax.base; other contract sections missing (SD localIncome required by schema)",
+      "fixturePath": "2026/midwest/MI.yaml",
+      "sourceSha256": "20e8192088738e1dd91a65a9586c87ceaa5b5fb8e87166b0e1ddf6bba6440c02",
+      "fixtureSha256": "b33f3216a7eed40a4ed4726b5b9c06f89cf36da7c16e8b7f4146b301b9183f55"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/MN.yaml",
+      "selection": "incomeTax.base; other contract sections missing (SD localIncome required by schema)",
+      "fixturePath": "2026/midwest/MN.yaml",
+      "sourceSha256": "99258e807f93f205c0ce0c4aa1748c49b7533dab45f408901e9ccf543e90742c",
+      "fixtureSha256": "55810d7f670fc92f4aab39ca92b658b19fa311d2a8dcf2603f2899a4510c4f2c"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/MO.yaml",
+      "selection": "incomeTax.base; other contract sections missing (SD localIncome required by schema)",
+      "fixturePath": "2026/midwest/MO.yaml",
+      "sourceSha256": "14fd2784043f673769b663c3a659ed9a2a39a36ec81f0d64c8985ed1e6ad9f34",
+      "fixtureSha256": "525b0c0ed37c7b7ce5362edf1cbe0c1bc8a1a3e69d532e2a08fa9bd1e269c960"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/ND.yaml",
+      "selection": "incomeTax.base; other contract sections missing (SD localIncome required by schema)",
+      "fixturePath": "2026/midwest/ND.yaml",
+      "sourceSha256": "30837a2b67479cd79682bf7bffce6a624b21732f0cb2283cfbe90358870cac5d",
+      "fixtureSha256": "f1239d0dce72be923684d09fe5c2dcd6933f9bff2c22d8159b6dbbba45d76f01"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/NE.yaml",
+      "selection": "incomeTax.base; other contract sections missing (SD localIncome required by schema)",
+      "fixturePath": "2026/midwest/NE.yaml",
+      "sourceSha256": "fb016ffd203c9083aaa2f5f20d02011ce3d2400ca4c81aa7176c0260433b5c22",
+      "fixtureSha256": "9556f00f5ad39e346c0aa9626fd6ad84a3be2f6d2d9c38c8998b9daf9a8dd164"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/OH.yaml",
+      "selection": "incomeTax.base; other contract sections missing (SD localIncome required by schema)",
+      "fixturePath": "2026/midwest/OH.yaml",
+      "sourceSha256": "ce6d6d3f478e1f2353755d3129d59a414b9b46233c2758e17c7bd63003494e07",
+      "fixtureSha256": "2cda42736735efa22d3d379b5beae8053190937092eee4d3bf6f470c18b7ada7"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/SD.yaml",
+      "selection": "incomeTax.base; other contract sections missing (SD localIncome required by schema)",
+      "fixturePath": "2026/midwest/SD.yaml",
+      "sourceSha256": "d33504827137ee8bc6527eba4f72c93db07adc814dd91fdc413a36b9c3fc4f96",
+      "fixtureSha256": "15ca00480040579ee208a423c9c18b290f6d758f5d008855263fa3736386d4f7"
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/WI.yaml",
+      "selection": "incomeTax.base; other contract sections missing (SD localIncome required by schema)",
+      "fixturePath": "2026/midwest/WI.yaml",
+      "sourceSha256": "9e07f5b82fe611bd19e8680c8d4605bcefec2935781c865c58185e8ad65f57ef",
+      "fixtureSha256": "1701c5d5f0fc0660f40d7054fbd4d19ef0f64b07721f34d9e63ab9e8581aa98e"
+    },
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "sourcePath": "data/us/2026/federal.yaml",
+      "selection": "entire file",
+      "fixturePath": "2026/federal.yaml",
+      "sourceSha256": "6d255e82b24cd887024b0e50d4e079276cbe63961ef6a4f7b7499a67448922d1",
+      "fixtureSha256": "6d255e82b24cd887024b0e50d4e079276cbe63961ef6a4f7b7499a67448922d1"
+    }
+  ],
+  "sourceIndexes": [
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "tests/us/p4-mw/sources.yaml"
+    },
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "sourcePath": "data/us/2026/sources.yaml"
+    }
+  ],
+  "sourceIndexSha256": "2a17c798e4150efa96860c278b71c9840d65568be44bdfb54a32b256a985db81"
+}

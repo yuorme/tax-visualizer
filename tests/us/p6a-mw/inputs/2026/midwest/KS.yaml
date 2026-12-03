@@ -1,0 +1,203 @@
+jurisdiction: US-KS
+name: Kansas
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: ks-base
+        program: agi-less-deductions-and-status-exemptions
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a2
+          sources:
+            - p4-mw-ks-estimated
+            - p4-mw-ks-faq
+            - p4-mw-ks-exemption
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          starting-point: federal-adjusted-gross-income
+          section125: follows-federal-w2
+          traditional401k: follows-federal-w2
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 3605
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-mw-ks-estimated
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              head-of-household:
+                status: available
+                value: 6180
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 8240
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 4120
+                unit: USD/year
+                evidence: *a1
+          personal-exemption:
+            fields:
+              single:
+                status: available
+                value: 9160
+                unit: USD/year
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 11480
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-mw-ks-exemption
+                    - p4-mw-ks-estimated
+                  vintage: 2026; 2025
+                  basis: derived
+                  estimated: true
+                  derivation: "Derived total: $9,160 ordinary personal exemption plus enacted $2,320 head-of-household addition
+                    = $11,480."
+              married-filing-jointly:
+                status: available
+                value: 18320
+                unit: USD/year
+                evidence: *a2
+              married-filing-separately:
+                status: available
+                value: 9160
+                unit: USD/year
+                evidence: *a2
+          dependent-exemption:
+            status: available
+            value: 2320
+            unit: USD/year
+            evidence: *a2
+          head-of-household-explanation: Head-of-household personal amount includes the additional $2,320 enacted
+            retroactively by 2025 HB2231.
+          itemized-allowed: true
+          itemized-independent-of-federal: true
+          itemized-components:
+            - eligible-home-mortgage-interest
+            - charitable-gifts
+            - real-estate-taxes
+            - medical-above-agi-floor
+          medical-floor:
+            status: available
+            value: 0.075
+            unit: fraction
+            evidence:
+              sources:
+                - p4-mw-ks-instructions
+                - p4-mw-r1-ks-faq
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Final 2025 nonindexed wage-household deduction and credit rules carried forward to 2026.
+          property-tax-cap: No federal SALT dollar limitation on Kansas real/personal property deduction; state/local
+            income and general sales taxes excluded.
+          itemized-rule: Use eligible supported expenses under Kansas Schedule A, excluding pretax-paid medical
+            expenses; choose larger permitted deduction. Separate spouses must use same election.
+          newborn-additional-exemption:
+            status: available
+            value: 2320
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-ks-exemption
+              vintage: "2025"
+              basis: derived
+              estimated: true
+              derivation: Enacted Kansas K.S.A.79-32,121 amendments apply to 2026; extra exemption for dependent born during
+                taxable year.
+          newborn-rule: For a qualifying dependent with age=0, add newborn exemption in addition to ordinary dependent
+            exemption; age zero establishes birth in 2026. Stillbirth requires separate certification and is
+            collected as deferred, not inferred.
+          newborn-age:
+            status: available
+            value: 0
+            unit: years
+            evidence:
+              sources:
+                - p4-mw-ks-exemption
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Contract age at year end of zero identifies a child born during tax year 2026; requires otherwise
+                qualifying dependent.
+  schedule: &a3
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a3
+  federalSubtraction: *a3
+employeePayroll: *a3
+housingCredits: *a3
+localIncome: *a3
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  gasoline: *a3
