@@ -17,6 +17,7 @@ import * as ne from "../../../src/us/engine/state/credits/regions/ne/index.ts";
 import * as sa from "../../../src/us/engine/state/credits/regions/sa/index.ts";
 import * as sc from "../../../src/us/engine/state/credits/regions/sc/index.ts";
 import * as w from "../../../src/us/engine/state/credits/regions/w/index.ts";
+import { verifiedZeroCredit } from "../../../src/us/engine/state/credits/shared.ts";
 import * as exampleMw from "./examples/midwest.ts";
 import * as exampleSa from "./examples/south-atlantic.ts";
 import { complete, data, type Fixture, input } from "./helpers.ts";
@@ -34,7 +35,7 @@ const golden: {
     net: number;
   }[];
 } = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "registry-golden.json"), "utf8"));
-const registry = combineCreditRegistries(stateCreditRegistry, exampleMw.credits, exampleSa.credits);
+const registry = combineCreditRegistries({ "verified-zero": verifiedZeroCredit }, exampleMw.credits, exampleSa.credits);
 const calculator = createStateCreditCalculator({ registry, federalData: data.federal });
 
 function exampleInput(jurisdiction: Jurisdiction, extra: Partial<Fixture> = {}) {
@@ -97,11 +98,15 @@ test("registered region definitions and coverage declarations reach the public e
     for (const jurisdiction of region.jurisdictions)
       assert.ok(stateCreditCoverage.jurisdictions.includes(jurisdiction));
   }
-  assert.ok(stateCreditRegistry["verified-zero"]);
+  assert.equal(stateCreditRegistry["verified-zero"], verifiedZeroCredit);
   assert.throws(
     () => combineCreditRegistries(stateCreditRegistry, { "verified-zero": stateCreditRegistry["verified-zero"] }),
     /Duplicate/,
   );
+});
+
+test("example definitions reach their isolated registry", () => {
+  assert.equal(registry["verified-zero"], verifiedZeroCredit);
   for (const region of [exampleMw, exampleSa])
     for (const [id, definition] of Object.entries(region.credits)) assert.equal(registry[id], definition);
 });

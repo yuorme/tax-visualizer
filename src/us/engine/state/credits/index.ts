@@ -98,6 +98,7 @@ export function createStateCreditCalculator(
       const entitlements = new Map<string, number>();
       const applied = new Map<string, number>();
       const creditEvidence = new Map<string, Evidence>();
+      const offsetEvidence: Evidence[] = [];
       const returnLines: Record<string, number> = { ...input.schedule.returnLines };
       let usedNonrefundable = 0;
       let usedRefundable = 0;
@@ -122,15 +123,11 @@ export function createStateCreditCalculator(
             (!Number.isFinite(result.liabilityLimit) || result.liabilityLimit < 0))
         )
           throw new CoverageError(program.id, "Credit formula returned an invalid amount or liability limit");
-        const amount = refundable
-          ? result.amount
-          : Math.min(
-              result.amount,
-              Math.max(
-                0,
-                Math.min(input.schedule.taxBeforeCredits, result.liabilityLimit ?? Infinity) - usedNonrefundable,
-              ),
-            );
+        const liability = Math.min(input.schedule.taxBeforeCredits, result.liabilityLimit ?? Infinity);
+        const amount = refundable ? result.amount : Math.min(result.amount, Math.max(0, liability - usedNonrefundable));
+        // Earlier offsets are evidence dependencies only when they reduce this award below its own cap.
+        if (!refundable && amount < Math.min(result.amount, Math.max(0, liability)))
+          for (const prior of offsetEvidence) used.add(prior);
         const key = id ? `${program.program}:${id}` : program.program;
         const programId = id ? `${program.id}:${id}` : program.id;
         const evidence = combineEvidence([...used, ...(result.evidence ?? [])]);
@@ -155,6 +152,7 @@ export function createStateCreditCalculator(
         } else {
           nonrefundableCredits.push(credit);
           usedNonrefundable += amount;
+          if (amount > 0) offsetEvidence.push(evidence);
         }
         returnLines[`credit:${programId}:entitlement`] = result.amount;
         returnLines[`credit:${programId}:applied`] = amount;

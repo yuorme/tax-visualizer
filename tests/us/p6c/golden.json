@@ -1689,9 +1689,9 @@
       "childAges": [5],
       "expected": {
         "ca-earned-income-credit": 171,
-        "ca-young-child-credit": 1229
+        "ca-young-child-credit": 1228
       },
-      "net": -400
+      "net": -399
     },
     {
       "id": "ca-qualification-flags",

@@ -17,7 +17,10 @@ const round2: {
   cases: Fixture[];
   gaps: { id: string; income: number; annualRent: number; months: number; path: string }[];
 } = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "round2-golden.json"), "utf8"));
-const cases = [...golden.cases, ...round2.cases];
+const round3: { cases: Fixture[] } = JSON.parse(
+  fs.readFileSync(path.join(import.meta.dirname, "round3-golden.json"), "utf8"),
+);
+const cases = [...golden.cases, ...round2.cases, ...round3.cases];
 const fixture = (id: string): Fixture => {
   const found = cases.find(c => c.id === id);
   assert.ok(found, id);
@@ -395,4 +398,53 @@ test("DC ITIN computation carries the estimated federal table it actually used",
   const layout = data.federal.incomeTax.programs.find(p => p.program === "us-federal-table-layout-v1");
   assert.ok(layout);
   for (const source of layout.evidence.sources) assert.ok(result.evidence.sources.includes(source));
+});
+
+for (const [id, inherits] of [
+  ["ca-paid-renter-order", true],
+  ["ca-paid-renter-recapture", false],
+] as const) {
+  test(`prior offset evidence follows a binding liability cap: ${id}`, () => {
+    const value = input(fixture(id));
+    const programs = value.data.incomeTax.credits;
+    if (programs.status !== "available") throw new Error("No programs");
+    const exemption = programs.programs.find(p => p.program === "ca-exemption-credits");
+    assert.ok(exemption);
+    exemption.evidence = {
+      sources: ["prior-exemption-marker"],
+      vintage: "prior-exemption-vintage",
+      basis: "derived",
+      estimated: true,
+      derivation: "Synthetic marker for evidence consumed through the liability cap",
+    };
+    const result = complete(calculate(value));
+    const renter = result.nonrefundableCredits.find(c => c.programId === "ca-renter-credit");
+    assert.ok(renter);
+    assert.equal(renter.amount, fixture(id).expected["ca-renter-credit"]);
+    assert.equal(renter.evidence.sources.includes("prior-exemption-marker"), inherits);
+    assert.equal(renter.evidence.vintage.includes("prior-exemption-vintage"), inherits);
+  });
+}
+
+test("NY EITC inherits evidence from the allowed household offset it reads", () => {
+  const value = input(fixture("ny-eitc-order-20"));
+  const programs = value.data.incomeTax.credits;
+  if (programs.status !== "available") throw new Error("No programs");
+  const household = programs.programs.find(p => p.program === "ny-household");
+  assert.ok(household);
+  household.evidence = {
+    sources: ["prior-household-marker"],
+    vintage: "prior-household-vintage",
+    basis: "derived",
+    estimated: true,
+    derivation: "Synthetic marker for the explicitly consumed household credit",
+  };
+  const result = complete(calculate(value));
+  const eitc = result.refundableCredits.find(c => c.programId === "ny-earned-income");
+  assert.ok(eitc);
+  assert.equal(result.nonrefundableCredits[0].amount, 20);
+  assert.equal(eitc.amount, 280);
+  assert.ok(eitc.evidence.sources.includes("prior-household-marker"));
+  assert.ok(eitc.evidence.vintage.includes("prior-household-vintage"));
+  assert.equal(eitc.evidence.estimated, true);
 });

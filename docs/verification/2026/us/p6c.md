@@ -7,7 +7,7 @@ Assigned reviewer: Codex `gpt-6.2-astra`, effort `high`; independent review belo
 ## Coverage and integration
 
 Coverage is **2026 only**, for CA, TX, NY and DC. Regional follow-ups #463–#467 supply the other jurisdictions.
-This branch changes only `src/us/engine/state/credits/`, `tests/us/p6c/` and this note. It does not install
+The P6c implementation changes only `src/us/engine/state/credits/`, `tests/us/p6c/` and this note. It does not install
 production `data/us/` files, change contracts, compute schedules, elect deductions, or change Canadian results.
 
 `createStateCreditCalculator({ federalData })` returns the existing `StateCreditCalculator` contract. P8b should
@@ -132,8 +132,8 @@ the copied evidence; they are not described as final 2026 forms.
   `round(50×34050/32900) = 52`. The next one-child amount is `round(22×2088/2016) = 23`.
   YCTC at wages 28,407: excess 50, quotient 0.50, truncated reduction 10.79, remaining 1,218.21 rounds to 1,218.
   At 34,050, truncated reduction 1,228.54 leaves 0.46, raised to the positive minimum 1. At 34,051 both credits
-  are zero. Two eligible young children still receive one YCTC. A fractional case distinguishes truncation from
-  rounding the quotient. CalEITC second lookup uses federal AGI even when state AGI differs.
+  are zero. Two eligible young children still receive one YCTC. Round 3 below corrects a fractional case to use
+  rounded return lines before the phase-out. CalEITC second lookup uses federal AGI even when state AGI differs.
 - [NY IT-201 instructions](https://www.tax.ny.gov/forms/current-forms/it/it201i.htm), household tables and whole-dollar
   entry rules; [IT-215](https://www.tax.ny.gov/pdf/current_forms/it/it215_fill_in.pdf), lines 12–16 and Worksheet B:
   a single filer at 10,000 has household entitlement 45. With tax 20 and hypothetical federal EITC 1,000,
@@ -174,7 +174,8 @@ uses actual P5 results at single wages 20,000: federal EITC zero, DC childless E
 
 `tests/us/p6c/golden.json` adds 151 cases and 325 numeric expectations: 174 credit amounts and 151 signed nets.
 CA has 55 cases / 127 values; NY 70 / 145; DC 25 / 52; TX one / one. Round 2 corrects four zero-rent CA cases in
-this file as explained below; every unrelated case and all pre-P6c golden files are unchanged.
+this file as explained below; round 3 corrects one YCTC case. Every unrelated case and all pre-P6c goldens
+are unchanged.
 The net values combine only the explicitly enumerated independent credit amounts and synthetic schedule inputs.
 
 | Rule paths | New golden case families |
@@ -312,3 +313,63 @@ bounding-box lookup (`senior-income.mjs:412`). The retry passed GIS. Browser val
 shards (`features`, `desktop`, `responsive`) with a fresh browser per shard. No Canadian/UI file changed and no
 browser check or expectation was weakened.
 All three shards passed: 40 pages, 323 states, 28 contrast scans and four full accessibility scans.
+
+## Round 3: Form 3514, registry isolation and prior-credit evidence
+
+Coder: Codex `gpt-6.1-sol`, effort `xhigh`, Normal dispatch.
+Addresses the
+[Astra high review of a99553b](https://github.com/yuorme/tax-visualizer/pull/470#issuecomment-7362454298).
+No finding is disputed. Current `origin/main` (`deb2109`, including P6a and P6d) merged without conflicts first;
+all fix edits remain in the three owned paths. Production regional stubs and all deferred integration work
+remain unchanged.
+
+[Form 3514](https://www.ftb.ca.gov/forms/2025/2025-3514.pdf#page=2) carries whole-dollar earned income from
+line 19 to line 23; federal AGI is line 2. These return lines must be rounded **before** eligibility and
+phase-out, including the zero-earned-income YCTC route. Lines 26 and 27 still truncate their intermediate
+decimals. The [2026 FTB manual](https://www.ftb.ca.gov/help/free-tax-help/5130.pdf#page=36) supplies the
+published maxima and limits; the copied CalEITC table and YCTC slope retain their documented estimated status.
+
+The new `ca-form3514-*` goldens distinguish .49 from .50 at zero income, the upper income limit and a phase-out
+step. With wages/AGI 0.49, both return lines become zero: CalEITC is zero and YCTC is 1,229, leaving
+`1000-0-1229 = -229`. At 0.50 the lines become one: the first projected one-child table award is 7 and net
+is `1000-7-1229 = -236`. Wages and AGI 34,050.49 round to 34,050: CalEITC is 1, and YCTC reduction
+`truncate(56.93×21.58,2) = 1228.54` leaves 0.46, raised to 1; net is 998. Earnings 34,050.50 round to
+34,051 and both credits become zero. Separate AGI-only boundaries hold earnings at 28,357: AGI 34,050.49
+retains second-lookup CalEITC 1 and full YCTC 1,229 (net -230); AGI 34,050.50 eliminates both (net 1,000).
+
+At wages 28,359.49 the earned-income line is 28,359: excess 2, quotient 0.02, truncated reduction 0.43 and
+YCTC `round(1229-0.43) = 1229`. At 28,359.50 it is 28,360: excess 3, quotient 0.03, truncated reduction
+0.64 and YCTC `round(1229-0.64) = 1228`. Both use the projected one-child CalEITC row 28,359–28,409, award 171.
+The existing `ca-yctc-truncate-not-round` input 28,359.99 also rounds to 28,360; its old YCTC 1,229 and net -400
+were wrong. Only those **two** existing expectations change this round: YCTC 1,228 and
+`1000-171-1228 = -399`. Its name and every original input remain intact. No other expectation changes.
+
+`ca-paid-renter-head-111660` restores the positive head-of-household path using paid rent for six months.
+The [FTB renter table](https://www.ftb.ca.gov/help/free-tax-help/5130.pdf#page=37) permits AGI 111,660 and
+awards 120, so liability 1,000 leaves 880 owed. Forcing the single-filer amount now fails this case.
+
+The example registry now combines only the two example modules and central `verifiedZeroCredit`.
+A separate assertion still checks every production region's definitions and jurisdiction exports against
+the live registry and coverage list. A disposable copy installed the MD and Midwest example exports into
+`regions/sa/index.ts` and `regions/mw/index.ts` simultaneously. Before the fix the suite threw
+`Duplicate state credit formula: federal-eitc-match`; after isolation all 219 P6c tests passed with both
+installed. The copy was deleted, reverting both scratch installations; production stubs were never edited.
+The existing MD 100 offset/350 refund, MI 300 refund and OH 100 offset expectations remain unchanged.
+
+For evidence, the pipeline retains prior positive nonrefundable offsets when they reduce a later award below
+its own liability cap. CA regular liability 200 less exemption 158 leaves only 42 of rent entitlement 60;
+the applied renter credit must inherit the exemption's source and vintage. Recapture 20 instead leaves 62,
+so the full 60 renter award does not inherit unused prior-offset evidence. Tests add a distinct marker to the
+exemption and assert both outcomes. NY's explicit dependency is separately checked: with tax 20 and household
+entitlement 45, the applied household offset is 20, and EITC is `1000×30%-20 = 280`, following
+[IT-215 lines 12–16 and Worksheet B](https://www.tax.ny.gov/pdf/current_forms/it/it215_fill_in.pdf).
+The EITC retains the household source, vintage and estimate evidence. Scratch mutations removing either
+cap evidence or explicit dependency inheritance now fail their respective assertions; all mutations were reverted.
+
+Round 3 adds nine CA calculation cases / 26 numeric expectations in `round3-golden.json`, plus three evidence
+tests and one isolated-registry assertion. Totals are 192 calculation cases / 422 numeric expectations and two
+tenure-gap cases. Against a99553b, exactly one original 2026 CA case / two values change. Across both fix rounds
+against 04033c3, five original CA cases / ten values change; no case combines the two corrections.
+All older golden files, original inputs and round-2/registry expectations remain intact; no capture command ran.
+Validation: `npm ci`; 219 targeted P6c tests; the scratch regional-install and three caught mutation checks;
+`npm run check` (lint/docs, typecheck, all tests, build, inventory and browser smoke).
