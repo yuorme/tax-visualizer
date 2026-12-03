@@ -1,0 +1,748 @@
+jurisdiction: US-MA
+name: Massachusetts
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: ma-low-income
+        program: ma-low-income
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ma-no-tax
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        params:
+          nts-single:
+            status: available
+            value: 8000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-no-tax
+              vintage: "2026"
+              basis: published
+              estimated: false
+          nts-head:
+            status: available
+            value: 14400
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-no-tax
+              vintage: "2026"
+              basis: published
+              estimated: false
+          nts-joint:
+            status: available
+            value: 16400
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-no-tax
+              vintage: "2026"
+              basis: published
+              estimated: false
+          nts-per-dependent-head-joint:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-no-tax
+              vintage: "2026"
+              basis: published
+              estimated: false
+          lic-single:
+            status: available
+            value: 14000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-no-tax
+              vintage: "2026"
+              basis: published
+              estimated: false
+          lic-head:
+            status: available
+            value: 25200
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-no-tax
+              vintage: "2026"
+              basis: published
+              estimated: false
+          lic-joint:
+            status: available
+            value: 28700
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-no-tax
+              vintage: "2026"
+              basis: published
+              estimated: false
+          lic-per-dependent-head-joint:
+            status: available
+            value: 1750
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-no-tax
+              vintage: "2026"
+              basis: published
+              estimated: false
+          lic-tax-on-excess:
+            status: available
+            value: 10
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ma-no-tax
+              vintage: "2026"
+              basis: published
+              estimated: false
+          calculation: NTS eliminates regular income tax if MA AGI is at/below threshold. Otherwise LIC is positive
+            difference between regular tax and 10 percent of MA AGI excess over NTS threshold, within LIC
+            income ceiling. Separate filers ineligible; use MA AGI definition.
+          refundable: false
+      - id: ma-earned-income
+        program: ma-earned-income
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ma-eitc
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          federal-credit-percent:
+            status: available
+            value: 40
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ma-eitc
+              vintage: "2026"
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: Qualify for federal EITC; full-year MA resident. Follow current MA instructions for any federal
+            qualifying-child election differences.
+      - id: ma-child-family
+        program: ma-child-family
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources: &a1
+            - p4-ne-ma-child
+          vintage: 2024 statute in force
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        params:
+          per-qualifying-person:
+            status: available
+            value: 440
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-child
+              vintage: 2024 statute in force
+              basis: published
+              estimated: false
+          child-age-under:
+            status: available
+            value: 13
+            unit: years
+            evidence:
+              sources:
+                - p4-ne-ma-child
+              vintage: 2024 statute in force
+              basis: published
+              estimated: false
+          income-phaseout: false
+          refundable: true
+          eligibility: Qualifying household dependent under13, dependent age65+ or disabled, or spouse/dependent
+            incapable of self-care; no limit on qualifying persons. Separate filers ineligible.
+          child-residence-minimum-months:
+            status: available
+            value: 7
+            unit: months
+            evidence:
+              sources: *a1
+              vintage: 2024 statute in force
+              basis: derived
+              estimated: true
+              derivation: "Ordinary-household month approximation: more than half a twelve-month year requires seven whole
+                residence months. No birth/death, temporary-absence or noncustodial-release exception is
+                inferred."
+          birth-year-age:
+            status: available
+            value: 0
+            unit: years
+            evidence:
+              sources:
+                - p6c-ne-r1-irs-residence
+              vintage: current statute/instructions
+              basis: derived
+              estimated: true
+              derivation: With integer age at year end, a child born during the tax year is age zero. Qualification flags
+                attest the otherwise unrepresented since-birth residence facts.
+      - id: ma-dependent-care-replaced
+        program: ma-dependent-care-replaced
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ma-child
+          vintage: 2024 statute in force
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          separate-care-credit:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-child
+              vintage: 2024 statute in force
+              basis: published
+              estimated: false
+          replacement: From2023 separate dependent-care and household-dependent credits replaced by child/family credit.
+            Do not add a second credit for care expenses. See ma-child-family for440 per qualifying
+            individual.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+      - id: ma-child-family-adult-extension
+        program: ma-child-family-adult-extension
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ma-child
+          vintage: 2024 statute in force
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        params:
+          per-qualifying-person:
+            status: available
+            value: 440
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ma-child
+              vintage: 2024 statute in force
+              basis: published
+              estimated: false
+          dependent-minimum-age:
+            status: available
+            value: 65
+            unit: years
+            evidence:
+              sources:
+                - p4-ne-ma-child
+              vintage: 2024 statute in force
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: Qualifying dependent age65+, dependent disabled regardless of age, or spouse incapable of
+            self-care. Same child/family credit, not a second440 for persons counted under ma-child-family.
+            MFS ineligible.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+      - id: ma-conservation-land-donation
+        program: ma-conservation-land-donation
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ma-credit-law
+          vintage: Current Chapter62 Section6
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          qualified-donation-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ma-credit-law
+              vintage: Current Chapter62 Section6
+              basis: published
+              estimated: false
+          credit-cap-per-donation:
+            status: available
+            value: 75000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ma-credit-law
+              vintage: Current Chapter62 Section6
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: MGL62sec6(p) current statute75000 overrides older regulation50000. Certified perpetual
+            land/conservation-interest donation to qualified conservation agency; qualified appraisal and
+            state allocation required. Multiple donors share cap. Joint return required if both spouses must
+            file; no ordinary homeowner award.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying expenses, certified property or special eligibility supplied at launch;
+            preserve parameters without computing a credit.
+      - id: ma-community-investment
+        program: ma-community-investment
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ma-community-statute
+            - p4-ne-fix-ma-community-credit
+          vintage: Current law, permanent program and2025 onward allocation; Current regulation; statutory extension
+            supersedes printed2025 expiration
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          qualified-cash-investment-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ma-community-statute
+                - p4-ne-fix-ma-community-credit
+              vintage: Current law, permanent program and2025 onward allocation; Current regulation; statutory extension
+                supersedes printed2025 expiration
+              basis: published
+              estimated: false
+          minimum-qualified-investment:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ma-community-statute
+                - p4-ne-fix-ma-community-credit
+              vintage: Current law, permanent program and2025 onward allocation; Current regulation; statutory extension
+                supersedes printed2025 expiration
+              basis: published
+              estimated: false
+          statewide-annual-allocation:
+            status: available
+            value: 15000000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ma-community-statute
+                - p4-ne-fix-ma-community-credit
+              vintage: Current law, permanent program and2025 onward allocation; Current regulation; statutory extension
+                supersedes printed2025 expiration
+              basis: published
+              estimated: false
+          optional-carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence:
+              sources:
+                - p4-ne-fix-ma-community-statute
+                - p4-ne-fix-ma-community-credit
+              vintage: Current law, permanent program and2025 onward allocation; Current regulation; statutory extension
+                supersedes printed2025 expiration
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: Qualified cash gift to approved community partner/partnership fund; state certificate and
+            allocation required. Joint-return condition where both spouses must file. Current statute
+            removes2025 sunset and sets15m allocation from2025; older regulation dates/allocation superseded.
+            Refund or elective five-year carryforward, not both. Gifts to own employer community partner
+            ineligible.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying expenses, certified property or special eligibility supplied at launch;
+            preserve parameters without computing a credit.
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: ma-senior-circuit-breaker
+      program: ma-senior-circuit-breaker
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-fix-ma-senior-2026
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      params:
+        minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-fix-ma-senior-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        credit-cap:
+          status: available
+          value: 2890
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ma-senior-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        income-single:
+          status: available
+          value: 77000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ma-senior-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        income-head:
+          status: available
+          value: 96000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ma-senior-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        income-joint:
+          status: available
+          value: 115000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ma-senior-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        home-value-cap:
+          status: available
+          value: 1371000
+          unit: USD
+          evidence:
+            sources:
+              - p4-ne-fix-ma-senior-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        income-share:
+          status: available
+          value: 10
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-fix-ma-senior-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        rent-tax-equivalent:
+          status: available
+          value: 25
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-fix-ma-senior-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        water-sewer-included-percent:
+          status: available
+          value: 50
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-fix-ma-senior-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        refundable: true
+        eligibility: MA resident or part-year resident,principal MA home;at least one65+ on joint return. Not
+          MFS,claimed dependent,subsidized renter or tax-exempt dwelling. Credit excess of net qualifying
+          property tax plus half water/sewer (or25% qualifying rent) over10% MA total income,capped2890.
+          Part-year resident status is eligible under the official2026 guidance; claim only qualifying MA
+          residence expenses under ScheduleCB.
+        modelled-at-launch: false
+        not-yet-modelled: true
+        launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+          computed. Retain statutory parameters for future implementation.
+        eligible-residencies:
+          - full-year
+          - part-year
+    - id: ma-residential-improvement-credits
+      program: ma-residential-improvement-credits
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-fix-ma-residential-credits
+          - p4-ne-fix-ma-credit-law
+        vintage: 2026 law/guidance in force; Current Chapter62 Section6
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        lead-full-compliance-per-unit-cap:
+          status: available
+          value: 3000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        lead-interim-control-per-unit-cap:
+          status: available
+          value: 1000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        lead-carryforward-years:
+          status: available
+          value: 7
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        septic-credit-rate:
+          status: available
+          value: 60
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        septic-eligible-cost-cap:
+          status: available
+          value: 30000
+          unit: USD
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        septic-total-credit-cap:
+          status: available
+          value: 18000
+          unit: USD
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        septic-annual-cap:
+          status: available
+          value: 4000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ma-credit-law
+            vintage: Current Chapter62 Section6
+            basis: published
+            estimated: false
+        septic-carryforward-years:
+          status: available
+          value: 5
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        renewable-energy-rate:
+          status: available
+          value: 15
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        renewable-energy-cap:
+          status: available
+          value: 1000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        renewable-carryforward-years:
+          status: available
+          value: 3
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-fix-ma-residential-credits
+            vintage: 2026 law/guidance in force
+            basis: published
+            estimated: false
+        refundable: false
+        eligibility: Owner pays certified qualifying improvement. Credits limited to personal income tax, with
+          program-specific carryforwards; subtract subsidies/adjust basis as required. Lead interim/full caps
+          coordinate, not added twice; TitleV mandated repair/replacement/upgrade/connection only. Renewable
+          credit for principal residence, not ordinary utility payments.
+        modelled-at-launch: false
+        not-yet-modelled: true
+        launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+          computed. Retain statutory parameters for future implementation.
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

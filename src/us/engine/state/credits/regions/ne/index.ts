@@ -1,7 +1,19 @@
 import type { CreditInput, CreditRegistry } from "../../types.ts";
+import { housingCredits } from "./housing.ts";
+import { incomeCredits } from "./income.ts";
 
-/** #465 owns Northeast additions; NY pilot formulas are registered separately. */
-export const credits: CreditRegistry = {};
+export { newJerseyPropertyCredit } from "./housing.ts";
 
-/** Add jurisdictions only after this region implements and verifies all in-scope credit programs. */
-export const jurisdictions: readonly CreditInput["data"]["jurisdiction"][] = [];
+/** NY pilot formulas are registered separately. */
+export const credits: CreditRegistry = { ...incomeCredits, ...housingCredits };
+
+/** NH town-specific owner relief and NJ's pending election have explicit coverage gaps. */
+export const jurisdictions: readonly CreditInput["data"]["jurisdiction"][] = [
+  "US-CT",
+  "US-MA",
+  "US-ME",
+  "US-NH",
+  "US-NJ",
+  "US-PA",
+  "US-RI",
+];

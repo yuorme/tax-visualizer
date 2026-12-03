@@ -1,0 +1,721 @@
+{
+  "year": 2026,
+  "method": "Review-fix independent source calculations in p6c-ne.md; NH eligibility cases intentionally require unavailable town facts.",
+  "cases": [
+    {
+      "id": "r1-ct-itin-child-childless-column",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-earned-income"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "ct-earned-income": 266
+      },
+      "net": 734,
+      "federalEitc": 664,
+      "childAges": [8],
+      "childEligibleSsns": [false]
+    },
+    {
+      "id": "r1-ct-eitc-childless-rounding",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-earned-income"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "ct-earned-income": 266
+      },
+      "net": 734,
+      "federalEitc": 664
+    },
+    {
+      "id": "r1-ct-eitc-child-rounding",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-earned-income"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "ct-earned-income": 516
+      },
+      "net": 484,
+      "federalEitc": 664,
+      "childAges": [8]
+    },
+    {
+      "id": "r1-ct-born-child-ssn",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-earned-income"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "ct-earned-income": 516
+      },
+      "net": 484,
+      "federalEitc": 664,
+      "childAges": [0],
+      "childMonths": [3]
+    },
+    {
+      "id": "r1-ct-born-child-itin",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-earned-income"],
+      "income": 10000,
+      "tax": 1000,
+      "expected": {
+        "ct-earned-income": 266
+      },
+      "net": 734,
+      "federalEitc": 664,
+      "childAges": [0],
+      "childMonths": [3],
+      "childEligibleSsns": [false]
+    },
+    {
+      "id": "r1-ct-property-round-reduction",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-property-tax-credit"],
+      "income": 49501,
+      "tax": 1000,
+      "expected": {
+        "ct-property-tax-credit": 93
+      },
+      "net": 907,
+      "ownerTax": 110
+    },
+    {
+      "id": "r1-ct-property-rounded-before-liability",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-property-tax-credit"],
+      "income": 49501,
+      "tax": 90,
+      "expected": {
+        "ct-property-tax-credit": 90
+      },
+      "net": 0,
+      "ownerTax": 110
+    },
+    {
+      "id": "r1-ct-property-state-income",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-property-tax-credit"],
+      "income": 100000,
+      "tax": 1000,
+      "expected": {
+        "ct-property-tax-credit": 300
+      },
+      "net": 700,
+      "stateAgi": 49500,
+      "ownerTax": 2000
+    },
+    {
+      "id": "r1-me-child-only-itin",
+      "jurisdiction": "US-ME",
+      "programs": ["me-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-earned-income": 1107
+      },
+      "net": -107,
+      "childAges": [8],
+      "childEligibleSsns": [false]
+    },
+    {
+      "id": "r1-me-whole-family-itin",
+      "jurisdiction": "US-ME",
+      "programs": ["me-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-earned-income": 1107
+      },
+      "net": -107,
+      "childAges": [8],
+      "eligibleSsn": false
+    },
+    {
+      "id": "r1-me-born-itin-child",
+      "jurisdiction": "US-ME",
+      "programs": ["me-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-earned-income": 1107
+      },
+      "net": -107,
+      "childAges": [0],
+      "childMonths": [3],
+      "childEligibleSsns": [false]
+    },
+    {
+      "id": "r1-me-born-dependent",
+      "jurisdiction": "US-ME",
+      "programs": ["me-dependent-credit"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-dependent-credit": 630
+      },
+      "net": 370,
+      "childAges": [0],
+      "childMonths": [3]
+    },
+    {
+      "id": "r1-me-sales-federal-total-income",
+      "jurisdiction": "US-ME",
+      "programs": ["me-sales-fairness"],
+      "income": 26050,
+      "tax": 1000,
+      "expected": {
+        "me-sales-fairness-single": 155
+      },
+      "net": 845,
+      "stateAgi": 50000
+    },
+    {
+      "id": "r1-me-property-federal-total-income",
+      "jurisdiction": "US-ME",
+      "programs": ["me-property-fairness"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-property-fairness": 1200
+      },
+      "net": -200,
+      "stateAgi": 80000,
+      "ownerTax": 2000
+    },
+    {
+      "id": "r1-me-property-entered-monthly-default-months",
+      "jurisdiction": "US-ME",
+      "programs": ["me-property-fairness"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-property-fairness": 1000
+      },
+      "net": 0,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "annualRentDefault": true,
+      "monthsDefault": true
+    },
+    {
+      "id": "r1-me-property-acs-proxy",
+      "jurisdiction": "US-ME",
+      "programs": ["me-property-fairness"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-property-fairness": 730
+      },
+      "net": 270,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "annualRentDefault": true,
+      "rentBasis": "acs-gross-rent-proxy"
+    },
+    {
+      "id": "r1-me-property-proxy-origin-independent",
+      "jurisdiction": "US-ME",
+      "programs": ["me-property-fairness"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-property-fairness": 730
+      },
+      "net": 270,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "rentBasis": "acs-gross-rent-proxy"
+    },
+    {
+      "id": "r1-me-property-subsidized-tenant-share",
+      "jurisdiction": "US-ME",
+      "programs": ["me-property-fairness"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-property-fairness": 100
+      },
+      "net": 900,
+      "tenure": "renter",
+      "annualRent": 6000,
+      "subsidy": "subsidized"
+    },
+    {
+      "id": "r1-me-property-subsidized-proxy",
+      "jurisdiction": "US-ME",
+      "programs": ["me-property-fairness"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-property-fairness": 730
+      },
+      "net": 270,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "annualRentDefault": true,
+      "rentBasis": "acs-gross-rent-proxy",
+      "subsidy": "subsidized"
+    },
+    {
+      "id": "r1-me-property-unknown-subsidy-paid-rent",
+      "jurisdiction": "US-ME",
+      "programs": ["me-property-fairness"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "me-property-fairness": 1000
+      },
+      "net": 0,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "subsidy": "unknown"
+    },
+    {
+      "id": "r1-ma-october-newborn",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-child-family"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ma-child-family": 440
+      },
+      "net": 560,
+      "childAges": [0],
+      "childMonths": [3]
+    },
+    {
+      "id": "r1-ma-december-newborn",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-child-family"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ma-child-family": 440
+      },
+      "net": 560,
+      "childAges": [0],
+      "childMonths": [0]
+    },
+    {
+      "id": "r1-ma-born-itin-dependent",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-child-family"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ma-child-family": 440
+      },
+      "net": 560,
+      "childAges": [0],
+      "childMonths": [3],
+      "eligibleSsn": false,
+      "childrenQualify": false,
+      "otherDependents": [true]
+    },
+    {
+      "id": "r1-ma-older-infant-short-residence",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-child-family"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ma-child-family": 0
+      },
+      "net": 1000,
+      "childAges": [1],
+      "childMonths": [3]
+    },
+    {
+      "id": "r1-ma-newborn-not-claimed",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-child-family"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ma-child-family": 0
+      },
+      "net": 1000,
+      "childAges": [0],
+      "childMonths": [3],
+      "childrenQualify": false
+    },
+    {
+      "id": "r1-ma-eitc-whole-dollars",
+      "jurisdiction": "US-MA",
+      "programs": ["ma-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ma-earned-income": 266
+      },
+      "net": 734,
+      "federalEitc": 664
+    },
+    {
+      "id": "r1-pa-eitc-whole-dollars",
+      "jurisdiction": "US-PA",
+      "programs": ["pa-working-pennsylvanians"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "pa-working-pennsylvanians": 66
+      },
+      "net": 934,
+      "federalEitc": 664
+    },
+    {
+      "id": "r1-ri-retains-cents",
+      "jurisdiction": "US-RI",
+      "programs": ["ri-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "ri-earned-income": 106.24
+      },
+      "net": 893.76,
+      "federalEitc": 664
+    },
+    {
+      "id": "r1-nh-household-over-cap",
+      "jurisdiction": "US-NH",
+      "programs": ["nh-low-moderate-property-relief"],
+      "income": 47001,
+      "tax": 1000,
+      "expected": {
+        "nh-low-moderate-property-relief": 0
+      },
+      "net": 1000,
+      "childAges": [18],
+      "childrenQualify": false,
+      "otherDependents": [true],
+      "ownerTax": 1000,
+      "reliefIncluded": false
+    },
+    {
+      "id": "r1-nh-minor-dependent-single-cap",
+      "jurisdiction": "US-NH",
+      "programs": ["nh-low-moderate-property-relief"],
+      "income": 40000,
+      "tax": 1000,
+      "expected": {
+        "nh-low-moderate-property-relief": 0
+      },
+      "net": 1000,
+      "childAges": [17],
+      "ownerTax": 1000,
+      "reliefIncluded": false
+    },
+    {
+      "id": "r1-nh-nonresident-adult-dependent",
+      "jurisdiction": "US-NH",
+      "programs": ["nh-low-moderate-property-relief"],
+      "income": 40000,
+      "tax": 1000,
+      "expected": {
+        "nh-low-moderate-property-relief": 0
+      },
+      "net": 1000,
+      "childAges": [18],
+      "childMonths": [0],
+      "childrenQualify": false,
+      "otherDependents": [true],
+      "ownerTax": 1000,
+      "reliefIncluded": false
+    },
+    {
+      "id": "r1-nj-age18-low-income-flat",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-earned-income"],
+      "income": 1000,
+      "tax": 1000,
+      "expected": {
+        "nj-earned-income": 266
+      },
+      "net": 734,
+      "adultAge": 18
+    },
+    {
+      "id": "r1-nj-age18-high-income-flat",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-earned-income"],
+      "income": 18000,
+      "tax": 1000,
+      "expected": {
+        "nj-earned-income": 266
+      },
+      "net": 734,
+      "adultAge": 18
+    },
+    {
+      "id": "r1-nj-age18-outside-income-limit",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-earned-income"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nj-earned-income": 0
+      },
+      "net": 1000,
+      "adultAge": 18
+    },
+    {
+      "id": "r1-nj-age18-no-earnings",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-earned-income"],
+      "income": 0,
+      "tax": 1000,
+      "expected": {
+        "nj-earned-income": 0
+      },
+      "net": 1000,
+      "adultAge": 18
+    },
+    {
+      "id": "r1-nj-ordinary-childless-table",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-earned-income"],
+      "income": 1000,
+      "tax": 1000,
+      "expected": {
+        "nj-earned-income": 31
+      },
+      "net": 969,
+      "federalEitc": 78
+    },
+    {
+      "id": "r1-nj-claimed-sibling",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 25000,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 1250
+      },
+      "net": -250,
+      "childAges": [4],
+      "dependentRelationships": ["sibling"]
+    },
+    {
+      "id": "r1-nj-claimed-other-dependent",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 25000,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 1250
+      },
+      "net": -250,
+      "childAges": [4],
+      "dependentRelationships": ["other"],
+      "childrenQualify": false,
+      "otherDependents": [true]
+    },
+    {
+      "id": "r1-nj-born-child",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 25000,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 1250
+      },
+      "net": -250,
+      "childAges": [0],
+      "childMonths": [3]
+    },
+    {
+      "id": "r1-nj-born-itin-odc",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-child-credit"],
+      "income": 25000,
+      "tax": 1000,
+      "expected": {
+        "nj-child-credit": 1250
+      },
+      "net": -250,
+      "childAges": [0],
+      "childMonths": [3],
+      "eligibleSsn": false,
+      "childrenQualify": false,
+      "otherDependents": [true]
+    },
+    {
+      "id": "r1-nj-property-gross-not-taxable",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-property-tax-election"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nj-property-tax-election": 50
+      },
+      "net": 950,
+      "stateAgi": 11000,
+      "taxableIncome": 9000,
+      "ownerTax": 1000,
+      "propertyElection": 1
+    },
+    {
+      "id": "r1-nj-property-below-gross-threshold",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-property-tax-election"],
+      "income": 50000,
+      "tax": 1000,
+      "expected": {
+        "nj-property-tax-election": 0
+      },
+      "net": 1000,
+      "stateAgi": 10000,
+      "taxableIncome": 50000,
+      "ownerTax": 1000,
+      "propertyElection": 1
+    },
+    {
+      "id": "r1-nj-property-subsidized-taxable",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-property-tax-election"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nj-property-tax-election": 50
+      },
+      "net": 950,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "subsidy": "subsidized",
+      "propertyElection": 1
+    },
+    {
+      "id": "r1-nj-anchor-subsidized-taxable",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-anchor-prior-year-proxy"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nj-anchor-prior-year-proxy": 450
+      },
+      "net": 550,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "subsidy": "subsidized"
+    },
+    {
+      "id": "r1-nj-property-unknown-subsidy-taxable",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-property-tax-election"],
+      "income": 20000,
+      "tax": 1000,
+      "expected": {
+        "nj-property-tax-election": 50
+      },
+      "net": 950,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "subsidy": "unknown",
+      "propertyElection": 1
+    },
+    {
+      "id": "r1-nh-minor-worker-not-second-adult",
+      "jurisdiction": "US-NH",
+      "programs": ["nh-low-moderate-property-relief"],
+      "income": 40000,
+      "tax": 1000,
+      "expected": {
+        "nh-low-moderate-property-relief": 0
+      },
+      "net": 1000,
+      "adultAge": 17,
+      "childAges": [18],
+      "childrenQualify": false,
+      "otherDependents": [true],
+      "ownerTax": 1000,
+      "reliefIncluded": false
+    }
+  ],
+  "gaps": [
+    {
+      "id": "r1-nh-single-inclusive-ceiling",
+      "jurisdiction": "US-NH",
+      "programs": ["nh-low-moderate-property-relief"],
+      "income": 37000,
+      "tax": 1000,
+      "ownerTax": 1000,
+      "reliefIncluded": false,
+      "gap": "nh-low-moderate-property-relief"
+    },
+    {
+      "id": "r1-nh-single-before-ceiling",
+      "jurisdiction": "US-NH",
+      "programs": ["nh-low-moderate-property-relief"],
+      "income": 36999,
+      "tax": 1000,
+      "ownerTax": 1000,
+      "reliefIncluded": false,
+      "gap": "nh-low-moderate-property-relief"
+    },
+    {
+      "id": "r1-nh-adult-dependent-household",
+      "jurisdiction": "US-NH",
+      "programs": ["nh-low-moderate-property-relief"],
+      "income": 40000,
+      "tax": 1000,
+      "ownerTax": 1000,
+      "reliefIncluded": false,
+      "gap": "nh-low-moderate-property-relief",
+      "childAges": [18],
+      "childrenQualify": false,
+      "otherDependents": [true]
+    },
+    {
+      "id": "r1-nh-household-inclusive-ceiling",
+      "jurisdiction": "US-NH",
+      "programs": ["nh-low-moderate-property-relief"],
+      "income": 47000,
+      "tax": 1000,
+      "ownerTax": 1000,
+      "reliefIncluded": false,
+      "gap": "nh-low-moderate-property-relief",
+      "childAges": [18],
+      "childrenQualify": false,
+      "otherDependents": [true]
+    },
+    {
+      "id": "r1-nh-head-household-cap",
+      "jurisdiction": "US-NH",
+      "programs": ["nh-low-moderate-property-relief"],
+      "income": 47000,
+      "tax": 1000,
+      "ownerTax": 1000,
+      "reliefIncluded": false,
+      "gap": "nh-low-moderate-property-relief",
+      "status": "head-of-household",
+      "childAges": [5]
+    },
+    {
+      "id": "r1-nh-joint-household-cap",
+      "jurisdiction": "US-NH",
+      "programs": ["nh-low-moderate-property-relief"],
+      "income": 47000,
+      "tax": 1000,
+      "ownerTax": 1000,
+      "reliefIncluded": false,
+      "gap": "nh-low-moderate-property-relief",
+      "status": "married-filing-jointly"
+    },
+    {
+      "id": "r1-nh-resident-adult-without-federal-credit-flags",
+      "jurisdiction": "US-NH",
+      "programs": ["nh-low-moderate-property-relief"],
+      "income": 40000,
+      "tax": 1000,
+      "ownerTax": 1000,
+      "reliefIncluded": false,
+      "childAges": [18],
+      "childrenQualify": false,
+      "otherDependents": [false],
+      "gap": "nh-low-moderate-property-relief"
+    }
+  ]
+}
