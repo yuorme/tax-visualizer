@@ -43,8 +43,9 @@ published brackets even when the resident return uses an income band.
 
 ### Missouri joint WFTC
 
-Both raw spouse columns now report a gap before state filing-status selection when the Missouri WFTC is active
-for their federal joint return. The regional match also reports a gap for a selected joint WFTC.
+When the federal joint return has positive EITC, both raw spouse columns report a gap before state filing-status
+selection for an active Missouri WFTC. The regional match also reports a gap for a selected joint WFTC.
+With zero federal EITC, both columns complete at their schedule tax and the joint WFTC is zero.
 [#485](https://github.com/yuorme/tax-visualizer/issues/485) owns applying the credit once to combined liability.
 
 With wages of 42,000 and 5,000, the 32,200 standard deduction leaves 14,800. The rounded 89% and 11% shares
@@ -117,7 +118,7 @@ fields yield gaps. No threshold, amount, statutory rate or age is embedded in fo
 Official publications were checked on 2026-12-02. Blocked direct fetches use the collector's retained official
 extracts, identified by their URLs, retrieval dates and original-download hashes. Existing draft, carried and
 projected evidence remains estimated; it is not promoted to final 2026 guidance. The new `golden.json` contains
-146 independent cases with 354 numeric expectations and six expected gaps, including eleven whole inventories.
+152 independent cases with 367 numeric expectations and six expected gaps, including eleven state inventories.
 No capture command ran.
 
 | Rule paths | Independent examples and golden groups |
@@ -130,11 +131,11 @@ No capture command ran.
 | NE personal / federal cap / additions / housing default | Three `NE-*` cases, federal before-credit and both federal passes |
 | MI owner/renter / resources / value / phaseout | `MI-*` property cases including the rounded value ceiling and phaseout steps |
 | MN child/older-child / facts / phaseout | Young/older, student/disabled, residence, ITIN, zero earned, greater-income groups |
-| MN renter / dependents / tables / worksheet / limit | Midpoints, sixth dependent, cutoff pair, cap, no rent/owner, income ceiling |
+| MN renter / dependents / tables / worksheet / limit | First cell, midpoints, sixth dependent, cutoff, cap, step 4 and 7 rounding |
 | MN marriage / ND marriage | Published M1MA cells, direct line rounding/cap; projected ND worksheet and both cutoffs |
 | Verified zeros / deferred scope gate | All eleven `*-whole-inventory` cases, plus exhaustive ID/flag reconciliation |
 | MN AMT stage boundary | Standard and itemized elections, charity, medical, exemption phaseout, line 28 rounding and surcharges |
-| MO joint WFTC | Combined-return gap and separate first- and second-spouse column gaps |
+| MO joint WFTC | Positive and zero federal EITC on the combined return and both spouse columns in both federal passes |
 
 Sources and sample calculations:
 
@@ -271,6 +272,38 @@ and 4,329.975 round to the printed 3,916.09 and 4,329.98. Increments of .025 per
 give the same whole-dollar worksheet entries with either base.
 [ND-1ES schedules](https://www.tax.nd.gov/sites/www/files/documents/forms/software-developer/individual-income-forms/28709-form-nd-1es-2026%20final.pdf#page=2)
 
+### Round 4 golden additions
+
+The 146 cases at `b3aef1d3` remain intact. Six new cases exercise inputs the previous goldens did not cover.
+
+- Missouri adds three cases with seven numeric expectations. A childless couple earning 100,000 each exceeds the
+  federal joint EITC phaseout of 26,820. MO-WFTC line 1 therefore ends the claim. MO-1040ES lines 6–10 split
+  `200000 − 32200 = 167800` equally. Each column owes `263 + (83900 − 9436) × .047 = 3762.808`, rounded to
+  3,763. The raw MFS columns skip WFTC under the program's filing-status filter. The combined return
+  reports zero WFTC and 7,526 net tax. The tests exercise both preliminary and final federal lines.
+  [IRS 2026 EITC amounts](https://www.irs.gov/irb/2025-45_IRB) ·
+  [MO-1040ES](https://dor.mo.gov/forms/MO-1040ES_2026.pdf#page=2) ·
+  [MO-WFTC](https://dor.mo.gov/forms/MO-1040%20Instructions_2025.pdf#page=43)
+- Minnesota adds three cases with six numeric expectations. Both reviewers' worksheet examples use the
+  20,410–22,669 income row with a .014 contribution, .85 multiplier and 2,490 cap. At income of 20,750 and
+  rent of 14,718, line 12 rounds `14718 × .17 = 2502.06` to 2,502. Step 4 rounds 290.50 to 291, and step 7
+  rounds `(2502 − 291) × .85 = 1879.35` to **1,879**. Omitting step 4 rounding pays 1,880. This is the
+  new worksheet golden. At income of 20,463 and rent of 14,706, line 12 rounds to 2,500 and step 4 rounds
+  286.482 to 286. Step 7 rounds 1,881.90 to **1,882**. Omitting step 4 rounding pays 1,881.
+  [M1RENT lines 11–13](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1rent-26-grid.pdf) ·
+  [M1 worksheet, page 31](https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_2.pdf#page=31)
+- The other two Minnesota cases hold income at 2,000. With 2 of qualifying rent on line 11, line 12 rounds
+  `2 × .17 = .34` to zero. The first printed cell (income below 2,260 and line 12 below 25) pays **1**.
+  With zero qualifying rent the household receives zero.
+  [M1 renter table, page 27](https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_2.pdf#page=27)
+
+The P6b follow-up for the joint schedule's printed base is recorded in #495. At joint taxable income of
+338,810 the printed calculation is `23789.82 + (338810 − 337930) × .0985 = 23876.50`. Equal taxable shares
+of 169,405 yield single taxes of 11,666 each. The direct marriage credit is 545 using the printed joint tax
+of 23,877. P6b's reconstructed joint base yields 23,876 and a credit of 544.
+[P6b #495](https://github.com/yuorme/tax-visualizer/issues/495) ·
+[M1 schedules, page 39](https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_2.pdf#page=39)
+
 ## Exclusions and ordinary-household assumptions
 
 The [scope decisions](https://github.com/yuorme/tax-visualizer/issues/425#issuecomment-7351952312) explicitly defer
@@ -308,6 +341,10 @@ No MN advance child payments or prior-year minimum-credit base are assumed. MFS/
 the launch household contract; ordinary supported statuses receive complete credit results subject to the stage
 and combined-return integration requirements above.
 
+The household schema caps adult ages at 64. Seniors coverage will need the Illinois childless EITC expansion
+for otherwise eligible filers aged 65 or older, including those whose federal EITC is zero because of age.
+[Illinois Pub-132](https://tax.illinois.gov/research/publications/pubs/illinois-earned-income-tax-credit-information.html)
+
 Housing covers an ordinary full-year private taxable principal residence. Subsidized private renters may enter the
 qualifying tenant payment. Unknown subsidy status assumes ordinary private housing. Owner bills are steady-state
 paid-tax proxies. Michigan estimates taxable value at half of market value. A 339,602 home exceeds the projected
@@ -323,4 +360,5 @@ carryover or special limitations. Shared housing/expense and worker-premium evid
 
 Round 2 uses the exact-pinned `npm ci`, the Midwest test suite, six isolated mutation checks, and `npm run check`.
 Round 3 uses the pinned install, regional tests, source comparisons and the full check. The PR fix reports record
-the run results.
+the run results. Round 4 repeats the pinned install and full check and verifies that omitting Minnesota step 4
+rounding fails the new worksheet golden.

@@ -80,8 +80,9 @@ export const housingCredits: CreditRegistry = {
         Math.max(0, count - index) * number(params, "additional-dependent-subtraction", "USD/year");
       const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome) - deduction);
       if (income >= number(params, "exclusive-income-limit", "USD/year")) return { amount: 0 };
-      const tax = Math.round(rent(input) * number(params, "rent-tax-fraction", "fraction"));
-      if (tax <= 0) return { amount: 0 };
+      const qualifyingRent = rent(input);
+      if (qualifyingRent <= 0) return { amount: 0 };
+      const tax = Math.round(qualifyingRent * number(params, "rent-tax-fraction", "fraction"));
       const row = rows(params.rows, "rows").find(
         r => income >= number(r, "from", "USD/year") && income <= number(r, "through", "USD/year"),
       );

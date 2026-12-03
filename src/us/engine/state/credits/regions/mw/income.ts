@@ -8,7 +8,11 @@ export const matchedEitc: CreditComponentDefinition = {
   scope: "filing-unit",
   calculate: (environment, program) => {
     const { input } = environment;
-    if (input.data.jurisdiction === "US-MO" && input.filingUnit.filingStatus === "married-filing-jointly")
+    if (
+      input.data.jurisdiction === "US-MO" &&
+      input.filingUnit.filingStatus === "married-filing-jointly" &&
+      federalLines(input).earnedIncomeCredit > 0
+    )
       throw new CoverageError(program.id, "Missouri joint WFTC requires combined spouse liabilities (#485)");
     if (
       program.params["all-listed-persons-require-eligible-ssn"] === true &&

@@ -4,7 +4,7 @@ import type { FederalData } from "../../../data/schema.ts";
 import { covered, type Program, validateWorkerIds } from "../../federal/parameters.ts";
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
 import { stateCreditJurisdictions, stateCreditRegistry } from "./registry.ts";
-import { CoverageError, dataRefundability } from "./shared.ts";
+import { CoverageError, dataRefundability, federalLines } from "./shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment, CreditRegistry } from "./types.ts";
 
 export { combineCreditRegistries, stateCreditRegistry } from "./registry.ts";
@@ -70,7 +70,8 @@ export function createStateCreditCalculator(
             input.base.filingStatus === "married-filing-separately" &&
             input.base.adultIds.length === 1 &&
             program.filingStatuses.includes(input.filingUnit.filingStatus) &&
-            !unmodelled(program)
+            !unmodelled(program) &&
+            federalLines(input).earnedIncomeCredit > 0
           )
             throw new CoverageError(program.id, "Missouri joint WFTC requires combined spouse liabilities (#485)");
           if (!program.filingStatuses.includes(input.base.filingStatus)) continue;

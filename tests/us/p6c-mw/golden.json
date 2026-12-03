@@ -2027,6 +2027,79 @@
         "mi-homestead-credit": 0
       },
       "net": 0
+    },
+    {
+      "id": "MO-zero-EITC-spouse-column-1",
+      "jurisdiction": "US-MO",
+      "status": "married-filing-jointly",
+      "income": 200000,
+      "wages": [100000, 100000],
+      "spouseColumn": 0,
+      "stateAgi": 100000,
+      "taxableIncome": 83900,
+      "tax": 3763,
+      "federalEitc": 0,
+      "expected": { "mo-ordinary-housing-credit": 0 },
+      "net": 3763
+    },
+    {
+      "id": "MO-zero-EITC-spouse-column-2",
+      "jurisdiction": "US-MO",
+      "status": "married-filing-jointly",
+      "income": 200000,
+      "wages": [100000, 100000],
+      "spouseColumn": 1,
+      "stateAgi": 100000,
+      "taxableIncome": 83900,
+      "tax": 3763,
+      "federalEitc": 0,
+      "expected": { "mo-ordinary-housing-credit": 0 },
+      "net": 3763
+    },
+    {
+      "id": "MO-zero-EITC-combined-return",
+      "jurisdiction": "US-MO",
+      "status": "married-filing-jointly",
+      "income": 200000,
+      "wages": [100000, 100000],
+      "taxableIncome": 167800,
+      "tax": 7526,
+      "federalEitc": 0,
+      "expected": { "mo-working-family": 0, "mo-ordinary-housing-credit": 0 },
+      "net": 7526
+    },
+    {
+      "id": "MN-rent-worksheet-step-4-rounding-changes-award",
+      "jurisdiction": "US-MN",
+      "programs": ["mn-renter-income-copay-schedule"],
+      "income": 20750,
+      "tax": 0,
+      "tenure": "renter",
+      "annualRent": 14718,
+      "expected": { "mn-renter-credit": 1879 },
+      "net": -1879
+    },
+    {
+      "id": "MN-rent-first-cell-positive-rent",
+      "jurisdiction": "US-MN",
+      "programs": ["mn-renter-income-copay-schedule"],
+      "income": 2000,
+      "tax": 0,
+      "tenure": "renter",
+      "annualRent": 2,
+      "expected": { "mn-renter-credit": 1 },
+      "net": -1
+    },
+    {
+      "id": "MN-rent-first-cell-no-rent",
+      "jurisdiction": "US-MN",
+      "programs": ["mn-renter-income-copay-schedule"],
+      "income": 2000,
+      "tax": 0,
+      "tenure": "renter",
+      "annualRent": 0,
+      "expected": { "mn-renter-credit": 0 },
+      "net": 0
     }
   ]
 }

@@ -22,7 +22,13 @@ const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(valu
 
 for (const fixture of golden.cases)
   test(`Midwest independent golden: ${fixture.id}`, () => {
-    const calculated = calculate(input(fixture));
+    const value = input(fixture);
+    const calculated = calculate(value);
+    if (fixture.jurisdiction === "US-MO" && fixture.status === "married-filing-jointly") {
+      assert.equal(value.federal.pass, "final");
+      value.federal = { pass: "preliminary", linesBeforeIncomeTaxSalt: value.federal.lines };
+      assert.deepEqual(calculate(value), calculated);
+    }
     if ("gap" in fixture) {
       assert.equal(calculated.status, "incomplete");
       assert.deepEqual(
