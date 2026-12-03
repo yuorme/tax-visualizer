@@ -14,6 +14,51 @@
       "tax": 0,
       "expected": { "me-earned-income": 332 },
       "net": -332
+    },
+    {
+      "id": "me-eitc-under-25-with-claimed-other-dependent",
+      "jurisdiction": "US-ME",
+      "programs": ["me-earned-income"],
+      "income": 10000,
+      "adultAge": 22,
+      "childAges": [20],
+      "dependentRelationships": ["sibling"],
+      "childrenQualify": false,
+      "otherDependents": [true],
+      "federalEitc": 0,
+      "tax": 0,
+      "expected": { "me-earned-income": 332 },
+      "net": -332
+    },
+    {
+      "id": "nj-eitc-under-25-with-claimed-other-dependent",
+      "jurisdiction": "US-NJ",
+      "programs": ["nj-earned-income"],
+      "income": 10000,
+      "adultAge": 22,
+      "childAges": [20],
+      "dependentRelationships": ["sibling"],
+      "childrenQualify": false,
+      "otherDependents": [true],
+      "federalEitc": 0,
+      "tax": 0,
+      "expected": { "nj-earned-income": 266 },
+      "net": -266
+    },
+    {
+      "id": "ct-eitc-no-child-supplement-with-claimed-other-dependent",
+      "jurisdiction": "US-CT",
+      "programs": ["ct-earned-income"],
+      "income": 10000,
+      "adultAge": 30,
+      "childAges": [20],
+      "dependentRelationships": ["sibling"],
+      "childrenQualify": false,
+      "otherDependents": [true],
+      "federalEitc": 664,
+      "tax": 0,
+      "expected": { "ct-earned-income": 266 },
+      "net": -266
     }
   ],
   "gaps": []
