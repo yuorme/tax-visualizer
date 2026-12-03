@@ -1,0 +1,1536 @@
+jurisdiction: US-OR
+name: Oregon
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: or-personal-exemption-credit
+        program: or-personal-exemption-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a1
+          sources:
+            - p4-w-or-basic-facts
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          per-person:
+            status: available
+            value: 263
+            unit: USD/year
+            evidence: *a1
+          agi-maximum:
+            fields:
+              single:
+                status: available
+                value: 100000
+                unit: USD/year
+                evidence: &a2
+                  sources:
+                    - p4-w-or-2025
+                    - p4-w-or-2026-legislation
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: Continue2025 nonindexed resident wage procedures with enacted2026 SB1507 changes; final2026
+                    resident form/tax table not located.
+              head-of-household:
+                status: available
+                value: 200000
+                unit: USD/year
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 200000
+                unit: USD/year
+                evidence: *a2
+          refundable: false
+          rule: 263×taxpayer/spouse/qualifyingdependents only if federalAGI<=maximum; above maximum entire ordinary
+            exemption credit0.
+      - id: or-earned-income-credit
+        program: or-earned-income-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a3
+          sources:
+            - p4-w-or-sb1507
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          ordinary-federal-eitc-fraction:
+            status: available
+            value: 0.14
+            unit: fraction
+            evidence: *a3
+          youngest-dependent-under3-fraction:
+            status: available
+            value: 0.17
+            unit: fraction
+            evidence: *a3
+          refundable: true
+          rule: Enacted SB1507 section3/10 applies2026:14%federalEITC,17%when anydependent<3; ITIN notional
+            federaleligibility allowed.
+          young-dependent-age-under:
+            status: available
+            value: 3
+            unit: years
+            evidence: *a3
+      - id: or-kids-credit
+        program: or-kids-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a4
+          sources:
+            - p4-w-or-kids-law
+            - p4-w-or-cpi
+            - p4-w-or-2025
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Project2026 ORS315.273: meanCPIUSSep2024–Aug2025 / meanQ2_2022 =1.091030583924641; statutory1000
+            and25000 plus increase rounded down50 ->1050/27250. Fixed5000 phaseout width, not
+            indexed.2025credit1050/threshold26550 carried through statutory base calculation, avoiding
+            compounded rounding. Final2026 card not published."
+        params:
+          per-child:
+            status: available
+            value: 1050
+            unit: USD/year
+            evidence: *a4
+          full-credit-income-through:
+            status: available
+            value: 27250
+            unit: USD/year
+            evidence: *a4
+          phaseout-width:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a4
+          maximum-children:
+            status: available
+            value: 5
+            unit: count
+            evidence: *a4
+          maximum-age:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a4
+          refundable: true
+          rule: max(0,1-max(0,qualifyingincome-fullthrough)/5000)×amount×min(5,qualifyingdependentsage0–5). Round
+            phaseout ratio to2decimals per published worksheet; qualifyingincome=income after Oregon
+            additions/subtractions plus excludedloss/tip/overtime/vehicleinterest adjustments; ordinary wage
+            household nooutside adjustments.
+      - id: ordinary-wage-coverage-assumptions
+        program: ordinary-wage-coverage-assumptions
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence:
+          sources:
+            - p4-w-or-2025
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Common-case scope per orchestrator #425: No paid dependent care, political contributions,
+            education/ABLEcontributions, adoption, disability, business, investments or prior carryovers.
+            Kicker0 for taxyear2026 because biennial refund applies oddtaxyears; 2025refund paid2026 is
+            not2026tax credit."
+        params:
+          model-enabled: false
+          assumptions: No paid dependent care, political contributions, education/ABLEcontributions, adoption,
+            disability, business, investments or prior carryovers. Kicker0 for taxyear2026 because biennial
+            refund applies oddtaxyears; 2025refund paid2026 is not2026tax credit.
+          inventory-note: "Dependent-care and narrow-population parameters are retained in separately flagged
+            not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
+            assumption does not erase the inventory."
+      - id: or-working-family-dependent-care-credit-unmodelled
+        program: or-working-family-dependent-care-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a6
+          sources:
+            - p4-w-or-care-tables
+            - p4-w-or-fpl-2026
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: 2026WFHDCpublicationunavailable. Apply2026officialHHScontiguousFPL byhouseholdsize
+            to2025officialFPL-ratiointervals; retain2025nonindexedpercentagematrix. This is
+            derived2026estimate,notfinalDOR2026table. Householdsizecapped8as2025instructions.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          expense-cap-one:
+            status: available
+            value: 12000
+            unit: USD/year
+            evidence: &a5
+              sources:
+                - p4-w-or-care-2025
+                - p4-w-or-care-tables
+              vintage: "2025"
+              basis: derived
+              estimated: true
+              derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
+                statutory change identified. This is an explicit continuity estimate, not published2026
+                parameters.
+          expense-cap-two-or-more:
+            status: available
+            value: 24000
+            unit: USD/year
+            evidence: *a5
+          maximum-household-size:
+            status: available
+            value: 8
+            unit: count
+            evidence: *a5
+          poverty-guidelines-household-two-through-eight:
+            - status: available
+              value: 21640
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 27320
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 33000
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 38680
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 44360
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 50040
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 55720
+              unit: USD/year
+              evidence: *a6
+          fpl-ratio-upper-a-through-x:
+            - status: available
+              value: 0.1
+              unit: multiplier
+              evidence: *a6
+            - status: available
+              value: 0.2
+              unit: multiplier
+              evidence: *a6
+            - status: available
+              value: 0.3
+              unit: multiplier
+              evidence: *a6
+            - status: available
+              value: 0.4
+              unit: multiplier
+              evidence: *a6
+            - status: available
+              value: 0.5
+              unit: multiplier
+              evidence: *a6
+            - status: available
+              value: 0.6
+              unit: multiplier
+              evidence: *a6
+            - status: available
+              value: 0.7
+              unit: multiplier
+              evidence: *a6
+            - status: available
+              value: 0.8
+              unit: multiplier
+              evidence: *a6
+            - status: available
+              value: 0.9
+              unit: multiplier
+              evidence: *a6
+            - status: available
+              value: 1.1
+              unit: multiplier
+              evidence: *a6
+            - status: available
+              value: 1.2
+              unit: multiplier
+              evidence: *a6
+            - status: available
+              value: 1.3
+              unit: multiplier
+              evidence: *a6
+            - status: available
+              value: 1.4
+              unit: multiplier
+              evidence: &a7
+                sources:
+                  - p4-w-or-care-tables
+                  - p4-w-or-fpl-2026
+                vintage: "2026"
+                basis: derived
+                estimated: true
+                derivation: 2026WFHDCpublicationunavailable. Apply2026officialHHScontiguousFPL byhouseholdsize
+                  to2025officialFPL-ratiointervals; retain2025nonindexedpercentagematrix. This is
+                  derived2026estimate,notfinalDOR2026table. Householdsizecapped8as2025instructions.
+            - status: available
+              value: 1.5
+              unit: multiplier
+              evidence: *a7
+            - status: available
+              value: 1.6
+              unit: multiplier
+              evidence: *a7
+            - status: available
+              value: 2
+              unit: multiplier
+              evidence: *a7
+            - status: available
+              value: 2.1
+              unit: multiplier
+              evidence: *a7
+            - status: available
+              value: 2.2
+              unit: multiplier
+              evidence: *a7
+            - status: available
+              value: 2.3
+              unit: multiplier
+              evidence: *a7
+            - status: available
+              value: 2.4
+              unit: multiplier
+              evidence: *a7
+            - status: available
+              value: 2.5
+              unit: multiplier
+              evidence: *a7
+            - status: available
+              value: 2.6
+              unit: multiplier
+              evidence: *a7
+            - status: available
+              value: 2.8
+              unit: multiplier
+              evidence: *a7
+            - status: available
+              value: 3
+              unit: multiplier
+              evidence: *a7
+          percentage-matrix-a-through-y:
+            - fields:
+                row: A
+                rates:
+                  - status: available
+                    value: 0.1
+                    unit: fraction
+                    evidence: *a5
+                  - status: available
+                    value: 0.08
+                    unit: fraction
+                    evidence: *a5
+                  - status: available
+                    value: 0.05
+                    unit: fraction
+                    evidence: *a5
+                  - status: available
+                    value: 0.05
+                    unit: fraction
+                    evidence: *a5
+                  - status: available
+                    value: 0.05
+                    unit: fraction
+                    evidence: *a5
+            - fields:
+                row: B
+                rates:
+                  - status: available
+                    value: 0.2
+                    unit: fraction
+                    evidence: *a5
+                  - status: available
+                    value: 0.18
+                    unit: fraction
+                    evidence: *a5
+                  - status: available
+                    value: 0.15
+                    unit: fraction
+                    evidence: *a5
+                  - status: available
+                    value: 0.15
+                    unit: fraction
+                    evidence: *a5
+                  - status: available
+                    value: 0.05
+                    unit: fraction
+                    evidence: *a5
+            - fields:
+                row: C
+                rates:
+                  - status: available
+                    value: 0.3
+                    unit: fraction
+                    evidence: *a5
+                  - status: available
+                    value: 0.28
+                    unit: fraction
+                    evidence: *a5
+                  - status: available
+                    value: 0.25
+                    unit: fraction
+                    evidence: *a5
+                  - status: available
+                    value: 0.25
+                    unit: fraction
+                    evidence: *a5
+                  - status: available
+                    value: 0.1
+                    unit: fraction
+                    evidence: *a5
+            - fields:
+                row: D
+                rates:
+                  - status: available
+                    value: 0.4
+                    unit: fraction
+                    evidence: *a5
+                  - status: available
+                    value: 0.38
+                    unit: fraction
+                    evidence: *a5
+                  - status: available
+                    value: 0.35
+                    unit: fraction
+                    evidence: &a8
+                      sources:
+                        - p4-w-or-care-2025
+                        - p4-w-or-care-tables
+                      vintage: "2025"
+                      basis: derived
+                      estimated: true
+                      derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
+                        statutory change identified. This is an explicit continuity estimate, not
+                        published2026 parameters.
+                  - status: available
+                    value: 0.35
+                    unit: fraction
+                    evidence: *a8
+                  - status: available
+                    value: 0.2
+                    unit: fraction
+                    evidence: *a8
+            - fields:
+                row: E
+                rates:
+                  - status: available
+                    value: 0.5
+                    unit: fraction
+                    evidence: *a8
+                  - status: available
+                    value: 0.48
+                    unit: fraction
+                    evidence: *a8
+                  - status: available
+                    value: 0.45
+                    unit: fraction
+                    evidence: *a8
+                  - status: available
+                    value: 0.45
+                    unit: fraction
+                    evidence: *a8
+                  - status: available
+                    value: 0.3
+                    unit: fraction
+                    evidence: *a8
+            - fields:
+                row: F
+                rates:
+                  - status: available
+                    value: 0.55
+                    unit: fraction
+                    evidence: *a8
+                  - status: available
+                    value: 0.53
+                    unit: fraction
+                    evidence: *a8
+                  - status: available
+                    value: 0.5
+                    unit: fraction
+                    evidence: *a8
+                  - status: available
+                    value: 0.5
+                    unit: fraction
+                    evidence: *a8
+                  - status: available
+                    value: 0.35
+                    unit: fraction
+                    evidence: *a8
+            - fields:
+                row: G
+                rates:
+                  - status: available
+                    value: 0.6
+                    unit: fraction
+                    evidence: *a8
+                  - status: available
+                    value: 0.58
+                    unit: fraction
+                    evidence: *a8
+                  - status: available
+                    value: 0.55
+                    unit: fraction
+                    evidence: *a8
+                  - status: available
+                    value: 0.55
+                    unit: fraction
+                    evidence: *a8
+                  - status: available
+                    value: 0.4
+                    unit: fraction
+                    evidence: *a8
+            - fields:
+                row: H
+                rates:
+                  - status: available
+                    value: 0.65
+                    unit: fraction
+                    evidence: *a8
+                  - status: available
+                    value: 0.63
+                    unit: fraction
+                    evidence: *a8
+                  - status: available
+                    value: 0.6
+                    unit: fraction
+                    evidence: &a9
+                      sources:
+                        - p4-w-or-care-2025
+                        - p4-w-or-care-tables
+                      vintage: "2025"
+                      basis: derived
+                      estimated: true
+                      derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
+                        statutory change identified. This is an explicit continuity estimate, not
+                        published2026 parameters.
+                  - status: available
+                    value: 0.6
+                    unit: fraction
+                    evidence: *a9
+                  - status: available
+                    value: 0.45
+                    unit: fraction
+                    evidence: *a9
+            - fields:
+                row: I
+                rates:
+                  - status: available
+                    value: 0.7
+                    unit: fraction
+                    evidence: *a9
+                  - status: available
+                    value: 0.68
+                    unit: fraction
+                    evidence: *a9
+                  - status: available
+                    value: 0.65
+                    unit: fraction
+                    evidence: *a9
+                  - status: available
+                    value: 0.65
+                    unit: fraction
+                    evidence: *a9
+                  - status: available
+                    value: 0.5
+                    unit: fraction
+                    evidence: *a9
+            - fields:
+                row: J
+                rates:
+                  - status: available
+                    value: 0.75
+                    unit: fraction
+                    evidence: *a9
+                  - status: available
+                    value: 0.73
+                    unit: fraction
+                    evidence: *a9
+                  - status: available
+                    value: 0.7
+                    unit: fraction
+                    evidence: *a9
+                  - status: available
+                    value: 0.7
+                    unit: fraction
+                    evidence: *a9
+                  - status: available
+                    value: 0.55
+                    unit: fraction
+                    evidence: *a9
+            - fields:
+                row: K
+                rates:
+                  - status: available
+                    value: 0.71
+                    unit: fraction
+                    evidence: *a9
+                  - status: available
+                    value: 0.69
+                    unit: fraction
+                    evidence: *a9
+                  - status: available
+                    value: 0.66
+                    unit: fraction
+                    evidence: *a9
+                  - status: available
+                    value: 0.66
+                    unit: fraction
+                    evidence: *a9
+                  - status: available
+                    value: 0.5
+                    unit: fraction
+                    evidence: *a9
+            - fields:
+                row: L
+                rates:
+                  - status: available
+                    value: 0.66
+                    unit: fraction
+                    evidence: *a9
+                  - status: available
+                    value: 0.64
+                    unit: fraction
+                    evidence: *a9
+                  - status: available
+                    value: 0.61
+                    unit: fraction
+                    evidence: &a10
+                      sources:
+                        - p4-w-or-care-2025
+                        - p4-w-or-care-tables
+                      vintage: "2025"
+                      basis: derived
+                      estimated: true
+                      derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
+                        statutory change identified. This is an explicit continuity estimate, not
+                        published2026 parameters.
+                  - status: available
+                    value: 0.61
+                    unit: fraction
+                    evidence: *a10
+                  - status: available
+                    value: 0.45
+                    unit: fraction
+                    evidence: *a10
+            - fields:
+                row: M
+                rates:
+                  - status: available
+                    value: 0.61
+                    unit: fraction
+                    evidence: *a10
+                  - status: available
+                    value: 0.59
+                    unit: fraction
+                    evidence: *a10
+                  - status: available
+                    value: 0.56
+                    unit: fraction
+                    evidence: *a10
+                  - status: available
+                    value: 0.56
+                    unit: fraction
+                    evidence: *a10
+                  - status: available
+                    value: 0.39
+                    unit: fraction
+                    evidence: *a10
+            - fields:
+                row: N
+                rates:
+                  - status: available
+                    value: 0.55
+                    unit: fraction
+                    evidence: *a10
+                  - status: available
+                    value: 0.53
+                    unit: fraction
+                    evidence: *a10
+                  - status: available
+                    value: 0.5
+                    unit: fraction
+                    evidence: *a10
+                  - status: available
+                    value: 0.5
+                    unit: fraction
+                    evidence: *a10
+                  - status: available
+                    value: 0.33
+                    unit: fraction
+                    evidence: *a10
+            - fields:
+                row: O
+                rates:
+                  - status: available
+                    value: 0.5
+                    unit: fraction
+                    evidence: *a10
+                  - status: available
+                    value: 0.48
+                    unit: fraction
+                    evidence: *a10
+                  - status: available
+                    value: 0.45
+                    unit: fraction
+                    evidence: *a10
+                  - status: available
+                    value: 0.45
+                    unit: fraction
+                    evidence: *a10
+                  - status: available
+                    value: 0.28
+                    unit: fraction
+                    evidence: *a10
+            - fields:
+                row: P
+                rates:
+                  - status: available
+                    value: 0.47
+                    unit: fraction
+                    evidence: *a10
+                  - status: available
+                    value: 0.45
+                    unit: fraction
+                    evidence: *a10
+                  - status: available
+                    value: 0.42
+                    unit: fraction
+                    evidence: &a11
+                      sources:
+                        - p4-w-or-care-2025
+                        - p4-w-or-care-tables
+                      vintage: "2025"
+                      basis: derived
+                      estimated: true
+                      derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
+                        statutory change identified. This is an explicit continuity estimate, not
+                        published2026 parameters.
+                  - status: available
+                    value: 0.42
+                    unit: fraction
+                    evidence: *a11
+                  - status: available
+                    value: 0.25
+                    unit: fraction
+                    evidence: *a11
+            - fields:
+                row: Q
+                rates:
+                  - status: available
+                    value: 0.45
+                    unit: fraction
+                    evidence: *a11
+                  - status: available
+                    value: 0.43
+                    unit: fraction
+                    evidence: *a11
+                  - status: available
+                    value: 0.4
+                    unit: fraction
+                    evidence: *a11
+                  - status: available
+                    value: 0.4
+                    unit: fraction
+                    evidence: *a11
+                  - status: available
+                    value: 0.22
+                    unit: fraction
+                    evidence: *a11
+            - fields:
+                row: R
+                rates:
+                  - status: available
+                    value: 0.4
+                    unit: fraction
+                    evidence: *a11
+                  - status: available
+                    value: 0.38
+                    unit: fraction
+                    evidence: *a11
+                  - status: available
+                    value: 0.35
+                    unit: fraction
+                    evidence: *a11
+                  - status: available
+                    value: 0.35
+                    unit: fraction
+                    evidence: *a11
+                  - status: available
+                    value: 0.2
+                    unit: fraction
+                    evidence: *a11
+            - fields:
+                row: S
+                rates:
+                  - status: available
+                    value: 0.35
+                    unit: fraction
+                    evidence: *a11
+                  - status: available
+                    value: 0.33
+                    unit: fraction
+                    evidence: *a11
+                  - status: available
+                    value: 0.3
+                    unit: fraction
+                    evidence: *a11
+                  - status: available
+                    value: 0.3
+                    unit: fraction
+                    evidence: *a11
+                  - status: available
+                    value: 0.15
+                    unit: fraction
+                    evidence: *a11
+            - fields:
+                row: T
+                rates:
+                  - status: available
+                    value: 0.3
+                    unit: fraction
+                    evidence: *a11
+                  - status: available
+                    value: 0.28
+                    unit: fraction
+                    evidence: *a11
+                  - status: available
+                    value: 0.25
+                    unit: fraction
+                    evidence: &a12
+                      sources:
+                        - p4-w-or-care-2025
+                        - p4-w-or-care-tables
+                      vintage: "2025"
+                      basis: derived
+                      estimated: true
+                      derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
+                        statutory change identified. This is an explicit continuity estimate, not
+                        published2026 parameters.
+                  - status: available
+                    value: 0.25
+                    unit: fraction
+                    evidence: *a12
+                  - status: available
+                    value: 0.1
+                    unit: fraction
+                    evidence: *a12
+            - fields:
+                row: U
+                rates:
+                  - status: available
+                    value: 0.2
+                    unit: fraction
+                    evidence: *a12
+                  - status: available
+                    value: 0.18
+                    unit: fraction
+                    evidence: *a12
+                  - status: available
+                    value: 0.15
+                    unit: fraction
+                    evidence: *a12
+                  - status: available
+                    value: 0.15
+                    unit: fraction
+                    evidence: *a12
+                  - status: available
+                    value: 0.05
+                    unit: fraction
+                    evidence: *a12
+            - fields:
+                row: V
+                rates:
+                  - status: available
+                    value: 0.1
+                    unit: fraction
+                    evidence: *a12
+                  - status: available
+                    value: 0.08
+                    unit: fraction
+                    evidence: *a12
+                  - status: available
+                    value: 0.05
+                    unit: fraction
+                    evidence: *a12
+                  - status: available
+                    value: 0.05
+                    unit: fraction
+                    evidence: *a12
+                  - status: available
+                    value: 0.05
+                    unit: fraction
+                    evidence: *a12
+            - fields:
+                row: W
+                rates:
+                  - status: available
+                    value: 0.06
+                    unit: fraction
+                    evidence: *a12
+                  - status: available
+                    value: 0.06
+                    unit: fraction
+                    evidence: *a12
+                  - status: available
+                    value: 0.04
+                    unit: fraction
+                    evidence: *a12
+                  - status: available
+                    value: 0.04
+                    unit: fraction
+                    evidence: *a12
+                  - status: available
+                    value: 0.04
+                    unit: fraction
+                    evidence: *a12
+            - fields:
+                row: X
+                rates:
+                  - status: available
+                    value: 0.04
+                    unit: fraction
+                    evidence: *a12
+                  - status: available
+                    value: 0.04
+                    unit: fraction
+                    evidence: *a12
+                  - status: available
+                    value: 0.04
+                    unit: fraction
+                    evidence: &a13
+                      sources:
+                        - p4-w-or-care-2025
+                        - p4-w-or-care-tables
+                      vintage: "2025"
+                      basis: derived
+                      estimated: true
+                      derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
+                        statutory change identified. This is an explicit continuity estimate, not
+                        published2026 parameters.
+                  - status: available
+                    value: 0.04
+                    unit: fraction
+                    evidence: *a13
+                  - status: available
+                    value: 0.04
+                    unit: fraction
+                    evidence: *a13
+            - fields:
+                row: Y
+                rates:
+                  - status: available
+                    value: 0
+                    unit: fraction
+                    evidence: *a13
+                  - status: available
+                    value: 0
+                    unit: fraction
+                    evidence: *a13
+                  - status: available
+                    value: 0
+                    unit: fraction
+                    evidence: *a13
+                  - status: available
+                    value: 0
+                    unit: fraction
+                    evidence: *a13
+                  - status: available
+                    value: 0
+                    unit: fraction
+                    evidence: *a13
+          age-group-upper-exclusive:
+            - status: available
+              value: 3
+              unit: years
+              evidence: *a13
+            - status: available
+              value: 6
+              unit: years
+              evidence: *a13
+            - status: available
+              value: 13
+              unit: years
+              evidence: *a13
+            - status: available
+              value: 18
+              unit: years
+              evidence: *a13
+          refundable: true
+          rule: "Resident: federalAGI(or greaterORAGI) atmost300%applicableFPL; annualexpensesnetexcludedbenefits
+            andearned-incomelimits; canincludejobsearch/school andimputedstudent/disabledincome.
+            ChooseA-XFPLintervalwithstrictlower/inclusiveupper; above300%Y0.
+            Percentagecolumns:youngestindividual ageJan1 under3,3–5,6–12,disabled13–17,disabled18+.
+            Householdsize>8uses8table. Fullmatrixretained; expenses/providersabsentatlaunch."
+      - id: or-severe-disability-credit-unmodelled
+        program: or-severe-disability-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a14
+          sources:
+            - p4-w-or-basic-facts
+            - p4-w-or-narrow-credits
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Final2026exemptioncredit263fromBasicFacts;
+            prior2025disabilityeligibility/100000AGIlimitscarriedestimatedpending2026OR17.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          per-qualified-person:
+            status: available
+            value: 263
+            unit: USD/year
+            evidence: *a14
+          agi-maximum:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: &a15
+              sources:
+                - p4-w-or-narrow-credits
+              vintage: "2025"
+              basis: derived
+              estimated: true
+              derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
+                statutory change identified. This is an explicit continuity estimate, not published2026
+                parameters.
+          refundable: false
+          rule: Additionaloneexemptionforpermanentlyseverelydisabledtaxpayer/spouse; medicalletterrequired;
+            canqualifyevenifdependentelsewhere.
+      - id: or-disabled-child-credit-unmodelled
+        program: or-disabled-child-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a14
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          per-qualified-person:
+            status: available
+            value: 263
+            unit: USD/year
+            evidence: *a14
+          agi-maximum:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a15
+          refundable: false
+          rule: Additionaloneexemptionforqualifyingdependentchildage21oryoungereligibleearlyintervention/specialeducation;
+            annualcertificationrequired.
+      - id: or-veterans-home-physician-credit-unmodelled
+        program: or-veterans-home-physician-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a15
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          per-eight-patients:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a15
+          annual-maximum:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a15
+          minimum-patients:
+            status: available
+            value: 8
+            unit: count
+            evidence: *a15
+          maximum-missed-visits:
+            status: available
+            value: 0.05
+            unit: fraction
+            evidence: *a15
+          refundable: false
+          rule: LicensedphysicianprovidesqualifyingOVHcare; certifiedletter; min(1000pereightresidents,5000); no carry.
+      - id: or-political-contribution-credit-unmodelled
+        program: or-political-contribution-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a15
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 50
+                unit: USD/year
+                evidence: *a15
+              head-of-household:
+                status: available
+                value: 50
+                unit: USD/year
+                evidence: *a15
+              married-filing-jointly:
+                status: available
+                value: 100
+                unit: USD/year
+                evidence: *a15
+          agi-maximum:
+            fields:
+              single:
+                status: available
+                value: 75000
+                unit: USD/year
+                evidence: *a15
+              head-of-household:
+                status: available
+                value: 75000
+                unit: USD/year
+                evidence: *a15
+              married-filing-jointly:
+                status: available
+                value: 150000
+                unit: USD/year
+                evidence: *a15
+          refundable: false
+          rule: QualifiedpoliticalcashgiftsnetFMVgoods/services; AGIatmostthreshold; no carry;
+            launchcharitablegiftinputdoesnotidentifyrecipient.
+      - id: or-cultural-trust-credit-unmodelled
+        program: or-cultural-trust-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a15
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 500
+                unit: USD/year
+                evidence: *a15
+              head-of-household:
+                status: available
+                value: 500
+                unit: USD/year
+                evidence: *a15
+              married-filing-jointly:
+                status: available
+                value: 1000
+                unit: USD/year
+                evidence: *a15
+          refundable: false
+          rule: OregonCulturalTrustcashgiftandmatchingqualifiedculturalcharitygift;
+            creditlimitedTrustgift,matchingcharitygift,andcap; no carryoritemizeddeductionforsamecreditedgift.
+      - id: or-rural-health-practitioner-credit-unmodelled
+        program: or-rural-health-practitioner-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a16
+          sources:
+            - p4-w-or-narrow-credits
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Carry final2025OR17 nonindexedtargeted-creditparameters to2026 pending2026instructions; no
+            changeidentified.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: Special disability, retirement-income, certification or occupation facts are not entered;
+            inventory only.
+          distance-miles-from:
+            - status: available
+              value: 10
+              unit: count
+              evidence: *a16
+            - status: available
+              value: 20
+              unit: count
+              evidence: *a16
+            - status: available
+              value: 50
+              unit: count
+              evidence: *a16
+          amounts:
+            - status: available
+              value: 3000
+              unit: USD/year
+              evidence: *a16
+            - status: available
+              value: 4000
+              unit: USD/year
+              evidence: *a16
+            - status: available
+              value: 5000
+              unit: USD/year
+              evidence: *a16
+          minimum-weekly-hours:
+            status: available
+            value: 20
+            unit: count
+            evidence: *a16
+          agi-maximum:
+            status: available
+            value: 300000
+            unit: USD/year
+            evidence: *a16
+          maximum-claim-years:
+            status: available
+            value: 10
+            unit: years
+            evidence: *a16
+          refundable: false
+          rule: OfficeofRuralHealthcertification annually;
+            qualifiedprofessionalpractice,ruraldistance,Medicare/medicalassistancepatientrequirements.
+            AGIexceptionforqualifyingobstetric/general-surgery/frontieremergencypractice.
+            Amountdistance10–<20,20–<50,50+miles; limitedliability, no carry.
+          distance-unit: miles
+      - id: or-rural-ems-credit-unmodelled
+        program: or-rural-ems-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence:
+          sources:
+            - p4-w-or-ems-2026
+            - p4-w-or-narrow-credits
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Published2026 maximum under HB3380; carry final2025 certification, liability limit and no-carry
+            procedure pending final2026 instructions. Entry remains disabled.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: Special disability, retirement-income, certification or occupation facts are not entered;
+            inventory only.
+          maximum:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-w-or-ems-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          refundable: false
+          rule: Volunteeremergencymedicalserviceproviderinqualifyingruralarea; OfficeofRuralHealthannualcertification.
+            For tax years beginning2026 use lesserof1000orremainingliability,no carry; HB3380 extends sunset
+            through2030.
+      - id: or-retirement-income-credit-unmodelled
+        program: or-retirement-income-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a17
+          sources:
+            - p4-w-or-narrow-credits
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: "Carry final2025 OR17 nonindexed retirement-credit parameters to2026 pending final2026
+            instructions. Retirement income is not entered at launch; retain parameters disabled under #425."
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          minimum-age:
+            status: available
+            value: 62
+            unit: years
+            evidence: *a17
+          credit-rate:
+            status: available
+            value: 0.09
+            unit: fraction
+            evidence: *a17
+          pension-cap-before-reductions:
+            fields:
+              single:
+                status: available
+                value: 7500
+                unit: USD/year
+                evidence: *a17
+              head-of-household:
+                status: available
+                value: 7500
+                unit: USD/year
+                evidence: *a17
+              married-filing-jointly:
+                status: available
+                value: 15000
+                unit: USD/year
+                evidence: *a17
+          household-income-reduction-base:
+            fields:
+              single:
+                status: available
+                value: 15000
+                unit: USD/year
+                evidence: *a17
+              head-of-household:
+                status: available
+                value: 15000
+                unit: USD/year
+                evidence: *a17
+              married-filing-jointly:
+                status: available
+                value: 30000
+                unit: USD/year
+                evidence: *a17
+          household-income-exclusive-ceiling:
+            fields:
+              single:
+                status: available
+                value: 22500
+                unit: USD/year
+                evidence: *a17
+              head-of-household:
+                status: available
+                value: 22500
+                unit: USD/year
+                evidence: *a17
+              married-filing-jointly:
+                status: available
+                value: 45000
+                unit: USD/year
+                evidence: *a17
+          social-security-exclusive-ceiling:
+            fields:
+              single:
+                status: available
+                value: 7500
+                unit: USD/year
+                evidence: *a17
+              head-of-household:
+                status: available
+                value: 7500
+                unit: USD/year
+                evidence: *a17
+              married-filing-jointly:
+                status: available
+                value: 15000
+                unit: USD/year
+                evidence: *a17
+          refundable: false
+          carryforward-years:
+            status: available
+            value: 0
+            unit: years
+            evidence: *a17
+          launch-assumption: Retirement, Social Security and other household benefit amounts are not entered. Inventory only.
+          rule: Eligible pension recipient must be62 or older at year end. Credit=9%×min(eligible Oregon-taxable pension
+            net of federal-pension subtraction, max(0,pension cap−both spouses Social Security/Tier1
+            RRB−max(0,household income−reduction base))). Apply filing-status caps and exclusive ceilings.
+            Household income follows OR17 taxable/nontaxable income definition; includes both spouses. Limit
+            to remaining tax; no refund/carry.
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: or-no-ordinary-housing-credit
+      program: verified-zero
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence: &a18
+        sources:
+          - p4-w-or-2025
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Ordinary under65 owner/renter has no specialdisability/veteran status. Senior/disabled
+          propertydeferral is a repayableloan, not reduction in lifetime tax, so no currenttaxcredit;
+          ACSownerproxy retains assessmentlimits.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a18
+        reason: No ordinary refundable renter/property credit identified; deferral not treated as tax forgiveness.
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

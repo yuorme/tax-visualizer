@@ -1,0 +1,1670 @@
+jurisdiction: US-WA
+name: Washington
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: wa-working-families-credit
+        program: wa-working-families-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a1
+          sources:
+            - p4-w-wa-wftc-eta
+            - p4-w-wa-wftc-law
+            - p4-w-wa-wftc-cpi
+            - p4-w-irs-2026-deductions
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Final tax2026 WFTC card unavailable. Project tax2025 [335,660,995,1330] by official Seattle CPI-W
+            series CWURS49DSA0 last complete twelve-month window Sep2024-Aug2025 / Sep2023-Aug2024 =
+            1.0260636392677709; each of six bimonthly observations equally weighted; October2025 missing due
+            federal shutdown. Nearest5 gives [345,675,1020,1365]; minimum50 remains50. Reduction rates
+            projected as maximum/2500 or5000, matching published2025 ETA method. This window substitution and
+            projections are estimates, not enacted2026 DOR amounts.
+        params:
+          refundable: true
+          qualifying-child-count-cap: { status: available, value: 3, unit: count, evidence: *a1 }
+          maximum-by-eitc-children:
+            - status: available
+              value: 345
+              unit: USD/year
+              evidence: *a1
+            - status: available
+              value: 675
+              unit: USD/year
+              evidence: *a1
+            - status: available
+              value: 1020
+              unit: USD/year
+              evidence: *a1
+            - status: available
+              value: 1365
+              unit: USD/year
+              evidence: *a1
+          minimum-positive-refund:
+            status: available
+            value: 50
+            unit: USD/year
+            evidence: *a1
+          federal-income-ceiling-single-hoh:
+            - status: available
+              value: 19540
+              unit: USD/year
+              evidence: &a2
+                sources:
+                  - p4-w-irs-2026-deductions
+                vintage: "2026"
+                basis: published
+                estimated: false
+            - status: available
+              value: 51593
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 58629
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 62974
+              unit: USD/year
+              evidence: *a2
+          federal-income-ceiling-joint:
+            - status: available
+              value: 26820
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 58863
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 65899
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 70244
+              unit: USD/year
+              evidence: *a2
+          phaseout-width-by-children:
+            - status: available
+              value: 2500
+              unit: USD/year
+              evidence: &a3
+                sources:
+                  - p4-w-wa-wftc-law
+                vintage: "2026"
+                basis: published
+                estimated: false
+            - status: available
+              value: 5000
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 5000
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 5000
+              unit: USD/year
+              evidence: *a3
+          phaseout-rate-by-children:
+            - status: available
+              value: 0.138
+              unit: fraction
+              evidence: *a1
+            - status: available
+              value: 0.135
+              unit: fraction
+              evidence: *a1
+            - status: available
+              value: 0.204
+              unit: fraction
+              evidence: *a1
+            - status: available
+              value: 0.273
+              unit: fraction
+              evidence: *a1
+          rule: Require federal EITC eligibility or notional ITIN eligibility, earned income and AGI below the
+            applicable 2026 federal ceiling; childless age25-64. Full-year resident assumed pays sales/use
+            tax. Maximum for EITC child count capped3; reduce by rate times earned income above ceiling minus
+            phaseout width, round reduction nearest dollar. Refund floor50 while positive/otherwise eligible;
+            at federal ceiling refund0. No federal EITC phase-in proportionality. Assume timely application.
+            2029 effective expanded eligibility is excluded.
+      - id: wa-dependent-care-income-credit-unmodelled
+        program: wa-dependent-care-income-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a4
+          sources:
+            - p4-w-wa-income
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: No state personal wage-income tax in2026, so no personal income-tax credit in this category.
+            Separate housing relief is retained in housingCredits; this entry does not declare municipal
+            property exemptions absent. No-income statutory continuation/default is estimated where the source
+            predates2026.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a4
+          rule: No state personal wage-income tax in2026, so no personal income-tax credit in this category. Separate
+            housing relief is retained in housingCredits; this entry does not declare municipal property
+            exemptions absent. No-income statutory continuation/default is estimated where the source
+            predates2026.
+      - id: wa-narrow-population-income-credit-unmodelled
+        program: wa-narrow-population-income-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a4
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a4
+          rule: No state personal wage-income tax in2026, so no personal income-tax credit in this category. Separate
+            housing relief is retained in housingCredits; this entry does not declare municipal property
+            exemptions absent. No-income statutory continuation/default is estimated where the source
+            predates2026.
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: wa-senior-property-exemption
+      program: wa-senior-property-exemption
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence:
+        sources:
+          - p4-w-wa-property
+          - p4-w-wa-property-law
+          - p4-w-wa-property-thresholds
+          - p4-w-population-west
+          - p4-w-wa-property-levy
+          - p4-w-wa-local-levies-all
+          - p4-w-wa-king-parks-ballot
+          - p4-w-wa-king-2026-levies
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: 2026 eligibility and thresholds; county population weights. Year-end age minus1 gives preceding
+          December31 age. County-average 2025 local rates carried without inflation; Mason2026 state Part1
+          .0015067096 and Part2 .0008119179 are statewide component proxies. Current gross cash wages proxy
+          prior-year disposable income; home value proxies frozen assessment. Actual bill override takes
+          precedence over ACS bill; no additional relief if override already includes it. Local averages and
+          state proxies are estimates; cap each county result at resolved bill before population weighting.
+      params:
+        owner-only: true
+        minimum-age:
+          status: available
+          value: 61
+          unit: years
+          evidence:
+            sources:
+              - p4-w-wa-property
+            vintage: "2026"
+            basis: published
+            estimated: false
+        county-weights-and-limits:
+          - fields:
+              county: county-001
+              weight:
+                status: available
+                value: 0.002685657578658721
+                unit: fraction
+                evidence: &a7
+                  sources:
+                    - p4-w-wa-property-thresholds
+                    - p4-w-wa-property-2026
+                    - p4-w-wa-property-levy
+                    - p4-w-population-west
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: County population weights and Mason2026 state Part1 .0015067096/Part2 .0008119179 proxies. All39
+                    county2025 local regular/excess rates are carried into2026; King parks2026 fully exempt
+                    rate is separated from the regular-rate proxy before partial relief. Current wages proxy
+                    prior disposable income; home value proxies frozen assessment. Cap county relief at
+                    resolved bill, then weight. Local averages, component decomposition, state rates and
+                    eligibility assumptions remain estimates.
+              income-thresholds:
+                - status: available
+                  value: 30300
+                  unit: USD/year
+                  evidence: &a5
+                    sources:
+                      - p4-w-wa-property-thresholds
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                - status: available
+                  value: 36000
+                  unit: USD/year
+                  evidence: *a5
+                - status: available
+                  value: 41000
+                  unit: USD/year
+                  evidence: *a5
+              local-regular-rate:
+                status: available
+                value: 0.00484
+                unit: fraction
+                evidence: &a6
+                  sources:
+                    - p4-w-wa-local-levies-all
+                  vintage: "2025"
+                  basis: derived
+                  estimated: true
+                  derivation: Carry DOR county-average 2025 Local Regular and Local Special levies per1000 value to2026, divided
+                    by1000; current-year local rates unavailable. These rounded county-average rates proxy
+                    each owner taxing district. Full local special/excess relief; regular relief applies only
+                    to statutory exempt value.
+              local-excess-rate:
+                status: available
+                value: 0.0027
+                unit: fraction
+                evidence: *a6
+          - fields:
+              county: county-003
+              weight:
+                status: available
+                value: 0.002817765734868804
+                unit: fraction
+                evidence: *a7
+              income-thresholds:
+                - status: available
+                  value: 30300
+                  unit: USD/year
+                  evidence: *a5
+                - status: available
+                  value: 36000
+                  unit: USD/year
+                  evidence: *a5
+                - status: available
+                  value: 42000
+                  unit: USD/year
+                  evidence: *a5
+              local-regular-rate:
+                status: available
+                value: 0.00413
+                unit: fraction
+                evidence: *a6
+              local-excess-rate:
+                status: available
+                value: 0.0038900000000000002
+                unit: fraction
+                evidence: *a6
+          - fields:
+              county: county-005
+              weight:
+                status: available
+                value: 0.027711716756113596
+                unit: fraction
+                evidence: *a7
+              income-thresholds:
+                - status: available
+                  value: 40000
+                  unit: USD/year
+                  evidence: *a5
+                - status: available
+                  value: 48000
+                  unit: USD/year
+                  evidence: *a5
+                - status: available
+                  value: 56000
+                  unit: USD/year
+                  evidence: *a5
+              local-regular-rate:
+                status: available
+                value: 0.00309
+                unit: fraction
+                evidence: *a6
+              local-excess-rate:
+                status: available
+                value: 0.00344
+                unit: fraction
+                evidence: *a6
+          - fields:
+              county: county-007
+              weight:
+                status: available
+                value: 0.010241319231797946
+                unit: fraction
+                evidence: *a7
+              income-thresholds:
+                - status: available
+                  value: 35000
+                  unit: USD/year
+                  evidence: *a5
+                - status: available
+                  value: 41000
+                  unit: USD/year
+                  evidence: *a5
+                - status: available
+                  value: 48000
+                  unit: USD/year
+                  evidence: *a5
+              local-regular-rate:
+                status: available
+                value: 0.00316
+                unit: fraction
+                evidence: *a6
+              local-excess-rate:
+                status: available
+                value: 0.00202
+                unit: fraction
+                evidence: *a6
+          - fields:
+              county: county-009
+              weight:
+                status: available
+                value: 0.009774003814513649
+                unit: fraction
+                evidence: *a7
+              income-thresholds:
+                - status: available
+                  value: 33000
+                  unit: USD/year
+                  evidence: *a5
+                - status: available
+                  value: 40000
+                  unit: USD/year
+                  evidence: *a5
+                - status: available
+                  value: 46000
+                  unit: USD/year
+                  evidence: *a5
+              local-regular-rate:
+                status: available
+                value: 0.00412
+                unit: fraction
+                evidence: *a6
+              local-excess-rate:
+                status: available
+                value: 0.00188
+                unit: fraction
+                evidence: *a6
+          - fields:
+              county: county-011
+              weight:
+                status: available
+                value: 0.06650639543458209
+                unit: fraction
+                evidence: *a7
+              income-thresholds:
+                - status: available
+                  value: 44000
+                  unit: USD/year
+                  evidence: *a5
+                - status: available
+                  value: 53000
+                  unit: USD/year
+                  evidence: *a5
+                - status: available
+                  value: 62000
+                  unit: USD/year
+                  evidence: *a5
+              local-regular-rate:
+                status: available
+                value: 0.00368
+                unit: fraction
+                evidence: *a6
+              local-excess-rate:
+                status: available
+                value: 0.0034300000000000003
+                unit: fraction
+                evidence: *a6
+          - fields:
+              county: county-013
+              weight:
+                status: available
+                value: 0.0005175590112260687
+                unit: fraction
+                evidence: *a7
+              income-thresholds:
+                - status: available
+                  value: 31000
+                  unit: USD/year
+                  evidence: *a5
+                - status: available
+                  value: 37000
+                  unit: USD/year
+                  evidence: *a5
+                - status: available
+                  value: 43000
+                  unit: USD/year
+                  evidence: &a8
+                    sources:
+                      - p4-w-wa-property-thresholds
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+              local-regular-rate:
+                status: available
+                value: 0.0068
+                unit: fraction
+                evidence: *a6
+              local-excess-rate:
+                status: available
+                value: 0.00309
+                unit: fraction
+                evidence: *a6
+          - fields:
+              county: county-015
+              weight:
+                status: available
+                value: 0.014358794253732649
+                unit: fraction
+                evidence: *a7
+              income-thresholds:
+                - status: available
+                  value: 39000
+                  unit: USD/year
+                  evidence: *a8
+                - status: available
+                  value: 46000
+                  unit: USD/year
+                  evidence: *a8
+                - status: available
+                  value: 54000
+                  unit: USD/year
+                  evidence: *a8
+              local-regular-rate:
+                status: available
+                value: 0.0035499999999999998
+                unit: fraction
+                evidence: *a6
+              local-excess-rate:
+                status: available
+                value: 0.00297
+                unit: fraction
+                evidence: *a6
+          - fields:
+              county: county-017
+              weight:
+                status: available
+                value: 0.0058083844309850495
+                unit: fraction
+                evidence: *a7
+              income-thresholds:
+                - status: available
+                  value: 33000
+                  unit: USD/year
+                  evidence: *a8
+                - status: available
+                  value: 40000
+                  unit: USD/year
+                  evidence: *a8
+                - status: available
+                  value: 46000
+                  unit: USD/year
+                  evidence: *a8
+              local-regular-rate:
+                status: available
+                value: 0.0033799999999999998
+                unit: fraction
+                evidence: *a6
+              local-excess-rate:
+                status: available
+                value: 0.00195
+                unit: fraction
+                evidence: *a6
+          - fields:
+              county: county-019
+              weight:
+                status: available
+                value: 0.0009395052130853316
+                unit: fraction
+                evidence: *a7
+              income-thresholds:
+                - status: available
+                  value: 30300
+                  unit: USD/year
+                  evidence: *a8
+                - status: available
+                  value: 35350
+                  unit: USD/year
+                  evidence: *a8
+                - status: available
+                  value: 40400
+                  unit: USD/year
+                  evidence: *a8
+              local-regular-rate:
+                status: available
+                value: 0.00449
+                unit: fraction
+                evidence: *a6
+              local-excess-rate:
+                status: available
+                value: 0.00134
+                unit: fraction
+                evidence: *a6
+          - fields:
+              county: county-021
+              weight:
+                status: available
+                value: 0.012824864829734208
+                unit: fraction
+                evidence: *a7
+              income-thresholds:
+                - status: available
+                  value: 43000
+                  unit: USD/year
+                  evidence: *a8
+                - status: available
+                  value: 52000
+                  unit: USD/year
+                  evidence: *a8
+                - status: available
+                  value: 61000
+                  unit: USD/year
+                  evidence: *a8
+              local-regular-rate:
+                status: available
+                value: 0.0022400000000000002
+                unit: fraction
+                evidence: &a9
+                  sources:
+                    - p4-w-wa-local-levies-all
+                  vintage: "2025"
+                  basis: derived
+                  estimated: true
+                  derivation: Carry DOR county-average 2025 Local Regular and Local Special levies per1000 value to2026, divided
+                    by1000; current-year local rates unavailable. These rounded county-average rates proxy
+                    each owner taxing district. Full local special/excess relief; regular relief applies only
+                    to statutory exempt value.
+              local-excess-rate:
+                status: available
+                value: 0.00372
+                unit: fraction
+                evidence: *a9
+          - fields:
+              county: county-023
+              weight:
+                status: available
+                value: 0.00030196149990876163
+                unit: fraction
+                evidence: *a7
+              income-thresholds:
+                - status: available
+                  value: 34000
+                  unit: USD/year
+                  evidence: *a8
+                - status: available
+                  value: 40000
+                  unit: USD/year
+                  evidence: *a8
+                - status: available
+                  value: 47000
+                  unit: USD/year
+                  evidence: *a8
+              local-regular-rate:
+                status: available
+                value: 0.00529
+                unit: fraction
+                evidence: *a9
+              local-excess-rate:
+                status: available
+                value: 0.00297
+                unit: fraction
+                evidence: *a9
+          - fields:
+              county: county-025
+              weight:
+                status: available
+                value: 0.01321419019075068
+                unit: fraction
+                evidence: *a7
+              income-thresholds:
+                - status: available
+                  value: 33000
+                  unit: USD/year
+                  evidence: *a8
+                - status: available
+                  value: 40000
+                  unit: USD/year
+                  evidence: *a8
+                - status: available
+                  value: 46000
+                  unit: USD/year
+                  evidence: *a8
+              local-regular-rate:
+                status: available
+                value: 0.00421
+                unit: fraction
+                evidence: *a9
+              local-excess-rate:
+                status: available
+                value: 0.0023599999999999997
+                unit: fraction
+                evidence: *a9
+          - fields:
+              county: county-027
+              weight:
+                status: available
+                value: 0.009766754738770807
+                unit: fraction
+                evidence: *a7
+              income-thresholds:
+                - status: available
+                  value: 30300
+                  unit: USD/year
+                  evidence: *a8
+                - status: available
+                  value: 35350
+                  unit: USD/year
+                  evidence: &a10
+                    sources:
+                      - p4-w-wa-property-thresholds
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                - status: available
+                  value: 40400
+                  unit: USD/year
+                  evidence: *a10
+              local-regular-rate:
+                status: available
+                value: 0.00408
+                unit: fraction
+                evidence: *a9
+              local-excess-rate:
+                status: available
+                value: 0.00219
+                unit: fraction
+                evidence: *a9
+          - fields:
+              county: county-029
+              weight:
+                status: available
+                value: 0.01070576001559801
+                unit: fraction
+                evidence: *a7
+              income-thresholds:
+                - status: available
+                  value: 39000
+                  unit: USD/year
+                  evidence: *a10
+                - status: available
+                  value: 46000
+                  unit: USD/year
+                  evidence: *a10
+                - status: available
+                  value: 54000
+                  unit: USD/year
+                  evidence: *a10
+              local-regular-rate:
+                status: available
+                value: 0.00332
+                unit: fraction
+                evidence: *a9
+              local-excess-rate:
+                status: available
+                value: 0.00184
+                unit: fraction
+                evidence: *a9
+          - fields:
+              county: county-031
+              weight:
+                status: available
+                value: 0.004245708672144302
+                unit: fraction
+                evidence: *a7
+              income-thresholds:
+                - status: available
+                  value: 32000
+                  unit: USD/year
+                  evidence: *a10
+                - status: available
+                  value: 39000
+                  unit: USD/year
+                  evidence: *a10
+                - status: available
+                  value: 45000
+                  unit: USD/year
+                  evidence: *a10
+              local-regular-rate:
+                status: available
+                value: 0.00429
+                unit: fraction
+                evidence: *a9
+              local-excess-rate:
+                status: available
+                value: 0.0015300000000000001
+                unit: fraction
+                evidence: *a9
+          - fields:
+              county: county-033
+              weight:
+                status: available
+                value: 0.29308000729906936
+                unit: fraction
+                evidence: *a7
+              income-thresholds:
+                - status: available
+                  value: 60000
+                  unit: USD/year
+                  evidence: *a10
+                - status: available
+                  value: 72000
+                  unit: USD/year
+                  evidence: *a10
+                - status: available
+                  value: 84000
+                  unit: USD/year
+                  evidence: *a10
+              local-regular-rate:
+                status: available
+                value: 0.00415
+                unit: fraction
+                evidence: *a9
+              local-excess-rate:
+                status: available
+                value: 0.00254
+                unit: fraction
+                evidence: *a9
+              local-fully-exempt-regular-rate:
+                status: available
+                value: 0.0002329
+                unit: fraction
+                evidence:
+                  sources:
+                    - p4-w-wa-king-parks-ballot
+                    - p4-w-wa-king-2026-levies
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+          - fields:
+              county: county-035
+              weight:
+                status: available
+                value: 0.035417234302626416
+                unit: fraction
+                evidence: *a7
+              income-thresholds:
+                - status: available
+                  value: 46000
+                  unit: USD/year
+                  evidence: *a10
+                - status: available
+                  value: 56000
+                  unit: USD/year
+                  evidence: *a10
+                - status: available
+                  value: 65000
+                  unit: USD/year
+                  evidence: *a10
+              local-regular-rate:
+                status: available
+                value: 0.0037099999999999998
+                unit: fraction
+                evidence: *a9
+              local-excess-rate:
+                status: available
+                value: 0.00244
+                unit: fraction
+                evidence: *a9
+          - fields:
+              county: county-037
+              weight:
+                status: available
+                value: 0.006099597301344079
+                unit: fraction
+                evidence: *a7
+              income-thresholds:
+                - status: available
+                  value: 31000
+                  unit: USD/year
+                  evidence: *a10
+                - status: available
+                  value: 37000
+                  unit: USD/year
+                  evidence: *a10
+                - status: available
+                  value: 43000
+                  unit: USD/year
+                  evidence: *a10
+              local-regular-rate:
+                status: available
+                value: 0.00294
+                unit: fraction
+                evidence: *a9
+              local-excess-rate:
+                status: available
+                value: 0.00176
+                unit: fraction
+                evidence: *a9
+          - fields:
+              county: county-039
+              weight:
+                status: available
+                value: 0.0030409872741225495
+                unit: fraction
+                evidence: *a7
+              income-thresholds:
+                - status: available
+                  value: 33000
+                  unit: USD/year
+                  evidence: *a10
+                - status: available
+                  value: 40000
+                  unit: USD/year
+                  evidence: *a10
+                - status: available
+                  value: 47000
+                  unit: USD/year
+                  evidence: *a10
+              local-regular-rate:
+                status: available
+                value: 0.00429
+                unit: fraction
+                evidence: *a9
+              local-excess-rate:
+                status: available
+                value: 0.00177
+                unit: fraction
+                evidence: *a9
+          - fields:
+              county: county-041
+              weight:
+                status: available
+                value: 0.011006346690796923
+                unit: fraction
+                evidence: &a13
+                  sources:
+                    - p4-w-wa-property-thresholds
+                    - p4-w-wa-property-2026
+                    - p4-w-wa-property-levy
+                    - p4-w-population-west
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: County population weights and Mason2026 state Part1 .0015067096/Part2 .0008119179 proxies. All39
+                    county2025 local regular/excess rates are carried into2026; King parks2026 fully exempt
+                    rate is separated from the regular-rate proxy before partial relief. Current wages proxy
+                    prior disposable income; home value proxies frozen assessment. Cap county relief at
+                    resolved bill, then weight. Local averages, component decomposition, state rates and
+                    eligibility assumptions remain estimates.
+              income-thresholds:
+                - status: available
+                  value: 34000
+                  unit: USD/year
+                  evidence: &a11
+                    sources:
+                      - p4-w-wa-property-thresholds
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                - status: available
+                  value: 41000
+                  unit: USD/year
+                  evidence: *a11
+                - status: available
+                  value: 48000
+                  unit: USD/year
+                  evidence: *a11
+              local-regular-rate:
+                status: available
+                value: 0.00377
+                unit: fraction
+                evidence: &a12
+                  sources:
+                    - p4-w-wa-local-levies-all
+                  vintage: "2025"
+                  basis: derived
+                  estimated: true
+                  derivation: Carry DOR county-average 2025 Local Regular and Local Special levies per1000 value to2026, divided
+                    by1000; current-year local rates unavailable. These rounded county-average rates proxy
+                    each owner taxing district. Full local special/excess relief; regular relief applies only
+                    to statutory exempt value.
+              local-excess-rate:
+                status: available
+                value: 0.00189
+                unit: fraction
+                evidence: *a12
+          - fields:
+              county: county-043
+              weight:
+                status: available
+                value: 0.0014975590612196945
+                unit: fraction
+                evidence: *a13
+              income-thresholds:
+                - status: available
+                  value: 35000
+                  unit: USD/year
+                  evidence: *a11
+                - status: available
+                  value: 41000
+                  unit: USD/year
+                  evidence: *a11
+                - status: available
+                  value: 48000
+                  unit: USD/year
+                  evidence: *a11
+              local-regular-rate:
+                status: available
+                value: 0.00412
+                unit: fraction
+                evidence: *a12
+              local-excess-rate:
+                status: available
+                value: 0.0028799999999999997
+                unit: fraction
+                evidence: *a12
+          - fields:
+              county: county-045
+              weight:
+                status: available
+                value: 0.008894490952403569
+                unit: fraction
+                evidence: *a13
+              income-thresholds:
+                - status: available
+                  value: 39000
+                  unit: USD/year
+                  evidence: *a11
+                - status: available
+                  value: 47000
+                  unit: USD/year
+                  evidence: *a11
+                - status: available
+                  value: 55000
+                  unit: USD/year
+                  evidence: *a11
+              local-regular-rate:
+                status: available
+                value: 0.00372
+                unit: fraction
+                evidence: *a12
+              local-excess-rate:
+                status: available
+                value: 0.00199
+                unit: fraction
+                evidence: *a12
+          - fields:
+              county: county-047
+              weight:
+                status: available
+                value: 0.005653029238772056
+                unit: fraction
+                evidence: *a13
+              income-thresholds:
+                - status: available
+                  value: 30300
+                  unit: USD/year
+                  evidence: *a11
+                - status: available
+                  value: 35350
+                  unit: USD/year
+                  evidence: *a11
+                - status: available
+                  value: 41000
+                  unit: USD/year
+                  evidence: *a11
+              local-regular-rate:
+                status: available
+                value: 0.0033599999999999997
+                unit: fraction
+                evidence: *a12
+              local-excess-rate:
+                status: available
+                value: 0.0024300000000000003
+                unit: fraction
+                evidence: *a12
+          - fields:
+              county: county-049
+              weight:
+                status: available
+                value: 0.0030442368598003755
+                unit: fraction
+                evidence: *a13
+              income-thresholds:
+                - status: available
+                  value: 31000
+                  unit: USD/year
+                  evidence: *a11
+                - status: available
+                  value: 37000
+                  unit: USD/year
+                  evidence: *a11
+                - status: available
+                  value: 43000
+                  unit: USD/year
+                  evidence: *a11
+              local-regular-rate:
+                status: available
+                value: 0.0036
+                unit: fraction
+                evidence: *a12
+              local-excess-rate:
+                status: available
+                value: 0.0014
+                unit: fraction
+                evidence: *a12
+          - fields:
+              county: county-051
+              weight:
+                status: available
+                value: 0.0018068946209358306
+                unit: fraction
+                evidence: *a13
+              income-thresholds:
+                - status: available
+                  value: 30300
+                  unit: USD/year
+                  evidence: *a11
+                - status: available
+                  value: 35350
+                  unit: USD/year
+                  evidence: *a11
+                - status: available
+                  value: 40400
+                  unit: USD/year
+                  evidence: *a11
+              local-regular-rate:
+                status: available
+                value: 0.00379
+                unit: fraction
+                evidence: *a12
+              local-excess-rate:
+                status: available
+                value: 0.00165
+                unit: fraction
+                evidence: *a12
+          - fields:
+              county: county-053
+              weight:
+                status: available
+                value: 0.11827092045764165
+                unit: fraction
+                evidence: *a13
+              income-thresholds:
+                - status: available
+                  value: 46000
+                  unit: USD/year
+                  evidence: *a11
+                - status: available
+                  value: 55000
+                  unit: USD/year
+                  evidence: *a11
+                - status: available
+                  value: 64000
+                  unit: USD/year
+                  evidence: &a14
+                    sources:
+                      - p4-w-wa-property-thresholds
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+              local-regular-rate:
+                status: available
+                value: 0.0039900000000000005
+                unit: fraction
+                evidence: *a12
+              local-excess-rate:
+                status: available
+                value: 0.00375
+                unit: fraction
+                evidence: *a12
+          - fields:
+              county: county-055
+              weight:
+                status: available
+                value: 0.002321828966806732
+                unit: fraction
+                evidence: *a13
+              income-thresholds:
+                - status: available
+                  value: 35000
+                  unit: USD/year
+                  evidence: *a14
+                - status: available
+                  value: 42000
+                  unit: USD/year
+                  evidence: *a14
+                - status: available
+                  value: 49000
+                  unit: USD/year
+                  evidence: *a14
+              local-regular-rate:
+                status: available
+                value: 0.00283
+                unit: fraction
+                evidence: *a12
+              local-excess-rate:
+                status: available
+                value: 0.0007700000000000001
+                unit: fraction
+                evidence: *a12
+          - fields:
+              county: county-057
+              weight:
+                status: available
+                value: 0.016619755981112407
+                unit: fraction
+                evidence: *a13
+              income-thresholds:
+                - status: available
+                  value: 34000
+                  unit: USD/year
+                  evidence: *a14
+                - status: available
+                  value: 41000
+                  unit: USD/year
+                  evidence: *a14
+                - status: available
+                  value: 48000
+                  unit: USD/year
+                  evidence: *a14
+              local-regular-rate:
+                status: available
+                value: 0.00346
+                unit: fraction
+                evidence: *a12
+              local-excess-rate:
+                status: available
+                value: 0.00299
+                unit: fraction
+                evidence: *a12
+          - fields:
+              county: county-059
+              weight:
+                status: available
+                value: 0.001583423113553022
+                unit: fraction
+                evidence: *a13
+              income-thresholds:
+                - status: available
+                  value: 42000
+                  unit: USD/year
+                  evidence: *a14
+                - status: available
+                  value: 50000
+                  unit: USD/year
+                  evidence: *a14
+                - status: available
+                  value: 58000
+                  unit: USD/year
+                  evidence: *a14
+              local-regular-rate:
+                status: available
+                value: 0.00393
+                unit: fraction
+                evidence: *a12
+              local-excess-rate:
+                status: available
+                value: 0.00199
+                unit: fraction
+                evidence: *a12
+          - fields:
+              county: county-061
+              weight:
+                status: available
+                value: 0.10881812568897466
+                unit: fraction
+                evidence: *a13
+              income-thresholds:
+                - status: available
+                  value: 54000
+                  unit: USD/year
+                  evidence: *a14
+                - status: available
+                  value: 64000
+                  unit: USD/year
+                  evidence: *a14
+                - status: available
+                  value: 75000
+                  unit: USD/year
+                  evidence: *a14
+              local-regular-rate:
+                status: available
+                value: 0.00298
+                unit: fraction
+                evidence: &a15
+                  sources:
+                    - p4-w-wa-local-levies-all
+                  vintage: "2025"
+                  basis: derived
+                  estimated: true
+                  derivation: Carry DOR county-average 2025 Local Regular and Local Special levies per1000 value to2026, divided
+                    by1000; current-year local rates unavailable. These rounded county-average rates proxy
+                    each owner taxing district. Full local special/excess relief; regular relief applies only
+                    to statutory exempt value.
+              local-excess-rate:
+                status: available
+                value: 0.00299
+                unit: fraction
+                evidence: *a15
+          - fields:
+              county: county-063
+              weight:
+                status: available
+                value: 0.06978410252692782
+                unit: fraction
+                evidence: *a13
+              income-thresholds:
+                - status: available
+                  value: 36000
+                  unit: USD/year
+                  evidence: *a14
+                - status: available
+                  value: 43000
+                  unit: USD/year
+                  evidence: *a14
+                - status: available
+                  value: 50000
+                  unit: USD/year
+                  evidence: *a14
+              local-regular-rate:
+                status: available
+                value: 0.0034
+                unit: fraction
+                evidence: *a15
+              local-excess-rate:
+                status: available
+                value: 0.0041600000000000005
+                unit: fraction
+                evidence: *a15
+          - fields:
+              county: county-065
+              weight:
+                status: available
+                value: 0.006207708517164062
+                unit: fraction
+                evidence: *a13
+              income-thresholds:
+                - status: available
+                  value: 32000
+                  unit: USD/year
+                  evidence: *a14
+                - status: available
+                  value: 38000
+                  unit: USD/year
+                  evidence: *a14
+                - status: available
+                  value: 45000
+                  unit: USD/year
+                  evidence: *a14
+              local-regular-rate:
+                status: available
+                value: 0.0035099999999999997
+                unit: fraction
+                evidence: *a15
+              local-excess-rate:
+                status: available
+                value: 0.00183
+                unit: fraction
+                evidence: *a15
+          - fields:
+              county: county-067
+              weight:
+                status: available
+                value: 0.03802777645850154
+                unit: fraction
+                evidence: *a13
+              income-thresholds:
+                - status: available
+                  value: 42000
+                  unit: USD/year
+                  evidence: *a14
+                - status: available
+                  value: 51000
+                  unit: USD/year
+                  evidence: &a16
+                    sources:
+                      - p4-w-wa-property-thresholds
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                - status: available
+                  value: 59000
+                  unit: USD/year
+                  evidence: *a16
+              local-regular-rate:
+                status: available
+                value: 0.00328
+                unit: fraction
+                evidence: *a15
+              local-excess-rate:
+                status: available
+                value: 0.00435
+                unit: fraction
+                evidence: *a15
+          - fields:
+              county: county-069
+              weight:
+                status: available
+                value: 0.000609047346463326
+                unit: fraction
+                evidence: *a13
+              income-thresholds:
+                - status: available
+                  value: 34000
+                  unit: USD/year
+                  evidence: *a16
+                - status: available
+                  value: 41000
+                  unit: USD/year
+                  evidence: *a16
+                - status: available
+                  value: 48000
+                  unit: USD/year
+                  evidence: *a16
+              local-regular-rate:
+                status: available
+                value: 0.0025
+                unit: fraction
+                evidence: *a15
+              local-excess-rate:
+                status: available
+                value: 0.00125
+                unit: fraction
+                evidence: *a15
+          - fields:
+              county: county-071
+              weight:
+                status: available
+                value: 0.007794131248265846
+                unit: fraction
+                evidence: *a13
+              income-thresholds:
+                - status: available
+                  value: 34000
+                  unit: USD/year
+                  evidence: *a16
+                - status: available
+                  value: 40000
+                  unit: USD/year
+                  evidence: *a16
+                - status: available
+                  value: 47000
+                  unit: USD/year
+                  evidence: *a16
+              local-regular-rate:
+                status: available
+                value: 0.00398
+                unit: fraction
+                evidence: *a15
+              local-excess-rate:
+                status: available
+                value: 0.00366
+                unit: fraction
+                evidence: *a15
+          - fields:
+              county: county-073
+              weight:
+                status: available
+                value: 0.029545232982794694
+                unit: fraction
+                evidence: *a13
+              income-thresholds:
+                - status: available
+                  value: 37000
+                  unit: USD/year
+                  evidence: *a16
+                - status: available
+                  value: 44000
+                  unit: USD/year
+                  evidence: *a16
+                - status: available
+                  value: 52000
+                  unit: USD/year
+                  evidence: *a16
+              local-regular-rate:
+                status: available
+                value: 0.0030800000000000003
+                unit: fraction
+                evidence: *a15
+              local-excess-rate:
+                status: available
+                value: 0.00265
+                unit: fraction
+                evidence: *a15
+          - fields:
+              county: county-075
+              weight:
+                status: available
+                value: 0.006063226938565333
+                unit: fraction
+                evidence: *a13
+              income-thresholds:
+                - status: available
+                  value: 30300
+                  unit: USD/year
+                  evidence: *a16
+                - status: available
+                  value: 35350
+                  unit: USD/year
+                  evidence: *a16
+                - status: available
+                  value: 40400
+                  unit: USD/year
+                  evidence: *a16
+              local-regular-rate:
+                status: available
+                value: 0.00479
+                unit: fraction
+                evidence: *a15
+              local-excess-rate:
+                status: available
+                value: 0.00463
+                unit: fraction
+                evidence: *a15
+          - fields:
+              county: county-077
+              weight:
+                status: available
+                value: 0.03239399476566738
+                unit: fraction
+                evidence: *a13
+              income-thresholds:
+                - status: available
+                  value: 33000
+                  unit: USD/year
+                  evidence: *a16
+                - status: available
+                  value: 39000
+                  unit: USD/year
+                  evidence: *a16
+                - status: available
+                  value: 45000
+                  unit: USD/year
+                  evidence: *a16
+              local-regular-rate:
+                status: available
+                value: 0.00354
+                unit: fraction
+                evidence: *a15
+              local-excess-rate:
+                status: available
+                value: 0.00312
+                unit: fraction
+                evidence: *a15
+        state-part1-rate-proxy:
+          status: available
+          value: 0.0015067096
+          unit: fraction
+          evidence: *a13
+        state-part2-rate-proxy:
+          status: available
+          value: 0.0008119179
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-wa-property-thresholds
+              - p4-w-wa-property-2026
+              - p4-w-wa-property-levy
+              - p4-w-population-west
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: County population weights and Mason2026 state Part1 .0015067096/Part2 .0008119179 proxies. All39
+              county2025 local regular/excess rates are carried into2026; King parks2026 fully exempt rate is
+              separated from the regular-rate proxy before partial relief. Current wages proxy prior
+              disposable income; home value proxies frozen assessment. Cap county relief at resolved bill,
+              then weight. Local averages, component decomposition, state rates and eligibility assumptions
+              remain estimates.
+        lowest-tier-exempt-fraction:
+          status: available
+          value: 0.6
+          unit: fraction
+          evidence: &a17
+            sources:
+              - p4-w-wa-property-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        lowest-tier-minimum-exempt-value:
+          status: available
+          value: 60000
+          unit: USD
+          evidence: *a17
+        middle-tier-exempt-fraction:
+          status: available
+          value: 0.35
+          unit: fraction
+          evidence: *a17
+        middle-tier-minimum-exempt-value:
+          status: available
+          value: 50000
+          unit: USD
+          evidence: *a17
+        middle-tier-maximum-exempt-value:
+          status: available
+          value: 70000
+          unit: USD
+          evidence: *a17
+        rule: "Owner must be61+ on preceding December31: subtract1 from entered tax-year-end integer age. For each
+          county income<=IT3 exempt local excess, state Part2 and fully exempt regular levies on whole home
+          value. Fully exempt regular rate=county local-fully-exempt-regular-rate, default0; the King parks
+          component is included in the carried regular aggregate proxy, not added to it. Remainder=max(0,local
+          regular-fully exempt regular). If income<=IT1 additionally exempt state Part1 AND remainder on
+          min(value,max(60000,.6×value)); else if income<=IT2 use min(value,70000,max(50000,.35×value));
+          otherwise partial exempt value0. Refund=(Part2+local excess+fully exempt
+          regular)×value+(Part1+remainder)×partial exempt value. Cap by resolved actual-or-default bill in
+          each county, then population weight. If actual bill already includes relief do not subtract it
+          again. Assume no disability/veteran/surviving-spouse eligibility. Repayable deferrals and2027
+          changes excluded. King regular-rate decomposition is estimated because the aggregate is carried
+          from2025; the fully exempt parks rate is published2026."
+        age-reference: preceding-december-31
+        year-end-age-offset:
+          status: available
+          value: 1
+          unit: years
+          evidence:
+            sources:
+              - p4-w-wa-property
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Contract supplies integer age at tax-year end. Subtract1 for preceding December31 age; a person
+              age61 at2026 year-end first qualifies by age in2027.
+        refundable: true
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

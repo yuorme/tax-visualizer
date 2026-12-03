@@ -1,0 +1,639 @@
+jurisdiction: US-MT
+name: Montana
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: mt-earned-income-credit
+        program: mt-earned-income-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a1
+          sources:
+            - p4-w-mt-rate
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          fraction-of-federal-eitc:
+            status: available
+            value: 0.2
+            unit: fraction
+            evidence: *a1
+          refundable: true
+          eligibility: Full-year resident, allowable federal earned income credit; same ordinary wage facts.
+      - id: ordinary-wage-coverage-assumptions
+        program: ordinary-wage-coverage-assumptions
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence:
+          sources:
+            - p4-w-mt-2025
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Common-case scope per orchestrator #425: No adoption, specially designated donation,
+            business/trades, endowment, historic-property or public-land credit; no general child credit in
+            ordinary inventory."
+        params:
+          model-enabled: false
+          assumptions: No adoption, specially designated donation, business/trades, endowment, historic-property or
+            public-land credit; no general child credit in ordinary inventory.
+          inventory-note: "Dependent-care and narrow-population parameters are retained in separately flagged
+            not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
+            assumption does not erase the inventory."
+      - id: mt-dependent-care-credit-unmodelled
+        program: mt-dependent-care-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a2
+          sources:
+            - p4-w-mt-guide
+            - p4-w-mt-2025
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: 2026Publication1 currentcreditinventory contains no active individual
+            dependent-carecredit.2025Form2 explicitly
+            repealsDependentCareAssistanceCreditfrom2022,allowingfiveyearcarry; continuityestimate for
+            legacy2021balance in2026.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          new-credit:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          legacy-carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a2
+          last-new-credit-year:
+            status: available
+            value: 2021
+            unit: count
+            evidence: *a2
+          rule: No current individual paid-carecredit. RepealedDependentCareAssistance legacybalancemaycarryup
+            tofiveyears; no priorbalanceinput atlaunch.
+      - id: mt-adoption-credit-unmodelled
+        program: mt-adoption-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a3
+          sources:
+            - p4-w-mt-adoption
+            - p4-w-mt-guide
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          foster-care-adoption:
+            status: available
+            value: 7500
+            unit: USD/year
+            evidence: *a3
+          other-adoption:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a3
+          child-age-exclusive:
+            status: available
+            value: 18
+            unit: years
+            evidence: *a3
+          refundable: true
+          credits-per-child:
+            status: available
+            value: 1
+            unit: count
+            evidence: *a3
+          rule: "15-30-2321, enacted through2031: resident,
+            adoptionfinalduringtaxyear;7500Montanafostercarecustodyatadoption,otherwise5000. Child under18
+            orpersonincapableofselfcare; onecreditperchild."
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: mt-elderly-homeowner-renter-credit
+      program: mt-elderly-homeowner-renter-credit
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence: &a4
+        sources:
+          - p4-w-mt-2025
+          - p4-w-mt-2ec
+          - p4-w-mt-elder-credit
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: "Carry nonindexed final 2025 Schedule 2EC formula and tables into 2026; current state page
+          confirms age 62, income <45000, maximum1150. Contract has no prior refund receipts or unrelated
+          co-resident income: assume tax-unit household only; proxy prior-year federal/state refundable income
+          credits by current modeled amounts, prior housing credit/other assistance zero. Qualifying rent uses
+          common rent proxy, ordinary taxable rental and no third-party subsidy assumed."
+      params:
+        minimum-age:
+          status: available
+          value: 62
+          unit: years
+          evidence: *a4
+        gross-household-income-limit-exclusive:
+          status: available
+          value: 45000
+          unit: USD/year
+          evidence: *a4
+        income-definition: Federal wages plus current modeled refundable federal/state income credits as proxy for
+          prior cash receipts; no losses, no outside household members, no prior housing refund or other
+          assistance.
+        income-exclusion:
+          status: available
+          value: 12600
+          unit: USD/year
+          evidence: *a4
+        income-reduction-bands:
+          - fields:
+              through:
+                status: available
+                value: 1999
+                unit: USD/year
+                evidence: *a4
+              rate:
+                status: available
+                value: 0
+                unit: fraction
+                evidence: *a4
+          - fields:
+              through:
+                status: available
+                value: 2999
+                unit: USD/year
+                evidence: *a4
+              rate:
+                status: available
+                value: 0.006
+                unit: fraction
+                evidence: *a4
+          - fields:
+              through:
+                status: available
+                value: 3999
+                unit: USD/year
+                evidence: *a4
+              rate:
+                status: available
+                value: 0.016
+                unit: fraction
+                evidence: *a4
+          - fields:
+              through:
+                status: available
+                value: 4999
+                unit: USD/year
+                evidence: *a4
+              rate:
+                status: available
+                value: 0.024
+                unit: fraction
+                evidence: *a4
+          - fields:
+              through:
+                status: available
+                value: 5999
+                unit: USD/year
+                evidence: *a4
+              rate:
+                status: available
+                value: 0.028
+                unit: fraction
+                evidence: *a4
+          - fields:
+              through:
+                status: available
+                value: 6999
+                unit: USD/year
+                evidence: *a4
+              rate:
+                status: available
+                value: 0.032
+                unit: fraction
+                evidence: *a4
+          - fields:
+              through:
+                status: available
+                value: 7999
+                unit: USD/year
+                evidence: *a4
+              rate:
+                status: available
+                value: 0.035
+                unit: fraction
+                evidence: *a4
+          - fields:
+              through:
+                status: available
+                value: 8999
+                unit: USD/year
+                evidence: *a4
+              rate:
+                status: available
+                value: 0.039
+                unit: fraction
+                evidence: *a4
+          - fields:
+              through:
+                status: available
+                value: 9999
+                unit: USD/year
+                evidence: &a5
+                  sources:
+                    - p4-w-mt-2025
+                    - p4-w-mt-2ec
+                    - p4-w-mt-elder-credit
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: "Carry nonindexed final 2025 Schedule 2EC formula and tables into 2026; current state page
+                    confirms age 62, income <45000, maximum1150. Contract has no prior refund receipts or
+                    unrelated co-resident income: assume tax-unit household only; proxy prior-year
+                    federal/state refundable income credits by current modeled amounts, prior housing
+                    credit/other assistance zero. Qualifying rent uses common rent proxy, ordinary taxable
+                    rental and no third-party subsidy assumed."
+              rate:
+                status: available
+                value: 0.042
+                unit: fraction
+                evidence: *a5
+          - fields:
+              through:
+                status: available
+                value: 10999
+                unit: USD/year
+                evidence: *a5
+              rate:
+                status: available
+                value: 0.045
+                unit: fraction
+                evidence: *a5
+          - fields:
+              through:
+                status: available
+                value: 11999
+                unit: USD/year
+                evidence: *a5
+              rate:
+                status: available
+                value: 0.048
+                unit: fraction
+                evidence: *a5
+        income-reduction-top-rate:
+          status: available
+          value: 0.05
+          unit: fraction
+          evidence: *a5
+        rent-equivalent-fraction:
+          status: available
+          value: 0.15
+          unit: fraction
+          evidence: *a5
+        maximum-credit:
+          status: available
+          value: 1150
+          unit: USD/year
+          evidence: *a5
+        credit-multiplier-bands:
+          - fields:
+              through:
+                status: available
+                value: 34999
+                unit: USD/year
+                evidence: *a5
+              rate:
+                status: available
+                value: 1
+                unit: fraction
+                evidence: *a5
+          - fields:
+              through:
+                status: available
+                value: 37500
+                unit: USD/year
+                evidence: *a5
+              rate:
+                status: available
+                value: 0.4
+                unit: fraction
+                evidence: *a5
+          - fields:
+              through:
+                status: available
+                value: 40000
+                unit: USD/year
+                evidence: *a5
+              rate:
+                status: available
+                value: 0.3
+                unit: fraction
+                evidence: *a5
+          - fields:
+              through:
+                status: available
+                value: 42500
+                unit: USD/year
+                evidence: *a5
+              rate:
+                status: available
+                value: 0.2
+                unit: fraction
+                evidence: *a5
+          - fields:
+              through:
+                status: available
+                value: 44999
+                unit: USD/year
+                evidence: *a5
+              rate:
+                status: available
+                value: 0.1
+                unit: fraction
+                evidence: *a5
+        refundable: true
+        calculation: N=max(0,gross household income-12600); reduction=N×band rate. Allowable tax is owner property tax
+          on primary residence/one acre OR .15×qualifying out-of-pocket rent. Credit=min(1150,max(0,allowable
+          tax-reduction))×gross-household-income multiplier. One claimant per household. Assume nine-month
+          residency/six-month housing tests met.
+        minimum-housing-months:
+          status: available
+          value: 6
+          unit: months
+          evidence: *a4
+    - id: mt-property-tax-assistance
+      program: mt-property-tax-assistance
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence: &a6
+        sources:
+          - p4-w-mt-ptap-2026
+          - p4-w-mt-ptap-cap
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Retained official web-indexed 2026 PTAP edition, because live filename now serves 2027. 2024 FAGI
+          is not an input; use current federal AGI as a steady-wage proxy. Assume timely enrollment, primary
+          owned home occupied full year, no prior relief already included unless actual-bill flag says so.
+          Apply rate reduction to first418000 value share of common effective owner tax; estimated because
+          parcel millage and assessment details are absent.
+      params:
+        minimum-owner-occupancy:
+          status: available
+          value: 7
+          unit: months
+          evidence: *a6
+        value-limit:
+          status: available
+          value: 418000
+          unit: USD
+          evidence: *a6
+        single-income-bands:
+          - fields:
+              through:
+                status: available
+                value: 14286
+                unit: USD/year
+                evidence: *a6
+              rate:
+                status: available
+                value: 0.8
+                unit: fraction
+                evidence: *a6
+          - fields:
+              through:
+                status: available
+                value: 19532
+                unit: USD/year
+                evidence: *a6
+              rate:
+                status: available
+                value: 0.5
+                unit: fraction
+                evidence: *a6
+          - fields:
+              through:
+                status: available
+                value: 29037
+                unit: USD/year
+                evidence: *a6
+              rate:
+                status: available
+                value: 0.3
+                unit: fraction
+                evidence: *a6
+        joint-hoh-income-bands:
+          - fields:
+              through:
+                status: available
+                value: 19249
+                unit: USD/year
+                evidence: *a6
+              rate:
+                status: available
+                value: 0.8
+                unit: fraction
+                evidence: *a6
+          - fields:
+              through:
+                status: available
+                value: 29085
+                unit: USD/year
+                evidence: *a6
+              rate:
+                status: available
+                value: 0.5
+                unit: fraction
+                evidence: *a6
+          - fields:
+              through:
+                status: available
+                value: 38917
+                unit: USD/year
+                evidence: *a6
+              rate:
+                status: available
+                value: 0.3
+                unit: fraction
+                evidence: *a6
+        income-definition: 2024 FAGI excluding income/capital losses, proxied by current federal wage AGI.
+        calculation: "Owner only: reduction fraction for income band × min(1,418000/common home value) × estimated
+          owner tax. No duplicate relief when actual bill says already included. Net owner tax feeds other
+          credit/deduction paths."
+        refundable: true
+        effective-rate-rounding-increment:
+          status: available
+          value: 0.0001
+          unit: fraction
+          evidence: &a7
+            sources:
+              - p6cw-mt-etr-2026
+              - p6cw-mt-homestead-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        taxable-value-tiers:
+          - fields:
+              from:
+                status: available
+                value: 0
+                unit: USD
+                evidence: *a7
+              rate:
+                status: available
+                value: 0.0076
+                unit: fraction
+                evidence: *a7
+          - fields:
+              from:
+                status: available
+                value: 378000
+                unit: USD
+                evidence: *a7
+              rate:
+                status: available
+                value: 0.009
+                unit: fraction
+                evidence: *a7
+          - fields:
+              from:
+                status: available
+                value: 756000
+                unit: USD
+                evidence: *a7
+              rate:
+                status: available
+                value: 0.011
+                unit: fraction
+                evidence: *a7
+          - fields:
+              from:
+                status: available
+                value: 1512000
+                unit: USD
+                evidence: *a7
+              rate:
+                status: available
+                value: 0.019
+                unit: fraction
+                evidence: *a7
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture
