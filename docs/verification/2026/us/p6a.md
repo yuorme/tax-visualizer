@@ -194,7 +194,7 @@ $60,000 − $500 = $59,500. With no other deductions the respective taxable inco
 $100,000, $99,998 and $40,500 for each ceiling case. Targeted tests cover both passes and both federal
 elections, including missing required data. Line-46 presence tests cover $99,999/$100,000/$100,001:
 only the last reports the zero line. Deduction/taxable amounts are unchanged by this reporting fix.
-The universal blank-through boundary uses the existing sourced single-status first-phase start.
+That round used only the universal blank-through boundary; #472 below adds Worksheet 3's status boundary.
 
 NY rounding control: $440,734 AGI and $50,000 deductions ($30,000 line-5 tax plus $20,000 property tax)
 give a rounded line-40 reduction of 3% × $100,034 = $3,001. Line 40 is $46,999. The line-41 ratio
@@ -269,7 +269,7 @@ These are selected independent expectations, not engine snapshots.
 | Independent CA/NY versus matched DC elections | Both CA/NY election directions; NY current charitable allowance under either federal election; DC matched cases and rejected illegal pairs |
 | Medical and gift boundaries, payroll-paid premiums | CA/NY medical floors; CA gift cap; NY current floor/cash ceiling in ordinary and high-income paths; pre-tax versus after-tax premiums |
 | CA itemized reduction | Single threshold at/above, head/joint above, subject cap and protected medical, half-dollar rounding |
-| NY IT-196 order and limits | Lines 40/41 proration including a result-changing fourth-decimal ratio; charitable allowance before both branches, including exactly $1 million; line-46 omissions through $100,000 and above $1 million |
+| NY IT-196 order and limits | Lines 40/41 proration including a result-changing fourth-decimal ratio; charitable allowance before both branches, including exactly $1 million; line-46 omissions through $100,000, below each Worksheet 3 threshold and above $1 million |
 | DC Calculation F | Existing thresholds and property/medical cases; federal §68 negative unprotected balances, with/without protected medical in joint and split goldens |
 | DC Calculation J | Both spouses' exclusions, both directions of wage reconciliation, per-candidate asymmetric and zero taxable floors, combined itemized deduction |
 | Regional filing/allocation API | Test-only KY fixed deductions and AR AGI-prorated deductions, including fractional-share rounding; two groups each, no companion; direct illegal shares rejected |
@@ -287,3 +287,63 @@ typecheck and scoped Biome checks pass. The golden audit compares old cases agai
 exactly the two newly verified NY corrections, and confirms all old inputs and unrelated expectations
 are unchanged. The AR whole-percent mutation is caught. Full `npm run check` runs after this note;
 the result is recorded in the PR. Earlier browser checks required macOS Mach-port sandbox escalation.
+
+## Issue #472: federal AMT handoff and NY Worksheet 3 reporting
+
+P6a now forwards P5's `alternativeMinimumTax`, `additionalLines.alternativeMinimumTaxableIncome`,
+`additionalLines.amtExemption` and `additionalLines.tentativeMinimumTax` under the four `federal*` keys
+listed in #472. `makeBase` selects the named preliminary/final federal result once and forwards its values
+without rounding. Four targeted tests each cover explicit zero and a distinct fractional sentinel in both
+passes, through the direct calculator and candidate API. Sentinels test the interface, not statutory amounts.
+No amounts, rates, thresholds, data files or federal calculations change.
+
+The end-to-end golden loads the existing P6a Northeast and P6b stage projections with the production loader,
+combines CT's base and schedule datasets in memory, and runs P5 → P6a → P6b. No federal return line or state
+base is supplied to the schedule by the test. Both projections retain their original sources and estimates.
+
+Independent federal calculation: head-of-household wages and AGI are $240,000, with $50,000 estimated
+income-tax payments and no other deductions. [IRS Rev. Proc. 2025-32][p472-irs], §4.01 and §4.10, supplies
+the 2026 ordinary brackets and $90,100 AMT exemption. The existing 2026 $40,400 SALT cap is unreduced
+at this income ([IRS Publication 505][p472-salt]), so taxable income is $199,600. The ordinary bracket pieces are
+$1,770 + $5,970 + $8,415 + $22,536 = $38,691. [IRC §55][p472-amt] applies 26% below the post-exemption
+rate boundary: AMTI is $240,000 because SALT is disallowed, and tentative minimum tax is
+($240,000 − $90,100) × 26% = $38,974. Federal AMT is therefore $283. The golden independently asserts
+all four forwarded figures and the federal regular tax.
+
+CT's [2026 estimated-payment instructions][p472-ct-es], Tax Calculation Schedule and Tables A–D, give no
+remaining head-of-household exemption at this income. P6a therefore yields $240,000 taxable income.
+Regular schedule tax is $7,600 + 6% × ($240,000 − $160,000) = $12,400. The maximum rate addback is $400;
+Table D recapture at exactly $240,000 is $360, yielding $13,160 regular tax. With no CT AMTI modifications,
+[CT-6251][p472-ct-amt], lines 12–21, uses the federal tentative amount: min(19% × $38,974,
+5.5% × $240,000) = min($7,405.06, $13,200), rounded to $7,405. Additional CT AMT is $0, leaving total
+$13,160. Positive federal AMT exercises CT's filing gate and both forwarded AMTI/TMT inputs; the CT
+tentative line is asserted even though additional CT tax is zero. The CT AMT rule remains the existing
+estimated carry-forward from 2025, rather than a newly verified final 2026 form.
+
+NY's [IT-196 instructions][p472-ny], line 46 and Worksheet 3 lines 2–3, leave line 46 blank through
+$100,000 for every status and also strictly below $150,000 head-of-household / $200,000 joint. Equality
+at the latter two thresholds continues the worksheet and reports zero. The earlier universal-only rule
+wrongly emitted zero at $149,999/$199,999; only presence changes, not deduction or taxable income.
+The existing data supplies every threshold. The single-status $100,000 equality remains blank under the
+universal instruction, as the existing targeted test asserts.
+
+Eight new NY goldens use only $20,000 property tax: below, at, $1 above and $5 above each status threshold.
+Line 40 has no reduction and line 41 has no income-tax deduction, so line 45 is $20,000. Below/at/$1 above,
+the deduction is $20,000: at $1 above, 1/50,000 rounds to 0.0000. At $5 above, the ratio is 0.0001 and the
+rounded quarter of line 45 is $5,000, giving line 46 round($0.50) = $1 and deduction $19,999.
+Subtract these deductions from AGI for each taxable expectation; both passes are tested.
+
+`followup-golden.json` adds nine independent cases: CT one case/14 base-and-schedule expectations and
+NY eight cases/24 expectations, including absent-line sentinels. Existing golden files, inputs and
+expectations are unchanged. The CT case maps to all four forwarding paths and the P6b handoff; the NY
+cases map to both status boundaries, equality, and the first result-changing ratio step. The unchanged
+single-status and high-income tests preserve the other omission paths. Against the original producer, the
+four forwarding tests and both below-threshold NY tests fail; restored implementation passes all 123 P6a
+tests. Full validation is reported in the PR.
+
+[p472-irs]: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+[p472-salt]: https://www.irs.gov/publications/p505
+[p472-amt]: https://uscode.house.gov/us/usc/119-134/t26/s55/
+[p472-ct-es]: https://portal.ct.gov/-/media/drs/forms/2025/income/ct1040es-flat0126.pdf
+[p472-ct-amt]: https://portal.ct.gov/-/media/drs/forms/2025/income/ct-6251_1225.pdf
+[p472-ny]: https://www.tax.ny.gov/forms/current-forms/it/it196i.htm

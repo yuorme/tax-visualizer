@@ -1,0 +1,146 @@
+# P6b schedule projection; unused contract fields unavailable. See imports.json.
+jurisdiction: US-LA
+name: Louisiana
+year: 2026
+incomeTax:
+  base: &a3
+    status: missing
+    reason: Outside this P6b schedule fixture
+  schedule:
+    status: available
+    programs:
+      - id: la-schedule
+        program: us-marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a1
+          sources:
+            - p4-sc-la-reform
+          vintage: "2025"
+          basis: published
+          estimated: false
+        params:
+          top-rate-percent:
+            status: available
+            value: 3
+            unit: percent
+            evidence: *a1
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 3
+                  unit: percent
+                  evidence: *a1
+          rounding: nearest-whole-dollar
+          federal-return-required-for-tax: true
+          independent-under65-wages-only-filing-threshold:
+            fields:
+              single:
+                status: available
+                value: 16100
+                unit: USD/year
+                evidence: &a2
+                  sources:
+                    - p4-sc-irs-inflation-2026
+                    - p4-sc-irs-filing-chart-a
+                    - p4-sc-la-filing-law
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: "Under65 independent wage-only mandatory federal filing approximation: basic federal standard
+                    deduction for single/HOH/joint; MFS $5 filing trigger. Other federal filing triggers must
+                    be evaluated by federal filing requirement rule, not this common-case approximation."
+              head-of-household:
+                status: available
+                value: 24150
+                unit: USD/year
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 32200
+                unit: USD/year
+                evidence: *a2
+              married-filing-separately:
+                status: available
+                value: 5
+                unit: USD/year
+                evidence: *a2
+          filing-requirement-evidence: RS47:101(A)(1); use federal mandatory filing test, not voluntary filing or
+            federal tax liability; if not required set state tax zero BEFORE refundable credits
+          filing-gate-evidence:
+            fields:
+              sources: p4-sc-la-filing-law
+              apply-before-refundable-credits: true
+  credits: *a3
+  federalSubtraction: *a3
+employeePayroll: *a3
+housingCredits:
+  status: missing
+  reason: Outside this P6b schedule fixture
+localIncome: *a3
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6b schedule fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6b schedule fixture

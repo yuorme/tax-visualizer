@@ -1,0 +1,721 @@
+{
+  "year": 2026,
+  "method": "Independent publisher rows and worksheet calculations documented in p6b.md. Isolated stage vectors are explicitly identified; no engine output captured.",
+  "cases": [
+    {
+      "id": "ar-first-published-band-94701",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 94701,
+      "expected": {
+        "scheduleTax": 3426,
+        "recapture": -290,
+        "surcharges": 0,
+        "taxBeforeCredits": 3136
+      },
+      "calculation": "2026 AR1000ES page3:94701.00–94800.99 fixed3136; retained bracket adjustment290",
+      "election": "itemized"
+    },
+    {
+      "id": "ar-first-published-band-94800",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 94800,
+      "expected": {
+        "scheduleTax": 3426,
+        "recapture": -290,
+        "surcharges": 0,
+        "taxBeforeCredits": 3136
+      },
+      "calculation": "2026 AR1000ES page3:94701.00–94800.99 fixed3136; retained bracket adjustment290",
+      "election": "itemized"
+    },
+    {
+      "id": "ar-first-published-band-94800.99",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 94800.99,
+      "expected": {
+        "scheduleTax": 3426,
+        "recapture": -290,
+        "surcharges": 0,
+        "taxBeforeCredits": 3136
+      },
+      "calculation": "2026 AR1000ES page3:94701.00–94800.99 fixed3136; retained bracket adjustment290",
+      "election": "itemized"
+    },
+    {
+      "id": "ar-last-published-band",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 97600.99,
+      "expected": {
+        "scheduleTax": 3529,
+        "recapture": -10,
+        "surcharges": 0,
+        "taxBeforeCredits": 3519
+      },
+      "calculation": "2026 AR1000ES page3:97501.00–97600.99 fixed3519; retained bracket adjustment10",
+      "election": "itemized"
+    },
+    {
+      "id": "ar-itemized-low-income",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 12144,
+      "expected": {
+        "scheduleTax": 141,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 141
+      },
+      "calculation": "Itemized election: ordinary12100–12199 midpoint12150;5600×.02+950×.03=140.50→141. The AGI14644 low-income table29 does not apply.",
+      "agi": 14644,
+      "election": "itemized"
+    },
+    {
+      "id": "wi-table-single",
+      "jurisdiction": "US-WI",
+      "taxableIncome": 1000,
+      "expected": {
+        "scheduleTax": 37,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 37
+      },
+      "calculation": "Published2026 Form1 table:1000≤income<1100 gives37",
+      "filingStatus": "single"
+    },
+    {
+      "id": "wi-table-head-of-household",
+      "jurisdiction": "US-WI",
+      "taxableIncome": 1000,
+      "expected": {
+        "scheduleTax": 37,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 37
+      },
+      "calculation": "Published2026 Form1 table:1000≤income<1100 gives37",
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "wi-table-married-filing-jointly",
+      "jurisdiction": "US-WI",
+      "taxableIncome": 1000,
+      "expected": {
+        "scheduleTax": 37,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 37
+      },
+      "calculation": "Published2026 Form1 table:1000≤income<1100 gives37",
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "wi-table-married-filing-separately",
+      "jurisdiction": "US-WI",
+      "taxableIncome": 1000,
+      "expected": {
+        "scheduleTax": 37,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 37
+      },
+      "calculation": "Published2026 Form1 table:1000≤income<1100 gives37",
+      "filingStatus": "married-filing-separately"
+    },
+    {
+      "id": "wi-smith",
+      "jurisdiction": "US-WI",
+      "taxableIncome": 28653,
+      "expected": {
+        "taxBeforeCredits": 1079
+      },
+      "calculation": "Published2026 Form1 Smith example:28600–28700 joint cell1079",
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "wi-cutoff-99999",
+      "jurisdiction": "US-WI",
+      "taxableIncome": 99999,
+      "expected": {
+        "taxBeforeCredits": 4694
+      },
+      "calculation": "Published last single table cell99900–100000:4694"
+    },
+    {
+      "id": "wi-cutoff-100000",
+      "jurisdiction": "US-WI",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 4696.46
+      },
+      "calculation": "Independent continuous schedule sum above inclusive100000 cutoff"
+    },
+    {
+      "id": "wi-cutoff-100001",
+      "jurisdiction": "US-WI",
+      "taxableIncome": 100001,
+      "expected": {
+        "taxBeforeCredits": 4696.513
+      },
+      "calculation": "Independent continuous schedule sum above inclusive100000 cutoff"
+    },
+    {
+      "id": "mn-table-single",
+      "jurisdiction": "US-MN",
+      "taxableIncome": 51300,
+      "expected": {
+        "scheduleTax": 3009,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 3009
+      },
+      "calculation": "Published final-draft2026 M1 table:51300≤income<51400; direct status column",
+      "filingStatus": "single"
+    },
+    {
+      "id": "mn-table-head-of-household",
+      "jurisdiction": "US-MN",
+      "taxableIncome": 51300,
+      "expected": {
+        "scheduleTax": 2897,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 2897
+      },
+      "calculation": "Published final-draft2026 M1 table:51300≤income<51400; direct status column",
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "mn-table-married-filing-jointly",
+      "jurisdiction": "US-MN",
+      "taxableIncome": 51300,
+      "expected": {
+        "scheduleTax": 2786,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 2786
+      },
+      "calculation": "Published final-draft2026 M1 table:51300≤income<51400; direct status column",
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "mn-table-married-filing-separately",
+      "jurisdiction": "US-MN",
+      "taxableIncome": 51300,
+      "expected": {
+        "scheduleTax": 3139,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 3139
+      },
+      "calculation": "Published final-draft2026 M1 table:51300≤income<51400; direct status column",
+      "filingStatus": "married-filing-separately"
+    },
+    {
+      "id": "mn-cutoff-89999",
+      "jurisdiction": "US-MN",
+      "taxableIncome": 89999,
+      "expected": {
+        "taxBeforeCredits": 5634
+      },
+      "calculation": "Published last single table cell89900–90000:5634"
+    },
+    {
+      "id": "mn-cutoff-90000",
+      "jurisdiction": "US-MN",
+      "taxableIncome": 90000,
+      "expected": {
+        "taxBeforeCredits": 5637.005
+      },
+      "calculation": "Independent continuous schedule sum at/above90000 cutoff, preserving supplied marginal schedule precision"
+    },
+    {
+      "id": "mn-cutoff-90001",
+      "jurisdiction": "US-MN",
+      "taxableIncome": 90001,
+      "expected": {
+        "taxBeforeCredits": 5637.073
+      },
+      "calculation": "Independent continuous schedule sum at/above90000 cutoff, preserving supplied marginal schedule precision"
+    },
+    {
+      "id": "ca-table-married-filing-jointly",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 45700,
+      "expected": {
+        "scheduleTax": 685,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 685
+      },
+      "calculation": "FTB2026 table45651–45750: joint/HOH685, versus single1227",
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "ca-table-head-of-household",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 45700,
+      "expected": {
+        "scheduleTax": 685,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 685
+      },
+      "calculation": "FTB2026 table45651–45750: joint/HOH685, versus single1227",
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "hi-table-married-filing-jointly",
+      "jurisdiction": "US-HI",
+      "taxableIncome": 50000,
+      "expected": {
+        "scheduleTax": 1856,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 1856
+      },
+      "calculation": "Published Hawaii N11 table50000–50050:joint1856/HOH2243, versus single2693",
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "hi-table-head-of-household",
+      "jurisdiction": "US-HI",
+      "taxableIncome": 50000,
+      "expected": {
+        "scheduleTax": 2243,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 2243
+      },
+      "calculation": "Published Hawaii N11 table50000–50050:joint1856/HOH2243, versus single2693",
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "md-resident-cell",
+      "jurisdiction": "US-MD",
+      "taxableIncome": 50000,
+      "expected": {
+        "scheduleTax": 2324,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 2324
+      },
+      "calculation": "Direct pinned resident table:MD50000–50050 gives2324;SC50000–50100 gives1642"
+    },
+    {
+      "id": "sc-resident-cell",
+      "jurisdiction": "US-SC",
+      "taxableIncome": 50000,
+      "expected": {
+        "scheduleTax": 1642,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 1642
+      },
+      "calculation": "Direct pinned resident table:MD50000–50050 gives2324;SC50000–50100 gives1642"
+    },
+    {
+      "id": "wv-resident-cell",
+      "jurisdiction": "US-WV",
+      "taxableIncome": 50000,
+      "expected": {
+        "scheduleTax": 1530,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 1530
+      },
+      "calculation": "Projected2026 WV table50000–50050:211+421.50+474+10025×.0422=1529.555→1530; retain collector estimated flag."
+    },
+    {
+      "id": "ca-itemized-positive-amt",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 130000,
+      "expected": {
+        "scheduleTax": 8408,
+        "recapture": 0,
+        "surcharges": 1679,
+        "taxBeforeCredits": 10087
+      },
+      "calculation": "AGI240000−110000 property deduction=130000 taxable; ScheduleP adds110000 back, AMTI240000; exemption95902;7%×144098=10086.86→10087; regular8408; additional1679.",
+      "agi": 240000,
+      "election": "itemized",
+      "ownerTax": 110000,
+      "returnLines": {
+        "medicalDeduction": 0,
+        "itemizedReduction": 0
+      },
+      "expectedLines": {
+        "ca-alternative-minimum-tax-income": 240000,
+        "ca-alternative-minimum-tax-exemption": 95902,
+        "ca-alternative-minimum-tax-tentative": 10087,
+        "creditsCannotOffsetSurcharges": 1679
+      }
+    },
+    {
+      "id": "ca-itemized-medical-and-limit",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 178353,
+      "expected": {
+        "scheduleTax": 12904,
+        "recapture": 0,
+        "surcharges": 648,
+        "taxBeforeCredits": 13552
+      },
+      "calculation": "AGI300000; raw itemized124000(medical10000+property106000+charity8000); P6a limit round((300000−260778)×.06)=2353; deduction121647 gives taxable178353. AMTI178353+106000+min(10000,7500)−2353=289500;7%×(289500−95902)=13551.86→13552; regular12904; additional648.",
+      "agi": 300000,
+      "election": "itemized",
+      "ownerTax": 106000,
+      "returnLines": {
+        "medicalDeduction": 10000,
+        "itemizedReduction": 2353
+      },
+      "expectedLines": {
+        "ca-alternative-minimum-tax-income": 289500
+      }
+    },
+    {
+      "id": "co-full-standard-zero-amt",
+      "jurisdiction": "US-CO",
+      "taxableIncome": 125000,
+      "expected": {
+        "scheduleTax": 5500,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 5500
+      },
+      "calculation": "141100 wages−16100 standard=125000 taxable; AMTI141100−federal exemption90100=51000;3.47% gives1769.70→1770, below5500.",
+      "agi": 141100,
+      "returnLines": {
+        "federalAlternativeMinimumTaxableIncome": 141100,
+        "federalAmtExemption": 90100
+      },
+      "expectedLines": {
+        "co-alternative-minimum-tax-income": 51000,
+        "co-alternative-minimum-tax-tentative": 1770
+      }
+    },
+    {
+      "id": "co-worksheet-positive",
+      "jurisdiction": "US-CO",
+      "taxableIncome": 10000,
+      "expected": {
+        "scheduleTax": 440,
+        "recapture": 0,
+        "surcharges": 1330,
+        "taxBeforeCredits": 1770
+      },
+      "calculation": "Isolated DR0104AMT line-vector test: forwardedAMTI141100, exemption90100;51000×.0347→1770 minus440 regular gives1330. Tests the stage comparison, not an integrated P6a wage return. Regular tax below 50000 is provisional pending the resident table; the published 2025 table gives 438, rather than the retained formula 440, at 10000.",
+      "agi": 141100,
+      "returnLines": {
+        "federalAlternativeMinimumTaxableIncome": 141100,
+        "federalAmtExemption": 90100
+      },
+      "expectedLines": {
+        "creditsCannotOffsetSurcharges": 0
+      }
+    },
+    {
+      "id": "co-state-addition-excludes-income-tax",
+      "jurisdiction": "US-CO",
+      "taxableIncome": 10000,
+      "expected": {
+        "scheduleTax": 440,
+        "surcharges": 1312,
+        "taxBeforeCredits": 1752
+      },
+      "calculation": "Isolated worksheet:141100−90100+1000−500 state-tax addback−1000 subtraction=50500;×.0347=1752.35→1752;less440=1312. Regular tax below 50000 is provisional pending the resident table; the published 2025 table gives 438, rather than the retained formula 440, at 10000.",
+      "agi": 141100,
+      "additions": 1000,
+      "subtractions": 1000,
+      "federalElection": "itemized-income-tax",
+      "returnLines": {
+        "federalAlternativeMinimumTaxableIncome": 141100,
+        "federalAmtExemption": 90100,
+        "stateIncomeTaxAddback": 500
+      },
+      "expectedLines": {
+        "creditsCannotOffsetSurcharges": 0
+      }
+    },
+    {
+      "id": "ct-full-zero-federal-amt",
+      "jurisdiction": "US-CT",
+      "taxableIncome": 13000,
+      "expected": {
+        "scheduleTax": 335,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 335
+      },
+      "calculation": "CT6251 filing gate: explicit zero federalAMT means no Connecticut AMT; initial335.",
+      "returnLines": {
+        "federalAlternativeMinimumTax": 0
+      }
+    },
+    {
+      "id": "ct-full-federal-amt-but-state-zero",
+      "jurisdiction": "US-CT",
+      "taxableIncome": 240000,
+      "expected": {
+        "scheduleTax": 12400,
+        "recapture": 760,
+        "surcharges": 0,
+        "taxBeforeCredits": 13160
+      },
+      "calculation": "HOH CT table:7600+80000×.06=12400; capped addback400 plus recapture360 gives13160. Forwarded P5 HOH federalAMT283/TMT38974 givesCT tentative7405, below regular13160.",
+      "filingStatus": "head-of-household",
+      "returnLines": {
+        "federalAlternativeMinimumTax": 283,
+        "federalAlternativeMinimumTaxableIncome": 240000,
+        "federalTentativeMinimumTax": 38974
+      }
+    },
+    {
+      "id": "ct-worksheet-share-branch",
+      "jurisdiction": "US-CT",
+      "taxableIncome": 13000,
+      "expected": {
+        "scheduleTax": 335,
+        "recapture": 0,
+        "surcharges": 7070,
+        "taxBeforeCredits": 7405
+      },
+      "calculation": "Isolated CT6251 vector:fedTMT38974×.19=7405.06 <240000×.055=13200;round7405−335=7070.",
+      "returnLines": {
+        "federalAlternativeMinimumTax": 283,
+        "federalAlternativeMinimumTaxableIncome": 240000,
+        "federalTentativeMinimumTax": 38974
+      },
+      "expectedLines": {
+        "creditsCannotOffsetSurcharges": 0
+      }
+    },
+    {
+      "id": "ct-worksheet-cap-branch",
+      "jurisdiction": "US-CT",
+      "taxableIncome": 13000,
+      "expected": {
+        "scheduleTax": 335,
+        "recapture": 0,
+        "surcharges": 5165,
+        "taxBeforeCredits": 5500
+      },
+      "calculation": "Isolated CT6251 vector:100000×.055=5500 <40000×.19=7600;5500−335=5165.",
+      "returnLines": {
+        "federalAlternativeMinimumTax": 1000,
+        "federalAlternativeMinimumTaxableIncome": 100000,
+        "federalTentativeMinimumTax": 40000
+      },
+      "expectedLines": {
+        "creditsCannotOffsetSurcharges": 0
+      }
+    },
+    {
+      "id": "id-filing-single--1",
+      "jurisdiction": "US-ID",
+      "taxableIncome": 0,
+      "expected": {
+        "scheduleTax": 0,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Independent under65, nonexempt wage filer: below sourced threshold noPBF; equality requires once-per-return10, protected from nonrefundable credits.",
+      "filingStatus": "single",
+      "agi": 16099,
+      "expectedLines": {
+        "creditsCannotOffsetSurcharges": 0
+      }
+    },
+    {
+      "id": "id-filing-single-0",
+      "jurisdiction": "US-ID",
+      "taxableIncome": 0,
+      "expected": {
+        "scheduleTax": 0,
+        "recapture": 0,
+        "surcharges": 10,
+        "taxBeforeCredits": 10
+      },
+      "calculation": "Independent under65, nonexempt wage filer: below sourced threshold noPBF; equality requires once-per-return10, protected from nonrefundable credits.",
+      "filingStatus": "single",
+      "agi": 16100,
+      "expectedLines": {
+        "creditsCannotOffsetSurcharges": 10
+      }
+    },
+    {
+      "id": "id-filing-head-of-household--1",
+      "jurisdiction": "US-ID",
+      "taxableIncome": 0,
+      "expected": {
+        "scheduleTax": 0,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Independent under65, nonexempt wage filer: below sourced threshold noPBF; equality requires once-per-return10, protected from nonrefundable credits.",
+      "filingStatus": "head-of-household",
+      "agi": 24149,
+      "expectedLines": {
+        "creditsCannotOffsetSurcharges": 0
+      }
+    },
+    {
+      "id": "id-filing-head-of-household-0",
+      "jurisdiction": "US-ID",
+      "taxableIncome": 0,
+      "expected": {
+        "scheduleTax": 0,
+        "recapture": 0,
+        "surcharges": 10,
+        "taxBeforeCredits": 10
+      },
+      "calculation": "Independent under65, nonexempt wage filer: below sourced threshold noPBF; equality requires once-per-return10, protected from nonrefundable credits.",
+      "filingStatus": "head-of-household",
+      "agi": 24150,
+      "expectedLines": {
+        "creditsCannotOffsetSurcharges": 10
+      }
+    },
+    {
+      "id": "id-filing-married-filing-jointly--1",
+      "jurisdiction": "US-ID",
+      "taxableIncome": 0,
+      "expected": {
+        "scheduleTax": 0,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Independent under65, nonexempt wage filer: below sourced threshold noPBF; equality requires once-per-return10, protected from nonrefundable credits.",
+      "filingStatus": "married-filing-jointly",
+      "agi": 32199,
+      "expectedLines": {
+        "creditsCannotOffsetSurcharges": 0
+      }
+    },
+    {
+      "id": "id-filing-married-filing-jointly-0",
+      "jurisdiction": "US-ID",
+      "taxableIncome": 0,
+      "expected": {
+        "scheduleTax": 0,
+        "recapture": 0,
+        "surcharges": 10,
+        "taxBeforeCredits": 10
+      },
+      "calculation": "Independent under65, nonexempt wage filer: below sourced threshold noPBF; equality requires once-per-return10, protected from nonrefundable credits.",
+      "filingStatus": "married-filing-jointly",
+      "agi": 32200,
+      "expectedLines": {
+        "creditsCannotOffsetSurcharges": 10
+      }
+    },
+    {
+      "id": "id-full-tax-and-charge",
+      "jurisdiction": "US-ID",
+      "taxableIncome": 125000,
+      "expected": {
+        "scheduleTax": 6363,
+        "recapture": 0,
+        "surcharges": 10,
+        "taxBeforeCredits": 6373
+      },
+      "calculation": "125000−4938 zero band;×.053=6363.286→6363, plus10 required-return charge.",
+      "agi": 141100,
+      "expectedLines": {
+        "creditsCannotOffsetSurcharges": 10
+      }
+    },
+    {
+      "id": "vt-uses-forwarded-federal-agi",
+      "jurisdiction": "US-VT",
+      "taxableIncome": 50750,
+      "expected": {
+        "scheduleTax": 1700.125,
+        "surcharges": 2799.905,
+        "taxBeforeCredits": 4500.03
+      },
+      "calculation": "Forwarded federalAGI150001 invokes3% minimum despite stateAGI150000;4500.03−1700.125=2799.905.",
+      "agi": 150000,
+      "returnLines": {
+        "federalAdjustedGrossIncome": 150001
+      }
+    },
+    {
+      "id": "ny-agi-boundary-107650",
+      "jurisdiction": "US-NY",
+      "taxableIncome": 100000,
+      "expected": {
+        "scheduleTax": 5333,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 5333
+      },
+      "calculation": "NY IT2105I worksheet7 first gate107650 and worksheet6 strict flat gate25000000. Base schedule5332.65 rounds5333.",
+      "agi": 107650
+    },
+    {
+      "id": "ny-agi-boundary-107651",
+      "jurisdiction": "US-NY",
+      "taxableIncome": 100000,
+      "expected": {
+        "scheduleTax": 5333,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 5333
+      },
+      "calculation": "NY IT2105I worksheet7 first gate107650 and worksheet6 strict flat gate25000000. Base schedule5332.65 rounds5333.",
+      "agi": 107651
+    },
+    {
+      "id": "ny-agi-boundary-25000000",
+      "jurisdiction": "US-NY",
+      "taxableIncome": 100000,
+      "expected": {
+        "scheduleTax": 5333,
+        "recapture": 567,
+        "surcharges": 0,
+        "taxBeforeCredits": 5900
+      },
+      "calculation": "NY IT2105I worksheet7 first gate107650 and worksheet6 strict flat gate25000000. Base schedule5332.65 rounds5333.",
+      "agi": 25000000
+    },
+    {
+      "id": "ny-agi-boundary-25000001",
+      "jurisdiction": "US-NY",
+      "taxableIncome": 100000,
+      "expected": {
+        "scheduleTax": 5333,
+        "recapture": 5567,
+        "surcharges": 0,
+        "taxBeforeCredits": 10900
+      },
+      "calculation": "NY IT2105I worksheet7 first gate107650 and worksheet6 strict flat gate25000000. Base schedule5332.65 rounds5333.",
+      "agi": 25000001
+    },
+    {
+      "id": "me-surtax-boundary-1000000",
+      "jurisdiction": "US-ME",
+      "taxableIncome": 1000000,
+      "expected": {
+        "scheduleTax": 70980,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 70980
+      },
+      "calculation": "Published7.15% schedule plus2%strictly over1000000; first-dollar surcharge.02 rounds to0."
+    },
+    {
+      "id": "me-surtax-boundary-1000001",
+      "jurisdiction": "US-ME",
+      "taxableIncome": 1000001,
+      "expected": {
+        "scheduleTax": 70980,
+        "recapture": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 70980
+      },
+      "calculation": "Published7.15% schedule plus2%strictly over1000000; first-dollar surcharge.02 rounds to0."
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+# P6b schedule projection; unused contract fields unavailable. See imports.json.
+jurisdiction: US-NE
+name: Nebraska
+year: 2026
+incomeTax:
+  base: &a3
+    status: missing
+    reason: Outside this P6b schedule fixture
+  schedule:
+    status: available
+    programs:
+      - id: ne-schedule-single
+        program: brackets-with-published-base-tax
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+        evidence: &a1
+          sources:
+            - p4-mw-ne-schedule
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0246
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 4130
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0351
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 101.6
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 24760
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0455
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 825.71
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 39900
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0455
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 1514.58
+                  unit: USD/year
+                  evidence: *a1
+          calculation: Use published base tax plus rate times excess; preserve publisher cent rounding. The two highest
+            brackets have the same rate in 2026.
+      - id: ne-schedule-married-filing-separately
+        program: brackets-with-published-base-tax
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - married-filing-separately
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0246
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 4130
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0351
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 101.6
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 24760
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0455
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 825.71
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 39900
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0455
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 1514.58
+                  unit: USD/year
+                  evidence: *a1
+          calculation: Use published base tax plus rate times excess; preserve publisher cent rounding. The two highest
+            brackets have the same rate in 2026.
+      - id: ne-schedule-married-filing-jointly
+        program: brackets-with-published-base-tax
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - married-filing-jointly
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0246
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 8250
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0351
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 202.95
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 49530
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0455
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 1651.88
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 79800
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0455
+                  unit: fraction
+                  evidence: *a1
+                base-tax:
+                  status: available
+                  value: 3029.16
+                  unit: USD/year
+                  evidence: *a1
+          calculation: Use published base tax plus rate times excess; preserve publisher cent rounding. The two highest
+            brackets have the same rate in 2026.
+      - id: ne-schedule-head-of-household
+        program: brackets-with-published-base-tax
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - head-of-household
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: &a2
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0246
+                  unit: fraction
+                  evidence: *a2
+                base-tax:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                from:
+                  status: available
+                  value: 7700
+                  unit: USD/year
+                  evidence: *a2
+                rate:
+                  status: available
+                  value: 0.0351
+                  unit: fraction
+                  evidence: *a2
+                base-tax:
+                  status: available
+                  value: 189.42
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                from:
+                  status: available
+                  value: 39620
+                  unit: USD/year
+                  evidence: *a2
+                rate:
+                  status: available
+                  value: 0.0455
+                  unit: fraction
+                  evidence: *a2
+                base-tax:
+                  status: available
+                  value: 1309.81
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                from:
+                  status: available
+                  value: 59160
+                  unit: USD/year
+                  evidence: *a2
+                rate:
+                  status: available
+                  value: 0.0455
+                  unit: fraction
+                  evidence: *a2
+                base-tax:
+                  status: available
+                  value: 2198.88
+                  unit: USD/year
+                  evidence: *a2
+          calculation: Use published base tax plus rate times excess; preserve publisher cent rounding. The two highest
+            brackets have the same rate in 2026.
+  credits: *a3
+  federalSubtraction: *a3
+employeePayroll: *a3
+housingCredits:
+  status: missing
+  reason: Outside this P6b schedule fixture
+localIncome: *a3
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6b schedule fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6b schedule fixture
