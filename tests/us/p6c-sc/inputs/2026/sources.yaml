@@ -1,0 +1,309 @@
+p4-fed-irs-401k-treatment:
+  label: Topic no. 424, 401(k) plans
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/taxtopics/tc424
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-catchup:
+  label: Retirement topics - Catch-up contributions
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-catch-up-contributions
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-fringe:
+  label: 2026 Publication 15-B
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/p15b--2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-inflation:
+  label: "26 CFR 601.602:  Tax forms and instructions."
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-retirement:
+  label: "IRS Notice 2025-67: 2026 Amounts Relating to Retirement Plans and IRAs, as Adjusted for Changes in
+    Cost-of-Living"
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-drop/n-25-67.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-adoption-form:
+  label: ScheduleAAC adoption credit
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25schaacblk.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-credit-instructions:
+  label: 2025 ScheduleOC detailed credit parameters
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25schocinstr.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-credit-schedule:
+  label: ScheduleOC statutory credit inventory
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40schocblk.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-credits-current:
+  label: Current credit inventory
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/tax-incentives/income-tax-incentives/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-full-return:
+  label: 2025 Form 40 annual instructions, tables and federal deduction
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-preceptor:
+  label: 2026 preceptor credit parameters
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/tax-incentives/preceptor-tax-incentive-program/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-rates:
+  label: Individual income tax rates
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/faqs/what-is-alabamas-individual-income-tax-rate/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-responder:
+  label: 2026 volunteer emergency responder credit
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/tax-incentives/volunteer-emergency-responders-tax-credit/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-sgo-law:
+  label: Alabama Act 2023-418, section 16-6D-9, scholarship donation limits
+  publisher: Alabama Legislature
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2024/10/Act2023-418.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-storm-credit:
+  label: 2026 storm shelter credit law
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/tax-incentives/storm-shelter-tax-credit/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-withholding:
+  label: "2026 employer booklet: standard deduction schedule"
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/whbooklet_0126.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-eitc-2020:
+  label: "Revenue Procedure 2019-44: federal 2020 EITC amounts frozen for Oklahoma"
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-drop/rp-19-44.pdf
+  vintage: "2020"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-irs-state-eitc:
+  label: 2026 refundable state EITC percentages
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-credit-inventory:
+  label: Individual and certified credit inventory
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Business/Pages/Tax-Credits.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-efile:
+  label: "TY2026 final KY-1345: rate, deduction, family credit thresholds"
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Software-Developer/Documents/TY2026%20E-File%20HandBook%20Publication%201345%20v1.0.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-family-law:
+  label: KRS 141.066 family-size credit percentages and income definition
+  publisher: Kentucky Legislative Research Commission
+  url: https://apps.legislature.ky.gov/law/Statutes/statute.aspx?id=49188
+  vintage: "2019"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-individual-credits:
+  label: Current individual credit parameters
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Individual/Individual-Income-Tax/Pages/default.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-return:
+  label: "2025 Form 740: filing elections, exemptions and unused care credit"
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Forms/740%20%282025%29.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-schedule-a:
+  label: "2025 Schedule A: independent itemization, allowed expenses"
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Forms/740%20Schedule%20A%20%282025%29.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-care-law:
+  label: RS47:297.4 care credit applicable in2026
+  publisher: Louisiana Legislature
+  url: https://www.legis.la.gov/legis/Law.aspx?d=101769
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-firearm-law:
+  label: Louisiana RS 47:297.24, firearm safety device credit
+  publisher: Louisiana Legislature
+  url: https://www.legis.la.gov/legis/LawPrint.aspx?d=1336833
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-pathways-2026:
+  label: Louisiana Pathways published 2026 teacher and director credit levels
+  publisher: Northwestern State University of Louisiana
+  url: https://www.nsula.edu/pathways/louisiana-workforce-child-care-tax-credit/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-return:
+  label: 2025 resident instructions revised July 2026; excess medical deduction and credit inventory
+  publisher: Louisiana Department of Revenue
+  url: https://dam.ldr.la.gov/taxforms/IT540i-WEB-2025-Revised-7-26.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-roof-law:
+  label: Louisiana RS 47:6044, nonrefundable fortified roof credit
+  publisher: Louisiana Legislature
+  url: https://www.legis.la.gov/legis/Law.aspx?d=1430356
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-workforce-guide:
+  label: June2026 Workforce Child Care guide
+  publisher: Louisiana Department of Revenue
+  url: https://dam.ldr.la.gov/lawspolicies/Workforce%20Child%20Care%20Tax%20Credit%20Guide.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-workforce-law:
+  label: RIB25-029 Act454 effective2026
+  publisher: Louisiana Department of Revenue
+  url: https://dam.ldr.la.gov/lawspolicies/RIB%2025-029%20Workforce%20Child%20Care%20Tax%20Credits_1.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ms-faq:
+  label: Individual income tax FAQ; dependent-care credit code 44
+  publisher: Mississippi Department of Revenue
+  url: https://www.dor.ms.gov/individual/individual-income-tax-frequently-asked-questions
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ms-general:
+  label: "Individual income tax: exemptions, deductions, 2026 rates and official 2025 examples"
+  publisher: Mississippi Department of Revenue
+  url: https://www.dor.ms.gov/general-information
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ms-incentives-2026:
+  label: January2026 incentives guide, pages68–82
+  publisher: Mississippi Department of Revenue
+  url: https://www.dor.ms.gov/sites/default/files/resources/Incentives%20and%20Credits/2026%20Incentive%20Booklet%20v1.2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ms-pregnancy-law:
+  label: Mississippi SB 3124, 2026 individual pregnancy-resource credit eligibility
+  publisher: Mississippi Legislature
+  url: https://billstatus.ls.state.ms.us/documents/2026/pdf/SB/3100-3199/SB3124SG.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ms-return:
+  label: Resident income tax instructions; filing units, deductions and credit inventory
+  publisher: Mississippi Department of Revenue
+  url: https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80100251%202.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ok-adoption-law:
+  label: AdministrativeCode710:50-15-118/120 adoption and caregiver credits
+  publisher: Oklahoma Tax Commission
+  url: https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/rules-and-policies/agency-rules/2025/Chapter_50-Income_Tax-2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ok-parental-choice:
+  label: Published private-school and homeschool credit parameters
+  publisher: Oklahoma Tax Commission
+  url: https://oklahoma.gov/tax/individuals/parental-choice-tax-credit/pctc-taxpayers.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ok-return-2026:
+  label: 2026 Oklahoma resident return packet, software-developer edition
+  publisher: Oklahoma Tax Commission
+  url: https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/software-developers/Dev511-Pkt-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-sc-ok-sales-relief:
+  label: "2026 Form 538-S: refundable sales-tax credit and gross household income definition"
+  publisher: Oklahoma Tax Commission
+  url: https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/538-S.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tn-hall:
+  label: "Hall Income Tax Manual: wage income excluded; Hall tax repealed"
+  publisher: Tennessee Department of Revenue
+  url: https://www.tn.gov/content/dam/tn/revenue/documents/tax_manuals/august-2022/Hall-Income-Tax.pdf
+  vintage: "2022"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tn-relief-2026:
+  label: 2026 property-tax relief brochure
+  publisher: Tennessee Comptroller
+  url: https://comptroller.tn.gov/content/dam/cot/pa/documents/tax-relief/TaxReliefBrochure.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p6c-sc-2020-eic:
+  label: IRS Publication 596 (2020), Rules 2, 3, 8 and 11 and EIC table
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/p596--2020.pdf
+  vintage: "2020"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p6c-sc-ky-child:
+  label: Kentucky DOR qualifying dependent child definition
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Individual/Individual-Income-Tax/Pages/Do-I-Need-to-File-a-Return.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
