@@ -1,0 +1,739 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-CA",
+  "sources": {
+    "p4-w-population-west": {
+      "label": "population-west",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-ca-local-irs": {
+      "label": "DL-125743-06_WLI01",
+      "publisher": "Internal Revenue Service",
+      "url": "https://www.irs.gov/pub/irs-wd/0634001.pdf",
+      "vintage": "2006",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-w-population-west",
+      "path": "../../../../docs/verification/2026/sources/p4-w-population-west.txt",
+      "sha256": "1d740bdac79d24cc975d54acaacc30c0d0ed22c9f53088795d6996ea2b86a855"
+    },
+    {
+      "source": "p4-w-ca-local-irs",
+      "path": "../../../../docs/verification/2026/sources/p4-w-ca-local-irs.txt",
+      "sha256": "d12098c9252ab533e299764eb61583a6e9767d3776f7b79d04612de8bfe2ba9d"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-w-ca-local-irs"
+  },
+  "populationSource": "p4-w-population-west",
+  "statePopulation": 39355309,
+  "counties": [
+    {
+      "id": "county-001",
+      "residents": 1636630,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-001",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-003",
+      "residents": 1043,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-003",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-005",
+      "residents": 41876,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-005",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-007",
+      "residents": 209211,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-007",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-009",
+      "residents": 46605,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-009",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-011",
+      "residents": 21836,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-011",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-013",
+      "residents": 1170070,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-013",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-015",
+      "residents": 26410,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-015",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-017",
+      "residents": 192323,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-017",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-019",
+      "residents": 1035456,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-019",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-021",
+      "residents": 28141,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-021",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-023",
+      "residents": 131647,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-023",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-025",
+      "residents": 181411,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-025",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-027",
+      "residents": 18158,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-027",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-029",
+      "residents": 927068,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-029",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-031",
+      "residents": 154327,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-031",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-033",
+      "residents": 67772,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-033",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-035",
+      "residents": 28117,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-035",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-037",
+      "residents": 9694934,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-037",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-039",
+      "residents": 167927,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-039",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-041",
+      "residents": 253694,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-041",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-043",
+      "residents": 16918,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-043",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-045",
+      "residents": 88122,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-045",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-047",
+      "residents": 297260,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-047",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-049",
+      "residents": 8426,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-049",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-051",
+      "residents": 12505,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-051",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-053",
+      "residents": 433729,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-053",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-055",
+      "residents": 132949,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-055",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-057",
+      "residents": 101911,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-057",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-059",
+      "residents": 3149507,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-059",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-061",
+      "residents": 442081,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-061",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-063",
+      "residents": 18583,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-063",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-065",
+      "residents": 2544916,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-065",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-067",
+      "residents": 1618460,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-067",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-069",
+      "residents": 70082,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-069",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-071",
+      "residents": 2224091,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-071",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-073",
+      "residents": 3282248,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-073",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-075",
+      "residents": 826079,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-075",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-077",
+      "residents": 823815,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-077",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-079",
+      "residents": 282367,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-079",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-081",
+      "residents": 743568,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-081",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-083",
+      "residents": 442065,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-083",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-085",
+      "residents": 1914391,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-085",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-087",
+      "residents": 258852,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-087",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-089",
+      "residents": 181648,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-089",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-091",
+      "residents": 3098,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-091",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-093",
+      "residents": 42013,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-093",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-095",
+      "residents": 455376,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-095",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-097",
+      "residents": 486444,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-097",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-099",
+      "residents": 557719,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-099",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-101",
+      "residents": 98787,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-101",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-103",
+      "residents": 64665,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-103",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-105",
+      "residents": 15720,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-105",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-107",
+      "residents": 485146,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-107",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-109",
+      "residents": 53160,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-109",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-111",
+      "residents": 830851,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-111",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-113",
+      "residents": 224410,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-113",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    },
+    {
+      "id": "county-115",
+      "residents": 88691,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-115",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ca-local-irs"
+        }
+      ]
+    }
+  ],
+  "levies": []
+}
