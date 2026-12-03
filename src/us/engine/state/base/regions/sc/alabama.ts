@@ -19,18 +19,30 @@ import { wageIncome } from "./common.ts";
 
 function headOfFamilyStatus(input: StateBaseInput) {
   const unit = input.filingUnit;
-  if (unit.filingStatus !== "head-of-household" || unit.dependents.length === 0) return unit.filingStatus;
-  const qualifies = unit.dependents.some(person => {
-    if (person.relationship === "foster-child" || person.monthsInHome <= 12 / 2) return false;
-    // Test 2 allows a resident child even when another parent claims the dependent exemption.
+  if (unit.filingStatus === "married-filing-jointly") return unit.filingStatus;
+  const potential = unit.dependents.filter(person => {
+    // ALDOR Test 2: unmarried children need not be dependents. Their marital facts are absent from P3.
     if (["child", "stepchild", "descendant"].includes(person.relationship)) return true;
     return (
       person.relationship === "sibling" && (person.childTaxCreditQualifyingChild || person.otherDependentCreditEligible)
     );
   });
-  if (qualifies) return unit.filingStatus;
+  // Calendar conversion only. Neither age nor federal qualification establishes the birth/death exception.
+  if (potential.some(person => person.monthsInHome > 12 / 2)) {
+    throw new CoverageError(
+      "filingUnit.alabamaHeadOfFamilyEligibility",
+      "Alabama Head of Family requires explicit unmarried, surviving-spouse, home-maintenance and child-marital facts",
+    );
+  }
+  if (potential.length) {
+    throw new CoverageError(
+      "filingUnit.alabamaHeadOfFamilyResidence",
+      "Alabama Head of Family requires residence for more than half the year or the entire part of the year the qualifying person was alive",
+    );
+  }
   // "Other" cannot distinguish a parent eligible under Test 1 from an ineligible unrelated person.
   if (
+    (unit.filingStatus === "head-of-household" && unit.dependents.length === 0) ||
     unit.dependents.some(
       person =>
         person.relationship === "other" &&

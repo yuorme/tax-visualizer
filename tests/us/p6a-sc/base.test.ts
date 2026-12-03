@@ -302,12 +302,31 @@ test("after-tax premiums enter medical once; pretax premiums reduce AGI instead"
 });
 
 test("Alabama preliminary subtraction stays zero and EITC flags do not invent an exemption", () => {
-  const input = inputFor({ jurisdiction: "US-AL", wages: [100000], dependents: 1, preliminary: true });
+  const input = inputFor({
+    jurisdiction: "US-AL",
+    wages: [100000],
+    dependentFacts: [{ relationship: "sibling" }],
+    preliminary: true,
+  });
   input.filingUnit.dependents[0].childTaxCreditQualifyingChild = false;
   assertExpected(complete(calculate(input, options)), [
     { exemptions: 1500, federalTaxSubtraction: 0, taxableIncome: 96000 },
   ]);
   input.jurisdictionInputs.annualOwnerTax = entry(0);
+});
+
+test("Alabama qualifying-person gaps and exclusions are independent of federal single/head status", () => {
+  for (const c of cases.filter(c => c.jurisdiction === "US-AL" && c.dependentFacts?.length)) {
+    for (const preliminary of [false, true]) {
+      for (const calculator of [calculate, calculateStateBase, calculate.candidates, stateBaseCandidates]) {
+        const single = inputFor({ ...c, status: "single", preliminary });
+        const head = inputFor({ ...c, status: "head-of-household", preliminary });
+        assert.deepEqual(calculator(single, options), calculator(head, options), c.id);
+        assert.equal(single.filingUnit.filingStatus, "single");
+        assert.equal(head.filingUnit.filingStatus, "head-of-household");
+      }
+    }
+  }
 });
 
 test("Tennessee's sourced inapplicable base has exactly one zero candidate", () => {

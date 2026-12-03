@@ -22,7 +22,7 @@ Collector estimate flags remain intact: carried 2025 resident-form shapes do not
 
 | Collector program | Implemented launch slice and limits |
 | --- | --- |
-| `al-sliding-standard-or-itemized` | Stepped standard, state status/dependent exemptions excluding foster children, 4% medical floor, property cap/phaseout, FICA and occupational taxes; state election independent of federal |
+| `al-sliding-standard-or-itemized` | Stepped standard, exemptions excluding foster children, 4% medical floor, property cap/phaseout, FICA and occupational taxes; potential Head of Family eligibility reports missing state-specific facts |
 | `ar-deduction-election` | Standards capped at each filer's AGI, 10% medical floor, property/mortgage/gifts, joint or combined separate filing, AR3 whole-percent AGI proration |
 | `ky-deduction-election` | One joint standard or one per spouse, mortgage/gifts itemization, combined Schedule A income shares; both spouses must have income for combined separate filing |
 | `la-standard-plus-excess-medical` | State standard always, plus federal Schedule A medical exceeding the federal standard only under federal itemization |
@@ -48,9 +48,10 @@ Following #423's scope and the brief's common-case instruction:
   foster-child or residence facts. EITC qualification alone does not create a dependent exemption. AL excludes
   foster children from exemptions and Head of Family qualification. AL tests its qualifying person separately:
   a resident child need not earn a dependent exemption, while a resident sibling must be a dependent.
-  The existing federal-head attestation covers unrepresented unmarried, maintenance and child-marital facts;
-  a head unit without supplied dependents retains that common-case attestation. An `other` relationship cannot
-  distinguish a qualifying parent from an unrelated person, so unresolved AL head eligibility reports a gap.
+  Round 4 removes the federal-head attestation: unrepresented unmarried, surviving-spouse, maintenance and
+  child-marital facts report a gap. Short residence cannot reject a potential qualifying person without
+  birth/death lifetime-residence facts. A federal head with no supplied qualifying person also reports a gap.
+  An `other` relationship cannot distinguish a qualifying parent from an unrelated person.
   MS requires a dependent in the home for the full calendar year; zero or eleven months does not qualify.
   A federal single unit with a full-year resident dependent reports unknown household maintenance rather than
   assuming state single or head status. State status is passed downstream without changing the federal filing unit.
@@ -251,7 +252,7 @@ taxable $82,000. Property-first attribution would wrongly give $17,000 in the fi
 Review [7363871905](https://github.com/yuorme/tax-visualizer/pull/474#issuecomment-7363871905) found one blocking,
 two should-fix and one minor issue at `11edd40`. All are accepted; there is no disputed finding.
 
-AL's Head of Family Test 2 requires a home shared with a qualifying person for more than six months.
+At round 3, AL's ordinary Head of Family Test 2 residence check required more than six months.
 An unmarried child need not be the taxpayer's dependent; other qualifying relatives must be dependents.
 Thus the custodial parent at $26,000 whose resident child is claimed by the other parent has no dependent
 exemption but receives head standard $5,065 and personal exemption $3,000: taxable $17,935.
@@ -262,6 +263,7 @@ Companion controls put the unclaimed child in the home for six months (single ta
 months (head taxable $17,935). Moving the dependent sibling into the home gives head exemptions $4,000
 and taxable $16,935. Test 1 can cover a dependent parent's separately maintained home, but P3's `other`
 relationship does not identify a parent or that maintenance: a separate golden asserts the explicit coverage gap.
+Round 4 supersedes these numeric eligibility assumptions with named gaps, as detailed below.
 
 MS instructions allow a federally dependent unrelated adult to qualify for state Head of Family when the
 taxpayer maintains their full-year shared home. [IRS Publication 501](https://www.irs.gov/publications/p501)
@@ -285,16 +287,92 @@ Taxable columns are $57,000 − $1,668 = $55,332 and $143,000 − $4,082 = $138,
 Converting 29% to a floating fraction before multiplication instead gave $1,667/$4,083; keeping integer
 percentage multiplication first removes that error without changing the existing $8,700/$21,300 case.
 
+## Round-4 Alabama source recalculation
+
+Review [7364563140](https://github.com/yuorme/tax-visualizer/pull/474#issuecomment-7364563140) identifies the
+birth-year regression, the federal-single adult-child shortcut and missing relationship controls at `693450d`.
+The orchestrator requires Alabama's published tests rather than federal filing status as an eligibility proxy.
+[ALDOR's filing-status rules](https://www.revenue.alabama.gov/individual-corporate/filing-statuses-for-individual-tax-returns/)
+require an unmarried or legally separated filer who is not a surviving spouse. Test 1 requires a dependent
+parent and maintenance of that parent's main home throughout the year. Test 2 requires maintenance of the
+shared home and either an unmarried child/descendant/stepchild, a dependent married child (including the stated
+other-parent exception), or a dependent relative. Foster children are excluded. Birth or death during the year
+replaces ordinary residence duration with residence for the entire part of the year the person was alive.
+Household support and home-maintenance costs are distinct tests; federal eligibility does not establish these
+Alabama facts for a particular person. The contract has no birth/death dates, maintenance or child marital facts.
+
+Independent arithmetic uses the [January 2026 booklet, printed p. 8](https://www.revenue.alabama.gov/wp-content/uploads/2026/01/whbooklet_0126.pdf#page=9)
+and [ALDOR's dependent rules](https://www.revenue.alabama.gov/individual-corporate/alabama-dependents/).
+At $26,000 AGI the head standard is $5,200 − $135 = $5,065; the single standard is $3,000 − $25 = $2,975.
+The head personal exemption is $3,000 versus $1,500 for single, and each supported dependent adds $1,000.
+Thus a qualifying newborn, stepchild or grandchild gives $26,000 − $5,065 − ($3,000 + $1,000) = $16,935.
+The newborn's two months in the home do not prove or disprove residence for the child's entire lifetime.
+For the adult-child case both dependent-credit flags are false: conditional head taxable is
+$26,000 − $5,065 − $3,000 = $17,935, rather than single taxable $26,000 − $2,975 − $1,500 = $21,525.
+[IRS Publication 501, Qualifying Person Example 2](https://www.irs.gov/publications/p501#en_US_2025_publink1000220823)
+explains why the unmarried adult child's age and income can prevent federal head status. Alabama's unmarried
+child path has no dependency requirement, so those federal facts cannot reject state eligibility.
+A federally qualifying foster child plus a resident nondependent sibling supplies neither an Alabama
+qualifying person nor a dependent exemption: $26,000 − $2,975 − $1,500 = $21,525.
+
+The implementation recognizes qualifying relationships without claiming the missing eligibility facts.
+More-than-half-year residence satisfies the ordinary residence arm but still leaves state-specific marital
+and maintenance facts unknown (`filingUnit.alabamaHeadOfFamilyEligibility`). At most half a year cannot
+reject the person: a birth or death may satisfy lifetime residence (`filingUnit.alabamaHeadOfFamilyResidence`).
+P3's whole-year age and whole-month residence cannot resolve that exception, including for an older person
+who died during the year. An unspecified parent/relative or an omitted federal-head qualifying person reports
+`filingUnit.alabamaHeadOfFamilyQualifyingPerson`. These gaps apply to federal single and head units equally
+when the supplied people are the same. Married joint units cannot meet the unmarried prerequisite.
+No potential Head of Family case currently returns a computed head base without additional household facts.
+Stepchild/grandchild controls accept the relationship and report missing facts, rather than falsely returning
+single. Direct/candidate calculations and regional/production dispatch test every gap in both passes.
+
+Every published qualifying-person path is mapped here. Married/unmarried distinctions and the other-parent
+exception cannot be selected by the present contract, so the same named eligibility gap covers those alternatives.
+Adopted children use `child`; grandchildren and great-grandchildren use `descendant`. The source's remaining
+dependent relatives (parents, grandparents, step- and in-law relatives, blood aunts/uncles/nieces/nephews) use
+`other`, which cannot distinguish them from an ineligible unrelated person. Siblings have their own input value.
+
+| Alabama qualifying-person path | Golden and result/coverage gap |
+| --- | --- |
+| Test 1: dependent parent's separately maintained main home | `al-head-unspecified-relative-maintenance` → `alabamaHeadOfFamilyQualifyingPerson` |
+| Test 2: unmarried child, including a nondependent child | `al-custodial-child-claimed-by-other-parent`, `al-adult-child-federal-single-eligibility-unknown` → `alabamaHeadOfFamilyEligibility` |
+| Test 2: unmarried adopted child | Represented by `child`; same custodial/adult-child goldens → `alabamaHeadOfFamilyEligibility` |
+| Test 2: unmarried stepchild | `al-stepchild-qualifying-relationship-eligibility-unknown` → `alabamaHeadOfFamilyEligibility` |
+| Test 2: unmarried grandchild or great-grandchild | `al-grandchild-qualifying-relationship-eligibility-unknown` → `alabamaHeadOfFamilyEligibility` |
+| Test 2: married child, adopted child, stepchild, grandchild or great-grandchild who is a dependent | `al-foster-and-child-federal-head`, stepchild/grandchild goldens → `alabamaHeadOfFamilyEligibility` (marital/maintenance facts absent) |
+| Test 2: married child/descendant/stepchild claimed by the other parent under the stated federal exception | Custodial/adult-child and stepchild/grandchild goldens → `alabamaHeadOfFamilyEligibility` (marriage/other-parent facts absent) |
+| Test 2: dependent sibling in shared home | `al-foster-and-resident-dependent-sibling` → `alabamaHeadOfFamilyEligibility` |
+| Test 2: other dependent relative in shared home, including a parent | `al-head-unspecified-relative-maintenance` → `alabamaHeadOfFamilyQualifyingPerson` (precise relationship absent) |
+| Birth during year: home for the entire part of year alive | `al-newborn-lifetime-residence-unknown` → `alabamaHeadOfFamilyResidence`; conditional taxable $16,935 |
+| Death during year: home for the entire part of year alive | `al-dependent-relative-lifetime-residence-unknown` → `alabamaHeadOfFamilyResidence` |
+| Ordinary six/seven-month boundary | `al-custodial-child-six-months` → residence gap; `al-custodial-child-seven-months` → eligibility gap |
+| Foster child excluded; resident nondependent sibling rejected | `al-foster-and-resident-nondependent-sibling` → single, taxable $21,525 |
+| Federal head with no identified qualifying person | `al-head` → `alabamaHeadOfFamilyQualifyingPerson` |
+
+Removing the federal-status proxy necessarily changes eleven pre-existing AL result expectations to gaps;
+it preserves every original input. Examples: `al-head`'s $17,935 becomes a qualifying-person gap, the
+seven-month child's $17,935 becomes an eligibility gap, and the six-month child's $21,525 becomes a residence
+gap. The nonresident dependent sibling's $20,525 also becomes a residence gap because death/lifetime facts
+are absent. The four original federal-single dependent-tier cases now report eligibility gaps: federal single
+does not establish that Alabama's head test fails. Four additional married-joint goldens retain numeric tier
+coverage without assuming any missing head facts. Joint standard is $5,000 at each tested income; personal
+exemption is $3,000. At $50,000/$50,001/$100,000/$100,001 AGI, dependent exemptions $1,000/$500/$500/$300
+give total exemptions $4,000/$3,500/$3,500/$3,300 and taxable $41,000/$41,501/$91,500/$91,701.
+The EITC-only targeted test now uses a nondependent sibling, preserving its original numerical assertions
+without introducing the child's independent state-only path. No unrelated expectation changes.
+
 ## Golden scope, mapping and validation
 
-All 125 cases are new relative to the pre-P6a baseline. Round 2 preserves all 87 inputs at `fa205e2` and all
-unrelated expectations. Exactly two old cases have source-verified corrections: two AR deduction fields and
-the OK preliminary excluded-tax field described above. Round 3 adds eleven cases and preserves every input,
-expectation and assertion field of all 114 cases at `11edd40`. Final arrays contain 424 fields; three explicit
-preliminary arrays add 12 fields, for 436 stored expectation fields, plus two explicit coverage-gap cases.
-Final cases/fields by state: AL 32/97, AR 18/59, KY 12/40, LA 10/27, MS 37/150, OK 15/47, TN 1/4.
-All preliminary-only fields are OK; the two gap cases are AL and MS. Counts include those gap cases.
-These are independently computed expectations, not engine snapshots. Imported fixtures remain unchanged.
+All 135 cases are new relative to the pre-P6a baseline. Round 2 preserved all 87 inputs at `fa205e2` and all
+unrelated expectations, correcting two AR deduction fields and the OK preliminary excluded-tax field.
+Round 3 added eleven cases and preserved all 114 prior objects at `11edd40` exactly.
+Round 4 preserves all 125 inputs and their relative order at `693450d`; 114 complete objects remain unchanged.
+Eleven AL cases replace 35 numeric/status fields with named coverage gaps for the reasons above. Ten new AL
+cases add 20 numeric/status fields and five gaps. Final arrays contain 409 fields; three explicit OK preliminary
+arrays add 12 fields (421 stored fields). Final cases/fields: AL 42/82, AR 18/59, KY 12/40, LA 10/27,
+MS 37/150, OK 15/47, TN 1/4. Counts include 18 gap cases (17 AL, one MS).
+Expectations are independently derived, not engine snapshots. Imported fixtures remain unchanged.
 
 | Changed path | Independent golden/test controls |
 | --- | --- |
@@ -313,6 +391,10 @@ OK attribution. Each failure was an assertion failure; all mutations were restor
 against `fa205e2`, preserving every original input and all expectations except the three verified corrections.
 Round 3 adds mutation controls for exemption-based AL head eligibility, ignored AL residence, the MS single
 threshold used for a joint unit, and fraction-first AR dollar multiplication. All four fail their new golden
-assertions and were restored. A second audit confirms all 114 cases at `11edd40` remain exactly unchanged.
-The required full `npm run check` runs after the final edits and is recorded in the PR fix comment.
+assertions and were restored. The round-3 audit confirmed all 114 cases at `11edd40` remained unchanged then.
+Round 4 kills eight mutations: rejecting lifetime residence, restoring the federal-single shortcut, accepting
+nondependent siblings, dropping stepchildren, dropping descendants, accepting head without state facts,
+retaining the empty-person federal-head fallback and removing the ambiguous-relative gap. Each failed an
+assertion; the engine was restored. The round-4 audit preserves all 125 original inputs and order and all
+114 unrelated case objects. Regional tests pass (148); the full `npm run check` result is in the PR fix comment.
 No shared-rule change or exemption-allocation option is needed. Historical backfill remains an orchestrator follow-up.
