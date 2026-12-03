@@ -2,7 +2,6 @@ import { roundPercent, roundProduct, roundShare } from "../../../federal-deducti
 import {
   byStatus,
   CoverageError,
-  earnedIncome,
   federalLines,
   group,
   number,
@@ -14,6 +13,7 @@ import type { CreditInput, CreditRegistry } from "../../types.ts";
 import {
   arrayNumber,
   childBand,
+  datumArray,
   federalAgi,
   grossWages,
   notionalEitc,
@@ -22,6 +22,8 @@ import {
   payrollEvidence,
   people,
   roundedSteppedCredit,
+  taxableWages,
+  wageCents,
 } from "./common.ts";
 
 function section24Dependent(d: CreditInput["filingUnit"]["dependents"][number]): boolean {
@@ -59,9 +61,12 @@ export const incomeCredits: CreditRegistry = {
     calculate: ({ input }, { params: p }) => {
       const limits = group(p["income-limits"], "income-limits");
       const status = input.base.filingStatus;
-      const limit = Array.isArray(limits[status])
-        ? arrayNumber(limits, status, input.filingUnit.dependents.length, "USD/year", "capped-count")
-        : number(limits, status, "USD/year");
+      let limit: number;
+      if (status === "single") limit = number(limits, status, "USD/year");
+      else {
+        const cap = number(group(p["dependent-count-cap"], "dependent-count-cap"), status, "count");
+        limit = arrayNumber(limits, status, Math.min(input.filingUnit.dependents.length, cap), "USD/year", cap + 1);
+      }
       return {
         evidence: payrollEvidence(input),
         amount:
@@ -124,14 +129,11 @@ export const incomeCredits: CreditRegistry = {
     order: 110,
     scope: "filing-unit",
     calculate: ({ input }, { params: p }) => {
-      const starts = p["income-band-from"];
-      if (!Array.isArray(starts) || !starts.length)
-        throw new CoverageError("income-band-from", "Expected income bands");
+      // N-311 line 7 includes the final zero-award band, even when all three arrays are cut short together.
+      const bands = number(p, "income-band-count", "count");
+      const starts = datumArray(p, "income-band-from", bands);
       const key =
         input.base.filingStatus === "single" ? "single-per-qualified-person" : "joint-hoh-per-qualified-person";
-      const amounts = p[key];
-      if (Array.isArray(amounts) && amounts.length > starts.length)
-        throw new CoverageError("income-band-from", "Missing income threshold for a food credit band");
       const income = Math.max(0, federalAgi(input));
       const index = starts.findLastIndex((_v, i) => income >= arrayNumber(p, "income-band-from", i, "USD/year"));
       const count =
@@ -143,7 +145,7 @@ export const incomeCredits: CreditRegistry = {
         ).length;
       return {
         evidence: payrollEvidence(input),
-        amount: count * arrayNumber(p, key, index, "USD/year"),
+        amount: count * arrayNumber(p, key, index, "USD/year", bands),
       };
     },
   },
@@ -181,7 +183,9 @@ export const incomeCredits: CreditRegistry = {
       const row = rows(p.rows, "rows").find(
         r => income >= number(r, "from", "USD/year") && income <= number(r, "through", "USD/year"),
       );
-      return { amount: row ? arrayNumber(row, "amounts", people(input) - 1, "USD/year", "capped-count") : 0 };
+      if (!row) throw new CoverageError("rows", "Missing modified gross income band within the rebate limit");
+      const cap = number(p, "exemption-count-cap", "count");
+      return { amount: arrayNumber(row, "amounts", Math.min(people(input), cap) - 1, "USD/year", cap) };
     },
   },
   "or-personal-exemption-credit": {
@@ -246,6 +250,7 @@ export const incomeCredits: CreditRegistry = {
         input.elections.federal === "standard"
           ? byStatus(p, "standard-deduction", input.base.filingStatus)
           : Math.round(federal.deduction);
+      // Model the federal whole-dollar reporting election on each Schedule A line carried to TC-40 line 12.
       const salt = input.elections.federal === "itemized-income-tax" ? Math.round(federal.allowedSalt) : 0;
       const incomeTax =
         salt > 0 && input.quantities.tenure === "owner" ? Math.max(0, salt - Math.round(ownerBill(input))) : salt;
@@ -274,7 +279,7 @@ export const incomeCredits: CreditRegistry = {
     order: 20,
     calculate: (environment, program) => {
       const match = ordinaryMatch.calculate(environment, program);
-      return { ...match, amount: Math.min(earnedIncome(environment.input), match.amount) };
+      return { ...match, amount: Math.min(taxableWages(environment.input), match.amount) };
     },
   },
   "ut-child-credit": {
@@ -301,7 +306,7 @@ export const incomeCredits: CreditRegistry = {
       evidence: payrollEvidence(input),
       amount:
         federalAgi(input) <= number(p, "household-agi-limit", "USD/year") &&
-        input.workers.some(w => w.federalIncomeWages <= number(p, "parent-earned-income-limit", "USD/year"))
+        input.workers.some(w => wageCents(w) / 100 <= number(p, "parent-earned-income-limit", "USD/year"))
           ? input.filingUnit.dependents.filter(
               d =>
                 d.age === number(p, "infant-age-at-year-end", "years") &&
@@ -321,17 +326,15 @@ export const incomeCredits: CreditRegistry = {
         input.base.filingStatus === "married-filing-jointly"
           ? "federal-income-ceiling-joint"
           : "federal-income-ceiling-single-hoh";
-      // All WFTC rows use the same child-count columns. A short row cannot redefine the final count category.
-      const keys = [ceilingKey, "maximum-by-eitc-children", "phaseout-width-by-children", "phaseout-rate-by-children"];
-      const columns = Math.max(...keys.map(k => (Array.isArray(p[k]) ? p[k].length : 0)));
-      const children = Math.min(qualifyingChildren(input).length, columns - 1);
-      const ceiling = arrayNumber(p, ceilingKey, children, "USD/year");
-      const earned = Math.round(earnedIncome(input));
+      const cap = number(p, "qualifying-child-count-cap", "count");
+      const children = Math.min(qualifyingChildren(input).length, cap);
+      const ceiling = arrayNumber(p, ceilingKey, children, "USD/year", cap + 1);
+      const earned = Math.round(taxableWages(input));
       if (Math.max(earned, federalAgi(input)) >= ceiling) return { amount: 0, evidence: eitc.evidence };
-      const maximum = arrayNumber(p, "maximum-by-eitc-children", children, "USD/year");
+      const maximum = arrayNumber(p, "maximum-by-eitc-children", children, "USD/year", cap + 1);
       const reduction = roundProduct(
-        Math.max(0, earned - ceiling + arrayNumber(p, "phaseout-width-by-children", children, "USD/year")),
-        arrayNumber(p, "phaseout-rate-by-children", children, "fraction"),
+        Math.max(0, earned - ceiling + arrayNumber(p, "phaseout-width-by-children", children, "USD/year", cap + 1)),
+        arrayNumber(p, "phaseout-rate-by-children", children, "fraction", cap + 1),
       );
       return {
         amount: Math.max(number(p, "minimum-positive-refund", "USD/year"), maximum - reduction),

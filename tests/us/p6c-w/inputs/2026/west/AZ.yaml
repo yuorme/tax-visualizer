@@ -160,6 +160,10 @@ incomeTax:
                   value: 26575
                   unit: USD/year
                   evidence: *a2
+          dependent-count-cap:
+            fields:
+              married-filing-jointly: { status: available, value: 4, unit: count, evidence: *a2 }
+              head-of-household: { status: available, value: 5, unit: count, evidence: *a2 }
           dependent-index-rule: Arrays indexed by dependent count starting at zero; final entry applies to that count
             and higher. Include adults and resident dependents in per-person count; limit to tax due.
       - id: az-increased-excise-credit

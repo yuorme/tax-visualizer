@@ -1,7 +1,7 @@
 import type { Fields } from "../../../../federal/parameters.ts";
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { earnedIncomeCredit } from "../../../../federal/tables.ts";
-import { roundShare } from "../../../federal-deduction/rounding.ts";
+import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
 import {
   amount,
   CoverageError,
@@ -14,18 +14,22 @@ import {
 } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment, CreditInput, CreditResult } from "../../types.ts";
 
+export function datumArray(p: Fields, key: string, length?: number) {
+  const values = p[key];
+  if (!Array.isArray(values) || !values.length) throw new CoverageError(key, "Expected nonempty datum array");
+  if (length !== undefined && values.length !== length)
+    throw new CoverageError(`${key}[${Math.min(values.length, length)}]`, `Expected ${length} table entries`);
+  return values;
+}
 export function arrayNumber(
   p: Fields,
   key: string,
   index: number,
   unit: "USD/year" | "fraction",
-  mode: "exact" | "capped-count" = "exact",
+  length?: number,
 ): number {
-  const values = p[key];
-  if (!Array.isArray(values) || !values.length) throw new CoverageError(key, "Expected nonempty datum array");
-  const slot = mode === "capped-count" ? Math.min(index, values.length - 1) : index;
-  const path = `${key}[${slot}]`;
-  return number({ [path]: values[slot] }, path, unit);
+  const path = `${key}[${index}]`;
+  return number({ [path]: datumArray(p, key, length)[index] }, path, unit);
 }
 export function bandRate(p: Fields, key: string, income: number, fallback = 0): number {
   const row = rows(p[key], key).find(r => income <= number(r, "through", "USD/year"));
@@ -35,7 +39,19 @@ export function people(input: CreditInput): number {
   return input.filingUnit.adults.length + input.filingUnit.dependents.length;
 }
 export function grossWages(input: CreditInput): number {
-  return Math.round(input.workers.reduce((sum, w) => sum + w.grossAnnualWages, 0));
+  return Math.round(input.workers.reduce((sum, w) => sum + roundProduct(w.grossAnnualWages, 100), 0) / 100);
+}
+/** Sum accepted payroll amounts in cents before rounding any household income line to dollars. */
+export function wageCents(w: CreditInput["workers"][number]): number {
+  return Math.max(
+    0,
+    roundProduct(w.grossAnnualWages, 100) -
+      roundProduct(w.section125Reduction, 100) -
+      roundProduct(w.traditional401kReduction, 100),
+  );
+}
+export function taxableWages(input: CreditInput): number {
+  return input.workers.reduce((sum, w) => sum + wageCents(w), 0) / 100;
 }
 /** Preserve the collected decimal rate when subtracting stepped reductions before the form rounds. */
 export function roundedSteppedCredit(full: number, steps: number, rate: number): number {
@@ -48,7 +64,9 @@ export function roundedSteppedCredit(full: number, steps: number, rate: number):
   return remaining <= 0n ? 0 : roundShare(full, Number(remaining), Number(denominator));
 }
 export function federalAgi(input: CreditInput): number {
-  return Math.round(federalLines(input).adjustedGrossIncome);
+  const agi = federalLines(input).adjustedGrossIncome;
+  // P5's wage-only AGI is a floating payroll sum. Preserve independently supplied federal return lines.
+  return Math.round(agi === earnedIncome(input) ? taxableWages(input) : agi);
 }
 /** Wage and return lines arrive as numbers. Carry the resolved defaults behind their payroll deductions. */
 export function payrollEvidence(input: CreditInput) {
@@ -60,6 +78,11 @@ export function payrollEvidence(input: CreditInput) {
 }
 export function ownerBill(input: CreditInput): number {
   return amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax");
+}
+export function zeroPropertyBase(input: CreditInput): boolean {
+  const bill = input.jurisdictionInputs.annualOwnerTax;
+  const value = input.quantities.homeValue;
+  return (bill.status === "available" && bill.value === 0) || (value.status === "available" && value.value === 0);
 }
 export function alreadyRelieved(input: CreditInput): boolean {
   const bill = input.jurisdictionInputs.annualOwnerTax;
@@ -114,7 +137,7 @@ export function notionalEitc(environment: CreditEnvironment, childlessMinimum?: 
       })),
       dependents: unit.dependents.map(d => ({ ...d, eligibleSsn: true })),
     },
-    earnedIncome(input),
+    taxableWages(input),
     federalAgi(input),
     federalData,
   );

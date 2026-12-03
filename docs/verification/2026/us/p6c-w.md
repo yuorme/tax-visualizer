@@ -475,6 +475,55 @@ library lists the 2025 resident form at this review. This finding remains with t
 
 `round3-golden.json` adds 19 cases and 40 credit/net values. The four files cover 207 cases and 445 values.
 
+## Round 4 review fixes
+
+**Published table categories.** Hawaii N-311 line 7 has eight income rows in the combined schedule.
+Single filers reach zero at $40,000. For joint filers the last positive row pays $70 per person below $60,000.
+At $60,000 two adults receive $0. Deleting all three terminal entries used to extend the $140 award.
+Washington's WFTC has four columns, ending with three or more qualifying children. At $20,000 of earnings the
+four-child case gets the full projected maximum. The published 2025 maximum of $1,330 times the collector's
+CPI factor of 1.0260636392677709 gives $1,364.66, or $1,365 to the nearest $5. Truncating the ceiling,
+maximum, width and rate arrays together previously selected the two-child $1,020 maximum. Both truncations
+now identify the missing entry. [Hawaii N-311][hi-food], [Washington statute][wa-wftc], [Washington ETA][wa-eta].
+
+The other count-indexed West tables are Arizona's family credit and New Mexico's comprehensive rebate.
+Arizona's joint terminal category starts at four dependents with a $31,000 ceiling. The head-of-household terminal
+category starts at five with a $26,575 ceiling. Each new seven-person case gets the $240 cap on seven times $40.
+New Mexico Table 1 ends at six or more exemptions. Its seven-person first-band case still receives the projected
+`floor(520 × 324.800 / 274.310) = 615`. A missing exemption column or income row within the covered range reports
+a gap. The projection manifest records the independently sourced dimensions used for all four programs.
+[Arizona statute](https://www.azleg.gov/ars/43/01073.htm), [PIT-RC Table 1][nm-pit-rc].
+
+**Zero housing amounts.** Each Washington county caps exempt tax at the bill, and each levy applies to assessed
+value. Either a $0 bill or a $0 home value therefore fixes the benefit at $0. Montana PTAP likewise needs a
+taxable assessment and tax paid to give relief. For both states, the fixtures omit the other housing input and
+still expect zero. Montana Schedule 2EC line 24 also gives zero rent-equivalent tax on $0 rent for any month count.
+[Washington exemption statute](https://app.leg.wa.gov/RCW/default.aspx?cite=84.36.381),
+[Montana PTAP rule][mt-etr], [Montana Schedule 2EC][mt-2ec].
+
+**County income cutoffs.** King threshold 3 is $84,000. After a $10.02 Section 125 premium and $20.02 deferral,
+gross wages of $84,030.53 give $84,000.49, reported as $84,000. The upper-tier levy on a $100,000 home is
+$358.48179 as derived above, so the fixture's $100 bill caps relief at $100. One more cent gives $84,000.50,
+reported as $84,001, and zero relief. The joint test reaches the same half dollar by adding two $42,000.25 wages.
+A separately supplied $84,000 federal AGI still controls the Washington worksheet.
+Albany's applicable statewide ceiling is $114,043. With the same deductions, $114,073.53 gross gives $114,043.49.
+The reduced-tier refund is `min(1000 × .75, 815.91) × .65 = 487.50`. One more cent gives $114,043.50, reported as
+$114,044, and a zero refund. Accepted payroll components are converted to cents before summing across workers.
+[WA income worksheet][wa-income], [WA thresholds][wa-thresholds], [WY application][wy-income],
+[WY income limits][wy-limits], [WY county caps][wy-caps].
+
+**Utah reporting convention.** The Schedule A fixture supplies cents before federal line entry. It elects the
+IRS whole-dollar convention for the federal return and schedules. Amounts on the same line are added before rounding.
+Schedule A lines 5e and 5b report $8,000 and $3,001. TC-40 line 12 takes their $4,999 difference. With the $25,008
+deduction, line 14 is `round(20009 × .06) = 1201`. Line 17 is `round((28000 − 18696) × .013) = 121`, leaving
+$1,080 and $166 net. A federal return retaining cents instead carries $8,000.49 less $3,000.51 to TC-40 line 12.
+That $4,999.98 rounds to $5,000 in Utah. Line 14 becomes $1,200, the credit $1,079 and net tax $167.
+[TC-40 lines 10–18][ut-lines], [IRS whole-dollar reporting](https://www.irs.gov/instructions/i1040gi#en_US_2025_publink24811vd0e4579).
+
+**Golden delta.** All prior expectations are preserved. The 11 additions in `round4-golden.json` cover Arizona
+(2 cases), Hawaii (1), Montana (2), Washington (4) and Wyoming (2), with one award and one net per case.
+The regional total is 218 cases and 467 credit/net values for 2026.
+
 [round3-review]: https://github.com/yuorme/tax-visualizer/pull/484#issuecomment-7368716868
 [ut-section24]: https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1047_2026050620260506.pdf
 [ut-tc150]: https://files.tax.utah.gov/tax/forms/drafts/tc-150.pdf

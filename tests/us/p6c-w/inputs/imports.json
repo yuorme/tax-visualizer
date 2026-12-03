@@ -98,6 +98,27 @@
   },
   "supplements": [
     {
+      "target": "2026/west/AZ.yaml",
+      "program": "az-family-income-credit",
+      "fields": ["dependent-count-cap"],
+      "reason": "ARS 43-1073(A) sets separate terminal dependent categories for joint and head-of-household returns.",
+      "sources": ["p4-w-az-family"]
+    },
+    {
+      "target": "2026/west/NM.yaml",
+      "program": "nm-low-income-comprehensive-rebate",
+      "fields": ["exemption-count-cap"],
+      "reason": "PIT-RC Table 1 has a final six-or-more exemption column.",
+      "sources": ["p4-w-nm-rc"]
+    },
+    {
+      "target": "2026/west/WA.yaml",
+      "program": "wa-working-families-credit",
+      "fields": ["qualifying-child-count-cap"],
+      "reason": "RCW 82.08.0206(3)(a)(iv) places three or more qualifying children in one category.",
+      "sources": ["p4-w-wa-wftc-law", "p4-w-wa-wftc-eta"]
+    },
+    {
       "target": "2026/west/CO.yaml",
       "program": "co-earned-income-credit",
       "fields": [
@@ -124,9 +145,10 @@
       "program": "hi-refundable-food-excise",
       "fields": [
         "presence-months-over",
-        "birth-year-age"
+        "birth-year-age",
+        "income-band-count"
       ],
-      "reason": "N311/ScheduleX presence test; ordinary full-year pregnancy for a newborn.",
+      "reason": "N-311 presence and gestation rules and the eight line 7 income rows, including the terminal zero.",
       "sources": [
         "p4-w-hi-food"
       ]

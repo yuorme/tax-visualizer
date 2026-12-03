@@ -1,5 +1,5 @@
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
-import { amount, CoverageError, earnedIncome, federalLines, number, requiredCredit, rows } from "../../shared.ts";
+import { amount, CoverageError, federalLines, number, requiredCredit, rows } from "../../shared.ts";
 import type { CreditRegistry } from "../../types.ts";
 import {
   alreadyRelieved,
@@ -9,6 +9,8 @@ import {
   grossWages,
   ownerBill,
   payrollEvidence,
+  taxableWages,
+  zeroPropertyBase,
 } from "./common.ts";
 import { ptapBenefit } from "./ptap.ts";
 
@@ -43,7 +45,7 @@ export const housingCredits: CreditRegistry = {
         federalAgi(input),
       );
       const evidence = payrollEvidence(input);
-      if (!rate) return { amount: 0, evidence };
+      if (!rate || zeroPropertyBase(input)) return { amount: 0, evidence };
       const value = amount(input.quantities.homeValue, "quantities.homeValue");
       return { amount: ptapBenefit(value, ownerBill(input), rate, p), evidence };
     },
@@ -55,7 +57,7 @@ export const housingCredits: CreditRegistry = {
       if (!input.filingUnit.adults.some(a => a.age >= number(p, "minimum-age", "years"))) return { amount: 0 };
       const f = federalLines(input);
       const income =
-        Math.round(earnedIncome(input)) +
+        Math.round(taxableWages(input)) +
         f.earnedIncomeCredit +
         f.additionalChildTaxCredit +
         f.otherRefundableCredits +
@@ -69,13 +71,15 @@ export const housingCredits: CreditRegistry = {
       );
       let tax: number;
       if (input.quantities.tenure === "renter") {
+        const rent = input.jurisdictionInputs.annualQualifyingRent;
+        if (rent.status === "available" && rent.value === 0) return { amount: 0, evidence };
         if (
           amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths") <
           number(p, "minimum-housing-months", "months")
         )
           return { amount: 0, evidence };
         tax = roundProduct(
-          Math.round(amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent")),
+          Math.round(amount(rent, "jurisdictionInputs.annualQualifyingRent")),
           number(p, "rent-equivalent-fraction", "fraction"),
         );
       } else tax = Math.round(Math.max(0, ownerBill(input) - requiredCredit(applied, "mt-property-tax-assistance")));
@@ -120,7 +124,7 @@ export const housingCredits: CreditRegistry = {
       const counties = rows(p["county-weights-and-limits"], "county-weights-and-limits").filter(
         county => income <= arrayNumber(county, "income-thresholds", 2, "USD/year"),
       );
-      if (!counties.length) return { amount: 0, evidence };
+      if (!counties.length || zeroPropertyBase(input)) return { amount: 0, evidence };
       const value = amount(input.quantities.homeValue, "quantities.homeValue");
       const bill = ownerBill(input);
       let total = 0;
@@ -168,7 +172,7 @@ export const housingCredits: CreditRegistry = {
       const adults = input.filingUnit.adults;
       if (!adults.some(a => a.eligibleSsn)) return { amount: 0 };
       // Federal total income is W-2 box 1 in the covered wage-only household; specified other income is absent.
-      const income = Math.round(earnedIncome(input));
+      const income = Math.round(taxableWages(input));
       const evidence = payrollEvidence(input);
       const counties = rows(p["county-weights-and-limits"], "county-weights-and-limits").filter(
         county => income <= number(county, "reduced-refund-income-through", "USD/year"),

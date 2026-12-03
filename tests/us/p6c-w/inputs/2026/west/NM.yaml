@@ -181,6 +181,7 @@ incomeTax:
           modified-gross-income-proxy: Gross cash household wages before elective retirement/health deductions; no other
             household cash or taxable/nontaxable income assumed. Medical benefits, SNAP and past
             low-income/property rebate payments excluded.
+          exemption-count-cap: { status: available, value: 6, unit: count, evidence: *a3 }
           exemption-count: One per adult/dependent, cap table column at6; assume no blindness, age65 or unentered
             household member.
           rows:

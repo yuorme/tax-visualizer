@@ -19,6 +19,7 @@ export interface WestFixture extends Fixture {
   reliefIncluded?: boolean;
   missingBill?: boolean;
   missingValue?: boolean;
+  agiFromPayroll?: boolean;
   federalDeduction?: number;
   allowedSalt?: number;
   federalElection?: CreditInput["elections"]["federal"];
@@ -96,6 +97,8 @@ export function input(c: WestFixture): CreditInput {
   value.elections.federal = c.federalElection ?? "standard";
   assert.equal(value.federal.pass, "final");
   if (value.federal.pass === "final") {
+    if (c.agiFromPayroll)
+      value.federal.lines.adjustedGrossIncome = value.workers.reduce((sum, w) => sum + w.federalIncomeWages, 0);
     value.federal.lines.deduction = c.federalDeduction ?? 0;
     value.federal.lines.allowedSalt = c.allowedSalt ?? 0;
     value.federal.lines.additionalChildTaxCredit = c.federalActc ?? 0;

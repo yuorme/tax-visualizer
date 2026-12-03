@@ -38,6 +38,7 @@ incomeTax:
             projections are estimates, not enacted2026 DOR amounts.
         params:
           refundable: true
+          qualifying-child-count-cap: { status: available, value: 3, unit: count, evidence: *a1 }
           maximum-by-eitc-children:
             - status: available
               value: 345

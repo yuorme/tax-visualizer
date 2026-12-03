@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { parse } from "yaml";
+import type { Parameter } from "../../../src/us/data/schema.ts";
 import {
   calculateStateCredits,
   stateCreditCoverage,
@@ -18,7 +19,7 @@ const golden: { cases: WestFixture[] } = JSON.parse(
   fs.readFileSync(path.join(import.meta.dirname, "golden.json"), "utf8"),
 );
 const cases: WestFixture[] = [...golden.cases];
-for (const file of ["round1-golden.json", "round2-golden.json", "round3-golden.json"])
+for (const file of ["round1-golden.json", "round2-golden.json", "round3-golden.json", "round4-golden.json"])
   cases.push(...JSON.parse(fs.readFileSync(path.join(import.meta.dirname, file), "utf8")).cases);
 const sha = (value: string) => createHash("sha256").update(value).digest("hex");
 const standard: WestFixture = { id: "ordinary", jurisdiction: "US-AZ", income: 20000, tax: 5000, expected: {}, net: 0 };
@@ -347,4 +348,122 @@ test("Washington caps child count once across the WFTC columns", () => {
   const result = calculate(value);
   assert.equal(result.status, "incomplete");
   if (result.status === "incomplete") assert.equal(result.gaps[0].path, "maximum-by-eitc-children[3]");
+});
+
+test("truncating all related columns together cannot redefine a published award category", () => {
+  for (const [id, keys, path] of [
+    [
+      "HI-joint-food-ceiling",
+      ["income-band-from", "single-per-qualified-person", "joint-hoh-per-qualified-person"],
+      "income-band-from[7]",
+    ],
+    [
+      "WA-four-children-last-column",
+      [
+        "federal-income-ceiling-single-hoh",
+        "federal-income-ceiling-joint",
+        "maximum-by-eitc-children",
+        "phaseout-width-by-children",
+        "phaseout-rate-by-children",
+      ],
+      "federal-income-ceiling-single-hoh[3]",
+    ],
+  ] as const) {
+    const fixture = cases.find(c => c.id === id);
+    assert.ok(fixture);
+    const value = input(fixture);
+    const credits = value.data.incomeTax.credits;
+    assert.ok(credits.status === "available");
+    for (const key of keys) {
+      const row: Parameter = credits.programs[0].params[key];
+      assert.ok(Array.isArray(row));
+      row.pop();
+    }
+    const result = calculate(value);
+    assert.ok(result.status === "incomplete");
+    assert.equal(result.gaps[0].path, path);
+  }
+});
+
+test("Hawaii N-311 food awards reach each filing status's published ceiling", () => {
+  for (const [lowerBound, single, joint] of [
+    [0, 220, 220],
+    [15000, 200, 200],
+    [20000, 170, 170],
+    [25000, 140, 140],
+    [30000, 110, 110],
+    [40000, 0, 90],
+    [50000, 0, 70],
+    [60000, 0, 0],
+  ]) {
+    for (const status of ["single", "head-of-household", "married-filing-jointly"] as const) {
+      const value = input({
+        ...standard,
+        jurisdiction: "US-HI",
+        programs: ["hi-refundable-food-excise"],
+        income: lowerBound,
+        status,
+        ...(status === "head-of-household" ? { childAges: [8] } : {}),
+      });
+      const award = status === "single" ? single : 2 * joint;
+      assert.equal(complete(calculate(value)).refundableCredits[0].amount, award);
+    }
+  }
+});
+
+test("Arizona and New Mexico require the published terminal household-count column", () => {
+  for (const id of ["AZ-joint-final-dependent-band", "AZ-head-final-dependent-band", "NM-six-plus"]) {
+    const fixture = cases.find(c => c.id === id);
+    assert.ok(fixture);
+    const value = input(fixture);
+    const credits = value.data.incomeTax.credits;
+    assert.ok(credits.status === "available");
+    const params = credits.programs[0].params;
+    const group = Array.isArray(params.rows) ? params.rows[0] : params["income-limits"];
+    assert.ok(group && typeof group === "object" && "fields" in group);
+    const key = fixture.jurisdiction === "US-NM" ? "amounts" : value.base.filingStatus;
+    const row = group.fields[key];
+    assert.ok(Array.isArray(row));
+    row.pop();
+    const result = calculate(value);
+    assert.ok(result.status === "incomplete");
+    assert.equal(result.gaps[0].path, `${key}[${row.length}]`);
+  }
+});
+
+test("a missing NM rebate row inside the published income range reports a gap", () => {
+  const fixture = cases.find(c => c.id === "NM-six-plus");
+  assert.ok(fixture);
+  const value = input(fixture);
+  const credits = value.data.incomeTax.credits;
+  assert.ok(credits.status === "available");
+  const rows = credits.programs[0].params.rows;
+  assert.ok(Array.isArray(rows));
+  rows.shift();
+  const result = calculate(value);
+  assert.ok(result.status === "incomplete");
+  assert.equal(result.gaps[0].path, "rows");
+});
+
+test("Montana elderly renter with zero rent needs no month count", () => {
+  const fixture = cases.find(c => c.id === "MT-schedule-2ec-rent-line");
+  assert.ok(fixture);
+  const value = input({ ...fixture, annualRent: 0 });
+  value.quantities.qualifyingRentMonths = { status: "missing", unit: "months", reason: "Unknown months" };
+  assert.equal(complete(calculate(value)).returnLines["credit:mt-elderly-homeowner-renter-credit:applied"], 0);
+});
+
+test("King uses the federal AGI line and rounds joint payroll after adding both workers", () => {
+  const fixture = cases.find(c => c.id === "WA-county-payroll-50-cents");
+  assert.ok(fixture);
+  const joint: WestFixture = {
+    ...fixture,
+    status: "married-filing-jointly",
+    wages: [42030.29, 42000.25],
+    traditionalDeferrals: [20.02, 0],
+    healthPremiums: [10.02, 0],
+  };
+  assert.equal(complete(calculate(input(joint))).refundableCredits[0].amount, 0);
+  const differentAgi = input({ ...joint, agiFromPayroll: false, income: 84000 });
+  assert.equal(complete(calculate(differentAgi)).refundableCredits[0].amount, 100);
 });
