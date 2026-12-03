@@ -1,0 +1,86 @@
+[
+  {
+    "id": "nj-below",
+    "jurisdiction": "US-NJ",
+    "wages": [16384.01],
+    "reductions": [6383.52],
+    "w2Total": 10000.49,
+    "stateSubtractions": 6383.52,
+    "stateIncome": 10000,
+    "taxable": 9000,
+    "exempt": 1,
+    "tax": 0
+  },
+  {
+    "id": "nj-tie",
+    "jurisdiction": "US-NJ",
+    "wages": [16384.01],
+    "reductions": [6383.51],
+    "w2Total": 10000.5,
+    "stateSubtractions": 6383.51,
+    "stateIncome": 10001,
+    "taxable": 9001,
+    "exempt": 0,
+    "tax": 126.014
+  },
+  {
+    "id": "nj-above",
+    "jurisdiction": "US-NJ",
+    "wages": [16384.01],
+    "reductions": [6383.5],
+    "w2Total": 10000.51,
+    "stateSubtractions": 6383.5,
+    "stateIncome": 10001,
+    "taxable": 9001,
+    "exempt": 0,
+    "tax": 126.014
+  },
+  {
+    "id": "va-below",
+    "jurisdiction": "US-VA",
+    "wages": [16384.01],
+    "reductions": [4434.52],
+    "w2Total": 11949.49,
+    "stateSubtractions": 0,
+    "stateIncome": 11949,
+    "taxable": 2269,
+    "exempt": 1,
+    "tax": 0
+  },
+  {
+    "id": "va-tie",
+    "jurisdiction": "US-VA",
+    "wages": [16384.01],
+    "reductions": [4434.51],
+    "w2Total": 11949.5,
+    "stateSubtractions": 0,
+    "stateIncome": 11950,
+    "taxable": 2270,
+    "exempt": 0,
+    "tax": 45
+  },
+  {
+    "id": "va-above",
+    "jurisdiction": "US-VA",
+    "wages": [16384.01],
+    "reductions": [4434.5],
+    "w2Total": 11949.51,
+    "stateSubtractions": 0,
+    "stateIncome": 11950,
+    "taxable": 2270,
+    "exempt": 0,
+    "tax": 45
+  },
+  {
+    "id": "nj-joint-tie",
+    "jurisdiction": "US-NJ",
+    "wages": [10000.01, 16819.98],
+    "reductions": [1000.1, 5819.39],
+    "w2Total": 20000.5,
+    "stateSubtractions": 6819.49,
+    "stateIncome": 20001,
+    "taxable": 18001,
+    "exempt": 0,
+    "tax": 252.014
+  }
+]

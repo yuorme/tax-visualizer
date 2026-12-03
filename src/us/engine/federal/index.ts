@@ -1,4 +1,5 @@
 import type { FederalCalculator, FederalProvisionalCalculator } from "../../contracts/stages.ts";
+import { totalIncomeWages } from "../wage-arithmetic.ts";
 import { federalCredits } from "./credits.ts";
 import { deductions } from "./deductions.ts";
 import { byStatus, CoverageError, covered, number, program, validateWorkerIds } from "./parameters.ts";
@@ -53,7 +54,7 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
       }
     }
     validateWorkerIds(filingUnit, workers);
-    const agi = workers.reduce((sum, w) => sum + w.federalIncomeWages, 0);
+    const agi = totalIncomeWages(workers);
     const deduction = deductions(scenario, candidate, agi, data, filingUnit.filingStatus, workers);
     const taxableIncome = Math.max(0, agi - deduction.deduction);
     const regular = regularIncomeTax(taxableIncome, filingUnit.filingStatus, data);

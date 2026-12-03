@@ -720,3 +720,10 @@ p4-w-irs-2026-deductions:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p6b-ma-form-1-table:
+  label: "Massachusetts DOR: 2025 Form 1 instructions, line 22 tax table"
+  publisher: Massachusetts Department of Revenue
+  url: https://www.mass.gov/doc/2025-form-1-instructions/download
+  vintage: "2025"
+  retrievedOn: 2026-12-03
+  publicationStatus: final

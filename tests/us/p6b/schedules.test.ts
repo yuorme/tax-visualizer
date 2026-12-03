@@ -12,9 +12,16 @@ const originalGolden: { year: number; cases: Fixture[] } = read("golden.json");
 const round2Golden: { year: number; cases: Fixture[] } = read("round2-golden.json");
 const round3Golden: { year: number; cases: Fixture[] } = read("round3-golden.json");
 const round4Golden: { year: number; cases: Fixture[] } = read("round4-golden.json");
+const roundingGolden: { cases: Fixture[] } = read("schedule-rounding-golden.json");
 const golden = {
   year: originalGolden.year,
-  cases: [...originalGolden.cases, ...round2Golden.cases, ...round3Golden.cases, ...round4Golden.cases],
+  cases: [
+    ...originalGolden.cases,
+    ...round2Golden.cases,
+    ...round3Golden.cases,
+    ...round4Golden.cases,
+    ...roundingGolden.cases,
+  ],
 };
 for (const fixture of golden.cases) {
   test(`P6b golden: ${fixture.id}`, () => {
@@ -36,6 +43,29 @@ for (const fixture of golden.cases) {
     near(result.value.taxBeforeCredits, result.value.scheduleTax + result.value.recapture + result.value.surcharges);
   });
 }
+
+test("MA reports a gap for a missing or zero table width, including in the zero band", () => {
+  for (const taxableIncome of [9, 3917]) {
+    for (const width of ["missing", "zero"] as const) {
+      const input = inputFor({ id: "ma-width", jurisdiction: "US-MA", taxableIncome, calculation: "Form 1 line 22" });
+      const [program] = programs(input.data);
+      if (width === "missing") delete program.params["table-band-width"];
+      else
+        program.params["table-band-width"] = {
+          status: "available",
+          unit: "USD/year",
+          value: 0,
+          evidence: program.evidence,
+        };
+      const result = calculator(input);
+      assert.equal(result.status, "incomplete");
+      assert.match(
+        result.gaps[0].reason,
+        width === "missing" ? /Missing USD\/year parameter/ : /width must be positive/,
+      );
+    }
+  }
+});
 
 test("P6b production loader reads all 51 regional jurisdictions and the pinned pilot", () => {
   assert.equal(data.jurisdictions.length, 51);

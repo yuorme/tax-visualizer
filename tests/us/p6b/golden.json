@@ -182,9 +182,9 @@
       "jurisdiction": "US-MA",
       "taxableIncome": 1207750,
       "expected": {
-        "taxBeforeCredits": 64387.5
+        "taxBeforeCredits": 64388
       },
-      "calculation": "1207750 × .05 + (1207750 − 1107750) × .04"
+      "calculation": "Form 1 line 22 rounds 60387.50 to 60388; line 28b adds 4000"
     },
     {
       "id": "me-reference",
@@ -1008,18 +1008,18 @@
       "jurisdiction": "US-MA",
       "taxableIncome": 1107750,
       "expected": {
-        "taxBeforeCredits": 55387.5
+        "taxBeforeCredits": 55388
       },
-      "calculation": "5% base +4% strictly above1107750"
+      "calculation": "At the surtax threshold, line 22 rounds 55387.50 to 55388 and line 28b is zero"
     },
     {
       "id": "ma-surtax-1107751",
       "jurisdiction": "US-MA",
       "taxableIncome": 1107751,
       "expected": {
-        "taxBeforeCredits": 55387.59
+        "taxBeforeCredits": 55388
       },
-      "calculation": "5% base +4% strictly above1107750"
+      "calculation": "Line 22 rounds 55387.55 to 55388; line 28b rounds .04 to zero"
     },
     {
       "id": "vt-minimum-150000",
