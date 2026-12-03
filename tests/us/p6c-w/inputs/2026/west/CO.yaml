@@ -1,0 +1,672 @@
+jurisdiction: US-CO
+name: Colorado
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: co-earned-income-credit
+        program: co-earned-income-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a1
+          sources:
+            - p4-w-co-eitc
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          fraction-of-federal-eitc:
+            status: available
+            value: 0.25
+            unit: fraction
+            evidence: *a1
+          refundable: true
+          eligibility: Ordinary valid-SSN workers use federal EITC eligibility; Colorado also allows ITIN and childless
+            under-25 exceptions when otherwise qualified. Federal notional credit is computed with federal
+            minimum-age exception where applicable.
+          ordinary-childless-minimum-age:
+            status: available
+            value: 19
+            unit: years
+            evidence: *a1
+      - id: co-child-credit
+        program: co-child-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a2
+          sources:
+            - p4-w-co-child
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          refundable: true
+          child-age-under:
+            status: available
+            value: 6
+            unit: years
+            evidence: *a2
+          single-and-hoh-bands:
+            - fields:
+                agi-through:
+                  status: available
+                  value: 27000
+                  unit: USD/year
+                  evidence: *a2
+                per-child:
+                  status: available
+                  value: 1200
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-through:
+                  status: available
+                  value: 52000
+                  unit: USD/year
+                  evidence: *a2
+                per-child:
+                  status: available
+                  value: 600
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-through:
+                  status: available
+                  value: 79000
+                  unit: USD/year
+                  evidence: *a2
+                per-child:
+                  status: available
+                  value: 200
+                  unit: USD/year
+                  evidence: *a2
+          joint-bands:
+            - fields:
+                agi-through:
+                  status: available
+                  value: 37000
+                  unit: USD/year
+                  evidence: *a2
+                per-child:
+                  status: available
+                  value: 1200
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-through:
+                  status: available
+                  value: 62000
+                  unit: USD/year
+                  evidence: *a2
+                per-child:
+                  status: available
+                  value: 600
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-through:
+                  status: available
+                  value: 89000
+                  unit: USD/year
+                  evidence: *a2
+                per-child:
+                  status: available
+                  value: 200
+                  unit: USD/year
+                  evidence: *a2
+          above-last-band:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+      - id: co-family-affordability-unavailable
+        program: verified-zero
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a3
+          sources:
+            - p4-w-co-family
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a3
+          reason: Department explicitly says no Family Affordability Credit for tax year 2026.
+      - id: co-tabor-refund-zero
+        program: verified-zero
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a4
+          sources:
+            - p4-w-co-tabor
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: 2026 State Auditor reports no FY2026 excess revenue and no refund mechanisms; use zero
+            tax-year-2026 TABOR refund, pending final audited accounts.
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a4
+          reason: No 2026 TABOR surplus refund expected from official certification.
+      - id: ordinary-wage-coverage-assumptions
+        program: ordinary-wage-coverage-assumptions
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence:
+          sources:
+            - p4-w-co-guide
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Common-case scope per orchestrator #425: No paid child care, qualifying disability, senior
+            eligibility, tuition, business, special investment or specially designated contribution credits;
+            ordinary SSN wage household."
+        params:
+          model-enabled: false
+          assumptions: No paid child care, qualifying disability, senior eligibility, tuition, business, special
+            investment or specially designated contribution credits; ordinary SSN wage household.
+          inventory-note: "Dependent-care and narrow-population parameters are retained in separately flagged
+            not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
+            assumption does not erase the inventory."
+      - id: co-dependent-care-credit-unmodelled
+        program: co-dependent-care-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a5
+          sources:
+            - p4-w-co-care-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          fraction-of-federal-eligible-credit:
+            status: available
+            value: 0.7
+            unit: fraction
+            evidence: *a5
+          agi-maximum:
+            status: available
+            value: 60000
+            unit: USD/year
+            evidence: *a5
+          federal-liability-limit-applies: false
+          refundable: true
+          rule: 39-22-119(1.7)(b), new2026:70%full federalIRC21credit beforeIRC26taxliabilitylimitation; resident,
+            generallyjoint ifmarried. Inflation of60000limit starts2027. Separate
+            lowincomechildcareexpensecredit endsafter2025.
+      - id: co-qualified-care-worker-credit-unmodelled
+        program: co-qualified-care-worker-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a5
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          per-qualified-worker:
+            status: available
+            value: 1200
+            unit: USD/year
+            evidence: *a5
+          joint-maximum:
+            status: available
+            value: 2400
+            unit: USD/year
+            evidence: *a5
+          agi-maximum:
+            fields:
+              single:
+                status: available
+                value: 75000
+                unit: USD/year
+                evidence: *a5
+              head-of-household:
+                status: available
+                value: 75000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-w-co-care-law
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: Statute expressly states single75000 and joint100000; conservatively apply nonjoint75000 toHOH
+                    pending explicit instructions.
+              married-filing-jointly:
+                status: available
+                value: 100000
+                unit: USD/year
+                evidence: *a5
+          minimum-hours:
+            status: available
+            value: 720
+            unit: count
+            evidence: *a5
+          refundable: true
+          rule: "2025–2028: licensed/registeredeligiblechildcare orqualifieddirectcareworker; minimum720hours and
+            reporting/attestation. Dualroles do notdoublecredit; joint sums qualifying spouses.
+            NonjointHOH75000 commoncase pending explicit instruction."
+      - id: co-long-term-care-insurance-credit-unmodelled
+        program: co-long-term-care-insurance-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a5
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          expense-rate:
+            status: available
+            value: 0.25
+            unit: fraction
+            evidence: *a5
+          maximum-per-policy:
+            status: available
+            value: 150
+            unit: USD/year
+            evidence: *a5
+          taxable-income-exclusive-one-policy:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a5
+          joint-taxable-income-exclusive-two-policies:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a5
+          refundable: false
+          carryforward-years:
+            status: available
+            value: 0
+            unit: years
+            evidence: *a5
+          rule: Resident taxpayer purchases qualifiedLTCpolicy forself/spouse; joint policy covering each separately
+            mayuse100000limit; otheronepolicy50000. No carry/refund.
+      - id: co-child-care-contribution-credit-unmodelled
+        program: co-child-care-contribution-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a5
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          contribution-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a5
+          annual-maximum:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a5
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a5
+          refundable: false
+          rule: Qualified monetary contribution promotingColoradochildcare; certificationrequired, no personal
+            directbenefit; currentyearcredit limitedliability and100000. Qualified under13care facilities;
+            excludes ordinary fee paidforownchild.
+      - id: co-disability-assistance-credit-unmodelled
+        program: co-disability-assistance-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a6
+          sources:
+            - p4-w-co-targeted-law
+            - p4-w-co-denver-inflation
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: 2026DAC table notpublished. Project statutory2025 creditamounts by
+            official2025Denverannualinflation2.3%, nearest10USD; AGIlimits nearest100USD under39-31-104.5.
+            Credits1200/1000/800/600/400→1230/1020/820/610/410. Usepublishedroundedinflationfactor1.023 as
+            estimate pendingDOR2026table. HOHusesconservativenonjointlimits.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: Special disability, retirement-income, certification or occupation facts are not entered;
+            inventory only.
+          single-hoh-income-through:
+            - status: available
+              value: 10200
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 12800
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 15300
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 17900
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 20500
+              unit: USD/year
+              evidence: *a6
+          joint-income-through:
+            - status: available
+              value: 16400
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 20500
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 24600
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 28600
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 32700
+              unit: USD/year
+              evidence: *a6
+          amounts:
+            - status: available
+              value: 1230
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 1020
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 820
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 610
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 410
+              unit: USD/year
+              evidence: *a6
+          refundable: true
+          inflation-factor:
+            status: available
+            value: 1.023
+            unit: multiplier
+            evidence: *a6
+          rule: 39-31-104.5 full-year resident unable substantialgainfulactivity formedicalreasons,
+            qualifiedfull-disabilitybenefits entireyear. Usefirstincome-throughband; abovelast0;
+            onecreditperreturnevenbothspousesqualify. MutuallyexclusivewithPTC rebate.
+            All2026indexedvaluesareprojections.
+      - id: co-health-care-preceptor-credit-unmodelled
+        program: co-health-care-preceptor-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a7
+          sources:
+            - p4-w-co-targeted-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: Special disability, retirement-income, certification or occupation facts are not entered;
+            inventory only.
+          per-preceptorship:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a7
+          maximum-preceptorships:
+            status: available
+            value: 3
+            unit: count
+            evidence: *a7
+          maximum:
+            status: available
+            value: 6000
+            unit: USD/year
+            evidence: *a7
+          minimum-working-weeks:
+            status: available
+            value: 4
+            unit: count
+            evidence: *a7
+          alternative-minimum-business-days:
+            status: available
+            value: 20
+            unit: count
+            evidence: *a7
+          refundable: false
+          rule: 2025–2032 rural/frontierprimarycarepreceptor; certifiedeligiblehealthprofessionalstudent/rotation,
+            atleast4workingweeksor20businessdays. Statewideawardslimited;
+            nooccupation/certificationinputatlaunch. Creditlimitedtaxliability, five succeeding tax years
+            carryforward, applied earliest first.
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a7
+          statewide-preceptor-limit:
+            status: available
+            value: 300
+            unit: count
+            evidence: *a7
+      - id: co-senior-housing-credit-unmodelled
+        program: co-senior-housing-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a7
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: Special disability, retirement-income, certification or occupation facts are not entered;
+            inventory only.
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a7
+          minimum-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *a7
+          rule: 39-22-544authorizes2022and2024credits only; no2026creditcreatedbycurrentsection. Do not
+            confuse2024creditwith2026taxyear or separatePTCproperty/rent/heatrebate.
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: co-no-ordinary-housing-credit
+      program: verified-zero
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence: &a8
+        sources:
+          - p4-w-co-guide
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Assume under-65 household with no qualifying disability or senior spouse facts.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a8
+        reason: PTC restricted age/disability population assumed ineligible.
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

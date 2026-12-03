@@ -1,0 +1,418 @@
+jurisdiction: US-HI
+name: Hawaii
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: hi-earned-income-credit
+        program: hi-earned-income-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a1
+          sources:
+            - p4-w-hi-eitc
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: "Official2025 publication parameter carried into2026 pendingfinal2026 evidence;
+            unchangednonindexedrule assumed. "
+        params:
+          fraction-of-federal-eitc:
+            status: available
+            value: 0.4
+            unit: fraction
+            evidence: *a1
+          refundable: true
+          prior-year-carryover: 2022 unused nonrefundable EITC expires for tax years after2025; no carry into2026.
+      - id: hi-refundable-food-excise
+        program: hi-refundable-food-excise
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a2
+          sources:
+            - p4-w-hi-food
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Carry final2025 nonindexed food/excise credit bands and amounts into2026 pending final2026 credit
+            instructions; no change identified. Explicit prior-year continuity estimate, not published2026
+            parameters.
+        params:
+          income-band-from:
+            - status: available
+              value: 0
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 15000
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 20000
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 25000
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 30000
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 40000
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 50000
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 60000
+              unit: USD/year
+              evidence: *a2
+          single-per-qualified-person:
+            - status: available
+              value: 220
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 200
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 170
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 140
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 110
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 0
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 0
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 0
+              unit: USD/year
+              evidence: *a2
+          joint-hoh-per-qualified-person:
+            - status: available
+              value: 220
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 200
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 170
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 140
+              unit: USD/year
+              evidence: &a3
+                sources:
+                  - p4-w-hi-food
+                vintage: "2025"
+                basis: derived
+                estimated: true
+                derivation: Carry final2025 nonindexed food/excise credit bands and amounts into2026 pending final2026 credit
+                  instructions; no change identified. Explicit prior-year continuity estimate, not
+                  published2026 parameters.
+            - status: available
+              value: 110
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 90
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 70
+              unit: USD/year
+              evidence: *a3
+            - status: available
+              value: 0
+              unit: USD/year
+              evidence: *a3
+          refundable: true
+          rule: FederalAGI bands, multiply amount by taxpayer/spouse/dependents qualifying >9monthHIpresence. Assume
+            ordinary full-year household, no prison/public-agency support, no dependent claimed elsewhere.
+          presence-months-over:
+            status: available
+            value: 9
+            unit: months
+            evidence: *a2
+          birth-year-age:
+            status: available
+            value: 0
+            unit: years
+            evidence: *a2
+      - id: ordinary-wage-coverage-assumptions
+        program: ordinary-wage-coverage-assumptions
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence:
+          sources:
+            - p4-w-hi-2025
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Common-case scope per orchestrator #425: No special adoption, business, investment,
+            renewable-energy installation, disability or carryover credits. Paid dependent-care expenses
+            absent from contract, assumed0; parameterized ordinary food/EITC/renter credits retained."
+        params:
+          model-enabled: false
+          assumptions: No special adoption, business, investment, renewable-energy installation, disability or carryover
+            credits. Paid dependent-care expenses absent from contract, assumed0; parameterized ordinary
+            food/EITC/renter credits retained.
+          inventory-note: "Dependent-care and narrow-population parameters are retained in separately flagged
+            not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
+            assumption does not erase the inventory."
+      - id: hi-dependent-care-credit-unmodelled
+        program: hi-dependent-care-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a4
+          sources:
+            - p4-w-hi-schedule-x
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
+            statutory change identified. This is an explicit continuity estimate, not published2026
+            parameters.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          expense-cap-one:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a4
+          expense-cap-two-or-more:
+            status: available
+            value: 20000
+            unit: USD/year
+            evidence: *a4
+          agi-band-upper:
+            - status: available
+              value: 25000
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 30000
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 35000
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 40000
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 45000
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 50000
+              unit: USD/year
+              evidence: *a4
+          expense-rates:
+            - status: available
+              value: 0.25
+              unit: fraction
+              evidence: *a4
+            - status: available
+              value: 0.24
+              unit: fraction
+              evidence: *a4
+            - status: available
+              value: 0.23
+              unit: fraction
+              evidence: *a4
+            - status: available
+              value: 0.22
+              unit: fraction
+              evidence: *a4
+            - status: available
+              value: 0.21
+              unit: fraction
+              evidence: *a4
+            - status: available
+              value: 0.2
+              unit: fraction
+              evidence: *a4
+            - status: available
+              value: 0.15
+              unit: fraction
+              evidence: *a4
+          refundable: true
+          rule: "ScheduleX:
+            min(qualifiedexpenses,expensecapnetexcludedbenefits,taxpayerearnedincome,spouseearnedincomeifjoin\
+            t)×AGIbandrate; qualifyingunder13orincapableperson,requiredprovideridentity andemploymentpurpose.
+            Whole-dollarreturnrounding. Carry2025nonindexedcarecreditlawpending2026instructions."
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: hi-low-income-renter-credit
+      program: hi-low-income-renter-credit
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence: &a5
+        sources:
+          - p4-w-hi-2025
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Nonindexed renter credit50/qualifiedexemption andAGI<30000 carried into2026. Assume ordinary
+          taxable rental/no owner partial exemption, >9monthpresence, no outside dependents or public subsidy.
+          Special owner exemptions are embedded in ACS proxy or assumed absent.
+      params:
+        per-qualified-person:
+          status: available
+          value: 50
+          unit: USD/year
+          evidence: *a5
+        agi-limit-exclusive:
+          status: available
+          value: 30000
+          unit: USD/year
+          evidence: *a5
+        rent-minimum-exclusive:
+          status: available
+          value: 1000
+          unit: USD/year
+          evidence: *a5
+        refundable: true
+        rule: Renter, HIAGI<30000 and netannualrent>1000:50×taxpayer/spouse/dependents; ordinary taxable rental
+          assumed. Owner0; no special disability/veteran relief.
+        presence-months-over:
+          status: available
+          value: 9
+          unit: months
+          evidence: *a5
+        birth-year-age:
+          status: available
+          value: 0
+          unit: years
+          evidence: *a5
+        extra-exemption-age-from:
+          status: available
+          value: 65
+          unit: years
+          evidence: *a5
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

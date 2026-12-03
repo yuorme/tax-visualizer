@@ -1,0 +1,240 @@
+{
+  "method": "Credit subtrees only; unrelated contract fields are missing scaffolding.",
+  "projections": [
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/AK.yaml",
+      "target": "2026/west/AK.yaml",
+      "sourceSha256": "e20f741c4d76e58a12ba029a1ebfda869673fa24e69b8d1a7650e44c23526204",
+      "selectionSha256": "31af8527e7e1fc1c6ca12208db179b2d1c5374471e1978648410175660374b72"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/AZ.yaml",
+      "target": "2026/west/AZ.yaml",
+      "sourceSha256": "9923f637ce0951c37ad55d2c2a21cfe9d7adbcc27c9ecb330c344c9e3402d1c2",
+      "selectionSha256": "063c611fd11f24c3c0ef662e4f9ce7aad30e6af57c1c8faeea2eb31ce4c73bf7"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/CO.yaml",
+      "target": "2026/west/CO.yaml",
+      "sourceSha256": "6063effed53b36ea3478f3a0544d81855c5c7c42dc681b42698700800621ad36",
+      "selectionSha256": "44aef6e6e8927ca41df553deb946e64a4a2d2d46383ac52e09e471d7c34600a9"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/HI.yaml",
+      "target": "2026/west/HI.yaml",
+      "sourceSha256": "573572605153481fe344bbc605e13807b4eb95d9444cd1edcf0dd260a74cd27e",
+      "selectionSha256": "8354e323780e7a936bcdb02b2b34a7287322ab624a4b93d0b300adea186ad2a9"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/ID.yaml",
+      "target": "2026/west/ID.yaml",
+      "sourceSha256": "1d036ae1927dec1cf854a4a02f512453521e0500ba4eabe6101a6787b80b8657",
+      "selectionSha256": "2f26c7a68d5bc437a5117f749e5418fe15043ac87e053a9d88ab0c6f73022531"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/MT.yaml",
+      "target": "2026/west/MT.yaml",
+      "sourceSha256": "363c871a382a710e51fd238c5ddf9fd44da84dc05a2214be24d806a7b9affc86",
+      "selectionSha256": "db4c2fe9b27f24001c54154068b394c8d4584b136abcb5524130e95bfab3033a"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/NM.yaml",
+      "target": "2026/west/NM.yaml",
+      "sourceSha256": "5f867632983143c4312663a3d635f7fa25491ba033fd4c0e5ceb28e1ade9cc08",
+      "selectionSha256": "3f0681a5be017aa04728aa9fb5a3018f54eff539c3d52b8baf1600fe50e772ba"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/NV.yaml",
+      "target": "2026/west/NV.yaml",
+      "sourceSha256": "a42daf279be1291ae1f378a1d54e7bab762ed34b4f3a5abf0c5ff129745ab664",
+      "selectionSha256": "ab3473f8335242a00c064f22e3f61b38beb179cdc4ce8a5f0a8d0afb03744974"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/OR.yaml",
+      "target": "2026/west/OR.yaml",
+      "sourceSha256": "6c638a90e9020f5f221b97e4954e2956b6d3be7eaa5eab2f89c744dcc134f890",
+      "selectionSha256": "92f529b21cc3de61c2c4bf9f9034f3562f7db08146e6d95a9a12a0d54cc18f85"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/UT.yaml",
+      "target": "2026/west/UT.yaml",
+      "sourceSha256": "9752219676f9659f4f91797601ffd6bb7b5306a69fe09a3c04437ccf3a474fb0",
+      "selectionSha256": "82fce48fdc554874f065125e4c3d2bffb9d14518789b742527e4e94baca7fa56"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/WA.yaml",
+      "target": "2026/west/WA.yaml",
+      "sourceSha256": "eb3d6f81f425459b3e9d61be712543cba0cac66061c45f3f4e4b4449026d66eb",
+      "selectionSha256": "87e2d0c8b5a106cc4507782720db86664051f6f7ee2f60eacdabb59d5acba698"
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/WY.yaml",
+      "target": "2026/west/WY.yaml",
+      "sourceSha256": "150ec8e22013ede16b5fb3b0be6b49fc8d26e134a7500dd2acf146008b7b1883",
+      "selectionSha256": "8d5db798c31d3e5b187ad028b1e87576b3e26d6899aca4af7b1fb5483cf1caa8"
+    }
+  ],
+  "federal": {
+    "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+    "sourcePath": "data/us/2026/federal.yaml",
+    "target": "2026/federal.yaml",
+    "sha256": "6d255e82b24cd887024b0e50d4e079276cbe63961ef6a4f7b7499a67448922d1"
+  },
+  "sourceIndex": {
+    "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+    "sourcePath": "tests/us/p4-w/sources.yaml"
+  },
+  "supplements": [
+    {
+      "target": "2026/west/CO.yaml",
+      "program": "co-earned-income-credit",
+      "fields": [
+        "ordinary-childless-minimum-age"
+      ],
+      "reason": "DR0104TN ordinary nonstudent age19-24 extension; adults assumed not specified students, homeless or former foster youth. ITIN childless filers retain federal age requirement.",
+      "sources": [
+        "p4-w-co-eitc"
+      ]
+    },
+    {
+      "target": "2026/west/OR.yaml",
+      "program": "or-earned-income-credit",
+      "fields": [
+        "young-dependent-age-under"
+      ],
+      "reason": "Expose numeric bound from collected rule and SB1507.",
+      "sources": [
+        "p4-w-or-sb1507"
+      ]
+    },
+    {
+      "target": "2026/west/HI.yaml",
+      "program": "hi-refundable-food-excise",
+      "fields": [
+        "presence-months-over",
+        "birth-year-age"
+      ],
+      "reason": "N311/ScheduleX presence test; ordinary full-year pregnancy for a newborn.",
+      "sources": [
+        "p4-w-hi-food"
+      ]
+    },
+    {
+      "target": "2026/west/HI.yaml",
+      "program": "hi-low-income-renter-credit",
+      "fields": [
+        "presence-months-over",
+        "birth-year-age"
+      ],
+      "reason": "N311/ScheduleX presence test; ordinary full-year pregnancy for a newborn.",
+      "sources": [
+        "p4-w-hi-2025"
+      ]
+    },
+    {
+      "target": "2026/west/HI.yaml",
+      "program": "hi-low-income-renter-credit",
+      "fields": [
+        "extra-exemption-age-from"
+      ],
+      "reason": "ScheduleX lines9-10 add one exemption per eligible older adult (household adults remain under65).",
+      "sources": [
+        "p4-w-hi-2025"
+      ]
+    },
+    {
+      "target": "2026/west/MT.yaml",
+      "program": "mt-elderly-homeowner-renter-credit",
+      "fields": [
+        "minimum-housing-months"
+      ],
+      "reason": "Schedule2EC housing attestation.",
+      "sources": [
+        "p4-w-mt-2025",
+        "p4-w-mt-2ec",
+        "p4-w-mt-elder-credit"
+      ]
+    },
+    {
+      "target": "2026/west/UT.yaml",
+      "program": "ut-at-home-parent",
+      "fields": [
+        "infant-age-at-year-end"
+      ],
+      "reason": "Expose integer infant age from collected rule. Exactly12months unrepresented; age1 conservatively excluded.",
+      "sources": [
+        "p4-w-ut-2026-instructions"
+      ]
+    },
+    {
+      "target": "2026/west/MT.yaml",
+      "program": "mt-property-tax-assistance",
+      "fields": [
+        "refundable"
+      ],
+      "reason": "Housing relief is a benefit independent of state income-tax liability; reconcile through the refundable housing component. Bill reductions must be applied only once by integration.",
+      "sources": [
+        "p4-w-mt-ptap-2026",
+        "p4-w-mt-ptap-cap"
+      ]
+    },
+    {
+      "target": "2026/west/NM.yaml",
+      "program": "nm-county-low-income-property-rebate",
+      "fields": [
+        "refundable"
+      ],
+      "reason": "Housing relief is a benefit independent of state income-tax liability; reconcile through the refundable housing component. Bill reductions must be applied only once by integration.",
+      "sources": [
+        "p4-w-nm-rc",
+        "p4-w-nm-rc-form",
+        "p4-w-population-west"
+      ]
+    },
+    {
+      "target": "2026/west/WA.yaml",
+      "program": "wa-senior-property-exemption",
+      "fields": [
+        "refundable"
+      ],
+      "reason": "Housing relief is a benefit independent of state income-tax liability; reconcile through the refundable housing component. Bill reductions must be applied only once by integration.",
+      "sources": [
+        "p4-w-wa-property",
+        "p4-w-wa-property-law",
+        "p4-w-wa-property-thresholds",
+        "p4-w-population-west",
+        "p4-w-wa-property-levy",
+        "p4-w-wa-local-levies-all",
+        "p4-w-wa-king-parks-ballot",
+        "p4-w-wa-king-2026-levies"
+      ]
+    },
+    {
+      "target": "2026/west/WY.yaml",
+      "program": "wy-property-tax-refund",
+      "fields": [
+        "refundable"
+      ],
+      "reason": "Housing relief is a benefit independent of state income-tax liability; reconcile through the refundable housing component. Bill reductions must be applied only once by integration.",
+      "sources": [
+        "p4-w-wy-refund-form",
+        "p4-w-wy-refund",
+        "p4-w-wy-median-income",
+        "p4-w-wy-median-tax",
+        "p4-w-population-west"
+      ]
+    }
+  ]
+}

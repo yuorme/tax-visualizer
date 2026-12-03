@@ -1,0 +1,1501 @@
+jurisdiction: US-NM
+name: New Mexico
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: nm-working-families-credit
+        program: nm-working-families-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a1
+          sources:
+            - p4-w-nm-2025
+            - p4-w-nm-bill-status
+            - p4-w-nm-tax-package
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Carry nonindexed 2025 resident wage procedure to2026. Official2026 HB93 deduction doubling, HB264
+            replacement EITC, HB296 50%match died; enacted Chapter31 reviewed and does not alter ordinary wage
+            schedule or these credits.
+        params:
+          fraction-of-federal-eitc:
+            status: available
+            value: 0.25
+            unit: fraction
+            evidence: *a1
+          refundable: true
+          minimum-childless-age:
+            status: available
+            value: 18
+            unit: years
+            evidence: *a1
+          eligibility: Use notional federal EITC even if federal denial is identification-number or childless age18-24
+            requirement; other federal rules apply. Round nearest dollar.
+      - id: nm-child-income-credit
+        program: nm-child-income-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a2
+          sources:
+            - p4-w-nm-statutes
+            - p4-w-nm-child
+            - p4-w-bls-cpi-sept
+            - p4-w-bls-cpi-base
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Project2026 under7-2-18.34: statutory base[600,400,200,100,75,50,25] × September2025CPI324.800 /
+            September2022CPI296.808, floor each to whole USD and never below
+            published2025[637,424,212,106,79,53,26]. This carries2025 indexed benefits forward without
+            compounding prior rounding. Final2026 card not yet published; estimated. Income bands are not
+            indexed."
+        params:
+          refundable: true
+          qualifying-child: IRC152(c) qualifying child, not restricted to federal CTC under17; include state
+            public-assistance support exception when known. Common ordinary one-tax-unit facts apply.
+          bands:
+            - fields:
+                agi-through:
+                  status: available
+                  value: 25000
+                  unit: USD/year
+                  evidence: *a2
+                per-child:
+                  status: available
+                  value: 656
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-through:
+                  status: available
+                  value: 50000
+                  unit: USD/year
+                  evidence: *a2
+                per-child:
+                  status: available
+                  value: 437
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-through:
+                  status: available
+                  value: 75000
+                  unit: USD/year
+                  evidence: *a2
+                per-child:
+                  status: available
+                  value: 218
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-through:
+                  status: available
+                  value: 100000
+                  unit: USD/year
+                  evidence: *a2
+                per-child:
+                  status: available
+                  value: 109
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-through:
+                  status: available
+                  value: 200000
+                  unit: USD/year
+                  evidence: *a2
+                per-child:
+                  status: available
+                  value: 82
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-through:
+                  status: available
+                  value: 350000
+                  unit: USD/year
+                  evidence: *a2
+                per-child:
+                  status: available
+                  value: 54
+                  unit: USD/year
+                  evidence: *a2
+          above-last-band:
+            status: available
+            value: 27
+            unit: USD/year
+            evidence: *a2
+          negative-agi: First band applies.
+      - id: nm-low-income-comprehensive-rebate
+        program: nm-low-income-comprehensive-rebate
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a3
+          sources:
+            - p4-w-nm-rebate-law
+            - p4-w-nm-rc
+            - p4-w-bls-cpi-sept
+            - p4-w-bls-cpi-base
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+            whole USD; preserve nonindexed income ranges and household-exemption columns. Published2025 cells
+            verify indexing shape; final2026 table pending. MGI conservatively uses gross cash wages before
+            retirement/health deductions, no outside income or gifts/assistance; contract does not carry all
+            statutory MGI facts.
+        params:
+          refundable: true
+          modified-gross-income-limit:
+            status: available
+            value: 36000
+            unit: USD/year
+            evidence: *a3
+          modified-gross-income-proxy: Gross cash household wages before elective retirement/health deductions; no other
+            household cash or taxable/nontaxable income assumed. Medical benefits, SNAP and past
+            low-income/property rebate payments excluded.
+          exemption-count: One per adult/dependent, cap table column at6; assume no blindness, age65 or unentered
+            household member.
+          rows:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a3
+                through:
+                  status: available
+                  value: 1000
+                  unit: USD/year
+                  evidence: *a3
+                amounts:
+                  - status: available
+                    value: 230
+                    unit: USD/year
+                    evidence: *a3
+                  - status: available
+                    value: 307
+                    unit: USD/year
+                    evidence: *a3
+                  - status: available
+                    value: 384
+                    unit: USD/year
+                    evidence: *a3
+                  - status: available
+                    value: 461
+                    unit: USD/year
+                    evidence: *a3
+                  - status: available
+                    value: 538
+                    unit: USD/year
+                    evidence: *a3
+                  - status: available
+                    value: 615
+                    unit: USD/year
+                    evidence: *a3
+            - fields:
+                from:
+                  status: available
+                  value: 1001
+                  unit: USD/year
+                  evidence: *a3
+                through:
+                  status: available
+                  value: 1500
+                  unit: USD/year
+                  evidence: *a3
+                amounts:
+                  - status: available
+                    value: 260
+                    unit: USD/year
+                    evidence: *a3
+                  - status: available
+                    value: 372
+                    unit: USD/year
+                    evidence: *a3
+                  - status: available
+                    value: 479
+                    unit: USD/year
+                    evidence: *a3
+                  - status: available
+                    value: 597
+                    unit: USD/year
+                    evidence: *a3
+                  - status: available
+                    value: 674
+                    unit: USD/year
+                    evidence: *a3
+                  - status: available
+                    value: 799
+                    unit: USD/year
+                    evidence: *a3
+            - fields:
+                from:
+                  status: available
+                  value: 1501
+                  unit: USD/year
+                  evidence: *a3
+                through:
+                  status: available
+                  value: 2500
+                  unit: USD/year
+                  evidence: *a3
+                amounts:
+                  - status: available
+                    value: 260
+                    unit: USD/year
+                    evidence: &a4
+                      sources:
+                        - p4-w-nm-rebate-law
+                        - p4-w-nm-rc
+                        - p4-w-bls-cpi-sept
+                        - p4-w-bls-cpi-base
+                      vintage: "2026"
+                      basis: derived
+                      estimated: true
+                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+                        whole USD; preserve nonindexed income ranges and household-exemption columns.
+                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
+                        uses gross cash wages before retirement/health deductions, no outside income or
+                        gifts/assistance; contract does not carry all statutory MGI facts.
+                  - status: available
+                    value: 372
+                    unit: USD/year
+                    evidence: *a4
+                  - status: available
+                    value: 479
+                    unit: USD/year
+                    evidence: *a4
+                  - status: available
+                    value: 597
+                    unit: USD/year
+                    evidence: *a4
+                  - status: available
+                    value: 674
+                    unit: USD/year
+                    evidence: *a4
+                  - status: available
+                    value: 834
+                    unit: USD/year
+                    evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 2501
+                  unit: USD/year
+                  evidence: *a4
+                through:
+                  status: available
+                  value: 7500
+                  unit: USD/year
+                  evidence: *a4
+                amounts:
+                  - status: available
+                    value: 260
+                    unit: USD/year
+                    evidence: *a4
+                  - status: available
+                    value: 372
+                    unit: USD/year
+                    evidence: *a4
+                  - status: available
+                    value: 479
+                    unit: USD/year
+                    evidence: *a4
+                  - status: available
+                    value: 597
+                    unit: USD/year
+                    evidence: *a4
+                  - status: available
+                    value: 674
+                    unit: USD/year
+                    evidence: *a4
+                  - status: available
+                    value: 864
+                    unit: USD/year
+                    evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 7501
+                  unit: USD/year
+                  evidence: *a4
+                through:
+                  status: available
+                  value: 8000
+                  unit: USD/year
+                  evidence: *a4
+                amounts:
+                  - status: available
+                    value: 242
+                    unit: USD/year
+                    evidence: *a4
+                  - status: available
+                    value: 367
+                    unit: USD/year
+                    evidence: *a4
+                  - status: available
+                    value: 461
+                    unit: USD/year
+                    evidence: *a4
+                  - status: available
+                    value: 586
+                    unit: USD/year
+                    evidence: *a4
+                  - status: available
+                    value: 680
+                    unit: USD/year
+                    evidence: &a5
+                      sources:
+                        - p4-w-nm-rebate-law
+                        - p4-w-nm-rc
+                        - p4-w-bls-cpi-sept
+                        - p4-w-bls-cpi-base
+                      vintage: "2026"
+                      basis: derived
+                      estimated: true
+                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+                        whole USD; preserve nonindexed income ranges and household-exemption columns.
+                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
+                        uses gross cash wages before retirement/health deductions, no outside income or
+                        gifts/assistance; contract does not carry all statutory MGI facts.
+                  - status: available
+                    value: 864
+                    unit: USD/year
+                    evidence: *a5
+            - fields:
+                from:
+                  status: available
+                  value: 8001
+                  unit: USD/year
+                  evidence: *a5
+                through:
+                  status: available
+                  value: 9000
+                  unit: USD/year
+                  evidence: *a5
+                amounts:
+                  - status: available
+                    value: 219
+                    unit: USD/year
+                    evidence: *a5
+                  - status: available
+                    value: 337
+                    unit: USD/year
+                    evidence: *a5
+                  - status: available
+                    value: 444
+                    unit: USD/year
+                    evidence: *a5
+                  - status: available
+                    value: 568
+                    unit: USD/year
+                    evidence: *a5
+                  - status: available
+                    value: 680
+                    unit: USD/year
+                    evidence: *a5
+                  - status: available
+                    value: 828
+                    unit: USD/year
+                    evidence: *a5
+            - fields:
+                from:
+                  status: available
+                  value: 9001
+                  unit: USD/year
+                  evidence: *a5
+                through:
+                  status: available
+                  value: 10000
+                  unit: USD/year
+                  evidence: *a5
+                amounts:
+                  - status: available
+                    value: 201
+                    unit: USD/year
+                    evidence: *a5
+                  - status: available
+                    value: 296
+                    unit: USD/year
+                    evidence: *a5
+                  - status: available
+                    value: 402
+                    unit: USD/year
+                    evidence: *a5
+                  - status: available
+                    value: 503
+                    unit: USD/year
+                    evidence: *a5
+                  - status: available
+                    value: 603
+                    unit: USD/year
+                    evidence: *a5
+                  - status: available
+                    value: 787
+                    unit: USD/year
+                    evidence: *a5
+            - fields:
+                from:
+                  status: available
+                  value: 10001
+                  unit: USD/year
+                  evidence: *a5
+                through:
+                  status: available
+                  value: 11500
+                  unit: USD/year
+                  evidence: *a5
+                amounts:
+                  - status: available
+                    value: 171
+                    unit: USD/year
+                    evidence: &a6
+                      sources:
+                        - p4-w-nm-rebate-law
+                        - p4-w-nm-rc
+                        - p4-w-bls-cpi-sept
+                        - p4-w-bls-cpi-base
+                      vintage: "2026"
+                      basis: derived
+                      estimated: true
+                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+                        whole USD; preserve nonindexed income ranges and household-exemption columns.
+                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
+                        uses gross cash wages before retirement/health deductions, no outside income or
+                        gifts/assistance; contract does not carry all statutory MGI facts.
+                  - status: available
+                    value: 248
+                    unit: USD/year
+                    evidence: *a6
+                  - status: available
+                    value: 325
+                    unit: USD/year
+                    evidence: *a6
+                  - status: available
+                    value: 426
+                    unit: USD/year
+                    evidence: *a6
+                  - status: available
+                    value: 526
+                    unit: USD/year
+                    evidence: *a6
+                  - status: available
+                    value: 710
+                    unit: USD/year
+                    evidence: *a6
+            - fields:
+                from:
+                  status: available
+                  value: 11501
+                  unit: USD/year
+                  evidence: *a6
+                through:
+                  status: available
+                  value: 13000
+                  unit: USD/year
+                  evidence: *a6
+                amounts:
+                  - status: available
+                    value: 153
+                    unit: USD/year
+                    evidence: *a6
+                  - status: available
+                    value: 219
+                    unit: USD/year
+                    evidence: *a6
+                  - status: available
+                    value: 278
+                    unit: USD/year
+                    evidence: *a6
+                  - status: available
+                    value: 349
+                    unit: USD/year
+                    evidence: *a6
+                  - status: available
+                    value: 432
+                    unit: USD/year
+                    evidence: *a6
+                  - status: available
+                    value: 568
+                    unit: USD/year
+                    evidence: *a6
+            - fields:
+                from:
+                  status: available
+                  value: 13001
+                  unit: USD/year
+                  evidence: *a6
+                through:
+                  status: available
+                  value: 14500
+                  unit: USD/year
+                  evidence: *a6
+                amounts:
+                  - status: available
+                    value: 136
+                    unit: USD/year
+                    evidence: *a6
+                  - status: available
+                    value: 201
+                    unit: USD/year
+                    evidence: *a6
+                  - status: available
+                    value: 260
+                    unit: USD/year
+                    evidence: *a6
+                  - status: available
+                    value: 325
+                    unit: USD/year
+                    evidence: *a6
+                  - status: available
+                    value: 372
+                    unit: USD/year
+                    evidence: &a7
+                      sources:
+                        - p4-w-nm-rebate-law
+                        - p4-w-nm-rc
+                        - p4-w-bls-cpi-sept
+                        - p4-w-bls-cpi-base
+                      vintage: "2026"
+                      basis: derived
+                      estimated: true
+                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+                        whole USD; preserve nonindexed income ranges and household-exemption columns.
+                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
+                        uses gross cash wages before retirement/health deductions, no outside income or
+                        gifts/assistance; contract does not carry all statutory MGI facts.
+                  - status: available
+                    value: 461
+                    unit: USD/year
+                    evidence: *a7
+            - fields:
+                from:
+                  status: available
+                  value: 14501
+                  unit: USD/year
+                  evidence: *a7
+                through:
+                  status: available
+                  value: 16500
+                  unit: USD/year
+                  evidence: *a7
+                amounts:
+                  - status: available
+                    value: 124
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 183
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 219
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 278
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 337
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 396
+                    unit: USD/year
+                    evidence: *a7
+            - fields:
+                from:
+                  status: available
+                  value: 16501
+                  unit: USD/year
+                  evidence: *a7
+                through:
+                  status: available
+                  value: 18000
+                  unit: USD/year
+                  evidence: *a7
+                amounts:
+                  - status: available
+                    value: 118
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 153
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 195
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 248
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 296
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 355
+                    unit: USD/year
+                    evidence: *a7
+            - fields:
+                from:
+                  status: available
+                  value: 18001
+                  unit: USD/year
+                  evidence: *a7
+                through:
+                  status: available
+                  value: 19500
+                  unit: USD/year
+                  evidence: *a7
+                amounts:
+                  - status: available
+                    value: 106
+                    unit: USD/year
+                    evidence: &a8
+                      sources:
+                        - p4-w-nm-rebate-law
+                        - p4-w-nm-rc
+                        - p4-w-bls-cpi-sept
+                        - p4-w-bls-cpi-base
+                      vintage: "2026"
+                      basis: derived
+                      estimated: true
+                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+                        whole USD; preserve nonindexed income ranges and household-exemption columns.
+                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
+                        uses gross cash wages before retirement/health deductions, no outside income or
+                        gifts/assistance; contract does not carry all statutory MGI facts.
+                  - status: available
+                    value: 136
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 171
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 213
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 260
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 307
+                    unit: USD/year
+                    evidence: *a8
+            - fields:
+                from:
+                  status: available
+                  value: 19501
+                  unit: USD/year
+                  evidence: *a8
+                through:
+                  status: available
+                  value: 21000
+                  unit: USD/year
+                  evidence: *a8
+                amounts:
+                  - status: available
+                    value: 94
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 124
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 165
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 195
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 219
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 272
+                    unit: USD/year
+                    evidence: *a8
+            - fields:
+                from:
+                  status: available
+                  value: 21001
+                  unit: USD/year
+                  evidence: *a8
+                through:
+                  status: available
+                  value: 23000
+                  unit: USD/year
+                  evidence: *a8
+                amounts:
+                  - status: available
+                    value: 94
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 124
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 165
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 195
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 219
+                    unit: USD/year
+                    evidence: &a9
+                      sources:
+                        - p4-w-nm-rebate-law
+                        - p4-w-nm-rc
+                        - p4-w-bls-cpi-sept
+                        - p4-w-bls-cpi-base
+                      vintage: "2026"
+                      basis: derived
+                      estimated: true
+                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+                        whole USD; preserve nonindexed income ranges and household-exemption columns.
+                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
+                        uses gross cash wages before retirement/health deductions, no outside income or
+                        gifts/assistance; contract does not carry all statutory MGI facts.
+                  - status: available
+                    value: 272
+                    unit: USD/year
+                    evidence: *a9
+            - fields:
+                from:
+                  status: available
+                  value: 23001
+                  unit: USD/year
+                  evidence: *a9
+                through:
+                  status: available
+                  value: 24500
+                  unit: USD/year
+                  evidence: *a9
+                amounts:
+                  - status: available
+                    value: 88
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 118
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 142
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 171
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 201
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 230
+                    unit: USD/year
+                    evidence: *a9
+            - fields:
+                from:
+                  status: available
+                  value: 24501
+                  unit: USD/year
+                  evidence: *a9
+                through:
+                  status: available
+                  value: 26000
+                  unit: USD/year
+                  evidence: *a9
+                amounts:
+                  - status: available
+                    value: 76
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 106
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 136
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 165
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 183
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 213
+                    unit: USD/year
+                    evidence: *a9
+            - fields:
+                from:
+                  status: available
+                  value: 26001
+                  unit: USD/year
+                  evidence: *a9
+                through:
+                  status: available
+                  value: 27500
+                  unit: USD/year
+                  evidence: *a9
+                amounts:
+                  - status: available
+                    value: 65
+                    unit: USD/year
+                    evidence: &a10
+                      sources:
+                        - p4-w-nm-rebate-law
+                        - p4-w-nm-rc
+                        - p4-w-bls-cpi-sept
+                        - p4-w-bls-cpi-base
+                      vintage: "2026"
+                      basis: derived
+                      estimated: true
+                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+                        whole USD; preserve nonindexed income ranges and household-exemption columns.
+                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
+                        uses gross cash wages before retirement/health deductions, no outside income or
+                        gifts/assistance; contract does not carry all statutory MGI facts.
+                  - status: available
+                    value: 94
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 124
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 153
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 165
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 201
+                    unit: USD/year
+                    evidence: *a10
+            - fields:
+                from:
+                  status: available
+                  value: 27501
+                  unit: USD/year
+                  evidence: *a10
+                through:
+                  status: available
+                  value: 29500
+                  unit: USD/year
+                  evidence: *a10
+                amounts:
+                  - status: available
+                    value: 59
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 88
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 118
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 136
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 153
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 183
+                    unit: USD/year
+                    evidence: *a10
+            - fields:
+                from:
+                  status: available
+                  value: 29501
+                  unit: USD/year
+                  evidence: *a10
+                through:
+                  status: available
+                  value: 31000
+                  unit: USD/year
+                  evidence: *a10
+                amounts:
+                  - status: available
+                    value: 47
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 65
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 94
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 118
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 136
+                    unit: USD/year
+                    evidence: &a11
+                      sources:
+                        - p4-w-nm-rebate-law
+                        - p4-w-nm-rc
+                        - p4-w-bls-cpi-sept
+                        - p4-w-bls-cpi-base
+                      vintage: "2026"
+                      basis: derived
+                      estimated: true
+                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+                        whole USD; preserve nonindexed income ranges and household-exemption columns.
+                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
+                        uses gross cash wages before retirement/health deductions, no outside income or
+                        gifts/assistance; contract does not carry all statutory MGI facts.
+                  - status: available
+                    value: 153
+                    unit: USD/year
+                    evidence: *a11
+            - fields:
+                from:
+                  status: available
+                  value: 31001
+                  unit: USD/year
+                  evidence: *a11
+                through:
+                  status: available
+                  value: 32500
+                  unit: USD/year
+                  evidence: *a11
+                amounts:
+                  - status: available
+                    value: 41
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 59
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 76
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 94
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 118
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 124
+                    unit: USD/year
+                    evidence: *a11
+            - fields:
+                from:
+                  status: available
+                  value: 32501
+                  unit: USD/year
+                  evidence: *a11
+                through:
+                  status: available
+                  value: 34000
+                  unit: USD/year
+                  evidence: *a11
+                amounts:
+                  - status: available
+                    value: 29
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 47
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 59
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 76
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 94
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 106
+                    unit: USD/year
+                    evidence: *a11
+            - fields:
+                from:
+                  status: available
+                  value: 34001
+                  unit: USD/year
+                  evidence: *a11
+                through:
+                  status: available
+                  value: 36000
+                  unit: USD/year
+                  evidence: *a11
+                amounts:
+                  - status: available
+                    value: 17
+                    unit: USD/year
+                    evidence: &a12
+                      sources:
+                        - p4-w-nm-rebate-law
+                        - p4-w-nm-rc
+                        - p4-w-bls-cpi-sept
+                        - p4-w-bls-cpi-base
+                      vintage: "2026"
+                      basis: derived
+                      estimated: true
+                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+                        whole USD; preserve nonindexed income ranges and household-exemption columns.
+                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
+                        uses gross cash wages before retirement/health deductions, no outside income or
+                        gifts/assistance; contract does not carry all statutory MGI facts.
+                  - status: available
+                    value: 41
+                    unit: USD/year
+                    evidence: *a12
+                  - status: available
+                    value: 47
+                    unit: USD/year
+                    evidence: *a12
+                  - status: available
+                    value: 65
+                    unit: USD/year
+                    evidence: *a12
+                  - status: available
+                    value: 76
+                    unit: USD/year
+                    evidence: *a12
+                  - status: available
+                    value: 88
+                    unit: USD/year
+                    evidence: *a12
+      - id: ordinary-wage-coverage-assumptions
+        program: ordinary-wage-coverage-assumptions
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence:
+          sources:
+            - p4-w-nm-rc
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Common-case scope per orchestrator #425: No paid child care, blindness, age65 medical/property
+            credits, special-needs adoption, foster-parent certification, designated
+            investment/contribution/business credits, organ donation, teacher or tribal military exceptions."
+        params:
+          model-enabled: false
+          assumptions: No paid child care, blindness, age65 medical/property credits, special-needs adoption,
+            foster-parent certification, designated investment/contribution/business credits, organ donation,
+            teacher or tribal military exceptions.
+          inventory-note: "Dependent-care and narrow-population parameters are retained in separately flagged
+            not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
+            assumption does not erase the inventory."
+      - id: nm-child-day-care-credit-unmodelled
+        program: nm-child-day-care-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a13
+          sources:
+            - p4-w-nm-rc
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
+            statutory change identified. This is an explicit continuity estimate, not published2026
+            parameters.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          modified-gross-income-maximum:
+            status: available
+            value: 30160
+            unit: USD/year
+            evidence: *a13
+          child-age-exclusive:
+            status: available
+            value: 15
+            unit: years
+            evidence: *a13
+          expense-rate:
+            status: available
+            value: 0.4
+            unit: fraction
+            evidence: *a13
+          daily-expense-cap:
+            status: available
+            value: 8
+            unit: USD
+            evidence: *a13
+          per-child-maximum:
+            status: available
+            value: 480
+            unit: USD/year
+            evidence: *a13
+          return-maximum:
+            status: available
+            value: 1200
+            unit: USD/year
+            evidence: *a13
+          refundable: true
+          subtract-federal-credit-claimed: true
+          joint-filers-both-gainfully-employed: true
+          joint-filer-disabled-spouse-exception: true
+          employment-period: Part of the tax year for which the care credit is claimed.
+          rule: Joint filers must both be gainfully employed during the claimed care period unless one spouse was
+            disabled during that period. Resident employed taxpayer maintains>halfhousehold;
+            noTANF/reimbursement; qualifyingNMcareprovider age18+notdependent.
+            Perchildmin(.4×sum(days×min(actualdailycost,8)),480);
+            sumcapped1200,subtractfederalcarecreditactuallyclaimed,floor0. Notanindexed30160limit;
+            carrynonindexed2025amountpending2026instructions.
+      - id: nm-special-needs-adoption-credit-unmodelled
+        program: nm-special-needs-adoption-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a13
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          per-child:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *a13
+          refundable: true
+          rule: "PIT-RC: adoptedchildcertifieddifficult-to-place byCYFDorlicensedagency,claimedasfederaldependent;
+            creditannualwhiledependent,includingadultwithqualifyingdisability;
+            taxpayernotanotherpersondependent."
+      - id: nm-senior-medical-credit-unmodelled
+        program: nm-senior-medical-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a13
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          minimum-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *a13
+          unreimbursed-expense-minimum:
+            status: available
+            value: 28000
+            unit: USD/year
+            evidence: *a13
+          credit:
+            status: available
+            value: 2800
+            unit: USD/year
+            evidence: *a13
+          refundable: true
+          rule: Atleastoneclaimant65+; unreimbursed/uncompensatedmedicalcareexpenses>=28000; notdependentelsewhere.
+            Ageoutside launch; distinctqualifyingexpenseexemptiononPITADJnotduplicated.
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: nm-county-low-income-property-rebate
+      program: nm-county-low-income-property-rebate
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence: &a14
+        sources:
+          - p4-w-nm-rc
+          - p4-w-nm-rc-form
+          - p4-w-population-west
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: "Carry2025 four-county low-income owner rebate into2026. County is absent from household contract:
+          use population-weighted eligibility share (Bernalillo County:667601+Doña Ana County:229091+Los
+          Alamos County:19407+Santa Fe County:156907)/2125498=0.5048256926141544. Assume ordinary primary
+          owned residence, timely filing and no institutional stay; current gross wages proxy MGI. Multiply
+          individual rebate by share; estimated statewide default, not exact address eligibility."
+      params:
+        income-bands:
+          - fields:
+              through:
+                status: available
+                value: 8000
+                unit: USD/year
+                evidence: *a14
+              rate:
+                status: available
+                value: 0.75
+                unit: fraction
+                evidence: *a14
+          - fields:
+              through:
+                status: available
+                value: 10000
+                unit: USD/year
+                evidence: *a14
+              rate:
+                status: available
+                value: 0.7
+                unit: fraction
+                evidence: *a14
+          - fields:
+              through:
+                status: available
+                value: 12000
+                unit: USD/year
+                evidence: *a14
+              rate:
+                status: available
+                value: 0.65
+                unit: fraction
+                evidence: *a14
+          - fields:
+              through:
+                status: available
+                value: 14000
+                unit: USD/year
+                evidence: *a14
+              rate:
+                status: available
+                value: 0.6
+                unit: fraction
+                evidence: *a14
+          - fields:
+              through:
+                status: available
+                value: 16000
+                unit: USD/year
+                evidence: *a14
+              rate:
+                status: available
+                value: 0.55
+                unit: fraction
+                evidence: *a14
+          - fields:
+              through:
+                status: available
+                value: 18000
+                unit: USD/year
+                evidence: *a14
+              rate:
+                status: available
+                value: 0.5
+                unit: fraction
+                evidence: *a14
+          - fields:
+              through:
+                status: available
+                value: 20000
+                unit: USD/year
+                evidence: *a14
+              rate:
+                status: available
+                value: 0.45
+                unit: fraction
+                evidence: *a14
+          - fields:
+              through:
+                status: available
+                value: 22000
+                unit: USD/year
+                evidence: *a14
+              rate:
+                status: available
+                value: 0.4
+                unit: fraction
+                evidence: *a14
+          - fields:
+              through:
+                status: available
+                value: 24000
+                unit: USD/year
+                evidence: *a14
+              rate:
+                status: available
+                value: 0.35
+                unit: fraction
+                evidence: *a14
+        maximum-rebate:
+          status: available
+          value: 350
+          unit: USD/year
+          evidence: *a14
+        population-weighted-eligibility:
+          status: available
+          value: 0.5048256926141544
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-nm-rc
+              - p4-w-nm-rc-form
+              - p4-w-population-west
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: "Carry2025 four-county low-income owner rebate into2026. County is absent from household contract:
+              use population-weighted eligibility share (Bernalillo County:667601+Doña Ana County:229091+Los
+              Alamos County:19407+Santa Fe County:156907)/2125498=0.5048256926141544. Assume ordinary primary
+              owned residence, timely filing and no institutional stay; current gross wages proxy MGI.
+              Multiply individual rebate by share; estimated statewide default, not exact address
+              eligibility."
+        calculation: "Owner only: min(350,property tax on principal residence × income-band rate) × county eligibility
+          share. No credit above24000MGI; renters zero. Apply once with property-relief-already-included
+          flag."
+        refundable: true
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

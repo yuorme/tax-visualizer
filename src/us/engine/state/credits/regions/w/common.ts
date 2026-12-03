@@ -1,0 +1,89 @@
+import type { Fields } from "../../../../federal/parameters.ts";
+import { program as federalProgram } from "../../../../federal/parameters.ts";
+import { earnedIncomeCredit } from "../../../../federal/tables.ts";
+import { amount, CoverageError, earnedIncome, federalEitcMatch, federalLines, number, rows } from "../../shared.ts";
+import type { CreditComponentDefinition, CreditEnvironment, CreditInput } from "../../types.ts";
+
+export function arrayNumber(p: Fields, key: string, index: number, unit: "USD/year" | "fraction"): number {
+  const values = p[key];
+  if (!Array.isArray(values) || !values.length) throw new CoverageError(key, "Expected nonempty datum array");
+  return number({ selected: values[Math.min(index, values.length - 1)] }, "selected", unit);
+}
+export function bandRate(p: Fields, key: string, income: number, fallback = 0): number {
+  const row = rows(p[key], key).find(r => income <= number(r, "through", "USD/year"));
+  return row ? number(row, "rate", "fraction") : fallback;
+}
+export function people(input: CreditInput): number {
+  return input.filingUnit.adults.length + input.filingUnit.dependents.length;
+}
+export function grossWages(input: CreditInput): number {
+  return Math.round(input.workers.reduce((sum, w) => sum + w.grossAnnualWages, 0));
+}
+export function federalAgi(input: CreditInput): number {
+  return Math.round(federalLines(input).adjustedGrossIncome);
+}
+export function ownerBill(input: CreditInput): number {
+  return amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax");
+}
+export function alreadyRelieved(input: CreditInput): boolean {
+  const bill = input.jurisdictionInputs.annualOwnerTax;
+  return (
+    bill.status === "available" &&
+    bill.origin === "User-entered" &&
+    input.jurisdictionInputs.propertyReliefAlreadyIncluded
+  );
+}
+
+/** Adapt the collector's fraction field to the shared match shape, retaining its datum evidence. */
+export const ordinaryMatch: CreditComponentDefinition = {
+  order: 100,
+  scope: "filing-unit",
+  calculate: (environment, program) => {
+    const match = federalEitcMatch as CreditComponentDefinition;
+    const result = match.calculate(environment, {
+      ...program,
+      params: { rate: program.params["fraction-of-federal-eitc"] },
+    });
+    return { ...result, amount: Math.round(result.amount) };
+  },
+};
+
+/** State exceptions reuse the national EITC table rather than approximating a denied federal award. */
+export function notionalEitc(environment: CreditEnvironment, childlessMinimum?: number): number {
+  const { input, federalData } = environment;
+  const unit = input.filingUnit;
+  const itin =
+    unit.adults.some(a => !a.eligibleSsn) || unit.dependents.some(d => d.eitcQualifyingChild && !d.eligibleSsn);
+  const childless = !unit.dependents.some(d => d.eitcQualifyingChild);
+  if (!itin && (!childless || childlessMinimum === undefined)) return federalLines(input).earnedIncomeCredit;
+  if (!federalData) throw new CoverageError("federalData", "State EITC exceptions require national parameters");
+  const p = federalProgram(federalData, "incomeTax", "us-federal-eitc-v1", unit.filingStatus).params;
+  const minimum = number(p, "childless-minimum-age", "years");
+  if (!itin && unit.adults.some(a => a.age >= minimum && a.age < number(p, "childless-maximum-age-exclusive", "years")))
+    return federalLines(input).earnedIncomeCredit;
+  const eligibleAge = childlessMinimum ?? minimum;
+  if (
+    childless &&
+    !unit.adults.some(a => a.age >= eligibleAge && a.age < number(p, "childless-maximum-age-exclusive", "years"))
+  )
+    return 0;
+  return earnedIncomeCredit(
+    {
+      ...unit,
+      adults: unit.adults.map(a => ({
+        ...a,
+        eligibleSsn: true,
+        age: childless && a.age >= eligibleAge ? Math.max(a.age, minimum) : a.age,
+      })),
+      dependents: unit.dependents.map(d => ({ ...d, eligibleSsn: true })),
+    },
+    earnedIncome(input),
+    federalAgi(input),
+    federalData,
+  );
+}
+
+export function childBand(input: CreditInput, p: Fields, key: string, count: number): number {
+  const row = rows(p[key], key).find(r => federalAgi(input) <= number(r, "agi-through", "USD/year"));
+  return count * (row ? number(row, "per-child", "USD/year") : number(p, "above-last-band", "USD/year"));
+}

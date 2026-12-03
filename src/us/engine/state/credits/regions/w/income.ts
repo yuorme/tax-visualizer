@@ -1,0 +1,328 @@
+import {
+  byStatus,
+  CoverageError,
+  earnedIncome,
+  federalLines,
+  group,
+  number,
+  positive,
+  qualifyingChildren,
+  rows,
+} from "../../shared.ts";
+import type { CreditRegistry } from "../../types.ts";
+import {
+  arrayNumber,
+  childBand,
+  federalAgi,
+  grossWages,
+  notionalEitc,
+  ordinaryMatch,
+  ownerBill,
+  people,
+} from "./common.ts";
+
+export const incomeCredits: CreditRegistry = {
+  "az-dependent-credit": {
+    order: 10,
+    scope: "filing-unit",
+    calculate: ({ input }, { params: p }) => {
+      const full = input.filingUnit.dependents.reduce(
+        (sum, d) =>
+          sum +
+          number(
+            p,
+            d.age < number(p, "child-age-under", "years") ? "per-young-dependent" : "per-other-dependent",
+            "USD/year",
+          ),
+        0,
+      );
+      const steps = Math.ceil(
+        Math.max(0, federalAgi(input) - byStatus(p, "phaseout-start", input.base.filingStatus)) /
+          positive(p, "phaseout-step", "USD/year"),
+      );
+      return {
+        amount: Math.max(
+          0,
+          Math.round(full * Math.max(0, 1 - steps * number(p, "fraction-of-original-reduced-per-step", "fraction"))),
+        ),
+      };
+    },
+  },
+  "az-family-income-credit": {
+    order: 20,
+    scope: "filing-unit",
+    calculate: ({ input }, { params: p }) => {
+      const limits = group(p["income-limits"], "income-limits");
+      const status = input.base.filingStatus;
+      const limit = Array.isArray(limits[status])
+        ? arrayNumber(limits, status, input.filingUnit.dependents.length, "USD/year")
+        : number(limits, status, "USD/year");
+      return {
+        amount:
+          Math.round(input.base.adjustedGrossIncome) > limit
+            ? 0
+            : Math.min(
+                number(p, status === "single" ? "cap-single" : "cap-joint-hoh", "USD/year"),
+                people(input) * number(p, "per-household-person", "USD/year"),
+              ),
+      };
+    },
+  },
+  "az-increased-excise-credit": {
+    order: 100,
+    scope: "filing-unit",
+    calculate: ({ input }, { params: p }) => ({
+      amount:
+        !input.filingUnit.adults[0].eligibleSsn ||
+        federalAgi(input) > byStatus(p, "income-limit", input.base.filingStatus)
+          ? 0
+          : Math.min(number(p, "household-cap", "USD/year"), people(input) * number(p, "per-person", "USD/year")),
+    }),
+  },
+  "co-earned-income-credit": {
+    order: 100,
+    scope: "filing-unit",
+    calculate: (environment, { params: p }) => ({
+      amount: Math.round(
+        notionalEitc(
+          environment,
+          environment.input.filingUnit.adults.every(a => a.eligibleSsn)
+            ? number(p, "ordinary-childless-minimum-age", "years")
+            : undefined,
+        ) * number(p, "fraction-of-federal-eitc", "fraction"),
+      ),
+    }),
+  },
+  "co-child-credit": {
+    order: 110,
+    scope: "filing-unit",
+    calculate: ({ input }, { params: p }) => ({
+      amount: childBand(
+        input,
+        p,
+        input.base.filingStatus === "married-filing-jointly" ? "joint-bands" : "single-and-hoh-bands",
+        input.filingUnit.dependents.filter(
+          d => d.childTaxCreditQualifyingChild && d.age < number(p, "child-age-under", "years"),
+        ).length,
+      ),
+    }),
+  },
+  "hi-earned-income-credit": ordinaryMatch,
+  "hi-refundable-food-excise": {
+    order: 110,
+    scope: "filing-unit",
+    calculate: ({ input }, { params: p }) => {
+      const starts = p["income-band-from"];
+      if (!Array.isArray(starts) || !starts.length)
+        throw new CoverageError("income-band-from", "Expected income bands");
+      const income = Math.max(0, federalAgi(input));
+      const index = starts.findLastIndex((_v, i) => income >= arrayNumber(p, "income-band-from", i, "USD/year"));
+      const count =
+        input.filingUnit.adults.length +
+        input.filingUnit.dependents.filter(
+          d =>
+            d.age === number(p, "birth-year-age", "years") ||
+            d.monthsInHome > number(p, "presence-months-over", "months"),
+        ).length;
+      return {
+        amount:
+          count *
+          arrayNumber(
+            p,
+            input.base.filingStatus === "single" ? "single-per-qualified-person" : "joint-hoh-per-qualified-person",
+            index,
+            "USD/year",
+          ),
+      };
+    },
+  },
+  "id-food-credit": {
+    order: 110,
+    scope: "filing-unit",
+    calculate: ({ input }, { params: p }) => ({ amount: people(input) * number(p, "per-person", "USD/year") }),
+  },
+  "mt-earned-income-credit": ordinaryMatch,
+  "nm-working-families-credit": {
+    order: 100,
+    scope: "filing-unit",
+    calculate: (environment, { params: p }) => ({
+      amount: Math.round(
+        notionalEitc(environment, number(p, "minimum-childless-age", "years")) *
+          number(p, "fraction-of-federal-eitc", "fraction"),
+      ),
+    }),
+  },
+  "nm-child-income-credit": {
+    order: 110,
+    scope: "filing-unit",
+    calculate: ({ input }, { params: p }) => ({
+      amount: childBand(input, p, "bands", qualifyingChildren(input).length),
+    }),
+  },
+  "nm-low-income-comprehensive-rebate": {
+    order: 110,
+    scope: "filing-unit",
+    calculate: ({ input }, { params: p }) => {
+      const income = grossWages(input);
+      if (income > number(p, "modified-gross-income-limit", "USD/year")) return { amount: 0 };
+      const row = rows(p.rows, "rows").find(
+        r => income >= number(r, "from", "USD/year") && income <= number(r, "through", "USD/year"),
+      );
+      return { amount: row ? arrayNumber(row, "amounts", people(input) - 1, "USD/year") : 0 };
+    },
+  },
+  "or-personal-exemption-credit": {
+    order: 10,
+    scope: "filing-unit",
+    calculate: ({ input }, { params: p }) => ({
+      amount:
+        federalAgi(input) > byStatus(p, "agi-maximum", input.base.filingStatus)
+          ? 0
+          : people(input) * number(p, "per-person", "USD/year"),
+    }),
+  },
+  "or-earned-income-credit": {
+    order: 100,
+    scope: "filing-unit",
+    calculate: (environment, { params: p }) => ({
+      amount: Math.round(
+        notionalEitc(environment) *
+          number(
+            p,
+            environment.input.filingUnit.dependents.some(d => d.age < number(p, "young-dependent-age-under", "years"))
+              ? "youngest-dependent-under3-fraction"
+              : "ordinary-federal-eitc-fraction",
+            "fraction",
+          ),
+      ),
+    }),
+  },
+  "or-kids-credit": {
+    order: 110,
+    scope: "filing-unit",
+    calculate: ({ input }, { params: p }) => {
+      const count = Math.min(
+        number(p, "maximum-children", "count"),
+        qualifyingChildren(input).filter(d => d.age <= number(p, "maximum-age", "years")).length,
+      );
+      const reduction = Math.min(
+        1,
+        Math.round(
+          (Math.max(
+            0,
+            Math.round(input.base.adjustedGrossIncome) - number(p, "full-credit-income-through", "USD/year"),
+          ) /
+            positive(p, "phaseout-width", "USD/year")) *
+            100,
+        ) / 100,
+      );
+      return { amount: Math.round(count * number(p, "per-child", "USD/year") * (1 - reduction)) };
+    },
+  },
+  "ut-taxpayer-credit": {
+    order: 10,
+    scope: "filing-unit",
+    calculate: ({ input }, { params: p }) => {
+      const federal = federalLines(input);
+      const deduction =
+        input.elections.federal === "standard"
+          ? byStatus(p, "standard-deduction", input.base.filingStatus)
+          : federal.deduction;
+      const incomeTax =
+        input.elections.federal === "itemized-income-tax"
+          ? Math.max(0, federal.allowedSalt - (input.quantities.tenure === "owner" ? ownerBill(input) : 0))
+          : 0;
+      const dependents = input.filingUnit.dependents.filter(
+        d =>
+          (d.childTaxCreditQualifyingChild && d.eligibleSsn && input.filingUnit.adults.some(a => a.eligibleSsn)) ||
+          d.otherDependentCreditEligible,
+      );
+      const count = dependents.reduce(
+        (sum, d) =>
+          sum +
+          (d.age === number(p, "newborn-age-at-year-end", "years")
+            ? number(p, "birth-year-dependent-multiplier", "multiplier")
+            : 1),
+        0,
+      );
+      const initial = Math.round(
+        (deduction + count * number(p, "dependent-exemption", "USD/year") - incomeTax) *
+          number(p, "credit-rate", "fraction"),
+      );
+      const reduction = Math.round(
+        Math.max(0, Math.round(input.base.taxableIncome) - byStatus(p, "phaseout-start", input.base.filingStatus)) *
+          number(p, "phaseout-rate", "fraction"),
+      );
+      return { amount: Math.max(0, initial - reduction) };
+    },
+  },
+  "ut-earned-income-credit": {
+    ...ordinaryMatch,
+    order: 20,
+    calculate: (environment, program) => ({
+      amount: Math.min(earnedIncome(environment.input), ordinaryMatch.calculate(environment, program).amount),
+    }),
+  },
+  "ut-child-credit": {
+    order: 30,
+    scope: "filing-unit",
+    calculate: ({ input }, { params: p }) => ({
+      amount: Math.max(
+        0,
+        input.filingUnit.dependents.filter(
+          d =>
+            d.childTaxCreditQualifyingChild &&
+            d.eligibleSsn &&
+            input.filingUnit.adults.some(a => a.eligibleSsn) &&
+            d.age <= number(p, "maximum-age", "years"),
+        ).length *
+          number(p, "per-child", "USD/year") -
+          Math.round(
+            Math.max(0, federalAgi(input) - byStatus(p, "phaseout-start", input.base.filingStatus)) *
+              number(p, "phaseout-rate", "fraction"),
+          ),
+      ),
+    }),
+  },
+  "ut-at-home-parent": {
+    order: 40,
+    scope: "filing-unit",
+    calculate: ({ input }, { params: p }) => ({
+      amount:
+        federalAgi(input) <= number(p, "household-agi-limit", "USD/year") &&
+        input.workers.some(w => w.grossAnnualWages <= number(p, "parent-earned-income-limit", "USD/year"))
+          ? input.filingUnit.dependents.filter(
+              d =>
+                d.childTaxCreditQualifyingChild &&
+                d.age === number(p, "infant-age-at-year-end", "years") &&
+                ["child", "stepchild", "foster-child"].includes(d.relationship),
+            ).length * number(p, "per-child", "USD/year")
+          : 0,
+    }),
+  },
+  "wa-working-families-credit": {
+    order: 100,
+    scope: "filing-unit",
+    calculate: (environment, { params: p }) => {
+      const { input } = environment;
+      if (notionalEitc(environment) <= 0) return { amount: 0 };
+      const children = qualifyingChildren(input).length;
+      const ceiling = arrayNumber(
+        p,
+        input.base.filingStatus === "married-filing-jointly"
+          ? "federal-income-ceiling-joint"
+          : "federal-income-ceiling-single-hoh",
+        children,
+        "USD/year",
+      );
+      const earned = Math.round(earnedIncome(input));
+      if (Math.max(earned, federalAgi(input)) >= ceiling) return { amount: 0 };
+      const maximum = arrayNumber(p, "maximum-by-eitc-children", children, "USD/year");
+      const reduction = Math.round(
+        Math.max(0, earned - ceiling + arrayNumber(p, "phaseout-width-by-children", children, "USD/year")) *
+          arrayNumber(p, "phaseout-rate-by-children", children, "fraction"),
+      );
+      return { amount: Math.max(number(p, "minimum-positive-refund", "USD/year"), maximum - reduction) };
+    },
+  },
+};

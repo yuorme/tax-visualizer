@@ -1,0 +1,266 @@
+# P6c-w: West state credits
+
+Issue [#463](https://github.com/yuorme/tax-visualizer/issues/463), parent #425. Coverage: **2026 only**.
+Coder: Codex `gpt-6.1-sol`, effort `xhigh`, Normal dispatch.
+Assigned reviewer: Codex `gpt-6.2-astra`, effort `high`; the orchestrator runs the independent review.
+
+## Coverage and integration
+
+Only `src/us/engine/state/credits/regions/w/`, `tests/us/p6c-w/` and this note change. CA remains the pilot's
+responsibility. No production `data/us/`, shared credit formula, contract, UI, or existing golden file changes.
+Every active collected formula is registered; the shared `verified-zero` implementation remains registered once.
+HI/MT ordinary federal matches adapt the collector's fraction datum to the existing shared match implementation.
+Other EITCs reuse the federal table only for state identification-number or childless-age exceptions.
+
+| Jurisdiction | Active programs implemented |
+| --- | --- |
+| AK, NV | Verified zero ordinary wage and housing credits |
+| AZ | `az-dependent-credit`, `az-family-income-credit`, `az-increased-excise-credit`; zero ordinary housing |
+| CO | `co-earned-income-credit`, `co-child-credit`; verified zero Family Affordability, TABOR and ordinary housing |
+| HI | `hi-earned-income-credit`, `hi-refundable-food-excise`, `hi-low-income-renter-credit` |
+| ID | `id-food-credit`; verified zero expired child credit and ordinary housing |
+| MT | `mt-earned-income-credit`, `mt-property-tax-assistance`, `mt-elderly-homeowner-renter-credit` |
+| NM | `nm-working-families-credit`, `nm-child-income-credit`, `nm-low-income-comprehensive-rebate` |
+| NM housing | `nm-county-low-income-property-rebate` |
+| OR | `or-personal-exemption-credit`, `or-earned-income-credit`, `or-kids-credit`; zero ordinary housing |
+| UT | `ut-taxpayer-credit`, `ut-earned-income-credit`, `ut-child-credit`, `ut-at-home-parent`; zero ordinary housing |
+| WA | `wa-working-families-credit`, `wa-senior-property-exemption`; zero ordinary wage-income tax credit inventory |
+| WY | `wy-property-tax-refund`; verified zero ordinary wage credit |
+
+All awards are filing-unit scoped, allocated once to the first adult's state unit. AZ dependent credit precedes
+family credit; refundable excise credit follows both. UT taxpayer credit precedes EITC and child credit, followed
+by the nonapportionable at-home-parent credit. Other refundable awards follow ordinary offsets. MT bill assistance
+precedes its separately refundable elderly credit; that credit uses the bill **after** assistance. Collection
+ordering never controls statutory ordering. Nonrefundable entitlement and the offset actually allowed are separate.
+
+P8b must bind federal data with `createStateCreditCalculator({ federalData })`. Standard UT deductions use the
+collected deduction, excluding the separate federal nonitemizer charitable deduction; itemization uses the federal
+deduction and removes only allowed income-tax SALT net of property tax. Sales-tax itemization is retained.
+
+Property programs consume the common resolved bill, home value and qualifying rent inputs. MT PTAP and WA
+exemption are bill relief represented as refundable benefit components for the existing credit contract. NM/WY
+also honor the collector's already-included rule. A user-entered bill marked as including relief suppresses those
+awards; ACS defaults still receive estimated relief. The separate MT elderly refund remains eligible on a net bill.
+Consumers must count these benefits once: do not both subtract the returned credit from property tax and subtract
+it again from `netIncomeTax`. Net owner tax for downstream deductions requires P8b's existing reconciliation work.
+No shared-rule change is required by this branch. Missing consumed inputs or parameters still produce a gap.
+
+## Pins and collector supplements
+
+All twelve credit projections are from PR #442, commit
+`bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4`, original paths `data/us/2026/west/<code>.yaml`.
+Only `incomeTax.credits` and `housingCredits` are copied, including disabled inventory to exercise the scope gate.
+Source records come from that commit's `tests/us/p4-w/sources.yaml`. The national fixture is the pilot's federal
+file from `d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97`, original `data/us/2026/federal.yaml`, with its referenced
+source records from `data/us/2026/sources.yaml`. `inputs/imports.json` records individual paths, commits, original
+file hashes and semantic projection hashes. Tests strip only declared supplements before checking each hash.
+The production `loadYear` validates all projections and source references; tests do not need collector git refs.
+
+The collector needs these additive fields before production integration; original selected values are preserved:
+
+- CO EITC: numeric ordinary childless minimum age 19 from DR0104TN, rather than an age embedded in prose.
+- OR EITC: numeric young-dependent age bound 3 from SB1507 and the collected rule.
+- HI food/renter: presence over 9 months and birth-year age 0; renter extra adult exemption age 65 from the forms.
+- MT elderly: six-month minimum occupancy from Schedule 2EC.
+- UT at-home-parent: integer infant age 0 from the collected rule.
+- MT PTAP, NM county rebate, WA exemption and WY refund: explicit `refundable: true`, meaning that housing relief
+  does not depend on income-tax liability. This metadata is an accounting classification, not a claim that PTAP
+  or the WA exemption is legally an income-tax refund.
+
+These additions carry the program's existing official source evidence and existing continuity/estimate status.
+Final 2026 publication gaps remain marked estimated: NM indexed child/LICTR amounts, WA WFTC amounts and county
+property proxies, retained MT PTAP thresholds, and carried prior-form structures are not final 2026 form claims.
+
+## Independent sources and calculations
+
+Official sources checked on 2026-12-02; prior-form carry-forwards retain their collector evidence. Expected amounts
+were written from these formulas and tables without capturing engine outputs. Upstream source extracts remain
+available at the pinned collector commit under `docs/verification/2026/sources/`.
+
+- [AZ dependent statute](https://www.azleg.gov/ars/43/01073-01.htm),
+  [family statute](https://www.azleg.gov/ars/43/01073.htm),
+  [excise statute](https://www.azleg.gov/ars/43/01072-01.htm), and
+  [Form 140 instructions](https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140i.pdf):
+  carry the 2025 worksheet structure with the enacted 2026 young-dependent amount 125. At AGI 201,001, two
+  thousand-dollar steps give multiplier .90: `round(125 × .90) = 113`. Rounding the reduction first would
+  incorrectly give 112. At 200,001, `round(125 × .95) = 119`. The threshold itself leaves 125. Ages 16/17
+  produce 125/25. A single household at income 10,000 with tax 100 and one child has dependent entitlement 125,
+  offset 100; family entitlement 80, offset zero; refundable excise 50; net tax -50. Form lines 49/50 establish
+  dependent-before-family order. Joint income 23,600 with two dependents gets family credit `4 × 40 = 160`.
+  Excise income uses **federal** AGI; family income uses **Arizona** AGI. Claimant needs an employment-valid SSN;
+  spouse/dependent timely ITINs are permitted. Exactly 12,500 is eligible for the single excise credit.
+- [CO EITC guidance](https://tax.colorado.gov/income-tax-topics-earned-income-tax-credit),
+  [DR0104TN](https://tax.colorado.gov/sites/tax/files/documents/DR0104TN_2025.pdf), and
+  [2026 child tables](https://tax.colorado.gov/income-tax-topics-child-tax-credit): ordinary 2026 match is 25%.
+  Hypothetical federal EITC 1,001 gives 250. A childless worker aged 19–24 at wages 10,000 gets
+  `round(664 × .25) = 166`; an ordinary 18-year-old gets zero. The young-child single table awards 1,200 at
+  AGI 27,000; 600 from 27,001 through 52,000; 200 through 79,000; zero above. The joint first threshold is
+  37,000. Children aged 0/5 qualify; age 6 does not. State child credit permits ITIN children.
+- [IRS 2026 parameters](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) and the pilot's independently verified
+  federal table convention: childless wages 10,000 lie on the 664 plateau. One child at wages/AGI 20,000 lies on
+  the 4,427 plateau. Thus CO/NM ITIN credits are `round(4427 × .25) = 1107`, and OR's young-child match is
+  `round(4427 × .17) = 753`. SSN and age exceptions change eligibility, not the federal dollar schedule.
+- [HI N-311](https://files.hawaii.gov/tax/forms/current/n311_i.pdf),
+  [Schedule X](https://files.hawaii.gov/tax/forms/current/schx_i.pdf), and
+  [N-356](https://files.hawaii.gov/tax/forms/current/n356_i.pdf): food credit single income bands give
+  220/200/170/140/110/0 at 14,999/15,000/20,000/25,000/30,000/40,000. Joint AGI 50,000 with three qualified
+  people gives `3 × 70 = 210`. A dependent present only nine months is excluded, ten months is included.
+  At renter AGI 29,999 and qualifying rent 1,001, one person's credit is 50; rent 1,000 or AGI 30,000 gives zero.
+  EITC `round(1001 × .40) = 400`. At income 10,000, one adult/one child and tax zero, independent synthetic
+  federal EITC 664 gives state EITC 266, food 440, renter 100, net -806.
+- [ID food statute](https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3024A/) and
+  [2026 tax notice](https://tax.idaho.gov/pressrelease/withholding-tables-updated-for-2026/): standard election
+  gives `5 × 155 = 775` for two adults/three dependents; zero wages still permit the refundable 155 credit.
+  Receipts-based elections are not inferred. The child credit is expired in 2026.
+- [MT Schedule 2EC](https://revenue.mt.gov/files/Forms/Montana-Individual-Income-Tax-Return-Form-2/Form_2_2025_Schedule_2EC.pdf),
+  [elderly credit guidance](https://revenue.mt.gov/property/property-tax-help/montana-elderly-homeowner-renter-credit),
+  [PTAP application](https://revenue.mt.gov/files/Forms/Property_Tax_Assistance_Program_PTAP_Application_Form_PTAP.pdf),
+  and [2026 guide](https://revenuefiles.mt.gov/files/Forms/Publication-1/Publication-1-2026.pdf):
+  retained 2026 single PTAP bands end at 14,286/19,532/29,037 with reductions 80%/50%/30%; later live editions
+  must not replace these year-specific inputs. At value 836,000, the 418,000 value cap halves the award:
+  `1000 × .80 × .50 = 400`. At age 62 and income 20,000, 2EC net income is 7,400, reduction
+  `round(7400 × .035) = 259`; net property bill 600 gives credit 341. At income 10,000 and gross bill 1,000,
+  PTAP gives 800, leaving 200 for 2EC. At 34,000 wages plus federal EITC 1,000 and state EITC 200, gross
+  household income is 35,200: `min(1150, 3000 - round(22600 × .05)) × .4 = 460`. Income 40,000/42,500/42,501
+  with ample tax gives 345/230/115. Full eligibility ends strictly before 45,000. Adults aged 61 are ineligible;
+  renters need at least six qualifying months and use 15% of rent. EITC `round(1001 × .20) = 200`.
+- [NM PIT-RC instructions](https://realfile.tax.newmexico.gov/2025pit-rc-ins.pdf),
+  [state child-credit overview](https://www.tax.newmexico.gov/new-mexico-child-tax-credit/), and the collector's
+  linked statutes/indexing evidence: the 2026 child projection uses statutory amounts multiplied by
+  `324.800 / 296.808`, rounded down: base 600 becomes 656, 400 becomes 437, and 25 becomes 27. Child awards
+  use IRC152(c), including an eligible student aged 23, rather than federal CTC's under-17 test. LICTR indexes
+  statutory amounts by `324.800 / 274.310`, rounded down: first-column base 195 becomes 230; base 220 becomes
+  260; last-row base 15 becomes 17. Income ranges remain unindexed, so 1,000 gets 230, 1,001 gets 260, and
+  36,000 gets 17 for one person. Seven household members use the six-person column, first-row base 520 gives
+  615. County owner rebate at income 8,001 and bill 100 is `round(100 × .70) × .5048256926141544`, or
+  35.33779848299081. The 350 cap precedes county weighting, giving 176.68899241495404. Working-families age
+  18 is eligible; 17 is not. Other income is absent under the assumptions below.
+- [OR 2026 legislation](https://www.oregon.gov/dor/Pages/2026-summary-of-legislation.aspx),
+  [ORS315.273](https://www.oregonlegislature.gov/bills_laws/ors/ors315.html), and
+  [resident instructions](https://www.oregon.gov/dor/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf):
+  use collected 2026 exemption 263 and indexed Kids Credit 1,050/full threshold 27,250. Ordinary/young-dependent
+  EITC rates are 14%/17%. A joint household of three at AGI 200,000 gets exemption 789; single 100,001 gets zero.
+  Kids phase-out divides excess by 5,000 and rounds the ratio to two decimals before applying it: at 27,275,
+  reduction fraction .01 gives `round(1050 × .99) = 1040`; at 29,750 the award is 525. Near the upper edge
+  32,249, the rounded reduction ratio is 1, giving zero. At most five qualifying children aged through five count.
+- [UT 2026 draft instructions](https://files.tax.utah.gov/tax/forms/drafts/tc-40inst.pdf),
+  [child-credit law](https://le.utah.gov/~2026/bills/hbillenr/HB0290.pdf), and
+  [at-home-parent law](https://le.utah.gov/xcode/Title59/Chapter10/59-10-S1005.html):
+  at income 20,000, standard deduction credit `16100 × .06 = 966`; phase-out
+  `round((20000 - 18696) × .013) = 17`; result 949. One newborn, a one-year-old and an eligible other dependent
+  count as four exemptions: `round((16100 + 4 × 2167) × .06) - 17 = 1469`. Itemized deduction 20,000, SALT
+  8,000 and property tax 3,000 removes 5,000 income tax: initial credit 900 minus 17 gives 883. Sales-tax
+  election retains all 20,000: credit 1,183. With one child aged five and tax 1,100, taxpayer credit 1,079 leaves
+  21 EITC offset, then zero child offset. A qualifying infant with parent gross wages 3,000 and family AGI 50,000
+  gets at-home entitlement 100; parent wages 3,001 or age one gives zero. SSNs required for IRC24 child credit.
+- [WA WFTC statute](https://app.leg.wa.gov/rcw/default.aspx?cite=82.08.0206),
+  [ETA3240](https://dor.wa.gov/sites/default/files/2026-07/ETA3240.2026.pdf),
+  [property statute](https://app.leg.wa.gov/RCW/default.aspx?cite=84.36.381), and
+  [county thresholds](https://dor.wa.gov/sites/default/files/2023-08/Income_ThreshTY24-26.pdf):
+  collector's **estimated** WFTC maximum 345, ceiling 19,540 and width 2,500 give phase-out start 17,040.
+  At earned income 18,040, refund is `345 - round(1000 × .138) = 207`; at 19,539 the minimum is 50; ceiling
+  gives zero. Joint one-child wages 55,000: `675 - round((55000 - 53863) × .135) = 522`.
+  King County property data at home value 100,000 has fully exempt component
+  `(0.0008119179 + .00254 + .0002329) × 100000 = 358.48179` and remaining regular rate
+  `.0015067096 + .00415 - .0002329 = .0054238096`. Lowest tier exempts 60,000 additional value:
+  `358.48179 + 60000 × .0054238096 = 683.910366`; middle tier exempts 50,000, total 629.67227; upper tier
+  gets 358.48179. Do not add the parks rate to the regular aggregate. Age 62 at tax-year end meets the preceding
+  year-end age-61 test; age 61 does not. Each county award is capped by the bill **before** weighting.
+  Independently summing decimal county weights at income 10,000, value 100,000 and bill 700 gives
+  671.2392805179597. Each county term before its 700 cap is `81.19179 + 90.402576 + 100000 × local-excess-rate
+  + 60000 × local-regular-rate + 40000 × fully-exempt-regular-rate`; the final term is zero outside King.
+- [WY refund guidance](https://revenue.wyo.gov/admin-faqs) and
+  [official application](https://drive.google.com/uc?export=download&id=1IxtADyKNUYWOPmFh7rh_dtQBkeMScgYm):
+  Albany County income through 98,313 receives `min(.75 × 1000, 815.91) = 750`; through 114,043 the award
+  becomes `750 × .65 = 487.50`; above that zero. A 5,000 bill reaches the county cap 815.91. County rows are
+  population-weighted estimates, with the cap and income tier applied in each county first. Renter award is zero.
+  At income 10,000 and bill 1,000, independent decimal summation of `weight × min(750, county-cap)` gives
+  655.8856705443539. These aggregate WA/WY checks distinguish per-county caps from a cap on the final average.
+
+The original draft's two King County expectations were corrected by the arithmetic above: the lowest-tier partial
+exempt value is 60,000 and middle-tier value 50,000. No existing baseline was changed to resolve a failure.
+
+## Assumptions and exclusions
+
+Ordinary household assumptions follow #425's recorded decisions: adults are not dependents, students, blind,
+disabled, incarcerated, homeless or former foster youth; timely identification numbers and applications; one
+filing household with no unentered income, assistance, special expenses, carryovers or competing claimant.
+Dependent eligibility flags attest to federal relationship, age/student/disability and residence exceptions;
+state age and extra presence tests remain separate. NM/OR IRC152(c) child qualification uses the EITC child flag
+without requiring federal CTC age or SSN eligibility. HI dependent presence uses supplied months in home as the
+ordinary presence proxy; a newborn assumes ordinary full-year maternal presence/pregnancy under N-311.
+Rent inputs are out-of-pocket qualifying rent, in ordinary taxable housing. Subsidy exclusions are assumed already
+removed from an actual qualifying-rent entry; ACS gross rent remains an estimated proxy, not a precise net-rent bill.
+
+Owners occupy one principal home for the full year, including MT's seven-month and WY's nine-month tests. MT
+elderly coverage includes ages 62–64; WA includes ages 62–64 under its preceding-year age test. Other special-status
+housing programs remain excluded. MT PTAP uses current federal wage AGI as the collector's 2024-income proxy;
+2EC uses gross wages plus modeled refundable federal/state income credits as the proxy for prior cash receipts,
+with no previous housing refund. NM MGI uses gross cash wages before elective payroll deductions, no other cash;
+county absence uses the collector's eligible-population weight. WA/WY county calculations use the collected
+population weights and proxies. WY assumes five-year residence and assets below its per-adult limit. The home
+and retirement savings are not invented as disqualifying assets. UT infant age one can include an exactly
+12-month-old child, but integer ages cannot identify that day: conservatively award only age zero. Full-time
+home care is assumed when an infant's parent meets the supplied wage and household-income tests.
+
+Every collected disabled program ID is retained below. They are coverage exclusions, not unknown active formulas.
+`ordinary-wage-coverage-assumptions` in AZ/CO/HI/ID/MT/NM/OR/UT is metadata rather than an award.
+Under #425, dependent-care expenses and narrow-population facts are assumed absent:
+
+| State | Excluded program IDs (shared prefix/suffix expanded as described) |
+| --- | --- |
+| AK | `ak-dependent-care-income-credit-unmodelled`, `ak-narrow-population-income-credit-unmodelled` |
+| AZ | `az-qco-credit-unmodelled`, `az-foster-charity-credit-unmodelled`, `az-public-school-credit-unmodelled` |
+| AZ schools | `az-original-school-tuition-credit-unmodelled`, `az-switcher-school-tuition-credit-unmodelled` |
+| CO care | `co-dependent-care-credit-unmodelled`, `co-qualified-care-worker-credit-unmodelled` |
+| CO other | `co-long-term-care-insurance-credit-unmodelled`, `co-child-care-contribution-credit-unmodelled` |
+| CO other | `co-disability-assistance-credit-unmodelled`, `co-health-care-preceptor-credit-unmodelled` |
+| CO housing | `co-senior-housing-credit-unmodelled` |
+| HI | `hi-dependent-care-credit-unmodelled` |
+| ID care | `id-aged-disabled-family-care-credit-unmodelled`, `id-live-organ-credit-unmodelled` |
+| ID other | `id-parental-choice-credit-unmodelled`, `id-educational-charities-credit-unmodelled` |
+| ID other | `id-youth-rehabilitation-credit-unmodelled` |
+| MT | `mt-dependent-care-credit-unmodelled`, `mt-adoption-credit-unmodelled` |
+| NM | `nm-child-day-care-credit-unmodelled`, `nm-special-needs-adoption-credit-unmodelled` |
+| NM medical | `nm-senior-medical-credit-unmodelled` |
+| NV | `nv-dependent-care-income-credit-unmodelled`, `nv-narrow-population-income-credit-unmodelled` |
+| OR care | `or-working-family-dependent-care-credit-unmodelled` |
+| OR disability | `or-severe-disability-credit-unmodelled`, `or-disabled-child-credit-unmodelled` |
+| OR other | `or-veterans-home-physician-credit-unmodelled`, `or-political-contribution-credit-unmodelled` |
+| OR other | `or-cultural-trust-credit-unmodelled`, `or-rural-health-practitioner-credit-unmodelled` |
+| OR other | `or-rural-ems-credit-unmodelled`, `or-retirement-income-credit-unmodelled` |
+| UT care | `ut-dependent-care-income-credit-unmodelled`, `ut-health-benefit-plan-credit-unmodelled` |
+| UT adoption | `ut-adoption-nonrefundable-credit-unmodelled`, `ut-adoption-refundable-credit-unmodelled` |
+| UT retirement | `ut-social-security-credit-unmodelled`, `ut-military-retirement-credit-unmodelled` |
+| UT other | `ut-retirement-credit-unmodelled`, `ut-military-survivor-credit-unmodelled` |
+| WA | `wa-dependent-care-income-credit-unmodelled`, `wa-narrow-population-income-credit-unmodelled` |
+| WY | `wy-dependent-care-income-credit-unmodelled`, `wy-narrow-population-income-credit-unmodelled` |
+
+No care-expense, donation-recipient, insurance-policy, disability, adoption, school-choice, military, retirement,
+occupation or special housing claim is manufactured from general wage, charitable-gift or housing inputs.
+AK PFD, repayable deferrals, separate optional local relief and future WA eligibility expansions remain outside scope.
+The launch coverage display should carry these regional assumptions alongside `stateCreditCoverage`'s common copy.
+
+## Golden mapping and validation
+
+`tests/us/p6c-w/golden.json` adds 165 cases and 357 asserted credit/net values in 2026; existing years and cases
+are unchanged. Counts by jurisdiction: AK 1, AZ 18, CO 17, HI 16, ID 2, MT 21, NM 31, NV 1, OR 14, UT 19,
+WA 17, WY 8. No captures or expectation changes in any existing golden file.
+
+Case prefixes identify their rules: AZ dependent ages/stepped recapture, family status/count limits, excise SSN
+and caps, and ordering/refund combination; CO age/ITIN exceptions and child bands; HI food bands/presence,
+renter limits and combined refunds; ID family/zero-income food; MT EITC, PTAP bands/value cap/included bills,
+elderly age/income/rent/multipliers and PTAP-before-2EC; NM EITC exceptions, IRC152(c) child bands, LICTR bands/
+column cap and county cap/rate/included bills; OR exemption cutoff, enhanced/ITIN EITC and rounded Kids taper/
+age/count cap; UT deduction/phase-out/newborn/SALT elections, wage cap, child SSN/age/taper, infant parent tests
+and limited-liability order; WA maximum/taper/minimum/ceiling, ITIN and property age/tiers/bill cap; WY full/reduced/
+zero/capped/included/renter paths. AK/NV zero cases exercise inventories. MT combined cases and HI/UT/AZ stacks
+have independent component calculations above; their net is supplied schedule tax minus allowed offsets/refunds.
+Single-county property cases use an actual collected county row with weight one to isolate its published formula;
+all-county mixed caps have independent decimal expectations above. Distinct federal/state AGI cases verify AZ
+family, HI renter and OR Kids bases; NM LICTR uses gross cash wages even when federal AGI is lower. Purity,
+collection-order invariance and registry coverage are tested separately.
+
+Targeted tests also verify source projection hashes, every active program's golden coverage, explicit exclusions,
+national-data gaps, prerequisite credit evidence, missing housing inputs, and once-per-household allocation.
+Validation commands: `npm ci`, `npm run check`, and the focused regional test file. The PR reports final outcomes.
