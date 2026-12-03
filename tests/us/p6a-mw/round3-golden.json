@@ -1,0 +1,192 @@
+[
+  {
+    "id": "mo-salt-share-below-half-percent",
+    "jurisdiction": "US-MO",
+    "wages": [605000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 78510,
+    "mortgage": 100000,
+    "options": { "itemizedIncomeOrSalesTax": 21490 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 605000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 132073,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 472927
+      }
+    ]
+  },
+  {
+    "id": "mo-salt-share-at-half-percent",
+    "jurisdiction": "US-MO",
+    "wages": [605000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 78500,
+    "mortgage": 100000,
+    "options": { "itemizedIncomeOrSalesTax": 21500 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 605000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 131969,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 473031
+      }
+    ]
+  },
+  {
+    "id": "mo-salt-share-above-half-percent",
+    "jurisdiction": "US-MO",
+    "wages": [605000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 78490,
+    "mortgage": 100000,
+    "options": { "itemizedIncomeOrSalesTax": 21510 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 605000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 131969,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 473031
+      }
+    ]
+  },
+  {
+    "id": "mo-salt-direct-without-worksheet",
+    "jurisdiction": "US-MO",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 10000,
+    "mortgage": 30000,
+    "options": { "itemizedIncomeOrSalesTax": 10040 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 47650,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 52350
+      }
+    ]
+  },
+  {
+    "id": "mo-salt-cap-worksheet-without-phase-down",
+    "jurisdiction": "US-MO",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 40000,
+    "mortgage": 30000,
+    "options": { "itemizedIncomeOrSalesTax": 10040 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 69970,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 30030
+      }
+    ]
+  },
+  {
+    "id": "mo-salt-phase-worksheet-without-binding-cap",
+    "jurisdiction": "US-MO",
+    "wages": [506000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 10000,
+    "mortgage": 30000,
+    "options": { "itemizedIncomeOrSalesTax": 10040 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 506000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 61550,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 444450
+      }
+    ]
+  },
+  {
+    "id": "mo-salt-minimum-cap-needs-no-worksheet",
+    "jurisdiction": "US-MO",
+    "wages": [506000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 5960,
+    "mortgage": 30000,
+    "options": { "itemizedIncomeOrSalesTax": 4040 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 506000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 57490,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 448510
+      }
+    ]
+  },
+  {
+    "id": "mo-salt-above-minimum-cap-needs-worksheet",
+    "jurisdiction": "US-MO",
+    "wages": [506000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 5961,
+    "mortgage": 30000,
+    "options": { "itemizedIncomeOrSalesTax": 4040 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 506000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 57531,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 448469
+      }
+    ]
+  },
+  {
+    "id": "mo-city-percent-half-dollar-tie",
+    "jurisdiction": "US-MO",
+    "wages": [100500],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 10000,
+    "mortgage": 30000,
+    "cityPercent": 0.7,
+    "options": { "itemizedIncomeOrSalesTax": 10000 },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100500,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 48392,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 52108
+      }
+    ]
+  }
+]

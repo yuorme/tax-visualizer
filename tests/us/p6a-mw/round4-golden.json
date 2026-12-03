@@ -1,0 +1,249 @@
+[
+  {
+    "id": "mo-salt-at-maximum-deduction",
+    "jurisdiction": "US-MO",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 30350,
+    "mortgage": 30000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 10050
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 68000,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 32000
+      }
+    ]
+  },
+  {
+    "id": "mo-salt-at-magi-phase-down-start",
+    "jurisdiction": "US-MO",
+    "wages": [505000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 10000,
+    "mortgage": 30000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 10040
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 505000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 61507,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 443493
+      }
+    ]
+  },
+  {
+    "id": "mo-fica-and-city-wages-with-deferral",
+    "jurisdiction": "US-MO",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 10000,
+    "mortgage": 30000,
+    "traditional": [20000],
+    "cityPercent": 1,
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 80000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 48650,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 31350
+      }
+    ]
+  },
+  {
+    "id": "mo-social-security-cap-per-spouse",
+    "jurisdiction": "US-MO",
+    "wages": [150000, 150000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 10000,
+    "mortgage": 30000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 15000
+    },
+    "expected": [
+      {
+        "adjustedGrossIncome": 150000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 31700,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 118300,
+        "returnLines": {
+          "combinedDeduction": 63400,
+          "combinedTaxableSubtotal": 236600,
+          "spouseAgiShare": 0.5
+        }
+      },
+      {
+        "adjustedGrossIncome": 150000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 31700,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 118300,
+        "returnLines": {
+          "combinedDeduction": 63400,
+          "combinedTaxableSubtotal": 236600,
+          "spouseAgiShare": 0.5
+        }
+      }
+    ]
+  },
+  {
+    "id": "ks-medical-floor-after-deferral",
+    "jurisdiction": "US-KS",
+    "wages": [100000],
+    "traditional": [20000],
+    "stateElection": "itemized",
+    "medical": 10000,
+    "mortgage": 4000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 80000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 8000,
+        "exemptions": 9160,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 62840
+      }
+    ]
+  },
+  {
+    "id": "mn-medical-floor-after-deferral",
+    "jurisdiction": "US-MN",
+    "wages": [100000],
+    "traditional": [20000],
+    "stateElection": "itemized",
+    "medical": 10000,
+    "mortgage": 4000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 80000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 6000,
+        "exemptions": 0,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 74000
+      }
+    ]
+  },
+  {
+    "id": "oh-medical-floor-after-deferral",
+    "jurisdiction": "US-OH",
+    "wages": [100000],
+    "traditional": [20000],
+    "medical": 10000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 76000,
+        "additions": 0,
+        "subtractions": 4000,
+        "deduction": 0,
+        "exemptions": 2150,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 73850
+      }
+    ]
+  },
+  {
+    "id": "in-joint-owner-cap",
+    "jurisdiction": "US-IN",
+    "wages": [40000, 35000],
+    "ownerTax": 3000,
+    "expected": [
+      {
+        "adjustedGrossIncome": 72500,
+        "additions": 0,
+        "subtractions": 2500,
+        "deduction": 0,
+        "exemptions": 2000,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 70500
+      }
+    ]
+  },
+  {
+    "id": "in-owner-payment-half-dollar",
+    "jurisdiction": "US-IN",
+    "wages": [40000],
+    "ownerTax": 432.5,
+    "expected": [
+      {
+        "adjustedGrossIncome": 39567,
+        "additions": 0,
+        "subtractions": 433,
+        "deduction": 0,
+        "exemptions": 1000,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 38567
+      }
+    ]
+  },
+  {
+    "id": "wi-premium-capped-by-income-after-deferral",
+    "jurisdiction": "US-WI",
+    "wages": [10000],
+    "traditional": [8000],
+    "premiums": [5000],
+    "afterTax": true,
+    "expected": [
+      {
+        "adjustedGrossIncome": 0,
+        "additions": 0,
+        "subtractions": 2000,
+        "deduction": 13960,
+        "exemptions": 700,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 0
+      }
+    ]
+  },
+  {
+    "id": "ks-newborn-without-dependent-eligibility",
+    "jurisdiction": "US-KS",
+    "wages": [75000],
+    "dependentFacts": [
+      {
+        "age": 0,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": false
+      }
+    ],
+    "expected": [
+      {
+        "adjustedGrossIncome": 75000,
+        "additions": 0,
+        "subtractions": 0,
+        "deduction": 3605,
+        "exemptions": 9160,
+        "federalTaxSubtraction": 0,
+        "taxableIncome": 62235
+      }
+    ]
+  }
+]

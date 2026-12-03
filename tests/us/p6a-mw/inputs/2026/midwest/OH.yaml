@@ -1,0 +1,150 @@
+jurisdiction: US-OH
+name: Ohio
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: oh-base
+        program: agi-less-income-tiered-exemptions-and-medical
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a1
+          sources:
+            - p4-mw-oh-exemption-law
+            - p4-mw-oh-draft
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: 2026 draft resident instructions publish frozen exemption amounts; enacted law disallows the
+            allowance at MAGI of $500,000 or more. Draft table marked estimated.
+        params:
+          starting-point: federal-adjusted-gross-income
+          section125: follows-federal-w2
+          traditional401k: follows-federal-w2
+          standard-deduction:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a1
+          itemized-allowed: false
+          exemption-tiers:
+            - fields:
+                income-through:
+                  status: available
+                  value: 40000
+                  unit: USD/year
+                  evidence: *a1
+                per-person:
+                  status: available
+                  value: 2400
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                income-through:
+                  status: available
+                  value: 80000
+                  unit: USD/year
+                  evidence: *a1
+                per-person:
+                  status: available
+                  value: 2150
+                  unit: USD/year
+                  evidence: *a1
+            - fields:
+                income-below:
+                  status: available
+                  value: 500000
+                  unit: USD/year
+                  evidence: *a1
+                per-person:
+                  status: available
+                  value: 1900
+                  unit: USD/year
+                  evidence: *a1
+          exemption-disallowed-at:
+            status: available
+            value: 500000
+            unit: USD/year
+            evidence: *a1
+          count: Taxpayer, spouse on joint return, and federal dependents.
+          medical-floor:
+            status: available
+            value: 0.075
+            unit: fraction
+            evidence:
+              sources:
+                - p4-mw-oh-book
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Final 2025 eligible unreimbursed-medical deduction rules carried to 2026; excludes amounts paid
+                with pretax payroll reductions.
+          medical-rule: Subtract supported unreimbursed eligible medical expenses above federal-AGI floor; no after-tax
+            health-premium fact beyond supported household entries.
+  schedule: &a2
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a2
+  federalSubtraction: *a2
+employeePayroll: *a2
+housingCredits: *a2
+localIncome: *a2
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  gasoline: *a2
