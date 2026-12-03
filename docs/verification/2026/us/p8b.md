@@ -2,7 +2,7 @@
 
 [Issue #520](https://github.com/yuorme/tax-visualizer/issues/520) implements the calculation core in
 [#429](https://github.com/yuorme/tax-visualizer/issues/429). The shared pilot and broader fixture suites belong
-to #521 and #522. The 16 core households in [core-elections.json][golden] have independently calculated results.
+to #521 and #522. The [core goldens][golden] include 16 original households and five DC cases from #528.
 
 ## Interface and coverage
 
@@ -154,17 +154,125 @@ leaves $138,000 taxable. OK tax is round(2.5% × $1,150 + 3.5% × $2,300 + 4.5% 
 The test checks the preliminary payment, final excluded sales, final liability and $29,553 score.
 [Schedule 511-D][sc] · [Oklahoma brackets and rounding][p6b]
 
-**Split runtime.** MS credits and DC household refunds are invariant across spouse shares. With a stable state
-deduction pool, standard and sales-tax federal elections need only the lowest preliminary state liability.
-The income-tax election prices each distinct liability because of federal table boundaries. DC retains individual
-routes when §68 may change its deduction pool. A regression test bounds federal calls independently of machine speed.
-Node 26 test durations for one local run per revision, excluding fixture loading, were:
+**Split runtime in #524.** MS credits and DC household refunds are invariant across spouse shares. With a stable
+state deduction pool, standard and sales-tax federal elections need only the lowest preliminary state liability.
+PR #524 priced each distinct income-tax payment and retained individual DC routes when §68 could change the pool.
+One Node 26 run per revision, excluding fixture loading, gave the following durations.
 
 | Household | Reviewed head | Revised |
 | --- | ---: | ---: |
 | DC $300,000/$150,000 | 4.048 s | 0.063 s |
 | MS $80,000/$20,000 | 6.245 s | 0.103 s |
 | MS $60,000/$12,000 | 5.845 s | 0.114 s |
+
+### DC spouse splits and §68 (#528)
+
+**Ordinary returns.** An independent worksheet enumerated the joint return and every whole-dollar Calculation J
+allocation under each federal election. It used the D-40 booklet's printed table entries through $100,000 and
+Calculation I above it. The federal return used the 2026 joint schedule or the draft Form 1040 tax table.
+All five households have zero local tax, sales tax and credits. [D-40, pp. 20–21 and 93–102][d40] ·
+[Schedule S, Calculation J][schedule-s] · [IRS Table 1][rp] · [Draft Form 1040 instructions][federal-table]
+
+- **$120,000/$40,000, $30,000 mortgage.** Calculation F leaves $30,000 − 5% × ($160,000 − $100,000) = $27,000.
+  Shares of $26,951/$49 leave $93,049/$39,951 taxable. The printed rows charge $6,306 + $2,199 = $8,505.
+  Both passes use that pool. Income-tax SALT leaves $160,000 − $30,000 − $8,505 = $121,495 federally taxable.
+  Federal tax is $11,600 + 22% × ($121,495 − $100,800) = $16,152.90. The score is **$24,657.90**.
+- **$60,000/$30,000, with and without a $25,000 mortgage.** DC standard shares of $19,801/$10,199 give bases
+  of $40,199/$19,801 and table taxes of $2,211 + $990 = $3,201. Federal standard leaves $90,000 − $32,200 = $57,800.
+  The $57,825 midpoint gives $2,480 + 12% × ($57,825 − $24,800) = $6,443. Both households score **$9,644**.
+  Their best income-tax itemizations cost $10,382 and $14,792 respectively.
+- **$150,000/$50,000, no mortgage.** DC standard shares of $29,995/$5 leave $120,005/$49,995.
+  Calculation I gives round($3,500 + 8.5% × $60,005) = $8,600. The other spouse's printed row adds $2,848.
+  Federal standard leaves $167,800 taxable. Federal tax is $11,600 + 22% × $67,000 = $26,340.
+  Adding the $11,448 state liability gives **$37,788**. [DC 2026 standard deduction][dc-standard]
+
+**$900,000/$300,000, $60,000 mortgage, $5,000 property.** AGI exceeds the joint 37% threshold by
+$1,200,000 − $768,700 = $431,300. The full itemized amount therefore enters §68. Before income-tax SALT, the
+reduction is $65,000 × 2/37. Calculation F gives round($65,000 × 35/37) − 5% × ($1,200,000 − $100,000) = $6,486.
+Every split pays more than enough to reach the $10,000 federal SALT floor. Final federal taxable income is
+$1,200,000 − $70,000 × 35/37 = $1,133,783.783784. Federal tax is $206,583.50 + 37% of the excess over $768,700
+= $341,664.50. Tentative minimum tax on $1,140,000 AMTI less a $70,200 exemption is
+26% × $244,500 + 28% × $825,300 = $294,654. [26 USC §68][s68] · [SALT limitation][s164] · [IRS Table 1][rp]
+
+Final Calculation F gives round($70,000 × 35/37 − $10,000 + $5,000) − $55,000 = $6,216.
+For first share x and second share y, Calculation I gives round($42,775 + 9.75% × ($400,000 − x))
+and round($19,650 + 9.25% × ($50,000 − y)). Summing those rounded lines for x from $0 through $6,216,
+the first minimum is x = $6,026. Preliminary y = $460 gives $81,187 + $24,232 = $105,419 paid.
+Final y = $190 gives $81,187 + $24,257 = $105,444 owed and a combined **$447,108.50**.
+Sales itemization retains the $6,486 pool and costs $343,414.50 + $105,417 = $448,831.50.
+Federal standard costs $354,250.50 + $103,125 = $457,375.50. [D-40 Calculation I][d40] · [Schedule S][schedule-s]
+
+**Pruning proof.** Within a stable pool, an extra d dollars of state liability increases the payment by at most d
+after the refund floor and reduces federal taxable income by at most d after the SALT cap. AMT excludes SALT.
+AGI-based credit entitlements stay fixed, and liability limits can only reduce the federal savings. On a continuous
+schedule segment the saving is at most r × d for top federal rate r. Within one covered federal table band of width w,
+the two lookup midpoints can differ by at most d + w. Rounding their taxes to dollars adds at most $1 to the saving.
+A split with d > (r × w + 1) / (1 − r) thus loses to the minimum-cost split. The strict comparison retains ties.
+The search prices the largest payment to check credit coverage at the lowest taxable income. Across brackets, bands
+or gaps in the bounding data it prices every distinct payment. Calculation J reuses each spouse's P6b schedule only
+inside a verified D-40 table row. A missing $59,950 DC row endpoint still makes the election incomplete.
+For the $60,000/$30,000 mortgage case, shares $100/$24,900 give $3,495 + $205 = $3,700 paid. A missing federal row
+at $90,000 − $25,000 − $3,700 = $61,300 also leaves the result incomplete. [D-40][d40] · [Federal table][federal-table]
+
+**Differential check.** A temporary exhaustive build priced every legal spouse allocation through both passes.
+For MS it indexed final bases by unit, deduction and exemption to avoid a quadratic replay of the same enumeration.
+The final MS bases depend on fixed household facts and federal AGI across these splits. The complete result objects
+matched for the four timed DC households, the §68 case and all 16 original core goldens, including tied shares.
+
+Median time for one DC result across three fresh Node 26.13.0 processes per revision, excluding fixture loading.
+Federal calls count reads of the AMT rate boundary in a separate run. The two households without a mortgage
+spent most of their time repeatedly looking up DC rows even before #528.
+
+| DC wages | Mortgage | Before #528 | After #528 | Federal calls, before → after |
+| --- | ---: | ---: | ---: | ---: |
+| $120,000/$40,000 | $30,000 | 7.158 s | 0.225 s | 692 → 17 |
+| $60,000/$30,000 | $25,000 | 7.873 s | 0.176 s | 217 → 47 |
+| $60,000/$30,000 | $0 | 2.745 s | 0.080 s | 15 → 15 |
+| $150,000/$50,000 | $0 | 1.424 s | 0.063 s | 15 → 15 |
+
+Five temporary mutations failed their targeted tests. Treating the §68 pool as stable selected sales SALT
+at $448,831.50. Pricing every distinct payment hit the 50-call federal budget. Rescanning the DC table on
+every split hit 5,000 table reads. Assuming uniform bins without checking the published endpoints hid the
+$59,950 gap. Keeping only the minimum state payment lost the $1,126 MS federal table crossover.
+
+### PR #530 review cases
+
+The review adds two scored households to the 21 core goldens and two targeted coverage-gap cases.
+
+**MS, $110,000/$40,000 and $47,167 mortgage.** Assigning the $12,000 exemption to the second spouse and splitting
+the mortgage $29,163/$18,004 leaves $80,837/$9,996 taxable. The two columns owe round(4% × $70,837) + $0 = $2,833.
+Federal taxable income is $150,000 − $47,167 − $2,833 = $100,000. The joint worksheet gives
+12% × $100,000 − $496 = $11,504, for $14,337 combined. Moving $25 of the mortgage deduction to the second spouse
+leaves $80,862/$9,971. The payment becomes round(4% × $70,862) = $2,834. At $99,999 the last joint table row
+charges $11,501, giving **$14,335**. Reaching the next $6 federal saving would cost another $50 in state tax.
+The continuous-cutoff mutation chose $2,833 and failed the payment assertion. [MS exemptions and rates][ms-rates] ·
+[Draft 1040 tax table and worksheet, pp. 83–84][federal-table]
+
+**DC, $130,000/$3,000 and no itemized expenses.** Of the $30,000 standard deduction, allocating $29,995/$5 leaves
+$100,005/$2,995 taxable. Calculation I gives round($3,500 + 8.5% × $40,005) = $6,900 and the other spouse's
+$2,950–$2,999 row adds $119. The $100,000 singleton itself charges $6,901. Moving one more dollar from the first
+spouse to the second raises the first base to $100,006 and its rounded tax to $6,901. Federal standard leaves
+$133,000 − $32,200 = $100,800, taxed at 12% × $100,800 − $496 = $11,600. The combined score is **$18,619**.
+Extending the singleton's cache through $100,049 selected a $7,021 payment and scored $18,621.
+[D-40 table and Calculation I][d40] · [Federal worksheet][federal-table]
+
+**DC, missing $5,999 endpoint.** For the $60,000/$30,000 standard household, shares of $5,999/$24,001 leave
+$54,001/$5,999. The published $5,950–$5,999 row charges $239. Shortening its upper endpoint to $5,998 leaves
+the second spouse outside every row. The test requires the missing-row gap and an unranked result.
+Skipping the upper-end check reused the $239 charge and reported complete income tax. [D-40 table][d40]
+
+**DC, six children and missing payroll.** Wages are $70,400/$99, mortgage interest is $39,659, and all six
+children qualify for the child tax credit with EITC flags off. Giving the mortgage deduction to the first spouse
+leaves $30,741/$99, taxed at $1,644 + $3 = $1,647. Federal taxable income is $70,499 − $39,659 − $1,647 = $29,193.
+The joint table charges $3,005. Unused child credit is 6 × $2,200 − $3,005 = $10,195, which the earned-income
+calculation of 15% × ($70,499 − $2,500) = $10,199.85 covers.
+
+Giving the deduction to the second spouse leaves $70,400/$0. The largest payment is $4,385. Federal taxable
+income falls to $26,455, where the joint table charges $2,681. Unused credit is now $13,200 − $2,681 = $10,519.
+Schedule 8812 line 17 caps that at 6 × $1,700 = $10,200. Line 20 falls $0.15 short, so Part II-B requires employee
+Social Security and Medicare taxes. Missing federal payroll leaves a `federal-social-security` gap in income-tax
+scoring. Inferring the endpoint without pricing the largest payment instead reported complete income tax.
+[Schedule 8812, Parts II-A and II-B][form-8812] · [Federal table][federal-table] · [D-40 table][d40]
 
 ## Mutation sweep
 
@@ -208,7 +316,14 @@ The review sweep repeated those four checks and caught ten more mutations:
 [ia-rate]: https://revenue.iowa.gov/press-release/2025-10-21/idr-announces-2026-individual-income-tax-and-interest-rates
 [ia-credit]: https://www.legis.iowa.gov/docs/code/2026/422.12.pdf
 [dc]: https://code.dccouncil.gov/us/dc/council/code/sections/47-1806.03
+[dc-standard]: https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes
+[d40]: https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_D40_Book_082026_v1.pdf
+[schedule-s]: https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_Schedule_S_0002_030526.pdf
+[s164]: https://uscode.house.gov/us/usc/119-124/t26/s164/
+[federal-table]: https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf
 [s68]: https://uscode.house.gov/us/usc/119-124/t26/s68/
+[ms-rates]: https://www.dor.ms.gov/general-information
+[form-8812]: https://www.irs.gov/pub/irs-prior/f1040s8--2026.pdf
 [p6b]: p6b.md
 [sc]: p6a-sc.md
 [mw]: p6a-mw.md
