@@ -403,7 +403,8 @@ resolvers and checks its source on the credit. An older subsidized renter still 
 A $68.60 gross bill therefore yields $29.40 of eligible tax. At $8,710 income, the contribution is
 `710 × 4% = 28.40`, leaving exactly the $1 minimum. Joint wages of $4,300.11 and $4,409.90 raise the contribution
 to $28.4004 and put the excess below the minimum. At $8,708.75 income and a $69.65 bill, the excess is
-`29.85 − 28.35 = 1.50`, which rounds to $2. The owner income gate also uses combined gross wages, so $60,000.01
+`29.85 − 28.35 = 1.50`. The regional whole-dollar convention gives `md-owner-three-sevenths-half-dollar` its $2
+award. The form calculation ends at $1.50. The owner income gate also uses combined gross wages, so $60,000.01
 exceeds the $60,000 cap. [Tax–Property §9-104(a)(14), (g), (j)](https://mgaleg.maryland.gov/2026RS/Statute_Web/gtp/9-104.pdf)
 
 **Renter income.** At $11,010.49 income and $1,777.01 annual qualifying rent, the exact excess is

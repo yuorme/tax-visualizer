@@ -145,6 +145,27 @@ test("Maryland housing income is gross wages before federal salary reductions", 
   near(complete(calculate(value)).refundableCredits[0].amount, 770);
 });
 
+test("Maryland renter income includes wages deferred to a traditional 401(k)", () => {
+  // RTC-1 field 28 includes deferred compensation. Assumed tax is 15% of $9,000.
+  // The contribution is $4,000 × 2.5% + $12,000 × 5.5% = $760, leaving $590.
+  const c = {
+    ...fixture("md-renter-age61-now"),
+    income: 18000,
+    wages: [20000],
+    traditional401k: [2000],
+    annualRent: 9000,
+    expected: { "md-renters-credit": 590 },
+    net: -590,
+  };
+  check(input(c), c);
+});
+
+test("South Carolina EITC rounds a half-dollar credit up", () => {
+  // SC Code §12-6-3632 gives $102 × 125% = $127.50, below the $200 cap.
+  const c = { ...fixture("sc-eitc-100"), federalEitc: 102, expected: { "sc-capped-eitc": 128 }, net: 172 };
+  check(input(c), c);
+});
+
 test("older Maryland subsidized renters report the missing occupancy-rent eligibility facts", () => {
   const value = input({ ...fixture("md-renter-age61-now"), subsidy: "subsidized" });
   assert.equal(calculate(value).status, "incomplete");
