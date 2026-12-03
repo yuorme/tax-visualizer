@@ -236,7 +236,8 @@ and adds nine separate cases with 63 asserted fields in `round3-golden.json`. Al
 expectations are preserved. Round 4 adds 11 cases with 90 fields in `round4-golden.json`. Round 5 adds three
 cases with 21 fields in `round5-golden.json`. Round 6 adds five Missouri cases with 35 fields in
 `round6-golden.json`. Round 7 adds five cases with 35 fields in `round7-golden.json`,
-bringing the total to 212 cases and 1,659 fields.
+bringing the total to 212 cases and 1,659 fields. Issue #502 adds two Missouri cases with four fields in
+`mo-worksheet-rounding-golden.json`, bringing the total to 214 cases and 1,663 fields.
 Counts by jurisdiction are in the PR.
 Multi-rule cases above independently
 combine federal SALT/§68, MO FICA/allocation, KS/MN itemized components, or WI premium/table order.
@@ -573,3 +574,31 @@ direct and candidate APIs. The 207 earlier cases and their 1,624 asserted fields
   [2026 draft MO-A worksheet](https://dor.mo.gov/software-vendors/early-release-forms/documents/EarlyReleaseMO-A.pdf#page=2),
   [IRS whole-dollar rounding](https://www.irs.gov/instructions/i1040gi#en_US_2025_publink1000201066)
   and [IRS 2026 SALT correction](https://www.irs.gov/forms-pubs/correction-to-state-and-local-income-tax-deduction-amount-in-the-2026-form-1040-es).
+
+## Issue #502 Missouri worksheet lines 1 and 2
+
+Both single filers have $500,000 in wages, $70,000 in deductible mortgage interest, $19,750.40 in property tax
+and no city earnings tax. Their total taxes exceed the $40,400 SALT cap, so both complete the MO-A worksheet.
+Line 1 takes the total taxes from Schedule A line 5d. Line 2 takes income tax from Schedule A line 5a. Each
+transfer rounds to a whole dollar.
+[2026 draft MO-A, Part 2 worksheet](https://dor.mo.gov/software-vendors/early-release-forms/documents/EarlyReleaseMO-A.pdf#page=2)
+and [MO-1040 rounding instructions, page 4](https://dor.mo.gov/forms/MO-1040%20Instructions_2025.pdf#page=4).
+
+- **Line 1.** With $30,250.00 income tax, total taxes are $50,000.40. Line 1 rounds down to $50,000 and
+  line 2 is already $30,250. Carrying the extra 40 cents into the denominator would give 60.499516…%.
+- **Line 2.** With $30,249.60 income tax, total taxes are exactly $50,000. Line 2 rounds up to $30,250.
+  Carrying the cents into the numerator would give 60.4992%.
+
+In both cases the line 5 share is $30,250 / $50,000 = 60.5%, rounded to 61%. Wages are below the $505,000
+phase-down threshold, so line 6 takes the full $40,400 cap. Line 7 removes 61% × $40,400 = $24,644.
+[Missouri calculating return, page 7](https://dor.mo.gov/forms/MO-1040%20Fillable%20Calculating_2025.pdf#page=7)
+and [IRS 2026 SALT correction](https://www.irs.gov/forms-pubs/correction-to-state-and-local-income-tax-deduction-amount-in-the-2026-form-1040-es).
+
+Federal itemized deductions total $70,000 + $40,400 = $110,400. Employee Social Security is
+6.2% × $184,500 = $11,439. Medicare is 1.45% × $500,000 + 0.9% × $300,000 = $9,950. The Missouri
+deduction is $110,400 + $11,439 + $9,950 − $24,644 = $107,145. Wages are the only income and there are
+no other adjustments, so taxable income is $500,000 − $107,145 = $392,855.
+[2026 IRS Publication 15, section 9](https://www.irs.gov/pub/irs-prior/p15--2026.pdf#page=29).
+
+Removing either rounding operation in isolation failed only its corresponding new case. Each mutant used
+60%, removed $24,240 and returned a $107,549 deduction. Both cases passed on the production implementation.
