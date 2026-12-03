@@ -1,0 +1,246 @@
+[
+  {
+    "id": "joint-one-child-and-part-year-foster",
+    "wages": [28000, 0],
+    "dependentFacts": [
+      {},
+      {
+        "relationship": "foster-child",
+        "monthsInHome": 7
+      }
+    ],
+    "expected": {
+      "status": "married-filing-jointly",
+      "taxable": 23060,
+      "line28": 28000,
+      "tax": 420,
+      "personalEntitlement": 87,
+      "net": 333,
+      "additionalEntitlement": 0
+    }
+  },
+  {
+    "id": "head-one-claimed-one-released",
+    "wages": [22000],
+    "dependentFacts": [
+      {},
+      {
+        "childTaxCreditQualifyingChild": false
+      }
+    ],
+    "expected": {
+      "status": "head-of-household",
+      "taxable": 19530,
+      "line28": 22000,
+      "tax": 171,
+      "personalEntitlement": 87,
+      "net": 24,
+      "additionalEntitlement": 60
+    }
+  },
+  {
+    "id": "head-seven-month-foster",
+    "wages": [20000],
+    "dependentFacts": [
+      {
+        "relationship": "foster-child",
+        "monthsInHome": 7
+      }
+    ],
+    "expected": {
+      "status": "single",
+      "taxable": 17530,
+      "line28": 20000,
+      "tax": 0,
+      "personalEntitlement": 29,
+      "net": 0,
+      "additionalEntitlement": 60
+    }
+  },
+  {
+    "id": "head-one-child-and-unclaimed-adult",
+    "wages": [20850],
+    "dependentFacts": [
+      {},
+      {
+        "age": 30,
+        "relationship": "other",
+        "childTaxCreditQualifyingChild": false,
+        "eitcQualifyingChild": false
+      }
+    ],
+    "expected": {
+      "status": "head-of-household",
+      "taxable": 18380,
+      "line28": 20850,
+      "tax": 67,
+      "personalEntitlement": 87,
+      "net": 0,
+      "additionalEntitlement": 60
+    }
+  },
+  {
+    "id": "zero-wage-joint-one-claimed-one-released",
+    "wages": [0, 0],
+    "dependentFacts": [
+      {},
+      {
+        "childTaxCreditQualifyingChild": false
+      }
+    ],
+    "expected": {
+      "status": "married-filing-jointly",
+      "taxable": 0,
+      "line28": 0,
+      "tax": 0,
+      "personalEntitlement": 87,
+      "net": 0,
+      "additionalEntitlement": 120
+    }
+  },
+  {
+    "id": "head-one-child-and-seven-month-dependent-relative",
+    "wages": [20850],
+    "dependentFacts": [
+      {},
+      {
+        "age": 30,
+        "relationship": "other",
+        "monthsInHome": 7,
+        "childTaxCreditQualifyingChild": false,
+        "eitcQualifyingChild": false,
+        "otherDependentCreditEligible": true
+      }
+    ],
+    "expected": {
+      "status": "head-of-household",
+      "taxable": 18380,
+      "line28": 20850,
+      "tax": 0,
+      "personalEntitlement": 116,
+      "net": 0,
+      "additionalEntitlement": 60
+    }
+  },
+  {
+    "id": "head-only-full-year-other",
+    "wages": [20850],
+    "dependentFacts": [
+      {
+        "age": 30,
+        "relationship": "other",
+        "childTaxCreditQualifyingChild": false,
+        "eitcQualifyingChild": false,
+        "otherDependentCreditEligible": true
+      }
+    ],
+    "gap": "filingUnit.arkansasQualifyingPerson"
+  },
+  {
+    "id": "head-one-ssn-child-and-one-itin-claim",
+    "wages": [20850],
+    "dependentFacts": [
+      {},
+      {
+        "childTaxCreditQualifyingChild": false,
+        "eligibleSsn": false,
+        "eitcQualifyingChild": false,
+        "otherDependentCreditEligible": true
+      }
+    ],
+    "gap": "US-AR.incomeTax.schedule"
+  },
+  {
+    "id": "joint-lone-itin-claim",
+    "wages": [28000, 0],
+    "dependentFacts": [
+      {
+        "eligibleSsn": false,
+        "childTaxCreditQualifyingChild": false,
+        "eitcQualifyingChild": false,
+        "otherDependentCreditEligible": true
+      }
+    ],
+    "expected": {
+      "status": "married-filing-jointly",
+      "taxable": 23060,
+      "line28": 28000,
+      "tax": 420,
+      "creditGap": "filingUnit.dependents"
+    }
+  },
+  {
+    "id": "joint-second-itin-at-one-claim-table-exit",
+    "wages": [30000, 0],
+    "dependentFacts": [
+      {},
+      {
+        "eligibleSsn": false,
+        "childTaxCreditQualifyingChild": false,
+        "eitcQualifyingChild": false,
+        "otherDependentCreditEligible": true
+      }
+    ],
+    "gap": "US-AR.incomeTax.schedule"
+  },
+  {
+    "id": "joint-one-confirmed-at-table-exit",
+    "wages": [30000, 0],
+    "dependentFacts": [{}],
+    "expected": {
+      "status": "married-filing-jointly",
+      "taxable": 25060,
+      "line28": 25060,
+      "tax": 564,
+      "personalEntitlement": 87,
+      "additionalEntitlement": 120,
+      "net": 357
+    }
+  },
+  {
+    "id": "head-three-confirmed-claims",
+    "wages": [20850],
+    "dependentFacts": [{}, {}, {}],
+    "expected": {
+      "status": "head-of-household",
+      "taxable": 18380,
+      "line28": 20850,
+      "tax": 0,
+      "personalEntitlement": 145,
+      "additionalEntitlement": 60,
+      "net": 0
+    }
+  },
+  {
+    "id": "head-six-month-other-adult",
+    "wages": [20850],
+    "dependentFacts": [
+      {},
+      {
+        "relationship": "other",
+        "childTaxCreditQualifyingChild": false,
+        "eitcQualifyingChild": false,
+        "otherDependentCreditEligible": true,
+        "age": 30,
+        "monthsInHome": 6
+      }
+    ],
+    "gap": "US-AR.incomeTax.schedule"
+  },
+  {
+    "id": "head-seven-month-other-newborn",
+    "wages": [20850],
+    "dependentFacts": [
+      {},
+      {
+        "relationship": "other",
+        "childTaxCreditQualifyingChild": false,
+        "eitcQualifyingChild": false,
+        "otherDependentCreditEligible": true,
+        "age": 0,
+        "monthsInHome": 7
+      }
+    ],
+    "gap": "US-AR.incomeTax.schedule"
+  }
+]

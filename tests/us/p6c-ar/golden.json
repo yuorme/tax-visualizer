@@ -502,18 +502,20 @@
       "net": [477]
     }
   ],
-  "gaps": [
+  "releasedChildReturns": [
     {
       "id": "low-table-counts-unclaimed-child",
       "sourceReturn": "joint-low-income",
-      "path": "schedule.arLowIncomeTable",
+      "standardTax": 420,
+      "standardNet": 333,
       "itemizedDeduction": 6000,
       "itemizedNet": 255
     },
     {
       "id": "head-low-table-counts-unclaimed-child",
       "sourceReturn": "head-low-income-one-claimed",
-      "path": "schedule.arLowIncomeTable",
+      "standardTax": 171,
+      "standardNet": 24,
       "itemizedDeduction": 6000,
       "itemizedNet": 111
     }

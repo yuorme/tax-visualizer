@@ -573,6 +573,107 @@ to $4. The MA mutations substitute zero tax for a missing or zero width. Each ha
 The upstream wage-subtraction examples from the reviews require cent inputs and fall outside the whole-dollar
 input scope. The shared payroll work is tracked in [PR #508][exact-wages].
 
+## Arkansas low-income tables and line 7B (#500)
+
+The 2026 projection carries the 2025 resident low-income tables. For these wage-only households the table takes
+line 25 AGI. The table includes the standard deduction, so line 27 is zero and line 28 equals line 25. On the
+ordinary schedule, line 28 instead takes income after the deduction. The 2026 deduction is $2,470 per filer.
+[AR1000F instructions, printed pp. 23–25][ar-tables-500] and [2026 AR1000ES, p. 2][ar-es].
+
+Line 7B lists claimed Arkansas dependents. CTC or other-dependent eligibility supplies the claim and the
+ordinary support and income assumptions. EITC alone can remain with a parent who released the dependency claim.
+A qualifying relative can meet line 7B through kinship. An unrelated household member can qualify through
+full-year residence. An older foster child needs full-year residence. A foster newborn can have lived in the
+home since birth with fewer months, so the date of placement can matter. The form requests an SSN, and a claimed
+ITIN leaves identification and foreign-dependent eligibility unresolved. [Resident instructions, pp. 9, 11–12][ar],
+[AR1000F, line 7B][ar-form-500] and [DFA Subject 104][ar-dependents-500].
+
+- **Federal head with a foster child.** At age ten, an agency-placed qualifying child who shares the home for
+  seven months satisfies the federal head test adopted by Act 483 §6. Arkansas Box 3 requires the foster child
+  to be a state dependent. The ordinary return is Single with $20,000 − $2,470 = $17,530 regular taxable.
+  The projected regular $17,550 midpoint gave $112 + $144 + $52.70 = $308.70, rounded to $309. The low-income
+  head row for zero or one claim gives $0 through $20,820. Line 28 is $20,000 and tax is **$0**. The ordinary
+  Single box gives a $29 personal entitlement. Neither it nor the $60 additional credit can offset any tax.
+  [Act 483 §6][ar-act483-500], [2010 IRC §§2(b) and 152(c), (f)][irc-2010-500] and [head table][ar-tables-500].
+- **Unclaimed adult.** A head earning $20,850 with one claimed child has regular taxable income of $18,380.
+  An unclaimed 30-year-old adds no line 7B entry. The $20,821–$20,900 one-dependent row gives **$67**.
+  Three $29 boxes give $87, of which $67 is usable. Line 36 has no remaining liability and net tax is $0.
+  Counting the adult would give the two-plus table’s $0 through $24,818. [Head table][ar-tables-500].
+- **Joint return, `low-table-counts-unclaimed-child`.** At $28,000, regular taxable is $23,060.
+  An older seven-month foster placement or an EITC-only child leaves one Arkansas claim. The joint
+  $27,901–$28,000 row gives **$420**. Two adults and one dependent give $87. Line 36 uses line 28 of $28,000,
+  above $27,600, so both spouses together owe **$333**. With $0 wages, one claim and one release, the capped
+  deduction, line 28 and tax are zero. The $87 personal and doubled $120 worksheet entitlements both apply
+  against zero combined liability. [Joint table, printed p. 25][ar-joint-500] and [line 36 worksheet][ar-credit-500].
+- **Head return, `head-low-table-counts-unclaimed-child`.** At $22,000 the $21,901–$22,000 row gives **$171**.
+  Head and child give $87, the additional worksheet gives $60, and $171 − $87 − $60 = **$24**.
+  Both original goldens expected a gap because the two-plus schedule conflicted with the one line 7B claim.
+  The corrected schedule uses that claim directly. Each golden now requires both the table tax and the net tax.
+  Their $6,000 itemized controls give $255 joint ($462 − $87 − $120) and $111 head ($258 − $87 − $60).
+  [Head table][ar-tables-500], [line 36 worksheet][ar-credit-500] and [prior calculations](p6c-ar.md).
+- **Relative or household member.** Alongside a claimed child, a claimed 30-year-old relative resident seven
+  months gives two claims, $116 of personal entitlement and zero table tax at $20,850. As the only possible
+  head qualifier, a full-year dependent coded `other` may qualify by household membership alone. The ordinary
+  Box 3 relationship gap remains. [Arkansas Box 3 verification](p6a-sc.md).
+- **Uncertain second claim.** At $20,850, an ITIN claim or a foster newborn with two months in the home can
+  change schedule tax between $67 and $0. Both head rows give $0 at $20,000 and both end before $30,000.
+  At $30,000 the regular base is $27,530 and the $27,550 midpoint gives $112 + $144 + $353.60 + $42.55 =
+  $652.15, rounded to **$652**. Two confirmed claims settle the table even with a third uncertain child.
+  The personal credit still requires the exact number of claims. [Head table][ar-tables-500].
+
+All new money inputs are whole dollars. The printed low-income rows and whole-dollar credit bands require no
+floating-point tie calculation. The ordinary midpoint examples use the existing rounding convention.
+
+Three isolated mutations each failed its base-to-schedule assertion. Counting every listed person gave
+$0 instead of $420 on the joint foster return. Reusing ordinary Single status gave $309 instead of $0 for
+the federal head. Counting just the unclaimed adult as a second dependent gave $0 instead of $67.
+
+### Review cases for uncertain claims
+
+- **Joint, $28,000, one possible ITIN claim.** Either zero or one claim uses the same $27,901–$28,000 row.
+  Regular taxable income is $28,000 − 2 × $2,470 = $23,060. The low-income return uses line 28 of $28,000
+  and gives **$420** before credits. Line 7B still needs identification and foreign-dependent eligibility.
+  The personal credit could be $58 or $87, so the gap arises at the credit stage.
+  [Joint table][ar-joint-500], [AR1000F line 7B][ar-form-500] and [2026 credits][ar-es].
+- **Joint, $30,000, one confirmed and one possible ITIN claim.** With one claim, AGI exceeds the $29,000
+  table ceiling. The regular return deducts $4,940, giving line 28 of $25,060. At the projected $25,050
+  midpoint, $5,600 × 2% + $4,800 × 3% + $9,050 × 3.4% = $563.70, rounded to **$564**. The one-claim control
+  owes $564 − $87 − 2 × $60 = **$357**. With two claims, line 28 is $30,000 and the $29,901–$30,000 row gives
+  **$132**, as in the existing two-claim joint golden. The unresolved claim therefore blocks the schedule itself.
+  [Joint table][ar-joint-500], [2026 worksheet][ar-es] and [line 36 worksheet][ar-credit-500].
+- **Head, $20,850, three confirmed children.** Regular taxable income is $20,850 − $2,470 = $18,380.
+  The two-or-more head table takes line 28 of $20,850 and gives **$0** through $24,818. Two head boxes and
+  three child boxes give a $145 personal entitlement. The $60 additional entitlement also faces zero liability.
+  [Head table][ar-tables-500], [2026 personal credits][ar-es] and [line 36 worksheet][ar-credit-500].
+- **Head, $20,850, one confirmed child and a claimed adult coded `other` at six months.** The child establishes
+  head status. The adult's recorded residence falls outside the 7–11 month kinship assumption. The specific
+  relationship could establish a second claim. The one-claim row gives **$67** and the two-plus row gives **$0**.
+  [Dependent definition, printed p. 9][ar] and [head table][ar-tables-500].
+- **Head, $20,850, one confirmed child and a claimed newborn coded `other` at seven months.** Residence for
+  seven months can cover a newborn's whole life. The input establishes neither a qualifying relationship nor
+  residence since birth. One or two claims again give **$67 or $0**, so the schedule needs more information.
+  [DFA Subject 104][ar-dependents-500] and [head table][ar-tables-500].
+
+For a claimed, non-newborn `other` resident 7–11 months, the model assumes an Arkansas-qualifying relationship.
+The specific kinship can matter. A known grandniece fails the state's relationship test, and seven months falls
+short of full-year household membership for someone alive all year. At $28,000 joint with one confirmed child,
+that leaves one claim, $420 before credits and $333 net. Entering the same person as generic `other` yields two
+claims and $0 in the joint table's $0–$29,722 band. [26 CAR § 100-143][ar-kinship-500] and [joint table][ar-joint-500].
+
+Each of the five review mutations failed its matching case. Treating any uncertain claim as a possible second
+claim blocked the $28,000 schedule. Skipping the comparison above the first table's ceiling selected the regular
+schedule at $30,000. Requiring exactly two confirmed claims blocked the three-child return. Moving the six-month
+cutoff or dropping the newborn check resolved the corresponding `other` case to a definitive $0.
+
+[ar-kinship-500]: https://codeofarrules.arkansas.gov/Rules/Rule?chapterID=33&levelType=section&partID=941&sectionID=40250&subChapterID=261&subPartID=6195&titleID=26
+[ar-tables-500]: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=28
+[ar-joint-500]: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=29
+[ar-credit-500]: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=25
+[ar-form-500]: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_FullYearResidentIndividualIncomeTaxReturn_1.pdf
+[ar-dependents-500]: https://www.dfa.arkansas.gov/wp-content/uploads/104-DependentsDefined.pdf
+[ar-act483-500]: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2021R%2FPublic%2FACT483.pdf#page=3
+[irc-2010-500]: https://www.govinfo.gov/content/pkg/USCODE-2010-title26/html/USCODE-2010-title26-subtitleA-chap1.htm
+
 [pa-rounding]: https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40in.pdf#page=4
 [pa-rate]: https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2026/2026_rev-413i.pdf#page=3
 [ut-rate-law]: https://le.utah.gov/~2026/bills/sbillenr/SB0060.pdf#page=2

@@ -1,0 +1,57 @@
+import type { FilingUnit } from "../../../contracts/household.ts";
+import { number, type Program, requiredTable, rows, ScheduleGap } from "./parameters.ts";
+import type { ScheduleInput } from "./worksheets.ts";
+
+type Dependent = FilingUnit["dependents"][number];
+
+// AR1000F line 7B. Federal CTC/ODC flags attest to the claim and ordinary support/income facts.
+function line7BClaim(person: Dependent): boolean | string {
+  if (!person.childTaxCreditQualifyingChild && !person.otherDependentCreditEligible) return false;
+  if (person.monthsInHome < 12) {
+    if (person.relationship === "foster-child") {
+      if (person.age > 0) return false;
+      return "Arkansas needs the foster newborn's residence since birth";
+    }
+    // For a claimed non-newborn coded `other` at 7–11 months, assume an Arkansas-qualifying relationship.
+    if (person.relationship === "other" && (person.age === 0 || person.monthsInHome <= 6))
+      return "Arkansas needs the specific relationship or full-year household membership";
+  }
+  if (!person.eligibleSsn)
+    return "Arkansas line 7B identification and foreign-dependent eligibility are unresolved for this ITIN claim";
+  return true;
+}
+
+export function arkansasDependentClaims(dependents: readonly Dependent[]) {
+  let confirmed = 0;
+  let unresolved = 0;
+  let reason = "";
+  for (const person of dependents) {
+    const claim = line7BClaim(person);
+    if (claim === true) confirmed++;
+    else if (typeof claim === "string") {
+      unresolved++;
+      reason = claim;
+    }
+  }
+  return { confirmed, unresolved, reason };
+}
+
+export function arkansasLowIncomeTax(p: Program, input: ScheduleInput, agi: number): number | undefined {
+  if (input.base.election === "itemized" || input.base.filingStatus === "married-filing-separately") return undefined;
+  const tables = rows(p.params["low-income-tables"]);
+  function lookup(group: string) {
+    const table = tables.find(table => table.group === group);
+    if (!table) throw new ScheduleGap("Missing eligible low-income table");
+    return agi <= number(rows(table.rows).at(-1)?.through) ? requiredTable(table.rows, agi) : undefined;
+  }
+
+  // Act 483 §6 uses the federal head definition for this election. Box 3 still governs the ordinary return.
+  const status = input.filingUnit.filingStatus;
+  if (status === "single") return lookup("single");
+  const prefix = status === "head-of-household" ? status : "joint";
+  const { confirmed, unresolved, reason } = arkansasDependentClaims(input.filingUnit.dependents);
+  if (confirmed >= 2) return lookup(`${prefix}-two-plus-dependents`);
+  const tax = lookup(`${prefix}-zero-or-one-dependent`);
+  if (confirmed + unresolved >= 2 && lookup(`${prefix}-two-plus-dependents`) !== tax) throw new ScheduleGap(reason);
+  return tax;
+}

@@ -1,29 +1,10 @@
-import type { FilingUnit } from "../../../../../contracts/household.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
+import { arkansasDependentClaims } from "../../../schedules/arkansas.ts";
 import { CoverageError, number, positive } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment, CreditInput, SelectedCreditUnit } from "../../types.ts";
 
-function claimedDependent(child: FilingUnit["dependents"][number]): boolean {
-  if (!child.childTaxCreditQualifyingChild && !child.otherDependentCreditEligible) return false;
-  // Page 9 names relatives and separately allows full-year household members.
-  if (child.monthsInHome < 12) {
-    if (child.relationship === "other" || (child.relationship === "foster-child" && child.age === 0))
-      throw new CoverageError(
-        "filingUnit.dependents",
-        "Arkansas needs the specific relationship or full-year household membership",
-      );
-    if (child.relationship === "foster-child") return false;
-  }
-  if (!child.eligibleSsn)
-    throw new CoverageError(
-      "filingUnit.dependents",
-      "Arkansas line 7B identification and foreign-dependent eligibility are unresolved for this ITIN claim",
-    );
-  return true;
-}
-
-function personalAmount(input: CreditInput, { base, schedule }: SelectedCreditUnit, params: Fields): number {
+function personalAmount(input: CreditInput, { base }: SelectedCreditUnit, params: Fields): number {
   const status = base.filingStatus;
   const adult = number(
     params,
@@ -34,24 +15,10 @@ function personalAmount(input: CreditInput, { base, schedule }: SelectedCreditUn
         : "adult-credit",
     "USD/year",
   );
-  const dependents = base.adultIds.includes(input.filingUnit.adults[0].id)
-    ? input.filingUnit.dependents.filter(claimedDependent).length
-    : 0;
-  // P6b selects its two-plus table from the household list. Line 28 distinguishes that lookup
-  // from an ordinary return with the standard deduction. Its group must agree with line 7B.
-  if (
-    (status === "married-filing-jointly" || status === "head-of-household") &&
-    base.election === "standard" &&
-    input.filingUnit.dependents.length >= 2 &&
-    dependents < 2 &&
-    schedule.returnLines.arLine28 === Math.round(base.adjustedGrossIncome) &&
-    schedule.returnLines.arLine28 !== Math.round(base.taxableIncome)
-  )
-    throw new CoverageError(
-      "schedule.arLowIncomeTable",
-      "The selected two-plus-dependent low-income table conflicts with the Arkansas line 7B claims",
-    );
-  return adult + dependents * number(params, "dependent-credit", "USD/year");
+  const dependents = base.adultIds.includes(input.filingUnit.adults[0].id) ? input.filingUnit.dependents : [];
+  const { confirmed, unresolved, reason } = arkansasDependentClaims(dependents);
+  if (unresolved) throw new CoverageError("filingUnit.dependents", reason);
+  return adult + confirmed * number(params, "dependent-credit", "USD/year");
 }
 
 function additionalAmount({ base, schedule }: SelectedCreditUnit, params: Fields): number {
