@@ -1,0 +1,157 @@
+jurisdiction: US-VT
+name: Vermont
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: vt-federal-agi-base
+        program: vt-federal-agi-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-vt-income-2025
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry final2025 ordinary federal-AGI base and deduction shape to2026; indexed2026 amounts taken
+            directly from Department symposium.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          starting-point: Federal AGI plus VT modifications. Qualifying125 health and traditional401k reduce ordinary
+            wages under federal treatment. No general itemized deduction election; mortgage interest not a
+            general deduction; federally itemized medical receives the separate excess deduction.
+          standard-single-separate:
+            status: available
+            value: 7850
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-vt-symposium-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          standard-head:
+            status: available
+            value: 11800
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-vt-symposium-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          standard-joint:
+            status: available
+            value: 15700
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-vt-symposium-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          personal-dependent-exemption:
+            status: available
+            value: 5400
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-vt-symposium-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemptions: One per taxpayer, jointly filing spouse and federally claimed dependent; no spouse exemption on
+            separate return. Standard deduction and exemptions cannot create negative taxable income.
+      - id: vt-medical-deduction
+        program: vt-medical-deduction
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-vt-medical
+          vintage: Current rule effective since2019; 2025 worksheet
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          requires-federal-itemization: true
+          subtract-standard-deduction: true
+          subtract-personal-exemptions: true
+          floor-at-zero: true
+          calculation: Allowed federal ScheduleA medical deduction, less any excluded CCRC expense, less VT standard
+            deduction plus all personal exemptions. Positive excess is an additional VT deduction, not a
+            replacement for allowances. CCRC amounts subject to federal IRC213(d)(10)(A) age limits; no CCRC
+            assumed at launch.
+  schedule: &a1
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a1
+  federalSubtraction: *a1
+employeePayroll: *a1
+housingCredits: *a1
+localIncome: *a1
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a1
