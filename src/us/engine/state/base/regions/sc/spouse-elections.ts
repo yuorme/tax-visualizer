@@ -18,6 +18,7 @@ import {
   splitBases,
   wageIncome,
 } from "./common.ts";
+import arkansasHousehold from "./data/years/2026/arkansas-household.json" with { type: "json" };
 
 // A split-specific filing or allocation limit still leaves the ordinary return available.
 class UnavailableSpouseSplit extends CoverageError {}
@@ -51,19 +52,22 @@ function exemption(context: BaseRuleContext) {
 type Dependent = FilingUnit["dependents"][number];
 const claimedDependent = (d: Dependent) => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible;
 const directChild = (d: Dependent) => ["child", "stepchild", "descendant"].includes(d.relationship);
-const needsHouseholdMembership = (d: Dependent) => d.relationship === "foster-child" || d.relationship === "other";
+
+function arkansasResidentQualifier(d: Dependent) {
+  if (d.monthsInHome <= 12 / 2) return false;
+  if (d.relationship === "foster-child") return claimedDependent(d) && d.monthsInHome === 12;
+  // A part-year federal dependent who was alive all year must be a relative.
+  // Household membership alone (all year or since birth) does not establish Box 3 kinship.
+  if (d.relationship === "other") return claimedDependent(d) && d.age > 0 && d.monthsInHome < 12;
+  return claimedDependent(d) || (directChild(d) && d.age < arkansasHousehold.ageOfMajority.value);
+}
 
 function arkansasStatus(unit: FilingUnit) {
   const { filingStatus, dependents } = unit;
   if (filingStatus !== "single" && filingStatus !== "head-of-household") return filingStatus;
   if (!dependents.length) return filingStatus;
 
-  const claimed = dependents.filter(claimedDependent);
-  // An unspecified relationship can qualify as a full-year household member regardless of kinship.
-  const residentDependent = claimed.some(d =>
-    needsHouseholdMembership(d) ? d.monthsInHome === 12 : d.monthsInHome > 12 / 2,
-  );
-  if (residentDependent) {
+  if (dependents.some(arkansasResidentQualifier)) {
     if (filingStatus === "head-of-household") return filingStatus;
     throw new CoverageError(
       "filingUnit.arkansasHomeMaintenance",
@@ -72,8 +76,8 @@ function arkansasStatus(unit: FilingUnit) {
   }
   // Subject 104 and the Box 3 principal-home rule allow residence from birth.
   const unresolvedNewborn = dependents.some(d => {
-    if (d.age !== 0) return false;
-    if (needsHouseholdMembership(d)) return claimedDependent(d);
+    if (d.age !== 0 || d.relationship === "other") return false;
+    if (d.relationship === "foster-child") return claimedDependent(d);
     return d.monthsInHome <= 12 / 2 && (directChild(d) || claimedDependent(d));
   });
   if (unresolvedNewborn) {
@@ -82,7 +86,7 @@ function arkansasStatus(unit: FilingUnit) {
       "Arkansas needs to know whether the taxpayer maintained the newborn's principal home from birth",
     );
   }
-  if (claimed.some(d => d.relationship === "other")) {
+  if (dependents.some(d => d.relationship === "other" && claimedDependent(d))) {
     throw new CoverageError(
       "filingUnit.arkansasQualifyingPerson",
       "Arkansas needs the dependent's relationship and, for a parent living elsewhere, whether the taxpayer maintained that home",

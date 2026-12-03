@@ -21,6 +21,7 @@ export const coverage = {
     "Alabama FICA equals employee liability after excess refunds; additional Medicare withheld equals liability. Occupational tax paid equals gross wages times the supplied county/city percentages.",
     "For the Arkansas status test, assume an ordinary federal head is unmarried or considered unmarried and pays over half the shared home's upkeep. A foster child must meet Box 3 residence and dependency requirements. Household membership can cover the entire year or a newborn's entire life. Federal Single supplies no attestation about home upkeep.",
     "Arkansas AR3 uses separately rounded state AGI columns for its medical floor and deduction proration.",
+    "For Arkansas Box 3 assume a minor child is unmarried, including when the custodial parent releases the claim. For a claimed other who was alive all year, seven through eleven months establish federal kinship. At twelve months, dependency alone can rest on household membership.",
     "Kentucky federal heads use Single. Combined Schedule A multiplies each spouse's income share by the total deduction and rounds each product independently.",
     "Mississippi candidates cover every whole-dollar deduction-plus-exemption allocation with a canonical legal decomposition; direct split calls default to equal exemptions.",
     "Mississippi's carried Schedule A uses current federal component limits and section 68 under either federal election, with income/sales taxes excluded before the property-tax cap. Opposite signed spouse columns combine before flooring.",
@@ -29,6 +30,7 @@ export const coverage = {
     "Assume ordinary Alabama dependents were alive all year, including full-year residents, absent birth/death evidence. Zero completed years identifies a birth in the year; short residence then needs lifetime facts. Short residence of an older person does not imply death.",
     "An Alabama head applicant with no supplied qualifying person retains the common-case eligibility attestation without an extra dependent exemption. Ordinary federal-single elections remain single; a resident nondependent child can require a state-only eligibility gap.",
     "Mississippi Head of Family requires a full-year resident dependent. Federal single units with such a dependent need household maintenance facts. Federal heads who may qualify as married living apart need marital status and full-year spouse residence facts. Parent-only head cases assume ordinary domestic spouses and a complete list of qualifying people.",
+    "Mississippi requires married heads to live apart from their spouse all year. Federal residence can turn on nights, a birth, an adoption or a foster placement. Residence is entered in completed months.",
     "Oklahoma uses Schedule 511-D's cap branch after federal section 68. The preliminary income-tax election contains no income tax to exclude; sales-tax elections still include sales tax. Binding SALT caps use the documented tax-first attribution estimate.",
   ],
   limits: [

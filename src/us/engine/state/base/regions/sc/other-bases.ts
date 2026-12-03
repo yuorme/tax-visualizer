@@ -109,8 +109,10 @@ function mississippiAmounts(context: BaseRuleContext) {
   const possibleMarriedHead = dependents.some(d => {
     if (!["child", "stepchild", "foster-child"].includes(d.relationship)) return false;
     if (!(d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible || d.eitcQualifyingChild)) return false;
-    // A birth or foster placement can shorten the federal residence period.
-    return d.monthsInHome > 12 / 2 || d.age === 0 || (d.monthsInHome > 0 && d.relationship === "foster-child");
+    // A birth, adoption or foster placement can qualify even with zero completed months.
+    if (d.age === 0 || d.relationship === "child" || d.relationship === "foster-child") return true;
+    // July 1 through December 30 spans 183 nights but only five completed months.
+    return d.monthsInHome + 1 >= 12 / 2;
   });
   if (federalStatus === "head-of-household" && (!dependents.length || possibleMarriedHead)) {
     throw new CoverageError(

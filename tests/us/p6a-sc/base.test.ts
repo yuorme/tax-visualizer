@@ -292,12 +292,14 @@ test("Mississippi requires a whole-dollar deduction in both spouse slots, includ
 });
 
 test("an undefined spouse ratio preserves the joint candidate and a zero deduction still permits both filings", () => {
-  for (const [jurisdiction, reason] of [
-    ["US-KY", "Kentucky needs actual payment ownership when both AGI columns round to zero"],
-    ["US-AR", "Arkansas AR3 cannot prorate deductions with zero combined column AGI"],
+  const arReason = "Arkansas AR3 cannot prorate deductions with zero combined column AGI";
+  for (const [jurisdiction, wages, jointAgi, reason] of [
+    ["US-KY", [0.1, 0.2], 0, "Kentucky needs actual payment ownership when both AGI columns round to zero"],
+    ["US-AR", [0.1, 0.2], 0, arReason],
+    ["US-AR", [0.3, 0.3], 1, arReason],
   ] as const) {
     for (const preliminary of [false, true]) {
-      const c = { jurisdiction, wages: [0.1, 0.2], stateElection: "itemized" as const, preliminary };
+      const c = { jurisdiction, wages: [...wages], stateElection: "itemized" as const, preliminary };
       const input = inputFor({ ...c, mortgage: 1 });
       const zero = inputFor(c);
       const zeroShares = [
@@ -317,7 +319,7 @@ test("an undefined spouse ratio preserves the joint candidate and a zero deducti
           groups.map(g => g.filing),
           ["federal-unit"],
         );
-        assertExpected(groups[0].bases, [{ adjustedGrossIncome: 0, deduction: 1, taxableIncome: 0 }]);
+        assertExpected(groups[0].bases, [{ adjustedGrossIncome: jointAgi, deduction: 1, taxableIncome: 0 }]);
         const zeroGroups = [...complete(candidates(zero, options))];
         assert.deepEqual(
           zeroGroups.map(g => g.filing),
@@ -340,21 +342,54 @@ test("Arkansas checks each kind of resident nondependent child even when the fed
   }
 });
 
-test("Mississippi tests a possible federal birth or placement exception before inferring the taxpayer is unmarried", () => {
-  for (const id of ["ms-parent-and-newborn-two-months", "ms-parent-and-recent-foster-placement"]) {
+test("a resident Arkansas minor settles Box 3 even when another dependent's relationship is unknown", () => {
+  const minor = { relationship: "child" as const, age: 10, childTaxCreditQualifyingChild: false };
+  const other = {
+    relationship: "other" as const,
+    age: 40,
+    childTaxCreditQualifyingChild: false,
+    otherDependentCreditEligible: true,
+  };
+  for (const dependentFacts of [
+    [minor, other],
+    [other, minor],
+  ]) {
+    for (const preliminary of [false, true]) {
+      const input = inputFor({
+        jurisdiction: "US-AR",
+        wages: [20000],
+        status: "head-of-household",
+        dependentFacts,
+        stateElection: "itemized",
+        mortgage: 1000,
+        preliminary,
+      });
+      const expected = [{ filingStatus: "head-of-household" as const, deduction: 1000, taxableIncome: 19000 }];
+      for (const calculator of [calculate, calculateStateBase])
+        assertExpected(complete(calculator(input, options)), expected);
+      for (const candidates of [calculate.candidates, stateBaseCandidates]) {
+        const groups = [...complete(candidates(input, options))];
+        assert.deepEqual(
+          groups.map(g => g.filing),
+          ["federal-unit"],
+        );
+        assertExpected(groups[0].bases, expected);
+      }
+    }
+  }
+});
+
+test("zero completed months can include the whole federal birth or placement period in Mississippi", () => {
+  for (const id of [
+    "ms-parent-and-newborn-two-months",
+    "ms-parent-and-recent-foster-placement",
+    "ms-parent-and-autumn-adoption",
+  ]) {
     const c = cases.find(c => c.id === id);
     assert.ok(c?.dependentFacts && c.expectedGap);
     const [parent, child] = c.dependentFacts;
     const input = inputFor({ ...c, dependentFacts: [parent, { ...child, monthsInHome: 0 }] });
-    // Zero completed months alone cannot settle residence for the portion of the year a newborn was alive.
-    if (child.age === 0) {
-      assert.deepEqual(calculateStateBase(input, options), { status: "incomplete", gaps: [c.expectedGap] });
-      continue;
-    }
-    // Two dependents earn exemptions. Only the resident parent establishes Head of Family.
-    assertExpected(complete(calculateStateBase(input, options)), [
-      { filingStatus: "head-of-household", deduction: 3400, exemptions: 11000, taxableIncome: 35600 },
-    ]);
+    assert.deepEqual(calculateStateBase(input, options), { status: "incomplete", gaps: [c.expectedGap] });
   }
 });
 

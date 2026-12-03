@@ -576,8 +576,8 @@ Arkansas's head-of-household rule uses the federal principal-home regulation, wh
 [26 CAR, p. 124](https://webftp.blr.arkansas.gov/Home/FTPDocument?path=CAR%2FParts%2F26CARpt100.pdf#page=124)
 and [26 CFR § 1.2-2(c)(1)](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol1/xhtml/CFR-2025-title26-vol1-sec1-2-2.html).
 
-A dependent recorded as `other` for seven months could be a qualifying relative or an unrelated part-year
-housemate. At twelve months the household-membership route establishes eligibility. A federal Single filer with
+Round 9 treated a seven-month `other` dependent's kinship as unresolved and accepted twelve-month household
+membership for Box 3. Round 10 corrects both readings below. A federal Single filer with
 a self-supporting resident adult child can qualify through an unmarried child if the filer maintains the home.
 The new gap asks about the child's marital status and shared-home upkeep. Six months excludes this route.
 For a known resident dependent only upkeep is missing. The same relationship check covers stepchildren and
@@ -586,7 +586,7 @@ descendants. [AR1000F Box 3](https://www.dfa.arkansas.gov/wp-content/uploads/202
 **Mississippi.** With a full-year dependent parent and $50,000 wages, the Head of Family calculation is
 $50,000 − $3,400 − $8,000 − $1,500 = $37,100. Adding a nondependent 35-year-old child who lived elsewhere
 all year preserves that amount. A self-supporting resident adult child without any qualifying-child flags
-also preserves it. A dependent stepchild resident for six months earns a second exemption, giving $35,600.
+also preserves it. Round 9 assigned $35,600 with a six-month dependent stepchild. Round 10 corrects that result.
 The federal married-living-apart rule requires a child, stepchild or foster child who meets its residence and
 dependency tests. A qualifying child whose exemption could have gone to the other parent can still satisfy
 the federal rule. Seven-month qualifying children, a newborn or a recent foster placement can therefore leave
@@ -618,6 +618,79 @@ fields, and 24 gaps. Both passes exercise the regional and production dispatch.
 the Arkansas head's one-dependent row gives $67. P6b counts two household entries and gives $0. Its lookup needs
 the Arkansas-eligible dependent count, including an unresolved count when it affects the row.
 [AR low-income tables](https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=28).
+
+## Round 10 Arkansas Box 3 and Mississippi spouse residence
+
+**Arkansas relationships.** Box 3(2)(c) accepts a dependent relative in the home more than six months.
+Federal dependency through household membership requires the whole year, subject to the birth/death rules.
+For an ordinary person alive all year, a federal dependency claim at seven through eleven months therefore
+establishes kinship. At twelve months, an unrelated housemate could also be claimed federally.
+Arkansas incorporates a federal head-of-household rule that excludes dependency based solely on household
+membership. At six months or less, a parent in a separately maintained home can still qualify. The contract's
+`other` relationship leaves those facts open. For a newborn, even seven months can be the whole lifetime,
+so a federal claim alone cannot establish kinship. [AR1000F, pp. 9, 11–12][ar-box-r10],
+[Arkansas filing rule, p. 124][ar-rule-r10], [26 CFR § 1.2-2(b)(3)(ii)][cfr-r10] and [IRS Pub. 501][irs-r10].
+
+At $20,000, the seven-month `other` golden changes from a relationship gap to Head of Household.
+The twelve-month `other` golden changes from Head of Household to the relationship gap. The seven-month
+foster placement in both households cannot independently establish Box 3. New cases cover six, eight and
+eleven months, a full-year dependent sibling who qualifies, and a full-year unclaimed adult who leaves the
+filer Single. Both state statuses use $20,000 − $2,470 = **$17,530** regular taxable income. Filing status
+matters to the subsequent schedule. [2026 AR1000ES worksheet, lines 1–3][ar-es-r10].
+
+**Arkansas children.** Under Box 3(2)(a), an unmarried child can qualify even when the other parent claims
+the child. Assume ordinary minor children are unmarried. The regional household data records Arkansas's
+age of majority, 18. The seven-month unclaimed ten-year-old alongside a foster placement changes from a marital
+gap to Head of Household and $17,530. The same result applies to the full-year ten-year-old with a released
+claim. At ages 17 and 18 the new controls respectively establish head status and require the unclaimed adult
+child's marital status. A federal Single filer with a qualifying minor needs only shared-home upkeep facts.
+A known minor also settles head status alongside an ambiguous `other`, in either order. With $1,000 of eligible
+interest, the itemized base is $20,000 − $1,000 = $19,000. [AR1000F, pp. 11–12][ar-box-r10] and
+[Arkansas age of majority, 9 CAR § 40-905(a)(1)][ar-majority-r10].
+
+A claimed newborn child at six months and an unclaimed newborn child at two months each need the child's
+principal-home history since birth. Exactly six months does not meet the ordinary more-than-six-month rule.
+The unclaimed infant can qualify through the unmarried-child provision. [26 CFR § 1.2-2(c)(1)][cfr-r10].
+
+**Arkansas spouse deductions.** With wages of $0.30 and $0.30, joint AGI rounds from $0.60 to $1.
+Deducting $1 of eligible interest leaves $0 taxable on the joint return. AR3's separate lines 31A and 31B
+each round to $0. Line 32 adds to $0, leaving line 33's ratio undefined. Both passes retain the joint candidate
+and report `deductionAllocation` for a requested split. [AR3 instructions, lines 31–35][ar3-r10].
+
+**Mississippi.** Form 80-100 line 4 requires a married Head of Family applicant to live apart from their
+spouse all year. The federal rule can allow a married head whose spouse lived in the home through June.
+Line 5 also distinguishes legal separation at year end. The federal election alone therefore cannot
+settle state filing status when a qualifying child could satisfy the federal married-living-apart rule.
+The model retains the complete-person-list and domestic-spouse assumptions.
+[MS Form 80-100, lines 4–6][ms-r10], [MS DOR filing FAQ][ms-faq-r10] and [IRS Pub. 501][irs-r10].
+
+The six-month stepchild golden changes from $35,600 to a marital-status gap. July through December 2026
+contains 184 nights. Even five completed months can include 183 nights, from July 1 through December 30
+inclusive. An adopted or foster child can meet the federal test based on residence since placement.
+An October adoption and late-December adoption or foster placement therefore leave the state spouse facts
+open, including at zero completed months. A ten-year-old stepchild with four completed months
+and a dependency claim cannot establish that federal residence route. The resident parent establishes head
+status, and the second dependent gives $50,000 − $3,400 − $8,000 − 2 × $1,500 = **$35,600**. With only the
+parent claimed, the existing control remains $37,100. [MS Form 80-100, pp. 5–7][ms-r10] and
+[Form 1040 instructions, Head of Household][form1040-r10].
+
+**Golden audit against `187174cd`.** All 187 prior inputs retain their order and 183 complete objects match.
+The three Arkansas changes above replace two gaps with six status/dollar assertions and three assertions with
+one gap. The one Mississippi change replaces four assertions with a gap. Each change follows one filing rule.
+Arkansas adds 13 cases with 22 status/dollar assertions and six gaps. Mississippi adds five cases with four
+assertions and four gaps. The 2026 regional total is 205 cases, 615 assertions including explicit preliminary
+fields, and 34 gaps. The shared P6b mixed-dependent schedule handoff above still applies.
+
+[ar-box-r10]: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=11
+[ar-rule-r10]: https://webftp.blr.arkansas.gov/Home/FTPDocument?path=CAR%2FParts%2F26CARpt100.pdf#page=124
+[cfr-r10]: https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol1/xhtml/CFR-2025-title26-vol1-sec1-2-2.html
+[irs-r10]: https://www.irs.gov/publications/p501
+[ar-es-r10]: https://www.dfa.arkansas.gov/wp-content/uploads/2026_Final_AR1000ES_2.pdf#page=2
+[ar-majority-r10]: https://codeofarrules.arkansas.gov/Rules/Rule?chapterID=241&levelType=section&partID=1119&sectionID=60210&subChapterID=298&subPartID=9035&titleID=9
+[ar3-r10]: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=22
+[ms-r10]: https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80100251%202.pdf#page=6
+[ms-faq-r10]: https://www.dor.ms.gov/individual/individual-income-tax-frequently-asked-questions
+[form1040-r10]: https://www.irs.gov/pub/irs-pdf/i1040gi.pdf#page=15
 
 ## Golden scope, mapping and validation
 
