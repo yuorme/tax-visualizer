@@ -1,6 +1,6 @@
 import type { Fields } from "../../../../federal/parameters.ts";
 import { bracketTax, ScheduleGap } from "../../../schedules/parameters.ts";
-import { amount, CoverageError, number, rows } from "../../shared.ts";
+import { amount, CoverageError, number } from "../../shared.ts";
 import type { CreditInput } from "../../types.ts";
 
 export function dependents(input: CreditInput) {
@@ -24,14 +24,6 @@ export function afterTaxPremiums(input: CreditInput): number {
 
 export function lesserEarnings(input: CreditInput): number {
   return Math.min(...input.workers.map(w => Math.round(w.federalIncomeWages)));
-}
-
-export function tableAmount(params: Fields, key: string, value: number): number {
-  const row = rows(params[key], key).find(
-    r => value >= number(r, "from", "USD/year") && value < number(r, "through-exclusive", "USD/year"),
-  );
-  if (!row) throw new CoverageError(key, "No applicable credit table row");
-  return number(row, "amount", "USD/year");
 }
 
 /** Marriage worksheets explicitly use schedules, including below the ordinary return-table cutoff. */

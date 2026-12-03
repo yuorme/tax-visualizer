@@ -17,7 +17,7 @@ export function complete<T>(result: Covered<T>): T {
 export function entry<U extends Unit>(value: number, unit: U): ResolvedInput<U> {
   return { status: "available", value, unit, origin: "User-entered", estimated: false };
 }
-export interface Fixture {
+interface FixtureInputs {
   id: string;
   jurisdiction: Jurisdiction;
   programs?: string[];
@@ -36,6 +36,7 @@ export interface Fixture {
   tenure?: "owner" | "renter";
   months?: number;
   annualRent?: number;
+  subsidy?: SharedHouseholdQuantities["housingSubsidyStatus"];
   ownerTax?: number;
   homeValue?: number;
   federalEitc?: number;
@@ -44,6 +45,8 @@ export interface Fixture {
   exemptions?: number;
   deduction?: number;
   additions?: number;
+  subtractions?: number;
+  election?: "standard" | "itemized";
   federalTax?: number;
   childMonths?: number[];
   students?: boolean[];
@@ -52,14 +55,12 @@ export interface Fixture {
   eitcEligible?: boolean[];
   premiums?: number[];
   traditional401ks?: number[];
-  mortgage?: number;
   charity?: number;
   medical?: number;
   recapture?: number;
   surcharge?: number;
-  expected: Record<string, number>;
-  net: number;
 }
+export type Fixture = FixtureInputs & ({ expected: Record<string, number>; net: number } | { gap: string });
 
 /** Synthetic P6a/P6b lines isolate P6c arithmetic. Wage bases still use the production P5 function. */
 export function input(fixture: Fixture): CreditInput {
@@ -103,7 +104,7 @@ export function input(fixture: Fixture): CreditInput {
   const workers = complete(calculateWageBases(scenario, data.federal));
   const quantities: SharedHouseholdQuantities = {
     tenure: scenario.tenure,
-    housingSubsidyStatus: "unsubsidized",
+    housingSubsidyStatus: fixture.subsidy ?? "unsubsidized",
     premiumPayer: { workerId: "adult-0", origin: "User-entered" },
     annualTaxableSpending: entry(0, "USD/year"),
     homeValue: entry(fixture.homeValue ?? 80000, "USD"),
@@ -113,7 +114,7 @@ export function input(fixture: Fixture): CreditInput {
     annualMiles: entry(0, "miles/year"),
     litresPer100Km: entry(0, "L/100km"),
     annualGasolineUsGallons: { status: "complete", value: 0 },
-    annualMortgageInterest: entry(fixture.mortgage ?? 0, "USD/year"),
+    annualMortgageInterest: entry(0, "USD/year"),
     annualCharitableGifts: entry(fixture.charity ?? 0, "USD/year"),
     annualUnreimbursedMedical: entry(fixture.medical ?? 0, "USD/year"),
     workers: { status: "complete", value: workers },
@@ -155,7 +156,7 @@ export function input(fixture: Fixture): CreditInput {
     workers,
     quantities,
     data: jurisdiction,
-    elections: { federal: "standard", state: "standard" },
+    elections: { federal: "standard", state: fixture.election ?? "standard" },
     jurisdictionInputs: {
       combinedSalesPercent: entry(0, "percent"),
       countyEffectivePercentOfGross: entry(0, "percent"),
@@ -170,12 +171,12 @@ export function input(fixture: Fixture): CreditInput {
       filingStatus: status,
       adjustedGrossIncome: fixture.stateAgi ?? fixture.income,
       additions: fixture.additions ?? 0,
-      subtractions: 0,
+      subtractions: fixture.subtractions ?? 0,
       federalTaxSubtraction: 0,
       deduction: fixture.deduction ?? 0,
       exemptions: fixture.exemptions ?? 0,
       taxableIncome: fixture.taxableIncome ?? fixture.income,
-      election: "standard",
+      election: fixture.election ?? "standard",
       returnLines: {},
     },
     schedule: {

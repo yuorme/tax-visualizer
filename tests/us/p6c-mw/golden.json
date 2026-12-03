@@ -724,289 +724,6 @@
       "net": -624
     },
     {
-      "id": "WI-owner-published-first-row",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-school-property-credit"],
-      "income": 50000,
-      "tax": 1000,
-      "ownerTax": 1,
-      "expected": {
-        "wi-school-property-credit": 2
-      },
-      "net": 998
-    },
-    {
-      "id": "WI-owner-published-row",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-school-property-credit"],
-      "income": 50000,
-      "tax": 1000,
-      "ownerTax": 100,
-      "expected": {
-        "wi-school-property-credit": 14
-      },
-      "net": 986
-    },
-    {
-      "id": "WI-owner-cap",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-school-property-credit"],
-      "income": 50000,
-      "tax": 1000,
-      "ownerTax": 2500,
-      "expected": {
-        "wi-school-property-credit": 300
-      },
-      "net": 700
-    },
-    {
-      "id": "WI-renter-published-row",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-school-property-credit"],
-      "income": 50000,
-      "tax": 1000,
-      "tenure": "renter",
-      "annualRent": 6000,
-      "expected": {
-        "wi-school-property-credit": 145
-      },
-      "net": 855
-    },
-    {
-      "id": "WI-renter-cap",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-school-property-credit"],
-      "income": 50000,
-      "tax": 100,
-      "tenure": "renter",
-      "annualRent": 12500,
-      "expected": {
-        "wi-school-property-credit": 100
-      },
-      "net": 0
-    },
-    {
-      "id": "WI-no-rent-no-award",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-school-property-credit"],
-      "income": 50000,
-      "tax": 1000,
-      "tenure": "renter",
-      "annualRent": 0,
-      "expected": {
-        "wi-school-property-credit": 0
-      },
-      "net": 1000
-    },
-    {
-      "id": "WI-itemized-even-federal-standard",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-itemized-deduction-credit"],
-      "income": 40000,
-      "tax": 1000,
-      "deduction": 5000,
-      "mortgage": 10000,
-      "charity": 2000,
-      "expected": {
-        "wi-itemized-credit": 350
-      },
-      "net": 650
-    },
-    {
-      "id": "WI-medical-insurance-apportionment",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-itemized-deduction-credit"],
-      "income": 40000,
-      "tax": 1000,
-      "premiums": [2000],
-      "stateAgi": 38000,
-      "medical": 6000,
-      "expected": {
-        "wi-itemized-credit": 188
-      },
-      "net": 812
-    },
-    {
-      "id": "WI-itemized-below-standard",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-itemized-deduction-credit"],
-      "income": 40000,
-      "tax": 1000,
-      "deduction": 5000,
-      "mortgage": 4000,
-      "expected": {
-        "wi-itemized-credit": 0
-      },
-      "net": 1000
-    },
-    {
-      "id": "WI-lesser-earner-cap",
-      "jurisdiction": "US-WI",
-      "programs": ["lesser-earner-credit"],
-      "income": 50000,
-      "tax": 1000,
-      "status": "married-filing-jointly",
-      "wages": [30000, 20000],
-      "expected": {
-        "wi-married-couple-credit": 480
-      },
-      "net": 520
-    },
-    {
-      "id": "WI-lesser-earner-small",
-      "jurisdiction": "US-WI",
-      "programs": ["lesser-earner-credit"],
-      "income": 50000,
-      "tax": 1000,
-      "status": "married-filing-jointly",
-      "wages": [40000, 10000],
-      "expected": {
-        "wi-married-couple-credit": 300
-      },
-      "net": 700
-    },
-    {
-      "id": "WI-EITC-0-children",
-      "jurisdiction": "US-WI",
-      "programs": ["federal-eitc-match-by-children"],
-      "income": 20000,
-      "tax": 0,
-      "childAges": [],
-      "federalEitc": 1000,
-      "expected": {
-        "wi-eitc": 0
-      },
-      "net": 0
-    },
-    {
-      "id": "WI-EITC-1-children",
-      "jurisdiction": "US-WI",
-      "programs": ["federal-eitc-match-by-children"],
-      "income": 20000,
-      "tax": 0,
-      "childAges": [5],
-      "federalEitc": 1000,
-      "expected": {
-        "wi-eitc": 40
-      },
-      "net": -40
-    },
-    {
-      "id": "WI-EITC-2-children",
-      "jurisdiction": "US-WI",
-      "programs": ["federal-eitc-match-by-children"],
-      "income": 20000,
-      "tax": 0,
-      "childAges": [5, 5],
-      "federalEitc": 1000,
-      "expected": {
-        "wi-eitc": 110
-      },
-      "net": -110
-    },
-    {
-      "id": "WI-EITC-3-children",
-      "jurisdiction": "US-WI",
-      "programs": ["federal-eitc-match-by-children"],
-      "income": 20000,
-      "tax": 0,
-      "childAges": [5, 5, 5],
-      "federalEitc": 1000,
-      "expected": {
-        "wi-eitc": 340
-      },
-      "net": -340
-    },
-    {
-      "id": "WI-EITC-4-children",
-      "jurisdiction": "US-WI",
-      "programs": ["federal-eitc-match-by-children"],
-      "income": 20000,
-      "tax": 0,
-      "childAges": [5, 5, 5, 5],
-      "federalEitc": 1000,
-      "expected": {
-        "wi-eitc": 340
-      },
-      "net": -340
-    },
-    {
-      "id": "WI-homestead-maximum",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-homestead-tables"],
-      "income": 8000,
-      "tax": 0,
-      "ownerTax": 1460,
-      "expected": {
-        "wi-homestead": 1168
-      },
-      "net": -1168
-    },
-    {
-      "id": "WI-homestead-underage",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-homestead-tables"],
-      "income": 8000,
-      "tax": 0,
-      "ownerTax": 1460,
-      "adultAge": 17,
-      "expected": {
-        "wi-homestead": 0
-      },
-      "net": 0
-    },
-    {
-      "id": "WI-homestead-no-earned",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-homestead-tables"],
-      "income": 0,
-      "tax": 0,
-      "ownerTax": 1460,
-      "earned": 0,
-      "expected": {
-        "wi-homestead": 0
-      },
-      "net": 0
-    },
-    {
-      "id": "WI-homestead-age62",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-homestead-tables"],
-      "income": 0,
-      "tax": 0,
-      "ownerTax": 1460,
-      "earned": 0,
-      "adultAge": 62,
-      "expected": {
-        "wi-homestead": 1168
-      },
-      "net": -1168
-    },
-    {
-      "id": "WI-homestead-income-excluded",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-homestead-tables"],
-      "income": 24680,
-      "tax": 0,
-      "ownerTax": 1460,
-      "expected": {
-        "wi-homestead": 0
-      },
-      "net": 0
-    },
-    {
-      "id": "WI-homestead-no-tax",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-homestead-tables"],
-      "income": 8000,
-      "tax": 0,
-      "ownerTax": 0,
-      "expected": {
-        "wi-homestead": 0
-      },
-      "net": 0
-    },
-    {
       "id": "MN-family-under18",
       "jurisdiction": "US-MN",
       "programs": ["mn-child-and-working-family-credit"],
@@ -1521,20 +1238,6 @@
       "net": 6000
     },
     {
-      "id": "WI-whole-inventory",
-      "jurisdiction": "US-WI",
-      "income": 100000,
-      "tax": 6000,
-      "federalTax": 10000,
-      "expected": {
-        "wi-itemized-credit": 0,
-        "wi-school-property-credit": 0,
-        "wi-eitc": 0,
-        "wi-homestead": 0
-      },
-      "net": 6000
-    },
-    {
       "id": "IA-whole-inventory",
       "jurisdiction": "US-IA",
       "income": 100000,
@@ -1775,84 +1478,6 @@
       "net": -110
     },
     {
-      "id": "WI-homestead-income-first-band",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-homestead-tables"],
-      "income": 8060,
-      "tax": 0,
-      "ownerTax": 1460,
-      "expected": {
-        "wi-homestead": 1164
-      },
-      "net": -1164
-    },
-    {
-      "id": "WI-homestead-dependent-allowance",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-homestead-tables"],
-      "income": 8560,
-      "tax": 0,
-      "ownerTax": 1460,
-      "childAges": [5],
-      "expected": {
-        "wi-homestead": 1164
-      },
-      "net": -1164
-    },
-    {
-      "id": "WI-homestead-retirement-added-back",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-homestead-tables"],
-      "income": 7560,
-      "tax": 0,
-      "ownerTax": 1460,
-      "traditional401ks": [500],
-      "wages": [8060],
-      "expected": {
-        "wi-homestead": 1164
-      },
-      "net": -1164
-    },
-    {
-      "id": "WI-homestead-rent-heat-included",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-homestead-tables"],
-      "income": 8060,
-      "tax": 0,
-      "tenure": "renter",
-      "annualRent": 7300,
-      "expected": {
-        "wi-homestead": 1164
-      },
-      "net": -1164
-    },
-    {
-      "id": "WI-homestead-excess-first-band",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-homestead-tables"],
-      "income": 8000,
-      "tax": 0,
-      "ownerTax": 1,
-      "expected": {
-        "wi-homestead": 10
-      },
-      "net": -10
-    },
-    {
-      "id": "WI-EITC-non-SSN-child",
-      "jurisdiction": "US-WI",
-      "programs": ["federal-eitc-match-by-children"],
-      "income": 20000,
-      "tax": 0,
-      "federalEitc": 1000,
-      "childAges": [5],
-      "childEligibleSsns": [false],
-      "expected": {
-        "wi-eitc": 0
-      },
-      "net": 0
-    },
-    {
       "id": "MN-rent-dependent-subtraction",
       "jurisdiction": "US-MN",
       "programs": ["mn-renter-income-copay-schedule"],
@@ -1921,18 +1546,6 @@
       "net": 98106
     },
     {
-      "id": "WI-charity-state-ceiling",
-      "jurisdiction": "US-WI",
-      "programs": ["wi-itemized-deduction-credit"],
-      "income": 40000,
-      "tax": 5000,
-      "charity": 30000,
-      "expected": {
-        "wi-itemized-credit": 1000
-      },
-      "net": 4000
-    },
-    {
       "id": "MO-working-family-combined-return",
       "jurisdiction": "US-MO",
       "programs": ["federal-eitc-match"],
@@ -1941,10 +1554,7 @@
       "wages": [10000, 20000],
       "tax": 200,
       "federalEitc": 1000,
-      "expected": {
-        "mo-working-family": 200
-      },
-      "net": 0
+      "gap": "mo-working-family"
     },
     {
       "id": "IL-newborn-short-residence",
@@ -1991,6 +1601,338 @@
         "mn-child-working-family": 2188
       },
       "net": -2188
+    },
+    {
+      "id": "IN-whole-dollar-match",
+      "jurisdiction": "US-IN",
+      "programs": ["federal-eitc-match"],
+      "income": 20000,
+      "tax": 101,
+      "federalEitc": 1005,
+      "expected": {
+        "in-eitc": 101
+      },
+      "net": 0
+    },
+    {
+      "id": "IA-whole-dollar-match",
+      "jurisdiction": "US-IA",
+      "programs": ["federal-eitc-match"],
+      "income": 20000,
+      "tax": 152,
+      "federalEitc": 1010,
+      "expected": {
+        "ia-eitc": 152
+      },
+      "net": 0
+    },
+    {
+      "id": "MI-whole-dollar-match",
+      "jurisdiction": "US-MI",
+      "programs": ["federal-eitc-match"],
+      "income": 20000,
+      "tax": 302,
+      "federalEitc": 1005,
+      "expected": {
+        "mi-eitc": 302
+      },
+      "net": 0
+    },
+    {
+      "id": "MO-whole-dollar-match",
+      "jurisdiction": "US-MO",
+      "programs": ["federal-eitc-match"],
+      "income": 20000,
+      "tax": 201,
+      "federalEitc": 1003,
+      "expected": {
+        "mo-working-family": 201
+      },
+      "net": 0
+    },
+    {
+      "id": "NE-whole-dollar-match",
+      "jurisdiction": "US-NE",
+      "programs": ["federal-eitc-match"],
+      "income": 20000,
+      "tax": 101,
+      "federalEitc": 1005,
+      "expected": {
+        "ne-eitc": 101
+      },
+      "net": 0
+    },
+    {
+      "id": "OH-whole-dollar-match",
+      "jurisdiction": "US-OH",
+      "programs": ["federal-eitc-match"],
+      "income": 20000,
+      "tax": 302,
+      "federalEitc": 1005,
+      "expected": {
+        "oh-eitc": 302
+      },
+      "net": 0
+    },
+    {
+      "id": "KS-unclaimed-itin-child",
+      "jurisdiction": "US-KS",
+      "programs": ["federal-eitc-match"],
+      "income": 15000,
+      "tax": 50,
+      "childAges": [5, 8],
+      "childEligibleSsns": [true, false],
+      "dependentEligible": [true, false],
+      "eitcEligible": [true, false],
+      "federalEitc": 4427,
+      "expected": {
+        "ks-eitc": 753
+      },
+      "net": -703
+    },
+    {
+      "id": "MI-subsidized-tenant-paid",
+      "jurisdiction": "US-MI",
+      "programs": ["mi-homestead-circuit-breaker"],
+      "income": 30000,
+      "tax": 0,
+      "ownerTax": 0,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "expected": {
+        "mi-homestead-credit": 1080
+      },
+      "net": -1080,
+      "subsidy": "subsidized"
+    },
+    {
+      "id": "MN-subsidized-tenant-paid",
+      "jurisdiction": "US-MN",
+      "programs": ["mn-renter-income-copay-schedule"],
+      "income": 30000,
+      "tax": 0,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "expected": {
+        "mn-renter-credit": 1238
+      },
+      "net": -1238,
+      "subsidy": "subsidized"
+    },
+    {
+      "id": "MI-phaseout-thirty-percent-tie",
+      "jurisdiction": "US-MI",
+      "programs": ["mi-homestead-circuit-breaker"],
+      "income": 70101,
+      "tax": 0,
+      "ownerTax": 3918,
+      "expected": {
+        "mi-homestead-credit": 302
+      },
+      "net": -302
+    },
+    {
+      "id": "IL-expanded-student-with-itin",
+      "jurisdiction": "US-IL",
+      "programs": ["federal-eitc-match-expanded"],
+      "income": 15000,
+      "tax": 0,
+      "childAges": [23],
+      "students": [true],
+      "childEligibleSsns": [false],
+      "expected": {
+        "il-eitc": 885
+      },
+      "net": -885
+    },
+    {
+      "id": "IA-claimed-itin-dependent",
+      "jurisdiction": "US-IA",
+      "programs": ["nonrefundable-personal-dependent-credit", "single-low-income-tax-cap", "federal-eitc-match"],
+      "income": 9050,
+      "tax": 200,
+      "childAges": [5],
+      "federalEitc": 1000,
+      "expected": {
+        "ia-personal-dependent": 80,
+        "ia-single-reduction": 70,
+        "ia-eitc": 150
+      },
+      "net": -100,
+      "childEligibleSsns": [false]
+    },
+    {
+      "id": "NE-claimed-itin-net-adjustments",
+      "jurisdiction": "US-NE",
+      "programs": [
+        "per-person-nonrefundable-credit",
+        "ne-federal-tax-liability-cap",
+        "federal-eitc-match",
+        "eligible-property-tax-refund"
+      ],
+      "income": 30000,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "childAges": [5],
+      "federalTax": 200,
+      "federalEitc": 1000,
+      "ownerTax": 5000,
+      "expected": {
+        "ne-personal-credit": 528,
+        "ne-federal-liability-cap": 272,
+        "ne-eitc": 100,
+        "ne-community-college-credit": 0
+      },
+      "net": 100,
+      "childEligibleSsns": [false],
+      "additions": 5100,
+      "subtractions": 101
+    },
+    {
+      "id": "MN-rent-claimed-itin",
+      "jurisdiction": "US-MN",
+      "programs": ["mn-renter-income-copay-schedule"],
+      "income": 30000,
+      "tax": 0,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [5],
+      "expected": {
+        "mn-renter-credit": 1476
+      },
+      "net": -1476,
+      "childEligibleSsns": [false]
+    },
+    {
+      "id": "MN-marriage-lesser-w2-after-deferral",
+      "jurisdiction": "US-MN",
+      "programs": ["mn-marriage-penalty-credit"],
+      "income": 80000,
+      "tax": 3000,
+      "status": "married-filing-jointly",
+      "wages": [49001, 31000],
+      "taxableIncome": 49000,
+      "expected": {
+        "mn-marriage": 0
+      },
+      "net": 3000,
+      "traditional401ks": [0, 1]
+    },
+    {
+      "id": "ND-marriage-schedule-with-spouse-deferral",
+      "jurisdiction": "US-ND",
+      "programs": ["nd-marriage-penalty-worksheet"],
+      "income": 127240,
+      "tax": 238,
+      "status": "married-filing-jointly",
+      "wages": [66240, 63000],
+      "traditional401ks": [0, 2000],
+      "taxableIncome": 95040,
+      "expected": {
+        "nd-marriage-credit": 228
+      },
+      "net": 10
+    },
+    {
+      "id": "OH-tier-after-claimed-itin-exemptions",
+      "jurisdiction": "US-OH",
+      "programs": ["per-exemption-credit-below-income-limit", "joint-earned-income-percentage-credit"],
+      "income": 28000,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "wages": [14000, 14000],
+      "childAges": [5],
+      "childEligibleSsns": [false],
+      "exemptions": 7200,
+      "taxableIncome": 20800,
+      "expected": {
+        "oh-exemption-credit": 60,
+        "oh-joint-credit": 188
+      },
+      "net": 752
+    },
+    {
+      "id": "OH-lesser-w2-below-minimum",
+      "jurisdiction": "US-OH",
+      "programs": ["per-exemption-credit-below-income-limit", "joint-earned-income-percentage-credit"],
+      "income": 28000,
+      "tax": 1000,
+      "status": "married-filing-jointly",
+      "wages": [27501, 500],
+      "traditional401ks": [0, 1],
+      "exemptions": 4800,
+      "taxableIncome": 23200,
+      "expected": {
+        "oh-exemption-credit": 40,
+        "oh-joint-credit": 0
+      },
+      "net": 960
+    },
+    {
+      "id": "MN-amt-standard-charity-and-phaseout",
+      "jurisdiction": "US-MN",
+      "programs": ["mn-alternative-minimum-tax"],
+      "income": 203000,
+      "tax": 10119.775,
+      "status": "head-of-household",
+      "childAges": [2, 4, 6, 8],
+      "charity": 5000,
+      "subtractions": 1235,
+      "stateAgi": 201765,
+      "deduction": 23000,
+      "exemptions": 21200,
+      "taxableIncome": 157565,
+      "gap": "mn-alternative-minimum-tax"
+    },
+    {
+      "id": "MN-amt-standard-charity-equality",
+      "jurisdiction": "US-MN",
+      "programs": ["mn-alternative-minimum-tax"],
+      "income": 203000,
+      "tax": 10191,
+      "status": "head-of-household",
+      "childAges": [2, 4, 6, 8],
+      "charity": 5000,
+      "subtractions": 1235,
+      "stateAgi": 201765,
+      "expected": {
+        "mn-minimum-tax": 0
+      },
+      "net": 10191
+    },
+    {
+      "id": "MN-amt-itemized-medical-and-gifts",
+      "jurisdiction": "US-MN",
+      "programs": ["mn-alternative-minimum-tax"],
+      "income": 100000,
+      "tax": 870.5,
+      "election": "itemized",
+      "medical": 18000,
+      "premiums": [2000],
+      "charity": 5000,
+      "expected": {
+        "mn-minimum-tax": 0
+      },
+      "net": 870.5
+    },
+    {
+      "id": "MN-amt-standard-excludes-medical",
+      "jurisdiction": "US-MN",
+      "programs": ["mn-alternative-minimum-tax"],
+      "income": 100000,
+      "tax": 871,
+      "gap": "mn-alternative-minimum-tax",
+      "medical": 18000,
+      "premiums": [2000]
+    },
+    {
+      "id": "MN-amt-unidentified-additions",
+      "jurisdiction": "US-MN",
+      "programs": ["mn-alternative-minimum-tax"],
+      "income": 100000,
+      "tax": 6000,
+      "gap": "mn-alternative-minimum-tax",
+      "additions": 10
     }
   ]
 }

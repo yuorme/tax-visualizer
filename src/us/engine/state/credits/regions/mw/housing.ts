@@ -1,13 +1,13 @@
-import { amount, byStatus, CoverageError, earnedIncome, federalLines, number, positive, rows } from "../../shared.ts";
+import { amount, byStatus, CoverageError, federalLines, number, positive, rows } from "../../shared.ts";
 import type { CreditInput, CreditRegistry } from "../../types.ts";
-import { afterTaxPremiums, dependents, tableAmount } from "./helpers.ts";
+import { afterTaxPremiums, dependents } from "./helpers.ts";
 
 function rent(input: CreditInput): number {
   // Ordinary taxable private housing is the documented default. An explicit subsidy needs its actual adjustment.
-  if (input.quantities.housingSubsidyStatus === "subsidized")
+  if (input.quantities.housingSubsidyStatus === "subsidized" && input.quantities.rentBasis !== "actual-qualifying-rent")
     throw new CoverageError(
       "quantities.housingSubsidyStatus",
-      "Subsidized rent needs the program's qualifying rent adjustment",
+      "Subsidized private housing requires actual tenant-paid qualifying rent",
     );
   return Math.round(amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"));
 }
@@ -40,8 +40,10 @@ export const housingCredits: CreditRegistry = {
         Math.max(0, income - number(params, "phaseout-start", "USD/year")) /
           positive(params, "phaseout-step", "USD/year"),
       );
-      const fraction = Math.max(0, 1 - steps * number(params, "phaseout-fraction-per-step", "fraction"));
-      if (!fraction) return { amount: 0 };
+      // Subtract in whole percent units to preserve half-dollar ties on the final return line.
+      const percentPerStep = number(params, "phaseout-fraction-per-step", "fraction") * 100;
+      const remainingPercent = Math.max(0, 100 - steps * percentPerStep);
+      if (!remainingPercent) return { amount: 0 };
       let tax: number;
       if (input.quantities.tenure === "owner") {
         if (
@@ -60,53 +62,7 @@ export const housingCredits: CreditRegistry = {
         number(params, "maximum", "USD/year"),
         Math.round(excess * number(params, "credit-fraction", "fraction")),
       );
-      return { amount: Math.round(credit * fraction) };
-    },
-  },
-  "wi-school-property-credit": {
-    order: 20,
-    scope: "filing-unit",
-    calculate: ({ input }, { params }) => {
-      const renter = input.quantities.tenure === "renter";
-      const payment = renter ? rent(input) : ownerTax(input);
-      if (payment <= 0) return { amount: 0 };
-      const table = rows(params[renter ? "renter-table" : "owner-table"], "school-property-table");
-      const last = table.at(-1);
-      if (!last) throw new CoverageError("school-property-table", "Missing school credit table");
-      const credit =
-        payment >= number(last, "through-exclusive", "USD/year")
-          ? number(params, "maximum", "USD/year")
-          : tableAmount(params, renter ? "renter-table" : "owner-table", payment);
-      const cap = input.base.filingStatus === "married-filing-separately" ? "separate-maximum" : "maximum";
-      return { amount: Math.min(credit, number(params, cap, "USD/year")) };
-    },
-  },
-  "wi-homestead-tables": {
-    order: 120,
-    scope: "filing-unit",
-    calculate: ({ input }, { params }) => {
-      if (
-        !input.filingUnit.adults.some(a => a.age >= number(params, "minimum-age", "years")) ||
-        (!input.filingUnit.adults.some(a => a.age >= number(params, "unearned-eligibility-age", "years")) &&
-          earnedIncome(input) <= 0)
-      )
-        return { amount: 0 };
-      const income = Math.max(
-        0,
-        Math.round(input.base.adjustedGrossIncome + input.workers.reduce((s, w) => s + w.traditional401kReduction, 0)) -
-          dependents(input).length * number(params, "dependent-income-deduction", "USD/year"),
-      );
-      if (income >= number(params, "household-income-exclusive-maximum", "USD/year")) return { amount: 0 };
-      const tax =
-        input.quantities.tenure === "owner"
-          ? ownerTax(input)
-          : Math.round(rent(input) * number(params, "rent-property-fraction", "fraction"));
-      const excess = Math.max(
-        0,
-        Math.min(tax, number(params, "maximum-eligible-property-tax", "USD/year")) -
-          tableAmount(params, "table-a", income),
-      );
-      return { amount: Math.min(number(params, "maximum-credit", "USD/year"), tableAmount(params, "table-b", excess)) };
+      return { amount: Math.round((credit * remainingPercent) / 100) };
     },
   },
   "mn-renter-income-copay-schedule": {

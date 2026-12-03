@@ -18,7 +18,6 @@ export const jurisdictions: readonly CreditInput["data"]["jurisdiction"][] = [
   "US-NE",
   "US-OH",
   "US-SD",
-  "US-WI",
 ];
 
 /** P8b should expose this regional coverage copy alongside the common P6c assumptions. */
@@ -26,17 +25,18 @@ export const midwestCreditCoverage = {
   year: "2026 only; collected estimates and carried/draft rules retain their evidence",
   assumptions: [
     "Full-year ordinary wage households; adults are not dependents, blind or disabled. No care expenses, credit bans, carryovers or Minnesota advance child-credit payments/minimum-credit base.",
-    "A false eligible-SSN flag represents a timely ITIN where Illinois/Minnesota accept it. Minnesota child eligibility uses supplied age, relationship, student, disability and residence facts independently of federal credit flags; no disqualifying child joint return or self-support is assumed.",
+    "Kansas assumes an eligible adult SSN was valid throughout the tax year. A false eligible-SSN flag represents a timely ITIN where Illinois/Minnesota accept it. Minnesota child eligibility uses supplied age, relationship, student, disability and residence facts independently of federal credit flags; no disqualifying child joint return or self-support is assumed.",
     "A newborn is assumed to have lived with the claimant throughout the time alive; birth date and lifetime residence are not supplied, so the birth-year exception permits fewer calendar residence months.",
-    "Housing payments concern ordinary private taxable principal housing without assistance, special assessments or other occupants. Unknown subsidy status uses this common case; explicit subsidized rent requires qualifying-payment details.",
-    "Owner bills are steady-state qualifying paid-tax proxies. Michigan taxable value is the collected conservative market-value fraction; existing-owner capped values may differ. Wisconsin rent includes heat.",
+    "Housing payments concern ordinary private taxable principal housing without special assessments or other occupants. Subsidized private renters need actual tenant-paid qualifying rent. Unknown subsidy status assumes ordinary private rent.",
+    "Owner bills are steady-state qualifying paid-tax proxies. Michigan taxable value is the collected conservative market-value fraction; a long-term owner's capped taxable value can be lower, excluding the entire projected homestead credit.",
     "Nebraska's community-college share defaults to the collected estimated zero because the total bill does not identify eligible levies; this is not a statutory zero credit.",
-    "Mortgage interest is qualifying acquisition interest; charitable gifts are eligible current-year cash gifts, with no carryovers or special limitations.",
+    "Charitable gifts are eligible current-year cash gifts, with no carryovers or special limitations.",
   ],
   limits: [
     "Dependent-care and explicitly deferred narrow-population entries remain inventory only under #425.",
-    "Positive Minnesota AMT needs a shared P6b addition; the collector placed it in credits, whose interface cannot add tax. The region reports a gap when it would increase the supplied tax.",
-    "Missouri joint returns require a combined credit input: sum the two P6a/P6b spouse columns and restore federal joint status before credit selection and the whole-return liability cap. Raw spouse-column calls do not cover this credit.",
+    "Wisconsin credits and their collector corrections are tracked in #494.",
+    "When tentative Minnesota AMT exceeds rounded regular schedule tax, the region reports a gap pending the additive P6b stage in #495.",
+    "Missouri joint WFTC requires #485. The shared caller must guard raw spouse columns before filtering on filing status and combine their liabilities to settle the credit.",
     "Federal married-separate filing and spouse separation/household histories are outside the launch household contract.",
   ],
 } as const;

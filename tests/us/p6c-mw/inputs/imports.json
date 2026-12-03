@@ -123,17 +123,6 @@
         "housingCredits"
       ],
       "selectionSha256": "7f28047bb85e230a420476c5bf878c8327dc6059d266ef4e8f8741304602b942"
-    },
-    {
-      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
-      "sourcePath": "data/us/2026/midwest/WI.yaml",
-      "target": "2026/midwest/WI.yaml",
-      "sourceSha256": "9e07f5b82fe611bd19e8680c8d4605bcefec2935781c865c58185e8ad65f57ef",
-      "selectedPaths": [
-        "incomeTax.credits",
-        "housingCredits"
-      ],
-      "selectionSha256": "55278905f8b83f6e38237ac4c087e0e5b3bb736c742a933943407fa83eab5108"
     }
   ],
   "federal": {
@@ -153,7 +142,6 @@
     }
   ],
   "addedSources": [
-    "p6c-mw-wi-irc2026",
     "p6c-mw-il-child-credit",
     "p6c-mw-child-birth"
   ],
@@ -321,56 +309,6 @@
       "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
       "sources": [
         "p4-mw-ne-liability-cap"
-      ]
-    },
-    {
-      "id": "wi-homestead",
-      "field": "minimum-age",
-      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
-      "sources": [
-        "p4-mw-wi-homestead-instructions"
-      ]
-    },
-    {
-      "id": "wi-homestead",
-      "field": "unearned-eligibility-age",
-      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
-      "sources": [
-        "p4-mw-wi-homestead-instructions"
-      ]
-    },
-    {
-      "id": "wi-itemized-credit",
-      "field": "medical-ratio-decimals",
-      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
-      "sources": [
-        "p4-mw-wi-instructions"
-      ]
-    },
-    {
-      "id": "wi-itemized-credit",
-      "field": "charity-ceiling-rate",
-      "reason": "Wisconsin DOR 2026 IRC update: 50% cash-gift ceiling; Wisconsin does not adopt federal deduction floors.",
-      "sources": [
-        "p6c-mw-wi-irc2026"
-      ]
-    },
-    {
-      "id": "wi-school-property-credit",
-      "field": "renter-table",
-      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
-      "sources": [
-        "p4-mw-wi-instructions",
-        "p4-mw-wi-homestead"
-      ]
-    },
-    {
-      "id": "wi-school-property-credit",
-      "field": "owner-table",
-      "reason": "Numeric/boolean metadata from the cited form; exposes collected prose without literals in formulas.",
-      "sources": [
-        "p4-mw-wi-instructions",
-        "p4-mw-wi-homestead"
       ]
     }
   ]

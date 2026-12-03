@@ -1,37 +1,8 @@
-import { amount, byStatus, CoverageError, federalLines, number, positive, truncate } from "../../shared.ts";
+import { amount, byStatus, CoverageError, federalLines, number, positive } from "../../shared.ts";
 import type { CreditRegistry } from "../../types.ts";
 import { afterTaxPremiums, lesserEarnings, worksheetTax } from "./helpers.ts";
 
 export const worksheetCredits: CreditRegistry = {
-  "wi-itemized-deduction-credit": {
-    order: 10,
-    scope: "filing-unit",
-    calculate: ({ input }, { params }) => {
-      // Form 1 line 3 precedes the Schedule SB health subtraction. Schedule 1 apportions deductible medical costs.
-      const agi = Math.round(federalLines(input).adjustedGrossIncome + input.base.additions);
-      const premium = Math.round(afterTaxPremiums(input));
-      const medical = Math.round(
-        amount(input.quantities.annualUnreimbursedMedical, "quantities.annualUnreimbursedMedical"),
-      );
-      const totalMedical = medical + premium;
-      const allowedMedical = Math.max(0, totalMedical - Math.round(agi * number(params, "medical-floor", "fraction")));
-      const premiumRatio = totalMedical
-        ? truncate(premium / totalMedical, number(params, "medical-ratio-decimals", "count"))
-        : 0;
-      const premiumShare = Math.round(allowedMedical * premiumRatio);
-      const healthSubtraction = Math.min(agi, premium);
-      const eligibleMedical = allowedMedical - premiumShare + Math.max(0, premiumShare - healthSubtraction);
-      const charity = Math.min(
-        Math.round(amount(input.quantities.annualCharitableGifts, "quantities.annualCharitableGifts")),
-        Math.round(agi * number(params, "charity-ceiling-rate", "fraction")),
-      );
-      const eligible =
-        eligibleMedical +
-        charity +
-        Math.round(amount(input.quantities.annualMortgageInterest, "quantities.annualMortgageInterest"));
-      return { amount: Math.round(Math.max(0, eligible - input.base.deduction) * number(params, "rate", "fraction")) };
-    },
-  },
   "mn-marriage-penalty-credit": {
     order: 10,
     scope: "state-unit",
@@ -86,7 +57,7 @@ export const worksheetCredits: CreditRegistry = {
       return {
         amount: Math.min(
           number(params, "maximum", "USD/year"),
-          Math.max(0, Math.round(input.schedule.scheduleTax) - singles),
+          Math.max(0, Math.round(worksheetTax(input, "married-filing-jointly", taxable)) - singles),
         ),
       };
     },
@@ -97,20 +68,27 @@ export const worksheetCredits: CreditRegistry = {
     calculate: ({ input }, { params }) => {
       // This collected entry belongs in P6b. The existing P6c contract only subtracts credits.
       const agi = Math.round(federalLines(input).adjustedGrossIncome);
-      const medical = Math.round(
-        amount(input.quantities.annualUnreimbursedMedical, "quantities.annualUnreimbursedMedical") +
-          afterTaxPremiums(input),
-      );
-      const medicalDeduction = Math.max(
-        0,
-        medical - Math.round(agi * number(params, "medical-floor-rate", "fraction")),
-      );
-      const gifts = Math.min(
-        amount(input.quantities.annualCharitableGifts, "quantities.annualCharitableGifts"),
-        agi * number(params, "charity-ceiling-rate", "fraction"),
-      );
-      const charity = Math.max(0, Math.round(gifts - agi * number(params, "charity-floor-rate", "fraction")));
-      const income = Math.max(0, agi + input.base.additions - medicalDeduction - charity);
+      // In the ordinary wage base, the only M1M subtraction is the standard filer's line 13
+      // charitable subtraction. M1MT line 18 carries that amount from P6a.
+      let deductions = Math.round(input.base.subtractions);
+      if (input.base.additions !== 0 || (input.base.election === "itemized" && deductions !== 0))
+        throw new CoverageError("mn-alternative-minimum-tax", "Unidentified Minnesota AMT adjustments");
+      if (input.base.election === "itemized") {
+        const medical = Math.round(
+          amount(input.quantities.annualUnreimbursedMedical, "quantities.annualUnreimbursedMedical") +
+            afterTaxPremiums(input),
+        );
+        const gifts = Math.min(
+          Math.round(amount(input.quantities.annualCharitableGifts, "quantities.annualCharitableGifts")),
+          Math.round(agi * number(params, "charity-ceiling-rate", "fraction")),
+        );
+        deductions =
+          Math.max(0, medical - Math.round(agi * number(params, "medical-floor-rate", "fraction"))) +
+          Math.max(0, gifts - Math.round(agi * number(params, "charity-floor-rate", "fraction")));
+      } else if (input.base.election !== "standard") {
+        throw new CoverageError("base.election", "Minnesota AMT requires the elected standard or itemized deduction");
+      }
+      const income = Math.max(0, agi - deductions);
       const exemption = Math.max(
         0,
         byStatus(params, "exemption", input.base.filingStatus) -
@@ -120,10 +98,10 @@ export const worksheetCredits: CreditRegistry = {
           ),
       );
       const tentative = Math.round(Math.max(0, income - exemption) * number(params, "rate", "fraction"));
-      if (tentative > input.schedule.taxBeforeCredits)
+      if (tentative > Math.round(input.schedule.scheduleTax))
         throw new CoverageError(
           "mn-alternative-minimum-tax",
-          "Positive Minnesota AMT must be added by the shared schedule stage; the credit contract cannot add tax",
+          "Minnesota AMT may be owed. The shared schedule stage must determine the additional tax (#495)",
         );
       return { amount: 0 };
     },

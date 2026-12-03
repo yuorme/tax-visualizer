@@ -833,80 +833,10 @@ p4-mw-r1-sd-relief:
   vintage: 2025; 2026
   retrievedOn: 2026-12-02
   publicationStatus: final
-p4-mw-r1-wi-care:
-  label: 2026 I-244 Schedule WI-2441 - Additional Child and Dependent Care Credit
-  publisher: Wisconsin Department of Revenue
-  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleWI-2441f.pdf
-  vintage: "2026"
-  retrievedOn: 2026-12-02
-  publicationStatus: final
-p4-mw-r1-wi-care-instructions:
-  label: 2026 I-1244 2026 Schedule WI-2441 Instructions - Additional Child and Dependent Care Credit
-  publisher: Wisconsin Department of Revenue
-  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleWI-2441-Inst.pdf
-  vintage: "2026"
-  retrievedOn: 2026-12-02
-  publicationStatus: final
-p4-mw-r1-wi-final-credits:
-  label: 2026 I-111 Form 1 Instructions - Wisconsin Income Tax
-  publisher: Wisconsin Department of Revenue
-  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf
-  vintage: "2026"
-  retrievedOn: 2026-12-02
-  publicationStatus: final
-p4-mw-r1-wi-historic:
-  label: 2026 Wisconsin Instructions for Schedule HR
-  publisher: Wisconsin Department of Revenue
-  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleHR-Inst.pdf
-  vintage: "2026"
-  retrievedOn: 2026-12-02
-  publicationStatus: final
-p4-mw-r1-wi-more-credits:
-  label: 2026 I-111 Form 1 Instructions - Wisconsin Income Tax
-  publisher: Wisconsin Department of Revenue
-  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf
-  vintage: "2026"
-  retrievedOn: 2026-12-02
-  publicationStatus: final
 p4-mw-sd-guide:
   label: July 2026 • South Dakota Department of Revenue
   publisher: South Dakota Department of Revenue
   url: https://dor.sd.gov/media/avyep2sr/2026-7_sales-use-tax-guide.pdf
-  vintage: "2026"
-  retrievedOn: 2026-12-02
-  publicationStatus: final
-p4-mw-wi-estimated:
-  label: 2026 D-101a Form 1-ES Instructions - Estimated Income Tax for Individuals, Estates, and Trusts
-  publisher: Wisconsin Department of Revenue
-  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-ES-Inst.pdf
-  vintage: "2026"
-  retrievedOn: 2026-12-02
-  publicationStatus: final
-p4-mw-wi-form:
-  label: 2026 I-010 Form 1-Wisconsin income tax
-  publisher: Wisconsin Department of Revenue
-  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1.pdf
-  vintage: "2026"
-  retrievedOn: 2026-12-02
-  publicationStatus: final
-p4-mw-wi-homestead:
-  label: 2026 I-016 Schedule H, Wisconsin homestead credit
-  publisher: Wisconsin Department of Revenue
-  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleH.pdf
-  vintage: "2026"
-  retrievedOn: 2026-12-02
-  publicationStatus: final
-p4-mw-wi-homestead-instructions:
-  label: 2026 I-016a Schedule H & H-EZ Instructions - Wisconsin Homestead Credit
-  publisher: Wisconsin Department of Revenue
-  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleH-Inst.pdf
-  vintage: "2026"
-  retrievedOn: 2026-12-02
-  publicationStatus: final
-p4-mw-wi-instructions:
-  label: 2026 I-111 Form 1 Instructions - Wisconsin Income Tax
-  publisher: Wisconsin Department of Revenue
-  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
@@ -922,12 +852,5 @@ p6c-mw-il-child-credit:
   publisher: Illinois Department of Revenue
   url: https://tax.illinois.gov/individuals/credits/childtaxcredit.html
   vintage: "2025"
-  retrievedOn: 2026-12-02
-  publicationStatus: final
-p6c-mw-wi-irc2026:
-  label: "Fall 2026 Wisconsin Tax Update: charitable-contribution IRC differences"
-  publisher: Wisconsin Department of Revenue
-  url: https://www.revenue.wi.gov/Documents/2026-Fall-Tax-Update-Practitioners.pdf
-  vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final

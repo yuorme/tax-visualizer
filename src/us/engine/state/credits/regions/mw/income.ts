@@ -1,4 +1,4 @@
-import { byStatus, federalEitcMatch, federalLines, number, requiredCredit, rows } from "../../shared.ts";
+import { byStatus, CoverageError, federalEitcMatch, federalLines, number, requiredCredit, rows } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditRegistry } from "../../types.ts";
 import { dependents, lesserEarnings } from "./helpers.ts";
 
@@ -8,13 +8,15 @@ export const matchedEitc: CreditComponentDefinition = {
   scope: "filing-unit",
   calculate: (environment, program) => {
     const { input } = environment;
+    if (input.data.jurisdiction === "US-MO" && input.filingUnit.filingStatus === "married-filing-jointly")
+      throw new CoverageError(program.id, "Missouri joint WFTC requires combined spouse liabilities (#485)");
     if (
       program.params["all-listed-persons-require-eligible-ssn"] === true &&
-      ![...input.filingUnit.adults, ...input.filingUnit.dependents].every(p => p.eligibleSsn)
+      ![...input.filingUnit.adults, ...dependents(input)].every(p => p.eligibleSsn)
     )
       return { amount: 0 };
     if ("components" in federalEitcMatch) throw new Error("Expected the shared single-component EITC match");
-    return federalEitcMatch.calculate(environment, program);
+    return { amount: Math.round(federalEitcMatch.calculate(environment, program).amount) };
   },
 };
 
@@ -87,7 +89,8 @@ export const incomeCredits: CreditRegistry = {
     scope: "state-unit",
     calculate: ({ input, applied }, { params }) => ({
       amount:
-        Math.round(input.base.additions) < number(params, "maximum-additions-exclusive", "USD/year")
+        Math.round(input.base.additions) - Math.round(input.base.subtractions) <
+        number(params, "maximum-additions-exclusive", "USD/year")
           ? Math.max(
               0,
               input.schedule.taxBeforeCredits -
@@ -95,31 +98,6 @@ export const incomeCredits: CreditRegistry = {
                 federalLines(input).taxBeforeCredits,
             )
           : 0,
-    }),
-  },
-  "federal-eitc-match-by-children": {
-    order: 100,
-    scope: "filing-unit",
-    calculate: ({ input }, { params }) => {
-      const children = input.filingUnit.dependents.filter(d => d.eitcQualifyingChild && d.eligibleSsn).length;
-      const rates = rows(params.rates, "rates");
-      const tier = rates.findLast(r => children >= number(r, "children", "count"));
-      return {
-        amount: tier ? Math.round(federalLines(input).earnedIncomeCredit * number(tier, "rate", "fraction")) : 0,
-      };
-    },
-  },
-  "lesser-earner-credit": {
-    order: 30,
-    scope: "state-unit",
-    calculate: ({ input }, { params }) => ({
-      amount: Math.min(
-        number(params, "maximum", "USD/year"),
-        Math.round(
-          Math.min(lesserEarnings(input), number(params, "maximum-eligible-earnings", "USD/year")) *
-            number(params, "rate", "fraction"),
-        ),
-      ),
     }),
   },
 };

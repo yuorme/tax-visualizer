@@ -3,15 +3,15 @@
 Issue [#467](https://github.com/yuorme/tax-visualizer/issues/467), parent
 [#425](https://github.com/yuorme/tax-visualizer/issues/425).
 Coder: Codex `gpt-6.1-sol`, effort `xhigh`, Normal dispatch.
-Assigned independent reviewer: Codex `gpt-6.2-astra`, effort `high`; the orchestrator runs that review.
+Round 2 coder: Codex `gpt-6.2-astra`, effort `high`.
+Round 1 reviewer: Codex `gpt-6.2-astra`, effort `high`; the orchestrator runs that review.
 
 ## Coverage and integration
 
-Tax year **2026 only**, all twelve Midwest jurisdictions: IL, IN, MI, OH, WI, IA, KS, MN, MO, NE, ND and SD.
-The region registers 22 rule shapes, plus the centrally registered `verified-zero`. It reconciles the collector's
-36 active entries and skips all 77 explicitly deferred entries. Thirty-five active entries are credit/zero rules;
-the remaining entry is Minnesota AMT, whose positive-tax path requires the shared-stage change described below.
-No production `data/us/`, shared rule, contract, existing golden or Canadian input is changed.
+Tax year **2026 only**. Eleven states contribute 30 active credit or verified-zero entries, one Minnesota AMT
+guard and 72 explicitly deferred entries. Wisconsin's five credits and five exclusions move together to
+[#494](https://github.com/yuorme/tax-visualizer/issues/494). Commit `5280cc7` retains its rules and source inputs.
+That issue covers the collector's overlapping homestead bands, Schedule I limits, occupancy and rental treatment.
 
 | State | Active collector entries and behavior |
 | --- | --- |
@@ -21,13 +21,11 @@ No production `data/us/`, shared rule, contract, existing golden or Canadian inp
 | MI | `mi-eitc`: shared refundable match; `mi-homestead-credit`: owner/renter circuit breaker |
 | OH | `oh-exemption-credit`, then `oh-joint-credit`, then nonrefundable `oh-eitc` |
 | OH | `oh-working-age-housing-credit`: verified zero |
-| WI | `wi-itemized-credit`, `wi-school-property-credit`, `wi-married-couple-credit`, in form order |
-| WI | `wi-eitc`: child-count match; `wi-homestead`: separate refundable Tables A/B |
 | IA | `ia-personal-dependent`, then `ia-single-reduction`; refundable `ia-eitc` afterward |
 | IA | `ia-ordinary-housing-credit`: verified zero; local school/EMS surtax remains outside P6c |
 | KS | `ks-eitc`: shared match with all-listed-person SSN guard; `ks-general-housing-credit`: verified zero |
 | MN | `mn-child-working-family`, `mn-marriage`, `mn-renter-credit`; `mn-minimum-tax`: stage guard |
-| MO | `mo-working-family`: shared nonrefundable match on the combined return; ordinary housing: verified zero |
+| MO | `mo-working-family`: nonrefundable match for supported nonjoint returns, joint coverage limited by #485; ordinary housing: verified zero |
 | NE | `ne-personal-credit`, then `ne-federal-liability-cap`, then refundable `ne-eitc` |
 | NE | `ne-community-college-credit`: refund of the collected eligible bill share, estimated zero by default |
 | ND | `nd-marriage-credit`: single-schedule comparison; `nd-income-return-housing-credit`: verified zero |
@@ -39,49 +37,63 @@ its arithmetic to the shared `federalEitcMatch`; a data flag adds Kansas's extra
 Reversed collector lists produce identical results. Prerequisite credits fail explicitly when absent.
 Illinois expanded cases bind national parameters through `createStateCreditCalculator({ federalData })`.
 
-P6a dependency: consume its existing `adjustedGrossIncome`, `taxableIncome`, `exemptions`, `deduction` and
-`additions` interfaces, plus P6b's schedule/total tax. Wisconsin uses its actual standard deduction and reconciled
-income; Ohio uses its exemptions; Iowa uses net income before federal deductions. Tests isolate those lines
-with synthetic P6a/P6b outputs and use production P5 wage bases. No code is copied from open PR #481.
-Missouri's P6a joint candidate contains two spouse schedule columns with state status MFS. P6c must receive the
-combined return: sum both schedule liabilities and use federal joint status/adult IDs before credit selection.
-The raw spouse-column input omits the other spouse's liability and cannot settle the whole-return credit cap;
-its MFS state status also fails the collected federal-status eligibility filter. **P8b/the shared caller must
-aggregate these columns before P6c**, rather than call credits independently on them. The new joint-credit case
-uses wages 10,000/20,000, combined tax 200 and federal EITC 1,000: the whole 200 match offsets the combined tax.
-This is a documented integration limit for raw P6a spouse-column calls; no shared-file workaround is installed.
+P6a supplies state income, deductions, exemptions, adjustments and the elected deduction method. The tests
+isolate these inputs and P6b schedule tax, and use production P5 wage bases. MN and ND marriage worksheets use
+published brackets even when the resident return uses an income band.
 
-The MN/ND marriage worksheets additionally read their published single/joint brackets from the jurisdiction data.
-These are worksheet schedules even where an ordinary return uses an income lookup table.
+### Missouri joint WFTC
 
-### Shared-stage change needed
+The regional match reports a gap for a selected joint WFTC. A raw P6a spouse column has state status MFS.
+The shared calculator filters WFTC out before calling the region. Until a shared pre-selection guard checks
+federal joint status for Missouri, a raw column can still return complete with the credit omitted.
+The permanent fix groups spouse liabilities and applies WFTC once using federal joint status.
+For wages of 42,000 and 5,000 with two children, 20% of the 3,975 federal credit is 795.
+The combined 439 + 6 liability caps the award at 445 and leaves zero owed.
+[Missouri DOR](https://dor.mo.gov/faq/taxation/individual/missouri-working-family-tax-credit.html) ·
+[Shared grouping #485](https://github.com/yuorme/tax-visualizer/issues/485)
 
-The collector stores `mn-alternative-minimum-tax` under `incomeTax.credits`. P6c can only subtract nonnegative
-credits; it cannot increase liability. This region computes the ordinary wage-only AMT check, returns zero when
-the supplied total tax already covers it, and reports an explicit gap when it would add tax. For example, AGI
-100,000, no eligible expenses and exemption 73,100 give `round((100000 - 73100) × .0675) = 1816`.
-Supplied regular tax 1,000 needs an 816 addition. A supplied total of 1,816 is accepted without a second charge.
-**#425/P6b needs to add this tax before credits**, or provide an additive stage interface; this branch does not
-edit the shared files. Its inputs settle the arithmetic, so this is a structural dependency, not an assumed zero.
+### Minnesota AMT
+
+M1MT lines 9 and 11 use M1SA medical and charitable deductions only for state itemizers. For a standard filer
+in the ordinary wage model, P6a supplies the M1M line 13 charitable subtraction in `base.subtractions`.
+M1MT line 18 includes it. Regular tax alone supplies line 28, rounded to whole dollars. A positive line 29
+always reports a gap, even when an unrelated surcharge raises total tax. Unidentified additions also report a gap.
+Charging the difference belongs to [P6b #495](https://github.com/yuorme/tax-visualizer/issues/495).
+
+At 203,000 of wages, a head of household with four dependents and 5,000 of gifts subtracts
+`(5000 − 2030 − 500) × .50 = 1235`. Regular taxable income is 201,765 − 23,000 − 21,200 = 157,565.
+The HOH brackets give `41010 × .0535 + (157565 − 41010) × .068 = 10119.775`, rounded to 10,120.
+AMTI of 201,765 reduces the 73,100 exemption by `round((201765 − 112500) × .25) = 22316`.
+Tentative tax is `round((201765 − 50784) × .0675) = 10191`. The difference is 71.
+A companion equality case would incorrectly report a gap if the charitable subtraction were omitted.
+[M1MT](https://www.revenue.state.mn.us/sites/default/files/2026-11/m1mt-26.pdf) ·
+[M1M worksheet for line 13](https://www.revenue.state.mn.us/sites/default/files/2026-11/m1m-26.pdf)
+
+At 100,000 AGI, an itemizer with 18,000 medical expenses, 2,000 after-tax premiums and 5,000 of cash gifts
+deducts 10,000 medical and 4,000 charity. Tentative tax is `round((86000 − 73100) × .0675) = 871`.
+A regular schedule amount of 870.50 rounds to 871 on line 28. Standard filers get no M1SA medical deduction.
+Without the charity subtraction or itemized expenses the tentative tax is 1,816.
+[M1SA lines 4 and 21](https://www.revenue.state.mn.us/sites/default/files/2026-11/m1sa-26.pdf)
 
 ## Pinned inputs and supplements
 
 `tests/us/p6c-mw/inputs/imports.json` records full commits, original paths, original byte hashes and semantic
-selection hashes. `loadYear` validates the projected year and its 133 referenced source records. A test removes
+selection hashes. `loadYear` validates the projected year and its 122 source records. A test removes
 only declared supplements and verifies each original selection hash without requiring upstream git objects.
 
 - Midwest collector PR [#452](https://github.com/yuorme/tax-visualizer/pull/452), commit
-  `7e6fc99f451811a43a971f822c390856815755e0`: `data/us/2026/midwest/{IA,IL,IN,KS,MI,MN,MO,ND,NE,OH,SD,WI}.yaml`.
+  `7e6fc99f451811a43a971f822c390856815755e0`: `data/us/2026/midwest/{IA,IL,IN,KS,MI,MN,MO,ND,NE,OH,SD}.yaml`.
   Select both credit collections, including disabled inventory to exercise the scope gate; MN/ND also select
   their schedules for marriage worksheets. Source records come from `tests/us/p4-mw/sources.yaml` at that commit.
-- Three additional official source records support Illinois nondependent-child eligibility, Wisconsin's 2026
-  IRC cash-gift ceiling and the federal birth-year residence exception. Their metadata is in the source registry.
+- Two additional sources support Illinois nondependent-child eligibility and federal birth-year residence.
+  The selected passages and original download hashes are cached under `tests/us/p6c-mw/inputs/sources/`.
+
 - Federal pin `d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97`: `data/us/2026/federal.yaml` and its source registry.
   This is the same published national input used by the P6c pilot, for wage bases and expanded Illinois EITC.
 - Unused jurisdiction fields remain missing scaffolding. Evidence anchors have bounded reuse and validate
   with the production loader's ordinary alias limit.
 
-Original selected values are preserved. Twenty-four declared supplements expose missing form metadata in data:
+Original selected values are preserved. Eighteen declared supplements expose missing form metadata in data:
 
 - IL EITC: numeric child/student age bounds and residence-month threshold, from Pub-132 and its 2026 instructions;
   the young-child credit also exposes the residence-month threshold for a qualifying child not claimed as dependent.
@@ -91,8 +103,6 @@ Original selected values are preserved. Twenty-four declared supplements expose 
   federal birth-year exception; whole-year age zero establishes current-year birth.
 - MN rent: published 25-dollar rent-tax table width and the additional-dependent subtraction of 5,300.
 - MN AMT: medical and charitable deduction floors/ceiling from M1MT/M1SA.
-- WI homestead: minimum and no-earned-income eligibility ages; school credit: all 125 renter and 100 owner rows
-  from the 2026 Form 1 instructions; itemized credit: medical-ratio precision and current cash-gift ceiling.
 
 The collector/integrator must carry these supplements before production activation; unsupplemented required
 fields yield gaps. No threshold, amount, statutory rate or age is embedded in formula code.
@@ -102,7 +112,7 @@ fields yield gaps. No threshold, amount, statutory rate or age is embedded in fo
 Official publications were checked on 2026-12-02. Blocked direct fetches use the collector's retained official
 extracts, identified by their URLs, retrieval dates and original-download hashes. Existing draft, carried and
 projected evidence remains estimated; it is not promoted to final 2026 guidance. The new `golden.json` contains
-146 independently specified calculation cases / 362 numeric expectations, including twelve whole-inventory cases.
+139 independent cases with 344 numeric expectations and four expected gap paths, including eleven whole inventories.
 No capture command ran.
 
 | Rule paths | Independent examples and golden groups |
@@ -114,13 +124,11 @@ No capture command ran.
 | IA personal credit / single cap / refund | Four `IA-*` cases including capped personal allowance and HOH |
 | NE personal / federal cap / additions / housing default | Three `NE-*` cases, federal before-credit and both federal passes |
 | MI owner/renter / resources / value / phaseout | Twelve `MI-*` property cases including every material phaseout transition |
-| WI itemized / spouse / child matches | Medical apportionment, state charity ceiling, spouse cap, child-count groups |
-| WI school tables / homestead tables / eligibility | Owner/renter rows/caps; age/earnings, Table A/B, dependents/deferrals |
 | MN child/older-child / facts / phaseout | Young/older, student/disabled, residence, ITIN, zero earned, greater-income groups |
 | MN renter / dependents / tables / worksheet / limit | Midpoints, sixth dependent, cutoff pair, cap, no rent/owner, income ceiling |
 | MN marriage / ND marriage | Published M1MA cells, direct line rounding/cap; projected ND worksheet and both cutoffs |
-| Verified zeros / deferred scope gate | All twelve `*-whole-inventory` cases, plus exhaustive ID/flag reconciliation |
-| MN AMT stage boundary | Targeted absent/present addition tests, against the independent 1,816 calculation above |
+| Verified zeros / deferred scope gate | All eleven `*-whole-inventory` cases, plus exhaustive ID/flag reconciliation |
+| MN AMT stage boundary | Standard and itemized elections, charity, medical, exemption phaseout, line 28 rounding and surcharges |
 
 Sources and sample calculations:
 
@@ -153,20 +161,7 @@ Sources and sample calculations:
   `round((5000 - round(64100 × .032)) × .60) = 1769`; at 64,101 the first step leaves 1,592.
   After-tax premiums reduce resources; traditional deferrals are already excluded. A 339,600 home value is
   exactly the collected taxable-value ceiling after the estimated market-value fraction; 339,602 is ineligible.
-- [Wisconsin Form 1 instructions](https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf): owner tax
-  100 gives school credit 14, not a flat 12. Rent 6,000 with heat included gives 145. The itemized example
-  `(.05 × (10000 + 2000 - 5000))` gives 350. With AGI 40,000, premiums 2,000 and other medical 6,000,
-  deductible medical is 5,000; the .25 premium ratio removes 1,250 already subtracted on Schedule SB,
-  leaving 3,750 and credit 188. The medical floor precedes the premium subtraction. Lesser earnings 20,000
-  produce the 480 spouse cap. Child-count match examples on federal 1,000 give 0/40/110/340, capped at three.
-  The [DOR 2026 IRC update](https://www.revenue.wi.gov/Documents/2026-Fall-Tax-Update-Practitioners.pdf), slide 8,
-  specifies a 50% cash-gift ceiling with no federal contribution floor: at income 40,000 and gifts 30,000,
-  credit-eligible gifts are 20,000, producing a 1,000 credit before liability limits when standard deduction is zero.
-- [Wisconsin Schedule H instructions](https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleH-Inst.pdf):
-  income 8,060 selects Table A amount 5. Tax 1,460 leaves excess 1,455, selecting Table B credit 1,164.
-  One dependent at income 8,560 gives the same result. At state AGI 7,560 plus deferrals 500, the result is
-  also 1,164. Rent 7,300 supplies equivalent tax 1,460. Table B explicitly awards 10 for a positive excess
-  below 10; zero excess gives zero. At least age 18 is required, with earned income or the older-age route.
+
 - [Minnesota M1CWFC](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cwfc-26.pdf) and the
   [credit statute](https://www.revisor.mn.gov/statutes/cite/290.0661): capped working credit rounds to 388.
   One qualifying 17-year-old adds 1,800, even with an ITIN and no federal qualification flag. An 18-year-old
@@ -201,20 +196,51 @@ Sources and sample calculations:
   [Missouri FAQ](https://dor.mo.gov/faq/taxation/individual/missouri-working-family-tax-credit.html) confirms
   its nonrefundable 20% match. IN's pinned 2025 resident booklet supplies the carried 10% rate.
 
-Initial hand-fixture corrections were checked against sources, without changing unrelated baselines:
-the OH round-up input was corrected from 499.49 to 499.50; the MN direct worksheet example now uses independently
-recomputed joint tax and separately rounded single lines; WI's smallest positive homestead award is the printed
-10, replacing an incorrectly assumed midpoint result. No engine output was used to recapture expectations.
-The IL nondependent-child expectation was also corrected from zero to 80 using IDOR's explicit eligibility note.
-Retirement examples supply gross wages equal to their stated AGI plus the accepted deferral; zero-earned
-homestead eligibility examples use zero AGI. Those input reconciliations leave their independent awards unchanged.
+### Round 2 golden changes
+
+Compared with `5280cc7`, 30 Wisconsin cases (63 values) moved to #494. The Missouri combined-return case now
+requires a coverage gap in place of its 200 credit and zero net tax pending #485. The other 115 retained cases
+keep every input and expected result. The 23 additional cases below add 47 numeric expectations and three gap paths.
+
+- The whole-dollar matches use the return's rounded entitlement before the shared liability cap. On federal
+  EITC of 1,005, IN and NE at 10% give 101, and MI and OH at 30% give 302. IA elects whole dollars consistently
+  on its credit lines, giving 152 on 1,010 at 15%. MO gives 201 on 1,003 at 20%, subject to remaining tax.
+  At federal EITC 4,427, Kansas gives `round(4427 × .17) = 753` with a claimed SSN child and an unclaimed ITIN
+  child. All K-40 dependents must have eligible IDs, including those ineligible for federal EITC. An eligible
+  adult SSN is assumed valid for the whole year. [K-40 instructions](https://www.ksrevenue.gov/pdf/ip25.pdf#page=6) ·
+  [Indiana resident booklet](https://forms.in.gov/Download.aspx?id=16915)
+- Subsidized private renters use actual tenant-paid rent. At 30,000 income and 12,000 tenant rent the Michigan
+  formula above gives 1,080 and the Minnesota table gives 1,238. Gross-rent proxies cannot establish that payment.
+  For the MI phaseout tie, tax of 3,918 less the rounded 2,243 resource threshold leaves 1,675. The 60% credit is
+  1,005, and the seventh phaseout step leaves 30%. Line 44 rounds 301.50 to 302.
+  [MI-1040CR](https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040CR.pdf) ·
+  [Minnesota CRP instructions](https://www.revenue.state.mn.us/crp-instructions)
+- Illinois counts the qualifying 23-year-old full-time student with an ITIN. At wages of 15,000 the one-child
+  EITC plateau gives `round(4427 × .20) = 885`. Iowa's claimed ITIN dependent supplies the same 40 exemption
+  credit and subsequent 70 low-income reduction as a claimed SSN dependent. Minnesota's renter subtraction
+  for one such dependent is 7,420, giving 1,476. See the Illinois, Iowa and Minnesota sources above.
+- Nebraska's line 35 worksheet subtracts line 13 decreases from line 12 increases. With 5,100 less 101,
+  net adjustments are 4,999. Three personal exemptions, including the claimed ITIN dependent, give 528.
+  The remaining 472 is reduced by 272 to the federal pre-credit liability of 200.
+  [Nebraska individual booklet](https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_Individual_Income_Tax_Booklet.pdf)
+- Ohio's 28,000 joint AGI less three 2,400 exemptions gives 20,800. The 20% joint tier on 940 gives 188.
+  A spouse with 500 gross less a 1 deferral falls below the 500 W-2 test. Minnesota's corresponding marriage
+  case has 31,000 gross less a 1 deferral, below its 31,000 minimum. See Ohio 5747.05 and M1MA above.
+- North Dakota's lower spouse earns 63,000 gross less 2,000 deferred. Subtracting 16,100 splits taxable 95,040
+  into 44,900 and 50,140. Single taxes are zero and `round((50140 − 49575) × .0195) = 11`.
+  Joint schedule line 10 is `round((95040 − 82800) × .0195) = 239`, giving credit 228. The synthetic return
+  supplies band tax of 238 to distinguish worksheet line 10 from the ordinary return.
+  [ND-1 marriage worksheet](https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/2025-individual-income-tax-booklet.pdf#page=16)
+- The five new Minnesota AMT cases exercise the two elections, M1M subtraction, medical, phaseout, equality,
+  rounded line 28 and unidentified additions using the M1MT calculations above. The separate surcharge test now
+  requires a gap with 1,000 regular tax and 816 unidentified surcharge.
 
 ## Exclusions and ordinary-household assumptions
 
 The [scope decisions](https://github.com/yuorme/tax-visualizer/issues/425#issuecomment-7351952312) explicitly defer
 dependent-care and narrow-population credits while retaining collector parameters. Every `*-deferred` entry uses
 `deferred-credit-parameters` with `not-yet-modelled: true`. The complete selected inventory and a test account for
-all 77 entries; none is silently treated as an implemented zero statutory program.
+all 72 exclusions in the eleven selected states.
 
 | State | Deferred inventory and reason |
 | --- | --- |
@@ -222,7 +248,6 @@ all 77 entries; none is silently treated as an implemented zero statutory progra
 | IN | Care absence, adoption, 529, ABLE, elderly, college gifts, Lake County: special facts or locality |
 | MI | Care absence, home heating, farmland agreement: separate energy/agency/land facts |
 | OH | Care, senior, retirement, displaced worker, home school, scholarship gifts, private tuition: special facts |
-| WI | Care, stillbirth, blind-worker transport, veteran property, historic home: special expenses/certification |
 | IA | Care, early development, tuition/textbooks, volunteers, elderly/blind, adoption: special facts/expenses |
 | KS | Care, adoption, stillbirth/veteran exemptions, homestead, SAFESR: excluded specialized relief |
 | MN | Care, long-term care, military/combat, stillbirth, student loan, K–12, teacher degree, 529: special facts |
@@ -242,28 +267,18 @@ No MN advance child payments or prior-year minimum-credit base are assumed. MFS/
 the launch household contract; ordinary supported statuses receive complete credit results subject to the stage
 and combined-return integration requirements above.
 
-Housing concerns one full-year ordinary private taxable principal residence, without other occupants,
-assistance, special assessments or special veteran relief. Unknown subsidy status uses this ordinary case;
-explicit subsidized rent reports a gap because its eligible-payment adjustment is unavailable. Rent and owner
-bills are steady-state paid-amount proxies; Wisconsin assumes heat included. Michigan capped taxable value is
-unavailable, so the collector's estimated market-value fraction remains visible in credit evidence. Nebraska's
-eligible community-college levy cannot be isolated from a total bill; the collected estimated zero share is used
-and is explicitly an input assumption. No primary-residence property-bill relief is awarded a second time.
+Housing covers an ordinary full-year private taxable principal residence. Subsidized private renters may enter the
+qualifying tenant payment. Unknown subsidy status assumes ordinary private housing. Owner bills are steady-state
+paid-tax proxies. Michigan estimates taxable value at half of market value. A 339,602 home exceeds the projected
+169,800 ceiling on that basis, even when the long-term owner's actual capped value qualifies. At 30,000 income and
+5,000 property tax this can omit the full 1,900 credit. Nebraska's estimated zero community-college levy share
+omits 259 on the published Form PTC example's 5,760 bill. The total bill alone cannot determine this share.
 
 `midwestCreditCoverage` exports this copy for P8b/tooltips alongside common P6c coverage; this issue adds no UI.
-Mortgage interest is qualifying acquisition interest; gifts are current eligible cash contributions with no
+Gifts are current eligible cash contributions with no
 carryover or special limitations. Shared housing/expense and worker-premium evidence follows consumed inputs.
 
 ## Validation
 
-Exact-pinned `npm ci` passed. The final `npm run check` passed lint, typecheck, all 14,500 tests, build and
-the e2e inventory check. Its browser stage timed out reloading an unchanged Canadian scenario at 375 px dark;
-an earlier run timed out clicking a Canadian chart. No assertion, timeout or known-failure list was changed.
-A fresh full `npm run e2e` then passed in 592.6 seconds: 40 pages, 323 states, 28 contrast scans and four full
-axe scans, including 375/430 px and desktop in both themes. All check stages therefore have passing results,
-although the final combined command exited on the transient browser timeout before the successful stage retry.
-
-The branch's built HTML is byte-identical to the base commit's output (SHA-256
-`42b80299db74cb22c0eee7b5acba7c4b29ee710a6302e70725ce8d91d6430340`); a separate base desktop smoke run also
-passed. The targeted Midwest run passed all 165 tests, including 146 new golden cases. Final documentation and
-diff whitespace checks passed after recording these results. Independent review and CI belong to the orchestrator.
+Round 2 uses the exact-pinned `npm ci`, the Midwest test suite, six isolated mutation checks, and `npm run check`.
+The PR fix report records the run results.

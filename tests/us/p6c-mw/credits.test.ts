@@ -9,7 +9,11 @@ import {
   stateCreditCoverage,
   stateCreditRegistry,
 } from "../../../src/us/engine/state/credits/index.ts";
-import { credits, jurisdictions } from "../../../src/us/engine/state/credits/regions/mw/index.ts";
+import {
+  credits,
+  jurisdictions,
+  midwestCreditCoverage,
+} from "../../../src/us/engine/state/credits/regions/mw/index.ts";
 import { complete, data, type Fixture, input, near } from "./helpers.ts";
 
 const golden: { cases: Fixture[] } = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "golden.json"), "utf8"));
@@ -18,7 +22,16 @@ const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(valu
 
 for (const fixture of golden.cases)
   test(`Midwest independent golden: ${fixture.id}`, () => {
-    const result = complete(calculate(input(fixture)));
+    const calculated = calculate(input(fixture));
+    if ("gap" in fixture) {
+      assert.equal(calculated.status, "incomplete");
+      assert.deepEqual(
+        calculated.gaps.map(g => g.path),
+        [fixture.gap],
+      );
+      return;
+    }
+    const result = complete(calculated);
     const applied = Object.fromEntries(
       [...result.nonrefundableCredits, ...result.refundableCredits].map(c => [c.programId, c.amount]),
     );
@@ -56,7 +69,9 @@ test("credit projections preserve the collector selection after declared supplem
 });
 
 test("all Midwest programs have registered rules or an explicit collector scope exclusion", () => {
-  assert.equal(data.jurisdictions.length, 12);
+  assert.equal(data.jurisdictions.length, 11);
+  assert.ok(!jurisdictions.includes("US-WI"));
+  assert.ok(midwestCreditCoverage.limits.some(limit => limit.includes("#494")));
   let deferred = 0;
   for (const state of data.jurisdictions) {
     assert.ok(jurisdictions.includes(state.jurisdiction));
@@ -71,13 +86,13 @@ test("all Midwest programs have registered rules or an explicit collector scope 
         }
         assert.ok(stateCreditRegistry[p.program], `${state.jurisdiction}:${p.id}`);
         assert.ok(
-          golden.cases.some(c => c.jurisdiction === state.jurisdiction && p.id in c.expected),
+          golden.cases.some(c => c.jurisdiction === state.jurisdiction && "expected" in c && p.id in c.expected),
           p.id,
         );
       }
     }
   }
-  assert.equal(deferred, 77);
+  assert.equal(deferred, 72);
   for (const [id, definition] of Object.entries(credits)) assert.equal(stateCreditRegistry[id], definition);
 });
 
@@ -157,13 +172,14 @@ test("Minnesota positive AMT reports the shared schedule-stage dependency", () =
   if (result.status === "incomplete") assert.equal(result.gaps[0].path, "mn-alternative-minimum-tax");
 });
 
-test("Minnesota AMT already included by a schedule is not charged twice", () => {
+test("unidentified schedule surcharges cannot satisfy Minnesota AMT", () => {
   const value = example("MN-whole-inventory");
   value.schedule.scheduleTax = 1000;
   value.schedule.taxBeforeCredits = 1816;
   value.schedule.surcharges = 816;
-  const result = complete(calculate(value));
-  assert.equal(result.netIncomeTax, 1816);
+  const result = calculate(value);
+  assert.equal(result.status, "incomplete");
+  assert.equal(result.gaps[0].path, "mn-alternative-minimum-tax");
 });
 
 test("marriage worksheets can coexist with an additional AMT schedule program", () => {
@@ -178,7 +194,7 @@ test("marriage worksheets can coexist with an additional AMT schedule program", 
   assert.equal(complete(calculate(value)).nonrefundableCredits[0].amount, 9);
 });
 
-for (const id of ["MI-renter", "WI-renter-published-row", "MN-rent-table-midpoints"])
+for (const id of ["MI-renter", "MN-rent-table-midpoints"])
   test(`housing evidence and subsidy treatment: ${id}`, () => {
     const value = example(id);
     const evidence = {
@@ -204,15 +220,9 @@ for (const id of ["MI-renter", "WI-renter-published-row", "MN-rent-table-midpoin
     value.quantities.housingSubsidyStatus = "unknown";
     assert.equal(calculate(value).status, "complete");
     value.quantities.housingSubsidyStatus = "subsidized";
+    value.quantities.rentBasis = "acs-gross-rent-proxy";
     assert.equal(calculate(value).status, "incomplete");
   });
-
-test("missing supplemented school table cannot silently use percentage arithmetic", () => {
-  const value = example("WI-owner-published-row");
-  if (value.data.housingCredits.status !== "available") throw new Error("Missing housing");
-  delete value.data.housingCredits.programs[0].params["owner-table"];
-  assert.equal(calculate(value).status, "incomplete");
-});
 
 test("missing age data cannot silently use hardcoded Minnesota ages", () => {
   const value = example("MN-family-childless-age19");

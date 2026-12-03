@@ -1,0 +1,6 @@
+Source: https://www.irs.gov/publications/p501
+Retrieved: 2026-12-02
+SHA-256 of original HTML: 154fe95c831b3e9cce3b0ab9c9669a6678f42ccd9785b47619c05eee94a66f1e
+
+A child who was born or died during the year is treated as having lived with you more than half the
+year if your home was the child’s home more than half the time the child was alive during the year.
