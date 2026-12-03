@@ -1,0 +1,239 @@
+# P6a-sa projection; see imports.json for source and selection.
+jurisdiction: US-NC
+name: North Carolina
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: nc-resident-base
+        program: nc-resident-base-v1
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a1
+          sources:
+            - p4-sa-nc-deductions
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Resident form structural parameters carried forward unchanged to 2026; no contrary enacted rule
+            located. Unindexed statutory dollars are not inflated.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          starting-income: federal-adjusted-gross-income
+          section125-treatment: exclude qualifying employee health salary reductions once through federal income wages
+          traditional401k-treatment: exclude qualifying elective deferrals once through federal income wages
+          roth401k-treatment: no deduction
+          national-inputs: Use P4-fed shared KFF premiums, federal wage/credit outputs, retirement limits and
+            deduction-election inputs; do not duplicate national constants.
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 12750
+                unit: USD/year
+                evidence: *a1
+              head-of-household:
+                status: available
+                value: 19125
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 25500
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 12750
+                unit: USD/year
+                evidence: *a1
+          personal-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a1
+          mortgage-property-tax-itemized-cap:
+            status: available
+            value: 20000
+            unit: USD/year
+            evidence: *a1
+          deduction-election: Independent NC standard/itemized election. Supported NC itemization includes qualifying
+            mortgage interest and real estate taxes with combined cap, charity and allowable medical expenses.
+            No income-tax SALT deduction.
+          child-deduction-bands-single:
+            - fields:
+                agi-above:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: &a2
+                    sources:
+                      - p4-sa-nc-child
+                    vintage: "2025"
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Resident form structural parameters carried forward unchanged to 2026; no contrary enacted rule
+                      located. Unindexed statutory dollars are not inflated.
+                per-qualifying-child:
+                  status: available
+                  value: 3000
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-above:
+                  status: available
+                  value: 20000
+                  unit: USD/year
+                  evidence: *a2
+                per-qualifying-child:
+                  status: available
+                  value: 2500
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-above:
+                  status: available
+                  value: 30000
+                  unit: USD/year
+                  evidence: *a2
+                per-qualifying-child:
+                  status: available
+                  value: 2000
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-above:
+                  status: available
+                  value: 40000
+                  unit: USD/year
+                  evidence: *a2
+                per-qualifying-child:
+                  status: available
+                  value: 1500
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-above:
+                  status: available
+                  value: 50000
+                  unit: USD/year
+                  evidence: *a2
+                per-qualifying-child:
+                  status: available
+                  value: 1000
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-above:
+                  status: available
+                  value: 60000
+                  unit: USD/year
+                  evidence: *a2
+                per-qualifying-child:
+                  status: available
+                  value: 500
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-above:
+                  status: available
+                  value: 70000
+                  unit: USD/year
+                  evidence: *a2
+                per-qualifying-child:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a2
+          child-band-income-multipliers:
+            fields:
+              single:
+                status: available
+                value: 1
+                unit: multiplier
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 1.5
+                unit: multiplier
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 2
+                unit: multiplier
+                evidence: *a2
+              married-filing-separately:
+                status: available
+                value: 1
+                unit: multiplier
+                evidence: *a2
+          child-definition: Child allowed federal IRC24 child credit, using the cited NC table, not all personal
+            dependents. Bands use greater-than lower thresholds.
+  schedule: &a3
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a3
+  federalSubtraction: *a3
+employeePayroll: *a3
+housingCredits: *a3
+localIncome:
+  status: missing
+  reason: Outside P6a-sa base fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a3
