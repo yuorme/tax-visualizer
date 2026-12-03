@@ -1,0 +1,334 @@
+# Test-only projection and declared supplements; see imports.json.
+jurisdiction: US-NC
+name: North Carolina
+year: 2026
+incomeTax:
+  base: &a1
+    status: missing
+    reason: Outside this state-credit projection
+  schedule: *a1
+  federalSubtraction: *a1
+  credits:
+    status: available
+    programs:
+      - id: nc-ordinary-wage-credit-default
+        program: nc-ordinary-wage-credit-default-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a2
+          sources:
+            - p4-sa-nc-estimates
+            - p4-sa-collection-assumptions
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: 2026 estimated-tax form has no general wage/EITC credit; assume no special qualifying credit
+            facts. Child benefit is collected as a base deduction.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          annual-amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          explanation: Ordinary wage household, no special expenditures or occupational credits; estimated zero.
+      - id: nc-dependent-care-repealed
+        program: nc-dependent-care-repealed-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a3
+          sources:
+            - p4-sa-fix-nc-care-repeal
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: &a4
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          annual-credit:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a3
+          rule: G.S.105-151.11 repealed effective2014; no2026 personal dependent-care credit to model.
+          modelled-at-launch: false
+          not-modelled-reason: Repealed statutory program, retained to distinguish verified absence from assumed zero.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: nc-historic-home-rehabilitation-credit
+        program: nc-historic-home-rehabilitation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a5
+          sources:
+            - p4-sa-fix-nc-historic
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a4
+        params:
+          expense-percent:
+            status: available
+            value: 15
+            unit: percent
+            evidence: *a5
+          minimum-expenses:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a5
+          per-parcel-credit-cap:
+            status: available
+            value: 22500
+            unit: USD/year
+            evidence: *a5
+          minimum-years-between-claims:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a5
+          expense-window-months:
+            status: available
+            value: 24
+            unit: months
+            evidence: *a5
+          refundable: false
+          rule: "Non-income-producing certified historic structure; no federal47 credit; cap22500 per discrete parcel,
+            certified rehab within24months; claims no more than once in5years, carryovers excepted.
+            §105-129.108: claim placed-in-service year, limited to tax after other credits; unused credit
+            carries9years; no double credit under3D/3H."
+          modelled-at-launch: false
+          not-modelled-reason: Historic certification and rehabilitation expenses not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+          carryforward-years:
+            status: available
+            value: 9
+            unit: years
+            evidence:
+              sources:
+                - p4-sa-fix-nc-historic-general
+              vintage: "2026"
+              basis: published
+              estimated: false
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: nc-ordinary-housing-relief-default
+      program: nc-ordinary-housing-relief-default-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a6
+        sources:
+          - p4-sa-nc-deductions
+          - p4-sa-collection-assumptions
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Adults under65 and ordinary wage household; unknown disability, veteran, local relief, asset and
+          special qualifying facts assumed ineligible conservatively. ACS owner tax numerator already reflects
+          reductions in reported bills, so do not subtract bill-level relief again.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        annual-amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a6
+        explanation: No additional ordinary-housing income-tax refund assumed. Do not treat this as verified absence
+          of every local property-relief program.
+    - id: nc-elderly-disabled-homestead-exclusion
+      program: nc-elderly-disabled-homestead-exclusion-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a7
+        sources:
+          - p4-sa-fix-nc-housing-relief
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: &a8
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        income-cap:
+          status: available
+          value: 38800
+          unit: USD/year
+          evidence: *a7
+        minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence: *a7
+        minimum-value-exclusion:
+          status: available
+          value: 25000
+          unit: USD/year
+          evidence: *a7
+        assessed-value-percent:
+          status: available
+          value: 50
+          unit: percent
+          evidence: *a7
+        rule: 65+ or totally/permanently disabled; exclusion greater of25000 or50% of assessed permanent residence
+          value.
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level relief requires assessed value, disability/veteran status and application; not
+          additional refund against ACS net tax.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+    - id: nc-disabled-veteran-homestead-exclusion
+      program: nc-disabled-veteran-homestead-exclusion-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: *a7
+      filingStatuses: *a8
+      params:
+        assessed-value-exclusion:
+          status: available
+          value: 45000
+          unit: USD/year
+          evidence: *a7
+        rule: Qualified service-connected disabled veteran or unmarried surviving spouse; no income limit.
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level relief requires assessed value, disability/veteran status and application; not
+          additional refund against ACS net tax.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+    - id: nc-property-tax-circuit-breaker-deferral
+      program: nc-property-tax-circuit-breaker-deferral-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: *a7
+      filingStatuses: *a8
+      params:
+        low-income-cap:
+          status: available
+          value: 38800
+          unit: USD/year
+          evidence: *a7
+        upper-income-cap:
+          status: available
+          value: 58200
+          unit: USD/year
+          evidence: *a7
+        lower-income-tax-percent:
+          status: available
+          value: 4
+          unit: percent
+          evidence: *a7
+        upper-income-tax-percent:
+          status: available
+          value: 5
+          unit: percent
+          evidence: *a7
+        minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence: *a7
+        ownership-years:
+          status: available
+          value: 5
+          unit: years
+          evidence: *a7
+        rule: 65+ or totally/permanently disabled and qualifying ownership/residence; defer taxes over4%/5% household
+          income, secured debt due on disqualification; deferral is not a refundable income-tax credit.
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level relief requires assessed value, disability/veteran status and application; not
+          additional refund against ACS net tax.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+localIncome:
+  status: inapplicable
+  reason: DC is one state-equivalent jurisdiction; separate county/city income components do not apply.
+  evidence:
+    sources:
+      - p4-sa-dc-income-law
+    vintage: "2026"
+    basis: published
+    estimated: false
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

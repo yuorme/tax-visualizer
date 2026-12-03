@@ -1,0 +1,28 @@
+[
+  {
+    "id": "mo-worksheet-line1-rounds-total-down-at-share-tie",
+    "jurisdiction": "US-MO",
+    "wages": [500000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 19750.4,
+    "mortgage": 70000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 30250
+    },
+    "expected": [{ "deduction": 107145, "taxableIncome": 392855 }]
+  },
+  {
+    "id": "mo-worksheet-line2-rounds-income-tax-up-at-share-tie",
+    "jurisdiction": "US-MO",
+    "wages": [500000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 19750.4,
+    "mortgage": 70000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 30249.6
+    },
+    "expected": [{ "deduction": 107145, "taxableIncome": 392855 }]
+  }
+]

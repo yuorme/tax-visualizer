@@ -1,0 +1,1062 @@
+# Test-only projection and declared supplements; see imports.json.
+jurisdiction: US-GA
+name: Georgia
+year: 2026
+incomeTax:
+  base: &a1
+    status: missing
+    reason: Outside this state-credit projection
+  schedule: *a1
+  federalSubtraction: *a1
+  credits:
+    status: available
+    programs:
+      - id: ga-low-income-credit
+        program: ga-low-income-credit-v1
+        stage: state-credit
+        effective: &a3
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a2
+          sources:
+            - p4-sa-ga-low-table
+            - p4-sa-ga-return
+          vintage: 2024/2025
+          basis: carry-forward
+          estimated: true
+          derivation: The readable 2024 published $26/$20/$14/$8/$5 table is carried forward; the 2025 instructions
+            confirm eligibility below $20,000. No indexing provision or enacted replacement located.
+        filingStatuses: &a4
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          refundable: false
+          income-base: federal-adjusted-gross-income
+          per-person-bands:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a2
+                per-person:
+                  status: available
+                  value: 26
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                from:
+                  status: available
+                  value: 6000
+                  unit: USD/year
+                  evidence: *a2
+                per-person:
+                  status: available
+                  value: 20
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                from:
+                  status: available
+                  value: 8000
+                  unit: USD/year
+                  evidence: *a2
+                per-person:
+                  status: available
+                  value: 14
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                from:
+                  status: available
+                  value: 10000
+                  unit: USD/year
+                  evidence: *a2
+                per-person:
+                  status: available
+                  value: 8
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                from:
+                  status: available
+                  value: 15000
+                  unit: USD/year
+                  evidence: *a2
+                per-person:
+                  status: available
+                  value: 5
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                from:
+                  status: available
+                  value: 20000
+                  unit: USD/year
+                  evidence: *a2
+                per-person:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a2
+          eligibility: Resident and federal AGI below ceiling; exemptions count taxpayer, spouse and dependents; cannot
+            be claimed by another taxpayer.
+      - id: ga-eligible-itemizer
+        program: ga-eligible-itemizer-v1
+        stage: state-credit
+        effective: *a3
+        evidence: &itemizer
+          sources:
+            - p6c-sa-ga-itemizer-law
+            - p4-sa-ga-return
+          vintage: "2024 onward"
+          basis: published
+          estimated: false
+        filingStatuses: *a4
+        params:
+          refundable: false
+          carryforward-allowed: false
+          per-taxpayer:
+            status: available
+            value: 300
+            unit: USD/year
+            evidence: *itemizer
+      - id: ga-dependent-care
+        program: ga-dependent-care-v1
+        stage: state-credit
+        effective: *a3
+        evidence: &a5
+          sources:
+            - p4-sa-fix-ga-care
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a4
+        params:
+          federal-credit-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a5
+          refundable: false
+          eligible-expenses-default:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-collection-assumptions
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Authorized common-case collection assumptions; see the verification note. Values are explicit
+                estimates, not verified absence of a program.
+          carryforward-allowed: false
+          modelled-at-launch: false
+          not-modelled-reason: No qualifying care-expense/provider/subsidy inputs at launch; retain statutory rules for
+            later modelling.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: ga-qualifying-child-under-six
+        program: ga-qualifying-child-under-six-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a6
+          sources:
+            - p4-sa-fix-ga-child-credit
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          per-child:
+            status: available
+            value: 250
+            unit: USD/year
+            evidence: *a6
+          age-under:
+            status: available
+            value: 6
+            unit: years
+            evidence: *a6
+          refundable: false
+          carryforward-allowed: false
+          qualifying-child: Federal IRC24(c) qualifying child under6 at year end; one claimant per child; resident
+            taxpayer; effective2026.
+          custody-months-must-exceed:
+            status: available
+            value: 6
+            unit: months
+            evidence:
+              sources:
+                - p4-sa-fix-ga-child-credit
+              vintage: "2026"
+              basis: published
+              estimated: false
+      - id: ga-qualified-caregiving-credit
+        program: ga-qualified-caregiving-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a7
+          sources:
+            - p4-sa-fix-ga-caregiving
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: &a8
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          expense-percent:
+            status: available
+            value: 10
+            unit: percent
+            evidence: *a7
+          annual-cap:
+            status: available
+            value: 150
+            unit: USD/year
+            evidence: *a7
+          minimum-family-member-age:
+            status: available
+            value: 62
+            unit: years
+            evidence: *a7
+          refundable: false
+          carryforward-allowed: false
+          rule: Family member age62+ or SSA-disabled; unrelated qualified caregiver/medical equipment; no expenses
+            already deducted or excluded.
+          modelled-at-launch: false
+          not-modelled-reason: Caregiving expenses and disability/provider facts not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: ga-foster-adoption-credit
+        program: ga-foster-adoption-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a9
+          sources:
+            - p4-sa-fix-ga-adoption
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a8
+        params:
+          first-five-years-per-child:
+            status: available
+            value: 6000
+            unit: USD/year
+            evidence: *a9
+          later-years-per-child:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a9
+          initial-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a9
+          child-age-through:
+            status: available
+            value: 18
+            unit: years
+            evidence: *a9
+          refundable: false
+          carryforward-allowed: false
+          rule: Qualified foster adoption finalized2021or later; annual credit from finalization for five years then2000
+            through year child turns18 inclusive; no duplicate child claimant.
+          modelled-at-launch: false
+          not-modelled-reason: Foster/adoption status and date not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: ga-disabled-home-credit
+        program: ga-disabled-home-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a10
+          sources:
+            - p4-sa-fix-ga-disabled-home
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a8
+        params:
+          new-home-cap:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a10
+          carryforward-years:
+            status: available
+            value: 3
+            unit: years
+            evidence: *a10
+          refundable: false
+          rule: Qualifying permanent disabled taxpayer/spouse, permit and specified no-step entrance,32-inch doors,
+            bathroom reinforcement and accessible switches; min(cost,cap,tax).
+          modelled-at-launch: false
+          not-modelled-reason: Disability certification and accessible-home expenses not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+          retrofit-per-feature-cap:
+            status: available
+            value: 125
+            unit: USD/year
+            evidence: *a10
+          retrofit-total-cap:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-fix-ga-personal-credits
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: 2025 official IND-CR201 explicitly caps combined retrofit features at500; structural rule carried
+                to2026.
+      - id: ga-national-guard-life-insurance-credit
+        program: ga-national-guard-life-insurance-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a11
+          sources:
+            - p4-sa-fix-ga-guard
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a8
+        params:
+          premium-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a11
+          active-duty-days-must-exceed:
+            status: available
+            value: 90
+            unit: count
+            evidence: *a11
+          carryforward-years:
+            status: available
+            value: 3
+            unit: years
+            evidence: *a11
+          refundable: false
+          rule: Eligible NationalGuard/AirGuard resident, consecutive qualifying active duty; min(SGLI premiums,tax);
+            claim majority-days year, equal split year includes90thday.
+          modelled-at-launch: false
+          not-modelled-reason: Guard service and SGLI premiums not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: ga-rural-health-professional-credit
+        program: ga-rural-health-professional-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a12
+          sources:
+            - p4-sa-fix-ga-rural
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a8
+        params:
+          annual-credit:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a12
+          maximum-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a12
+          statewide-cap:
+            status: available
+            value: 2000000
+            unit: USD/year
+            evidence: *a12
+          refundable: false
+          carryforward-allowed: false
+          rule: Resident/practising qualified rural dentist or physician; first-come certification,
+            new/returning-practice tests; cannot combine code207.
+          modelled-at-launch: false
+          not-modelled-reason: Profession, county and certification not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: ga-teacher-recruitment-retention-credit
+        program: ga-teacher-recruitment-retention-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a13
+          sources:
+            - p4-sa-fix-ga-teacher
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a8
+        params:
+          annual-credit:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: *a13
+          maximum-consecutive-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a13
+          refundable: false
+          rule: "Code214: DOE-designated participating teacher in statutory recruitment/retention program."
+          modelled-at-launch: false
+          not-modelled-reason: Designated teaching employment and participation not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: ga-rural-physician-legacy-credit
+        program: ga-rural-physician-legacy-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a14
+          sources:
+            - p4-sa-fix-ga-credit-inventory
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a8
+        params:
+          annual-credit:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a14
+          refundable: false
+          rule: Code207 applies to physician qualifying on or before May15,2024; code154 is the newer route and cannot
+            combine.
+          modelled-at-launch: false
+          not-modelled-reason: Preexisting rural-physician qualification not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: ga-disaster-assistance-credit
+        program: ga-disaster-assistance-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a15
+          sources:
+            - p4-sa-fix-ga-personal-credits
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: 2025 IND-CR individual-credit structural rules carried to2026; nonindexed dollars unchanged;
+            current official inventory corroborates programs.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          credit-cap:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a15
+          assistance-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a15
+          carryforward-years:
+            status: available
+            value: 3
+            unit: years
+            evidence: *a15
+          refundable: false
+          rule: "Code206: credit=min500,actualGEMA/FEMA disaster assistance,tax; approval letter required; SBA disaster
+            loans excluded."
+          modelled-at-launch: false
+          not-modelled-reason: Special expenses, occupational certification, preapproval or donation category not
+            supplied by launch household contract.
+          collection-decision: "User standing rule #425: retain official parameters even when not modelled."
+      - id: ga-foster-adoption-pre2021-credit
+        program: ga-foster-adoption-pre2021-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a16
+          sources:
+            - p4-sa-fix-ga-adoption-pre2021
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          per-child-annual-credit:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a16
+          child-age-through:
+            status: available
+            value: 18
+            unit: years
+            evidence: *a16
+          carryforward-allowed: true
+          carryforward-rule: Any unused credit carries forward until used, including after the final accrual year.
+          refundable: false
+          rule: Code208 qualified foster adoption finalized2008-2020; annual credit from finalization through year child
+            turns18 inclusive; current adoption2021+ is separate code213.
+          modelled-at-launch: false
+          not-modelled-reason: Special expenses, occupational certification, preapproval or donation category not
+            supplied by launch household contract.
+          collection-decision: "User standing rule #425: retain official parameters even when not modelled."
+      - id: ga-community-faculty-preceptor-credit
+        program: ga-community-faculty-preceptor-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a15
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          physician-first-three-rotations:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a15
+          physician-later-rotations:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a15
+          nurse-pa-first-three-rotations:
+            status: available
+            value: 375
+            unit: USD/year
+            evidence: *a15
+          nurse-pa-later-rotations:
+            status: available
+            value: 750
+            unit: USD/year
+            evidence: *a15
+          maximum-rotations:
+            status: available
+            value: 10
+            unit: count
+            evidence: *a15
+          refundable: false
+          carryforward-allowed: false
+          rule: "Code212 through2026: unpaid community faculty preceptor; fourth-tenth rotations at higher rate;
+            AHEC/AugustaUniversity certification required."
+          modelled-at-launch: false
+          not-modelled-reason: Special expenses, occupational certification, preapproval or donation category not
+            supplied by launch household contract.
+          collection-decision: "User standing rule #425: retain official parameters even when not modelled."
+      - id: ga-qualified-education-expense-credit
+        program: ga-qualified-education-expense-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a17
+          sources:
+            - p4-sa-fix-ga-household-credit-rules
+            - p4-sa-fix-ga-qee
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          contribution-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a17
+          married-separate-cap:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a17
+          single-head-cap:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: &a18
+              sources:
+                - p4-sa-fix-ga-qee-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          joint-cap:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a18
+          statewide-cap:
+            status: available
+            value: 120000000
+            unit: USD/year
+            evidence: *a17
+          carryforward-years:
+            status: available
+            value: 3
+            unit: years
+            evidence: *a17
+          refundable: false
+          rule: "Code125: min(actual eligible SSO contribution,Commissioner preapproved amount,tax), subject to
+            individual filing-status dollar limits in48-7-29.16; separate2500 explicitly published inRule.47.
+            Claim within1year; add back related federal charitable deduction.2025+3-year carryforward in
+            current DOR guidance supersedes older5-year text."
+          modelled-at-launch: false
+          not-modelled-reason: Special donation/project qualification, preapproval and cost facts are not supplied by
+            launch inputs.
+          collection-decision: "User standing rule #425: retain official parameters even if not modelled."
+      - id: ga-qualified-rural-hospital-donation-credit
+        program: ga-qualified-rural-hospital-donation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a19
+          sources:
+            - p4-sa-fix-ga-household-credit-rules
+            - p4-sa-fix-ga-rho
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          contribution-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a19
+          first-half-single-separate-cap:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a19
+          first-half-joint-cap:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a19
+          statewide-cap:
+            status: available
+            value: 100000000
+            unit: USD/year
+            evidence: *a19
+          per-hospital-cap:
+            status: available
+            value: 4000000
+            unit: USD/year
+            evidence: *a19
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a19
+          refundable: false
+          rule: "Code136: January-June filing-status limits; July-December no individual dollar ceiling beyond actual
+            contribution/preapproval/tax.2025+make contribution within180days of approval and byOct31 if
+            approved bySep30, otherwise byDec31; related federal charity addback."
+          modelled-at-launch: false
+          not-modelled-reason: Special donation/project qualification, preapproval and cost facts are not supplied by
+            launch inputs.
+          collection-decision: "User standing rule #425: retain official parameters even if not modelled."
+      - id: ga-qualified-law-enforcement-donation-credit
+        program: ga-qualified-law-enforcement-donation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a20
+          sources:
+            - p4-sa-fix-ga-2026-donation-rules
+            - p4-sa-fix-ga-qled
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          contribution-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a20
+          single-head-separate-cap:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a20
+          joint-cap:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a20
+          statewide-cap:
+            status: available
+            value: 75000000
+            unit: USD/year
+            evidence: *a20
+          per-foundation-cap:
+            status: available
+            value: 3000000
+            unit: USD/year
+            evidence: *a20
+          carryforward-years:
+            status: available
+            value: 3
+            unit: years
+            evidence: *a20
+          refundable: false
+          rule: "Code150: approved qualified local law-enforcement foundation donation,
+            min(actual,preapproval,filing-status cap,tax); no credit after2027; related charity addback."
+          modelled-at-launch: false
+          not-modelled-reason: Special donation/project qualification, preapproval and cost facts are not supplied by
+            launch inputs.
+          collection-decision: "User standing rule #425: retain official parameters even if not modelled."
+      - id: ga-qualified-foster-child-donation-credit
+        program: ga-qualified-foster-child-donation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a21
+          sources:
+            - p4-sa-fix-ga-2026-donation-rules
+            - p4-sa-fix-ga-qfcd
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          contribution-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a21
+          first-half-single-head-separate-cap:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a21
+          first-half-joint-cap:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a21
+          statewide-cap:
+            status: available
+            value: 20000000
+            unit: USD/year
+            evidence: *a21
+          carryforward-years:
+            status: available
+            value: 3
+            unit: years
+            evidence: *a21
+          refundable: false
+          rule: "Code151: approved qualified foster-child support organization; January-June dollar caps, July-December
+            no individual dollar ceiling beyond actual/preapproval/tax; no double federal charity
+            deduction;2025+carryforward3years."
+          modelled-at-launch: false
+          not-modelled-reason: Special donation/project qualification, preapproval and cost facts are not supplied by
+            launch inputs.
+          collection-decision: "User standing rule #425: retain official parameters even if not modelled."
+      - id: ga-qualified-education-donation-credit
+        program: ga-qualified-education-donation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a22
+          sources:
+            - p4-sa-fix-ga-household-credit-rules
+            - p4-sa-fix-ga-qed
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          contribution-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a22
+          single-head-separate-cap:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a22
+          joint-cap:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a22
+          carryforward-years:
+            status: available
+            value: 3
+            unit: years
+            evidence: *a22
+          refundable: false
+          rule: Code140 PEACH/PublicEducationInnovationFund donation; min(actual,preapproval,filing-status cap,tax);
+            current DOR2025+carryforward3years; related federal charity addback.
+          modelled-at-launch: false
+          not-modelled-reason: Special donation/project qualification, preapproval and cost facts are not supplied by
+            launch inputs.
+          collection-decision: "User standing rule #425: retain official parameters even if not modelled."
+      - id: ga-historic-home-rehabilitation-credit
+        program: ga-historic-home-rehabilitation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a23
+          sources:
+            - p4-sa-fix-ga-household-credit-rules
+            - p4-sa-fix-ga-historic
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          qualified-cost-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence: *a23
+          target-area-additional-percent:
+            status: available
+            value: 5
+            unit: percent
+            evidence: *a23
+          credit-cap-per-window:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a23
+          window-months:
+            status: available
+            value: 120
+            unit: months
+            evidence: *a23
+          statewide-home-cap:
+            status: available
+            value: 5000000
+            unit: USD/year
+            evidence: *a23
+          carryforward-years:
+            status: available
+            value: 10
+            unit: years
+            evidence: *a23
+          refundable: false
+          rule: Code152 certified historic home placed in service2023-2029; DCA certification and DOR preapproval; no
+            credit for homes completed2030+; projects/transfer rules inRule.56.
+          modelled-at-launch: false
+          not-modelled-reason: Special donation/project qualification, preapproval and cost facts are not supplied by
+            launch inputs.
+          collection-decision: "User standing rule #425: retain official parameters even if not modelled."
+      - id: ga-land-conservation-credit
+        program: ga-land-conservation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a24
+          sources:
+            - p4-sa-fix-ga-land
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          donation-value-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence: *a24
+          individual-credit-cap:
+            status: available
+            value: 250000
+            unit: USD/year
+            evidence: *a24
+          statewide-cap:
+            status: available
+            value: 4000000
+            unit: USD/year
+            evidence: *a24
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a24
+          refundable: false
+          rule: Code124 qualified conservation property/easement gift, net of consideration; DNR certification,
+            state-property determination and appraisal; no golf/density exactions;
+            taxable2025+carryforward5years; DNR cannot accept new applications afterDec31,2026; federal
+            charity addback.
+          modelled-at-launch: false
+          not-modelled-reason: Special donation/project qualification, preapproval and cost facts are not supplied by
+            launch inputs.
+          collection-decision: "User standing rule #425: retain official parameters even if not modelled."
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: ga-ordinary-housing-relief-default
+      program: ga-ordinary-housing-relief-default-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a25
+        sources:
+          - p4-sa-ga-return
+          - p4-sa-collection-assumptions
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Adults under65 and ordinary wage household; unknown disability, veteran, local relief, asset and
+          special qualifying facts assumed ineligible conservatively. ACS owner tax numerator already reflects
+          reductions in reported bills, so do not subtract bill-level relief again.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        annual-amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a25
+        explanation: No additional ordinary-housing income-tax refund assumed. Do not treat this as verified absence
+          of every local property-relief program.
+localIncome:
+  status: inapplicable
+  reason: DC is one state-equivalent jurisdiction; separate county/city income components do not apply.
+  evidence:
+    sources:
+      - p4-sa-dc-income-law
+    vintage: "2026"
+    basis: published
+    estimated: false
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture
