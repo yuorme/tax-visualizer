@@ -1,13 +1,14 @@
 import type { CreditInput, CreditRegistry } from "../../types.ts";
 import { housingCredits } from "./housing.ts";
 import { incomeCredits } from "./income.ts";
+import { vermontCredits } from "./vermont.ts";
 
 export { newJerseyPropertyCredit } from "./housing.ts";
 
 /** NY pilot formulas are registered separately. */
-export const credits: CreditRegistry = { ...incomeCredits, ...housingCredits };
+export const credits: CreditRegistry = { ...incomeCredits, ...housingCredits, ...vermontCredits };
 
-/** NH town-specific owner relief and an unelected eligible NJ base report explicit coverage gaps. */
+/** NH and VT owner relief require town facts for potentially eligible homeowners. */
 export const jurisdictions: readonly CreditInput["data"]["jurisdiction"][] = [
   "US-CT",
   "US-MA",
@@ -16,4 +17,5 @@ export const jurisdictions: readonly CreditInput["data"]["jurisdiction"][] = [
   "US-NJ",
   "US-PA",
   "US-RI",
+  "US-VT",
 ];

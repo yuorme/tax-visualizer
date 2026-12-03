@@ -1,0 +1,658 @@
+{
+  "vt-child-credit": [
+    {
+      "id": "child-full",
+      "income": 125000,
+      "childAges": [6],
+      "credit": 1000
+    },
+    {
+      "id": "child-step",
+      "income": 125001,
+      "childAges": [6],
+      "credit": 980
+    },
+    {
+      "id": "child-step-end",
+      "income": 126000,
+      "childAges": [6],
+      "credit": 980
+    },
+    {
+      "id": "child-step-next",
+      "income": 126001,
+      "childAges": [6],
+      "credit": 960
+    },
+    {
+      "id": "child-two",
+      "income": 125001,
+      "childAges": [3, 6],
+      "credit": 1960
+    },
+    {
+      "id": "child-age7",
+      "income": 20000,
+      "childAges": [7],
+      "credit": 0
+    },
+    {
+      "id": "child-end",
+      "income": 174001,
+      "childAges": [6],
+      "credit": 0
+    },
+    {
+      "id": "child-itin",
+      "income": 20000,
+      "childAges": [6],
+      "eligibleSsn": false,
+      "credit": 1000
+    },
+    {
+      "id": "child-residence6",
+      "income": 20000,
+      "childAges": [6],
+      "childMonths": [6],
+      "credit": 0
+    },
+    {
+      "id": "child-not-qualified",
+      "income": 20000,
+      "childAges": [6],
+      "childrenQualify": false,
+      "credit": 0
+    },
+    {
+      "id": "october-newborn",
+      "income": 20000,
+      "childAges": [0],
+      "childMonths": [3],
+      "credit": 1000
+    },
+    {
+      "id": "autumn-foster-placement",
+      "income": 20000,
+      "childAges": [4],
+      "childMonths": [3],
+      "dependentRelationships": ["foster-child"],
+      "credit": 1000
+    },
+    {
+      "id": "short-foster-placement-without-residence-attestation",
+      "income": 20000,
+      "childAges": [4],
+      "childMonths": [3],
+      "dependentRelationships": ["foster-child"],
+      "childEligibleSsns": [false],
+      "childrenQualify": false,
+      "childOtherDependents": [true],
+      "credit": 0
+    },
+    {
+      "id": "itin-child-on-other-dependent-line",
+      "income": 20000,
+      "childAges": [4],
+      "childEligibleSsns": [false],
+      "childrenQualify": false,
+      "childOtherDependents": [true],
+      "credit": 1000
+    },
+    {
+      "id": "itin-parent-ssn-child",
+      "income": 20000,
+      "childAges": [4],
+      "eligibleSsn": false,
+      "childEligibleSsns": [true],
+      "childrenQualify": false,
+      "childOtherDependents": [true],
+      "credit": 1000
+    },
+    {
+      "id": "unrelated-itin-dependent",
+      "income": 20000,
+      "childAges": [3],
+      "childEligibleSsns": [false],
+      "childrenQualify": false,
+      "childOtherDependents": [true],
+      "dependentRelationships": ["other"],
+      "credit": 0
+    },
+    {
+      "id": "child-at-last-positive-step",
+      "income": 174000,
+      "childAges": [6],
+      "childMonths": [7],
+      "stateAgi": 20000,
+      "credit": 20
+    },
+    {
+      "id": "joint-phaseout",
+      "income": 126001,
+      "status": "married-filing-jointly",
+      "wages": [63000, 63001],
+      "childAges": [4],
+      "credit": 960
+    }
+  ],
+  "vt-earned-income": [
+    {
+      "id": "eitc-children",
+      "income": 20000,
+      "federalEitc": 1000,
+      "childAges": [8],
+      "credit": 380
+    },
+    {
+      "id": "eitc-childless",
+      "income": 10000,
+      "federalEitc": 664,
+      "credit": 664
+    },
+    {
+      "id": "eitc-childless-with-claimed-adult-dependent",
+      "income": 10000,
+      "federalEitc": 664,
+      "childAges": [20],
+      "childrenQualify": false,
+      "childOtherDependents": [true],
+      "credit": 664
+    },
+    {
+      "id": "eitc-itin",
+      "income": 20000,
+      "eligibleSsn": false,
+      "childAges": [8],
+      "credit": 1682
+    },
+    {
+      "id": "eitc-child-only-itin",
+      "income": 20000,
+      "childEligibleSsns": [false],
+      "childAges": [8],
+      "credit": 1682
+    },
+    {
+      "id": "eitc-childless-underage",
+      "income": 10000,
+      "adultAge": 18,
+      "eligibleSsn": false,
+      "credit": 0
+    },
+    {
+      "id": "eitc-round-half",
+      "income": 20000,
+      "childAges": [8],
+      "federalEitc": 75,
+      "credit": 29
+    }
+  ],
+  "vt-general-charitable-credit": [
+    {
+      "id": "charity-0",
+      "income": 20000,
+      "charity": 0,
+      "credit": 0
+    },
+    {
+      "id": "charity-1000",
+      "income": 20000,
+      "charity": 1000,
+      "credit": 45
+    },
+    {
+      "id": "charity-20000",
+      "income": 20000,
+      "charity": 20000,
+      "credit": 595
+    },
+    {
+      "id": "charity-25000",
+      "income": 20000,
+      "charity": 25000,
+      "credit": 595
+    },
+    {
+      "id": "charity-liability-cap",
+      "income": 20000,
+      "charity": 1000,
+      "tax": 10,
+      "credit": 10
+    },
+    {
+      "id": "charity-just-below-rounding-tie",
+      "income": 20000,
+      "charity": 109,
+      "credit": 0
+    },
+    {
+      "id": "charity-half-dollar-rounds-up",
+      "income": 20000,
+      "charity": 110,
+      "credit": 1
+    },
+    {
+      "id": "charity-below-floor",
+      "income": 20000,
+      "charity": 99,
+      "credit": 0
+    },
+    {
+      "id": "charity-state-cap",
+      "income": 50000,
+      "charity": 30000,
+      "tax": 1500,
+      "credit": 1000
+    },
+    {
+      "id": "joint-state-cap",
+      "income": 50000,
+      "charity": 30000,
+      "tax": 1500,
+      "wages": [15000, 35000],
+      "status": "married-filing-jointly",
+      "credit": 1000
+    },
+    {
+      "id": "spouse-earns-all-liability-limited",
+      "income": 20000,
+      "charity": 20000,
+      "tax": 175,
+      "wages": [0, 20000],
+      "status": "married-filing-jointly",
+      "entitlement": 595,
+      "credit": 175
+    },
+    {
+      "id": "charity-itemized",
+      "income": 20000,
+      "charity": 20000,
+      "federalElection": "itemized-income-tax",
+      "stateAgi": 40000,
+      "credit": 595
+    }
+  ],
+  "vt-owner-property-credit": [
+    {
+      "id": "owner-net-bill",
+      "income": 20000,
+      "ownerTax": 2000,
+      "credit": 0
+    },
+    {
+      "id": "owner-109101-wages",
+      "income": 109101,
+      "ownerTax": 2000,
+      "reliefIncluded": false,
+      "gap": "vt-owner-property-credit"
+    },
+    {
+      "id": "owner-renter",
+      "income": 20000,
+      "tenure": "renter",
+      "credit": 0
+    },
+    {
+      "id": "owner-zero-bill",
+      "income": 109101,
+      "ownerTax": 0,
+      "reliefIncluded": false,
+      "credit": 0
+    },
+    {
+      "id": "owner-inclusive-limit",
+      "income": 118138,
+      "ownerTax": 2000,
+      "reliefIncluded": false,
+      "gap": "vt-owner-property-credit"
+    },
+    {
+      "id": "owner-above-limit",
+      "income": 118139,
+      "ownerTax": 2000,
+      "reliefIncluded": false,
+      "credit": 0
+    },
+    {
+      "id": "owner-joint-income",
+      "income": 118139,
+      "ownerTax": 2000,
+      "reliefIncluded": false,
+      "wages": [55000, 63139],
+      "status": "married-filing-jointly",
+      "credit": 0
+    },
+    {
+      "id": "owner-joint-at-limit",
+      "income": 118138,
+      "ownerTax": 2000,
+      "reliefIncluded": false,
+      "wages": [55000, 63138],
+      "status": "married-filing-jointly",
+      "gap": "vt-owner-property-credit"
+    },
+    {
+      "id": "owner-deferred-payroll",
+      "income": 118139,
+      "ownerTax": 2000,
+      "reliefIncluded": false,
+      "wages": [128139],
+      "traditional401k": 10000,
+      "credit": 0
+    },
+    {
+      "id": "owner-section125",
+      "income": 118138,
+      "ownerTax": 2000,
+      "reliefIncluded": false,
+      "wages": [123138],
+      "premium": 5000,
+      "gap": "vt-owner-property-credit"
+    }
+  ],
+  "vt-renter-credit": [
+    {
+      "id": "renter-full-single",
+      "income": 10000,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "credit": 1871.139409272752
+    },
+    {
+      "id": "renter-full-joint",
+      "income": 10000,
+      "status": "married-filing-jointly",
+      "tenure": "renter",
+      "annualRent": 12000,
+      "credit": 2341.4813910523794
+    },
+    {
+      "id": "renter-six-month",
+      "income": 10000,
+      "tenure": "renter",
+      "annualRent": 6000,
+      "months": 6,
+      "credit": 935.569704636376
+    },
+    {
+      "id": "renter-five-month",
+      "income": 10000,
+      "tenure": "renter",
+      "annualRent": 5000,
+      "months": 5,
+      "credit": 0
+    },
+    {
+      "id": "renter-zero-paid",
+      "income": 10000,
+      "tenure": "renter",
+      "credit": 0
+    },
+    {
+      "id": "renter-high-income",
+      "income": 200000,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "credit": 0
+    },
+    {
+      "id": "renter-subsidized",
+      "income": 10000,
+      "tenure": "renter",
+      "annualRent": 6000,
+      "months": 6,
+      "subsidy": "subsidized",
+      "credit": 750
+    },
+    {
+      "id": "subsidized-renter-with-unclaimed-co-resident",
+      "income": 10000,
+      "tenure": "renter",
+      "subsidy": "subsidized",
+      "annualRent": 6000,
+      "months": 6,
+      "childAges": [21],
+      "childrenQualify": false,
+      "credit": 375
+    },
+    {
+      "id": "renter-with-other-dependent-exemption",
+      "income": 10000,
+      "status": "single",
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [17],
+      "childrenQualify": false,
+      "childOtherDependents": [true],
+      "credit": 2341.4813910523794
+    },
+    {
+      "id": "renter-subsidized-cap",
+      "income": 10000,
+      "tenure": "renter",
+      "annualRent": 30000,
+      "subsidy": "subsidized",
+      "credit": 3250
+    },
+    {
+      "id": "renter-independent-30000-1",
+      "income": 30000,
+      "status": "single",
+      "childAges": [],
+      "tenure": "renter",
+      "annualRent": 12000,
+      "credit": 1452.156918019905
+    },
+    {
+      "id": "renter-independent-50000-1",
+      "income": 50000,
+      "status": "single",
+      "childAges": [],
+      "tenure": "renter",
+      "annualRent": 12000,
+      "credit": 162.60104080880834
+    },
+    {
+      "id": "renter-independent-60000-2",
+      "income": 60000,
+      "status": "married-filing-jointly",
+      "childAges": [],
+      "tenure": "renter",
+      "annualRent": 12000,
+      "credit": 117.43813443634497
+    },
+    {
+      "id": "renter-independent-59090-1",
+      "income": 59090,
+      "status": "single",
+      "childAges": [],
+      "tenure": "renter",
+      "annualRent": 12000,
+      "credit": 0
+    },
+    {
+      "id": "renter-independent-20000-8",
+      "income": 20000,
+      "status": "married-filing-jointly",
+      "childAges": [8, 8, 8, 8, 8, 8],
+      "tenure": "renter",
+      "annualRent": 12000,
+      "credit": 3006.632025569949
+    },
+    {
+      "id": "subsidy-59090-above-all-counties",
+      "income": 59090,
+      "tenure": "renter",
+      "annualRent": 6000,
+      "subsidy": "subsidized",
+      "credit": 0
+    },
+    {
+      "id": "weighted-40000",
+      "income": 40000,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [],
+      "stateAgi": 20000,
+      "credit": 777.4848044769084
+    },
+    {
+      "id": "weighted-60000-size-3",
+      "income": 60000,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [10, 10],
+      "credit": 536.8420014324143
+    },
+    {
+      "id": "weighted-60000-size-4",
+      "income": 60000,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [10, 10, 10],
+      "credit": 1129.5902912077206
+    },
+    {
+      "id": "weighted-60000-size-5",
+      "income": 60000,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [10, 10, 10, 10],
+      "credit": 1565.2668643834688
+    },
+    {
+      "id": "weighted-60000-size-6",
+      "income": 60000,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [10, 10, 10, 10, 10],
+      "credit": 2005.8031111110126
+    },
+    {
+      "id": "weighted-60000-size-7",
+      "income": 60000,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [10, 10, 10, 10, 10, 10],
+      "credit": 2424.442277431361
+    },
+    {
+      "id": "weighted-60000-size-8",
+      "income": 60000,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [10, 10, 10, 10, 10, 10, 10],
+      "credit": 2755.862193355512
+    },
+    {
+      "id": "weighted-60000-size-9-uses-last-income-column",
+      "income": 60000,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [10, 10, 10, 10, 10, 10, 10, 10],
+      "credit": 2755.862193355512
+    },
+    {
+      "id": "chittenden-full",
+      "income": 33700,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [10, 10],
+      "county": "Chittenden",
+      "credit": 3250
+    },
+    {
+      "id": "chittenden-partial",
+      "income": 53348,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [10, 10],
+      "county": "Chittenden",
+      "credit": 2058.697607838147
+    },
+    {
+      "id": "chittenden-six-exemptions-four-bedroom-rent",
+      "income": 60925,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [6, 8, 10, 12, 14],
+      "county": "Chittenden",
+      "credit": 2833
+    },
+    {
+      "id": "essex-ten-exemptions-eight-person-limit",
+      "income": 69390,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [2, 3, 5, 7, 9, 10, 12, 14, 16],
+      "county": "Essex",
+      "credit": 1476
+    },
+    {
+      "id": "chittenden-six-months",
+      "income": 33700,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [10, 10],
+      "months": 6,
+      "county": "Chittenden",
+      "credit": 1625
+    },
+    {
+      "id": "subsidized-at-last-ceiling",
+      "income": 56745,
+      "tenure": "renter",
+      "annualRent": 6000,
+      "childAges": [],
+      "subsidy": "subsidized",
+      "credit": 196.74814593050942
+    },
+    {
+      "id": "subsidized-above-last-ceiling",
+      "income": 56746,
+      "tenure": "renter",
+      "annualRent": 6000,
+      "childAges": [],
+      "subsidy": "subsidized",
+      "credit": 0
+    },
+    {
+      "id": "unknown-ordinary-tenancy",
+      "income": 10000,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [],
+      "subsidy": "unknown",
+      "credit": 1871.139409272752
+    },
+    {
+      "id": "subsidized-gross-rent-proxy",
+      "income": 10000,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [],
+      "rentBasis": "acs-gross-rent-proxy",
+      "subsidy": "subsidized",
+      "gap": "jurisdictionInputs.annualQualifyingRent"
+    },
+    {
+      "id": "shared-with-unclaimed-resident",
+      "income": 10000,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [21],
+      "childrenQualify": false,
+      "credit": 935.569704636376
+    },
+    {
+      "id": "absent-nondependent",
+      "income": 10000,
+      "tenure": "renter",
+      "annualRent": 12000,
+      "childAges": [21],
+      "childMonths": [0],
+      "childrenQualify": false,
+      "credit": 1871.139409272752
+    }
+  ]
+}
