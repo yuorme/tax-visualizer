@@ -51,9 +51,9 @@ Following #423's scope and the brief's common-case instruction:
   a resident child need not earn a dependent exemption, while a resident sibling must be a dependent.
   Round 5 restores the ordinary applicant assumptions: the sole adult is unmarried or legally separated,
   is not a surviving spouse, and paid over half the cost of the shared home. Dependent children qualify
-  whether married or unmarried. Round 6 narrows an unclaimed child's ordinary unmarried/other-parent attestation
-  to that child's own EITC qualifying-child flag on the eligible head application. Another person's federal
-  qualification cannot establish the child's circumstances. Supplied Alabama relationship/residence facts still
+  whether married or unmarried. Assume an ordinary minor child is unmarried. For an unclaimed adult child,
+  the ordinary unmarried/other-parent attestation needs that child's own EITC flag on the eligible head
+  application. Another person's federal qualification cannot establish it. Alabama relationship/residence facts still
   decide qualification. An applicant without supplied people retains the common-case head attestation,
   without an extra dependent exemption. Ordinary federal-single elections retain single filing, except that
   a resident nondependent child may establish state-only eligibility and reports an unsettled-fact gap.
@@ -691,6 +691,51 @@ fields, and 34 gaps. The shared P6b mixed-dependent schedule handoff above still
 [ms-r10]: https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80100251%202.pdf#page=6
 [ms-faq-r10]: https://www.dor.ms.gov/individual/individual-income-tax-frequently-asked-questions
 [form1040-r10]: https://www.irs.gov/pub/irs-pdf/i1040gi.pdf#page=15
+
+## Issue 512. Mississippi custodial releases and Alabama minor children
+
+**Mississippi.** For a married taxpayer to be considered unmarried federally, the child must meet the
+dependency test or qualify for the custodial-parent release exception. A biological or adoptive parent can
+release a claim. An EITC-only stepchild or foster child cannot establish this route for an unadopted
+stepparent or foster parent. With the full-year dependent parent and the ordinary household assumptions,
+the filer qualifies for state Head of Family. At $50,000 wages, the standard deduction is $3,400, the
+personal exemption is $8,000 and one dependent adds $1,500. Taxable income is
+$50,000 − $3,400 − ($8,000 + $1,500) = **$37,100**. This corrects the existing seven-month stepchild golden
+and supplies the expectation for the foster-child test. [IRS Pub. 501, considered unmarried and custodial
+parents][irs-r10] and [MS Form 80-100, pp. 5–7][ms-r10].
+
+The new control changes only the stepchild relationship to a biological or adopted child. Seven months and the
+child's EITC flag allow a possible released claim. A spouse who moved out in June could satisfy the federal test.
+Mississippi requires the spouses to have lived apart all year. Eligibility for the $37,100 head result therefore
+depends on missing marital and separation facts. [IRS Pub. 501][irs-r10] and [MS Form 80-100, line 4][ms-r10].
+
+**Alabama.** Test 2 accepts an unmarried child, stepchild or descendant who shared the home for more than
+six months. The project assumes that ordinary minor children are unmarried. Alabama sets majority at age 19.
+A federal head who maintains the home therefore qualifies through an unclaimed 18-year-old child resident for
+seven months. The foster child is excluded. Neither child adds a dependent exemption. At $26,000 the first
+standard deduction reduction gives $5,200 − $135 = $5,065. Subtracting the $3,000 personal exemption leaves
+$26,000 − $5,065 − $3,000 = **$17,935**. [ALDOR filing statuses][al-status-512],
+[Ala. Code § 26-1-1(a), quoted by DHR][al-age-512], [2026 deduction table][al-table-512] and
+[Form 40, line 13][al-form-512].
+
+At age 19, the same unclaimed child's marital status and possible other-parent claim determine eligibility.
+If the child qualifies, taxable income is $17,935. Otherwise the Single deduction is $3,000 − $25 = $2,975,
+and taxable income is $26,000 − $2,975 − $1,500 = **$21,525**. A federal Single filer with the resident minor
+also needs the taxpayer's own eligibility and home-upkeep facts to choose between those amounts. In the
+relationship test, six months falls short for every child. At seven months a ten-year-old child, stepchild
+or descendant gives $17,935. An unclaimed sibling or foster child leaves $21,525.
+[ALDOR filing statuses][al-status-512], [2026 deduction table][al-table-512] and [Form 40, line 13][al-form-512].
+
+**Golden audit and mutations.** Against `0c33eb62`, all 205 prior inputs are preserved. One Mississippi gap
+becomes four status/dollar assertions. Mississippi adds one separation gap. Alabama adds four status/dollar
+assertions in one case and two eligibility gaps. Removing the Mississippi release relationship check failed the
+stepchild golden and the foster-child test. Removing the Alabama minor-unmarried assumption failed the age-18
+golden, the federal Single gap-reason control and the relationship/residence test.
+
+[al-age-512]: https://dhr.alabama.gov/wp-content/uploads/2026/01/OHC-02-Placement-of-Children-.pdf#page=62
+[al-status-512]: https://www.revenue.alabama.gov/individual-corporate/filing-statuses-for-individual-tax-returns/
+[al-table-512]: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/whbooklet_0126.pdf#page=9
+[al-form-512]: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf#page=6
 
 ## Golden scope, mapping and validation
 

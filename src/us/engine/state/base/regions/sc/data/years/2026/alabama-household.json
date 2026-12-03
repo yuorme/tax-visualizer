@@ -1,0 +1,7 @@
+{
+  "ageOfMajority": {
+    "value": 19,
+    "unit": "years",
+    "sources": ["https://dhr.alabama.gov/wp-content/uploads/2026/01/OHC-02-Placement-of-Children-.pdf#page=62"]
+  }
+}
