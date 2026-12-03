@@ -12,6 +12,8 @@ import {
 } from "./shared.ts";
 import type { CreditRegistry } from "./types.ts";
 
+const monthsPerYear = 12;
+
 export const newYorkCredits: CreditRegistry = {
   "ny-household": {
     order: 10,
@@ -51,7 +53,12 @@ export const newYorkCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
       const children = input.filingUnit.dependents.filter(
-        child => child.childTaxCreditQualifyingChild && child.age < number(params, "child-age-under", "years"),
+        child =>
+          child.childTaxCreditQualifyingChild &&
+          child.age < number(params, "child-age-under", "years") &&
+          // A released federal CTC claim does not establish NY residence. For a newborn the
+          // EITC qualifying-child fact attests to residence for more than half the time alive.
+          (child.monthsInHome > monthsPerYear / 2 || (child.age === 0 && child.eitcQualifyingChild)),
       );
       const full = children.reduce(
         (sum, child) =>

@@ -22,7 +22,8 @@ when the IRS table allowance exceeds modeled spending. [IRS Schedule A, line 5a]
 For each deduction pair, P5 supplies provisional return lines before income-tax SALT. P6d supplies zero federal
 subtraction. P6a enumerates legal state return groups. P6b calculates each unit's schedule and P6c binds those
 units and shared federal data before reconciling credits. Estimated income tax paid is the positive part of that
-group's signed state liability plus its county and city income tax. A state refund creates no state payment.
+group's signed state liability plus its county and city income tax. For federal income-tax itemization, each pilot
+candidate also counts the mandatory CA SDI or NY family-leave and disability contributions paid through payroll.
 P8a uses effective percentages of household gross wages, so the local amounts are identical in both passes.
 P5 consumes the fixed payment. P6d uses the final federal lines. P6a–c check final state elections with the
 same year's federal data and the uncapped elected payment. An election with a legal preliminary route keeps its
@@ -81,14 +82,15 @@ The selected return uses column A, the first route in worksheet order. [Workshee
 **New York, independent elections.** At $100,000, $5,000 cash gifts clear a $500 federal floor. Add $20,000
 mortgage interest and $1,000 property tax. NY removes the line 5 income payment, leaving a $25,500 state deduction
 in both passes. Tax on $74,500 is $586 + 5.4% × ($74,500 − $13,900), rounded to $3,858. City income tax at 1%
-is $1,000. The fixed $4,858 payment gives $69,642 federally taxable, in the $69,625 midpoint band.
-Federal tax is $10,030 and the score is **$14,888**. NY standard deducts $8,000 and taxes $92,000 at
-$4,191 + 5.9% × ($92,000 − $80,650), rounded to $4,861. Its $5,861 payment lowers federal tax to $9,810
-($68,625 midpoint), but raises the combined score to $15,671. [NY estimated-payment schedules][ny] · [IT-196][p6a]
+is $1,000. Including $411.91 paid leave and $31.20 disability gives a $5,301.11 payment and $69,198.89 federally
+taxable. Federal tax is $9,931 and the score is **$14,789**. NY standard deducts $8,000 and taxes $92,000 at
+$4,191 + 5.9% × ($92,000 − $80,650), rounded to $4,861. Its $6,304.11 payment leaves $68,195.89 federally
+taxable. Federal tax falls to $9,711 but the combined score rises to $15,572.
+[NY schedules][ny] · [IRS table][pilot-1040]
 
 At the same wages with $10,000 gifts alone and zero local tax, NY deducts $9,500 and taxes $90,500 at
 $4,191 + 5.9% × $9,850 = $4,772 rounded. Federal standard plus the $1,000 nonitemizer gift allowance exceeds
-$9,500 + $4,772. Taxable income is $82,900, the midpoint is $82,925, and federal tax is
+$9,500 + $4,772 + $443.11. Taxable income is $82,900, the midpoint is $82,925, and federal tax is
 round($5,800 + 22% × $32,525) = $12,956. The score is $17,728. Both NY gift cases need federal data in both passes.
 
 **Massachusetts.** The federal itemizer earns $150,000, gives $8,000 and pays $18,000 mortgage interest and
@@ -280,7 +282,8 @@ The two scenarios in [households.json][pilot-households] each run once through `
 They use the whole pilot columns pinned at `d91273f` and the sourced IT-213 and IT-214 credit supplements from P6c.
 CA and NY record a verified zero federal income tax subtraction. P6d now returns zero for that program before reading
 federal credit details. The preliminary pass always disables the subtraction. Missing final inventory preserves the
-collector's reason. [Pilot data manifest][pilot-inputs] · [NY credit supplements][p6c]
+collector's reason. A CA program ending November 30 still gives preliminary zero. The final pass reports the
+partial-year gap and leaves yearly tax null. [Pilot data manifest][pilot-inputs] · [NY credit supplements][p6c]
 
 ### New York owner
 
@@ -290,18 +293,24 @@ NY paid leave is the smaller of 0.432% × $101,000 and $411.91. Disability is 52
 equal-week assumption. TX has zero employee state payroll. The $1,000 premium is reported separately.
 [IRS Publication 15][pilot-fica] · [State payroll sources and wage bases][pilot-payroll]
 
+Under the state-plan assumption, Schedule A line 5a includes mandatory contributions to the CA and NY disability
+funds and to NY paid family leave. Revenue Ruling 2025-4 treats employee payments into a state PFML fund as state
+income tax under §164(a)(3). Each federal income-tax itemizer includes the applicable P7 amounts in its fixed payment.
+The yearly ledger charges payroll once. [Schedule A instructions, line 5a][schedule-a] · [Rev. Rul. 2025-4][pilot-pfml]
+· [FTB 5130, p. 43][pilot-ca-manual]
+
 - **NY.** IT-196 retains the $18,000 mortgage interest and $4,000 actual property bill. Tax on $78,000 is
   round($586 + 5.4% × ($78,000 − $13,900)) = $4,047. Entered city tax is 1% × $101,000 = $1,010.
-  The fixed $5,057 income payment beats the $1,708 sales allowance. Federal taxable income is
-  $100,000 − $22,000 − $5,057 = $72,943. The single IRS row starting at $72,900 gives $10,756.
-  **Itemizing on both returns costs $15,813.** Taking NY's $8,000 standard deduction instead gives
-  round($4,191 + 5.9% × ($92,000 − $80,650)) = $4,861. The $5,871 payment leaves $72,129 federally taxable,
-  reducing federal tax to $10,580. This saves $176 federally but costs $814 more at state level, or **$16,451**
+  Line 5a is $4,047 + $1,010 + $411.91 + $31.20 = $5,500.11. Federal taxable income is
+  $100,000 − $22,000 − $5,500.11 = $72,499.89. The single IRS row starting at $72,450 gives $10,657.
+  **Itemizing on both returns costs $15,714.** Taking NY's $8,000 standard deduction instead gives
+  round($4,191 + 5.9% × ($92,000 − $80,650)) = $4,861. The $6,314.11 payment leaves $71,685.89 federally taxable,
+  reducing federal tax to $10,481. This saves $176 federally but costs $814 more at state level, or **$16,352**
   combined. [IT-196 instructions][pilot-it196] · [IT-2105-I p. 10][ny] · [Draft IRS tax table][pilot-1040]
 - **CA.** The ACS estimate on the same home is $400,000 × 54,829,879,700 / 7,787,652,183,800 = $2,816.246972.
   The state itemizes $18,000 + $2,816, leaving $79,184. The single FTB row gives $3,683 before the $158 personal
-  exemption credit, or $3,525 due. This exceeds $1,798 of sales tax. The federal income-tax election leaves
-  $100,000 − $18,000 − $2,816.246972 − $3,525 = $75,658.753028. Federal tax is $11,361 and the score is $14,886.
+  exemption credit, or $3,525 due. Adding SDI gives $4,825 on line 5a, above the $1,798 sales allowance.
+  $100,000 − $18,000 − $2,816.246972 − $4,825 = $74,358.753028. Federal tax is $11,075 and the score is $14,600.
   [2026 FTB table][pilot-ca-table] · [FTB 5130, pp. 15 and 26][pilot-ca-manual] · [Draft IRS tax table][pilot-1040]
 - **TX.** The owner bill is $400,000 × 36,455,740,200 / 2,927,719,252,700 = $4,980.769951.
   State and local income tax are zero. Schedule A sales tax of $1,640 brings the deduction to
@@ -318,8 +327,11 @@ Federal fuel is $62.58. State fuel is $219.51, $68.02 and $82.23 respectively.
 [ACS, sales, conversions and fuel sources][p8a]
 
 Adding the income score, $7,650 FICA, state payroll, sales, property and both fuel charges gives yearly tax of
-**$28,732.34 in CA, $25,696.37 in TX and $29,758.92 in NY**. Calculations retain unrounded housing and fuel
-estimates until display.
+**$28,446.34 in CA, $25,696.37 in TX and $29,659.92 in NY**. The 2026 draft Form 1040 instructions permit
+retaining cents. The pilot does so for computed federal payments and taxable income. The IRS also permits rounding
+all federal return and schedule amounts to whole dollars, summing cents before rounding each line. Under that option
+NY line 5a becomes $5,500 and taxable income becomes $72,500. The next IRS row charges $10,668, adding $11 to both
+the income score ($15,725) and the yearly ledger ($29,670.92). [Form 1040 rounding and tax table][pilot-1040]
 
 ### Texas renting family
 
@@ -348,9 +360,17 @@ for the owner and the IT-213 numeric child-age bound for the family. Separate te
 require the specific gap, a null yearly total and exclusion from ranking. Sales, payroll, property, local and fuel
 still contribute to known subtotals of $14,955.92 and $10,504.66. [P6c credit data provenance][p6c]
 
+**Released dependency claim.** Keep the eight-year-old's federal Form 8332 eligibility, with one month in the
+filing parent's home. The $2,200 federal child credit still leaves $4,843 federal income tax. NY Tax Law
+§606(c-1)(1-a)(D)(ii) requires a shared principal home for more than half the taxable year. One month gives a
+$0 state child credit, restoring $3,877 state tax and **$19,224.66** yearly. Six months also gives $0, seven months
+gives $500. For a December newborn, the EITC qualifying-child flag attests to sharing the home for more than half
+the time alive. The $1,000 NY credit gives $18,224.66 yearly. The birth-year treatment follows §607(a)'s federal
+meaning for comparable terms. [NY §606][pilot-606] · [NY §607][pilot-607] · [IRS dependent instructions][pilot-1040]
+
 ### Pilot mutation results
 
-Six isolated mutations each failed a new assertion.
+Six isolated mutations each failed an assertion in the original pilot review. The amounts below describe that revision.
 
 | Mutation | Observed failure |
 | --- | --- |
@@ -360,6 +380,12 @@ Six isolated mutations each failed a new assertion.
 | Apply home overrides at every destination | The owner's TX income score rose from $11,295 to $12,525. |
 | Add employee premiums to yearly tax | Each owner total rose by $1,000 and each family total by $4,000. |
 | Omit the Empire State child credit | The NY family's combined income tax rose by $500. |
+
+The follow-up sweep killed nine mutations. Omitting CA SDI gave a $14,886 owner score. Omitting NY paid leave gave
+$15,813, and omitting NY disability gave $15,725. Rounding line 5a also selected the $15,725 row. Choosing by federal
+tax alone gave $16,352 in NY and $15,678 in CA. Dispatching verified zero before the full-year check ranked the
+November-ending CA return. Accepting the federal child flag alone paid $500 on the released claim. Accepting exactly
+half a year paid $500 at six months. Removing the birth-year exception lost the December newborn's $1,000 credit.
 
 [pilot-households]: ../../../../tests/us/p8b/households.json
 [pilot-inputs]: ../../../../tests/us/p8a/inputs/imports.json
@@ -371,6 +397,9 @@ Six isolated mutations each failed a new assertion.
 [pilot-it196]: https://www.tax.ny.gov/forms/current-forms/it/it196i.htm
 [pilot-tx]: https://comptroller.texas.gov/transparency/revenue/docs/96-1774.pdf
 [pilot-child]: https://www.tax.ny.gov/pit/credits/empire_state_child_credit.htm
+[pilot-pfml]: https://www.irs.gov/pub/irs-drop/rr-25-04.pdf
+[pilot-606]: https://www.nysenate.gov/legislation/laws/TAX/606
+[pilot-607]: https://www.nysenate.gov/legislation/laws/TAX/607
 
 ## Mutation sweep
 

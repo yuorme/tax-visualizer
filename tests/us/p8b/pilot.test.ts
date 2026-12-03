@@ -7,6 +7,7 @@ import { parseScenario } from "../../../src/us/contracts/household.ts";
 import { validateYear } from "../../../src/us/data/load.ts";
 import { jurisdictionDataSchema } from "../../../src/us/data/schema.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { calculateFederalSubtraction } from "../../../src/us/engine/state/federal-deduction/index.ts";
 import households from "./households.json" with { type: "json" };
 
 function pilotFile(file: string) {
@@ -36,6 +37,12 @@ const pilot = validateYear({
   ),
 });
 const destinations = ["US-CA", "US-NY", "US-TX"] as const;
+
+function savedScenario(id: string) {
+  const saved = households.find(h => h.id === id);
+  assert.ok(saved);
+  return parseScenario(saved.scenario);
+}
 
 function near(actual: number | undefined | null, expected: number, field: string) {
   assert.ok(typeof actual === "number" && Math.abs(actual - expected) < 1e-8, `${field}: ${actual} != ${expected}`);
@@ -94,5 +101,72 @@ for (const household of households) {
     assert.equal(ny.tax.netYearlyTax, null);
     const { netYearlyTax, lines } = household.expected["US-NY"];
     near(ny.tax.knownTaxSubtotal, netYearlyTax - lines["federal-income"] - lines["state-income"], "known NY subtotal");
+  });
+}
+
+test("CA's verified zero ending November 30 leaves the final return and yearly total incomplete", () => {
+  const data = structuredClone(pilot);
+  const ca = data.jurisdictions.find(j => j.jurisdiction === "US-CA");
+  assert.ok(ca);
+  const set = ca.incomeTax.federalSubtraction;
+  assert.equal(set.status, "available");
+  const rule = set.programs.find(p => p.program === "verified-zero");
+  assert.ok(rule);
+  rule.effective.through = "2026-11-30";
+  const scenario = savedScenario("ny-owner");
+  const { quantities, results } = calculateHousehold(scenario, data);
+  const bar = results.find(r => r.jurisdiction === ca.jurisdiction);
+  assert.ok(bar);
+  assert.equal(quantities.workers.status, "complete");
+  assert.deepEqual(
+    calculateFederalSubtraction({
+      pass: "preliminary",
+      data: ca,
+      filingUnit: scenario.filingUnit,
+      workers: quantities.workers.value,
+      elections: { federal: "itemized-income-tax", state: "itemized" },
+      quantities,
+      jurisdictionInputs: bar.inputs,
+    }),
+    { status: "complete", value: 0 },
+  );
+  assert.equal(bar.incomeTax.status, "incomplete");
+  assert.ok(bar.incomeTax.gaps.some(g => g.path === rule.id && g.reason.includes("Partial-year")));
+  assert.equal(bar.tax.netYearlyTax, null);
+  assert.equal(bar.tax.eligibleForRanking, false);
+});
+
+test("an uncollected NY disability contribution leaves the Schedule A election unresolved", () => {
+  const data = structuredClone(pilot);
+  const ny = data.jurisdictions.find(j => j.jurisdiction === "US-NY");
+  assert.ok(ny);
+  const payroll = ny.employeePayroll;
+  assert.equal(payroll.status, "available");
+  const disability = payroll.programs.find(p => p.program === "ny-disability");
+  assert.ok(disability);
+  disability.params.rate = { status: "missing", reason: "Rate unavailable", unit: "percent" };
+  const bar = calculateHousehold(savedScenario("ny-owner"), data).results.find(r => r.jurisdiction === ny.jurisdiction);
+  assert.ok(bar);
+  assert.equal(bar.incomeTax.status, "incomplete");
+  assert.ok(bar.incomeTax.gaps.some(g => g.path === disability.id));
+  assert.equal(bar.tax.netYearlyTax, null);
+});
+
+for (const [label, age, months, eitcQualifyingChild, nyCredit] of [
+  ["Form 8332 released claim", 8, 1, false, 0],
+  ["exactly half the year", 8, 6, false, 0],
+  ["more than half the year", 8, 7, true, 500],
+  ["December newborn living with the parent since birth", 0, 1, true, 1000],
+] as const) {
+  test(`NY IT-213 residence: ${label}`, () => {
+    const scenario = savedScenario("tx-renting-family");
+    Object.assign(scenario.filingUnit.dependents[0], { age, monthsInHome: months, eitcQualifyingChild });
+    const bar = calculateHousehold(scenario, pilot).results.find(r => r.jurisdiction === "US-NY");
+    assert.ok(bar);
+    assert.equal(bar.incomeTax.status, "complete");
+    const { federal, stateTaxes } = bar.incomeTax.value;
+    assert.equal(federal.childTaxCredit, 2200);
+    assert.equal(stateTaxes[0].returnLines["credit:ny-empire-child:applied"], nyCredit);
+    near(bar.tax.netYearlyTax, 19224.656204298943 - nyCredit, "yearly NY tax");
   });
 }

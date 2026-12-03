@@ -14,7 +14,8 @@ import type {
 import type { CoverageGap, Covered, Evidence, FilingStatus, ResolvedInput } from "../../contracts/values.ts";
 import type { FederalData } from "../../data/schema.ts";
 import { calculateFederal, calculateFederalProvisional } from "../federal/index.ts";
-import { covered, group, number, positive, program, rows } from "../federal/parameters.ts";
+import { CoverageError, covered, group, number, positive, program, rows } from "../federal/parameters.ts";
+import { calculateEmployeePayroll } from "../payroll/index.ts";
 import {
   calculateStateBase,
   type StateBaseCandidate,
@@ -231,6 +232,49 @@ function finalRoute(
   return { status: "complete", value: undefined };
 }
 
+// Mandatory contributions to the pilot state plans qualify for Schedule A line 5a (Rev. Rul. 2025-4).
+const pilotStatePlans: Partial<Record<StateContext["data"]["jurisdiction"], readonly string[]>> = {
+  "US-CA": ["ca-state-disability"],
+  "US-NY": ["ny-paid-family-leave", "ny-disability"],
+};
+
+function estimatedPayment(inputs: Inputs, first: FirstPass, stateTax: number): Covered<EstimatedPayment["value"]> {
+  return covered(() => {
+    let value = Math.max(0, stateTax) + inputs.localIncomeTax;
+    let evidence = inputs.paymentEvidence;
+    const required = pilotStatePlans[first.data.jurisdiction];
+    if (first.elections.federal === "itemized-income-tax" && required) {
+      const set = first.data.employeePayroll;
+      if (set.status === "missing") throw new CoverageError("employeePayroll", set.reason);
+      if (set.status === "inapplicable") evidence = [...evidence, set.evidence];
+      if (set.status === "available") {
+        const programs = set.programs.filter(p => required.includes(p.program));
+        for (const name of required) {
+          if (!programs.some(p => p.program === name)) throw new CoverageError(name, "Missing state-plan contribution");
+        }
+        const lines = calculateEmployeePayroll({
+          filingUnit: first.filingUnit,
+          workers: first.workers,
+          federal: inputs.federalData,
+          jurisdiction: { ...first.data, employeePayroll: { ...set, programs } },
+        });
+        for (const line of lines) {
+          if (line.status === "missing") throw new CoverageError(line.id, line.reason);
+          value += line.amount ?? 0;
+          evidence = [...evidence, ...line.evidence];
+        }
+      }
+    }
+    return {
+      value,
+      unit: "USD/year",
+      estimated: true,
+      method: "preliminary-liabilities-federal-subtraction-disabled",
+      evidence,
+    };
+  });
+}
+
 function priceRoute(
   inputs: Inputs,
   { first, units }: PreliminaryRoute,
@@ -239,20 +283,12 @@ function priceRoute(
   payment: EstimatedPayment;
   preliminaryStateTax: number;
 }> {
-  const { federalData, scenario, eligibleGeneralSalesTax, localIncomeTax, paymentEvidence } = inputs;
+  const { federalData, scenario, eligibleGeneralSalesTax } = inputs;
   const preliminary = stateTaxes(first, units, federalData);
   if (preliminary.status === "incomplete") return preliminary;
   const preliminaryStateTax = preliminary.value.reduce((sum, unit) => sum + unit.netIncomeTax, 0);
-  const payment: EstimatedPayment = {
-    status: "complete",
-    value: {
-      value: Math.max(0, preliminaryStateTax) + localIncomeTax,
-      unit: "USD/year",
-      estimated: true,
-      method: "preliminary-liabilities-federal-subtraction-disabled",
-      evidence: paymentEvidence,
-    },
-  };
+  const payment = estimatedPayment(inputs, first, preliminaryStateTax);
+  if (payment.status === "incomplete") return payment;
   const federal = calculateFederal({
     scenario,
     data: federalData,
