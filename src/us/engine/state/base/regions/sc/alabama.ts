@@ -9,13 +9,12 @@ import {
   excess,
   group,
   makeBase,
-  medicalExpenses,
   number,
   positive,
   requireElection,
 } from "../../shared.ts";
 import type { StateBaseFormula } from "../../types.ts";
-import { wageIncome } from "./common.ts";
+import { medicalDeduction, wageIncome } from "./common.ts";
 
 function headOfFamilyStatus(input: StateBaseInput) {
   const unit = input.filingUnit;
@@ -132,7 +131,7 @@ export const alabama: StateBaseFormula = ({ input, program, options }) => {
           (excess(agi, byStatus(limit, "phaseout-starts", status)) * number(limit, "phaseout-rate", "percent")) / 100,
       ) * number(group(limit["post-phaseout-multiplier"], "post-phaseout-multiplier"), status, "multiplier");
     const property = Math.round(Math.min(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax"), cap));
-    const medical = Math.round(excess(medicalExpenses(input), (agi * number(p, "medical-agi-floor", "percent")) / 100));
+    const medical = medicalDeduction(input, (agi * number(p, "medical-agi-floor", "percent")) / 100);
     deduction =
       fica +
       occupational +

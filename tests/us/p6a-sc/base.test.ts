@@ -89,7 +89,11 @@ for (const c of cases) {
         calculate.candidates(input, { ...options, itemizedIncomeOrSalesTax: c.options?.itemizedIncomeOrSalesTax }),
       );
       if (!c.options?.filing) assert.deepEqual([...candidates][0].bases, result);
-      else assert.ok([...candidates].some(candidate => candidate.filing === c.options?.filing));
+      else if (c.jurisdiction === "US-AR" || c.jurisdiction === "US-KY") {
+        for (const groups of [candidates, complete(stateBaseCandidates(input, options))]) {
+          assert.deepEqual([...groups].find(group => group.filing === c.options?.filing)?.bases, result);
+        }
+      } else assert.ok([...candidates].some(candidate => candidate.filing === c.options?.filing));
     }
   });
 }
@@ -259,6 +263,77 @@ test("fixed spouse shares reject illegal allocations eagerly", () => {
       calculate(inputFor({ jurisdiction, wages: [100000] }), { ...options, filing: "separate-on-one-return" }).status,
       "incomplete",
     );
+  }
+});
+
+test("Mississippi requires a whole-dollar deduction in both spouse slots, including a zero share", () => {
+  for (const preliminary of [false, true]) {
+    const input = inputFor({ jurisdiction: "US-MS", wages: [80000, 40000], preliminary });
+    for (const [slot, allocation] of [
+      [0, [0, 4600]],
+      [1, [4600, 0]],
+    ] as const) {
+      const filing = { ...options, filing: "separate-on-one-return" as const };
+      const deductionAllocation = [...allocation];
+      Reflect.deleteProperty(deductionAllocation, slot);
+      for (const calculator of [calculate, calculateStateBase]) {
+        const valid = complete(calculator(input, { ...filing, deductionAllocation: allocation }));
+        assert.deepEqual(
+          valid.map(base => base.taxableIncome),
+          [74000 - allocation[0], 34000 - allocation[1]],
+        );
+        assert.deepEqual(calculator(input, { ...filing, deductionAllocation }), {
+          status: "incomplete",
+          gaps: [{ path: "deductionAllocation", reason: "Expected legal whole-dollar spouse deduction shares" }],
+        });
+      }
+    }
+  }
+});
+
+test("Kentucky itemized shares need payment ownership when the Schedule A income denominator rounds to zero", () => {
+  for (const preliminary of [false, true]) {
+    const c = { jurisdiction: "US-KY" as const, wages: [0.1, 0.2], stateElection: "itemized" as const, preliminary };
+    const input = inputFor({ ...c, mortgage: 1 });
+    assert.deepEqual(calculateStateBase(input, { ...options, filing: "separate-on-one-return" }), {
+      status: "incomplete",
+      gaps: [
+        {
+          path: "deductionAllocation",
+          reason: "Kentucky needs actual payment ownership when both AGI columns round to zero",
+        },
+      ],
+    });
+    const zero = inputFor(c);
+    assertExpected(complete(calculateStateBase(zero, { ...options, filing: "separate-on-one-return" })), [
+      { deduction: 0, taxableIncome: 0 },
+      { deduction: 0, taxableIncome: 0 },
+    ]);
+  }
+});
+
+test("Louisiana and Oklahoma carry the federal Schedule A medical line and federal head status", () => {
+  for (const jurisdiction of ["US-LA", "US-OK"] as const) {
+    for (const preliminary of [false, true]) {
+      const input = inputFor({
+        jurisdiction,
+        wages: [100024],
+        status: "head-of-household",
+        dependentFacts: [{ relationship: "foster-child", monthsInHome: 7 }],
+        medical: 40000.4,
+        federalElection: "itemized-income-tax",
+        stateElection: jurisdiction === "US-LA" ? "standard" : "itemized",
+        preliminary,
+      });
+      // Federal Schedule A filed in cents: 40,000.40 − 7,501.80 = 32,498.60, transferred as 32,499.
+      const expected: GoldenCase["expected"][number] =
+        jurisdiction === "US-LA"
+          ? { deduction: 34025, taxableIncome: 65999, returnLines: { excessMedicalDeduction: 8349 } }
+          : { deduction: 32499, taxableIncome: 65525, returnLines: { medicalDeduction: 32499 } };
+      assertExpected(complete(calculateStateBase(input, options)), [
+        { filingStatus: "head-of-household", ...expected },
+      ]);
+    }
   }
 });
 

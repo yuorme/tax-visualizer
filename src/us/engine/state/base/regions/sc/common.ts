@@ -21,6 +21,11 @@ export const wageIncome = (input: StateBaseInput) =>
 
 export const bothHaveIncome = (input: StateBaseInput) => input.workers.every(worker => worker.federalIncomeWages > 0);
 
+/** The state schedules enter expenses and the AGI floor on separate whole-dollar lines. */
+export function medicalDeduction(input: StateBaseInput, floor: number) {
+  return excess(Math.round(medicalExpenses(input)), Math.round(floor));
+}
+
 export function federalParameters({ input, options }: BaseRuleContext, id: string) {
   if (!options.federalData) throw new CoverageError("federalData", "Shared federal parameters required");
   return federalProgram(options.federalData, "incomeTax", id, input.filingUnit.filingStatus).params;
@@ -44,9 +49,7 @@ export function federalComponents(context: BaseRuleContext) {
       excess(agi, number(salt, "magi-phase-down-start", "USD/year")) * number(salt, "phase-down-rate", "fraction"),
   );
   return {
-    medical: Math.round(
-      excess(medicalExpenses(input), agi * number(group(p.medical, "medical"), "agi-floor-rate", "fraction")),
-    ),
+    medical: medicalDeduction(input, agi * number(group(p.medical, "medical"), "agi-floor-rate", "fraction")),
     charity: Math.round(
       excess(
         Math.min(
@@ -79,12 +82,16 @@ export function highIncomeItemized(context: BaseRuleContext, total: number) {
   return { deduction: total - reduction, reduction };
 }
 
-export function spouseIncomes(input: StateBaseInput) {
+export function roundedSpouseIncomes(input: StateBaseInput) {
   if (input.filingUnit.filingStatus !== "married-filing-jointly")
     throw new CoverageError("filing", "Separate on one return requires a federal joint unit");
-  const incomes = input.filingUnit.adults.map(a =>
+  return input.filingUnit.adults.map(a =>
     Math.round(input.workers.find(w => w.workerId === a.id)?.federalIncomeWages ?? 0),
   );
+}
+
+export function reconciledSpouseIncomes(input: StateBaseInput) {
+  const incomes = roundedSpouseIncomes(input);
   incomes[0] += wageIncome(input).adjustedGrossIncome - incomes.reduce((sum, value) => sum + value, 0);
   return incomes;
 }
@@ -94,7 +101,9 @@ export function requireAllocation(options: StateBaseOptions, prescribed: readonl
   if (
     supplied &&
     (supplied.length !== prescribed.length ||
-      supplied.some((value, i) => !Number.isInteger(value) || value < 0 || (fixed && value !== prescribed[i])) ||
+      prescribed.some(
+        (value, i) => !Number.isInteger(supplied[i]) || supplied[i] < 0 || (fixed && supplied[i] !== value),
+      ) ||
       supplied.reduce((sum, value) => sum + value, 0) !== prescribed.reduce((sum, value) => sum + value, 0))
   ) {
     throw new CoverageError("deductionAllocation", "Expected legal whole-dollar spouse deduction shares");

@@ -70,8 +70,8 @@ Following #423's scope and the brief's common-case instruction:
   Local occupational payments equal gross wages times the supplied county/city percentages. Actual W-2 amounts,
   withholding differences and unequal refund timing are absent from P3. Missing required inputs report gaps.
 - KY uses its permitted combined Schedule A income-share method; payment ownership is unavailable.
-  Unlike AR3, its instructions do not prescribe whole-percent rounding: calculate the ratio without that rounding,
-  round the first deduction to dollars and give the remainder to the second spouse. Actual-payment alternatives
+  Calculate each income ratio at full precision and round each spouse's multiplication line to dollars.
+  Actual-payment alternatives
   require new ownership facts and are a coverage limit, not arbitrary reallocations the optimizer may invent.
 - MS carries its Schedule A worksheet using current sourced federal component limits and the corresponding
   federal section 68 limitation, as regulation 35.III.2.11.103 requires. Income/sales payments are excluded before
@@ -85,7 +85,7 @@ Following #423's scope and the brief's common-case instruction:
   election still excludes its included sales tax in either pass. Under a binding SALT cap, this convention assigns the
   excluded income/sales tax first; exact alternative attribution is not represented by P3.
 - Form amounts round to whole dollars, half up. Spouse AGI belongs to the actual worker after accepted
-  exclusions; any combined-versus-separate rounding difference goes to the first adult.
+  exclusions. KY and MS allocate the joint AGI rounding difference to the first adult. AR uses separate state columns.
 
 AR and KY expose their ordinary group and one prescribed split group. KY's split standard totals two standards;
 AR's reported standard is capped at each filer's AGI, including each split column. Invalid direct allocations
@@ -163,7 +163,7 @@ $21,818/$8,182. A $1,000/$0 spouse pair reports capped separate standards of $1,
 KY standards: $120,000 joint AGI less one $3,360 gives $116,640. Separate $90,000/$30,000 spouses
 each deduct $3,360, leaving $86,640/$26,640. Itemized mortgage $10,000 plus gifts $5,000 gives $15,000;
 property/medical are excluded. For $80,000/$30,000 spouse AGIs the income-share method gives
-round($15,000 × 80/110) = $10,909 and remainder $4,091; taxable $69,091/$25,909.
+round($15,000 × 80/110) = $10,909 and round($15,000 × 30/110) = $4,091, giving taxable $69,091/$25,909.
 Fractional wages $10,000.49/$20,000.49 round combined to $30,001; first spouse gets the $1 reconciliation.
 Wages $10,000.51/$20,000.51 round combined to $30,001; first spouse loses $1. Both directions have goldens.
 
@@ -473,9 +473,81 @@ each produced $15,935 in both passes and failed the new golden. The mixed foster
 the child's marital status and the other parent's claim if the child is married. The exemption gap asks how the
 dependent is related to the taxpayer, including on a joint return.
 
+## Round 8 filing status, spouse columns and medical worksheets
+
+**Arkansas filing status.** Box 3 requires a foster child to qualify as an Arkansas dependent, including residence
+for the taxpayer's entire year. With $20,000 wages, both seven and eleven months give the single parent's Box 1.
+Regular taxable income is $20,000 − $2,470 = $17,530. At twelve months the dependent foster child qualifies for
+Box 3. A full-year foster child with only an EITC flag cannot establish dependency. A second dependent child in the
+home seven months qualifies independently. A dependent sibling present for six months does not. In mixed households,
+an unclaimed resident child's marital facts or a possible separately housed parent's relationship and upkeep can
+remain unresolved. The status change matters even when the deduction matches. The pinned regular-table estimate
+uses the $17,550 band midpoint, giving $112 + $144 + 3.4% × $1,550 = $308.70, rounded to $309 before credits.
+[AR1000F pp. 9, 11–12](https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf)
+and [2026 AR1000ES](https://www.dfa.arkansas.gov/wp-content/uploads/2026_Final_AR1000ES_2.pdf).
+
+**Arkansas split filing.** AR3 lines 31–35 take columns $28,501 and $71,501 from line 25. Their sum is $100,002.
+The first percentage is 28.50043…%, rounded to 29%. Of $30,000 mortgage interest, $8,700 goes to the first
+spouse and the remaining $21,300 to the second. Taxable incomes are $19,801 and $50,201.
+The split medical control uses $28,501 + $71,504 = $100,005. The $10,000.50 floor and $15,000.50 expense
+round to $10,001 and $15,001. The $5,000 difference splits at 28% into $1,400/$3,600, leaving $27,101/$67,904.
+This case covers both line 2's AGI source and line 3's rounding.
+[AR3 instructions pp. 21–22](https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=21).
+
+**Medical worksheets.** Each state enters a whole-dollar expense, enters a whole-dollar AGI floor, then
+subtracts. The three single-filer controls use zero federal-tax subtraction in each pass.
+
+| State and form | Independent expense and floor | Taxable income |
+| --- | --- | --- |
+| [AL Schedule A, lines 1–4](https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40.pdf#page=3) | $20,000.36 → $20,000, 4% × $100,015 = $4,000.60 → $4,001 | $100,015 − $15,999 − $7,651 FICA − $1,500 exemption = **$74,865** |
+| [AR3, lines 1–4](https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=21) | $15,200.40 → $15,200, 10% × $83,427 = $8,342.70 → $8,343 | $83,427 − $6,857 = **$76,570** |
+| [MS 80-108, lines 2a–c](https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80108258%201.pdf) | $20,000.40 → $20,000, 7.5% × $100,024 = $7,501.80 → $7,502 | $100,024 − $12,498 − $6,000 exemption = **$81,526** |
+
+Alabama's FICA above is $100,015 × (6.2% + 1.45%) = $7,651.1475. Its Head of Family assumptions still apply.
+LA IT-540 line 9B and OK 511-D line 4 transfer the filed federal medical amount. Both use the federal head status
+for the ordinary resident foster household. The transfer control starts with federal figures in cents and carries
+$40,000.40 − $7,501.80 = $32,498.60 to the state as $32,499. LA deducts $25,676 + ($32,499 − $24,150)
+and OK deducts $32,499 with $2,000 exemptions. TN and pilot TX have zero individual wage-tax bases.
+[LA IT-540 p. 3](https://dam.ldr.la.gov/taxforms/IT540i-WEB-2025-Revised-7-26.pdf#page=3),
+[OK filing instructions p. 8](https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/software-developers/Dev511-Pkt-26.pdf#page=8)
+and [OK 511-D](https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/software-developers/Dev511-26Grid.pdf#page=5).
+
+**Mississippi filing facts.** A federal head with a qualifying child may still be married and have shared a home
+with the spouse through June. MS requires married spouses to have lived apart the entire year. With $50,000 wages
+and a full-year dependent child, $50,000 − $3,400 − $8,000 − $1,500 = $37,100 requires state head eligibility.
+The filing unit cannot distinguish a July 1 move-out, so the calculator reports a marital-status gap. A shorter
+foster placement also leaves the taxpayer's eligibility for Single unresolved. Ordinary parent-only federal heads
+cannot use the federal married-living-apart child test. Those controls assume a complete list of qualifying
+people and domestic spouses. The state still requires full-year dependent residence for Head of Family.
+[MS resident instructions p. 6](https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80100251%202.pdf#page=6)
+and [IRS Publication 501, considered unmarried](https://www.irs.gov/publications/p501#en_US_2025_publink1000220778).
+
+**Mississippi spouse shares.** With $80,000/$40,000 wages, each spouse gets a $6,000 exemption on the default
+split. A supplied $0/$4,600 deduction gives $74,000/$29,400 taxable. Omission of either indexed amount is an
+invalid allocation, including when the remaining share is the entire deduction. A direct test constructs both
+sparse arrays in JavaScript because JSON has no representation for a missing array slot.
+
+**Kentucky.** Schedule A lines 19 and 20 each multiply the combined deduction by the corresponding income
+share. $15,002 × 75% = $11,251.50 and $15,002 × 25% = $3,750.50. Rounded separately they give $11,252/$3,751,
+leaving $78,748/$26,249 taxable. If positive sub-dollar wages round to zero in both columns, allocating a
+positive deduction requires actual payment ownership. A zero deduction gives zero in each column.
+Form 740 has one Single box for federal single and head filers. A seven-month
+foster placement gives the federal head Kentucky Single with $20,000 − $3,360 = $16,640 taxable. Medical expenses
+have no entry on the Kentucky schedule.
+[KY Schedule A](https://revenue.ky.gov/Forms/740%20Schedule%20A%20%282025%29.pdf)
+and [KY Form 740](https://revenue.ky.gov/Forms/740%20%282025%29.pdf).
+
+**Golden audit against `27e0acd4`.** One of 147 prior cases changes. The two full-year children in
+`ms-head-dependent` establish dependent residence. Its $85,600 result assumed the $3,400 head deduction
+and $11,000 in exemptions without the spouse facts needed for head status. Those three expectations become
+one named gap. All 147 inputs retain their order, and the other 146 objects match exactly.
+The 17 additions cover AR foster eligibility, AR3 columns and medical rounding (11), the AL medical worksheet
+(1), MS medical and spouse facts (3), and KY deduction rounding and filing status (2). They add 48 numeric or
+status fields and four gaps. The final inventory is 164 cases, 543 fields including 12 preliminary fields, and 14 gaps.
+
 ## Golden scope, mapping and validation
 
-All 147 cases are new relative to the pre-P6a baseline. Round 2 preserved all 87 inputs at `fa205e2` and all
+All regional cases are new relative to the pre-P6a baseline. Round 2 preserved all 87 inputs at `fa205e2` and all
 unrelated expectations, correcting two AR deduction fields and the OK preliminary excluded-tax field.
 Round 3 added eleven cases and preserved all 114 prior objects at `11edd40` exactly.
 Round 4 preserved all 125 inputs at `693450d` but replaced eleven numeric expectations with gaps.
@@ -485,9 +557,9 @@ order; 121 complete objects remained unchanged. Fourteen existing AL gaps became
 22 fields and one relationship gap. Round 6 preserves all 141 round-5 objects and their order exactly, including
 every input, numeric assertion and gap object. Five additional AL cases add eight numeric/status fields and
 three gaps. Round 7 appends one Alabama gap to the 146 existing golden objects. Four existing cases assert
-revised message text in the regional test. Final arrays contain 486 fields plus 12 explicit OK preliminary fields.
-Final cases/fields: AL 54/159, AR 18/59, KY 12/40, LA 10/27, MS 37/150, OK 15/47, TN 1/4.
-Counts include nine gap cases (eight AL, one MS).
+revised message text in the regional test. Round 7 contained 486 fields plus 12 explicit OK preliminary fields
+and nine gap cases. Round 8 cases/fields including preliminary fields are AL 55/163, AR 29/93, KY 14/47,
+LA 10/27, MS 40/150, OK 15/59, TN 1/4.
 Expectations are independently derived, not engine snapshots. Imported fixtures remain unchanged.
 
 | Changed path | Independent golden/test controls |

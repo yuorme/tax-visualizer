@@ -16,9 +16,9 @@ import {
   federalComponents,
   federalStandard,
   highIncomeItemized,
+  reconciledSpouseIncomes,
   requireAllocation,
   splitBases,
-  spouseIncomes,
   standard,
   wageIncome,
 } from "./common.ts";
@@ -103,6 +103,18 @@ function mississippiAmounts(context: BaseRuleContext) {
   const residentDependent = input.filingUnit.dependents.some(
     d => (d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible) && d.monthsInHome === 12,
   );
+  const { filingStatus: federalStatus, dependents } = input.filingUnit;
+  // A federal head with a qualifying child can still be married and have lived with a spouse earlier in the year.
+  // A parent-only federal head cannot use the qualifying-child test for married persons living apart.
+  if (
+    federalStatus === "head-of-household" &&
+    (!dependents.length || dependents.some(d => ["child", "stepchild", "foster-child"].includes(d.relationship)))
+  ) {
+    throw new CoverageError(
+      "filingUnit.mississippiMaritalStatus",
+      "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year",
+    );
+  }
   if (input.filingUnit.filingStatus === "single" && residentDependent) {
     throw new CoverageError(
       "filingUnit.headOfFamilyMaintenance",
@@ -157,7 +169,7 @@ function reconcileMississippi(bases: readonly StateTaxBase[]): readonly StateTax
 const calculateMississippi: StateBaseRuleWithCandidates["calculate"] = context => {
   const amounts = mississippiAmounts(context);
   if (context.options.filing !== "separate-on-one-return") return [mississippiBase(context, amounts)];
-  const incomes = spouseIncomes(context.input);
+  const incomes = reconciledSpouseIncomes(context.input);
   if (!bothHaveIncome(context.input))
     throw new CoverageError("filing", "Mississippi combined separate computations require both spouses to have income");
   const half = Math.floor(amounts.deduction / incomes.length);
@@ -176,7 +188,7 @@ export const mississippi: StateBaseRuleWithCandidates = {
     const amounts = mississippiAmounts(context);
     const joint = { filing: "federal-unit" as const, bases: [mississippiBase(context, amounts)] };
     if (context.input.filingUnit.filingStatus !== "married-filing-jointly") return [joint];
-    const incomes = spouseIncomes(context.input);
+    const incomes = reconciledSpouseIncomes(context.input);
     if (!bothHaveIncome(context.input)) return [joint];
     // Taxable vectors depend only on D_i + E_i. A canonical legal decomposition covers each once,
     // avoiding the equivalent Cartesian product of deduction and exemption shares.

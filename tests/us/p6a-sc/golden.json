@@ -427,7 +427,11 @@
     "wages": [100000],
     "status": "head-of-household",
     "dependents": 2,
-    "expected": [{ "deduction": 3400, "exemptions": 11000, "taxableIncome": 85600 }]
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.mississippiMaritalStatus",
+      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
+    }
   },
   {
     "id": "ms-joint",
@@ -1979,5 +1983,211 @@
       "path": "filingUnit.alabamaHeadOfFamilyQualifyingPerson",
       "reason": "Alabama needs the dependent's relationship to the taxpayer to determine the dependent exemption"
     }
+  },
+  {
+    "id": "ar-foster-seven-months",
+    "jurisdiction": "US-AR",
+    "wages": [20000],
+    "status": "head-of-household",
+    "dependentFacts": [{ "relationship": "foster-child", "monthsInHome": 7 }],
+    "expected": [{ "filingStatus": "single", "deduction": 2470, "taxableIncome": 17530 }]
+  },
+  {
+    "id": "ar-foster-eleven-months",
+    "jurisdiction": "US-AR",
+    "wages": [20000],
+    "status": "head-of-household",
+    "dependentFacts": [{ "relationship": "foster-child", "monthsInHome": 11 }],
+    "expected": [{ "filingStatus": "single", "deduction": 2470, "taxableIncome": 17530 }]
+  },
+  {
+    "id": "ar-foster-full-year",
+    "jurisdiction": "US-AR",
+    "wages": [20000],
+    "status": "head-of-household",
+    "dependentFacts": [{ "relationship": "foster-child", "monthsInHome": 12 }],
+    "expected": [{ "filingStatus": "head-of-household", "deduction": 2470, "taxableIncome": 17530 }]
+  },
+  {
+    "id": "ar-foster-full-year-unclaimed",
+    "jurisdiction": "US-AR",
+    "wages": [20000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      {
+        "relationship": "foster-child",
+        "monthsInHome": 12,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": false
+      }
+    ],
+    "expected": [{ "filingStatus": "single", "deduction": 2470, "taxableIncome": 17530 }]
+  },
+  {
+    "id": "ar-foster-and-qualifying-child",
+    "jurisdiction": "US-AR",
+    "wages": [20000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      { "relationship": "foster-child", "monthsInHome": 7 },
+      { "relationship": "child", "monthsInHome": 7 }
+    ],
+    "expected": [{ "filingStatus": "head-of-household", "deduction": 2470, "taxableIncome": 17530 }]
+  },
+  {
+    "id": "ar-foster-and-nonresident-sibling",
+    "jurisdiction": "US-AR",
+    "wages": [20000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      { "relationship": "foster-child", "monthsInHome": 7 },
+      { "relationship": "sibling", "monthsInHome": 6 }
+    ],
+    "expected": [{ "filingStatus": "single", "deduction": 2470, "taxableIncome": 17530 }]
+  },
+  {
+    "id": "ar-foster-and-unclaimed-child",
+    "jurisdiction": "US-AR",
+    "wages": [20000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      { "relationship": "foster-child", "monthsInHome": 7 },
+      {
+        "relationship": "child",
+        "monthsInHome": 7,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": false
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.arkansasQualifyingPerson",
+      "reason": "Arkansas needs the resident nondependent child's marital status"
+    }
+  },
+  {
+    "id": "ar-foster-and-possible-parent",
+    "jurisdiction": "US-AR",
+    "wages": [20000],
+    "status": "head-of-household",
+    "dependentFacts": [
+      { "relationship": "foster-child", "monthsInHome": 7 },
+      {
+        "relationship": "other",
+        "monthsInHome": 0,
+        "age": 70,
+        "childTaxCreditQualifyingChild": false,
+        "otherDependentCreditEligible": true
+      }
+    ],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.arkansasQualifyingPerson",
+      "reason": "Arkansas needs the dependent's relationship and, for a parent living elsewhere, whether the taxpayer maintained that home"
+    }
+  },
+  {
+    "id": "ar-independent-column-proration",
+    "jurisdiction": "US-AR",
+    "wages": [28500.51, 71500.51],
+    "stateElection": "itemized",
+    "mortgage": 30000,
+    "options": { "filing": "separate-on-one-return" },
+    "expected": [
+      {
+        "adjustedGrossIncome": 28501,
+        "deduction": 8700,
+        "taxableIncome": 19801,
+        "returnLines": { "combinedAdjustedGrossIncome": 100002 }
+      },
+      { "adjustedGrossIncome": 71501, "deduction": 21300, "taxableIncome": 50201 }
+    ]
+  },
+  {
+    "id": "ar-medical-floor-from-split-columns",
+    "jurisdiction": "US-AR",
+    "wages": [28500.51, 71503.51],
+    "stateElection": "itemized",
+    "medical": 15000.5,
+    "options": { "filing": "separate-on-one-return" },
+    "expected": [
+      {
+        "deduction": 1400,
+        "taxableIncome": 27101,
+        "returnLines": { "combinedAdjustedGrossIncome": 100005, "combinedDeduction": 5000 }
+      },
+      { "deduction": 3600, "taxableIncome": 67904 }
+    ]
+  },
+  {
+    "id": "al-medical-whole-dollar-lines",
+    "jurisdiction": "US-AL",
+    "wages": [100015],
+    "stateElection": "itemized",
+    "medical": 20000.36,
+    "expected": [
+      {
+        "deduction": 23650,
+        "taxableIncome": 74865,
+        "returnLines": { "medicalDeduction": 15999, "ficaDeduction": 7651 }
+      }
+    ]
+  },
+  {
+    "id": "ar-medical-whole-dollar-lines",
+    "jurisdiction": "US-AR",
+    "wages": [83427],
+    "stateElection": "itemized",
+    "medical": 15200.4,
+    "expected": [{ "deduction": 6857, "taxableIncome": 76570, "returnLines": { "medicalDeduction": 6857 } }]
+  },
+  {
+    "id": "ms-medical-whole-dollar-lines",
+    "jurisdiction": "US-MS",
+    "wages": [100024],
+    "stateElection": "itemized",
+    "medical": 20000.4,
+    "expected": [{ "deduction": 12498, "exemptions": 6000, "taxableIncome": 81526 }]
+  },
+  {
+    "id": "ms-full-year-child-spouse-residence-unknown",
+    "jurisdiction": "US-MS",
+    "wages": [50000],
+    "status": "head-of-household",
+    "dependentFacts": [{ "relationship": "child", "monthsInHome": 12 }],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.mississippiMaritalStatus",
+      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
+    }
+  },
+  {
+    "id": "ms-foster-seven-months-spouse-status-unknown",
+    "jurisdiction": "US-MS",
+    "wages": [50000],
+    "status": "head-of-household",
+    "dependentFacts": [{ "relationship": "foster-child", "monthsInHome": 7 }],
+    "expected": [],
+    "expectedGap": {
+      "path": "filingUnit.mississippiMaritalStatus",
+      "reason": "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year"
+    }
+  },
+  {
+    "id": "ky-independent-half-dollar-shares",
+    "jurisdiction": "US-KY",
+    "wages": [90000, 30000],
+    "stateElection": "itemized",
+    "mortgage": 15002,
+    "options": { "filing": "separate-on-one-return" },
+    "expected": [{ "deduction": 11252, "taxableIncome": 78748 }, { "deduction": 3751, "taxableIncome": 26249 }]
+  },
+  {
+    "id": "ky-federal-head-foster-single",
+    "jurisdiction": "US-KY",
+    "wages": [20000],
+    "status": "head-of-household",
+    "dependentFacts": [{ "relationship": "foster-child", "monthsInHome": 7 }],
+    "expected": [{ "filingStatus": "single", "deduction": 3360, "taxableIncome": 16640 }]
   }
 ]

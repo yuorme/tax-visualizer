@@ -1,16 +1,23 @@
+import type { FilingUnit } from "../../../../../contracts/household.ts";
 import {
   amount,
   byStatus,
   CoverageError,
   dependentExemptions,
-  excess,
   makeBase,
-  medicalExpenses,
   number,
   requireElection,
 } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseRuleWithCandidates } from "../../types.ts";
-import { bothHaveIncome, requireAllocation, splitBases, spouseIncomes, wageIncome } from "./common.ts";
+import {
+  bothHaveIncome,
+  medicalDeduction,
+  reconciledSpouseIncomes,
+  requireAllocation,
+  roundedSpouseIncomes,
+  splitBases,
+  wageIncome,
+} from "./common.ts";
 
 function fixedCandidates(
   calculate: StateBaseRuleWithCandidates["calculate"],
@@ -41,6 +48,36 @@ function exemption(context: BaseRuleContext) {
   );
 }
 
+function arkansasStatus(unit: FilingUnit) {
+  const { filingStatus, dependents } = unit;
+  if (filingStatus !== "head-of-household" || !dependents.some(d => d.relationship === "foster-child"))
+    return filingStatus;
+
+  // AR1000F Box 3: an ordinary resident dependent qualifies, but a foster placement must cover the entire year.
+  for (const d of dependents) {
+    const dependent = d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible;
+    const fullYear = d.relationship === "foster-child" || d.relationship === "other";
+    if (dependent && (fullYear ? d.monthsInHome === 12 : d.monthsInHome > 12 / 2)) return filingStatus;
+  }
+  if (
+    dependents.some(
+      d => d.relationship === "other" && (d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible),
+    )
+  ) {
+    throw new CoverageError(
+      "filingUnit.arkansasQualifyingPerson",
+      "Arkansas needs the dependent's relationship and, for a parent living elsewhere, whether the taxpayer maintained that home",
+    );
+  }
+  if (dependents.some(d => ["child", "stepchild", "descendant"].includes(d.relationship) && d.monthsInHome > 12 / 2)) {
+    throw new CoverageError(
+      "filingUnit.arkansasQualifyingPerson",
+      "Arkansas needs the resident nondependent child's marital status",
+    );
+  }
+  return "single";
+}
+
 export const arkansas = fixedCandidates(context => {
   const { input, program, options } = context;
   requireElection(input.elections.state, ["standard", "itemized"]);
@@ -48,26 +85,29 @@ export const arkansas = fixedCandidates(context => {
     throw new CoverageError("filing", "AR3 requires both spouses' AGI and combined deductions; supply a joint unit");
   const income = wageIncome(input);
   const p = program.params;
+  const status = arkansasStatus(input.filingUnit);
+  const incomes = options.filing === "separate-on-one-return" ? roundedSpouseIncomes(input) : undefined;
+  const agi = incomes ? incomes[0] + incomes[1] : income.adjustedGrossIncome;
   const medical =
     input.elections.state === "itemized"
-      ? Math.round(
-          excess(
-            medicalExpenses(input),
-            (income.adjustedGrossIncome * number(p, "medical-agi-floor", "percent")) / 100,
-          ),
-        )
+      ? medicalDeduction(input, (agi * number(p, "medical-agi-floor", "percent")) / 100)
       : 0;
   const deduction =
     input.elections.state === "standard"
-      ? Math.min(income.adjustedGrossIncome, byStatus(p, "standard-deduction", input.filingUnit.filingStatus))
+      ? Math.min(agi, byStatus(p, "standard-deduction", status))
       : medical +
         Math.round(amount(input.quantities.annualMortgageInterest, "mortgage")) +
         Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax")) +
         Math.round(amount(input.quantities.annualCharitableGifts, "gifts"));
-  if (options.filing !== "separate-on-one-return")
-    return [makeBase(input, { ...income, deduction, exemptions: exemption(context) }, { medicalDeduction: medical })];
-  const incomes = spouseIncomes(input);
-  const percent = income.adjustedGrossIncome > 0 ? Math.round((incomes[0] * 100) / income.adjustedGrossIncome) : 0;
+  if (!incomes) {
+    const base = makeBase(
+      input,
+      { ...income, deduction, exemptions: exemption(context) },
+      { medicalDeduction: medical },
+    );
+    return [{ ...base, filingStatus: status }];
+  }
+  const percent = agi > 0 ? Math.round((incomes[0] * 100) / agi) : 0;
   const first =
     input.elections.state === "standard"
       ? Math.min(incomes[0], byStatus(p, "standard-deduction", "married-filing-separately"))
@@ -90,19 +130,24 @@ export const kentucky = fixedCandidates(context => {
       ? number(p, "standard-deduction-per-return", "USD/year")
       : Math.round(amount(input.quantities.annualMortgageInterest, "mortgage")) +
         Math.round(amount(input.quantities.annualCharitableGifts, "gifts"));
-  if (options.filing !== "separate-on-one-return")
-    return [makeBase(input, { ...income, deduction, exemptions: exemption(context) })];
-  const incomes = spouseIncomes(input);
+  if (options.filing !== "separate-on-one-return") {
+    const base = makeBase(input, { ...income, deduction, exemptions: exemption(context) });
+    return [{ ...base, filingStatus: base.filingStatus === "head-of-household" ? "single" : base.filingStatus }];
+  }
+  const incomes = reconciledSpouseIncomes(input);
   if (!bothHaveIncome(input))
     throw new CoverageError("filing", "Kentucky combined separate filing requires both spouses to have income");
-  const first =
+  if (input.elections.state === "itemized" && deduction > 0 && income.adjustedGrossIncome === 0)
+    throw new CoverageError(
+      "deductionAllocation",
+      "Kentucky needs actual payment ownership when both AGI columns round to zero",
+    );
+  const shares = incomes.map(agi =>
     input.elections.state === "standard"
       ? number(p, "separate-combined-standard-per-spouse", "USD/year")
-      : Math.round(deduction * (income.adjustedGrossIncome > 0 ? incomes[0] / income.adjustedGrossIncome : 0));
-  const allocations = requireAllocation(
-    options,
-    [first, input.elections.state === "standard" ? first : deduction - first],
-    true,
+      : deduction > 0
+        ? Math.round((deduction * agi) / income.adjustedGrossIncome)
+        : 0,
   );
-  return splitBases(context, incomes, allocations);
+  return splitBases(context, incomes, requireAllocation(options, shares, true));
 }, true);
