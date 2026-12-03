@@ -87,6 +87,14 @@
       ]
     }
   ],
+  "additionalPrograms": [
+    {
+      "target": "2026/south-atlantic/GA.yaml",
+      "program": "ga-eligible-itemizer-v1",
+      "source": "p6c-sa-ga-itemizer-law",
+      "reason": "Georgia §48-7-27.1 grants each resident taxpayer electing itemized deductions a nonrefundable credit on Form 500 line 19."
+    }
+  ],
   "supplements": [
     {
       "program": "ga-qualifying-child-under-six-v1",
@@ -116,14 +124,6 @@
       ],
       "source": "p4-sa-md-renter-credit",
       "reason": "Published marginal rent/income contribution formula, absent from collector projection."
-    },
-    {
-      "program": "ga-qualifying-child-under-six-v1",
-      "fields": [
-        "birth-year-age"
-      ],
-      "source": "p4-sa-fix-ga-child-credit",
-      "reason": "Joint returns use the federal birth-year residency exception attested by the qualifying-child fact; separate parents retain more-than-six-month custody."
     },
     {
       "program": "md-homeowners-credit-v1",

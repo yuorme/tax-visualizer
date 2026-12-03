@@ -4,12 +4,13 @@ Issue: [#466](https://github.com/yuorme/tax-visualizer/issues/466), parent
 [#425](https://github.com/yuorme/tax-visualizer/issues/425).
 Coder: Codex `gpt-6.1-sol`, effort `xhigh`, class Normal.
 Assigned independent reviewer: Codex `gpt-6.2-astra`, effort `high`; review belongs to the orchestrator.
+Round 2 coder: Codex `gpt-6.2-astra`, effort `high`, following review by `gpt-6.2-sol`.
 
 ## Coverage and integration
 
 Coverage is **2026 only**, for DE, FL, GA, MD, NC, SC, VA and WV. DC remains the existing pilot.
-All 23 active collector program IDs are registered, with 75 explicitly deferred credit/housing entries retained
-and accounted for below. Files are confined to the assigned regional module, test fixtures and this note.
+The registry covers the 23 active programs from the collector pin and the additional GA eligible-itemizer credit.
+The 75 deferred income and housing entries are accounted for below.
 There are no production `data/us/` files, shared-rule edits, Canadian result changes or UI changes.
 `docs/SCOPE.md` describes the Canadian application; its existing scope is unchanged by this isolated US stage.
 
@@ -20,8 +21,8 @@ from P6a's combined income/deduction lines and calls P6b. A tie goes to the firs
 this separate-column arrangement to childless households. The ordinary joint return includes dependents.
 
 MD applies nonrefundable EITC, poverty credit, refundable EITC, child credit and housing relief in that order.
-Its EITC refund subtracts **pre-credit** state tax. GA low-income credit precedes its child credit; SC two-earner
-credit precedes its EITC; VA spouse adjustment precedes its mutually exclusive low-income/EITC election.
+Its EITC refund subtracts **pre-credit** state tax. GA applies low-income, itemizer and child credits in order.
+SC two-earner credit precedes its EITC; VA spouse adjustment precedes its mutually exclusive low-income/EITC election.
 WV family credit is nonrefundable; its property credit is refundable. Formula order does not depend on YAML order.
 Shared numeric/evidence helpers, federal EITC tables and whole-income property excess are reused. None of the
 collected EITC shapes exactly matches a shared standalone percentage program without an election or special rule.
@@ -39,16 +40,21 @@ income-tax refund and still applies to an already-net property bill; no deferred
 `tests/us/p6c-sa/inputs/imports.json` pins PR #445 commit
 `e5c15f62c23d13b2a32b29edd7386f59c5392011`, each original
 `data/us/2026/south-atlantic/{DE,FL,GA,MD,NC,SC,VA,WV}.yaml` path, original file hash and selected semantic hash.
-Only income/housing credit collections, DE/VA schedules and VA's personal-exemption base datum are projected.
+The projection includes income/housing credits, DE/VA schedules, VA base data and MD's owner effective rate.
 Deferred inventories exercise the production launch-scope gate. Unused contract fields are explicit missing
 scaffolding. Federal wage/EITC inputs reuse the pilot's entire federal fixture, pinned to original
 `data/us/2026/federal.yaml` at `d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97`.
-The 100 referenced source records come from the pinned regional index, pilot sources and one RTC-1 addition.
+The source index includes the collector and pilot sources, the housing forms and statutes, and Georgia SB 56.
 The production `loadYear` validates the assembled year; tests verify projection hashes without upstream git refs.
 
 Original selected values are unchanged. These **collector supplements are required before production integration**:
 
 - GA child credit: numeric `custody-months-must-exceed`, from the DOR's more-than-six-month custody rule.
+- GA eligible itemizers need the complete `ga-eligible-itemizer-v1` entry, including the published
+  `per-taxpayer` amount, refundability, carryforward treatment and source records.
+- MD homeowners and renters each need their own `minimum-credit` of $1 under Tax-Property §§9-104(j) and 9-102(i).
+- WV family credit needs `separate-threshold-percent` of 50% from FTC-1 Table 2. WV homestead credit needs
+  `minimum-refund` of $10 from §11-21-23(b).
 - MD renter credit: numeric age, dependent-age, rental-month and claim-age lookback bounds from 2026 RTC-1;
   its Chart 2 income progression; and marginal income-contribution bands from SDAT. The derived increment
   `26650 - 21150 = 5500` and first-person intercept `21150 - 5500 = 15650` are marked estimated/derived;
@@ -62,7 +68,8 @@ Original selected values are unchanged. These **collector supplements are requir
 The region exports `assumptions` for the future integrator's coverage/tooltip copy. Adults are not dependents,
 inmates, blind or disabled; no occupational service, special project, donation, adoption, care expense, prior
 disallowance or carryover is assumed. Dependent flags attest to otherwise unrepresented dependency facts.
-GA also checks supplied age, relationship, qualification and custody months; no noncustodial assignment is assumed.
+GA checks age, relationship and federal qualification. It checks custody months for parents filing apart.
+The launch household assumes no written or court-ordered assignment to a noncustodial parent.
 MD's under-six credit uses IRC 152 dependency, including an otherwise eligible dependent without federal CTC.
 Its Education Article disability-assessment route stays deferred: permanent-disability status is a different test.
 
@@ -86,7 +93,7 @@ An under-60 positive award relying only on ITIN child documentation is incomplet
 Social Security card requirement. A qualifying SSN child or an older applicant does not need that uncertain route.
 A supplied subsidy disqualifies the under-60 family route. For an older subsidized renter, the actual subsidy and
 taxable-property details cannot be recovered: a positive result is **incomplete**, with a specific coverage reason.
-A known zero from actual qualifying rent remains complete, before those unavailable eligibility facts are requested.
+Actual qualifying rent can establish a zero. An ACS estimate alone cannot resolve a subsidized older applicant's claim.
 The disabled-adult rental route is outside the launch household contract. A supplied zero/nonpositive owner value
 also reports incomplete when an assessment share is needed; it is not converted to a guessed assessment.
 
@@ -202,9 +209,8 @@ Expected amounts below were written from official instructions and arithmetic, n
 - **GA joint newborns:** [DOR](https://dor.georgia.gov/qualifying-child-credit) limits the extra custody rule to
   parents filing apart; [Publication 501](https://www.irs.gov/publications/p501) permits birth-year residency
   based on the child's lifetime. A joint qualifying November newborn receives 250 even with two residence months;
-  an otherwise identical nonjoint claim fails the more-than-six-month test. An older child with two months still
-  fails. The supplied qualifying-child flag attests the unrepresented lifetime/hospital facts. SSN status does not
-  override GA's IRC 24(c) child definition. The new sourced `birth-year-age` datum is zero years.
+  an otherwise identical nonjoint claim fails the more-than-six-month test. Round 2 extends the joint-return
+  treatment to all federally qualifying children under six, including children placed for adoption during the year.
 - **GA low income:** IT-511 worksheet line 2 counts self, spouse and natural/adopted children, represented by
   relationship `child`; a sibling, stepchild, foster child or descendant does not add an exemption on this worksheet.
   At federal AGI 19500, self alone gives 5; self plus a natural/adopted child gives 10. Gross wages 22000 less 1000
@@ -256,10 +262,10 @@ Expected amounts below were written from official instructions and arithmetic, n
 VA's bands are 2% through 3000, 3% on 3000–5000, 5% on 5000–17000, and 5.75% above 17000.
 Thus tax at 5070 is `60 + 60 + 70×.05 = 123.50`, rounded 124; tax at 11570 is
 `60 + 60 + 6570×.05 = 448.50`, rounded 449; adjustment is `702-124-449 = 129`.
-Lower gross wage 8000 less premiums 1000 and traditional 401(k) 1000 supplies the same 6000 net wage.
+The original pretax fixture also produced a 129 adjustment using gross wages. Round 2 replaces that wage split.
 At taxable 60000, primary tax is `720 + 43000×.0575 = 3192.50`, rounded 3193; the maximum adjustment remains 259,
 so net tax is 2934. For WV's 30% band on tax 375, `375×.30 = 112.50`, rounded 113. Existing decimal-safe `round`
-is reused on these prescribed lines so binary approximations cannot round a half-dollar credit down.
+is reused on these prescribed lines. Round 2 also corrects the subtraction of FTC-1 percentage points.
 
 - **DE election and columns:** [PIT-RSS](https://revenuefiles.delaware.gov/2025/PITForms_Instructions/PIT-RSS_2025-01_PaperInteractiveIPM.pdf)
   chooses refundable when 4.5% is at least remaining liability. At tax 155 less personal 110, refundable EITC 45
@@ -306,6 +312,74 @@ above from each statute's sequence. Targeted tests additionally exercise product
 positive ITIN documentation gaps versus complete zeros, and the estimated ACS utility disclosure.
 All new numeric thresholds have official source evidence and declared supplement entries in `imports.json`.
 The collector must carry those supplements before integration, alongside the original GA custody/MD renter data.
+
+## Round-2 corrections
+
+Addresses [review 7368682823](https://github.com/yuorme/tax-visualizer/pull/487#issuecomment-7368682823).
+Two round-1 cases required replacement expectations. The other 175 existing regional cases retain their inputs
+and expectations. The new `round2-golden.json` adds 13 independently calculated cases and 28 results for 2026.
+
+| State | Previous cases corrected | Previous results corrected | Added cases | Added results |
+| --- | ---: | ---: | ---: | ---: |
+| GA | 1 | 2 | 5 | 12 |
+| MD | 0 | 0 | 6 | 12 |
+| VA | 1 | 2 | 0 | 0 |
+| WV | 0 | 0 | 2 | 4 |
+
+**Georgia child.** The joint-return case supplies a federally qualifying one-year-old who lived with the filers
+for two months. A November adoption placement can satisfy federal residency for that year. Georgia limits its
+additional custody test to filers who file apart, so a $500 liability now receives $250 and leaves $250.
+The former zero credit and $500 net both depended on the erroneous six-month screen. A joint placement without
+federal qualification still yields zero. The joint rule needs no birth-year parameter.
+[Georgia DOR](https://dor.georgia.gov/qualifying-child-credit), [IRS Publication 501](https://www.irs.gov/publications/p501)
+
+**Georgia itemizers.** Section 48-7-27.1 grants $300 per resident taxpayer electing itemized deductions, up to tax
+liability for the year. With $95,000 AGI and $25,000 of eligible mortgage interest, the 2026 tax is
+`(95,000 − 25,000) × 4.99% = 3,493`. Form 500 line 19 leaves $3,193. The single standard deduction of $15,000
+gives $3,992 and zero itemizer credit. A joint itemized return has two taxpayers and a $600 entitlement.
+On a synthetic $100 liability, a parent and child at $19,500 AGI take $10 of low-income credit at line 17.
+The itemizer credit uses the remaining $90 at line 19, leaving zero for the child's Schedule 2 credit (code 215).
+An integration test passes the mortgage through the existing federal, state-base, schedule and credit calculators.
+[SB 56 §2-5](https://gov.georgia.gov/document/2023-signed-legislation/sb-56/download#page=10),
+[Form 500 instructions](https://dor.georgia.gov/document/document/2025-it-511-individual-income-tax-booklet/download#page=18),
+[2026 rates and deductions](https://dor.georgia.gov/taxes/important-tax-updates)
+
+**Maryland.** A zero gross owner bill proves zero relief even with a zero assessed-value proxy. An under-60
+applicant receiving housing subsidies is ineligible even if rent and months are missing. For an older subsidized
+applicant, $1,000 of actual rent at $11,000 income gives $150 of assumed tax against a $265 contribution.
+The same ACS gross-rent estimate leaves actual occupancy rent and exempt-property eligibility unresolved.
+[RTC-1, p. 3](https://dat.maryland.gov/SDAT%20Forms/2026%20Renters%E2%80%99%20Tax%20Credit%20Application%20RTC-1%20Form.pdf#page=3),
+[COMAR 18.07.02.02](https://regs.maryland.gov/us/md/exec/comar/18.07.02.02)
+
+The owner and renter statutes apply their minimum to the unrounded excess. At renter income $11,010, the
+contribution is `4,000 × 2.5% + 3,010 × 5.5% = 265.55`. Annual rent $1,776.72 gives
+`1,776.72 × 15% − 265.55 = 0.958`, below $1. Moving one cent either side of $1,777 gives an excess of
+$0.9985 or $1.0015 and awards of $0 or $1. The owner formula had the same premature cents rounding.
+At $16,000 income, contribution is $420. With a $600,000 assessment, half the bill qualifies.
+A bill of $841.99 leaves $0.995 and no award. A bill of $842 leaves exactly $1.
+[Owner §9-104](https://mgaleg.maryland.gov/2026RS/Statute_Web/gtp/9-104.pdf),
+[renter §9-102](https://mgaleg.maryland.gov/2026RS/Statute_Web/gtp/9-102.pdf)
+
+**Virginia.** The earlier pretax fixture gave $129 with either adjusted or gross wages. Moving $3,000 of gross
+wages from the lower earner to the other spouse preserves joint wages, deductions, taxable income and $702 tax.
+The lower spouse now has `5,000 − 1,000 − 1,000 − 930 = 2,070` after salary reductions and the exemption.
+The other worksheet share is $14,570. Their rounded taxes are `round(2,070 × 2%) = 41` and
+`round(120 + 9,570 × 5%) = 599`. The adjustment changes from $129 to $62 and net tax from $573 to $640.
+Substituting gross wages splits at $4,070 and $12,570 and yields $111. The revised test rejected that mutation.
+[Form 760 spouse worksheet](https://www.tax.virginia.gov/sites/default/files/vatax-pdf/2025-760-instructions.pdf#page=18)
+
+**West Virginia.** With one exemption and a $15,960 threshold, incomes of $18,000 and $18,500 are seven
+and nine $300 steps above the threshold, counting partial steps. Subtracting ten percentage points per step
+leaves 30% and 10%. On $5 and $15 liabilities both credits are exactly $1.50, rounded to $2.
+The two net liabilities are $3 and $13.
+[FTC-1](https://tax.wv.gov/Documents/PIT/2025/it140.PersonalIncomeTaxFormsAndInstructions.2025.pdf#page=13),
+[§11-21-22b](https://code.wvlegislature.gov/11-21-22b/)
+
+The audit covered residency and filing status, wage definitions, fractional rates and award minima, housing
+evidence, and the active and deferred inventories across the eight states. The SC reduced-wage test also
+rejected a gross-wage substitution ($140 versus $109). MD owner proration and the renter documentation check
+had related rounding and proxy issues, now covered. The collector checklist above includes the GA program and
+each required MD and WV threshold. All changes fit within #466's regional ownership.
 
 ## Deferred program inventory
 

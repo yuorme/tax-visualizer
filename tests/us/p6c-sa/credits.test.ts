@@ -78,6 +78,14 @@ test("projected input values match pinned selections after removing only declare
   assert.match(manifest.commit, /^[a-f0-9]{40}$/);
   for (const projection of manifest.projections) {
     const raw = parse(fs.readFileSync(path.join(root, projection.target), "utf8"));
+    for (const addition of manifest.additionalPrograms) {
+      if (addition.target !== projection.target) continue;
+      const programs = raw.incomeTax.credits.programs;
+      const index = programs.findIndex((p: { program: string }) => p.program === addition.program);
+      assert.ok(index >= 0, addition.program);
+      assert.ok(programs[index].evidence.sources.includes(addition.source));
+      programs.splice(index, 1);
+    }
     const selected: { incomeTax: Record<string, unknown>; housingCredits: unknown; housing?: Record<string, unknown> } =
       {
         incomeTax: {},

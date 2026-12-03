@@ -41,6 +41,7 @@ export interface Fixture {
   stateStatus?: StateFilingStatus;
   stateAdultIndex?: number;
   stateDeduction?: number;
+  election?: "standard" | "itemized";
   combinedAgi?: number;
   combinedDeduction?: number;
   adultAge?: number;
@@ -164,7 +165,10 @@ export function input(fixture: Fixture): CreditInput {
     workers,
     quantities,
     data: jurisdiction,
-    elections: { federal: "standard", state: "standard" },
+    elections: {
+      federal: fixture.election === "itemized" ? "itemized-income-tax" : "standard",
+      state: fixture.election ?? "standard",
+    },
     jurisdictionInputs: {
       combinedSalesPercent: entry(0, "percent"),
       countyEffectivePercentOfGross: entry(0, "percent"),
@@ -187,7 +191,7 @@ export function input(fixture: Fixture): CreditInput {
       deduction: fixture.stateDeduction ?? 0,
       exemptions: 0,
       taxableIncome: fixture.taxable ?? fixture.income,
-      election: "standard",
+      election: fixture.election ?? "standard",
       returnLines:
         fixture.stateAdultIndex === undefined
           ? {}

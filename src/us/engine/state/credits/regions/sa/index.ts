@@ -3,6 +3,7 @@ import { eitc as delawareEitc, personal } from "./delaware.ts";
 import { child, eitc as marylandEitc, owner, povertyCredit, renter } from "./maryland.ts";
 import {
   georgiaChild,
+  georgiaItemizer,
   georgiaLowIncome,
   ordinaryDefault,
   southCarolinaEitc,
@@ -21,6 +22,7 @@ export const credits: CreditRegistry = {
   "fl-no-income-credits-v1": ordinaryDefault,
   "fl-ordinary-housing-relief-default-v1": ordinaryDefault,
   "ga-low-income-credit-v1": georgiaLowIncome,
+  "ga-eligible-itemizer-v1": georgiaItemizer,
   "ga-qualifying-child-under-six-v1": georgiaChild,
   "ga-ordinary-housing-relief-default-v1": ordinaryDefault,
   "md-eitc-reconciliation-v1": marylandEitc,
@@ -54,7 +56,7 @@ export const jurisdictions: readonly CreditInput["data"]["jurisdiction"][] = [
 
 export const assumptions = [
   "Ordinary full-year wage households are not dependents or inmates and have no special occupations, care costs, certified donations, disability assessments or prior credit disallowance.",
-  "Maryland housing applicants meet the unavailable asset, lease and taxable-property tests. Current wages and housing proxy prior-year income/rent, excluding known current-year newborns from the prior household; common home value proxies assessed value. ACS gross rent may include utilities. Unknown subsidy status assumes ordinary unsubsidized housing. Positive older subsidized claims require actual occupancy and property facts; younger applicants' claims needing ITIN-only child documentation remain unverified.",
+  "Maryland housing applicants meet the unavailable asset, lease and taxable-property tests. Current wages and housing proxy prior-year income/rent, excluding known current-year newborns from the prior household; common home value proxies assessed value. ACS gross rent may include utilities. Unknown subsidy status assumes ordinary unsubsidized housing. Older subsidized renters need actual qualifying rent to establish a rent-based zero, and taxable-property eligibility for an award. Younger applicants' claims needing ITIN-only child documentation remain unverified.",
   "Delaware joint federal EITC is awarded once to the separate column with greater tax after personal credits. A tie is allocated to the first adult. Separate federal filing is outside the launch household contract.",
   "West Virginia owner tax is timely paid Class 2 principal-home tax and no senior or disabled-veteran credit is claimed. Supplied income controls eligibility, supplied increasing modifications enter the contribution, and federal AMT disqualifies both credits.",
 ] as const;

@@ -46,10 +46,18 @@ export const georgiaChild: CreditDefinition = {
           d.childTaxCreditQualifyingChild &&
           d.relationship !== "other" &&
           d.age < number(params, "age-under", "years") &&
-          (d.monthsInHome > number(params, "custody-months-must-exceed", "months") ||
-            (input.base.filingStatus === "married-filing-jointly" &&
-              d.age === number(params, "birth-year-age", "years"))),
+          (input.base.filingStatus === "married-filing-jointly" ||
+            d.monthsInHome > number(params, "custody-months-must-exceed", "months")),
       ).length * number(params, "per-child", "USD/year"),
+  }),
+};
+
+export const georgiaItemizer: CreditDefinition = {
+  order: 20,
+  scope: "state-unit",
+  calculate: ({ input }, { params }) => ({
+    amount:
+      input.base.election === "itemized" ? input.base.adultIds.length * number(params, "per-taxpayer", "USD/year") : 0,
   }),
 };
 
@@ -162,12 +170,12 @@ export const westVirginiaFamily: CreditDefinition = {
     const threshold = poverty(params, size) * (separate ? percentage(params, "separate-threshold-percent") : 1);
     const step = positive(params, separate ? "separate-phaseout-step" : "phaseout-step", "USD/year");
     const income = round(federalLines(input).adjustedGrossIncome + input.base.additions);
-    const reduction = Math.ceil(Math.max(0, income - threshold) / step) * percentage(params, "credit-step");
-    return {
-      amount: round(
-        input.schedule.taxBeforeCredits * Math.max(0, percentage(params, "initial-tax-credit") - reduction),
-      ),
-    };
+    const steps = Math.ceil(Math.max(0, income - threshold) / step);
+    const percent = Math.max(
+      0,
+      number(params, "initial-tax-credit", "percent") - steps * number(params, "credit-step", "percent"),
+    );
+    return { amount: round((input.schedule.taxBeforeCredits * percent) / 100) };
   },
 };
 

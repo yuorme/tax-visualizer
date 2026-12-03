@@ -54,9 +54,9 @@
       "childAges": [1],
       "childMonths": [2],
       "expected": {
-        "ga-qualifying-child-under-six": 0
+        "ga-qualifying-child-under-six": 250
       },
-      "net": 500
+      "net": 250
     },
     {
       "id": "ga-low-child",
@@ -566,14 +566,14 @@
       "income": 36000,
       "tax": 702,
       "status": "married-filing-jointly",
-      "wages": [8000, 30000],
+      "wages": [5000, 33000],
       "healthPremiums": [1000, 0],
       "traditional401k": [1000, 0],
       "taxable": 16640,
       "expected": {
-        "va-spouse-tax-adjustment": 129
+        "va-spouse-tax-adjustment": 62
       },
-      "net": 573
+      "net": 640
     },
     {
       "id": "de-tied-columns-0",

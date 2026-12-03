@@ -721,11 +721,11 @@ p6c-sa-wv-heptc-law:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
-p6c-sa-irs-residency:
-  label: "Publication 501: children born or deceased during the year"
-  publisher: Internal Revenue Service
-  url: https://www.irs.gov/publications/p501
-  vintage: "2025"
+p6c-sa-ga-itemizer-law:
+  label: Georgia SB 56 §2-5, eligible itemizer credit (O.C.G.A. §48-7-27.1)
+  publisher: State of Georgia
+  url: https://gov.georgia.gov/document/2023-signed-legislation/sb-56/download
+  vintage: "2023"
   retrievedOn: 2026-12-02
   publicationStatus: final
 p4-sa-acs-housing:

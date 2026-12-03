@@ -7,12 +7,13 @@ import { resolveJurisdictionInputs } from "../../../src/us/engine/defaults/resol
 import { renter } from "../../../src/us/engine/state/credits/regions/sa/maryland.ts";
 import { calculate, complete, type Fixture, input, near } from "./helpers.ts";
 
-const golden: { cases: Fixture[] } = JSON.parse(
-  fs.readFileSync(path.join(import.meta.dirname, "round1-golden.json"), "utf8"),
-);
+const cases = ["round1-golden.json", "round2-golden.json"].flatMap(file => {
+  const golden: { cases: Fixture[] } = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, file), "utf8"));
+  return golden.cases;
+});
 
-for (const c of golden.cases)
-  test(`independent round-1 regression: ${c.id}`, () => {
+for (const c of cases)
+  test(`independent regional regression: ${c.id}`, () => {
     const value = input(c);
     const result = complete(calculate(value));
     const all = [...result.nonrefundableCredits, ...result.refundableCredits];
@@ -34,7 +35,7 @@ for (const c of golden.cases)
   });
 
 function fixture(id: string) {
-  const c = golden.cases.find(c => c.id === id);
+  const c = cases.find(c => c.id === id);
   assert.ok(c, id);
   return c;
 }
@@ -46,7 +47,10 @@ test("MD under-60 child documentation is a gap only when an ITIN-only child is n
   if (missing.status !== "incomplete") throw new Error("Expected documentation gap");
   assert.ok(missing.gaps.some(g => g.path.includes("eligibleSsn") && g.reason.includes("Social Security card")));
   assert.equal(calculate(input({ ...c, childEligibleSsns: [true, false] })).status, "complete");
-  assert.equal(calculate(input({ ...c, annualRent: 0, childEligibleSsns: [false, false] })).status, "complete");
+  const zero = input({ ...c, annualRent: 0, childEligibleSsns: [false, false] });
+  assert.equal(calculate(zero).status, "complete");
+  zero.quantities.rentBasis = "acs-gross-rent-proxy";
+  assert.equal(calculate(zero).status, "incomplete");
 });
 
 test("MD ACS gross-rent estimates disclose the possible utility component", () => {

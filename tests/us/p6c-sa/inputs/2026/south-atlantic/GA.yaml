@@ -103,6 +103,26 @@ incomeTax:
                   evidence: *a2
           eligibility: Resident and federal AGI below ceiling; exemptions count taxpayer, spouse and dependents; cannot
             be claimed by another taxpayer.
+      - id: ga-eligible-itemizer
+        program: ga-eligible-itemizer-v1
+        stage: state-credit
+        effective: *a3
+        evidence: &itemizer
+          sources:
+            - p6c-sa-ga-itemizer-law
+            - p4-sa-ga-return
+          vintage: "2024 onward"
+          basis: published
+          estimated: false
+        filingStatuses: *a4
+        params:
+          refundable: false
+          carryforward-allowed: false
+          per-taxpayer:
+            status: available
+            value: 300
+            unit: USD/year
+            evidence: *itemizer
       - id: ga-dependent-care
         program: ga-dependent-care-v1
         stage: state-credit
@@ -178,17 +198,6 @@ incomeTax:
             evidence:
               sources:
                 - p4-sa-fix-ga-child-credit
-              vintage: "2026"
-              basis: published
-              estimated: false
-          birth-year-age:
-            status: available
-            value: 0
-            unit: years
-            evidence:
-              sources:
-                - p4-sa-fix-ga-child-credit
-                - p6c-sa-irs-residency
               vintage: "2026"
               basis: published
               estimated: false
