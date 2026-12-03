@@ -1,0 +1,425 @@
+jurisdiction: US-ID
+name: Idaho
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: id-food-credit
+        program: id-food-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a1
+          sources:
+            - p4-w-id-food
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Use statutory standard 155 per qualifying resident household person, not optional actual-receipts
+            election up to 250 because receipt totals are absent. Assume legal resident, no SNAP receipt or
+            incarceration during year, not claimed on another return; otherwise months prorate. Conservative
+            standard election per #425."
+        params:
+          refundable: true
+          per-person:
+            status: available
+            value: 155
+            unit: USD/year
+            evidence: *a1
+          actual-receipts-alternative-cap:
+            status: available
+            value: 250
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-w-id-food
+              vintage: "2026"
+              basis: published
+              estimated: false
+          election: Standard per-person credit; actual qualifying food sales-tax receipts not entered.
+          eligible-months-assumed:
+            status: available
+            value: 12
+            unit: months
+            evidence: *a1
+      - id: id-child-credit-expired
+        program: verified-zero
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a2
+          sources:
+            - p4-w-id-child-sunset
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          reason: Idaho Child Tax Credit sunsets after 2025; no credit in 2026.
+      - id: ordinary-wage-coverage-assumptions
+        program: ordinary-wage-coverage-assumptions
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence:
+          sources:
+            - p4-w-id-return
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Common-case scope per orchestrator #425: No special educational/youth charitable-credit
+            elections, live-organ donation, disability, care expenses, parental-choice approved tuition, aged
+            property relief or other targeted credits. No state EITC in ordinary credit inventory."
+        params:
+          model-enabled: false
+          assumptions: No special educational/youth charitable-credit elections, live-organ donation, disability, care
+            expenses, parental-choice approved tuition, aged property relief or other targeted credits. No
+            state EITC in ordinary credit inventory.
+          inventory-note: "Dependent-care and narrow-population parameters are retained in separately flagged
+            not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
+            assumption does not erase the inventory."
+      - id: id-aged-disabled-family-care-credit-unmodelled
+        program: id-aged-disabled-family-care-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a3
+          sources:
+            - p4-w-id-care-credits
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
+            statutory change identified. This is an explicit continuity estimate, not published2026
+            parameters.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          per-family-member:
+            status: available
+            value: 100
+            unit: USD/year
+            evidence: *a3
+          monthly-proration:
+            status: available
+            value: 8.33
+            unit: USD/month
+            evidence: *a3
+          alternative-deduction-per-member:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a3
+          alternative-monthly-deduction:
+            status: available
+            value: 83.33
+            unit: USD/month
+            evidence: *a3
+          minimum-aged-person-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *a3
+          refundable: true
+          rule: Maintainhome andprovide>halfsupport for qualifyingfamilymember age65+orwithdevelopmentaldisability,
+            excludingtaxpayer/spouse; proratepartialmonths. Elect100creditOR1000deduction, neverboth.
+            Refundable resident credit may be claimed below filing threshold.
+      - id: id-live-organ-credit-unmodelled
+        program: id-live-organ-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a3
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a3
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a3
+          refundable: false
+          rule: Livingtaxpayer/dependentdonates qualifyingorgan toanotherindividual;
+            creditmin(qualifiedunreimbursedtravel,lodging,lostwages,5000) limitedliability; fiveyearcarry.
+      - id: id-parental-choice-credit-unmodelled
+        program: id-parental-choice-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a4
+          sources:
+            - p4-w-id-school-choice
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          per-eligible-child:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a4
+          per-child-with-disability:
+            status: available
+            value: 7500
+            unit: USD/year
+            evidence: *a4
+          refundable: true
+          priority-poverty-level:
+            status: available
+            value: 3
+            unit: multiplier
+            evidence: *a4
+          rule: Approved2026qualifyingnonpubliceducationexpenses;
+            award/applicationrequired.2026taxcreditclaimedon2026returnbyOct15,2027. PriorityAGI<=300%2025FPL,
+            not absoluteincomeeligibilitycutoff. Advanceawardreconciliationseparate; do not
+            treat2026application for2025expenses as2026credit.
+      - id: id-educational-charities-credit-unmodelled
+        program: id-educational-charities-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a5
+          sources:
+            - p4-w-id-education-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          contribution-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a5
+          tax-liability-fraction-cap:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a5
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 500
+                unit: USD/year
+                evidence: *a5
+              head-of-household:
+                status: available
+                value: 500
+                unit: USD/year
+                evidence: *a5
+              married-filing-jointly:
+                status: available
+                value: 1000
+                unit: USD/year
+                evidence: *a5
+          refundable: false
+          rule: Qualified educational-charities donations tostatutoryIdahorecipients;
+            smallerof50%gift,liabilityfraction,andfilingcap. Specificrecipientdataabsent.
+      - id: id-youth-rehabilitation-credit-unmodelled
+        program: id-youth-rehabilitation-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a6
+          sources:
+            - p4-w-id-youth-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          contribution-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a6
+          tax-liability-fraction-cap:
+            status: available
+            value: 0.2
+            unit: fraction
+            evidence: *a6
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 100
+                unit: USD/year
+                evidence: *a6
+              head-of-household:
+                status: available
+                value: 100
+                unit: USD/year
+                evidence: *a6
+              married-filing-jointly:
+                status: available
+                value: 200
+                unit: USD/year
+                evidence: *a6
+          refundable: false
+          rule: Qualified youth-rehabilitation donations tostatutoryIdahorecipients;
+            smallerof50%gift,liabilityfraction,andfilingcap. Specificrecipientdataabsent.
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: id-no-ordinary-housing-credit
+      program: verified-zero
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence: &a7
+        sources:
+          - p4-w-id-return
+        vintage: "2025"
+        basis: derived
+        estimated: true
+        derivation: Under-65 ordinary household assumed not disabled; no qualifying property-tax reduction category.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a7
+        reason: No ordinary wage renter/owner income-tax credit.
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture
