@@ -19,6 +19,12 @@ line 1a totals the W-2 box 1 amounts. For these wage-only households the same to
   current-employer wage proxy, catch-up must be Roth. The $24,500 ordinary deferral leaves $135,500 in income
   wages and $160,000 in both FICA bases. The $0.01 catch-up plus $0.02 elected Roth totals $0.03.
   [IRS Notice 2025-67, §§402(g) and 414(v)][notice].
+- At age 55, the $24,500 elective deferral limit plus the $8,000 catch-up allows $32,500 in 2026.
+  Catch-up must be Roth when 2025 FICA wages from the plan sponsor exceeded $150,000. The model uses this
+  worker's $160,000 in current FICA wages as its proxy. It applies the $32,500 traditional request first:
+  $24,500 stays traditional and $8,000 goes to Roth. That uses the full $32,500, leaving $0 for the separate
+  $1,000 Roth request. Income wages are $160,000 − $24,500 = $135,500 and both FICA bases are $160,000.
+  [IRS Notice 2025-67][notice] · [IRS catch-up contribution rules][catch-up].
 - The household contract also accepts fractional cents. As an arithmetic control, $100.0000003 of pay less
   a $0.0000001 premium gives $100.0000002 in both FICA bases. Subtracting a $0.0000002 traditional deferral gives
   exactly $100 of income wages. The Roth request and payment are zero. This checks mixed decimal scales and
@@ -65,9 +71,9 @@ Both return passes run the wage, federal, state base and schedule stages. Each s
 
 ## Golden coverage
 
-Three new fixtures cover 20 jurisdiction-specific cases in 2026. The payroll fixture adds three federal cases.
+Three new fixtures cover 21 jurisdiction-specific cases in 2026. The payroll fixture adds four federal cases.
 The EITC fixture adds five cases each for ME and NJ. The filing fixture adds four NJ and three VA cases and
-checks each in both passes. Together they run 27 tests. Wage totals, credits, filing flags and rounded income
+checks each in both passes. Together they run 28 tests. Wage totals, credits, filing flags and rounded income
 lines use strict equality. The NJ estimated schedule retains its existing percentage multiplication, so the tax
 comparison allows a representation difference of $0.000000000001.
 
@@ -99,8 +105,9 @@ golden expectations independently of the sweep.
 
 ## Mutations
 
-Twenty of the 27 new tests failed on the merge base. With the fix, all 27 passed. Each of nine isolated changes
-to the production arithmetic failed at least one new assertion.
+Twenty of the original 27 tests failed on the merge base. Each of the nine original mutations failed at least
+one new assertion. The fourth payroll case catches a tenth mutation: using only the $24,500 traditional
+reduction to compute remaining room accepts the extra $1,000 Roth request and pays $9,000 instead of $8,000.
 
 | Deliberate change | Failing tests |
 | --- | ---: |
@@ -121,6 +128,7 @@ to the production arithmetic failed at least one new assertion.
 [irs]: https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf
 [limits]: https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits
 [notice]: https://www.irs.gov/pub/irs-drop/n-25-67.pdf
+[catch-up]: https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-catch-up-contributions
 [inflation]: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
 [last-rows]: https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf#page=57
 [maine]: https://legislature.maine.gov/statutes/36/title36sec5219-S.html

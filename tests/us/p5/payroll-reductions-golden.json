@@ -34,5 +34,17 @@
     "incomeWages": 100,
     "acceptedTraditional": 0.0000002,
     "acceptedRoth": 0
+  },
+  {
+    "id": "mandatory-roth-catch-up-fills-remaining-room",
+    "age": 55,
+    "gross": 160000,
+    "premium": 0,
+    "traditional": 32500,
+    "roth": 1000,
+    "ficaWages": 160000,
+    "incomeWages": 135500,
+    "acceptedTraditional": 24500,
+    "acceptedRoth": 8000
   }
 ]
