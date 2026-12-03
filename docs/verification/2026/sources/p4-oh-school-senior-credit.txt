@@ -1,0 +1,34 @@
+Title: Section 5748.06 | Credit against tax for senior citizens.
+URL: https://codes.ohio.gov/ohio-revised-code/section-5748.06
+Fetched: 2026-12-02
+SHA-256 of the original: d0492128372b51e4adf531b4f1fc8f49972631082563b21c4c045dc229861dfd
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+The Legislative Service Commission staff updates the Revised Code on an ongoing basis, as it completes its act review of enacted legislation. Updates may be slower during some times of the year, depending on the volume of enacted legislation.
+
+# Section 5748.06 | Credit against tax for senior citizens.
+
+Ohio Revised Code
+/
+Title 57 Taxation
+/
+Chapter 5748 School District Income Tax
+[image: Previous]
+[image: Next]
+
+Effective:
+June 13, 1989
+Latest Legislation:
+Senate Bill 28 - 118th General Assembly
+PDF:
+Download Authenticated PDF
+
+For a taxpayer sixty-five years of age or older during the taxable year, a credit shall be permitted against the tax otherwise due under this chapter for such year equal to fifty dollars for each return required to be filed under section 5747.08 of the Revised Code for taxes levied under this chapter. The credit allowed under this section shall not exceed the tax otherwise due.
+
+## Available Versions of this Section
+
+- June 13, 1989 – Senate Bill 28 - 118th General Assembly [ View June 13, 1989 Version ]
+
+[image: Previous]
+[image: Next]

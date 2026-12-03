@@ -1,0 +1,17 @@
+Title: p4-oh-woodville-rate
+URL: https://www.villageofwoodville.com/_files/ugd/ef2ef5_7f2c69d239cb4b4280d39b32dcae18ad.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 911b698e48363696bc1c29538fe080fa4152a974db57d0fd8d5191a28cfe8895
+Publication date modified: 2026-06-02
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+
+Manual transcription from the scanned official page, visually checked against a 1.5x render:
+Beginning July 1, 2026, a new 1% local municipal income tax will be implemented in accordance with Ordinance 1-2026, passed February 23rd, 2026.
+The ordinance levies tax upon salaries, wages, profits, commissions, and other compensation.
+There will be no credit given for taxes paid to any other municipalities.
+First-year return due April 15th, 2027. Barb Rizzo, Tax Commissioner.
