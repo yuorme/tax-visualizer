@@ -306,6 +306,23 @@ test("P6d distinguishes certified inapplicability from missing coverage", () => 
   assert.equal(complete(calculator(c)), 0);
 });
 
+test("P6d verified-zero gives zero in both passes regardless of federal credits", () => {
+  const c = input();
+  rules(c)[0].program = "verified-zero";
+  c.federal.otherRefundableCredits = 100;
+  assert.deepEqual(calculator({ ...c, pass: "preliminary" }), { status: "complete", value: 0 });
+  assert.deepEqual(calculator(c), { status: "complete", value: 0 });
+});
+
+test("P6d missing subtraction inventory preserves the collector's gap on the final return", () => {
+  const c = input();
+  c.data.incomeTax.federalSubtraction = { status: "missing", reason: "Resident worksheet unavailable" };
+  assert.deepEqual(calculator(c), {
+    status: "incomplete",
+    gaps: [{ path: "incomeTax.federalSubtraction", reason: "Resident worksheet unavailable" }],
+  });
+});
+
 for (const variation of ["unknown", "duplicate", "excluded-status", "partial-start", "partial-end"] as const) {
   test(`P6d preserves missing coverage: ${variation}`, () => {
     const c = input();

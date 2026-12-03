@@ -166,6 +166,104 @@ Node 26 test durations for one local run per revision, excluding fixture loading
 | MS $80,000/$20,000 | 6.245 s | 0.103 s |
 | MS $60,000/$12,000 | 5.845 s | 0.114 s |
 
+## Pilot comparison for #521
+
+The two scenarios in [households.json][pilot-households] each run once through `calculateHousehold` for CA, TX and NY.
+They use the whole pilot columns pinned at `d91273f` and the sourced IT-213 and IT-214 credit supplements from P6c.
+CA and NY record a verified zero federal income tax subtraction. P6d now returns zero for that program before reading
+federal credit details. The preliminary pass always disables the subtraction. Missing final inventory preserves the
+collector's reason. [Pilot data manifest][pilot-inputs] · [NY credit supplements][p6c]
+
+### New York owner
+
+The single worker earns $101,000 and pays a $1,000 Section 125 premium, leaving $100,000 of AGI and FICA wages.
+Social Security is $6,200 and Medicare is $1,450. Additional Medicare is zero. CA SDI is 1.3% × $100,000 = $1,300.
+NY paid leave is the smaller of 0.432% × $101,000 and $411.91. Disability is 52 × $0.60 = $31.20 under the pilot's
+equal-week assumption. TX has zero employee state payroll. The $1,000 premium is reported separately.
+[IRS Publication 15][pilot-fica] · [State payroll sources and wage bases][pilot-payroll]
+
+- **NY.** IT-196 retains the $18,000 mortgage interest and $4,000 actual property bill. Tax on $78,000 is
+  round($586 + 5.4% × ($78,000 − $13,900)) = $4,047. Entered city tax is 1% × $101,000 = $1,010.
+  The fixed $5,057 income payment beats the $1,708 sales allowance. Federal taxable income is
+  $100,000 − $22,000 − $5,057 = $72,943. The single IRS row starting at $72,900 gives $10,756.
+  **Itemizing on both returns costs $15,813.** Taking NY's $8,000 standard deduction instead gives
+  round($4,191 + 5.9% × ($92,000 − $80,650)) = $4,861. The $5,871 payment leaves $72,129 federally taxable,
+  reducing federal tax to $10,580. This saves $176 federally but costs $814 more at state level, or **$16,451**
+  combined. [IT-196 instructions][pilot-it196] · [IT-2105-I p. 10][ny] · [Draft IRS tax table][pilot-1040]
+- **CA.** The ACS estimate on the same home is $400,000 × 54,829,879,700 / 7,787,652,183,800 = $2,816.246972.
+  The state itemizes $18,000 + $2,816, leaving $79,184. The single FTB row gives $3,683 before the $158 personal
+  exemption credit, or $3,525 due. This exceeds $1,798 of sales tax. The federal income-tax election leaves
+  $100,000 − $18,000 − $2,816.246972 − $3,525 = $75,658.753028. Federal tax is $11,361 and the score is $14,886.
+  [2026 FTB table][pilot-ca-table] · [FTB 5130, pp. 15 and 26][pilot-ca-manual] · [Draft IRS tax table][pilot-1040]
+- **TX.** The owner bill is $400,000 × 36,455,740,200 / 2,927,719,252,700 = $4,980.769951.
+  State and local income tax are zero. Schedule A sales tax of $1,640 brings the deduction to
+  $18,000 + $4,980.769951 + $1,640. Federal taxable income of $75,379.230049 gives $11,295 combined.
+  [Texas Comptroller tax guide][pilot-tx] · [Schedule A][schedule-a] · [Draft IRS tax table][pilot-1040]
+
+Spending of $20,000 times the estimated combined rates of 8.99% (CA), 8.20% (TX) and 8.54% (NY) gives shopper tax
+of $1,798, $1,640 and $1,708. County tax is zero throughout, as is city tax outside NY. Driving uses
+10,000 miles × 1.609344 km/mile × 8 L/100 km ÷ 3.785411784 L/US gallon = 340.114966 US gallons.
+The federal rate is $0.184/gallon. CA's day-weighted rate is
+[181 × (.612 + .020 + .096/42) + 184 × (.634 + .020 + .099/42)] / 365.
+TX charges $.20/gallon. NY uses $.08 + $.158 + $.0005 + $.1375/42, including the carried spill fee.
+Federal fuel is $62.58. State fuel is $219.51, $68.02 and $82.23 respectively.
+[ACS, sales, conversions and fuel sources][p8a]
+
+Adding the income score, $7,650 FICA, state payroll, sales, property and both fuel charges gives yearly tax of
+**$28,732.34 in CA, $25,696.37 in TX and $29,758.92 in NY**. Calculations retain unrounded housing and fuel
+estimates until display.
+
+### Texas renting family
+
+Spouses earn $64,000 and $40,000. The first spouse pays a $4,000 Section 125 family premium and defers $5,000
+to a traditional 401(k). Joint AGI is $95,000. FICA wages total $100,000, again giving $6,200 Social Security
+and $1,450 Medicare. All three federal returns take the $32,200 standard deduction. The $62,800 joint table row
+gives $7,043. The eight-year-old's $2,200 child credit leaves $4,843 federal income tax. The premium is a separate
+$4,000 family cost in each state. [Draft IRS tax table][pilot-1040] · [2026 federal adjustments][rp]
+
+- **CA.** Subtract the $11,800 joint standard deduction. The $83,200 FTB table entry is $2,013. Subtract
+  $316 for the spouses, $491 for the child and $120 for a qualifying year of paid rent at $1,500/month.
+  State tax is $1,086. With $4,843 federal, $7,650 FICA, $1,300 SDI and $12,000 × 8.99% sales, yearly tax
+  is **$15,957.80**. [FTB table][pilot-ca-table] · [FTB 5130, pp. 15 and 37][pilot-ca-manual]
+- **TX.** There is no state, county or city wage tax or employee state payroll. The $4,843 federal return,
+  $7,650 FICA and $12,000 × 8.20% sales give **$13,477**. [Texas Comptroller tax guide][pilot-tx]
+- **NY.** Subtract the $16,050 standard deduction and $1,000 dependent exemption. On $77,950 the joint schedule
+  gives round($1,174 + 5.4% × ($77,950 − $27,900)) = $3,877. Subtract the $500 Empire State child credit.
+  City tax uses the population-weighted estimate, $104,000 × 1.267477119518213% = $1,318.176204.
+  The estimated payment is $3,377 + $1,318.176204 and the combined score adds $4,843. Both spouses are below
+  the PFL cap, so contributions total $104,000 × 0.432% = $449.28. Disability is 2 × 52 × $0.60 = $62.40.
+  Add $7,650 FICA and $12,000 × 8.54% sales for **$18,724.66** yearly. Both households are below the NY AGI
+  recapture threshold. [IT-2105-I][ny] · [Empire State child credit][pilot-child] · [Local-rate estimate][p8a]
+
+The renter pays zero direct property tax and drives zero miles. The original NY pilot lacks IT-214 refundability
+for the owner and the IT-213 numeric child-age bound for the family. Separate tests use those original records and
+require the specific gap, a null yearly total and exclusion from ranking. Sales, payroll, property, local and fuel
+still contribute to known subtotals of $14,955.92 and $10,504.66. [P6c credit data provenance][p6c]
+
+### Pilot mutation results
+
+Six isolated mutations each failed a new assertion.
+
+| Mutation | Observed failure |
+| --- | --- |
+| Remove verified-zero dispatch | The final subtraction reported unavailable federal credit detail. |
+| Return zero for missing subtraction inventory | The final return lost the collector's coverage gap. |
+| Choose the lowest federal tax | The NY owner scored $16,451. The CA owner scored $15,964. |
+| Apply home overrides at every destination | The owner's TX income score rose from $11,295 to $12,525. |
+| Add employee premiums to yearly tax | Each owner total rose by $1,000 and each family total by $4,000. |
+| Omit the Empire State child credit | The NY family's combined income tax rose by $500. |
+
+[pilot-households]: ../../../../tests/us/p8b/households.json
+[pilot-inputs]: ../../../../tests/us/p8a/inputs/imports.json
+[pilot-fica]: https://www.irs.gov/publications/p15
+[pilot-payroll]: p7.md#independent-sources
+[pilot-1040]: https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf
+[pilot-ca-table]: https://www.ftb.ca.gov/forms/2026/2026-540-taxtable.pdf
+[pilot-ca-manual]: https://www.ftb.ca.gov/help/free-tax-help/5130.pdf
+[pilot-it196]: https://www.tax.ny.gov/forms/current-forms/it/it196i.htm
+[pilot-tx]: https://comptroller.texas.gov/transparency/revenue/docs/96-1774.pdf
+[pilot-child]: https://www.tax.ny.gov/pit/credits/empire_state_child_credit.htm
+
 ## Mutation sweep
 
 Each temporary edit ran against the normal household entry point. The original implementation was restored.
