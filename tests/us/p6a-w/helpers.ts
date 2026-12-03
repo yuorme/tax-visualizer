@@ -41,6 +41,7 @@ export interface GoldenCase {
   traditional?: number[];
   roth?: number[];
   dependents?: number;
+  dependentAge?: number;
   federalSubtraction?: number;
   preliminary?: boolean;
   options?: StateBaseOptions;
@@ -75,7 +76,7 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
       })),
       dependents: Array.from({ length: c.dependents ?? 0 }, (_, i) => ({
         id: `child-${i}`,
-        age: 10,
+        age: c.dependentAge ?? 10,
         eligibleSsn: true,
         monthsInHome: 12,
         relationship: "child",

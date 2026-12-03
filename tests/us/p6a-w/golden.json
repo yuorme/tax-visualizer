@@ -1092,8 +1092,8 @@
     "gifts": 2000,
     "expected": [
       {
-        "adjustedGrossIncome": 100000,
-        "deduction": 3910,
+        "adjustedGrossIncome": 99000,
+        "deduction": 2910,
         "exemptions": 0,
         "taxableIncome": 96090
       }
@@ -2284,8 +2284,8 @@
     "gifts": 999,
     "expected": [
       {
-        "adjustedGrossIncome": 100000,
-        "deduction": 3909,
+        "adjustedGrossIncome": 99001,
+        "deduction": 2910,
         "exemptions": 0,
         "taxableIncome": 96091
       }
@@ -2298,8 +2298,8 @@
     "gifts": 1000,
     "expected": [
       {
-        "adjustedGrossIncome": 100000,
-        "deduction": 3910,
+        "adjustedGrossIncome": 99000,
+        "deduction": 2910,
         "exemptions": 0,
         "taxableIncome": 96090
       }
@@ -2312,8 +2312,8 @@
     "gifts": 1001,
     "expected": [
       {
-        "adjustedGrossIncome": 100000,
-        "deduction": 3910,
+        "adjustedGrossIncome": 99000,
+        "deduction": 2910,
         "exemptions": 0,
         "taxableIncome": 96090
       }
@@ -2893,8 +2893,8 @@
     "gifts": 5000,
     "expected": [
       {
-        "adjustedGrossIncome": 1000,
-        "deduction": 3510,
+        "adjustedGrossIncome": 400,
+        "deduction": 2910,
         "exemptions": 0,
         "taxableIncome": 0
       }
@@ -3352,7 +3352,7 @@
     "medical": 50957,
     "gifts": 500,
     "options": { "itemizedIncomeOrSalesTax": 1000 },
-    "expected": [{ "adjustedGrossIncome": 640610, "deduction": 3410, "exemptions": 0, "taxableIncome": 637200 }]
+    "expected": [{ "adjustedGrossIncome": 640110, "deduction": 2910, "exemptions": 0, "taxableIncome": 637200 }]
   },
   {
     "id": "OR-section68-medical-rounded-lines-itemized",
@@ -3369,7 +3369,7 @@
     "jurisdiction": "US-OR",
     "wages": [100100],
     "gifts": 3411,
-    "expected": [{ "adjustedGrossIncome": 100100, "deduction": 3910, "exemptions": 0, "taxableIncome": 96190 }]
+    "expected": [{ "adjustedGrossIncome": 99100, "deduction": 2910, "exemptions": 0, "taxableIncome": 96190 }]
   },
   {
     "id": "OR-charity-rounded-floor-itemized",
@@ -3402,7 +3402,7 @@
     "jurisdiction": "US-OR",
     "wages": [100100],
     "gifts": 3410.6,
-    "expected": [{ "adjustedGrossIncome": 100100, "deduction": 3910, "exemptions": 0, "taxableIncome": 96190 }]
+    "expected": [{ "adjustedGrossIncome": 99100, "deduction": 2910, "exemptions": 0, "taxableIncome": 96190 }]
   },
   {
     "id": "OR-charity-rounded-gift-itemized",

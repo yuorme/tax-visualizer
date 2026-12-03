@@ -205,22 +205,26 @@ export const oregon: StateBaseFormula = context => {
   ) {
     throw new CoverageError("elections.state", "ORS 316.695 requires the larger Oregon standard or itemized deduction");
   }
-  let deduction: number;
-  if (input.elections.state === "standard") {
-    // OR-17 code 363 requires federal nonitemization as well as the Oregon standard deduction.
-    const charity =
-      input.elections.federal === "standard"
-        ? Math.min(
+  // Report code 363 on OR-ASC before OR-40 line 15 when both returns use the standard deduction.
+  const giftSubtraction =
+    input.elections.state === "standard" && input.elections.federal === "standard"
+      ? Math.round(
+          Math.min(
             amount(input.quantities.annualCharitableGifts, "gifts"),
             income.adjustedGrossIncome * number(p, "cash-charity-agi-cap", "fraction"),
             byStatus(p, "nonitemizer-charity-limit", input.filingUnit.filingStatus),
-          )
-        : 0;
-    deduction = standard + charity;
-  } else {
-    deduction = itemized;
-  }
-  return [makeBase(input, { ...income, deduction, exemptions: 0 })];
+          ),
+        )
+      : 0;
+  return [
+    makeBase(input, {
+      ...income,
+      adjustedGrossIncome: income.adjustedGrossIncome - giftSubtraction,
+      subtractions: income.subtractions + giftSubtraction,
+      deduction: input.elections.state === "standard" ? standard : itemized,
+      exemptions: 0,
+    }),
+  ];
 };
 
 export const newMexico: StateBaseFormula = context => {
