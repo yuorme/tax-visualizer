@@ -210,7 +210,8 @@ function calculate(input: ScheduleInput): StateScheduleTax {
         default: {
           const amount = primaryTax(p, input);
           if (amount === undefined) continue;
-          result.scheduleTax = amount;
+          // P6a owns the income measure, filing-status threshold and its inclusive/exclusive boundary.
+          result.scheduleTax = input.base.returnLines.belowFilingThreshold === 1 ? 0 : amount;
         }
       }
       primaries++;
