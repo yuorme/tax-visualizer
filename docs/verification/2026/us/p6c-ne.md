@@ -1,6 +1,6 @@
 # P6c Northeast state credits — issue #465
 
-Original coder: Codex `gpt-6.1-sol`, effort `xhigh`. Round-three through round-six fixes by Codex `gpt-6.2-astra`,
+Original coder: Codex `gpt-6.1-sol`, effort `xhigh`. Round-three through round-seven fixes by Codex `gpt-6.2-astra`,
 effort `high`.
 Tax year **2026 only**.
 Earlier fixes address [Astra's high review of 71db29c](https://github.com/yuorme/tax-visualizer/pull/486#issuecomment-7367264932).
@@ -43,11 +43,9 @@ Form 1 line 22 tax table entry from the shared schedule.
 **ME and NJ at the federal EITC cutoff** depend on [#501](https://github.com/yuorme/tax-visualizer/issues/501)
 for exact payroll subtraction and wage aggregation. A floating-point result just below the cutoff can pay a refund.
 
-**NJ #477 handoff:** import `newJerseyPropertyCredit(input, program)` for Worksheet H's eligible credit
-candidate. Compare deduction savings after P6a/P6b, then set `base.returnLines.propertyTaxCreditElected`
-to `1` for credit or `0` for deduction. Deduct property tax only in the deduction candidate's base. Rerun
-credits for each candidate: NJ child bands use **taxable income**, whereas property eligibility uses
-**gross NJ income**. Eligible returns without the marker are incomplete; no double benefit is granted.
+**NJ housing election.** P6a uses `newJerseyPropertyCredit(input, program)` to enumerate Worksheet H's eligible
+columns. Each base carries its own taxable income and election marker. P8b can send each through P6b and P6c
+before comparing results. See the [candidate calculations and handoff](p6-nj-housing.md).
 
 | State | Disabled IDs and reason |
 | --- | --- |
@@ -355,5 +353,19 @@ an eligible child SSN for its supplement. MA, PA and RI use the supplied federal
 [36 MRS §5219-S(5)–(6)][me-eitc-law] and [New Jersey age exception][nj-age-exception].
 
 **Golden impact.** One new 2026 Maine case adds two numeric expectations for the childless percentage and its
-refund. All five earlier golden files match the reviewed commit byte for byte. The regional totals are
-229 calculation cases, 460 numeric expectations and eight coverage gaps.
+refund. All five earlier golden files match the reviewed commit byte for byte.
+
+## Round-seven sibling cases
+
+Each single filer earns $10,000 and claims a 20-year-old sibling. The federal zero-qualifying-child column gives
+$664. At age 22, the federal award is zero, but Maine's age extension pays 50% × $664 = $332 and New Jersey's
+age exception pays 40% × $664 = $265.60, rounded to $266. At age 30, Connecticut pays 40% of the federal $664.
+The sibling's SSN does not qualify the filer for the $250 child supplement. From zero liability, net tax is
+−$332, −$266 and −$266 respectively. [IRS table][sibling-eic], [Maine statute][me-eitc-law],
+[NJ statute][nj-age-exception] and [Connecticut Schedule CT-EITC][ct-sibling].
+
+The three cases add six numeric expectations. The P6c Northeast totals are **232 calculation cases,
+466 numeric expectations and eight coverage gaps**.
+
+[sibling-eic]: https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf#page=55
+[ct-sibling]: https://portal.ct.gov/-/media/drs/forms/2025/income/schedule-ct-eitc_1225.pdf#page=2

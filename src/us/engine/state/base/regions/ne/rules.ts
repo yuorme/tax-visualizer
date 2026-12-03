@@ -1,4 +1,5 @@
 import { calculateFederalPayroll } from "../../../../federal/payroll.ts";
+import { newJerseyPropertyCredit, newJerseyPropertyTaxPaid } from "../../../credits/regions/ne/housing.ts";
 import {
   amount,
   CoverageError,
@@ -14,7 +15,12 @@ import {
   positive,
   requireElection,
 } from "../../shared.ts";
-import type { BaseRuleContext, StateBaseFormula } from "../../types.ts";
+import type {
+  BaseRuleContext,
+  StateBaseCandidate,
+  StateBaseFormula,
+  StateBaseRuleWithCandidates,
+} from "../../types.ts";
 
 const conforming = { section125: true, traditional401k: true, roth401k: false };
 
@@ -227,8 +233,9 @@ export const vermont: StateBaseFormula = context => {
   return [makeBase(input, { ...income, deduction: standard + medical, exemptions }, { medicalDeduction: medical })];
 };
 
-export const newJersey: StateBaseFormula = ({ input, program }) => {
+const newJerseyBase: StateBaseFormula = ({ input, program, options }) => {
   requireElection(input.elections.state, ["no-deduction"]);
+  if (options.filing === "separate-on-one-return") throw new CoverageError("filing", "NJ follows the federal unit");
   const p = program.params;
   const income = conformWages(input, { section125: false, traditional401k: true, roth401k: false }, "gross-wages");
   const taxablePremiums = input.workers.reduce((sum, w) => sum + w.section125Reduction, 0);
@@ -257,4 +264,65 @@ export const newJersey: StateBaseFormula = ({ input, program }) => {
       },
     ),
   ];
+};
+
+export const newJersey: StateBaseRuleWithCandidates = {
+  calculate: newJerseyBase,
+  candidates(context) {
+    const { input } = context;
+    const [base] = newJerseyBase(context);
+    const ordinary: StateBaseCandidate = { filing: "federal-unit", bases: [base] };
+    const housing = input.data.housingCredits;
+    // A base-only projection still supplies line 39. P6c propagates a missing housing collection before scoring.
+    if (housing.status !== "available") return [ordinary];
+    const programs = housing.programs.filter(
+      p => p.program === "nj-property-tax-election" && p.filingStatuses.includes(base.filingStatus),
+    );
+    if (programs.length !== 1) throw new CoverageError("nj-property-tax-election", "Expected one housing election");
+    const [program] = programs;
+    if (
+      program.params["model-enabled"] === false ||
+      program.params["modelled-at-launch"] === false ||
+      program.params["not-yet-modelled"] === true
+    ) {
+      throw new CoverageError(program.id, "NJ housing election is disabled");
+    }
+    if (
+      program.effective.from !== `${input.data.year}-01-01` ||
+      program.effective.through !== `${input.data.year}-12-31`
+    ) {
+      throw new CoverageError(program.id, "Partial-year NJ housing elections are unsupported");
+    }
+    const propertyInput = { ...input, base };
+    if (!newJerseyPropertyCredit(propertyInput, program)) return [ordinary];
+    const deduction = Math.min(
+      newJerseyPropertyTaxPaid(propertyInput, program),
+      number(program.params, "deduction-cap", "USD/year"),
+    );
+    // Worksheet H lists column A first and gives it precedence on an exact tie.
+    return [
+      {
+        filing: "federal-unit",
+        bases: [
+          {
+            ...base,
+            unitId: `${base.unitId}:nj-property-deduction`,
+            deduction: base.deduction + deduction,
+            taxableIncome: excess(base.taxableIncome, deduction),
+            returnLines: { ...base.returnLines, propertyTaxDeduction: deduction, propertyTaxCreditElected: 0 },
+          },
+        ],
+      },
+      {
+        filing: "federal-unit",
+        bases: [
+          {
+            ...base,
+            unitId: `${base.unitId}:nj-property-credit`,
+            returnLines: { ...base.returnLines, propertyTaxDeduction: 0, propertyTaxCreditElected: 1 },
+          },
+        ],
+      },
+    ];
+  },
 };
