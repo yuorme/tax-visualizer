@@ -1,4 +1,5 @@
 import type { WageBaseCalculator } from "../../contracts/stages.ts";
+import { decimalSum } from "../wage-arithmetic.ts";
 import { amount, covered, number, program, resolve } from "./parameters.ts";
 
 /** Inputs retain their provenance; reductions/payments report the accepted amounts after payroll limits. */
@@ -36,7 +37,7 @@ export const calculateWageBases: WageBaseCalculator = (scenario, data) =>
       const premium = Math.min(gross, amount(healthPremium, `${worker.id}.healthPremium`));
       const treatment = worker.healthPremiumTreatment ?? health.treatment;
       const section125Reduction = treatment === "section125" ? premium : 0;
-      const ficaWages = gross - section125Reduction;
+      const ficaWages = decimalSum(gross, -section125Reduction);
       const traditional401k = resolve(worker.traditional401kAnnual, data.defaults.traditional401kAnnual);
       const roth401k = resolve(worker.roth401kAnnual, data.defaults.roth401kAnnual);
       const requestedTraditional = amount(traditional401k, `${worker.id}.traditional401k`);
@@ -55,14 +56,16 @@ export const calculateWageBases: WageBaseCalculator = (scenario, data) =>
       const acceptedTraditionalRequest = Math.min(requestedTraditional, totalLimit);
       const traditional401kReduction = Math.min(acceptedTraditionalRequest, mandatoryRoth ? baseLimit : totalLimit);
       // Traditional requests take priority in an over-limit combined entry; mandatory catch-up becomes Roth.
-      const roth401kPayment =
-        acceptedTraditionalRequest -
-        traditional401kReduction +
-        Math.min(requestedRoth, totalLimit - acceptedTraditionalRequest);
+      const remainingLimit = decimalSum(totalLimit, -acceptedTraditionalRequest);
+      const roth401kPayment = decimalSum(
+        acceptedTraditionalRequest,
+        -traditional401kReduction,
+        Math.min(requestedRoth, remainingLimit),
+      );
       return {
         workerId: worker.id,
         grossAnnualWages: gross,
-        federalIncomeWages: ficaWages - traditional401kReduction,
+        federalIncomeWages: decimalSum(ficaWages, -traditional401kReduction),
         socialSecurityWages: ficaWages,
         medicareWages: ficaWages,
         section125Reduction,

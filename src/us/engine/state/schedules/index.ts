@@ -37,9 +37,9 @@ function primaryTax(p: Program, input: ScheduleInput): number | undefined {
       return 0;
     case "az-flat-income-tax":
     case "co-flat-income-tax":
+    case "pa-flat-wages":
       return round(income * rate(params.rate));
     case "ut-flat-income-tax":
-    case "pa-flat-wages":
       return income * rate(params.rate);
     case "id-flat-income-tax":
       return round(
@@ -184,12 +184,21 @@ function calculate(input: ScheduleInput): StateScheduleTax {
           Object.assign(result, amounts);
           break;
         }
-        case "ma-wage-schedule":
-          result.scheduleTax = input.base.taxableIncome * rate(p.params["wage-rate"]);
-          result.surcharges =
-            Math.max(0, input.base.taxableIncome - number(p.params["surtax-over-taxable"])) *
-            rate(p.params["surtax-rate"]);
+        case "ma-wage-schedule": {
+          const income = input.base.taxableIncome;
+          let wageTaxBase = income;
+          if (income <= number(p.params["table-through"])) {
+            const width = number(p.params["table-band-width"]);
+            if (width <= 0) throw new ScheduleGap("Tax-table band width must be positive");
+            // Form 1's table includes the upper dollar of each band.
+            wageTaxBase = income < number(p.params["zero-tax-below"]) ? 0 : (Math.ceil(income / width) - 0.5) * width;
+          }
+          result.scheduleTax = round(wageTaxBase * rate(p.params["wage-rate"]));
+          result.surcharges = round(
+            Math.max(0, income - number(p.params["surtax-over-taxable"])) * rate(p.params["surtax-rate"]),
+          );
           break;
+        }
         case "me-brackets-surcharge":
           result.scheduleTax = round(bracketTax(p.params.brackets, input.base.taxableIncome));
           result.surcharges = round(

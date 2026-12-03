@@ -1,0 +1,184 @@
+{
+  "year": 2026,
+  "cases": [
+    {
+      "id": "pa-sp-liability",
+      "jurisdiction": "US-PA",
+      "taxableIncome": 6531,
+      "expected": {
+        "scheduleTax": 201,
+        "surcharges": 0,
+        "taxBeforeCredits": 201
+      },
+      "calculation": "PA-40 line 12: 6531 × 3.07% = 200.5017, entered as 201 on Schedule SP."
+    },
+    {
+      "id": "pa-sp-half-dollar",
+      "jurisdiction": "US-PA",
+      "taxableIncome": 5000,
+      "expected": {
+        "scheduleTax": 154,
+        "surcharges": 0,
+        "taxBeforeCredits": 154
+      },
+      "calculation": "PA-40 line 12: 5000 × 3.07% = 153.50, rounded up."
+    },
+    {
+      "id": "pa-binary-half-dollar",
+      "jurisdiction": "US-PA",
+      "taxableIncome": 65000,
+      "expected": { "scheduleTax": 1996, "taxBeforeCredits": 1996 },
+      "calculation": "PA-40 line 12: 65000 × 307 / 10000 is exactly 1995.50, rounded up to 1996."
+    },
+    {
+      "id": "ut-fractional-schedule-tax",
+      "jurisdiction": "US-UT",
+      "taxableIncome": 100,
+      "expected": { "scheduleTax": 4.45, "taxBeforeCredits": 4.45 },
+      "calculation": "Utah Code 59-10-104(2): 100 × 4.45% = 4.45 before credits."
+    },
+    {
+      "id": "ma-table-9",
+      "jurisdiction": "US-MA",
+      "taxableIncome": 9,
+      "expected": {
+        "scheduleTax": 0,
+        "surcharges": 0,
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Form 1 line 22, printed income table at 9: 0."
+    },
+    {
+      "id": "ma-table-10",
+      "jurisdiction": "US-MA",
+      "taxableIncome": 10,
+      "expected": {
+        "scheduleTax": 1,
+        "surcharges": 0,
+        "taxBeforeCredits": 1
+      },
+      "calculation": "Form 1 line 22, printed income table at 10: 1."
+    },
+    {
+      "id": "ma-table-50",
+      "jurisdiction": "US-MA",
+      "taxableIncome": 50,
+      "expected": {
+        "scheduleTax": 1,
+        "surcharges": 0,
+        "taxBeforeCredits": 1
+      },
+      "calculation": "Form 1 line 22, printed income table at 50: 1."
+    },
+    {
+      "id": "ma-table-51",
+      "jurisdiction": "US-MA",
+      "taxableIncome": 51,
+      "expected": {
+        "scheduleTax": 4,
+        "surcharges": 0,
+        "taxBeforeCredits": 4
+      },
+      "calculation": "Form 1 line 22, printed income table at 51: 4."
+    },
+    {
+      "id": "ma-table-3900",
+      "jurisdiction": "US-MA",
+      "taxableIncome": 3900,
+      "expected": {
+        "scheduleTax": 194,
+        "surcharges": 0,
+        "taxBeforeCredits": 194
+      },
+      "calculation": "Form 1 line 22, printed income table at 3900: 194."
+    },
+    {
+      "id": "ma-table-3901",
+      "jurisdiction": "US-MA",
+      "taxableIncome": 3901,
+      "expected": {
+        "scheduleTax": 196,
+        "surcharges": 0,
+        "taxBeforeCredits": 196
+      },
+      "calculation": "Form 1 line 22, printed income table at 3901: 196."
+    },
+    {
+      "id": "ma-table-3917",
+      "jurisdiction": "US-MA",
+      "taxableIncome": 3917,
+      "expected": {
+        "scheduleTax": 196,
+        "surcharges": 0,
+        "taxBeforeCredits": 196
+      },
+      "calculation": "Form 1 line 22, printed income table at 3917: 196."
+    },
+    {
+      "id": "ma-table-3950",
+      "jurisdiction": "US-MA",
+      "taxableIncome": 3950,
+      "expected": {
+        "scheduleTax": 196,
+        "surcharges": 0,
+        "taxBeforeCredits": 196
+      },
+      "calculation": "Form 1 line 22, printed income table at 3950: 196."
+    },
+    {
+      "id": "ma-table-3951",
+      "jurisdiction": "US-MA",
+      "taxableIncome": 3951,
+      "expected": {
+        "scheduleTax": 199,
+        "surcharges": 0,
+        "taxBeforeCredits": 199
+      },
+      "calculation": "Form 1 line 22, printed income table at 3951: 199."
+    },
+    {
+      "id": "ma-table-24000",
+      "jurisdiction": "US-MA",
+      "taxableIncome": 24000,
+      "expected": {
+        "scheduleTax": 1199,
+        "surcharges": 0,
+        "taxBeforeCredits": 1199
+      },
+      "calculation": "Form 1 line 22, printed income table at 24000: 1199."
+    },
+    {
+      "id": "ma-above-table",
+      "jurisdiction": "US-MA",
+      "taxableIncome": 24001,
+      "expected": {
+        "scheduleTax": 1200,
+        "surcharges": 0,
+        "taxBeforeCredits": 1200
+      },
+      "calculation": "Above the last row, line 22 rounds 24001 × .05 = 1200.05."
+    },
+    {
+      "id": "ma-surtax-round-down",
+      "jurisdiction": "US-MA",
+      "taxableIncome": 1107762,
+      "expected": {
+        "scheduleTax": 55388,
+        "surcharges": 0,
+        "taxBeforeCredits": 55388
+      },
+      "calculation": "Line 22 rounds 55388.10 to 55388. Line 28b rounds 12 × .04 to zero before line 28 adds them."
+    },
+    {
+      "id": "ma-surtax-round-up",
+      "jurisdiction": "US-MA",
+      "taxableIncome": 1107763,
+      "expected": {
+        "scheduleTax": 55388,
+        "surcharges": 1,
+        "taxBeforeCredits": 55389
+      },
+      "calculation": "Line 22 rounds 55388.15 to 55388. Line 28b rounds 13 × .04 to one."
+    }
+  ]
+}

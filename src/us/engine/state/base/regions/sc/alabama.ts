@@ -15,13 +15,13 @@ import {
 } from "../../shared.ts";
 import type { StateBaseFormula } from "../../types.ts";
 import { medicalDeduction, wageIncome } from "./common.ts";
+import alabamaHousehold from "./data/years/2026/alabama-household.json" with { type: "json" };
 
 function headOfFamilyStatus(input: StateBaseInput) {
   const unit = input.filingUnit;
   if (unit.filingStatus === "married-filing-jointly") return unit.filingStatus;
   const potential = unit.dependents.filter(person => {
-    // ALDOR Test 2 accepts dependent children whether married or unmarried.
-    // An unclaimed child's ordinary attestation needs that child's own qualifying-child flag.
+    // ALDOR Test 2 accepts an unmarried child or descendant without a dependency claim.
     if (["child", "stepchild", "descendant"].includes(person.relationship)) return true;
     return (
       person.relationship === "sibling" && (person.childTaxCreditQualifyingChild || person.otherDependentCreditEligible)
@@ -30,25 +30,35 @@ function headOfFamilyStatus(input: StateBaseInput) {
   // Calendar conversion only. Federal status may be explained by someone Alabama excludes, such as a foster child.
   const resident = potential.filter(person => person.monthsInHome > 12 / 2);
   const knownQualifier = resident.some(
-    person => person.childTaxCreditQualifyingChild || person.otherDependentCreditEligible || person.eitcQualifyingChild,
+    person =>
+      person.childTaxCreditQualifyingChild ||
+      person.otherDependentCreditEligible ||
+      (unit.filingStatus === "head-of-household" && person.eitcQualifyingChild) ||
+      person.age < alabamaHousehold.ageOfMajority.value,
   );
   const unclaimedChild = resident.some(
     person => !person.childTaxCreditQualifyingChild && !person.otherDependentCreditEligible,
   );
-  if (unclaimedChild && (unit.filingStatus === "single" || !knownQualifier)) {
+  if (unit.filingStatus === "single") {
+    if (unclaimedChild) {
+      throw new CoverageError(
+        "filingUnit.alabamaHeadOfFamilyEligibility",
+        knownQualifier
+          ? "Alabama Head of Family requires the taxpayer's filing eligibility and shared-home maintenance facts"
+          : "Alabama Head of Family requires explicit unmarried, surviving-spouse, home-maintenance and child-marital facts",
+      );
+    }
+    return unit.filingStatus;
+  }
+  // One qualifying resident suffices even when another child's marital facts are unknown.
+  // A federal head with no supplied people retains the ordinary shared-home attestation.
+  if (knownQualifier || unit.dependents.length === 0) return unit.filingStatus;
+  if (unclaimedChild) {
     throw new CoverageError(
       "filingUnit.alabamaHeadOfFamilyEligibility",
-      unit.filingStatus === "head-of-household"
-        ? "Alabama needs the child's marital status and, if married, whether the other parent claims the child"
-        : "Alabama Head of Family requires explicit unmarried, surviving-spouse, home-maintenance and child-marital facts",
+      "Alabama needs the child's marital status and, if married, whether the other parent claims the child",
     );
   }
-  if (unit.filingStatus === "single") return unit.filingStatus;
-  // Ordinary applicants attest to unmarried/non-surviving-spouse status and majority shared-home upkeep.
-  // With no supplied qualifying person, retain that common-case attestation without adding an exemption.
-  if (unit.dependents.length === 0) return unit.filingStatus;
-  // One known qualifying person suffices despite another person's unknown facts.
-  if (knownQualifier) return unit.filingStatus;
   // Zero completed years identifies a birth in this calendar year, not a statutory eligibility age limit.
   // Otherwise assume an ordinary full year of life; do not invent a death from short/zero residence.
   if (potential.some(person => !person.age)) {

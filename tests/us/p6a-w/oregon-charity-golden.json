@@ -34,5 +34,13 @@
     "gifts": 2001,
     "expected": [{ "subtractions": 1000, "adjustedGrossIncome": 28750, "deduction": 4685, "taxableIncome": 24065 }],
     "kidsCredit": 735
+  },
+  {
+    "id": "OR-kids-code-363-election",
+    "wages": [28975],
+    "gifts": 1000,
+    "mortgage": 2500,
+    "expected": [{ "subtractions": 1000, "adjustedGrossIncome": 27975, "deduction": 2910, "taxableIncome": 25065 }],
+    "kidsCredit": 892
   }
 ]
