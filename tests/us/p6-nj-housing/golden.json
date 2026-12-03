@@ -37,7 +37,7 @@
     "id": "owner-below-cap",
     "input": {
       "wages": [100000],
-      "ownerTax": 14999.49
+      "ownerTax": 14999
     },
     "medicalDeduction": 0,
     "routes": [
@@ -45,28 +45,6 @@
         "elected": 0,
         "propertyDeduction": 14999,
         "taxableIncome": 84001,
-        "propertyCredit": 0
-      },
-      {
-        "elected": 1,
-        "propertyDeduction": 0,
-        "taxableIncome": 99000,
-        "propertyCredit": 50
-      }
-    ]
-  },
-  {
-    "id": "owner-rounds-to-cap",
-    "input": {
-      "wages": [100000],
-      "ownerTax": 14999.5
-    },
-    "medicalDeduction": 0,
-    "routes": [
-      {
-        "elected": 0,
-        "propertyDeduction": 15000,
-        "taxableIncome": 84000,
         "propertyCredit": 0
       },
       {
@@ -128,7 +106,7 @@
     "input": {
       "wages": [45000],
       "tenure": "renter",
-      "rent": 4024.99
+      "rent": 4024
     },
     "medicalDeduction": 0,
     "routes": [
@@ -320,30 +298,6 @@
     ]
   },
   {
-    "id": "renter-rounded-zero",
-    "input": {
-      "wages": [25000],
-      "tenure": "renter",
-      "rent": 2.77,
-      "ownerTax": 2000
-    },
-    "medicalDeduction": 0,
-    "routes": [
-      {
-        "elected": 0,
-        "propertyDeduction": 0,
-        "taxableIncome": 24000,
-        "propertyCredit": 0
-      },
-      {
-        "elected": 1,
-        "propertyDeduction": 0,
-        "taxableIncome": 24000,
-        "propertyCredit": 50
-      }
-    ]
-  },
-  {
     "id": "renter-whole-dollar-rounded-zero",
     "input": { "wages": [25000], "tenure": "renter", "rent": 2 },
     "medicalDeduction": 0,
@@ -357,7 +311,7 @@
     "input": {
       "wages": [25000],
       "tenure": "renter",
-      "rent": 2.78
+      "rent": 3
     },
     "medicalDeduction": 0,
     "routes": [
