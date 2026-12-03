@@ -1,0 +1,104 @@
+{
+  "year": 2026,
+  "method": "Independent Form 3514 return-line rounding and paid-renter calculations in the round3 verification note; no engine capture.",
+  "cases": [
+    {
+      "id": "ca-form3514-zero-0.49",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 0.49,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": { "ca-earned-income-credit": 0, "ca-young-child-credit": 1229 },
+      "net": -229
+    },
+    {
+      "id": "ca-form3514-zero-0.5",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 0.5,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": { "ca-earned-income-credit": 7, "ca-young-child-credit": 1229 },
+      "net": -236
+    },
+    {
+      "id": "ca-form3514-earned-limit-34050.49",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 34050.49,
+      "earned": 34050.49,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": { "ca-earned-income-credit": 1, "ca-young-child-credit": 1 },
+      "net": 998
+    },
+    {
+      "id": "ca-form3514-earned-limit-34050.5",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 34050.49,
+      "earned": 34050.5,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": { "ca-earned-income-credit": 0, "ca-young-child-credit": 0 },
+      "net": 1000
+    },
+    {
+      "id": "ca-form3514-agi-limit-34050.49",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 34050.49,
+      "earned": 28357,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": { "ca-earned-income-credit": 1, "ca-young-child-credit": 1229 },
+      "net": -230
+    },
+    {
+      "id": "ca-form3514-agi-limit-34050.5",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 34050.5,
+      "earned": 28357,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": { "ca-earned-income-credit": 0, "ca-young-child-credit": 0 },
+      "net": 1000
+    },
+    {
+      "id": "ca-form3514-phaseout-28359.49",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 28359.49,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": { "ca-earned-income-credit": 171, "ca-young-child-credit": 1229 },
+      "net": -400
+    },
+    {
+      "id": "ca-form3514-phaseout-28359.5",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 28359.5,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": { "ca-earned-income-credit": 171, "ca-young-child-credit": 1228 },
+      "net": -399
+    },
+    {
+      "id": "ca-paid-renter-head-111660",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-renter-credit"],
+      "income": 111660,
+      "tax": 1000,
+      "status": "head-of-household",
+      "childAges": [10],
+      "tenure": "renter",
+      "months": 6,
+      "annualRent": 12000,
+      "expected": { "ca-renter-credit": 120 },
+      "net": 880
+    }
+  ]
+}

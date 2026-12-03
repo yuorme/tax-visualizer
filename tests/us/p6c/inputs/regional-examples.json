@@ -1,0 +1,275 @@
+{
+  "method": "Unchanged individual program projections for test-only registry example modules, not regional production implementations.",
+  "programs": [
+    {
+      "jurisdiction": "US-MI",
+      "name": "Michigan",
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/MI.yaml",
+      "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
+      "selection": "incomeTax.credits.programs[id=mi-eitc]",
+      "sha256": "7a3a5d4404b9adaeee6d7c0c6489290f9c566743bf2e8c0e6d75f301afca961d",
+      "program": {
+        "id": "mi-eitc",
+        "program": "federal-eitc-match",
+        "stage": "state-credit",
+        "effective": {
+          "from": "2026-01-01",
+          "through": "2026-12-31"
+        },
+        "filingStatuses": [
+          "single",
+          "head-of-household",
+          "married-filing-jointly",
+          "married-filing-separately"
+        ],
+        "evidence": {
+          "sources": [
+            "p4-mw-mi-guide"
+          ],
+          "vintage": "2025",
+          "basis": "carry-forward",
+          "estimated": true,
+          "derivation": "Carry final 2025 nonindexed resident wage rules and 30-percent refundable EITC match to 2026. Ordinary federal-eligible household, no education, veteran, tribal or other special deduction facts."
+        },
+        "params": {
+          "rate": {
+            "status": "available",
+            "value": 0.3,
+            "unit": "fraction",
+            "evidence": {
+              "sources": [
+                "p4-mw-mi-guide"
+              ],
+              "vintage": "2025",
+              "basis": "carry-forward",
+              "estimated": true,
+              "derivation": "Carry final 2025 nonindexed resident wage rules and 30-percent refundable EITC match to 2026. Ordinary federal-eligible household, no education, veteran, tribal or other special deduction facts."
+            }
+          },
+          "refundable": true
+        }
+      }
+    },
+    {
+      "jurisdiction": "US-OH",
+      "name": "Ohio",
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/OH.yaml",
+      "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
+      "selection": "incomeTax.credits.programs[id=oh-eitc]",
+      "sha256": "8513441c5b2c9e5c46456d2a00b7a2d242a010cf2876f49451030d0b24fb3c4e",
+      "program": {
+        "id": "oh-eitc",
+        "program": "federal-eitc-match",
+        "stage": "state-credit",
+        "effective": {
+          "from": "2026-01-01",
+          "through": "2026-12-31"
+        },
+        "filingStatuses": [
+          "single",
+          "head-of-household",
+          "married-filing-jointly",
+          "married-filing-separately"
+        ],
+        "evidence": {
+          "sources": [
+            "p4-mw-oh-eitc"
+          ],
+          "vintage": "2026",
+          "basis": "published",
+          "estimated": false
+        },
+        "params": {
+          "rate": {
+            "status": "available",
+            "value": 0.3,
+            "unit": "fraction",
+            "evidence": {
+              "sources": [
+                "p4-mw-oh-eitc"
+              ],
+              "vintage": "2026",
+              "basis": "published",
+              "estimated": false
+            }
+          },
+          "refundable": false,
+          "ordering": "After exemption and joint filing credits; capped at remaining state liability."
+        }
+      }
+    },
+    {
+      "jurisdiction": "US-SD",
+      "name": "South Dakota",
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/SD.yaml",
+      "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
+      "selection": "incomeTax.credits.programs[id=sd-income-credits]",
+      "sha256": "8bc0cc6df93d06b20e7ad694664af4bfa702b9cbd585faf0aeb4e16f803cc8ce",
+      "program": {
+        "id": "sd-income-credits",
+        "program": "verified-zero",
+        "stage": "state-credit",
+        "effective": {
+          "from": "2026-01-01",
+          "through": "2026-12-31"
+        },
+        "filingStatuses": [
+          "single",
+          "head-of-household",
+          "married-filing-jointly",
+          "married-filing-separately"
+        ],
+        "evidence": {
+          "sources": [
+            "p4-mw-sd-guide"
+          ],
+          "vintage": "2026",
+          "basis": "published",
+          "estimated": false
+        },
+        "params": {
+          "amount": {
+            "status": "available",
+            "value": 0,
+            "unit": "USD/year",
+            "evidence": {
+              "sources": [
+                "p4-mw-sd-guide"
+              ],
+              "vintage": "2026",
+              "basis": "published",
+              "estimated": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "jurisdiction": "US-MD",
+      "name": "Maryland",
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "data/us/2026/south-atlantic/MD.yaml",
+      "sourceIndexPath": "tests/us/p4-sa/sources.json",
+      "selection": "incomeTax.credits.programs[id=md-eitc-reconciliation]",
+      "sha256": "bc5493caa1c17c20e58fb8c1cfdab0df9aee53c72f2ad1c75179ed88ab945bc2",
+      "program": {
+        "id": "md-eitc-reconciliation",
+        "program": "md-eitc-reconciliation-v1",
+        "stage": "state-credit",
+        "effective": {
+          "from": "2026-01-01",
+          "through": "2026-12-31"
+        },
+        "evidence": {
+          "sources": [
+            "p4-sa-md-return",
+            "p4-sa-md-phaseout"
+          ],
+          "vintage": "2025",
+          "basis": "carry-forward",
+          "estimated": true,
+          "derivation": "Resident form structural parameters and enacted itemized phaseout carried to2026; fixed nonindexed amounts unchanged."
+        },
+        "filingStatuses": [
+          "single",
+          "head-of-household",
+          "married-filing-jointly",
+          "married-filing-separately"
+        ],
+        "params": {
+          "nonrefundable-federal-percent": {
+            "status": "available",
+            "value": 50,
+            "unit": "percent",
+            "evidence": {
+              "sources": [
+                "p4-sa-md-return",
+                "p4-sa-md-phaseout"
+              ],
+              "vintage": "2025",
+              "basis": "carry-forward",
+              "estimated": true,
+              "derivation": "Resident form structural parameters and enacted itemized phaseout carried to2026; fixed nonindexed amounts unchanged."
+            }
+          },
+          "refundable-federal-percent": {
+            "status": "available",
+            "value": 45,
+            "unit": "percent",
+            "evidence": {
+              "sources": [
+                "p4-sa-md-return",
+                "p4-sa-md-phaseout"
+              ],
+              "vintage": "2025",
+              "basis": "carry-forward",
+              "estimated": true,
+              "derivation": "Resident form structural parameters and enacted itemized phaseout carried to2026; fixed nonindexed amounts unchanged."
+            }
+          },
+          "unmarried-childless-percent": {
+            "status": "available",
+            "value": 100,
+            "unit": "percent",
+            "evidence": {
+              "sources": [
+                "p4-sa-md-return",
+                "p4-sa-md-phaseout"
+              ],
+              "vintage": "2025",
+              "basis": "carry-forward",
+              "estimated": true,
+              "derivation": "Resident form structural parameters and enacted itemized phaseout carried to2026; fixed nonindexed amounts unchanged."
+            }
+          },
+          "rule": "Unmarried single/HOH without qualifying child use 100%; married with or without children use 50% nonrefundable and 45% refundable threshold. Nonrefundable credit=min(state pre-credit tax, eligible federal fraction). Refundable amount=max(0, refundable fraction*federal EITC - state PRE-CREDIT tax), only after worksheet eligibility. Never subtract state tax after nonrefundable credit in the refundable formula. Local EITC is separate and not added to state credit. No minimum-age restriction for otherwise eligible childless taxpayer."
+        }
+      }
+    }
+  ],
+  "sources": {
+    "p4-mw-mi-guide": {
+      "label": "TAXPAYER’S GUIDETAXPAYER’S GUIDE",
+      "publisher": "Michigan Legislature",
+      "url": "https://www.legislature.mi.gov/publications/TaxpayerGuide.pdf",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-mw-oh-eitc": {
+      "label": "Section 5747.71 | Earned income tax credit.",
+      "publisher": "Ohio Department of Taxation / Legislative Service Commission",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-5747.71",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-mw-sd-guide": {
+      "label": "July 2026 • South Dakota Department of Revenue",
+      "publisher": "South Dakota Department of Revenue",
+      "url": "https://dor.sd.gov/media/avyep2sr/2026-7_sales-use-tax-guide.pdf",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sa-md-return": {
+      "label": "2025 Resident Instruction Booklet",
+      "publisher": "Comptroller of Maryland",
+      "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sa-md-phaseout": {
+      "label": "Changes to Standard and Itemized Deductions and to State and Local Income Tax Rates from the 2025 Legislative Session",
+      "publisher": "Maryland Comptroller",
+      "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/alerts/tax-alert-changes-to-standard-and-itemized-deductions-and-to-state-and-local-income-tax-rates-from-the-2025-legislative-session.pdf",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  }
+}

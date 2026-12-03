@@ -1,0 +1,110 @@
+# Federal-subtraction projection only. See imports.json for pinned provenance.
+jurisdiction: US-AL
+name: Alabama
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+  schedule:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+  credits:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+  federalSubtraction:
+    status: available
+    programs:
+      - id: al-federal-subtraction
+        program: al-net-federal-liability-deduction
+        stage: state-federal-subtraction
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence:
+          sources:
+            - p4-sc-al-full-return
+            - p4-sc-al-withholding
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry 2025 annual filing and deduction shapes into 2026, with fixed standard deduction tiers
+            corroborated by the January 2026 employer booklet. These tiers are statutory, not
+            inflation-indexed. Assume ordinary wages with no tips, qualified overtime, adoption, school
+            transfer, special scholarship gifts or other narrow entitlements; care expenses zero under #425."
+        params:
+          base: federal-1040-line22-after-nonrefundable-credits-plus-NIIT;
+            subtract-refundable-EITC-ACTC-AOC-adoption-and-2439; floor-at-zero
+          fica-excluded: true
+          withholding-excluded: true
+          additional-medicare-excluded: true
+          joint-federal-separate-state: allocate-by-spouse-federal-AGI-share
+          cap: none
+          deduct-in-state-base-before-state-schedule: true
+employeePayroll:
+  status: missing
+  reason: Outside this P6d subtraction fixture
+housingCredits:
+  status: missing
+  reason: Outside this P6d subtraction fixture
+localIncome:
+  status: missing
+  reason: Outside this P6d subtraction fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6d subtraction fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6d subtraction fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6d subtraction fixture

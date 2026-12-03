@@ -1,0 +1,510 @@
+jurisdiction: US-ME
+name: Maine
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: me-base-single
+        program: me-agi-deduction-exemption
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-me-rates-2026
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+        params:
+          starting-point: Federal AGI with Maine modifications; wages follow federal Section125/traditional401k
+            treatment. Choose allowed Maine standard or adjusted federal itemized; remove state/local income
+            tax.
+          standard-deduction:
+            status: available
+            value: 15700
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          personal-exemption-per-adult:
+            status: available
+            value: 5300
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          dependent-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          nonmedical-itemized-cap:
+            status: available
+            value: 37100
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          medical-deduction: Federal eligible unreimbursed medical deduction outside nonmedical cap; no pre-tax premiums twice.
+          deduction-phaseout-over:
+            status: available
+            value: 102250
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          deduction-phaseout-width:
+            status: available
+            value: 75000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-phaseout-over:
+            status: available
+            value: 341000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-exemption-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-phaseout-width:
+            status: available
+            value: 125000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-exemption-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          phaseout-fraction-decimals:
+            status: available
+            value: 4
+            unit: count
+            evidence:
+              sources:
+                - p4-ne-me-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          phaseout-calculation: Multiply deduction/exemption by 1 minus capped AGI-excess/width (fraction recorded to
+            four decimal places).
+      - id: me-base-head-of-household
+        program: me-agi-deduction-exemption
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-me-rates-2026
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - head-of-household
+        params:
+          starting-point: Federal AGI with Maine modifications; wages follow federal Section125/traditional401k
+            treatment. Choose allowed Maine standard or adjusted federal itemized; remove state/local income
+            tax.
+          standard-deduction:
+            status: available
+            value: 23550
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          personal-exemption-per-adult:
+            status: available
+            value: 5300
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          dependent-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          nonmedical-itemized-cap:
+            status: available
+            value: 37100
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          medical-deduction: Federal eligible unreimbursed medical deduction outside nonmedical cap; no pre-tax premiums twice.
+          deduction-phaseout-over:
+            status: available
+            value: 153400
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          deduction-phaseout-width:
+            status: available
+            value: 112500
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-phaseout-over:
+            status: available
+            value: 375050
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-exemption-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-phaseout-width:
+            status: available
+            value: 125000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-exemption-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          phaseout-fraction-decimals:
+            status: available
+            value: 4
+            unit: count
+            evidence:
+              sources:
+                - p4-ne-me-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          phaseout-calculation: Multiply deduction/exemption by 1 minus capped AGI-excess/width (fraction recorded to
+            four decimal places).
+      - id: me-base-married-filing-jointly
+        program: me-agi-deduction-exemption
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-me-rates-2026
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - married-filing-jointly
+        params:
+          starting-point: Federal AGI with Maine modifications; wages follow federal Section125/traditional401k
+            treatment. Choose allowed Maine standard or adjusted federal itemized; remove state/local income
+            tax.
+          standard-deduction:
+            status: available
+            value: 31400
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          personal-exemption-per-adult:
+            status: available
+            value: 5300
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          dependent-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          nonmedical-itemized-cap:
+            status: available
+            value: 37100
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          medical-deduction: Federal eligible unreimbursed medical deduction outside nonmedical cap; no pre-tax premiums twice.
+          deduction-phaseout-over:
+            status: available
+            value: 204550
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          deduction-phaseout-width:
+            status: available
+            value: 150000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-phaseout-over:
+            status: available
+            value: 409150
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-exemption-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-phaseout-width:
+            status: available
+            value: 125000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-exemption-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          phaseout-fraction-decimals:
+            status: available
+            value: 4
+            unit: count
+            evidence:
+              sources:
+                - p4-ne-me-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          phaseout-calculation: Multiply deduction/exemption by 1 minus capped AGI-excess/width (fraction recorded to
+            four decimal places).
+      - id: me-base-married-filing-separately
+        program: me-agi-deduction-exemption
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-me-rates-2026
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - married-filing-separately
+        params:
+          starting-point: Federal AGI with Maine modifications; wages follow federal Section125/traditional401k
+            treatment. Choose allowed Maine standard or adjusted federal itemized; remove state/local income
+            tax.
+          standard-deduction:
+            status: available
+            value: 15700
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          personal-exemption-per-adult:
+            status: available
+            value: 5300
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          dependent-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-rates-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          nonmedical-itemized-cap:
+            status: available
+            value: 37100
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          medical-deduction: Federal eligible unreimbursed medical deduction outside nonmedical cap; no pre-tax premiums twice.
+          deduction-phaseout-over:
+            status: available
+            value: 102250
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          deduction-phaseout-width:
+            status: available
+            value: 75000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-phaseout-over:
+            status: available
+            value: 204575
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-exemption-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-phaseout-width:
+            status: available
+            value: 62500
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-me-exemption-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          phaseout-fraction-decimals:
+            status: available
+            value: 4
+            unit: count
+            evidence:
+              sources:
+                - p4-ne-me-phaseout-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          phaseout-calculation: Multiply deduction/exemption by 1 minus capped AGI-excess/width (fraction recorded to
+            four decimal places).
+  schedule: &a1
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a1
+  federalSubtraction: *a1
+employeePayroll: *a1
+housingCredits: *a1
+localIncome: *a1
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a1

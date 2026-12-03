@@ -1,0 +1,776 @@
+[
+  {
+    "id": "ca-single-standard",
+    "jurisdiction": "US-CA",
+    "wages": [100000],
+    "expected": [{ "adjustedGrossIncome": 100000, "deduction": 5900, "exemptions": 0, "taxableIncome": 94100 }]
+  },
+  {
+    "id": "ca-head-standard",
+    "jurisdiction": "US-CA",
+    "wages": [70000],
+    "status": "head-of-household",
+    "dependents": 1,
+    "expected": [{ "deduction": 11800, "taxableIncome": 58200 }]
+  },
+  {
+    "id": "ca-joint-standard",
+    "jurisdiction": "US-CA",
+    "wages": [70000, 30000],
+    "expected": [{ "deduction": 11800, "taxableIncome": 88200 }]
+  },
+  {
+    "id": "ca-wage-conformity",
+    "jurisdiction": "US-CA",
+    "wages": [100000],
+    "premiums": [10000],
+    "traditional": [20000],
+    "roth": [4000],
+    "expected": [{ "adjustedGrossIncome": 70000, "additions": 0, "subtractions": 0, "taxableIncome": 64100 }]
+  },
+  {
+    "id": "ca-standard-floor",
+    "jurisdiction": "US-CA",
+    "wages": [5899],
+    "expected": [{ "deduction": 5900, "taxableIncome": 0 }]
+  },
+  { "id": "ca-standard-edge", "jurisdiction": "US-CA", "wages": [5900], "expected": [{ "taxableIncome": 0 }] },
+  { "id": "ca-standard-above", "jurisdiction": "US-CA", "wages": [5901], "expected": [{ "taxableIncome": 1 }] },
+  {
+    "id": "ca-independent-itemized",
+    "jurisdiction": "US-CA",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "ownerTax": 45000,
+    "mortgage": 10000,
+    "gifts": 8000,
+    "medical": 20000,
+    "expected": [
+      {
+        "deduction": 75500,
+        "taxableIncome": 24500,
+        "returnLines": { "medicalDeduction": 12500, "charityDeduction": 8000, "itemizedReduction": 0 }
+      }
+    ]
+  },
+  {
+    "id": "ca-independent-standard",
+    "jurisdiction": "US-CA",
+    "wages": [100000],
+    "federalElection": "itemized-sales-tax",
+    "ownerTax": 45000,
+    "expected": [{ "deduction": 5900, "taxableIncome": 94100 }]
+  },
+  {
+    "id": "ca-medical-floor",
+    "jurisdiction": "US-CA",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "medical": 7500,
+    "expected": [{ "deduction": 0, "taxableIncome": 100000 }]
+  },
+  {
+    "id": "ca-medical-above",
+    "jurisdiction": "US-CA",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "medical": 7501,
+    "expected": [{ "deduction": 1, "taxableIncome": 99999 }]
+  },
+  {
+    "id": "ca-charity-cap",
+    "jurisdiction": "US-CA",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 60000,
+    "expected": [{ "deduction": 50000, "taxableIncome": 50000 }]
+  },
+  {
+    "id": "ca-after-tax-premium",
+    "jurisdiction": "US-CA",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "premiums": [10000],
+    "afterTax": true,
+    "expected": [{ "adjustedGrossIncome": 100000, "deduction": 2500, "taxableIncome": 97500 }]
+  },
+  {
+    "id": "ca-reduction-at",
+    "jurisdiction": "US-CA",
+    "wages": [260778],
+    "stateElection": "itemized",
+    "ownerTax": 20000,
+    "expected": [{ "deduction": 20000, "taxableIncome": 240778, "returnLines": { "itemizedReduction": 0 } }]
+  },
+  {
+    "id": "ca-reduction-above",
+    "jurisdiction": "US-CA",
+    "wages": [260878],
+    "stateElection": "itemized",
+    "ownerTax": 20000,
+    "expected": [{ "deduction": 19994, "taxableIncome": 240884, "returnLines": { "itemizedReduction": 6 } }]
+  },
+  {
+    "id": "ca-reduction-capped-protected",
+    "jurisdiction": "US-CA",
+    "wages": [1000000],
+    "stateElection": "itemized",
+    "ownerTax": 20000,
+    "medical": 85000,
+    "expected": [
+      {
+        "deduction": 14000,
+        "taxableIncome": 986000,
+        "returnLines": { "medicalDeduction": 10000, "itemizedReduction": 16000 }
+      }
+    ]
+  },
+  {
+    "id": "tx-verified-no-base",
+    "jurisdiction": "US-TX",
+    "wages": [100000],
+    "expected": [
+      { "deduction": 0, "exemptions": 0, "adjustedGrossIncome": 0, "taxableIncome": 0, "election": "no-deduction" }
+    ]
+  },
+  {
+    "id": "ny-single-standard",
+    "jurisdiction": "US-NY",
+    "wages": [100000],
+    "dependents": 2,
+    "expected": [{ "deduction": 8000, "exemptions": 2000, "taxableIncome": 90000 }]
+  },
+  {
+    "id": "ny-head-standard",
+    "jurisdiction": "US-NY",
+    "wages": [70000],
+    "status": "head-of-household",
+    "dependents": 1,
+    "expected": [{ "deduction": 11200, "exemptions": 1000, "taxableIncome": 57800 }]
+  },
+  {
+    "id": "ny-joint-standard",
+    "jurisdiction": "US-NY",
+    "wages": [70000, 70000],
+    "expected": [{ "deduction": 16050, "taxableIncome": 123950 }]
+  },
+  {
+    "id": "ny-wage-conformity",
+    "jurisdiction": "US-NY",
+    "wages": [100000],
+    "premiums": [10000],
+    "traditional": [20000],
+    "roth": [4000],
+    "expected": [{ "adjustedGrossIncome": 70000, "taxableIncome": 62000 }]
+  },
+  {
+    "id": "ny-medical-floor",
+    "jurisdiction": "US-NY",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "medical": 10000,
+    "expected": [{ "deduction": 0, "taxableIncome": 100000 }]
+  },
+  {
+    "id": "ny-independent-itemized",
+    "jurisdiction": "US-NY",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "medical": 20000,
+    "gifts": 5000,
+    "ownerTax": 45000,
+    "mortgage": 10000,
+    "expected": [{ "deduction": 69500, "taxableIncome": 30500 }]
+  },
+  {
+    "id": "ny-phase1-mid",
+    "jurisdiction": "US-NY",
+    "wages": [125000],
+    "stateElection": "itemized",
+    "ownerTax": 20000,
+    "expected": [{ "deduction": 17500, "taxableIncome": 107500, "returnLines": { "itemizedLine46": 2500 } }]
+  },
+  {
+    "id": "ny-phase1-end",
+    "jurisdiction": "US-NY",
+    "wages": [150000],
+    "stateElection": "itemized",
+    "ownerTax": 20000,
+    "expected": [{ "deduction": 15000, "taxableIncome": 135000 }]
+  },
+  {
+    "id": "ny-line40-threshold",
+    "jurisdiction": "US-NY",
+    "wages": [340700],
+    "stateElection": "itemized",
+    "ownerTax": 20000,
+    "options": { "itemizedIncomeOrSalesTax": 10000 },
+    "expected": [
+      {
+        "deduction": 15000,
+        "taxableIncome": 325700,
+        "returnLines": { "itemizedLine40Reduction": 0, "itemizedLine41": 10000 }
+      }
+    ]
+  },
+  {
+    "id": "ny-line40-proration",
+    "jurisdiction": "US-NY",
+    "wages": [440700],
+    "stateElection": "itemized",
+    "ownerTax": 20000,
+    "medical": 54070,
+    "options": { "itemizedIncomeOrSalesTax": 10000 },
+    "expected": [
+      {
+        "deduction": 21000,
+        "taxableIncome": 419700,
+        "returnLines": {
+          "medicalDeduction": 10000,
+          "itemizedLine40Reduction": 3000,
+          "itemizedLine40": 37000,
+          "itemizedLine41Ratio": 0.1,
+          "itemizedLine41": 9000,
+          "itemizedLine45": 28000,
+          "itemizedLine46": 7000
+        }
+      }
+    ]
+  },
+  {
+    "id": "ny-second-phase-start",
+    "jurisdiction": "US-NY",
+    "wages": [475000],
+    "stateElection": "itemized",
+    "ownerTax": 100000,
+    "expected": [
+      {
+        "deduction": 71978,
+        "taxableIncome": 403022,
+        "returnLines": { "itemizedLine40Reduction": 4029, "itemizedLine46": 23993 }
+      }
+    ]
+  },
+  {
+    "id": "ny-second-phase-mid",
+    "jurisdiction": "US-NY",
+    "wages": [500000],
+    "stateElection": "itemized",
+    "ownerTax": 100000,
+    "expected": [
+      {
+        "deduction": 59513,
+        "taxableIncome": 440487,
+        "returnLines": { "itemizedLine40Reduction": 4779, "itemizedLine46": 35708 }
+      }
+    ]
+  },
+  {
+    "id": "ny-second-phase-end",
+    "jurisdiction": "US-NY",
+    "wages": [525000],
+    "stateElection": "itemized",
+    "ownerTax": 100000,
+    "expected": [
+      {
+        "deduction": 47235,
+        "taxableIncome": 477765,
+        "returnLines": { "itemizedLine40Reduction": 5529, "itemizedLine46": 47236 }
+      }
+    ]
+  },
+  {
+    "id": "ny-million-at",
+    "jurisdiction": "US-NY",
+    "wages": [1000000],
+    "stateElection": "itemized",
+    "gifts": 20000,
+    "ownerTax": 10000,
+    "expected": [{ "deduction": 2610, "taxableIncome": 997390 }]
+  },
+  {
+    "id": "ny-million-above",
+    "jurisdiction": "US-NY",
+    "wages": [1000001],
+    "stateElection": "itemized",
+    "gifts": 20000,
+    "ownerTax": 10000,
+    "expected": [{ "deduction": 7500, "taxableIncome": 992501 }]
+  },
+  {
+    "id": "ny-ten-million-at",
+    "jurisdiction": "US-NY",
+    "wages": [10000000],
+    "stateElection": "itemized",
+    "gifts": 20000,
+    "expected": [{ "deduction": 0, "taxableIncome": 10000000 }]
+  },
+  {
+    "id": "ny-ten-million-above",
+    "jurisdiction": "US-NY",
+    "wages": [10000001],
+    "stateElection": "itemized",
+    "gifts": 20000,
+    "expected": [{ "deduction": 0, "taxableIncome": 10000001 }]
+  },
+  {
+    "id": "dc-single-standard",
+    "jurisdiction": "US-DC",
+    "wages": [70000],
+    "expected": [{ "deduction": 15000, "taxableIncome": 55000 }]
+  },
+  {
+    "id": "dc-head-standard",
+    "jurisdiction": "US-DC",
+    "wages": [70000],
+    "status": "head-of-household",
+    "expected": [{ "deduction": 22500, "taxableIncome": 47500 }]
+  },
+  {
+    "id": "dc-joint-standard",
+    "jurisdiction": "US-DC",
+    "wages": [70000, 70000],
+    "expected": [{ "deduction": 30000, "taxableIncome": 110000 }]
+  },
+  {
+    "id": "dc-schedule-s-equal",
+    "jurisdiction": "US-DC",
+    "wages": [70000, 70000],
+    "options": { "filing": "separate-on-one-return", "deductionAllocation": [15000, 15000] },
+    "expected": [
+      {
+        "adultIds": ["adult-0"],
+        "filingStatus": "married-filing-separately",
+        "adjustedGrossIncome": 70000,
+        "deduction": 15000,
+        "taxableIncome": 55000,
+        "returnLines": { "combinedDeduction": 30000, "creditOwner": 1 }
+      },
+      {
+        "adultIds": ["adult-1"],
+        "adjustedGrossIncome": 70000,
+        "deduction": 15000,
+        "taxableIncome": 55000,
+        "returnLines": { "creditOwner": 0 }
+      }
+    ]
+  },
+  {
+    "id": "dc-schedule-s-owned-wages",
+    "jurisdiction": "US-DC",
+    "wages": [100000, 20000],
+    "premiums": [10000, 0],
+    "traditional": [20000, 0],
+    "options": { "filing": "separate-on-one-return", "deductionAllocation": [30000, 0] },
+    "expected": [
+      { "adjustedGrossIncome": 70000, "deduction": 30000, "taxableIncome": 40000 },
+      { "adjustedGrossIncome": 20000, "deduction": 0, "taxableIncome": 20000 }
+    ]
+  },
+  {
+    "id": "dc-schedule-s-zero-floor",
+    "jurisdiction": "US-DC",
+    "wages": [100000, 0],
+    "options": { "filing": "separate-on-one-return", "deductionAllocation": [0, 30000] },
+    "expected": [{ "taxableIncome": 100000 }, { "taxableIncome": 0, "deduction": 30000 }]
+  },
+  {
+    "id": "dc-itemized-unlimited-property",
+    "jurisdiction": "US-DC",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 50000,
+    "mortgage": 10000,
+    "medical": 20000,
+    "expected": [
+      {
+        "deduction": 72500,
+        "taxableIncome": 27500,
+        "returnLines": { "itemizedReduction": 0, "medicalDeduction": 12500 }
+      }
+    ]
+  },
+  {
+    "id": "dc-itemized-phaseout-at",
+    "jurisdiction": "US-DC",
+    "wages": [200000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-sales-tax",
+    "ownerTax": 20000,
+    "expected": [{ "deduction": 20000, "taxableIncome": 180000 }]
+  },
+  {
+    "id": "dc-itemized-phaseout-above",
+    "jurisdiction": "US-DC",
+    "wages": [200100],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 20000,
+    "expected": [{ "deduction": 19995, "taxableIncome": 180105 }]
+  },
+  {
+    "id": "dc-itemized-phaseout-protected",
+    "jurisdiction": "US-DC",
+    "wages": [400000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 5000,
+    "medical": 40000,
+    "expected": [{ "deduction": 10000, "taxableIncome": 390000 }]
+  },
+  {
+    "id": "dc-split-itemized-combined",
+    "jurisdiction": "US-DC",
+    "wages": [100000, 100000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 20000,
+    "options": { "filing": "separate-on-one-return", "deductionAllocation": [15000, 0] },
+    "expected": [
+      { "deduction": 15000, "taxableIncome": 85000, "returnLines": { "combinedDeduction": 15000 } },
+      { "deduction": 0, "taxableIncome": 100000 }
+    ]
+  },
+  {
+    "id": "federal-subtraction-final-once",
+    "jurisdiction": "US-CA",
+    "wages": [100000],
+    "federalSubtraction": 3000,
+    "expected": [
+      { "adjustedGrossIncome": 100000, "federalTaxSubtraction": 3000, "subtractions": 0, "taxableIncome": 91100 }
+    ]
+  },
+  {
+    "id": "federal-subtraction-preliminary-zero",
+    "jurisdiction": "US-CA",
+    "wages": [100000],
+    "preliminary": true,
+    "expected": [{ "federalTaxSubtraction": 0, "taxableIncome": 94100 }]
+  },
+  {
+    "id": "ca-charity-cap-at",
+    "jurisdiction": "US-CA",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 50000,
+    "expected": [{ "deduction": 50000, "taxableIncome": 50000 }]
+  },
+  {
+    "id": "ca-head-reduction-above",
+    "jurisdiction": "US-CA",
+    "wages": [391273],
+    "status": "head-of-household",
+    "stateElection": "itemized",
+    "ownerTax": 20000,
+    "expected": [{ "deduction": 19994, "taxableIncome": 371279 }]
+  },
+  {
+    "id": "ca-joint-reduction-above",
+    "jurisdiction": "US-CA",
+    "wages": [300000, 221661],
+    "stateElection": "itemized",
+    "ownerTax": 20000,
+    "expected": [{ "deduction": 19994, "taxableIncome": 501667 }]
+  },
+  {
+    "id": "ca-pretax-premium-not-medical",
+    "jurisdiction": "US-CA",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "premiums": [10000],
+    "expected": [{ "adjustedGrossIncome": 90000, "deduction": 0, "taxableIncome": 90000 }]
+  },
+  {
+    "id": "ca-base-at-bracket-edge",
+    "jurisdiction": "US-CA",
+    "wages": [17356],
+    "expected": [{ "taxableIncome": 11456 }]
+  },
+  {
+    "id": "ny-head-phase1-at",
+    "jurisdiction": "US-NY",
+    "wages": [150000],
+    "status": "head-of-household",
+    "stateElection": "itemized",
+    "ownerTax": 20000,
+    "expected": [{ "deduction": 20000, "taxableIncome": 130000 }]
+  },
+  {
+    "id": "ny-head-phase1-mid",
+    "jurisdiction": "US-NY",
+    "wages": [175000],
+    "status": "head-of-household",
+    "stateElection": "itemized",
+    "ownerTax": 20000,
+    "expected": [{ "deduction": 17500, "taxableIncome": 157500 }]
+  },
+  {
+    "id": "ny-joint-phase1-at",
+    "jurisdiction": "US-NY",
+    "wages": [100000, 100000],
+    "stateElection": "itemized",
+    "ownerTax": 20000,
+    "expected": [{ "deduction": 20000, "taxableIncome": 180000 }]
+  },
+  {
+    "id": "ny-joint-phase1-mid",
+    "jurisdiction": "US-NY",
+    "wages": [100000, 125000],
+    "stateElection": "itemized",
+    "ownerTax": 20000,
+    "expected": [{ "deduction": 17500, "taxableIncome": 207500 }]
+  },
+  {
+    "id": "ny-line40-cap",
+    "jurisdiction": "US-NY",
+    "wages": [1000000],
+    "stateElection": "itemized",
+    "ownerTax": 10000,
+    "expected": [
+      {
+        "deduction": 1000,
+        "taxableIncome": 999000,
+        "returnLines": { "itemizedLine40Reduction": 8000, "itemizedLine46": 1000 }
+      }
+    ]
+  },
+  {
+    "id": "ny-base-at-bracket-edge",
+    "jurisdiction": "US-NY",
+    "wages": [16500],
+    "expected": [{ "taxableIncome": 8500 }]
+  },
+  {
+    "id": "dc-base-at-bracket-edge",
+    "jurisdiction": "US-DC",
+    "wages": [25000],
+    "expected": [{ "taxableIncome": 10000 }]
+  },
+  {
+    "id": "dc-split-itemized-threshold-at",
+    "jurisdiction": "US-DC",
+    "wages": [50000, 50000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 20000,
+    "options": { "filing": "separate-on-one-return", "deductionAllocation": [10000, 10000] },
+    "expected": [{ "deduction": 10000, "taxableIncome": 40000 }, { "deduction": 10000, "taxableIncome": 40000 }]
+  },
+  {
+    "id": "dc-split-itemized-threshold-above",
+    "jurisdiction": "US-DC",
+    "wages": [50100, 50000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 20000,
+    "options": { "filing": "separate-on-one-return", "deductionAllocation": [9995, 10000] },
+    "expected": [{ "deduction": 9995, "taxableIncome": 40105 }, { "deduction": 10000, "taxableIncome": 40000 }]
+  },
+  {
+    "id": "ca-reduction-half-dollar",
+    "jurisdiction": "US-CA",
+    "wages": [260803],
+    "stateElection": "itemized",
+    "ownerTax": 20000,
+    "expected": [{ "deduction": 19998, "taxableIncome": 240805, "returnLines": { "itemizedReduction": 2 } }]
+  },
+  {
+    "id": "dc-reduction-half-dollar",
+    "jurisdiction": "US-DC",
+    "wages": [200010],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 20000,
+    "expected": [{ "deduction": 19999, "taxableIncome": 180011, "returnLines": { "itemizedReduction": 1 } }]
+  },
+  {
+    "id": "dc-section68-unprotected-floor-joint",
+    "jurisdiction": "US-DC",
+    "wages": [500000, 500000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "options": { "itemizedIncomeOrSalesTax": 10000 },
+    "expected": [{ "deduction": 0, "taxableIncome": 1000000, "returnLines": { "medicalDeduction": 0 } }]
+  },
+  {
+    "id": "dc-section68-unprotected-floor-split",
+    "jurisdiction": "US-DC",
+    "wages": [500000, 500000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000,
+      "filing": "separate-on-one-return",
+      "deductionAllocation": [0, 0]
+    },
+    "expected": [{ "deduction": 0, "taxableIncome": 500000 }, { "deduction": 0, "taxableIncome": 500000 }]
+  },
+  {
+    "id": "dc-section68-protected-medical-joint",
+    "jurisdiction": "US-DC",
+    "wages": [500000, 500000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "medical": 150000,
+    "options": { "itemizedIncomeOrSalesTax": 10000 },
+    "expected": [{ "deduction": 75000, "taxableIncome": 925000, "returnLines": { "medicalDeduction": 75000 } }]
+  },
+  {
+    "id": "dc-section68-protected-medical-split",
+    "jurisdiction": "US-DC",
+    "wages": [500000, 500000],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "medical": 150000,
+    "options": {
+      "itemizedIncomeOrSalesTax": 10000,
+      "filing": "separate-on-one-return",
+      "deductionAllocation": [37500, 37500]
+    },
+    "expected": [{ "deduction": 37500, "taxableIncome": 462500 }, { "deduction": 37500, "taxableIncome": 462500 }]
+  },
+  {
+    "id": "dc-schedule-s-second-spouse-exclusions",
+    "jurisdiction": "US-DC",
+    "wages": [20000, 100000],
+    "premiums": [0, 10000],
+    "traditional": [0, 20000],
+    "options": { "filing": "separate-on-one-return", "deductionAllocation": [0, 30000] },
+    "expected": [
+      { "adjustedGrossIncome": 20000, "deduction": 0, "taxableIncome": 20000 },
+      { "adjustedGrossIncome": 70000, "deduction": 30000, "taxableIncome": 40000 }
+    ]
+  },
+  {
+    "id": "dc-schedule-s-fractional-wages-round-up",
+    "jurisdiction": "US-DC",
+    "wages": [10000.49, 20000.49],
+    "options": { "filing": "separate-on-one-return", "deductionAllocation": [10000, 20000] },
+    "expected": [
+      { "adjustedGrossIncome": 10001, "taxableIncome": 1, "returnLines": { "combinedAdjustedGrossIncome": 30001 } },
+      { "adjustedGrossIncome": 20000, "taxableIncome": 0 }
+    ]
+  },
+  {
+    "id": "dc-schedule-s-fractional-wages-round-down",
+    "jurisdiction": "US-DC",
+    "wages": [10000.51, 20000.51],
+    "options": { "filing": "separate-on-one-return", "deductionAllocation": [10000, 20000] },
+    "expected": [
+      { "adjustedGrossIncome": 10000, "taxableIncome": 0, "returnLines": { "combinedAdjustedGrossIncome": 30001 } },
+      { "adjustedGrossIncome": 20001, "taxableIncome": 1 }
+    ]
+  },
+  {
+    "id": "ny-standard-after-federal-itemization",
+    "jurisdiction": "US-NY",
+    "wages": [100000],
+    "federalElection": "itemized-income-tax",
+    "ownerTax": 20000,
+    "expected": [{ "deduction": 8000, "taxableIncome": 92000 }]
+  },
+  {
+    "id": "ny-line41-fourth-decimal-changes-result",
+    "jurisdiction": "US-NY",
+    "wages": [440734],
+    "stateElection": "itemized",
+    "ownerTax": 20000,
+    "options": { "itemizedIncomeOrSalesTax": 30000 },
+    "expected": [
+      {
+        "deduction": 14099,
+        "taxableIncome": 426635,
+        "returnLines": {
+          "itemizedLine40Reduction": 3001,
+          "itemizedLine40": 46999,
+          "itemizedLine41Ratio": 0.06,
+          "itemizedLine41": 28200,
+          "itemizedLine45": 18799,
+          "itemizedLine46": 4700
+        }
+      }
+    ]
+  },
+  {
+    "id": "ny-high-income-gifts-at-floor",
+    "jurisdiction": "US-NY",
+    "wages": [10000000],
+    "stateElection": "itemized",
+    "gifts": 50000,
+    "expected": [{ "deduction": 0, "taxableIncome": 10000000, "returnLines": { "charityDeduction": 0 } }]
+  },
+  {
+    "id": "ny-high-income-gifts-above-floor",
+    "jurisdiction": "US-NY",
+    "wages": [10000000],
+    "stateElection": "itemized",
+    "gifts": 50002,
+    "expected": [{ "deduction": 1, "taxableIncome": 9999999, "returnLines": { "charityDeduction": 2 } }]
+  },
+  {
+    "id": "ny-high-income-current-allowance-after-federal-itemization",
+    "jurisdiction": "US-NY",
+    "wages": [10000001],
+    "stateElection": "itemized",
+    "federalElection": "itemized-income-tax",
+    "gifts": 100000,
+    "expected": [{ "deduction": 12500, "taxableIncome": 9987501, "returnLines": { "charityDeduction": 50000 } }]
+  },
+  {
+    "id": "ny-high-income-current-cash-ceiling-at",
+    "jurisdiction": "US-NY",
+    "wages": [2000000],
+    "stateElection": "itemized",
+    "gifts": 1200000,
+    "expected": [{ "deduction": 595000, "taxableIncome": 1405000, "returnLines": { "charityDeduction": 1190000 } }]
+  },
+  {
+    "id": "ny-high-income-current-cash-ceiling-above",
+    "jurisdiction": "US-NY",
+    "wages": [2000000],
+    "stateElection": "itemized",
+    "gifts": 1200001,
+    "expected": [{ "deduction": 595000, "taxableIncome": 1405000, "returnLines": { "charityDeduction": 1190000 } }]
+  },
+  {
+    "id": "ny-ordinary-gifts-below-floor",
+    "jurisdiction": "US-NY",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 499,
+    "expected": [{ "deduction": 0, "taxableIncome": 100000, "returnLines": { "charityDeduction": 0 } }]
+  },
+  {
+    "id": "ny-ordinary-gifts-at-floor",
+    "jurisdiction": "US-NY",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 500,
+    "expected": [{ "deduction": 0, "taxableIncome": 100000, "returnLines": { "charityDeduction": 0 } }]
+  },
+  {
+    "id": "ny-ordinary-gifts-above-floor",
+    "jurisdiction": "US-NY",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 502,
+    "expected": [{ "deduction": 2, "taxableIncome": 99998, "returnLines": { "charityDeduction": 2 } }]
+  },
+  {
+    "id": "ny-ordinary-current-cash-ceiling-at",
+    "jurisdiction": "US-NY",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 60000,
+    "expected": [{ "deduction": 59500, "taxableIncome": 40500, "returnLines": { "charityDeduction": 59500 } }]
+  },
+  {
+    "id": "ny-ordinary-current-cash-ceiling-above",
+    "jurisdiction": "US-NY",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 60001,
+    "expected": [{ "deduction": 59500, "taxableIncome": 40500, "returnLines": { "charityDeduction": 59500 } }]
+  }
+]
