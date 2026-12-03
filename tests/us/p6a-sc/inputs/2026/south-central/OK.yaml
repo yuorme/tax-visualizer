@@ -1,0 +1,148 @@
+# P6a-sc selection from collector; see imports.json.
+jurisdiction: US-OK
+name: Oklahoma
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: ok-base
+        program: ok-resident-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence:
+          sources:
+            - p4-sc-ok-return-2026
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Use the official 2026 software-developer resident instructions pending final filing edition;
+            ordinary resident wage household, no special occupation, tuition, disaster, tribal, foster-care or
+            disability entitlements. Assume no care expenses under #425."
+        params:
+          wage-starting-point: federal-adjusted-gross-income
+          section125-excluded: true
+          traditional401k-excluded: true
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 6350
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-sc-ok-rates-law
+                    - p4-sc-ok-annual
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              head-of-household:
+                status: available
+                value: 9350
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 12700
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 6350
+                unit: USD/year
+                evidence: *a1
+          personal-exemption:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a1
+          dependent-exemption:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a1
+          itemized-election: must-match-federal-election
+          itemized-excluded-taxes:
+            - state-local-income
+            - state-local-sales
+          itemized-cap:
+            status: available
+            value: 17000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sc-ok-return-2026
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Official 2026 software-developer packet retained as a draft filing edition; amounts are flagged
+                estimated pending the final resident packet.
+          uncapped-itemized:
+            - qualified-charitable
+            - eligible-medical
+  schedule: &a2
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a2
+  federalSubtraction: *a2
+employeePayroll: *a2
+housingCredits: *a2
+localIncome: *a2
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  gasoline: *a2
