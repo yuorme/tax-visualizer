@@ -1,0 +1,656 @@
+# Credit parameters used from c8098837. County rent columns are bedrooms 1–4; income columns are exemptions 1–8.
+jurisdiction: US-VT
+name: Vermont
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P6c credit fixture
+  schedule:
+    status: missing
+    reason: Outside this P6c credit fixture
+  credits:
+    status: available
+    programs:
+      - id: vt-child-credit
+        program: vt-child-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a1
+          sources:
+            - p4-ne-vt-child-law
+          vintage: current statute
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          per-child: { status: available, value: 1000, unit: USD/year, evidence: *a1 }
+          age-at-most: { status: available, value: 6, unit: years, evidence: *a1 }
+          phaseout-start: { status: available, value: 125000, unit: USD/year, evidence: *a1 }
+          phaseout-step: { status: available, value: 1000, unit: USD/year, evidence: *a1 }
+          reduction-per-step-per-child: { status: available, value: 20, unit: USD/year, evidence: *a1 }
+          refundable: true
+      - id: vt-earned-income
+        program: vt-earned-income
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a2
+          sources:
+            - p4-ne-vt-eitc-law
+          vintage: current statute
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          federal-credit-percent-with-children: { status: available, value: 38, unit: percent, evidence: *a2 }
+          federal-credit-percent-without-children: { status: available, value: 100, unit: percent, evidence: *a2 }
+          refundable: true
+      - id: vt-general-charitable-credit
+        program: vt-general-charitable-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a3
+          sources:
+            - p4-ne-vt-income-2025
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation:
+            Carry final2025 general charitable credit to2026; qualified charitable gifts independently of federal
+            itemization.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          rate: { status: available, value: 5, unit: percent, evidence: *a3 }
+          eligible-gift-cap: { status: available, value: 20000, unit: USD/year, evidence: *a3 }
+          credit-cap: { status: available, value: 1000, unit: USD/year, evidence: *a3 }
+          refundable: false
+  federalSubtraction:
+    status: missing
+    reason: Outside this P6c credit fixture
+employeePayroll:
+  status: missing
+  reason: Outside this P6c credit fixture
+housingCredits:
+  status: available
+  programs:
+    - id: vt-owner-property-credit
+      program: vt-owner-property-credit
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-vt-housing-law
+          - p4-ne-vt-legislation-pdf-2026
+          - p4-ne-vt-symposium-2026
+        vintage: current statute; 2026
+        basis: derived
+        estimated: true
+        derivation: Attribute claim-year2027 relief to tax-year2026 household income; prior housing facts use same-year
+          household proxy. County/town and bill components unresolved, so conservative default award zero. One-time
+          renter expansion is enacted.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        income-limit:
+          status: available
+          value: 109100
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-vt-symposium-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+    - id: vt-renter-credit
+      program: vt-renter-credit
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-vt-hud-rents-2026
+          - p4-ne-vt-hud-limits-2026
+          - p4-ne-vt-renter-definitions
+          - p4-ne-vt-housing-law
+          - p4-ne-fix-vt-renter-awards
+          - p4-ne-fix-vt-county-pop
+        vintage: FY 2026 HUD; 2025 Census and Vermont bedroom convention
+        basis: derived
+        estimated: true
+        derivation:
+          Use HUD rents and income limits in effect on June 30, 2026. Apply the Franklin and Grand Isle statewide
+          averages. Calculate the household award in each county, then weight by 2025 Census residents.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        credit-fmr-percent:
+          status: available
+          value: 12.5
+          unit: percent
+          evidence: &a4
+            sources:
+              - p4-ne-vt-housing-law
+            vintage: current statute
+            basis: published
+            estimated: false
+        credit-cap: { status: available, value: 3250, unit: USD/year, evidence: *a4 }
+        co-resident-credit-percent: { status: available, value: 50, unit: percent, evidence: *a4 }
+        population-total:
+          status: available
+          value: 644663
+          unit: count
+          evidence: &a5
+            sources:
+              - p4-ne-fix-vt-county-pop
+            vintage: "2025"
+            basis: published
+            estimated: false
+        county-schedule:
+          - fields:
+              county: Addison
+              residents: { status: available, value: 38048, unit: count, evidence: *a5 }
+              monthly-fair-market-rents:
+                - status: available
+                  value: 1124
+                  unit: USD/month
+                  evidence: &a6
+                    sources:
+                      - p4-ne-vt-hud-rents-2026
+                    vintage: FY 2026, June 30
+                    basis: published
+                    estimated: false
+                - { status: available, value: 1438, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1761, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 2117, unit: USD/month, evidence: *a6 }
+              full-credit-income-limits:
+                - status: available
+                  value: 24200
+                  unit: USD/year
+                  evidence: &a7
+                    sources:
+                      - p4-ne-vt-hud-limits-2026
+                    vintage: FY 2026, June 30
+                    basis: published
+                    estimated: false
+                - { status: available, value: 27650, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 31100, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 34550, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 38680, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 44360, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 50040, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 55720, unit: USD/year, evidence: *a7 }
+              partial-credit-income-limits:
+                - status: available
+                  value: 52455
+                  unit: USD/year
+                  evidence: &a8
+                    sources:
+                      - p4-ne-vt-hud-limits-2026
+                      - p4-ne-vt-renter-definitions
+                    vintage: FY 2026, June 30
+                    basis: derived
+                    estimated: true
+                    derivation:
+                      Multiply the HUD very low-income limit for this household size by 1.3 under § 6061(20), without intermediate
+                      rounding.
+                - { status: available, value: 59930, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 67405, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 74880, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 80925, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 86905, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 92885, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 98865, unit: USD/year, evidence: *a8 }
+          - fields:
+              county: Bennington
+              residents: { status: available, value: 36630, unit: count, evidence: *a5 }
+              monthly-fair-market-rents:
+                - { status: available, value: 1142, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1297, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1804, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 2159, unit: USD/month, evidence: *a6 }
+              full-credit-income-limits:
+                - { status: available, value: 22400, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 25600, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 28800, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 33000, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 38680, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 44360, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 50040, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 55720, unit: USD/year, evidence: *a7 }
+              partial-credit-income-limits:
+                - { status: available, value: 48555, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 55510, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 62465, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 69355, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 74945, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 80470, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 86060, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 91585, unit: USD/year, evidence: *a8 }
+          - fields:
+              county: Caledonia
+              residents: { status: available, value: 30414, unit: count, evidence: *a5 }
+              monthly-fair-market-rents:
+                - { status: available, value: 992, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1159, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1610, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1732, unit: USD/month, evidence: *a6 }
+              full-credit-income-limits:
+                - { status: available, value: 22000, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 25150, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 28300, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 33000, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 38680, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 44360, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 50040, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 55720, unit: USD/year, evidence: *a7 }
+              partial-credit-income-limits:
+                - { status: available, value: 47645, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 54470, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 61295, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 68055, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 73515, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 78975, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 84435, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 89895, unit: USD/year, evidence: *a8 }
+          - fields:
+              county: Chittenden
+              residents: { status: available, value: 169115, unit: count, evidence: *a5 }
+              monthly-fair-market-rents:
+                - { status: available, value: 1651, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 2140, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 2745, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 2833, unit: USD/month, evidence: *a6 }
+              full-credit-income-limits:
+                - { status: available, value: 26200, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 29950, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 33700, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 37400, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 40400, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 44360, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 50040, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 55720, unit: USD/year, evidence: *a7 }
+              partial-credit-income-limits:
+                - { status: available, value: 56745, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 64870, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 72995, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 81055, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 87555, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 94055, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 100555, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 107055, unit: USD/year, evidence: *a8 }
+          - fields:
+              county: Essex
+              residents: { status: available, value: 6051, unit: count, evidence: *a5 }
+              monthly-fair-market-rents:
+                - { status: available, value: 919, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1007, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1400, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1640, unit: USD/month, evidence: *a6 }
+              full-credit-income-limits:
+                - { status: available, value: 22000, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 25150, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 28300, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 33000, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 38680, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 44360, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 50040, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 55720, unit: USD/year, evidence: *a7 }
+              partial-credit-income-limits:
+                - { status: available, value: 47645, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 54470, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 61295, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 68055, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 73515, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 78975, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 84435, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 89895, unit: USD/year, evidence: *a8 }
+          - fields:
+              county: Franklin
+              residents: { status: available, value: 51177, unit: count, evidence: *a5 }
+              monthly-fair-market-rents:
+                - status: available
+                  value: 1128.1666666666667
+                  unit: USD/month
+                  evidence: &a9
+                    sources:
+                      - p4-ne-vt-hud-rents-2026
+                      - p4-ne-vt-renter-definitions
+                    vintage: FY 2026, June 30
+                    basis: derived
+                    estimated: true
+                    derivation: Equal mean of the 12 Vermont HUD areas (Burlington metro counted once), as required by § 6061.
+                - { status: available, value: 1378.6666666666667, unit: USD/month, evidence: *a9 }
+                - { status: available, value: 1785.3333333333333, unit: USD/month, evidence: *a9 }
+                - { status: available, value: 1990.8333333333333, unit: USD/month, evidence: *a9 }
+              full-credit-income-limits:
+                - status: available
+                  value: 22829.166666666668
+                  unit: USD/year
+                  evidence: &a10
+                    sources:
+                      - p4-ne-vt-hud-limits-2026
+                      - p4-ne-vt-renter-definitions
+                    vintage: FY 2026, June 30
+                    basis: derived
+                    estimated: true
+                    derivation: Equal mean of the 12 Vermont HUD areas (Burlington metro counted once), as required by § 6061.
+                - { status: available, value: 26091.666666666668, unit: USD/year, evidence: *a10 }
+                - { status: available, value: 29354.166666666668, unit: USD/year, evidence: *a10 }
+                - { status: available, value: 33595.833333333336, unit: USD/year, evidence: *a10 }
+                - { status: available, value: 38823.333333333336, unit: USD/year, evidence: *a10 }
+                - { status: available, value: 44360, unit: USD/year, evidence: *a10 }
+                - { status: available, value: 50040, unit: USD/year, evidence: *a10 }
+                - { status: available, value: 55720, unit: USD/year, evidence: *a10 }
+              partial-credit-income-limits:
+                - status: available
+                  value: 49443.33333333333
+                  unit: USD/year
+                  evidence: &a11
+                    sources:
+                      - p4-ne-vt-hud-limits-2026
+                      - p4-ne-vt-renter-definitions
+                    vintage: FY 2026, June 30
+                    basis: derived
+                    estimated: true
+                    derivation:
+                      Equal mean of the 12 Vermont HUD areas (Burlington metro counted once), as required by § 6061. Multiply the
+                      HUD very low-income limit for this household size by 1.3 under § 6061(20), without intermediate
+                      rounding.
+                - { status: available, value: 56517.5, unit: USD/year, evidence: *a11 }
+                - { status: available, value: 63591.666666666664, unit: USD/year, evidence: *a11 }
+                - { status: available, value: 70617.08333333334, unit: USD/year, evidence: *a11 }
+                - { status: available, value: 76293.75, unit: USD/year, evidence: *a11 }
+                - { status: available, value: 81948.75, unit: USD/year, evidence: *a11 }
+                - { status: available, value: 87609.16666666666, unit: USD/year, evidence: *a11 }
+                - { status: available, value: 93264.16666666666, unit: USD/year, evidence: *a11 }
+          - fields:
+              county: Grand Isle
+              residents: { status: available, value: 7511, unit: count, evidence: *a5 }
+              monthly-fair-market-rents:
+                - { status: available, value: 1128.1666666666667, unit: USD/month, evidence: *a9 }
+                - { status: available, value: 1378.6666666666667, unit: USD/month, evidence: *a9 }
+                - { status: available, value: 1785.3333333333333, unit: USD/month, evidence: *a9 }
+                - { status: available, value: 1990.8333333333333, unit: USD/month, evidence: *a9 }
+              full-credit-income-limits:
+                - { status: available, value: 22829.166666666668, unit: USD/year, evidence: *a10 }
+                - { status: available, value: 26091.666666666668, unit: USD/year, evidence: *a10 }
+                - { status: available, value: 29354.166666666668, unit: USD/year, evidence: *a10 }
+                - { status: available, value: 33595.833333333336, unit: USD/year, evidence: *a10 }
+                - { status: available, value: 38823.333333333336, unit: USD/year, evidence: *a10 }
+                - { status: available, value: 44360, unit: USD/year, evidence: *a10 }
+                - { status: available, value: 50040, unit: USD/year, evidence: *a10 }
+                - { status: available, value: 55720, unit: USD/year, evidence: *a10 }
+              partial-credit-income-limits:
+                - { status: available, value: 49443.33333333333, unit: USD/year, evidence: *a11 }
+                - { status: available, value: 56517.5, unit: USD/year, evidence: *a11 }
+                - { status: available, value: 63591.666666666664, unit: USD/year, evidence: *a11 }
+                - { status: available, value: 70617.08333333334, unit: USD/year, evidence: *a11 }
+                - { status: available, value: 76293.75, unit: USD/year, evidence: *a11 }
+                - { status: available, value: 81948.75, unit: USD/year, evidence: *a11 }
+                - { status: available, value: 87609.16666666666, unit: USD/year, evidence: *a11 }
+                - { status: available, value: 93264.16666666666, unit: USD/year, evidence: *a11 }
+          - fields:
+              county: Lamoille
+              residents: { status: available, value: 26294, unit: count, evidence: *a5 }
+              monthly-fair-market-rents:
+                - { status: available, value: 1066, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1345, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1861, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1868, unit: USD/month, evidence: *a6 }
+              full-credit-income-limits:
+                - { status: available, value: 22000, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 25150, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 28300, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 33000, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 38680, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 44360, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 50040, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 55720, unit: USD/year, evidence: *a7 }
+              partial-credit-income-limits:
+                - { status: available, value: 47645, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 54470, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 61295, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 68055, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 73515, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 78975, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 84435, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 89895, unit: USD/year, evidence: *a8 }
+          - fields:
+              county: Orange
+              residents: { status: available, value: 30002, unit: count, evidence: *a5 }
+              monthly-fair-market-rents:
+                - { status: available, value: 1167, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1362, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1757, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1878, unit: USD/month, evidence: *a6 }
+              full-credit-income-limits:
+                - { status: available, value: 22200, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 25350, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 28500, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 33000, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 38680, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 44360, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 50040, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 55720, unit: USD/year, evidence: *a7 }
+              partial-credit-income-limits:
+                - { status: available, value: 48035, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 54860, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 61750, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 68575, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 74100, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 79560, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 85085, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 90545, unit: USD/year, evidence: *a8 }
+          - fields:
+              county: Orleans
+              residents: { status: available, value: 27600, unit: count, evidence: *a5 }
+              monthly-fair-market-rents:
+                - { status: available, value: 993, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1184, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1528, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1986, unit: USD/month, evidence: *a6 }
+              full-credit-income-limits:
+                - { status: available, value: 22000, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 25150, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 28300, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 33000, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 38680, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 44360, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 50040, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 55720, unit: USD/year, evidence: *a7 }
+              partial-credit-income-limits:
+                - { status: available, value: 47645, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 54470, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 61295, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 68055, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 73515, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 78975, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 84435, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 89895, unit: USD/year, evidence: *a8 }
+          - fields:
+              county: Rutland
+              residents: { status: available, value: 59653, unit: count, evidence: *a5 }
+              monthly-fair-market-rents:
+                - { status: available, value: 1026, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1345, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1638, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1987, unit: USD/month, evidence: *a6 }
+              full-credit-income-limits:
+                - { status: available, value: 22000, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 25150, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 28300, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 33000, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 38680, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 44360, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 50040, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 55720, unit: USD/year, evidence: *a7 }
+              partial-credit-income-limits:
+                - { status: available, value: 47645, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 54470, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 61295, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 68055, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 73515, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 78975, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 84435, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 89895, unit: USD/year, evidence: *a8 }
+          - fields:
+              county: Washington
+              residents: { status: available, value: 59652, unit: count, evidence: *a5 }
+              monthly-fair-market-rents:
+                - { status: available, value: 1129, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1482, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1824, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1962, unit: USD/month, evidence: *a6 }
+              full-credit-income-limits:
+                - { status: available, value: 23950, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 27400, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 30800, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 34200, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 38680, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 44360, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 50040, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 55720, unit: USD/year, evidence: *a7 }
+              partial-credit-income-limits:
+                - { status: available, value: 51870, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 59280, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 66690, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 74100, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 80080, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 85995, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 91910, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 97825, unit: USD/year, evidence: *a8 }
+          - fields:
+              county: Windham
+              residents: { status: available, value: 45204, unit: count, evidence: *a5 }
+              monthly-fair-market-rents:
+                - { status: available, value: 1161, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1423, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1710, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1884, unit: USD/month, evidence: *a6 }
+              full-credit-income-limits:
+                - { status: available, value: 22000, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 25150, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 28300, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 33000, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 38680, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 44360, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 50040, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 55720, unit: USD/year, evidence: *a7 }
+              partial-credit-income-limits:
+                - { status: available, value: 47645, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 54470, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 61295, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 68055, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 73515, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 78975, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 84435, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 89895, unit: USD/year, evidence: *a8 }
+          - fields:
+              county: Windsor
+              residents: { status: available, value: 57312, unit: count, evidence: *a5 }
+              monthly-fair-market-rents:
+                - { status: available, value: 1168, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1362, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1786, unit: USD/month, evidence: *a6 }
+                - { status: available, value: 1844, unit: USD/month, evidence: *a6 }
+              full-credit-income-limits:
+                - { status: available, value: 23000, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 26250, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 29550, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 33000, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 38680, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 44360, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 50040, unit: USD/year, evidence: *a7 }
+                - { status: available, value: 55720, unit: USD/year, evidence: *a7 }
+              partial-credit-income-limits:
+                - { status: available, value: 49790, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 56940, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 64025, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 71110, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 76830, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 82550, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 88205, unit: USD/year, evidence: *a8 }
+                - { status: available, value: 93925, unit: USD/year, evidence: *a8 }
+localIncome:
+  status: missing
+  reason: Outside this P6c credit fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6c credit fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6c credit fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6c credit fixture

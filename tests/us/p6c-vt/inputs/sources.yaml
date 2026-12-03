@@ -1,0 +1,79 @@
+p4-ne-vt-child-law:
+  label: 32 V.S.A. § 5830f. Vermont child tax credit
+  publisher: Vermont General Assembly
+  vintage: current statute
+  url: https://legislature.vermont.gov/statutes/section/32/151/05830f
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-eitc-law:
+  label: 32 V.S.A. § 5828b. Earned income tax credit
+  publisher: Vermont General Assembly
+  vintage: current statute
+  url: https://legislature.vermont.gov/statutes/section/32/151/05828b
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-income-2025:
+  label: 2025 Form IN-111 Instructions
+  publisher: Vermont Department of Taxes
+  vintage: "2025"
+  url: https://tax.vermont.gov/sites/tax/files/documents/IN-111-Instr-2025.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-housing-law:
+  label:
+    32 V.S.A. § 6066. Computation of property tax credit and renter credit [Effective until contingency met; see also
+    32 V.S.A. chapter 154 effective July 1, 2029 if contingency met, set out below]
+  publisher: Vermont General Assembly
+  vintage: current statute
+  url: https://legislature.vermont.gov/statutes/section/32/154/06066
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-legislation-pdf-2026:
+  label: 2026 Legislative Highlights
+  publisher: Vermont Department of Taxes
+  vintage: "2026"
+  url: https://tax.vermont.gov/sites/tax/files/documents/2026%20Legislative%20Highlights.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-symposium-2026:
+  label: PowerPoint Presentation
+  publisher: Vermont Department of Taxes
+  vintage: "2026"
+  url: https://tax.vermont.gov/sites/tax/files/documents/2026%20Fall%20Symposium%20-%20All%20Slides%20w%20alt%20text.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-hud-rents-2026:
+  label: HUD FY 2026 fair market rents, Vermont
+  publisher: U.S. Department of Housing and Urban Development
+  vintage: FY 2026
+  url: https://www.huduser.gov/portal/datasets/fmr/fmr2026/FY2026_FMR_Schedule.pdf
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p4-ne-vt-hud-limits-2026:
+  label: HUD FY 2026 Section 8 income limits, Vermont
+  publisher: U.S. Department of Housing and Urban Development
+  vintage: FY 2026
+  url: https://www.huduser.gov/portal/datasets/il/il26/Section8-IncomeLimits-FY26.pdf
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p4-ne-vt-renter-definitions:
+  label: 32 V.S.A. § 6061 — renter income limits and fair market rent
+  publisher: Vermont General Assembly
+  vintage: 2026 statute
+  url: https://legislature.vermont.gov/statutes/section/32/154/06061
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p4-ne-fix-vt-renter-awards:
+  label: Calculator and Credit Amounts
+  publisher: Vermont Department of Taxes
+  vintage: 2025 claims filed2026
+  url: https://tax.vermont.gov/individuals/renter-credit/calculator-and-credit-amounts
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-vt-county-pop:
+  label: Census 2025 county population estimates, Vermont rows
+  publisher: US Census Bureau
+  vintage: "2025"
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+  retrievedOn: 2026-12-02
+  publicationStatus: final

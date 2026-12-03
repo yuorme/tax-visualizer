@@ -1,0 +1,649 @@
+[
+  {
+    "id": "owner-published-first-row",
+    "wages": [50000],
+    "tax": 1000,
+    "expected": {
+      "wi-school-property-credit": 2
+    },
+    "net": 998,
+    "ownerTax": 1
+  },
+  {
+    "id": "owner-published-row",
+    "wages": [50000],
+    "tax": 1000,
+    "expected": {
+      "wi-school-property-credit": 14
+    },
+    "net": 986,
+    "ownerTax": 100
+  },
+  {
+    "id": "owner-cap",
+    "wages": [50000],
+    "tax": 1000,
+    "expected": {
+      "wi-school-property-credit": 300
+    },
+    "net": 700,
+    "ownerTax": 2500
+  },
+  {
+    "id": "renter-published-row",
+    "wages": [50000],
+    "tax": 1000,
+    "expected": {
+      "wi-school-property-credit": 145
+    },
+    "net": 855,
+    "rent": 6000
+  },
+  {
+    "id": "renter-cap",
+    "wages": [50000],
+    "tax": 100,
+    "expected": {
+      "wi-school-property-credit": 100
+    },
+    "net": 0,
+    "rent": 12500
+  },
+  {
+    "id": "no-rent-no-award",
+    "wages": [50000],
+    "tax": 1000,
+    "expected": {
+      "wi-school-property-credit": 0
+    },
+    "net": 1000,
+    "rent": 0
+  },
+  {
+    "id": "itemized-even-federal-standard",
+    "wages": [40000],
+    "tax": 1000,
+    "expected": {
+      "wi-itemized-credit": 350
+    },
+    "net": 650,
+    "mortgage": 10000,
+    "deduction": 5000,
+    "gifts": 2000
+  },
+  {
+    "id": "medical-insurance-apportionment",
+    "wages": [40000],
+    "tax": 1000,
+    "expected": {
+      "wi-itemized-credit": 188
+    },
+    "net": 812,
+    "medical": 6000,
+    "premiums": [2000]
+  },
+  {
+    "id": "itemized-below-standard",
+    "wages": [40000],
+    "tax": 1000,
+    "expected": {
+      "wi-itemized-credit": 0
+    },
+    "net": 1000,
+    "mortgage": 4000,
+    "deduction": 5000
+  },
+  {
+    "id": "lesser-earner-cap",
+    "wages": [30000, 20000],
+    "tax": 1000,
+    "expected": {
+      "wi-married-couple-credit": 480
+    },
+    "net": 520
+  },
+  {
+    "id": "lesser-earner-small",
+    "wages": [40000, 10000],
+    "tax": 1000,
+    "expected": {
+      "wi-married-couple-credit": 300
+    },
+    "net": 700
+  },
+  {
+    "id": "EITC-0-children",
+    "wages": [20000],
+    "tax": 0,
+    "expected": {
+      "wi-eitc": 0
+    },
+    "net": 0,
+    "childAges": [],
+    "federalEitc": 1000
+  },
+  {
+    "id": "EITC-1-children",
+    "wages": [20000],
+    "tax": 0,
+    "expected": {
+      "wi-eitc": 40
+    },
+    "net": -40,
+    "childAges": [5],
+    "federalEitc": 1000
+  },
+  {
+    "id": "EITC-2-children",
+    "wages": [20000],
+    "tax": 0,
+    "expected": {
+      "wi-eitc": 110
+    },
+    "net": -110,
+    "childAges": [5, 5],
+    "federalEitc": 1000
+  },
+  {
+    "id": "EITC-3-children",
+    "wages": [20000],
+    "tax": 0,
+    "expected": {
+      "wi-eitc": 340
+    },
+    "net": -340,
+    "childAges": [5, 5, 5],
+    "federalEitc": 1000
+  },
+  {
+    "id": "EITC-4-children",
+    "wages": [20000],
+    "tax": 0,
+    "expected": {
+      "wi-eitc": 340
+    },
+    "net": -340,
+    "childAges": [5, 5, 5, 5],
+    "federalEitc": 1000
+  },
+  {
+    "id": "homestead-maximum",
+    "wages": [8000],
+    "tax": 0,
+    "expected": {
+      "wi-homestead": 1168
+    },
+    "net": -1168,
+    "ownerTax": 1460
+  },
+  {
+    "id": "homestead-underage",
+    "wages": [8000],
+    "tax": 0,
+    "expected": {
+      "wi-homestead": 0
+    },
+    "net": 0,
+    "ownerTax": 1460,
+    "adultAge": 17
+  },
+  {
+    "id": "homestead-no-earned",
+    "wages": [0],
+    "tax": 0,
+    "expected": {
+      "wi-homestead": 0
+    },
+    "net": 0,
+    "ownerTax": 1460
+  },
+  {
+    "id": "homestead-age62",
+    "wages": [0],
+    "tax": 0,
+    "expected": {
+      "wi-homestead": 1168
+    },
+    "net": -1168,
+    "ownerTax": 1460,
+    "adultAge": 62
+  },
+  {
+    "id": "homestead-income-excluded",
+    "wages": [24680],
+    "tax": 0,
+    "expected": {
+      "wi-homestead": 0
+    },
+    "net": 0,
+    "ownerTax": 1460
+  },
+  {
+    "id": "homestead-no-tax",
+    "wages": [8000],
+    "tax": 0,
+    "expected": {
+      "wi-homestead": 0
+    },
+    "net": 0,
+    "ownerTax": 0
+  },
+  {
+    "id": "whole-inventory",
+    "wages": [100000],
+    "tax": 6000,
+    "expected": {
+      "wi-itemized-credit": 0,
+      "wi-school-property-credit": 0,
+      "wi-eitc": 0,
+      "wi-homestead": 0
+    },
+    "net": 6000,
+    "allPrograms": true
+  },
+  {
+    "id": "homestead-income-first-band",
+    "wages": [8060],
+    "tax": 0,
+    "expected": {
+      "wi-homestead": 1164
+    },
+    "net": -1164,
+    "ownerTax": 1460
+  },
+  {
+    "id": "homestead-dependent-allowance",
+    "wages": [8560],
+    "tax": 0,
+    "expected": {
+      "wi-homestead": 1164
+    },
+    "net": -1164,
+    "ownerTax": 1460,
+    "childAges": [5]
+  },
+  {
+    "id": "homestead-retirement-added-back",
+    "wages": [8060],
+    "tax": 0,
+    "expected": {
+      "wi-homestead": 1164
+    },
+    "net": -1164,
+    "ownerTax": 1460,
+    "traditional": [500]
+  },
+  {
+    "id": "homestead-rent-heat-included",
+    "wages": [8060],
+    "tax": 0,
+    "expected": {
+      "wi-homestead": 1164
+    },
+    "net": -1164,
+    "rent": 7300
+  },
+  {
+    "id": "homestead-excess-first-band",
+    "wages": [8000],
+    "tax": 0,
+    "expected": {
+      "wi-homestead": 10
+    },
+    "net": -10,
+    "ownerTax": 1
+  },
+  {
+    "id": "EITC-non-SSN-child",
+    "wages": [20000],
+    "tax": 0,
+    "expected": {
+      "wi-eitc": 0
+    },
+    "net": 0,
+    "childAges": [5],
+    "childEligibleSsns": [false],
+    "federalEitc": 1000
+  },
+  {
+    "id": "charity-state-ceiling",
+    "wages": [40000],
+    "tax": 5000,
+    "expected": {
+      "wi-itemized-credit": 1000
+    },
+    "net": 4000,
+    "gifts": 30000
+  },
+  {
+    "id": "table-b-259",
+    "wages": [8000],
+    "tax": 0,
+    "ownerTax": 259,
+    "expected": {
+      "wi-homestead": 204
+    },
+    "net": -204
+  },
+  {
+    "id": "table-b-260",
+    "wages": [8000],
+    "tax": 0,
+    "ownerTax": 260,
+    "expected": {
+      "wi-homestead": 212
+    },
+    "net": -212
+  },
+  {
+    "id": "table-b-499",
+    "wages": [8000],
+    "tax": 0,
+    "ownerTax": 499,
+    "expected": {
+      "wi-homestead": 396
+    },
+    "net": -396
+  },
+  {
+    "id": "table-b-500",
+    "wages": [8000],
+    "tax": 0,
+    "ownerTax": 500,
+    "expected": {
+      "wi-homestead": 404
+    },
+    "net": -404
+  },
+  {
+    "id": "table-b-749",
+    "wages": [8000],
+    "tax": 0,
+    "ownerTax": 749,
+    "expected": {
+      "wi-homestead": 596
+    },
+    "net": -596
+  },
+  {
+    "id": "table-b-750",
+    "wages": [8000],
+    "tax": 0,
+    "ownerTax": 750,
+    "expected": {
+      "wi-homestead": 604
+    },
+    "net": -604
+  },
+  {
+    "id": "three-month-child",
+    "wages": [8560],
+    "tax": 0,
+    "ownerTax": 1460,
+    "childAges": [5],
+    "childMonths": [3],
+    "expected": {
+      "wi-homestead": 1132
+    },
+    "net": -1132
+  },
+  {
+    "id": "six-month-child",
+    "wages": [8560],
+    "tax": 0,
+    "ownerTax": 1460,
+    "childAges": [5],
+    "childMonths": [6],
+    "expected": {
+      "wi-homestead": 1132
+    },
+    "net": -1132
+  },
+  {
+    "id": "seven-month-child",
+    "wages": [8560],
+    "tax": 0,
+    "ownerTax": 1460,
+    "childAges": [5],
+    "childMonths": [7],
+    "expected": {
+      "wi-homestead": 1164
+    },
+    "net": -1164
+  },
+  {
+    "id": "three-month-newborn",
+    "wages": [8560],
+    "tax": 0,
+    "ownerTax": 1460,
+    "childAges": [0],
+    "childMonths": [3],
+    "expected": {
+      "wi-homestead": 1164
+    },
+    "net": -1164
+  },
+  {
+    "id": "newborn-zero-completed-months",
+    "wages": [8560],
+    "tax": 0,
+    "ownerTax": 1460,
+    "childAges": [0],
+    "childMonths": [0],
+    "expected": {
+      "wi-homestead": 1164
+    },
+    "net": -1164
+  },
+  {
+    "id": "short-stay-established-stepchild",
+    "wages": [8560],
+    "tax": 0,
+    "ownerTax": 1460,
+    "childAges": [5],
+    "childMonths": [3],
+    "relationship": "stepchild",
+    "expected": {
+      "wi-homestead": 1132
+    },
+    "net": -1132
+  },
+  {
+    "id": "ITIN-other-dependent",
+    "wages": [8560],
+    "tax": 0,
+    "ownerTax": 1460,
+    "childAges": [5],
+    "childEligibleSsns": [false],
+    "otherDependent": true,
+    "expected": {
+      "wi-homestead": 1164
+    },
+    "net": -1164
+  },
+  {
+    "id": "unclaimed-EITC-only-child",
+    "wages": [8560],
+    "tax": 0,
+    "ownerTax": 1460,
+    "childAges": [5],
+    "eitcOnly": true,
+    "expected": {
+      "wi-homestead": 1132
+    },
+    "net": -1132
+  },
+  {
+    "id": "combined-wisconsin-income-after-premium",
+    "wages": [5100, 4960],
+    "tax": 0,
+    "premiums": [2000, 0],
+    "ownerTax": 1460,
+    "expected": {
+      "wi-homestead": 1164
+    },
+    "net": -1164
+  },
+  {
+    "id": "last-eligible-household-income",
+    "wages": [24679],
+    "tax": 0,
+    "ownerTax": 1600,
+    "expected": {
+      "wi-homestead": 10
+    },
+    "net": -10
+  },
+  {
+    "id": "subsidized-private-renter-school",
+    "wages": [50000],
+    "tax": 1000,
+    "rent": 6000,
+    "subsidized": true,
+    "expected": {
+      "wi-school-property-credit": 145
+    },
+    "net": 855
+  },
+  {
+    "id": "subsidized-private-renter-homestead",
+    "wages": [8000],
+    "tax": 0,
+    "rent": 6000,
+    "subsidized": true,
+    "expected": {
+      "wi-homestead": 964
+    },
+    "net": -964
+  },
+  {
+    "id": "pease-80-percent",
+    "wages": [2000000],
+    "tax": 1000,
+    "gifts": 10000,
+    "paidTax": 10000,
+    "federalElection": "itemized-sales-tax",
+    "expected": {
+      "wi-itemized-credit": 100
+    },
+    "net": 900
+  },
+  {
+    "id": "pease-3-percent-includes-taxes",
+    "wages": [360750],
+    "tax": 1000,
+    "gifts": 6000,
+    "mortgage": 4000,
+    "paidTax": 7000,
+    "ownerTax": 3000,
+    "federalElection": "itemized-sales-tax",
+    "expected": {
+      "wi-itemized-credit": 485
+    },
+    "net": 515
+  },
+  {
+    "id": "pease-unaffected-medical",
+    "wages": [2000000],
+    "tax": 2000,
+    "medical": 170000,
+    "expected": {
+      "wi-itemized-credit": 1000
+    },
+    "net": 1000
+  },
+  {
+    "id": "pease-at-single-threshold",
+    "wages": [340750],
+    "tax": 1000,
+    "gifts": 10000,
+    "expected": {
+      "wi-itemized-credit": 500
+    },
+    "net": 500
+  },
+  {
+    "id": "pease-head-threshold",
+    "wages": [384800],
+    "tax": 1000,
+    "status": "head-of-household",
+    "gifts": 10000,
+    "paidTax": 0,
+    "expected": {
+      "wi-itemized-credit": 485
+    },
+    "net": 515
+  },
+  {
+    "id": "pease-joint-threshold",
+    "wages": [218900, 200000],
+    "tax": 1000,
+    "gifts": 10000,
+    "paidTax": 0,
+    "expected": {
+      "wi-itemized-credit": 485
+    },
+    "net": 515
+  },
+  {
+    "id": "spouse-net-wages-half-dollar",
+    "wages": [40000, 11050],
+    "tax": 1000,
+    "traditional": [0, 1000],
+    "expected": {
+      "wi-married-couple-credit": 302
+    },
+    "net": 698
+  },
+  {
+    "id": "eitc-mixed-IDs",
+    "wages": [20000],
+    "tax": 0,
+    "childAges": [7, 8],
+    "childEligibleSsns": [true, false],
+    "federalEitc": 1000,
+    "expected": {
+      "wi-eitc": 40
+    },
+    "net": -40
+  },
+  {
+    "id": "eitc-half-dollar",
+    "wages": [20000],
+    "tax": 0,
+    "childAges": [7, 8],
+    "federalEitc": 1050,
+    "expected": {
+      "wi-eitc": 116
+    },
+    "net": -116
+  },
+  {
+    "id": "joint-liability-order",
+    "wages": [40000, 11050],
+    "traditional": [0, 1000],
+    "tax": 400,
+    "gifts": 6000,
+    "ownerTax": 100,
+    "allPrograms": true,
+    "expected": {
+      "wi-itemized-credit": 300,
+      "wi-school-property-credit": 14,
+      "wi-married-couple-credit": 86,
+      "wi-eitc": 0,
+      "wi-homestead": 0
+    },
+    "net": 0
+  },
+  {
+    "id": "medical-apportionment-exact-half",
+    "wages": [2000],
+    "premiums": [464],
+    "medical": 1136,
+    "tax": 100,
+    "expected": {
+      "wi-itemized-credit": 51
+    },
+    "net": 49
+  }
+]

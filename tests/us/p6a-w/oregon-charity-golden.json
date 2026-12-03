@@ -41,6 +41,6 @@
     "gifts": 1000,
     "mortgage": 2500,
     "expected": [{ "subtractions": 1000, "adjustedGrossIncome": 27975, "deduction": 2910, "taxableIncome": 25065 }],
-    "kidsCredit": 892
+    "kidsCredit": 893
   }
 ]

@@ -146,7 +146,7 @@ available at the pinned collector commit under `docs/verification/2026/sources/`
   use collected 2026 exemption 263 and confirmed Kids Credit 1,050/full threshold 27,250. Ordinary/young-dependent
   EITC rates are 14%/17%. A joint household of three at AGI 200,000 gets exemption 789; single 100,001 gets zero.
   Kids phase-out uses OR-40 line 15 after the federal subtraction. Divide excess by 5,000 and round the ratio to
-  two decimals. At line-15 income 27,275, reduction .01 gives `1050 - round(1050 × .01) = 1039`; at 29,750
+  two decimals. At line-15 income 27,275, reduction .01 gives `round(1050 - 1050 × .01) = 1040`; at 29,750
   the award is 525. Near the upper edge
   32,249, the rounded reduction ratio is 1, giving zero. At most five qualifying children aged through five count.
 - [UT 2026 draft instructions](https://files.tax.utah.gov/tax/forms/drafts/tc-40inst.pdf),
@@ -323,8 +323,8 @@ Across both reviews, nine original cases change numerically, totaling **19 credi
   replacing 800. `MT-ptap-before-elder` uses the same PTAP calculation, then rounds its net bill
   `1000 - 802.6315789473684` to 197 for 2EC, replacing 200. The combined net independently subtracts both
   allowed benefits; this is the sole original case combining a corrected PTAP award with a downstream refund.
-- `OR-kids-27275` must round worksheet line9 separately: .01 times 1,050 is 10.50, entered as 11; line10 is
-  `1050 - 11 = 1039`, replacing 1,040. Net increases by one. No other original OR expectation changes.
+- Round 1 rounded the $10.50 reduction to $11 in `OR-kids-27275`, reducing the award to $1,039.
+  [Issue #516](#oregon-kids-credit-rounding-516) supersedes that interpretation.
 
 The two original `HI-presence` IDs become `HI-food-presence` and `HI-renter-presence`; inputs and expected amounts
 are unchanged. A uniqueness assertion now covers both golden files. All other original inputs, values and
@@ -334,7 +334,7 @@ Additional independent review cases cover:
 
 - OR income after subtractions: 29,750 less federal tax subtraction 1,000 gives line15 income 28,750. Excess
   1,500/5,000 is .30; credit is `1050 - 315 = 735`. At income 27,975, exact ratio .145 rounds to .15;
-  line9 is `round(1050 × .15) = 158`, leaving 892. Rational decimal arithmetic protects the half-up ties.
+  line 9 is $157.50, leaving $892.50, which rounds to $893 on the return under the #516 correction.
   The [2026 expenditure report][or-published-kids], section1.412, confirms the unchanged 1,050 amount and
   27,250–32,250 range. Those copied values were projected by the collector but are now independently published;
   final-form procedures retain their estimate status. This source and the PTAP supplements are collector handoff items.
@@ -523,6 +523,58 @@ That $4,999.98 rounds to $5,000 in Utah. Line 14 becomes $1,200, the credit $1,0
 **Golden delta.** All prior expectations are preserved. The 11 additions in `round4-golden.json` cover Arizona
 (2 cases), Hawaii (1), Montana (2), Washington (4) and Wyoming (2), with one award and one net per case.
 The regional total is 218 cases and 467 credit/net values for 2026.
+
+## Oregon Kids Credit rounding (#516)
+
+The corrected 2025 OR-40 instructions (revised January 29, 2026) round the phaseout ratio to two decimal
+places on worksheet line 7. Line 9 multiplies that ratio by the full award. Line 10 subtracts the product
+and carries the result to OR-40 line 38. The instruction to round half dollars up appears under the OR-40
+line instructions on p. 14. Together these steps round the final credit and retain cents in the reduction.
+The latest full-year instructions in the DOR catalog were for 2025 on December 3, 2026. The 2026 calculations
+use that procedure with DOR's published $1,050 per child and $27,250–$32,250 phaseout band.
+[Worksheet, p. 23, lines 7–10][or516-worksheet] · [OR-40 rounding, p. 14][or516-rounding] ·
+[2026 figures, §1.412][or-published-kids] · [DOR forms catalog][or-forms]
+
+**Existing goldens.** Three 2026 Oregon cases use a half-dollar reduction. Each has one eligible child.
+
+- `OR-kids-27275` has $25 of excess income. Line 7 rounds $25 / $5,000 to 0.01. Line 9 gives $10.50,
+  so the $1,039.50 award rounds to $1,040 (previously $1,039). Net tax is $5,000 − $1,040 = $3,960.
+- `OR-review-decimal-ratio-tie` has $725 of excess. Line 7 rounds 0.145 to 0.15. Subtracting $157.50
+  from $1,050 gives $892.50. The award rises from $892 to $893 and net tax falls from $4,108 to $4,107.
+- `OR-kids-code-363-election` applies the same calculation to the standard election in #516. Of $28,975 in wages,
+  $1,000 is subtracted on the return, leaving $27,975 on OR-40 line 15. Taxable income is $25,065. Worksheet
+  line 1 takes line 15, and lines 2 and 3 have zero addbacks for this household. The $725 excess divided by $5,000
+  rounds to 0.15. The credit is $1,050 − (0.15 × $1,050) = $892.50, rounded to $893 (previously $892).
+  [Base calculations for both elections](p6a-w.md#oregon-deduction-election-with-code-363-506)
+
+**New goldens.** The itemized comparison uses the alternative return's $28,975 on line 15 and $25,620 taxable.
+The $1,725 excess gives 0.345 → 0.35 on line 7. Line 9 gives $367.50, and $1,050 − $367.50 rounds to **$683**.
+At the credit stage, zero tax before credits yields a $683 refund. Choosing standard therefore adds **$210**.
+
+The joint case uses $15,000 + $12,600 of wages and a newborn with an ITIN who lived with the parents for the
+one month the child was alive during the tax year. The qualifying-child flag attests to residency. Oregon
+accepts eligible SSN and ITIN dependents. The $350 excess gives 0.07, so $1,050 − $73.50 rounds to **$977**.
+The credit applies once on the joint return. With $100 combined liability the net is −$877. At the $32,250
+cutoff the award is definitively zero. Removing the required phaseout width for a child inside the band instead
+reports missing coverage. [DOR family credits][or-itin] · [Birth-year residency, Pub. 501][or516-residency] ·
+[Refundability and 2026 limits][or-published-kids]
+
+**Mutation sweep.** On the eight focused Oregon goldens, rounding line 9 first failed four, including $682
+itemized and $892 at the standard election's income. Omitting line 7 rounding failed three. Computing the
+final share as a binary floating-point complement paid $976 in the joint case. The exact result is $976.50.
+The engine uses the integer percentage remaining and rounds its share of the full credit once.
+
+**Three-child phaseout.** In `OR-kids-three-child-phaseout`, OR-40 line 15 is $30,000 and worksheet lines 2
+and 3 are zero. Line 7 gives ($30,000 − $27,250) / $5,000 = 0.55. Line 8 totals 3 × $1,050 = $3,150.
+Line 9 gives $3,150 × 0.55 = $1,732.50. Line 10 gives $3,150 − $1,732.50 = $1,417.50, which rounds to
+**$1,418** on OR-40 line 38. Net tax is $5,000 − $1,418 = $3,582. Rounding each child's $472.50 award
+separately paid 3 × $473 = $1,419. Subtracting the binary floating-point product put the combined award just
+below $1,417.50 and paid $1,417. Both mutations failed this golden.
+[Worksheet, p. 23, lines 7–10][or516-worksheet] · [OR-40 rounding, p. 14][or516-rounding]
+
+[or516-worksheet]: https://www.oregon.gov/dor/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf#page=23
+[or516-rounding]: https://www.oregon.gov/dor/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf#page=14
+[or516-residency]: https://www.irs.gov/publications/p501#en_US_2025_publink1000220900
 
 [round3-review]: https://github.com/yuorme/tax-visualizer/pull/484#issuecomment-7368716868
 [ut-section24]: https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1047_2026050620260506.pdf

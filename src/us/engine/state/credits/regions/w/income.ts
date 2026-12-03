@@ -237,8 +237,8 @@ export const incomeCredits: CreditRegistry = {
         ),
       );
       const full = count * number(p, "per-child", "USD/year");
-      // Worksheet line 9 is rounded before subtracting it on line 10.
-      return { amount: full - roundShare(full, reductionPercent, 100), evidence: payrollEvidence(input) };
+      // Line 10 carries line 9's cents through subtraction. Round the resulting credit for OR-40 line 38.
+      return { amount: roundShare(full, 100 - reductionPercent, 100), evidence: payrollEvidence(input) };
     },
   },
   "ut-taxpayer-credit": {

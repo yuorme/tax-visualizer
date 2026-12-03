@@ -1400,9 +1400,40 @@
       "tax": 5000,
       "childAges": [5],
       "expected": {
-        "or-kids-credit": 1039
+        "or-kids-credit": 1040
       },
-      "net": 3961
+      "net": 3960
+    },
+    {
+      "id": "OR-kids-itemized-line-15",
+      "jurisdiction": "US-OR",
+      "programs": ["or-kids-credit"],
+      "income": 28975,
+      "taxableIncome": 25620,
+      "tax": 0,
+      "childAges": [4],
+      "expected": {
+        "or-kids-credit": 683
+      },
+      "net": -683
+    },
+    {
+      "id": "OR-kids-joint-newborn-half-dollar",
+      "jurisdiction": "US-OR",
+      "programs": ["or-kids-credit"],
+      "status": "married-filing-jointly",
+      "wages": [15000, 12600],
+      "income": 27600,
+      "tax": 100,
+      "childAges": [0],
+      "childMonths": [1],
+      "childEligibleSsns": [false],
+      "childCtc": [false],
+      "childOdc": [true],
+      "expected": {
+        "or-kids-credit": 977
+      },
+      "net": -877
     },
     {
       "id": "OR-kids-29750",
@@ -1415,6 +1446,18 @@
         "or-kids-credit": 525
       },
       "net": 4475
+    },
+    {
+      "id": "OR-kids-three-child-phaseout",
+      "jurisdiction": "US-OR",
+      "programs": ["or-kids-credit"],
+      "income": 30000,
+      "tax": 5000,
+      "childAges": [2, 3, 4],
+      "expected": {
+        "or-kids-credit": 1418
+      },
+      "net": 3582
     },
     {
       "id": "OR-kids-32249",

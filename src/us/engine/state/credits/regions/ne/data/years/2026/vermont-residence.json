@@ -1,0 +1,7 @@
+{
+  "minimumRentalMonths": {
+    "value": 6,
+    "unit": "months",
+    "sources": ["https://tax.vermont.gov/renter-credit"]
+  }
+}
