@@ -1,0 +1,64 @@
+p4-mw-wi-estimated:
+  label: 2026 D-101a Form 1-ES Instructions - Estimated Income Tax for
+    Individuals, Estates, and Trusts
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-ES-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-wi-form:
+  label: 2026 I-010 Form 1-Wisconsin income tax
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-wi-homestead:
+  label: 2026 I-016 Schedule H, Wisconsin homestead credit
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleH.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-wi-homestead-instructions:
+  label: 2026 I-016a Schedule H & H-EZ Instructions - Wisconsin Homestead Credit
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleH-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p4-mw-wi-instructions:
+  label: 2026 I-111 Form 1 Instructions - Wisconsin Income Tax
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p6c-mw-wi-irc2026:
+  label: Fall 2026 Wisconsin Tax Update, slides 8, 9 and 35
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/Documents/2026-Fall-Tax-Update-Practitioners.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+wi-limited-workbook:
+  label: 2017 Form 1 instructions, p. 31, worksheet for limited itemized deductions
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2017through2019/2017-Form1-Inst.pdf
+  vintage: "2017"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+wi-pease-index:
+  label: 2026 Schedule A instructions, p. 3, federal Pease thresholds
+  publisher: Virginia Department of Taxation
+  url: https://www.tax.virginia.gov/sites/default/files/taxforms/early-release/2026-individual/instructions/draft-2026-sch-a-instructions-early-release.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-03
+  publicationStatus: draft
+wi-rent-certificate:
+  label: 2026 rent certificate, line 4a and line 8
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-RentCertificate.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-03
+  publicationStatus: final

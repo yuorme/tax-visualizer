@@ -6,6 +6,7 @@ import {
   dependentExemptions,
   excess,
   federalLines,
+  finiteAmount,
   number,
   requireElection,
 } from "../../shared.ts";
@@ -128,16 +129,19 @@ export const wisconsin: StateBaseFormula = context => {
   const deduction = row
     ? number(row, columns[input.filingUnit.filingStatus], "USD/year")
     : number(p, "standard-above-table", "USD/year");
-  return [
-    base(
-      context,
-      deduction,
-      dependentExemptions(
-        input,
-        number(p, "dependent-exemption", "USD/year"),
-        number(p, "personal-exemption", "USD/year"),
-      ),
-      premium,
-    ),
-  ];
+  const exemptions = dependentExemptions(
+    input,
+    number(p, "dependent-exemption", "USD/year"),
+    number(p, "personal-exemption", "USD/year"),
+  );
+  const result = base(context, deduction, exemptions, premium);
+  // Schedule I apportions its limitation using the payment before any federal SALT cap.
+  const paid = context.options.itemizedIncomeOrSalesTax;
+  if (paid !== undefined) {
+    result.returnLines = {
+      ...result.returnLines,
+      itemizedIncomeOrSalesTax: finiteAmount(paid, "itemizedIncomeOrSalesTax"),
+    };
+  }
+  return [result];
 };
