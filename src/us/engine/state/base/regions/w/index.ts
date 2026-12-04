@@ -47,7 +47,7 @@ export const westBaseCoverage = {
     "Full-year ordinary wages, federal filing units, no separately identified tips/overtime/business deductions.",
     "CTC or other-dependent eligibility attests to ordinary dependent exemptions; no special-fact claims.",
     "Current eligible cash gifts have no carryovers or state charitable credit offsets; mortgage interest is state eligible.",
-    "itemizedIncomeOrSalesTax is the uncapped elected payment; omission assumes zero. Federal standard plus state itemization treats it as income tax.",
+    "itemizedIncomeOrSalesTax is the uncapped elected payment and defaults to zero. With federal standard and state itemization it represents income tax, except in Hawaii, where the filer independently elects income or sales tax on Worksheet A-2.",
     "CO excludes local income tax from its state-tax addback. MT has no local income tax.",
     "OR-A includes localIncomeTaxPaid unless federal sales tax is elected. Omission assumes zero local tax.",
     "AZ separate state returns, including community-property allocation, are outside supported filing arrangements even after a federal joint return.",
