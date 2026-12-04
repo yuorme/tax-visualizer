@@ -16,6 +16,7 @@ import {
   resolveJurisdictionInputs,
 } from "../../../src/us/engine/defaults/resolve.ts";
 import { calculateDefaultTaxes } from "../../../src/us/engine/defaults/taxes.ts";
+import { calculateWageBases } from "../../../src/us/engine/federal/wages.ts";
 import golden from "./golden.json" with { type: "json" };
 import imports from "./inputs/imports.json" with { type: "json" };
 
@@ -257,7 +258,7 @@ for (const expected of golden.round3.caSubtractedIncomeBoundaries) {
     const worker = s.filingUnit.adults[0];
     worker.annualHealthPremium = expected.premium;
     worker.healthPremiumTreatment = "section125";
-    // Reproduce the arithmetic at the P5 seam, preserving its floating-point result for the resolver.
+    // Supply the wage after the Section 125 deduction at the P5 boundary.
     const incomeWages = worker.grossAnnualWages - worker.annualHealthPremium;
     near(incomeWages, expected.income);
     const q = resolve(s, [incomeWages], [expected.premium]);
@@ -268,33 +269,7 @@ for (const expected of golden.round3.caSubtractedIncomeBoundaries) {
   });
 }
 
-/** Accepted P5 components are the input; the noisy subtotal deliberately uses ordinary floating arithmetic. */
-function acceptedWorkers(s: UsScenario, components: (typeof golden.round5.componentCases)[number]["workers"]) {
-  const incomeWages = components.map(w => w.grossWages - w.section125Reduction - w.traditional401kReduction);
-  return workerFixtures(
-    s,
-    incomeWages,
-    components.map(w => w.section125Reduction),
-  ).map((w, i) => ({
-    ...w,
-    section125Reduction: components[i].section125Reduction,
-    traditional401kReduction: components[i].traditional401kReduction,
-    socialSecurityWages: components[i].grossWages - components[i].section125Reduction,
-    medicareWages: components[i].grossWages - components[i].section125Reduction,
-  }));
-}
-
-for (const expected of [
-  ...golden.round5.componentCases,
-  {
-    name: "exponent-form Section 125 reduction rounds to zero cents",
-    home: "US-CA",
-    workers: [{ grossWages: 30000, section125Reduction: 1e-7, traditional401kReduction: 0 }],
-    incomeCents: 3000000,
-    spending: 8786.206896551725,
-    salesTax: 789.88,
-  },
-]) {
+for (const expected of golden.round5.componentCases) {
   test(`integer-cent IRS components: ${expected.home}, ${expected.name}`, () => {
     const s = scenario(
       expected.home as Jurisdiction,
@@ -304,9 +279,10 @@ for (const expected of [
       worker.annualHealthPremium = expected.workers[i].section125Reduction;
       worker.traditional401kAnnual = expected.workers[i].traditional401kReduction;
     }
-    const workers = acceptedWorkers(s, expected.workers);
-    const q = createHouseholdDefaultsResolver(() => ({ status: "complete", value: workers }))(s, data);
-    assert.ok(q.workers.status === "complete" && q.workers.value === workers);
+    const workers = calculateWageBases(s, data.federal);
+    assert.equal(workers.status, "complete");
+    const q = createHouseholdDefaultsResolver(() => workers)(s, data);
+    assert.ok(q.workers.status === "complete" && q.workers.value === workers.value);
     const spending = q.annualTaxableSpending;
     near(available(spending), expected.spending);
     assert.ok(spending.status === "available" && spending.origin === "Default");
@@ -317,7 +293,7 @@ for (const expected of [
 
 for (const [home, boundaries] of Object.entries(golden.round5.directWageCutoffs)) {
   for (const expected of boundaries) {
-    test(`direct wage one cent below ${home} cutoff ${expected.cutoff} stays in lower row`, () => {
+    test(`direct wage one dollar below ${home} cutoff ${expected.cutoff} stays in lower row`, () => {
       const s = scenario(home as Jurisdiction, [expected.income]);
       s.filingUnit.adults[0].annualHealthPremium = 0;
       s.filingUnit.adults[0].traditional401kAnnual = 0;
@@ -330,13 +306,12 @@ for (const [home, boundaries] of Object.entries(golden.round5.directWageCutoffs)
 
 test("IRS band selection uses accepted P5 deductions rather than requested retirement entries", () => {
   const expected = golden.round5.componentCases[0];
-  const s = scenario(
-    expected.home as Jurisdiction,
-    expected.workers.map(w => w.grossWages),
-  );
-  s.filingUnit.adults[0].traditional401kAnnual = 20000.01;
-  const workers = acceptedWorkers(s, expected.workers);
-  const q = createHouseholdDefaultsResolver(() => ({ status: "complete", value: workers }))(s, data);
+  const s = scenario("US-CA", [49500]);
+  s.filingUnit.adults[0].annualHealthPremium = 5000;
+  s.filingUnit.adults[0].traditional401kAnnual = 24501;
+  const q = createHouseholdDefaultsResolver(calculateWageBases)(s, data);
+  assert.equal(q.workers.status, "complete");
+  assert.equal(q.workers.value[0].traditional401kReduction, 24500);
   near(available(q.annualTaxableSpending), expected.spending);
 });
 
@@ -622,8 +597,8 @@ function alaskaBoundaryData() {
   return validateYear(year);
 }
 
-test("Alaska rounds each adult's gross wages to cents independently of missing P5 results", () => {
-  const expected = golden.round5.alaskaRoundedGross;
+test("Alaska sums both adults' gross wages independently of missing P5 results", () => {
+  const expected = golden.round5.alaskaGrossWithoutPayroll;
   const s = scenario("US-AK", expected.grossWages);
   const q = createHouseholdDefaultsResolver(() => ({
     status: "incomplete",
@@ -639,10 +614,17 @@ test("weighted IRS spending uses accepted deduction components at the cutoff", (
   j.jurisdiction = "US-NH";
   j.sales.spending = { ...j.sales.spending, method: "population-weighted-irs" };
   const checked = validateYear(year);
-  const s = scenario("US-NH", [35000.02]);
-  const workers = acceptedWorkers(s, golden.round5.componentCases[0].workers);
-  const q = createHouseholdDefaultsResolver(() => ({ status: "complete", value: workers }))(s, checked);
-  assert.equal(available(q.annualTaxableSpending), golden.round5.weightedIrsAcceptedDeductions.spending);
+  const s = scenario("US-NH", [49500]);
+  const worker = s.filingUnit.adults[0];
+  worker.annualHealthPremium = 5000;
+  worker.traditional401kAnnual = 24501;
+  const resolvePayroll = createHouseholdDefaultsResolver(calculateWageBases);
+  assert.equal(
+    available(resolvePayroll(s, checked).annualTaxableSpending),
+    golden.round5.weightedIrsAcceptedDeductions.spending,
+  );
+  worker.annualHealthPremium = 5001;
+  assert.equal(available(resolvePayroll(s, checked).annualTaxableSpending), golden.round2.weightedIrsSpending);
 });
 
 for (const expected of golden.round2.alaskaSpendingBoundaries) {
