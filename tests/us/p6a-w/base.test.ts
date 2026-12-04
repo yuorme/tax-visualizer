@@ -37,16 +37,33 @@ test("Idaho's four-place tax-removal ratio rounds down just below the midpoint",
   assert.equal(worksheet.deduction - remaining, 9_473);
 });
 
+test("Colorado rounds the positive federal taxable line after the medical floor", () => {
+  const input = inputFor({
+    jurisdiction: "US-CO",
+    wages: [100020],
+    federalElection: "itemized-sales-tax",
+    stateElection: "itemized",
+    medical: 10000,
+    mortgage: 15000,
+  });
+  // The $7,501.50 medical floor leaves $2,498.50. Positive taxable income is $82,521.50.
+  const [base] = complete(calculateStateBase(input, { federalData: data.federal }));
+  assert.equal(base.returnLines.signedFederalTaxableIncome, 82522);
+  assert.equal(base.taxableIncome, 82522);
+});
+
 test("Colorado rounds the loss magnitude at fifty cents before adding back state tax", () => {
   const options = { itemizedIncomeOrSalesTax: 9_000, federalData: data.federal };
-  for (const [mortgage, line1, taxable] of [
-    [24_267.55, -500, 8_500],
-    [24_267.56, -501, 8_499],
-    [24_267.57, -501, 8_499],
+  // The 0.5% gift floors end in 51, 50 and 49 cents. The losses end in 49, 50 and 51 cents.
+  for (const [wages, mortgage, line1, taxable] of [
+    [32_702, 23_366, -500, 8_500],
+    [32_700, 23_364, -501, 8_499],
+    [32_698, 23_362, -501, 8_499],
   ]) {
     const input = inputFor({
       jurisdiction: "US-CO",
-      wages: [32_767.06],
+      wages: [wages],
+      gifts: 1000,
       stateElection: "itemized",
       federalElection: "itemized-income-tax",
       mortgage,
@@ -253,7 +270,7 @@ test("Hawaii rejects below-standard itemization through both public APIs", () =>
     { medical: 7499 },
     { medical: 7500 },
     { medical: 7501 },
-    { wages: [100007], medical: 15500.4 },
+    { wages: [100007], medical: 15500 },
     { wages: [100100], gifts: 8500 },
     { wages: [99999], ownerTax: 1000, options: { itemizedIncomeOrSalesTax: 5000 } },
     { ownerTax: 1000, options: { itemizedIncomeOrSalesTax: 5000 } },
