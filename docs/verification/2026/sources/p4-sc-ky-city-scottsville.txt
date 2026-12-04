@@ -1,0 +1,122 @@
+Title: p4-sc-ky-city-scottsville
+URL: https://web.sos.ky.gov/occupationaltaxes/152-424.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: e78abf805a219219edd0e70fd57ffd8e8dda72bbbb4e828afc5de64152c52828
+Publication date modified: 2012-12-11
+PDF pages: 1-5 of 16
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 16 ---
+
+
+
+--- PDF page 2 of 16 ---
+
+
+
+--- PDF page 3 of 16 ---
+
+
+
+--- PDF page 4 of 16 ---
+
+
+
+--- PDF page 5 of 16 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+Occupational License Tax
+CITY OF SCOTTSVILLE
+ORDINANCE NO. 745-08
+OCCUPATIONAL LICENSE REQUIREMENT, AND PAYMENT OF AN OCCUPATIONAL
+WHEREAS, the Scottsville City Council desires to comply with the requirements of KRS 67.750
+ordinances imposing occupational license taxes on persons and business entities conducting
+businesses, occupations, and professions within the City of Scottsville, so that the assessment
+follows:
+Sections:
+14
+Definitions
+License Application Required
+Apportionment
+Employers to Withhold
+Returns Required
+Extensions
+Refunds
+Federal Audit Provisions
+Administrative Provisions
+Information to Remain Confidential
+Penalties
+Use of Occupational License Tax
+Severability
+§ 1 - Definitions
+(3)
+(5)
+other legal entity through which business is conducted;
+of any private shareholder or other person.
+"City" means the city of Scottsville, Kentucky.
+(a)
+purposes under a salary reduction agreement or similar arrangement, including
+402(e), 403(a), 403(b), 408, 414(h), or 457 of the Internal Revenue Code; and
+benefit, or other benefit plan made by salary reduction or other payment method
+the Internal Revenue Code;
+income tax return become final and unappealable;
+(б)
+(8)
+(9)
+(10)
+Revenue Service;
+month other than December;
+employee.
+service, of whatever nature, as the employee of such person, except that:
+(a)
+means the person having control of the payment of such wages, and
+within the United States, the term "employer" means such person;
+2007, and as subsequently amended.
+Code, and adjusted as follows:
+(b)
+(c)
+thereof;
+to income which is either exempt from taxation or otherwise not taxed;
+Include any amount claimed as a net operating loss carryback or carryforward
+allowed under Section 172 of the Internal Revenue Code;
+required by the Internal Revenue Code to an owner of a business entity that is a
+pass-through entity for federal tax purposes; and
+Constitution, or the Constitution and statutory laws of the United States;
+(12)
+corporations, shall mean the officers and directors thereof;
+(13)
+"Return" or "Report" means any properly completed and, if required, signed form,
+submitted or filed with the city;
+(14)
+"Sales Revenue" means receipts from the sale, lease, or rental of goods, services, or
+property,
+net profits or occupational license taxes;
+(16) "Taxable net profit" in case of a business entity having payroll or sales revenue only
+(17)
+"Taxable net profit" in case of a business entity having payroll or sales revenue both
+within and without the city means net profit as defined in subsection (11) of this section,
+and as apportioned under Section (4) of this Ordinance; and
+(18)
+upon the basis of which net profit is computed.
+§ 2 - Occupational License Application Required
+(1)
+in the license application inaccurate.
+§ 3 - Occupational License Tax Payment Required
+measured by 1.5% of:
+(a)
+(b)
+(c)
+all wages and compensation paid or payable in the city for work done or services
+performed or rendered in the city by every resident and nonresident who is an
+employee;
+the net profit from business conducted in the city by a resident or nonresident
+business entity.
+also, there is an annual minimum payment of $30.00 for each year.
+(a) any exemption provided by the Kentucky Revised Statutes
+(b) The occasional, casual sale by Allen County residents of vegetables and
+Produce grown in Allen County.
+§ 4 - Apportionment
+follows:

@@ -1,0 +1,126 @@
+{
+  "KY": {
+    "topWageRatePercent": 3.5,
+    "sources": ["p4-sc-ky-efile"],
+    "irsFirstCell": 388,
+    "irsHeadingRate": 0.06,
+    "irs75000SingleCell": 817,
+    "impliedSpending75000Single": 13616.666666666668,
+    "licensedDrivers": 2774913,
+    "medianOwnerValue": 242000,
+    "monthlyGrossRent": 1072,
+    "aggregateOwnerTaxes": 2652483300,
+    "aggregateOwnerValue": 361110590700,
+    "combinedSalesPercent": 6,
+    "gasolinePerGallon": 0.264,
+    "collectorWorkedCase": {
+      "source": "p4-sc-ky-formula",
+      "kind": "published-2026-monthly-withholding",
+      "monthlyWages": 3270,
+      "annualWages": 39240,
+      "taxableWages": 35880,
+      "grossAnnualTax": 1255.8,
+      "monthlyWithholding": 104.65,
+      "publisherErratum": "The separate biweekly example prints $47, but $1247.40 / 26 is $47.976923...; that inconsistent result is not adopted as an annual liability reference."
+    },
+    "scheduleReference": {
+      "sources": ["p4-sc-ky-efile", "p4-sc-ky-formula"],
+      "schedules": [
+        {
+          "id": "ky-schedule",
+          "parameter": "brackets",
+          "rows": [[0, 3.5]]
+        }
+      ]
+    }
+  },
+  "LA": {
+    "topWageRatePercent": 3,
+    "sources": ["p4-sc-la-reform"],
+    "irsFirstCell": 313,
+    "irsHeadingRate": 0.05,
+    "irs75000SingleCell": 661,
+    "impliedSpending75000Single": 13220,
+    "licensedDrivers": 3421652,
+    "medianOwnerValue": 231800,
+    "monthlyGrossRent": 1105,
+    "aggregateOwnerTaxes": 1921171700,
+    "aggregateOwnerValue": 347331374200,
+    "combinedSalesPercent": 10.11,
+    "gasolinePerGallon": 0.20925,
+    "collectorWorkedCase": {
+      "sources": ["p4-sc-la-2026-final", "p4-sc-la-reform", "p4-sc-la-filing-law"],
+      "kind": "independent-application-of-published-parameters-not-publisher-example",
+      "singleAgi": 75000,
+      "standardDeduction": 12838,
+      "taxableIncome": 62162,
+      "roundedStateTaxBeforeCredits": 1865
+    },
+    "scheduleReference": {
+      "sources": ["p4-sc-la-reform"],
+      "schedules": [
+        {
+          "id": "la-schedule",
+          "parameter": "brackets",
+          "rows": [[0, 3]]
+        }
+      ]
+    }
+  },
+  "OK": {
+    "topWageRatePercent": 4.5,
+    "sources": ["p4-sc-ok-rates-law", "p4-sc-ok-annual"],
+    "irsFirstCell": 318,
+    "irsHeadingRate": 0.045,
+    "irs75000SingleCell": 642,
+    "impliedSpending75000Single": 14266.666666666668,
+    "licensedDrivers": 2564949,
+    "medianOwnerValue": 234000,
+    "monthlyGrossRent": 1107,
+    "aggregateOwnerTaxes": 2355520400,
+    "aggregateOwnerValue": 296939637700,
+    "combinedSalesPercent": 9.06,
+    "gasolinePerGallon": 0.2,
+    "collectorWorkedCase": {
+      "sources": ["p4-sc-ok-rates-law", "p4-sc-ok-return-2026"],
+      "kind": "published-draft-worksheet-with-statutory-rounding-discrepancy",
+      "taxableIncome": 95000,
+      "publishedSingleBaseTax": 4060,
+      "publishedJointBaseTax": 3845,
+      "statutorySingleBeforeRounding": 4060.25,
+      "statutoryJointBeforeRounding": 3845.5,
+      "conservativeJointRoundedTax": 3846,
+      "discrepancy": "Use enacted brackets and nearest-dollar rounding at $95,000; the draft joint worksheet base is $1 lower. Final packet needs review."
+    },
+    "scheduleReference": {
+      "sources": ["p4-sc-ok-rates-law", "p4-sc-ok-return-2026"],
+      "schedules": [
+        {
+          "id": "ok-schedule-single",
+          "parameter": "brackets",
+          "rows": [[0, 0], [3750, 2.5], [4900, 3.5], [7200, 4.5]]
+        },
+        {
+          "id": "ok-schedule-joint",
+          "parameter": "brackets",
+          "rows": [[0, 0], [7500, 2.5], [9800, 3.5], [14400, 4.5]]
+        }
+      ]
+    }
+  },
+  "TN": {
+    "topWageRatePercent": 0,
+    "sources": ["p4-sc-tn-hall", "p4-sc-tn-constitution"],
+    "irsFirstCell": 537,
+    "irsHeadingRate": 0.07,
+    "irs75000SingleCell": 1077,
+    "impliedSpending75000Single": 15385.714285714284,
+    "licensedDrivers": 5172916,
+    "medianOwnerValue": 341200,
+    "monthlyGrossRent": 1356,
+    "aggregateOwnerTaxes": 3994186500,
+    "aggregateOwnerValue": 856769742400,
+    "combinedSalesPercent": 9.61,
+    "gasolinePerGallon": 0.274
+  }
+}

@@ -1,0 +1,70 @@
+Title: p4-sc-ky-georgetown
+URL: https://web.sos.ky.gov/occupationaltaxes/68-194.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: d00c509063ca4cd9a261267063171553cb93bb639c710b52102225421a687f08
+Publication date modified: 2012-12-05
+PDF pages: all 16
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 16 ---
+
+
+
+--- PDF page 2 of 16 ---
+
+
+
+--- PDF page 3 of 16 ---
+
+
+
+--- PDF page 4 of 16 ---
+
+
+
+--- PDF page 5 of 16 ---
+
+
+
+--- PDF page 6 of 16 ---
+
+
+
+--- PDF page 7 of 16 ---
+
+
+
+--- PDF page 8 of 16 ---
+
+
+
+--- PDF page 9 of 16 ---
+
+
+
+--- PDF page 10 of 16 ---
+
+
+
+--- PDF page 11 of 16 ---
+
+
+
+--- PDF page 12 of 16 ---
+
+
+
+--- PDF page 13 of 16 ---
+
+
+
+--- PDF page 14 of 16 ---
+
+
+
+--- PDF page 15 of 16 ---
+
+
+
+--- PDF page 16 of 16 ---

@@ -1,0 +1,535 @@
+Title: CHAPTER 110: OCCUPATIONAL AND BUSINESS LICENSE FEES (NET PROFITS)
+URL: https://web.sos.ky.gov/occupationaltaxes/103-1125.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: fe1968e816cdcabc55b845d246d74a6a8786e012790569afe2068f75db4c445d
+Publication date modified: 2022-06-14
+PDF pages: 1-5 of 10
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 10 ---
+
+CHAPTER 110: OCCUPATIONAL AND BUSINESS LICENSE FEES (NET PROFITS)
+Section
+110.01 Definitions
+110.02 Occupational license application required
+110.03 Occupational license fee payment required
+110.04 Apportionment
+110.05 Employers to withhold
+110.06 Returns required
+110.07 Extensions
+110.08 Payment of estimated fee quarterly
+110.09 Refunds
+110.10 Federal audit provisions
+110.11 Administrative provisions
+110.12 Information to remain confidential
+110.13 Use of occupational license fee
+110.14 Enforcement
+110.15 Injunctive relief
+110.16 Credit for payment of restaurant tax
+110.99 Penalty
+§ 110.01 DEFINITIONS.
+As used in this chapter, the following terms and their derivatives shall have the following meanings unless the context
+clearly indicates that a different meaning is intended:
+BUSINESS ENTITY. Each separate corporation, limited liability company, business development corporation, partnership,
+limited partnership, registered limited liability partnership, sole proprietorship, association, joint stock company, receivership,
+trust, professional service organization, or other legal entity through which business is conducted.
+BUSINESS. Any enterprise, activity, trade, occupation, profession or undertaking of any nature conducted for gain or
+profit. BUSINESS shall not include the usual activities of board trade, chambers of commerce, trade associations, or unions,
+or other associations performing services usually performed by trade associations or unions. BUSINESS shall not include
+funds, foundations, corporations, or associations organized and operated for the exclusive and sole purpose of religious,
+charitable, scientific, literary, educational, civic or fraternal purposes, where no part of the earnings, incomes or receipts of
+such unit, group, or association, inures to the benefit of any private shareholder or other person.
+CITY. The City of Madisonville, Kentucky.
+COMPENSATION. Wages, salaries, commissions, or any other form of remuneration paid or payable by an employer for
+services performed by an employee, which are required to be reported for federal income tax purposes and adjusted as
+follows:
+(1) Include any amounts contributed by an employee to any retirement, profit sharing, or deferred compensation plan,
+which are deferred for federal income tax purposes under a salary reduction agreement or similar arrangement, including
+but not limited to salary reduction arrangements under Section 401 (a), 401 (k), 402(e), 403(a), 403(b), 408, 414(h), or 457
+of the Internal Revenue Code; and
+(2) Include any amounts contributed by an employee to any welfare benefit, fringe benefit, or other benefit plan made
+by salary reduction or other payment method which permits employees to elect to reduce federal taxable compensation
+under the Internal Revenue Code, including but not limited to Sections 125 and 132 of the Internal Revenue Code.
+CONCLUSION OF THE FEDERAL AUDIT. The date that the adjustments made by the Internal Revenue Service to net
+income as reported on the business entity's federal income tax return become final and unappealable.
+EMPLOYEE. Any person who renders services to another person or any business entity for compensation, including an
+officer of a corporation and any officer, employee, or elected official of the United States, a state, or any political subdivision
+of a state, or any agency of instrumentality of any one (1) or more of the above. A person classified as an independent
+contractor under the Internal Revenue Code shall not be considered an employee.
+
+--- PDF page 2 of 10 ---
+
+EMPLOYER. The person for whom an individual performs or performed any service, of whatever nature, as the employee
+of such person, except that:
+(1) If the person for whom the individual performs or performed the services does not have control of the payment of
+the wages for such services, the term EMPLOYER means the person having control of the payment of such wages; and
+(2) In the case of a person paying wages on behalf of a nonresident alien individual, foreign partnership, or foreign
+corporation, not engaged in trade or business within the United States, the term EMPLOYER means such person.
+FINAL DETERMINATION OF THE FEDERAL AUDIT. The revenue agent's report or other documents reflecting the final
+and unappealable adjustments made by the Internal Revenue Service.
+FISCAL YEAR. An accounting period of twelve (12) months ending on the last day of any month other than December.
+INTERNAL REVENUE CODE. The Internal Revenue Code in effect on December 31, 2006, exclusive of any amendments
+made subsequent to that date, other than amendments that extend provisions in effect on December 31, 2006, that would
+otherwise terminate.
+NET PROFIT. Gross income as defined in Section 61 of the Internal Revenue Code minus all the deductions from gross
+income allowed by Chapter 1 of the Internal Revenue Code, and adjusted as follows:
+(1) Include any amount claimed as a deduction for state tax or local tax which is computed, in whole or in part, by
+reference to gross or net income and which is paid or accrued to any state of the United States, local taxing authority in a
+state, the District of Columbia, the Commonwealth of Puerto Rico, any territory or possession of the United States, or any
+foreign country or political subdivision thereof;
+(2) Include any amount claimed as a deduction that directly or indirectly is allocable to income which is either exempt
+from taxation or otherwise not taxed;
+(3) Include any amount claimed as a net operating loss carryback or carryforward allowed under Section 172 of the
+Internal Revenue Code;
+(4) Include any amount of income and expenses passed through separately as required by the Internal Revenue Code
+to an owner of a business entity that is a pass-through entity for federal tax purposes; and
+(5) Exclude any amount of income that is exempt from state taxation by the Kentucky Constitution, or the Constitution
+and statutory laws of the United States.
+PERSON. Every natural person, whether a resident or non-resident of the city. Whenever the word PERSON is used in a
+clause prescribing and imposing a penalty in the nature of a fine or imprisonment, the word, as applied to a partnership or
+other form of unincorporated enterprise, shall mean the partners or members thereof, and as applied to corporations, shall
+mean the officers and directors thereof.
+RESTAURANT TAX. The tax imposed by Chapter 123 by the City of Madisonville Code of Ordinances.
+RETURN or REPORT means any properly completed and, if required, signed form, statement, certification, declaration, or
+any other document permitted or required to be submitted or filed with the city.
+SALES REVENUE. Receipts from the sale, lease, or rental of goods, services, or property.
+TAX DISTRICT. Any city of the first to fifth class, county, urban county, charter county, consolidated local government,
+school district, special taxing district, or any other statutorily created entity with the authority to levy net profits, gross
+receipts, or occupational license taxes or fees.
+TAXABLE NET PROFIT. In case of a business entity having payroll or sales revenue only within the city means net profit
+as defined in this section.
+TAXABLE NET PROFIT. In case of a business entity having payroll or sales revenue both within and without a the city
+means net profit as defined in this section, and as apportioned under § 110.04 of this chapter.
+TAXABLE YEAR. The calendar year or fiscal year ending during the calendar year, upon the basis of which net income is
+computed.
+(Ord. 08-09, passed 6-16-08; Am. Ord. 2015-28, passed 12-7-15)
+§ 110.02 OCCUPATIONAL LICENSE APPLICATION REQUIRED.
+Every person and business entity engaged in any business in the city shall be required to apply for and obtain a
+occupational license from the city before the commencement of business or in the event of a change of business status.
+Licensees are required to notify the city of any changes in address, the cessation of business, or any other changes which
+render the information supplied to the city in the license application inaccurate.
+(Ord. 08-09, passed 6-16-08)
+§ 110.03 OCCUPATIONAL LICENSE FEE PAYMENT REQUIRED.
+(A) Except as provided in division (B) of this section, every person or business entity engaged in any business for profit
+
+--- PDF page 3 of 10 ---
+
+and any person or business entity that is required to make a filing with the Internal Revenue Service or the Kentucky
+Revenue Cabinet shall be required to file and pay to the city an occupational license fee for the privilege of engaging in such
+activities within the city. The occupational license fee shall be measured by two point five percent (2.5%) of:
+(1) All wages and compensation paid or payable in the city for work done or services performed or rendered in the city
+by every resident and nonresident who is an employee;
+(2) The net profits from business conducted in the city by a resident or nonresident business entity.
+(3) Minimum fee. Each person, association, corporation, or other business engaged in any occupation, trade,
+profession or other business activity in the city shall pay a minimum license fee of twenty-five dollars ($25.00) payable in
+advance, to the city for each tax year (or fraction thereof in the case of a new business). Said minimum fee shall be a credit
+on the net profit license fee as otherwise provided in this chapter only for the tax year which said minimum fee covers and
+shall not be a credit for any subsequent year.
+(4) It shall be unlawful for any person, association, corporation or other business to engage in any occupation, trade,
+profession or other activity in the city without first having applied for and paid the minimum license fee herein required. If
+said minimum license fee is not paid prior to engaging in any business activity, a penalty of ten dollars ($10.00) per month or
+fraction thereof, shall be imposed for the period during which any unlawful business or activity occurred.
+(B) The occupational license fee imposed in this section shall not apply to the following persons or business entities:
+(1) Any bank, trust company, combined bank and trust company, combined trust, banking and title insurance company
+organized and doing business in this state, any savings and loan association whether state or federally chartered;
+(2) Any compensation received by members of the Kentucky National Guard for active duty training, unit training
+assemblies and annual field training;
+(3) Any compensation received by precinct workers for election training or work at election booths in state, county, and
+local primary, regular, or special elections;
+(4) Public Service Corporations that pay an ad valorem tax on property valued and assessed by the Kentucky
+Department of Revenue pursuant to the provisions of KRS 136.120. Licensees whose businesses are predominantly non-
+public service who are also engaged in public service activity are required to pay a license fee on their net profits derived
+from the non-public service activities apportioned to the city;
+(5) Persons or business entities that have been issued a license under KRS Chapter 243 to engage in manufacturing or
+trafficking in alcoholic beverages. Persons engaged in the business of manufacturing or trafficking in alcoholic beverages
+are required to file a return, but may exclude the portion of their gross receipts derived from the manufacturing or trafficking
+in alcoholic beverages;
+(6) Life insurance companies incorporated under the laws of and doing business in the Commonwealth of Kentucky;
+(7) Any profits, earnings, or distributions of an investment fund which would qualify under KRS 154.20-250 through
+154.20-284 to the extent any profits, earnings, or distributions would not be taxable to an individual investor;
+(8) Any company providing multichannel video programming services or communications services as defined in KRS
+136.602. If only a portion of an entity's business is providing multichannel video programming services or communications
+services including products or services that are related to and provided in support of the multichannel video programming
+services or communications services, this exclusion applies only to that portion of the business that provides multichannel
+video programming services or communications services including products or services that are related to and provided in
+support of the multichannel video programming services or communications services;
+(9) Net income received from the leasing or rental of less than four residential rental units per year.
+(C) (1) The Mayor and Council hereby find that the following occupations are of such a nature as to require special
+regulation and supervision, and therefore the following minimum license fees are imposed on every person engaged in the
+business, occupation, calling or profession, or using, holding or exhibiting articles named in this section who shall pay in
+advance to the city for each calendar year or fiscal year, or fraction thereof, in accordance with the yearly basis the licensee
+uses in making a return under the terms of this chapter, the license fee or fees herein set forth, which payment shall be a
+credit on the license fee as otherwise provided in this chapter; however, where minimum fees are set forth in the following
+table for periods less than one (1) year, the same shall be considered the minimum fee due for the period as set forth in
+such table and shall be paid in advance of engaging in such activity.
+(2) In the event that a licensee engages in more than one (1) type of activity in one (1) business entity, the highest
+minimum license fee shall apply. Under column head "Date Due" in the following table the words "Before showing" mean
+that the license fee per showing is due prior to the date of each showing.
+Subject Fee Minimum Fee Date Due
+Dance halls (any place of business held open to the
+general public where patrons are permitted to dance) $100.00 Yearly
+
+--- PDF page 4 of 10 ---
+
+Entertainment exhibitions, ride concessions, carnivals
+or circuses regardless of sponsorship, per day $25.00 Before showing or
+operation
+Fortune telling $500.00 Yearly
+Parades, commercial (this section shall not include
+Christmas parades, etc., charitable or patriotic
+demonstrations or school demonstrations
+$100.00 Yearly
+Pawnbrokers $100.00 Yearly
+Auction Houses $100.00 Yearly
+(D) Transient-itinerant merchants or businesses.
+(1) Definitions.
+TRANSIENT-ITINERANT MERCHANT OR BUSINESS. Includes any person, partnership, corporation or other entity
+not specifically provided for in this chapter which passes through the city temporarily for the purpose of conducting a trade,
+occupation, profession in general for gain or profit which involves buying, selling or exchanging of goods or services.
+TEMPORARILY. Not of a permanent nature or stay or involving regular or routine visits to the city.
+(2) Scope. Those subject to this chapter include, but are not limited to:
+(a) Photographers.
+(b) Appliance salespersons.
+(c) Household furnishings salespersons.
+(d) Magazine salespersons.
+(e) Novelties and confections salespersons.
+(f) Home improvements salespersons.
+1. Storm windows.
+2. Insulation.
+3. Painters.
+4. Roofers.
+5. Awnings.
+(g) Vendors of service or merchandise.
+(h) Hawkers.
+(i) Solicitors.
+(j) All of the above persons are included unless specifically employed by local wholesale or retail merchants.
+(3) Any person, partnership, corporation or other entity who regularly services, delivers, buys or sells goods and
+services to retail, wholesale or other permanent businesses in the city shall not constitute a transient-itinerant business, but
+rather shall be subject to the provisions and requirements of this chapter.
+(4) Permit required. It shall be unlawful for any transient-itinerant business or representative thereof to engage in any
+activity in the city without the representatives thereof having first obtained a permit to do so as provided herein and having
+otherwise complied with the terms and provisions of this section.
+(5) Issuance of permit, duration and identification.
+(a) Each and every representative of a transient-itinerant business desiring to engage in business within the city shall
+first make an application in writing to the Director of Finance through the Finance Office provided by the city, before the
+applicant shall be authorized to do business. Such application shall state the name, permanent address and telephone
+number of the business, entity type and federal identification number of the business; the name, address, telephone
+number, social security number and other personal data of the business representative to be engaging in activity in the city
+and the type or nature of the goods or services to be provided.
+(b) The Director of Finance, upon receipt of a completed application and payment of the license fee shall issue a
+permit to the representative of the business. The permittee shall have his permit in his immediate possession at all times
+when engaging in business in the city, and shall display it upon demand to an official of the city.
+(6) Fees. Those subject to division (D) hereof relating to transient-itinerant businesses shall pay to the city a fee of one
+hundred dollars ($100.00) prior to the issuance of a permit and prior to engaging in business in the city. Said fee shall be
+payable in advance and valid for the remainder of the tax year (or fraction thereof), which tax year is to be for the period
+
+--- PDF page 5 of 10 ---
+
+commencing on April 1, and ending on the last day of March of each year.
+(Ord. 08-09, passed 6-16-08; Am. Ord. O-2022-9, passed 6-6-22)
+§ 110.04 APPORTIONMENT.
+(A) Except as provided in subsection (4) of this section, net profits shall be apportioned as follows:
+(1) For business entities with both payroll and sales revenue in more than one (1) tax district, by multiplying the net
+profits by a fraction, the numerator of which is the payroll factor, described in division (B) of this section, plus the sales
+factor, described in division (C) of this section, and the denominator of which is two (2); and
+(2) For business entities with sales revenue in more than one (1) tax district, by multiplying the net profits by the sales
+factor as set forth in division (C) of this section.
+(B) The payroll factor is a fraction, the numerator of which is the total amount paid or payable in the city during the tax
+period by the business entity for compensation, and the denominator of which is the total compensation paid or payable by
+the business entity everywhere during the tax period. Compensation is paid or payable in the city based on the time the
+individual's service is performed within the city.
+(C) The sales factor is a fraction, the numerator of which is the total sales revenue of the business entity in the city during
+the tax period, and the denominator of which is the total sales revenue of the business entity everywhere during the tax
+period.
+(1) The sales, lease, or rental of tangible personal property is in the city if:
+(a) The property is delivered or shipped to a purchaser, other than the United States government, or to the designee
+of the purchaser within the city regardless of the f.o.b. point or other conditions of the sale; or
+(b) The property is shipped from an office, store, warehouse, factory, or other place of storage in the city.
+(2) Sales revenues, other than revenues from the sale, lease or rental of tangible personal property or the lease or
+rental of real property, are apportioned to the city based upon a fraction, the numerator of which is the time spent in
+performing such income-producing activity within the city and the denominator of which is the total time spent performing
+that income- producing activity.
+(3) Sales revenue from the sale, lease, or rental of real property is allocated to the tax district where the property is
+located.
+(D) If the apportionment provisions of this section do not fairly represent the extent of the business entity's activity in the
+city, the business entity may petition the city or the city may require, in respect to all or any part of the business entity's
+business activity, if reasonable:
+(1) Separate accounting;
+(2) The exclusion of any one (1) or more of the factors;
+(3) The inclusion of one (1) or more additional factors which will fairly represent the business entity's business activity
+in the city; or
+(4) The employment of any other method to effectuate an equitable allocation and apportionment of gross receipts.
+(E) When compensation is paid or payable for work done or services performed or rendered by an employee, both within
+and without the city, the license fee shall be measured by that part of the compensation paid or payable as a result of work
+done or service performed or rendered within the city. The license fee shall be computed by obtaining the percentage which
+the compensation for work performed or services rendered within the city bears to the total wages and compensation paid or
+payable. In order for the city to verify the accuracy of a taxpayer's reported percentages under this subsection, the taxpayer
+shall maintain adequate records.
+(F) All partnerships, S corporations, and all other entities where income is "passed through" to the owners are subject to
+this chapter. The occupational license fee imposed in this chapter is assessed against income before it is “passed through”
+these entities to the owners.
+(G) If any business entity dissolves, ceases to operate, or withdraws from the city during any taxable year, or if any
+business entity in any manner surrenders or loses its charter during any taxable year, the dissolution, cessation of business,
+withdrawal, or loss or surrender of charter shall not defeat the filing of returns and the assessment and collection of any
+occupational license fee for the period of that taxable year during which the business entity had business activity in the city.
+(H) If a business entity makes, or is required to make, a federal income tax return, the occupational license fee shall be
+computed for the purposes of this chapter on the basis of the same calendar or fiscal year required by the federal
+government, and shall employ the same methods of accounting required for federal income tax purposes.
+(Ord. 08-09, passed 6-16-08; Am. Ord. 2017-12, passed 12-4-17)
+§ 110.05 EMPLOYERS TO WITHHOLD.
+(A) Every employer making payment of compensation to an employee shall deduct and withhold from the compensation
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+Section
+110.01 Definitions
+110.04 Apportionment
+110.05 Employers to withhold
+110.06 Returns required
+110.07 Extensions
+110.08 Payment of estimated fee quarterly
+110.09 Refunds
+110.10 Federal audit provisions
+110.11 Administrative provisions
+110.12 Information to remain confidential
+110.13 Use of occupational license fee
+110.14 Enforcement
+110.15 Injunctive relief
+110.16 Credit for payment of restaurant tax
+110.99 Penalty
+§ 110.01 DEFINITIONS.
+As used in this chapter, the following terms and their derivatives shall have the following meanings unless the context
+BUSINESS ENTITY. Each separate corporation, limited liability company, business development corporation, partnership,
+limited partnership, registered limited liability partnership, sole proprietorship, association, joint stock company, receivership,
+trust, professional service organization, or other legal entity through which business is conducted.
+BUSINESS. Any enterprise, activity, trade, occupation, profession or undertaking of any nature conducted for gain or
+profit. BUS/NESS shall not include the usual activities of board trade, chambers of commerce, trade associations, or unions,
+or other associations performing services usually performed by trade associations or unions. BUSINESS shall not include
+funds, foundations, corporations, or associations organized and operated for the exclusive and sole purpose of religious,
+charitable, scientific, literary, educational, civic or fraternal purposes, where no part of the earnings, incomes or receipts of
+such unit, group, or association, inures to the benefit of any private shareholder or other person.
+CITY. The City of Madisonville, Kentucky.
+COMPENSATION. Wages, salaries, commissions, or any other form of remuneration paid or payable by an employer for
+services performed by an employee, which are required to be reported for federal income tax purposes and adjusted as
+follows:
+(1) Include any amounts contributed by an employee to any retirement, profit sharing, or deferred compensation plan,
+which are deferred for federal income tax purposes under a salary reduction agreement or similar arrangement, including
+but not limited to salary reduction arrangements under Section 401 (a), 401 (k), 402(e), 403(a), 403(b), 408, 414(h), or 457
+of the Internal Revenue Code; and
+(2) Include any amounts contributed by an employee to any welfare benefit, fringe benefit, or other benefit plan made
+by salary reduction or other payment method which permits employees to elect to reduce federal taxable compensation
+under the Internal Revenue Code, including but not limited to Sections 125 and 132 of the Internal Revenue Code.
+CONCLUSION OF THE FEDERAL AUDIT. The date that the adjustments made by the Internal Revenue Service to net
+income as reported on the business entity's federal income tax return become final and unappealable.
+EMPLOYEE. Any person who renders services to another person or any business entity for compensation, including an
+officer of a corporation and any officer, employee, or elected official of the United States, a state, or any political subdivision
+of a state, or any agency of instrumentality of any one (1) or more of the above. A person classified as an independent
+contractor under the Internal Revenue Code shall not be considered an employee.
+EMPLOYER. The person for whom an individual performs or performed any service, of whatever nature, as the employee
+of such person, except that:
+(1) If the person for whom the individual performs or performed the services does not have control of the payment of
+the wages for such services, the term EMPLOYER means the person having control of the payment of such wages; and
+(2) In the case of a person paying wages on behalf of a nonresident alien individual, foreign partnership, or foreign
+corporation, not engaged in trade or business within the United States, the term EMPLOYER means such person.
+FINAL DETERMINATION OF THE FEDERAL AUDIT. The revenue agent's report or other documents reflecting the final
+FISCAL YEAR. An accounting period of twelve (12) months ending on the last day of any month other than December.
+INTERNAL REVENUE CODE. The Internal Revenue Code in effect on December 31, 2006, exclusive of any amendments
+made subsequent to that date, other than amendments that extend provisions in effect on December 31, 2006, that would
+otherwise terminate.
+NET PROFIT. Gross income as defined in Section 61 of the Internal Revenue Code minus all the deductions from gross
+income allowed by Chapter 1 of the Internal Revenue Code, and adjusted as follows:
+(1) Include any amount claimed as a deduction for state tax or local tax which is computed, in whole or in part, by
+reference to gross or net income and which is paid or accrued to any state of the United States, local taxing authority in a
+state, the District of Columbia, the Commonwealth of Puerto Rico, any territory or possession of the United States, or any
+foreign country or political subdivision thereof;
+(2) Include any amount claimed as a deduction that directly or indirectly is allocable to income which is either exempt
+from taxation or otherwise not taxed;
+(3) Include any amount claimed as a net operating loss carryback or carryforward allowed under Section 172 of the
+Internal Revenue Code;
+(4) Include any amount of income and expenses passed through separately as required by the Internal Revenue Code
+to an owner of a business entity that is a pass-through entity for federal tax purposes; and
+(5)
+Exclude any amount of income that is exempt from state taxation by the Kentucky Constitution, or the Constitution
+and statutory laws of the United States.
+PERSON. Every natural person, whether a resident or non-resident of the city. Whenever the word PERSON is used in a
+clause prescribing and imposing a penalty in the nature of a fine or imprisonment, the word, as applied to a partnership or
+other form of unincorporated enterprise, shall mean the partners or members thereof, and as applied to corporations, shall
+mean the officers and directors thereof.
+RESTAURANT TAX. The tax imposed by Chapter 123 by the City of Madisonville Code of Ordinances.
+RETURN or REPORT means any properly completed and, if required, signed form, statement, certification, declaration, or
+SALES REVENUE. Receipts from the sale, lease, or rental of goods, services, or property.
+TAX DISTRICT. Any city of the first to fifth class, county, urban county, charter county, consolidated local government,
+school district, special taxing district, or any other statutorily created entity with the authority to levy net profits, gross
+receipts, or occupational license taxes or fees.
+TAXABLE NET PROFIT. In case of a business entity having payroll or sales revenue only within the city means net profit
+as defined in this section.
+TAXABLE NET PROFIT. In case of a business entity having payroll or sales revenue both within and without a the city
+means net profit as defined in this section, and as apportioned under § 110.04 of this chapter.
+TAXABLE YEAR. The calendar year or fiscal year ending during the calendar year, upon the basis of which net income is
+computed.
+(Ord. 08-09, passed 6-16-08; Am. Ord. 2015-28, passed 12-7-15)
+Every person and business entity engaged in any business in the city shall be required to apply for and obtain a
+occupational license from the city before the commencement of business or in the event of a change of business status.
+Licensees are required to notify the city of any changes in address, the cessation of business, or any other changes which
+render the information supplied to the city in the license application inaccurate.
+(Ord. 08-09, passed 6-16-08)
+(A) Except as provided in division (B) of this section, every person or business entity engaged in any business for profit
+activities within the city. The occupational license fee shall be measured by two point five percent (2.5%) of:
+(1) All wages and compensation paid or payable in the city for work done or services performed or rendered in the city
+(2) The net profits from business conducted in the city by a resident or nonresident business entity.
+(3) Minimum fee. Each person, association, corporation, or other business engaged in any occupation, trade,
+profession or other business activity in the city shall pay a minimum license fee of twenty-five dollars ($25.00) payable in
+advance, to the city for each tax year (or fraction thereof in the case of a new business). Said minimum fee shall be a credit
+on the net profit license fee as otherwise provided in this chapter only for the tax year which said minimum fee covers and
+(4) It shall be unlawful for any person, association, corporation or other business to engage in any occupation, trade,
+profession or other activity in the city without first having applied for and paid the minimum license fee herein required. If
+said minimum license fee is not paid prior to engaging in any business activity, a penalty of ten dollars ($10.00) per month or
+fraction thereof, shall be imposed for the period during which any unlawful business or activity occurred.
+(B) The occupational license fee imposed in this section shall not apply to the following persons or business entities:
+(1) Any bank, trust company, combined bank and trust company, combined trust, banking and title insurance company
+organized and doing business in this state, any savings and loan association whether state or federally chartered;
+(2) Any compensation received by members of the Kentucky National Guard for active duty training, unit training
+assemblies and annual field training;
+(3) Any compensation received by precinct workers for election training or work at election booths in state, county, and
+local primary, regular, or special elections;
+(4) Public Service Corporations that pay an ad valorem tax on property valued and assessed by the Kentucky
+Department of Revenue pursuant to the provisions of KRS 136.120. Licensees whose businesses are predominantly non-
+public service who are also engaged in public service activity are required to pay a license fee on their net profits derived
+from the non-public service activities apportioned to the city;
+(5) Persons or business entities that have been issued a license under KRS Chapter 243 to engage in manufacturing or
+trafficking in alcoholic beverages. Persons engaged in the business of manufacturing or trafficking in alcoholic beverages
+are required to file a return, but may exclude the portion of their gross receipts derived from the manufacturing or trafficking
+in alcoholic beverages;
+(6) Life insurance companies incorporated under the laws of and doing business in the Commonwealth of Kentucky;
+(7) Any profits, earnings, or distributions of an investment fund which would qualify under KRS 154.20-250 through
+154.20-284 to the extent any profits, earnings, or distributions would not be taxable to an individual investor;
+(8) Any company providing multichannel video programming services or communications services as defined in KRS
+136.602. If only a portion of an entity's business is providing multichannel video programming services or communications
+services including products or services that are related to and provided in support of the multichannel video programming
+services or communications services, this exclusion applies only to that portion of the business that provides multichannel
+video programming services or communications services including products or services that are related to and provided in
+(9) Net income received from the leasing or rental of less than four residential rental units per year.
+(C) (1) The Mayor and Council hereby find that the following occupations are of such a nature as to require special
+regulation and supervision, and therefore the following minimum license fees are imposed on every person engaged in the
+business, occupation, calling or profession, or using, holding or exhibiting articles named in this section who shall pay in
+advance to the city for each calendar year or fiscal year, or fraction thereof, in accordance with the yearly basis the licensee
+uses in making a return under the terms of this chapter, the license fee or fees herein set forth, which payment shall be a
+credit on the license fee as otherwise provided in this chapter; however, where minimum fees are set forth in the following
+table for periods less than one (1) year, the same shall be considered the minimum fee due for the period as set forth in
+(2) In the event that a licensee engages in more than one (1) type of activity in one (1) business entity, the highest
+minimum license fee shall apply. Under column head "Date Due" in the following table the words "Before showing" mean
+Subject Fee
+Dance halls (any place of business held open to the
+general public where patrons are permitted to dance)
+Minimum Fee
+$100.00
+Date Due
+Yearly
+Entertainment exhibitions, ride concessions, carnivals
+or circuses regardless of sponsorship, per day
+Fortune telling
+Parades, commercial (this section shall not include
+Christmas parades, etc., charitable or patriotic
+demonstrations or school demonstrations
+Pawnbrokers
+Auction Houses
+$25.00
+$500.00
+$100.00
+$100.00
+$100.00
+Before showing or
+operation
+Yearly
+Yearly
+Yearly
+Yearly
+(D) Transient-itinerant merchants or businesses.
+(1) Definitions.
+TRANSIENT-ITINERANT MERCHANT OR BUSINESS. Includes any person, partnership, corporation or other entity
+not specifically provided for in this chapter which passes through the city temporarily for the purpose of conducting a trade,
+occupation, profession in general for gain or profit which involves buying, selling or exchanging of goods or services.
+TEMPORARILY. Not of a permanent nature or stay or involving regular or routine visits to the city.
+(a) Photographers.
+(b) Appliance salespersons.
+(c)
+Household furnishings salespersons.
+(d) Magazine salespersons.
+(e) Novelties and confections salespersons.
+(f) Home improvements salespersons.
+1. Storm windows.
+2. Insulation.
+3. Painters.
+4. Roofers.
+5. Awnings.
+(g) Vendors of service or merchandise.
+(h) Hawkers.
+(i) Solicitors.
+(j) All of the above persons are included unless specifically employed by local wholesale or retail merchants.
+(3) Any person, partnership, corporation or other entity who regularly services, delivers, buys or sells goods and
+services to retail, wholesale or other permanent businesses in the city shall not constitute a transient-itinerant business, but
+(4) Permit required. It shall be unlawful for any transient-itinerant business or representative thereof to engage in any
+activity in the city without the representatives thereof having first obtained a permit to do so as provided herein and having
+(5) Issuance of permit, duration and identification.
+Each and every representative of a transient-itinerant business desiring to engage in business within the city shall
+first make an application in writing to the Director of Finance through the Finance Office provided by the city, before the
+applicant shall be authorized to do business. Such application shall state the name, permanent address and telephone
+number of the business, entity type and federal identification number of the business; the name, address, telephone
+number, social security number and other personal data of the business representative to be engaging in activity in the city
+(b)
+The Director of Finance, upon receipt of a completed application and payment of the license fee shall issue a
+permit to the representative of the business. The permittee shall have his permit in his immediate possession at all times
+when engaging in business in the city, and shall display it upon demand to an official of the city.
+Fees. Those subject to division (D) hereof relating to transient-itinerant businesses shall pay to the city a fee of one
+hundred dollars ($100.00) prior to the issuance of a permit and prior to engaging in business in the city. Said fee shall be
+payable in advance and valid for the remainder of the tax year (or fraction thereof), which tax year is to be for the period
+§ 110.04 APPORTIONMENT.
+(A) Except as provided in subsection (4) of this section, net profits shall be apportioned as follows:
+(1) For business entities with both payroll and sales revenue in more than one (1) tax district, by multiplying the net
+profits by a fraction, the numerator of which is the payroll factor, described in division (B) of this section, plus the sales
+factor, described in division (C) of this section, and the denominator of which is two (2); and
+(2) For business entities with sales revenue in more than one (1) tax district, by multiplying the net profits by the sales
+factor as set forth in division (C) of this section.
+(B) The payroll factor is a fraction, the numerator of which is the total amount paid or payable in the city during the tax
+period by the business entity for compensation, and the denominator of which is the total compensation paid or payable by
+the business entity everywhere during the tax period. Compensation is paid or payable in the city based on the time the
+individual's service is performed within the city.
+(C) The sales factor is a fraction, the numerator of which is the total sales revenue of the business entity in the city during
+the tax period, and the denominator of which is the total sales revenue of the business entity everywhere during the tax
+period
+(a) The property is delivered or shipped to a purchaser, other than the United States government, or to the designee
+of the purchaser within the city regardless of the f.o.b. point or other conditions of the sale; or
+(b) The property is shipped from an office, store, warehouse, factory, or other place of storage in the city.
+(2)
+Sales revenues, other than revenues from the sale, lease or rental of tangible personal property or the lease or
+rental of real property, are apportioned to the city based upon a fraction, the numerator of which is the time spent in
+performing such income-producing activity within the city and the denominator of which is the total time spent performing
+that income- producing activity.
+(3)
+Sales revenue from the sale, lease, or rental of real property is allocated to the tax district where the property is
+located.
+(D) If the apportionment provisions of this section do not fairly represent the extent of the business entity's activity in the
+city, the business entity may petition the city or the city may require, in respect to all or any part of the business entity's
+business activity, if reasonable:
+(1) Separate accounting;
+(2) The exclusion of any one (1) or more of the factors;
+(3) The inclusion of one (1) or more additional factors which will fairly represent the business entity's business activity
+in the city; or
+(4) The employment of any other method to effectuate an equitable allocation and apportionment of gross receipts.
+(E) When compensation is paid or payable for work done or services performed or rendered by an employee, both within
+and without the city, the license fee shall be measured by that part of the compensation paid or payable as a result of work
+done or service performed or rendered within the city. The license fee shall be computed by obtaining the percentage which
+the compensation for work performed or services rendered within the city bears to the total wages and compensation paid or
+payable. In order for the city to verify the accuracy of a taxpayer's reported percentages under this subsection, the taxpayer
+(F) All partnerships, S corporations, and all other entities where income is "passed through" to the owners are subject to
+this chapter. The occupational license fee imposed in this chapter is assessed against income before it is "passed through"
+these entities to the owners.
+(G) If any business entity dissolves, ceases to operate, or withdraws from the city during any taxable year, or if any
+business entity in any manner surrenders or loses its charter during any taxable year, the dissolution, cessation of business,
+withdrawal, or loss or surrender of charter shall not defeat the filing of returns and the assessment and collection of any
+occupational license fee for the period of that taxable year during which the business entity had business activity in the city.
+(H) If a business entity makes, or is required to make, a federal income tax return, the occupational license fee shall be
+computed for the purposes of this chapter on the basis of the same calendar or fiscal year required by the federal
+government, and shall employ the same methods of accounting required for federal income tax purposes.
+§ 110.05 EMPLOYERS TO WITHHOLD
+(A) Every employer making payment of compensation to an employee shall deduct and withhold from the compensation

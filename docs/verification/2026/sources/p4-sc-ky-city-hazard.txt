@@ -1,0 +1,74 @@
+Title: SKM_C750i22080814550
+URL: https://web.sos.ky.gov/occupationaltaxes/75-1205.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: bd02cc36cdc4b749ce57276b529bc23f09ab7838afc6f897cc46fa70cae96525
+Publication date modified: 2022-08-08
+PDF pages: all 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 3 ---
+
+
+
+--- PDF page 2 of 3 ---
+
+
+
+--- PDF page 3 of 3 ---
+
+
+
+Visually checked manual transcription, Ordinance2021-01 page1: Section3(A) occupational license tax measured by one and one-quarter percent (1.25%) of all wages and compensation. Former text imposing one-half percent above $60,000 is struck out and is not operative.
+
+Supplementary Vision OCR of official registered pages; original binary hash retained:
+Amendments to Occupational License Tax (Net Profits)
+CITY OF HAZARD, KENTUCKY
+ORDINANCE NO. 2021-01
+AN ORDINANCE RELATING TO THE IMPOSITION AND ADMINISTRATION OF A
+LICENSE TAX BY PERSONS AND BUSINESS ENTITIES CONDUCTING BUSINESSES,
+OCCUPATIONS AND PROFESSIONS WITHIN THE CITY OF HAZARD, KENTUCKY.
+persons and businesses entities conducting businesses, occupations, and professions within the
+City so that the assessment and payment of Occupational License Taxes can be administered
+more efficiently.
+amendments to the Ordinance prior to its second and final reading:
+Now, therefore, be it ordained by the Board of Commissioners of the City of Hazard,
+Kentucky as follows:
+1. § 3 - Occupational License Tax Payment Required
+pereent (.5%) above $60,000.00 of:
+(a)
+all wages and compensation paid or payable in the city for work done or services
+performed or rendered in the city by every resident and nonresident who is an
+employee;
+(b)
+business entity.
+Provided, however, that the minimum tax liability for each business entity subject
+(B)
+business for a full year or any portion thereof.
+persons or business entities:
+(3)
+Any bank, trust company, combined bank and trust company, combined trust,
+any savings and loan association whether state or federally chartered;
+active duty training, unit training assemblies and annual field training;
+Any compensation received by precinct workers for election training or work at
+election booths in state, county, and local primary, regular, or special elections;
+Public Service Corporations that pay an ad valorem tax on property valued and
+assessed by the Kentucky Department of Revenue pursuant to the provisions of
+who are also engaged in public service activity are required to pay a license fee on
+their net profits derived from the non-public service activities apportioned to the
+(5)
+243 to engage in manufacturing or trafficking in alcoholic beverages. Persons
+required to file a return, but may exclude the portion of their gross receipts
+derived from the manufacturing or trafficking in alcoholic beverages;
+Life insurance companies incorporated under the laws of and doing business in
+the Commonwealth of Kentucky.
+Any profits, carnings, or distributions of an investment fund which would qualify
+under KRS.154.20-250 to 154.20-284 to the extent any profits, earnings, or
+distributions would not be taxable to an individual investor.
+company providing multichannel video
+programming scrvices or
+Donald "Happy Mobelini, Mayor
+Attest:
+Linda Steele, Clerk
+SECOND READING: August 17. 2020.
+2021.

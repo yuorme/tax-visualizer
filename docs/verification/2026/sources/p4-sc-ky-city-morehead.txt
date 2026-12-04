@@ -1,0 +1,134 @@
+Title: p4-sc-ky-city-morehead
+URL: https://web.sos.ky.gov/occupationaltaxes/121-677.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: cf1e77373737f9f4979d6de31da535077e6ee329445755e902ba2eaef1639149
+Publication date modified: 2017-01-23
+PDF pages: 1-5 of 18
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 18 ---
+
+
+
+--- PDF page 2 of 18 ---
+
+
+
+--- PDF page 3 of 18 ---
+
+
+
+--- PDF page 4 of 18 ---
+
+
+
+--- PDF page 5 of 18 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+ORDINANCE NO
+:2016
+AN ORDINANCE AMENDING THE CITY OF MOREHEAD, KENTUCKY
+CODE OF ORDINANCES, TITLE 11, BUSINESS REGULATIONS,
+OCCUPATIONAL TAX
+same class;
+License Tax, shall be amended as follows:
+112.01 DEFINITIONS.
+As used in this chapter, the following terms and their derivatives shall have the following
+meanings unless the context clearly indicates that a different meaning is intended:
+conducted.
+associations performing services usually performed by trade associations or unions.
+"BUSINESS" shall not include funds, foundations, corporation, or associations organized
+shareholder or other person.
+(C) "CITY." The City of Morehead, Kentucky.
+has been designated as a Code Enforcement Officer.
+(E) "COMPENSATION." Wages, salaries,
+commissions, or any other form of
+the following:
+deferred compensation plan, which are deferred for federal income tax purposes under a
+of the Internal Revenue Code; and
+or other benefit plan made by salary reduction or other payment method which permits
+employees to elect to reduce federal taxable compensation under the Internal Revenue
+Internal Revenue Service to net income as reported on the business entity's federal
+income tax return become final and unappealable.
+employee.
+of whatever nature, as the employee of such person, except that:
+If the person for whom the individual performs or performed the services
+(2)
+In the case of a person paying wages on behalf of a nonresident alien
+within the United States, the term employer means such person.
+Revenue Service.
+of any month other than December.
+2
+(K) "INTERNAL REVENUE CODE." The Internal Revenue Code in effect on December
+the year in which the tax is due, that would otherwise terminate.
+(L) "ITINERANT MERCHANT." A business which does not maintain a place of business
+city to transact business.
+(M) "NET PROFIT." Gross income as defined in Section 61 of the Internal Revenue Code
+Code, and adjusted as follows:
+(1)
+is computed, in whole or in part, by reference to gross or net income and which is paid or
+accrued to any state of the United States, local taxing authority in a state, the District of
+Columbia, the Commonwealth of Puerto Rico, any territory or possession of the United
+States, or any foreign country or political subdivision thereof;
+(3) Include any amount claimed as a net operating loss carryback or carry
+forward allowed under Section 172 of the Internal Revenue Code;
+(4)
+through entity for federal tax purposes;
+(5)
+For rental property include rentals from property situated in the city where
+the rental of such property is a business activity.
+And
+(6)
+Kentucky Constitution or the Constitution and statutory laws of the United States.
+Whenever the word "PERSON" is used in a clause prescribing and imposing a penalty in
+the nature of a fine or imprisonment, the word, as applied to a partnership or other form
+of unincorporated enterprise, shall mean the partners or members thereof, and as applied
+to corporations, shall mean the officers and directors thereof.
+statement, certification, declaration, or any other document permitted or required to be
+submitted or filed with the city.
+property.
+statutorily created entity with the authority to levy net profits, gross receipts, or
+occupational license taxes.
+only with the city). Net profit as defined in division (N) of this section.
+as apportioned under § 112.04.
+upon the basis of which net income is computed.
+§ 112.02 LICENSE APPLICATION REQUIRED.
+Every person and business entity engaged in any business in the City of Morehead and
+every employer required to withhold payroll tax from an employee's compensation shall
+Kentucky before the commencement of business or in the event of a change of business
+status. Except as provided herein, the initial application fee shall be ten dollars ($10.00).
+This fee shall be credited against the license tax as provided herein. Licensees are
+business, or any other changes which render the information supplied to the city in the
+license application inaccurate.
+§ 112.03 OCCUPATIONAL LICENSE TAX PAYMENT REQUIRED.
+(A) Except as provided in division (B) of this section, every person or business entity
+engaged in any business for profit and any person or business entity that is required to
+be required to file and pay to the city an occupational license tax for the privilege of
+engaging in such activities within the city. The occupational license tax shall be measured
+by one and one-half percent (1.5%) of:
+service performed or rendered in the city by every resident and nonresident who is an
+employee; and
+(2)
+nonresident business entity.
+(B) The Occupational License Tax imposed in this section shall not apply to the following
+persons or business entities:
+banking and title insurance company organized and doing business in this state, any
+savings and loan association whether state or federally chartered. These entities are
+exempt pursuant to the franchise and local deposit tax. Wages and compensation of all
+employees are subject to the tax;
+annual field training;
+136.120. Licensees whose businesses are predominantly non-public service who are also
+(5)
+engaged in the business of manufacturing or trafficking in alcoholic beverages are
+manufacturing or trafficking in alcoholic beverages; [and]
+(6)
+business in the Commonwealth of Kentucky;
+(7) Domestic servants employed in private homes; and
+student as contemplated by this chapter means as follows:
+Enrollment in the spring semester and anticipation of enrollment in
+the fall semester shall constitute full-time enrollment. If a student does not enroll for the
+fall semester, then his or her exemption is deemed to have ended at the close of his or
+have been withheld from his or her paycheck;

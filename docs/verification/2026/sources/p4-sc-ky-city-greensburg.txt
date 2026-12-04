@@ -1,0 +1,155 @@
+Title: p4-sc-ky-city-greensburg
+URL: https://web.sos.ky.gov/occupationaltaxes/184-669.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 5820b93922548de55cf525a2b237f1579b580d75ac9b77d5f0c0be3b1ed4084a
+Publication date modified: 2017-01-23
+PDF pages: all 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+
+
+--- PDF page 2 of 4 ---
+
+
+
+--- PDF page 3 of 4 ---
+
+
+
+--- PDF page 4 of 4 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+SHEURGLEEN
+City of Greensburg
+110 West Court Street
+"Bridging the Past and the Fature"
+Greensburg, KY 42743
+Application for Occupational License
+Every person and business entity engaged in any business in the City of Greensburg shall be required to apply for and obtain a
+Occupational License from the City of Greensburg before the commencement of business or in the event of a change of business
+status. Licensees are required to notify the city of any changes in address, the cessation of business, or any other changes which
+render the information supplied to the city in the license application inaccurate. A $25 fee is required to complete this application.
+The following information is necessary for our records.
+Applicant
+Business Name
+Address
+Mailing address
+(if different from
+above)
+Phone
+Alt Phone
+Is Business a:
+Individual
+Partnership
+(List name & address of each
+partner on a separate schedule)
+Corporation
+(List name & address of each
+officer and agent for service on a
+separate schedule)
+Other
+(Describe)
+Nature of Business
+Date of operation started in City of Greensburg
+Month
+Do you have or will have employees working in the City of Greensburg?
+If so, the City of Greensburg Payroll Tax to be withheld is 1.5%
+Number of Employees
+Date employment was first given or will be given
+Month
+Other Information
+I hereby certify that all information and statements are true and correct.
+Accounting Period
+Calendar Year
+Fiscal Year
+Month
+Day
+Social Security #
+or
+Federal Tax ID #
+Day
+Year
+_ YES
+_ NO
+Day
+Year
+Signature
+Title
+Date
+Office Use Only
+Account Number
+Date
+City of Greensburg
+EMPLOYER'S QUARTERLY RETURN
+"Bridging the Past and the Four"
+Account
+Number
+Quarter Ending
+Date Due
+Mail to:
+CITY OF GREENSBURG
+TAX COLLECTOR
+110 WEST COURT STREET
+GREENSBURG, KY 42743
+Make Checks Payable to:
+CITY OF GREENSBURG
+1. NUMBER OF TAXABLE EMPLOYEES
+COMPENSATION PAID ALL EMPLOYEES
+SERVICES PAID OUTSIDE OF GREENSBURG)
+4. TAXABLE EARNINGS (ITEM 2 MINUS ITEM 3)
+5. ACTUAL TAX WITHHELD IN QUARTER AT 1.5%
+6. PENALTY 5% of Tax Due for each month or fraction thereof not to exceed 25% of total tax due: not be less
+than $25
+7. INTEREST ON PENALTIES 12% (PER ANNUM)
+8. TOTAL INCLUDES INTEREST AND PENALTY IF DUE
+If no wages were paid this quarter mark none and return this form with explanation.
+I, hereby certify that the information and statements contained herein and any schedules or exhibits attached are true, correct and complete
+to the best of my knowledge.
+SIGNED
+TITLE
+(Owner, Partner, Member, President, Treasurer, Agent)
+Date
+ASE MAKE/A COPY OF THIS RETURN FOR YOUR RECORDS
+NOTIFY OCCUPATIONAL TAX COLLECTOR IN WRITING OF ANY CHANGES... OWNERSHIP, NAME AND ADDRESS,
+CLOSURE OF BUISNESS OR ETC.
+NSBU
+KENT
+"Bridging the Past and the Puture"
+www.Greersburg:Online.com
+City of Greensburg
+110 West Court Street
+Greensburg, KY 42743
+(270) 932-4298
+EMPLOYEE LICENSE TAX ANNUAL RECONCILIATION
+Account Number
+Year Ending
+Due Date
+ANNUAL RECONCILIATION MUST BE COMPLETED AND RETURNED
+1. Total number of Employees
+2. Total Wages Paid for January 1 thru June 30, 2016
+b. Total Wages Paid for July 1 thru December 31, 2016
+3. Total Tax Due - 1% of Line 2
+Total Tax Due - 1.5% of Line 2b
+4. Minus Credit
+5. Total Adjustments to Tax Due
+(Explain in Number 8 below)
+6. Total 1% Employee License Tax Withheld
+as shown on Attached Withholding Statement
+Payments by Quarter
+1st Quarter
+2nd Quarter
+3rd Quarter
+4th Quarter
+7. Total of Quarter Payments (Line 7 Must Equal Line 6)
+belief is a true, correct and complete return.
+Signature
+Title
+Date
+CITY OF GREENSBURG
+110 WEST COURT STREET
+GREENSBURG, KY 42743

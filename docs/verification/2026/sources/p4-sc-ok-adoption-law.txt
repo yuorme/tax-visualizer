@@ -1,0 +1,231 @@
+Title: CHAPTER 50  INCOME 2025
+URL: https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/rules-and-policies/agency-rules/2025/Chapter_50-Income_Tax-2025.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: ac83118cdd3943896cd0454d6de23d91f3f7e1f88f157ef238f2ab1b8f15d7bc
+Publication date modified: 2025-07-16
+PDF pages: 95-99 of 144
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 95 of 144 ---
+
+into the percentage adjustment formula for subsequent years.
+[Source: Added at 36 Ok Reg 1216, eff 8-11-19 ; Amended at 37 Ok Reg 2227, eff 9-11-20]
+710:50-15-117. Credit for qualified software or cybersecurity
+employee
+(a) General provisions. For tax years beginning on or after January 1,
+2020, and ending before January 1, 2030, a qualified software or
+cybersecurity employee shall be allowed a credit against the tax imposed
+pursuant to Section 2355 of Title 68, subject to the provisions of (d) of
+this Section.
+(b) Definitions. The following words and terms, when used in this
+Section, shall have the following meaning, unless the context clearly
+indicates otherwise:
+(1) "Qualified software or cybersecurity employee".
+(A) A qualified employee is any person newly employed in
+Oklahoma by a qualified employer in a qualifying industry
+on or after November 1, 2019.
+(B) The qualified employee must have been awarded a
+degree in an accredited program from a degree-producing
+institution as defined in 68 O.S. § 2357.405(A)(1), or has
+been awarded a certificate or credential in an accredited
+program from a technology center.
+(C) The qualified employee must be employed in a
+qualifying industry by a qualified employer who pays its
+qualified employees a qualifying compensation for the
+county in which the qualified employer has its primary
+Oklahoma address.
+(2) "Accredited program", "Degree-producing institution",
+"Qualified employer", "Qualified industry", "Qualifying
+compensation", and "Technology center" shall have the same
+meaning as the terms are defined in Section 2357.405 of Title 68
+of the Oklahoma Statutes.
+(c) Credit.
+(1) The credit is Two Thousand Two Hundred Dollars ($2,200.00)
+for a qualified software or cybersecurity employee who has been
+awarded a bachelor's or higher degree from an accredited
+program at a degree-producing institution, and One Thousand
+Eight Hundred Dollars ($1,800.00) for a qualified software or
+cybersecurity employee who has been awarded an associate's
+degree from an accredited program at a degree-producing
+institution or a credential or certificate from an accredited
+program at a technology center.
+(2) The credit may be claimed for a period of time not to exceed
+seven (7) years.
+(3) The credit authorized by this Section shall not be used to
+reduce the tax liability of the taxpayer to less than zero (0).
+(d) Limitation of credit. Effective for tax years beginning on or after
+January 1, 2022, no more than Five Million Dollars ($5,000,000.00) of
+credits may be allowed as an offset in a taxable year. The Tax
+
+--- PDF page 96 of 144 ---
+
+Commission shall annually determine by the first day of the affected year
+a percentage by which the credits authorized shall be reduced so the
+total amount of credits used to offset tax does not exceed Five Million
+Dollars ($5,000,000.00) per year.
+(e) Letter ruling. An employer may request a letter ruling to determine
+whether an employer meets the definition of a "qualified employer". The
+requesting party must provide sufficient information to demonstrate that
+the employer meets the following requirements for a qualified employer:
+(1) Employer is a sole proprietor, general partnership, limited
+partnership, limited liability company, corporation or other legally
+recognized business entity, or governmental entity;
+(2) Employer has at least fifteen full-time employees;
+(3) Employer's activities are in a "qualified industry", defined or
+classified in the most recent North American Industry
+Classification System (NAICS) manual under U.S. Sector Nos. 21,
+22, 31-33, 48, 51, 52, 54, 55, 62 and 92;
+(4) Employer pays its employees a qualifying compensation for
+the county in which the qualified employer has its primary
+Oklahoma address.
+[Source: Added at 37 Ok Reg 2227, eff 9-11-20 ; Amended at 38 Ok Reg 1527, eff 9-1-21]
+710:50-15-118. Credit for nonrecurring adoption expenses
+(a) General provisions. In taxable years beginning after December 31,
+2022, an income tax credit equal to 10% of nonrecurring adoption
+expenses is allowed to resident individual taxpayers, not to exceed
+$2,000 ($4,000 for a married filing joint return) per calendar year, paid in
+connection with the adoption of a minor, or proposed adoption of a minor
+which did not result in a decreed adoption.
+(b) Allowable expenses. For purposes of this Section "nonrecurring
+adoption expenses" means and includes:
+(1) Adoption fees;
+(2) Court costs;
+(3) Medical expenses;
+(4) Attorney fees;
+(5) Expenses directly related to the legal process of the adoption
+of a child and are not reimbursed by other sources, to include, but
+not limited to costs related to:
+(A) The adoption study;
+(B) Health and psychological examinations;
+(C) Transportation and reasonable costs of food and
+lodging for the child or adoptive parents which are
+incurred to complete the adoption process. Transportation
+expense by either commercial or private means may be
+claimed based upon actual unreimbursed costs incurred,
+or in the case of travel by private means, the mileage rate
+allowed pursuant to the Internal Revenue Code for
+determining business travel expense may be elected.
+(6) Costs associated with physical remodeling, renovation, or
+alteration of the adoptive parents' home or property, if incurred in
+
+--- PDF page 97 of 144 ---
+
+conjunction with the adoption of a special needs child, as
+authorized by the court.
+(c) "Nonrecurring adoption expenses" shall not mean or include:
+(1) Costs reimbursed by other sources.
+(2) Attorney fees incurred from and after the commencement of
+an action involving a contest of an adoption.
+(3) Costs associated with physical remodeling, renovation, or
+alteration of the adoptive parent's home or property, with the
+exception noted in (b)(6) of this Section.
+(d) Verification. A schedule describing the expenses claimed must be
+enclosed and filed with the claimant's tax return. Receipts supporting the
+claimed expenses are not required to be submitted with the tax return
+and descriptive schedule but must be retained and be available upon
+request by the Tax Commission.
+[Source: Added at 40 Ok Reg 1265, eff 8-11-23 ; Amended at 42 Ok Reg, Number 20, effective 7-15-25]
+710:50-15-119. Parental Choice Tax Credit [REVOKED]
+[Source: Added at 41 Ok Reg, Number 22, effective 8-11-24; Revoked at 42 Ok Reg, Number 5, effective
+10-10-24 (emergency); Revoked at 42 Ok Reg, Number 20, effective 7-15-25]
+
+--- PDF page 98 of 144 ---
+
+710:50-15-120. Caring for Caregivers Credit
+(a) General provisions. For tax years beginning on or after January 1,
+2024, a nonrefundable income tax credit is allowed in the amount of 50%
+for eligible expenditures incurred by a family caregiver for the care and
+support of an eligible family member. The amount of the credit is 50% of
+the eligible expenditures not to exceed Two Thousand Dollars ($2,000.00)
+per eligible family member. If the eligible family member is a veteran or
+has a diagnosis of dementia from a health care professional, the amount
+of the credit cannot exceed Three Thousand Dollars ($3,000.00).
+(b) Definitions. For purposes of this Section, "activities of daily
+living", "eligible expenditure", "eligible family member", and
+"family caregiver" mean the same as these terms are defined in 68 O.S.
+2023, § 2357.801(A).
+(c) Multiple caregivers. If two or more family caregivers claim the tax
+credit for the same eligible family member, the maximum allowable
+credit shall be allocated in equal amounts between each of the family
+caregivers.
+(d) Verification. OTC Form 592 must be filed with each claimant’s tax
+return, along with any other information or documentation the Tax
+Commission may require, such as receipts to support the claimed
+expenses, proof of veteran status and/or documentation to support a
+diagnosis of dementia for the eligible family member.
+(e) Limitation of credit. The total credits authorized shall not exceed
+One Million Five Hundred Thousand Dollars ($1,500,000.00) annually.
+The Oklahoma Tax Commission shall calculate and publish, by the first
+day of the affected year, a percentage by which the credits shall be
+reduced so the total amount of credits used to offset tax does not exceed
+One Million Five Hundred Thousand Dollars ($1,500,000.00) per year.
+[Source: Added at 41 Ok Reg, Number 22, effective 8-11-24]
+PART 9. OKLAHOMA PARENTAL CHOICE TAX CREDIT
+710:50-15-170. Purpose
+The provisions of this Part have been promulgated to implement and
+administer the Oklahoma Parental Choice Tax Credit Program authorized
+by 70 O.S. § 28-100, et seq.
+[Source: Added at 42 Ok Reg, Number 5, effective 10-10-24 (emergency); Added at 42 Ok Reg, Number
+20, effective 7-15-25]
+710:50-15-171. Definitions
+The following words and terms, when used in this Part, shall have
+the following meaning, unless the context clearly indicates otherwise:
+"Accredited private school" means a private school in Oklahoma
+accredited by the State Board of Education or another accrediting
+association.
+
+--- PDF page 99 of 144 ---
+
+"Curriculum" means
+a complete course of study for a particular
+content area or grade level. [70 O.S. § 28-101(2)]
+"Education service provider" means
+a person, business, public
+school district, public charter school, magnet school, or organization that
+provides educational goods and/or services to eligible students in this
+state. [70 O.S. § 28-101(4)]
+"Eligible student" means a resident of Oklahoma who is eligible to
+enroll in a public school within the state at educational levels of pre-
+kindergarten (beginning at age 4) through 12th grade. Eligible student
+shall include:
+(A) A student who is enrolled in and attends or is expected
+to enroll in and attend an accredited private school.
+(B) A student who is educated pursuant to the other means
+of education exception provided for in 70 O.S. § 10-105(A),
+(hereafter referred to as "homeschool").
+(C) A student who attends an accredited private school
+that exclusively serves students experiencing
+homelessness.
+(D) A student who attends an accredited private school
+that primarily serves financially disadvantaged students.
+"Fiscal year" means the 12-month period from July 1 through June
+30.
+"Homeschool" means the full-time education of a student in the
+home, but does not include:
+(A) Education of a student in the home who is enrolled in a
+virtual charter school or virtual private school.
+(B) Tutoring or supplemental education of a student in the
+home who is also enrolled in public or private school.
+(C) Periods when the student is on break from a public or
+private school, such as during summer.
+"Homeschool tax credit" means credits authorized pursuant to 70
+O.S. § 28-101(C)(2).
+"Oklahoma taxpayer" means:
+(A) Any person, resident or non-resident, owing or liable to
+pay any Oklahoma tax;
+(B) Any person, resident or non-resident, required to file a
+report, a return, or remit any tax required by the
+provisions of any Oklahoma tax law; or
+(C) Any person, resident or non-resident, required to
+obtain a license or a permit or to keep any records under
+the provisions of any Oklahoma tax law. [See: 68 O.S. §
+202]
+"Priority consideration" means an application will be reviewed
+and considered for approval before other applications received by the
+Tax Commission, regardless of whether the other applications were
+submitted on an earlier date and time.
+"Private school tax credit" means credits authorized pursuant to
+70 O.S. § 28-101(C)(1).
+"School year" means two semesters, fall and spring, during which
+schools are in session and students are attending classes. The school

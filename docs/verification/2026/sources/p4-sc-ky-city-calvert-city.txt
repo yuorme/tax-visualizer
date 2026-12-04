@@ -1,0 +1,63 @@
+Title: p4-sc-ky-city-calvert-city
+URL: https://web.sos.ky.gov/occupationaltaxes/27-72.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: eb76c8b120cf464f98bbc04059d62e7d2f4ebf4ab2e73790144a387fc2843f0a
+Publication date modified: 2012-12-03
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+
+
+--- PDF page 2 of 2 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+ORDINANCE NO. 2008-7
+AN ORDINANCE AMENDING ORDINANCE NO. 2007-07 IN ORDER
+PERSONS AND BUSINESS ENTITIES CONDUCTING BUSINESSES,
+OCCUPATIONS AND PROFESSIONS WITHIN THE
+CITY OF CALVERT CITY, KENTUCKY, AND REQUIRING
+THE FILING OF FORMS 1099 OR EQUIVALENT INFORMATION.
+present in the City of Calvert City, Kentucky at the time of the passage of this Ordinance and has
+determined that the best interests of the City and its citizens will be served by imposing a
+WHEREAS, the City Council has considered the City's need for funds and has weighed
+NOW, THEREFORE, be it ordained by the City of Calvert City, Commonwealth of
+(in all other respects the referenced Ordinance remains unchanged):
+§ 3 - Occupational License Tax Payment Required
+()
+entity engaged in any business for profit and any person or business entity that is required
+be required to file and pay to the city an occupational license tax for the privilege of
+engaging in such activities within the city. The occupational license tax shall be
+measured by 0.5% of:
+(3)
+fiscal year in which an occupational license tax is imposed.
+§ 6 - Returns Required
+(G)
+shall make a true and accurate copy of such Form 1099 and shall remit same to the City
+government. Persons or business entities not otherwise required to complete or remit a
+compensation paid to persons or business entities that are not employees.
+PASSED BY THE CITY COUNCIL OF THE CITY OF CALVERT CITY,
+KENTUCKY, AT THE FIRST MEETING ON THE 17th DAY OF DECEMBER, 2008.
+PASSED BY THE CITY COUNCIL OF THE CITY OF CALVERT CITY, KENTUCKY, AT
+THE SECOND MEETING ON THE 22nd DAY OF DECEMBER, 2008.
+The members of the City Council voting upon this Ordinance voted as follows:
+Member
+Vote
+RICK COCKE
+Yes
+ROBERT FUTRELL
+Yes
+BRAD GOHEEN
+DENECIA HATFIELD
+Absent
+R. DARYL SMITH
+KEVIN STOKES
+Yes
+PASSED: December 22, 2008
+CLERK
+MAYOR
+2

@@ -1,0 +1,73 @@
+Title: p4-sc-ky-city-marion
+URL: https://web.sos.ky.gov/occupationaltaxes/104-1288.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: b35f53d7d007d78998eb9289862be1f25881fa7547e6f87da244b6cf9997f5d8
+Publication date modified: 2025-06-05
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+
+
+--- PDF page 2 of 2 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+ORDINANCE NO. 25-08
+ADMINISTRATION OF AN OCCUPATIONAL LICENSE REQUIREMENT AND
+PAYMENT OF AN OCCUPATIONAL AND OTHER COMPENSATION AND NET
+CITY LIMITS OF MARION, KENTUCKY.
+WHEREAS, the City Council of Marion, Kentucky adopted a occupational license
+requirement for the purpose of providing financial support of several services to the City of
+Marion, Kentucky, to support the general health, safety and welfare of the residents and
+nonresidents of the city; and
+WHEREAS, all expenses related to these areas of support have increased significantly
+over several years since it was first imposed; and
+WHEREAS, the City Council having determined the continued absorption of cost
+percentage so as to prohibit detrimental financial and services impacts to the City;
+NOW, THEREFORE, BE IT ORDAINED by the City Council of Marion, Kentucky as
+follows:
+SECTION 1:
+§110.22 OCCUPATIONAL LICENSE TAX PAYMENT REQUIRED
+file and pay to the city an occupational license tax for the privilege of engaging in such
+activities within the city. The occupational license tax shall be measured by THREE
+QUARTER OF ONE PERCENT (.75%) ONE HALF PERCENT (0.50%) ONE- AND
+ONE-HALF PERCENT (1.50%) of:
+[…]
+(2) The net profits from business conducted in the city by a resident or nonresident
+business entity, $25 $50, whichever is greater.
+SECTION 2:
+hereby ratified and reaffirmed as if set out in its entirety.
+SECTION 3:
+This Ordinance shall be in full force and effective upon passage, publication, and recording,
+according to law with the rates to be effective on July 1, 2025.
+1
+COUNCIL MEMBERS
+YES
+NO
+Randy Dunn
+Wanda Olson
+Taylor Davis
+Dwight Sherer
+Bobby Belt
+Nikki Conger
+It appearing that 5
+Council Members voted for the adoption of this
+ordinance, and 1 voted against, with O
+_ abstaining, the
+Mayor
+declared the ordinance adopted.
+INTRODUCED AND GIVEN FIRST READING:
+5-19-25
+GIVEN SECOND READING AND PASSED:
+5-27-25
+PUBLISHED IN THE CRITTENDEN PRESS: WeeK D· l6-5-25
+DAn Bionis
+D'ANNA BROWNING, MAYOR
+ATTEST:
+Ratas
+CORTNY COSBY, CITY CLERK
+2

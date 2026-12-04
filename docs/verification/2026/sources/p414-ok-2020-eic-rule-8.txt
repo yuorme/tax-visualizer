@@ -1,0 +1,487 @@
+Title: 2020 Publication 596
+URL: https://www.irs.gov/pub/irs-prior/p596--2020.pdf
+Fetched: 2026-12-04
+SHA-256 of the original: c0829c0e8f3ac20e4575afe8844f1a84346e69344c8371f70c5c0f159e7b216d
+Publication date modified: 2021-01-27
+PDF pages: 10-14 of 41
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 10 of 41 ---
+
+Figure A. Tests for Qualifying ChildAND
+AND
+OR
+OR
+OR
+AND
+Son, daughter, stepchild, foster child, or a descendant of
+any of them (for example, your grandchild)
+Brother, sister, half brother, half sister, stepbrother,
+stepsister, or a descendant of any of them (for example, your
+niece or nephew)
+A qualifying child is a child who is your . . .
+Under age 19 at the end of 2020 and younger than you
+(or your spouse, if filing jointly)
+Under age 24 at the end of 2020, a student, and younger than you
+(or your spouse, if filing jointly)
+was . . .
+Permanently and totally disabled at any time during the year,
+regardless of age
+Joint Return
+Who is not filing a joint return for 2020 (or is filing a
+joint return for 2020 only to claim a refund of income
+tax withheld or estimated tax paid)
+Who lived with you in the United States for more than
+half of 2020.
+Relationship
+Residency
+Age
+You can't claim the EIC for a child who didn't live with you for
+more than half of the year, even if you paid most of the child's
+living expenses. The IRS may ask you for documents to show
+you lived with each qualifying child. Documents you might
+want to keep for this purpose include school and child care
+records and other records that show your child's address.
+!CAUTION
+If the child didn't live with you for more than half of the year
+because of a temporary absence, birth, death, or kidnapping,
+see Temporary absences, Birth or death of child, or Kidnapped
+child in this chapter.
+TIP
+Caution: Figure A is an overview of the tests to claim a qualifying child. For details, see the rest of this chapter.
+Page 10 Chapter 2 Rules If You Have a Qualifying Child
+
+--- PDF page 11 of 41 ---
+
+1. A full-time student at a school that has a regular
+teaching staff, course of study, and regular student
+body at the school; or
+2. A student taking a full-time, on-farm training course
+given by a school described in (1), or a state, county,
+or local government.
+The 5 calendar months need not be consecutive.
+A full-time student is a student who is enrolled for the
+number of hours or courses the school considers to be
+full-time attendance.
+School defined. A school can be an elementary
+school, junior or senior high school, college, university, or
+technical, trade, or mechanical school. However,
+on-the-job training courses, correspondence schools, and
+schools offering courses only through the Internet don't
+count as schools for the EIC.
+Vocational high school students. Students who
+work in co-op jobs in private industry as a part of a
+school's regular course of classroom and practical training
+are considered full-time students.
+Permanently and totally disabled. Your child is per-
+manently and totally disabled if both of the following apply.
+1. He or she can’t engage in any substantial gainful ac-
+tivity because of a physical or mental condition.
+2. A doctor determines the condition has lasted or can
+be expected to last continuously for at least a year or
+can lead to death.
+Substantial gainful activity. Substantial gainful activ-
+ity means performing significant duties over a reasonable
+period of time while working for pay or profit, or in work
+generally done for pay or profit. Full-time work (or
+part-time work done at an employer's convenience) in a
+competitive work situation for at least the minimum wage
+shows that the child can engage in substantial gainful ac-
+tivity.
+Substantial gainful activity isn't work done to take care
+of yourself or your home. It isn't unpaid work on hobbies,
+institutional therapy or training, school attendance, clubs,
+social programs, and similar activities. However, doing
+this kind of work may show that the child is able to engage
+in substantial gainful activity.
+The fact that the child hasn’t worked for some time
+doesn't, by itself, prove the child can’t engage in substan-
+tial gainful activity.
+For examples of substantial gainful activity, see Pub.
+524.
+Residency Test
+Your child must have lived with you in the United States
+for more than half of 2020.
+You can't claim the EIC for a child who didn't live
+with you for more than half of the year, even if you
+paid most of the child's living expenses. The IRS
+may ask you for documents to show you lived with each
+qualifying child. Documents you might want to keep for
+this purpose include school and child care records and
+other records that show your child's address.
+The following paragraphs clarify the residency test.
+United States. This means the 50 states and the District
+of Columbia. It doesn't include Puerto Rico or U.S. pos-
+sessions such as Guam.
+Homeless shelter. Your home can be any location
+where you regularly live. You don't need a traditional
+home. For example, if your child lived with you for more
+than half the year in one or more homeless shelters, your
+child meets the residency test.
+Military personnel stationed outside the United
+States. U.S. military personnel stationed outside the Uni-
+ted States on extended active duty are considered to live
+in the United States during that duty period for purposes
+of the EIC.
+Extended active duty. Extended active duty means
+you are called or ordered to duty for an indefinite period or
+for a period of more than 90 days. Once you begin serving
+your extended active duty, you are still considered to have
+been on extended active duty even if you don't serve
+more than 90 days.
+Birth or death of child. A child who was born or died in
+2020 is treated as having lived with you for more than half
+of 2020 if your home was the child's home for more than
+half the time he or she was alive in 2020.
+Temporary absences. Count time that you or your child
+is away from home on a temporary absence due to a spe-
+cial circumstance as time the child lived with you. Exam-
+ples of a special circumstance include illness, school at-
+tendance, business, vacation, military service, and
+detention in a juvenile facility.
+Kidnapped child. A kidnapped child is treated as living
+with you for more than half of the year if the child lived with
+you for more than half the part of the year before the date
+of the kidnapping or following the date of the child's return.
+The child must be presumed by law enforcement authori-
+ties to have been kidnapped by someone who isn't a
+member of your family or the child's family. This treatment
+applies for all years until the child is returned. However,
+the last year this treatment can apply is the earlier of:
+1. The year there is a determination that the child is
+dead, or
+2. The year the child would have reached age 18.
+If your qualifying child has been kidnapped and meets
+these requirements, enter “KC,” instead of a number, on
+line 6 of Schedule EIC.CAUTION
+!
+Chapter 2 Rules If You Have a Qualifying Child Page 11
+
+--- PDF page 12 of 41 ---
+
+Joint Return Test
+To meet this test, the child can’t file a joint return for the
+year.
+Exception. An exception to the joint return test applies if
+your child and his or her spouse file a joint return only to
+claim a refund of income tax withheld or estimated tax
+paid.
+Example 1—Child files joint return. You supported
+your 18-year-old daughter, and she lived with you all year
+while her husband was in the Armed Forces. He earned
+$25,000 for the year. The couple files a joint return. Be-
+cause your daughter and her husband file a joint return,
+she isn't your qualifying child.
+Example 2—Child files joint return to get refund of
+tax withheld. Your 18-year-old son and his 17-year-old
+wife had $800 of wages from part-time jobs and no other
+income. They don't have a child. Neither is required to file
+a tax return. Taxes were taken out of their pay, so they file
+a joint return only to get a refund of the withheld taxes.
+The exception to the joint return test applies, so your son
+may be your qualifying child if all the other tests are met.
+Example 3—Child files joint return to claim Ameri-
+can opportunity credit. The facts are the same as in
+Example 2 except no taxes were taken out of your son's
+pay. He and his wife aren't required to file a tax return, but
+they file a joint return to claim an American opportunity
+credit of $124 and get a refund of that amount. Because
+claiming the American opportunity credit is their reason for
+filing the return, they aren't filing it only to claim a refund of
+income tax withheld or estimated tax paid. The exception
+to the joint return test doesn't apply, so your son isn't your
+qualifying child.
+Married child. Even if your child doesn't file a joint re-
+turn, if your child was married at the end of the year, he or
+she can't be your qualifying child unless:
+1. You can claim the child as a dependent, or
+2. The reason you can't claim the child as a dependent
+is that you let the child's other parent claim the child
+as a dependent under the Special rule for divorced or
+separated parents (or parents who live apart) descri-
+bed later.
+Social security number. Your qualifying child
+must have a valid social security number (SSN)
+on or before the due date of your 2020 return (in-
+cluding extensions), unless the child was born and died in
+2020 and you attach to your return a copy of the child's
+birth certificate, death certificate, or hospital records
+showing a live birth. You can’t claim the EIC on the basis
+of a qualifying child if:
+1. The qualifying child's SSN is missing from your tax re-
+turn or is incorrect,CAUTION
+!
+2. The qualifying child's social security card says “Not
+valid for employment” and was issued for use in get-
+ting a federally funded benefit, or
+3. Instead of an SSN, the qualifying child has:
+a. An individual taxpayer identification number
+(ITIN), which is issued to a noncitizen who can’t
+get an SSN, or
+b. An adoption taxpayer identification number
+(ATIN), issued to adopting parents who can’t get
+an SSN for the child being adopted until the adop-
+tion is final.
+If you have more than one qualifying child and only one
+has a valid SSN, you can use only that child to claim the
+EIC. For more information about SSNs, see Rule 2.
+Rule 9—Your Qualifying Child
+Cannot Be Used by More Than
+One Person To Claim the EIC
+Sometimes a child meets the tests to be a qualifying child
+of more than one person. However, only one of these per-
+sons can actually treat the child as a qualifying child. Only
+that person can use the child as a qualifying child to take
+all of the following tax benefits (provided the person is eli-
+gible for each benefit).
+1. The child tax credit, credit for other dependents, and
+additional child tax credit.
+2. Head of household filing status.
+3. The credit for child and dependent care expenses.
+4. The exclusion for dependent care benefits.
+5. The EIC.
+The other person can’t take any of these benefits based
+on this qualifying child. In other words, you and the other
+person can’t agree to divide these tax benefits between
+you. The other person can’t take any of these tax benefits
+unless he or she has a different qualifying child.
+The tiebreaker rules, which follow, explain who, if any-
+one, can claim the EIC when more than one person has
+the same qualifying child. However, the tiebreaker rules
+don't apply if the other person is your spouse and you file
+a joint return.
+Tiebreaker rules. To determine which person can treat
+the child as a qualifying child to claim the six tax benefits
+just listed, the following tiebreaker rules apply.
+• If only one of the persons is the child's parent, the
+child is treated as the qualifying child of the parent.
+• If the parents file a joint return together and can claim
+the child as a qualifying child, the child is treated as
+the qualifying child of the parents.
+Page 12 Chapter 2 Rules If You Have a Qualifying Child
+
+--- PDF page 13 of 41 ---
+
+• If the parents don't file a joint return together but both
+parents claim the child as a qualifying child, the IRS
+will treat the child as the qualifying child of the parent
+with whom the child lived for the longer period of time
+during the year. If the child lived with each parent for
+the same amount of time, the IRS will treat the child as
+the qualifying child of the parent who had the higher
+adjusted gross income (AGI) for the year.
+• If no parent can claim the child as a qualifying child,
+the child is treated as the qualifying child of the person
+who had the highest AGI for the year.
+• If a parent can claim the child as a qualifying child but
+no parent does so claim the child, the child is treated
+as the qualifying child of the person who had the high-
+est AGI for the year, but only if that person's AGI is
+higher than the highest AGI of any of the child's pa-
+rents who can claim the child.
+If your qualifying child is treated under the tie-
+breaker rules as the qualifying child of another
+person for 2020, you may be able to take the EIC
+using the rules in chapter 3 for taxpayers who don't have a
+qualifying child.
+Subject to these tiebreaker rules, you and the other
+person may be able to choose which of you claims the
+child as a qualifying child. See Examples 1 through 12.
+If you can’t claim the EIC because your qualifying child
+is treated under the tiebreaker rules as the qualifying child
+of another person for 2020, you may be able to take the
+EIC using a different qualifying child, or take the EIC using
+the rules in chapter 3 for people who don't have a qualify-
+ing child.
+If the other person cannot claim the EIC. If you and
+someone else have the same qualifying child but the other
+person can’t claim the EIC because he or she isn't eligible
+or his or her earned income or AGI is too high, you may be
+able to treat the child as a qualifying child. See Examples
+6 and 7. But you can’t treat the child as a qualifying child
+to claim the EIC if the other person uses the child to claim
+any of the other five tax benefits listed earlier in this chap-
+ter.
+Examples. The following examples may help you in de-
+termining whether you can claim the EIC when you and
+someone else have the same qualifying child.
+Example 1—Child lived with parent and grandpar-
+ent. You and your 2-year-old son Jimmy lived with your
+mother all year. You are 25 years old, unmarried, and your
+AGI is $9,000. Your only income was $9,000 from a
+part-time job. Your mother's only income was $20,000
+from her job, and her AGI is $20,000. Jimmy's father did
+not live with you or Jimmy. The special rule explained later
+for divorced or separated parents (or parents who live
+apart) doesn't apply. Jimmy is a qualifying child of both
+you and your mother because he meets the relationship,
+age, residency, and joint return tests for both you and your
+mother. However, only one of you can treat him as a quali-
+fying child to claim the EIC (and the other tax benefits lis-
+ted earlier in this chapter for which that person qualifies).TIP
+He isn't a qualifying child of anyone else, including his fa-
+ther. If you don't claim Jimmy as a qualifying child for the
+EIC or any of the other tax benefits listed earlier, your
+mother can treat him as a qualifying child to claim the EIC
+(and any of the other tax benefits listed earlier for which
+she qualifies).
+Example 2—Parent has higher AGI than grandpar-
+ent. The facts are the same as in Example 1 except your
+AGI is $25,000. Because your mother's AGI isn't higher
+than yours, she can’t claim Jimmy as a qualifying child.
+Only you can claim him.
+Example 3—Two persons claim same child. The
+facts are the same as in Example 1 except that you and
+your mother both claim Jimmy as a qualifying child. In this
+case, you as the child's parent will be the only one allowed
+to claim Jimmy as a qualifying child for the EIC and the
+other tax benefits listed earlier for which you qualify. The
+IRS will disallow your mother's claim to the EIC and any of
+the other tax benefits listed earlier based on Jimmy. Your
+mother can't take the EIC for a taxpayer without a qualify-
+ing child because her AGI is more than $15,820.
+Example 4—Qualifying children split between two
+persons. The facts are the same as in Example 1 except
+that you also have two other young children who are quali-
+fying children of both you and your mother. Only one of
+you can claim each child. However, if your mother's AGI is
+higher than yours, you can allow your mother to claim one
+or more of the children. For example, if you claim one
+child, your mother can claim the other two.
+Example 5—Taxpayer who is a qualifying child.
+The facts are the same as in Example 1 except that you
+are only 18 years old. This means you are a qualifying
+child of your mother. Because of Rule 10, discussed next,
+you can’t claim the EIC and can’t claim your son as a qual-
+ifying child. Only your mother may be able to treat Jimmy
+as a qualifying child to claim the EIC. If your mother meets
+all the other requirements for claiming the EIC and you
+don't claim Jimmy as a qualifying child for any of the other
+tax benefits listed earlier, your mother can claim both you
+and Jimmy as qualifying children for the EIC.
+Example 6—Grandparent with too much earned in-
+come to claim EIC. The facts are the same as in Exam-
+ple 1 except that your mother earned $50,000 from her
+job. Because your mother's earned income is too high for
+her to claim the EIC, only you can claim the EIC using
+your son.
+Example 7—Parent with too much earned income
+to claim EIC. The facts are the same as in Example 1
+except that you earned $50,000 from your job and your
+AGI is $50,500. Your earned income is too high for you to
+claim the EIC. But your mother can’t claim the EIC either,
+because her AGI isn't higher than yours.
+Example 8—Separated parents. You, your hus-
+band, and your 10-year-old son Joey lived together until
+August 1, 2020, when your husband moved out of the
+household. In August and September, Joey lived with you.
+Chapter 2 Rules If You Have a Qualifying Child Page 13
+
+--- PDF page 14 of 41 ---
+
+For the rest of the year, Joey lived with your husband, who
+is Joey's father. Joey is a qualifying child of both you and
+your husband because he lived with each of you for more
+than half the year and because he met the relationship,
+age, and joint return tests for both of you. At the end of the
+year, you and your husband still weren't divorced, legally
+separated, or separated under a written separation agree-
+ment, so the Special rule for divorced or separated pa-
+rents (or parents who live apart) doesn't apply.
+You and your husband will file separate returns. Your
+husband agrees to let you treat Joey as a qualifying child.
+This means, if your husband doesn't claim Joey as a qual-
+ifying child for any of the tax benefits listed earlier, you can
+claim him as a qualifying child for any tax benefit listed
+earlier for which you qualify. However, your filing status is
+married filing separately, so you can’t claim the EIC or the
+credit for child and dependent care expenses. See Rule 3.
+Example 9—Separated parents claim same child.
+The facts are the same as in Example 8 except that you
+and your husband both claim Joey as a qualifying child. In
+this case, only your husband will be allowed to treat Joey
+as a qualifying child. This is because, during 2020, the
+boy lived with him longer than with you. You can’t claim
+the EIC (either with or without a qualifying child) because
+your filing status is married filing separately. However,
+your husband's filing status is also married filing sepa-
+rately, so he can’t claim the EIC or the credit for child and
+dependent care expenses. See Rule 3.
+Example 10—Unmarried parents. You, your
+5-year-old son, and your son's father lived together all
+year. You and your son's father aren't married. Your son is
+a qualifying child of both you and his father because he
+meets the relationship, age, residency, and joint return
+tests for both you and his father. Your earned income and
+AGI are $12,000, and your son's father's earned income
+and AGI are $14,000. Neither of you had any other in-
+come. Your son's father agrees to let you treat the child as
+a qualifying child. This means if your son's father doesn't
+claim your son as a qualifying child for the EIC or any of
+the other tax benefits listed earlier, you can claim him as a
+qualifying child for the EIC and any of the other tax bene-
+fits listed earlier for which you qualify.
+Example 11—Unmarried parents claim same child.
+The facts are the same as in Example 10 except that you
+and your son's father both claim your son as a qualifying
+child. In this case, only your son's father will be allowed to
+treat your son as a qualifying child. This is because his
+AGI, $14,000, is more than your AGI, $12,000. You can
+claim the EIC without a qualifying child.
+Example 12—Child did not live with a parent. You
+and your 7-year-old niece, your sister's child, lived with
+your mother all year. You are 25 years old, and your AGI
+is $9,300. Your only income was from a part-time job.
+Your mother's AGI is $15,000. Her only income was from
+her job. Your niece's parents file jointly, have an AGI of
+less than $9,000, and don't live with you or their child.
+Your niece is a qualifying child of both you and your
+mother because she meets the relationship, age,
+residency, and joint return tests for both you and your
+mother. However, only your mother can treat her as a
+qualifying child. This is because your mother's AGI,
+$15,000, is more than your AGI, $9,300.
+Special rule for divorced or separated parents (or
+parents who live apart). A child will be treated as the
+qualifying child of his or her noncustodial parent (for pur-
+poses of claiming the child tax credit, but not for the EIC) if
+all of the following statements are true.
+1. The parents:
+a. Are divorced or legally separated under a decree
+of divorce or separate maintenance,
+b. Are separated under a written separation agree-
+ment, or
+c. Lived apart at all time during the last 6 months of
+2020, whether or not they are or were married.
+2. The child received over half of his or her support for
+the year from the parents.
+3. The child is in the custody of one or both parents for
+more than half of 2020.
+4. Either of the following statements is true.
+a. The custodial parent signs Form 8332 or a sub-
+stantially similar statement that he or she will not
+claim the child as a dependent for the year, and
+the noncustodial parent attaches the form or state-
+ment to his or her return. If the divorce decree or
+separation agreement went into effect after 1984
+and before 2009, the noncustodial parent may be
+able to attach certain pages from the decree or
+agreement instead of Form 8332.
+b. A pre-1985 decree of divorce or separate mainte-
+nance or written separation agreement that ap-
+plies to 2020 provides that the noncustodial parent
+can claim the child as a dependent, and the non-
+custodial parent provides at least $600 for support
+of the child during 2020.
+For details, see Pub. 501. If a child is treated as the quali-
+fying child of the noncustodial parent under this special
+rule for children of divorced or separated parents (or pa-
+rents who live apart), only the noncustodial parent can
+claim the child tax credit or the credit for other dependents
+for the child. However, only the custodial parent, if eligible,
+or another eligible taxpayer can claim the child as a quali-
+fying child for the EIC. For details and examples, see Ap-
+plying the tiebreaker rules to divorced or separated pa-
+rents (or parents who live apart) in Pub. 501.
+Page 14 Chapter 2 Rules If You Have a Qualifying Child

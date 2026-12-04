@@ -1,0 +1,40 @@
+Title: City of Benton Earnings Tax Form
+URL: https://benton.ky.gov/Forms1/Earnings%20Tax%20Application.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 7b433a83681ba976dd67c96ff1ecd4de95cddfb1792e7adead82a1ab0e3bcab4
+Publication date modified: 2022-05-19
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+City of Benton Earnings Tax Form
+1009 Main Street
+Benton, KY 42025
+Phone (270) 527-6483
+cityinfo@cityofbenton.org
+INSTRUCTIONS: This form is to be completed and submitted to the above address or fax by
+all businesses operating in the City of Benton, KY, and shall be used for the purpose of
+establishing an account for reporting City of Benton, KY earnings tax. The tax rate to withhold is
+0.6% of gross wages.
+1. Business Name:______________________________________________________________
+2. Business Address:_____________________________________ Phone_________________
+3. Mailing Address:_____________________________________________________________
+4. Date business established:____________________
+5. Owner’s Name, Address, Phone: (List partners if applicable)
+________________________________________ ______________________________
+________________________________________ ______________________________
+________________________________________ ______________________________
+6. Nature of Business:___________________________________________________________
+7. Are there employees working in the City of Benton? ( ) Yes ( ) No
+8. Date business first paid wages to employees in the City of Benton____________________
+9. Previous Owner, if any:_______________________________________________________
+10. Have you made application for a business license?
+• Contact 270.527.8677
+I hereby certify all information and statements herein are true and correct.
+______________________________________________________________________________________
+Signature Title Date
+OFFICE USE ONLY
+Account Number____________ Date Account Established____________________________
+Date Account Closed____________________________

@@ -1,0 +1,39 @@
+Title: p4-sc-ky-city-beattyville
+URL: https://web.sos.ky.gov/occupationaltaxes/214-860.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 3e7edb1a507de12e70d78177400bbbdf418301342a93fb83c4f0ff42645ae997
+Publication date modified: 2019-04-04
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+OCCUPATIONAL LICENSE TAX
+ANNUAL TAX RECONCILIATION
+CALENDER YEAR 2017
+EMPLOYER NAME:
+Wage Statement) for the preceding taxable year.
+1. Total Number of Employees
+2. Total Wages Paid for the Year
+3. Total of 1% (0.01) Employee Tax Due
+4. Total Adjustments
+5. Total 1% (0.01) Employee Tax Withheld
+As shown on W2 -attached Wage Statements S
+Payments made by Quarter
+1a Quarter
+2nd Quarter
+3rd Quarter
+4* Quarter
+6. Total of all 4 Quarters (Must equal line 5 above) $
+Signature:_
+Signature
+Title
+Feb 28, 2018 to:
+City of Beattyville
+PO Box 307
+Beattyville, KY. 41311
+Date

@@ -1,0 +1,111 @@
+Title: ORDINANCE 09-2026
+URL: https://web.sos.ky.gov/occupationaltaxes/81-1335.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 7fb009b6e52f981a77863e4021195625173643f3bbf9a3fc4e1e6778ef7772ac
+Publication date modified: 2026-04-22
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+ORDINANCE 09-2026
+AN ORDINANCE AMENDING SECTION 110.04(A) (OCCUPATIONAL LICENSE TAX
+PAYMENT REQUIRED)OF THE CITY OF HOPKINSVILLE, KENTUCKY CODE OF
+ORDINANCES
+NOW, THEREFORE, BE IT ORDAINED BY THE CITY COUNCIL OF THE CITY
+OF HOPKINSVILLE, KENTUCKY AS FOLLOWS:
+SECTION ONE
+Section 110.04(A)of the Hopkinsville Code of Ordinances is hereby amended as
+follows:
+110.04 OCCUPATIONAL LICENSE TAX PAYMENT REQUIRED.
+A) Except as provided in division ( B)of this section, every person or business entity
+engaged in any business for profit and any person or business entity required to make a
+filing with the Internal Revenue Service or the Kentucky Revenue Cabinet shall be
+required to file and pay to the city an occupational license tax for the privilege of
+engaging in such activities within the city. The occupational license tax shall be
+measured by:
+1) One point ninety-five hundredths percent of all wages and compensation paid
+or payable in the city for work done or services performed or rendered in the city by
+every resident and nonresident who is an employee; and
+2) One and three -tenths percent of the net profits from business conducted in the
+city by a resident or nonresident business entity, or [$ 250] $100, whichever is greater,
+subject to the following conditions:
+a) [No occupatona iccnse tax under ..his division shalt be required =or] Any
+person or business whose gross receipts, as defined in § 110.01 are $ 25,000 or less,
+regardless of whether the gross receipts are derived from within or without the city, shall
+pav a minimum $ 25 processing fee. However, if the person or business operates a
+business which is open to the public, the person or business is still required to complete
+the application and pay the registration fee as required by § 110.03;and
+b) No occupational license tax under this subchapter shall apply to persons paid
+wages or compensation for the performance of duties for which he or she is employed
+or contracted entirely outside the city, or who spends four hours or less per week within
+the city for purposes of reporting, receiving instructions and/or meeting which are
+incidental to his or her duties outside the city.
+Ordinance 09-2026
+Prepared by City Clerk's Office
+Page 1 of 2
+
+--- PDF page 2 of 2 ---
+
+SECTION TWO
+If any section, subsection, sentence, clause, or phrase of this ordinance is held
+unconstitutional or otherwise invalid, such infirmities shall not affect the validity of the
+remaining portions of this ordinance.
+SECTION THREE
+Any and all existing ordinances inconsistent with this ordinance are hereby
+repealed.
+SECTION FOUR
+This ordinance shall take effect July 1, 2026 after its passage and publication
+according to law.
+ORDINANCE 09-2026
+AMEND CHAPTER 110, OCCUPATIONAL LICENSE TAX
+PUBLICLY READ AND PASSED FIRST TIME: APRIL 7. 2026
+PUBLICLY READ AND PASSED SECOND TIME: APRIL 21, 2026
+ATTEST:
+City Clerk ritta
+to}Byrum, CMC
+Ordinance 09-2026
+Prepared by City Clerk's Office
+Page 2 of 2
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+ORDINANCE 09-2026
+ORDINANCES
+NOW, THEREFORE, BE IT ORDAINED BY THE CITY COUNCIL OF THE CITY
+OF HOPKINSVILLE, KENTUCKY AS FOLLOWS:
+SECTION ONE
+follows:
+§ 110.04 OCCUPATIONAL LICENSE TAX PAYMENT REQUIRED.
+engaged in any business for profit and any person or business entity required to make a
+filing with the Internal Revenue Service or the Kentucky Revenue Cabinet shall be
+measured by:
+every resident and nonresident who is an employee; and
+subject to the following conditions:
+regardless of whether the gross receipts are derived from within or without the city, shall
+business which is open to the public, the person or business is still required to complete
+the application and pay the registration fee as required by § 110.03; and
+wages or compensation for the performance of duties for which he or she is employed
+incidental to his or her duties outside the city.
+Ordinance 09-2026
+Prepared by City Clerk's Office
+Page 1 of 2
+SECTION TWO
+remaining portions of this ordinance.
+SECTION THREE
+repealed.
+SECTION FOUR
+according to law.
+ORDINANCE 09-2026
+AMEND CHAPTER 110, OCCUPATIONAL LICENSE TAX
+PUBLICLY READ AND PASSED FIRST TIME: APRIL 7, 2026
+PUBLICLY READ AND PASSED SECOND TIME: _
+APRIL 21, 2026
+IPPROVED: James 1 Knicht 1K
+/ Mayor James R. Knight di
+ATTEST:
+Ban Shmin
+City Clerk Brittany Byrum, CMC
+Ordinance 09-2026
+Prepared by City Clerk's Office
+Page 2 of 2

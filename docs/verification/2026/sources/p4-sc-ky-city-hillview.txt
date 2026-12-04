@@ -1,0 +1,47 @@
+Title: p4-sc-ky-city-hillview
+URL: https://web.sos.ky.gov/occupationaltaxes/79-642.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: eeb913635fea2beecf5c9bd270f7af8d4f4c1714de7676f8d5afb4bb36349a8c
+Publication date modified: 2016-11-15
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+
+
+--- PDF page 2 of 2 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+CITY OF HILLVIEW
+ORDINANCE NO. 2016-11
+AN ORDINANCE AMENDING ORDINANCE 2007-04 RELATING TO THE IMPOSITION
+PAYMENT OF AN OCCUPATIONAL LICENSE TAX BY PERSONS AND BUSINESS
+THE CITY OF HILLVIEW, BULLITT COUNTY, KENTUCKY.
+City of Hillview Ordinance 2007-04 to assess and collect occupational license taxes on persons
+Hillview.
+Ordinance 2007-04.
+NOW THEREFORE BE IT ORDAINED BY THE CITY COUNCIL OF THE CITY OF
+FOLLOWS:
+SECTION 3 - Occupational License Tax Payment Required
+(1.8%) of:
+(a)
+employee;
+business entity that has no employees subject to subsection (a) above.
+the 4th day of April, 2016.
+of Hillview, Kentucky, on the 18" day of April, 2016.
+Jo-Ann Wick
+Karen Johnson
+David Conn
+Kim Whitlock
+Lisa Boggs
+Randall Hill
+Mayor an odden
+Mayor Jim Eader
+Date of Adoption: 4/ 18/2016
+Approved as to Form and Legality:
+Tammy R. Baker
+City Attorney, City of Hillview

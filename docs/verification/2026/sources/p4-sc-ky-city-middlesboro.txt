@@ -1,0 +1,359 @@
+Title: p4-sc-ky-city-middlesboro
+URL: https://web.sos.ky.gov/occupationaltaxes/117-332.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 6ad986b085de4f9f5a772f2da19d9ab3d4e5aec543a370ec6284100ef785ca0e
+Publication date modified: 2012-12-10
+PDF pages: all 5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 5 ---
+
+
+
+--- PDF page 2 of 5 ---
+
+
+
+--- PDF page 3 of 5 ---
+
+
+
+--- PDF page 4 of 5 ---
+
+
+
+--- PDF page 5 of 5 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+any vi malesboroughi
+P.O. Box 758
+Middlesboro, Kentucky 40965
+(806) 248-5670
+Fax (606) 248-1202
+BEN HICKMAN
+Mayor
+J.C. Meredith
+Code Enforcement Office
+book AA, page 128)
+§ 110.02 LICENSE FEES; ON WHOM IMPOSED.
+for the privilege of
+or other settie. i license to an be seas a by the be
+activities.
+trades, professions,
+equal to 28 of the
+such persons for
+work done or services
+performed
+or rendered
+in the city and the net
+profits of all
+usinesses, protessions, or occupations from activities conducted ir
+the city on and after May l, 1975.
+(A) Each employer who employs one or more persons within the city
+shall deduct monthly, or more often, at the time of payment thereof, the
+license fee due from each employee measured by the amount of salaries,
+wages, commissions, or compensation due by the employer to the employee,
+and shall pay to the treasurer the amount of license fee so deducted.
+The payment required to be made on account of deduction by employers
+gly be the one to SLowing the quert of of the deduction, to the
+finance in which is
+preceding calendar year,
+giving the
+amount of
+respect to making returns and payment thereof, as may be fixed in this
+JNDER CITY OF MIDDLESBOROUGH, KENTUCKY ORDINANCE!
+Total earnings paid (*Gross).
+2. Less earnings for services rendered outside Middlesborough.
+3. Taxable earnings (Line 1 minus line 2).
+4. Actual tax withheld in quarter at 2%.
+5. Penalty (10% of Line 4)...
+6. Interest (7% per annum of line 4)..
+7. Total (includes penalty and interest if due).
+• - Il Do wagee paid this quarter.
+nark "NONE," sign and return form
+I hereby certify that the information and statements
+contained herein or attached are correct.
+Signature
+FOR QUARTER ENDING -
+., 19_
+Payment to City of Middlesborough due within one calendar month
+from above date without penalty.
+(If receipt is desired, enclose self-addressed, stamped envelope).
+DATE.
+Tille - O-
+. Agent Esc
+$ 110.03
+MIDDLESBOROUGH - OCCUPATIONAL LICENSE
+§ 110.03 BUSINESS ENTITIES.
+(A) In the case of a license fee payer being an individual,
+association,
+corporation, fiduciary, or other entity
+engaged in
+profession,
+activity,
+enterprise,
+and where
+at least 26⅜ of the activity time of such license
+the same
+payer, there is imposed an annual license fee on the license
+of 28
+the net
+profits of such business, profession,
+activity, or other enterprise.
+110.02 which has a branch or branches, office or offices,
+and/or
+store or stores, warehouses, or other place or places in which the
+entity's
+business is transacted,
+located
+in the city
+shall be
+considered to be conducting, operating, prosecuting, or carrying on
+a trade, business,
+profession, enterprise, undertaking, or
+other
+activity to the full extent of the sum total of all transactions
+originating or consummated in, by, or through the Middlesborough
+oranch,
+office, store, warehouse, or other place of
+business
+Including:
+(1) Billings made on such transactions; or
+(2) Services rendered; or
+(3) Shipments made; or
+(4) Goods, chattels, merchandise, etc. sold.
+permanent place of business within Middlesborough shall not exempt
+or render
+nonlicenseable the
+profession, or enterprise or other activity on which a license fee
+is imposed by this chapter.
+(D) In the case of
+partnership,
+unincorporated business owned by one or
+more persons,
+association, the
+other
+license
+generally, shall be upon
+the partnership,
+business enterprise as
+entity and book or page 47.
+association, the
+passed
+book BB,
+12-13-74; amend.
+page 35, passed 2-3-76)
+§ 110.04 RETURN AND PAYMENT OF TAX.
+(A) Every person whose earnings or net profits are subject to
+the license fee by this chapter,
+shall prepare
+and file a license
+fee return with
+specified herein, outlining the compensation received or net profits
+earned subject to the license fee with computation of the amount of
+the fee owed to the city.
+$ 110.05
+MIDDLESBOROUGH - OCCUPATIONAL LICENSE
+amount so paid shall be deducted from the amount shown to be due and
+only the
+balance,
+filing of the return.
+for which the license fee has not been withheld during the calendar
+or fiscal year,
+the proper
+return
+shall be filed and
+the tax
+paid within 135 days after termination of the business or employment.
+within the city of temporarily performing
+shall file a return and pay
+the license
+services within the city,
+fee upon
+the completion of
+business
+employment.
+(Minute
+AA, page 47, passed
+12-13-74; amend. Minute book AA, page 128)
+$ 110.05 COLLECTION OF LICENSE FEE AT SOURCE.
+who employs one
+other
+compensation basis,
+or more persons on a salary'or
+wage,
+commission,
+or
+to deduct
+time of the payment of such compensation,
+amonth the license
+more often, at
+fee on such
+salary,
+compensation
+bonus,
+incentive payment,
+shall be deducted by
+wan due by the employer to the emplo cons
+other
+commission' license fee
+employees for activities in the city.
+However,, the mere fact that
+the employee of the
+paying
+compensation received. A nonresident employer either maintaining an
+subject to service of legal process is subject to the withholding
+provisions of this action.
+(B) Where an employee
+receives
+compensation for
+personal
+services rendered or performed partly within and partly without the
+city the withholding agent shall deduct and withhold that portion of
+the compensation which is earned within the city in accordance with
+the following rules of apportionment:
+agent,
+other employee whose compensation on the basis of commission depends
+withholding
+shall attach
+the deducting
+of the entire
+compensation, which the volume of business fransacted by him within
+city bears to the volume of business transacted by him both
+within and without the city.
+compensation
+other
+employees
+(including
+officers
+corporations), shall attach to that portion of the personal service
+compensation
+working
+lays employed within the city bears to the total number of workinc
+days employed within and without the city.
+19
+MIDDLESBOROUGH - OCCUPATIONAL LICENSE
+§ 110.10
+(e) Every person, firm,
+or corporation conducting
+engaging
+the business of operating,
+renting,
+leasing,
+selling,
+distributing, or installing any machine board, table, or device where
+same is operated by the insertion of a coin, or any counter device
+where same is operated or otherwise used for amusement or skill, except
+those used solely for the purpose of vending chewing gum, peanuts,
+candy, cigarettes, or other
+merchandise and about which there is no
+element of amusement or skill, shall pay a license fee. Licenses shall
+be publicly displayed on each machine. The license fee per machine per
+year, shall be $10 per year.
+(f) Pinhooker.
+The business of buying livestock on the
+streets from farmers delivering same to stock market for purpose of
+resale.
+The fee shall be $25 per year.
+organizations operated exciusively for social, literary, educational,
+associations,
+fraternal
+or fraternal purposes where no part of the earnings, income,
+receipts for such units, groups, or associations inures to the benefit
+of any private shareholder or
+individual, the fee shall be $25 per
+AA, page 128)
+(G) Any companies and individuals working within the city for the
+purpose
+cutting,
+trimming,
+pruning or
+otherwise
+altering
+physical appearance of trees or who performs any type of construction
+work within city limits are required to obtain a business license prior
+to initiating any job.
+The fee levied and imposed for this business
+license is five ($5.00) dollars per job initiated.
+Penalty, see $ 110.99
+(A) Each employer who employs one or more persons within the city
+shall deduct monthly, or more often, at the time of payment thereof,
+the license fee due
+salaries, wages,
+commissions, or compensation due by the employer to
+the employee, and shall pay to the treasurer the amount of license fee
+so deducted.
+by employers shall be made quarterly, for the quarterly periods ending
+March 31, June 30, September 30,
+and December 31, of each year, on or
+deduction, to the treasurer.
+each year, make a return to the director of finance in which is set
+the name and residence of each employee of the employer during
+the preceding calendar year, giving the
+amount of salaries, wages,
+commissions, or other compensations earned during such preceding year,
+by each employee.
+deduct such
+license fee
+in compliance
+with these regulations with
+respect to making returns and payment thereof, as may be fixed in this
+chapter or established by the director of finance.
+2009 S-25
+§ 110.11
+MIDDLESBOROUGH - OCCUPATIONAL LICENSE
+20
+the with the director of finance a turn, in delicate, on a form
+file with the director of
+turnished by or obtained from the treasurer, setting forth the aggregate
+mount or salaries, wages, commissions, and other compensations or net
+profits during the preceding year.
+However, where the entire license
+due under this chapter has been withheld under the provisions hereof,
+the return by the
+licensee; provided,
+the fiscal
+business,
+profession,
+or other activity differs from the calendar year and the
+licensee files federal income tax returns for such fiscal years, the
+license tax shall be measured by the net profit of the fiscal year.
+December 31, such taxpayers shall file their license tax reports on May
+profit for ton fiscal year and ding.
+of the following year and pay a license fee based upon the net
+Where the fiscal year ends after
+December 31, and prior to June 30, such taxpayers shall file a tentative
+tax license return on May 15 of each year.
+For those persons filing a
+tentative return a final return will be filed on May 15 after the ending
+of the fiscal year It is the intent of this chapter that any
+tentative return.
+license fee
+paid hereunder during any calendar year is for the right to do business
+for that calendar year.
+filing of the returns at his discretion.
+Such extension shall be upon
+the written request of the licensee.
+However, any balance unpaid when
+payment is due under the terms of this chapter shall bear interest at
+the rate of 78 per annum until paid. (Minute book AA, page 47, passed
+12-13-74)
+§ 110.11 DUTIES OF THE DIRECTOR OF FINANCE.
+(A) The director of finance is required:
+(1) To collect and receive the license fee imposed under this
+chapter;
+(2) To keep an accurate record showing the amount received
+from each license payer and withholding employer;
+(3)
+To pay over on a monthly basis to the city treasurer, the
+gross fees collected hereunder;
+and regulations pertaining thereto.
+(B) Regulations; rulings.
+regulations
+are
+issued.
+Additional regulations and rulings will be
+1995 S-15

@@ -1,0 +1,91 @@
+Title: KDE school district occupational levies 2026
+URL: https://www.education.ky.gov/districts/SEEK/Documents/2026-2027%20Local%20District%20Tax%20Levies.xlsx
+Fetched: 2026-12-02
+SHA-256 of the original: d02b37ec49c46e062e68c1a8f1c6a7813500afcca8c8df09c81c8f896a8a032e
+Manual XLSX extraction: district (column A) and occupational rate (Q). Blank or absent districts are NOT evidence of zero; September 2026 schedule is incomplete.
+================================================================================
+
+District | Occupational percent
+005 Allen County | 0
+011 Anderson County | 0
+026 Beechwood Independent | 0
+032 Bellevue Independent | 0
+035 Boone County | 0.5
+045 Boyd County | 0
+055 Bracken County | 0
+061 Breathitt County | 0
+065 Breckinridge County | 0
+071 Bullitt County | 0
+075 Butler County | 0
+085 Calloway County | 0
+091 Campbell County | 0
+092 Campbellsville Independent | 0
+101 Carroll County | 0
+105 Carter County | 0
+111 Casey County | 0
+115 Christian County | 0
+121 Clark County | 0
+125 Clay County | 0
+131 Clinton County | 0
+135 Crittenden County | 0
+146 Dawson Springs Independent | 0
+149 East Bernstadt Independent | 0
+151 Edmonson County | 0
+152 Elizabethtown Independent | 0
+157 Erlanger-Elsmere Independent | 0
+162 Fairview Independent | 0
+171 Fleming County | 0
+181 Franklin County | 0
+185 Fulton County | 0
+186 Fulton Independent | 0
+195 Garrard County | 0
+211 Grayson County | 0
+221 Greenup County | 0
+225 Hancock County | 0
+235 Harlan County | 0
+241 Harrison County | 0
+245 Hart County | 0
+246 Hazard Independent | 0
+261 Hickman County | 0
+271 Jackson County | 0
+281 Jessamine County | 0
+285 Johnson County | 0
+291 Kenton County | 0
+295 Knott County | 0
+311 Laurel County | 0
+315 Lawrence County | 0
+335 Lewis County | 0
+341 Lincoln County | 0
+345 Livingston County | 0
+351 Logan County | 0
+354 Ludlow Independent | 0
+381 Marshall County | 0.5
+391 Mason County | 0
+392 Mayfield Independent | 0
+405 McLean County | 0
+411 Meade County | 0
+421 Mercer County | 0
+425 Metcalfe County | 0
+435 Montgomery County | 0
+446 Murray Independent | 0
+455 Nicholas County | 0
+461 Ohio County | 0
+472 Owensboro Independent | 0
+475 Owsley County | 0
+481 Pendleton County | 0
+485 Perry County | 0
+501 Pulaski County | 0
+502 Raceland Independent | 0
+505 Robertson County | 0
+522 Russell Independent | 0
+524 Science Hill Independent | 0
+525 Scott County | 0.5
+531 Shelby County | 0
+536 Somerset Independent | 0
+541 Spencer County | 0
+545 Taylor County | 0
+567 Walton Verona Independent | 0
+571 Warren County | 0.5
+581 Wayne County | 0
+593 Williamstown Independent | 0
+595 Wolfe County | 0

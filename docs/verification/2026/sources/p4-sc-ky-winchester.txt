@@ -1,0 +1,7 @@
+Title: City of Winchester occupational license fees
+URL: https://www.winchesterky.com/DepartmentsSubPage/30/occupational-license-fees-payroll-tax
+Fetched: 2026-12-02
+Capture: official text independently retrieved through web PDF/HTML reader; fetch-source attempted and server returned HTTP403. Original binary hash unavailable; packet pin hashes this extract.
+================================================================================
+
+Official city page: 2.15% of gross wages earned in the city, effective October1,2024. Replaces older Secretary of State forms showing2%. Employers file monthly or quarterly; no gross-receipts or net-profits return required by city.

@@ -1,0 +1,36 @@
+Title: Forms
+URL: https://auburn.ky.gov/forms/
+Fetched: 2026-12-02
+SHA-256 of the original: 67644145290dad7525a42a789ae3243b1e32b9a04d2e46e0ba2dc9cae298653b
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Forms
+
+## Tax Forms
+
+- Occupational License Application [PDF] – Print, fill out, mail in with $50 fee.
+- Payroll Withholding Tax Form [PDF] – You should be holding 1.5% of the gross wages from each employee you have working in Auburn. (Logan County has a .75% tax. If you haven’t already set up an account with them, please call Sue Carol Marshall at (270) 726-4667.
+- Annual Reconciliation Form [PDF]
+- Gross Receipts Tax Form [PDF] – There is a .33% (.0033) annual tax on gross receipts for any business related revenues generated inside the city limits of Auburn.
+
+If you wish to view the ordinance regarding the occupational fees and taxes, it can be found at AMLEGAL.
+
+## Yard Sale Permit Application
+
+Effective September 14, 2020 all yard sales within the city limits of Auburn must be permitted.
+
+We recommend you submit your yard sale permit application online. However, you may also download and mail us your permit application if you choose.
+
+ONLINE YARD SALE PERMIT APPLICATION
+
+Download the Yard Sale Permit Application [PDF]
+
+## Other Forms
+
+- Building Permit Application [PDF]
+- Sign Permit Application [PDF]
+- RV / Camping Space Rental Agreement [PDF]
+- Golf Cart Registration Form [PDF]
+- Declaration of Domicile for Purchase of Residential Utilities [PDF]
+- Senior Center Rental Agreement [PDF]

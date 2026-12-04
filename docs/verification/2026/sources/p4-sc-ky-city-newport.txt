@@ -1,0 +1,142 @@
+Title: p4-sc-ky-city-newport
+URL: https://web.sos.ky.gov/occupationaltaxes/126-707.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 03491e6f008f8f0deb643f38e5c651805f12becb385bedfa794acd46a50114bf
+Publication date modified: 2017-04-27
+PDF pages: all 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 3 ---
+
+
+
+--- PDF page 2 of 3 ---
+
+
+
+--- PDF page 3 of 3 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+CITY OF NEWPORT
+DEPARTMENT OF FINANCE & ADMINISTRATION
+LICENSE DIVISION
+(859) 292-3660
+APPLICATION FOR OCCUPATIONAL LICENSE
+EMAIL
+CN-2
+1 APPLICATION INFORMATION
+NAME OF APPLICANT
+TRADE NAME OR DBA
+MAILING ADDRESS:
+STREET
+CITY
+STATE
+LOCATION: (LE. NEW BUSINESS, ROAD PROJECT, BUILDING PERMIT)
+DATE THE OPERATION IS INTENDING START
+TELEPHONE
+2 CHECK TYPE OF OWNERSHIP
+SOLE OWNER
+CORPORATION
+PARTNERSHIP
+3 CORPORATE INFORMATION
+If vendor is a corporation, please list corporate name exactly as it appears on your state and federal tax return.
+Corporate Name
+Date and State of Incorporation
+ZIP
+Please provide your fiscal year end date if not 12/31 in the space provided
+4 OWNER(S) OF BUSINESS
+If an individual, provide full name, residence address, telephone number, date of birth and social security number.
+If a partnership, provide name, residence address, telephone number, date of birth and social security number of each partner.
+If a corporation, provide name, address, telephone number and social security number of the president, vice-president, secretary and treasurer.
+NAME/ADDRESS
+TITLE
+PHONE
+D.O.B.
+S.S.#
+& IDENTIFICATION NUMBERS
+Enter any or all identification numbers which apply to your company:
+FEDERAL EMPLOYERS I.D. NUMBER (number used to file federal income tax)
+KENTUCKY ACCOUNT NUMBER (number used to file KY income tax)
+SOCIAL SECURITY NUMBER (sole-proprietor only)
+6 NATURE OF BUSINESS
+Please describe the business and its operation, including where and how sales, services and/or any other activities take place. Be Specific. Any license issued
+will be only for those activities outlined in this application. Any expansion beyond these activities is unlawful until a new application is submitted and approved.
+(If your businees is Electrical, Plumbing or HVAC, list all KY master license numbers below including a copy of your ID cards.)
+7 PAYROLL WITHHOLDING FEE
+Will you have employees in the City of Newport?
+• Yes
+• No
+If yes, give the estimated number
+The City of Newport also has a withholding fee of 2.5 % of the gross wages paid to employees while they are working within the city limits. It is the
+responsibility of the business owner to withhold these fees and submit them to the City on a quarterly basis. CN-1 forms will be provided by mail or can be
+downloaded at www.newportky.gov/e-government/forms/employer-individual quarterly return of license fee(cn-1)
+If your company is using a 3rd party payroll provider, enter here:
+pg 1
+rev. 12/12
+OL
+8 TIP INCOME
+If your business intends to serve food and/or beverages for on premise consumption and your employees will be receiving earned income from tips,
+you will be required to file an ANNUAL REPORT ON TIP INCOME. The tip income which you report must equal 8 % of the groas receipta from the sale
+of food and beverages or an additional payment may be due.
+Form CN-14 will be provided by mail or can be downloaded at www.newportky.gov/e-government/forms/employer annual return of tip income(cn-14)
+9 SUB-CONTRACTORS
+Will you be employing Sub-Contractors or Independent Contractors? • YES NO
+If you checked YES to the box above, Finance Department regulations require that you submit the names, mailing addresses and a contact person for
+each individual sub contractor or entity. This applies to 1099 employees in any situation. No license can be issued to you until all aub-contractors are accounted for.
+10 AMOUNT OF LICENSE FEE DUE
+If your business is located INSIDE Newport (see section 18), the amount of license fee is based on the month of the City's fiscal year in which
+the business started. The schedule of fees are as follows below which are payable when the application is filed.
+B.
+July 1 - June 30 = $75.00
+Aug 1 - June 30 = $68.75 Sept 1 - June30 = $62.50 Oct 1 - June 30 = $56.25 Nov 1 - June 30 = $50.00
+Dec 1 - June 30 = $48.75
+(Any date between January 1 - June 30, the fee is $37.50)
+If your business is located OUTSIDE Newport, the amount of the fee is based on the following criteria:
+1) If the estimated value of contracts you will receive for working in Newport (minus any amount sub-contracted to other companies) is less than
+$21,428.00. Pay the fees outlined above in section A.
+2) If the estimated value of the contracts you will receive for work in Newport (minus any sub-contractored work to other companies) is more than
+$21, 428.00, you should multiply the amount of contracts by .0035 and pay that amount. Enter on section C.
+Gross Contract Amount
+Sub-Contracts-CNT
+Net Contract Amount
+Total License Fee Due
+(X) .0035 (=)
+MAKE PAYABLE: CITY OF NEWPORT * DEPT. OF FINANCE * P.O. BOX 1090, NEWPORT, KY 41071-0900
+IMPORTANT: This is considered an estimated payment. A reconciliation will be performed when your project is completed. At that time,
+11 OCCUPATIONAL LICENSES APPLIED FOR AFTER MARCH 15
+Any license issued to an individual or company will expire on June 30 of each year. If this application is being applied for after March 15th, you will
+www.newportky.gov/e-government/forma/renewal of occupational license(cn-16)
+12 I hereby certify that all the information and statements are correct. Further, I understand that acceptance of this form by the Finance
+Department does not constitute approval.
+Signed X
+Date
+Official Title
+(Owner, Officer, Partner, Member, Agent, etc.)
+OL
+pg2
+FOR OFFICE USE ONLY
+OL
+13 NEWPORT BUSINESS LOCATION APPROVAL
+For businesses located in the City of Newport, the location must be inspected and approved by the following City departments. No license can be
+issued until the location has been approved.
+Approved
+Denied
+Zoning Administrator
+Comments:
+Date
+Denied
+Building Inspector
+Comments:
+Fire Inspector
+Comments:
+ISSUANCE OF THE LICENSE IS:
+License Inspector
+Date
+Approved •
+Approved Conditionally
+Denied
+Comments:
+pgs

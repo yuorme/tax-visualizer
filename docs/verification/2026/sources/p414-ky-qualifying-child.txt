@@ -1,0 +1,112 @@
+Title: Do I Need to File a Return
+URL: https://revenue.ky.gov/Individual/Individual-Income-Tax/Pages/Do-I-Need-to-File-a-Return.aspx
+Fetched: 2026-12-04
+SHA-256 of the original: 40734b5a126fcbbd17216cf9e84b0504bd10ac355466b2fa7277429e5cecbf82
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Do I Need to File a Return
+
+- Click here to visit the Home page
+- Individual
+- Individual Income Tax
+- Do I Need to File a Return
+
+Main Content
+
+​​Many residents file a Kentucky income tax return even though their modified gross income on the return is below the filing requirement. The information below will help you determine if you need to file a state income tax return or if you need to change your withholding so you will not have to file an unnecessary return in the future.
+
+If you do not anticipate any tax liability for the tax year you can file Form K-4 with your employer. This withholding certificate will exempt you from state income tax withholding. This form needs to be filed by those individuals whose modified gross income is less than the filing requirement as indicated below.
+
+If you were a Kentucky resident for the entire year, your filing requirement depends upon your family size, modified gross income, Kentucky adjusted gross income and income from self-employment. You must file if your modified gross income exceeds the amount in Chart A and your Kentucky adjusted gross income exceeds the amount in Chart B.
+
+Chart A: Modified Gross Income and Family Size
+​If your Family Size is: | ​ | ​Your Modified Gross Income is greater than:
+​One | and​ | $15,650
+Two | ​and | ​$21,150
+​Three | ​and | ​$26,650
+​Four or more | ​and | ​$32,150
+
+Family Size Consists of yourself, your spouse if married and living in the same household, and qualifying children. For the purposes of computing the Family Size Tax Credit, the maximum family size is four.
+
+Qualifying Dependent Child Qualifying dependent child means a qualifying child as defined in Internal Revenue Code Section 152(c), and includes a child who lives in the household but cannot be claimed as a dependent if the provisions of Internal Revenue Code Section 152(e)(2) and 152(e)(4) apply. In general, to be a taxpayer's qualifying child, a person must satisfy four tests:
+
+- Relationship The taxpayer's child or stepchild (whether by blood or adoption), foster child, sibling or stepsibling, or a descendant of one of these.
+- Residence Have the same principal residence as the taxpayer for more than half the tax year. Federal exceptions apply.
+- Age Must be under the age of 19 at the end of the tax year, or under the age of 24 if a full-time student for at least five months of the year, or be permanently and totally disabled at any time during the year.
+- Support Did not provide more than one-half of his/her own support for the year.
+
+Modified Gross Income Modified gross income is the greater of federal adjusted gross income adjusted to include interest income diverted from municipal bonds (non-Kentucky) and lump-sum pension distributions not included in federal adjusted gross income; or Kentucky adjusted gross income adjusted to include lump-sum pension distributions not included in federal adjusted gross income.
+
+Chart B: Kentucky Adjusted Gross Income (To be used if your Modified Gross Income is greater than the amounts in Chart A)
+​​If your Filing Status is: | ​ | ​Your Kentucky Adjusted Gross Income is greater than:
+​Single - under age 65 | ​and | ​​ $3,270
+​Single - age 65 or over or blind | ​and​ | ​​$4,270
+​Single - age 65 or over and blind | ​​ and | ​​ $5,270
+​Taxpayer and spouse - both under age 65 or over | ​​and | ​ $3,270
+​Taxpayer and spouse - one age 65 or over | ​​ and | ​$4,270
+​Taxpayer and spouse - both age 65 or over | ​ ​and | ​​ $5,270
+
+Kentucky Adjusted Gross Income Kentucky adjusted gross income consists of your federal adjusted gross income plus any additions and subtractions from Kentucky Schedule M (Modifications to Federal Adjusted Gross Income).
+
+Self Employment Income Taxpayers with self-employment income must file a Kentucky individual income tax return regardless of the amount of Kentucky adjusted gross income used in Chart B if you have gross receipts from self-employment in excess of modified gross income for your family size in Chart A.
+
+Even though the filing requirements are not met, an income tax return must be filed to claim a refund of Kentucky income tax withheld.
+
+### Frequently Asked Questions
+
+Q. I am single, in the military and my state of legal domicile is Alabama. Do I have to file a Kentucky income tax return?
+
+A. If your only source of income is your military income then you do not need to file a Kentucky return. You will need to file a return in your state of legal domicile. Please refer to Administration Regulation 103 KAR 17:130 for additional guidance.
+
+Q. I am a Florida resident going to college at the University of Kentucky and I earned $8,000 of income in Kentucky. Do I need to file a Kentucky tax return?
+
+A. No, you do not have a filing requirement with Kentucky because your modified gross income is not greater than $15,650; however, you will need to file a return to claim a refund of any Kentucky income tax withheld. If you presume that your income for the upcoming year will be comparable to this year's income, you may consider contacting your employer and completing form K-4 (Kentucky's withholding certificate.) This form will allow the employer to discontinue withholding state tax from your pay. If the employer discontinues withholding taxes from your earnings, you will not have to file a Kentucky State Income Tax return. (Please be certain that you meet the criteria mentioned above to qualify for the K- 4 exemption.)
+
+Q. My son is 17; he had a summer job and earned $17​,000. Does he need to file a return?
+
+A. Yes, he will need to file a Kentucky tax return. His income exceeds the threshold for filing. Even if you claim the child as a dependent, Kentucky income tax law doe​s not contain any special provisions for taxing the income of a minor child at the parent's tax rates nor the reporting of income of a child on the parent's return.
+
+Q. I am 66 years old; my only income is $30,000 of pension and $11,000 of social security income. Do I need to file a Kentucky return?
+
+A. No, you do not have to file a Kentucky return because your Kentucky adjusted gross income will be below the threshold amount given for filing a return. Kentucky allows a pension exclusion of $31,110 and none of the Social Security income is taxable; therefore, your Kentucky adjusted gross income is $0.
+
+Q. I moved to Kentucky in May of 2025​​​ from Alabama to attend college at Eastern Kentucky University and I made $25,000 while in Kentucky. Do I need to file a Kentucky return?
+
+A. Yes, you must file a Kentucky part-year resident return known as a 740-NP and report all income earned while in Kentucky, as well as any other income from Kentucky sources.
+
+Filing TipsFind a FormFree Electronic FilingPreventing Identity TheftReport Tax Fraud
+
+Relative Content
+
+#### Pay Income Tax
+
+## To File a Return
+
+Electronic Filing
+Pay a 740 or 740-NP
+Kentucky Department of Revenue
+Frankfort, KY 40619-0008
+Refund or No Payment 740 or 740-NP
+Kentucky Department of Revenue
+Frankfort, KY 40618-0006
+740-NPR
+Kentucky Department of Revenue
+Frankfort, KY 40620-0012
+Overnight Address
+Kentucky Department of Revenue
+501 High Street
+Frankfort, KY 40601
+
+To Pay a Bill, Make an Estimated Payment or Pay an Electronic Payment Voucher
+
+Electronic payment: Choose to pay directly from your bank account or by credit card. Service provider fees may apply.
+
+If paying by check or money order, make it payable to "KY State Treasurer" and mail to
+KY Department of Revenue
+Frankfort, KY 40619-0008
+
+### Individual Income Tax
+
+- Fax(502) 564-3392
+- EmailSend us a message

@@ -1,0 +1,70 @@
+Title: p4-sc-ky-city-mayfield
+URL: https://web.sos.ky.gov/occupationaltaxes/108-791.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: e047fec6ffd9fa0a8a83ace5512fa6ab5e63dcef6742703adc0598817f04c6da
+Publication date modified: 2018-03-02
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+
+
+--- PDF page 2 of 2 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+ORDINANCE 11-17 (Version 4)
+"OCCUPATIONAL LICENSE TAX PAYMENT REQUIRED."
+and difficult to administrate, and
+WHEREAS, there is a need to address the pay structure for the simplification of the
+management of said tax structure.
+amended as indicated below:
+SECTION 1.
+The following changes shall be made to Article II:
+Sec. 9-42. [Oeeupational-liense] Earnings and Net Profits tax payment required.
+(a) Except as provided in subsection [(%)](c) of this section, every person
+[engaged in any business for profit] employed in any business doing business
+within the city of Mayfield and any person that is required to make a filing
+tax for the privilege of engaging in such activities within the city. The
+[eceupational license tax] earnings tax shall be measured by-two] 1.9 percent
+[of the first $50,000.00; one pereent of $50,000.00 through $500,000.00-and
+one-half percent over $500,000.00 with e minimum of $100.00] of the gross
+salary from each employer. The 1.9 percent payroll tax shall be computed for
+all wages and compensation paid or payable in the city for work done or
+services performed or rendered in the city by every resident and nonresident
+who is an employee.
+(1) [All wages and compensation paid or payeble in the city for work done
+or services performed or rendered in the-city-by every resident and
+nonresident who is an employee.}
+(2) [The net profit from business condueted in the oity by a resident or
+nonresident business entity.]
+(b) Except as provided in subsection [fo)](c) of this section, every person or
+entity that is required to make a filing with the Internal Revenue Service or the
+Kentucky Revenue Cabinet shall be required to file and pay to the city a net
+profit tax for the privilege of engaging in such activities within the city. The
+occupational license tax shall be measured by two percent of the first
+SECTION 2.
+SECTION 3.
+$50,000.00; one percent of $50.000.00 through $500,000.00 and one-half
+percent over $500,000.00 with a minimum of $100.00. The tax shall be
+computed from the net profit from business conducted in the city by a resident
+or nonresident business entity.
+That all ordinances or parts thereof in conflict herewith are deemed
+void and held for naught
+That this Ordinance will become in full force and effect for any
+employees not covered by the Interlocal Agreement for Revenuc
+Sharing between the City of Mayfield and the Graves Fiscal Court
+beginning January 1, 2018, once it is approved, adopted and
+published.
+WITNESS:
+ATTEST:
+TERESA CANTRELL, MAYOR
+CITY OF MAYFIELD, KENTUCKY
+TAMIE JOHNSON, CITY CLERK
+CITY OF MAYFIELD, KENTUCKY
+Passed on 1" reading the 12th day of June, 2017.
+Approved on the 2°d reading the 19"h day of June, 2017.
+Published in the Mayfield Messenger on June 23, 2017.

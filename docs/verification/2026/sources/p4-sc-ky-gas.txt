@@ -1,0 +1,135 @@
+Title: Motor Fuels Tax
+URL: https://revenue.ky.gov/Business/Motor-Fuels-Tax/Pages/default.aspx
+Fetched: 2026-12-02
+SHA-256 of the original: 6f9727c0eb3059ca08206ccf54e4c29625e1a2008afddc86eb005b32d1b93b14
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Motor Fuels Tax
+
+- Click here to visit the Home page
+- Business
+- Motor Fuels Tax
+
+Main Content
+
+#### ​​​New Login Process
+
+The Kentucky Department of Revenue is changing our Motor Fuels​ login process to enhance security using multifactor authentication.
+
+Beginning March 7, 2026, you will log in to the Motor Fuels application using your MyTaxes account.
+
+Thank you for your cooperation during this system upgrade, which will help protect all user data and account information.
+
+If you need assistance with your sign in, please contact our Customer Contact Center at 502-764-5555.​
+
+If you need assistance with a return, please contact our business team at 502-564-3853 or send an email at the link located at the bottom of the page.​​
+
+If you have this webpage saved as a “Favorite” or “Bookmark” please update to our new site.
+
+Effective July 1, 2026, per gallon motor fuel tax rates for Kentucky are reduced to the following rates:
+
+· Gasoline: 25.0 cents
+
+· Liquefied petroleum: 25.0 cents
+
+· Special Fuels: 2​2.0 cents
+
+· Petroleum Environmental Assurance Fee: ​1.4 cents
+
+​Motor Fuels Taxes consist of taxes on gasoline, liquefied petroleum, and special fuels (all combustible gases and liquids capable of being used in motor vehicles, except gasoline and liquefied petroleum).
+
+Gasoline tax is levied on the average wholesale price per gallon as determined by KRS 138.228. The tax becomes a liability of the dealer when the gasoline is received or enters the dealer's sto​rage facility.
+
+Liquefied petroleum gas consists of any material which is composed predominately of any of the following hydrocarbons, or mixtures of them, whether in liquid or gaseous states: propane, propylene, butane (normal and isobutane), and butylene, and which is used to propel vehicles of any kind on public highways. The tax is levied when it is determined to have been used to propel motor vehicles on public highways.
+
+Special fuels tax including diesel fuel is levied on the dealer at the point of receipt of the fuels instead of the point of sale by the dealer.
+
+Unlike most taxes collected by DOR, motor fuels taxes are deposited in the Road Fund as directed by the Kentucky Constitution and are appropriated by the General Assembly for the construction and maintenance of Kentucky's roads.
+
+Motor Fuels tax laws are found in Chapter 138 of the Kentucky Revised Statutes. ​
+
+### Electronic Filing of Motor Fuels Tax Returns
+
+The Kentucky Department of Revenue (DOR) system can be accessed via the Motor F​u​el Electronic Tax Fili​ng Sys​tem.
+
+The system accepts (1) web entry and (2) ANSI X12-813 data map version 4030 file format for electronic filing of your Gasoline, Special Fuels, Liquefied Petroleum, Transporter, and Terminal Operator returns and/or reports. DOR has maintained the Federation of Tax Administrators' (FTA) Uniformity standards. However, the new system does not support the ASCII file format. Licensed dealers currently using the ASCII spreadsheet will have to use one of the two methods above to file returns. Information on the file format can be found in the KY 813 EDI Guide v001.
+
+Since we combined the four separate distributor reports into one printable report, dealers can amend returns for gasoline, special fuels, and liquefied petroleum tax on the same report for web created amendments. EDI uploads will create separate filings for gasoline and special fuels. But amendments for both can be submitted in one file. Files uploaded create certified retu​rns which ​will process overnight if amending prior periods.
+
+DOR will continue to provide updates as development progresses. DOR staff are available to provide further detail as required to assist in this transition. If you have any questions or concerns, please contact us by email at KRC.WEBResponseMotorFuels@ky.govor by phone at 502-564-3853.
+
+#### Registration
+
+- Registration for Licensing: To register you must complete forms 72A300 Tax Registration Application for Motor Fuel License and 72A301 Motor Fuels License Bond and Instructions​​. Upon approval of the application and other documentation required, you will be issued license(s) for the appropriate motor fuels taxes.
+- ​Registration for Online Filing: Complete the Motor Fuels Form 72A304 Electronic Filing Applicationand fax it to (502) 564-2906 to register for electronic filing. Each person authorized to use the Motor Fuels Electronic Filing System is issued a User ID and Password.​
+
+Motor Fuel Electronic​ Tax Filing Sy​ste​m​
+
+### Current​ Year Motor Fuels Forms
+
+Filter Results
+Search within
+
+- Forms
+
+### Tax Type
+
+Motor Fuels Tax
+
+### Tax Year
+
+Current
+
+Search
+Searching within
+
+No results found
+
+Relative Content
+
+#### ​Electronic Filing Guides
+
+- Motor Fuels Login Update Instructions - Creating MyTaxes Login​
+- Motor Fuels Login Upda​te Instructions – Current MyTaxes u​sers
+- Motor Fuels Login – using MyTaxes​
+- KY 813​ EDI Guide (11/20/​17)​
+- Reporting Kentucky Gallons in Inventory - Instructions (4/10/​23)​​
+
+Product Codes and Schedules
+
+- Kentucky Products Codes​
+- Kentucky Schedule & Transportation Codes
+
+#### Additional Resources
+
+- ​​FTA - (Federation of Tax Administrato​rs)​
+- IRS Termina​l Control Numbers (TCN)
+- International Fuel Tax Associati​on​
+- Licensed Motor Fuel Dealers, Transporters, Terminals​​ (11/06​/26)
+- Kentucky Motor Fuels Taxpayer User Guide (10/31/17)
+- Kentucky Motor Fuels E​DI FAQ (10/31/17)​
+
+#### Pay Motor Fuels Tax
+
+If you received a bill from the Department of Revenue, please use one of the following options to pay:
+
+Electronic payment: Choose to pay directly from your bank account or by credit card. Service provider fees may apply.
+
+Mail a check or money order made payable to "KY State Treasurer" to
+KY Department of Revenue
+Frankfort, KY 40619
+
+​
+​
+
+### Motor Fuels Tax
+
+- Phone(502) 564-3853
+- Address
+Kentucky Department of Revenue
+Motor Fuels Tax Section
+Station 63
+PO Box 1303
+​Frankfort, KY 40602-1303
+- EmailSend us a message

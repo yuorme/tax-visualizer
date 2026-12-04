@@ -1,0 +1,183 @@
+Title: p4-sc-ky-city-vanceburg
+URL: https://web.sos.ky.gov/occupationaltaxes/164-453.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: b5e1aa7d8dcce6f9c7482055d59d9f7a24ace5c41cc68ffe7d0610f9a06b80cd
+Publication date modified: 2012-12-12
+PDF pages: all 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+
+
+--- PDF page 2 of 4 ---
+
+
+
+--- PDF page 3 of 4 ---
+
+
+
+--- PDF page 4 of 4 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+CITY OF VANCEBURG
+CITY CLERK
+189 2nd St., Suite A
+Vanceburg, KY 41179
+Phone: 606/796-3044
+Fax: 606/796-6096
+BUSINESS:
+STREET ADDRESS:
+MAILING ADDRESS:
+CITY, STATE, ZIP CODE:
+TELEPHONE NUMBERS: Business:
+Fax:
+ACCOUNT NUMBER
+ANNUAL RECONCILIATION OF LICENSE FEE WITHHELD
+FOR THE YEAR ENDED
+To be filed by February 28th.
+MAKE CHECKS PAYABLE TO: CITY OF VANCEBURG
+189 2ND ST., SUITE A, VANCEBURG, KY 41179
+TOTAL PAYROLL
+SUBJECT PAYROLL
+LICENSE FEE PAID
+January
+February
+March
+or 1st Qt.
+April
+May
+June
+or 2nd Qtr.
+7.
+July
+9.
+August
+September or 3rd Qtr.
+10. October
+11. November
+12.
+December or 4th Qtr.
+13. TOTAL YEAR
+1%
+1%
+1%
+1%
+1%
+1%
+1%
+1%
+13%
+1%
+1%
+1%
+1%
+14. Actual License Fee withheld per W-2's (attach a copy of W-2 for each employee, 1099's & Form 1096)
+15. Enter the Larger of Line 13 or Line 14.
+16. Actual License Fee remitted for the year on Form "City of Vanceburg Employer's Retur of License Fee Withheld"
+17. Difference between lines 15 and 16 (if any, check applicable box below)
+Minor difference attributable to fractional variations only (no adjustment due).
+Difference Indicates insufficient total remittance for year. Payment attached.
+Difference indicates overpayment not attributable to fractional variations. Full explanation and claim for refund is attached.
+18. Number of Employees
+Signature:
+Title:
+Date: _
+FOR INTERNAL USE ONLY
+Reconciled By:
+Date:
+CITY OF VANCEBURG
+CITY CLERK
+189 2nd St., Suite A
+Vanceburg, KY 41179
+Phone: 606/796-3044
+Fax: 606/796-6096
+FOR YEAR ENDE
+CITY OF VANCEBURG
+NET PROFIT LICENSE FEE RETURN
+BUIC
+15th day of the fourth
+month following close
+of the year.
+Federal a da
+Socia
+ATTACH A COPY OF
+THE APPLICABLE
+FEDERAL RETURN
+OR SCHEDULE
+FED. SCH. C or E (1040)
+FED. 1041, 1065 OR 1120
+Please nole: Federal retum
+should include Cost of Goods
+Sold Schedule and/or
+Other Schedule
+ALL 1099 FORMS ISSUED
+MUST BE ATTACHED.
+Business Name
+Street Address
+City
+State
+Zip
+Phone
+Trade Name, if any
+Nature of Business
+1.
+Net Profit/Income per attached Federal Return
+2.
+Add: Items Not Deductible (Line 4, Schedule A on Back)
+Adjusted Net Profit (Line 1 plus Line 2)
+4.
+Vanceburg Percentage (From Schedule B on Back)
+5.
+Net Profit Subject to License Fee (line 3 muliplied by Line 4)
+6.
+License Fee Due (1% of Line 5)
+Annual Business License Fee
+8.
+9.
+10.
+11.
+12.
+Enter the larger of Line 6 or Line 7
+Total Estimated Payments (including annual
+business license fee) and Prior Credits
+Refund or Credit. If Line 9 is greater than Line 8, enter
+the difference. (Circle Refund or Credit)
+Balance Due. If Line 8 is greater than Line 9,
+enter the difference.
+Penalty (5% per month if filed after due date - minimum $25)
+13. Interest (12% per annum until paid)
+14.
+Total Amount Due (add Lines 11, 12 and 13)
+S
+I hereby certify that the statements made herein and in any supporting schedules are true, correct and complete to the best of my knowledge.
+Authorized Signature
+Title
+Date
+FOR INTERNAL USE ONLY
+Reconciled By:
+Date:
+SCHEDULE A
+ITEMS NOT DEDUCTIBLE
+Taxes based on income
+2.
+3.
+4.
+City of Vanceburg license fees
+Net operating-loss deduction
+Total not deductible
+SCHEDULE B
+COMPUTATION OF PERCENTAGE OF NET PROFITS SUBJECT TO LICENSE FEE
+ALLOCATION FACTOR
+(A) VANCEBURG
+FACTOR
+(B) TOTAL
+EVERYWHERE
+(C) VANCEBURG
+PERCENTAGE
+1. Gross Sales or Receipts
+.......

@@ -1,0 +1,89 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-TN",
+  "sources": {
+    "p4-sc-fhwa-vm2": {
+      "label": "FHWA Highway Statistics 2024 vm2",
+      "publisher": "Federal Highway Administration",
+      "url": "https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm2.cfm",
+      "vintage": "2024",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sc-fhwa-vm4": {
+      "label": "FHWA Highway Statistics 2024 vm4",
+      "publisher": "Federal Highway Administration",
+      "url": "https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm4.cfm",
+      "vintage": "2024",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sc-fhwa-drivers": {
+      "label": "FHWA Highway Statistics 2024 drivers",
+      "publisher": "Federal Highway Administration",
+      "url": "https://www.fhwa.dot.gov/policyinformation/statistics/2024/dl201.cfm",
+      "vintage": "2024",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-sc-fhwa-vm2",
+      "path": "../../../../docs/verification/2026/sources/p3a-fhwa-vm2-2024.txt",
+      "sha256": "570452f5b13794de398132b2d1f2bdebaeee002a50950b9942f27126f7a1cba1"
+    },
+    {
+      "source": "p4-sc-fhwa-vm4",
+      "path": "../../../../docs/verification/2026/sources/p3a-fhwa-vm4-2024.txt",
+      "sha256": "1c9453734940bc139cba35d650da0b10a8e5cf25814a0e8052abd5ff9b2d6b76"
+    },
+    {
+      "source": "p4-sc-fhwa-drivers",
+      "path": "../../../../docs/verification/2026/sources/p3a-fhwa-drivers-2024.txt",
+      "sha256": "b8704a67450667eaf24e06103abd16a92e1091305080ec0677702c745596a7f9"
+    }
+  ],
+  "vm2Source": "p4-sc-fhwa-vm2",
+  "vm4Source": "p4-sc-fhwa-vm4",
+  "driversSource": "p4-sc-fhwa-drivers",
+  "licensedDrivers": 5172916,
+  "roads": [
+    {
+      "id": "rural-interstate",
+      "millionVehicleMiles": 9838,
+      "carPercent": 54.89,
+      "lightTruckPercent": 16.31
+    },
+    {
+      "id": "rural-other-arterials",
+      "millionVehicleMiles": 10877,
+      "carPercent": 62.71,
+      "lightTruckPercent": 27.54
+    },
+    {
+      "id": "rural-other",
+      "millionVehicleMiles": 8932,
+      "carPercent": 61.45,
+      "lightTruckPercent": 33.68
+    },
+    {
+      "id": "urban-interstate",
+      "millionVehicleMiles": 16138,
+      "carPercent": 62.17,
+      "lightTruckPercent": 16.67
+    },
+    {
+      "id": "urban-other-arterials",
+      "millionVehicleMiles": 24519,
+      "carPercent": 72.84,
+      "lightTruckPercent": 21.23
+    },
+    {
+      "id": "urban-other",
+      "millionVehicleMiles": 8600,
+      "carPercent": 73.51,
+      "lightTruckPercent": 22.77
+    }
+  ]
+}
