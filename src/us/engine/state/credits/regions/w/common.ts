@@ -26,9 +26,6 @@ export function bandRate(p: Fields, key: string, income: number, fallback = 0): 
   const row = rows(p[key], key).find(r => income <= number(r, "through", "USD/year"));
   return row ? number(row, "rate", "fraction") : fallback;
 }
-export function people(input: CreditInput): number {
-  return input.filingUnit.adults.length + input.filingUnit.dependents.length;
-}
 export function grossWages(input: Pick<CreditInput, "workers">): number {
   return Math.round(input.workers.reduce((sum, w) => sum + roundProduct(w.grossAnnualWages, 100), 0) / 100);
 }

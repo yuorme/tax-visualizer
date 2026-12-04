@@ -1,0 +1,11 @@
+{
+  "caSingle": [
+    { "supported": false, "rentMonths": 12, "exemption": 158, "applied": 158, "renterApplied": 9, "yearly": -2667 },
+    { "supported": false, "rentMonths": 5, "exemption": 158, "applied": 158, "renterApplied": 0, "yearly": -2658 },
+    { "supported": true, "rentMonths": 12, "exemption": 649, "applied": 167, "renterApplied": 0, "yearly": -3060 }
+  ],
+  "nyJoint": [
+    { "supported": false, "household": 75, "earnedIncome": 1253 },
+    { "supported": true, "household": 90, "earnedIncome": 1238 }
+  ]
+}

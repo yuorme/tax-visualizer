@@ -70,7 +70,10 @@ export const newYorkCredits: CreditRegistry = {
           "Separate NY returns are outside the full-year same-jurisdiction pilot",
         );
       const row = upperRow(params, "joint-head-table", income);
-      const exemptions = input.filingUnit.adults.length + input.filingUnit.dependents.length;
+      const dependents = input.filingUnit.dependents.filter(
+        d => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible,
+      ).length;
+      const exemptions = input.filingUnit.adults.length + dependents;
       const credit = row
         ? number(row, "one-exemption", "USD/year") +
           (exemptions - 1) * number(row, "per-additional-exemption", "USD/year")
