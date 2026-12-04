@@ -131,6 +131,11 @@ incomeTax:
               vintage: "2026"
               basis: published
               estimated: false
+          additional-dependent-age-exclusive:
+            status: available
+            value: 6
+            unit: years
+            evidence: *a2
       - id: sc-special-needs-adoption-deduction
         program: sc-special-needs-adoption-deduction-v1
         stage: state-base

@@ -4552,3 +4552,31 @@ p4-sa-wv-wheeling:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p414-md-renter-application:
+  label: 2026 Maryland Renters' Tax Credit Application RTC-1 (2025 age, rent and income; Chart 2 limits)
+  publisher: Maryland Department of Assessments and Taxation
+  url: https://dat.maryland.gov/SDAT%20Forms/2026%20Renters%E2%80%99%20Tax%20Credit%20Application%20RTC-1%20Form.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-md-owner-statute:
+  label: Maryland Tax-Property §9-104 homeowners' property tax credit
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtp/9-104.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-md-renter-statute:
+  label: Maryland Tax-Property §9-102 renters' property tax relief
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtp/9-102.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p414-wv-heptc-law:
+  label: West Virginia Code §11-21-23 homestead excess property tax credit
+  publisher: West Virginia Legislature
+  url: https://code.wvlegislature.gov/11-21-23/
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
