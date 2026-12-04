@@ -247,6 +247,136 @@ The remaining directories in inventory order are `p6c` (17), `p6c-ar` (6), `p6c-
 accepted-deduction groups. These are counts for review, including computed boundaries to keep.
 The earlier inventory lists their files, IDs and P8a groups. [Deferred inventory][inventory].
 
+## Part 3 — West deductions and state schedules
+
+The next 43 IDs in the [inventory][inventory] cover 31 West base cases and 12 schedule cases. All 22 converted
+cases retain their complete expected blocks. Eight SALT cases retain their original fixtures. Thirteen cases
+required fractional entries for the discrepancy they tested. One additional OR election variant inherited
+a removed input. Two new payroll cases use whole-dollar reductions and assert the resulting federal wages.
+Paths below are relative to `tests/us/`.
+
+### West deductions
+
+Mortgage interest, cash gifts and medical expenses are annual household entries. Accepted after-tax premiums
+are the lesser of the entry and the worker's gross wages. These amounts and their sums are integral. Medical
+and charitable AGI floors, cash ceilings, home-value estimates and percentage-based local taxes can all produce
+cents. The West fixtures supply the resulting tax payments to the state worksheet. Where the table gives a
+home value, both P5 and the state receive the same bill from the production resolver using the pinned ACS rate.
+[West collector][west-rates] · [Resolver][resolver] · [Original worksheet derivations][west-worksheets].
+
+| Original ID in `p6a-w/golden.json` | Original cent inputs | Disposition and whole-dollar coverage |
+| --- | --- | --- |
+| `OR-tax-exclusion-fractional-election` | $2,910.75 interest, $1,000.60 tax | Converted. $2,000 interest and a $113,964 home give $910.7503 of property tax, so eligible lines total $2,911. The state tax payment stays on the excluded line. Federal-itemized and state-standard variants check both elections. |
+| `OR-category-lines-round-independently` | $2,000.60 interest, $909.60 bill | Converted. $1,000 interest, a $113,820 home ($909.5995 bill), and $1,000.60 local income tax give $1,000 + $910 + $1,001 = $2,911. The local payment is reachable at 1.0006% of $100,000 wages. Adding raw eligible amounts first gives $2,910. |
+| `OR-medical-lines-round-independently` | $10,410.60 medical | Converted to $10,411. At $100,006 wages the 7.5% floor rounds from $7,500.45 to $7,500, leaving $2,911. |
+| `OR-medical-rounded-floor-standard-equality`, `OR-medical-rounded-floor-itemized-equality` | $10,411.40 medical in each | Converted to $10,411 in both. The floor on $100,007 is $7,500.525 → $7,501. Both elections still give $2,910. |
+| `HI-medical-rounded-floor-standard` | $15,500.40 medical | Converted to $15,500. The $7,501 rounded floor leaves $7,999, one dollar below standard. The corresponding rejection in `base.test.ts` uses the same whole-dollar expense. |
+| `HI-medical-lines-round-independently` | $15,500.60 medical | Converted to $15,501. At $100,006 the floor rounds down to $7,500, giving $8,001 itemized. |
+| `OR-charity-rounded-gift-standard`, `OR-charity-rounded-gift-itemized` | $3,410.60 gift in each | Removed. The $3,411 controls `OR-charity-rounded-floor-standard` and `OR-charity-rounded-floor-itemized` already test both results, including the $500.50 floor → $501. |
+| `HI-charity-rounded-gift-itemized`, `HI-charity-rounded-gift-standard` | $8,500.60 gift in each | Converted to `HI-charity-floor-equality-itemized` and `HI-charity-floor-equality-standard` at $8,501. Subtracting the $501 floor gives $8,000, making itemization eligible at equality. The standard path retains its $1,000 gift allowance. |
+| `OR-section68-fractional-category-lines` | $3,076.60 interest, $750.60 payment | Converted. $2,000 interest plus a $134,717 home ($1,076.5992 bill) retains fractional eligible and excluded lines. The $3,828 total less the $207 reduction gives $3,621. The three-place ratio removes $710 and leaves $2,911. |
+| `AZ-itemized-category-lines-round-independently` | $2,000.40 interest, $909.40 bill, $500.40 medical | Converted. $1,000 interest, $500 medical, a $209,017 home ($909.4003 bill) and $1,000.40 elected sales tax give $3,409. Sales tax of $1,000.40 can arise from $20,008 spending at 5%. Rounding the combined payments instead gives $3,410. |
+| `CO-signed-start-imports-rounded-federal-lines` | $100,100.60 wages, $500.40 gift | Converted. $100,101 wages less $16,100 interest and the bill on a $95,101 home ($500.79995) give $83,500.20005 → $83,500. The positive-line test below retains the exact tie. |
+| `ID-health-worksheet-rounds-separate-entries-itemized` | $10,000.60 premium, $4,999.60 medical | Removed. Separate rounded expenses summed to $15,001 while the rounded aggregate was $15,000. With whole entries both sums agree. `ID-premium-allocation-5000` checks the $2,500 itemized health subtraction and $7,500 deduction. `ID-schedule-a-medical-rounded-floor` checks the calculated floor. |
+| `ID-health-worksheet-rounds-separate-entries-standard` | $10,000.60 premium, $4,999.60 medical | Converted to `ID-standard-premium-and-medical-floor`. $10,001 + $5,000 − round($7,500.45) = $7,501. Standard still subtracts all $10,001 of accepted premiums. |
+| `CO-signed-loss-rounds-net-reconstruction` | $10,000.40 wages, $500.60 gift | Converted to `CO-signed-standard-loss-with-gift`. $10,000 − $16,100 − $500 = −$6,600. The neighboring itemized cases retain fractional loss reconstruction. |
+| `CO-half-dollar-loss-before-state-tax-addback` | $21,500.50 interest | Converted. $19,500 interest, $9,000 tax and the bill on a $379,892 home ($2,000.50362) give a federal deduction of $30,500.50 to cents. Against $30,000 wages the loss rounds to $501. |
+| `CO-half-dollar-loss-from-fractional-wages-and-deduction` | $32,767.06 wages, $24,267.56 interest | Converted to `CO-owner-estimate-rounds-to-half-dollar-loss`. $32,767 wages, $22,267 interest, $9,000 tax and a $379,891 home give a raw loss of $500.49836. Rounding the federal deduction to cents first gives $500.50 → $501. Both home cases retain the $9,000 addback and $8,499 taxable. |
+| `OR-code-363-below-half-dollar` | $999.49 gift | Converted to `OR-code-363-last-dollar-below-cap` at $999. The gift itself is the binding entry. |
+| `OR-code-363-whole-dollar-agi-ceiling` | $1,000.80 wages | Converted to $1,001. The $1,500 gift is limited by 60% × $1,001 = $600.60 → $601, leaving $400 of AGI. |
+| `OR-code-363-separate-federal-subtraction` | $999.50 gift, $8,000.50 federal subtraction | Converted to $1,000 and $8,001. The Oregon federal-subtraction calculator rounds the capped net liability before passing it to the base. Code 363 and the separate line 10 subtraction still give $88,089 taxable. |
+
+The $3,410.60 inherited gift in `p6a-w/oregon-election-variants.json`,
+`OR-charity-rounded-gift-itemized-federal-itemized`, had the same calculation and expectations as
+`OR-charity-rounded-floor-itemized-federal-itemized` at $3,411. The duplicate was removed. In
+`p6a-w/oregon-charity-golden.json`, `OR-kids-code-363-half-dollar` became `OR-kids-code-363-500-gift`.
+A $500 gift replaces $499.50. Line 15 is $29,750 − $500 = $29,250 and the Kids Credit remains
+$1,050 × (1 − $2,000 / $5,000) = $630. [Oregon calculations](p6a-w.md#oregon-code-363-and-the-kids-credit-498).
+
+The eight retained cases in `p6a-w/golden.json` exercise computed payments. ID's
+`ID-salt-rounded-payment-below-ceiling`, `ID-salt-rounded-payment-above-ceiling` and
+`ID-salt-both-payment-lines-round-independently` compare separately rounded lines to $40,400 before the SALT
+phase-down. CO and MT's `CO-addback-imports-rounded-worksheet-lines` and `MT-addback-imports-rounded-worksheet-lines`
+import $20,000.80 of federal SALT as $20,001 and the property share as $10,000. For NM,
+`NM-salt-ratio-uses-rounded-payment-lines` and `NM-salt-ratio-exact-midpoint-rounds-up` preserve exact
+four-place ratio ties after the payments round. `NM-salt-imported-entry-rounds-before-allocation` imports
+$2,000.50 as $2,001 before allocating half. Home value times the effective rate and spending or gross wages
+times a tax rate supply fractional payments. The listed West households are owners with one filer. There is
+no rent-month, assessment-share or spouse apportionment in these lines. [SALT calculations][west-salt].
+
+In `p6a-w/base.test.ts`, the Colorado loss test formerly used $32,767.06 wages and $24,267.55/.56/.57 interest.
+It now uses $1,000 gifts with wages of $32,702/$32,700/$32,698 and interest of $23,366/$23,364/$23,362.
+The 0.5% charitable floors are $163.51/$163.50/$163.49. With $9,000 tax paid the losses are exactly
+$500.49/$500.50/$500.51, retaining both sides and the exact half. The positive control uses $100,020 wages,
+$15,000 interest and $10,000 medical. The $7,501.50 medical floor leaves $82,521.50 taxable → $82,522.
+Rounding the deduction first would give $82,521. [Colorado line 1](p6a-w.md#colorado-federal-starting-entry).
+
+### Schedule and payroll boundaries
+
+AR's wage-only base rounds the AGI columns, mortgage, property bill, gifts and medical allowance before
+they reach taxable income. The split rounds the first spouse's share of the deduction and assigns the remainder
+to the other spouse. Even when a bill or medical percentage yields cents, the schedule receives whole dollars.
+The official regular brackets still compute tax to cents and the adjustment table still supplies its fixed tax
+and recapture. [AR3 allocation][ar] · [2026 AR1000ES, pages 2–3](https://www.dfa.arkansas.gov/wp-content/uploads/2026_Final_AR1000ES_2.pdf#page=2).
+
+| File in `p6b/` | Original ID | Original taxable input | Disposition and whole-dollar coverage |
+| --- | --- | ---: | --- |
+| `round2-golden.json` | `ar-first-published-band-94800.99` | $94,800.99 | Removed. `ar-first-published-band-94800` already checks the same $3,136 fixed tax with −$290 recapture. `ar-adjustment-94801` enters the next row. |
+| `round2-golden.json` | `ar-last-published-band` | $97,600.99 | Converted to $97,600. The last published fixed tax stays $3,519 with −$10 recapture. |
+| `round3-golden.json` | `ar-raw-income-before-adjustment` | $94,700.99 | Removed. `ar-adjustment-94700` checks $2,591 + ($94,700 − $80,000.99) × 3.7% → $3,134.86. The next dollar enters the fixed-tax row. |
+| `round4-golden.json` | `ar-raw-before-published-regular-start` | $69,999.99 | Converted to `ar-last-dollar-before-published-regular-start` at $69,999. The provisional $69,950 midpoint still gives $2,221. `ar-published-lower-regular-start` checks the transition. |
+| `round4-golden.json` | `ar-published-lower-regular-last-cent` | $80,000.99 | Removed. The former $2,591.04 was calculated at the fractional upper endpoint. `ar-published-before-80001` and `ar-published-upper-regular-start` check $2,591.00 on either side at $80,000/$80,001 using the two published formulas. |
+
+The matching direct tests use the same whole-dollar controls. `review-round2.test.ts` drops the duplicate
+$94,800.99 row. In `review-round3.test.ts` and `review-round4.test.ts`, $94,700 and the original
+`ar-adjustment-94700` expectation replace the $94,700.99 calculation. Round 4 also drops the $80,000.99
+row and tests the missing upper regular row at $94,700. Its transition audit replaces the .99 entries at
+$5,599, $11,199, $15,999, $26,399, $29,999, $39,999, $49,999, $59,999, $69,999, $97,600 and $99,999
+with the last whole dollar in each band. Those eleven retain the same tax.
+
+For `p6b/payroll-filing-golden.json`, federal W-2 wages are gross less accepted Section 125 premiums and
+traditional deferrals. The wage cap, retirement limits and catch-up limits all compare integer dollar amounts.
+NJ includes Section 125 in state gross income and excludes traditional deferrals. VA uses federal wage income.
+Every old row asserted a fractional federal W-2 total, so all seven were removed. Whole-dollar threshold goldens
+already check the last exempt and first taxable dollar, including their schedule taxes in both passes.
+[Accepted payroll amounts][payroll] · [Schedule controls](../../../../tests/us/p6b/filing-threshold-golden.json).
+
+| Original IDs | Original wage(s) | Original reduction(s), in ID order | Surviving coverage |
+| --- | --- | --- | --- |
+| `nj-below`, `nj-tie`, `nj-above` | $16,384.01 | $6,383.52 / $6,383.51 / $6,383.50 | `nj-single-threshold-at` and `nj-single-threshold-above` check $10,000/$10,001. |
+| `va-below`, `va-tie`, `va-above` | $16,384.01 | $4,434.52 / $4,434.51 / $4,434.50 | `va-single-threshold-below` and `va-premium-at-filing-threshold` check $11,949/$11,950. |
+| `nj-joint-tie` | $10,000.01 / $16,819.98 | $1,000.10 / $5,819.39 | `nj-joint-deferrals-first-taxable-dollar` and `nj-married-filing-jointly-threshold-at` check both sides of $20,000. |
+
+The two new payroll fixtures keep a nonzero reduction on the path from federal wages through the state
+schedule. NJ wages of $10,000/$16,820 less $1,000/$5,819 give $20,001 joint income. After two $1,000 exemptions,
+$18,001 × 1.4% = $252.014. In VA, $16,384 less a $4,434 premium gives $11,950. The $8,750 standard deduction and
+$930 exemption leave $2,270. The 2% schedule tax rounds from $45.40 to $45. Both cases assert the upstream wages,
+state subtractions, filing flag, state income, taxable income and tax in both passes.
+
+### Part 3 mutation checks
+
+Each of the 38 independent changes below produced an assertion failure in a surviving test.
+All source mutations ran in temporary copies. IDs refer to the fixtures above unless stated otherwise.
+
+| Rule | Mutations | Tests that failed |
+| --- | ---: | --- |
+| OR itemized taxes and medical | 4 | Retaining excluded taxes or rounding the combined local and property lines failed the federal-itemized exclusion and category variants. Rounding the medical floor down or up failed itemized equality and the $2,911 medical case respectively. |
+| HI medical and charitable elections | 4 | Rounding the medical floor down admitted a rejected election. Rounding it up failed the $8,001 case. Truncating the shared charitable floor failed OR and HI itemized cases. Rejecting equality failed the HI $8,000 control. |
+| OR section 68 and separate subtractions | 5 | Truncating the removal ratio failed the federal-itemized medical variant. Truncating the section 68 reduction failed the fractional-category case. Truncating the code 363 ceiling, omitting the gift, or omitting the federal subtraction failed the $601, Kids Credit and separate-subtraction controls respectively. |
+| OR federal subtraction before transfer to the base | 2 | Rounding the capped federal liability down or up failed the surviving P6d cases `or-final-round-up` ($1,234.50 → $1,235) and `or-final-round-down` ($1,234.49 → $1,234) respectively. |
+| AZ and ID itemized lines | 5 | Combining AZ payments before rounding failed the $3,409 case. Truncating ID property, retaining unrounded elected tax, rounding the medical floor upward, or subtracting the full itemized premium failed the ID ceiling, separate-payment, medical-floor and premium-allocation controls respectively. |
+| CO signed income and CO/MT addbacks | 6 | Rounding positive operands separately or rounding positive income upward failed the direct midpoint and the $83,500 golden. Rounding a signed negative or omitting cent normalization failed the loss triplet and owner-estimate case. Zeroing the standard loss failed the gift case. Truncating imported SALT failed both states' addback cases. |
+| NM ratio and imported SALT | 3 | Truncating elected tax, rounding exact midpoints down, or truncating the imported federal amount failed the three NM cases respectively. |
+| NJ and VA filing and payroll | 4 | Flipping threshold equality failed NJ single and VA single. Omitting the NJ deferral or VA Section 125 treatment failed the new payroll goldens. |
+| AR regular brackets, provisional midpoint and adjustment rows | 5 | Moving the regular start, advancing the midpoint by a dollar, rounding regular tax to dollars, or dropping the first or last whole adjustment dollar failed the $70,000, $69,999, $94,700, $94,701 and $97,600 controls respectively. |
+
+### Deferred to part 4
+
+In inventory order, 99 named cases remain across `p6c` (17), `p6c-ar` (6), `p6c-mw` (8), `p6c-ne` (28),
+`p6c-sa` (14), `p6c-sc` (6), `p6c-w` (12), `p6d` (5) and `p7` (3). The remaining `p8a/golden.json`
+groups cover California and Alaska spending, California subtracted income, component cases, direct wage cutoffs,
+Alaska rounded gross and weighted IRS accepted deductions. [File and case inventory][inventory].
+
 [inventory]: https://github.com/yuorme/tax-visualizer/pull/536
 [decision]: https://github.com/yuorme/tax-visualizer/issues/509
 [cleanup]: https://github.com/yuorme/tax-visualizer/issues/510
@@ -256,6 +386,8 @@ The earlier inventory lists their files, IDs and P8a groups. [Deferred inventory
 [resolver]: ../../../../src/us/engine/defaults/resolve.ts#L256-L272
 [mw-rates]: https://github.com/yuorme/tax-visualizer/tree/7e6fc99f451811a43a971f822c390856815755e0/data/us/2026/midwest
 [west-rates]: https://github.com/yuorme/tax-visualizer/tree/bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4/data/us/2026/west
+[west-worksheets]: p6a-w.md#round-5-fixes-and-verification
+[west-salt]: p6a-w.md#round-6-ratio-arithmetic-federal-import-and-regression-coverage
 [elections]: ../../../../tests/us/p8b/core-elections.json
 [md]: ../../../../src/us/engine/state/credits/regions/sa/maryland.ts
 [mi]: ../../../../src/us/engine/state/credits/regions/mw/housing.ts

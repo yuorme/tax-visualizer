@@ -14,9 +14,9 @@
     "kidsCredit": 735
   },
   {
-    "id": "OR-kids-code-363-half-dollar",
+    "id": "OR-kids-code-363-500-gift",
     "wages": [29750],
-    "gifts": 499.5,
+    "gifts": 500,
     "expected": [{ "subtractions": 500, "adjustedGrossIncome": 29250, "deduction": 2910, "taxableIncome": 26340 }],
     "kidsCredit": 630
   },

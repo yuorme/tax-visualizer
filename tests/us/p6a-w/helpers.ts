@@ -4,6 +4,7 @@ import { parseScenario } from "../../../src/us/contracts/household.ts";
 import type { FederalElection, StateBaseInput, StateElection, StateTaxBase } from "../../../src/us/contracts/stages.ts";
 import type { Covered, FilingStatus, Jurisdiction, ResolvedInput } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
+import { resolveJurisdictionInputs } from "../../../src/us/engine/defaults/resolve.ts";
 import {
   calculateFederal,
   calculateFederalProvisional,
@@ -33,6 +34,7 @@ export interface GoldenCase {
   stateElection?: StateElection;
   federalElection?: FederalElection;
   ownerTax?: number;
+  homeValue?: number;
   mortgage?: number;
   gifts?: number;
   medical?: number;
@@ -57,6 +59,7 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
     employment: "ordinary-covered-private-sector",
     tenure: "owner",
     household: {
+      homeValue: c.homeValue,
       annualMortgageInterest: c.mortgage ?? 0,
       annualCharitableGifts: c.gifts ?? 0,
       annualUnreimbursedMedical: c.medical ?? 0,
@@ -127,7 +130,7 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
       housingSubsidyStatus: "unknown" as const,
       premiumPayer: { workerId: "adult-0", origin: "User-entered" as const },
       annualTaxableSpending: entry(0),
-      homeValue: { ...entry(0), unit: "USD" as const },
+      homeValue: { ...entry(c.homeValue ?? 0), unit: "USD" as const },
       monthlyQualifyingRent: { ...entry(0), unit: "USD/month" as const },
       qualifyingRentMonths: { ...entry(0), unit: "months" as const },
       rentBasis: "actual-qualifying-rent" as const,
@@ -148,6 +151,31 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
       annualQualifyingRent: entry(0),
     },
   };
+  if (c.homeValue !== undefined) {
+    // ACS 2025 aggregate owner taxes / aggregate owner value, West collector bcc261f7.
+    const rates: Partial<Record<Jurisdiction, number>> = {
+      "US-AZ": 4580250300 / 1052726931600,
+      "US-CO": 5961991100 / 1132171268000,
+      "US-OR": 4950964800 / 619524101000,
+    };
+    const rate = rates[c.jurisdiction];
+    assert.ok(rate && c.ownerTax === undefined, "Estimated bills require a pinned rate and no bill override");
+    common.data.housing.ownerEffectiveRate = {
+      status: "available",
+      unit: "fraction",
+      value: rate,
+      evidence: {
+        sources: [`p4-w-acs-${c.jurisdiction.slice(3).toLowerCase()}`],
+        vintage: "2025",
+        basis: "derived",
+        estimated: true,
+        derivation: "ACS B25090_001E divided by B25082_001E.",
+      },
+    };
+    const bill = resolveJurisdictionInputs({ scenario, ...common }).annualOwnerTax;
+    common.jurisdictionInputs.annualOwnerTax = bill;
+    federalInput.candidate.deductibleRealPropertyTax = bill;
+  }
   return c.preliminary
     ? {
         ...common,
