@@ -34,6 +34,7 @@ function shellCommands(input) {
     if (!raw) return []; // Unsupported syntax or an unterminated quote.
     i += raw.length;
     if (!redirect) {
+      if (!args.length && /^(?:\{|if|for|while|until|case)$/.test(raw)) return [];
       args.push(
         raw.replace(
           /'([^']*)'|"((?:\\[\s\S]|[^"\\])*)"|\\([\s\S])/g,
@@ -50,6 +51,26 @@ function shellCommands(input) {
   return redirect || needsCommand ? [] : [...commands, args];
 }
 
+function matchesCodexExec(input) {
+  if (typeof input !== "string" || !input.trim()) return false;
+  const commands = shellCommands(input);
+  if (commands.length) return commands.some(isCodexExec);
+
+  // Outside the simple-command grammar, look for a literal launch in unquoted, uncommented text.
+  const masked = input.replace(/\\[\s\S]|'[^']*(?:'|$)|"(?:\\[\s\S]|[^"\\])*(?:"|$)|(?<![^\s;&|()<>])#[^\n]*/g, "\0");
+  return /\bcodex\s+(?:exec|e)(?=$|[\s;&|()<>])/.test(masked);
+}
+
+// Options with a separate operand. Attached values and flags occupy a single word.
+const launcherOptions = new Map([
+  ["timeout", ["-s", "--signal", "-k", "--kill-after"]],
+  ["nice", ["-n", "--adjustment"]],
+  ["time", ["-o", "--output", "-f", "--format"]],
+  ["caffeinate", ["-t", "-w"]],
+  ["npx", ["-p", "--package", "-c", "--call", "--cache", "--registry", "--userconfig"]],
+  ["sudo", ["-u", "--user", "-g", "--group", "-D", "--chdir", "-R", "--chroot", "-h", "--host", "-p", "--prompt"]],
+]);
+
 function isCodexExec(args) {
   let i = 0;
   while (i < args.length) {
@@ -57,7 +78,21 @@ function isCodexExec(args) {
     if (/^[A-Za-z_][A-Za-z_0-9]*=/.test(name)) continue;
     const executable = basename(name);
     if (executable === "codex") break;
-    if (executable === "fnm") {
+    if (executable === "bash" || executable === "sh") {
+      while (/^-[a-zA-Z]+$/.test(args[i])) {
+        if (args[i++].includes("c")) return matchesCodexExec(args[i]);
+      }
+      return false;
+    }
+    const options = launcherOptions.get(executable);
+    if (options) {
+      while (args[i]?.startsWith("-")) {
+        const option = args[i++];
+        if (option === "--") break;
+        if (options.includes(option)) i++;
+      }
+      if (executable === "timeout") i++; // Duration precedes the command.
+    } else if (executable === "fnm") {
       if (args[i++] !== "exec") return false;
       if (args[i] === "--using") i += 2;
       else if (args[i]?.startsWith("--using=")) i++;
@@ -94,9 +129,7 @@ const window = claudeLimits().five_hour;
 if (window) {
   const agent = event?.tool_name === "Agent" && window.used_percentage >= 85;
   const codex =
-    event?.tool_name === "Bash" &&
-    window.used_percentage >= 100 &&
-    shellCommands(event.tool_input?.command).some(isCodexExec);
+    event?.tool_name === "Bash" && window.used_percentage >= 100 && matchesCodexExec(event.tool_input?.command);
   if (agent || codex) {
     const reset = new Date(window.resets_at * 1000).toISOString();
     console.log(
