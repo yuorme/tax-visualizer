@@ -1,12 +1,7 @@
 {
   "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
   "branch": "feat/417-us-data-south-atlantic",
-  "jurisdictions": [
-    "DE",
-    "FL",
-    "GA",
-    "NC"
-  ],
+  "jurisdictions": ["DE", "FL", "GA", "NC"],
   "files": [
     {
       "path": "data/us/2026/south-atlantic/DE.yaml",

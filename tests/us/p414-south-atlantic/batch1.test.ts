@@ -1,0 +1,322 @@
+// South Atlantic batch 1 (DE, FL, GA, NC): imported collector columns, hand-calculated households, probes and
+// references. Expectations come from docs/verification/2026/us/p414-south-atlantic.md, never from an engine capture.
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
+import { pilotAmount, pilotColumn, pilotFields, pilotPrograms } from "../p4-fed/pilot-parameters.ts";
+import references from "../p4-sa/reference-values.json" with { type: "json" };
+import {
+  child,
+  complete,
+  household,
+  moved,
+  near,
+  type PacketKind,
+  registerHouseholdTests,
+  year,
+} from "../p414-south-central/production.ts";
+import golden from "./golden-batch1.json" with { type: "json" };
+import imports from "./imports-batch1.json" with { type: "json" };
+
+const root = path.resolve(import.meta.dirname, "../../..");
+const label = "South Atlantic batch 1";
+type Status = UsScenario["filingUnit"]["filingStatus"];
+type Code = "DE" | "FL" | "GA" | "NC";
+
+// The South Atlantic collector keeps its publisher packets in p4-sa/inputs/derive, named by derive script.
+const packetNames: Record<PacketKind, string> = {
+  housing: "housing",
+  driving: "driving",
+  spending: "irs-spending",
+  local: "local-income",
+};
+function packetFile(code: string, kind: PacketKind) {
+  const file = fileURLToPath(new URL(`../p4-sa/inputs/derive/${code}-${packetNames[kind]}.json`, import.meta.url));
+  return fs.existsSync(file) ? file : undefined;
+}
+
+test(`${label} files match collector commit e5c15f6 byte for byte, except reviewed changes`, () => {
+  assert.equal(imports.commit, "e5c15f62c23d13b2a32b29edd7386f59c5392011");
+  assert.equal(imports.files.length, 103);
+  const changed: string[] = [];
+  for (const file of imports.files) {
+    const bytes = fs.readFileSync(path.join(root, file.path));
+    const expected = "productionSha256" in file ? file.productionSha256 : file.sha256;
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), expected, file.path);
+    if ("change" in file) changed.push(file.path);
+  }
+  assert.deepEqual(
+    changed,
+    imports.jurisdictions.map(code => `data/us/2026/south-atlantic/${code}.yaml`),
+  );
+  for (const code of imports.jurisdictions) assert.ok(year.jurisdictions.some(j => j.jurisdiction === `US-${code}`));
+});
+
+for (const code of ["DE", "FL", "GA", "NC"] as const)
+  registerHouseholdTests(`US-${code}`, golden[code], label, packetFile);
+
+test(`${label} DE local-income packet reproduces the Wilmington default`, () => {
+  assert.ok(packetFile("DE", "local"));
+  for (const code of ["FL", "GA", "NC"]) assert.equal(packetFile(code, "local"), undefined, code);
+  assert.equal(pilotColumn("DE").localIncome.status, "available");
+});
+
+// Known engine gap, kept visible: Delaware lets federal joint filers with dependents file combined separate
+// (PIT-RES filing status 4), but the engine offers that candidate only to childless couples. The engine's joint
+// answer is pinned so a fix fails this test and is then re-pinned to the hand-calculated separate result.
+test(`${label} DE renting family: engine still files jointly (combined-separate gap)`, () => {
+  const gap = golden.gaps["DE tx-renting-family"];
+  const de = complete(moved("tx-renting-family", "US-DE"));
+  const joint = gap.engineJoint;
+  assert.deepEqual(
+    de.income.stateReturn.bases.map(base => base.taxableIncome),
+    joint.stateTaxable,
+  );
+  near(de.tax("state-income"), joint.lines["state-income"], "joint state income tax");
+  near(de.bar.tax.netYearlyTax, joint.netYearlyTax, "joint yearly tax");
+  // The separate return the household is entitled to is cheaper by the hand-calculated difference.
+  assert.deepEqual(gap.expected.stateTaxable, [51750, 36750]);
+  assert.equal(joint.lines["state-income"] - gap.expected.lines["state-income"], 683);
+  near(joint.netYearlyTax - gap.expected.netYearlyTax, 683, "yearly overstatement");
+});
+
+interface Probe {
+  home: Code;
+  name: string;
+  status?: string;
+  wages: number[];
+  age?: number;
+  children?: number[];
+  owner?: { annualMortgageInterest: number; homeValue: number; annualPropertyBill: number };
+  taxable: number[];
+  schedule: number[];
+  credits: number;
+  state: number;
+  payroll?: number;
+  jointTax?: number;
+  federalEitc?: number;
+}
+
+function scenario(spec: Probe) {
+  const { owner } = spec;
+  const built = household(`US-${spec.home}`, {
+    status: spec.status as Status | undefined,
+    wages: spec.wages,
+    dependents: (spec.children ?? []).map(age => child(age)),
+    tenure: owner ? "owner" : "renter",
+    entries: owner ? { annualMortgageInterest: owner.annualMortgageInterest, homeValue: owner.homeValue } : undefined,
+    overrides: owner ? { annualPropertyBill: owner.annualPropertyBill } : undefined,
+  });
+  if (spec.age === undefined) return built;
+  const copy = structuredClone(built);
+  copy.filingUnit.adults[0].age = spec.age;
+  return parseScenario(copy);
+}
+
+const scheduleLine: Record<Code, string> = {
+  DE: "de-resident-schedule",
+  FL: "fl-verified-zero-wage-tax",
+  GA: "ga-flat-wage-tax",
+  NC: "nc-flat-wage-tax",
+};
+const payrollLine: Record<Code, string> = {
+  DE: "de-full-coverage-state-plan",
+  FL: "fl-employee-program-default",
+  GA: "ga-employee-program-default",
+  NC: "nc-employee-program-default",
+};
+
+for (const expected of golden.probes as Probe[]) {
+  test(`${label} ${expected.home} probe: ${expected.name}`, () => {
+    const result = complete(scenario(expected));
+    const { bases } = result.income.stateReturn;
+    assert.deepEqual(
+      bases.map(base => base.taxableIncome),
+      expected.taxable,
+    );
+    for (const base of bases) assert.equal(base.federalTaxSubtraction, 0);
+    if (expected.home !== "FL") {
+      assert.deepEqual(
+        result.income.stateTaxes.map(tax => tax.returnLines[scheduleLine[expected.home]]),
+        expected.schedule,
+      );
+    }
+    if (expected.jointTax !== undefined) {
+      for (const base of bases) assert.equal(base.filingStatus, "married-filing-separately");
+      assert.ok(expected.state < expected.jointTax);
+    }
+    if (expected.federalEitc !== undefined)
+      near(result.income.federal.earnedIncomeCredit, expected.federalEitc, "federal EITC");
+    near(result.tax("state-income"), expected.state, "state income tax");
+    near(
+      result.tax(payrollLine[expected.home]),
+      expected.payroll ??
+        (expected.home === "DE"
+          ? 0.004 *
+            Math.min(
+              184500,
+              expected.wages.reduce((a, b) => a + b, 0),
+            )
+          : 0),
+      "state payroll",
+    );
+    // No federal income tax deduction in these states, so the yearly total is FICA, federal and state tax, the
+    // state payroll line, the default Wilmington share in Delaware and any entered property bill.
+    const others = result.bar.tax.lines
+      .filter(line => !["federal-income", "state-income", "sales", "property"].includes(line.id))
+      .reduce((sum, line) => sum + (line.amount ?? Number.NaN), 0);
+    const city =
+      expected.home === "DE"
+        ? (references.DE.wilmingtonEffectivePercentOfGross / 100) * expected.wages.reduce((a, b) => a + b, 0)
+        : 0;
+    near(result.tax("city-income"), city, "city income tax");
+    near(
+      result.bar.tax.netYearlyTax,
+      others +
+        (result.tax("federal-income") ?? Number.NaN) +
+        expected.state +
+        (expected.owner?.annualPropertyBill ?? 0),
+      "yearly tax",
+    );
+  });
+}
+
+// Published references, transcribed from the extracts and checked against the data, never the engine.
+const bracketRows = (code: Code) => {
+  const [program] = pilotPrograms(pilotColumn(code).incomeTax.schedule);
+  return (program.params.brackets as Parameters<typeof pilotFields>[0][])
+    .map(pilotFields)
+    .map(row => [pilotAmount(row.from), pilotAmount(row.rate)]);
+};
+const baseParams = (code: Code) => pilotPrograms(pilotColumn(code).incomeTax.base)[0].params;
+const creditParams = (code: Code, id: string) => {
+  const found = pilotPrograms(pilotColumn(code).incomeTax.credits).find(program => program.id === id);
+  assert.ok(found, `${code} ${id}`);
+  return found.params;
+};
+const byStatus = (value: unknown) =>
+  Object.fromEntries(
+    Object.entries(pilotFields(value as Parameters<typeof pilotFields>[0])).map(([status, amount]) => [
+      status,
+      pilotAmount(amount),
+    ]),
+  );
+
+test("US 2026: South Atlantic batch 1 published top rates and transcribed schedules", () => {
+  for (const code of ["DE", "FL", "GA", "NC"] as const) {
+    const reference = references[code];
+    for (const source of reference.sources) assert.ok(year.sources[source], `${code} ${source}`);
+    assert.deepEqual(bracketRows(code), reference.schedule, code);
+    assert.equal(Math.max(...reference.schedule.map(([, rate]) => rate)), reference.topWageRatePercent, code);
+  }
+});
+
+test("US 2026: Delaware DOR worked examples and the $60,000 table boundary", () => {
+  const rows = bracketRows("DE");
+  const exact = (income: number) =>
+    rows.reduce(
+      (tax, [from, rate], i) => tax + (Math.max(0, Math.min(income, rows[i + 1]?.[0] ?? Infinity) - from) * rate) / 100,
+      0,
+    );
+  const [program] = pilotPrograms(pilotColumn("DE").incomeTax.schedule);
+  const below = pilotAmount(program.params["table-below"]);
+  const bin = pilotAmount(program.params["table-bin"]);
+  const tax = (income: number) => {
+    if (income < below) return Math.floor(exact(Math.floor(income / bin) * bin + bin / 2) + 0.5);
+    return Math.floor(exact(below) + Math.round((exact(income) - exact(below)) * 100) / 100 + 0.5);
+  };
+  const reference = references.DE;
+  assert.equal(exact(below), reference.baseAtTableBoundary);
+  for (const example of reference.workedExamples)
+    assert.equal(tax(example.taxableIncome), example.tax, `${example.taxableIncome}`);
+  assert.equal(tax(below), reference.tableBoundaryTax);
+  assert.deepEqual(byStatus(baseParams("DE")["standard-deduction"]), reference.standardDeductions);
+  const personal = creditParams("DE", "de-personal-credit");
+  assert.equal(pilotAmount(personal["per-person"]), reference.personalCredit);
+  assert.equal(pilotAmount(personal["additional-age-credit"]), reference.personalCredit);
+  assert.equal(pilotAmount(personal["additional-age-minimum"]), reference.additionalCreditAge);
+  const eitc = creditParams("DE", "de-eitc-election");
+  assert.equal(pilotAmount(eitc["nonrefundable-federal-percent"]), reference.eitcNonrefundablePercent);
+  assert.equal(pilotAmount(eitc["refundable-federal-percent"]), reference.eitcRefundablePercent);
+});
+
+test("US 2026: Delaware paid leave, Wilmington share and default inputs", () => {
+  const reference = references.DE;
+  const [plan] = pilotPrograms(pilotColumn("DE").employeePayroll);
+  const total = reference.paidLeave.employerTotalPercent;
+  assert.equal(pilotAmount(plan.params["employer-total-rate"]), total);
+  assert.equal(pilotAmount(plan.params["employee-share"]), reference.paidLeave.employeeSharePercent);
+  assert.equal(
+    pilotAmount(plan.params["combined-employee-rate"]),
+    (total * reference.paidLeave.employeeSharePercent) / 100,
+  );
+  assert.equal(pilotAmount(plan.params["per-worker-wage-cap"]), reference.paidLeave.wageCap);
+  assert.equal(
+    pilotAmount(plan.params["maximum-annual-per-worker"]),
+    Math.round((reference.paidLeave.wageCap * pilotAmount(plan.params["combined-employee-rate"])) / 100),
+  );
+  const local = pilotColumn("DE").localIncome;
+  assert.equal(local.status, "available");
+  if (local.status === "available") {
+    assert.equal(pilotAmount(local.cityEffectivePercentOfGross), reference.wilmingtonEffectivePercentOfGross);
+    assert.equal(pilotAmount(local.countyEffectivePercentOfGross), 0);
+  }
+});
+
+test("US 2026: Georgia deductions, SALT cap, credits and wage exclusion", () => {
+  const reference = references.GA;
+  const base = baseParams("GA");
+  assert.deepEqual(byStatus(base["standard-deduction"]), reference.standardDeductions);
+  assert.deepEqual(byStatus(base["itemized-salt-cap"]), reference.saltCap);
+  assert.equal(pilotAmount(base["dependent-deduction"]), reference.dependentDeduction);
+  const [, exclusion] = pilotPrograms(pilotColumn("GA").incomeTax.base);
+  assert.equal(pilotAmount(exclusion.params["minimum-age"]), reference.wageExclusion.minimumAge);
+  assert.equal(pilotAmount(exclusion.params["earned-income-cap"]), reference.wageExclusion.cap);
+  const child = creditParams("GA", "ga-qualifying-child-under-six");
+  assert.equal(pilotAmount(child["per-child"]), reference.underSixCredit.perChild);
+  assert.equal(pilotAmount(child["age-under"]), reference.underSixCredit.ageUnder);
+  const low = creditParams("GA", "ga-low-income-credit")["per-person-bands"] as Parameters<typeof pilotFields>[0][];
+  assert.deepEqual(
+    low.map(pilotFields).map(row => [pilotAmount(row.from), pilotAmount(row["per-person"])]),
+    reference.lowIncomeCredit,
+  );
+});
+
+test("US 2026: North Carolina deductions, child deduction and itemized cap", () => {
+  const reference = references.NC;
+  const base = baseParams("NC");
+  assert.deepEqual(byStatus(base["standard-deduction"]), reference.standardDeductions);
+  assert.equal(pilotAmount(base["mortgage-property-tax-itemized-cap"]), reference.mortgagePropertyTaxCap);
+  const bands = (base["child-deduction-bands-single"] as Parameters<typeof pilotFields>[0][]).map(pilotFields);
+  const multipliers = byStatus(base["child-band-income-multipliers"]);
+  // The single table times each multiplier reproduces DOR's joint and head-of-household tables.
+  for (const [status, table] of Object.entries(reference.childDeduction)) {
+    assert.deepEqual(
+      bands.map(row => [pilotAmount(row["agi-above"]) * multipliers[status], pilotAmount(row["per-qualifying-child"])]),
+      table,
+      status,
+    );
+  }
+});
+
+test("US 2026: South Atlantic batch 1 default-input references match the columns", () => {
+  for (const code of ["DE", "FL", "GA", "NC"] as const) {
+    const reference = references[code].defaults;
+    const column = pilotColumn(code);
+    assert.equal(pilotAmount(column.sales.combinedRate), reference.combinedSalesPercent, code);
+    assert.equal(pilotAmount(column.housing.medianOwnerValue), reference.medianOwnerValue, code);
+    assert.equal(pilotAmount(column.housing.aggregateOwnerTaxes), reference.aggregateOwnerTaxes, code);
+    assert.equal(pilotAmount(column.housing.aggregateOwnerValue), reference.aggregateOwnerValue, code);
+    assert.equal(pilotAmount(column.housing.monthlyGrossRent), reference.monthlyGrossRent, code);
+    assert.ok(column.driving.gasoline.status === "available");
+    assert.deepEqual(
+      column.driving.gasoline.periods.map(period => pilotAmount(period.rate)),
+      reference.gasolinePerGallon,
+      code,
+    );
+  }
+});
