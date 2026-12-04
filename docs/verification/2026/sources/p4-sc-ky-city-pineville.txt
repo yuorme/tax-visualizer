@@ -1,0 +1,64 @@
+Title: p4-sc-ky-city-pineville
+URL: https://web.sos.ky.gov/occupationaltaxes/137-991.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: b5271099d8e5347bd6976ad93ba7b93674eeba683bb930e0f39b523c8826128a
+Publication date modified: 2019-06-20
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+EMPLOYER'S NAME, ADDRESS
+CITY OF PINEVILLE
+P.O. BOX 688, PINEVILLE, KY 40977
+Reconciliation of License Fee Withheld
+During Year Ended 19
+To Be Flied With The 4th Quarter's Return By January 31 - Or With The FINAL
+Quarterly Return Of The Closing Of Any Business Either By Sale or Dissolution.
+HOW TO RECONCILE YOUR PAYROLL AND WITHI
+payments for services perfor
+SUBJECT PAYROLL Includes
+Enter below for each subject
+compensation paid and aro
+dditional sheets of this sam
+copies of W2 forms or other
+orm below, When submitEn
+top of the stack. An ading
+Individual empioyee's stater
+TOTAL PAYROLL
+SUBJECT PAYROLL
+ployees. Deduct any
+al Security a, name and address, and rip code: folal
+Employers should submit
+on (Form 222-A) and altach it io the
+eld as indicated by
+LICENSE FEE WITHHELD
+1st Quarter ended Mar. 31
+2nd Quarter ended June 30
+3rd Quarter ended Sept. 30.
+4th Quarter ended Dec. 31
+x 1.5% =
+x 1.5% =
+x 1.5% =
+1.5% =
+TOTAL ALL QUARTERS
+Aclual withholdings remitted for the yea
+Difference between lines 5 and 6 (if any, check applicable block below).
+• Minor difference attributable to fractional variations only (no adjustment due).
+• Dillerence indicates insufficient total remitlance for year. Check in payment attached.
+• Dilference indicates overpayment not attributable to fractional varlations. Full explanation and claim for refund is attached.
+8. Number of employees
+Signature
+NAME, ADDRESS. & SOCIAL SECURITY OF EMPLOYEE
+Title
+Total Earnings
+For The Year
+Date
+License Fee
+Withheld
+If report is completed on this page total here.
+(Use reverse side if additional space is needed)

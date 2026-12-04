@@ -1,0 +1,64 @@
+Title: p4-sc-ky-city-brooksville
+URL: https://web.sos.ky.gov/occupationaltaxes/23-59.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: e0e1759ab1328e755b1fa8a03fef81f68a1a824fc3700ddea713541211159248
+Publication date modified: 2012-12-03
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+
+
+--- PDF page 2 of 2 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+Amount Due
+The above amount due represents the minimum tax due for the calendar year.
+(DUE UPON RECEIPT)
+This amount will be credited against your total tax due, but as a minimum tax can not be
+refunded.
+The balance of all city employment taxes for _2011_
+_ will be due May 1_2012.
+There are 2 categories of city employment tax.
+1. Payroll Tax: Due on the gross amount paid to employees. This tax must be
+withheld by employers at a rate of 1.75% and paid to the city quarterly.
+2. Self Employment/Occupational Tax: Due from those persons who work for
+themselves.
+This tax is due on or before May 1 of each year. Self employment tax includes
+corporations. Corporations must report income either under the gross income method at
+.75 or under the net income method at 1.75%.
+Subchapter S corporations are not recognized.
+Each member of the S corporation is
+900.00 yearly.
+TAX YEAR_
+BUSINESS TAX RETURN
+DUE DATE IS MAY 1 ANNUALLY
+CORPORATE NAME:
+OR
+TAXPAYER NAME:
+I.D. #
+I.D. #_
+GROSS INCOME METHOD
+A.) Gross Income S.
+B.) Total Tax
+C.) Less minimum Tax S
+D. Deduct other install-
+ments paid
+NET TAX DUE
+HI.
+NET PROFIT METHOD
+A.) Net Profit as reported on
+Federal Return
+B.)
+C. Total Tax
+(Multiply Line A x Line B)
+D.) Less Minimum Tax Paid
+E.) Less Tax Installments
+NET TAX DUE
+S
+.0075
+0175

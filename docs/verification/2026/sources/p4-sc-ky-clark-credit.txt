@@ -1,0 +1,23 @@
+Title: Clark County Code of Ordinances, section 110.04
+URL: https://codelibrary.amlegal.com/codes/clarkcoky/latest/clarkco_ky/0-0-0-2967
+Fetched: 2026-12-02
+Source: 2025 S-4 consolidated code; ordinance 2024-3, passed 2024-05-08.
+Direct npm run fetch-source returned HTTP 403. The official code publisher's web-tool extraction
+supplies the operative passage below; no original response hash is claimed.
+================================================================================
+
+Section 110.04 CREDIT FOR OCCUPATIONAL LICENSE FEES PAID TO THE CITY OF WINCHESTER.
+
+All persons engaged in any trade, occupation, or profession with the City of Winchester, Clark County,
+Kentucky, when employed by another, shall receive a credit against the occupational license fee herein
+imposed for any sum paid to the City of Winchester.
+
+Whenever the occupational license fee imposed by the City of Winchester equals or exceeds the license
+fee imposed by the County Fiscal Court, the Director of Finance can waive the requirement of filing a
+return with the Director of Finance, unless the person works both within the city limits of Winchester,
+and in the unincorporated part of the county, in which case the occupational license fee under this
+subchapter shall be applicable to the work performed in the unincorporated area of the county without
+any credit for the occupational license fee paid to the City of Winchester.
+
+(Prior Code, section 60.004) (Ord. 86-2, passed 1986-05-14; Ord. 3, passed 2024-05-08;
+Ord. 2024-3, passed 2024-05-08)

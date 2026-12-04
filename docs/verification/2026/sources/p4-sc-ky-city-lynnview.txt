@@ -1,0 +1,174 @@
+Title: p4-sc-ky-city-lynnview
+URL: https://web.sos.ky.gov/occupationaltaxes/192-849.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 90b228b3d96c866a315bdbece2036cd1e32b999feb86e05b36ea73952bc4be0f
+Publication date modified: 2018-09-18
+PDF pages: all 7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 7 ---
+
+
+
+--- PDF page 2 of 7 ---
+
+
+
+--- PDF page 3 of 7 ---
+
+
+
+--- PDF page 4 of 7 ---
+
+
+
+--- PDF page 5 of 7 ---
+
+
+
+--- PDF page 6 of 7 ---
+
+
+
+--- PDF page 7 of 7 ---
+
+
+
+Supplementary Vision OCR of official registered pages; original binary hash retained:
+TITLE XI: BUSINESS REGULATIONS
+Chapter
+110. OCCUPATIONAL LICENSE TAX
+111. PEDDLERS, ITINERANT, MERCHANTS, AND SOLICITORS
+112. PAWNBROKERS
+113. INSURANCE COMPANIES
+114. CABLE TELEVISION
+115. MASSAGE FACILITIES AND MASSAGISTS
+116. MECHANICAL AMUSEMENT DEVICES
+117. YARD SALES
+118. SUNDAY ACTIVITY
+CHAPTER 110: OCCUPATIONAL LICENSE TAX
+Section
+110.01
+License required; payment of fee
+110.02 Application of provisions
+110.03 Application for license to City Clerk
+110.04 Due Date; license year
+110.05 Penalty for late payment
+110.06 Nontransferability
+110.07 Posting of license required
+110.08 Disposition of revenue
+110.09 License fee schedule
+110.99 Penalty
+§ 110.01 LICENSE REQUIRED PAYMENT OF FEE
+occupation, trade or profession, or to sell or offer for sale any article of goods, wares or merchandise
+(Ord. 1-1986, passed 2-3-86) Penalty, see § 110.99
+§ 110.02 APPLICATION OF PROVISIONS.
+(A) The provisions of this chapter shall not apply to any organization described in Section 501 (c)
+persons are engaged in the practice of the profession. It shall also be required where an individual, firm or
+corporation may have separate locations for conducting business and each separate location shall require the
+license tax according to the business conducted there.
+(Ord. 1-1986, passed 2-3-86)
+§ 110.03 APPLICATION FOR LICENSE TO CITY CLERK
+(A) Every person desiring to obtain a city license for any of the businesses herein enumerated
+shall apply for a certificate there for to the City Clerk. The person to whom such license certificate is issued
+shall pay to the City Clerk the proper license fee upon issuance of the certificate of license, which certificate
+shall be evidence of the fact that his license tax has been fully paid. The license certificate shall be void and of
+no effect without the signature of the Mayor.
+Lynnview - Business Regulations
+disapproval pursuant to KRS 92.310 and shall not issue a license until the City Council has approved the
+application for such license. Any license issued by the City Clerk without the approval of the City Council shall
+be void and of effect.
+(Ord. 1-1986, passed 2-3-86)
+§ 110.04 DUE DATE; LICENSE YEAR
+(A) All licenses issued under this chapter shall be due on May 15 of each year. All such licenses shall
+(B) No license shall be issued for less than a full year, except in the case of businesses, occupations,
+trades and professions as to which a specific provision is made for licensing by the day or week and except
+where and applicant for a license who was not in business in January of that year and who may be issued and
+tax paid for a pro rata portion of the license year. Any fraction of a month of the license year remaining shall
+be counted as a full month. No business license tax shall be prorated to an amount less than one-quarter of
+the license tax for the entire year.
+(Ord. 1-1986, passed 2-3-86) Penalty, see § 110.99
+§ 110.05 PENALTY FOR LATE PAYMENT.
+Any or all licenses, fees or taxes due to be paid on May 1s and not paid within 30 days from that
+date shall be assessed a penalty of 10% per month of the fee or tax required for that particular business,
+occupation or profession for each month delinquent, which penalty, together with the regular fee or tax shall
+be paid before a current license is issued.
+§ 110.06 NONTRANSFERABILITY.
+No license provided for in this chapter shall be assigned or transferred to any person for reason at
+any time, except by authority of the City Council.
+(Ord. 1-1986, passed 2-3-86) Penalty, see § 110.99
+§110.07 POSTING OF LICENSE REQUIRED.
+Every person holding a license for any of the purposes mentioned in this chapter shall keep the
+license posted in his place of business, if any, in a conspicuous place, or if he has no particular place of
+business, shall keep the license on his person, so that it may be inspected upon request by the proper
+authorities. Every person holding a city license shall produce such license for inspection whenever required to
+(Ord. 1-1986, passed 2-3-86) Penalty, see § 110.99
+Occupational License Tax
+§ 110.08 DISPOSITION OF REVENUE.
+All revenue received from the payment of license taxes and penalties required by this chapter shall
+be paid into and become a part of the general fund of the city to be used for the general operating expenses
+of the city.
+(Ord. 1-1986, passed 2-3-86)
+§ 110.09 LICENSE FEE SCHEDULE.
+(A) License required. Each person, firm, organization, or corporation owning, operating, conducting
+or engaging in any business, occupation, trade or profession, whether such be operated or conducted
+separately or in connection with another business, occupation, trade or profession shall pay the amount of tax
+for the required license.
+(B) Businesses with gross receipts not more than $25,000. Each person, firm, organization, or
+corporation owning, operating, conducting or engaging in any business, whether such be operated or
+conducted separately or in connection with another business, occupation, trade or profession, the gross
+receipts of which have been not more than $25,000 for the taxpayer's next preceding business year (fiscal or
+calendar) shall pay, except as provided in this chapter, the amount of $250.
+(C) businesses with gross receipts more than $25,000.
+(1) Each person, firm, organization, or corporation owning, operating, conducting or engaging
+in any business, whether such business be operated or conducted separately or in connection with another
+business, occupation, trade or profession, the gross receipts of which have been $25,000 or more for the
+taxpayer's preceding business year (fiscal or calendar) shall pay, except as provided in this chapter according
+to the following scale:
+All businesses having gross receipts of:
+$25,000.01 - $30,000.00
+30,000.01 -
+40,000.00
+40,000.01 -
+50,000.00
+50,000.01 -
+60,000.00
+60,000.01 - 70,000.00
+70,000.01 - 80,000.00
+80,000.01 - 90,000.00
+90,000.01 - 100,000.00
+$ 300.00
+$ 400.00
+$ 500.00
+$ 600.00
+$ 700.00
+$ 800.00
+$ 900.00
+$ 1,000.00
+(2) All businesses having gross receipts in excess of $100,000 shall be taxed on the additional receipts
+at the rate of $1 for each $1,000, or fraction thereof.
+(3) Receipts shall consist of money or other property of value. Receipts shall be considered as received
+at the office or place of business of the taxpayer where the services or the transactions giving rise to the
+receipts are chiefly performed, negotiated or take place. If the receipts result from orders received by
+telephone or mail, the receipts shall be allocated to the place of business where such orders are processed.
+The gross commission of a manufacturer's agent or an insurance agent shall constitute his gross receipts.
+(4) (A) On or before May 1s of each year, the taxpayer shall make an annual report to the city on a form
+furnished by the city showing the taxpayer's gross receipts within the city during the taxpayer's preceding
+business year (fiscal or calendar). The taxpayer shall state on the form the amount of gross receipts in the city
+in which he reported to the federal government on his income tax return for that year. Also, the taxpayer
+shall attach to the form a copy of the appropriate federal form(s) or schedule(s) submitted to the federal
+government on his income tax return showing the gross receipts within the city during the taxpayer's
+preceding business year (fiscal or calendar). The report on the form shall be signed by the taxpayer or his
+agent, subject to penalties for perjury if the statements contained therein are not true and correct. The
+amount of the license tax for the current year shall be based on the gross receipts for the taxpayer's preceding
+business year (whether fiscal or calendar).
+(B) If the gross receipts reported by the taxpayer are for only a portion of a year then the license tax for the
+current year shall be based on the amount which will be produced by multiplying the average monthly gross
+receipts for such portion of a year by 12; subject, however, to the requirement of the minimum tax payment.
+(C) If the taxpayer starts in business and becomes subject to the tax after the beginning of the tax year, he
+shall, as a tentative tax, pay the minimum annual tax at that time; however, when his first annual report to the
+city is due he shall report his gross receipts for the part of the preceding year during which he was in business.
+His tax for the period will be computed and paid on the basis of the gross receipts reported, subject to a credit
+for the tentative tax previously paid for that period. He shall also then pay his license tax for the current year
+computed as provided for in division (C) (4) (b) of this section.

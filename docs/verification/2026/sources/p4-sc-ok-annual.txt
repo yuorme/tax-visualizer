@@ -1,0 +1,219 @@
+Title: 2026 Revenue & Apportionment Report
+URL: https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/reports/annual-reports/otc/AR-2026.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: e24a24602587821cf7e07a14eda8def807b3a711a5376ad3404b5d368a4ce39a
+Publication date modified: 2026-10-30
+PDF pages: 5-9 of 45
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 45 ---
+
+The Oklahoma Tax Commission (OTC), from its inception in 1931, has been responsible for
+the collection and administration of various tax sources and the apportionment of these
+revenues to state funds that provide funding for education, transportation, recreation, social
+welfare, and a myriad of other services provided for the citizens of Oklahoma.
+The OTC is comprised of three Commissioners, the Chairman, Vice Chairman, and Secretary-
+Member, who are appointed by the Governor, with the advice and consent of the Oklahoma
+Senate, and serve terms of six years each.
+It is the OTC’s responsibility to supervise the administration and enforcement of state tax
+laws and the collection of a majority of all state-levied taxes and fees.
+The Commission directs the collection and distribution of the tax and license sources under its
+administration and, by statute, is responsible for apportioning such tax revenues to various
+state funds. In addition, the OTC allocates, directly to local units of government, certain state-
+collected levies earmarked to counties, school districts, and municipalities. On a contract basis
+with individual municipalities and counties, the OTC is involved with the administration,
+collection and distribution of city/county sales, use and lodging taxes.
+BACKGROUND SUMMARY OF OKLAHOMA TAX COMMISSION
+
+--- PDF page 6 of 45 ---
+
+Single: For tax year 2025, from 1/4 of 1% of the first $1,000 of taxable income and graduated up to $153.50
+plus 4.75% of income over $7,200. For tax year 2026, 0% tax on the first $3,750 of taxable income and graduated
+up to $109.25 plus 4.5% of income over $7,200.
+Married: For tax year 2025, from 1/4 of 1% of the first $2,000 of taxable income and graduated up to $307.00 plus
+4.75% of income over $14,400. For tax year 2026, 0% tax on the first $7,500 of taxable income and graduated up
+to $218.50 plus 4.5% of income over $14,400. (Head of Household status taxpayers use Married rates.)
+The starting point to arrive at Oklahoma Taxable Income is Federal Adjusted Gross Income with certain specific
+exemptions.
+Personal exemption: $1,000 per exemption.
+Standard deduction: Single: $6,350
+Married: $12,700
+Head of Household: $9,350
+$632,667,856.52Corporate Income Tax (Net of Refunds)
+Flat Rate: 4% of Oklahoma Taxable Income for tax years 2025 and 2026.
+1
+REVIEW OF FISCAL YEAR 2026 TAX COLLECTIONS
+Tax Group Amount Percentage*
+39.7$5,140,777,533.93
+$632,667,856.52 4.9
+27.6
+9.0
+7.0
+4.7
+2.5
+1.4
+$3,576,069,098.95
+$1,162,307,194.40
+$908,691,301.88
+$609,687,222.76
+$328,937,455.06
+$187,172,394.02
+$413,246,104.12 3.2
+$12,959,556,161.64**
+Individual Income Tax (Net of Refunds)
+Corporate Income Tax (Net of Refunds)
+State Sales & Use Taxes
+Gross Production Taxes
+Vehicle Taxes, Fees & Licenses
+Motor Fuel Taxes
+Cigarette & Tobacco
+Beverage Taxes & Licenses
+All Other
+INCOME TAX GROSS COLLECTIONS
+Total Refunded
+Net Income Tax Revenue (Individual and Corporate combined)
+Individual Income Tax (Net of Refunds)
+$7,159,351,555.99
+$1,385,906,165.54
+$5,773,445,390.45
+$5,140,777,533.93
+*Numbers may not add due to rounding.
+** City/County sales, use, and lodging taxes not included.
+
+--- PDF page 7 of 45 ---
+
+GROSS PRODUCTION TAXES $1,162,307,194.40
+Gross Production Tax on Oil and Natural Gas $1,144,316,366.99
+Natural Gas Collections
+Oil & Mineral Collections
+$544,507,793.64
+$599,808,573.35
+The base gross production tax rate for both oil and natural gas was 7%. Qualified
+new production was taxed at 5% for the first 36 months of production.
+Petroleum Excise Tax $17,990,827.41
+Oil and Gas Excise Tax: 0.095 of 1% of gross value.
+2
+SALES AND USE TAXES $3,576,069,098.95
+State Sales Tax $2,672,702,877.71
+Rate: 4.5% on the sale or rental of tangible personal property
+and on the furnishing of specific services.
+State Sales Tax on Motor Vehicles $156,228,335.30
+Rate: 1.25% on the sale of motor vehicles sold on or after July
+1, 2017.
+State Use Tax $747,137,885.94
+Rate: 4.5% on sales price of tangible personal property
+purchased out-of-state for use or consumption in Oklahoma.
+City/County Sales, Use, and Lodging Tax $3,567,615,866.97
+The Tax Commission collects city/county sales, use and lodging taxes on
+behalf of the localities. The total indicated on this line is not included in the
+total Sales & Use Tax amount above, but is included as a data point for
+reference.
+Sales Tax
+Use Tax
+Lodging Tax
+City
+$2,499,191,886.11
+$501,331,713.73
+$10,369,890.00
+County
+$444,617,920.50
+$103,585,109.92
+$8,519,346.71
+
+--- PDF page 8 of 45 ---
+
+MOTOR FUEL TAXES
+Compressed Natural Gas $425,256.48
+Rate: 5 cents per gasoline gallon equivalent (gge) on compressed natural gas used
+or consumed as motor fuel in this state.
+Liquefied Natural Gas $0.00
+Rate: 5 cents per diesel gallon equivalent (dge) on liquefied natural gas used or
+consumed as motor fuel in this state.
+Special Fuel Decal $63,657.00
+Rate: 19 cents per gallon on special fuels.
+Gasoline Excise Tax $380,947,486.41
+Rate: 19 cents per gallon on all gasoline sold, withdrawn from storage for sale or
+other use, and any portion used in this state of gasoline imported in fuel tanks of
+vehicles used for commercial purposes.
+Diesel Fuel Excise Tax
+Storage Leakage Fund
+$193,690,531.56
+$34,533,354.09
+Rate: $50 per year in lieu of special fuel tax on liquefied petroleum gas (LPG) or
+natural gas used to propel automobiles, vans and pickup trucks not exceeding 1
+ton capacity; $100 per year for those not exceeding 1 ton capacity using methanol
+or “M-85”; and $150 for those exceeding 1 ton capacity using LPG, methanol or
+“M-85”.
+Special Fuel Tax $27,027.22
+3
+VEHICLE TAXES AND LICENSES $908,691,301.88
+Motor Vehicle Tax Collections
+Vehicle Rental Tax
+Overweight Truck Permits
+Aircraft Excise Tax
+License Reinstatement Fee
+Aircraft License Fees
+Motor Vehicle Tax Stamps
+$869,576,266.02
+$15,873,573.05
+$14,592,000.00
+$6,378,990.67
+$1,625,054.41
+$600,014.00
+$45,403.73
+$609,687,222.76
+Rate: 19 cents per gallon on diesel used to propel vehicles on the highway, and
+any portion used in this state of such fuels imported in fuel tanks of vehicles used
+commercially.
+
+--- PDF page 9 of 45 ---
+
+Alcoholic Beverage Tax
+Distilled spirits: $ 1.47 per liter. Wine: $ 0.19 per liter.
+Sparkling wines: $ 0.55 per liter. Strong beer: $12.50 per barrel.
+Beverage License
+Mixed Beverage Gross Receipts Tax
+$187,172,394.02
+$71,828,732.99
+$73,718.39
+$115,269,942.64
+A tax at the rate of 13.5% is levied on the total gross receipts from the sale,
+preparation or service of mixed beverages; ice or nonalcoholic beverages to be mixed
+with alcoholic beverages; admission charges to mixed beverage establishments; and on
+the total retail value of complimentary or discounted mixed beverages.
+4
+CIGARETTE & TOBACCO TAXES & LICENSES
+State / Tribal Compact Stamps
+Tribal Cigarette/Tobacco Payments
+$48,184,812.81
+$20,520,338.28
+Tobacco Products License $106,775.00
+Cigarette License $105,090.00
+BEVERAGE TAXES AND LICENSES
+$328,937,455.06
+$199,473,457.74Cigarette Tax
+Cigarettes and Little Cigars: $2.03 per pack of 20.
+Tobacco Products Tax $60,546,981.23
+Large Cigars (3 lbs. Per M or more): 12 cents each.
+Smoking Tobacco: 80% of factory list price. Chewing
+Tobacco: 60% of factory list price.
+FRANCHISE TAX, REGISTERED AGENTS FEES, BUSINESS ACTIVITY TAX
+Business Activity Tax
+Corporations, associations, joint-stock companies and business trusts doing business
+in Oklahoma were required to pay BAT in an amount equal to their franchise tax
+paid for tax year 2010 or $25 whichever was greater. All others doing business in
+Oklahoma were required to pay $25. BAT expired at the end of 2012. Taxes on
+business activity during 2012 were due on July 1, 2013, and delinquent if not paid
+before September 15, 2013.
+Franchise Tax
+For tax year 2023 and prior, a franchise tax is levied upon every corporation, association,
+joint-stock company and business trust organized under the laws of Okla. or doing business in
+Okla. Corps are taxed $1.25 for each $1,000 of capital invested/used in Okla.
+Registered Agents Fees
+$7,955,412.57
+$1,718.12
+$6,401,754.99
+$1,551,939.46
+Foreign corporations are additionally assessed $100 per year, payable to the Oklahoma Tax
+Commission, for the Secretary of State acting as their registered agent.

@@ -1,0 +1,70 @@
+Title: p4-sc-ky-city-edmonton
+URL: https://web.sos.ky.gov/occupationaltaxes/51-601.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: e8b5863246a5eb8365ffd40ac6e9d37a953f3f422aed78c75f82504a436df1dc
+Publication date modified: 2016-06-01
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+www.cityofedmontonky.com
+Phone: (270) 432-2811
+Fax: (270) 432-3949
+City of Edmonton
+BUSINESS LICENSE APPLICATION
+PO Box 374 • 207 East Street • Edmonton, KY 42129
+2016
+Beginning of each new year, every new business or individual subject to the Occupational Business License is required
+to complete this application and return it with $25.00 to the City of Edmonton. Please provide the following
+information for our records.
+If you have submitted your annual Business License, this $25.00 fee is deductible toward the Net Profits License Fee
+form that is prepared for when filing your taxes.
+Assigned Account #
+Contact Name
+Business Name
+Physical Address
+Phone
+City, State & Zip
+Fax
+Is Business a (Check Entity Type):
+Mailing Address (if different from above)
+Individual
+Corporation
+Limited Liability Co.
+Exempt
+- Partnership
+Limited Liability Partnership
+Non-Profit
+Other
+City, State & Zip
+**I am aware of the following Occupational Licensing requirements:**
+A $25.00 Annual Business License Fee required each year.
+1.5% Occupational tax on Gross Payrolls which I am obligated, as employer, to withhold and remit to the City of Edmonton on a
+quarterly basis.
+A Net Profit Return must be filed annually, based on 1.5% of the business profits. I understand that this retur must be completed
+regardless of profit earned or loss.
+ACCOUNTING PERIOD PER FEDERAL RETURN:
+Calendar
+• Fiscal •
+Year Ending
+month / day
+SOCIAL SECURITY OR FERDERAL TAX ID NUMER
+NATURE OF BUSINESS
+DATE BUSINESS OR WORK WILL START IN EDMONTON
+month/ day / year
+DO YOU HAVE OR WILL YOU HAVE EMPLOYEES WORKING IN EDMONTON? •
+IF YES, THE CITY OF EDMONTON PAYROLL TAX MUST BE WITHHELD. -
+YES • NO
+APPROX. # OF EMPLOYEES
+The undersigned hereby acknowledges that the purchase of an Occupational Business License does not grant the purchaser the right to use
+any building, parcel of land, or other property or engage in any activity in violation of any code, zoning or other ordinance of the City of
+Edmonton or other govermental entity.
+I hereby certify that all information and statements are true and correct.
+Signature
+2016
+Date

@@ -1,0 +1,66 @@
+Title: CITY OF BARDSTOWN
+URL: https://www.cityofbardstown.org/document_center/Licensing%20and%20Permits/Occupational%20License%20Fee%20Form.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 44256a3077ff17e821d2ecaf1f2f430f11a2492520c685ee04be4ece0b461258
+Publication date modified: 2016-12-12
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+CITY OF BARDSTOWN
+EMPLOYER’S LICENSE FEE WITHHOLDING RETURN
+NAME & ADDRESS ACCT# ___________________________
+__________________________________________ FEIN # ___________________________
+__________________________________________ Quarter End Due Date
+□ March 31 April 30
+__________________________________________ □ June 30 July 31
+□ September 30 Oct 31
+__________________________________________ □ December 31 Jan 31
+1.* Total compensation paid to employees this quarter
+2.* Amount on line 1 subject to City of Bardstown License fee
+3. City of Bardstown Fee Payable ( 1% of line 2 )
+4. Adjust for Fractions
+5. Tax Amount Due ( sum of lines 3 & 4 ) per month
+6. Penalty if paid after due date ( 5% of line 5 ) $25.00 minimum, 25% maximum
+7. Interest if paid after due date ( 1% of line 5 ) ( 1% per month)
+8. Total Amount Due ( sum of lines 5, 6, 7 )
+I hereby certify that this information is true to the best of my knowledge.
+_______________________________________________ _______________________ ____________
+Signature Title Date
+*1. Compensation means wages, salaries, commissions, or any other form of remuneration paid or
+payable by an employer for services performed by an employee, which are required to be reported for
+federal income tax purposes and adjusted as follows:
+(a) Include any amounts contributed by an employee to any retirement, profit sharing, or
+deferred compensation plan, which are deferred for federal income tax purposes under a salary
+reduction agreement or similar arrangement, including but not limited to salary reduction
+arrangements under Section 402(a), 401(k), 402(e), 403(a), 403(b), 408, 414(h), or 457 of the
+Internal Revenue Code: and
+(b) Include any amounts contributed by an employee to any welfare benefit, fringe benefit, or
+other benefit plan made by salary reduction or other payment method which permits
+employees to elect to reduce federal taxable compensation under the Internal Revenue Code,
+including but not limited to Sections 125 and 132 of the Internal Revenue Code.
+*2. All wages earned in the city limits of Bardstown, cap removed effective 1-1-2016.
+NOTE: To review Ordinance, go to: http://cityofbardstown.org/pdfs-ordinances/Chapter117New.pdf
+For questions, please email: OLF@bardstowncable.net
+SUBMIT PAYMENT TO: City of Bardstown
+Attn: Finance Dept
+220 N Fifth St
+Bardstown KY 40004
+
+--- PDF page 2 of 2 ---
+
+ANNUAL RECONCILIATION
+PAGE 2
+1. Total wages per W-2’s or employee listing ______________________________
+2. Deduct wages paid for services outside the city ______________________________
+limits of Bardstown
+3. Local wages subject to tax ______________________________
+4. Tax due @ 1.00% ______________________________
+Payments
+1st Quarter ______________
+2nd Quarter ______________
+3rd Quarter ______________
+4th Quarter ______________
+Total Paid ______________

@@ -1,0 +1,161 @@
+Title: Sales & Use Tax
+URL: https://revenue.ky.gov/Business/Sales-Use-Tax/Pages/default.aspx
+Fetched: 2026-12-02
+SHA-256 of the original: 1e1066aa3bd998c2895664b32f6807d03f55682aa1d249269187dfd9df559495
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Sales & Use Tax
+
+- Click here to visit the Home page
+- Business
+- Sales & Use Tax
+
+​
+Main Content
+
+​​​​​​​​​
+
+Agriculture Exemption Renewal FAQ​s​ (10/21/26)​
+
+Penny Shortage Does Not Reduce Taxes Due​ (07/15/26)​
+
+​Eligibility Application for Qualifying Attraction Sales Tax Incenti​ves ​(07/01​/​25​)
+
+​Online Filing and Payment Mandate for Sales and Excise Tax Returns ​(05/02/25​)
+
+Agriculture Exemption Numb​er FAQs (09/17​/26​)
+
+A​griculture Exemption Number Sear​ch
+
+Disaster Relief: Sale​​s and Use Tax FAQs (05/27/25)
+
+​Kentucky Sales and Use Tax is imposed at the rate of 6 percent of gross receipts or purchase price. There are no local sales and use taxes in Kentucky. Sales and Use Tax Laws are located in Kentucky Revised Statutes Chapter 139 and Kentucky Administrative Regulations - Title 103​​.​
+
+Sales Tax is imposed on the gross receipts derived from both retail sales of tangible personal property, digital property, and sales of certain services in Kentucky.
+
+​Use Tax is imposed on the purchase price of tangible personal property, digital property purchased for storage, use or other consumption in Kentucky. The use tax is a "back stop" for sales tax and generally applies to property purchased outside the state for storage, use or consumption within the state.
+
+The Kentucky Sales & Use Tax returns (forms 51A102, 51A102E, 51A103, 51A103E, and 51A113) are not available online or by fax.
+
+The forms are scannable forms for processing purposes. Failure to use the original forms delays processing, could lead to transposition errors and may cause your return to be considered late. If the original is lost, please call (502) 564-5170, or visit one of the Department of Revenue's field offices​ for replacement.​​
+
+​
+​
+​
+​
+
+### Current Sales & Use Tax Forms
+
+Filter Results
+Search within
+
+- Forms
+
+### Tax Type
+
+Sales and Use Tax
+
+### Tax Year
+
+Current
+
+Search
+Searching within
+
+No results found
+
+​
+
+### Supplementary Schedules
+
+- Motor Vehicle (51A135)
+- Aviation Fuel Dealers (51A131)
+- Equine B​reeders​​ (51A132)​
+
+### ​Remote Retailers
+
+HB 487, effective July 1, 2018, requires remote retailers with 200 or more sales into the state or $100,000 or more in gross receipts from sales into the state to register and collect Kentucky sales and use tax. The transaction and gross receipts thresholds are based on the previous or current calendar year sales. These thresholds are the same as confirmed in the Wayfair US Supreme Court decision. DOR recognizes there may be some planning and preparatory steps remote retailers may need to address before collections begin. However, retailers whose only obligation to collect Kentucky sales and use tax relates to this law change should begin a good faith effort to come into compliance with these new reporting requirements as soon as practicable.
+
+Affected retailers should be registered and collecting Kentucky sales and use tax by October 1, 2018. If there are concerns about complying with this timeframe, please contact DOR directly for further assistance at KRC.WebResponseSalesTax@ky.gov.
+
+### Streamlined Sales Tax
+
+The Streamlined Sales Tax Agreement i​s a compact of state joining together to give common definitions and rules for Sales and Use Taxes across the participating states.
+
+#### Additional​ SST Resources
+
+- 2026 SST Recertification Letter ​ (7/29/26)
+- Taxability Matrix - Library of Definitions
+- C​ertificate of Compliance​
+- Taxability Matrix - Tax Administration Practices​
+- Kentucky State Specifications for Streamlined Sales Tax Participants - Contacts (8/14/19)
+- Find Out More About Streamlined Sales Tax
+
+### ​Stay Connected!
+
+Get the latest Revenue Sales Tax ​news and updates directly in your inbox.
+
+Sign me up!​​
+
+Relative Content
+
+#### Sales Tax News Items
+
+- Sales Tax Facts - Summer 20​26 ​(07/10/26​​)​ ​
+- Disaster Relief Infor​mation (5/27/25​)
+- ​2019 Kentucky Tax Changes
+- Nonprofit Sales Tax Exemption Effective March 26
+- Sales of Taxable Services to Builders and Contractors
+
+​​​​​​​​Frequently Asked Questions​
+
+- TaxAnswers FAQs for Sales &​ Excise Taxes​ (10/28/22)
+- Motor Vehicle Usage Tax ​​ (9/30/2019)​
+- ​Use Tax Info & Look-Up Table (9/30/2019)
+
+Links to Published Guidance
+
+- Classification of Products as Candy or Food or Food Ingredients​
+- Filing Example for Online Travel Bookings Processed On or After​ January 1, 2023​ (10/11/23)
+- Health Care List (Appendix L) (10/7/2020)
+- Kentucky Retail Packet
+- Sales of Taxable Services to Builders and Contractors (5/30/2019)
+- Sales Tax Facts Newslett​ers​​​​
+
+#### Pay Sales and Use Tax
+
+Electronic payment: Choose to pay directly from your bank account or by credit card. Service provider fees may apply.​
+
+Sales and Use Tax Electronic Filing
+
+Mail a check or money order made payable to "KY State Treasurer" to
+KY Department of Revenue
+
+Frankfort, KY 40619
+
+#### ​​Other Tax Organizations
+
+Federation of Tax Administrators (FTA)
+
+Internal Revenue Service (IRS)
+
+Streamlined Sales Tax Governing Board
+
+Multistate Tax Commission (MTC)
+
+Southeastern Association of Tax Administrators (SEATA)
+
+Streamlined Sales Tax​ - KY Information
+
+### Sales & Use Tax
+
+- Phone(502) 564-5170
+- Fax(502) 564-2041
+- Address
+Kentucky Department of Revenue
+Division of Sales and Use Tax
+Station 67
+PO Box 181
+​Frankfort, KY 40602-0181
+- EmailSend us a message

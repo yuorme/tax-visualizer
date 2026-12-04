@@ -1,0 +1,21 @@
+# Oklahoma's EITC uses the frozen 2020 federal rules; IRS Publication 596 (2020) Rule 8 sets the child tests.
+ok-eitc:
+  qualifying-child-age-under:
+    status: available
+    value: 19
+    unit: years
+    evidence: &ok-child
+      sources: [p414-ok-2020-eic-rule-8]
+      vintage: "2020"
+      basis: published
+      estimated: false
+  qualifying-student-age-under:
+    status: available
+    value: 24
+    unit: years
+    evidence: *ok-child
+  qualifying-child-residence-over:
+    status: available
+    value: 6
+    unit: months
+    evidence: *ok-child

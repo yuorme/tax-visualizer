@@ -1,0 +1,140 @@
+Title: p4-sc-ky-city-mount-vernon
+URL: https://web.sos.ky.gov/occupationaltaxes/123-346.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: fb344f5a02f5ec0f8d8745941e758d63a388a3e6b4c43a9926431998c0115770
+Publication date modified: 2012-12-10
+PDF pages: 1-5 of 17
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 17 ---
+
+
+
+--- PDF page 2 of 17 ---
+
+
+
+--- PDF page 3 of 17 ---
+
+
+
+--- PDF page 4 of 17 ---
+
+
+
+--- PDF page 5 of 17 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+Occupational License Tax
+CITY OF MOUNT VERNON
+ORDINANCE NO. 2008-3
+AN ORDINANCE RELATING TO THE IMPOSITION AND ADMINISTRATION OF A OCCUPATIONAL LICENSE
+REQUIREMENT, AND PAYMENT OF AN OCCUPATIONAL LICENSE TAX BY PERSONS AND BUSINESS
+ENTITIES CONDUCTING BUSINESSES, OCCUPATIONS AND PROFESSIONS WITHIN MOUNT VERNON,
+KENTUCKY.
+WHEREAS, the City Council desires to comply with the requirements of KRS 67.750 to 67.795
+and deems it necessary and desirable that certain changes be made to existing ordinances
+imposing occupational license taxes on persons and business entities conducting businesses,
+occupations, and professions within City, so that the assessment and payment of Occupational
+License Taxes can be administered more efficiently.
+Now, therefore, be it ordained by the City Council of Mount Vernon, Kentucky that Ordinance
+No. 1-2000 is hereby amended and re-adopted in full to read as follows:
+Ordinance 2008-3 is hereby enacted and shall read in full as follows:
+Sections:
+1
+Definitions
+License Application Required
+Occupational License Tax Payment Required
+Apportionment
+Employers to Withhold
+Returns Required
+Extensions
+Refunds
+Federal Audit Provisions
+Administrative Provisions
+Information to Remain Confidential
+Penalties
+Severability
+§ 1 - Definitions
+As used in this ordinance, the following terms and their derivatives shall have the following
+KRS 67.750
+(1)
+conducted;
+(2)
+Revenue Service.
+"Business" shall not include funds, foundations, corporations, or
+associations organized and operated for the exclusive and sole purpose of religious,
+charitable, scientific, literary, educational, civic or fraternal purposes, where no part of
+the earnings, incomes or receipts of such unit, group, or association, inures to the benefit
+of any private shareholder or other person.
+(3)
+"City" means the city of Mount Vernon, Kentucky.
+KRS 67.750
+(4)
+402(e), 403(a), 403(b), 408, 414(h), or 457 of the Internal Revenue Code; and
+the Internal Revenue Code;
+KRS 67.775
+(5)
+Internal Revenue Service to net income as reported on the business entity's federal
+income tax return become final and unappealable;
+KRS 67.775
+(6)
+"Final determination of the federal audit" means the revenue agent's report or other
+Revenue Service;
+KRS 67.750
+(7)
+Code;
+KRS 67.750
+(8)
+an independent contractor under the Internal Revenue Code shall not be considered an
+employee.
+KRS 67.750
+(9)
+(a)
+(b)
+within the United States, the term "employer" means such person;
+KRS 67.750
+"Internal Revenue Code" means the Internal Revenue Code in effect on December 31,
+KRS 67.750
+(11)
+Code, and adjusted as follows:
+(a)
+(b)
+(c)
+(d)
+to income which is either exempt from taxation or otherwise not taxed;
+allowed under Section 172 of the Internal Revenue Code;
+pass-through entity for federal tax purposes; and
+(e)
+(12)
+corporations, shall mean the officers and directors thereof;
+(13)
+"Return" or "Report" means any properly completed and, if required, signed form,
+submitted or filed with the city;
+KRS 67.750
+(14)
+property;
+KRS 67.750
+(15)
+occupational license taxes;
+KRS 67.750
+(16)
+"Taxable net profit" in case of a business entity having payroll or sales revenue only
+KRS 67.750
+(17)
+and as apportioned under Section (4) of this Ordinance; and
+KRS 67.750
+(18)
+upon the basis of which net income is computed.
+§ 2 - Occupational License Application Required
+Vernon shall be required to complete and execute the questionnaire prescribed by the
+Occupational Tax Office. Each person shall be required to complete a separate
+questionnaire for each separate business before the commencement of business or in the
+questionnaire.
+§ 3 - Occupational License Tax Payment Required
+be measured by 1% of:
+(a)
+employee;

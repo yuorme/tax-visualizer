@@ -1,0 +1,189 @@
+Title: p4-sc-ky-city-jackson
+URL: https://web.sos.ky.gov/occupationaltaxes/182-506.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 4f6d518fa76368aad23ab5e3cf4bfa01493a733d07ca22377d458201e7021c82
+Publication date modified: 2012-12-12
+PDF pages: all 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+
+
+--- PDF page 2 of 4 ---
+
+
+
+--- PDF page 3 of 4 ---
+
+
+
+--- PDF page 4 of 4 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+CITY OF JACKSON
+333 BROADWAY
+JACKSON. KY 41339
+February 1st. Questions concerning this matter should be directed to the City Tax Administrator at
+(606) 666-7069.
+Business License Types and Amount
+Permanent
+$ 100.00 / Year
+$ 75.00 / Year
+Part-Time
+$ 50.00 / Year
+Three or more days per week
+Less than three days per week
+The City of Jackson enacted an Occupational License Fee Ordinance on July 1, 1982. This ordinance
+levies and imposes a license fee upon all persons engaged in any occupation, trade, or profession in the
+companies as well. Withholding for your employees is submitted quarteriy. These quarters end March
+31, June 30, September 30, and December 31. Payments must be received in the Tax Administrators
+office on or before the last day of the month following the end of a quarter. For instance, for the
+Net Profit Returns are due by April 15th if your business is on a calendar year. If your business is on a
+Forms for Employee withholdings and Net Profit Return are available in the Tax Administrators office
+Sincerely,
+Angela Combs
+City Clerk/Tax Administrator
+City of Jackson, Kentucky
+Date of Application:.
+Name of Business:
+Business Owner (s) Name:
+Local Address:
+City, State:.
+Corporate Address:
+City, State:.
+Local Fax Number:_
+Business E-Mail Address:.
+Business Website:
+LI Renewal Application Initial Application
+Due By: February 1, 2013
+Zip:
+Local Phone: _
+ZipL
+Phone:__
+Corporate Fax Number:.
+Type of License Requested:
+Full-Time
+Itinerant
+Part-Time
+$100.00
+$75.00
+$50.00
+Open at least 4 or more days per week
+Sales only
+Open 1-3 days per week
+Do you anticipate having any employees DYes •No; If yes, how many
+FEIN:
+I understand that if I have employees, I will be required to pay 2% percent of each employee's gross pay to the city
+once per quarter.
+If applicable, I understand that my business is required to submit a net profit return at the end of its fiscal year.
+I have received all the necessary forms from the tax administrator's office needed to submit the necessary information to
+the city, as required.
+If any information on this form changes within the next year, I will contact the Office of City Clerk to make changes.
+I understand that my occupational business license will expire on the 3lst of December and will be required to re-file
+this form along with payment.
+Signature of Business Owner/Representative
+Today's Date
+City Tax Administrator
+Today's Date
+CITY OF JACKSON
+OCCUPATIONAL LICENSE FEE RETURN
+ACCOUNTING
+YEAR ENDED
+QUESTIONS (ANSWER FULLY)
+- Nature of Business
+Date Business started in Cry of Jackson?
+PIDN
+3. If organization was discontinued, state when
+dissolution -
+- or sale of —
+- if by sale, give name and
+Name and Address of Business
+address of successor -
+4. Did you have emplyees in the city during year?
+Yos — No _
+5. Has the City of Jackson License Fee been withheld from all subjoct
+employees, and remitted quarterty in accordance with the regulations?
+Yes -No - Hanswer is "No" explain -
+6. Check which Corporation - Sub-ChapierS _ Partnership
+_ lividual Owner - Fiduciary - Other (sure) -
+. On which the retum is prepared - Cash _
+Accrual -
+8. Have a Faderal authorities changed the net income as originally reported
+PLEASE NOTIFY THIS OFFICE OF ANY CHANGES IN
+for any prior year? Yes - No -
+If answer is "Yes" artach a schodule of changes for each year
+OWNERSHIP OR NAME AND ADDRESS SHORN ABOVE
+9. Telephone Number
+Total Gross income per Federal Retum, Form
+•¡ • • SCHEDULE A
+(see attached copy) S
+2. Total Business Deductions per Federal Return.
+3. Net Business income per Federal Retum.
+. ADD items not deductible (Line F, Schedule B).
+5. Total (Line 3 plus Line 4).....
+6. DEDUCT items not subject ( Line M, Schedule B)..
+MAKE PAYABLE TO
+OCCUPATIONAL TAX COLLECTOR
+1. ADJUST NET BUSINESS INCOME (Line 5 less Line 6).
+8. If Schedule C ( Line 4) is used enter here AVERAGE PERCENTAGE.
+9. NET PROFITS subject to City of Jackson License Fee ( Line 7 x Line 8).
+10 City of Jackson License Fee @ 27 of amount Line 9.
+1. Credits - Initial License Fee S
+_and'or Estimated Payment $
+!. Balance (Line 10 minus Line 11)
+MAIL TO:
+CITY OF JACKSON
+OCCUPATIONAL TAX COLLECTOR
+333 BROADWAY
+JACKSON, KENTUCKY 41339
+(606) 666-7069
+13. Penalty 10% (Penalty waived per approved Counry Extension)
+Date_
+14. Interest of 1% per month or portion of month
+15. Total due ( Line 12 plus Line 13 plus Line 14)
+ITEMS NOT DEDUCTIBLE - ADD
+A. State or Local taxes based on income.
+B. License Fee under this ordinance.
+C. Capital Gain (100% Subject.
+D. Net Operating Loss Deduction
+E. Partner's Salaries ( attach schedule)
+F. Other items (list)..
+G. TOTAL ADDITIONS ( enter on Line 4)
+SCHEDULE B
+HANSHARE DATEDINCA
+LANGN INCON FOR THRU REHEN
+ITEMS NOT DEDUCTIBLE - DEDUCT
+H. Interest on Corporate Bonds...
+Interest on U.S. Goverment Securites.
+J. Royalties on Patents. Copyrights.
+K. Dividends....
+L. Capital Loss (100% Deductable.
+M. Other Items (list).....
+N. TOTAL DEDUCTIONS (enter on Line6)..S.
+: SCHEDULEC
+I MINISS MINAIRN
+Allocation Factors
+Total Gross Business Receipts ( see artached)
+Column A
+Jackson Factor
+Column B
+Total Factor
+Columa C
+Percentage
+Total Wages, Salaries, and Other Personal Service Copensation Paid to
+FOOL PERCENTS...
+AVERAGE PERCENTAGE (Line 3 divided by number of percents)
+Enier on Line 8.
+I hereby certify that the statements made herein and any supporting schedules are true, correct, and complete to the best of my knowledge.
+RETURN MUST
+Signature of Individual Preparing Retum
+BE SIGNED
+Signature of Taxpayer
+Date
+This return must be filed and paid in full on or before APRIL 15, or within 105 days after close of fiscal year, 1
+sale, liquidation, or transfer.
+**MAIL INCENSEKARTALS F PERAL PERVER FOURRIESIDS OF TIME**

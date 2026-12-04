@@ -1,0 +1,7 @@
+Title: PR100 Revised1/2025, employer return
+URL: https://www.gscrevenue.com/assets/files/uploads/_20250411112507295_d949b06ce3e1431798fa4bbc35bed3f5.pdf
+Fetched: 2026-12-02
+Capture: official text independently retrieved through web PDF/HTML reader; fetch-source attempted and server returned HTTP403. Original binary hash unavailable; packet pin hashes this extract.
+================================================================================
+
+Official return page1 line7: Georgetown1%; ScottCounty1%; ScottCountySchools0.50%. Page2 instructions: city and county apply to employee compensation earned within their boundaries; school levy requires county residence. Add salary-reduction retirement and Section125 contributions back to federal taxable compensation. Independent non-senior same-work/residence $75,000 benchmark: $750 city + $750 county + $375 school = $1,875.

@@ -1,0 +1,47 @@
+Title: p4-sc-ky-city-warsaw
+URL: https://web.sos.ky.gov/occupationaltaxes/208-684.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 0e033456e0ba6017e3ffcd1a36bdb8b10ada74c9b1ea7f4a2412039802324e8b
+Publication date modified: 2017-01-23
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+CITY OF WARSAW ORDINANCE #1989-221.5
+303 EAST MAIN STREET
+P.O. BOX 785
+WARSAW, KENTUCKY 41095-0785
+859-567-5900 Phone
+859-567-5931 Fax only
+EMPLOYERS' QUARTERLY RETURN OF LICENSE FEE WITHHELD
+1)
+6)
+7)
+EARNINGS OF ALL EMPLOYEES
+EARNINGS OUTSIDE WARSAW
+EARNINGS SUBJECT TO LICENSE FEE
+ACTUAL FEE AT 1%
+PENALTY
+INTEREST
+TOTAL
+TOTAL NUMBER OF EMPLOYEES
+FOR QUARTER ENDING (CIRCLE ONE)
+3/31
+6/30
+9/30
+12/31
+FOR CALENDAR YEAR 2016
+DUE 30 DAYS AFTER END OF QUARTER
+SIGNED
+TITLE_
+I declare under penalties of perjury, that this return has been examined by me to the best
+of my knowledge and belief is a true, correct, and complete return.
+PAYROLL WITHHOLDING TAX
+Employees working in the City of Warsaw are to be taxed at a rate of 1% of their gross
+salary or compensation. An annual cap on the taxable salary or compensation is set at an
+amount equal to the federal social security maximum.

@@ -1,0 +1,63 @@
+Title: p4-sc-ky-city-shively
+URL: https://web.sos.ky.gov/occupationaltaxes/156-1059.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: fa08cef5d5854a1cbcf79d47c33ff5fb2049c277d289d31c04dbcb93feeaf265
+Publication date modified: 2021-08-10
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+City of Shively
+CITY OF SHIVELY EMPLOYEE QUARTERLY RETURN OF LICENSE FEE WITHHELD
+UNDER ORDINANCE No.5, Series 2021
+1. NUMBER OF TAXABLE EMPLOYEES
+2. TOTAL SALARIES, WAGES, COMMISSION & OTHER
+COMPENSATION PAID TO ALL EMPLOYEES $
+3. LESS: NON-TAXABLE ITEMS (COMPENSATION
+PAID FOR SERVICES OUTSIDE OF SHIVELY) $
+4. TAXABLE EARNINGS (ITEMS 2 MINUS ITEMS 3)$
+5. ACTUAL TAX WITHHELD IN QUARTER AT 2.0%
+(MULTIPLY LINE 4 BY THE 2.0%)
+6. IF FILED AFTER THE DUE DATE: ADD 5%
+PENALTY PER MONTH
+7. TOTAL (INCLUDES PENALTY & INTEREST IF
+DUE)
+I hereby certify that the
+information statements
+contained herein and any
+schedules or exhibits
+attached are true and
+correct.
+Print Name
+Official Title
+Date
+(Owner, Partner, Member,
+President, Treasurer, Agent)
+MAKE CHECKS PAYABLE TO:
+City of Shively
+Mail To: City of Shively • 3920 Dixie Hwy. • Shively, KY. 40216
+ENCLOSE A SELF ADDRESSED
+ENVELOPE TO RECEIVE A RECEIPT.
+FOR QUARTER
+ENDING
+DUE ON OR
+BEFORE
+MONTH
+DAY
+YEAR
+INSTRUCTIONS FOR PREPAIRING AND FILING THIS FORM
+Quarterly return
+A quarterly return for all license fees withheld must be filed and the license fee paid by the last day of the month
+following the closing of the calendar quarter. An employee shall be liable to a fine and imprisonment as provided by the
+ordinance for failure to file a return and or pay the license fee for filing a fraudulent return. Penalty and interest are also
+provided for late filing.
+Item 1: Enter the total number of employees after eliminating the who are non-taxable.
+Item 2: Enter total salaries, wages, commissions, incentive payments, bonus and other compensation paid to all
+employees during quarter for which return is prepared. If no salaries, wages or other compensation was paid during the
+quarter, so indicate and file form with explanation.
+Item 3: Enter that portion of the compensation paid employees for services rendered outside the City of Shively.

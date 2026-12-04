@@ -1,0 +1,60 @@
+Title: p4-sc-ky-city-raceland
+URL: https://web.sos.ky.gov/occupationaltaxes/226-839.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 3d978457e600b488de4deb337fc257a3c67b042876f249b506cd8cd3283aa52b
+Publication date modified: 2018-08-29
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+2018-08-29 09:02
+City of Raceland 606 836 7161 > 5025645687
+P 2/3
+CITY OF RACELAND
+EMPLOYER'S RETURN OF LICENSE FEE WITHHELD
+711 Chinn Street
+Raceland, KY 41169
+606-836-4522
+Company
+Name
+Trade Name
+(if different)
+Mailing
+Address
+City, State.
+Zip
+treet Addre:
+differen
+City, State.
+Zip
+Telephone
+Number
+Make any address changes in the space above
+Period
+Beginning
+Period
+Ending
+Due
+Date
+1-Apr-18
+30-Jun-18
+31-Jul-18
+Quarterly
+Number of Subject Employees
+Gross Salary, Wages and Other Compansation paid to employees
+Gross Salary, Wages and Other Compensation subject to License Fee
+Multiply Line 4, By the Occupational License Fee - 1.5% (0.015)
+Adjustments from Prior Periods
+TOTAL PAYMENT DUE
+Signature:
+Title:
+Date:
+Internal use only
+Reconciled By:
+Date:
+Received Time Aug. 29. 2018 9:23AM No. 1400
