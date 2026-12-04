@@ -13,8 +13,7 @@ import {
 } from "../../shared.ts";
 import type { BaseRuleContext } from "../../types.ts";
 
-export const eligibleDependents = (input: StateBaseInput) =>
-  input.filingUnit.dependents.filter(d => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible);
+export { claimedDependents as eligibleDependents } from "../../../credits/shared.ts";
 
 export function income({ input, program }: BaseRuleContext) {
   if (program.params.section125 !== "follows-federal-w2" || program.params.traditional401k !== "follows-federal-w2") {

@@ -2,6 +2,7 @@ import {
   amount,
   byStatus,
   CoverageError,
+  claimedDependents,
   earnedIncome,
   federalLines,
   group,
@@ -21,9 +22,7 @@ export const californiaCredits: CreditRegistry = {
     scope: "state-unit",
     calculate: ({ input }, { params }) => {
       const personal = byStatus(params, "personal", input.base.filingStatus);
-      const dependents = input.filingUnit.dependents.filter(
-        d => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible,
-      ).length;
+      const dependents = claimedDependents(input).length;
       const reduction =
         Math.ceil(
           Math.max(
