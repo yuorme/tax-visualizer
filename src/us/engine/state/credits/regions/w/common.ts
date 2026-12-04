@@ -38,7 +38,7 @@ export function bandRate(p: Fields, key: string, income: number, fallback = 0): 
 export function people(input: CreditInput): number {
   return input.filingUnit.adults.length + input.filingUnit.dependents.length;
 }
-export function grossWages(input: CreditInput): number {
+export function grossWages(input: Pick<CreditInput, "workers">): number {
   return Math.round(input.workers.reduce((sum, w) => sum + roundProduct(w.grossAnnualWages, 100), 0) / 100);
 }
 /** Sum accepted payroll amounts in cents before rounding any household income line to dollars. */
@@ -50,7 +50,7 @@ export function wageCents(w: CreditInput["workers"][number]): number {
       roundProduct(w.traditional401kReduction, 100),
   );
 }
-export function taxableWages(input: CreditInput): number {
+export function taxableWages(input: Pick<CreditInput, "workers">): number {
   return input.workers.reduce((sum, w) => sum + wageCents(w), 0) / 100;
 }
 /** Preserve the collected decimal rate when subtracting stepped reductions before the form rounds. */
@@ -64,27 +64,29 @@ export function roundedSteppedCredit(full: number, steps: number, rate: number):
   return remaining <= 0n ? 0 : roundShare(full, Number(remaining), Number(denominator));
 }
 export function federalAgi(input: CreditInput): number {
-  const agi = federalLines(input).adjustedGrossIncome;
+  return roundedFederalAgi(input, federalLines(input).adjustedGrossIncome);
+}
+export function roundedFederalAgi(input: Pick<CreditInput, "workers">, agi: number): number {
   // P5's wage-only AGI is a floating payroll sum. Preserve independently supplied federal return lines.
   return Math.round(agi === earnedIncome(input) ? taxableWages(input) : agi);
 }
 /** Wage and return lines arrive as numbers. Carry the resolved defaults behind their payroll deductions. */
-export function payrollEvidence(input: CreditInput) {
+export function payrollEvidence(input: Pick<CreditInput, "workers">) {
   return input.workers.flatMap(w =>
     w.section125Reduction > 0
       ? resolvedEvidence(w.traditional401k, w.healthPremium)
       : resolvedEvidence(w.traditional401k),
   );
 }
-export function ownerBill(input: CreditInput): number {
+export function ownerBill(input: Pick<CreditInput, "jurisdictionInputs">): number {
   return amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax");
 }
-export function zeroPropertyBase(input: CreditInput): boolean {
+export function zeroPropertyBase(input: Pick<CreditInput, "quantities" | "jurisdictionInputs">): boolean {
   const bill = input.jurisdictionInputs.annualOwnerTax;
   const value = input.quantities.homeValue;
   return (bill.status === "available" && bill.value === 0) || (value.status === "available" && value.value === 0);
 }
-export function alreadyRelieved(input: CreditInput): boolean {
+export function alreadyRelieved(input: Pick<CreditInput, "jurisdictionInputs">): boolean {
   const bill = input.jurisdictionInputs.annualOwnerTax;
   return (
     bill.status === "available" &&

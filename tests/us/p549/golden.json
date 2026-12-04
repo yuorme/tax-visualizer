@@ -1,0 +1,30 @@
+{
+  "MT": {
+    "wages": 28000,
+    "homeValue": 300000,
+    "interest": 15000,
+    "bill": 3800,
+    "relief": 1150,
+    "netBill": 2650,
+    "incomeTaxPaid": 486.45,
+    "allowedSalt": 3136.45,
+    "federalTaxable": 9863.55,
+    "federalTax": 988,
+    "stateTaxable": 10350,
+    "yearlyTax": 6266.45
+  },
+  "WY": {
+    "wages": 40000,
+    "homeValue": 300000,
+    "interest": 17000,
+    "bill": 304,
+    "relief": 228,
+    "netBill": 76,
+    "incomeTaxPaid": 0,
+    "allowedSalt": 76,
+    "federalTaxable": 22924,
+    "federalTax": 2503,
+    "stateTaxable": 0,
+    "yearlyTax": 5639
+  }
+}

@@ -8,6 +8,7 @@ import {
   number,
   percentage,
   positive,
+  propertyBillCredit,
   qualifyingChildren,
   requiredCredit,
   resolvedEvidence,
@@ -130,11 +131,9 @@ export const child: CreditDefinition = {
   },
 };
 
-export const owner: CreditDefinition = {
-  order: 130,
-  scope: "filing-unit",
-  refundability: () => true,
-  calculate: ({ input }, program) => {
+export const owner: CreditDefinition = propertyBillCredit(
+  130,
+  (input, program) => {
     if (input.quantities.tenure !== "owner" || input.jurisdictionInputs.propertyReliefAlreadyIncluded)
       return { amount: 0 };
     const bill = input.jurisdictionInputs.annualOwnerTax;
@@ -166,7 +165,8 @@ export const owner: CreditDefinition = {
       ],
     };
   },
-};
+  () => true,
+);
 
 export const renter: CreditDefinition = {
   order: 130,
