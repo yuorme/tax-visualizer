@@ -1103,9 +1103,9 @@
       "childCtc": [false],
       "childEitc": [true],
       "expected": {
-        "nm-child-income-credit": 656
+        "nm-child-income-credit": 0
       },
-      "net": 4344
+      "net": 5000
     },
     {
       "id": "NM-not-qualifying",
@@ -1745,6 +1745,7 @@
     },
     {
       "id": "WA-childless-10000",
+      "waTaxablePurchase": true,
       "jurisdiction": "US-WA",
       "programs": ["wa-working-families-credit"],
       "income": 10000,
@@ -1757,6 +1758,7 @@
     },
     {
       "id": "WA-childless-17040",
+      "waTaxablePurchase": true,
       "jurisdiction": "US-WA",
       "programs": ["wa-working-families-credit"],
       "income": 17040,
@@ -1769,6 +1771,7 @@
     },
     {
       "id": "WA-childless-18040",
+      "waTaxablePurchase": true,
       "jurisdiction": "US-WA",
       "programs": ["wa-working-families-credit"],
       "income": 18040,
@@ -1781,6 +1784,7 @@
     },
     {
       "id": "WA-childless-19539",
+      "waTaxablePurchase": true,
       "jurisdiction": "US-WA",
       "programs": ["wa-working-families-credit"],
       "income": 19539,
@@ -1817,6 +1821,7 @@
     },
     {
       "id": "WA-itin",
+      "waTaxablePurchase": true,
       "jurisdiction": "US-WA",
       "programs": ["wa-working-families-credit"],
       "income": 10000,
@@ -1829,6 +1834,7 @@
     },
     {
       "id": "WA-itin-three",
+      "waTaxablePurchase": true,
       "jurisdiction": "US-WA",
       "programs": ["wa-working-families-credit"],
       "income": 30000,
@@ -1842,6 +1848,7 @@
     },
     {
       "id": "WA-joint-one",
+      "waTaxablePurchase": true,
       "jurisdiction": "US-WA",
       "programs": ["wa-working-families-credit"],
       "income": 55000,

@@ -25,6 +25,7 @@ import {
   taxableWages,
   zeroPropertyBase,
 } from "./common.ts";
+import { section24Dependent } from "./income.ts";
 import { ptapBenefit } from "./ptap.ts";
 
 type HousingInput = Pick<CreditInput, "filingUnit" | "workers" | "federal" | "quantities" | "jurisdictionInputs">;
@@ -101,7 +102,9 @@ export const housingCredits: CreditRegistry = {
       if (rent <= number(p, "rent-minimum-exclusive", "USD/year")) return { amount: 0, evidence };
       const count =
         input.filingUnit.adults.length +
-        input.filingUnit.dependents.filter(d => d.monthsInHome > number(p, "presence-months-over", "months")).length +
+        input.filingUnit.dependents.filter(
+          d => section24Dependent(d) && d.monthsInHome > number(p, "presence-months-over", "months"),
+        ).length +
         input.filingUnit.adults.filter(a => a.age >= number(p, "extra-exemption-age-from", "years")).length;
       return { amount: count * number(p, "per-qualified-person", "USD/year"), evidence };
     },

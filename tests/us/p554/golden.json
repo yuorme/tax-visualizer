@@ -1,0 +1,23 @@
+{
+  "NM": {
+    "credits": {
+      "nm-child-income-credit": 0,
+      "nm-low-income-comprehensive-rebate": 94,
+      "nm-working-families-credit": 1107
+    },
+    "yearlyTax": -3675
+  },
+  "HI": {
+    "credits": {
+      "hi-refundable-food-excise": 170,
+      "hi-low-income-renter-credit": 50,
+      "hi-earned-income-credit": 1771
+    },
+    "yearlyTax": -4220
+  },
+  "WA": [
+    { "purchases": 0, "rate": null, "credit": 0, "yearlyTax": -3900.66 },
+    { "purchases": 1, "rate": 0, "credit": 0, "yearlyTax": -3900.66 },
+    { "purchases": 1, "rate": 1, "credit": 675, "yearlyTax": -4575.65 }
+  ]
+}
