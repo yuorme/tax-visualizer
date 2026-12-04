@@ -224,6 +224,26 @@ test("US 2026: Mississippi exemptions, standard deductions, medical floor and fi
   assert.equal(dependent, thresholds.perDependent);
 });
 
+test("US 2026: Mississippi credits: no common-case credit, dependent care stored unmodelled", () => {
+  const [common, ...unused] = pilotPrograms(pilotColumn("MS").incomeTax.credits);
+  assert.equal(common.program, "verified-zero");
+  assert.equal(pilotAmount(common.params.amount), 0);
+  assert.ok(unused.length > 0);
+  for (const program of unused) {
+    assert.match(program.program, /^unmodelled-/);
+    assert.equal(program.params["not-yet-modelled"], true, program.id);
+  }
+  const care = reference.dependentCareCredit;
+  assert.ok(year.sources[care.source]);
+  const stored = unused.find(program => program.program === "unmodelled-dependent-care");
+  assert.ok(stored);
+  assert.equal(pilotAmount(stored.params["federal-credit-percent"]), care.federalCreditPercent);
+  assert.equal(pilotAmount(stored.params["federal-agi-maximum"]), care.federalAgiMaximum);
+  assert.equal(stored.params["form-code"], care.formCode);
+  assert.equal(pilotAmount(common.params["dependent-care-federal-percent"]), care.federalCreditPercent);
+  assert.equal(pilotAmount(common.params["dependent-care-federal-agi-maximum"]), care.federalAgiMaximum);
+});
+
 test("US 2026: Mississippi default-input references match the column", () => {
   const column = pilotColumn("MS");
   assert.equal(pilotAmount(column.sales.combinedRate), reference.combinedSalesPercent);

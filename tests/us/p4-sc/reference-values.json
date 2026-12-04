@@ -362,6 +362,13 @@
       "married": 16600,
       "perDependent": 1500
     },
-    "gasolinePerGallonFromJuly": 0.244
+    "gasolinePerGallonFromJuly": 0.244,
+    "dependentCareCredit": {
+      "source": "p4-sc-ms-faq",
+      "kind": "published-faq-unmodelled",
+      "federalCreditPercent": 25,
+      "federalAgiMaximum": 50000,
+      "formCode": "44"
+    }
   }
 }
