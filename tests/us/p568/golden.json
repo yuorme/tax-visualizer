@@ -1,0 +1,7 @@
+{
+  "owners": [
+    { "interest": 5966, "deduction": 7820, "taxable": 21455, "stateTax": -896, "yearly": -4559.8175 },
+    { "interest": 5000, "deduction": 6854, "taxable": 22421, "stateTax": -831, "yearly": -4494.8175 }
+  ],
+  "released": { "deduction": 5820, "taxable": 14180, "eic": 620, "kids": 1050, "stateTax": -1421, "yearly": -4159.28 }
+}

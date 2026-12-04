@@ -16,17 +16,7 @@
     "id": "OR-tax-exclusion-fractional-election-standard",
     "inputFrom": "OR-tax-exclusion-fractional-election",
     "stateElection": "standard",
-    "expected": [
-      {
-        "adjustedGrossIncome": 99500,
-        "additions": 0,
-        "subtractions": 500,
-        "federalTaxSubtraction": 0,
-        "deduction": 2910,
-        "exemptions": 0,
-        "taxableIncome": 96590
-      }
-    ]
+    "expected": "rejected-election"
   },
   {
     "id": "OR-medical-whole-dollar-election-federal-itemized",
@@ -45,17 +35,7 @@
     "id": "OR-medical-whole-dollar-election-standard",
     "inputFrom": "OR-medical-whole-dollar-election",
     "stateElection": "standard",
-    "expected": [
-      {
-        "adjustedGrossIncome": 599505,
-        "additions": 0,
-        "subtractions": 500,
-        "federalTaxSubtraction": 0,
-        "deduction": 2910,
-        "exemptions": 0,
-        "taxableIncome": 596595
-      }
-    ]
+    "expected": "rejected-election"
   },
   {
     "id": "OR-category-lines-round-independently-federal-itemized",
@@ -74,17 +54,7 @@
     "id": "OR-category-lines-round-independently-standard",
     "inputFrom": "OR-category-lines-round-independently",
     "stateElection": "standard",
-    "expected": [
-      {
-        "adjustedGrossIncome": 99500,
-        "additions": 0,
-        "subtractions": 500,
-        "federalTaxSubtraction": 0,
-        "deduction": 2910,
-        "exemptions": 0,
-        "taxableIncome": 96590
-      }
-    ]
+    "expected": "rejected-election"
   },
   {
     "id": "OR-section68-medical-rounded-lines-itemized-federal-itemized",

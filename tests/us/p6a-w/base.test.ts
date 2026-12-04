@@ -16,7 +16,7 @@ type WestCase = Omit<GoldenCase, "expected"> & { expected: GoldenCase["expected"
 const cases: WestCase[] = ["golden.json", "itemized-golden.json", "local-income-golden.json"].flatMap(file =>
   JSON.parse(fs.readFileSync(path.join(import.meta.dirname, file), "utf8")),
 );
-const variants: (Pick<GoldenCase, "id" | "federalElection" | "stateElection" | "expected"> & { inputFrom: string })[] =
+const variants: (Pick<WestCase, "id" | "federalElection" | "stateElection" | "expected"> & { inputFrom: string })[] =
   JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "oregon-election-variants.json"), "utf8"));
 for (const { inputFrom, ...variant } of variants) {
   const original = cases.find(c => c.id === inputFrom);
@@ -214,9 +214,21 @@ test("independent itemization requires current federal parameters; disabled spec
   }
 });
 
-test("Oregon rejects the election with higher taxable income through both public APIs", () => {
+test("Oregon checks the larger deduction through both public APIs", () => {
+  const itemized = inputFor({
+    jurisdiction: "US-OR",
+    wages: [100000],
+    stateElection: "itemized",
+    gifts: 1000,
+    mortgage: 2500,
+  });
+  for (const calculate of [calculateStateBase, regional]) {
+    const options = { federalData: data.federal };
+    const [base] = complete(calculate(itemized, options));
+    assert.equal(base.taxableIncome, 97000);
+    assert.deepEqual([...complete(calculate.candidates(itemized, options))][0].bases, [base]);
+  }
   for (const facts of [
-    { stateElection: "itemized" as const, gifts: 1000, mortgage: 2500 },
     { stateElection: "standard" as const, gifts: 1000, mortgage: 3411 },
     {
       stateElection: "standard" as const,
