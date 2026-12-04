@@ -23,7 +23,6 @@ import {
   ordinaryMatch,
   ownerBill,
   payrollEvidence,
-  people,
   roundedSteppedCredit,
   taxableWages,
   wageCents,
@@ -33,21 +32,27 @@ export function section24Dependent(d: CreditInput["filingUnit"]["dependents"][nu
   return d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible;
 }
 
+function exemptionCount(input: CreditInput): number {
+  return input.filingUnit.adults.length + input.filingUnit.dependents.filter(section24Dependent).length;
+}
+
 export const incomeCredits: CreditRegistry = {
   "az-dependent-credit": {
     order: 10,
     scope: "filing-unit",
     calculate: ({ input }, { params: p }) => {
-      const full = input.filingUnit.dependents.reduce(
-        (sum, d) =>
-          sum +
-          number(
-            p,
-            d.age < number(p, "child-age-under", "years") ? "per-young-dependent" : "per-other-dependent",
-            "USD/year",
-          ),
-        0,
-      );
+      const full = input.filingUnit.dependents
+        .filter(section24Dependent)
+        .reduce(
+          (sum, d) =>
+            sum +
+            number(
+              p,
+              d.age < number(p, "child-age-under", "years") ? "per-young-dependent" : "per-other-dependent",
+              "USD/year",
+            ),
+          0,
+        );
       const steps = Math.ceil(
         Math.max(0, federalAgi(input) - byStatus(p, "phaseout-start", input.base.filingStatus)) /
           positive(p, "phaseout-step", "USD/year"),
@@ -64,11 +69,12 @@ export const incomeCredits: CreditRegistry = {
     calculate: ({ input }, { params: p }) => {
       const limits = group(p["income-limits"], "income-limits");
       const status = input.base.filingStatus;
+      const dependents = input.filingUnit.dependents.filter(section24Dependent).length;
       let limit: number;
       if (status === "single") limit = number(limits, status, "USD/year");
       else {
         const cap = number(group(p["dependent-count-cap"], "dependent-count-cap"), status, "count");
-        limit = arrayNumber(limits, status, Math.min(input.filingUnit.dependents.length, cap), "USD/year", cap + 1);
+        limit = arrayNumber(limits, status, Math.min(dependents, cap), "USD/year", cap + 1);
       }
       return {
         evidence: payrollEvidence(input),
@@ -77,7 +83,7 @@ export const incomeCredits: CreditRegistry = {
             ? 0
             : Math.min(
                 number(p, status === "single" ? "cap-single" : "cap-joint-hoh", "USD/year"),
-                people(input) * number(p, "per-household-person", "USD/year"),
+                (input.filingUnit.adults.length + dependents) * number(p, "per-household-person", "USD/year"),
               ),
       };
     },
@@ -91,7 +97,10 @@ export const incomeCredits: CreditRegistry = {
         amount:
           federalAgi(input) > byStatus(p, "income-limit", input.base.filingStatus)
             ? 0
-            : Math.min(number(p, "household-cap", "USD/year"), people(input) * number(p, "per-person", "USD/year")),
+            : Math.min(
+                number(p, "household-cap", "USD/year"),
+                exemptionCount(input) * number(p, "per-person", "USD/year"),
+              ),
         evidence: payrollEvidence(input),
       };
     },
@@ -156,7 +165,7 @@ export const incomeCredits: CreditRegistry = {
   "id-food-credit": {
     order: 110,
     scope: "filing-unit",
-    calculate: ({ input }, { params: p }) => ({ amount: people(input) * number(p, "per-person", "USD/year") }),
+    calculate: ({ input }, { params: p }) => ({ amount: exemptionCount(input) * number(p, "per-person", "USD/year") }),
   },
   "mt-earned-income-credit": ordinaryMatch,
   "nm-working-families-credit": {
@@ -197,8 +206,7 @@ export const incomeCredits: CreditRegistry = {
       );
       if (!row) throw new CoverageError("rows", "Missing modified gross income band within the rebate limit");
       const cap = number(p, "exemption-count-cap", "count");
-      const exemptions = input.filingUnit.adults.length + input.filingUnit.dependents.filter(section24Dependent).length;
-      return { amount: arrayNumber(row, "amounts", Math.min(exemptions, cap) - 1, "USD/year", cap) };
+      return { amount: arrayNumber(row, "amounts", Math.min(exemptionCount(input), cap) - 1, "USD/year", cap) };
     },
   },
   "or-personal-exemption-credit": {
@@ -208,7 +216,7 @@ export const incomeCredits: CreditRegistry = {
       amount:
         federalAgi(input) > byStatus(p, "agi-maximum", input.base.filingStatus)
           ? 0
-          : people(input) * number(p, "per-person", "USD/year"),
+          : exemptionCount(input) * number(p, "per-person", "USD/year"),
       evidence: payrollEvidence(input),
     }),
   },
