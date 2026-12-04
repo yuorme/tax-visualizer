@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { deriveAlaskaSpending } from "../../../scripts/us/derive/alaska-spending.ts";
 import { deriveDriving } from "../../../scripts/us/derive/driving.ts";
 import { deriveHousing } from "../../../scripts/us/derive/housing.ts";
 import { deriveIrsSpending } from "../../../scripts/us/derive/irs-spending.ts";
@@ -78,7 +79,11 @@ export function registerHouseholdTests(
     const { gasoline: _gasoline, ...driving } = column.driving;
     assert.deepEqual(deriveHousing(packet("housing")).housing, column.housing);
     assert.deepEqual(deriveDriving(packet("driving")).driving, driving);
-    assert.deepEqual(deriveIrsSpending(packet("irs")).sales.spending, column.sales.spending);
+    const { sales } =
+      column.sales.spending.method === "bls-alaska"
+        ? deriveAlaskaSpending(packet("alaska-spending"))
+        : deriveIrsSpending(packet("irs"));
+    assert.deepEqual(sales.spending, column.sales.spending);
     // The collector can append caveats to the derived local-income evidence.
     const values = (value: unknown) =>
       JSON.parse(JSON.stringify(value, (key, entry) => (key === "evidence" ? undefined : entry)));

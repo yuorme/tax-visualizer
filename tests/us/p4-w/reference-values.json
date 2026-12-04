@@ -188,5 +188,24 @@
     "unsourced": [
       "Final taxyear2026 WFTC indexed card; occupation/actual hours/employer experience; exact homeowner county/local levy composition/historical frozen value; wholesale gasoline value for .3% PPT."
     ]
+  },
+  "AK": {
+    "topWageRatePercent": 0,
+    "topRateSources": ["p4-w-ak-income"],
+    "workedCases": [
+      {
+        "source": "p4-w-ak-ui-wages",
+        "name": "Published2026 maximum employee unemployment tax",
+        "wageBase": 54200,
+        "employeeRate": 0.005,
+        "annualMaximum": 271
+      }
+    ],
+    "estimates": [
+      "BLS2024 national CE nominal carryforward with289 selected UCCs,25 unpooled cells, survey-specific denominators; uniform2024 TF/Census population-weighted included-tax removal including exempt food; municipal taxability/caps proxy; UI handbook health125 wage continuation; local/otheremployee/housing absence assumptions; common ACS/FHWA/TF defaults and fuel sum."
+    ],
+    "unsourced": [
+      "2025 CE ZIP downloads inaccessible (HTTP403; official mirror2025 absent); no annual wage-income liability case applicable; actual municipal tax base/caps and narrow optional housing relief not modeled."
+    ]
   }
 }

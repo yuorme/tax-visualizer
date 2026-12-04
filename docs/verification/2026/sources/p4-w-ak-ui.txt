@@ -1,0 +1,60 @@
+Title: 2026 Unemployment Insurance Tax Rates
+URL: https://labor.alaska.gov/estax/2026-experience-rates.html
+Fetched: 2026-12-02
+SHA-256 of the original: c980258b3d7c90c644a28c9122b64ef10fb58be5b8c938418ee4e50475bfa919
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# 2026 Unemployment Insurance Tax Rates
+
+2026 Industry Rates
+
+Alaska Unemployment Insurance Tax Rates
+
+For Experienced Employers, 2026
+
+2026 RATING PERIOD
+
+The 2026 Taxable Wage Base is $54,200.00
+
+The 2026 Employee Rate is 0.50%
+
+The Total Rate = Employer Rate + Employee Rate
+
+Download table as PDF
+
+| Variable Contributions Rates
+| Effective 01-01-2026 through 12-31-2026
+Rate Class | Cumulative Reportable Payroll | Average Quarterly Decline Quotients | Employer Rate | Employee Rate | Total Rate
+| From | To (Include) | From | To (Include) | (Percent) | (Percent) | (Percent)
+01 | $.00 | $861,264,347.55 | .000000000 | .015448032 | 1.00 | .50 | 1.50
+02 | 861,264,347.55 | 1,726,595,006.91 | .015448033 | .024522883 | 1.00 | .50 | 1.50
+03 | 1,726,595,006.91 | 2,505,071,291.38 | .024522884 | .031807079 | 1.00 | .50 | 1.50
+04 | 2,505,071,291.38 | 3,442,851,062.00 | .031807080 | .041163394 | 1.00 | .50 | 1.50
+05 | 3,442,851,062.00 | 4,304,338,577.09 | .041163395 | .045571783 | 1.00 | .50 | 1.50
+06 | 4,304,338,577.09 | 5,180,456,160.88 | .045571784 | .052268232 | 1.00 | .50 | 1.50
+07 | 5,180,456,160.88 | 6,041,502,088.69 | .052268233 | .055441461 | 1.00 | .50 | 1.50
+08 | 6,041,502,088.69 | 6,815,765,322.52 | .055441462 | .059887881 | 1.00 | .50 | 1.50
+09 | 6,815,765,322.52 | 7,729,944,012.42 | .059887882 | .064028391 | 1.00 | .50 | 1.50
+10 | 7,729,944,012.42 | 8,618,921,203.23 | .064028392 | .068202142 | 1.00 | .50 | 1.50
+11 | 8,618,921,203.23 | 9,496,660,974.75 | .068202143 | .073274006 | 1.00 | .50 | 1.50
+12 | 9,496,660,974.75 | 10,344,979,433.12 | .073274007 | .082763059 | 1.00 | .50 | 1.50
+13 | 10,344,979,433.12 | 11,224,507,024.59 | .082763060 | .090896410 | 1.00 | .50 | 1.50
+14 | 11,224,507,024.59 | 12,087,985,923.72 | .090896411 | .100173232 | 1.00 | .50 | 1.50
+15 | 12,087,985,923.72 | 12,940,851,980.14 | .100173233 | .115142676 | 1.00 | .50 | 1.50
+16 | 12,940,851,980.14 | 13,814,179,950.61 | .115142677 | .135008808 | 1.00 | .50 | 1.50
+17 | 13,814,179,950.61 | 14,478,336,351.93 | .135008809 | .155722036 | 1.00 | .50 | 1.50
+18 | 14,478,336,351.93 | 15,540,979,983.96 | .155722037 | .201312890 | 1.00 | .50 | 1.50
+19 | 15,540,979,983.96 | 16,404,880,640.63 | .201312891 | .264243600 | 1.00 | .50 | 1.50
+20 | 16,404,880,640.63 | 17,095,886,222.62 | .264243601 | 1.000000000 | 1.00 | .50 | 1.50
+21 | 17,095,886,222.62 | 17,268,585,535.08 | 1.000000000 | 1.000000000 | 5.40 | .50 | 5.90
+
+*** Please do not use these wages to determine your individual rates. These figures only represent the cumulative
+
+Ratable payroll for the purpose of breakdown into the twenty-one equal parts required by the law. (AS 23.20.285)
+
+*** Any eligible employer may confirm the correctness of the rate class assigned to him by fitting in his own average quarterly decline quotient according to the limitations shown opposite each rate class in columns 4 and 5 respectively.
+
+*** For ineligible employers, see the reverse side of the Notice of Contribution Rates.
+
+last updated: November 18, 2026

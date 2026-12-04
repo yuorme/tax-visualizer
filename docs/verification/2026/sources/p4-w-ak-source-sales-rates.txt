@@ -1,0 +1,60 @@
+Title: Tax Foundation July2024 combined rates with Census2024 state populations
+URL: https://taxfoundation.org/wp-content/uploads/2024/07/LOST_July_2024_Rate_Table.xlsx
+Fetched: 2026-12-02
+SHA-256 of the original XLSX: 40a473b305e21bda4d9b70cd2477652739f78ae61230114a2eaaf34e3877b3c5
+Extraction: ZIP/XML sheet1 column E combined fractions, original unrounded values; names stripped of footnote letters.
+Census Vintage2025 July1,2024 populations from p4-w-population-2024-national.txt. DC6% from TF footnote, no local add-on.
+Estimated included-tax fraction: sum(combinedRate*statePopulation)/sum(population), including zero states and DC = 0.07479120784589662.
+National household taxability differs; apply this uniform general-rate proxy conservatively to all selected goods, including food. It over-removes tax where source purchases were exempt. This is not the Alaska2026 local default.
+State|Combined fraction|Population2024
+Alabama|0.09289489627667846|5163055
+Alaska|0.018210609880122908|736537
+Arizona|0.08382683836822981|7556424
+Arkansas|0.09468881740235817|3096080
+California|0.08802291200603796|39364774
+Colorado|0.07807051930693855|5988502
+Connecticut|0.0635|3674449
+Delaware|0.0|1050123
+District of Columbia|0.06|691310
+Florida|0.07002034395444312|23265838
+Georgia|0.07422747218061655|11204208
+Hawaii|0.04499983488109375|1434952
+Idaho|0.06026574780871369|2000872
+Illinois|0.08870721920712743|12703033
+Indiana|0.07|6934754
+Iowa|0.06942690614297814|3230454
+Kansas|0.08775855079384025|2965252
+Kentucky|0.06|4584046
+Louisiana|0.09564920993412207|4614878
+Maine|0.055|1408438
+Maryland|0.06|6245314
+Massachusetts|0.0625|7138560
+Michigan|0.06|10099962
+Minnesota|0.08122553928602097|5797405
+Mississippi|0.07061784402442124|2950172
+Missouri|0.08386344003546879|6243544
+Montana|0.0|1137557
+Nebraska|0.06968664647402208|2005591
+Nevada|0.0823552288856064|3253543
+New Hampshire|0.0|1408518
+New Jersey|0.06601372401403764|9506354
+New Mexico|0.07626056717795238|2126774
+New York|0.08532173015367589|20001419
+North Carolina|0.06995819821738586|11052061
+North Dakota|0.07044025047293859|793387
+Ohio|0.07238280764453597|11860621
+Oklahoma|0.09003075476328934|4097758
+Oregon|0.0|4265324
+Pennsylvania|0.06340753470334948|13045848
+Rhode Island|0.07|1110415
+South Carolina|0.07499011892922545|5490316
+South Dakota|0.061111211099932554|927110
+Tennessee|0.09555701322822135|7251291
+Texas|0.08200055150690838|31318578
+Utah|0.07258972113433709|3502983
+Vermont|0.06371929922993842|646521
+Virginia|0.05771479440247257|8819642
+Washington|0.09451749444099763|7927958
+West Virginia|0.06569194637320504|1767402
+Wisconsin|0.056955220884936285|5957168
+Wyoming|0.054406290644238284|586722

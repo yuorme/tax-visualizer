@@ -1,0 +1,433 @@
+Title: State and Local Sales Tax Rates, Midyear 2024
+URL: https://taxfoundation.org/data/all/state/2024-sales-tax-rates-midyear/
+Fetched: 2026-12-02
+SHA-256 of the original: 8a9cb991a0377942b65a9391d01bd8cd4b958b38d6dced08f044277f702d4c91
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+## Key Findings
+
+- Forty-five states and the District of Columbia collect statewide sales taxes.
+- Local sales taxes are collected in 38 states. In some cases, they can rival or even exceed state rates.
+- The five states with the highest average combined state and local sales taxA sales tax is levied on retail sales of goods and services and, ideally, should apply to all final consumption with few exemptions. Many governments exempt goods like groceries; base broadening, such as including groceries, could keep rates lower. A sales tax should exempt business-to-business transactions which, when taxed, cause tax pyramiding. rates are Louisiana (9.565 percent), Tennessee (9.556 percent), Arkansas (9.47 percent), Washington (9.45 percent), and Alabama (9.29 percent).
+- Since the start of the year, local sales tax increases in Minnesota, Kansas, Washington, and a few other states were substantial enough to show up in the data, but not to change states’ overall ranks.
+- Sales tax rates differ by state, but sales tax bases also impact how much revenue is collected from a tax and how the tax affects the economy.
+- Sales tax rate differentials can induce consumers to shop across borders or buy products online.
+
+## Introduction
+
+Retail sales taxes are an essential part of most states’ revenue toolkits, responsible for 32 percent of state tax collections and 13 percent of local tax collections (24 percent of combined collections). They also benefit from being more pro-growth than the other major state tax, the individual income taxAn individual income tax (or personal income tax) is levied on the wages, salaries, investments, or other forms of income an individual or household earns. The U.S. imposes a progressive income tax where rates increase with income. The Federal Income Tax was established in 1913 with the ratification of the 16th Amendment. Though barely 100 years old, individual income taxes are the largest source, because they introduce fewer economic distortions.
+
+Forty-five states impose state-level sales taxes, while consumers also face local sales taxes in 38 states, including Alaska, which does not impose a statewide tax. These local rates can be substantial, and some states with moderate statewide sales tax rates actually impose quite high combined state and local rates compared to other states. This report provides a population-weighted average of local sales taxes as of July 1, 2024, to give a sense of the average local rate for each state. Table 1 provides a full state-by-state listing of state and local sales tax rates.
+
+## Combined Rates
+
+Five states forego statewide sales taxes: Alaska, Delaware, Montana, New Hampshire, and Oregon. Of these, only Alaska allows localities to impose local sales taxes.[1]The five states with the highest average combined state and local sales tax rates are Louisiana (9.565 percent), Tennessee (9.556 percent), Arkansas (9.47 percent), Washington (9.45 percent), and Alabama (9.29 percent). The five states with the lowest average combined rates are Alaska (1.82 percent), Hawaii (4.50 percent), Wyoming (5.44 percent), Maine (5.50 percent), and Wisconsin (5.70 percent).
+
+## State Rates
+
+California has the highest state-level sales tax rate, at 7.25 percent.[2] Four states tie for the second-highest statewide rate, at 7 percent: Indiana, Mississippi, Rhode Island, and Tennessee. The lowest non-zero state-level sales tax is in Colorado, which has a rate of 2.9 percent. Five states follow with 4 percent rates: Alabama, Georgia, Hawaii, New York, and Wyoming.[3]
+
+No state rates have changed since South Dakota cut its state sales tax rate in 2023, a reduction set to expire after 2026. The Mount Rushmore State follows on the heels of New Mexico, which lowered the rate of its state-level sales tax—a hybrid tax the state refers to as its gross receipts taxGross receipts taxes are applied to a company’s gross sales, without deductions for a firm’s business expenses, like compensation, costs of goods sold, and overhead costs. Unlike a sales tax, a gross receipts tax is assessed on businesses and applies to transactions at every stage of the production process, leading to tax pyramiding.—from 5.125 percent to 5 percent in July 2022. Notably, if the revenue from the gross receipts tax in any single fiscal year from 2026 to 2029 is less than 95 percent of the previous year’s revenue, then the state’s rate will return to 5.125 percent on the following July 1.
+
+Before that, the most recent statewide rate reduction was Louisiana’s cut, from 5.0 to 4.45 percent, in July 2018. State lawmakers have instead prioritized income tax cuts, which yield more economic benefit, reducing individual or corporate income taxA corporate income tax (CIT) is levied by federal and state governments on business profits. Many companies are not subject to the CIT because they are taxed as pass-through businesses, with income reportable under the individual income tax. rates (or both) in more than two dozen states in the past two years alone.
+
+## Local Rates
+
+The five states with the highest average local sales tax rates are Alabama (5.29 percent), Louisiana (5.11 percent), Colorado (4.91 percent), New York (4.53 percent), and Oklahoma (4.50 percent).
+
+No states’ rankings changed since January 1, as local tax rate revisions—mostly on April 1 and July 1—were sporadic and not associated with major population centers. In Minnesota, the St. Paul sales tax rose from 0.5 to 1.5 percent in April. A smaller increase in Polk County, along with newly imposed local option sales taxes in Golden Valley, Bloomington, and Beltrami County, drove increases in the state. Small local sales tax increases cropped up in a variety of cities and counties in Washington State, many for targeted purposes like transportation, public safety, mental health, and cultural access programs. By contrast, California’s average local rate declined slightly as temporary increases declined, though voters in San Diego may be asked to weigh in on a 1 percentage point sales tax rate increase this fall.
+
+Some cities in New Jersey are in “Urban Enterprise Zones,” where qualifying sellers may collect and remit at half the 6.625 percent statewide sales tax rate (3.3125 percent), a policy designed to help local retailers compete with neighboring Delaware, which forgoes a sales tax. We represent this anomaly as a negative 0.03 percent statewide average local rate (adjusting for population as described in the methodology section below), and the combined rate reflects this subtraction. Despite the slightly favorable impact on the overall rate, this lower rate represents an implicit acknowledgment by New Jersey officials that their 6.625 percent statewide rate is uncompetitive with neighboring Delaware’s lack of a sales tax.
+
+#### State & Local Sales Tax Rates as of July 1, 2024
+
+State | State Tax Rate | State Tax Rank | Avg. Local Tax Rate | Combined Rate | Combined Rank | Max Local Tax Rate
+Alabama | 4.00% | 40 | 5.289% | 9.289% | 5 | 7.500%
+Alaska | 0.00% | 46 | 1.821% | 1.821% | 46 | 7.850%
+Arizona | 5.60% | 28 | 2.783% | 8.383% | 12 | 5.300%
+Arkansas | 6.50% | 9 | 2.969% | 9.469% | 3 | 6.125%
+California (a) | 7.25% | 1 | 1.552% | 8.802% | 8 | 4.750%
+Colorado | 2.90% | 45 | 4.907% | 7.807% | 16 | 8.300%
+Connecticut | 6.35% | 12 | 0.000% | 6.350% | 33 | 0.000%
+Delaware | 0.00% | 46 | 0.000% | 0.000% | 47 | 0.000%
+Florida | 6.00% | 17 | 1.002% | 7.002% | 24 | 2.000%
+Georgia | 4.00% | 40 | 3.423% | 7.423% | 19 | 5.000%
+Hawaii (b) | 4.00% | 40 | 0.500% | 4.500% | 45 | 0.500%
+Idaho | 6.00% | 17 | 0.027% | 6.027% | 37 | 3.000%
+Illinois | 6.25% | 13 | 2.621% | 8.871% | 7 | 4.750%
+Indiana | 7.00% | 2 | 0.000% | 7.000% | 25 | 0.000%
+Iowa | 6.00% | 17 | 0.943% | 6.943% | 29 | 2.000%
+Kansas | 6.50% | 9 | 2.276% | 8.776% | 9 | 4.250%
+Kentucky | 6.00% | 17 | 0.000% | 6.000% | 38 | 0.000%
+Louisiana | 4.45% | 37 | 5.115% | 9.565% | 1 | 7.000%
+Maine | 5.50% | 29 | 0.000% | 5.500% | 43 | 0.000%
+Maryland | 6.00% | 17 | 0.000% | 6.000% | 38 | 0.000%
+Massachusetts | 6.25% | 13 | 0.000% | 6.250% | 35 | 0.000%
+Michigan | 6.00% | 17 | 0.000% | 6.000% | 38 | 0.000%
+Minnesota | 6.88% | 6 | 1.248% | 8.123% | 15 | 3.000%
+Mississippi | 7.00% | 2 | 0.062% | 7.062% | 22 | 1.000%
+Missouri | 4.225% | 38 | 4.161% | 8.386% | 11 | 5.875%
+Montana (c) | 0.00% | 46 | 0.000% | 0.000% | 47 | 0.000%
+Nebraska | 5.50% | 29 | 1.469% | 6.969% | 28 | 2.000%
+Nevada | 6.85% | 7 | 1.386% | 8.236% | 13 | 1.525%
+New Hampshire | 0.00% | 46 | 0.000% | 0.000% | 47 | 0.000%
+New Jersey (d) | 6.625% | 8 | -0.024% | 6.601% | 30 | 3.313%
+New Mexico (b) | 4.875% | 34 | 2.751% | 7.626% | 17 | 4.563%
+New York | 4.00% | 40 | 4.532% | 8.532% | 10 | 4.875%
+North Carolina | 4.75% | 35 | 2.246% | 6.996% | 27 | 2.750%
+North Dakota | 5.00% | 32 | 2.044% | 7.044% | 23 | 3.500%
+Ohio | 5.75% | 27 | 1.488% | 7.238% | 21 | 2.250%
+Oklahoma | 4.50% | 36 | 4.503% | 9.003% | 6 | 7.000%
+Oregon | 0.00% | 46 | 0.000% | 0.000% | 47 | 0.000%
+Pennsylvania | 6.00% | 17 | 0.341% | 6.341% | 34 | 2.000%
+Rhode Island | 7.00% | 2 | 0.000% | 7.000% | 25 | 0.000%
+South Carolina | 6.00% | 17 | 1.499% | 7.499% | 18 | 3.000%
+South Dakota (b) | 4.20% | 39 | 1.911% | 6.111% | 36 | 4.500%
+Tennessee | 7.00% | 2 | 2.556% | 9.556% | 2 | 2.750%
+Texas | 6.25% | 13 | 1.950% | 8.200% | 14 | 2.000%
+Utah (a) | 6.10% | 16 | 1.159% | 7.259% | 20 | 4.200%
+Vermont | 6.00% | 17 | 0.372% | 6.372% | 32 | 1.000%
+Virginia (a) | 5.30% | 31 | 0.471% | 5.771% | 41 | 2.700%
+Washington | 6.50% | 9 | 2.952% | 9.452% | 4 | 4.100%
+West Virginia | 6.00% | 17 | 0.569% | 6.569% | 31 | 1.000%
+Wisconsin | 5.00% | 32 | 0.696% | 5.696% | 42 | 2.900%
+Wyoming | 4.00% | 40 | 1.441% | 5.441% | 44 | 2.000%
+District of Columbia | 6.00% | N/A | 0.000% | 6.000% | N/A | 0.000%
+
+Note: City, county and municipal rates vary. Local rates are weighted by population to compute an average local tax rate.
+(a) Three states levy mandatory, statewide, local add-on sales taxes at the state level: California (1.25%), Utah (1.25%), and Virginia (1%). We include these in their state sales tax.
+(b) The sales taxes in Hawaii, New Mexico, and South Dakota have broad bases that include many business-to-business services.
+(c) Special taxes in local resort areas are not counted here.
+(d) Salem County, N.J., is not subject to the statewide sales tax rate and collects a local rate of 3.3125%. New Jersey’s local score is represented as a negative.
+Sources: Sales Tax Clearinghouse; Tax Foundation calculations; State Revenue Department websites.
+
+## The Role of Competition in Setting Sales Tax Rates
+
+Avoidance of sales tax is most likely to occur in areas where there is a significant difference between jurisdictions’ rates. Research indicates that consumers can and do leave high-tax areas to make major purchases in low-tax areas, such as from cities to suburbs. For example, evidence suggests that Chicago-area consumers make major purchases in surrounding suburbs or online to avoid Chicago’s 10.25 percent sales tax rate.
+
+At the statewide level, businesses sometimes locate just outside the borders of high sales-tax areas to avoid being subjected to their rates. A stark example of this occurs in New England, where even though I-91 runs up the Vermont side of the Connecticut River, many more retail establishments choose to locate on the New Hampshire side to avoid sales taxes. One study shows that per capita sales in border counties in sales tax-free New Hampshire have tripled since the late 1950s, while per capita sales in border counties in Vermont have remained stagnant. At one time, Delaware actually used its highway welcome sign to remind motorists that Delaware is the “Home of Tax-Free Shopping.”
+
+State and local governments should be cautious about raising rates too high relative to their neighbors because doing so will yield less revenue than expected or, in extreme cases, revenue losses despite the higher tax rate.
+
+## Sales Tax Bases: The Other Half of the Equation
+
+This report ranks states based on tax rates and does not account for differences in tax bases (e.g., the structure of sales taxes, defining what is taxable and nontaxable). States can vary greatly in this regard. For instance, most states exempt groceries from the sales tax, others tax groceries at a limited rate, and still others tax groceries at the same rate as all other products. Some states exempt clothing or tax it at a reduced rate.
+
+Tax experts generally recommend that sales taxes apply to all final retail sales of goods and services but not intermediate business-to-business transactions in the production chain. These recommendations would result in a tax system that is not only broad-based but also “right-sized,” applying once and only once to each product the market produces. Despite agreement in theory, the application of most state sales taxes is far from this ideal, and occasionally gets worse. In Vermont, for instance, July 1 marked the start of applying state sales taxes to software as a service (SaaS), a business input.
+
+Hawaii has the broadest sales tax in the United States, but it taxes many products multiple times and, by one estimate, ultimately taxes 119 percent of the state’s personal income. This base is far wider than the national median, where the sales tax applies to 36 percent of personal income.
+
+## Methodology
+
+Sales Tax Clearinghouse publishes quarterly sales tax data at the state, county, and city levels by ZIP code. We weight these numbers according to the most recent Census population figures to give a sense of the prevalence of sales tax rates in a particular state. This is a change from previous editions, where we used figures available every decade. While changes due to the new weighting were mostly trivial, we show changes in rank based on January 1 figures recalculated under the new population weighting. Due to the updated population weighting, this report is not strictly comparable to previously published editions, though differences amount to minor rounding errors.
+
+It should also be noted that while the Census Bureau reports population data using a five-digit identifier that looks much like a ZIP code, this is actually a ZIP Code Tabulation Area (ZCTA), which attempts to create a geographical area associated with a given ZIP code. This is done because a surprisingly large number of ZIP codes do not actually have any residents. For example, the National Press Building in Washington, DC, has its own ZIP code solely for postal reasons.
+
+For our purposes, ZIP codes that do not have a corresponding ZCTA population figure are omitted from calculations. These omissions result in some amount of inexactitude but overall do not have a significant effect on resultant averages because proximate ZIP code areas that do have ZCTA population numbers capture the tax rate of those jurisdictions.
+
+## Conclusion
+
+Sales taxes are just one part of an overall tax structure and should be considered in context. For example, Tennessee has high sales taxes but no income tax, whereas Oregon has no sales tax but high income taxes. While many factors influence business location and investment decisions, sales taxes are something within policymakers’ control that can have immediate impacts.
+
+## Stay informed on the tax policies impacting you.
+
+Subscribe to our free newsletter to get the latest tax data, news and analysis.
+
+Subscribe
+
+[1] Special taxes in Montana’s resort areas are not included in our analysis.
+
+[2] This number includes mandatory add-on taxes that are collected by the state but distributed to local governments. Because of this, some sources will describe California’s sales tax as 6.0 percent. A similar situation exists in Utah and Virginia.
+
+[3] The sales taxes in Hawaii, New Mexico, and South Dakota have bases that include many business services, so they are not strictly comparable to other sales taxes.
+
+Share this article
+
+## About the Author
+
+[image: Jared Walczak Tax Foundation]
+Expert
+
+### Jared Walczak
+
+Senior Fellow
+
+Jared Walczak is a Senior Fellow at the Tax Foundation, where he spent five years as Vice President of State Projects, and president of Walczak Policy Consulting.
+
+## Previous Versions
+
+Data
+February 6, 2024February 4, 2025
+
+### State and Local Sales Tax Rates, 2024
+
+9 min read
+
+Data
+July 17, 2023February 4, 2025
+
+### State and Local Sales Tax Rates, Midyear 2023
+
+8 min read
+
+Data
+February 7, 2023February 4, 2025
+
+### State and Local Sales Tax Rates, 2023
+
+11 min read
+
+Data
+July 19, 2022February 4, 2025
+
+### State and Local Sales Tax Rates, Midyear 2022
+
+12 min read
+
+Data
+February 3, 2022February 4, 2025
+
+### State and Local Sales Tax Rates, 2022
+
+12 min read
+
+Data
+July 8, 2021February 4, 2025
+
+### State and Local Sales Tax Rates, Midyear 2021
+
+12 min read
+
+Data
+January 6, 2021February 4, 2025
+
+### State and Local Sales Tax Rates, 2021
+
+12 min read
+
+Data
+July 8, 2020February 4, 2025
+
+### State and Local Sales Tax Rates, Midyear 2020
+
+12 min read
+
+Data
+January 15, 2020February 4, 2025
+
+### State and Local Sales Tax Rates, 2020
+
+12 min read
+
+Data
+July 10, 2019February 4, 2025
+
+### State and Local Sales Tax Rates, Midyear 2019
+
+13 min read
+
+Data
+January 30, 2019February 4, 2025
+
+### State and Local Sales Tax Rates, 2019
+
+11 min read
+
+Data
+July 16, 2018February 4, 2025
+
+### State and Local Sales Tax Rates, Midyear 2018
+
+12 min read
+
+Data
+February 13, 2018February 4, 2025
+
+### State and Local Sales Tax Rates, 2018
+
+11 min read
+
+Data
+July 5, 2017February 4, 2025
+
+### State and Local Sales Tax Rates, Midyear 2017
+
+11 min read
+
+Data
+January 31, 2017February 4, 2025
+
+### State and Local Sales Tax Rates, 2017
+
+11 min read
+
+Data
+July 5, 2016February 4, 2025
+
+### State and Local Sales Tax Rates, Midyear 2016
+
+11 min read
+
+Data
+March 9, 2016February 4, 2025
+
+### State and Local Sales Tax Rates, 2016
+
+11 min read
+
+Data
+July 9, 2015February 4, 2025
+
+### State and Local Sales Tax Rates, Midyear 2015
+
+13 min read
+
+Data
+April 8, 2015February 4, 2025
+
+### State and Local Sales Tax Rates, 2015
+
+13 min read
+
+Data
+September 16, 2014February 4, 2025
+
+### State and Local Sales Tax Rates, Midyear 2014
+
+13 min read
+
+Data
+March 18, 2014February 4, 2025
+
+### State and Local Sales Tax Rates, 2014
+
+11 min read
+
+Data
+August 28, 2013February 4, 2025
+
+### State and Local Sales Tax Rates, Midyear 2013
+
+11 min read
+
+Data
+February 11, 2013December 16, 2024
+
+### State and Local Sales Tax Rates in 2013
+
+10 min read
+
+Data
+July 31, 2012July 24, 2023
+
+### State and Local Sales Taxes at Midyear 2012
+
+10 min read
+
+## All Related Articles
+
+Blog
+October 2, 2026October 7, 2026
+
+### Colorado’s Election Day Choice on Income Taxes
+
+On Election Day, Coloradans will get to decide on two competing measures on income taxes: an initiated statute that would cap income taxes at the current 4.4 percent rate; and a constitutional amendment that would authorize a graduated-rate individual and corporate income tax, paired with an initiated statute setting new rates, with a top rate of 8.4 percent.
+
+6 min read
+
+Blog
+January 14, 2026
+
+### Proposed Washington Income Tax Would Yield a Top Rate of More Than 18 Percent
+
+A proposed “millionaire’s tax” in Washington State would yield the highest combined state and local top rate in the country.
+
+6 min read
+
+Research
+December 18, 2025January 6, 2026
+
+### State Tax Changes Taking Effect January 1, 2026
+
+Forty-three states will ring in 2026 with notable tax changes. Eight states will see reduced individual income tax rates in the new year while four states will see reduced corporate income tax rates.
+
+30 min read
+
+## Topics
+
+- Individual and Consumption Taxes
+- Local Option Sales Taxes
+- Online Sales Taxes
+- Sales Tax Holidays
+- Sales Taxes
+
+## Tags
+
+- Tags:
+- Sales Tax Exclusions & Exemptions
+
+## Locations
+
+- Locations:
+- Alabama
+- Alaska
+- Arizona
+- Arkansas
+- California
+- Colorado
+- Connecticut
+- DC
+- Delaware
+- Florida
+- Georgia
+- Hawaii
+- Idaho
+- Illinois
+- Indiana
+- Iowa
+- Kansas
+- Kentucky
+- Louisiana
+- Maine
+- Maryland
+- Massachusetts
+- Michigan
+- Minnesota
+- Mississippi
+- Missouri
+- Montana
+- Nebraska
+- Nevada
+- New Hampshire
+- New Jersey
+- New Mexico
+- New York
+- North Carolina
+- North Dakota
+- Ohio
+- Oklahoma
+- Oregon
+- Pennsylvania
+- Rhode Island
+- South Carolina
+- South Dakota
+- Tennessee
+- Texas
+- United States
+- Utah
+- Vermont
+- Virginia
+- Washington
+- West Virginia
+- Wisconsin
+- Wyoming
+
+## Authors
+
+[image: Jared Walczak Tax Foundation]
+Expert
+
+### Jared Walczak
+
+Senior Fellow

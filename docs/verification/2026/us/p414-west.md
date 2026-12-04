@@ -379,6 +379,67 @@ The review assertions also failed after raising Colorado's age from 19 to 20, ch
 presence threshold from 9 to 10, changing Hawaii's newborn age from 0 to 1, lowering New Mexico's cap
 from six to five and lowering Washington's cap from three to two.
 
+## Batch 4 · Alaska
+
+The Alaska column, four derivation packets, 12 new extracts and the reference block match collector commit
+`bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4` byte for byte. The source index appends 12 collector records and
+reuses seven. Alaska's spending packet uses the BLS derivation. Its 2024 national CE cells carry forward in
+nominal dollars, with separate household weights for the Interview and Diary surveys.
+The 8.8 MiB packet has a path-specific Biome exclusion to preserve the collector file. The production test
+replays it, verifies its publisher pins and reproduces the spending grid.
+[Collector pin][collector-note] · [Alaska spending packet][ak-spending] · [CE manifest][ak-ce]
+
+The state verifies zero personal income tax and zero statewide sales tax. The Basic comparison uses a
+1.82% population-weighted local sales rate. Municipal rates and bases vary, and the home rate can be
+overridden. The Permanent Fund Dividend is outside the wage-only contract. Alaska's 2026 $1,200 payment is
+federally taxable for adult recipients and would require modeling receipt and nonwage income.
+[Alaska Tax Facts][ak-income] · [Municipal sales authority][ak-local-sales] · [Published rate][ak-sales-rate]
+· [PFD tax information][ak-pfd]
+
+### Independent household calculations
+
+**Owner.** The $101,000 gross wages less a $1,000 Section 125 premium give $100,000 AGI and $7,650 FICA.
+Alaska employee unemployment insurance (UI) is 0.5% of the first $54,200 per worker, or $271 here.
+The $20,000 spending input yields $364 local sales tax. Schedule A line 5a can deduct $271 UI. The sales
+election is greater at $364 and uses line 5b. The ACS property estimate is $400,000 × 688,738,800 /
+78,571,993,800 = $3,506.281395. Deducting that bill, $18,000 mortgage interest and $364 sales tax leaves
+$78,129.718605 federal taxable income. The $78,100–$78,150 single table row charges $11,900. At 340.114966
+gallons, fuel tax is $62.581154 federal and $30.440289 Alaska (8¢ plus a 0.95¢ surcharge per gallon).
+Add federal tax, FICA, UI, property, sales and both fuel charges for **$23,784.30** yearly.
+[ACS packet][ak-housing] · [Alaska UI table][ak-ui] · [Schedule A state plans][state-plans]
+· [Federal tax table][irs-table] · [Alaska fuel statute][ak-fuel] · [EIA fuel rates][ak-eia]
+
+**Renting family.** UI wages are $64,000 − $4,000 Section 125 − $5,000 traditional 401(k) = $55,000 for the
+first worker and $40,000 for the second. UI is $271 + $200 = $471. The $32,200 federal standard deduction
+leaves $62,800 taxable. The joint table gives $7,043 before the $2,200 child credit, or $4,843 net. Sales
+are $12,000 × 1.82% = $218.40. Add $7,650 FICA and UI to give **$13,182.40** yearly.
+[Alaska wage exclusions][ak-ui] · [Federal tax table][irs-table] · [Batch 4 goldens][batch4-goldens]
+
+### Edge cases and mutations
+
+**UI cap and Schedule A.** Joint owners earn $56,200 and $54,201, with $35,000 mortgage interest and no
+property bill or sales. The first worker's qualified $1,000 after-tax employer-plan premium and $1,001
+Roth 401(k) leave $54,199 in UI wages. The second worker reaches the $54,200 cap. Annual UI is
+($54,199 + $54,200) × 0.5% = $541.995, including the half-cent in the annual accrual. Both wage reductions
+leave federal income wages at $110,401. Schedule A line 5a deducts $541.995 and federal taxable is
+$74,859.005. The joint table gives $8,489. Adding $8,445.6765 FICA and UI gives **$17,476.67** yearly.
+[Alaska UI handbook, printed pp. 19–21][ak-handbook] · [Schedule A rules][state-plans] · [Federal table][irs-table]
+
+**Spending cell and sales election.** Single owners with $15,890 mortgage interest and a zero property
+bill use default spending. At $49,999 gross, the one-person BLS cell gives $11,365.859326 from 1,978
+Interview and 1,172 Diary observations. Sales are $206.858640. UI itemization ties the $3,817 federal
+standard result, so standard wins. At $50,000 gross, the next cell uses 1,040 Interview and 709 Diary
+observations and gives $14,436.064955 spending and $262.736382 sales. Mortgage plus sales gives
+$33,847.263618 federal taxable and $3,811 federal tax. With a 0% home sales override, the same $50,000
+owner pays zero sales tax and elects the $250 UI deduction instead, giving $33,860 taxable and
+$3,817 federal tax. [BLS spending packet][ak-spending] · [Alaska local sales rate][ak-sales-rate]
+· [Federal table][irs-table]
+
+Removing the verified wage-tax zero, the employee UI cap or the combined sales rate produces an explicit
+coverage gap and a null yearly total. All in-scope cases run through the existing loader and engine.
+Changing the UI cap from $54,200 to $53,000 gave $530 instead of $541.995. Changing the combined sales
+rate to the statewide 0% gave $0 instead of $262.736382. Both mutations failed their assertions.
+
 [collector]: https://github.com/yuorme/tax-visualizer/pull/442
 [collector-note]: https://github.com/yuorme/tax-visualizer/blob/bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4/docs/verification/2026/us/p4-w.md
 [pilot]: https://github.com/yuorme/tax-visualizer/pull/538
@@ -444,3 +505,15 @@ from six to five and lowering Washington's cap from three to two.
 [irs-employee-deductions]: https://www.irs.gov/publications/p529
 [co-eitc]: ../sources/p4-w-co-eitc.txt
 [nm-rebate-law]: ../sources/p4-w-nm-rebate-law.txt
+[batch4-goldens]: ../../../../tests/us/p414-west/golden-batch4.json
+[ak-spending]: ../../../../tests/us/p4-w/inputs/AK-alaska-spending.json
+[ak-ce]: ../sources/p4-w-ak-bls-manifest.txt
+[ak-income]: ../sources/p4-w-ak-income.txt
+[ak-local-sales]: ../sources/p4-w-ak-sales.txt
+[ak-sales-rate]: ../sources/p4-w-sales.txt
+[ak-pfd]: https://pfd.alaska.gov/Payments/Tax-Information
+[ak-housing]: ../../../../tests/us/p4-w/inputs/AK-housing.json
+[ak-ui]: ../sources/p4-w-ak-ui-wages.txt
+[ak-handbook]: https://labor.alaska.gov/estax/documents/taxbook.pdf#page=22
+[ak-fuel]: ../sources/p4-w-ak-fuel.txt
+[ak-eia]: ../sources/p4-w-eia-2026.txt
