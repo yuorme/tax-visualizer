@@ -334,6 +334,152 @@ byte check. The original bytes were restored.
 - The column's estimates stay flagged: the carried 2025 filing shapes and annual table, the population-weighted
   local occupational rates and sales rate, and the ACS, FHWA and IRS proxies. [Collector note][collector-note]
 
+## Batch 3 · Arkansas
+
+The Arkansas column, three default-input packets and 14 publisher extracts come from the same collector commit.
+`tests/us/p414-south-central/imports-batch3.json` pins all 18 SHA-256 hashes and the test compares each byte. There
+is no local packet: Act 96 of 2023 bars local income taxes. The column and packets cite 21 sources. Nine were
+already in production and match the collector records exactly, so the registry appends the other 12 in collector
+order. The collector cached two extracts it did not cite: the 2026 legislative tax handbook and the AEDC rate page.
+Both print the 2026 rate table, so the registry gains a record for each and the reference test cites them. The
+collector's `INDEX.md` has no Arkansas rows, so 14 rows are built from the extract headers.
+
+Two supplements fill parameters that the engine reads and the hash-pinned column lacks. P6b and P6c added them to
+their own test fixtures, not to production. Without them, both moved households return a schedule coverage gap.
+
+- `schedule-parameters/AR.yaml` holds AR1000ES page 2's regular rows from $70,000, the $100,000 start of the exact
+  schedule and page 3's 29 adjustment-band taxes, from $3,136 to $3,519. All are published 2026 values.
+  [AR1000ES][ar-es]
+- `credit-parameters/AR.yaml` holds the joint multiplier of 2. Filing Status 2 doubles the additional-credit table
+  amount on the 2025 AR1000F worksheet. It is carried to 2026 and marked estimated, like the $60 table it doubles.
+  [AR1000F worksheet][ar-credit]
+
+### Arkansas rules checked against the publications
+
+- **Rates.** Act 2 of 2026 taxes net income up to $94,700 at 0% through $5,599, then 2%, 3%, 3.4% and 3.7% from
+  $5,600, $11,200, $16,000 and $26,400. Above $94,700 the schedule is 2% through $4,700 and 3.7% above. From $94,701
+  to $97,600 a bracket adjustment is subtracted: $290 in the first $100 band, falling $10 a band to $10. Every filing
+  status uses the same tables. The AEDC page and the legislative handbook print the same table and 3.7% top rate.
+  [Act 2][ar-act2] · [AEDC][ar-rates] · [Handbook][ar-handbook]
+- **Tax table.** The collector carries the withholding formula's $100-band midpoint as an estimated annual table.
+  AR1000ES prints exact rows from $70,000: $2,221 plus 3.7% over $69,999.99, and $2,591 plus 3.7% over $80,000.99.
+  Its 29 adjustment-band taxes each equal the high schedule at the band midpoint, rounded, less the Act 2 adjustment.
+  The test checks all 29. [AR1000ES][ar-es]
+- **Deductions and credits.** The standard deduction is $2,470 per taxpayer, $4,940 joint. There are no exemptions.
+  Personal credits are $29 single or separate, $58 joint or head of household and $29 per dependent. AR3 itemizes
+  mortgage interest, real estate tax, charity and medical above 10% of AGI, but no income or sales tax. The state
+  election is independent of the federal one. Federal income tax is not deductible. [AR1000ES][ar-es] ·
+  [AR1000F][ar-return]
+- **Low-income tables.** The 2025 tables are carried to 2026. Adjusted gross income selects the row; the standard
+  deduction is built in, credits follow, and line 28 becomes AGI for the additional credit. Itemizers and status 4
+  cannot use them. The test checks the first, last and a middle row of all five tables. [AR1000F tables][ar-tables]
+- **Additional credit.** $60 through $26,500 of line 28, $5 less for each $100 or part above, and $0 above $27,600.
+  Joint filers double it and status 4 sums each spouse's amount. It is nonrefundable. The test checks all 13 table
+  rows at both ends. [AR1000F worksheet][ar-credit]
+- **Married filing separately on one return.** Spouses may file status 4 on one return. The engine compares the
+  joint return with the two separate columns and keeps the lower total, as the collector's spouse election states.
+- **Filing gate.** Each filing threshold equals the first taxed row of its low-income table: $14,644 single, $20,821
+  and $24,819 head of household, $24,696 joint. Below it the table gives $0. The joint two-dependent threshold
+  prints $28,723, inside the table's $29,722 zero row. Separate filers below $9,470 owe at most $27, which the
+  $29 credit removes. No gate is needed. [Who must file][ar-filing]
+
+DFA's withholding example also checks the data. Gary's $2,127 monthly pay is $25,524 a year. Less $2,470, it leaves
+$23,054 in the $23,000 band. The regular schedule at the $23,050 midpoint gives $495.70, or $496. Two $29 credits
+leave $438, or $36.50 a month. [Withholding formula][ar-withholding]
+
+### Arkansas household calculations
+
+The moved households, federal lines, fuel volume and FICA are as in batch 1. Arkansas has no local income tax.
+Property is ACS B25090 aggregate taxes divided by B25082 aggregate value, $1,262,968,800 ÷ $249,240,054,000, times
+$400,000, which is $2,026.911453. Sales tax is 9.46% and gasoline is 25¢: the 24.7¢ excise and the 0.3¢
+environmental fee. [ACS packets][packets] · [Fuel notice][ar-gas]
+
+**Arkansas owner.** AR3 takes the $18,000 interest and $2,026.91 property tax, rounded to $20,027, over the $2,470
+standard deduction. Net taxable income is $79,973, in AR1000ES's first published row: $2,221 + 3.7% × $9,973.01 =
+$2,590.00. The $29 credit leaves **$2,561**. Line 28 is above $27,600, so there is no additional credit. Federal
+itemizing takes the $2,561 payment, the property tax and the interest, for $22,587.911453. Federal taxable income is
+$77,412.088547 and the $77,400 row gives $11,746. With $1,892 sales and $85.028742 state fuel, the yearly total is
+**$26,023.52**.
+
+**Arkansas renting family.** Filing jointly, $95,000 − $4,940 leaves $90,060. AR1000ES's second row gives
+$2,591 + 3.7% × $10,059.01 = $2,963.18, less $58 and $29 for the child, or $2,876.18. Filing status 4, the spouses
+deduct $2,470 each and have $52,530 and $37,530. The $52,500 and $37,500 bands, taxed at their midpoints, give
+$1,577.15 and $1,022.15, which round to $1,577 and $1,022. The first column takes the $29 personal and $29
+dependent credits, and the second $29, so separate filing gives **$2,512** and is chosen. Federal tax is $4,843 as
+in batch 1. Sales are $1,135.20 and the yearly total is **$16,140.20**.
+
+| 2026 yearly tax | AR |
+| --- | ---: |
+| NY owner | $26,023.52 |
+| TX renting family | $16,140.20 |
+
+The [batch 3 goldens][goldens-3] pin the same fields as batch 1.
+
+### Arkansas edge-case probes
+
+Probes use whole-dollar wages with no premiums, deferrals, spending or miles. Each pins the Arkansas base, line 28,
+schedule tax, both credits' entitlement and applied amount, and the state tax. Federal tax does not enter Arkansas,
+so the yearly total is checked as FICA plus federal tax plus the hand-calculated state tax.
+
+**Low-income tables.** A single earner at $14,643 owes $0 and at $14,644 owes the $29 row, which the $29 credit
+cancels. At $16,000 the $117 row less $29 and the $60 additional credit leaves **$28**. At $17,500 the last $222 row
+leaves **$133**. One dollar more leaves the table: $15,031 of net income, taxed at the $15,050 midpoint, is $227.50,
+or $228. The same credits leave **$139**. A head of household with one child owes $0 at $20,820. At $20,821 the $67
+row is less than the $87 of credits. With two children the rows are $0 at $24,818 and $94 at $24,819, both cleared by
+$116 of credits. At $29,000 the $603 row leaves **$487**. At $29,001 the ordinary $26,531 band gives $615.15, or $615.
+Less $116 and a $55 additional credit, that leaves **$444**. A joint couple with two children and one earner owes
+the $790 row at $36,100, or **$674**. At $36,101 the ordinary $31,161 band gives $785, or **$669**.
+
+**Additional credit.** Single earners at $28,970, $28,971, $30,070 and $30,071 have line 28 of $26,500, $26,501,
+$27,600 and $27,601. The credits are $60, $55, $5 and $0. Their bands give $615, $615, $656 and $656. After the $29
+credit, Arkansas tax is **$526**, **$531**, **$622** and **$627**. A joint couple with one $31,440 earner has $26,500
+of joint line 28, a $120 doubled credit and **$437**. Separate filing would give $28,970 to one spouse, $704 of tax
+and $586 after credits, so joint is kept. Two $15,720 earners file separately: each $13,250 band gives $173.50,
+rounded to $174, less $29 and $60, for **$170** in total.
+
+**Schedule boundaries.** Single earners have $2,470 deducted, then:
+- $69,999 is the last midpoint band, taxed at $69,950: $2,220.95, or $2,221.
+- $80,000 is in AR1000ES's first row at $2,591.00. The midpoint table would give $2,595.
+- $94,700 is in the second row: $2,591 + 3.7% × $14,699.01 = $3,134.86.
+- $94,701 is the first adjustment band at **$3,136**: the high schedule's $3,426 less $290.
+- $97,600 is the last band at **$3,519**.
+- $97,601 uses the high schedule at the $97,650 midpoint: $94 + 3.7% × $92,950 = $3,533.15, or $3,533.
+- $99,999 is the last midpoint band: $3,618.25, or $3,618.
+- $100,000 is taxed exactly: $94 + 3.7% × $95,300 = $3,620.10, or $3,620.
+
+Arkansas tax is each schedule amount less $29.
+
+**Medical floor.** A single $60,000 renter with $10,000 of medical costs deducts $10,000 − $6,000 = $4,000 on AR3.
+That beats $2,470, leaving $56,000. The $56,050 midpoint gives $1,706.65, or $1,707, and **$1,678** after the
+credit. Federal medical above 7.5% is $5,500, so the federal return keeps its standard deduction.
+
+### Arkansas mutation checks
+
+Each of 32 isolated mutations of `AR.yaml` or a supplement failed a targeted household, probe or
+reference assertion, besides the byte check. The original bytes were restored.
+
+| Rule | Mutation |
+| --- | --- |
+| Deductions and credits | Single standard $2,470 → $2,500; joint $4,940 → $5,000; personal $29 → $30; head of household $58 → $60; joint $58 → $60; dependent $29 → $30; medical floor 10% → 7.5% |
+| Schedules | Top-rate field 3.7% → 3.9%; 2% start $5,600 → $5,700; 3.4% → 3.5%; 3.7% start $26,400 → $26,500; high-schedule 3.7% start $4,700 → $4,800; first adjustment $290 → $300 |
+| Low-income tables | Single zero row through $14,643 → $14,600; single $29 row → $30; single last row $222 → $220; head two-plus last row $603 → $600; joint two-plus last row $790 → $800 |
+| Additional credit | Maximum $60 → $65; full through $26,500 → $26,400; step $100 → $200; reduction $5 → $6; zero above $27,600 → $27,500; joint multiplier 2 → 1 |
+| AR1000ES supplement | Rows start $70,000 → $80,001; second row base $2,591 → $2,595; first band tax $3,136 → $3,140; band table through $97,600.99 → $97,500.99; exact schedule from $100,000 → $99,000 |
+| Other lines | Sales 9.46% → 9.4%; ACS aggregate owner taxes +1%; fuel 25¢ → 24.7¢ |
+
+### Arkansas limits
+
+- At $94,700 the published row gives $3,134.86. A whole-dollar return shows $3,135, a rounding-only difference.
+- Below $70,000 the engine keeps the collector's estimated midpoint table. AR1000ES rows drop the fractions of each
+  bracket's base, so the engine runs $1 to $3.65 higher. From $97,601 to $99,999.99 AR1000ES adds 3.7% to $3,533,
+  up to $3,621.73. Its $100,000 row then starts at $3,618, $2.10 below Act 2's exact $3,620.10. The engine follows
+  Act 2 with the midpoint convention there ($3,533 to $3,618, then $3,620). These are open questions for the final
+  2026 annual table, not rule gaps.
+- The low-income tables, the $60 additional credit and the joint multiplier are 2025 values carried to 2026 and stay
+  marked estimated. DFA's 2026 low-income withholding tables keep the $14,643 single zero row.
+- The column's other estimates stay flagged: the carried 2025 itemization shape, the Tax Foundation local sales
+  rate and the ACS, FHWA and IRS proxies. [Collector note][collector-note]
+
 [collector]: https://github.com/yuorme/tax-visualizer/pull/443
 [collector-note]: https://github.com/yuorme/tax-visualizer/blob/89bcccffca9837c80d18a55f3b03a8ae8230ddb5/docs/verification/2026/us/p4-sc.md
 [goldens]: ../../../../tests/us/p414-south-central/golden-batch1.json
@@ -376,3 +522,14 @@ byte check. The original bytes were restored.
 [al-withholding]: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/whbooklet_0126.pdf#page=8
 [al-eia]: ../sources/p4-sc-eia-fuel-2026.txt
 [irs-salt-2026]: ../sources/p4-sc-irs-salt-2026.txt
+[goldens-3]: ../../../../tests/us/p414-south-central/golden-batch3.json
+[ar-act2]: ../sources/p4-sc-ar-act2.txt
+[ar-rates]: ../sources/p4-sc-ar-rates.txt
+[ar-handbook]: ../sources/p4-sc-ar-handbook.txt
+[ar-es]: https://www.dfa.arkansas.gov/wp-content/uploads/2026_Final_AR1000ES_2.pdf#page=2
+[ar-return]: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf
+[ar-tables]: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=28
+[ar-credit]: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=25
+[ar-filing]: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=10
+[ar-withholding]: ../sources/p4-sc-ar-withholding.txt
+[ar-gas]: ../sources/p4-sc-ar-gas-october.txt
