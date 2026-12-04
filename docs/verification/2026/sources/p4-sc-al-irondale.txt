@@ -1,0 +1,22 @@
+Title: p4-sc-al-irondale
+URL: https://cityofirondaleal.gov/wp-content/uploads/Ordinance-2024-12-Reducing-Occupational-License-Fees.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: b9b3d3f575698d8a355521578a9256fd41bda3cd7e8cc61bf182ae104f0684a7
+Publication date modified: 2024-07-17
+PDF pages: all 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 3 ---
+
+
+
+--- PDF page 2 of 3 ---
+
+
+
+--- PDF page 3 of 3 ---
+
+
+
+Manual visual transcription, PDF page 1: Section 1 replaces Municipal Code 5-242 with an occupational license fee of 0.50 percent of gross receipts. The source is a scan; the text extractor cannot read this page.

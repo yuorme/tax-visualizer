@@ -3285,3 +3285,213 @@ p414-ok-511-tax-worksheet:
   vintage: "2026"
   retrievedOn: 2026-12-04
   publicationStatus: final
+p4-sc-al-rates:
+  label: Individual income tax rates
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/faqs/what-is-alabamas-individual-income-tax-rate/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-full-return:
+  label: 2025 Form 40 annual instructions, tables and federal deduction
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-estimated:
+  label: 2026 Form 40ES liability worksheet
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/26f40esblk.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-withholding:
+  label: "2026 employer booklet: standard deduction schedule"
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/whbooklet_0126.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-overtime-law:
+  label: "HB527 enrolled: $1,000 overtime deduction for 2026–2028"
+  publisher: Alabama Legislature
+  url: https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2026RS/HB527-enr.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-sales:
+  label: General sales tax
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/tax-types/sales-tax/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-gas:
+  label: Motor-fuel tax rates
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/business-license/motor-fuels-tax-rates/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-population:
+  label: 2025 Census county and place-part populations
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_1.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-local-league:
+  label: Uncertified municipal occupational-tax survey; secondary fallback
+  publisher: Alabama League of Municipalities
+  url: https://www.almonline.org/TaxRates.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-opelika:
+  label: "Official quarterly return: rate reduced to 1% April 2025"
+  publisher: City of Opelika
+  url: https://www.opelika-al.gov/DocumentCenter/View/290/Occupational-Quarterly-Return-PDF
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-macon:
+  label: "Enrolled SB418 official text via Bama Politics mirror: Macon levy"
+  publisher: Alabama Legislature
+  url: https://www.bamapolitics.com/wp-content/uploads/2019/05/20190529_enrolled-12.pdf
+  vintage: "2019"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-irondale:
+  label: "Ordinance 2024-12: occupational fee reduced to 0.5%"
+  publisher: City of Irondale
+  url: https://cityofirondaleal.gov/wp-content/uploads/Ordinance-2024-12-Reducing-Occupational-License-Fees.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-irs-salt-2026:
+  label: Corrected 2026 IRC164 SALT limits
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/forms-pubs/correction-to-state-and-local-income-tax-deduction-amount-in-the-2026-form-1040-es
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-town-rates:
+  label: "October2026 appointed collector withholding return: Beaverton1%, Tarrant0.5%"
+  publisher: Neumo municipal tax collector
+  url: https://revds.com/taxpayerpdfs/Alabama/taxpayerforms/Occupational%20Withholding%20Tax/Neumo%20Occupational%20Form.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-notasulga:
+  label: Town quarterly withholding return, 1% of wages
+  publisher: Town of Notasulga
+  url: https://storage.googleapis.com/wzukusers/user-24161431/documents/5aa2991d557daNgtDpQD/OCCUPATION%20LICENSE%20FEE%20FORM.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-adoption-form:
+  label: ScheduleAAC adoption credit
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25schaacblk.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-credit-schedule:
+  label: ScheduleOC statutory credit inventory
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40schocblk.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-storm-credit:
+  label: 2026 storm shelter credit law
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/tax-incentives/storm-shelter-tax-credit/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-preceptor:
+  label: 2026 preceptor credit parameters
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/tax-incentives/preceptor-tax-incentive-program/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-responder:
+  label: 2026 volunteer emergency responder credit
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/tax-incentives/volunteer-emergency-responders-tax-credit/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-credits-current:
+  label: Current credit inventory
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/tax-incentives/income-tax-incentives/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-irs-salt-law:
+  label: IRC164 statutory30percent phasedown
+  publisher: US House Office of Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/t26/s164/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-credit-instructions:
+  label: 2025 ScheduleOC detailed credit parameters
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25schocinstr.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-irs-salt-worksheet:
+  label: IRS Schedule A state and local tax deduction worksheet, lines 7-10
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/instructions/i1040sca
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-sgo-law:
+  label: Alabama Act 2023-418, section 16-6D-9, scholarship donation limits
+  publisher: Alabama Legislature
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2024/10/Act2023-418.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p581-al-obbba:
+  label: OBBBA Executive Summary, Appendix A p. 19, individual itemized charitable floor effective 2026
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2025/11/OBBBA-Executive-Summary_FinalwAppendixA_10.31.25.pdf
+  vintage: "2025"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
+p581-al-charity-rule:
+  label: Alabama Administrative Code r. 810-3-15-.17, Alabama AGI as the contribution base
+  publisher: Alabama Department of Revenue
+  url: https://admincode.legislature.state.al.us/api/rule/810-3-15-.17
+  vintage: "2000"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
+p581-al-claimant-handbook:
+  label: Alabama Unemployment Compensation Claimant Handbook, p. 4, program financing
+  publisher: Alabama Unemployment Compensation Division
+  url: https://labor.alabama.gov/boa/Data/uc_brr.pdf
+  vintage: "2020"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
+p581-dol-ui-inventory:
+  label: Significant Provisions of State Unemployment Insurance Laws, January 2026, Alabama employer rates
+  publisher: U.S. Department of Labor, Employment and Training Administration
+  url: https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2026.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
+p581-irs-withholding:
+  label: 2026 IRS Publication 15, pp. 29–30, employee FICA and Additional Medicare withholding
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/p15--2026.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final

@@ -10,6 +10,7 @@ import {
   calculateWageBases,
 } from "../../../src/us/engine/federal/index.ts";
 import type { StateBaseOptions } from "../../../src/us/engine/state/base/index.ts";
+import { addCollectorAlabamaCharityFloor } from "./collector-alabama.ts";
 
 export const data = loadYear(2026, path.join(import.meta.dirname, "inputs"));
 export function complete<T>(result: Covered<T>): T {
@@ -97,6 +98,8 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
   const workers = complete(calculateWageBases(scenario, data.federal));
   const jurisdiction = data.jurisdictions.find(j => j.jurisdiction === c.jurisdiction);
   assert.ok(jurisdiction);
+  const column = structuredClone(jurisdiction);
+  if (column.jurisdiction === "US-AL") addCollectorAlabamaCharityFloor(column);
   const elections = {
     federal: c.federalElection ?? "standard",
     state: c.stateElection ?? (c.jurisdiction === "US-TN" ? "no-deduction" : "standard"),
@@ -125,7 +128,7 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
   const common = {
     filingUnit: scenario.filingUnit,
     workers,
-    data: structuredClone(jurisdiction),
+    data: column,
     elections,
     quantities: {
       tenure: scenario.tenure,

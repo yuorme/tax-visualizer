@@ -122,5 +122,72 @@
     "aggregateOwnerValue": 856769742400,
     "combinedSalesPercent": 9.61,
     "gasolinePerGallon": 0.274
+  },
+  "AL": {
+    "topWageRatePercent": 5,
+    "sources": ["p4-sc-al-estimated"],
+    "irsFirstCell": 306,
+    "irsHeadingRate": 0.04,
+    "irs75000SingleCell": 581,
+    "impliedSpending75000Single": 14525,
+    "licensedDrivers": 3810682,
+    "medianOwnerValue": 246500,
+    "monthlyGrossRent": 1121,
+    "aggregateOwnerTaxes": 1614295100,
+    "aggregateOwnerValue": 440335190100,
+    "combinedSalesPercent": 9.46,
+    "gasolinePerGallon": 0.31,
+    "collectorWorkedCase": {
+      "source": "p4-sc-al-withholding",
+      "kind": "published-2026-withholding",
+      "annualWages": 44200,
+      "federalWithholdingUsedOnlyByThisWithholdingExample": 1830,
+      "dependents": 2,
+      "taxableWages": 32370,
+      "annualTax": 1538.5,
+      "weeklyWithholding": 29.59
+    },
+    "scheduleReference": {
+      "sources": ["p4-sc-al-rates", "p4-sc-al-estimated"],
+      "schedules": [
+        {
+          "id": "al-single-schedule",
+          "parameter": "brackets",
+          "rows": [[0, 2], [500, 4], [3000, 5]]
+        },
+        {
+          "id": "al-joint-schedule",
+          "parameter": "brackets",
+          "rows": [[0, 2], [1000, 4], [6000, 5]]
+        }
+      ]
+    },
+    "annualTableReference": {
+      "sources": ["p4-sc-al-full-return"],
+      "kind": "published-2025-form-40-tax-table-rows-transcribed-for-2026-carry",
+      "columns": ["at-least", "less-than", "single-head-separate", "joint"],
+      "rows": [
+        [0, 50, 0, 0],
+        [50, 100, 1, 1],
+        [100, 200, 3, 3],
+        [10800, 10900, 503, 463],
+        [13400, 13500, 633, 593],
+        [20500, 20600, 988, 948],
+        [26900, 27000, 1308, 1268],
+        [27100, 27200, 1318, 1278],
+        [39700, 39800, 1948, 1908],
+        [40200, 40300, 1973, 1933],
+        [46200, 46300, 2273, 2233],
+        [59600, 59700, 2943, 2903],
+        [78800, 78900, 3903, 3863],
+        [81600, 81700, 4043, 4003],
+        [81800, 81900, 4053, 4013],
+        [99900, 100000, 4958, 4918]
+      ],
+      "worksheetBases": {
+        "single": 4958,
+        "joint": 4918
+      }
+    }
   }
 }

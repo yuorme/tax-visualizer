@@ -1,0 +1,53 @@
+{
+  "fica": [
+    {
+      "id": "neither employer withholds",
+      "wages": [175000, 125000],
+      "fica": 22950,
+      "federalAdditional": 450,
+      "stateTaxable": 224260,
+      "stateTax": 11131
+    },
+    {
+      "id": "one worker exactly at the threshold",
+      "wages": [200000, 100000],
+      "fica": 21989,
+      "federalAdditional": 450,
+      "stateTaxable": 225221,
+      "stateTax": 11179
+    },
+    {
+      "id": "second worker above the threshold after Section 125, line 6 ends in fifty cents",
+      "wages": [70188, 201388],
+      "secondWorkerPremium": 1000,
+      "fica": 19718,
+      "federalAdditional": 185.184,
+      "stateTaxable": 205161,
+      "stateTax": 10176
+    },
+    {
+      "id": "both employers withhold",
+      "wages": [225000, 225000],
+      "fica": 29853,
+      "federalAdditional": 1800,
+      "stateTaxable": 330056,
+      "stateTax": 16421
+    }
+  ],
+  "charity": [
+    { "wages": 100000, "gifts": 499, "charity": 0, "deduction": 7757, "stateTaxable": 77677, "stateTax": 3843 },
+    { "wages": 100000, "gifts": 500, "charity": 0, "deduction": 7757, "stateTaxable": 77677, "stateTax": 3843 },
+    { "wages": 100000, "gifts": 501, "charity": 1, "deduction": 7758, "stateTaxable": 77687, "stateTax": 3843 },
+    { "wages": 100008, "gifts": 550.54, "charity": 51, "deduction": 7809, "stateTaxable": 77644, "stateTax": 3843 },
+    {
+      "wages": 110100,
+      "traditional401k": 10000,
+      "gifts": 501,
+      "charity": 1,
+      "deduction": 8542,
+      "stateTaxable": 76981,
+      "stateTax": 3808
+    }
+  ],
+  "unemployment": { "wages": 8000, "employeeContribution": 0 }
+}

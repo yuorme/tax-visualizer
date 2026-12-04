@@ -1,0 +1,23 @@
+Title: p4-sc-al-notasulga
+URL: https://storage.googleapis.com/wzukusers/user-24161431/documents/5aa2991d557daNgtDpQD/OCCUPATION%20LICENSE%20FEE%20FORM.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 75414793c61b34b8fa2292e83bbe6a803cffefa68dd2848e488ee528a2587f96
+Publication date modified: 2018-03-09
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+
+
+--- PDF page 2 of 2 ---
+
+
+
+Manual transcription, visually checked against original PDF page1 (scanned form):
+TOWN OF NOTASULGA — EMPLOYER’S QUARTERLY RETURN OF OCCUPATION LICENSE FEE WITHHELD
+UNDER ORDINANCE NO.97-11-01
+Line2: GROSS WAGES PAID DURING THIS QUARTER TO EMPLOYEES REPORTED ON LINE1 FOR WORK IN THE TOWN OF NOTASULGA.
+Line3: OCCUPATION LICENSE FEE WITHHELD DURING THIS QUARTER FROM WAGES PAID TO EMPLOYEES (1% OF LINE2).
+Linked from https://notasulgaal.com/occupational-license; its published site JavaScript also states one percent of salaries/wages for work in town.
