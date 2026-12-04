@@ -1,0 +1,26 @@
+Title: Withholding tables updated for 2026
+URL: https://tax.idaho.gov/pressrelease/withholding-tables-updated-for-2026/
+Fetched: 2026-12-02
+SHA-256 of the original: 46f70ec6c101ea16f4f5686ac6057785f7ffee404795e6f452d379f5ac119dcc
+Publication date modified: 2026-07-31T11:56:17
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+View All News
+
+# Withholding tables updated for 2026
+
+Friday July 31, 2026
+
+Employers and payroll providers: We’ve updated the income tax withholding tables for 2026. The Idaho Child Tax Credit has sunsetted per Idaho Code section 63-3029L.
+
+You don’t need to adjust withholding back to the beginning of the year, but you should use the revised tables going forward.
+
+- Table for Percentage Computation Method of Withholding
+- Table for Wage Bracket Method of Withholding
+
+For more information about income tax withholding, see our Withholding web guide.
+
+Subscribe to our News
+Follow us on Twitter
+Media: Visit our Newsroom

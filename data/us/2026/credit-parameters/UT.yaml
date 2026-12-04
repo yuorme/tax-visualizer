@@ -1,0 +1,12 @@
+ut-at-home-parent:
+  infant-age-at-year-end:
+    status: available
+    value: 0
+    unit: years
+    evidence:
+      sources: [p4-w-ut-2026-instructions]
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Draft2026 nonindexed parameters; missing full-time-care fact assumes common case for qualifying
+        low-wage parent, exact12month boundary conservatively excluded.

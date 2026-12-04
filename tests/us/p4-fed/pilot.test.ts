@@ -19,12 +19,14 @@ const imports = read("imports.json") as Record<
   { commit: string; files: { path: string; sha256: string }[]; sources: Record<string, string> }
 >;
 
-test("P4 pilot loads exactly CA/TX/NY with production federal inputs and the merged source registry", () => {
+test("P4 pilot loads CA/TX/NY with production federal inputs and all 117 pilot sources", () => {
   assert.deepEqual(
-    year.jurisdictions.map(j => j.jurisdiction),
+    year.jurisdictions.map(j => j.jurisdiction).filter(code => Object.hasOwn(imports, code.slice(3))),
     ["US-CA", "US-NY", "US-TX"],
   );
-  assert.equal(Object.keys(year.sources).length, 117);
+  const regionalSources = new Set(Object.values(imports).flatMap(item => Object.keys(item.sources)));
+  const pilotSources = Object.keys(year.sources).filter(id => id.startsWith("p4-fed-") || regionalSources.has(id));
+  assert.equal(pilotSources.length, 117);
   assert.equal(year.federal.incomeTax.status, "available");
   for (const column of year.jurisdictions) assert.equal(column.year, 2026);
 });

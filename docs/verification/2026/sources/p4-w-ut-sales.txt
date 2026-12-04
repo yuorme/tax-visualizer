@@ -1,0 +1,339 @@
+Title: Tax Commission
+URL: https://tax.utah.gov/sales/rates
+Fetched: 2026-12-02
+SHA-256 of the original: fb71ec98df8e98b33873bf583ba12e954b4bfe615c62795617ed47fe6dcc2000
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip to content
+
+Pay Taxes
+Online Services
+
+# Tax Commission
+
+## Sales & Use Tax Rates
+
+Sales Tax Rate Cards
+Quarterly Sales Tax Rate Changes
+General Information
+The Most Recent Sales Tax Rate Changes
+Important Information for Non-Nexus Filers
+Rate Charts
+Rate Lookup Tool
+
+### General Information
+
+This page lists the various sales & use tax rates effective throughout Utah. For more information on sales & use taxes, see Pub 25, Sales and Use Tax General Information and to see other publications view the full list of publications.
+
+The Combined Sales and Use Tax Rates chart shows taxes due on all transactions subject to sales and use tax and includes: State, Local Option, County Option, Mass Transit, Highway, Rural Hospital, Arts & Zoo, Town Option and Resort Taxes, Impacted Communities, and the entire combined rate is due on all taxable transactions in that tax jurisdiction.
+
+The Other Tax Rates & Fees chart shows additional taxes due on certain types of transactions subject to sales and use tax and includes: Transient Room Taxes, Tourism Short-term Leasing Taxes, Off-Highway Vehicle Rental Tax, Tourism Restaurant Tax, E911 Emergency Telephone Fee, Telecommunications Fees, and the Municipal Energy Tax. Any applicable tax or fee for a type of transaction is due in addition to the Combined Sales and Use Tax Rate.
+
+The Simplified Chart combines both charts and displays the total tax rates without showing the individual elements that composed the total rates. Included in this chart is Combined Sales and Use, Grocery Food, Transient Room, Prepared Food (Restaurant), Short Term Leasing, Off-Highway Vehicle, and Resort Exempt.
+
+### The Most Recent Sales Tax Rate Changes
+
+Information on recent notices of tax changes are available on the Tax Bulletin Page.
+
+### Important Information for Non-Nexus Filers
+
+These rate charts are not intended to be used by non-nexus filers to source out-of-state sales to Utah locations. Retail sales of tangible personal property or taxable services from outside Utah should be sourced to the buyer’s location (the place the buyer receives the service or property), based on the buyer’s ZIP+4. Please use the boundary files found on the Streamlined Sales Tax website for the correct sourcing.
+
+#### Want to look up the Sales Tax Rate by Address or 9-digit ZIP?
+You can “Look up sales tax rates” on our Taxpayer Access Point (TAP)
+
+Taxpayer Access Point (TAP)
+(opens in a new tab)
+
+#### In an effort to improve customer experience and usability of our rate charts, we have launched a new rate look-up tool. This tool will allow you to search for a jurisdiction by county and then city or special service district.
+
+Help Us Improve Our New Rate Look-Up Tool
+
+Try the New Rate Look-Up Tool
+
+To ensure our digital services are fully accessible to everyone and compliant with Federal Americans with Disabilities Act (ADA) standards, we are transitioning from XLSX templates to CSV files for quarterly rate downloads.
+We want to ensure this transition is seamless.
+
+Does the new CSV template meet your software development or data analysis needs?
+
+Give Feedback
+
+## New Sales Tax Rate Look Up Tool for 2026
+
+### 2026 Rate Charts
+
+## Old Sales Tax Rate Chart
+
+### Rate Charts
+
+Date | Effective Date | Combined PDF | Combined XLSX | Other PDF | Other XLSX | Simple PDF | Simple XLSX
+2000-01-01 | Jan 1, 2000 | pdf
+2000-04-01 | Apr 1, 2000 | pdf
+2000-07-01 | Jul 1, 2000 | pdf
+2000-10-01 | Oct 1, 2000 | pdf
+2001-01-01 | Jan 1, 2001 | pdf
+2001-04-01 | Apr 1, 2001 | pdf | xls
+2001-07-01 | Jul 1, 2001 | pdf | xls
+2001-10-01 | Oct 1, 2001 | pdf | xls
+2002-01-01 | Jan 1, 2002 | pdf | xls
+2002-04-01 | Apr 1, 2002 | pdf | xls
+2002-07-01 | Jul 1, 2002 | pdf | xls
+2002-10-01 | Oct 1, 2002 | pdf | xls
+2003-01-01 | Jan 1, 2003 | pdf | xls
+2003-04-01 | Apr 1, 2003 | pdf | xls
+2003-07-01 | Jul 1, 2003 | pdf | xls
+2003-10-01 | Oct 1, 2003 | pdf | xls
+2004-01-01 | Jan 1, 2004 | pdf | xls
+2004-04-01 | Apr 1, 2004 | pdf | xls
+2004-07-01 | Jul 1, 2004 | pdf | xls
+2004-10-01 | Oct 1, 2004 | pdf | xls
+2005-01-01 | Jan 1, 2005 | pdf | xls | pdf | xls
+2005-04-01 | Apr 1, 2005 | pdf | xls | pdf | xls
+2005-07-01 | Jul 1, 2005 | pdf | xls | pdf | xls
+2005-10-01 | Oct 1, 2005 | pdf | xls | pdf | xls
+2006-01-01 | Jan 1, 2006 | pdf | xls | pdf | xls
+2006-04-01 | Apr 1, 2006 | pdf | xls | pdf | xls
+2006-07-01 | Jul 1, 2006 | pdf | xls | pdf | xls
+2006-10-01 | Oct 1, 2006 | pdf | xls | pdf | xls
+2007-01-01 | Jan 1, 2007 | pdf | xls | pdf | xls
+2007-04-01 | Apr 1, 2007 | pdf | xls | pdf | xls
+2007-07-01 | Jul 1, 2007 | pdf | xls | pdf | xls
+2007-10-01 | Oct 1, 2007 | pdf | xls | pdf | xls
+2008-01-01 | Jan 1, 2008 | pdf | xls | pdf | xls
+2008-04-01 | Apr 1, 2008 | pdf | xls | pdf | xls
+2008-07-01 | Jul 1, 2008 | pdf | xls | pdf | xls
+2008-10-01 | Oct 1, 2008 | pdf | xls | pdf | xls
+2009-01-01 | Jan 1, 2009 | pdf | xls | pdf | xls
+2009-04-01 | Apr 1, 2009 | pdf | xls | pdf | xls | pdf | xls
+2009-07-01 | Jul 1, 2009 | pdf | xls | pdf | xls | pdf | xls
+2009-10-01 | Oct 1, 2009 | pdf | xls | pdf | xls | pdf | xls
+2010-01-01 | Jan 1, 2010 | pdf | xls | pdf | xls | pdf | xls
+2010-04-01 | Apr 1, 2010 | pdf | xls | pdf | pdf | pdf | xls
+2010-07-01 | Jul 1, 2010 | pdf | xls | pdf | xls | pdf | xls
+2010-10-01 | Oct 1, 2010 | pdf | xls | pdf | xls | pdf | xls
+2011-01-01 | Jan 1, 2011 | pdf | xls | pdf | xls | pdf | xls
+2011-04-01 | Apr 1, 2011 | pdf | xls | pdf | xls | pdf | xls
+2011-07-01 | Jul 1, 2011 | pdf | xls | pdf | xls | pdf | xls
+2011-10-01 | Oct 1, 2011 | pdf | xls | pdf | xls | pdf | xls
+2012-01-01 | Jan 1, 2012 | pdf | xls | pdf | xls | pdf | xls
+2012-04-01 | Apr 1, 2012 | pdf | xls | pdf | xls | pdf | xls
+2012-07-01 | Jul 1, 2012 | pdf | xls | pdf | xls | pdf | xls
+2012-10-01 | Oct 1, 2012 | pdf | xls | pdf | xls | pdf | xls
+2013-01-01 | Jan 1, 2013 | pdf | xls | pdf | xls | pdf | xls
+2013-04-01 | Apr 1, 2013 | pdf | xls | pdf | xls | pdf | xls
+2013-07-01 | Jul 1, 2013 | pdf | xls | pdf | xls | pdf | xls
+2013-10-01 | Oct 1, 2013 | pdf | xls | pdf | xls | pdf | xls
+2014-01-01 | Jan 1, 2014 | pdf | xls | pdf | xls | pdf | xls
+2014-04-01 | Apr 1, 2014 | pdf | xls | pdf | xls | pdf | xls
+2014-07-01 | Jul 1, 2014 | pdf | xls | pdf | xls | pdf | xls
+2014-10-01 | Oct 1, 2014 | pdf | xls | pdf | xls | pdf | xls
+2015-01-01 | Jan 1, 2015 | pdf | xls | pdf | xls | pdf | xls
+2015-04-01 | Apr 1, 2015 | pdf | xls | pdf | xls | pdf | xls
+2015-07-01 | Jul 1, 2015 | pdf | xls | pdf | xls | pdf | xls
+2015-10-01 | Oct 1, 2015 | pdf | xls | pdf | xls | pdf | xls
+2016-01-01 | Jan 1, 2016 | pdf | xls | pdf | xls | pdf | xls
+2016-04-01 | Apr 1, 2016 | pdf | xls | pdf | xls | pdf | xls
+2016-07-01 | Jul 1, 2016 | pdf | xls | pdf | xls | pdf | xls
+2016-10-01 | Oct 1, 2016 | pdf | xls | pdf | xls | pdf | xls
+2017-01-01 | Jan 1, 2017 | pdf | xls | pdf | xls | pdf | xls
+2017-04-01 | Apr 1, 2017 | pdf | xls | pdf | xls | pdf | xls
+2017-07-01 | Jul 1, 2017 | pdf | xls | pdf | xls | pdf | xls
+2017-10-01 | Oct 1, 2017 | pdf | xls | pdf | xls | pdf | xls
+2018-01-01 | Jan 1, 2018 | pdf | xls | pdf | xls | pdf | xls
+2018-04-01 | Apr 1, 2018 | pdf | xls | pdf | xls | pdf | xls
+2018-07-01 | Jul 1, 2018 | pdf | xls | pdf | xls | pdf | xls
+2018-10-01 | Oct 1, 2018 | pdf | xls | pdf | xls | pdf | xls
+2019-01-01 | Jan 1, 2019 | pdf | xls | pdf | xls | pdf | xls
+2019-04-01 | Apr 1, 2019 | pdf | xls | pdf | xls | pdf | xls
+2019-07-01 | Jul 1, 2019 | pdf | xls | pdf | xls | pdf | xls
+2019-10-01 | Oct 1, 2019 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2020-01-01 | Jan 1, 2020 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2020-04-01 | Apr 1, 2020 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2020-07-01 | Jul 1, 2020 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2020-10-01 | Oct 1, 2020 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2021-01-01 | Jan 1, 2021 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2021-04-01 | Apr 1, 2021 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2021-07-01 | Jul 1, 2021 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2021-10-01 | Oct 1, 2021 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2022-01-01 | Jan 1, 2022 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2022-04-01 | Apr 1, 2022 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2022-07-01 | Jul 1, 2022 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2022-10-01 | Oct 1, 2022 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2023-01-01 | Jan 1, 2023 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2023-04-01 | Apr 1, 2023 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2023-07-01 | Jul 1, 2023 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2023-10-01 | Oct 1, 2023 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2024-01-01 | Jan 1, 2024 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2024-04-01 | Apr 1, 2024 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2024-07-01 | Jul 1, 2024 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2024-10-01 | Oct 1, 2024 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2025-01-01 | Jan 1, 2025 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2025-04-01 | Apr 1, 2025 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2025-07-01 | Jul 1, 2025 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2025-10-01 | Oct 1, 2025 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2026-01-01 | Jan 1, 2026 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2026-04-01 | Apr 1, 2026 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2026-07-01 | Jul 1, 2026 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2026-10-01 | Oct 1, 2026 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+2027-01-01 | Jan 1, 2027 | pdf | xlsx | pdf | xlsx | pdf | xlsx
+
+Follow us online
+
+(opens in a new tab)(opens in a new tab)(opens in a new tab)
+[image: Utah State Tax Commission Seal]
+Tax Commission Contact
+
+Salt Lake City
+210 North 1950 West
+Salt Lake City, Utah 84134
+
+Phone: 801-297-2200 or
+Toll Free: 800-662-4335
+TDD: 801-297-2020
+Fax: 801-297-7699
+
+Hours: Monday–Friday 8:00 am – 5:00 pm
+Closed on all state holidays
+
+Other Links
+
+Main Tax Commission Site
+
+Property Tax
+
+Income Tax
+
+Motor Vehicle Division (DMV)
+
+Motor Vehicle Enforcement Division
+
+Utah Motor Vehicle Portal
+
+Taxpayer Access Point (TAP)
+
+Other Information
+
+Contacting the Tax Commission
+
+Contact the Property Tax Division
+
+Taxpayer Advocate
+
+Employment Opportunities
+
+Tax and Revenue Employment
+
+Privacy Policy
+
+If you need an accommodation under the Americans with Disabilities Act, email [email protected], or call 801-297-3811 or TDD 801-297-2020.
+
+This website is provided for general guidance only. It does not contain all tax laws or rules.
+For security reasons, TAP and other e-services are not available in most countries outside the United States.
+
+Translate » (Accuracy not guaranteed)
+
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <
+- <

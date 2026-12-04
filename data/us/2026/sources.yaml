@@ -830,3 +830,403 @@ p4-ne-sales-2026:
   url: https://taxfoundation.org/data/all/state/sales-tax-rates/
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-w-az-return:
+  label: 2025 Resident Personal Income Tax Return - Arizona Form 140 Instructions
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140i.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-law:
+  label: Chapter 0140 - 572R - H Ver of HB4168
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/legtext/57leg/2R/laws/0140.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-local:
+  label: 43-201 - Preemption by state of income taxation
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/00201.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-rate:
+  label: Withholding Calculations
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/individuals/withholding-calculations
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-fuel:
+  label: 28-5606 - Imposition of motor fuel taxes
+  publisher: Arizona Legislature
+  url: https://azleg.gov/ars/28/05606.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-ust:
+  label: 49-1031 - Imposition of tax
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/49/01031.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-standard:
+  label: 43-1041 - Optional standard deduction
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01041.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-family:
+  label: 43-1073 - Family income tax credit
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01073.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-excise-credit:
+  label: 43-1072.01 - Credit for increased excise taxes paid
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01072-01.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-payroll:
+  label: 23-735 - Requiring or accepting payments from wages to finance employer's contribution; waiver of
+    rights of employee; violation; classification
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/23/00735.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-sales:
+  label: Understanding Use Tax
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/individuals/income-tax-filing-assistance/understanding-use-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-irs-2026-deductions:
+  label: "26 CFR 601.602:  Tax forms and instructions."
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-dol-tdi:
+  label: 8-1
+  publisher: US Department of Labor
+  url: https://oui.doleta.gov/unemploy/pdf/uilawcompar/2023/disability.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-az:
+  label: ACS 2025 one-year Arizona housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-ui:
+  label: Program overview
+  publisher: Idaho Department of Labor
+  url: https://www.labor.idaho.gov/unemployment-benefits/program-overview/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-fuel:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch24/sect63-2402/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-standard:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3022/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-rate:
+  label: A n n u a l P a y r o l l P e r i o d
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/wp-content/uploads/pubs/EPB00744/EPB00744_07-23-2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-child-sunset:
+  label: Withholding tables updated for 2026
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/pressrelease/withholding-tables-updated-for-2026/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-sales:
+  label: "Sales and Use Taxes: Basics Guide"
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/taxes/sales-use/online-guide/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-return:
+  label: Great people Helping you Serving Idaho
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-food:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3024A/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-tax-law:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3024/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-bls-cpi:
+  label: BLS 2025 annual average CPI-U
+  publisher: Bureau of Labor Statistics
+  url: https://www.bls.gov/news.release/archives/cesan_10292026.htm
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-building-law:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3082/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-local-powers:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title50/T50CH3/SECT50-301/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-id:
+  label: ACS 2025 one-year Idaho housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nv-income:
+  label: Income Tax in Nevada
+  publisher: Nevada Department of Taxation
+  url: https://tax.nv.gov/about-nevada-department-of-taxation/income-tax-in-nevada/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nv-fuel:
+  label: Fuel Dealers & Licensees
+  publisher: Nevada Department of Motor Vehicles
+  url: https://dmv.nv.gov/fuel.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nv-ui:
+  label: Nevada DETR employer UI financing 2026
+  publisher: Nevada DETR
+  url: https://detr.nv.gov/Page/UI_Information_for_Employers
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nv-constitution:
+  label: THE CONSTITUTION OF THE STATE OF NEVADA
+  publisher: Nevada Legislature
+  url: https://www.leg.state.nv.us/division/legal/lawlibrary/Const/NvConst.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nv-sales-components:
+  label: ANNUAL REPORT
+  publisher: Nevada Department of Taxation
+  url: https://tax.nv.gov/wp-content/uploads/2026/01/FY25_AnnualReport_FINAL.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-nv:
+  label: ACS 2025 one-year Nevada housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-2026-instructions:
+  label: 2026 Utah TC-40 Instructions draft
+  publisher: Utah State Tax Commission
+  url: https://files.tax.utah.gov/tax/forms/drafts/tc-40inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-w-ut-rate-law:
+  label: Enrolled Copy S.B. 60
+  publisher: Utah Legislature
+  url: https://le.utah.gov/~2026/bills/sbillenr/SB0060.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-child-law:
+  label: Enrolled Copy H.B. 290
+  publisher: Utah Legislature
+  url: https://le.utah.gov/~2026/bills/hbillenr/HB0290.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-fuel:
+  label: Tax Commission
+  publisher: Utah State Tax Commission
+  url: https://tax.utah.gov/tax-bulletins/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-sales:
+  label: Tax Commission
+  publisher: Utah State Tax Commission
+  url: https://tax.utah.gov/sales/rates
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-taxpayer-review:
+  label: 2026 Tax Credit Review
+  publisher: Utah Legislature
+  url: https://le.utah.gov/interim/2026/pdf/00003360.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-property:
+  label: Tax Commission
+  publisher: Utah State Tax Commission
+  url: https://tax.utah.gov/forms-pubs/pub-36/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-ui:
+  label: UTAH DEPARTMENT OF WORKFORCE SERVICES
+  publisher: Utah Department of Workforce Services
+  url: https://jobs.utah.gov/ui/employer/public/UINoticePosterEnglish.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-ut:
+  label: ACS 2025 one-year Utah housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-itemized-law:
+  label: 43-1042 - Itemized deductions
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01042.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-health-deduction:
+  label: Great people Helping you Serving Idaho
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-school-choice:
+  label: About the Program
+  publisher: Idaho State Tax Commission
+  url: https://myschoolchoice.idaho.gov/about-the-program/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-charitable-credits:
+  label: Credits for Contributions to QCOs and QFCOs
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/tax-credits/credits-contributions-qcos-and-qfcos
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-credits-law:
+  label: Utah Code
+  publisher: Utah Legislature
+  url: https://le.utah.gov/xcode/Title59/Chapter10/C59-10_1800010118000101.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-care-credits:
+  label: Great people Helping you Serving Idaho
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-subtractions-law:
+  label: 43-1022 - Subtractions from Arizona gross income
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01022.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-public-school-credit:
+  label: 43-1089.01 - Tax credit; public school fees and contributions; definitions
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01089-01.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-school-credits:
+  label: Credits for Contributions to Certified School Tuition Organizations
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/tax-credits/credits-contributions-certified-school-tuition-organizations
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-taxpayer-law:
+  label: Utah Code
+  publisher: Utah Legislature
+  url: https://le.utah.gov/xcode/Title59/Chapter10/C59-10_1800010118000101.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-blind-law:
+  label: 43-1023 - Exemptions for blind persons and persons sixty-five years of age or older
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01023.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-education-law:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3029A/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-youth-law:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3029C/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-care-law:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3022D/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-credit-carryforwards:
+  label: "2025 Individual Income Tax Credits Booklet, Form 301 pages 6–7"
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/sites/default/files/document/FORMS_CREDIT_2025_IndividualCreditsBooklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

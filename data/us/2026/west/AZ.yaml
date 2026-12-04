@@ -1,0 +1,1905 @@
+# Tax year 2026 only. Estimated values explain their derivation in evidence.
+jurisdiction: US-AZ
+name: Arizona
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: az-resident-base
+        program: az-resident-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence:
+          sources:
+            - p4-w-az-standard
+            - p4-w-irs-2026-deductions
+            - p4-w-az-itemized-law
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Apply Arizona statutory same-manner federal standard-deduction indexing to the 2025 amounts under
+            enacted Chapter 140; use IRS published 2026 16100/24150/32200. Derived Arizona amounts pending the
+            final 2026 resident booklet, not a 2025 freeze.
+        params:
+          starting-base: Federal AGI; Section 125 health and traditional 401(k) excluded as federal wages. Roth
+            contributions remain wages.
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 16100
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-w-az-standard
+                    - p4-w-irs-2026-deductions
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: Apply Arizona statutory same-manner federal standard-deduction indexing to the 2025 amounts under
+                    enacted Chapter 140; use IRS published 2026 16100/24150/32200. Derived Arizona amounts
+                    pending the final 2026 resident booklet, not a 2025 freeze.
+              head-of-household:
+                status: available
+                value: 24150
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 32200
+                unit: USD/year
+                evidence: *a1
+          itemized-election: Independent of federal election; supported federal itemized categories with Arizona modifications.
+          itemized-salt-cap:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-w-az-itemized-law
+                - p4-w-az-law
+              vintage: "2026"
+              basis: published
+              estimated: false
+          medical-agi-floor:
+            status: available
+            value: 0
+            unit: fraction
+            evidence: &a2
+              sources:
+                - p4-w-az-law
+              vintage: "2026"
+              basis: published
+              estimated: false
+          itemized-state-income-tax-allowed: true
+          charitable-standard-percentage:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *a2
+          charitable-standard-cap:
+            fields:
+              single:
+                status: available
+                value: 1000
+                unit: USD/year
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 2000
+                unit: USD/year
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 1000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-w-az-law
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: The enacted charity cap explicitly names single/separate and joint only; use conservative single
+                    1000 cap for HOH under the common-case estimation decision.
+          charitable-double-benefit: No itemized/standard-increase deduction for gifts receiving an Arizona credit;
+            assume ordinary deductible gifts, not school/foster-charity credit elections.
+          personal-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          unsupported-subtractions: Assume no blindness, qualifying parent/grandparent support, adoption, care expenses,
+            vehicle loan, overtime/tips or other outside-scope subtraction.
+          itemized-salt-rule: Allow ordinary state/local income tax OR general sales tax plus otherwise qualifying
+            real/personal property tax, together limited to10000. Do not add back ordinary Arizona income tax.
+            Disallow charitable contributions receiving an Arizona credit under43-1042(C).
+      - id: az-dependent-care-subtraction-unmodelled
+        program: az-dependent-care-subtraction-unmodelled
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r1
+          sources:
+            - p4-w-az-subtractions-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          expense-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *r1
+          subtract-federal-credit: true
+          rule: "New2026 ARS43-1022(34): subtract qualifying IRC21 child/dependent-care expenses exceeding the federal
+            credit received, to extent not already excluded fromAZgrossincome. No separate state care credit.
+            No arbitrary3000/6000stateexpensecap added."
+      - id: az-adoption-subtraction-unmodelled
+        program: az-adoption-subtraction-unmodelled
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r1
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 5000
+                unit: USD/year
+                evidence: *r1
+              head-of-household:
+                status: available
+                value: 5000
+                unit: USD/year
+                evidence: *r1
+              married-filing-jointly:
+                status: available
+                value: 10000
+                unit: USD/year
+                evidence: *r1
+          rule: "New2026 ARS43-1022(12): unreimbursed qualified medical/legal/agency/counseling costs, including prior
+            years, deducted only when final adoption order granted. Joint10000/singleHOH5000."
+      - id: az-special-exemptions-unmodelled
+        program: az-special-exemptions-unmodelled
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r2
+          sources:
+            - p4-w-az-blind-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          blind-person:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *r2
+          aged-care-person:
+            status: available
+            value: 2300
+            unit: USD/year
+            evidence: *r2
+          stillbirth:
+            status: available
+            value: 2300
+            unit: USD/year
+            evidence: *r2
+          parent-grandparent-home-care:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *r2
+          senior-personal:
+            status: available
+            value: 2100
+            unit: USD/year
+            evidence: *r2
+          minimum-care-payments-exclusive:
+            status: available
+            value: 800
+            unit: USD/year
+            evidence: *r2
+          care-person-minimum-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *r2
+          rule: "ARS43-1023: blind exemption; qualifying aged care with>quarterinstitutioncost orhomecarepayments;
+            stillbirthcertificate exemption inbirthyear; whole-yearcoresident parent/ancestor requiring
+            daily-living assistance and>half support gets10000inlieuof2300. Seniorpersonal2100outside launch
+            age range. No duplicate exemption/credit for same person."
+  schedule:
+    status: available
+    programs:
+      - id: az-flat-income-tax
+        program: az-flat-income-tax
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a3
+          sources:
+            - p4-w-az-rate
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          rate:
+            status: available
+            value: 0.025
+            unit: fraction
+            evidence: *a3
+          published-top-wage-rate:
+            status: available
+            value: 2.5
+            unit: percent
+            evidence: *a3
+          rounding: Whole-dollar annual resident return; floor taxable income at zero.
+  credits:
+    status: available
+    programs:
+      - id: az-dependent-credit
+        program: az-dependent-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a2
+        params:
+          refundable: false
+          child-age-under:
+            status: available
+            value: 17
+            unit: years
+            evidence: *a2
+          per-young-dependent:
+            status: available
+            value: 125
+            unit: USD/year
+            evidence: *a2
+          per-other-dependent:
+            status: available
+            value: 25
+            unit: USD/year
+            evidence: *a2
+          phaseout-start:
+            fields:
+              single:
+                status: available
+                value: 200000
+                unit: USD/year
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 200000
+                unit: USD/year
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 400000
+                unit: USD/year
+                evidence: *a2
+          phaseout-step:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a2
+          fraction-of-original-reduced-per-step:
+            status: available
+            value: 0.05
+            unit: fraction
+            evidence: *a2
+          phaseout-rounding: Ceiling excess AGI / 1000; reduce total original credit by 5% per step; floor at zero. At
+            exactly threshold the reduction is zero.
+      - id: az-family-income-credit
+        program: az-family-income-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a4
+          sources:
+            - p4-w-az-family
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          refundable: false
+          per-household-person:
+            status: available
+            value: 40
+            unit: USD/year
+            evidence: *a4
+          cap-single:
+            status: available
+            value: 120
+            unit: USD/year
+            evidence: *a4
+          cap-joint-hoh:
+            status: available
+            value: 240
+            unit: USD/year
+            evidence: *a4
+          income-base: Arizona AGI plus exempt amounts (ordinary wage case equals AGI).
+          income-limits:
+            fields:
+              single:
+                status: available
+                value: 10000
+                unit: USD/year
+                evidence: *a4
+              married-filing-jointly:
+                - status: available
+                  value: 20000
+                  unit: USD/year
+                  evidence: *a4
+                - status: available
+                  value: 20000
+                  unit: USD/year
+                  evidence: *a4
+                - status: available
+                  value: 23600
+                  unit: USD/year
+                  evidence: *a4
+                - status: available
+                  value: 27300
+                  unit: USD/year
+                  evidence: *a4
+                - status: available
+                  value: 31000
+                  unit: USD/year
+                  evidence: *a4
+              head-of-household:
+                - status: available
+                  value: 20000
+                  unit: USD/year
+                  evidence: *a4
+                - status: available
+                  value: 20000
+                  unit: USD/year
+                  evidence: *a4
+                - status: available
+                  value: 20135
+                  unit: USD/year
+                  evidence: *a4
+                - status: available
+                  value: 23800
+                  unit: USD/year
+                  evidence: *a4
+                - status: available
+                  value: 25200
+                  unit: USD/year
+                  evidence: *a4
+                - status: available
+                  value: 26575
+                  unit: USD/year
+                  evidence: *a4
+          dependent-index-rule: Arrays indexed by dependent count starting at zero; final entry applies to that count
+            and higher. Include adults and resident dependents in per-person count; limit to tax due.
+      - id: az-increased-excise-credit
+        program: az-increased-excise-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a5
+          sources:
+            - p4-w-az-excise-credit
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          refundable: true
+          per-person:
+            status: available
+            value: 25
+            unit: USD/year
+            evidence: *a5
+          household-cap:
+            status: available
+            value: 100
+            unit: USD/year
+            evidence: *a5
+          income-limit:
+            fields:
+              single:
+                status: available
+                value: 12500
+                unit: USD/year
+                evidence: *a5
+              head-of-household:
+                status: available
+                value: 25000
+                unit: USD/year
+                evidence: *a5
+              married-filing-jointly:
+                status: available
+                value: 25000
+                unit: USD/year
+                evidence: *a5
+          eligibility: Full-year resident not claimed as dependent; valid employment SSN for claimant; valid SSN/ITIN
+            for spouse/dependents. Assume not incarcerated 60 days and no separate household claimant; one tax
+            unit.
+      - id: ordinary-wage-coverage-assumptions
+        program: ordinary-wage-coverage-assumptions
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence:
+          sources:
+            - p4-w-az-return
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Common-case scope per orchestrator #425: No blindness, disability, qualifying-parent exemption,
+            adoption, paid care expenses or special contribution credit. Do not treat general charitable gifts
+            as a specific Arizona credit election. No state EITC is provided by the ordinary resident-return
+            credit inventory."
+        params:
+          model-enabled: false
+          assumptions: No blindness, disability, qualifying-parent exemption, adoption, paid care expenses or special
+            contribution credit. Do not treat general charitable gifts as a specific Arizona credit election.
+            No state EITC is provided by the ordinary resident-return credit inventory.
+          inventory-note: "Dependent-care and narrow-population parameters are retained in separately flagged
+            not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
+            assumption does not erase the inventory."
+      - id: az-qco-credit-unmodelled
+        program: az-qco-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r3
+          sources:
+            - p4-w-az-charitable-credits
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 506
+                unit: USD/year
+                evidence: *r3
+              head-of-household:
+                status: available
+                value: 506
+                unit: USD/year
+                evidence: *r3
+              married-filing-jointly:
+                status: available
+                value: 1009
+                unit: USD/year
+                evidence: *r3
+          refundable: false
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: &v1
+              sources:
+                - p4-w-az-credit-carryforwards
+              vintage: "2025; 2026"
+              basis: derived
+              estimated: true
+              derivation: Carry final2025 Form301 five-succeeding-taxable-year carryforward into2026; no change
+                identified. Source explicitly instructs use of its carryover worksheet for2026.
+          contribution-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *r3
+          rule: qco:2026 individual certified-recipient donation credit; require qualified contribution/provider code.
+            Switcher requires original credit donation maximum first. Do not also deduct same contribution; no
+            recipient-specific gift data in launch inputs.
+      - id: az-foster-charity-credit-unmodelled
+        program: az-foster-charity-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r3
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 632
+                unit: USD/year
+                evidence: *r3
+              head-of-household:
+                status: available
+                value: 632
+                unit: USD/year
+                evidence: *r3
+              married-filing-jointly:
+                status: available
+                value: 1262
+                unit: USD/year
+                evidence: *r3
+          refundable: false
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *v1
+          contribution-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *r3
+          rule: foster-charity:2026 individual certified-recipient donation credit; require qualified
+            contribution/provider code. Switcher requires original credit donation maximum first. Do not also
+            deduct same contribution; no recipient-specific gift data in launch inputs.
+      - id: az-original-school-tuition-credit-unmodelled
+        program: az-original-school-tuition-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r4
+          sources:
+            - p4-w-az-school-credits
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 787
+                unit: USD/year
+                evidence: *r4
+              head-of-household:
+                status: available
+                value: 787
+                unit: USD/year
+                evidence: *r4
+              married-filing-jointly:
+                status: available
+                value: 1570
+                unit: USD/year
+                evidence: *r4
+          refundable: false
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *v1
+          contribution-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *r4
+          rule: original-school-tuition:2026 individual certified-recipient donation credit; require qualified
+            contribution/provider code. Switcher requires original credit donation maximum first. Do not also
+            deduct same contribution; no recipient-specific gift data in launch inputs.
+      - id: az-switcher-school-tuition-credit-unmodelled
+        program: az-switcher-school-tuition-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r4
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 784
+                unit: USD/year
+                evidence: *r4
+              head-of-household:
+                status: available
+                value: 784
+                unit: USD/year
+                evidence: *r4
+              married-filing-jointly:
+                status: available
+                value: 1561
+                unit: USD/year
+                evidence: *r4
+          refundable: false
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *v1
+          contribution-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *r4
+          rule: switcher-school-tuition:2026 individual certified-recipient donation credit; require qualified
+            contribution/provider code. Switcher requires original credit donation maximum first. Do not also
+            deduct same contribution; no recipient-specific gift data in launch inputs.
+      - id: az-public-school-credit-unmodelled
+        program: az-public-school-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r5
+          sources:
+            - p4-w-az-public-school-credit
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 200
+                unit: USD/year
+                evidence: *r5
+              head-of-household:
+                status: available
+                value: 200
+                unit: USD/year
+                evidence: *r5
+              married-filing-jointly:
+                status: available
+                value: 400
+                unit: USD/year
+                evidence: *r5
+          refundable: false
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *r5
+          rule: Qualified publicschool extracurricular/charactereducation or other statutorily permitted
+            contributions/fees; specific receipt required; same expense cannot also be deducted.
+  federalSubtraction:
+    status: available
+    programs:
+      - id: az-no-federal-subtraction
+        program: verified-zero
+        stage: state-federal-subtraction
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a6
+          sources:
+            - p4-w-az-return
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Final 2025 wage-return procedure carried to 2026 except enacted 2026 Chapter 140 changes; no
+            special disability/blindness/parent exemption or unentered special credit assumed.
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a6
+          reason: No federal income tax subtraction on the ordinary Arizona wage return.
+employeePayroll:
+  status: available
+  programs:
+    - id: az-employee-payroll-zero
+      program: verified-zero
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence: &a7
+        sources:
+          - p4-w-az-payroll
+          - p4-w-dol-tdi
+        vintage: 2023; 2026
+        basis: derived
+        estimated: true
+        derivation: Arizona prohibits employee financing of unemployment contributions. DOL temporary-disability
+          inventory has no Arizona employee TDI program; common-case ordinary job has no mandatory employee
+          disability/PFML contribution. Paid sick-leave wages are employer-paid, not an employee payroll levy.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a7
+        reason: No mandatory non-FICA employee state contribution in the ordinary covered wage model.
+housingCredits:
+  status: available
+  programs:
+    - id: az-no-ordinary-housing-credit
+      program: verified-zero
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence: *a6
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a6
+        reason: Property credit requires age 65 or qualifying SSI disability; under-65 ordinary workers assumed not
+          disabled. No renter credit for this common case.
+localIncome:
+  basicEffectivePercentOfGross:
+    evidence: &a8
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 7623818. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
+      sources:
+        - p4-w-az-local
+        - p4-w-population-west
+      vintage: 2025; 2026
+    status: available
+    unit: percent
+    value: 0
+  benchmark:
+    dependents: 0
+    filingStatus: single
+    grossAnnualWages:
+      evidence:
+        basis: derived
+        derivation: Selected single-worker benchmark; no dependents; same residence and workplace.
+        estimated: true
+        sources:
+          - p4-w-az-local
+        vintage: "2026"
+      status: available
+      unit: USD/year
+      value: 75000
+    residenceAndWork: same-locality
+  cityEffectivePercentOfGross:
+    evidence: *a8
+    status: available
+    unit: percent
+    value: 0
+  countyEffectivePercentOfGross:
+    evidence: *a8
+    status: available
+    unit: percent
+    value: 0
+  population:
+    areas:
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-001
+        levies: []
+        residents:
+          evidence: *a8
+          status: available
+          unit: count
+          value: 64445
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-003
+        levies: []
+        residents:
+          evidence: *a8
+          status: available
+          unit: count
+          value: 126332
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-005
+        levies: []
+        residents:
+          evidence: *a8
+          status: available
+          unit: count
+          value: 144368
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-007
+        levies: []
+        residents:
+          evidence: *a8
+          status: available
+          unit: count
+          value: 53801
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-009
+        levies: []
+        residents:
+          evidence: *a8
+          status: available
+          unit: count
+          value: 40157
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-011
+        levies: []
+        residents:
+          evidence: &a9
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7623818. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-w-az-local
+              - p4-w-population-west
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 9312
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-012
+        levies: []
+        residents:
+          evidence: *a9
+          status: available
+          unit: count
+          value: 16711
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-013
+        levies: []
+        residents:
+          evidence: *a9
+          status: available
+          unit: count
+          value: 4689558
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-015
+        levies: []
+        residents:
+          evidence: *a9
+          status: available
+          unit: count
+          value: 228102
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-017
+        levies: []
+        residents:
+          evidence: *a9
+          status: available
+          unit: count
+          value: 109946
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-019
+        levies: []
+        residents:
+          evidence: *a9
+          status: available
+          unit: count
+          value: 1074685
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-021
+        levies: []
+        residents:
+          evidence: *a9
+          status: available
+          unit: count
+          value: 539380
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: &a10
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              7623818. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-w-az-local
+              - p4-w-population-west
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-023
+        levies: []
+        residents:
+          evidence: *a10
+          status: available
+          unit: count
+          value: 50020
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a10
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a10
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-025
+        levies: []
+        residents:
+          evidence: *a10
+          status: available
+          unit: count
+          value: 252552
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a10
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a10
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-027
+        levies: []
+        residents:
+          evidence: *a10
+          status: available
+          unit: count
+          value: 224449
+    stateTotal:
+      evidence:
+        basis: survey-proxy
+        derivation: Census county/state resident estimates retained as the 2026 allocation denominators.
+        estimated: true
+        sources:
+          - p4-w-population-west
+        vintage: "2025"
+      status: available
+      unit: count
+      value: 7623818
+  status: available
+sales:
+  stateRate:
+    status: available
+    value: 5.6
+    unit: percent
+    evidence:
+      sources:
+        - p4-w-az-sales
+      vintage: "2026"
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 2.92
+    unit: percent
+    evidence:
+      sources:
+        - p4-w-sales
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation population-weighted local component, January 1 2026; rounded published percent.
+  combinedRate:
+    status: available
+    value: 8.52
+    unit: percent
+    evidence:
+      sources:
+        - p4-w-sales
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation published population-weighted combined default, January 1 2026; retain publisher
+        rounding rather than summing rounded components.
+  spending:
+    evidence: &a11
+      basis: carry-forward
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.055999999999999994. No current combined-rate substitution.
+      estimated: true
+      sources:
+        - p4-w-irs-2025
+      vintage: "2025"
+    familySizeUnit: count
+    headingRate:
+      evidence: *a11
+      status: available
+      unit: fraction
+      value: 0.055999999999999994
+    incomeUnit: USD/year
+    method: irs-state-cell
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 335
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 386
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 419
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 446
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 467
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 498
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 463
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 532
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 579
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 615
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 646
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 688
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 525
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 605
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 658
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 700
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 733
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 781
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 578
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 665
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 724
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 769
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 806
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 859
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 624
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 718
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 781
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 830
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 870
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 927
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 664
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 765
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 832
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 885
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 927
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 988
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 701
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 806
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 877
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 933
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 979
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1043
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 734
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 845
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 920
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 978
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1026
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1093
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 766
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 882
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 959
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1020
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1069
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1139
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 806
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 928
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1010
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1074
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1127
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1200
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 859
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 989
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1077
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1145
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1200
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1279
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 907
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1044
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1136
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1209
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1267
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1351
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 951
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1095
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1191
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1266
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1328
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1416
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 991
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1142
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1243
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1321
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1385
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1477
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1034
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1190
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1296
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1377
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1444
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1539
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1078
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1241
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1351
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1436
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1507
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1606
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1119
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1289
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1404
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1492
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1565
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1668
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1159
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1334
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1452
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1544
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1620
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1725
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1383
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1592
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1734
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1843
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1934
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2061
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence: &a12
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-w-acs-az
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 4580250300
+  aggregateOwnerValue:
+    evidence: *a12
+    status: available
+    unit: USD
+    value: 1052726931600
+  medianOwnerValue:
+    evidence: *a12
+    status: available
+    unit: USD
+    value: 427600
+  monthlyGrossRent:
+    evidence: *a12
+    status: available
+    unit: USD/month
+    value: 1698
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 4580250300 / 1052726931600; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-w-acs-az
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.004350843663739703
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-w-fhwa-drivers
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 5899741
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 62063196100 miles/year."
+      estimated: true
+      sources:
+        - p4-w-fhwa-drivers
+        - p4-w-fhwa-vm2
+        - p4-w-fhwa-vm4
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 62063196100
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 62063196100 miles/year. Divide 62063196100 by 5899741
+        licensed drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-w-fhwa-drivers
+        - p4-w-fhwa-vm2
+        - p4-w-fhwa-vm4
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 10519.64757435962
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        rate:
+          status: available
+          value: 0.19
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-w-az-fuel
+              - p4-w-az-ust
+              - p4-w-eia-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Arizona excise 0.18 + UST 0.01 = 0.19 USD/gallon throughout 2026, verified against both EIA
+              sheets. No sales tax added; upstream tank fee assumed passed through.

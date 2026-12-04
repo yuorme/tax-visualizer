@@ -5,6 +5,7 @@ import { parse } from "yaml";
 import { z } from "zod";
 import { identifierSchema, type Jurisdiction } from "../contracts/values.ts";
 import {
+  type JurisdictionData,
   jurisdictionDataSchema,
   localSupplementSchema,
   type ProgramSet,
@@ -73,19 +74,23 @@ export function loadYear(year: number, root = DATA_DIR): UsYearData {
       jurisdictions.push(column);
     }
   }
-  // Credit parameters collected after the regional file was hash-pinned can only fill absent keys.
-  const credits = path.join(directory, "credit-parameters");
-  if (fs.existsSync(credits)) {
-    for (const name of fs.readdirSync(credits).filter(name => name.endsWith(".yaml"))) {
-      const file = path.join(credits, name);
+  // Parameters collected after the regional file was hash-pinned can only fill absent keys.
+  const supplements: Record<string, (column: JurisdictionData) => ProgramSet[]> = {
+    credit: column => [column.incomeTax.credits, column.housingCredits],
+    schedule: column => [column.incomeTax.schedule],
+  };
+  for (const [kind, sets] of Object.entries(supplements)) {
+    const folder = path.join(directory, `${kind}-parameters`);
+    if (!fs.existsSync(folder)) continue;
+    for (const name of fs.readdirSync(folder).filter(name => name.endsWith(".yaml"))) {
+      const file = path.join(folder, name);
       const column = jurisdictions.find(j => name === `${j.jurisdiction.slice(3)}.yaml`);
       if (!column) throw new Error(`${file}: no matching regional jurisdiction`);
-      const sets: ProgramSet[] = [column.incomeTax.credits, column.housingCredits];
-      const programs = sets.flatMap(set => (set.status === "available" ? set.programs : []));
+      const programs = sets(column).flatMap(set => (set.status === "available" ? set.programs : []));
       const additions = z.record(identifierSchema, z.record(identifierSchema, parameterSchema)).parse(read(file));
       for (const [id, params] of Object.entries(additions)) {
         const targets = programs.filter(p => p.id === id);
-        if (targets.length !== 1) throw new Error(`${file}: expected one credit program with ID ${id}`);
+        if (targets.length !== 1) throw new Error(`${file}: expected one ${kind} program with ID ${id}`);
         for (const [key, value] of Object.entries(params)) {
           if (Object.hasOwn(targets[0].params, key)) throw new Error(`${file}: duplicate parameter ${id}.${key}`);
           targets[0].params[key] = value;

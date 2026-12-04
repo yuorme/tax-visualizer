@@ -1,0 +1,391 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-UT",
+  "sources": {
+    "p4-w-population-west": {
+      "label": "population-west",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-ut-rate-law": {
+      "label": "Enrolled Copy S.B. 60",
+      "publisher": "Utah Legislature",
+      "url": "https://le.utah.gov/~2026/bills/sbillenr/SB0060.pdf",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-w-population-west",
+      "path": "../../../../docs/verification/2026/sources/p4-w-population-west.txt",
+      "sha256": "1d740bdac79d24cc975d54acaacc30c0d0ed22c9f53088795d6996ea2b86a855"
+    },
+    {
+      "source": "p4-w-ut-rate-law",
+      "path": "../../../../docs/verification/2026/sources/p4-w-ut-rate-law.txt",
+      "sha256": "64e81cb45f5a7f1466cd97b148072a5d0fa5af4cb4c393276cbebb2043032061"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-w-ut-rate-law"
+  },
+  "populationSource": "p4-w-population-west",
+  "statePopulation": 3538904,
+  "counties": [
+    {
+      "id": "county-001",
+      "residents": 7301,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-001",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-003",
+      "residents": 65320,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-003",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-005",
+      "residents": 145000,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-005",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-007",
+      "residents": 20680,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-007",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-009",
+      "residents": 934,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-009",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-011",
+      "residents": 381227,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-011",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-013",
+      "residents": 20856,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-013",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-015",
+      "residents": 10177,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-015",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-017",
+      "residents": 5256,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-017",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-019",
+      "residents": 9790,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-019",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-021",
+      "residents": 67141,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-021",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-023",
+      "residents": 13567,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-023",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-025",
+      "residents": 8597,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-025",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-027",
+      "residents": 14057,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-027",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-029",
+      "residents": 13383,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-029",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-031",
+      "residents": 1509,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-031",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-033",
+      "residents": 2687,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-033",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-035",
+      "residents": 1220916,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-035",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-037",
+      "residents": 14542,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-037",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-039",
+      "residents": 31453,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-039",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-041",
+      "residents": 22827,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-041",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-043",
+      "residents": 43141,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-043",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-045",
+      "residents": 87461,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-045",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-047",
+      "residents": 38278,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-047",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-049",
+      "residents": 759859,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-049",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-051",
+      "residents": 38514,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-051",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-053",
+      "residents": 213670,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-053",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-055",
+      "residents": 2587,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-055",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    },
+    {
+      "id": "county-057",
+      "residents": 278174,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-057",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ut-rate-law"
+        }
+      ]
+    }
+  ],
+  "levies": []
+}

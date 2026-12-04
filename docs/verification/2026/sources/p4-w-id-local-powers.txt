@@ -1,0 +1,19 @@
+Title: 2026 Session
+URL: https://legislature.idaho.gov/statutesrules/idstat/Title50/T50CH3/SECT50-301/
+Fetched: 2026-12-02
+SHA-256 of the original: e7b67b63f478a9918dea75f595150851b5fd03a5c2e7938ee780ac2232b3be1c
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">pecnv.out
+
+TITLE 50
+MUNICIPAL CORPORATIONS
+CHAPTER 3
+POWERS
+50-301. Corporate and local self-government powers. Cities governed by this act shall be bodies corporate and politic; may sue and be sued; contract and be contracted with; accept grants-in-aid and gifts of property, both real and personal, in the name of the city; acquire, hold, lease, and convey property, real and personal; have a common seal, which they may change and alter at pleasure; may erect buildings or structures of any kind, needful for the uses or purposes of the city; and exercise all powers and perform all functions of local self-government in city affairs as are not specifically prohibited by or in conflict with the general laws or the constitution of the state of Idaho.
+
+History:
+[50-301, added 1967, ch. 429, sec. 6, p. 1249; am. 1976, ch. 214, sec. 1, p. 784.]
+
+How current is this law?
