@@ -126,13 +126,15 @@ test("West batch 5 Oregon allows EIC and Kids Credit for an eligible ITIN newbor
   near(or.bar.tax.netYearlyTax, golden.itinNewborn.yearly, "yearly tax");
 });
 
-test("West batch 5 Oregon Kids Credit remains with the qualifying custodial parent after release", () => {
+test("West batch 5 Oregon applies ordinary EIC and retains the Kids Credit after custodial release", () => {
   const scenario = rentingFamily(20000);
   scenario.filingUnit.dependents[0].childTaxCreditQualifyingChild = false;
   const or = completeOregon(scenario);
   assert.equal(or.income.federal.additionalChildTaxCredit, 0);
-  assert.equal(or.credit("or-personal-exemption-credit"), 526);
-  assert.equal(or.credit("or-kids-credit"), 1050);
+  assert.equal(or.credit("or-personal-exemption-credit"), golden.custodialRelease.exemption);
+  assert.equal(or.credit("or-earned-income-credit"), golden.custodialRelease.eic);
+  assert.equal(or.credit("or-kids-credit"), golden.custodialRelease.kids);
+  near(or.bar.tax.netYearlyTax, golden.custodialRelease.yearly, "yearly tax");
 });
 
 const omissions: [string, (column: JurisdictionData) => void, string][] = [

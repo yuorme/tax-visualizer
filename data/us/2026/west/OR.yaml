@@ -20,6 +20,8 @@ incomeTax:
           sources:
             - p4-w-or-2025
             - p4-w-or-2026-legislation
+            - p414-or-a
+            - p414-or-code-363
           vintage: "2026"
           basis: derived
           estimated: true
@@ -1981,14 +1983,15 @@ employeePayroll:
         - single
         - head-of-household
         - married-filing-jointly
-      evidence:
+      evidence: &orWorkersBenefitFund
         sources:
           - p4-w-or-wbf
+          - p4-w-or-wbf-detail
         vintage: "2026"
         basis: derived
         estimated: true
-        derivation: Employeehalf of1.8¢hourlyassessment=.9¢; annualhours unavailable,40×52=2080 ->18.72USD/year
-          peractiveworker.
+        derivation: Annual work hours are unavailable. Assume 40 hours × 52 weeks = 2,080 hours.
+          The employee half of the 1.8¢ hourly assessment is $0.009, giving $18.72 per active worker.
       params:
         employee-hourly-amount:
           status: available
@@ -2005,12 +2008,12 @@ employeePayroll:
           status: available
           value: 2080
           unit: count
-          evidence: *a2
+          evidence: *orWorkersBenefitFund
         annual-amount-per-active-worker:
           status: available
           value: 18.72
           unit: USD/year
-          evidence: *a2
+          evidence: *orWorkersBenefitFund
         rule: Employeehalf of1.8cents/hour; assume2080hours for everypositive-wage worker because annualhours
           notcarried; zero if wage0. No employerpickup.2027BEFincrease excluded.
 housingCredits:

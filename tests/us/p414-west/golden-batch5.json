@@ -59,12 +59,28 @@
   ],
   "charityElection": [
     {
-      "interest": 5966,
+      "interest": 3966,
       "election": "standard",
       "subtractions": 2000,
       "stateTaxable": 21455,
       "kids": 1040,
       "yearly": -4979.8175
+    },
+    {
+      "interest": 5000,
+      "election": "itemized",
+      "subtractions": 0,
+      "stateTaxable": 22421,
+      "kids": 620,
+      "yearly": -4494.8175
+    },
+    {
+      "interest": 5966,
+      "election": "itemized",
+      "subtractions": 0,
+      "stateTaxable": 21455,
+      "kids": 620,
+      "yearly": -4559.8175
     },
     {
       "interest": 5967,
@@ -89,5 +105,6 @@
     "yearly": 62969.5927
   },
   "ageThree": { "eic": 620, "kids": 1050, "yearly": -6108.28 },
-  "itinNewborn": { "eic": 753, "kids": 1050, "yearly": -634.28 }
+  "itinNewborn": { "eic": 753, "kids": 1050, "yearly": -634.28 },
+  "custodialRelease": { "exemption": 526, "eic": 620, "kids": 1050, "yearly": -4159.28 }
 }

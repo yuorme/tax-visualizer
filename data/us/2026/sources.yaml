@@ -2248,3 +2248,17 @@ p414-or-published-kids:
   vintage: "2026"
   retrievedOn: 2026-12-03
   publicationStatus: final
+p414-or-a:
+  label: 2025 Schedule OR-A instructions, Oregon itemized deductions
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/forms/FormsPubs/schedule-or-a-inst_101-007-1_2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p414-or-code-363:
+  label: 2021 Publication OR-17, nonitemized charitable contribution subtraction code 363
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/forms/FormsPubs/publication-or-17_101-431_2021.pdf
+  vintage: "2021"
+  retrievedOn: 2026-12-03
+  publicationStatus: final

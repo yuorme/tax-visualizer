@@ -523,9 +523,10 @@ rate to the statewide 0% gave $0 instead of $262.736382. Both mutations failed t
 The production column, four publisher packets, 26 new collector extracts and Oregon's reference block came from
 `origin/feat/419-us-data-west` at `bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4`. The packets, extracts and
 reference block match that commit byte for byte. The source registry reuses eight matching records and appends
-the 26 collector records plus the Kids Credit report. The only regional column edits update the Kids Credit
-evidence and describe the existing OR-A and code 363 treatment. All four packets reproduce their production
-defaults. [Collector PR #442][collector] · [Oregon goldens][batch5-goldens]
+the 26 collector records, the Kids Credit report and the cached OR-A and code 363 instructions. Regional column
+edits update the credit and deduction evidence, describe the OR-A and code 363 treatment, and link WBF hours
+and annual cost to the payroll derivation. All four packets reproduce their production defaults.
+[Collector PR #442][collector] · [OR-A][or5-a] · [Code 363][or5-363] · [Oregon goldens][batch5-goldens]
 
 The column covers the wage base, independent state deduction election, three resident schedules, federal tax
 subtraction, personal exemption, EIC, Kids Credit, Paid Leave, statewide transit, Workers' Benefit Fund,
@@ -590,16 +591,30 @@ refund adds $1,700 ACTC in every row. The yearly total adds wages × (7.65% FICA
 | $32,224 | 0.99 | $1,050 × .01 = $10.50 → $11 | $1,672 | $148 | −$3,099.58 |
 | $32,225 | 1.00 | $1,050 × 0 = $0 | $1,672 | $159 | −$3,088.49 |
 
-**Code 363.** The same family earns $29,275, owns a home with a $0 property bill and gives $2,000 cash.
-Federal standard wins and the federal refunds total $6,127. The Oregon standard route puts $27,275 on
-line 15 after the $2,000 subtraction, then subtracts $5,820 for $21,455 taxable. OR-A allows $2,000 −
-round($29,275 × .005) = $1,854 of gifts. At $5,966 interest, its $7,820 deduction ties the standard route's
-line 19, but leaves $29,275 on line 15. The standard route gives the larger Kids Credit ($1,040 versus
-$620) and wins. At $5,967 interest, itemization gives the lower line 19 ($21,454) and the estimated
-Oregon election switches. Both schedules give $1,266 gross and $477 after exemption. Subtracting $753 EIC
-and $1,040 or $620 yields state refunds of $1,316 or $896. Payroll is $29,275 × .0835 + $18.72 =
-$2,463.1825, giving **−$4,979.82** or **−$4,559.82** yearly.
-[OR-17 procedure][or5-363] · [2026 charity limits and verification][or5-election] · [OR-40][or5-form]
+**Code 363 and OR-A.** The same family earns $29,275, owns a home with a $0 property bill and gives $2,000
+cash. Federal standard leaves zero regular tax and the federal refunds total $4,427 EITC + $1,700 ACTC =
+$6,127. OR-A allows $2,000 − round($29,275 × .005) = $1,854 of gifts. Oregon compares OR-A on line 16 with
+the $5,820 standard deduction on line 17 and uses the larger deduction on line 18. Code 363 reduces line 15
+when both returns take standard. Payroll is $29,275 × .0835 + $18.72 = $2,463.1825, and Oregon EIC is
+round($4,427 × .17) = $753. [Issue #568][or5-568] · [Engine fix #569][or5-569] · [Code 363][or5-363]
+
+At $5,966 interest, OR-A is $7,820. At $5,000 interest, it is $6,854. Both exceed $5,820. Itemization
+leaves line 15 at $29,275. The Kids Credit ratio is ($29,275 − $27,250) / $5,000 = 40.5%, rounded to
+41%. The remaining $1,050 × 59% = $619.50 rounds to $620. Regular tax is $432 plus 6.75% of taxable
+income above $9,100, rounded to dollars. The Oregon net subtracts $789 of exemptions, $753 EIC and $620
+Kids Credit. The yearly total then subtracts $6,127 of federal refunds and adds $2,463.1825 of payroll.
+[OR-40 worksheet][or5-form] · [2026 Kids Credit report][or5-kids] · [Oregon rates][or5-lro]
+
+| Mortgage interest | OR-A | Line 19 taxable | Regular tax | Oregon net | Yearly tax |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $5,000 | $6,854 | $29,275 − $6,854 = $22,421 | $1,331 | −$831 | −$4,494.82 |
+| $5,966 | $7,820 | $29,275 − $7,820 = $21,455 | $1,266 | −$896 | −$4,559.82 |
+| $5,967 | $7,821 | $29,275 − $7,821 = $21,454 | $1,266 | −$896 | −$4,559.82 |
+
+At $3,966 interest, OR-A is exactly $5,820 and either deduction qualifies. Standard with code 363 puts
+$27,275 on line 15 and $21,455 on line 19. The 1% rounded phaseout leaves $1,039.50, reported as $1,040.
+Regular tax $1,266 less $789, $753 and $1,040 gives −$1,316 of Oregon tax. With federal refunds and payroll
+as above, the standard path wins with **−$4,979.82** yearly. [Engine verification][or5-engine-note]
 
 **Portland, Multnomah County and Metro.** Single owner with $200,895 wages, $35,000 mortgage interest and
 $5,000 property tax. Use $160,000 Oregon taxable income on the local resident forms. Metro takes 1% of
@@ -625,24 +640,23 @@ available ODC liability. Yearly tax is $1,688.72 − $520 − $753 − $1,050 = 
 
 ### Dependent eligibility follow-up for #565
 
-- **Enhanced EIC.** SB 1507 §3 and OR-40 line 37 use the youngest dependent, including the age-three boundary.
-  A custodial parent earning $20,000 with a two-year-old whose exemption was released still has a $4,427
-  federal EITC, but no under-three dependent on the Oregon return. With the same joint renter facts, federal
-  ACTC is zero and Oregon's $775 regular tax is reduced by two $263 exemptions to $249. Kids Credit remains
-  $1,050. Ordinary EIC is **$620** and correctly yields **−$4,159.28** yearly. The age-only predicate in
-  `src/us/engine/state/credits/regions/w/income.ts` pays $753 and yields −$4,292.28. The ITIN instructions
-  label their separate line 8 by youngest qualifying child. Confirm that wording against the final 2026
-  schedule before changing the notional ITIN path.
-  [OR-40 line 37][or5-form] · [SB 1507][or5-sb] · [ITIN line 8][or5-itin]
+- **Custodial release.** The joint renters earn $20,000 and release the exemption for their two-year-old.
+  The custodial parent retains $4,427 federal EITC and the $1,050 Kids Credit. Federal ACTC is zero.
+  Oregon's $775 regular tax less two $263 exemptions leaves $249. The engine fix uses 14% for a return
+  without a claimed under-three dependent, so $4,427 × .14 rounds to **$620**. State net tax is
+  $249 − $620 − $1,050 = −$1,421. Add $1,688.72 payroll and subtract $4,427 federal EITC for
+  **−$4,159.28** yearly. The ITIN instructions label their separate line 8 by youngest qualifying child
+  and the final 2026 schedule remains a source refresh item.
+  [OR-40 line 37][or5-form] · [SB 1507][or5-sb] · [ITIN line 8][or5-itin] · [Engine fix #569][or5-569]
 - **Kids Credit.** OR-40 line 38 and ORS 315.273 use §152(c) qualification, age five or younger and up to five
   children, with ITINs permitted. The form keeps the credit with an otherwise qualifying custodial parent
   after release and excludes a child listed solely because the other parent released the exemption. The
   custodial release test correctly gives **$1,050** and a $526 personal exemption. The EITC flag alone
   does not establish the §152(c) support test. If the same child instead pays over half their own support
   from their own funds and there is no dependency claim, the contract supplies the same flags. The Kids
-  Credit should be **$0**, enhanced EIC should be $620 and the yearly amount should be **−$3,109.28**.
-  The engine reports −$4,292.28. A separate Oregon qualifying-child fact or equivalent federal support
-  information is needed in `src/us/contracts/household.ts` and the Kids calculator in
+  Credit should be **$0**, ordinary EIC should be $620 and the yearly amount should be **−$3,109.28**.
+  The remaining gap gives $1,050 Kids Credit and −$4,159.28 yearly. A separate Oregon qualifying-child fact
+  or equivalent federal support information is needed in `src/us/contracts/household.ts` and the Kids calculator in
   `src/us/engine/state/credits/regions/w/income.ts`. [OR-40 line 38][or5-form] · [ORS 315.273][or5-kids-law]
   · [Federal dependency support test][irs-dependents]
 
@@ -658,7 +672,8 @@ dependent-care programs remain stored with their model flags disabled. [Collecto
 ### Mutation checks
 
 All 15 isolated data mutations failed their targeted household assertions in a scratch copy. The batch passed
-again after restoring the production values. Zero existing golden cases and zero expected values changed.
+again after restoring the production values. The review correction changes four expected fields in the
+$5,966 batch case. The $5,000 and $3,966 cases and the custodial-release expectations extend batch 5 coverage.
 
 | Production rule | Deliberate mutation |
 | --- | --- |
@@ -692,5 +707,7 @@ again after restoring the production values. Zero existing golden cases and zero
 [or5-mc40]: https://www.portland.gov/revenue/2025mc40-instructions
 [or5-withholding]: ../sources/p4-w-or-withholding.txt
 [or5-fuel]: ../sources/p4-w-or-load-fee.txt
-[or5-election]: p6a-w.md#oregon-deduction-election-with-code-363-506
+[or5-568]: https://github.com/yuorme/tax-visualizer/issues/568
+[or5-569]: https://github.com/yuorme/tax-visualizer/pull/569
+[or5-engine-note]: p568.md
 [or5-housing]: p549.md
