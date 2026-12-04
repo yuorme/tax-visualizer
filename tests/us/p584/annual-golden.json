@@ -1,0 +1,17 @@
+[
+  { "taxable": 70000, "schedule": 2225 },
+  { "taxable": 74900, "schedule": 2406 },
+  { "taxable": 75000, "schedule": 2406 },
+  { "taxable": 75001, "schedule": 2410 },
+  { "taxable": 75900, "schedule": 2439 },
+  { "taxable": 75901, "schedule": 2443 },
+  { "taxable": 80001, "schedule": 2595 },
+  { "taxable": 98000, "schedule": 3544 },
+  { "taxable": 98001, "schedule": 3548 },
+  { "taxable": 99900, "schedule": 3615 },
+  { "taxable": 99901, "schedule": 3618 },
+  { "taxable": 100000, "schedule": 3618 },
+  { "taxable": 100001, "schedule": 3620 },
+  { "taxable": 100011, "schedule": 3621 },
+  { "taxable": 100200, "schedule": 3628 }
+]

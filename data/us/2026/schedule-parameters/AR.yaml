@@ -1,24 +1,18 @@
-# Arkansas schedule parameters the engine reads, collected after AR.yaml was hash-pinned.
-# DFA's 2026 AR1000ES worksheet (R 5/6/2026) prints the regular-schedule rows from $70,000 and the 29 bracket
-# adjustment bands as exact tax amounts. Values are transcribed from p4-sc-ar-estimated pages 2-3.
+# Apply Act 2 to DFA annual return bands. The 2025 row starting at $74,900 includes $75,000,
+# and higher hundreds end their bands. DFA gives $75,950 as the midpoint for $75,901–$76,000.
 ar-schedule:
-  regular-published-from: { status: available, value: 70000, unit: USD/year, evidence: &es { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
-  regular-published-rows:
-    - fields:
-        from: { status: available, value: 70000, unit: USD/year, evidence: &es-70000 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
-        through: { status: available, value: 80000.99, unit: USD/year, evidence: *es-70000 }
-        excess-over: { status: available, value: 69999.99, unit: USD/year, evidence: *es-70000 }
-        base-tax: { status: available, value: 2221, unit: USD/year, evidence: *es-70000 }
-        rate: { status: available, value: 3.7, unit: percent, evidence: *es-70000 }
-    - fields:
-        from: { status: available, value: 80001, unit: USD/year, evidence: &es-80001 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
-        through: { status: available, value: 94700.99, unit: USD/year, evidence: *es-80001 }
-        excess-over: { status: available, value: 80000.99, unit: USD/year, evidence: *es-80001 }
-        base-tax: { status: available, value: 2591, unit: USD/year, evidence: *es-80001 }
-        rate: { status: available, value: 3.7, unit: percent, evidence: *es-80001 }
-  # Midpoint bands stop at $99,999.99; the worksheet's final row starts at $100,000.
-  annual-table-exact-from: { status: available, value: 100000, unit: USD/year, evidence: *es }
-  high-income-table-from: { status: available, value: 94701, unit: USD/year, evidence: *es }
+  annual-table-upper-inclusive-from:
+    status: available
+    value: 75000
+    unit: USD/year
+    evidence:
+      sources: [p4-sc-ar-return, p584-ar-annual-brackets, p4-sc-ar-act2]
+      vintage: 2025; 2026
+      basis: derived
+      estimated: true
+      derivation: Carry the annual return band boundaries from pages 29–30 into the Act 2 projection.
+  # AR1000ES page 3 independently publishes all 29 midpoint taxes after the Act 2 adjustments.
+  high-income-table-from: { status: available, value: 94701, unit: USD/year, evidence: &es { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
   high-income-table-through: { status: available, value: 97600.99, unit: USD/year, evidence: *es }
   high-income-tax-table:
     - fields:

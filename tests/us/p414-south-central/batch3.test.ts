@@ -16,13 +16,20 @@ const root = path.resolve(import.meta.dirname, "../../..");
 const label = "South Central batch 3";
 type Status = UsScenario["filingUnit"]["filingStatus"];
 
-test(`${label} files match collector commit 89bcccf byte for byte`, () => {
+test(`${label} files match collector commit 89bcccf except for the reviewed Arkansas column`, () => {
   assert.equal(imports.commit, "89bcccffca9837c80d18a55f3b03a8ae8230ddb5");
   assert.equal(imports.files.length, 18);
+  const changed: string[] = [];
   for (const file of imports.files) {
     const bytes = fs.readFileSync(path.join(root, file.path));
-    assert.equal(createHash("sha256").update(bytes).digest("hex"), file.sha256, file.path);
+    const actual = createHash("sha256").update(bytes).digest("hex");
+    assert.equal(actual, file.productionSha256 ?? file.sha256, file.path);
+    if (actual !== file.sha256) {
+      assert.equal(file.change, "#584");
+      changed.push(file.path);
+    }
   }
+  assert.deepEqual(changed, ["data/us/2026/south-central/AR.yaml"]);
   for (const code of imports.jurisdictions) assert.ok(year.jurisdictions.some(j => j.jurisdiction === `US-${code}`));
 });
 
@@ -127,7 +134,7 @@ test("US 2026: Arkansas withholding formula example (Gary)", () => {
   assert.equal(Math.round((example.netAnnualTax / 12) * 100) / 100, example.monthlyWithholding);
 });
 
-test("US 2026: Arkansas AR1000ES standard deduction, credits and published regular rows", () => {
+test("US 2026: Arkansas AR1000ES standard deduction and personal credits", () => {
   const es = reference.estimatedTaxWorksheet;
   const standard = pilotFields(baseProgram.params["standard-deduction"]);
   for (const status of ["single", "head-of-household", "married-filing-separately"])
@@ -138,16 +145,6 @@ test("US 2026: Arkansas AR1000ES standard deduction, credits and published regul
   assert.equal(pilotAmount(personal["head-of-household-adult-credit"]), es.credits.jointOrHead);
   assert.equal(pilotAmount(personal["joint-adult-credit"]), es.credits.jointOrHead);
   assert.equal(pilotAmount(personal["dependent-credit"]), es.credits.dependent);
-  assert.equal(pilotAmount(scheduleProgram.params["regular-published-from"]), es.regularRows[0][0]);
-  assert.deepEqual(
-    rowsOf("regular-published-rows").map(row => [row.from, row.through, row["base-tax"], row["excess-over"]]),
-    es.regularRows,
-  );
-  for (const row of rowsOf("regular-published-rows")) assert.equal(row.rate, reference.topWageRatePercent);
-  // Each published row starts where the previous one ends, at the same 3.7% rate.
-  const [first, second] = es.regularRows;
-  assert.equal(Math.round(first[2] + ((first[1] - first[3]) * reference.topWageRatePercent) / 100), second[2]);
-  assert.equal(pilotAmount(scheduleProgram.params["annual-table-exact-from"]), es.upperRows[1][0]);
 });
 
 test("US 2026: Arkansas AR1000ES adjustment-band taxes equal the Act 2 high schedule less its bracket adjustments", () => {
@@ -170,12 +167,9 @@ test("US 2026: Arkansas AR1000ES adjustment-band taxes equal the Act 2 high sche
     assert.equal(row.from, es.adjustmentBandFrom + 100 * i);
     assert.equal(row.through, row.from + 99.99);
     assert.equal(adjustments[i].from, row.from);
-    // The worksheet taxes each $100 band at its midpoint before subtracting the statutory adjustment.
-    assert.equal(
-      Math.round(bracketTax(high, (row.from + row.through) / 2)) - adjustments[i].amount,
-      row.tax,
-      `${row.from}`,
-    );
+    assert.equal(adjustments[i].amount, 290 - 10 * i);
+    // DFA uses the nominal midpoint, e.g. $94,750 for whole dollars $94,701–$94,800.
+    assert.equal(Math.round(bracketTax(high, 94750 + 100 * i)) - adjustments[i].amount, row.tax, `${row.from}`);
   });
 });
 
