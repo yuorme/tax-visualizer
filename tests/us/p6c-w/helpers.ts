@@ -4,12 +4,13 @@ import { parseScenario } from "../../../src/us/contracts/household.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateWageBases } from "../../../src/us/engine/federal/index.ts";
 import { type CreditInput, createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
-import { complete, type Fixture, input as pilotInput } from "../p6c/helpers.ts";
+import { complete, entry, type Fixture, input as pilotInput } from "../p6c/helpers.ts";
 
 export { complete, entry, near } from "../p6c/helpers.ts";
 export const data = loadYear(2026, path.join(import.meta.dirname, "inputs"));
 export const calculate = createStateCreditCalculator({ federalData: data.federal });
 export interface WestFixture extends Fixture {
+  waTaxablePurchase?: boolean;
   childMonths?: number[];
   childStudents?: boolean[];
   childDisabled?: boolean[];
@@ -36,6 +37,10 @@ export function input(c: WestFixture): CreditInput {
   const column = data.jurisdictions.find(j => j.jurisdiction === c.jurisdiction);
   assert.ok(column);
   value.data = structuredClone(column);
+  if (c.jurisdiction === "US-WA" && c.waTaxablePurchase) {
+    value.quantities.annualTaxableSpending = entry(1, "USD/year");
+    value.jurisdictionInputs.combinedSalesPercent = entry(1, "percent");
+  }
   for (const collection of [value.data.incomeTax.credits, value.data.housingCredits]) {
     if (collection.status !== "available") continue;
     if (c.programs)

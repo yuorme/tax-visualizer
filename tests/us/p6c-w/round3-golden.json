@@ -271,6 +271,7 @@
     },
     {
       "id": "WA-ssn-filer-itin-child",
+      "waTaxablePurchase": true,
       "jurisdiction": "US-WA",
       "programs": ["wa-working-families-credit"],
       "tax": 5000,
@@ -285,6 +286,7 @@
     },
     {
       "id": "WA-four-children-last-column",
+      "waTaxablePurchase": true,
       "jurisdiction": "US-WA",
       "programs": ["wa-working-families-credit"],
       "tax": 5000,
