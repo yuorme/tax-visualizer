@@ -1,0 +1,81 @@
+{
+  "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+  "branch": "feat/418-us-data-south-central",
+  "jurisdictions": [
+    "AR"
+  ],
+  "files": [
+    {
+      "path": "data/us/2026/south-central/AR.yaml",
+      "sha256": "e4dcd6fb3c6f87b88d2537b2749e24028677d67280158f579cc4a2b461c8cd60"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/AR-driving.json",
+      "sha256": "7e127577aec9f928c21f3abb407cf4b11e64430b92acad9eba73c4d61dd2a0f5"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/AR-housing.json",
+      "sha256": "feb248a4e59cdcd856575ea4b58eef71eed97f52f1c4136d3eb4092497dddf65"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/AR-spending.json",
+      "sha256": "a44306b635bcf667727bc4910e0cf48193779d026ec9f0ec9d65e701a63b2bda"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ar-act2.txt",
+      "sha256": "c5921542b4c6b9fe164d62c8adc94f8d028c7cd0a8f6428555e1f15a08e683f8"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ar-care-form.txt",
+      "sha256": "a9b6ca9fc9c81d586253fbb49b8098174df82d0ba6dc9a51e45bbcf523779be9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ar-care-instructions.txt",
+      "sha256": "891adbd2b525f52fd7d90114edc7efe91d2dbc97351f123e5561724ec18b03e2"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ar-credit-instructions.txt",
+      "sha256": "15d8bbbf472741dc619ac99ce9afb6ea4fb2217254f0f39a98713c994ff61998"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ar-estimated.txt",
+      "sha256": "a4476b336664461b860b128e3bb9ce51b606e4d1f5d3404361d8789ebc44289a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ar-gas-october.txt",
+      "sha256": "f0fba831073b340d6735700163ff7723821778d877000bdec899a0fd684202e5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ar-handbook.txt",
+      "sha256": "cf7fbb159ec08bd4ec67df14dec67993aeabcfcf5dc61866cb2d9fa7f4af99d2"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ar-homestead.txt",
+      "sha256": "0a95ff01ad39d3af8e9ce2acf5f307e5b0195f4b06a6e818cfedc77af3cf8fc6"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ar-local-prohibition.txt",
+      "sha256": "0257c0d3c99cd03b90ac7b278138322323564a85ce3fdcda3083c893c5bc7081"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ar-low-withholding.txt",
+      "sha256": "76f5bfcf45423813825a87ee60372cffca11fccb207509d2a3eae87a6b2ca641"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ar-rates.txt",
+      "sha256": "6c312a4b0b8d0d1faea34d4ee01bc6b398d93bcd498905d4f578ce347094526b"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ar-return.txt",
+      "sha256": "fa952b53514a0bcfbf71a88262dacf5ede27d19614d72f5f98a81b9e5c72c844"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ar-sales.txt",
+      "sha256": "d25c422550265d0ad170e55dfe29e513949cfadbcee1f2c39cad7ad994f0f575"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ar-withholding.txt",
+      "sha256": "4c3c826508fe9efbaf7559201d3e9509488f754425203ff60d1b176d3dee2771"
+    }
+  ]
+}

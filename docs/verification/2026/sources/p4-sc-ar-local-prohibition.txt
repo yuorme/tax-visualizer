@@ -1,0 +1,132 @@
+Title: HB1026 as engrossed on 02-06-2023 09:56:54
+URL: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2023R%2FPublic%2FACT96.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: ca4fb1e3ab5d6f924f6fe62b4b98373e79a489110f36026004fac24d24548632
+Publication date modified: 2023-02-23
+PDF pages: all 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 3 ---
+
+Stricken language would be deleted from and underlined language would be added to present law.
+Act 96 of the Regular Session
+*RWO057* 02-06-2023 09:56:49 RWO057
+State of Arkansas As Engrossed: H1/30/23 S2/6/231
+94th General Assembly A Bill2
+Regular Session, 2023 HOUSE BILL 10263
+4
+By: Representative Ray5
+By: Senator Payton6
+7
+For An Act To Be Entitled8
+AN ACT TO PROHIBIT LOCAL GOVERNMENTS FROM ENACTING AN9
+INCOME TAX; AND FOR OTHER PURPOSES.10
+11
+12
+Subtitle13
+TO PROHIBIT LOCAL GOVERNMENTS FROM14
+ENACTING AN INCOME TAX.15
+16
+17
+BE IT ENACTED BY THE GENERAL ASSEMBLY OF THE STATE OF ARKANSAS:18
+19
+SECTION 1. Arkansas Code § 14-43-607 is repealed.20
+14-43-607. Income tax.21
+(a) After approval of a majority of those voting on the question in22
+the municipality in a general or special election, a city of the first class23
+may levy a tax on income of individual residents of that city.24
+(b) Upon the condition that a tax is levied pursuant to this section25
+at the same or higher rate upon income of individual residents of that city,26
+then after approval at the same election required in this section or at a27
+subsequent election, the city may levy a tax on income earned by other28
+individuals derived from activities, services rendered, or employment within29
+the levying city.30
+(c) The rate of tax on income authorized by this section shall be a31
+single percentage of the net income tax payable to the State of Arkansas.32
+(d)(1) One-half (½) of a taxpayer's income which is subject to a tax33
+authorized by this section, in a city which is not his or her residence,34
+shall be exempt from payment of the tax if a tax authorized by this section35
+is levied by a city in which the taxpayer resides.36
+
+--- PDF page 2 of 3 ---
+
+As Engrossed: H1/30/23 S2/6/23 HB1026
+2 02-06-2023 09:56:49 RWO057
+(2) The other one-half (½) of a taxpayer's income subject to a1
+tax authorized by this section shall be exempt from payment of the tax2
+authorized by this section in the city in which the taxpayer resides.3
+(e)(1)(A) The governing body of any city levying the tax authorized in4
+this section and the Secretary of the Department of Finance and5
+Administration are authorized and empowered to enter into a contractual6
+agreement whereby the secretary shall collect any of the taxes assessed by7
+the city, whether by withholding of income tax or otherwise, and remit them8
+to the city.9
+(B) This agreement may also provide for a consideration to10
+be allowed the secretary for services rendered in making such collections.11
+(2) The secretary may establish rules concerning the procedures12
+for collecting these taxes by him or her.13
+SECTION 2. Arkansas Code § 26-73-103(a), concerning the levy of new14
+taxes by a county or municipality, is amended to read as follows:15
+(a)(1) In addition to all other authority of local governments to levy16
+taxes provided by law, any county acting through its quorum court or any17
+municipality acting through its governing body may levy any tax not otherwise18
+prohibited by law.19
+(2)(A) However, no an ordinance levying an income tax authorized20
+by this subchapter or any other a tax that is not authorized under this21
+subchapter shall be valid until only if it is adopted at a special or general22
+election by the qualified electors of the city or in the area of the county23
+where the tax is to be imposed, as the case may be.24
+(B) A county, municipality, or other local government25
+shall not levy a tax on income.26
+27
+SECTION 3. Arkansas Code § 26-73-104 is repealed.28
+26-73-104. Levy of income and other taxes.29
+(a)(1) A local government may levy a tax upon the income of its30
+individual residents and corporations and individuals owning a business31
+within the boundaries of the local government levying the tax, but no tax32
+shall be levied on the income of corporations or other business entities in33
+any local governmental unit unless a like tax is levied on the income of34
+individual residents of such governmental unit.35
+(2) However, in the event a municipality levies an income tax or36
+
+--- PDF page 3 of 3 ---
+
+As Engrossed: H1/30/23 S2/6/23 HB1026
+3 02-06-2023 09:56:49 RWO057
+other tax authorized by this subchapter, with the exception of the sales and1
+use tax, the county within which such municipality is located may not levy or2
+collect that tax being levied by the municipality within the corporate limits3
+of such municipality.4
+(b)(1) For individual taxpayers, the rate of tax on income authorized5
+by this section shall be a single percentage of the income tax payable to the6
+State of Arkansas.7
+(2)(A) For all domestic or foreign corporations, the rate of tax8
+on income authorized by this section shall be a percentage of the income tax9
+payable to the State of Arkansas, calculated on an apportionment formula10
+which shall consist of a fraction, the numerator of which is the property11
+factor, plus the payroll factor, plus the sales factor and the denominator of12
+which is three (3).13
+(B) The sales factor is a fraction, the numerator of which14
+is the total sales of the corporation within the local government during the15
+tax period and the denominator of which is the total sales of the corporation16
+within the state for the same tax period.17
+(C) The payroll factor is a fraction, the numerator of18
+which is the total amount paid in the local government during the tax period19
+by the corporation for compensation and the denominator of which is the total20
+compensation paid within the state for the same tax period.21
+(D) The property factor is a fraction, the numerator of22
+which is the average value of the corporation's real and tangible personal23
+property owned or rented and used in the local government during the tax24
+period and the denominator of which is the average value of all the25
+corporation's real and tangible personal property owned or rented and used26
+within the state during the same tax period.27
+(c) However, a corporation located within the boundaries of a local28
+government and subject to the tax under this section, having no sales,29
+payroll, and property in another local government, shall be permitted the30
+election of being taxed in the same manner as an individual taxpayer under31
+this section.32
+33
+/s/Ray34
+APPROVED: 2/21/2335
+36

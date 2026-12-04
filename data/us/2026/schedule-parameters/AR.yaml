@@ -1,0 +1,139 @@
+# Arkansas schedule parameters the engine reads, collected after AR.yaml was hash-pinned.
+# DFA's 2026 AR1000ES worksheet (R 5/6/2026) prints the regular-schedule rows from $70,000 and the 29 bracket
+# adjustment bands as exact tax amounts. Values are transcribed from p4-sc-ar-estimated pages 2-3.
+ar-schedule:
+  regular-published-from: { status: available, value: 70000, unit: USD/year, evidence: &es { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+  regular-published-rows:
+    - fields:
+        from: { status: available, value: 70000, unit: USD/year, evidence: &es-70000 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 80000.99, unit: USD/year, evidence: *es-70000 }
+        excess-over: { status: available, value: 69999.99, unit: USD/year, evidence: *es-70000 }
+        base-tax: { status: available, value: 2221, unit: USD/year, evidence: *es-70000 }
+        rate: { status: available, value: 3.7, unit: percent, evidence: *es-70000 }
+    - fields:
+        from: { status: available, value: 80001, unit: USD/year, evidence: &es-80001 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 94700.99, unit: USD/year, evidence: *es-80001 }
+        excess-over: { status: available, value: 80000.99, unit: USD/year, evidence: *es-80001 }
+        base-tax: { status: available, value: 2591, unit: USD/year, evidence: *es-80001 }
+        rate: { status: available, value: 3.7, unit: percent, evidence: *es-80001 }
+  # Midpoint bands stop at $99,999.99; the worksheet's final row starts at $100,000.
+  annual-table-exact-from: { status: available, value: 100000, unit: USD/year, evidence: *es }
+  high-income-table-from: { status: available, value: 94701, unit: USD/year, evidence: *es }
+  high-income-table-through: { status: available, value: 97600.99, unit: USD/year, evidence: *es }
+  high-income-tax-table:
+    - fields:
+        from: { status: available, value: 94701, unit: USD/year, evidence: &es-94701 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 94800.99, unit: USD/year, evidence: *es-94701 }
+        tax: { status: available, value: 3136, unit: USD/year, evidence: *es-94701 }
+    - fields:
+        from: { status: available, value: 94801, unit: USD/year, evidence: &es-94801 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 94900.99, unit: USD/year, evidence: *es-94801 }
+        tax: { status: available, value: 3150, unit: USD/year, evidence: *es-94801 }
+    - fields:
+        from: { status: available, value: 94901, unit: USD/year, evidence: &es-94901 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 95000.99, unit: USD/year, evidence: *es-94901 }
+        tax: { status: available, value: 3163, unit: USD/year, evidence: *es-94901 }
+    - fields:
+        from: { status: available, value: 95001, unit: USD/year, evidence: &es-95001 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 95100.99, unit: USD/year, evidence: *es-95001 }
+        tax: { status: available, value: 3177, unit: USD/year, evidence: *es-95001 }
+    - fields:
+        from: { status: available, value: 95101, unit: USD/year, evidence: &es-95101 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 95200.99, unit: USD/year, evidence: *es-95101 }
+        tax: { status: available, value: 3191, unit: USD/year, evidence: *es-95101 }
+    - fields:
+        from: { status: available, value: 95201, unit: USD/year, evidence: &es-95201 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 95300.99, unit: USD/year, evidence: *es-95201 }
+        tax: { status: available, value: 3204, unit: USD/year, evidence: *es-95201 }
+    - fields:
+        from: { status: available, value: 95301, unit: USD/year, evidence: &es-95301 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 95400.99, unit: USD/year, evidence: *es-95301 }
+        tax: { status: available, value: 3218, unit: USD/year, evidence: *es-95301 }
+    - fields:
+        from: { status: available, value: 95401, unit: USD/year, evidence: &es-95401 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 95500.99, unit: USD/year, evidence: *es-95401 }
+        tax: { status: available, value: 3232, unit: USD/year, evidence: *es-95401 }
+    - fields:
+        from: { status: available, value: 95501, unit: USD/year, evidence: &es-95501 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 95600.99, unit: USD/year, evidence: *es-95501 }
+        tax: { status: available, value: 3245, unit: USD/year, evidence: *es-95501 }
+    - fields:
+        from: { status: available, value: 95601, unit: USD/year, evidence: &es-95601 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 95700.99, unit: USD/year, evidence: *es-95601 }
+        tax: { status: available, value: 3259, unit: USD/year, evidence: *es-95601 }
+    - fields:
+        from: { status: available, value: 95701, unit: USD/year, evidence: &es-95701 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 95800.99, unit: USD/year, evidence: *es-95701 }
+        tax: { status: available, value: 3273, unit: USD/year, evidence: *es-95701 }
+    - fields:
+        from: { status: available, value: 95801, unit: USD/year, evidence: &es-95801 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 95900.99, unit: USD/year, evidence: *es-95801 }
+        tax: { status: available, value: 3287, unit: USD/year, evidence: *es-95801 }
+    - fields:
+        from: { status: available, value: 95901, unit: USD/year, evidence: &es-95901 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 96000.99, unit: USD/year, evidence: *es-95901 }
+        tax: { status: available, value: 3300, unit: USD/year, evidence: *es-95901 }
+    - fields:
+        from: { status: available, value: 96001, unit: USD/year, evidence: &es-96001 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 96100.99, unit: USD/year, evidence: *es-96001 }
+        tax: { status: available, value: 3314, unit: USD/year, evidence: *es-96001 }
+    - fields:
+        from: { status: available, value: 96101, unit: USD/year, evidence: &es-96101 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 96200.99, unit: USD/year, evidence: *es-96101 }
+        tax: { status: available, value: 3328, unit: USD/year, evidence: *es-96101 }
+    - fields:
+        from: { status: available, value: 96201, unit: USD/year, evidence: &es-96201 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 96300.99, unit: USD/year, evidence: *es-96201 }
+        tax: { status: available, value: 3341, unit: USD/year, evidence: *es-96201 }
+    - fields:
+        from: { status: available, value: 96301, unit: USD/year, evidence: &es-96301 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 96400.99, unit: USD/year, evidence: *es-96301 }
+        tax: { status: available, value: 3355, unit: USD/year, evidence: *es-96301 }
+    - fields:
+        from: { status: available, value: 96401, unit: USD/year, evidence: &es-96401 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 96500.99, unit: USD/year, evidence: *es-96401 }
+        tax: { status: available, value: 3369, unit: USD/year, evidence: *es-96401 }
+    - fields:
+        from: { status: available, value: 96501, unit: USD/year, evidence: &es-96501 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 96600.99, unit: USD/year, evidence: *es-96501 }
+        tax: { status: available, value: 3382, unit: USD/year, evidence: *es-96501 }
+    - fields:
+        from: { status: available, value: 96601, unit: USD/year, evidence: &es-96601 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 96700.99, unit: USD/year, evidence: *es-96601 }
+        tax: { status: available, value: 3396, unit: USD/year, evidence: *es-96601 }
+    - fields:
+        from: { status: available, value: 96701, unit: USD/year, evidence: &es-96701 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 96800.99, unit: USD/year, evidence: *es-96701 }
+        tax: { status: available, value: 3410, unit: USD/year, evidence: *es-96701 }
+    - fields:
+        from: { status: available, value: 96801, unit: USD/year, evidence: &es-96801 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 96900.99, unit: USD/year, evidence: *es-96801 }
+        tax: { status: available, value: 3424, unit: USD/year, evidence: *es-96801 }
+    - fields:
+        from: { status: available, value: 96901, unit: USD/year, evidence: &es-96901 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 97000.99, unit: USD/year, evidence: *es-96901 }
+        tax: { status: available, value: 3437, unit: USD/year, evidence: *es-96901 }
+    - fields:
+        from: { status: available, value: 97001, unit: USD/year, evidence: &es-97001 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 97100.99, unit: USD/year, evidence: *es-97001 }
+        tax: { status: available, value: 3451, unit: USD/year, evidence: *es-97001 }
+    - fields:
+        from: { status: available, value: 97101, unit: USD/year, evidence: &es-97101 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 97200.99, unit: USD/year, evidence: *es-97101 }
+        tax: { status: available, value: 3465, unit: USD/year, evidence: *es-97101 }
+    - fields:
+        from: { status: available, value: 97201, unit: USD/year, evidence: &es-97201 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 97300.99, unit: USD/year, evidence: *es-97201 }
+        tax: { status: available, value: 3478, unit: USD/year, evidence: *es-97201 }
+    - fields:
+        from: { status: available, value: 97301, unit: USD/year, evidence: &es-97301 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 97400.99, unit: USD/year, evidence: *es-97301 }
+        tax: { status: available, value: 3492, unit: USD/year, evidence: *es-97301 }
+    - fields:
+        from: { status: available, value: 97401, unit: USD/year, evidence: &es-97401 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 97500.99, unit: USD/year, evidence: *es-97401 }
+        tax: { status: available, value: 3506, unit: USD/year, evidence: *es-97401 }
+    - fields:
+        from: { status: available, value: 97501, unit: USD/year, evidence: &es-97501 { sources: [p4-sc-ar-estimated], vintage: "2026", basis: published, estimated: false } }
+        through: { status: available, value: 97600.99, unit: USD/year, evidence: *es-97501 }
+        tax: { status: available, value: 3519, unit: USD/year, evidence: *es-97501 }
