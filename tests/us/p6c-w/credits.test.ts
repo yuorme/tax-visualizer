@@ -499,8 +499,9 @@ test("King uses federal AGI after both workers' payroll reductions", () => {
 // Pinned 2025 ACS aggregate taxes / aggregate owner value (West collector bcc261f7).
 const utOwnerRate = 2477550600 / 533131889400;
 const utScheduleABill = 645665 * utOwnerRate;
-const utIncomeTaxPaid = 29996 * 0.01;
-const utSalt = utScheduleABill + utIncomeTaxPaid;
+// This worksheet stages the $299.96 local payment as the entire income-tax payment on Schedule A.
+const utStagedIncomeTaxPaid = 29996 * 0.01;
+const utSalt = utScheduleABill + utStagedIncomeTaxPaid;
 const utSalesElectionBill = 645661 * utOwnerRate;
 for (const [id, household] of [
   ["NM-county-line-18a-cents", { homeValue: 55900, ownerTax: 55900 * (1231812600 / 205853532800) }],

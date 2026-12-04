@@ -614,7 +614,8 @@ Seven months × 15% gives $700.35 → $700. Rounding $4,669 annual rent to tens 
 
 Three companion assertions in `credits.test.ts` calculate the NM and UT bills using the pinned ACS aggregate tax
 and home value pairs. They check the original golden awards and net tax on the credit worksheet. The UT
-income-tax case supplies 1% of $29,996 gross and a $1,996 premium, leaving $28,000 AGI.
+income-tax case stages the $299.96 local payment (1% of $29,996 gross) as its entire Schedule A income-tax
+payment. The $1,996 premium leaves $28,000 AGI. A household calculation also includes $166 of Utah tax.
 The $17,008 interest plus SALT gives a $20,308 federal deduction. Subtracting $299 leaves $20,009, whose 6%
 credit rounds to $1,201. Both UT cases subtract round(($28,000 − $18,696) × 1.3%) = $121, giving $1,080 on
 the income-tax election and $1,079 on the sales-tax election. [TC-40 entry convention](p6c-w.md).
@@ -672,6 +673,116 @@ in part 5. The table follows the [inventory order][inventory].
 | `round5.directWageCutoffs` | 54 |
 | `round5.alaskaRoundedGross` | 1 |
 | `round5.weightedIrsAcceptedDeductions` | 1 |
+
+## Part 6 — P8a spending defaults
+
+Part 6 completes the [inventory][inventory]. Of the final 73 cases, six were removed and 67 converted. Three
+new CA cases protect reachable boundaries. All surviving expectations match `eda92d5a`. The six retirements
+remove 16 numeric expectations and the three additions introduce seven. The inline sub-cent premium assertion
+in `tests/us/p8a/defaults.test.ts` is counted separately from the goldens.
+
+### What reaches a spending band
+
+Alaska's BLS spending grid takes the sum of the household's gross wages, even if payroll is unavailable.
+Both IRS methods take each worker's gross wages less accepted Section 125 and traditional 401(k) reductions.
+The health premium is capped at gross pay. Traditional deferrals are capped at remaining wages and the
+whole-dollar retirement limits, including catch-up rules. Roth payments do not reduce table income.
+The pinned annual default premiums are $1,672 single and $7,471 family. Their allocation to the payer and the
+sum across workers preserve whole dollars. Thus IRS table income in cents is a multiple of 100. No choice
+of these inputs produces a cent or sub-cent wage, accepted premium, or deferral at the spending lookup.
+[Payroll limits and wage bases][payroll] · [Pinned P8a methods and tables](p8a.md#review-fix-round-five).
+
+After lookup, an IRS state cell divided by its published heading rate gives annual spending. Applying the
+combined shopper rate to that unrounded quotient can produce fractions of a cent. The Alaska and weighted IRS
+grids supply spending directly. The direct-wage and component expectations below were independently compared
+with the pinned table cells using their published heading rates and the pilot combined rates.
+[2025 Schedule A tables, pp. 13, 15–16](https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf) ·
+[P8a input manifest](../../../../tests/us/p8a/inputs/imports.json).
+
+### Household and payroll cases
+
+All rows below are in `tests/us/p8a/golden.json`, except the two companion assertions identified afterward.
+Income keys and component names identify cases within their original groups.
+
+| Group and original case | Original input | Disposition and whole-dollar control |
+| --- | --- | --- |
+| `caSpendingBoundaries`, $19,999.99 | $19,999.99 gross | Removed the duplicate. The adjacent $19,999 case reads the same $412 cell, giving $5,682.758620689655. At $20,000 the $564 cell applies. |
+| `round2.alaskaSpendingBoundaries`, below / above $20,000 | $10,000 plus $9,999.99 / $10,000.01 | Converted both. The second worker now earns $9,999 / $10,001. Two $500 premiums give household income wages of $18,999 / $19,001. BLS reads gross $19,999 / $20,001 and selects the original $6,000 / $12,000 spending amounts. Two $10,000 wages still check equality. |
+| `round3.caSubtractedIncomeBoundaries`, $29,999.996 | $29,999.996 gross, zero premium | Removed. Its asserted raw subtotal cannot come from integer pay. The converted `direct wage at 30000` checks the same $637 cell with zero reductions. |
+| Same group, $29,999.99 | $32,768.01 gross less $2,768.02 | Removed the fractional subtotal. The new $32,767 less $2,768 case checks $29,999 plus the same $7,779.310344827586 spending and $699.36 tax. |
+| Same group, $30,000 | $32,768.02 gross less $2,768.02 | Converted in place to $32,768 less $2,768. All three expected amounts match, including the $30,000 subtotal. |
+| Same group, $30,000.01 | $32,768.03 gross less $2,768.02 | Removed the fractional subtotal. The new $32,769 less $2,768 case checks $30,001 plus the same $8,786.206896551725 spending and $789.88 tax. |
+| `round5.componentCases`, `two accepted deductions at 20000` (CA, NY, TX) | $35,000.02 gross less $5,000.01 premium and $10,000.01 retirement | Converted all three. $49,500 − $5,000 − $24,500 = $20,000. The one-person cells remain $564 / $339 / $535. NY's $339 / 4% × 8.54% = $723.765 retains the exact half-cent. |
+| Same group, `retirement only at 30000` (CA, NY, TX) | $32,768.02 gross less $2,768.02 retirement | Converted all three to $32,768 − $2,768. The cells remain $637 / $386 / $607 at exactly $30,000. |
+| Same group, `components round below 30000` and `half-cent deduction rounds upward` (CA) | $30,000.004 less $0.006 and $30,001.004 less $1.005 | Removed both. Their 2,999,999-cent intermediate requires fractional payroll. The new $29,999 post-premium case retains their $564 cell. The $30,000 premium-only, retirement-only and direct cases retain the upper cell. |
+| Same group, `each adult rounds before household sum` (CA) | Two $14,999.996 wages | Converted to `two adults at 30000`. $14,999 + $15,001 gives 3,000,000 cents. The two-person $734 cell gives $10,124.137931034482 spending and $910.16 tax. |
+| Same group, `direct sub-cent wage rounds upward` (CA) | $29,999.9996 wage | Converted to `direct wage at 30000`. $30,000 gross with both deductions zero gives the original 3,000,000 cents, spending and tax. |
+| `round5.alaskaRoundedGross` | $14,999.996 + $4,999.996 | Converted to `alaskaGrossWithoutPayroll`. $15,001 + $4,999 reaches $20,000 even with missing payroll, preserving $12,000 spending. |
+| `round5.weightedIrsAcceptedDeductions` (synthetic NH) | $35,000.02 gross less $5,000.01 premium and $10,000.01 retirement | Converted the driving test. On $49,500 gross, payroll accepts the $5,000 premium and $24,500 of the $24,501 request. Exactly $20,000 selects the original $12,000. A $5,001 premium gives $19,999 and checks the existing $6,000 lower row. |
+
+The CA accepted-versus-requested assertion formerly staged a $20,000.01 retirement request. It now uses the
+production payroll calculator with the $24,501 request above. At age 40 the accepted amount is $24,500. Treating
+the entire request as deductible would select the preceding row. The component cases also use production payroll.
+
+The inline `exponent-form Section 125 reduction rounds to zero cents` supplied a $0.0000001 premium.
+`direct wage at 30000` checks the same zero-reduction result. A separate number-format control uses
+`1e21`, a whole number the contract accepts and JavaScript prints in scientific notation. It checks the
+existing six-person open-band spending result from $2,423 / 7.25%. Dropping the exponent selects the first band.
+
+### Direct wage cutoffs
+
+Each row below identifies three original cases by the state key (US-CA, US-NY and US-TX) and `cutoff` in
+`round5.directWageCutoffs` in the same golden file. All 54 convert the direct wage with zero payroll reductions.
+The original input was one cent below the cutoff. Its replacement is the last whole wage in the same published
+row. Each case keeps both stored expectations. For example, immediately below $100,000, NY's $563 cell gives
+$14,075 spending and $1,202.005 sales tax. The CA/NY/TX heading rates are 7.25% / 4% / 6.25%. The combined
+shopper rates are 8.99% / 8.54% / 8.20%.
+
+| Cutoff in each state | Original wage | Surviving wage |
+| ---: | ---: | ---: |
+| $20,000 | $19,999.99 | $19,999 |
+| $30,000 | $29,999.99 | $29,999 |
+| $40,000 | $39,999.99 | $39,999 |
+| $50,000 | $49,999.99 | $49,999 |
+| $60,000 | $59,999.99 | $59,999 |
+| $70,000 | $69,999.99 | $69,999 |
+| $80,000 | $79,999.99 | $79,999 |
+| $90,000 | $89,999.99 | $89,999 |
+| $100,000 | $99,999.99 | $99,999 |
+| $120,000 | $119,999.99 | $119,999 |
+| $140,000 | $139,999.99 | $139,999 |
+| $160,000 | $159,999.99 | $159,999 |
+| $180,000 | $179,999.99 | $179,999 |
+| $200,000 | $199,999.99 | $199,999 |
+| $225,000 | $224,999.99 | $224,999 |
+| $250,000 | $249,999.99 | $249,999 |
+| $275,000 | $274,999.99 | $274,999 |
+| $300,000 | $299,999.99 | $299,999 |
+
+### Checks on computed amounts
+
+The default, entered-home and renter goldens retain their fractional outputs. For 10,000 miles at 9 L/100 km,
+the gallon conversion gives 382.6293366872448 US gallons. Applying $0.184 per gallon gives $70.40379795045304
+federal tax. CA's two applicable fuel rates are weighted over 181 and 184 days. The annual default rent is
+the ACS monthly value times 12 ($2,160 × 12 in CA). Actual rent of $1,000 × 6 gives $6,000. The homeowner
+bill uses home value times the destination's effective rate. These products and the spending-rate calculations
+are downstream or independent of the wage lookup. [P8a independent calculations](p8a.md).
+
+Twenty-one isolated mutations each failed a surviving assertion. An additional mutation truncated sub-cent
+payroll inputs in `moneyCents`. All 113 P8a tests passed that mutation because for integer-dollar components,
+cent conversion is exact before the rounding branch. Computed spending, sales tax and fuel amounts never pass
+through that input converter.
+
+| Changed rule | Mutations caught | Failing controls |
+| --- | ---: | --- |
+| Band endpoints and gross rounding | 4 | Excluding the last whole dollar or rounding gross to tens failed all 54 direct cutoffs. Including the next band's first dollar in the prior band failed the component cases. An exclusive lower bound failed the $30,000 post-premium case. |
+| Accepted payroll reductions | 4 | Omitting either the premium or retirement failed the weighted IRS lower row. Subtracting the requested deferral or reducing the payroll limit by $1 failed the CA accepted-deferral assertion. |
+| Worker and family counts | 2 | Dropping the second IRS worker or selecting the single-person cell failed `two adults at 30000`. |
+| BLS and weighted IRS income definitions | 4 | Dropping the second gross wage or requiring payroll failed `alaskaGrossWithoutPayroll`. Using wages after deductions failed the BLS equality case. Using gross for weighted IRS failed the $19,999 control. |
+| Derived spending, tax and numeric notation | 3 | Rounding the IRS spending quotient failed CA direct cutoffs. Rounding shopper tax to cents failed NY direct cutoffs, including $29,999. Ignoring a numeric exponent failed the new open-band case. |
+| Fuel and rent | 4 | Rounding gallons or the annual fuel rate failed the entered-home or dated-period cases. Ignoring qualifying months failed the six-month renter. Defaulting to eleven months failed all three home-default cases. |
+
+All seven deferred P8a groups have now been audited. This completes the [issue #510 inventory][inventory].
 
 [inventory]: https://github.com/yuorme/tax-visualizer/pull/536
 [form3514]: p6c.md#round-3-form-3514-registry-isolation-and-prior-credit-evidence
