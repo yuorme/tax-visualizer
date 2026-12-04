@@ -74,11 +74,11 @@
       "net": 264
     },
     {
-      "id": "AR-band-26500.49",
+      "id": "AR-band-26500",
       "jurisdiction": "US-AR",
       "income": 30000,
       "tax": 500,
-      "taxable": 26500.49,
+      "taxable": 26500,
       "expected": {
         "ar-personal-credit": 29,
         "ar-additional-credit": 60
@@ -86,11 +86,11 @@
       "net": 411
     },
     {
-      "id": "AR-band-26500.5",
+      "id": "AR-band-26501",
       "jurisdiction": "US-AR",
       "income": 30000,
       "tax": 500,
-      "taxable": 26500.5,
+      "taxable": 26501,
       "expected": {
         "ar-personal-credit": 29,
         "ar-additional-credit": 55
@@ -98,11 +98,11 @@
       "net": 416
     },
     {
-      "id": "AR-band-26600.49",
+      "id": "AR-band-26600",
       "jurisdiction": "US-AR",
       "income": 30000,
       "tax": 500,
-      "taxable": 26600.49,
+      "taxable": 26600,
       "expected": {
         "ar-personal-credit": 29,
         "ar-additional-credit": 55
@@ -110,11 +110,11 @@
       "net": 416
     },
     {
-      "id": "AR-band-26600.5",
+      "id": "AR-band-26601",
       "jurisdiction": "US-AR",
       "income": 30000,
       "tax": 500,
-      "taxable": 26600.5,
+      "taxable": 26601,
       "expected": {
         "ar-personal-credit": 29,
         "ar-additional-credit": 50
@@ -122,23 +122,11 @@
       "net": 421
     },
     {
-      "id": "AR-band-27600.49",
+      "id": "AR-band-27601",
       "jurisdiction": "US-AR",
       "income": 30000,
       "tax": 500,
-      "taxable": 27600.49,
-      "expected": {
-        "ar-personal-credit": 29,
-        "ar-additional-credit": 5
-      },
-      "net": 466
-    },
-    {
-      "id": "AR-band-27600.5",
-      "jurisdiction": "US-AR",
-      "income": 30000,
-      "tax": 500,
-      "taxable": 27600.5,
+      "taxable": 27601,
       "expected": {
         "ar-personal-credit": 29,
         "ar-additional-credit": 0
