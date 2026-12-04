@@ -3460,3 +3460,31 @@ p4-sc-al-sgo-law:
   vintage: "2023"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p581-al-obbba:
+  label: OBBBA Executive Summary, Appendix A p. 19, individual itemized charitable floor effective 2026
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2025/11/OBBBA-Executive-Summary_FinalwAppendixA_10.31.25.pdf
+  vintage: "2025"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
+p581-al-charity-rule:
+  label: Alabama Administrative Code r. 810-3-15-.17, Alabama AGI as the contribution base
+  publisher: Alabama Department of Revenue
+  url: https://admincode.legislature.state.al.us/api/rule/810-3-15-.17
+  vintage: "2000"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
+p581-al-claimant-handbook:
+  label: Alabama Unemployment Compensation Claimant Handbook, p. 4, program financing
+  publisher: Alabama Unemployment Compensation Division
+  url: https://labor.alabama.gov/boa/Data/uc_brr.pdf
+  vintage: "2020"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
+p581-dol-ui-inventory:
+  label: Significant Provisions of State Unemployment Insurance Laws, January 2026, Alabama employer rates
+  publisher: U.S. Department of Labor, Employment and Training Administration
+  url: https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2026.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
