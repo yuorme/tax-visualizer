@@ -3271,3 +3271,10 @@ p414-ok-2020-eic-rule-8:
   vintage: "2020"
   retrievedOn: 2026-12-04
   publicationStatus: final
+p4-sc-ky-formula:
+  label: 2026 official monthly withholding worked example
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Forms/2026%20Withholding%20Formula.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

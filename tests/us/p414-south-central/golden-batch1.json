@@ -1,0 +1,270 @@
+{
+  "KY": {
+    "ny-owner": {
+      "elections": { "federal": "itemized-income-tax", "state": "itemized" },
+      "payment": 4532.099519980524,
+      "federalTaxable": 74529.76089806121,
+      "stateTaxable": [82000],
+      "score": 15640.099519980524,
+      "netYearlyTax": 27577.28438588036,
+      "lines": {
+        "sales": 1200,
+        "county-income": 1169.1743081909228,
+        "city-income": 492.9252117896014,
+        "property": 2938.1395819582644,
+        "federal-gasoline": 62.581153733736045,
+        "state-gasoline": 86.4641302078352,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "ky-employee-payroll-zero": 0,
+        "federal-income": 11108,
+        "state-income": 2870
+      }
+    },
+    "tx-renting-family": {
+      "elections": { "federal": "standard", "state": "standard" },
+      "payment": 4800.468812653213,
+      "federalTaxable": 62800,
+      "stateTaxable": [51640, 36640],
+      "score": 9643.468812653213,
+      "netYearlyTax": 18013.468812653213,
+      "lines": {
+        "sales": 720,
+        "county-income": 1203.902257939168,
+        "city-income": 507.566554714045,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "ky-employee-payroll-zero": 0,
+        "federal-income": 4843,
+        "state-income": 3089
+      }
+    }
+  },
+  "LA": {
+    "ny-owner": {
+      "elections": { "federal": "itemized-income-tax", "state": "standard" },
+      "payment": 2615,
+      "federalTaxable": 77172.50571620547,
+      "stateTaxable": [87162],
+      "score": 14306,
+      "netYearlyTax": 26324.2444941521,
+      "lines": {
+        "sales": 2022,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 2212.494283794533,
+        "federal-gasoline": 62.581153733736045,
+        "state-gasoline": 71.16905662382754,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "la-employee-payroll-zero": 0,
+        "federal-income": 11691,
+        "state-income": 2615
+      }
+    },
+    "tx-renting-family": {
+      "elections": { "federal": "standard", "state": "standard" },
+      "payment": 2080,
+      "federalTaxable": 62800,
+      "stateTaxable": [69324],
+      "score": 6923,
+      "netYearlyTax": 15786.2,
+      "lines": {
+        "sales": 1213.2,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "la-employee-payroll-zero": 0,
+        "federal-income": 4843,
+        "state-income": 2080
+      }
+    }
+  },
+  "OK": {
+    "ny-owner": {
+      "elections": { "federal": "itemized-income-tax", "state": "itemized" },
+      "payment": 3476,
+      "federalTaxable": 75350.93705933623,
+      "stateTaxable": [82000],
+      "score": 14771,
+      "netYearlyTax": 27536.66708758636,
+      "lines": {
+        "sales": 1812,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 3173.062940663782,
+        "federal-gasoline": 62.581153733736045,
+        "state-gasoline": 68.02299318884353,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "ok-employee-payroll-zero": 0,
+        "federal-income": 11295,
+        "state-income": 3476
+      }
+    },
+    "tx-renting-family": {
+      "elections": { "federal": "standard", "state": "standard" },
+      "payment": 3030,
+      "federalTaxable": 62800,
+      "stateTaxable": [79300],
+      "score": 7873,
+      "netYearlyTax": 16610.2,
+      "lines": {
+        "sales": 1087.2,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "ok-employee-payroll-zero": 0,
+        "federal-income": 4843,
+        "state-income": 3030
+      }
+    }
+  },
+  "TN": {
+    "ny-owner": {
+      "elections": { "federal": "itemized-sales-tax", "state": "no-deduction" },
+      "payment": 0,
+      "federalTaxable": 78213.2345666123,
+      "stateTaxable": [0],
+      "score": 11922,
+      "netYearlyTax": 23514.538087790148,
+      "lines": {
+        "sales": 1922,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 1864.7654333876953,
+        "federal-gasoline": 62.581153733736045,
+        "state-gasoline": 93.19150066871565,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "tn-employee-payroll-zero": 0,
+        "federal-income": 11922,
+        "state-income": 0
+      }
+    },
+    "tx-renting-family": {
+      "elections": { "federal": "standard", "state": "no-deduction" },
+      "payment": 0,
+      "federalTaxable": 62800,
+      "stateTaxable": [0],
+      "score": 4843,
+      "netYearlyTax": 13646.2,
+      "lines": {
+        "sales": 1153.2,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "tn-employee-payroll-zero": 0,
+        "federal-income": 4843,
+        "state-income": 0
+      }
+    }
+  },
+  "probes": {
+    "kyFamilySize": [
+      {
+        "wages": 22506,
+        "studentAge": 22,
+        "status": "head-of-household",
+        "tax": 670,
+        "credit": 603,
+        "state": 67,
+        "yearly": -2267.9225663694883
+      },
+      {
+        "wages": 22507,
+        "studentAge": 22,
+        "status": "head-of-household",
+        "tax": 670,
+        "credit": 536,
+        "state": 134,
+        "yearly": -2200.8296099385975
+      },
+      {
+        "wages": 22506,
+        "studentAge": 24,
+        "status": "single",
+        "tax": 670,
+        "credit": 0,
+        "state": 670,
+        "yearly": 2905.0774336305117
+      }
+    ],
+    "kyItemizer": {
+      "stateTaxable": 52000,
+      "state": 1820,
+      "local": 987.3858534537766,
+      "federalTaxable": 43900,
+      "federal": 5023,
+      "yearly": 14420.385853453776
+    },
+    "laFilingGate": [
+      { "wages": 16099, "schedule": 0, "eitc": 265, "laEitc": 13, "state": -13, "yearly": 953.5735 },
+      { "wages": 16100, "schedule": 98, "eitc": 261, "laEitc": 13, "state": 85, "yearly": 1055.65 }
+    ],
+    "laMedical": { "stateTaxable": 80762, "state": 2423, "federalTaxable": 52077, "federal": 6169, "yearly": 19242 },
+    "okSalesRelief": [
+      {
+        "retirement": "traditional",
+        "stateAgi": 49000,
+        "schedule": 1266,
+        "child": 110,
+        "relief": 80,
+        "state": 1076,
+        "yearly": 4875
+      },
+      {
+        "retirement": "roth",
+        "stateAgi": 52000,
+        "schedule": 1401,
+        "child": 110,
+        "relief": 0,
+        "state": 1291,
+        "yearly": 5860
+      }
+    ],
+    "okStudent": [
+      {
+        "studentAge": 20,
+        "status": "head-of-household",
+        "schedule": 29,
+        "eitc": 174,
+        "relief": 80,
+        "state": -225,
+        "yearly": -3122
+      },
+      { "studentAge": 24, "status": "single", "schedule": 356, "eitc": 0, "relief": 40, "state": 316, "yearly": 2239 }
+    ],
+    "tnItemizer": { "sales": 3900, "federalTaxable": 123100, "federal": 22142, "yearly": 40517 },
+    "tnSaltCap": {
+      "sales": 19220,
+      "federalTaxable": 558100,
+      "federal": 164104.25,
+      "additionalMedicare": 3600,
+      "yearly": 212063.25
+    }
+  }
+}

@@ -1,0 +1,671 @@
+{
+  "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+  "branch": "feat/418-us-data-south-central",
+  "jurisdictions": ["KY", "LA", "OK", "TN"],
+  "files": [
+    {
+      "path": "data/us/2026/south-central/KY.yaml",
+      "sha256": "cc25dce61153601126cf0fa97aa346a8718eb9c5d647e23854d947a1825e32fc"
+    },
+    {
+      "path": "data/us/2026/south-central/LA.yaml",
+      "sha256": "7e841d33c8e8e41a345998ce3b053b495c09153e825eba68a11e00c906902fd9"
+    },
+    {
+      "path": "data/us/2026/south-central/OK.yaml",
+      "sha256": "0d1ee975138459f9f3d55752d60d7e1d6195faa227dc552050d7755678d04473"
+    },
+    {
+      "path": "data/us/2026/south-central/TN.yaml",
+      "sha256": "309ab557313f97dd2f3873ac166604fe26e4558f90c868951f2ffd43780419ae"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/KY-driving.json",
+      "sha256": "f459b149b6e2597a11899a6efea3995953db7eb78fb77cf3e3fd1aa94ddf42b1"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/KY-housing.json",
+      "sha256": "be5d6529c5bf41056bb7e9e6885e446735b3825291a9467272fefc2ce2654a98"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/KY-local.json",
+      "sha256": "44a54957b04e7c69543788732426fac728fbff48dbd4956e22ac7502764c9aef"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/KY-spending.json",
+      "sha256": "1d03f680908f2f13a56b3788c1656715f1b00cbfb4f34cf0c16791d4942e4afb"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/LA-driving.json",
+      "sha256": "20168fa0ddf49bfe8e43ea98bfcae8f0caaecce4022bf53c725b0c0e43391662"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/LA-housing.json",
+      "sha256": "bd2f9f04932f8b2db621cb2ff6c59bce05d71763529c97a5be2922faf26140d6"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/LA-spending.json",
+      "sha256": "89ede9259b712f6d98670ecb4c0432d46b206435ec8ccbd5ddd0b59798f426b0"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/OK-driving.json",
+      "sha256": "8d7c37dc3d9407a4533e61a3d2b4cf2fc346f57c9a3492f56b2211c55ceffde2"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/OK-housing.json",
+      "sha256": "65986765840a1f01d9464221b062087c39d4ed8d9853b3c2cb822fa18b12e017"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/OK-spending.json",
+      "sha256": "15e538450bc6970c1f38e67b9d0cdc29589487c42f230a15459c61bd58b83b90"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/TN-driving.json",
+      "sha256": "f7bc400df2daf8570db19045298c06c801a6e84eea5bcfd3e769a0ce730675e6"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/TN-housing.json",
+      "sha256": "e27798adae695f2c6ee7d4fa371db7a61e933d01c0e09bb517af2e7a5a36c0c8"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/TN-spending.json",
+      "sha256": "d5dc93915fa269650f5bf9a7865326c1f5bf171ef6ff46795d7d24ef19cb776c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-eitc-2020.txt",
+      "sha256": "97832a1a26908ae2c4e02467b7a9bc55fa1f10a0785250960e153130c917a00e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-irs-filing-chart-a.txt",
+      "sha256": "d1881f7a8c70c0f69d492126075513dc9c4c6ed52e1e0e54468e207e1e20605b"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-irs-inflation-2026.txt",
+      "sha256": "a2c66e618b6f3b3706075e24200515a90f5ed33fbdebc90f5effe1e99815482c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-irs-state-eitc.txt",
+      "sha256": "b786a19e8a79bdac3d2b606ae375aa11435fb43021f8e5aeafb2f2353dc33480"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-ashland.txt",
+      "sha256": "5bac1967e31afe23299ed4afcce0376829fc92dce3ae671ea3ca5b15822c0eee"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-boyle.txt",
+      "sha256": "2c81e22ff311510ccf172217a429c3026267b2b3a30b98b1a14def10123d78ae"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-campbell.txt",
+      "sha256": "67c224942b995fceb97d6ed01c1f786774a18bdbfe72405b6b784ddeeb62e70c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-adairville.txt",
+      "sha256": "17ae683a3fb1e0297da522c7640637cb4f241f1243b5b2f7537c1e8f6a86ff3c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-auburn.txt",
+      "sha256": "de60a7cb168bc6564fe800e3526341df8f83c557790fb7472397beffcef611d5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-augusta.txt",
+      "sha256": "cbfd90bfafdefd60145990ee561afaa09a42fbc2f6dac4cd106a9cdef3a47961"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-bardstown.txt",
+      "sha256": "7413fcb9af27e384f67fd8cb3a071cc265f6d0fae8e931f1807f1adb89621317"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-beattyville.txt",
+      "sha256": "8d3ceb8344f204fa12524f52ea1e3be406f57608d862a47228ea3097a9ab7053"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-bellevue.txt",
+      "sha256": "a111f2939d62e2159a8731421dffa681e03719c4deee49ddb4179420cf2bf9d0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-benton-current.txt",
+      "sha256": "299d5732173a9a352b5ee650878af09f1d4cce6ae755022d0fd34c3bf784562f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-brandenburg.txt",
+      "sha256": "f2b915166b159ab53aaf829779108506c76909ae640900de9eda3bec07cde165"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-brooksville.txt",
+      "sha256": "07bf4ceda9d64eb37ec62d5424189cada41f2423f798688c67e26676ccef3b03"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-brownsville.txt",
+      "sha256": "653b01aa73a37536cddac6f8b62c4bac11e9c97d9b9a4774346175d85aa6ae2e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-burkesville.txt",
+      "sha256": "c3b6d74a54ec4593f6fbc7d40900394cb7e2804231ca0adce3f6e4226aeb6528"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-calvert-city.txt",
+      "sha256": "503d3d26fb4dc3718306b6ba0730797e85096e797685882483c226be8d992a1b"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-camargo.txt",
+      "sha256": "a683701bb666ab4e87dfbda80cbd850edc9354c2dbb2733d428ca5abfde91049"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-campbellsville.txt",
+      "sha256": "a62570ca4a2234604feac8b22c7459c7b62cfee6b514efd523240c6f5fb5a89d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-carlisle.txt",
+      "sha256": "b22cccf6d8f7788f8404a3580ecd6505aac71c79961feb4925cf5cb2fbad2b1b"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-catlettsburg.txt",
+      "sha256": "841981dbc4356ec02f3696addedd768ee173209abbb9c4c75a431adb252a1227"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-clarkson.txt",
+      "sha256": "8116fde008aab749ed1af37b1cabdd8212cb2521f5d3b2402830cd152591ef66"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-corbin.txt",
+      "sha256": "37f5cdcc1f94ca0fc69e9ed8fe1297e8234e6ddee69e9eff615fba45cbb5f7b2"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-cynthiana.txt",
+      "sha256": "65571777f41a1836b064fe54310349d95397f5405bbac1fc8131e2ee4989abfa"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-dayton.txt",
+      "sha256": "353b2015260d1b2ed1edd6caf7a1b0baaf580760d3914c0b6185ab005c1f0a7b"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-eddyville.txt",
+      "sha256": "700b081e76c6836b96bf64538eba056b67ce55139e44161063770d03f4361b6f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-edmonton.txt",
+      "sha256": "f1288ad23b13a3518fddc2d646b57009238f43f8dfa4a50fab4f9b1456774718"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-elkton.txt",
+      "sha256": "78d81b270c03587ae3fcbef7720a1d25fb98fb03bfd3e70ecd81d807252a1e90"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-eminence.txt",
+      "sha256": "b35959294bbf3f7a2d52872e7e3ad80ec014f9bd99f8701df11671f38fe63618"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-falmouth.txt",
+      "sha256": "f6a529dc4c2169b94b06fbbc9bbab6e2c52e0f23b67e0edc1f761aa6084cb378"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-flemingsburg.txt",
+      "sha256": "31575c1a87e954b7c096a781cb781667b384ea04cb36f815a6c285d6966516bb"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-fordsville.txt",
+      "sha256": "cbef894f23c40dd951459f9aad42f0accdb4daccd0ad93b10ab4a6e31a634de1"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-franklin.txt",
+      "sha256": "d190cd668dd1ef5bba870d4a39af7c96410e445b7057aad5054b0a3e7b2e2b76"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-glasgow.txt",
+      "sha256": "9078bc230c3f0871798a73607fa7d04b5e071bcdf20cb16985a5cf60dfd13d30"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-greensburg.txt",
+      "sha256": "880c353c1c928d6e8464747ad1f886016e79496c72b4bc567649f92252b9c963"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-harrodsburg.txt",
+      "sha256": "3b6d651947e17b47aca29f03bd541d5848b8ab68f1d9402936cb5a6346a97505"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-hartford.txt",
+      "sha256": "97a03cb37dbd70d9507f51be8fc056fba572924885c7da3793e2d608fd42b19c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-hazard.txt",
+      "sha256": "41a75f15e1a04a47434ad39c838e19f82289eb3dfc40750cd10096e76eedb59a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-henderson.txt",
+      "sha256": "03a814b7b872dcabaafc834148ed2c9573fd0acececbd5764deb5f14dd36f0f0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-hillview.txt",
+      "sha256": "4781a15bc606d5ae7e752ef9616b3375e108e9d86dbd5cbad07e2ba163b22765"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-hopkinsville.txt",
+      "sha256": "fd0620547ac2798c18d2f271a3382118be15c3119a890501311e567d59c2fa4d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-irvington.txt",
+      "sha256": "7ca4550b2127a36f98558af52e9a9ef039ef3f9dce58ee560c8c5078f485eba0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-jackson.txt",
+      "sha256": "2778113b20d5d7f12b438f80cffcd739d81c60dc293174d4fd346dc5473c8dbc"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-la-grange.txt",
+      "sha256": "120517295737e7aa67f69c3fb21273fb8d8330dcf3128a7f16f81bdb01b464cf"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-lebanon.txt",
+      "sha256": "9d3d6944b78e2ac86e4605b25d162b60e15746d65e00eb2a0709a26055c26362"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-leitchfield.txt",
+      "sha256": "d6d1904c1411d8463916882719e62df755d9fc0e8ef73ddefecbfdc0b823b716"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-lyndon.txt",
+      "sha256": "5a82bb607110f71ed91f6e4ae519ebb2e50c5cefeb89b3c90efc44b49c29a887"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-lynnview.txt",
+      "sha256": "5cd33c54d6f44b7dbcf411c559c57b8307196be8cda57362fd56997688ea6820"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-madisonville.txt",
+      "sha256": "dde95354811d615f6afb91961613be77a75fa2daf9c27c7c3916224eccd1613f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-marion.txt",
+      "sha256": "073da30ea6298234eb5af2bd3d4c334906785fb0b4c7460659626b83df2cb201"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-mayfield.txt",
+      "sha256": "1fa38d955865724f8a100567ff11d2639ecf8109f0700be80fbdede692e165ec"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-mckee.txt",
+      "sha256": "bb663d9b8db6d4750cde5230e19eadfc2b1fc0cf240cbe1dea2176c0e9a1eafc"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-middlesboro.txt",
+      "sha256": "991b3b7438da36476ea82cdc44820013936d50d7de776a6afa96b46afbaeac5b"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-middletown.txt",
+      "sha256": "40e9a038254af943f09db7440b03ce2a8726b19317521eb90da101b4b0dfc130"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-midway.txt",
+      "sha256": "9b26fcb35f0b38f44fedcfb0bdff128b089f3d6af6397be8b20af110faccc868"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-millersburg.txt",
+      "sha256": "306c15cf356ed14b0ddc72dfcd4eb7ed7e91737c5090fccb25f8610dec101f72"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-morehead.txt",
+      "sha256": "ac267cfeab42a5a64f900a51663bd80738c8f75a36aec21203b212e8908fcca6"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-morgantown.txt",
+      "sha256": "5cc37187c4c94dcd17c2bc9a892def2d4f74fcdb553ad94200478b577a39f765"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-mount-vernon.txt",
+      "sha256": "962a55ffe7beefeecada8eddd74f99d8149a9dc2923670ee3b1217fae3fb8beb"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-newport.txt",
+      "sha256": "9efc236c9cbba9658d46c048f10f0db134a3408e10d00ea6a5490c0a4314ebe4"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-nicholasville.txt",
+      "sha256": "ca2c5176c4289faaf5de80833c0a1096190e4a63fab8c82125a4a111933a33af"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-oak-grove.txt",
+      "sha256": "a991cd7533e72af53119235155f679b83fcc11688c7e14135c02df0a4972ecd9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-pineville.txt",
+      "sha256": "97c0a514cf5bb2c12f52d53e1d1b597445d0af7cfb9ae87df27e3e6c2b8059bc"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-prestonsburg.txt",
+      "sha256": "f4f3aa2df6e7249586fc0cda785df34fca45329e792c55434e9ef11b05bbe121"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-princeton.txt",
+      "sha256": "969f93b99e41fefddaa9d5b36284ccc47f5bdb4fda0116a206c642b8b34c2a34"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-raceland.txt",
+      "sha256": "56af75679c9695b93c1dce937c578e17726c5875a745551af652207f8e07eae6"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-register.txt",
+      "sha256": "6a13d5c5ec74f65e358c15e43a6c61d0bc57ee6e1ecdb038840c942483793b6a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-russell.txt",
+      "sha256": "5f1d74976c515b58e00119c0ac9a74643f78a65afa663cf0e040f89201b43fc2"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-russellville.txt",
+      "sha256": "cadd6ef6bf5fcd292129fd706c918cf5d8c2a094c257003c399fe0aae17f1eb5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-salem.txt",
+      "sha256": "0d01bc60f5ab34353c1630b11519b63f02fafe99dd6ec818590c3ba9d26b4774"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-scottsville.txt",
+      "sha256": "a601e15fd48d11fe7f0e20751dc0d07e399ae0730067c9486eb1e8873c84af07"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-shively.txt",
+      "sha256": "2ac3708b652c24063f292abcf9ee6d729cd5a14855197b140d18c5d1a6eb1bca"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-simpsonville.txt",
+      "sha256": "222c52b9db99263a5cb02f16f8091f2ab80d7a917a62e0f30424a3c5570416b3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-somerset.txt",
+      "sha256": "96821e3e56c78ac8b8029be66b4bf3726acb1f99c5b570de84f6f85b287ceb22"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-springfield.txt",
+      "sha256": "e07bfc7e72894bac22b5bbeaa89bc9eeca3e2b81e1b8bb435b94b91804de3d22"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-vanceburg.txt",
+      "sha256": "d1ec1df8e2c973826f381f83dc7913a3f7dd424ddd088804b1aa23e551bdc0b5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-versailles.txt",
+      "sha256": "106c914e763a5886c6fe6ac26da6a5730703f8aaf172f1a884db59ae073bfce6"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-vine-grove.txt",
+      "sha256": "97267b47b0939d03b4fc439d434d3240c673e4900eef1f251d27fc670e732258"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-walton.txt",
+      "sha256": "d165034fac0af3746e13dd1ea65e6693b67da996e5d45d79376b6eb26f3ce96c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-warsaw.txt",
+      "sha256": "92ffa6513f98a9ec0f4d29bc795e86f04f7eb3ab8f13c3cae4e05fc74dc4c62e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-west-buechel.txt",
+      "sha256": "377f1eb71f4d5ee4010438d553113ae804205ff5aa29279816c097c5e76300f5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-west-liberty.txt",
+      "sha256": "77661cb6d62e641ad88326fbb5b5b3267486fa0bdb66d990806a6e3a73197ef0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-west-point.txt",
+      "sha256": "b351bfe9ea14bb4b95cc8bcee7dec0fa8c25300ec86bbbbd542a80ae7fc747a9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-whitesville.txt",
+      "sha256": "6259a020e89b98fe460b7b8e86dc63abdb77f083af5b6515d04ac1dea94c64fb"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-city-wilmore.txt",
+      "sha256": "3ef85626e87505fe5db027aec3fbee55eaeef233edf51fa2b7c0b93439a92b49"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-clark-credit.txt",
+      "sha256": "fe65cc7d94670753c6acd5b257f54fd3459da2e76c3e76cd53153934b51a8624"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-county-rates.txt",
+      "sha256": "ab015d8cef2b66a9d4247c20ce648e5510ed15d72369ca553ad4fe26735878c8"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-credit-inventory.txt",
+      "sha256": "abc40564d48b19e0d8f9d4b910b7643b07f60f809dbcc11f8df1d4935f5b80bf"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-efile.txt",
+      "sha256": "9b5a33c66c61c68e7561c05c7b302fec3cde383971444c9b88234b5cb95f199c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-elizabethtown.txt",
+      "sha256": "b71493959c272dc88a0f9e388fa115b4e0434be1fed12f39322a7d67b2098e8d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-elsmere.txt",
+      "sha256": "f04a0421007aa4d777014666e1e79a6e67a1577337b48be8700abf554e3b5768"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-family-law.txt",
+      "sha256": "c951075291320f06f8093fe9c38a7bc37d68ac73bfb3306a309c6c146bfc71b3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-fayette-school.txt",
+      "sha256": "39c9cd7d263465e89901721455538a7e5f1011458b9dea42f1d5acf601a9ccd7"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-gas.txt",
+      "sha256": "052504cc8fced84f46ffbb64d14c20a073d5ced3a68969b760c609a64a55d43f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-gas-extension.txt",
+      "sha256": "1499481539301d8a989feec167d5da79a1bfa3f863f9724ff850c0e2258ed58d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-gas-order.txt",
+      "sha256": "d23875bed9ba0c85ff55aeb5edeb644fda67c876acfd221069b4cdc5e344e683"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-georgetown.txt",
+      "sha256": "5643405cc29dae66f14ac4e49d00c233b1316b6c8deec0b10da45fbf95690451"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-georgetown-current.txt",
+      "sha256": "826cb6dc8585d7025f6eaeb1952cf002108d694db85c2ebbaefedb3af56806c3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-hardin.txt",
+      "sha256": "5e4a5a5c2149a52f913d0614a0fd228a4681a04a154c30dd41d86f888fe3cd0f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-individual-credits.txt",
+      "sha256": "41e3741274d67b43bee712ab61deaa79e58d303ab4fd9bd27fecadcf47b566ef"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-jeffersontown.txt",
+      "sha256": "5c41d99ec0cbd3df57a80736e9d60af99736022de75ff583b0098a89e0ed1b9b"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-kenton.txt",
+      "sha256": "2fd066f8ca08aa4318c9b65b401ecbbd85be56648a5c515fea09931fe4204bb2"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-madison.txt",
+      "sha256": "4b8c718cd9da22588bb4a19c0713ec95412f6b4b5b80c2f0d4dd94713908b657"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-mccracken.txt",
+      "sha256": "9e5efef3bae06d3232de1ac2b89b8d358fef9544c26a223618f9f83d99cc807f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-murray.txt",
+      "sha256": "90614a1f3d117845a0288ab10f172b3261b18fe42140537f027cba11fba49811"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-nfc-cities.txt",
+      "sha256": "e17d8ffed829020b904b1baec2bb6df496ef2d69257e0fe1ea167527cb6afdef"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-nfc-counties.txt",
+      "sha256": "b4d3e935aaa81afa10c36eeb239c87e06b53b32e5ba28c82ebf07f4981eba2df"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-owensboro-return.txt",
+      "sha256": "b7d5c19c9e58c6e43a8aebcb7ef1a5bbb027bb6282316daf9d79aaaa93acaf99"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-population.txt",
+      "sha256": "ae35fcd343d71e9a40bbd07fdc490b87d5124b921b143c76c97546bbf6595edb"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-return.txt",
+      "sha256": "f23279a1750446edcca314a0b39956f2204294a30c5c5b504b668924fb624edd"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-sales.txt",
+      "sha256": "b7170b1c9f5b47b36c85ef4f8371064a3ac48b5876777d5130f10dd175d18ab3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-schedule-a.txt",
+      "sha256": "af50c8fefc21ce2b5edacee7206a626d540330053afbfcd0ebc0c9b281df7c45"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-school-2025.txt",
+      "sha256": "49d06494c02f113b86ba667fe623d44db6454b6c7ae32bef7e070f04497aaa70"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-school-2026.txt",
+      "sha256": "1b044b2f22116c64d2a5fd14090408177cb6e7e1b555171c1f4a0d798b58ab2d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-school-blocks.txt",
+      "sha256": "5480c01abbb832b0e201975e2ab77156ab652ad186cc952f2b265d9e52bd7082"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-university-payroll.txt",
+      "sha256": "5d8b68235c6f3ae389d57c765e82df8c4e46b3cac25a400d2f801ba5b546ec2e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-warren.txt",
+      "sha256": "3e36fad9cb96a53d9b6ff6a9bf3e29b9a7f6e8450c75e4481d38864cdceaae30"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-winchester.txt",
+      "sha256": "558ef8cb101372054dcaeff181903705de3d5730d97ff7f609533f4ea13f8af4"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-la-2026-final.txt",
+      "sha256": "9901204f7c2b69201d13bc010e83284e724f440c7d31f9b95ef2ac3f8ce4c357"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-la-care-law.txt",
+      "sha256": "31c464f2440ff4299939f366137c323f8f82423aca22c912571d9e8439ad899e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-la-constitution.txt",
+      "sha256": "2b37fc4d3cfbfcdac4266cdd58b4b872c45a27f469fb3999c1e382752250124f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-la-filing-law.txt",
+      "sha256": "a8aad3a790f529d77427d30d97c953877367fd20da14176a8715e277bfee5bbb"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-la-firearm-law.txt",
+      "sha256": "de40661450b0e95b0644c41563fcdcc17fb4d3004177feaff40a2b8217a02d56"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-la-gas.txt",
+      "sha256": "23a9a801fed8d684f4f2e3615366ad186c2326294e9c1fd9d7a9ac900035d1e6"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-la-pathways-2026.txt",
+      "sha256": "3f6a805d11741965d1c2c807907a01b4dccf23dc99e3350f089723b381fe54a3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-la-reform.txt",
+      "sha256": "faf7761b0aa735eaaebea8869a6e9635cda2d7cc6a066ab1db1e1a3428dc4166"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-la-return.txt",
+      "sha256": "080a8b672672896393912a2cd942f049237b0412c3bba45cece603a42769f317"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-la-roof-law.txt",
+      "sha256": "fe43774031e7fb53780f10d2a66d792ebee30c22efac51b9f2b0102ae950817b"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-la-sales.txt",
+      "sha256": "812b978944ec0dd380c7c3783b397bb48a10548a135a05c57d7e099c9e3918f6"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-la-workforce-guide.txt",
+      "sha256": "69655cbcbd01aead7af64fa92bb1fdbd2f20154cccab1da8bbbe5eda44008ed0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-la-workforce-law.txt",
+      "sha256": "cd8f863cc884d2739efa7a108ae126ab56e4e8ab97f165ebe8ee52bd584b3498"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-leave-inventory.txt",
+      "sha256": "ec6eedde3f3093bf0705d0e993f5579f8fa612d80d199aaf22c39ab0d82c9d4e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-local-method.txt",
+      "sha256": "041cf60fb821472c312bc0d4e3f4617124b4d36b01ef98f44bdee593b68ced32"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ok-adoption-law.txt",
+      "sha256": "1930be221fc80f62f526d01fe75c86cbe204ffb1d0eeb64b243eb716262fa559"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ok-annual.txt",
+      "sha256": "368c68b2026fcd7793e6a571c506a21c86becb847309bc522a5547cbc9b0edfb"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ok-other-taxes.txt",
+      "sha256": "5afdd7975edd225eee77726d75bcef8c66b0829069e88a9215d9057c74715c83"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ok-parental-choice.txt",
+      "sha256": "ecf26263a7d8d65665e9dcbb86c47364e7de98b10f4fdb29ae3c2132da3e4151"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ok-rates-law.txt",
+      "sha256": "4b2d663812eba1b55657e52c505157fa20f8df83da087c63bffed90424cc6a3e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ok-return-2026.txt",
+      "sha256": "a4ba71154a856e38cfb9291ee22a89fe966f97458e1c660b656e662458607bb4"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ok-sales.txt",
+      "sha256": "fc2f9fd74c2844e976ab4d4384591af027129c499de99b8b82fd50cb2f5c4e1a"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ok-sales-relief.txt",
+      "sha256": "7da8cb1e44701bfba2217ef8c0f6b1e83e115be898cc5a14da41684c9173077f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-tn-constitution.txt",
+      "sha256": "72f6e52ed82af05135f75842cb5513a4e3edb946f4d10549d97b74348d8f473c"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-tn-gas.txt",
+      "sha256": "2ce3a9a3321b834a1dd09d0fafebed8be060fddbe538e12b4a71ed82b7975f75"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-tn-hall.txt",
+      "sha256": "cc18a93d8f2d16d24fe82438dc004a19eecdd1813774423e95e4f47835097406"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-tn-relief-2026.txt",
+      "sha256": "39abaaaf3e4a6ae79c1b9efea064f02f5398bc22b1b9ee4a0d6825f142649a32"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-tn-sales.txt",
+      "sha256": "78be3cf4049bfb4233aa5564e00379ae0c59f597f5a286b9e914f541ed82216d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-ky-formula.txt",
+      "sha256": "67e043f3abf57091938846f05e440b25bb4ec9721953b7ba1f3492c8c3ed1475"
+    }
+  ]
+}
