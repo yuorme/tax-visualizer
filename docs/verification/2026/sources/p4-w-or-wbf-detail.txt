@@ -1,0 +1,239 @@
+Title: Workers’ Benefit Fund (WBF) Assessment
+URL: https://www.oregon.gov/DCBS/wbf/Documents/4999.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 981aeea019a9e9b3746b1ea32cc8481f27f11b81c9f89e1ca25cec55c59437bc
+Publication date modified: 2025-12-30
+PDF pages: 3-5 of 12
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 12 ---
+
+3Workers’ Benefit Fund (WBF) Assessment
+Important information
+The 2026 Workers Benefit Fund (WBF) assessment
+rate is 1.8 cents per hour. Go online at https://www.
+oregon.gov/dcbs/cost/Pages/index.aspx for current
+rate notice.
+This booklet addresses only the WBF assessment
+and does not cover information provided in the
+annual Oregon Combined Payroll Tax Reporting
+Instructions located at https://www.oregon.gov/dor/
+forms/Pages/default.aspx.
+Oregon Department of Revenue (DOR), Oregon
+Employment Department (OED), and Department
+of Consumer and Business Services (DCBS) rules
+may differ from each other. Carefully read all
+instructions. If you have questions, contact the
+appropriate agency.
+Overview
+Employers who maintain workers’ compensation
+insurance for themselves, their employees, or both
+are subject to three types of payment, each of which
+sounds similar:
+The insurance premium – This is the payment
+employers make to an insurer for workers’
+compensation insurance coverage.
+The workers’ compensation premium
+assessment – This is an assessment that
+insurers calculate as a percentage of the
+insurance premium paid by each employer and
+charge to employers as part of their insurance
+billing. Insurers collect the premium assessment
+from the employers they cover via the employer’s
+premium statement, and then send the
+assessment to the state. Premium assessments
+fund administrative costs of the state’s workers’
+compensation system, noncomplying employer
+claims, a portion of Oregon OSHA administrative
+costs, and other related programs.
+The Workers’ Benefit Fund (WBF) assessment
+This is an assessment on the payroll earned
+by all workers subject to Oregon workers’
+compensation law, or non-subject workers
+the employer chooses to cover with workers’
+compensation insurance. The assessment is
+calculated on the basis of hours worked in the
+quarter they are paid by employers.
+How the assessment rate is determined –
+Annually, Department of Consumer and Business
+Services (DCBS) reviews and may adjust the
+WBF assessment rate as needed to meet
+stringent fund-balance requirements. The hourly
+rate is determined based on cash balances and
+projected levels of need of the programs funded
+by the assessment. The department provides
+public notice to employers and payroll service
+providers before any change to the rate. Every
+October, employers and payroll service providers
+are mailed the rate notice for the upcoming year.
+The WBF assessment pays for
+the following:
+ Cost-of-living increases to the monthly
+payments made to permanently and totally
+disabled workers and to the spouses and
+children of workers who died as the result of an
+occupational injury or disease
+ Employment and re-employment of workers
+with disabilities
+ Monetary incentives to Oregon employers to
+hire or rehire Oregon injured workers
+More information about programs funded by the WBF
+is available at https://www.oregon.gov/dcbs/wbf or
+by calling 800-445-3948 (toll-free) or 503-947-7588.
+Paying the WBF assessment does not provide
+employers with workers’ compensation
+insurance coverage.
+
+--- PDF page 4 of 12 ---
+
+4Workers’ Benefit Fund (WBF) Assessment
+Workers subject to
+WBF assessment
+Every employee is subject to the WBF assessment.
+The law defines the following as employees:
+ All paid workers for whom the employer is
+required by Oregon law to provide workers’
+compensation insurance coverage; and
+ All paid individuals (workers, owners, officers)
+who may otherwise be nonsubject, but the
+employer chooses to cover under workers’
+compensation insurance; and
+ All paid individuals performing personal support
+work who are eligible for workers’ compensation
+insurance coverage [HB 3618 (2010)]. Refer to
+ORS 410.600-410.625 for home care workers.
+To determine whether a worker is subject to Oregon’s
+workers’ compensation law and WBF assessment,
+see “Contact us.”
+Exception: Employers are not required to report
+hours or pay WBF assessment for volunteer
+employees, even if they are covered by the
+employer’s workers’ compensation insurance policy.
+A volunteer employee is defined as a person who
+does not receive money for services rendered or
+receives only nonmonetary compensation.
+As a business, you may qualify for exemption from
+reporting the WBF assessment if you don’t have any
+paid individuals (including yourself) covered by your
+workers’ compensation insurance policy. To request
+an exemption from WBF assessment reporting,
+complete and mail to DCBS a Corrections and
+Changes Notification form. To download the form, visit
+https://wcd.oregon.gov/WCDForms/211_158.pdf.
+Calculating and
+reporting WBF
+assessment
+Manner and intervals for filing
+and payment
+Each pay period, an employer must retain from the
+money earned by each employee an amount equal
+to one-half the assessment rate under OAR 436-
+070-0010 multiplied by the number of hours or parts
+of an hour the employee worked in that pay period.
+Employers are responsible for paying the other half of
+the assessment based on the total amount retained
+from each employee’s wages during the pay period.
+Use the same pay period to calculate WBF
+assessment as used to calculate the employees’
+state and federal withholding tax.
+Definition of hours worked
+ An hour worked is an hour in which the subject
+worker, or covered owner or officer, is engaged
+in a work activity. The WBF assessment is based
+on all hours worked. (See below for how to treat
+partial hours worked.) The following are included
+in hours worked: Overtime, new employee
+orientation, required training, and paid travel time.
+Do not include leave, on-call, or standby hours.
+How are hours calculated
+for full-time and part-time
+employees?
+ If actual hours worked are not tracked, an
+employer may either calculate the assessments
+using a flat rate, use contract information stating
+the number of hours an employee works, or
+use another reasonable method for calculating
+hours worked. Employers are required to
+document the method used in case of an audit.
+
+--- PDF page 5 of 12 ---
+
+5Workers’ Benefit Fund (WBF) Assessment
+ If the flat rate method is used, the calculation
+must be based on 40 hours per week for
+employees paid weekly or biweekly, or
+173.33 hours per month for employees paid
+monthly or semi-monthly. If using the flat-
+rate calculation, do not include overtime,
+leave, training, orientation, travel, on-call, or
+standby hours. The flat rate calculation may
+not be used for any employee whose hours
+are tracked, whether full or part time.
+How are partial hours
+worked calculated for the
+WBF assessment?
+ Do not round fractions of hours worked when
+calculating the employee’s portion for WBF
+assessment. Example: If hours worked are 38.5,
+multiply the employees portion by 38.5.
+How are fractions of a
+cent calculated for the
+assessment portion from
+an employee’s wages?
+ If the amount to be retained from an employee
+includes a fraction of a cent, the employer must
+round as follows:
+ For amounts greater than or equal to one-
+half (1/2) of a cent, the employer must round
+up to the nearest whole cent. Multiply hours
+worked by assessment rate. For example,
+an employee who worked 29.5 hours in a
+pay period, 29.5x .018 = $0.531. Half of $0.531
+is $0.265. The employer portion would be
+rounded up to $0.27, and the employee
+portion would be $0.26.
+ For amounts less than or equal to one-half
+(1/2) of a cent, the employer must round up
+to the nearest whole cent. Multiply hours
+worked by assessment rate. For example, an
+employee who worked 39.25 hours in a pay
+period, 39.25 x .018 = $0.706. Half of $0.706
+is 0.353. The employer portion would be
+rounded down to $0.35, and the employee
+portion would be $0.35.
+How do you report payroll
+earned in December, but not
+paid until January when there is
+a new WBF assessment rate?
+ Use the assessment rate in which the payroll is
+paid, not earned. Example: If hours worked are
+in December, but not paid until January, use the
+rate for January.
+Can the employer choose to
+pay the employee’s half of the
+WBF assessment?
+The law states it is the responsibility of the employer
+to collect, report, and pay to the state the full WBF
+assessment. However, the Department of Consumer
+and Business Services does not specifically enforce
+how the assessment is split between employer and
+employees, as long as the employer collects no more
+than half of the assessment from the employee.
+Is the WBF assessment
+deducted from the employee’s
+wages before or after taxes?
+When the employee portion of the WBF assessment
+is withheld from the employee’s wages, it is deducted
+from the gross salary and does not change the amount
+of withholding for other payroll taxes or deductions.
+Does the Department of
+Revenue consider it a taxable
+benefit if an employer pays
+the employee’s half of the
+WBF assessment?
+Yes. The law states the employer will deduct half of
+the WBF assessment from the employee’s wages.
+Therefore, if the employer pays the employee’s
+portion, the Department of Revenue considers this a
+taxable benefit to the employee.

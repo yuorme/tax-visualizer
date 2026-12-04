@@ -1,0 +1,506 @@
+Title: 2026 OREGON
+URL: https://www.oregonlegislature.gov/lro/Documents/Basic%20Facts%202026.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 9062279e71a1c619800003d041cbab65184368330a791e164521c9fcd1ebb33b
+Publication date modified: 2026-02-03
+PDF pages: 19-29 of 130
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 19 of 130 ---
+
+LRO: 2/3/2026 B4 Report #1-26
+expenditures on public education, which is broadly defined to include all levels from pre-Kindergarten
+through higher education as well as continuing education and workforce training.
+Rainy Day Fund
+The 2007 Legislature, by a 2/3 vote in each chamber, implemented a constitutional one-time exception to
+suspend the $344 million corporate kicker credit and used the funds to create the Oregon Rainy Day Fund.
+As for ongoing contributions, the legislation required the deposit of the General Fund ending balance up
+to 1% of General Fund appropriations, beginning with the 2007-2009 biennium. The 2009 Legislature
+added another continuing source of deposits into the fund. As part of the corporation income tax increase
+passed -- and subsequently approved by voters -- a portion of that increase has been dedicated to this
+fund. At the time, any corporation income tax collections due to a tax rate above 6.6% was deposited into
+the fund. That threshold has changed over the years and currently sits at 7.2%. The fund is capped at
+12.5% of General Fund revenue in the prior biennium. If the cap is reached, the dedicated revenues revert
+to the General Fund until the fund falls back below the cap. To access the funds, the triggers are the same
+as those described above for the Education Stability Fund, except for an emergency declaration by the
+Governor. Withdrawals are not allowed to exceed 2/3 of the beginning balance for any biennium.
+At the end of the 2023-25 biennium, the ESF had a balance of $1,012 million and the RDF had a balance
+of $1,911 million. The chart below shows the balances at the end of each biennium since 2005-07. The
+projection as of the December 2025 forecast is that the ESF will have $1,263 million and the RDF will
+have roughly $2,167 million at the end of the 2025-27 biennium.
+EXHIBIT B-2
+
+--- PDF page 20 of 130 ---
+
+LRO: 2/3/2026 C1 Report #1-26
+SECTION C - OREGON INCOME TAXES
+Oregon’s primary source of revenue is from income taxes, both personal and corporate. Together,
+the personal and corporate taxes account for roughly 94 percent of the General Fund. The personal
+income tax is imposed on all the income of residents (full-year filers) and the income earned in
+Oregon by non-residents (non-resident filers). The tax is also imposed on part-year residents for the
+portion of the year in which they lived in Oregon. Corporations doing business in Oregon are subject
+to the excise tax while those that only have income from Oregon sources are subject to the income
+tax. Nearly all corporations are excise tax filers.
+Personal Income Tax
+Oregon’s personal income tax is based on the federal personal income tax. Oregon statutorily
+connects to the federal definition of taxable income, though for administrative purposes, Oregon’s
+personal income tax return begins with a taxpayer’s federal adjusted gross income. Oregon’s
+connection to federal taxable income simplifies Oregon taxation in that Oregon effectively adopts the
+provisions of the federal tax code controlling the determination of taxable income. Oregon tax policy
+can differ from the federal definition of taxable income by what is known as a selective “disconnect”
+from provisions of the federal tax code. For example, Oregon standard deduction amounts differ from
+those used at the federal level.
+Oregon’s connection to federal taxable income began in 1969 and has varied over the years. From
+1981 to 1997, the Oregon Legislature regularly updated Oregon’s connection via legislation.
+Beginning in 1997, the Legislature instituted a “rolling connection” to federal taxable income which,
+absent Oregon legislation, automatically maintains Oregon’s connection. This rolling connection
+results in Oregon implicitly adopting federal statutory changes regarding the definition of taxable
+income and requires Oregon legislation in order to disconnect from federal provisions. While Oregon
+has temporarily suspended rolling connection in past years, Oregon has consistently had a rolling
+connection since 2011. As Oregon’s rolling connection is to federal taxable income, Oregon is not
+automatically connected to federal tax law provisions unrelated to taxable income (e.g., federal tax
+rates and tax credits). In addition to Oregon’s rolling connection, Oregon maintains a point-in-time
+connection to specific federal tax provisions (e.g., definitions, such as 501(c)(3) nonprofit) where
+Oregon connects to federal tax law as of a specific past date. This specific date is generally updated
+annually through Oregon legislation.
+The formulas below illustrate how Oregon personal income tax liability is determined. Income and
+adjustments are based on federal tax law due to Oregon’s rolling connection. While Oregon’s
+standard deduction amounts differ from federal, itemized deductions are based on federal tax law.
+𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼 − 𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐼𝐼𝐼𝐼𝐼𝐼𝐴𝐴𝐴𝐴 = 𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐼𝐼𝐴𝐴 𝐺𝐺𝐺𝐺𝐼𝐼𝐴𝐴𝐴𝐴 𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼 (𝐴𝐴𝐺𝐺𝐼𝐼)
+𝐴𝐴𝐺𝐺𝐼𝐼 + 𝑂𝑂𝑂𝑂 𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐼𝐼𝐼𝐼𝐴𝐴 − 𝑂𝑂𝑂𝑂 𝑆𝑆𝐴𝐴𝑆𝑆𝐴𝐴𝐺𝐺𝑆𝑆𝐼𝐼𝐴𝐴𝐴𝐴𝐼𝐼𝐼𝐼𝐴𝐴 − 𝑂𝑂𝑂𝑂 𝐷𝐷𝐼𝐼𝐴𝐴𝐴𝐴𝐼𝐼𝐴𝐴𝐴𝐴𝐼𝐼𝐼𝐼𝐴𝐴 = 𝑂𝑂𝑂𝑂 𝑇𝑇𝑆𝑆𝑇𝑇𝑆𝑆𝑆𝑆𝑇𝑇𝐼𝐼 𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼
+𝑂𝑂𝑂𝑂 𝑇𝑇𝑆𝑆𝑇𝑇𝑆𝑆𝑆𝑆𝑇𝑇𝐼𝐼 𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼𝐼 ∗ 𝑂𝑂𝑂𝑂 𝑇𝑇𝑆𝑆𝑇𝑇 𝑂𝑂𝑆𝑆𝐴𝐴𝐼𝐼𝐴𝐴 − 𝑂𝑂𝑂𝑂 𝐶𝐶𝐺𝐺𝐼𝐼𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴 = 𝑶𝑶𝑶𝑶 𝑻𝑻𝑻𝑻𝑻𝑻 𝑳𝑳𝑳𝑳𝑻𝑻𝑳𝑳𝑳𝑳𝑳𝑳𝑳𝑳𝑳𝑳𝑳𝑳
+
+--- PDF page 21 of 130 ---
+
+LRO: 2/3/2026 C2 Report #1-26
+Oregon tax rates range from 4.75% to 9.9% of taxable income. Taxable income is adjusted gross
+income (AGI) plus Oregon additions less Oregon subtractions and deductions (standard or itemized).
+Because taxable income is generally less than AGI, the average effective tax rate is about 6.3% of
+AGI. All brackets, except the top income tax bracket, are indexed to inflation. The rate schedule for
+tax year 2026 is shown below:
+2026 TAX YEAR RATE SCHEDULE
+SINGLE RETURNS JOINT RETURNS
+Taxable Income Tax Before Credits Taxable Income Tax Before Credits
+Not over $4,550 4.75% of taxable income Not over $9,100 4.75% of taxable income
+$4,550 to $11,400 $216 + 6.75% of income over $4,550 $9,100 to $22,800 $432 + 6.75% of income over $9,100
+$11,400 to $125,000 $679 + 8.75% of income over $11,400 $22,800 to $250,000 $1,357 + 8.75% of income over $22,800
+Over $125,000 $10,619 + 9.9% of income over $125,000 Over $250,000 $21,237 + 9.9% of income over $250,000
+In the 2013 Special Session, the Legislature made significant
+changes to the personal income tax system. These changes included
+the creation of an alternate tax rate structure for individuals with non-
+passive income from partnerships or S-corporations that they actively
+participate in. This policy is optional and first took effect in 2015.
+Changes made in the 2018 Special Session allow certain sole
+proprietorships to use the alternative rate structure as well.
+Modifications to the reduced rate program made in 2021 reduced two
+of the rates, enhanced the business employee requirement, and excluded highly profitable
+partnerships and S corps from program participation. The reduced rate and bracket structure are
+shown in the table to the right.
+In 2019, as part of legislation creating Oregon’s Corporate Activity Tax and effective beginning tax
+year 2020, the Legislature reduced Oregon’s first three income tax bracket rates from 5%, 7% and
+9% to 4.75%, 6.75% and 8.75% respectively.
+In 2023, all Oregon full-year personal income tax returns reported a total adjusted gross income of
+$171.8 billion. The average adjusted gross income for all full-year returns was $89,091, an increase
+of 2.3% from 2022. Oregon taxpayers had a tax liability of $10.9 billion, an increase of 2.7% from
+2022.0F
+1 The average Oregon tax liability for full-year filers was $5,633, roughly the same as the $5,628
+average in 2022.1F
+2
+The Oregon standard deductions for tax year 2026 are $5,820 on joint returns, $2,910 on single and
+married-filing-separate returns and $4,685 for head-of-household returns. Blind or elderly (65+)
+taxpayers receive an extra $1,200 standard deduction on a single or head of household return and
+an extra $1,000 per eligible person on a joint return. In 2023, the average deduction amount per full-
+year tax return was $9,757, an increase of 5.3% from 2022. A personal exemption credit is allowed
+for most taxpayers and dependents. This credit is indexed for inflation and is $263 in 2026. The
+average amount of all credits taken per full-year tax return in 2023 was $443, an increase of 6.4%
+from the 2022 average of $416.2F
+3
+Oregon also taxes some business income through the personal income tax system. For example,
+owners and shareholders of businesses, such as sole proprietors, partnerships, and S-corporations,
+pay personal income taxes on the profits from these businesses. Recent trends in Oregon’s small
+businesses can be seen on pages D9 and D10.
+1 Liability amount excludes “kicker” credit.
+2 Ibid.
+3 Ibid.
+Taxable Income ($) Tax Rate
+≤ $500,000 7.0%
+$500,001 to $1 Million 7.5%
+$1 Million to $2.5 Million 8.0%
+$2.5 Million to $5 Million 9.0%
+Over $5 Million 9.9%
+Non-Passive Income Tax Rates
+
+--- PDF page 22 of 130 ---
+
+LRO: 2/3/2026 C3 Report #1-26
+Personal income tax collections are the largest source of state tax revenue and are projected to
+comprise 85% of total General Fund revenues in the 2025-27 biennium (up from 80% for the 2023-
+25 biennium). The following chart displays personal income tax collections since fiscal year 2003-
+04. Two prominent factors contributed to the precipitous decline in PIT collections in fiscal year 2019-
+20 followed by the significant increase in 2020-21 fiscal year. First, a nearly $1.7 billion kicker was
+certified for tax year 2019. Second, the COVID-19 pandemic began which not only affected Oregon’s
+economic environment but also led to the extension of the 2019 tax return filing deadline from April
+15th to July 15th (shifting the tax year 2019 return filing deadline into fiscal year 2020-21). The decline
+in 2023-24 was largely caused by a $5.6 billion kicker certified for tax year 2023.
+EXHIBIT C-1
+History
+In 1917, the Oregon Constitution was amended to allow a progressive income tax. In 1923 an income
+tax was adopted by the legislature and approved by a statewide vote. The tax was collected for only
+one year. A successful initiative petition repealed it in 1924.
+Subsequent to 1924, three initiative petitions and a legislative referral failed at the polls. The 1929
+legislature adopted an income tax dedicated to reducing the state property tax. The tax was brought
+to a vote by referendum. It was approved by the voters in 1930. By 1938 the state property tax was
+completely offset by income tax collections, and except for 1940, no state property tax has been
+collected since.
+The following is a summary of recent tax changes:
+2015 Federal conformity was updated to December 31, 2014.
+Working Family Child Care and Child and Dependent Care tax credits combined into a
+single Working Family Child and Dependent Care tax credit for tax years 2016 through
+2021.
+2016 Federal conformity was updated to December 31, 2015.
+Increased the Earned Income Tax Credit (EITC) from 8% to 11% of the federal credit
+for taxpayers with a dependent under the age of three.
+0
+2
+4
+6
+8
+10
+12
+14
+$ Billions
+Fiscal Year
+Personal Income Tax Collections
+Return deadline extended
+
+--- PDF page 23 of 130 ---
+
+LRO: 2/3/2026 C4 Report #1-26
+Increased the annual program cap on the Film and Video tax credit from $10 million to
+$12 million in 2016 and to $14 million in 2017.
+Extended the Biomass Manure tax credit through January 1, 2022, but reduced the tax
+credit rate from $5 per wet ton to $3.50 per wet ton.
+2017 Federal conformity was updated to December 31, 2016.
+Extended or modified five tax credits (reservation enterprise zone, affordable housing
+lender’s credit, rural medical providers, fish screening devices and working family
+dependent care credit).
+Created two new tax credits: bovine manure and employer training for eligible counties.
+Extended the Greenlight Oregon Labor Rebate program six years, including the related
+subtraction. Allows certain deductions from labor rebate amounts.
+Modifications made to Oregon Industrial Site Readiness Program.
+2018 Federal conformity was updated to December 31, 2017.
+Modified four tax credits (affordable housing, film production development contributions,
+bovine manure production or collection & working family household and dependent
+care).
+Created new credit (Opportunity Grant contributions) and new subtraction from taxable
+income (home buyer savings account).
+Requires addition to taxable income for amount allowable as a deduction under section
+199A(a) of the Internal Revenue Code (i.e., 20% deduction for certain pass-throughs
+and proprietorships enacted as part of federal Tax Cuts and Jobs Act in December of
+2017).
+Special Session:
+Extended to sole proprietorship income, existing-law preferential tax rates for non-
+passive income from a partnership or S-corporation.
+2019 Effective beginning tax year 2020, Oregon’s first three income tax rates were reduced
+from 5%, 7% and 9% to 4.75%, 6.75% and 8.75% respectively.
+Federal conformity updated to December 31, 2018
+Thirteen tax credits/subtractions had sunsets extended and/or had policy parameters
+modified (cultural trust, manufactured dwelling park capital gain, manufactured dwelling
+park closure, certain retirement income, volunteer rural emergency medical services
+providers, employer provided scholarships, agriculture workforce housing construction,
+crop donation, rural medical provider, Oregon earned income tax credit, individual
+development account contributions, film production development and opportunity grant
+auctioned credits).
+Three credits were created (short line railroads and contributions to 529 higher
+education or ABLE account) while the subtractions for 529 higher education or ABLE
+account contributions were sunset and replaced by the aforementioned credits.
+2021 Thirteen tax credits/subtractions/rebates had sunsets extended and/or had policy
+parameters modified. A new subtraction was created for recipients of AmeriCorps
+national service educational awards.
+Federal conformity updated to April 1, 2021.
+
+--- PDF page 24 of 130 ---
+
+LRO: 2/3/2026 C5 Report #1-26
+Modified tax rates and income eligible for elective reduced personal income tax rates
+allowed for qualified pass-through income.
+2022 Created a refundable tax credit available to eligible employers that provide overtime
+compensation to agricultural workers.
+Federal conformity updated to December 31, 2021.
+2023 Sixteen tax credits/subtractions had sunsets extended and/or had policy parameters
+modified. Three new credits were enacted relating to research and development,
+retention of publicly supported housing, and young children.
+Federal conformity updated to December 31, 2022.
+2024 Created a personal income tax subtraction for judgment/settlement amounts received
+arising from wildfire. Omnibus tax measure affecting Industrial Site Readiness Program,
+short-line railroad tax credit, and pass through entity elective tax.
+Federal conformity updated to December 31, 2023.
+2025 Eight income tax credits and two income tax subtractions had sunsets extended and/or
+policy parameters modified.
+
+--- PDF page 25 of 130 ---
+
+LRO: 2/3/2026 C6 Report #1-26
+AGI
+Distribution
+<20 375,259 438,364 $2,423,731 $73,285 $212,884 $1,833,693 $2,135,423 $127,671 $93,161 $34,510 182,537 $789,914 $34,137
+20-40 346,528 534,640 $10,458,774 $17,582 $985,557 $1,800,873 $7,816,481 $567,477 $160,323 $407,154 49,960 $1,212,071 $74,205
+40-60 309,296 513,672 $15,281,669 $20,898 $1,893,661 $1,862,128 $11,633,380 $904,151 $131,544 $772,607 30,587 $1,270,929 $88,137
+60-80 213,685 390,894 $14,832,652 $22,106 $2,320,065 $1,733,228 $10,856,946 $864,310 $95,228 $769,082 19,304 $1,133,259 $82,808
+80-100 160,610 327,807 $14,382,699 $24,828 $2,295,708 $1,645,907 $10,502,984 $848,196 $79,813 $768,383 12,618 $963,429 $72,529
+100-125 147,989 332,756 $16,543,413 $31,450 $2,495,907 $1,827,694 $12,277,981 $1,002,927 $69,937 $932,990 9,618 $930,556 $71,741
+125-150 102,447 246,821 $14,005,291 $36,691 $1,744,693 $1,461,017 $10,850,331 $897,503 $55,951 $841,552 5,597 $676,331 $53,034
+150-200 119,321 304,591 $20,520,934 $60,312 $2,025,135 $1,981,003 $16,601,514 $1,393,155 $73,761 $1,319,394 5,432 $839,141 $66,426
+200-250 57,821 152,978 $12,842,726 $54,160 $956,303 $1,127,595 $10,818,210 $918,228 $6,515 $911,713 2,535 $521,277 $41,651
+250-500 73,262 201,108 $24,325,966 $202,937 $846,182 $1,812,576 $21,879,440 $1,910,675 $18,662 $1,892,013 3,755 $1,187,693 $94,813
+500 + 22,480 63,011 $26,211,761 $740,089 $636,115 $1,733,020 $24,592,947 $2,283,584 $68,683 $2,214,901 2,072 $3,236,771 $269,458
+Total 1,928,698 3,506,642 $171,829,615 $1,284,340 $16,412,213 $18,818,734 $139,965,637 $11,717,875 $853,579 $10,864,296 324,015 $12,761,374 $948,938
+Source: DOR's annual income tax statistics publication and associated tables.
+Taxable Income
+2023 TOTAL INCOME AND TAX ($000)
+Full-Year Returns Part-Year and
+Nonresident Returns
+AGI Level
+($000)
+Number of
+Returns
+Number of
+Exemptions
+Adjusted Gross
+Income Additions Subtractions Deductions Taxable Income Gross Tax Credits Net Tax Number of
+Returns Net Tax
+0%
+5%
+10%
+15%
+20%
+25%
+AGI $000's
+Percent Share of Returns and Tax Liability
+by AGI Category | TY 2023
+% of Total Tax% of Total Returns 2.4%
+5.1% 5.8% 5.8% 6.0% 6.5% 7.0% 7.5% 7.8% 8.2% 8.4%
+-3.9%
+1.2%
+3.7% 4.5% 4.9% 5.3% 5.7% 6.2% 7.0% 7.7% 8.5%
+-6%
+-4%
+-2%
+0%
+2%
+4%
+6%
+8%
+10%
+AGI $000's
+Effective Tax Rate by AGI & Filing Status
+TY 2023
+Single
+Joint
+
+--- PDF page 26 of 130 ---
+
+LRO: 2/3/2026 C7 Report #1-26
+AGI
+Distribution
+<20 375,259 1.2 $6,459 $195 $567 $4,886 $5,691 $340 $248 $92 182,537 $4,327 $187
+20-40 346,528 1.5 $30,182 $51 $2,844 $5,197 $22,557 $1,638 $463 $1,175 49,960 $24,261 $1,485
+40-60 309,296 1.7 $49,408 $68 $6,122 $6,021 $37,612 $2,923 $425 $2,498 30,587 $41,551 $2,882
+60-80 213,685 1.8 $69,414 $103 $10,857 $8,111 $50,808 $4,045 $446 $3,599 19,304 $58,706 $4,290
+80-100 160,610 2.0 $89,550 $155 $14,294 $10,248 $65,394 $5,281 $497 $4,784 12,618 $76,354 $5,748
+100-125 147,989 2.2 $111,788 $213 $16,865 $12,350 $82,965 $6,777 $473 $6,304 9,618 $96,752 $7,459
+125-150 102,447 2.4 $136,708 $358 $17,030 $14,261 $105,912 $8,761 $546 $8,215 5,597 $120,838 $9,475
+150-200 119,321 2.6 $171,981 $505 $16,972 $16,602 $139,133 $11,676 $618 $11,058 5,432 $154,481 $12,229
+200-250 57,821 2.6 $222,112 $937 $16,539 $19,501 $187,098 $15,881 $113 $15,768 2,535 $205,632 $16,430
+250-500 73,262 2.7 $332,041 $2,770 $11,550 $24,741 $298,647 $26,080 $255 $25,825 3,755 $316,296 $25,250
+500 + 22,480 2.8 $1,166,004 $32,922 $28,297 $77,092 $1,093,992 $101,583 $3,055 $98,528 2,072 $1,562,148 $130,047
+Total 1,928,698 1.8 $89,091 $666 $8,509 $9,757 $72,570 $6,076 $443 $5,633 324,015 $39,385 $2,929
+Source: DOR's annual income tax statistics publication and associated tables.
+Taxable
+Income
+2023 AVERAGE INCOME AND TAX
+Full-Year Returns Part-Year and Nonresident
+Returns
+AGI Level
+($000)
+Number of
+Returns
+Number of
+Exemptions
+Adjusted Gross
+Income Additions Subtractions Deductions Taxable
+Income Gross Tax Credits1 Net Tax1 Number of
+Returns Net Tax1
+
+--- PDF page 27 of 130 ---
+
+LRO: 2/3/2026 C8 Report #1-26
+Note: Line charts exclude Social Security from the retirement category as Social Security is exempt from Oregon state income tax (a portion of Social Security is potentially taxable at the federal level).
+AGI
+Distribution
+<20 375,259 $2,675,627 $271,819 $130,471 $26,689 $656,697 -$640,150 -$120,817 -$481,894 $2,518,442 $94,710 $2,423,731
+20-40 346,528 $8,099,944 $256,065 $508,854 $65,608 $1,442,549 $68,007 -$28,094 $157,901 $10,570,834 $112,059 $10,458,774
+40-60 309,296 $12,177,771 $306,137 $461,261 $85,702 $2,112,282 $110,245 -$25,821 $186,242 $15,413,819 $132,148 $15,281,669
+60-80 213,685 $10,980,790 $352,216 $421,359 $120,073 $2,768,066 $175,184 -$24,155 $176,014 $14,969,547 $136,894 $14,832,652
+80-100 160,610 $10,240,023 $375,817 $384,573 $138,668 $3,015,779 $218,135 -$25,792 $159,882 $14,507,085 $124,388 $14,382,699
+100-125 147,989 $11,451,123 $474,655 $432,153 $214,315 $3,648,619 $336,246 -$28,376 $162,206 $16,690,941 $147,527 $16,543,413
+125-150 102,447 $9,768,798 $422,934 $362,443 $227,722 $2,888,261 $366,819 -$26,229 $120,680 $14,131,428 $126,137 $14,005,291
+150-200 119,321 $14,410,861 $702,901 $530,107 $430,270 $3,746,231 $748,013 -$28,997 $172,178 $20,711,564 $190,631 $20,520,934
+200-250 57,821 $8,902,306 $519,351 $382,519 $407,646 $1,956,012 $715,034 -$17,894 $114,906 $12,979,880 $137,153 $12,842,726
+250-500 73,262 $15,749,391 $1,280,157 $771,065 $1,431,837 $2,639,985 $2,559,418 -$20,087 $240,608 $24,652,374 $326,408 $24,325,966
+500 + 22,480 $9,522,173 $2,753,066 $521,334 $4,879,594 $817,677 $7,523,233 -$44,380 $488,003 $26,460,700 $248,941 $26,211,761
+Total 1,928,698 $113,978,805 $7,715,118 $4,906,136 $8,028,124 $25,692,158 $12,180,184 -$390,642 $1,496,729 $173,606,612 $1,776,997 $171,829,615
+1Schedule E includes income from: rental real estate, royalties, partnerships, S corporations, and trusts.
+2All other income includes income (or loss) from: taxable state income tax refunds, alimony received, unemployment compensation, other income, and net operating loss carryforwards.
+3Retirement includes federally taxed Social Security, taxable pension income, and taxable IRA distributions.
+Source: DOR's annual income tax statistics publication and associated tables.
+2023 SOURCES OF INCOME ($000)
+Full-Year Returns
+AGI Level
+($000)
+Number of
+Returns
+Wages,
+Salaries, Tips
+Taxable
+Dividends and
+Interest
+Schedule C
+Income/Loss
+Capital Gains /
+Loss Retirement3 Schedule E
+Income/Loss1
+Schedule F
+Income/Loss
+All Other
+Income2 Gross Income Adjustments Adjusted Gross
+Income
+-10%
+0%
+10%
+20%
+30%
+40%
+50%
+60%
+70%
+80%
+1994
+1995
+1996
+1997
+1998
+1999
+2000
+2001
+2002
+2003
+2004
+2005
+2006
+2007
+2008
+2009
+2010
+2011
+2012
+2013
+2014
+2015
+2016
+2017
+2018
+2019
+2020
+2021
+2022
+2023
+Percentage Share of Income by Tax Year
+Wages
+0%
+5%
+10%
+15%
+20%
+Retirement Business
+Capital Gains
+Div. & Int. 0
+2
+4
+6
+8
+Relative Change in Income Type 1994 = 0
+By Tax Year
+Retirement
+Capital Gains
+Business
+Wages
+Div. & Int.
+
+--- PDF page 28 of 130 ---
+
+LRO: 2/3/2026 D1 Report #1-26
+SECTION D – CORPORATE INCOME TAX
+Oregon taxes Corporations using a two-bracket rate structure, depicted in the table below. This rate
+structure has been in place since 2009 and taxes corporations based on their taxable income, with
+the first $1 million taxed at a rate of 6.6% and the income over $1 million at a rate of 7.6%.
+Oregon uses federal taxable income before loss carryforward, with some modifications, as its tax
+base. P0 C Corporations are generally required to pay the larger of their tax due under the rate schedule,
+or the tax due under the minimum tax schedule0F
+1. The minimum tax schedule, shown below, has tiers
+assigning minimum tax amounts to corporations based on the amount of Oregon sales the
+corporation had during that tax year.
+C corp. Minimum Tax Schedule
+Oregon Sales ($) Min. Tax ($)
+< $500,000 $150
+$500,000 to $1 Million $500
+$1 Million to $2 Million $1,000
+$2 Million to $3 Million $1,500
+$3 Million to $5 Million $2,000
+$5 Million to $7 Million $4,000
+$7 Million to $10 Million $7,500
+$10 Million to $25 Million $15,000
+$25 Million to $50 Million $30,000
+$50 Million to $75 Million $50,000
+$75 Million to $100 Million $75,000
+$100 Million or more $100,000
+Oregon’s corporate income tax is the second largest tax source for the state General Fund. The
+corporate tax revenue is projected to provide $3.33 billion for the 2025-27 biennium, which would be
+9.4% of projected gross General Fund revenue.
+The following chart shows Oregon’s corporate tax collections for the most recent ten years.
+1 Oregon law has two chapters describing tax on corporate income. They are refered to in law as the
+“Corporation Excise Tax” (ORS Chapter 317) or the “Corporation Income Tax” (ORS Chapter 318), but the
+systems work together, with the primary difference being that those taxed under ORS Chapter 318 are not
+subject to the minimum tax. The term “Corporate Income Tax” is used here to include both chapters.
+C corporation Tax Rate Schedule
+Taxable Income Tax Before Credits
+Not over $1M 6.6% of taxable income
+Over $1M $66,000 + 7.6% of taxable income > $1M
+
+--- PDF page 29 of 130 ---
+
+LRO: 2/3/2026 D2 Report #1-26
+EXHIBIT D-1
+Corporations pay tax only on taxable income attributed to Oregon. For multi-state C corporations, a
+three-factor formula using property, payroll and sales was historically used to apportion income to
+Oregon. Each factor is the value for Oregon divided by the total for the corporation, for instance the
+sales factor is Oregon Sales divided by Total Sales for the corporation. Over the past 30 years the
+formula weights have changed from an equally weighted formula (used prior to 1991) to a one-
+hundred percent sales-weighted formula1F
+2PP1F For tax years beginning July 1, 2005, or later, income
+attributed to Oregon for tax purposes has been calculated based on the sales factor alone. The
+following table contains the corporate apportionment formula weights for each factor and their
+effective dates.
+Apportionment Formula Weights
+Tax Year Range Sales Weight Payroll Weight Property Weight
+12/31/1990 and earlier 33% 33% 33%
+1/1/1991 to 4/30/2003 50% 25% 25%
+5/1/2003 to 6/30/2005 80% 10% 10%
+7/1/2005 to current 100% 0% 0%
+C corporations can be divided into two groups: corporations that do business and have income only
+in Oregon and those with income from multiple states and/or abroad. For tax year 2022, the number
+of Oregon-only C-Corporation tax returns was 12,280 (about 33% of all 37,200 C corporation returns)
+and the total number of multi-state corporations was 24,920 (about 67%) The total tax of multi-state
+2 There is one exception, as utilities & telecommunication corporations may elect to use the double-weighted
+sales formula (ORS 314.280).

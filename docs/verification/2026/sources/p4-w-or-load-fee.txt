@@ -1,0 +1,85 @@
+Title: Explanatory Notes
+URL: https://www.oregon.gov/odot/Data/Revenue%20Forecasts%20%20Economic%20Reports/WesternStatesTaxComp_Jan_2026.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 13fca8ed0ed24af7679e3cd32fa5d34263e4586b4702bc9d3160371e821b7626
+Publication date modified: 2026-02-20
+PDF pages: 1-2 of 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+Explanatory Notes
+for
+Comparison of Light Vehicle Related Taxes
+January 2026
+The purpose of this analysis is to compare how much the typical highway user
+(motorist) pays in vehicle related taxes and fees (cents per gallon, cents per mile,
+and average annual total cost equivalents) for ownership and operation of a light
+motor vehicle (car/pick-up truck/sport utility vehicle). The analysis compares
+motorist taxes and fees in Oregon to the neighboring states of Washington,
+California, Idaho, and Nevada as well as Montana and Utah.
+The comparison includes: 1) state gasoline excise tax, 2) gasoline sales and local
+option taxes, 3) re-registration and related fees, 4) ad valorem “value-based taxes”,
+5) prorated automobile sales taxes, and 6) prorated title and related fees. The
+federal excise tax of 18.4 cents per gallon, state/local air emissions fees, and tolls
+are excluded. To the extent possible, all taxes and fees compared are those in
+current law as of January 2026. The enhanced registration fees from HB 3991 are
+included, while the fuel tax increase and other registration and title fee increases
+are not due to a referendum that will be voted on later this year.
+The comparison shows that typical motorist taxes and fees are lower in Oregon
+than in other western states, regardless of whether the money is spent on highways
+or not.
+In Oregon, other than the privilege tax, all motorist taxes and fees are
+constitutionally dedicated to roads. Other western states place some motorist
+revenues in their general funds to support non-highway/transit programs, even non-
+transportation programs. For example, many western states impose both a state
+sales tax and a local option sales tax on automobile purchases. These sales taxes
+usually generate more revenue than the gas tax on a cents per gallon basis for the
+typical motorist.
+Sources: Oregon Department of Transportation, Office of Finance and Budget; US DOT Bureau of
+Transportation Statistics; National Household Travel Survey; AAA; and the respective state government
+websites.
+
+--- PDF page 2 of 4 ---
+
+Table 1: Cents / Gallon BORDERING STATES OTHER WESTERN STATES
+Tax: Oregon Washington California Idaho Nevada Montana Utah
+State Gasoline
+Excise Tax (a) 40.0¢ 55.9¢ 61.2¢ 32.0¢ 23.0¢ 33.0¢ 37.9¢
+Petroleum Clean-
+up/Load fees 0.1¢ 3.64¢ 0.82¢ 1.0¢ 0.81¢ 0.75¢ 0.65¢
+Gasoline Sales and
+Local Option
+Taxes(b) 2.67¢ 6.1¢ 45.8¢ 0.00¢ 37.3¢ 0.00¢ 0.00¢
+Re-Registration and
+Related Fees (c) $85.87 $116.59 $127.10 $60.99 $36.87 $97.19 $87.93
+Tax Equivalent
+(Cents/Gallon) 22.6¢ 30.7¢ 33.5¢ 16.1¢ 9.7¢ 25.6¢ 23.2¢
+Weighted Average
+Ad Valorem Taxes
+(d) $0.00 $146.16 $138.30 $0.00 $185.12 $65.75 $54.88
+Tax Equivalent
+(Cents/Gallon) 0¢ 38.5¢ 36.5¢ 0¢ 48.8¢ 17.3¢ 14.5¢
+Prorated Automobile
+Sales Taxes (e) $22.98 $500.14 $486.56 $323.57 $444.30 $0.00 $387.78
+Tax Equivalent
+(Cents/Gallon) 6.1¢ 131.9¢ 128.3¢ 85.3¢ 117.1¢ 0¢ 102.2¢
+Prorated Title and
+Related Fees (f) $17.67 $32.72 $4.67 $4.18 $6.29 $2.79 $1.00
+Tax Equivalent
+(Cents/Gallon) 4.7¢ 8.6¢ 1.2¢ 1.1¢ 1.7¢ 0.7¢ 0.3¢
+Total Equivalent
+Cents/Gallon (g) 76.1¢ 275.4¢ 307.3¢ 135.5¢ 238.4¢ 77.4¢ 178.7¢
+(a) Excludes federal excise tax of 18.4 cents per gallon. Includes petroleum clean-up taxes. Weighted to include additional diesel taxes where applicable.
+(b) Includes weighted-average sales taxes and weighted-average local option excise taxes. Assumes $3.870 per gallon tax inclusive retail price.
+(c) Includes miscellaneous and weighted-average local option fees for age distribution of vehicles in the Oregon fleet. Excludes air emissions fees.
+(d) Applies state formula to depreciated values of vehicles based on Oregon’s registered vehicle ages, with associated average price of new vehicle in the associated model
+year. Includes weighted-average local option taxes.
+(e) Prorated over six years based on an average new and used auto prices, weighted by 28% new and 72% used shares of sales sourced from ODOT title transfer data
+($32,357). Includes weighted-average local option taxes. Oregon Privilege and Use Tax calculated assuming $46,182 new car price times 0.5% rate, which is not imposed
+on used vehicle sales.
+(f) Prorated over six years, the average ownership length.
+(g) Based on estimated average gallons of 379.3 per year. Excludes tolls.
+Sources: Oregon Department of Transportation, Office of Finance and Budget; US DOT Bureau of Transportation Statistics; National Household Travel Survey; AAA; and various
+state government websites.

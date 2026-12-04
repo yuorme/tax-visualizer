@@ -441,3 +441,25 @@ test("US 2026: Alaska DCRA verifies zero wage tax and DOL publishes the employee
   assert.equal(pilotAmount(unemployment.params["annual-maximum"]), annualMaximum);
   assert.equal(employeeRate * wageBase, annualMaximum);
 });
+
+test("US 2026: Oregon LRO top wage brackets and OR-ESTIMATE Allan and Louise example", () => {
+  const schedules = pilotPrograms(pilotColumn("OR").incomeTax.schedule);
+  const reference = westReferences.OR;
+  for (const [index, status] of statuses.entries()) {
+    const schedule = schedules.find(p => p.id === `or-schedule-${status}`);
+    assert.ok(schedule && Array.isArray(schedule.params.brackets));
+    assert.ok(reference.topRateSources.some(source => schedule.evidence.sources.includes(source)));
+    const top = pilotFields(schedule.params.brackets.at(-1));
+    assert.equal(pilotAmount(top.from), [125000, 250000, 250000][index]);
+    assert.equal(pilotAmount(top.rate) * 100, reference.topWageRatePercent);
+  }
+
+  const joint = schedules.find(p => p.id === "or-schedule-married-filing-jointly");
+  assert.ok(joint && Array.isArray(joint.params.brackets));
+  const third = pilotFields(joint.params.brackets[2]);
+  const { taxableIncome, taxBeforeCredits, taxAfterCredits } = reference.workedCases[0];
+  const tax = pilotAmount(third["base-tax"]) + (taxableIncome - pilotAmount(third.from)) * pilotAmount(third.rate);
+  assert.equal(Math.round(tax), taxBeforeCredits);
+  // OR-ESTIMATE illustrates its earlier $260 amount and an out-of-scope political contribution credit.
+  assert.equal(taxBeforeCredits - 5 * 260 - 100, taxAfterCredits);
+});

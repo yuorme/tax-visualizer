@@ -1,0 +1,1077 @@
+Title: Common questions about Paid Leave
+URL: https://paidleave.oregon.gov/resources/
+Fetched: 2026-12-02
+SHA-256 of the original: a603f6c5c80d599b465a712ca2e8ed86f99883abdc00a7af0a4a9fc40b453389
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Common questions about Paid Leave
+
+Find answers to your questions.
+
+## How can we help you?
+
+Choose which one works for you.
+
+Employer questionsEmployee questionsSelf-Employed questionsAll common questions
+
+## Employer questions
+
+###### In this section
+
+Employer general questions
+
+Employer contributions questions
+
+Employer equivalent plans questions
+
+Employer other questions
+
+Employer technical questions
+
+- In this section
+
+- Employer general questions
+- Employer contributions questions
+- Employer equivalent plans questions
+- Employer other questions
+- Employer technical questions
+
+### Employer general questions
+
+###### What is Paid Leave Oregon?
+
+Paid Leave Oregon is a new program that allows employees in Oregon to take paid time off for some of life’s most important moments.
+
+###### Who is eligible for Paid Leave Oregon?
+
+Most employees in Oregon are eligible for Paid Leave Oregon.
+
+- If you’re an employee in Oregon who made at least $1,000 the year before applying for paid leave, you may be eligible.
+- Whether you work full-time, part-time, seasonally, or for more than one employer, it counts.
+- If you are self-employed or an independent contractor, you are not automatically covered, but can choose coverage.
+- Employees of tribal governments are also not automatically covered. Tribal governments that want to provide Paid Leave benefits to their employees can choose coverage for some or all their businesses.
+
+###### Which employers must participate in Paid Leave Oregon?
+
+- All employers must withhold contributions from employees’ wages and pay them on their employees’ behalf.
+- Large employers with 25 or more employees on average must pay the employer portion of Paid Leave contributions.
+- Small employers with fewer than 25 employees on average don’t have to pay the employer portion of Paid Leave contributions unless they receive an assistance grant. However, small employers must still withhold contributions from their employees’ wages.
+- All employers must protect their employees’ jobs and positions while they are on leave if they have been employed by the employer for 90 days in a row. Those 90 days include both days the employee worked and days they did not. This means that employees don’t lose their job or role while they take paid leave if their position still exists, even if a temporary replacement employee filled the position while the employee was on leave. If their position doesn’t exist, requirements are different based on if the employer is a large employer or a small employer. Find out more on our What Employers Need to Do page.
+- Self-employed people can choose coverage. If they choose coverage, they are responsible for paying contributions for at least 3 years.
+- Tribal governments can choose to provide Paid Leave benefits to their employees for some or all their businesses. If they choose coverage, they are responsible for paying contributions for at least 3 years.
+
+###### How is Paid Leave Oregon funded?
+
+Paid Leave is a program we all pay into. Here’s how it works for employees:
+
+Employees pay 60% of the contribution rate. The Oregon Employment Department decides the amount before the beginning of each year, and it won’t be more than 1% of an employee’s gross wages.
+
+For example, if an employee’s paycheck totals $1,000, they would pay $6 as their portion of contributions for that paycheck.
+
+- The contribution rate for 2026 is 1%.
+
+Here’s how it works for employers:
+
+Employers with 25 or more employees on average pay 40% of the contribution rate.
+
+For example, if a business has more than 25 employees and pays $1 million in payroll, it would pay $10,000 into Paid Leave each year. Employers pay 40% ($4,000) of this amount and are responsible for collecting and paying employees’ contributions of 60% ($6,000).
+
+- Employers can also choose to pay the employee contribution, in full or in part, as a benefit for their employees.
+- Small employers, with fewer than 25 employees on average, don’t have to pay the employer portion of Paid Leave contributions unless they receive an assistance grant. However, they still need to collect and pay employee contributions and protect employees’ jobs while they are on paid leave.
+
+###### Who passed the paid leave law in Oregon?
+
+Businesses, employees, and others have been talking about bringing paid leave to Oregon since at least 2016. The Oregon State Legislature passed it into law in 2019 so more people in Oregon could have the time and support they need to care for themselves and their loved ones when life's important moments happen. We all go through events in life where we need time to care for ourselves, or those we love.
+
+###### My business has X number of employees. Do I have to participate?
+
+All businesses must participate. The employee size of your business determines if you pay into the program.
+
+- If you have 25 or more employees on average, you must pay the employer portion of contributions and collect and pay your employees’ contributions. You must also protect the jobs of employees who have worked for your business for 90 consecutive days when they qualify for paid leave and take leave.
+- If you have fewer than 25 employees on average, you don’t have to pay the employer portion of contributions, but you still need to collect and pay employees’ contributions and protect their jobs.
+
+###### My business only has gig workers. How does Paid Leave Oregon work for my business?
+
+It would depend on how the gig workers are classified.
+
+- If your gig workers are employees, then you are an employer. If you have 25 or more employees on average, you will need to pay the employer portion of contributions. All employers, regardless of size, must protect their employees’ jobs when they take leave if they have worked for 90 consecutive days with you.
+- If your gig workers are classified as independent contractors, they may be considered self-employed by Paid Leave and aren’t automatically covered. They can choose to participate if they want, but employers aren’t responsible for paying contributions for them or protecting their jobs.
+
+###### I am a small employer and I’m worried about keeping my business going if one of my employees takes time off. Are there any exceptions?
+
+No. Nearly all employers, regardless of size, must withhold and pay contributions on behalf of their employees. Narrow exceptions include the federal government and railroad companies. If your company has Oregon workers that aren’t specifically excluded from Paid Leave, you must allow them to take leave. It is illegal to discriminate against an employee for asking about, or taking, Paid Leave. If you have employed someone for at least 90 days in a row, you must protect their job while they are on leave. Those 90 days include both days the employee worked and days they did not.
+Small employers may apply for an assistance grant to help with expenses related to an employee’s paid leave or to hire a temporary replacement worker. If you need help finding a temporary replacement worker or additional employees, you can visit the WorkSource Oregon website, which helps connect employers and workers in Oregon.
+
+###### If I’m a small employer (or farmer) in a rural community, how am I going to find employees while mine are on leave?
+
+It can be challenging for many small employers, especially those in rural communities, to find other workers. Our WorkSource centers may be able to help you find another employee when your employee takes paid leave. To learn more about some of the programs and services, visit the WorkSource Oregon website.
+
+###### What happens if an employer doesn’t pay Paid Leave contributions?
+
+If an employer doesn’t pay contributions when they are due, they may be responsible for paying penalties and interest. Employees can still apply for benefits.
+
+###### What expenses does the Paid Leave Oregon Trust Fund cover?
+
+Paid Leave may only use the trust fund money to pay benefits, award grants, and cover the Oregon Employment Department’s administrative costs.
+
+###### When and how does the Oregon Employment Department (OED) announce the statewide average weekly wage?
+
+OED announces the statewide average weekly wage each year in June on its website and in its press releases. It is effective from the Sunday of the week with July 4 in it through the Saturday before the July 4 week of the next year. The statewide average weekly wage is the average weekly wage amount all employees in Oregon earn.
+
+###### Is there a situation where an employee can be eligible for both Paid Leave Oregon and the state of Washington’s paid leave program?
+
+If an employee works for different employers in each state, it may be possible for employees to qualify for both programs. Oregon and Washington operate different paid leave programs. Employees should check with their employer to find out the programs to which their employer pays contributions. Employees can also review the Place of Performance Fact Sheet or contact Paid Leave for more information.
+
+###### What employees are not covered by Paid Leave Oregon?
+
+People who are not covered by paid leave are:
+
+- Federal employees
+- Employees that only work outside of Oregon
+- Railroad workers exempted under the federal Railroad Unemployment Insurance Act
+- Most judges
+- Members of the Legislative Assembly
+- Public officials
+- Individuals participating in state or federal work training assistance programs
+- Undergraduate or graduate students in work study programs
+- Volunteers who don’t receive compensation
+
+Tribal government employees and people who are self-employed or independent contractors are not automatically covered. Tribal governments can choose coverage. Self-employed people and independent contractors can also choose coverage.
+
+### Employer contributions questions
+
+###### What are Paid Leave Oregon contributions?
+
+Paid Leave Oregon contributions are the amounts employers and employees pay into the program.
+
+- The Oregon Employment Department announces the total contribution rate and maximum wage amount for contributions by November 15 of each year. The total contribution rate for 2026 has been set at 1%, and the maximum wage is based on the social security wage, which is $184,500 for 2026.
+- Employees pay 60% of the contribution rate. For example, if an employee’s paycheck totals $1,000, they would pay $6 as their portion of the contribution rate for that paycheck.
+- Employers with 25 or more employees on average pay 40% of the total contribution rate. For example, if a business has more than 25 employees and pays $1 million in payroll, it would pay $10,000 in contributions each year. Employers pay 40% ($4,000) of this amount and employees pay 60% ($6,000).
+- Employers can choose to pay the employee portion, in full or in part, as a benefit for their employees. Small employers, those with fewer than 25 employees on average, don’t have to pay employer contributions unless they receive an assistance grant. However, they still need to collect and pay employees’ contributions and protect the jobs of employees who they have employed for at least 90 days in a row.
+
+###### Must officers of a corporation pay contributions?
+
+It depends on if:
+
+- The corporate officer qualifies as an “employee” as defined in section (13) of this part of the law
+- Wages paid to the corporate officer qualify as “wages” according to these rules:
+
+- Bonuses, Fees, and Prizes
+- Gifts
+- Remuneration Types
+- Remuneration Other than Cash
+- Corporate Officer and shareholder dividends
+
+If both are true for the corporate officer, then, like other employees, they would be responsible for paying the employee portion of contributions on anything that is considered “wages” for Paid Leave Oregon. Also, if the business is a large employer on average, then the business is responsible for the employer portion of contributions based on the corporate officer’s wages.
+
+###### Are nonprofit organizations included in Paid Leave Oregon?
+
+Yes, Paid Leave covers nonprofit organizations and their employees. The program covers nearly all employers and employees in Oregon. Employees working for a nonprofit organization pay Paid Leave contributions and may qualify for paid leave benefits. Nonprofit employers with 25 or more employees on average are responsible for paying employer contributions, withholding employee contributions, and protecting the jobs of qualified workers who take leave. Nonprofit employers with fewer than 25 employees on average don’t have to pay the employer portion of contributions, unless they receive an assistance grant, but must still withhold employee contributions and provide job protections.
+
+###### Are religious organizations included in Paid Leave Oregon?
+
+Yes, Paid Leave covers religious organizations and their employees. The program covers nearly all employers and employees in Oregon. Employees who work for a religious organization pay Paid Leave contributions and may qualify for Paid Leave benefits. Religious organization employers with 25 or more employees on average are responsible for paying employer contributions, collecting employee contributions, and protecting the jobs of qualified workers who take leave. Religious organization employers with fewer than 25 employees on average don’t have to pay the employer portion of contributions unless they receive an assistance grant, but still need to collect employee contributions and provide job protections.
+
+###### How does Paid Leave Oregon count the number of employees for a business?
+
+The size of the business is based on the headcount of employees working in and outside of Oregon (part-time and full-time employees) on the 12th of the month. This number doesn’t include any employees hired to temporarily replace eligible employees when they take paid leave. The employer’s size is determined annually by adding the monthly headcounts from January through December and dividing by 12.
+
+###### What if some of my employees are based in Oregon and others are out of state?
+
+The Oregon Employment Department bases employer contributions on total employer size. This includes the number of employees working within Oregon and those outside the state. If an employer has 25 or more employees on average, they must pay the employer's share of the contribution rate for employees who earn wages in Oregon. If an employer has fewer than 25 employees on average, the employer doesn’t have to pay the employer's share of the contribution rate for employees who earn wages in Oregon.
+
+Example: An Oregon company has an average of three employees working in Oregon, 21 employees working in Idaho, and four working in Arizona over an entire year. Because the company has 25 or more employees on average for the year, they must pay the employer contribution of 40% of the contribution rate. However, they will only pay employer contributions based on the wages of the three employees who work in Oregon.
+
+###### How does the Oregon Employment Department (OED) make sure there is enough money in the Paid Leave Oregon Trust Fund to cover expenses for Paid Leave?
+
+OED sets the Paid Leave contribution rate so that at the end of the year there is enough money in the trust fund to pay at least six months of expenses. The contribution rate cannot be higher than 1%.
+
+###### Do the contributions to Paid Leave Oregon roll over if employees don’t use them?
+
+No. The Oregon Employment Department deposits all contributions into the Paid Leave Oregon Trust Fund for all employees to use. Paid Leave doesn’t apply contributions to individual employees.
+
+###### If I want to pay for all or part of my employees' Paid Leave Oregon contributions, where on the combined quarterly payroll report (Form OQ) do I report that information?
+
+What you pay in contributions for your employees isn’t an amount you report on the Form OQ. You fill in the employee and employer Paid Leave Oregon subject wages and contribution information on your combined quarterly payroll report even if you paid some or all your employees’ contributions. Paid Leave doesn’t need to know who paid the employee contributions; it would be up to you to track the payments. The employees’ paystubs should track what you paid for them.
+
+Gross wages are the amount you pay your employees before you take out any taxes or deductions and are sometimes equal to subject wages. If your employees have specific deductions such as flexible spending or health savings accounts, you will remove these deductions from your employees’ wages before taxes and other deductions. In this case, this amount is your employees’ subject wages.
+
+###### As an employer, can I choose not to pay Paid Leave Oregon contributions?
+
+No. You must make contributions to Paid Leave Oregon unless you have an equivalent plan. Equivalent plan employers don’t make contribution payments to Paid Leave Oregon. They pay private insurance premiums or are responsible for paying benefits themselves. Equivalent plan employers can’t withhold more in employee contributions than the state plan allows.
+All other employers must pay either both the employer and employee contributions, or at least the employee contributions. If you are a large employer (25 or more employees on average), you must pay employer contributions. If you are a small employer (less than 25 employees on average), you don’t have to pay employer contributions unless you receive an assistance grant. You must always pay employee contributions, which you can take out of your employees’ paychecks.
+
+### Employer equivalent plans questions
+
+###### What is an “equivalent plan?”
+
+An equivalent plan is a paid leave plan the Oregon Employment Department (OED) approves that provides benefits that are equal to or greater than the benefits Paid Leave Oregon provides. If an employer already offers paid leave to their employees or is thinking about doing so, they can apply for an equivalent plan with OED. More information, including an equivalent plan checklist, is on the Paid Leave website.
+
+Please keep in mind that an equivalent plan means:
+
+- You must offer the same or more benefits than Paid Leave Oregon offers
+- You can’t deduct more from your employees’ paychecks for contributions than Paid Leave Oregon allows
+- OED must approve your plan before you can start using it
+
+###### Which insurance carriers will offer the same benefits as Paid Leave Oregon?
+
+The Oregon Department of Consumer and Business Services’ Division of Financial Regulation approves insurance carriers. These carriers can market their approved insurance products. Regardless of what carrier they choose, employers will still need to have their equivalent paid leave program approved by Paid Leave to make sure it meets program requirements.
+
+###### As an employer, we are thinking about offering an equivalent plan for our employees. How do we do this?
+
+If you want to offer an equivalent plan that provides the same or better benefits as Paid Leave Oregon, you have two options:
+
+- Buy an insurance policy from an insurance company who will be responsible for all claims, benefits, and payments. The Oregon Department of Consumer & Business Services (DCBS) must approve the insurance company to provide equivalent plan policies.
+- Create your own equivalent plan. This means you will be responsible for claims, benefits, and payments of the equivalent plan, even if you use a third-party administrator.
+
+In either case, you must apply through Paid Leave and pay the $250 application fee for a new equivalent plan. Paid Leave will need to review and approve any equivalent plan before you can offer it to your employees. More information on equivalent plans is online.
+
+###### If I create my own equivalent plan, what happens to the funds my employee contributed when they leave and go to work for another organization that is participating in Paid Leave Oregon?
+
+When your employee leaves, their contributions remain in the equivalent plan fund for the payment of benefits to other employees. Employers with an equivalent plan hold employee contributions in trust for the payment of benefits to employees covered under the plan and for plan administration. You or your plan administrator can’t use those funds for anything else. If your employee’s new employer participates in Paid Leave, they will be eligible for benefits through that program.
+
+###### I have an equivalent plan. Do I still need to report Paid Leave Oregon subject wages on my quarterly report?
+
+Yes. You must file combined payroll reports and provide Paid Leave subject wage information for all employees on Form 132 - Employee Detail Report and employee count information on Form OQ - Oregon Combined Quarterly Report. The only difference in payroll reporting for equivalent plan employers is that the contribution amount due is zero. Tax forms and more information on payroll reporting can be located here.
+
+### Employer other questions
+
+###### I am an employer in a different state who has a remote worker who lives and works in Oregon. Does my business have to participate?
+
+Yes, you usually must participate in Paid Leave Oregon if your worker performs all, or nearly all, of their work in Oregon. Employers who have employees working in Oregon will likely need to collect those employees’ share of contributions. If an employer has a total of 25 or more employees on average, regardless of where their employees work or live, Paid Leave considers the employer a large employer. They must pay the employer's share of contributions for employees who earn wages in Oregon. If an employer has fewer than 25 employees on average, the employer doesn’t have to pay the employer's share of the contribution for employees who earn wages in Oregon. Learn more in our Place of Performance Fact Sheet.
+
+###### What if my business is in a state, like Washington, that already has a paid leave program. Do I have to participate in this one, as well?
+
+It depends on where each employee in your business works. Paid Leave Oregon uses the same localization standards as the federal unemployment insurance program and the Washington Paid Leave Program.You will likely not need to pay contributions in two states for the same employee. If your employee works primarily in Oregon, and any work done outside of Oregon is minor, you will collect employee contributions and pay employer contributions (if applicable based on your employer size) to Paid Leave Oregon on all wages earned in Washington and Oregon. We have worked with Washington to make sure both states follow the same rules for contributions so employees don’t have to pay twice. Find more details in our Place of Performance Fact Sheet.
+
+###### I’m a small employer and I need a grant to hire a temporary employee while my permanent employee isn’t working and is receiving Paid Leave Oregon benefits. Will my permanent employee return to their original position when they come back to work?
+
+Yes. If you have employed them for more than 90 days in a row, they have the right to return to their original position if it still exists. If it doesn’t, you can return them to a similar position with similar job duties and the same benefits. Those 90 days include both days that the employee worked and days that they did not. When hiring temporary employees, you will need to clearly state the date the job or project ends.
+
+###### What information will I receive from Paid Leave Oregon about my employees when they apply for leave?
+
+After an employee has filed an application for Paid Leave benefits, we will notify the employer and provide basic information about the employee’s claim. Employers should respond to the notification of leave questionnaire within 5 calendar days to report any errors in the information or other information relevant to the employee’s claim. After that, we will send a letter estimating the potential weekly benefit amount the employee will receive. Finally, we will let the employer know if we approved or denied the employee’s benefits. If we approve their benefits, the employer will also receive notice of the approved dates, length of leave, and leave schedule (consecutive or intermittent). All other information about your employees’ benefits is confidential.
+Consecutive leave means your employee takes leave from the start date to the end date of their leave, without working for you during that time. You might say they are on full-time leave. Intermittent leave means your employee takes days or weeks of leave between the start date and end date of their leave, but may also work for you during this same time.
+
+###### What information can I require my employee to share with me about their leave?
+
+You can require your employee to share the following details when they let you know about their leave:
+
+- The type of leave they are taking (medical, family, safe)
+- Why they need to take leave (their covered life event)
+- When and for how long they expect to take leave. If they don’t know exactly when or how much leave they will take, they can give you an estimate.
+
+You can’t ask for any other information about their leave.
+
+###### Can I help my employees apply for Paid Leave Oregon benefits?
+
+You should provide the model notice posters to employees. It provides general information about Paid Leave and includes contact information if they have questions that the poster doesn’t answer. The employee should fill out their application for benefits.
+
+###### Does Paid Leave Oregon need me to verify any of the information on my employee’s application for benefits before or after Paid Leave approves a claim?
+
+Yes, Paid Leave will send you a questionnaire in your Frances Online account when your employee applies for Paid Leave. By checking your Frances Online account regularly, you can help us more quickly process your employees’ applications. You also can let Paid Leave know about potential issues. For example, you can let Paid Leave know that the employee doesn’t work for you, that they didn’t give you the appropriate notice before they took leave, or that they are currently receiving Unemployment Insurance or Workers’ Compensation time loss benefits.
+
+###### Do I have to continue my employee’s health care coverage while the employee is on Paid Leave?
+
+Yes. If you employee have employed them for at least 90 days in a row, you keep their health care benefits the same while they are receiving Paid Leave benefits. You can require your employee to pay their share of their health care premiums while they are receiving Paid Leave benefits. Those 90 days include both days they worked and days they did not.
+
+###### If my employee doesn’t pay their portion of their health care premiums while they are on paid leave, can I stop my employee’s health coverage?
+
+It depends.
+
+- For employees you have employed for at least 90 days in a row before they received Paid Leave benefits and can’t or won’t pay their portion of their health care premiums:
+
+Can you stop their coverage while they are on leave, and then restart it immediately when they return with the same premiums and coverage?
+
+- If your answer is yes, you can stop their health care coverage while they are receiving Paid Leave benefits.
+- If your answer is no, then you must maintain your employee’s health care benefits while they are receiving Paid Leave benefits.
+
+Note: You may take the employee’s unpaid health care premiums from their wages after they return to work. You can do this until they have paid the total amount of premiums they owe you. But the total amount you take from each check can’t be more than 10% of the employee’s gross pay for each paycheck.
+• For employees you haven’t employed for at least 90 days in a row before they went on leave:
+You don’t have to maintain their health care coverage.
+Those 90 days include both days the employee worked and days they did not.
+
+###### Can I ask Paid Leave Oregon to pay a specific benefit payment amount to my employee?
+
+No. Paid Leave calculates the employee’s weekly benefit amount based on the employee’s average weekly wage during their base year, which is a time frame before their benefits start, compared to all Oregon employees’ average weekly wage. Please see the Employee Guidebook on our website for details on this calculation.
+
+###### If my employee is a limited duration, temporary, or seasonal employee, do they still have job protection while they are on paid leave?
+
+Yes, if you have employed them for at least 90 days in a row before taking Paid Leave Oregon benefits. Paid Leave law protects the jobs of all employees (full-time, seasonal, temporary, or limited duration) after those 90 days. If you would have let the employee go or reassigned them to a different role during their leave, you can still do that. You don’t have to restore a seasonal, temporary, or limited duration employee if their expected term or contract ends during their leave.
+
+### Employer technical questions
+
+###### How does Paid Leave Oregon define “wages?” Is it the same as Unemployment Insurance program wages?
+
+The way Paid Leave defines wages is very similar to how the Unemployment Insurance program defines them.
+
+Wages for Paid Leave include:
+
+- Salaries and hourly pay
+- Piece rate and by the job pay
+- Vacation, sick, and holiday pay, and paid time off (PTO)
+- Bonuses, fees, and prizes from an employer
+- Compensatory time and stand-by pay
+- Commission or guaranteed wage payments
+- Sickness and accident disability payments
+- Dividends and distributions for services
+- Tips and gratuities
+- Dismissal and separation allowance
+- Compensation other than cash, such as room and board (except for agricultural and domestic employees)
+- Fringe benefits, such as company vehicles, company paid parking, sick pay by third parties (e.g. insurance companies), and dependent care assistance
+
+Wages for Paid Leave do not include:
+
+- Payments to flexible spending accounts and health saving accounts that meet the requirements of the Internal Revenue Code (IRC) section 125 plan paid by the employer or employee
+- Health, dental, and other insurance paid by the employer
+- Health, dental, and other insurance paid by the employee under the IRC Section 125 plan
+- Meal and travel expenses and per diems paid by the employer under an accountable plan
+- Retirement or pension income
+- Sickness or accident disability benefits paid under the Worker’s Compensation program.
+- Paid Leave benefits issued by the Employment Department or through an employer’s equivalent plan
+
+There may be some exceptions to how Paid Leave defines wages. We work to make it as clear as possible to help support employers.
+
+## Employee questions
+
+###### In this section
+
+Employee general questions
+
+Employee benefits questions
+
+Employee contributions questions
+
+Employee other questions
+
+- In this section
+
+- Employee general questions
+- Employee benefits questions
+- Employee contributions questions
+- Employee other questions
+
+### Employee general questions
+
+###### What is Paid Leave Oregon?
+
+Paid Leave Oregon is a new program that allows employees in Oregon to take paid time off for some of life’s most important moments.
+
+###### Who is eligible for Paid Leave Oregon?
+
+Most employees in Oregon are eligible for Paid Leave Oregon.
+
+- If you’re an employee in Oregon who made at least $1,000 the year before applying for paid leave, you may be eligible.
+- Whether you work full-time, part-time, seasonally, or for more than one employer, it counts.
+- If you are self-employed or an independent contractor, you are not automatically covered, but can choose coverage.
+- Employees of tribal governments are also not automatically covered. Tribal governments that want to provide Paid Leave benefits to their employees can choose coverage for some or all their businesses.
+
+###### How is Paid Leave Oregon funded?
+
+Paid Leave is a program we all pay into. Here’s how it works for employees:
+
+Employees pay 60% of the contribution rate. The Oregon Employment Department decides the amount before the beginning of each year, and it won’t be more than 1% of an employee’s gross wages.
+
+For example, if an employee’s paycheck totals $1,000, they would pay $6 as their portion of contributions for that paycheck.
+
+- The contribution rate for 2026 is 1%.
+
+Here’s how it works for employers:
+
+Employers with 25 or more employees on average pay 40% of the contribution rate.
+
+For example, if a business has more than 25 employees and pays $1 million in payroll, it would pay $10,000 into Paid Leave each year. Employers pay 40% ($4,000) of this amount and are responsible for collecting and paying employees’ contributions of 60% ($6,000).
+
+- Employers can also choose to pay the employee contribution, in full or in part, as a benefit for their employees.
+- Small employers, with fewer than 25 employees on average, don’t have to pay the employer portion of Paid Leave contributions unless they receive an assistance grant. However, they still need to collect and pay employee contributions and protect employees’ jobs while they are on paid leave.
+
+###### Who passed the paid leave law in Oregon?
+
+Businesses, employees, and others have been talking about bringing paid leave to Oregon since at least 2016. The Oregon State Legislature passed it into law in 2019 so more people in Oregon could have the time and support they need to care for themselves and their loved ones when life's important moments happen. We all go through events in life where we need time to care for ourselves, or those we love.
+
+###### I am an employee at a small business. Am I covered under Paid Leave Oregon?
+
+Most employees working in Oregon pay into Paid Leave and are covered, no matter the size of their employer’s business. If the business you work for has fewer than 25 employees on average, your employer doesn’t have to pay the employer portion of contributions. Your employer will withhold the employee contribution from your paychecks and you may qualify for benefits.
+
+###### What happens if an employer doesn’t pay Paid Leave contributions?
+
+If an employer doesn’t pay contributions when they are due, they may be responsible for paying penalties and interest. Employees can still apply for benefits.
+
+###### What expenses does the Paid Leave Oregon Trust Fund cover?
+
+Paid Leave may only use the trust fund money to pay benefits, award grants, and cover the Oregon Employment Department’s administrative costs.
+
+###### When and how does the Oregon Employment Department (OED) announce the statewide average weekly wage?
+
+OED announces the statewide average weekly wage each year in June on its website and in its press releases. It is effective from the Sunday of the week with July 4 in it through the Saturday before the July 4 week of the next year. The statewide average weekly wage is the average weekly wage amount all employees in Oregon earn.
+
+###### Is there a situation where an employee can be eligible for both Paid Leave Oregon and the state of Washington’s paid leave program?
+
+If an employee works for different employers in each state, it may be possible for employees to qualify for both programs. Oregon and Washington operate different paid leave programs. Employees should check with their employer to find out the programs to which their employer pays contributions. Employees can also review the Place of Performance Fact Sheet or contact Paid Leave for more information.
+
+###### What employees are not covered by Paid Leave Oregon?
+
+People who are not covered by paid leave are:
+
+- Federal employees
+- Employees that only work outside of Oregon
+- Railroad workers exempted under the federal Railroad Unemployment Insurance Act
+- Most judges
+- Members of the Legislative Assembly
+- Public officials
+- Individuals participating in state or federal work training assistance programs
+- Undergraduate or graduate students in work study programs
+- Volunteers who don’t receive compensation
+
+Tribal government employees and people who are self-employed or independent contractors are not automatically covered. Tribal governments can choose coverage. Self-employed people and independent contractors can also choose coverage.
+
+### Employee benefits questions
+
+###### Who is eligible to claim benefits and how are benefits paid?
+
+Most employees in Oregon who made at least $1,000 in their base year before they apply for benefits may be eligible. Employees apply for paid leave and file claims with Paid Leave. Paid Leave Oregon—not their employer—pays them their benefits (except when the employer has an equivalent plan). Employees can receive benefits by direct deposit or prepaid debit card.
+
+###### How are benefit amounts decided and is there a maximum amount?
+
+We calculate benefits based on the wages and income an employee earned in their base year before their leave, so every employee’s benefit amount will be different. The maximum amount an employee will be paid is 120% of the state average weekly wage—the average amount employees throughout the state earn. The Oregon Employment Department updates the average weekly wage each July. You can find this year’s information on the employee overview page.
+
+###### What kind of leave does Paid Leave Oregon cover?
+
+Paid Leave Oregon covers three kinds of leave: Family, medical, and safe leave.
+
+Family leave
+
+- To care for a family member with a serious illness or injury
+- To bond with a child in the first year:
+
+- After birth
+- After placement in your home through adoption or foster care
+
+- To complete necessary activities before adopting a child or having a foster care child join your home
+
+Medical leave
+
+- To care for yourself when you have a serious illness or injury
+
+Safe leave
+
+- To support the safety and recovery of you or your children following sexual assault, domestic violence, harassment, bias crimes, or stalking
+
+Additional leave is offered for limitations related to pregnancy, childbirth, or a related medical condition.
+
+###### Does Paid Leave Oregon cover agricultural employees and their employers?
+
+Yes. Paid Leave covers all agricultural employers and their employees. This is different from the Unemployment Insurance (UI) Program, which only covers agricultural employers that have more than a certain number of employees or amount of wages. All agricultural employees are eligible to apply for and receive Paid Leave benefits.
+
+###### Is there a waiting week for benefits, like the state of Washington’s paid leave program, or the Oregon Unemployment Insurance Program?
+
+No, there is no waiting week for Paid Leave benefits in Oregon.
+
+###### Are employees under the age of 18 eligible for Paid Leave Oregon benefits?
+
+Yes. There is no age limitation to be eligible for Paid Leave benefits.
+
+###### Am I eligible for Paid Leave benefits if I don’t have a Social Security Number (SSN)?
+
+Yes. If you don’t have a Social Security Number (SSN), you can use an Individual Taxpayer Identification Number (ITIN) to apply for benefits. You are eligible to apply for benefits if you have earned $1,000 in wages during your base year, have current Oregon employment, and need to take leave for a qualifying life event. If you are not eligible for a SSN, you can apply for an ITIN through the Internal Revenue Service (IRS). You don’t need a work authorization. Contact the IRS or the Oregon Employment Department for more information on how to get an ITIN.
+
+###### Do I have to use Paid Leave benefits in one block of time? Can I take a day or a week, and work in between those days or weeks?
+
+Yes, you can use any of your accrued paid sick leave, vacation leave, or any other paid leave offered by your employer at the same time you’re receiving paid leave benefits. Employers can decide if you can receive more than your full wage replacement when you use paid time off (PTO) and Paid Leave benefits at the same time. When you have more than one type of PTO available, employers may also choose the order that you use PTO. This may be affected by collective or other agreements between the employer and you. For example, an employer may make you use your vacation leave first and then your sick leave while you’re on paid leave. Employers can’t make you use PTO before you use Paid Leave benefits.
+
+###### What happens if I return to work before the end of my leave, but continue to receive Paid Leave Oregon benefits because I asked for consecutive leave (meaning you did not plan to work between the start and end of your leave)?
+
+If you return to work before your leave ends, you must update your return date with Paid Leave by asking for an amendment in your Frances Online account or by calling us at 833-854-0166. Otherwise, any benefit payments you receive after you go back to work will be overpayments. You will have to pay back the overpayments to the Oregon Employment Department with potential interest and penalties.
+
+###### After I send my benefit application for Paid Leave Oregon, who has access to my information?
+
+Only Oregon Employment Department staff will have access to your medical, family, and safe leave information. We use your Social Security Number (SSN) to verify your identity through the Social Security Administration (SSA). We report your benefit payments to the Internal Revenue Service (IRS) and the Oregon Department of Revenue on a Form 1099. We also share this payment information with other state agencies that need this information to administer their programs.
+
+###### Can I use my paid leave from my employer if I am also getting Paid Leave Oregon benefits?
+
+Yes, you can use any of your accrued paid sick leave, vacation leave, or any other paid leave offered by your employer at the same time you’re receiving paid leave benefits. Employers can decide if you can receive more than your full wage replacement when you use PTO and Paid Leave benefits at the same time. When you have more than one type of PTO available, employers may also choose the order that you use PTO (this may be affected by collective or other agreements between the employer and you). For example, an employer may require you to use your vacation leave first and then your sick leave.
+
+###### Do I have to file a weekly claim to receive my Paid Leave benefits?
+
+You only need to file a weekly claim if you are taking intermittent leave. This means that you may work between the start and end date of your leave, you take leave for more than one type of leave at the same time, or you take pre-placement leave. You can file a weekly claim on Frances Online or use our claim-by-phone system at 833-854-1122. You can file a weekly claim the Sunday after the week you took leave and up to 30 days after the end of the week you took leave. When you file each week, you will mark each day as either a day you worked, a day you were off, or a day you took leave from work for a Paid Leave reason. If you don’t complete your weekly claim within 30 days after the end of the week you took leave, you will need to explain why you couldn’t file on time. Your benefits for that week may be denied.
+
+###### How much paid leave can I get?
+
+You can receive 12 weeks of paid leave in a 52-week time frame starting the Sunday before your benefits begin. You may be able to take an additional two weeks if you are pregnant or have health needs because you have given birth in the past year.
+
+### Employee contributions questions
+
+###### Must officers of a corporation pay contributions?
+
+It depends on if:
+
+- The corporate officer qualifies as an “employee” as defined in section (13) of this part of the law
+- Wages paid to the corporate officer qualify as “wages” according to these rules:
+
+- Bonuses, Fees, and Prizes
+- Gifts
+- Remuneration Types
+- Remuneration Other than Cash
+- Corporate Officer and shareholder dividends
+
+If both are true for the corporate officer, then, like other employees, they would be responsible for paying the employee portion of contributions on anything that is considered “wages” for Paid Leave Oregon. Also, if the business is a large employer on average, then the business is responsible for the employer portion of contributions based on the corporate officer’s wages.
+
+###### Are nonprofit organizations included in Paid Leave Oregon?
+
+Yes, Paid Leave covers nonprofit organizations and their employees. The program covers nearly all employers and employees in Oregon. Employees working for a nonprofit organization pay Paid Leave contributions and may qualify for paid leave benefits. Nonprofit employers with 25 or more employees on average are responsible for paying employer contributions, withholding employee contributions, and protecting the jobs of qualified workers who take leave. Nonprofit employers with fewer than 25 employees on average don’t have to pay the employer portion of contributions, unless they receive an assistance grant, but must still withhold employee contributions and provide job protections.
+
+###### How does the Oregon Employment Department (OED) make sure there is enough money in the Paid Leave Oregon Trust Fund to cover expenses for Paid Leave?
+
+OED sets the Paid Leave contribution rate so that at the end of the year there is enough money in the trust fund to pay at least six months of expenses. The contribution rate cannot be higher than 1%.
+
+###### Do the contributions to Paid Leave Oregon roll over if employees don’t use them?
+
+No. The Oregon Employment Department deposits all contributions into the Paid Leave Oregon Trust Fund for all employees to use. Paid Leave doesn’t apply contributions to individual employees.
+
+###### As an employee, can I choose not to pay Paid Leave Oregon contributions?
+
+No. All employees must pay Paid Leave contributions.
+
+###### Is there a minimum amount I must earn before my employer takes Paid Leave Oregon contributions out of my paycheck?
+
+No. Paid Leave requires contributions from all Oregon employees on the first $1 of wages.
+
+###### What happens to my contributions if I don’t use Paid Leave benefits?
+
+Contributions for Paid Leave Oregon go into an overall state trust fund. These funds are available to employees when they qualify and Paid Leave approves them for a family, medical, or safe leave qualifying event. Paid Leave doesn’t apply contributions to individual employees.
+
+### Employee other questions
+
+###### How will Paid Leave Oregon affect my short-term or long-term disability benefit payments?
+
+We encourage employees to review their short- and long-term disability plans. These plans may have restrictions on accessing or receiving Paid Leave benefits while you are receiving disability benefits. Paid Leave is separate and different from short and long-term disability plans.
+
+###### What happens if I can’t give my employer notice about my leave on time?
+
+You must notify your employer about your leave at least 30 days before you start it. In an emergency, you need to tell your employer about your leave within 24 hours of starting your leave. You also must give them written notice within three days of starting your leave. If you can’t provide emergency notice, someone else can notify your employer for you.
+If you don’t notify your employer about your leave on time, we may reduce your first weekly benefit payment by 25%.
+
+###### If there is a cost to get a required document, will Paid Leave Oregon reimburse, or pay me back, that cost?
+
+No. Paid Leave is not responsible for any cost related to getting required documents.
+
+###### Can a family member apply for benefits on my behalf if I am too sick or can’t apply myself?
+
+Your family member can apply to become your authorized agent if you are incapacitated and can't designate someone to act on your behalf for Paid Leave purposes. Authorized agents can apply for benefits for you, give Paid Leave information we need to make a decision on your claim, file an appeal, and appear in an appeals hearing for you. Authorized agents for incapacitated claimants must be a family member. To apply for authorized agent status for an incapacitated claimant, use these instructions and forms. You can learn more by reading our Authorized Agent Fact Sheet and Paid Leave Authorized Representative Checklist. If you have already appointed a power of attorney, that person can also apply for benefits for you. A court-appointed guardian or conservator can also apply for benefits for you.
+Still have questions? Call 833-854-0166.
+Note: Incapacitated means a condition where a person's ability to receive and evaluate information effectively or to communicate decisions is reduced so that the person can't meet the essential requirements for their own physical health or safety. Meeting the essential requirements for physical health and safety means those actions necessary to provide themselves health care, food, shelter, clothing, personal hygiene, and other care without which serious physical injury is likely to occur.
+
+###### If I designate my spouse as my representative, what information will Paid Leave share with them?
+
+If you designate a representative, you give Paid Leave permission to give them the same information we would give you about your application and benefits. Your designated representative could also appeal benefit decisions for you.
+
+###### Can I designate someone to act on my behalf and apply for benefits for me?
+
+Yes, a family member, caregiver, or other trusted person can act on your behalf and apply for your Paid Leave benefits. You can designate someone by completing a Claimant Designated Representative Form. A claimant-designated representative:
+• Must be at least 18 years old
+• Doesn’t need to be a family member
+For more information, please visit our Claimant Designated Representative Fact Sheet.
+
+###### Can I manage benefits for someone who has passed away?
+
+Yes, you can apply to be an authorized agent for a deceased claimant. There are instructions and forms available on our website. This packet includes instructions and the forms. You can learn more by reading our Authorized Agent Fact Sheet and Authorized Representative Checklist.
+Still have questions? Call 833-854-0166.
+
+## Self-Employed questions
+
+###### In this section
+
+Self-Employed general questions
+
+Self-Employed questions
+
+Self-Employed benefits questions
+
+- In this section
+
+- Self-Employed general questions
+- Self-Employed questions
+- Self-Employed benefits questions
+
+### Self-Employed general questions
+
+###### What is Paid Leave Oregon?
+
+Paid Leave Oregon is a new program that allows employees in Oregon to take paid time off for some of life’s most important moments.
+
+###### Who is eligible for Paid Leave Oregon?
+
+Most employees in Oregon are eligible for Paid Leave Oregon.
+
+- If you’re an employee in Oregon who made at least $1,000 the year before applying for paid leave, you may be eligible.
+- Whether you work full-time, part-time, seasonally, or for more than one employer, it counts.
+- If you are self-employed or an independent contractor, you are not automatically covered, but can choose coverage.
+- Employees of tribal governments are also not automatically covered. Tribal governments that want to provide Paid Leave benefits to their employees can choose coverage for some or all their businesses.
+
+###### How is Paid Leave Oregon funded?
+
+Paid Leave is a program we all pay into. Here’s how it works for employees:
+
+Employees pay 60% of the contribution rate. The Oregon Employment Department decides the amount before the beginning of each year, and it won’t be more than 1% of an employee’s gross wages.
+
+For example, if an employee’s paycheck totals $1,000, they would pay $6 as their portion of contributions for that paycheck.
+
+- The contribution rate for 2026 is 1%.
+
+Here’s how it works for employers:
+
+Employers with 25 or more employees on average pay 40% of the contribution rate.
+
+For example, if a business has more than 25 employees and pays $1 million in payroll, it would pay $10,000 into Paid Leave each year. Employers pay 40% ($4,000) of this amount and are responsible for collecting and paying employees’ contributions of 60% ($6,000).
+
+- Employers can also choose to pay the employee contribution, in full or in part, as a benefit for their employees.
+- Small employers, with fewer than 25 employees on average, don’t have to pay the employer portion of Paid Leave contributions unless they receive an assistance grant. However, they still need to collect and pay employee contributions and protect employees’ jobs while they are on paid leave.
+
+###### Who passed the paid leave law in Oregon?
+
+Businesses, employees, and others have been talking about bringing paid leave to Oregon since at least 2016. The Oregon State Legislature passed it into law in 2019 so more people in Oregon could have the time and support they need to care for themselves and their loved ones when life's important moments happen. We all go through events in life where we need time to care for ourselves, or those we love.
+
+###### What happens if an employer doesn’t pay Paid Leave contributions?
+
+If an employer doesn’t pay contributions when they are due, they may be responsible for paying penalties and interest. Employees can still apply for benefits.
+
+###### What expenses does the Paid Leave Oregon Trust Fund cover?
+
+Paid Leave may only use the trust fund money to pay benefits, award grants, and cover the Oregon Employment Department’s administrative costs.
+
+###### When and how does the Oregon Employment Department (OED) announce the statewide average weekly wage?
+
+OED announces the statewide average weekly wage each year in June on its website and in its press releases. It is effective from the Sunday of the week with July 4 in it through the Saturday before the July 4 week of the next year. The statewide average weekly wage is the average weekly wage amount all employees in Oregon earn.
+
+###### Is there a situation where an employee can be eligible for both Paid Leave Oregon and the state of Washington’s paid leave program?
+
+If an employee works for different employers in each state, it may be possible for employees to qualify for both programs. Oregon and Washington operate different paid leave programs. Employees should check with their employer to find out the programs to which their employer pays contributions. Employees can also review the Place of Performance Fact Sheet or contact Paid Leave for more information.
+
+### Self-Employed questions
+
+###### If I’m self-employed, do I have to participate?
+
+If you are self-employed or an independent contractor, you’re not automatically covered by Paid Leave Oregon. This means you don’t have to pay contributions and you aren’t eligible for benefits. However, you can choose to participate by sending an application to Paid Leave Oregon. If you choose coverage, you will pay 0.6% of your annual net income from Oregon self-employment. This is based on what you reported on your prior year’s tax returns, up to a maximum of $184,500. This rate applies to the last three quarters of 2026 and the first quarter of 2027. This is the same percentage of the contribution rate employees pay, but you will pay quarterly. When you choose coverage, you must also agree to pay contributions for at least 3 years and report your annual net income from Oregon self-employment each year. Paid Leave uses this information to calculate your contribution and benefit amount.
+
+###### I am the owner of my business and the only employee. How does Paid Leave Oregon work for me?
+
+It depends on your business and how you pay yourself.
+
+- If you pay yourself like an employee, Paid Leave considers you an employee and you pay contributions like all other employees.
+- If you pay yourself like an employee and you are the only employee of your business, you are a small employer because you have fewer than 25 employees on average. This means you don’t have to pay the employer portion of contributions. The contribution rate has been set for 2026 at 1%. Employees pay 60% of this rate. As the only employee, you pay the employee contribution.
+- • If you pay yourself as someone who is self-employed, then Paid Leave doesn’t automatically cover you. This means you don’t have to pay contributions, but you also won’t be eligible for benefits. If you want to be eligible for benefits, you can choose coverage. If you choose coverage, you will pay 0.6% of your reported annual net income from self-employment in contributions. This is based on what you reported on your prior year’s tax returns, up to a maximum of $184,500 for the last 3 quarters of 2026 and first quarter of 2027. You can choose coverage now.
+
+### Self-Employed benefits questions
+
+###### How are benefit amounts decided and is there a maximum amount?
+
+We calculate benefits based on the wages and income an employee earned in their base year before their leave, so every employee’s benefit amount will be different. The maximum amount an employee will be paid is 120% of the state average weekly wage—the average amount employees throughout the state earn. The Oregon Employment Department updates the average weekly wage each July. You can find this year’s information on the employee overview page.
+
+###### Who is eligible to claim benefits and how are benefits paid?
+
+Most employees in Oregon who made at least $1,000 in their base year before they apply for benefits may be eligible. Employees apply for paid leave and file claims with Paid Leave. Paid Leave Oregon—not their employer—pays them their benefits (except when the employer has an equivalent plan). Employees can receive benefits by direct deposit or prepaid debit card.
+
+###### What kind of leave does Paid Leave Oregon cover?
+
+Paid Leave Oregon covers three kinds of leave: Family, medical, and safe leave.
+
+Family leave
+
+- To care for a family member with a serious illness or injury
+- To bond with a child in the first year:
+
+- After birth
+- After placement in your home through adoption or foster care
+
+- To complete necessary activities before adopting a child or having a foster care child join your home
+
+Medical leave
+
+- To care for yourself when you have a serious illness or injury
+
+Safe leave
+
+- To support the safety and recovery of you or your children following sexual assault, domestic violence, harassment, bias crimes, or stalking
+
+Additional leave is offered for limitations related to pregnancy, childbirth, or a related medical condition.
+
+## All common questions
+
+###### In this section
+
+General questions
+
+Self Employed questions
+
+Benefits questions
+
+Contributions questions
+
+Access for all questions
+
+Equivalent plans questions
+
+Technical questions
+
+Other employer questions
+
+Other employee questions
+
+- In this section
+
+- General questions
+- Self Employed questions
+- Benefits questions
+- Contributions questions
+- Access for all questions
+- Equivalent plans questions
+- Technical questions
+- Other employer questions
+- Other employee questions
+
+### General questions
+
+Paid Leave Oregon is a new program that allows employees in Oregon to take paid time off for some of life’s most important moments.
+
+Most employees in Oregon are eligible for Paid Leave Oregon.
+
+- If you’re an employee in Oregon who made at least $1,000 the year before applying for paid leave, you may be eligible.
+- Whether you work full-time, part-time, seasonally, or for more than one employer, it counts.
+- If you are self-employed or an independent contractor, you are not automatically covered, but can choose coverage.
+- Employees of tribal governments are also not automatically covered. Tribal governments that want to provide Paid Leave benefits to their employees can choose coverage for some or all their businesses.
+
+- All employers must withhold contributions from employees’ wages and pay them on their employees’ behalf.
+- Large employers with 25 or more employees on average must pay the employer portion of Paid Leave contributions.
+- Small employers with fewer than 25 employees on average don’t have to pay the employer portion of Paid Leave contributions unless they receive an assistance grant. However, small employers must still withhold contributions from their employees’ wages.
+- All employers must protect their employees’ jobs and positions while they are on leave if they have been employed by the employer for 90 days in a row. Those 90 days include both days the employee worked and days they did not. This means that employees don’t lose their job or role while they take paid leave if their position still exists, even if a temporary replacement employee filled the position while the employee was on leave. If their position doesn’t exist, requirements are different based on if the employer is a large employer or a small employer. Find out more on our What Employers Need to Do page.
+- Self-employed people can choose coverage. If they choose coverage, they are responsible for paying contributions for at least 3 years.
+- Tribal governments can choose to provide Paid Leave benefits to their employees for some or all their businesses. If they choose coverage, they are responsible for paying contributions for at least 3 years.
+
+Paid Leave is a program we all pay into. Here’s how it works for employees:
+
+Employees pay 60% of the contribution rate. The Oregon Employment Department decides the amount before the beginning of each year, and it won’t be more than 1% of an employee’s gross wages.
+
+For example, if an employee’s paycheck totals $1,000, they would pay $6 as their portion of contributions for that paycheck.
+
+- The contribution rate for 2026 is 1%.
+
+Here’s how it works for employers:
+
+Employers with 25 or more employees on average pay 40% of the contribution rate.
+
+For example, if a business has more than 25 employees and pays $1 million in payroll, it would pay $10,000 into Paid Leave each year. Employers pay 40% ($4,000) of this amount and are responsible for collecting and paying employees’ contributions of 60% ($6,000).
+
+- Employers can also choose to pay the employee contribution, in full or in part, as a benefit for their employees.
+- Small employers, with fewer than 25 employees on average, don’t have to pay the employer portion of Paid Leave contributions unless they receive an assistance grant. However, they still need to collect and pay employee contributions and protect employees’ jobs while they are on paid leave.
+
+Businesses, employees, and others have been talking about bringing paid leave to Oregon since at least 2016. The Oregon State Legislature passed it into law in 2019 so more people in Oregon could have the time and support they need to care for themselves and their loved ones when life's important moments happen. We all go through events in life where we need time to care for ourselves, or those we love.
+
+All businesses must participate. The employee size of your business determines if you pay into the program.
+
+- If you have 25 or more employees on average, you must pay the employer portion of contributions and collect and pay your employees’ contributions. You must also protect the jobs of employees who have worked for your business for 90 consecutive days when they qualify for paid leave and take leave.
+- If you have fewer than 25 employees on average, you don’t have to pay the employer portion of contributions, but you still need to collect and pay employees’ contributions and protect their jobs.
+
+It would depend on how the gig workers are classified.
+
+- If your gig workers are employees, then you are an employer. If you have 25 or more employees on average, you will need to pay the employer portion of contributions. All employers, regardless of size, must protect their employees’ jobs when they take leave if they have worked for 90 consecutive days with you.
+- If your gig workers are classified as independent contractors, they may be considered self-employed by Paid Leave and aren’t automatically covered. They can choose to participate if they want, but employers aren’t responsible for paying contributions for them or protecting their jobs.
+
+Most employees working in Oregon pay into Paid Leave and are covered, no matter the size of their employer’s business. If the business you work for has fewer than 25 employees on average, your employer doesn’t have to pay the employer portion of contributions. Your employer will withhold the employee contribution from your paychecks and you may qualify for benefits.
+
+No. Nearly all employers, regardless of size, must withhold and pay contributions on behalf of their employees. Narrow exceptions include the federal government and railroad companies. If your company has Oregon workers that aren’t specifically excluded from Paid Leave, you must allow them to take leave. It is illegal to discriminate against an employee for asking about, or taking, Paid Leave. If you have employed someone for at least 90 days in a row, you must protect their job while they are on leave. Those 90 days include both days the employee worked and days they did not.
+Small employers may apply for an assistance grant to help with expenses related to an employee’s paid leave or to hire a temporary replacement worker. If you need help finding a temporary replacement worker or additional employees, you can visit the WorkSource Oregon website, which helps connect employers and workers in Oregon.
+
+It can be challenging for many small employers, especially those in rural communities, to find other workers. Our WorkSource centers may be able to help you find another employee when your employee takes paid leave. To learn more about some of the programs and services, visit the WorkSource Oregon website.
+
+If an employer doesn’t pay contributions when they are due, they may be responsible for paying penalties and interest. Employees can still apply for benefits.
+
+Paid Leave may only use the trust fund money to pay benefits, award grants, and cover the Oregon Employment Department’s administrative costs.
+
+OED announces the statewide average weekly wage each year in June on its website and in its press releases. It is effective from the Sunday of the week with July 4 in it through the Saturday before the July 4 week of the next year. The statewide average weekly wage is the average weekly wage amount all employees in Oregon earn.
+
+If an employee works for different employers in each state, it may be possible for employees to qualify for both programs. Oregon and Washington operate different paid leave programs. Employees should check with their employer to find out the programs to which their employer pays contributions. Employees can also review the Place of Performance Fact Sheet or contact Paid Leave for more information.
+
+People who are not covered by paid leave are:
+
+- Federal employees
+- Employees that only work outside of Oregon
+- Railroad workers exempted under the federal Railroad Unemployment Insurance Act
+- Most judges
+- Members of the Legislative Assembly
+- Public officials
+- Individuals participating in state or federal work training assistance programs
+- Undergraduate or graduate students in work study programs
+- Volunteers who don’t receive compensation
+
+Tribal government employees and people who are self-employed or independent contractors are not automatically covered. Tribal governments can choose coverage. Self-employed people and independent contractors can also choose coverage.
+
+The Oregon Employment Department will mail you letters with important information about your claim for benefits. If you have difficulty reading our letters, we provide reasonable accommodations. You can choose to receive letters in large print, audio, or braille formats. Letters are only available in English and Spanish.
+
+For help in other languages, send an email to access.paidleave@oregon.gov.
+
+If you need a reasonable accommodation, you can request it:
+
+- When creating your account in Frances Online
+- After you have created an account in Frances Online
+- By using Contact Us to send us a detailed request
+- By calling our contact center: 833-854-0166
+
+### Self Employed questions
+
+If you are self-employed or an independent contractor, you’re not automatically covered by Paid Leave Oregon. This means you don’t have to pay contributions and you aren’t eligible for benefits. However, you can choose to participate by sending an application to Paid Leave Oregon. If you choose coverage, you will pay 0.6% of your annual net income from Oregon self-employment. This is based on what you reported on your prior year’s tax returns, up to a maximum of $184,500. This rate applies to the last three quarters of 2026 and the first quarter of 2027. This is the same percentage of the contribution rate employees pay, but you will pay quarterly. When you choose coverage, you must also agree to pay contributions for at least 3 years and report your annual net income from Oregon self-employment each year. Paid Leave uses this information to calculate your contribution and benefit amount.
+
+It depends on your business and how you pay yourself.
+
+- If you pay yourself like an employee, Paid Leave considers you an employee and you pay contributions like all other employees.
+- If you pay yourself like an employee and you are the only employee of your business, you are a small employer because you have fewer than 25 employees on average. This means you don’t have to pay the employer portion of contributions. The contribution rate has been set for 2026 at 1%. Employees pay 60% of this rate. As the only employee, you pay the employee contribution.
+- • If you pay yourself as someone who is self-employed, then Paid Leave doesn’t automatically cover you. This means you don’t have to pay contributions, but you also won’t be eligible for benefits. If you want to be eligible for benefits, you can choose coverage. If you choose coverage, you will pay 0.6% of your reported annual net income from self-employment in contributions. This is based on what you reported on your prior year’s tax returns, up to a maximum of $184,500 for the last 3 quarters of 2026 and first quarter of 2027. You can choose coverage now.
+
+### Benefits questions
+
+Most employees in Oregon who made at least $1,000 in their base year before they apply for benefits may be eligible. Employees apply for paid leave and file claims with Paid Leave. Paid Leave Oregon—not their employer—pays them their benefits (except when the employer has an equivalent plan). Employees can receive benefits by direct deposit or prepaid debit card.
+
+We calculate benefits based on the wages and income an employee earned in their base year before their leave, so every employee’s benefit amount will be different. The maximum amount an employee will be paid is 120% of the state average weekly wage—the average amount employees throughout the state earn. The Oregon Employment Department updates the average weekly wage each July. You can find this year’s information on the employee overview page.
+
+Paid Leave Oregon covers three kinds of leave: Family, medical, and safe leave.
+
+Family leave
+
+- To care for a family member with a serious illness or injury
+- To bond with a child in the first year:
+
+- After birth
+- After placement in your home through adoption or foster care
+
+- To complete necessary activities before adopting a child or having a foster care child join your home
+
+Medical leave
+
+- To care for yourself when you have a serious illness or injury
+
+Safe leave
+
+- To support the safety and recovery of you or your children following sexual assault, domestic violence, harassment, bias crimes, or stalking
+
+Additional leave is offered for limitations related to pregnancy, childbirth, or a related medical condition.
+
+Yes. An employee’s job is protected when taking paid leave if they have been employed for at least 90 days in a row by the same employer. For example, if they apply for paid leave in their second week of work, their job is not protected. If they apply for leave after being employed for 4 months, their job is protected even if they only work 1 day per week for their employer. Those 90 days include both days the employee worked and days they did not.
+
+Yes. An employee’s job is protected when taking paid leave if they have worked for the same employer for 90 straight days. For example, if they apply for paid leave in their second week of work, their job is not protected.
+
+Yes. Paid Leave covers all agricultural employers and their employees. This is different from the Unemployment Insurance (UI) Program, which only covers agricultural employers that have more than a certain number of employees or amount of wages. All agricultural employees are eligible to apply for and receive Paid Leave benefits.
+
+No, there is no waiting week for Paid Leave benefits in Oregon.
+
+Yes. There is no age limitation to be eligible for Paid Leave benefits.
+
+Yes. If you don’t have a Social Security Number (SSN), you can use an Individual Taxpayer Identification Number (ITIN) to apply for benefits. You are eligible to apply for benefits if you have earned $1,000 in wages during your base year, have current Oregon employment, and need to take leave for a qualifying life event. If you are not eligible for a SSN, you can apply for an ITIN through the Internal Revenue Service (IRS). You don’t need a work authorization. Contact the IRS or the Oregon Employment Department for more information on how to get an ITIN.
+
+Yes, you can use any of your accrued paid sick leave, vacation leave, or any other paid leave offered by your employer at the same time you’re receiving paid leave benefits. Employers can decide if you can receive more than your full wage replacement when you use paid time off (PTO) and Paid Leave benefits at the same time. When you have more than one type of PTO available, employers may also choose the order that you use PTO. This may be affected by collective or other agreements between the employer and you. For example, an employer may make you use your vacation leave first and then your sick leave while you’re on paid leave. Employers can’t make you use PTO before you use Paid Leave benefits.
+
+If you return to work before your leave ends, you must update your return date with Paid Leave by asking for an amendment in your Frances Online account or by calling us at 833-854-0166. Otherwise, any benefit payments you receive after you go back to work will be overpayments. You will have to pay back the overpayments to the Oregon Employment Department with potential interest and penalties.
+
+Only Oregon Employment Department staff will have access to your medical, family, and safe leave information. We use your Social Security Number (SSN) to verify your identity through the Social Security Administration (SSA). We report your benefit payments to the Internal Revenue Service (IRS) and the Oregon Department of Revenue on a Form 1099. We also share this payment information with other state agencies that need this information to administer their programs.
+
+Yes, you can use any of your accrued paid sick leave, vacation leave, or any other paid leave offered by your employer at the same time you’re receiving paid leave benefits. Employers can decide if you can receive more than your full wage replacement when you use PTO and Paid Leave benefits at the same time. When you have more than one type of PTO available, employers may also choose the order that you use PTO (this may be affected by collective or other agreements between the employer and you). For example, an employer may require you to use your vacation leave first and then your sick leave.
+
+You only need to file a weekly claim if you are taking intermittent leave. This means that you may work between the start and end date of your leave, you take leave for more than one type of leave at the same time, or you take pre-placement leave. You can file a weekly claim on Frances Online or use our claim-by-phone system at 833-854-1122. You can file a weekly claim the Sunday after the week you took leave and up to 30 days after the end of the week you took leave. When you file each week, you will mark each day as either a day you worked, a day you were off, or a day you took leave from work for a Paid Leave reason. If you don’t complete your weekly claim within 30 days after the end of the week you took leave, you will need to explain why you couldn’t file on time. Your benefits for that week may be denied.
+
+You can receive 12 weeks of paid leave in a 52-week time frame starting the Sunday before your benefits begin. You may be able to take an additional two weeks if you are pregnant or have health needs because you have given birth in the past year.
+
+### Contributions questions
+
+Paid Leave Oregon contributions are the amounts employers and employees pay into the program.
+
+- The Oregon Employment Department announces the total contribution rate and maximum wage amount for contributions by November 15 of each year. The total contribution rate for 2026 has been set at 1%, and the maximum wage is based on the social security wage, which is $184,500 for 2026.
+- Employees pay 60% of the contribution rate. For example, if an employee’s paycheck totals $1,000, they would pay $6 as their portion of the contribution rate for that paycheck.
+- Employers with 25 or more employees on average pay 40% of the total contribution rate. For example, if a business has more than 25 employees and pays $1 million in payroll, it would pay $10,000 in contributions each year. Employers pay 40% ($4,000) of this amount and employees pay 60% ($6,000).
+- Employers can choose to pay the employee portion, in full or in part, as a benefit for their employees. Small employers, those with fewer than 25 employees on average, don’t have to pay employer contributions unless they receive an assistance grant. However, they still need to collect and pay employees’ contributions and protect the jobs of employees who they have employed for at least 90 days in a row.
+
+It depends on if:
+
+- The corporate officer qualifies as an “employee” as defined in section (13) of this part of the law
+- Wages paid to the corporate officer qualify as “wages” according to these rules:
+
+- Bonuses, Fees, and Prizes
+- Gifts
+- Remuneration Types
+- Remuneration Other than Cash
+- Corporate Officer and shareholder dividends
+
+If both are true for the corporate officer, then, like other employees, they would be responsible for paying the employee portion of contributions on anything that is considered “wages” for Paid Leave Oregon. Also, if the business is a large employer on average, then the business is responsible for the employer portion of contributions based on the corporate officer’s wages.
+
+Yes, Paid Leave covers nonprofit organizations and their employees. The program covers nearly all employers and employees in Oregon. Employees working for a nonprofit organization pay Paid Leave contributions and may qualify for paid leave benefits. Nonprofit employers with 25 or more employees on average are responsible for paying employer contributions, withholding employee contributions, and protecting the jobs of qualified workers who take leave. Nonprofit employers with fewer than 25 employees on average don’t have to pay the employer portion of contributions, unless they receive an assistance grant, but must still withhold employee contributions and provide job protections.
+
+Yes, Paid Leave covers religious organizations and their employees. The program covers nearly all employers and employees in Oregon. Employees who work for a religious organization pay Paid Leave contributions and may qualify for Paid Leave benefits. Religious organization employers with 25 or more employees on average are responsible for paying employer contributions, collecting employee contributions, and protecting the jobs of qualified workers who take leave. Religious organization employers with fewer than 25 employees on average don’t have to pay the employer portion of contributions unless they receive an assistance grant, but still need to collect employee contributions and provide job protections.
+
+The size of the business is based on the headcount of employees working in and outside of Oregon (part-time and full-time employees) on the 12th of the month. This number doesn’t include any employees hired to temporarily replace eligible employees when they take paid leave. The employer’s size is determined annually by adding the monthly headcounts from January through December and dividing by 12.
+
+The Oregon Employment Department bases employer contributions on total employer size. This includes the number of employees working within Oregon and those outside the state. If an employer has 25 or more employees on average, they must pay the employer's share of the contribution rate for employees who earn wages in Oregon. If an employer has fewer than 25 employees on average, the employer doesn’t have to pay the employer's share of the contribution rate for employees who earn wages in Oregon.
+
+Example: An Oregon company has an average of three employees working in Oregon, 21 employees working in Idaho, and four working in Arizona over an entire year. Because the company has 25 or more employees on average for the year, they must pay the employer contribution of 40% of the contribution rate. However, they will only pay employer contributions based on the wages of the three employees who work in Oregon.
+
+OED sets the Paid Leave contribution rate so that at the end of the year there is enough money in the trust fund to pay at least six months of expenses. The contribution rate cannot be higher than 1%.
+
+No. The Oregon Employment Department deposits all contributions into the Paid Leave Oregon Trust Fund for all employees to use. Paid Leave doesn’t apply contributions to individual employees.
+
+No. All employees must pay Paid Leave contributions.
+
+No. Paid Leave requires contributions from all Oregon employees on the first $1 of wages.
+
+Contributions for Paid Leave Oregon go into an overall state trust fund. These funds are available to employees when they qualify and Paid Leave approves them for a family, medical, or safe leave qualifying event. Paid Leave doesn’t apply contributions to individual employees.
+
+What you pay in contributions for your employees isn’t an amount you report on the Form OQ. You fill in the employee and employer Paid Leave Oregon subject wages and contribution information on your combined quarterly payroll report even if you paid some or all your employees’ contributions. Paid Leave doesn’t need to know who paid the employee contributions; it would be up to you to track the payments. The employees’ paystubs should track what you paid for them.
+
+Gross wages are the amount you pay your employees before you take out any taxes or deductions and are sometimes equal to subject wages. If your employees have specific deductions such as flexible spending or health savings accounts, you will remove these deductions from your employees’ wages before taxes and other deductions. In this case, this amount is your employees’ subject wages.
+
+No. You must make contributions to Paid Leave Oregon unless you have an equivalent plan. Equivalent plan employers don’t make contribution payments to Paid Leave Oregon. They pay private insurance premiums or are responsible for paying benefits themselves. Equivalent plan employers can’t withhold more in employee contributions than the state plan allows.
+All other employers must pay either both the employer and employee contributions, or at least the employee contributions. If you are a large employer (25 or more employees on average), you must pay employer contributions. If you are a small employer (less than 25 employees on average), you don’t have to pay employer contributions unless you receive an assistance grant. You must always pay employee contributions, which you can take out of your employees’ paychecks.
+
+### Access for all questions
+
+We partner with our communities, businesses, employees, and advocacy groups to make sure everyone working in Oregon can take the time they need when it matters most. We encourage all our communities to stay connected with Paid Leave Oregon.
+
+### Equivalent plans questions
+
+An equivalent plan is a paid leave plan the Oregon Employment Department (OED) approves that provides benefits that are equal to or greater than the benefits Paid Leave Oregon provides. If an employer already offers paid leave to their employees or is thinking about doing so, they can apply for an equivalent plan with OED. More information, including an equivalent plan checklist, is on the Paid Leave website.
+
+Please keep in mind that an equivalent plan means:
+
+- You must offer the same or more benefits than Paid Leave Oregon offers
+- You can’t deduct more from your employees’ paychecks for contributions than Paid Leave Oregon allows
+- OED must approve your plan before you can start using it
+
+The Oregon Department of Consumer and Business Services’ Division of Financial Regulation approves insurance carriers. These carriers can market their approved insurance products. Regardless of what carrier they choose, employers will still need to have their equivalent paid leave program approved by Paid Leave to make sure it meets program requirements.
+
+If you want to offer an equivalent plan that provides the same or better benefits as Paid Leave Oregon, you have two options:
+
+- Buy an insurance policy from an insurance company who will be responsible for all claims, benefits, and payments. The Oregon Department of Consumer & Business Services (DCBS) must approve the insurance company to provide equivalent plan policies.
+- Create your own equivalent plan. This means you will be responsible for claims, benefits, and payments of the equivalent plan, even if you use a third-party administrator.
+
+In either case, you must apply through Paid Leave and pay the $250 application fee for a new equivalent plan. Paid Leave will need to review and approve any equivalent plan before you can offer it to your employees. More information on equivalent plans is online.
+
+When your employee leaves, their contributions remain in the equivalent plan fund for the payment of benefits to other employees. Employers with an equivalent plan hold employee contributions in trust for the payment of benefits to employees covered under the plan and for plan administration. You or your plan administrator can’t use those funds for anything else. If your employee’s new employer participates in Paid Leave, they will be eligible for benefits through that program.
+
+Yes. You must file combined payroll reports and provide Paid Leave subject wage information for all employees on Form 132 - Employee Detail Report and employee count information on Form OQ - Oregon Combined Quarterly Report. The only difference in payroll reporting for equivalent plan employers is that the contribution amount due is zero. Tax forms and more information on payroll reporting can be located here.
+
+### Technical questions
+
+The way Paid Leave defines wages is very similar to how the Unemployment Insurance program defines them.
+
+Wages for Paid Leave include:
+
+- Salaries and hourly pay
+- Piece rate and by the job pay
+- Vacation, sick, and holiday pay, and paid time off (PTO)
+- Bonuses, fees, and prizes from an employer
+- Compensatory time and stand-by pay
+- Commission or guaranteed wage payments
+- Sickness and accident disability payments
+- Dividends and distributions for services
+- Tips and gratuities
+- Dismissal and separation allowance
+- Compensation other than cash, such as room and board (except for agricultural and domestic employees)
+- Fringe benefits, such as company vehicles, company paid parking, sick pay by third parties (e.g. insurance companies), and dependent care assistance
+
+Wages for Paid Leave do not include:
+
+- Payments to flexible spending accounts and health saving accounts that meet the requirements of the Internal Revenue Code (IRC) section 125 plan paid by the employer or employee
+- Health, dental, and other insurance paid by the employer
+- Health, dental, and other insurance paid by the employee under the IRC Section 125 plan
+- Meal and travel expenses and per diems paid by the employer under an accountable plan
+- Retirement or pension income
+- Sickness or accident disability benefits paid under the Worker’s Compensation program.
+- Paid Leave benefits issued by the Employment Department or through an employer’s equivalent plan
+
+There may be some exceptions to how Paid Leave defines wages. We work to make it as clear as possible to help support employers.
+
+The requirements are the same. If you are an employee of your S-Corp and are paid a salary as wages, the Oregon Employment Department generally considers you an employee of that business for Paid Leave Oregon. This means you would pay the employee contribution. If you only receive payouts or distributions, you are generally considered self-employed. As a self-employed person, you aren’t automatically covered by Paid Leave. This means you don’t have to pay contributions and you aren’t eligible for benefits. But, you have the option to choose coverage. If you choose coverage, you will pay contributions at the same rate as employees.
+
+Unlike the Unemployment Insurance program, Paid Leave Oregon doesn’t have a reimbursing option. If you are a reimbursing employer, you’re currently eligible to reimburse the state unemployment trust fund for benefits your employees receive rather than paying quarterly or annual unemployment contributions. There is no reimbursement option for Paid Leave. All employers will list Paid Leave wages and pay Paid Leave contributions on the combined payroll report each quarter.
+
+Employers collect contributions from their employees’ paychecks and report them quarterly on the Oregon Combined Quarterly Tax Report. This report is due one month after the end of each quarter. More information about filing it is available on our website.
+
+Paid Leave Oregon uses the same filing rules for bulk filers as the Unemployment Insurance program does in the combined payroll reporting system. Frances Online replaced the Oregon Payroll Reporting System (OPRS) and the Employer Account Access (EAA) portal. Frances Online supports combined payroll reporting, including Unemployment Insurance Program Tax, Workers’ Benefit Fund (WBF), State Withholding Tax, Lane and TriMet Transit Taxes, Statewide Transit Tax (STT), and Paid Leave contributions. Learn more about Frances and filing specifications at francesinfo.oregon.gov.
+
+It depends. The employer can fix it by taking out more contributions from their employee’s future paychecks. The employer must make this correction during the same calendar quarter the contributions were due.
+
+For example, if the employer missed taking out an employee’s contributions in February, to fix the mistake the employer must take out the missing contributions from the employee’s wages before the end of the quarter, which is March 31. If the employer doesn’t correct their mistake before March 31, the employer must pay the missed contributions. They can’t take these contributions from their employees’ pay after March 31.
+
+There is no special coding required for Paid Leave contributions. You can choose to report the amount of Paid Leave contributions on your employees’ paystubs. If you report the total Paid Leave contributions your employees paid during the year on their Form W-2, put it in box 14.
+
+Employers will use their Business Identification Number (BIN) as their account number. They will use it for reporting, paying, or asking questions about their Paid Leave account. They must include the BIN in all communications, returns, and payments. Some forms may also include the Federal Employer Identification Number (FEIN).
+
+Employers will file subject wages and contributions quarterly through the Oregon Combined Quarterly Tax Report on the Form OQ and Form 132. The Oregon Combined Quarterly Tax Report is due on or before the last day of the month following the close of the calendar quarter.More information about filing the Oregon Combined Quarterly Tax Report is available on our website.
+
+### Other employer questions
+
+Yes, you usually must participate in Paid Leave Oregon if your worker performs all, or nearly all, of their work in Oregon. Employers who have employees working in Oregon will likely need to collect those employees’ share of contributions. If an employer has a total of 25 or more employees on average, regardless of where their employees work or live, Paid Leave considers the employer a large employer. They must pay the employer's share of contributions for employees who earn wages in Oregon. If an employer has fewer than 25 employees on average, the employer doesn’t have to pay the employer's share of the contribution for employees who earn wages in Oregon. Learn more in our Place of Performance Fact Sheet.
+
+It depends on where each employee in your business works. Paid Leave Oregon uses the same localization standards as the federal unemployment insurance program and the Washington Paid Leave Program.You will likely not need to pay contributions in two states for the same employee. If your employee works primarily in Oregon, and any work done outside of Oregon is minor, you will collect employee contributions and pay employer contributions (if applicable based on your employer size) to Paid Leave Oregon on all wages earned in Washington and Oregon. We have worked with Washington to make sure both states follow the same rules for contributions so employees don’t have to pay twice. Find more details in our Place of Performance Fact Sheet.
+
+Yes. If you have employed them for more than 90 days in a row, they have the right to return to their original position if it still exists. If it doesn’t, you can return them to a similar position with similar job duties and the same benefits. Those 90 days include both days that the employee worked and days that they did not. When hiring temporary employees, you will need to clearly state the date the job or project ends.
+
+After an employee has filed an application for Paid Leave benefits, we will notify the employer and provide basic information about the employee’s claim. Employers should respond to the notification of leave questionnaire within 5 calendar days to report any errors in the information or other information relevant to the employee’s claim. After that, we will send a letter estimating the potential weekly benefit amount the employee will receive. Finally, we will let the employer know if we approved or denied the employee’s benefits. If we approve their benefits, the employer will also receive notice of the approved dates, length of leave, and leave schedule (consecutive or intermittent). All other information about your employees’ benefits is confidential.
+Consecutive leave means your employee takes leave from the start date to the end date of their leave, without working for you during that time. You might say they are on full-time leave. Intermittent leave means your employee takes days or weeks of leave between the start date and end date of their leave, but may also work for you during this same time.
+
+You can require your employee to share the following details when they let you know about their leave:
+
+- The type of leave they are taking (medical, family, safe)
+- Why they need to take leave (their covered life event)
+- When and for how long they expect to take leave. If they don’t know exactly when or how much leave they will take, they can give you an estimate.
+
+You can’t ask for any other information about their leave.
+
+You should provide the model notice posters to employees. It provides general information about Paid Leave and includes contact information if they have questions that the poster doesn’t answer. The employee should fill out their application for benefits.
+
+Yes, Paid Leave will send you a questionnaire in your Frances Online account when your employee applies for Paid Leave. By checking your Frances Online account regularly, you can help us more quickly process your employees’ applications. You also can let Paid Leave know about potential issues. For example, you can let Paid Leave know that the employee doesn’t work for you, that they didn’t give you the appropriate notice before they took leave, or that they are currently receiving Unemployment Insurance or Workers’ Compensation time loss benefits.
+
+Yes. If you employee have employed them for at least 90 days in a row, you keep their health care benefits the same while they are receiving Paid Leave benefits. You can require your employee to pay their share of their health care premiums while they are receiving Paid Leave benefits. Those 90 days include both days they worked and days they did not.
+
+It depends.
+
+- For employees you have employed for at least 90 days in a row before they received Paid Leave benefits and can’t or won’t pay their portion of their health care premiums:
+
+Can you stop their coverage while they are on leave, and then restart it immediately when they return with the same premiums and coverage?
+
+- If your answer is yes, you can stop their health care coverage while they are receiving Paid Leave benefits.
+- If your answer is no, then you must maintain your employee’s health care benefits while they are receiving Paid Leave benefits.
+
+Note: You may take the employee’s unpaid health care premiums from their wages after they return to work. You can do this until they have paid the total amount of premiums they owe you. But the total amount you take from each check can’t be more than 10% of the employee’s gross pay for each paycheck.
+• For employees you haven’t employed for at least 90 days in a row before they went on leave:
+You don’t have to maintain their health care coverage.
+Those 90 days include both days the employee worked and days they did not.
+
+No. Paid Leave calculates the employee’s weekly benefit amount based on the employee’s average weekly wage during their base year, which is a time frame before their benefits start, compared to all Oregon employees’ average weekly wage. Please see the Employee Guidebook on our website for details on this calculation.
+
+Yes, if you have employed them for at least 90 days in a row before taking Paid Leave Oregon benefits. Paid Leave law protects the jobs of all employees (full-time, seasonal, temporary, or limited duration) after those 90 days. If you would have let the employee go or reassigned them to a different role during their leave, you can still do that. You don’t have to restore a seasonal, temporary, or limited duration employee if their expected term or contract ends during their leave.
+
+### Other employee questions
+
+We encourage employees to review their short- and long-term disability plans. These plans may have restrictions on accessing or receiving Paid Leave benefits while you are receiving disability benefits. Paid Leave is separate and different from short and long-term disability plans.
+
+You must notify your employer about your leave at least 30 days before you start it. In an emergency, you need to tell your employer about your leave within 24 hours of starting your leave. You also must give them written notice within three days of starting your leave. If you can’t provide emergency notice, someone else can notify your employer for you.
+If you don’t notify your employer about your leave on time, we may reduce your first weekly benefit payment by 25%.
+
+No. Paid Leave is not responsible for any cost related to getting required documents.
+
+Your family member can apply to become your authorized agent if you are incapacitated and can't designate someone to act on your behalf for Paid Leave purposes. Authorized agents can apply for benefits for you, give Paid Leave information we need to make a decision on your claim, file an appeal, and appear in an appeals hearing for you. Authorized agents for incapacitated claimants must be a family member. To apply for authorized agent status for an incapacitated claimant, use these instructions and forms. You can learn more by reading our Authorized Agent Fact Sheet and Paid Leave Authorized Representative Checklist. If you have already appointed a power of attorney, that person can also apply for benefits for you. A court-appointed guardian or conservator can also apply for benefits for you.
+Still have questions? Call 833-854-0166.
+Note: Incapacitated means a condition where a person's ability to receive and evaluate information effectively or to communicate decisions is reduced so that the person can't meet the essential requirements for their own physical health or safety. Meeting the essential requirements for physical health and safety means those actions necessary to provide themselves health care, food, shelter, clothing, personal hygiene, and other care without which serious physical injury is likely to occur.
+
+If you designate a representative, you give Paid Leave permission to give them the same information we would give you about your application and benefits. Your designated representative could also appeal benefit decisions for you.
+
+## Still have questions?
+
+###### Common questions
+
+Learn more
+
+###### News and events
+
+Learn more
+
+###### Contact us
+
+Learn more
