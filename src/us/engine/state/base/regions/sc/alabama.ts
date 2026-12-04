@@ -1,6 +1,7 @@
 import type { StateBaseInput } from "../../../../../contracts/stages.ts";
-import { rows } from "../../../../federal/parameters.ts";
-import { calculateFederalPayroll } from "../../../../federal/payroll.ts";
+import type { FederalData } from "../../../../../data/schema.ts";
+import { program as federalProgram, rows, validateWorkerIds } from "../../../../federal/parameters.ts";
+import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import {
   amount,
   byStatus,
@@ -16,6 +17,24 @@ import {
 import type { StateBaseFormula } from "../../types.ts";
 import { medicalDeduction, wageIncome } from "./common.ts";
 import alabamaHousehold from "./data/years/2026/alabama-household.json" with { type: "json" };
+
+/** Schedule A line 6 uses W-2 withholding. The household model has one employer per worker. */
+function withheldFica({ filingUnit, workers }: StateBaseInput, data: FederalData) {
+  validateWorkerIds(filingUnit, workers);
+  const ss = federalProgram(data, "payroll", "us-federal-social-security-v1", filingUnit.filingStatus).params;
+  const medicare = federalProgram(data, "payroll", "us-federal-medicare-v1", filingUnit.filingStatus).params;
+  const wageCap = number(ss, "wage-base-per-worker", "USD/year");
+  const threshold = number(medicare, "employer-additional-withholding-threshold", "USD/year");
+  const ssRate = number(ss, "employee-rate", "fraction");
+  const medicareRate = number(medicare, "employee-rate", "fraction");
+  const additionalRate = number(medicare, "additional-rate", "fraction");
+  const withheld = workers.flatMap(worker => [
+    decimalProduct(Math.min(worker.socialSecurityWages, wageCap), ssRate),
+    decimalProduct(worker.medicareWages, medicareRate),
+    decimalProduct(Math.max(0, decimalSum(worker.medicareWages, -threshold)), additionalRate),
+  ]);
+  return Math.round(decimalSum(...withheld));
+}
 
 function headOfFamilyStatus(input: StateBaseInput) {
   const unit = input.filingUnit;
@@ -115,17 +134,7 @@ export const alabama: StateBaseFormula = ({ input, program, options }) => {
   } else {
     if (!options.federalData)
       throw new CoverageError("federalData", "Federal payroll parameters required for Alabama FICA");
-    const payroll = calculateFederalPayroll({
-      filingUnit: input.filingUnit,
-      workers: input.workers,
-      data: options.federalData,
-    });
-    const fica = Math.round(
-      payroll.reduce((sum, line) => {
-        if (line.status === "missing") throw new CoverageError(line.id, line.reason);
-        return sum + (line.amount ?? 0);
-      }, 0),
-    );
+    const fica = withheldFica(input, options.federalData);
     const gross = input.workers.reduce((sum, worker) => sum + worker.grossAnnualWages, 0);
     const occupational = Math.round(
       (gross *
@@ -142,18 +151,23 @@ export const alabama: StateBaseFormula = ({ input, program, options }) => {
       ) * number(group(limit["post-phaseout-multiplier"], "post-phaseout-multiplier"), status, "multiplier");
     const property = Math.round(Math.min(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax"), cap));
     const medical = medicalDeduction(input, (agi * number(p, "medical-agi-floor", "percent")) / 100);
+    // Earlier collector data accepts gifts already limited for Alabama.
+    const giftFloor = "charitable-agi-floor" in p ? (agi * number(p, "charitable-agi-floor", "percent")) / 100 : 0;
+    const gifts = amount(input.quantities.annualCharitableGifts, "gifts");
+    const charity = Math.round(Math.max(0, decimalSum(gifts, -giftFloor)));
     deduction =
       fica +
       occupational +
       property +
       medical +
       Math.round(amount(input.quantities.annualMortgageInterest, "mortgage")) +
-      Math.round(amount(input.quantities.annualCharitableGifts, "gifts"));
+      charity;
     lines = {
       ficaDeduction: fica,
       occupationalDeduction: occupational,
       propertyDeduction: property,
       medicalDeduction: medical,
+      charityDeduction: charity,
     };
   }
   return [{ ...makeBase(input, { ...income, deduction, exemptions }, lines), filingStatus: status }];
