@@ -21,6 +21,8 @@
     "compare": "node tests/e2e/compare.mjs",
     "preview": "node scripts/preview.mjs",
     "watch:prs": "node --import tsx scripts/watch-prs.ts",
+    "limits": "node scripts/limits.mjs",
+    "wait:limits": "node scripts/wait-limits.mjs",
     "worktree:cleanup": "node scripts/worktree-cleanup.mjs",
     "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run e2e:inventory && npm run e2e",
     "check:us": "npm run lint && npm run typecheck && npm run test:shard -- all us && npm run build && npm run e2e:inventory",

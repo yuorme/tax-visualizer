@@ -2,7 +2,7 @@
 name: reviewer
 description: >-
   Independent review of a finished branch; runs checks and reports findings without editing tracked files.
-  Use when the orchestrator gives a review to Claude; the tier table sets the default.
+  Use when AGENTS.md's usage rule assigns a review to Claude.
 tools: Read, Grep, Glob, Bash, WebFetch
 model: opus
 effort: high
