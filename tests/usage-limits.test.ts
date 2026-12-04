@@ -109,7 +109,7 @@ test("wait exits below the threshold and prints fresh usage at reset plus 60 sec
   `,
   );
   for (const [threshold, args] of [
-    [85, []],
+    [95, []],
     [60, ["60"]],
   ] as const) {
     f.claude(threshold - 0.01);
@@ -136,10 +136,10 @@ test("registered PreToolUse guard enforces its boundaries from any working direc
     }).trim();
   };
   const codex = "fnm exec --using=26 codex exec resume 123";
-  for (const used of [59.99, 60, 84.99, 85, 99.99, 100]) {
+  for (const used of [59.99, 60, 84.99, 85, 94.99, 95, 99.99, 100]) {
     f.claude(used);
     for (const [tool, command, denied] of [
-      ["Agent", undefined, used >= 85],
+      ["Agent", undefined, used >= 95],
       ["Bash", codex, used >= 100],
       ["Bash", "npm run wait:limits", false],
     ] as const) {

@@ -34,11 +34,13 @@ When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash 
 ## Usage limits
 Run `npm run limits` before each dispatch and fix round. Follow Claude's five-hour usage:
 
-- Below 60%, continue normally. Opus reviews also require seven-day usage below 90%.
-- From 60% to below 85%, use Sol `max` under the cross-model rule. Continue Codex dispatches and merges.
-- From 85% to below 100%, handle merges and finished results only. Start one background `npm run wait:limits`.
+- Below 95%, continue normally. Opus reviews also require seven-day usage below 90%.
+- From 95% to below 100%, handle merges and finished results only. Save the handoff and start one background
+  `npm run wait:limits`.
 - At 100% (extra-usage credits), pause all new tasks, including Codex dispatches and fix rounds. Run only the wait.
   Acknowledge notifications in one line and handle them after reset.
+
+Near the top, start only short jobs: a running subagent keeps going into credits.
 
 At 95% or higher Codex weekly usage, hold Codex dispatches and fix rounds. If the Claude wait is idle, start a
 background Bash call that sleeps until the Codex weekly reset plus 60 seconds, then runs `npm run limits`.

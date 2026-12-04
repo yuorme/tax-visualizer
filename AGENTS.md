@@ -92,7 +92,7 @@ compared numerically (6.10 > 6.9). Record the exact ID used.
 | Complex | complicated UI changes | Codex Astra `xhigh` |
 
 **Reviews cross models.** Exclude every model that authored any part of the branch from single, paired and fallback
-reviews. Sol and Astra are distinct models. Consider Opus `high` only below both Claude usage cutoffs (60% five-hour,
+reviews. Sol and Astra are distinct models. Consider Opus `high` only below both Claude usage cutoffs (95% five-hour,
 90% seven-day). From the remaining models, choose Opus `high` first, then Sol `max`, then Astra `high`. Wait if none
 qualifies. Once per milestone, pair Opus and Sol on a Complex head that neither authored while usage permits both.
 Reserve Opus for reviews and outage fallbacks. Effort defaults to `high` and is capped there except where listed above.

@@ -1,7 +1,7 @@
 import { setTimeout as sleep } from "node:timers/promises";
 import { claudeLimits, displayWindow, printLimits } from "./limits.mjs";
 
-const threshold = Number(process.argv[2] ?? 85);
+const threshold = Number(process.argv[2] ?? 95);
 if (!Number.isFinite(threshold) || threshold < 0 || threshold > 100) {
   console.error("Expected a threshold between 0 and 100.");
   process.exitCode = 1;
