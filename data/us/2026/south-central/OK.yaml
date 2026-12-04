@@ -1,0 +1,1672 @@
+jurisdiction: US-OK
+name: Oklahoma
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: ok-base
+        program: ok-resident-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a4
+          sources:
+            - p4-sc-ok-return-2026
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Use the official 2026 software-developer resident instructions pending final filing edition;
+            ordinary resident wage household, no special occupation, tuition, disaster, tribal, foster-care or
+            disability entitlements. Assume no care expenses under #425."
+        params:
+          wage-starting-point: federal-adjusted-gross-income
+          section125-excluded: true
+          traditional401k-excluded: true
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 6350
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-sc-ok-rates-law
+                    - p4-sc-ok-annual
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              head-of-household:
+                status: available
+                value: 9350
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 12700
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 6350
+                unit: USD/year
+                evidence: *a1
+          personal-exemption:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a1
+          dependent-exemption:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a1
+          itemized-election: must-match-federal-election
+          itemized-excluded-taxes:
+            - state-local-income
+            - state-local-sales
+          itemized-cap:
+            status: available
+            value: 17000
+            unit: USD/year
+            evidence: &a2
+              sources:
+                - p4-sc-ok-return-2026
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Official 2026 software-developer packet retained as a draft filing edition; amounts are flagged
+                estimated pending the final resident packet.
+          uncapped-itemized:
+            - qualified-charitable
+            - eligible-medical
+  schedule:
+    status: available
+    programs:
+      - id: ok-schedule-single
+        program: us-marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - married-filing-separately
+        evidence:
+          sources:
+            - p4-sc-ok-rates-law
+            - p4-sc-ok-return-2026
+            - p414-ok-511-tax-worksheet
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Enacted brackets retained. From $95,000 the final Form 511 worksheet adds 4.5% to $4,060. Below
+            $95,000, evaluate the statutory brackets at the $50-band midpoint, which matches the final table rows checked."
+        params:
+          top-rate-percent:
+            status: available
+            value: 4.5
+            unit: percent
+            evidence: *a1
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 3750
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 2.5
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 4900
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 3.5
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 7200
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 4.5
+                  unit: percent
+                  evidence: *a1
+            # Final Form 511 worksheet for $95,000 or more: $4,060 plus 4.5% over $95,000. The engine takes the
+            # lower bracket at its inclusive upper bound, so this row starts $1 earlier with its base reduced by
+            # 4.5% of $1 ($4,060 - $0.045). Every income of $95,000 or more gets the worksheet amount exactly;
+            # incomes below $95,000 use the table midpoint and never reach this row.
+            - fields:
+                from:
+                  status: available
+                  value: 94999
+                  unit: USD/year
+                  evidence: &ok-worksheet
+                    sources:
+                      - p414-ok-511-tax-worksheet
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: Final 2026 Form 511 high-income worksheet base moved back $1 at the 4.5% rate so the
+                      engine's inclusive bracket lookup reproduces the published worksheet from $95,000.
+                rate:
+                  status: available
+                  value: 4.5
+                  unit: percent
+                  evidence: *ok-worksheet
+                base-tax:
+                  status: available
+                  value: 4059.955
+                  unit: USD/year
+                  evidence: *ok-worksheet
+          tax-table-ceiling:
+            status: available
+            value: 95000
+            unit: USD/year
+            evidence: *a2
+          table-band-width:
+            status: available
+            value: 50
+            unit: USD/year
+            evidence: *a2
+          table-method: below $95,000 evaluate statutory brackets at $50-band midpoint, estimated pending final annual
+            table; at or above the ceiling use the final Form 511 worksheet base plus 4.5% of the excess
+          rounding: nearest-whole-dollar
+      - id: ok-schedule-joint
+        program: us-marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - head-of-household
+          - married-filing-jointly
+        evidence:
+          sources:
+            - p4-sc-ok-rates-law
+            - p4-sc-ok-return-2026
+            - p414-ok-511-tax-worksheet
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Enacted brackets retained. From $95,000 the final Form 511 worksheet adds 4.5% to $3,845, $0.50
+            below the statutory amount. Below $95,000, evaluate the statutory brackets at the $50-band midpoint, which
+            matches the final table rows checked."
+        params:
+          top-rate-percent:
+            status: available
+            value: 4.5
+            unit: percent
+            evidence: *a1
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 7500
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 2.5
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 9800
+                  unit: USD/year
+                  evidence: &a3
+                    sources:
+                      - p4-sc-ok-rates-law
+                      - p4-sc-ok-annual
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 3.5
+                  unit: percent
+                  evidence: *a3
+            - fields:
+                from:
+                  status: available
+                  value: 14400
+                  unit: USD/year
+                  evidence: *a3
+                rate:
+                  status: available
+                  value: 4.5
+                  unit: percent
+                  evidence: *a3
+            # Final Form 511 worksheet: $3,845 plus 4.5% over $95,000, one row back as in the single schedule.
+            - fields:
+                from:
+                  status: available
+                  value: 94999
+                  unit: USD/year
+                  evidence: *ok-worksheet
+                rate:
+                  status: available
+                  value: 4.5
+                  unit: percent
+                  evidence: *ok-worksheet
+                base-tax:
+                  status: available
+                  value: 3844.955
+                  unit: USD/year
+                  evidence: *ok-worksheet
+          tax-table-ceiling:
+            status: available
+            value: 95000
+            unit: USD/year
+            evidence: *a2
+          table-band-width:
+            status: available
+            value: 50
+            unit: USD/year
+            evidence: *a2
+          table-method: below $95,000 evaluate statutory brackets at $50-band midpoint, estimated pending final annual
+            table; at or above the ceiling use the final Form 511 worksheet base plus 4.5% of the excess
+          rounding: nearest-whole-dollar; from $95,000 the final Form 511 worksheet starts at $3,845, not the
+            statutory $3,845.50
+  credits:
+    status: available
+    programs:
+      - id: ok-child-credit
+        program: ok-federal-child-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a4
+        params:
+          federal-agi-maximum:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a2
+          federal-child-credit-percent:
+            status: available
+            value: 5
+            unit: percent
+            evidence: *a2
+          federal-credit-lines:
+            - child-tax-credit
+            - additional-child-tax-credit
+          refundable: false
+          dependent-care-unused: true
+          unused-dependent-care-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence: *a2
+      - id: ok-eitc
+        program: ok-frozen-federal-eitc
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a5
+          sources:
+            - p4-sc-ok-return-2026
+            - p4-sc-eitc-2020
+          vintage: 2020; 2026
+          basis: derived
+          estimated: true
+          derivation: Oklahoma law freezes federal EITC eligibility and amounts at tax year 2020; these are enacted
+            frozen parameters, not inflation projections. Rates implement IRC 32 statutory calculation.
+            Formula dollars approximate the IRS 2020 $50-band table; do not substitute the 2026 federal EITC.
+        params:
+          federal-percent:
+            status: available
+            value: 5
+            unit: percent
+            evidence: *a2
+          refundable: true
+          frozen-federal-year:
+            status: available
+            value: 2020
+            unit: count
+            evidence: *a5
+          childless-minimum-age:
+            status: available
+            value: 25
+            unit: count
+            evidence: *a5
+          childless-maximum-age:
+            status: available
+            value: 64
+            unit: count
+            evidence: *a5
+          investment-income-maximum:
+            status: available
+            value: 3650
+            unit: USD/year
+            evidence: *a5
+          rows:
+            - fields:
+                children:
+                  status: available
+                  value: 0
+                  unit: count
+                  evidence: *a5
+                phase-in-rate:
+                  status: available
+                  value: 7.65
+                  unit: percent
+                  evidence: *a5
+                maximum:
+                  status: available
+                  value: 538
+                  unit: USD/year
+                  evidence: *a5
+                phase-out-start:
+                  status: available
+                  value: 8790
+                  unit: USD/year
+                  evidence: *a5
+                joint-phase-out-start:
+                  status: available
+                  value: 14680
+                  unit: USD/year
+                  evidence: *a5
+                phase-out-rate:
+                  status: available
+                  value: 7.65
+                  unit: percent
+                  evidence: *a5
+            - fields:
+                children:
+                  status: available
+                  value: 1
+                  unit: count
+                  evidence: *a5
+                phase-in-rate:
+                  status: available
+                  value: 34
+                  unit: percent
+                  evidence: *a5
+                maximum:
+                  status: available
+                  value: 3584
+                  unit: USD/year
+                  evidence: *a5
+                phase-out-start:
+                  status: available
+                  value: 19330
+                  unit: USD/year
+                  evidence: *a5
+                joint-phase-out-start:
+                  status: available
+                  value: 25220
+                  unit: USD/year
+                  evidence: *a5
+                phase-out-rate:
+                  status: available
+                  value: 15.98
+                  unit: percent
+                  evidence: *a5
+            - fields:
+                children:
+                  status: available
+                  value: 2
+                  unit: count
+                  evidence: *a5
+                phase-in-rate:
+                  status: available
+                  value: 40
+                  unit: percent
+                  evidence: *a5
+                maximum:
+                  status: available
+                  value: 5920
+                  unit: USD/year
+                  evidence: *a5
+                phase-out-start:
+                  status: available
+                  value: 19330
+                  unit: USD/year
+                  evidence: &a6
+                    sources:
+                      - p4-sc-ok-return-2026
+                      - p4-sc-eitc-2020
+                    vintage: 2020; 2026
+                    basis: derived
+                    estimated: true
+                    derivation: Oklahoma law freezes federal EITC eligibility and amounts at tax year 2020; these are enacted
+                      frozen parameters, not inflation projections. Rates implement IRC 32 statutory
+                      calculation. Formula dollars approximate the IRS 2020 $50-band table; do not substitute
+                      the 2026 federal EITC.
+                joint-phase-out-start:
+                  status: available
+                  value: 25220
+                  unit: USD/year
+                  evidence: *a6
+                phase-out-rate:
+                  status: available
+                  value: 21.06
+                  unit: percent
+                  evidence: *a6
+            - fields:
+                children:
+                  status: available
+                  value: 3
+                  unit: count
+                  evidence: *a6
+                phase-in-rate:
+                  status: available
+                  value: 45
+                  unit: percent
+                  evidence: *a6
+                maximum:
+                  status: available
+                  value: 6660
+                  unit: USD/year
+                  evidence: *a6
+                phase-out-start:
+                  status: available
+                  value: 19330
+                  unit: USD/year
+                  evidence: *a6
+                joint-phase-out-start:
+                  status: available
+                  value: 25220
+                  unit: USD/year
+                  evidence: *a6
+                phase-out-rate:
+                  status: available
+                  value: 21.06
+                  unit: percent
+                  evidence: *a6
+          married-filing-separately-eligible: false
+          phase-out-base: greater-of-federal-agi-and-earned-income
+      - id: ok-sales-relief
+        program: ok-sales-tax-relief
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence:
+          sources:
+            - p4-sc-ok-sales-relief
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Assume no TANF, incarceration, non-filing-unit household income or disability. Household income
+            excludes federally deferred traditional 401(k)/IRA contributions (Form538-S page3); uses received
+            wages after those deferrals plus current federal and Oklahoma EITC as a conservative proxy for
+            EITC received during the claim year; prior-year receipt information is absent. Apply the
+            $20,000/$50,000 limits to that proxy.
+        params:
+          amount-per-exemption:
+            status: available
+            value: 40
+            unit: USD/year
+            evidence: *a2
+          gross-household-income-maximum:
+            status: available
+            value: 20000
+            unit: USD/year
+            evidence: *a2
+          gross-household-income-with-dependent-maximum:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a2
+          refundable: true
+          income-definition: gross-wages-minus-federally-deferred-traditional401k-and-IRA-plus-current-federal-and-oklahoma-eitc-proxy
+          traditional401k-excluded: true
+          traditional-ira-excluded: true
+          assume-no-tanf: true
+          assume-no-incarceration: true
+      - id: ok-unused-dependent-care
+        program: unmodelled-dependent-care
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a7
+          sources:
+            - p4-sc-ok-return-2026
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official developer-edition 2026 resident packet is draft; carry its fixed statutory credit
+            parameters pending final filing instructions. Not yet modelled at launch; assume no qualifying
+            entitlement.
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          federal-credit-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence: *a7
+          federal-agi-maximum:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a7
+          refundable: false
+          interaction: Use GREATER OF care branch or active 5% federal child-tax-credit branch, never add both.
+      - id: ok-unused-homeschool
+        program: unmodelled-homeschool
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          maximum-per-student:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a7
+          refundable: true
+          qualified-expense-required: true
+          form: 591-D
+      - id: ok-unused-other-state-tax
+        program: unmodelled-other-state-tax
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          refundable: false
+          calculation: Form511-TX qualifying same-income tax; cannot claim in both states
+      - id: ok-unused-private-school-parental-choice
+        program: unmodelled-private-school-parental-choice
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a8
+          sources:
+            - p4-sc-ok-parental-choice
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          income-thresholds:
+            - status: available
+              value: 75000
+              unit: USD/year
+              evidence: *a8
+            - status: available
+              value: 150000
+              unit: USD/year
+              evidence: *a8
+            - status: available
+              value: 225000
+              unit: USD/year
+              evidence: *a8
+            - status: available
+              value: 250000
+              unit: USD/year
+              evidence: *a8
+          maximum-amounts:
+            - status: available
+              value: 7500
+              unit: USD/year
+              evidence: *a8
+            - status: available
+              value: 7000
+              unit: USD/year
+              evidence: *a8
+            - status: available
+              value: 6500
+              unit: USD/year
+              evidence: *a8
+            - status: available
+              value: 6000
+              unit: USD/year
+              evidence: *a8
+            - status: available
+              value: 5000
+              unit: USD/year
+              evidence: *a8
+          income-year-lag:
+            status: available
+            value: 2
+            unit: count
+            evidence: *a8
+          actual-tuition-limit: true
+          refundable: true
+          approved-school-and-application-required: true
+          benefit-period: school-year; do not conflate with calendar-year wage-tax credit
+      - id: ok-unused-adoption-expenses
+        program: unmodelled-adoption-expenses
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a9
+          sources:
+            - p4-sc-ok-adoption-law
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry fixed statutory credit parameters in the official 2025 resident instructions into 2026; no
+            indexing applies. Not yet modelled at launch: assume no qualifying expenses, donations,
+            certificate, disability, special occupation or cross-state income."
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          expense-percent:
+            status: available
+            value: 10
+            unit: percent
+            evidence: *a9
+          single-maximum:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a9
+          joint-maximum:
+            status: available
+            value: 4000
+            unit: USD/year
+            evidence: *a9
+          qualifying-unreimbursed-expenses-required: true
+          eligibility: resident taxpayer; minor adopted or proposed adoption not resulting in decree; rule710:50-15-118
+      - id: ok-unused-family-caregiver
+        program: unmodelled-family-caregiver
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a9
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          expense-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a9
+          ordinary-maximum:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a9
+          veteran-or-dementia-maximum:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: *a9
+          state-annual-cap:
+            status: available
+            value: 1500000
+            unit: USD/year
+            evidence: *a9
+          refundable: false
+          multiple-caregivers-share-maximum-equally: true
+          form: "592"
+          allocation: Published OTC annual percentage reduction applies; no credit awarded without certified eligible
+            family member/expense and annual allocation.
+      - id: ok-unused-certified-credit-inventory
+        program: unmodelled-certified-credit-inventory
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          entitlements:
+            - private-school-parental-choice
+            - adoption-expense-credit
+            - scholarship/equal-opportunity-education
+            - zero-emission-electricity
+            - 511-CR certified business/investment/pass-through credits
+          amount: Individual approval/certificate and qualifying expenditure required; not inferred from general
+            household facts.
+  federalSubtraction:
+    status: inapplicable
+    reason: 68 OS 2355 forbids a federal-income-tax deduction.
+    evidence: *a3
+employeePayroll:
+  status: available
+  programs:
+    - id: ok-employee-payroll-zero
+      program: verified-zero
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a10
+        sources:
+          - p4-sc-ui-inventory
+          - p4-sc-leave-inventory
+        vintage: 2023; 2026
+        basis: derived
+        estimated: true
+        derivation: DOL 2023 identifies employee UI contributions only in AK NJ PA, carried forward; CRS September
+          2026 identifies no mandatory SDI/PFML program in Oklahoma. Ordinary private-sector employment has no
+          identified employee transit/long-term-care levy; employer contributions and voluntary insurance
+          excluded.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a10
+        reason: No mandatory employee payroll program for the launch common case.
+housingCredits:
+  status: available
+  programs:
+    - id: ok-unused-property-tax-relief
+      program: unmodelled-property-tax-relief
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: *a7
+      params:
+        not-yet-modelled: true
+        unused: true
+        launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+        maximum:
+          status: available
+          value: 200
+          unit: USD/year
+          evidence: *a7
+        household-income-maximum:
+          status: available
+          value: 12000
+          unit: USD/year
+          evidence: *a7
+        minimum-age:
+          status: available
+          value: 65
+          unit: count
+          evidence: *a7
+        disabled-alternative: true
+        refundable: true
+        calculation: taxes above 1% household income, capped; Form538-H
+    - id: ok-unused-natural-disaster
+      program: unmodelled-natural-disaster
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: *a7
+      params:
+        not-yet-modelled: true
+        unused: true
+        launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+        refundable: true
+        calculation: property tax paid minus prior-year property tax; qualifying primary residence damaged/destroyed
+          in presidential disaster; Form576
+        rebuild-months:
+          status: available
+          value: 36
+          unit: count
+          evidence: *a7
+localIncome:
+  status: available
+  countyEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: &a11
+      sources:
+        - p4-sc-ok-return-2026
+        - p4-sc-ok-annual
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Conservative zero county/city wage-tax estimate from the OTC statewide tax inventory and resident
+        return; no local wage levy identified. This inventory inference is not a statutory prohibition claim.
+  cityEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a11
+  basicEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a11
+sales:
+  stateRate:
+    status: available
+    value: 4.5
+    unit: percent
+    evidence:
+      sources:
+        - p4-sc-ok-sales
+      vintage: "2026"
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 4.56
+    unit: percent
+    evidence:
+      sources:
+        - p4-sc-sales-2026
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January 1 population-weighted local sales tax component; use its published
+        estimate, not a statutory local rate.
+  combinedRate:
+    status: available
+    value: 9.06
+    unit: percent
+    evidence:
+      sources:
+        - p4-sc-sales-2026
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January 1 published combined default incorporates its population-weighted local
+        estimate.
+  spending:
+    method: irs-state-cell
+    evidence: &a12
+      sources:
+        - p4-sc-irs-2025
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.045. No current combined-rate substitution.
+    incomeUnit: USD/year
+    familySizeUnit: count
+    valueUnit: USD/year
+    rows:
+      - incomeFrom: 0
+        incomeThrough: 19999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 318
+      - incomeFrom: 0
+        incomeThrough: 19999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 381
+      - incomeFrom: 0
+        incomeThrough: 19999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 425
+      - incomeFrom: 0
+        incomeThrough: 19999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 459
+      - incomeFrom: 0
+        incomeThrough: 19999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 488
+      - incomeFrom: 0
+        incomeThrough: 19999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 531
+      - incomeFrom: 20000
+        incomeThrough: 29999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 432
+      - incomeFrom: 20000
+        incomeThrough: 29999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 517
+      - incomeFrom: 20000
+        incomeThrough: 29999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 577
+      - incomeFrom: 20000
+        incomeThrough: 29999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 624
+      - incomeFrom: 20000
+        incomeThrough: 29999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 663
+      - incomeFrom: 20000
+        incomeThrough: 29999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 720
+      - incomeFrom: 30000
+        incomeThrough: 39999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 487
+      - incomeFrom: 30000
+        incomeThrough: 39999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 584
+      - incomeFrom: 30000
+        incomeThrough: 39999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 651
+      - incomeFrom: 30000
+        incomeThrough: 39999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 704
+      - incomeFrom: 30000
+        incomeThrough: 39999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 748
+      - incomeFrom: 30000
+        incomeThrough: 39999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 812
+      - incomeFrom: 40000
+        incomeThrough: 49999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 534
+      - incomeFrom: 40000
+        incomeThrough: 49999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 639
+      - incomeFrom: 40000
+        incomeThrough: 49999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 712
+      - incomeFrom: 40000
+        incomeThrough: 49999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 770
+      - incomeFrom: 40000
+        incomeThrough: 49999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 819
+      - incomeFrom: 40000
+        incomeThrough: 49999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 889
+      - incomeFrom: 50000
+        incomeThrough: 59999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 574
+      - incomeFrom: 50000
+        incomeThrough: 59999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 687
+      - incomeFrom: 50000
+        incomeThrough: 59999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 766
+      - incomeFrom: 50000
+        incomeThrough: 59999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 828
+      - incomeFrom: 50000
+        incomeThrough: 59999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 880
+      - incomeFrom: 50000
+        incomeThrough: 59999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 955
+      - incomeFrom: 60000
+        incomeThrough: 69999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 609
+      - incomeFrom: 60000
+        incomeThrough: 69999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 729
+      - incomeFrom: 60000
+        incomeThrough: 69999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 812
+      - incomeFrom: 60000
+        incomeThrough: 69999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 878
+      - incomeFrom: 60000
+        incomeThrough: 69999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 934
+      - incomeFrom: 60000
+        incomeThrough: 69999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1014
+      - incomeFrom: 70000
+        incomeThrough: 79999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 642
+      - incomeFrom: 70000
+        incomeThrough: 79999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 768
+      - incomeFrom: 70000
+        incomeThrough: 79999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 855
+      - incomeFrom: 70000
+        incomeThrough: 79999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 924
+      - incomeFrom: 70000
+        incomeThrough: 79999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 983
+      - incomeFrom: 70000
+        incomeThrough: 79999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1066
+      - incomeFrom: 80000
+        incomeThrough: 89999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 671
+      - incomeFrom: 80000
+        incomeThrough: 89999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 802
+      - incomeFrom: 80000
+        incomeThrough: 89999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 894
+      - incomeFrom: 80000
+        incomeThrough: 89999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 966
+      - incomeFrom: 80000
+        incomeThrough: 89999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1028
+      - incomeFrom: 80000
+        incomeThrough: 89999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1114
+      - incomeFrom: 90000
+        incomeThrough: 99999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 699
+      - incomeFrom: 90000
+        incomeThrough: 99999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 835
+      - incomeFrom: 90000
+        incomeThrough: 99999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 929
+      - incomeFrom: 90000
+        incomeThrough: 99999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1005
+      - incomeFrom: 90000
+        incomeThrough: 99999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1068
+      - incomeFrom: 90000
+        incomeThrough: 99999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1159
+      - incomeFrom: 100000
+        incomeThrough: 119999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 734
+      - incomeFrom: 100000
+        incomeThrough: 119999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 877
+      - incomeFrom: 100000
+        incomeThrough: 119999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 977
+      - incomeFrom: 100000
+        incomeThrough: 119999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1056
+      - incomeFrom: 100000
+        incomeThrough: 119999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1123
+      - incomeFrom: 100000
+        incomeThrough: 119999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1218
+      - incomeFrom: 120000
+        incomeThrough: 139999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 780
+      - incomeFrom: 120000
+        incomeThrough: 139999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 931
+      - incomeFrom: 120000
+        incomeThrough: 139999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1037
+      - incomeFrom: 120000
+        incomeThrough: 139999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1121
+      - incomeFrom: 120000
+        incomeThrough: 139999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1192
+      - incomeFrom: 120000
+        incomeThrough: 139999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1293
+      - incomeFrom: 140000
+        incomeThrough: 159999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 822
+      - incomeFrom: 140000
+        incomeThrough: 159999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 981
+      - incomeFrom: 140000
+        incomeThrough: 159999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1092
+      - incomeFrom: 140000
+        incomeThrough: 159999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1180
+      - incomeFrom: 140000
+        incomeThrough: 159999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1255
+      - incomeFrom: 140000
+        incomeThrough: 159999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1361
+      - incomeFrom: 160000
+        incomeThrough: 179999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 859
+      - incomeFrom: 160000
+        incomeThrough: 179999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1026
+      - incomeFrom: 160000
+        incomeThrough: 179999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1142
+      - incomeFrom: 160000
+        incomeThrough: 179999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1234
+      - incomeFrom: 160000
+        incomeThrough: 179999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1312
+      - incomeFrom: 160000
+        incomeThrough: 179999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1423
+      - incomeFrom: 180000
+        incomeThrough: 199999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 894
+      - incomeFrom: 180000
+        incomeThrough: 199999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1067
+      - incomeFrom: 180000
+        incomeThrough: 199999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1188
+      - incomeFrom: 180000
+        incomeThrough: 199999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1285
+      - incomeFrom: 180000
+        incomeThrough: 199999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1365
+      - incomeFrom: 180000
+        incomeThrough: 199999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1481
+      - incomeFrom: 200000
+        incomeThrough: 224999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 930
+      - incomeFrom: 200000
+        incomeThrough: 224999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1110
+      - incomeFrom: 200000
+        incomeThrough: 224999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1236
+      - incomeFrom: 200000
+        incomeThrough: 224999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1335
+      - incomeFrom: 200000
+        incomeThrough: 224999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1420
+      - incomeFrom: 200000
+        incomeThrough: 224999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1540
+      - incomeFrom: 225000
+        incomeThrough: 249999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 968
+      - incomeFrom: 225000
+        incomeThrough: 249999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1156
+      - incomeFrom: 225000
+        incomeThrough: 249999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1287
+      - incomeFrom: 225000
+        incomeThrough: 249999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1390
+      - incomeFrom: 225000
+        incomeThrough: 249999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1478
+      - incomeFrom: 225000
+        incomeThrough: 249999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1602
+      - incomeFrom: 250000
+        incomeThrough: 274999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 1003
+      - incomeFrom: 250000
+        incomeThrough: 274999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1198
+      - incomeFrom: 250000
+        incomeThrough: 274999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1333
+      - incomeFrom: 250000
+        incomeThrough: 274999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1441
+      - incomeFrom: 250000
+        incomeThrough: 274999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1531
+      - incomeFrom: 250000
+        incomeThrough: 274999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1660
+      - incomeFrom: 275000
+        incomeThrough: 299999
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 1037
+      - incomeFrom: 275000
+        incomeThrough: 299999
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1238
+      - incomeFrom: 275000
+        incomeThrough: 299999
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1377
+      - incomeFrom: 275000
+        incomeThrough: 299999
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1489
+      - incomeFrom: 275000
+        incomeThrough: 299999
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1582
+      - incomeFrom: 275000
+        incomeThrough: 299999
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 1715
+      - incomeFrom: 300000
+        incomeThrough: null
+        familySizeFrom: 1
+        familySizeThrough: 1
+        value: 1229
+      - incomeFrom: 300000
+        incomeThrough: null
+        familySizeFrom: 2
+        familySizeThrough: 2
+        value: 1465
+      - incomeFrom: 300000
+        incomeThrough: null
+        familySizeFrom: 3
+        familySizeThrough: 3
+        value: 1630
+      - incomeFrom: 300000
+        incomeThrough: null
+        familySizeFrom: 4
+        familySizeThrough: 4
+        value: 1761
+      - incomeFrom: 300000
+        incomeThrough: null
+        familySizeFrom: 5
+        familySizeThrough: 5
+        value: 1871
+      - incomeFrom: 300000
+        incomeThrough: null
+        familySizeFrom: 6
+        familySizeThrough: null
+        value: 2028
+    headingRate:
+      status: available
+      value: 0.045
+      unit: fraction
+      evidence: *a12
+housing:
+  medianOwnerValue:
+    status: available
+    value: 234000
+    unit: USD
+    evidence: &a13
+      sources:
+        - p4-sc-acs-housing
+      vintage: "2025"
+      basis: survey-proxy
+      estimated: true
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+  ownerEffectiveRate:
+    status: available
+    value: 0.007932657351659454
+    unit: fraction
+    evidence:
+      sources:
+        - p4-sc-acs-housing
+      vintage: "2025"
+      basis: derived
+      estimated: true
+      derivation: B25090_001E / B25082_001E = 2355520400 / 296939637700; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+  aggregateOwnerTaxes:
+    status: available
+    value: 2355520400
+    unit: USD/year
+    evidence: *a13
+  aggregateOwnerValue:
+    status: available
+    value: 296939637700
+    unit: USD
+    evidence: *a13
+  monthlyGrossRent:
+    status: available
+    value: 1107
+    unit: USD/month
+    evidence: *a13
+driving:
+  milesPerDriver:
+    status: available
+    value: 15681.570783668603
+    unit: miles/driver/year
+    evidence:
+      sources:
+        - p4-sc-fhwa-drivers
+        - p4-sc-fhwa-vm2
+        - p4-sc-fhwa-vm4
+      vintage: "2024"
+      basis: derived
+      estimated: true
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 40222429300 miles/year. Divide 40222429300 by 2564949
+        licensed drivers, without rounding."
+  lightDutyMiles:
+    status: available
+    value: 40222429300
+    unit: miles/year
+    evidence:
+      sources:
+        - p4-sc-fhwa-drivers
+        - p4-sc-fhwa-vm2
+        - p4-sc-fhwa-vm4
+      vintage: "2024"
+      basis: derived
+      estimated: true
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 40222429300 miles/year."
+  licensedDrivers:
+    status: available
+    value: 2564949
+    unit: count
+    evidence:
+      sources:
+        - p4-sc-fhwa-drivers
+      vintage: "2024"
+      basis: survey-proxy
+      estimated: true
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        rate:
+          status: available
+          value: 0.2
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-sc-ok-other-taxes
+              - p4-sc-eia-fuel-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 19 cents gasoline excise + 1 cent petroleum storage release fee = 20 cents per gallon; January and
+              July EIA agree. No general sales tax included.

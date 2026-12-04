@@ -1,0 +1,77 @@
+Title: Occupational Tax
+URL: https://www.jeffersontownky.com/383/Occupational-Tax
+Fetched: 2026-12-02
+SHA-256 of the original: 0bd15d463d4d2605a86c13c137e8d5e07ca5b658c9d0c8daf2ba5cf577b1f2e9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip to Main Content
+
+Create a Website Account - Manage notification subscriptions, save form progress and more.
+
+- Website Sign In
+
+[image: Home Page]
+
+[image: Search]
+
+- Home
+- Departments
+- Revenue / Tax Department
+- Occupational Tax
+
+# Occupational Tax
+
+## Payroll Withholding Tax
+
+The city occupational withholding tax is a payroll withholding tax on an employee’s gross wage for any work performed in Jeffersontown. Employers are responsible for withholding the occupational tax, filing quarterly tax returns, and timely remittance of tax to the Jeffersontown Revenue Department.
+
+## Tax Rate
+
+1% of gross wage. No exemptions. No minimum or maximum amount.
+
+## Tax Reporting and Payment Due Dates
+
+Jeffersontown Revenue Department mails quarterly city withholding tax returns to business approximately 30 days before they are due. Blank quarterly tax return forms are also available on our website.
+
+City withholding tax returns and payment are due each April 30th, July 31st, October 31st and January 31st for the preceding tax period.
+
+### Resources - These forms are necessary to ensure timely processing.
+
+- Quarterly Occupational Withholding Tax Return
+- Annual Reconciliation Return
+- Form A - Quarterly Tax Refund Application
+- Form B - Annual Tax Refund Application (Note: Form updated October 19, 2026. Forms prior to the date will no longer be accepted.)
+
+### FAQs
+
+- Where can I obtain a copy of Jeffersontown’s tax return forms?
+- What are the details of Jeffersontown’s Occupational Withholding Tax?
+- Does Jeffersontown have a different tax rate for employees that live in and outside of Jeffersontown or Louisville Metro (a/k/a Jefferson County)?
+
+/FAQ.aspx
+
+- Facilities
+
+- Real Estate Tax
+
+- Waste and Recycling Collection Schedule
+
+- Senior Citizens
+
+/QuickLinks.aspx
+
+10416 Watterson Trail
+
+Jeffersontown, KY 40299
+
+Phone: 502-267-8333
+
+Employee Email
+
+Government Websites by CivicPlus®
+
+## Loading
+
+Loading
+[]

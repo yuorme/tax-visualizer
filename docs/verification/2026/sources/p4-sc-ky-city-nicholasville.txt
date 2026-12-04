@@ -1,0 +1,218 @@
+Title: p4-sc-ky-city-nicholasville
+URL: https://web.sos.ky.gov/occupationaltaxes/128-362.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: b7706ce2eae8c3b3adce3612a9cc3dd49154c439c6dbb317996e34a8e6690b63
+Publication date modified: 2012-12-10
+PDF pages: all 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+
+
+--- PDF page 2 of 4 ---
+
+
+
+--- PDF page 3 of 4 ---
+
+
+
+--- PDF page 4 of 4 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+JESSAMINE COUNTY/CITY OF NICHOLASVILLE
+NET PROFIT LICENSE FEE RETURN
+FORM JCOT 2
+THIS RETURN IS DUE ON OR BEFORE APRIL 15th FOR THE CALENDAR YEAR OR WITHIN 105 DAYS OF THE FISCAL YEAR END
+Check if on federal extension (Attach Copy)
+Name and Address of Business
+(Please correct any error in ownership, name or address)
+Account No.
+CALENDAR/FISCAL YEAR END
+Month
+Day
+Year
+For Office Use Only
+Received
+Make Checks Payable to:
+Check No.
+Check No.
+City Tax: City of Nicholasville
+Co. Tax: Jessamine Co Fiscal Ct
+Amount
+Amount
+Federal I.D. or Social Security Number
+City
+County
+- Final Return (check only to close account)
+Mail with this return to:
+Occupational Tax Office
+105 Court Row
+Nicholasville, Kentucky 40356
+Ph: (859) 885-3206
+Fax: (859) 887-0900
+• Amended Retur
+All questions must be completed:
+A. Principal Business Activity
+B. Business Phone
+C. Business Site Address
+D. Did you have employees in Jessamine Co. • Yes • No
+City of Nicholasville? Yes No
+- Have federal authorities changed the Net Income as originall
+eported for any prior year? • Yes • N
+*If yes, attach schedule of changes for each year.
+F. If organization was discontinued:
+Date
+New owner name and address
+by • Dissolution • Sale
+ndividual for services rendered in Jessamine Co.? Yes No
+City of Nicholasville Yes No (other than an employee)
+If yes, you are required to file Form 1099.
+SECTION 1: CALCULATION OF LICENSE FEE LIABILITY
+City of Nicholas ville
+• No activity this year
+Jessamine County
+• No activity this year
+1. Net Business Income per worksheet (See reverse side)
+2. Business Allocation Percentage (See Section 2)
+3. Taxable Net Profit (Line 1 multiplied by Line 2)
+4. License Fee Due at 1% (Line 3 multiplied by 1%)
+5. Estimated Payments/Credits
+6. Subtotal (Line 4 minus Line 5)
+7. Penalty: late pay and/or filing (5% per month or
+portion thereof not to exceed 25%; $25.00 minimum)
+8. Interest (12% per annum for late payment and/or filing)
+9. Total Due
+10. If overpaid, please indicate Account Credit or Refund
+4
+100
+10
+9
+10
+SECTION 2: BUSINESS ALLOCATION PERCENTAGE: Licensees whose business operations were not conducted entirely in the City of Nicholasville or
+Jessamine County outside the City of Nicholasville must complete this part, regardless of profit or loss. Percentages should be carried out four (4) places.
+ColD: A + C= D
+Col A: Nicholasville
+Col B: Jessamine
+Col C: Total Everywhere
+City of Nicholasville %
+Col E: B +C = E
+Jessamine County %
+GROSS RECEIPTS
+from sales made and/or
+services rendered
+WAGES, SALARIES
+and ounca
+compensation paid to
+employees
+I certify that the statements made herein and in any supporting schedules are true, correct and complete to the
+best of my knowledge.
+Signed
+Title
+Date
+SECTION 3: WORKSHEET
+Please complete the column that relates to your form of business
+1. Non-employee compensation per federal Form 1099 reported
+as "other income" on federal Form 1040 (attach Form 1040
+and 1099)
+2. Net profit or (loss) per Schedule C, C-EZ, E or F of federal
+Form 1040 (attach Form 1040 and applicable Schedule(s))
+3. Gain or (loss) on the sake of property used in a trade or
+business per federal Form 1040 (attach Form 4797 and/or
+Schedule D)
+4. Ordinary income or (loss) per federal Form 1065
+(attach form 1065)
+5. Taxable income or (loss) per federal Form 1120 or 1120 A
+(attach Form 1120 or 1120 A)
+6. Ordinary income or (loss) per federal Form 1120S
+(attach Form 1120S)
+7. Other additions from Schedule K of federal Form 1065
+1120S (see instructions) (attach Schedule K)
+8. Other business income (attach schedule)
+9. Total business income (add Lines 1 through 8)
+10. Other allowable subtractions from Schedule K of federal
+Form 1065 or 1120S (see instructions) (attach Schedule K)
+11. Net business income (Line 9 less Line 10)
+HEMS NOT DEDUCTIBLE
+12. State and local license fees or taxes based on income
+13. Net operating loss deduction
+14. Partners' salaries (attach schedules)
+15. Expenses associated with income not subject to the license
+Fee (attach schedule)
+16. Other (attach full explanation and schedule)
+17. Total items not deductible (Add Lines 12 through 16)
+ITEMS NOT SUBJECT
+18. Interest income from U.S. obligations
+19. IRC Section 78 dividends and IRS Section 951 dividends
+20. Kentucky alcoholic beverages net (attach schedule)
+21. Other (attach full explanation and schedule)
+22. Total items not subject (add Lines 18 through 22)
+23. Adjusted net business income (Line 11 plus Line 17
+less Line 22) Enter in Section 1, Line 1
+Individual
+Partnership
+N/A
+NA
+NA
+Corporation
+and S-Corp
+N/A
+N/A
+NA
+NA
+Other
+NA
+N/A
+N/A
+NA
+NA
+NA
+N/A
+NA
+NA
+N/A
+N/A
+NA
+Account #:
+NICHSOLASVILLE
+OCCUPATIONAL LICENSE TAX WITHHOLDING RETURN
+Quarter ending:
+Due on or before:
+1. Gross Wages and Compensation Paid
+2. Less wages and compensation paid for
+services outside of Nicholasville
+3. Taxable earnings (line 1 minus line 2)
+4. Current Tax Due (line 3 x 1.5%)
+5. Credit carried forward from previous period
+6. Total Tax Due
+7. Penalty for failure to file a return or pay
+tax on or before due date: 5% of the total tax
+due for each calendar month or fraction
+thereof not to exceed 25% of the total tax due.
+This penalty shall not be less than $25.00.
+8. Interest: 12% per annum simple interest on
+total tax due beginning from the time tax
+was due. A fraction of a month counts as
+an entire month
+9. TOTAL TAX, PENALTY, AND INTEREST DUE
+I hereby certify that this information is true and correct:
+Name
+_Title
+Discover Master
+Card
+Visa
+Card Number
+Expires
+If you have any questions about the occupational license tax or would like a
+Copy of the ordinance you may call the tax office or go to our website at
+www.nicholasville.org
+Make Checks Payable to: City of Nicholasville
+and mail along with copy of return to
+P. O. Box 59C
+517 North Main Street
+Nicholasville, KY 40340-0590
+(859) 885-7618 Fax (859) 881-0750

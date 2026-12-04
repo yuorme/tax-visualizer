@@ -1,0 +1,206 @@
+Title: Tax Credits
+URL: https://revenue.ky.gov/Business/pages/tax-credits.aspx
+Fetched: 2026-12-04
+SHA-256 of the original: 12402cf0b1f1316b8d9c5e2210b48c30d5ca7bf920729e7a2187ebc7e12af0eb
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Tax Credits
+
+- Click here to visit the Home page
+- Business
+- Tax Credits
+
+Main Content
+
+​​​​​
+
+### ​​Individual
+
+#### Angel Investor Credit
+
+The purpose of the Kentucky Angel Investor Tax Credit program is to encourage qualified individual investors to make capital investments in Kentucky small businesses, create additional jobs, and promote the development of new products and technologies. More Information
+
+KRS 141.396​
+
+#### Child and Dependent Care Credit
+
+Kentucky taxpayers claiming the child and dependent care credit must file Form 740 or 740-NP. The credit is claimed on Line 25 of Form 740 or Form 740-NP by entering the amount of the federal credit from federal Form 2441 and multiplying by 20%.
+
+KRS 141.067​
+
+#### Credit for Tax Paid to Another State
+
+Kentucky residents are required to report all income received, including income from sources outside Kentucky. Within certain limitations, a credit for income tax paid to another state may be claimed. The credit is limited to the amount of Kentucky tax savings had the income reported to the other state been omitted, or the amount of tax paid to the other state, whichever is less. You must include a copy of the other state's return with your filed Form 740 or Form 740-NP to claim this credit. See the Instructions for Form 740 or Form 740-NP for further information.
+
+#### Education Tuition Tax Credit
+
+A credit equal to 25 percent of the amount of the federal American Opportunity Credit and the Lifetime Learning Credit is available. The credit applies only to undergraduate studies, phases out for higher incomes, applies to most higher education opportunities within Kentucky and may be carried forward for up to five years.
+
+KRS 141.069​
+
+#### Flow Through Credits
+
+Many flow through business credits are available to certain individual taxpayers. Learn more.​​
+
+#### Inventory Tax Credit
+
+​A sole proprietor reporting business income or loss on federal Schedule C (Form 1040) who timely paid tangible personal property taxes on business inventory to a taxing jurisdiction in Kentucky may claim a credit for inventory tax paid against individual income tax. An individual may also claim the credit if it is passed through from a partnership, LLC, or S-Corporation on a Kentucky Schedule K-1. The credit is phased in with a 25% credit allowed in 2018, 50% in 2019, 75% in 2020, and 100% in 2021 and thereafter. More Information
+
+#### Nonrefundable Family Size Tax Credit
+
+The Family Size Tax Credit is based on modified gross income and the size of the family. If total modified gross income is $42,760 or less for 2025, you may qualify for the Kentucky Family Size Tax Credit.
+
+KRS 141.066​
+
+#### Nonrefundable Limited Liability Entity Tax Credit
+
+An individual that is a partner, member or shareholder of a limited liability pass–through entity is allowed a limited liability entity tax (LLET) credit against the income tax imposed by KRS 141.020 equal to the individual’s proportionate share of LLET computed on the gross receipts or gross profits of the limited liability pass–through entity as provided by KRS 141.0401(2), after the LLET is reduced by the minimum tax of $175 and by other tax credits which the limited liability pass–through entity may be allowed. The credit allowed an individual that is a partner, member or shareholder of a limited liability pass-through entity against income tax shall be applied only to income tax assessed on the individual’s proportionate share of distributive income from the limited liability pass–through entity as provided by KRS 141.0401(3)(b). Any remaining LLET credit shall be disallowed and shall not be carried forward to the next year. See the Instructions for Form 740 or Form 740-NP for further information.
+
+#### Personal and Dependency Credits
+
+Personal tax credits are reported on Schedule ITC for any person who is age 65 or over, blind, or in the Kentucky National Guard.
+
+A $40 credit is allowed for each individual reported on the return who is age 65 or over. A $40 credit is allowed if an individual is legally blind. Persons that are both age 65 or older and legally blind are eligible for both a total credit of $80 per person.
+
+Members of the Kentucky National Guard may claim a credit of $20; military reserve members are not eligible.
+
+KRS 141.020
+
+### Business
+
+#### Biodiesel and Renewable Diesel Tax Credit
+
+Qualifying taxpayers who produce and blend biodiesel may be entitled to this tax credit. More Information
+
+#### Cellulosic Ethanol Tax Credit
+
+A credit available for qualifying producers of cellulosic ethanol. More Information
+
+#### Certified Rehabilitation Tax Credit
+
+Qualifying taxpayers who perform certified rehabilitations to structures that are listed in the National Register of Historic Places or are located in a National Register historic district may be entitled to this tax credit. More Information
+
+#### Clean Coal Incentive Tax Credit
+
+Credit is allowed for coal purchased to be used by an electric power company certified as a clean coal facility by the Energy and Environment Cabinet. More Information
+
+#### Coal Conversion Tax Credit
+
+Qualifying business taxpayers that convert boilers from other fuels to Kentucky coal or that substitute Kentucky coal for other fuels in a boiler capable of burning coal and other fuels to produce energy for specific purposes may be entitled to this credit. More Information
+
+#### Decontamination Tax Credit
+
+​The Decontamination tax credit is a refundable credit for a taxpayer making a qualifying expenditure at a qualifying decontamination property to encourage investment in and decontamination or remediation of qualifying decontamination property. Learn More
+
+#### Distilled Spirits Tax Credit
+
+A nontransferable credit with a binding refundable or nonrefundable election that may be claimed by income taxpayers who pay Kentucky property tax on distilled spirits or meet requirements for making capital investments and creating jobs within an LMI.​
+More Information
+
+#### Economic Development Tax Credits
+
+Certain credits are available for taxpayers that have projects approved by the Kentucky Economic Development Finance Authority or Bluegrass State Skills Corporation. More Information​
+
+#### Education Opportunity Account Program
+
+​Learn more here.​
+
+#### Employer GED Incentive Tax Credit
+
+Employers that assist employees in completing a learning contract in which the employee agrees to obtain a high school equivalency diploma may be eligible for this credit. More Information​
+
+#### Employer’s Unemployment Tax Credit
+
+Employers that hire unemployed Kentucky residents may be eligible for this tax credit. More Information​
+
+#### Endow Kentucky Tax Credit
+
+Effective for taxable years beginning on or after January 1, 2011, the Endow Kentucky Tax Credit was created to encourage donations to community foundations across the Commonwealth. More Information
+
+#### Entertainment Industry Tax Credit
+
+Qualified productions can take advantage of a refundable income tax credit of 30-35% of approved expenditures. More Information
+
+#### Ethanol Tax Credit
+
+A credit available for qualifying producers of ethanol. More Information
+
+#### Inventory Tax Credit
+
+​A business that timely paid tangible personal property taxes on inventory to a taxing jurisdiction in Kentucky may claim a credit for inventory tax paid against individual income tax or corporation income tax and limited liability entity tax for tax years beginning on or after January 1, 2018. The credit is phased in with a 25% credit allowed in 2018, 50% in 2019, 75% in 2020, and 100% in 2021 and thereafter. More Information
+
+#### Kentucky Investment Fund Tax Credit
+
+Investors who make cash contributions to certain qualified investment funds certified by the Kentucky Economic Development Finance Authority (KEDFA) may be entitled to this credit. More Information
+
+#### Kentucky Qualified Broadband Incentive Credit
+
+The Kentucky Qualified Broadband Incentive tax credit is a nonrefundable and nontransferable credit for a taxpayer making qualifying purchases or investments into the expansion of broadband services within the state.
+
+Learn More​
+
+#### New Markets Development Program Tax Credit
+
+A taxpayer that makes a qualified equity investment in a qualified community development entity may be eligible for this credit. More Information
+
+#### Qualified Research Facility Tax Credit
+
+Certain taxpayers that construct and equip new facilities or expand or remodel existing facilities in Kentucky for qualified research purposes may be entitled to this credit. More Information
+
+#### Railroad Expansion Tax Credit
+
+A credit of 25% of expenditures for expanding or upgrading railroad track to accommodate the transport of fossil energy resources or biomass resources. More Information
+
+#### Railroad Maintenance and Improvement Tax Credit
+
+A credit of 50% of qualified expenditures paid or incurred by an eligible taxpayer during the taxable year to maintain or improve railroads located in Kentucky is allowed. More Information
+
+#### Recycling or Composting Equipment Tax Credit
+
+Qualifying taxpayers who purchase recycling or composting equipment to be used exclusively in Kentucky for recycling or composting postconsumer waste materials may be entitled to a tax credit. More Information
+
+#### Renewable Chemical Production Tax Credit
+
+​This tax credit has expired.
+
+#### Voluntary Environmental Remediation Tax Credit
+
+Credit allowed for expenditures made at qualifying voluntary environmental remediation property through agreement with the Energy and Environment Cabinet. More Information
+
+### Inventory Tax Credit Calculator
+
+DOR has developed a downloadable, Excel-based calculator to help taxpayers compute the inventory tax credit. The calculator will generate a completed Schedule INV and an accompanying supporting worksheet that should be attached to the return.
+
+About the Inventory Tax Credit Calculator
+
+​
+​
+​
+Forms Search​
+Kentucky Administrative Regulations​
+Kentucky Cabinet for Economic Development​
+Kentucky Revised Statutes​
+
+### Contact Us
+
+#### ​Business Credits
+
+Phone: (502) 564-8139
+Fax: (502) 564-0058
+Email: DORTaxCredits@ky.gov​
+
+#### Individual Credits
+
+Phone: (502) 564-4581
+Fax: (502) 564-3685
+
+Email: KRC.WEBResponseIndividual@ky.gov​
+
+#### Inventory Tax Credit
+
+Phone: (502) 564-8139
+​ [image: Internal Revenue Service Logo]
+Looking for information about Federal Credits?
+Visit IRS.gov​
+Relative Content

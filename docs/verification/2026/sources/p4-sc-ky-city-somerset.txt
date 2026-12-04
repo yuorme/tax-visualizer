@@ -1,0 +1,18 @@
+Title: p4-sc-ky-city-somerset
+URL: https://www.cityofsomerset.com/wp-content/uploads/2025/09/OCC_Tax_RateChange_Packet.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: fbee6de8529a75defcb10619e74a5f2a29d157e1afdcccf0a1807151d615d2bb
+Publication date modified: 2025-06-18
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+
+
+--- PDF page 2 of 2 ---
+
+
+
+Visually checked manual transcription, official notice page1: On May29,2025 the council adopted a two-phase increase. Starting July1,2025 employee occupational rate0.9%; starting January1,2026 employee occupational rate1.2%. Net profits also1.2% January1,2026. Signed Nick Bradley, Somerset City Clerk.

@@ -1,0 +1,12 @@
+Title: Occupational & Business License
+URL: https://www.springfieldky.org/business/occupational-business-license/
+Fetched: 2026-12-02
+SHA-256 of the original: a8be5da370148c03d40ca45c56554a07827f3dc305ef51cc843e867defc9770c
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Occupational & Business License
+
+The City of Springfield levies a one-half percent (1.5%) occupational license tax on wages, salaries, and commissions of individuals and on net profits of businesses. The City of Springfield also levies a $25 business regulatory license fee.
+
+Please see the ordinances and forms pages for more information.

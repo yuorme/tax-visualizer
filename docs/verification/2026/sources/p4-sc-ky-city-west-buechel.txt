@@ -1,0 +1,176 @@
+Title: p4-sc-ky-city-west-buechel
+URL: https://web.sos.ky.gov/occupationaltaxes/170-1348.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 5d6bde1c69e5d7de0eefaa30752cc688235c791d6556abd180a7093c345fa280
+Publication date modified: 2026-08-19
+PDF pages: 1-5 of 14
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 14 ---
+
+
+
+--- PDF page 2 of 14 ---
+
+
+
+--- PDF page 3 of 14 ---
+
+
+
+--- PDF page 4 of 14 ---
+
+
+
+--- PDF page 5 of 14 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+ORDINANCE NO. 323 SERIES 2026
+WHEREAS, the City of West Buechel acknowledges the critical role of small businesses in driving local
+WHEREAS, revisions to the occupational license tax ordinance are necessary to streamline processes,
+reduce administrative burdens for small businesses, and promote greater compliance with the City's tax
+regulations;
+WHEREAS, revisions to the ordinance are intended to further incentivize small business participation in
+city-sponsored events, thereby enhancing civic engagement, strengthening community bonds and
+promoting collaborative partnerships;
+WHEREAS, additional language has been incorporated into the ordinance to clarify definitions and
+procedures related to gross receipts and occupational license fees, ensuring transparency and consistency
+in tax administration;
+NOW THEREFORE, BE IT ORDAINED BY THE CITY COUNCIL OF THE CITY OF WEST BUECHEL, JEFFERSON
+COUNTY, KENTUCKY THAT:
+SECTION
+113.01 Definitions
+113.02 License application required
+113.03 Occupational license tax payment required
+113.04 Apportionment
+113.05 Employers to withhold
+113.06 Returns required
+113.07 Extensions
+113.08 Refunds
+113.09 Federal audit provisions
+113.10 Administrative provisions
+113.11 Information to remain confidential
+113.12 Use of occupational license tax
+113.99 Penalty
+1
+§ 113.01 DEFINITIONS
+As used in this chapter, the following terms and their derivatives shall have the following meanings unless
+"BUSINESS" Any enterprise, activity, trade, occupation, profession or undertaking of any nature conducted
+for gain or profit. "BUSINESS" shall not include the usual activities of board trade, chambers of commerce,
+trade association, or unions, or other associations performing services usually performed by trade
+associations or unions. "BUSINESS" shall not include funds, foundations, corporations, or associations
+organized and operated for the exclusive and sole purpose of religious, charitable, scientific, literary,
+educational, civic or fraternal purposes, where no part of the earnings, incomes or receipts of such unit,
+"BUSINESS ENTITY" Each separate corporation, limited liability company, business development
+corporation, partnership, limited partnership, registered limited liability partnership, sole proprietorship,
+association, joint stock company, receivership, trust, professional service organization, or other legal entity
+through which business is conducted.
+"CITY" The City of West Buechel, Kentucky.
+"COMPENSATION" Wages, salaries, commissions, or any other form of remuneration paid or payable by
+an employer for services performed by an employee, which are required to be reported for federal income
+tax purposes and adjusted as follows:
+Include any amounts contributed by an employee to any retirement, profit sharing, or deferred
+compensation plan, which are deferred for federal income tax purposes under a salary reduction
+agreement or similar arrangement, including but not limited to salary reduction arrangements
+Code; and
+2) Include any amounts contributed by an employee to any welfare benefit, fringe benefit, or other
+elect to reduce federal taxable compensation under the Internal Revenue Code, including but not
+limited to Sections 125 and 132 of the Internal Revenue Code.
+"CONCLUSION OF THE FEDERAL AUDIT" The date that the adjustments made by the Internal Revenue
+Service to net income as reported on the business entity(s) federal income tax return become final and
+unappealable.
+"EMPLOYEE" Any person who renders services to another person or any business entity for compensation,
+including officer of a corporation and any officer, employee, or elected official of The United States, a state,
+or any political subdivision of a state, or any agency of instrumentality of any one or more of the above. A
+person classified as an independent contractor under the Internal Revenue Code shall not be considered
+an employee.
+"EMPLOYER" The person for whom an individual performs or performed any service, of whatever nature,
+as the employee of such person, except that:
+1) If the person for whom the individual performs or performed the services does not have control
+2) In the case of a person paying wages on behalf of a nonresident alien individual, foreign
+partnership, or foreign corporation, not engaged in trade or business within the United States, the
+"FINAL DETERMINATION OF THE FEDERAL AUDIT" The revenue agent's report or other documents
+"FISCAL YEAR" An accounting period of 12 months ending on the last day of any month other than
+December.
+"GROSS RECEIPTS" All revenues or proceeds derived from the sale, lease, or rental of goods or services, or
+1) Sales and excise taxes paid; and
+2) Returns and allowances
+"INTERNAL REVENUE CODE" The Internal Revenue Code in effect with the federal tax law in place at the
+"OCCUPATION, TRADE, PROFESSION OR OTHER ACTIVITY" The doing of any kind of work, the rendering of
+any kind of personal service, or the holding of any kind of position or job within the city, by any clerk,
+laborer, tradesman, manager, official or other employee, including any nonresident of the city who is
+employed by an employer where the relationship between the individual performing the services and the
+person for whom the services rendered is, as to those services, the legal relationship of employer and
+employee, including also a partner of a firm or officer of a firm or corporation if the partner or officer
+receives a salary for his or her personal services rendered in the business of that firm or corporation, and
+shall include and mean the holding of any kind of office position, either by election or appointment, by a
+federal, state, county, or city officer or employee, where the services of that official or employee are
+rendered within the city.
+"PERSON" Every natural person, whether a resident or nonresident of the city. Whenever the word
+"PERSON" is used in a clause prescribing and imposing a penalty in the nature of a fine or imprisonment,
+the word, as applied to a partnership or other form of unincorporated enterprise, shall mean the partners
+or members thereof, and as applied to corporations, shall mean the officers and directors thereof.
+"RETURN" or "REPORT" Any properly completed and, if required, signed form, statement, certification,
+declaration, or any other document permitted or required to be submitted or filed with the city.
+"TAX DISTRICT" Any city of the first to fifth class, county, urban county, charter county, consolidated local
+government, school district, special taxing district, or any other statutorily created entity with the
+authority to levy net profits, gross receipts, or occupational license taxes; provided, however, that the tax
+district for the purposes of this chapter shall be the city.
+"TAXABLE GROSS RECEIPTS" In case of a business entity having payroll or sales revenues both within and
+without the city means gross receipts as defined in this section, and as apportioned under § 113.04.
+"TAXABLE GROSS RECEIPTS" In case of a business entity having payroll or sales revenues only within the
+city means gross receipts as defined in this section.
+"TAXABLE YEAR" The calendar year or fiscal year ending during the calendar year, upon the basis of which
+net income is computed.
+(ord. 191-2004, passed 4-6-04; Am. Ord. 269-2017, passed 3-14-17)
+Every person and business entity engaged in any business in the City of West Buechel shall be required to
+apply for and obtain an occupational license from the City of West Buechel before the commencement of
+business or in the event of a change of business status. Licensees are required to notify the city of any
+changes in address, the cessation of business, or any other changes that render the information supplied
+to the city in the license application inaccurate.
+(A) Corporations, partnerships, limited liability entities (including single member limited liability
+entities), and other business receiving income from the rental of real property shall be considered
+to be in the business of renting real property and are required to obtain a business license and file
+(B) Individuals or fiduciaries (acting on behalf of an individual(s) or deceased persons) that receive
+rental income ONLY from the rental of residential real property AND whose annual gross rental
+receipts (as determined by your tax year) is less than $50,000 are not deemed to be in the business
+of renting real property and are not required to obtain a business license or file a gross receipts
+return with the City.
+(C) Individuals or fiduciaries (acting on behalf of an individual(s) or deceased persons) that receive
+rental income from commercial real property shall be considered to be in the business of renting
+exclusion mentioned in the prior paragraph does not apply to the rental of commercial real
+2. Structures that were originally constructed as residential but have been either zoned as
+3. Warehouses
+4. Hotel buildings
+5. Office buildings
+6. Restaurants
+7. Retail property
+8. Other commercial property of any kind
+At any time, individuals or fiduciaries (acting on behalf of an individual(s) or deceased persons) become
+subject to filing based on receiving rental income from commercial real property as described above then
+all real property rental activities, including the rental income received from residential real property
+without regard to the $50,000 gross receipts rule, will be required to obtain a business license and file a
+gross receipts return. Once individuals or fiduciaries (acting on behalf of an individual(s) or deceased
+persons) become subject to the requirement to obtain a business license and file a gross receipts return
+based on having gross rental receipts in excess of $50,000 from residential real property they will remain
+subject to these filing requirements in future years until the real property being reported is disposed of
+even if gross receipts fall below $50,000 in any given year.
+Ord. 237-2011, passed 6-21-2011; Am. Ord. 247-2013, passed - -; Am. Ord. 269-2017, passed 3-14-17)
+§ 113.03 OCCUPATOINAL LICENSE TAX PAYMENT REQUIRED
+(A) Except as provided in division (b) of this section, every person or business entity engaged in any
+business for profit and any person or business entity that makes a filing with the Internal Revenue
+Service or the Kentucky Revenue Cabinet shall be required to file and pay to the city an annual
+The occupational license tax shall be measured by 1.5% of all wages and compensation paid
+resident and nonresident who is an employee; and,
+occupational license fee:
+nonresident business entity, or $100.00, whichever is greater.
+(1) For each employee $50,000.00.
+(2) For each business entity, there shall be a $1,000,000.00 maximum liability for the portion of
+(C) The occupational license tax imposed in this section shall not apply to the following persons or
+business entities:
+title insurance company organized and doing business in this state, any savings and loan
+association whether state or federally chartered;
+training, unit training assemblies and annual field training;

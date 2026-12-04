@@ -1,0 +1,155 @@
+Title: p4-sc-ky-city-eddyville
+URL: https://web.sos.ky.gov/occupationaltaxes/48-129.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: af7ab13192b0ed34a49afc614d4d357ac7ad7be328a24473ec49f0798fb17275
+Publication date modified: 2012-12-05
+PDF pages: all 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+
+
+--- PDF page 2 of 4 ---
+
+
+
+--- PDF page 3 of 4 ---
+
+
+
+--- PDF page 4 of 4 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+City of Eddyville
+PO Box 744
+Eddyville, KY 42038
+(270) 388-2226
+(270) 388-5683
+TDD# 711
+BUSINESS LICENSE APPLICATION
+January 1, 2012 - December 31, 2012
+Name
+Address
+City
+State
+_ Zip _
+Social Security or Federal Tax ID No..
+Telephone No.
+Please check the appropriate box indicating the annual gross receipts in Eddyville, Kentucky of
+the above named business for the calendar year 2011. This amount will be used to determine
+the amount due for your business license. If you do not wish to disclose the gross receipts of
+your business, you must submit the maximum amount. Return the form and license fee to the
+City of Eddyville at the address indicated above. If you are no longer doing business within the
+GROSS RECEIPTS
+• -
+49,999
+50,000 - 99,999
+100,000 - 149,999
+150,000 - 199,999
+200,000 - 249,999
+250,000 and above
+LICENSE FEE
+$50.00
+$100.00
+$150.00
+$200.00
+$250.00
+$300.00
+other activity which, when received, constitutes income for state and/or federal income tax
+purposes. Specifically excluded from the term "gross receipts" shall be all monies received by
+a person in the employ of another, receiving either a pension, retirement, disability or annuity
+year.
+EDDY VILLE
+centucky
+P.O. Box 744 ~ 153 West Main St.
+Eddyville, KY 42038
+Phone: (270) 388-2226
+Fax: (270) 388-5683
+Mayor, Nancy Slaton
+Email: Eddyville@vci.net
+Website: www.eddyvilleky.com
+City Clerk/ Treasurer, Lana Greene
+QUARTERLY RETURN OF PAYROLL TAX
+Name
+Address
+City
+State
+Zip _
+Employer ID # or Social Security #
+For Quarter Ending
+Due on or Before
+Total Number Employees
+Taxable Employees
+1-
+2.
+3.
+4.
+5.
+6.
+7.
+Total Salary, Wages, Commissions and other
+Compensation Paid or Received During Quarter
+Less Non-Taxable Items (Outside City)
+Taxable Adjusted Gross Income for Quarter
+Actual Tax Due for Quarter (1½ % x Amt on Line 4)
+Interest (12% per annum simple interest)
+Penalty (5% of Line 5 each delinquent quarter; min. $25)
+Total Due (Include Interest and Penalty, if Delinquent)
+If no wages were paid or received during the quarter, mark "None" and return this form with
+explanation. If no additional returns will be required, mark "Final" and return. I hereby certify
+that the information and statements contained herein and any schedules or exhibits attached
+are true and correct. Please return two copies with payment. Make check payable to:
+City of Eddyville
+PO Box 744
+Eddyville, KY 42038
+Title:
+Signed:
+Date:
+Contact Phone Number:
+EDDY VILLE
+P.O. Box 744 ~ 153 West Main St.
+Eddyville, KY 42038
+Phone: (270) 388-2226
+Fax: (270) 388-5683
+Mayor, Nancy Slaton
+Email: Eddyville@vci.net
+Website: www.eddyvilleky.com
+City Clerk/ Treasurer, Lana Greene
+ANNUAL RETURN OF PAYROLL TAX
+Name
+Address
+City
+State _
+- Zip _
+Employer ID # or Social Security #
+For Quarter Ending
+Due on or Before
+Total Number Employees
+Taxable Employees
+Total Salary, Wages, Commissions and other
+Compensation Paid or Received During Quarter
+2.
+3.
+Less Non-Taxable Items (Outside City)
+Taxable Adjusted Gross Income for Quarter
+Actual Tax Due for Quarter (1½ % x Amt on Line 4)
+Adjustment from Business License Credit (Annual Filers)
+Interest (12% per annum simple interest)
+Penalty (5% of Line 5 each delinquent quarter; min. $25)
+8.
+Total Due (Include Interest and Penalty, if Delinquent)
+If no wages were paid or received during the quarter, mark "None" and return this form with
+explanation. If no additional returns will be required, mark "Final" and return. I hereby certify
+that the information and statements contained herein and any schedules or exhibits attached
+are true and correct. Please return two copies with payment. Make check payable to:
+City of Eddyville
+PO Box 744
+Eddyville, KY 42038
+Title:
+Signed:
+Date:_
+Contact Phone Number:

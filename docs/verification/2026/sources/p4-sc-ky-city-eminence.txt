@@ -1,0 +1,187 @@
+Title: p4-sc-ky-city-eminence
+URL: https://web.sos.ky.gov/occupationaltaxes/58-163.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 26a27e1b39594dc4530d8ea8ecd855131b98a47b2546a9b8e7f7695c474a3220
+Publication date modified: 2012-12-05
+PDF pages: 1-5 of 14
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 14 ---
+
+
+
+--- PDF page 2 of 14 ---
+
+
+
+--- PDF page 3 of 14 ---
+
+
+
+--- PDF page 4 of 14 ---
+
+
+
+--- PDF page 5 of 14 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+Occupational License Tax
+City OF EMINENCE, KENTUCKY
+ORDINANCE NO. 2007- 016
+OCCUPATIONAL LICENSE REQUIREMENT, AND PAYMENT OF AN OCCUPATIONAL
+PRIOR INCONSISTENT ORDINANCES.
+imposing occupational license taxes on persons and business entities conducting businesses,
+93-009 and called An Ordinance of First Amendment to That Ordinance Called An Ordinance
+Sections:
+1
+2
+Ordinance No. 2007-016
+_ is hereby enacted and shall read in full as follows:
+Definitions
+License Application Required
+Occupational License Tax Payment Required
+Apportionment
+Employers to Withhold
+Returns Required
+Extensions
+Refunds
+Federal Audit Provisions
+Administrative Provisions
+Information to Remain Confidential
+Penalties
+Use of Occupational License Tax
+Severability
+§ 1 - Definitions
+As used in this ordinance, the following terms and their derivatives shall have the following
+KRS 67.750
+(1)
+services usually performed by trade associations or unions as recognized by the Internal
+Revenue Service. "Business" shall not include funds, foundations, corporations, or
+of any private shareholder or other person.
+City means the city of Eminence, Kentucky.
+(3)
+KRS 67.750
+(4)
+required to be reported for federal income tax purposes and adjusted as follows:
+but not limited to salary reduction arrangements under Section 401(a), 401(k),
+402(e), 403(a), 403(b), 408, 414(h), or 457 of the Internal Revenue Code; and
+the Internal Revenue Code;
+KRS 67.775
+(S)
+income tax return become final and unappealable;
+KRS 67.775
+(6)
+Revenue Service;
+KRS 67.750
+"Fiscal year" means fiscal year as defined in Section 7701(a)(24) of the Internal Revenue
+Code;
+KRS 67.750
+(8)
+"Employee" means any person who renders services to another person or any business
+employee.
+(b)
+in the case of a person paying wages on behalf of a nonresident alien individual,
+foreign partnership, or foreign corporation, not engaged in trade or business
+within the United States, the term "employer" means such person;
+KRS 67.750
+(10)
+"Internal Revenue Code" means the Internal Revenue Code in effect on December 31,
+that extend provisions in effect on December 31, 2004, that would otherwise terminate;
+KRS 67.750
+(11)
+Code, and adjusted as follows:
+(a)
+(b)
+(c)
+(d)
+(e)
+Include any amount claimed as a deduction for state tax or local tax which is
+computed, in whole or in part, by reference to gross or net income and which is
+the District of Columbia, the Commonwealth of Puerto Rico, any territory or
+possession of the United States, or any foreign country or political subdivision
+thereof,
+Include any amount claimed as a deduction that directly or indirectly is allocable
+to income which is either exempt from taxation or otherwise not taxed;
+allowed under Section 172 of the Internal Revenue Code;
+Include any amount of income and expenses passed through separately as
+required by the Internal Revenue Code to an owner of a business entity that is a
+pass-through entity for federal tax purposes; and
+Constitution, or the Constitution and statutory laws of the United States;
+(12)
+Ordinance.
+Ordinance.
+(14)
+(15)
+thereof,
+"Return" or "Report" means any properly completed and, if required, signed form,
+submitted or filed with the City of Eminence, Kentucky;
+KRS 67.750
+(18)
+within the city means net profit as defined in subsection (11) of this section;
+KRS 67.750
+"Taxable net profit" in case of a business entity having payroll or sales revenue both
+apportioned under Section (4) of this Ordinance; and
+KRS 67.750
+(20)
+"Taxable year" means the calendar year or fiscal year ending during the calendar year,
+upon the basis of which net income is computed.
+§ 2 - Occupational License Application Required
+activity, and of other changes which render inaccurate the information supplied in the
+completed questionnaire. In the absence of a designated occupational tax office, the
+functions thereof shall be performed by a designee of the City Clerk.
+§ 3 - Occupational License Tax Payment Required
+applicable statutes.
+()
+Cabinet shall be required to file and pay to the city an occupational license tax for the
+be measured by .75% of:
+(a)
+(b)
+(c)
+all wages and compensation paid or payable in the city for work done or services
+employee;
+the net profit from business conducted in the city by a resident or nonresident
+business entity. The minimum tax for any business shall be $100.00 per year
+which is due January 31 of each year regardless of fiscal year end. Provided, any
+flat fee paid pursuant to this Ordinance may be pro-rated on a quarterly basis if
+purchased after March 31.
+the maximum annual net profits tax shall be $3000.00.
+entity had business activity in the city.
+KRS 67.765
+(4)
+(5)
+If a business entity makes, or is required to make, a federal income tax return, the
+the same methods of accounting required for federal income tax purposes.
+The occupational license tax imposed in this section shall not apply to the following
+persons or business entities:
+(a)
+Any bank, trust company, combined bank and trust company, combined trust,
+and loan association whether state or federally chartered (provided, this
+(b)
+(c)
+that such employers withhold on employees);
+active duty training, unit training assemblies and annual field training;
+Any compensation received by precinct workers for election training or work at
+election booths in state, city, and local primary, regular, or special elections;
+(a)
+(e)
+(*)
+(g)
+(h)
+city;
+243 to engage in manufacturing or trafficking in alcoholic beverages. Persons
+engaged in the business of manufacturing or trafficking in alcoholic beverages are
+required to file a return, but may exclude the portion of their net profits derived
+from the manufacturing or trafficking in alcoholic beverages; The exemption of
+this section does not relieve such business or person from properly imposed fees
+or taxes under any other City ordinance. (Provided, this exemption does not
+withhold on employees);
+Commonwealth of Kentucky except as provided in KRS 91A.080 (this exemption
+does not apply to insurance agents or agencies);
+distributions would not be taxable to an individual investor,
+Yard sale. Provided, however, this exemption shall only apply to a maximum of
+six cumulative days of yard sale per location during any calendar year.
+excess thereof. Further, there shall be a fee of $25.00 per day for each day a yard
+sale is conducted in excess of six.

@@ -1,0 +1,49 @@
+Title: Rates
+URL: https://www.kentoncountyky.gov/232/Rates
+Fetched: 2026-12-02
+SHA-256 of the original: ce55ed953443f47cc0a5b5373b8c53aedf985576afa389aa9664dd42623fbee2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- Departments
+- Business Services
+- Rates
+
+# Rates
+
+## Notice of Ordinance Change for Taxable Net Profits: Kenton County
+
+The Kenton County Fiscal Court has enacted legislation which will exempt any business entities engaged in franchises, trades, occupations, professions and other businesses in the county from paying the county portion of the net profit occupational license tax (fee) for taxable year ending Jan. 1, 2024 or after. Even though exempt from paying the Kenton County portion of the tax, business entities are still required to prepare and submit annual net profit schedules and forms as instructed here. Please note, this change only impacts the Kenton County portion of the annual tax occupational license tax (fee).
+
+This change is effective to the taxable year ending Jan. 1, 2024 and all fiscal year ends thereafter.
+
+## Notice of Payroll Withholding Change: City of Walton
+
+Effective January 1, 2026, any gross compensation paid within the Kenton County portion of the city of Walton with a check date on or after this date will be subject to both Kenton County and Walton City payroll withholding rates.
+
+Please note the following reporting requirements:
+
+- Walton City withholding must be filed with Boone County.
+- Kenton County withholding must be filed with Kenton County.
+
+If you have questions regarding:
+
+- Walton City withholding requirements, please contact Boone County at (859) 334-2144.
+- Kenton County withholding requirements, please contact Kenton County at (859) 392-1440.
+
+This change is effective for any wages paid for work conducted within Elsmere with a check date on or after July 1, 2026.
+
+The city of Elsmere recently passed an ordinance which raises the payroll withholding rate for employees within the city from 1.25% to 1.75%. Any wages paid for work conducted within Elsmere with a check date on or after July 1, 2026 are subject to the 1.75% rate.
+
+## Kenton County & Cities Rates
+
+View yearly Kenton County and city rates.
+
+- 2022 Kenton County and Cities Rates (PDF)
+- 2023 Kenton County and Cities Rates (PDF)
+- 2024 Kenton County and Cities Rates (PDF)
+- 2025 Kenton County and Cities Rates (PDF)
+- 2026 Kenton County and Cities Rates (PDF)
+- 2026 Kenton County and Cities Rates (PDF) July through December 2026
+- 2027 Kenton County and Cities Rates (PDF)

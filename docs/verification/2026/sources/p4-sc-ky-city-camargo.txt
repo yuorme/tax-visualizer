@@ -1,0 +1,59 @@
+Title: EMPLOYERS QUARTERLY RETURN
+URL: https://camargo.ky.gov/Documents/camargo-quarterly-tax-return.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: cbd95729bd49963710edc3fdfb35244661d5c55831168ba755ae406801bf44ce
+Publication date modified: 2022-11-14
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+EMPLOYERS QUARTERLY RETURN
+OF LICENSE FEE WITHHELD
+CITY OF CAMARGO, KENTUCKY
+4406 CAMARGO ROAD
+CAMARGO, KY 40353 (INSTRUCTIONS ON REVERSE
+LICENSE FEE DIVISION SIDE OF EMPLOYERS COPY)
+I hereby certify that the information and statements contained
+herein and any schedules or exhibits are true and correct.
+SIGNED: ___________________________________________
+OFFICIAL TITLE: _____________________________________
+DATE: _________________
+*If no wages were paid this quarter, mark “NONE” and return this form with explanation.
+LICENSEE --
+ACCOUNT NO.: ________________ FOR QUARTER ENDING: ___/___/_____
+DUE DATE: ___/___/_____
+1. Number of Taxable Employees
+2. Total Salaries, Wages, Commission and Other
+Compensation Paid All Employees
+$
+3. Less Non-taxable Items (Compensation Paid for services
+outside the city of Camargo)
+$
+4. Taxable Earnings (Item 2 minus Item 3) $
+5. Actual Tax Due in Quarter at 2% $
+6. Adjustments For Preceding Quarters $
+7. Total After Adjustment $
+8. Penalty and Interest (See Instructions) $
+9. Total (Includes Penalty and Interest if Due) $
+
+--- PDF page 2 of 2 ---
+
+INSTRUCTIONS FOR PREPARING AND FILING EMPLOYER'S QUARTERLY RETURN
+Each employer (except those specifically exempt by ordinance) of one or more persons must withhold the license fee of 2 % from
+gross salaries, wages, and commissions paid. All employees are subject to the license fee except domestics, including employees of
+organizations m a business that is not subject to the license tee. Compensation earned prior to August 1 , 1990 is not subject to the
+license fee.
+Quarterly Return
+A quarterly return for all license fees withheld must be filed and the license fee paid by the last day of the month following the close
+of the calendar quarter. An employer shall be liable to a fine and imprisonment as provided by ordinance for failure to file a return
+and/or pay the license fee of for filing a fraudulent return. Interest and penalties are also provided for late filing.
+Item 1 Enter total number of employees after eliminating those who are non-taxable.
+Item 2 Enter total salaries, wages, commissions, incentive payments, bonuses and other compensation paid all employees during
+quarter for which return is prepared. If no salaries, wages, or other compensation was paid during this quarter, so indicate and file
+employer's quarterly return with explanation.
+Item 3 Enter that portion of the compensation paid employees for services rendered outside the City of Camargo.
+Item 4 Represents the difference between items 2 and 3.
+Item 5 Shall be the actual license fee due.
+Item 8 Penalty - 10% of unpaid tax; Interest - 8% per annum until paid.

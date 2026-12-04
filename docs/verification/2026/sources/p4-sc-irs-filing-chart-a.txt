@@ -1,0 +1,54 @@
+Title: Publication 4012 (Rev. 10-2026)
+URL: https://www.irs.gov/pub/irs-pdf/p4012.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 86046832985c811dfef0f5d6ace9619dd6b91e6ac2790646ffb66712da845d03
+Publication date modified: 2026-10-07
+PDF pages: 39 of 408
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 39 of 408 ---
+
+A-2
+Tab A: Who Must FileChart A – For Most People Who Must File
+If you may be claimed as a dependent by another taxpayer, you must file as a dependent whether
+you are being claimed or not. See Chart B.
+If your filing status is... AND at the end of 2026 you
+were...1
+THEN file a return if your gross
+income was at least...2
+Single under 65 $16,100
+65 or older $19,800
+Married filing jointly3 under 65 (both spouses) $32,200
+65 or older (one spouse) $33,850
+65 or older (both spouses) $35,500
+Married filing separately
+(see the Instructions for Form 1040)
+any age $5
+Head of household
+(see the Instructions for Form 1040)
+under 65 $24,150
+65 or older $26,200
+Qualifying Surviving Spouse
+(see the Instructions for Form 1040)
+under 65 $32,200
+65 or older $33,850
+1If you were born on January 1, 1962 you are considered to be age 65 at the end of 2026. (If your spouse died in 2026 or if you are
+preparing a return for someone who died in 2026, see Publication 501).
+2Gross income means all income you received in the form of money, goods, property, and services that isn’t exempt from tax,
+including any income from sources outside the United States or from the sale of your main home (even if you can exclude part or
+all of it).
+• Do not include any Social Security benefits unless
+◦you are married filing a separate return and you lived with your spouse at any time in 2026 or
+◦one-half of your Social Security benefits plus your other gross income and any tax-exempt interest is more than $25,000 ($32,000 if
+married filing jointly)�
+If either situation applies, see the Form 1040 Instructions to figure the taxable part of Social Security benefits you must include
+in gross income.
+• Gross income includes gains, but not losses, reported on Form 8949 or Schedule D.
+• Gross income from a business means, for example, the amount on Schedule C, line 7, (business income before subtracting
+expenses).
+3If you didn’t live with your spouse at the end of 2026 (or on the date your spouse died) and your gross income was at least $5, you
+must file a return regardless of your age.
+Individuals who do not have a filing requirement based on this chart should also check Chart C, Other
+Situations When You Must File, and Chart D, Who Should File. Individuals with earned income but who do
+not have a filing requirement may be eligible for the Earned Income Credit.

@@ -1,0 +1,152 @@
+Title: p4-sc-ky-city-midway
+URL: https://web.sos.ky.gov/occupationaltaxes/116-330.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: b294a5300992471833272b901aeaa4cf6a0606147f6913272e35ee6b21e82a8c
+Publication date modified: 2012-12-10
+PDF pages: 1-5 of 10
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 10 ---
+
+
+
+--- PDF page 2 of 10 ---
+
+
+
+--- PDF page 3 of 10 ---
+
+
+
+--- PDF page 4 of 10 ---
+
+
+
+--- PDF page 5 of 10 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+Finances and Revenue; Licenses
+45
+NET PROFIT. Gross income as defined in Section 61 of the Internal Revenue Code minus all the
+deductions from gross income allowed by Chapter 1 of the Internal Revenue Code, and adjusted as
+follows:
+(1) Include any amount claimed as a deduction for state tax or local tax which is computed, in
+whole or in part, by reference to gross or net income and which is paid or accrued to any state of the
+United States, local taxing authority in a state, the District of Columbia, the Commonwealth of Puerto
+Rico, any territory or possession of the United States, or any foreign country or political subdivision
+thereof;
+(2) Include any amount claimed as a deduction that directly or indirectly is allocable to income
+which is either exempt from taxation or otherwise not taxed;
+under Section 172 of the Internal Revenue Code;
+Internal Revenue Code to an owner of a business entity that is a pass-through entity for federal tax
+purposes; and
+PERSON. Every natural person, whether a resident or non-resident of the city. Whenever the word
+the word, as applied to a partnership or other form of unincorporated enterprise, shall mean the partners
+certification, declaration, or any other document permitted or required to be submitted or filed with the
+city.
+occupational license taxes.
+entity having payroll or sales revenue both within and without the city means NET PROFIT as defined
+in this section, and as apportioned under § 34.073.
+of which net profit is computed.
+(Ord. 2008-004, passed 6-16-2008)
+2008 S-2
+46
+Midway - Administration
+§ 34.071 LICENSE APPLICATION REQUIRED.
+Every person and business entity engaged in any business in the city shall be required to apply for
+and obtain an occupational license from the city before the commencement of business or in the event
+of a change of business status. Licensees are required to notify the city of any changes in address, the
+cessation of business, or any other changes which render the information supplied to the city in the
+license application inaccurate.
+(Ord. 2008-004, passed 6-16-2008)
+§ 34.072 OCCUPATIONAL LICENSE TAX PAYMENT REQUIRED.
+(A) Except as provided in division (B) of this section, every person or business entity engaged in
+Internal Revenue Service or the Kentucky Revenue Cabinet shall be required to file and pay to the city
+occupational license tax shall be measured by 2% of:
+(2) The net profit from business conducted in the city by a resident or nonresident business
+entity.
+business entities:
+(B) The occupational license tax imposed in this section shall not apply to the following persons or
+insurance company organized and doing business in this state, any savings and loan association whether
+state or federally chartered;
+training, unit training assemblies and annual field training;
+booths in state, county, and local primary, regular, or special elections;
+(4) Public Service Corporations that pay an ad valorem tax on property valued and assessed
+by the Kentucky Department of Revenue pursuant to the provisions of KRS 136.120. Licensees whose
+required to pay a license fee on their net profit derived from the non-public service activities apportioned
+to the city;
+2008 S-2
+Finances and Revenue; Licenses
+47
+(5) Persons or business entities that have been issued a license under KRS Chapter 243 to
+engage in manufacturing or trafficking in alcoholic beverages.
+Persons engaged in the business of
+manufacturing or trafficking in alcoholic beverages are required to file a return, but may exclude the
+portion of their net profits derived from the manufacturing or trafficking in alcoholic beverages; or
+Commonwealth of Kentucky.
+(Ord. 2008-004, passed 6-16-2008)
+§ 34.073 APPORTIONMENT.
+(1) For business entities with both payroll and sales revenue in more than 1 tax district, by
+denominator of which is 2; and
+(2) For business entities with sales revenue in more than 1 tax district, by multiplying the net
+(B) The payroll factor is a fraction, the numerator of which is the total amount paid or payable in
+the city during the tax period by the business entity for compensation, and the denominator of which is
+the city.
+entity in the city during the tax period, and the denominator of which is the total sales revenue of the
+business entity everywhere during the tax period.
+government, or to the designee of the purchaser within the city regardless of the f.o.b. point or other
+conditions of the sale; or
+storage in the city and the purchaser is the United States government.
+property or the lease or rental of real property, are apportioned to the city based upon a fraction, the
+numerator of which is the time spent in performing such income-producing activity within the city and
+the denominator of which is the total time spent performing that income-producing activity.
+2008 S-2
+48
+Midway - Administration
+(3) Sales revenue from the sale, lease, or rental of real property is allocated to the tax district
+where the property is located.
+to all or any part of the business entity's business activity, if reasonable:
+(1) Separate accounting;
+(2) The exclusion of any 1 or more of the factors;
+entity's business activity in the city; or
+apportionment of net profit.
+compensation paid or payable as a result of work done or service performed or rendered within the city.
+The license tax shall be computed by obtaining the percentage which the compensation for work
+performed or services rendered within the city bears to the total wages and compensation paid or
+payable. In order for the city to verify the accuracy of a taxpayer's reported percentages under this
+subsection, the taxpayer shall maintain adequate records.
+owners are subject to this chapter. The occupational license tax imposed in this chapter is assessed
+(G) If any business entity dissolves, ceases to operate, or withdraws from the city during any taxable
+year, or if any business entity in any manner surrenders or loses its charter during any taxable year, the
+dissolution, cessation of business, withdrawal, or loss or surrender of charter shall not defeat the filing
+of returns and the assessment and collection of any occupational license tax for the period of that taxable
+year during which the business entity had business activity in the city.
+(H) If a business entity makes, or is required to make, a federal income tax return, the occupational
+license tax shall be computed for the purposes of this division on the basis of the same calendar or fiscal
+year required by the federal government, and shall employ the same methods of accounting required for
+federal income tax purposes.
+(Ord. 2008-004, passed 6-16-2008)
+2008 S-2
+Finances and Revenue; Licenses
+49
+§ 34.074 EMPLOYERS TO WITHHOLD.
+(B) Every employer required to deduct and withhold tax under this section shall, for the quarter
+ending after January 1 and for each quarter ending thereafter, on or before the end of the month
+following the close of each quarter, make a return and report to the city, and pay to the city, the tax
+required to be withheld under this section, unless the employer is permitted or required to report within
+be withheld and paid shall be personally and individually liable to the city for any sum or sums withheld
+liability of the employer is assessed by the city.
+(E) Every employer required to deduct and withhold tax under this section shall annually on or
+reconciliation of the occupational license tax withheld where compensation is paid or payable to
+submitted.
+(F) Every employer shall furnish each employee a statement on or before January 31 of each year
+showing the amount of compensation and occupational license tax deducted by the employer from the
+under this section.
+or more employees of the business entity, and neither the corporate dissolution or withdrawal of the
+individually liable under this subsection unless such person had authority to collect, truthfully account
+for, or pay over the tax imposed by this chapter at the time that the taxes imposed by this chapter become
+or became due.
+2008 S-2

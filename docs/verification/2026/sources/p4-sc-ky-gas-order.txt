@@ -1,0 +1,25 @@
+Title: p4-sc-ky-gas-order
+URL: https://governor.ky.gov/attachments/20260505_Executive-Order_2026-235_State-of-Emergency-Relating-to-Gas-Prices_Gas-Taxes.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 84df7a6d2e4ea2494a30eafbbd426f3fce2bffde45f044be9ae2b8815f672f76
+Publication date modified: 2026-05-05
+PDF pages: all 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 3 ---
+
+
+
+--- PDF page 2 of 3 ---
+
+
+
+--- PDF page 3 of 3 ---
+
+
+
+Manual transcription, visually checked against original PDF page2 (scanned order), operative paragraph1:
+Pursuant to KRS39A.180(2)(b), KRS138.220(1)(a) and (4) shall be suspended, and the State tax on all gasoline, diesel fuel and other special fuels shall be reduced by10 cents ($0.10) for the duration of the State of Emergency and any extensions of the State of Emergency. This part shall take effect on May11,2026, if the Attorney General signs off on this suspension of statutes to help save Kentuckians about $27million per month at the pump.
+This order shall be effective May11,2026.
+Transcription spacing normalized; original SHA-256 above is retained. June9 extension notice corroborates implementation and end dates.

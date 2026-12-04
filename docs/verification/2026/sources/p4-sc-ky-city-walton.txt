@@ -1,0 +1,109 @@
+Title: Name: Account No.
+URL: https://web.sos.ky.gov/occupationaltaxes/243-1390.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: a1c98e8f3f0fd964dd3bd8fd05f1cc713d65046dc3c968efacaa296d0743b9f0
+Publication date modified: 2026-01-06
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Name: Account No.
+DBA:
+Address:
+City:
+****ACCT. NO. IS REQUIRED***
+FEIN:
+For Quarter Ending: - (Check the Correct Quarter)
+03/31/26 due 04/30/26 09/30/26 due 11/02/26
+06/30/26 due 07/31/26 12/31/26 due 02/01/27
+State, Zip:
+Total gross compensation earned in the City of Walton
+City of Walton Ordinance 2024-17(Payroll Tax 2%) ***MAX $184,500 tax of $3,690.00 PER EMPLOYEE***
+$
+$
+$
+1) Gross earnings subject to City of Walton payroll tax
+2) Multiply Line 1 by 2% (.02)
+3) Late filing and/or Paying Penalty (5% per month, maximum not to exceed 25%,
+minimum $25)
+4) Interest Fee (1% per month, 12% per year)
+5) TOTAL remittance (add lines 2, 3 & 4)
+Statistical Information - Required
+Total Number of Employees Working in the City of Walton
+Printed Name: Signed:
+Official Title: Date:
+E-mail: Phone No:
+Tax Form Prepared By: Payroll Processor:
+I declare, under the penalties of perjury, that I have examined this document and to the best of my knowledge and belief, this is a true and accurate return.
+Mail your return to:
+PO Box 150 Burlington KY 41005-0150 (Make checks payable to BOONE COUNTY FISCAL COURT)
+City of Walton
+Quarterly Withholding Tax Return for 2026
+Administered by Boone County Fiscal Court. Do not send forms or payments to the City of Walton.
+Boone County Fiscal Court , PO Box 960, 2950 Washington Street Burlington, KY 41005
+Phone: 859-334-2144 Email:Occlicense@boonecountyky.org
+Website:https://boonecountyky.org
+You can link to your account online at https://boonecounty.munirevs.com. If you need your activation code or
+have any questions, please contact our office at 859-334-2144 or email: Occlicense@boonecountyky.org.
+This return is for the City of Walton Payroll Tax. However, Boone County Fiscal Court is the official collection agent. All forms
+and payments must be submitted to Boone County. Do not send any documents or checks to the City of Walton.
+$
+$
+FORM W-1
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+Name:
+Account No.
+DBA:
+Address:
+City:
+****ACCT. NO. IS REQUIRED***
+FEIN:
+For Quarter Ending: - (Check the Correct Quarter)
+03/31/26 due 04/30/26
+ 09/30/26 due 11/02/26
+06/30/26 due 07/31/26
+ 12/31/26 due 02/01/27
+State, Zip:
+Total gross compensation earned in the City of Walton
+City of Walton Ordinance 2024-17(Payroll Tax 2%) ***MAX $184,500 tax of $3,690.00 PER EMPLOYEE***
+$
+$
+$
+1) Gross earnings subject to City of Walton payroll tax
+2) Multiply Line 1 by 2% (.02)
+3) Late filing and/or Paying Penalty (5% per month, maximum not to exceed 25%,
+minimum $25)
+4) Interest Fee (1% per month, 12% per year)
+5) TOTAL remittance (add lines 2, 3 & 4)
+Statistical Information - Required
+Total Number of Employees Working in the City of Walton
+Printed Name:
+Signed:
+Official Title:
+Date:
+E-mail:
+Phone No:
+Tax Form Prepared By:
+Payroll Processor:
+I declare, under the penalties of perjury, that I have examined this document and to the best of my knowledge and belief, this is a true and accurate return.
+Mail your return to:
+PO Box 150 Burlington KY 41005-0150
+(Make checks payable to BOONE COUNTY FISCAL COURT)
+City of Walton
+Quarterly Withholding Tax Return for 2026
+Administered by Boone County Fiscal Court.  Do not send forms or payments to the City of Walton.
+ Boone County Fiscal Court , PO Box 960, 2950 Washington Street Burlington, KY 41005
+Phone: 859-334-2144            Email:Occlicense@boonecountyky.org
+Website:https://boonecountyky.org
+You can link to your account online at https://boonecounty.munirevs.com. If you need your activation code or
+have any questions, please contact  our office at 859-334-2144 or email: Occlicense@boonecountyky.org.
+This return is for the City of Walton Payroll Tax. However, Boone County Fiscal Court is the official collection agent. All forms
+and payments must be submitted to Boone County. Do not send any documents or checks to the City of Walton.
+$
+$
+FORM W-1
+0.00
+0.00

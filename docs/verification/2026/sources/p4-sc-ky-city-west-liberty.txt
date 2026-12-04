@@ -1,0 +1,28 @@
+Title: p4-sc-ky-city-west-liberty
+URL: https://web.sos.ky.gov/occupationaltaxes/171-917.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 8ed050945bfd26b573604d4db899b48688d4fe95d78b58fc1fffdc70929dcc41
+Publication date modified: 2019-04-05
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+City of West Liberty
+Occupational Tax Ordinance Amendment
+Ordinance # 02072019-03
+Whereas the City of West Liberty deems it necessary to amend the
+Occupational Tax Ordinance to include funding for General purposes for the
+City of West Liberty Day to Day Operations;
+The City of West Liberty hereby amends the Occupational Tax
+Ordinance as follows; From one half percent to one percent.
+Be it so Ordained after proper readings and publication that the West Liberty
+Occupational Tax increase shall increase effective April 1, 2019.
+1ª Readine January 28,3019
+2 Reading Petuary 72019
+Mak Water
+Mark Walter, Mayor

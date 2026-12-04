@@ -1,0 +1,46 @@
+Title: States and local governments with Earned Income Tax Credit
+URL: https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit
+Fetched: 2026-12-02
+SHA-256 of the original: 6337d4cf2e6aae8df42351ba93c425b8e80715fc99f930cdd5cbd8b7c95ddc89
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Please report any changes or broken links on this page to eitc.program@irs.gov
+
+## States and local governments with Earned Income Tax Credit
+
+State or local government | Name of credit | Most recent tax year | Percentage of federal credit | Is credit refundable?
+California | Earned Income Tax Credit | TY 2025 | 47 percent | Yes
+Colorado | Earned Income Tax Credit | TY 2026 | 25 percent | Yes
+Connecticut | Earned Income Tax Credit | TY 2025 | 40 percent | Yes
+Delaware | Earned Income Tax Credit | TY 2025 | 4.5 percent 20 percent | Yes No
+District of Columbia | Earned Income Tax Credit | TY 2026 | 85 percent | Yes
+Hawaii | Earned Income Tax Credit | TY 2025 | 40 percent | Yes
+Illinois | Earned Income Tax Credit | TY 2025 | 20 percent | Yes
+Indiana | Earned Income Tax Credit | TY 2025 | 10 percent | Yes
+Iowa | Earned Income Tax Credit | TY 2025 | 15 percent | Yes
+Kansas | Earned Income Tax Credit | TY 2025 | 17 percent | Yes
+Louisiana | Earned Income Tax Credit | TY 2026 | 5 percent | Yes
+Maine | Earned Income Tax Credit | TY 2025 | 25 percent – With qualifying children (QC) 50 percent – Without qualifying children (QC) | Yes Yes
+Maryland | Earned Income Tax Credit | TY 2025 | 50 percent | Yes
+Massachusetts | Earned Income Tax Credit | TY 2025 | 40 percent | Yes
+Michigan | Earned Income Tax Credit for Working Families | TY 2025 | 30 percent | Yes
+Minnesota | Working Family Credit | TY 2025 | 4% of earned income (up to maximum credit of $379) | Yes
+Missouri | Working Family Tax Credit | TY 2025 | 20 percent | No
+Montana | Earned Income Tax Credit | TY 2026 | 20 percent | Yes
+Nebraska | Earned Income Tax Credit | TY 2025 | 10 percent | Yes
+New Jersey | Earned Income Tax Credit | TY 2025 | 40 percent | Yes
+New Mexico | Working Family Credit | TY 2025 | 25 percent | Yes
+New York | Earned Income Tax Credit | TY 2025 | 30 percent | Yes
+New York City | Earned Income Tax Credit | TY 2025 | Ranges from 10 to 30 percent of federal | Yes
+Ohio | Earned Income Tax Credit | TY 2025 | 30 percent | No
+Oklahoma | Earned Income Tax Credit | TY 2025 | 5 percent | Yes
+Oregon | Oregon Kids Credit | TY 2025 | 9 percent - QC age 3 and older 12 percent - QC under age 3 | Yes Yes
+Pennsylvania | Working Pennsylvanians Tax Credit | TY 2025 | 10 percent | Yes
+Rhode Island | Earned Income Tax Credit | TY 2025 | 16 percent | Yes
+South Carolina | Earned Income Tax Credit | TY 2025 | 125 percent | No
+Utah | Earned Income Tax Credit | TY 2025 | 20 percent | No
+Vermont | Earned Income Tax Credit | TY 2025 | 38 percent – With QC 100 percent – Without QC | Yes Yes
+Virginia | Earned Income Tax Credit | TY 2025 | 20 percent 20 percent | Yes No
+Washington | Working Families Tax Credit | TY 2025 | Up to $335 – No QC Up to $660 – One QC Up to $995 – Two QC Up to $1,330 – Three QC | Yes Yes Yes Yes
+Wisconsin | Earned Income Tax Credit | TY 2025 | 0 percent – No QC 4 percent - One QC 11 percent - Two QC 34 percent - Three QC | N/A Yes Yes Yes

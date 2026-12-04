@@ -1,0 +1,46 @@
+Title: Ashland, KY
+URL: https://www.ashlandky.gov/business/business_licenses/occupational_license_fee.php
+Fetched: 2026-12-02
+SHA-256 of the original: 157d5362b070c1a241f6c2c4c768158fdeb2ddb63e010cfc4eecf0e6864d38e4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+## Information For
+
+Effective January 1, 2026, the City of Ashland's Occupational License Fee rate will increase from 2.0% to 2.375%. A copy of the Employer's Return of License Fee Withheld Form (Form OLF-1), Annual Reconciliation of License Fee Withheld Form (Form OLF-2), and Annual Individual Return of License Fee Form (Form OLF-3) for tax year 2026 or later are located in the Online Document Center.
+Every employer, whether for profit or non-profit, who pays salaries, wages, commissions, bonuses, incentive payments, tips, or any other taxable compensation to an employee for work performed within the City of Ashland is required to withhold and remit to the City of Ashland a 2.375% license fee.
+An Employer's Return of License Fee Withheld Form (Form OLF-1) must be filed. The form is due on the last day of the month following the end of the calendar quarter. The form must be filed monthly if the amount withheld is $3,000.00 or more per quarter.
+An Annual Reconciliation of License Fee Withheld Form (Form OLF-2) must be filed by February 28th each year with a copy of the W-2's from the employer. Every employer is required to submit a copy of Forms 1096 and the respective Form 1099's to reflect monies paid to contract labor, subcontractors, etc.
+An individual employee subject to the fee shall file his or her return on or before April 15th each year for the previous year's wages / compensation on the Annual Individual Return of License Fee Form (Form OLF-3).
+An Application For License Fee Refund (Form OLF-4) may be completed if an employee was not subject to the withholding fee, but the withholding fee was withheld. The application must be completed and signed, be accompanied by a signed letter from the employer and a copy of the W-2, and if the requested amount is greater than $1,000.00, a time log is also required.
+All Occupational License Fee forms are located in the Online Document Center.
+Contact Information:
+Business Privilege License, Net Profit, Occupational License:
+Phone Number: (606) 385-3360, (606) 385-3358, (606) 385-3359
+mlayne@ashlandky.gov
+amccalvin@ashlandky.gov
+jmiller@ashlandky.gov
+Mailing Address:
+City of Ashland
+Attn: OLF
+P. O. Box 1839
+Ashland, KY 41105
+
+##### Occupational License Fee
+
+Reminders:
+The 4th Quarter, 2026 Employer's Return of License Fee Withheld (Form OLF-1) is due by February 2, 2027.
+The 2026 Annual Reconciliation of License Fee Withheld (Form OLF-2) is due by February 28, 2027.
+The 2026 Annual Individual Return of License Fee (Form OLF-3) is due by April 15, 2027.
+
+## Share this page
+
+Copy and paste this code into your website.
+
+<a href="http://www.ashlandky.gov/business/business_licenses/occupational_license_fee.php">Your Link Name</a>
+
+Share this page on your favorite Social network
+
+Facebook
+Twitter
+Reddit

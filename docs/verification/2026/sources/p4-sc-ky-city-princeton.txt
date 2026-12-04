@@ -1,0 +1,178 @@
+Title: p4-sc-ky-city-princeton
+URL: https://web.sos.ky.gov/occupationaltaxes/140-396.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: f8b595e207d20d7f153eeac2c577ce12428b4bb80326f23128efc8a20d63d073
+Publication date modified: 2012-12-11
+PDF pages: 1-5 of 18
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 18 ---
+
+
+
+--- PDF page 2 of 18 ---
+
+
+
+--- PDF page 3 of 18 ---
+
+
+
+--- PDF page 4 of 18 ---
+
+
+
+--- PDF page 5 of 18 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+City of Princeton
+ORDINANCE NO 07-07-2008-1
+AN ORDINANCE RELATING TO THE IMPOSTITION AND ADMINISTRATION OF A
+LICENSE TAX BY PERSONS AND BUSINESS ENTITIES CONDUCTING BUSINESSES,
+OCCUPATIONS AND PROFESSIONS WITHIN THE CITY OF PRINCETON, KENTUCKY
+KRS 67.750 to 67.790 and deems it necessary and desirable that certain changes be made
+more efficiently; and
+NOW, THEREFORE, be it ordained by the City Council of the City of Princeton,
+Ordinances are hereby repealed in their entirety; and
+THEREFORE, be it further ordained by the City Council & f the City of Princeton,
+Kentucky as follows:
+Sections:
+10
+14
+Definitions
+License Appliation Required
+Occupationai License Tax Payments Required
+Apportioranent
+Employers to Withhold
+Returns Required
+Extensions
+Refunds
+Federal Audit Provisions
+Administrative Provisions
+Information to Remain Confidential
+Penalties
+Use of Occupational License Tax
+Severability
+§ 1 - Definitions
+intended:
+"Business entity" means each separate corporation, limited liability company,
+business development corporation, partnership, limited partnership, registered
+(2)
+which business is conducted;
+"Business" means any enterprise, activity, trade, occupation, profession or
+include the usual activities of board of trade, chambers of commerce, trade
+performed by trade associations or unions. "Business" shall not include funds,
+(3)
+(4)
+other person.
+"City" means the city of Princeton
+_, Kentucky.
+"Compensation" means wages, salaries, commissions, or any other form of
+adjusted as follows:
+(a)
+(b)
+Include any amounts contributed by an employee to any retirement, profit
+sharing, or deferred compensation plan, which are deferred for federal
+income tax purposes under a salary reduction agreement or similar
+arrangement, including but not limited to salary reduction arrangements
+under Section 401(a), 401(k), 402(e), 403(a), 403(b), 408, 414(h), or 457
+of the Internal Revenue Code; and
+Include any amounts contributed by an employee to any welfare benefit,
+fringe benefit, or other benefit plan made by salary reduction or other
+payment method which permits employees to elect to reduce federal
+taxable compensation under the Internal Revenue Code, including but not
+limited to Sections 125 and 132 of the Internal Revenue Code;
+- 2 -
+(5)
+"Conclusion of the federal audit" means the date that the adjustments made by the
+Internal Revenue Service to net income as reported on the business entity's federal
+income tax return become final and unappealable;
+other documents reflecting the final and unappealable adjustments made by the
+Internal Revenue Service.
+(7)
+(8)
+(9)
+any month other than December,
+"Employee" means any person who renders services to another person or any
+business entity for compensation, including an officer of a corporation and any
+officer, employee, or elected official of the United States, a state, or any political
+Revenue Code shall not be considered an employee.
+"Employer" means the person for whom an individual performs or performed any
+service, of whatever nature, as the employee of such person, except that:
+(a)
+if the person for whom the individual performs or performed the services
+term "employer" means the person having control of the payment of such
+wages, and
+(b)
+in the case of a person paying wages on behalf of a nonresident alien
+individual, foreign partnership, or foreign corporation, not engaged in
+trade or business within the United States, the term "employer" means
+such person;
+(10) "Internal Revenue Code" means the Internal Revenue Code in effect on December
+otherwise terminate;
+Code minus all the deductions from gross income allowed by Chapter 1 of the
+Internal Revenue Code, and adjusted as follows:
+- 3.-
+(12)
+(13)
+(14)
+(15)
+(16)
+(b)
+(c)
+which is paid or accrued to any state of the United States, local taxing
+Rico, any territory or possession of the United States, or any foreign
+country or political subdivision thereof;
+Include any amount claimed as a deduction that directly or indirectly is
+allocable to income which is either exempt from taxation or otherwise not
+taxed;
+Include any amount claimed as a net operating loss carryback or
+carryforward allowed under Section 172 of the Internal Revenue Code;
+(a)
+(e)
+required by the Internal Revenue Code to an owner of a business entity
+that is a pass-through entity for federal tax purposes; and
+Exclude any amount of income that is exempt from state taxation by the
+Kentucky Constitution, or the Constitution and statutory laws of the
+United States;
+"Person" shall mean every natural person, whether a resident or non-resident of
+the city. Whenever the word "person" is used in a clause prescribing and
+directors thereof,
+"Return" or "Report" means any properly completed and, if required, signed form,
+to be submitted or filed with the city;
+"Sales Revenue" means receipts from the sale, lease, or rental of goods, services,
+or property,
+"Tax district" means any city of the first to fifth class with the authority to levy
+net profits, or occupational license taxes;
+"Taxable net profit" in case of a business entity having payroll or sales revenue
+only within the city means net profit as defined in subsection (11) of this section;
+- 4 -
+(2)
+(17)
+"Taxable net profit" in case of a business entity having payroll or sales revenue
+this section, and as apportioned under Section (4) of this Ordinance; and
+(18)
+year, upon the basis of which net profit is computed.
+§ 2 - Occupational License Application Required
+Kentucky
+_before the commencement of business or in the event of a
+supplied to the city in the license application inaccurate.
+§ 3 - Occupational License Tax Payment Required
+Except as provided in subsection (2) of this section, every person or business entity
+make a filing with the Internal Revenue Service or the Kentucky Revenue Cabinet shall
+measured by_1.5% of:
+(a) all wages and compensation paid or payable in the city for work done or services
+employee;
+business entity, but in no event to be less than $50.00 per year.
+The occupational license tax imposed in this section shall not apply to the following
+persons or business entities:
+(a)
+Any bank, trust company, combined bank and trust company, or trust, banking
+and title insurance company organized and doing business in this state, any
+savings and loan association whether state or federally chartered;
+(b)
+duty training, unit training assemblies and annual field training;
+- 5 -

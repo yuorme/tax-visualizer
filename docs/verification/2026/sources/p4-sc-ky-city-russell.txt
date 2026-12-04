@@ -1,0 +1,190 @@
+Title: City of Russel[ - Occupational License Fee Division
+URL: https://web.sos.ky.gov/occupationaltaxes/147-1267.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: db8732e878caa9aef00c69f1d71f21c724f76b084ddd5516529fe396bde959a6
+Publication date modified: 2025-02-20
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+City of Russel[ - Occupational License Fee Division
+P.0. Box 473
+Russell, l(Y 4ll6?-0473
+505 836-9666
+CITY OF RUSSELL
+ANNUAL RECONCILIATION OF LICENSE FEE WITHHELD
+FOR THE YEAR ENDED
+To be filed by January 3l"t
+Company Name
+Trade Name (lf different)
+Mailing Address
+City, State, Zip
+Street Address (lf diflerent)
+City, State, Zip
+Telephone Number
+Account #
+Federal Tax lD
+Totat Payrolt Subiect Payro[1 License Fee Paid
+t. January x .015 $
+2. February x .0r5
+3. March or l"t Otr x .0t5
+4. April x .015
+5. May x .0r5
+6. June or 2nd Otr x .0r5
+'t July x .015
+8. August x .0r5
+9. September or 3.d Otr x .0t5
+r0. 0ctober x .015
+u November x .0r5
+12. December or 4th Otr x .0r5
+13. Tota[ for year X .015 $
+14. Number of Employees
+15. Actual License Fee withhetd per W-2's (attach copy of W-2 for each emptoyee)
+16. Enter the larger of tine 13 or line l5
+17, Actuat License Fee Remitled for the year on "Emptoye/s Return of License Fee Withheld'
+t8. Difference between lines 16 and 17 (if any check appticabte box)
+Minor difference attributable to fractional variations onty (no adjustment due).
+D indicates insuff icient nce for attached
+Difference indicales overpayment not attributable to frictional variations. Futt exptanation and claim for retund is attached.
+I certify that the information contained herein and any schedules or exhibits attached are correct.
+Signature:
+Reconciled By:
+Titte:
+Date
+Date
+lnternal use only
+
+--- PDF page 2 of 2 ---
+
+EACH EMPLOYER OF ONE OR MORE PERSONS WORKING IN THE CITY OF RUSSELL, KENTUC]ry MUST WITHHOLD THE
+LICENSE FEE 0F t.5% (.015%) FRoM ANY SALARY, WAGES AND oTHER CoMPENSATIoN THAT lS SUBJECT T0 THE
+LICENSE FEE.
+MONTHLY REPORTING:
+OUARTERLY REPORTING
+REPORTING SCHEDULE
+When the totat license fee withhetd is $3,000.00 or more per quarter.
+When the totat ticense fee withhetd is less than $3,000.00 per quarter
+PENALTIES AND INTEREST: Att monies withhetd or required to be withhetd by emptoyers and remaining unpaid after
+they become due sha[[ bear a p en attv of 10% and 8% interest per annum
+ADJUSTMENTS: lf excess license fee is withhetd and paid in one period, an adjustment ntay be made in the foltowing
+period. lf excess license fee is withheld, the employer shatl make refund to the emptoyee. lf insufficient license fee is
+withhetd in one pay period, additionat license fee shall be withhetd in the subsequent pay period. lf you need to adjust
+this period's remittance because of some prior period's error, inctude the amount on [ine 6. on the front of this form.
+Then with the fiting of this form, attach information to ctearly exptain such ad.iustment.
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+City of Russel[ - Occupational License Fee Division
+P.0. Box 473
+Russell, l(Y 4ll6?-0473
+505 836-9666
+CITY OF RUSSELL
+ANNUAL RECONCILIATION OF LICENSE FEE WITHHELD
+FOR THE YEAR ENDED
+To be filed by January 3l"t
+Company Name
+Trade Name (lf different)
+Mailing Address
+City, State, Zip
+Street Address (lf diflerent)
+City, State, Zip
+Telephone Number
+Account #
+Federal Tax lD
+Totat Payrolt
+Subiect Payro[1
+License Fee Paid
+t.
+January
+x
+.015
+$
+2.
+February
+x
+.0r5
+3.
+March or l"t Otr
+x
+.0t5
+4.
+April
+x
+.015
+5.
+May
+x
+.0r5
+6.
+June or 2nd Otr
+x
+.0r5
+'t
+July
+x
+.015
+8.
+August
+x
+.0r5
+9.
+September or 3.d Otr
+x
+.0t5
+r0.
+0ctober
+x
+.015
+u
+November
+x
+.0r5
+12.
+December or 4th Otr
+x
+.0r5
+13.
+Tota[ for year
+X
+.015
+$
+14.
+Number of Employees
+15.
+Actual License Fee withhetd per W-2's (attach copy of W-2 for each emptoyee)
+16.
+Enter the larger of tine 13 or line l5
+17,
+Actuat License Fee Remitled for the year on "Emptoye/s Return of License Fee Withheld'
+t8.
+Difference between lines 16 and 17 (if any check appticabte box)
+Minor difference attributable to fractional variations onty (no adjustment due).
+D
+indicates insuff icient
+nce for
+attached
+Difference indicales overpayment not attributable to frictional variations. Futt exptanation and claim for retund is attached.
+I certify that the information contained herein and any schedules or exhibits attached are correct.
+Signature:
+Reconciled By:
+Titte:
+Date
+Date
+lnternal use only
+
+EACH EMPLOYER OF ONE OR MORE PERSONS WORKING IN THE CITY OF RUSSELL, KENTUC]ry MUST WITHHOLD THE
+LICENSE FEE 0F t.5% (.015%) FRoM ANY SALARY, WAGES AND oTHER CoMPENSATIoN THAT lS SUBJECT T0 THE
+LICENSE FEE.
+MONTHLY REPORTING:
+OUARTERLY REPORTING
+REPORTING SCHEDULE
+When the totat license fee withhetd is $3,000.00 or more per quarter.
+When the totat ticense fee withhetd is less than $3,000.00 per quarter
+PENALTIES AND INTEREST: Att monies withhetd or required to be withhetd by emptoyers and remaining unpaid after
+they become due sha[[ bear a penattv of 10% and 8% interest per annum
+ADJUSTMENTS: lf excess license fee is withhetd and paid in one period, an adjustment ntay be made in the foltowing
+period. lf excess license fee is withheld, the employer shatl make refund to the emptoyee. lf insufficient license fee is
+withhetd in one pay period, additionat license fee shall be withhetd in the subsequent pay period. lf you need to adjust
+this period's remittance because of some prior period's error, inctude the amount on [ine 6. on the front of this form.
+Then with the fiting of this form, attach information to ctearly exptain such ad.iustment.

@@ -1,0 +1,219 @@
+Title: p4-sc-ky-city-versailles
+URL: https://web.sos.ky.gov/occupationaltaxes/165-455.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 58e5616fa9e9db9c9ece52b8aac32cee3974b04b4bdfa0005e1c368e606414ad
+Publication date modified: 2012-12-12
+PDF pages: all 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 3 ---
+
+
+
+--- PDF page 2 of 3 ---
+
+
+
+--- PDF page 3 of 3 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+toily
+Of Versailles
+CITY OF VERSAILLES
+BUSINESS REGISTRATION FORM
+P.O. Box 625
+Versailles, KY 40383
+(859) 873-5184 FAX (859) 873-5969
+"A Renaissance Kentucky City"
+Name of business or trade name:
+Business street address:
+City, State, Zip:
+Mailing address:
+City, State, Zip:
+Telephone number: (
+Owners's name:
+Fax number(
+Owner's address:
+City, State, Zip:_
+Date operations started in Versailles:
+Nature of business:
+Home phone(_
+_ Approximate number of employees:
+Type of business:
+_Corporation_SCorporation_Partnership_Individual_Fiduciary
+Farm_ LLC
+_Religious or Not for Profit_Other(Please Specify)_
+Federal EIN:
+Social Security Number:
+Accounting Period:
+Calendar year(December 31st)._ Fiscal year(Month
+List Contact persons(s) names(s).
+_Telephone
+List previous owner's name and address:
+ALL BUSINESS: List all subcontractors working under you on this or any job in the City of Versailles. (Attach additional
+sheets including: Name, Address, & Social Security Number)
+PARTNERSHIPS: List all Partners with Address and Social Security Information. (Usa additional sheets)
+Under penalties of perjury, I declare that I have examined this application, and to the best of my knowledge and belief, it is
+true, correct and complete.
+PLEASE REMIT A CHECK OR MONEY ORDER FOR $50.00 WITH QUESTIONAIRE. PAYABLE TO:
+THE CITY OF VERSAILLES.
+Signature:_
+Title:
+Date:_
+EMPLOYER'S QUARTERLY RETURN OF LICENSE FEE WITHHELD
+CITY OF VERSAILLES
+TAX DEPARTMENT
+FOR
+ENDED
+DUE ON OR BEFORE
+P.O. BOX 625
+VERSAILLES, KY 40383
+(859) 873-5184
+www.versaillesky.com
+CITY OCCUPATIONAL ACCOUNT NUMBER
+RETURN SERVICE REQUESTED
+MEMO TO TAXPAYER
+THIS RETURN MUST BE FILED WHETHER YOU HAD
+PAYROLL OR NOT DURING THIS PERIOD
+LINE 1 MUST BE COMPLETED BY ALL TAXPAYERS
+1. Number of Taxable Employees
+2.
+Total Gross Salaries, Wages, Commissions and other Compensation Paid -
+3. Less Compensation Paid For Services Outside City of Versailles,
+4. Taxable Earnings (Line 2 Minus Line 3)
+5. City Tax Due (line 4 x 1.5%).
+6.
+Less Estimated Payments
+7. Net Taxes Due On or Before Due Date (Line 5 Minus Line 6).
+Interest - 12% per anum after due date
+9. Penalty - 5% of tax due per month or fraction of month not
+to exceed 25% of total tax due however, not less than $25.00
+10. TOTAL TAX, PENALTY AND INTEREST
+I hereby certify that this information is true and correct:
+NAME .
+TITLE
+PHONE_
+DATE.
+INSTRUCTIONS TO TAXPAYER
+Payment should be made payable to:
+CITY OF VERSAILLES
+P.O. BOX 625
+VERSAILLES, KY 40383
+Our office hours are 8:00 a.m. to 4:00 p.m., Monday through Friday.
+if this business has changes address, ownership, or tax entity, notify this office immediately.
+he employer must submit an annual reconciliation of gross wages and taxes filed with the City on or
+before the last day of February of each year.
+Please make a copy to retain for your records.
+ACCOUNT NO.
+CALENDAR
+YEAR
+Name and Address of Business
+NAME AND ADDRESS SHOWN ABOVE
+CITY OF VERSAILLES
+NET PROFIT LICENSE FEE RETURN
+QUESTIONS (ANSWER FULLY)
+FISCAL YEAR ENDED
+MO.
+DAY YEAR
+1. Nature of Business
+Date Business Started in Versailles
+OR
+3. If Organization was discontinued, State When
+Dissolution_
+_ or Sale_.
+_ If by sale, Give name and
+address of Successor
+4. Number of employees in Versailles during the year.
+And Remitted Quarterly in accordance with the regulations?
+Yes _
+_ No
+- If answer is "No" explain
+6. Check Which:
+- Corporation
+_Partnership
+Other (state) _
+_ Individual Owner
+Sub-Chapter S
+Fiduciary
+g. Have Federal Authories hanged te
+Cash
+Accrual
+Have Federal Authorities changed the Net Income as originally
+reported for any prior year?
+No
+If answer is "Yes: attach Schedule of Changes for each year.
+9. Telephone
+10. Contact Name
+SCHEDULE A
+1. Total Gross Income per Federal Return, Form.
+2. Total Business Deductions per Federal Return.
+3. Net Business Income per Federal Return...
+4. Add items not deductible (Line G. Schedule B) ...
+5. Total (linc 3 plus Line 4)....
+6. DEDUCT items not subject (line N Schedule B)..
+7. ADJUSTED NET BUSINESS INCOME (Line 5 Less Line 6)
+8. Enter average percentage allocable to Versailles (Schedule C, Line 4)
+* ENCLOSE ONE COPY
+OF APPLICABLE
+FEDERAL RETURN
+INCLUDING SUPPORTING
+STATEMENTS
+MAKE CHECK PAYABLE
+TO:
+CITY OF VERSAILLES
+P.O. BOX 625
+VERSAILLES, KY 40383
+PHONE: (859) 873-5184
+FAX: (859) 873-5969
+on on on
+11. Less Credits
+Estimated Payments.
+12. Refund or Credit. If Line 11 is greater than Line 10 Enter difference
+(Refund
+Credit_
+of total tax due however, not less than $25.00
+15. Interest - 12% per anum after due date ...
+16. Total Amount Due (Add Lines 13,14,15)...
+un lesten
+S
+SCHEDULE B NOTE:
+ADD AND/OR DEDUCT ONLY THOSE ITEMS WHICH ARE INCLUDED IN CALCULATING NET INCOME PER FEDERAL RETURN
+ITEMS NOT DEDUCTIBLE - ADD
+A. State or Local taxes based on income
+H. Interest on Corporate Bonds
+rporate Nond SUBJECT - DEDUCT
+B. License Fee under this Ordinance
+Interest on U.S. Government Securities
+Capital Gain
+J. Royalties on Patents, Copyrights
+D. Net Operating Loss Carryover
+<. Dividends
+E. Partner's Salaries (attach schedule)
+Capital Loss
+F. Other (attach Schedule)
+Other (attach schedule)
+G. Total Additions (enter on Line 4)
+N. Total Deductions (enter Line 6)
+SCHEDULE C
+Business Allocation Percentage - Divide (Col. A) by (Col. B) to obtain decimal. Carry out to at least six places.
+ALLOCATION FACTORS
+1. TOTAL GROSS BUSINESS RECEIPTS...
+Column A
+Vesailles Factor
+Column B
+Total Factor
+Column C
+Percentage
+3. TOTAL PERCENTS......
+Enter on Line 8..
+I hereby certify that the statements made herein and in any supporting schedules are true, correct, and complete to the best of knowledge
+Return Must
+Be Signed
+Signature of Individual Preparing Return
+Date
+Signature of Taxpayer
+Date
+This return must be filed and paid in full on or before APRIL 15, or within 105 days after close of the fiscal year, sale, liquidation, or transfer.

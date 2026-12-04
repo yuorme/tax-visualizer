@@ -1,0 +1,94 @@
+Title: City of Elkton
+URL: https://web.sos.ky.gov/occupationaltaxes/53-1148.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 8199b96096ae257c793271f109e64f95558ef9a8bd972431f81d503fe8e4ae74
+Publication date modified: 2013-03-06
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+City of Elkton
+PO Box 578 ۰ 71 Public Square
+Elkton, Kentucky 42220
+www.elktonky.com
+Ph: 270-265-9877 ۰ Fx: 270-265-5816 ۰ E-mail: cityhall@elktonky.com
+Employer's Quarterly Return of Occupational License Fee Withheld
+1. Total Number of Employees this Period………………………………………………………………____________________
+2. Total Salaries, Wages, Commissions, Tips and other Compensation Paid………………………____________________
+3. Less Earnings for Services Rendered Outside of Elkton……………………………………………____________________
+4. Taxable Earnings (Line 1 minus Line 2)………………………………………………………………____________________
+5. City Tax Due (Line 3 x 2%)……………………………………………………………………….…….____________________
+6. Less Credits or Overpayments…………………………………………………………………………____________________
+7. Net Taxes Due (Line 4 minus Line 5)………………………………………………………………….____________________
+8. Penalty (5% of Line 6 per month, max of 25%. Minimum Penalty $25.00)……………………….____________________
+9. Interest (12% per annum or 1% per month of Line 6)……………………………………………….____________________
+10. Total Tax, Penalty and Interest………………………………………………………………………….___________________
+**If no wages paid this quarter, enter “NONE,” sign and return.
+For the Quarter Ending: Due Date:
+Acct#:
+I hereby certify that this information and statements contained
+herein or attached hereto are true and correct.
+________________________ ______________ ___________
+Signature Title Date
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+City of Elkton
+PO Box 578  ۰  71 Public Square
+Elkton, Kentucky 42220
+www.elktonky.com
+Ph: 270-265-9877  ۰  Fx: 270-265-5816  ۰  E-mail: cityhall@elktonky.com
+
+Employer's Quarterly Return of Occupational License Fee Withheld
+
+
+1.
+Total Number of Employees this Period………………………………………………………………____________________
+2.
+Total Salaries, Wages, Commissions, Tips and other Compensation Paid………………………____________________
+3.
+Less Earnings for Services Rendered Outside of Elkton……………………………………………____________________
+4.
+Taxable Earnings (Line 1 minus Line 2)………………………………………………………………____________________
+5.
+City Tax Due (Line 3 x 2%)……………………………………………………………………….…….____________________
+6.
+Less Credits or Overpayments…………………………………………………………………………____________________
+7.
+Net Taxes Due (Line 4 minus Line 5)………………………………………………………………….____________________
+8.
+Penalty (5% of Line 6 per month, max of 25%.  Minimum Penalty $25.00)……………………….____________________
+9.
+Interest (12% per annum or 1% per month of Line 6)……………………………………………….____________________
+10. Total Tax, Penalty and Interest………………………………………………………………………….___________________
+
+
+
+**If no wages paid this quarter, enter “NONE,” sign and return.
+
+
+
+
+
+For the Quarter Ending:
+             Due Date:
+
+
+
+
+   Acct#:
+
+
+
+
+
+I hereby certify that this information and statements contained
+herein or attached hereto are true and correct.
+
+
+________________________   ______________   ___________
+Signature
+   Title
+
+  Date

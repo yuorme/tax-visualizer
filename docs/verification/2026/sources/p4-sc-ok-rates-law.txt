@@ -1,0 +1,351 @@
+Title: Tax Imposed - Classes of Taxpayers
+URL: https://www.oscn.net/applications/oscn/deliverdocument.asp?citeid=92565
+Fetched: 2026-12-02
+SHA-256 of the original: 02585e3e88863c09309c493141499f9ae71850f3e763be377b05eb303304e4d6
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+OKLAHOMA
+STATE
+COURTS
+NETWORK
+OSCN
+
+OSCN Found Document:Tax Imposed - Classes of Taxpayers
+
+- Previous Section
+- Top Of Index
+- This Point in Index
+- Citationize
+- Next Section
+- Print Only
+
+Title 68. Revenue and Taxation
+
+Oklahoma Statutes Citationized
+Title 68. Revenue and Taxation
+Chapter 1 - Tax Codes
+Oklahoma Income Tax Act
+Article Article 23 - Income Tax
+Section 2355 - Tax Imposed - Classes of Taxpayers
+Cite as: 68 O.S. § 2355 (OSCN 2026), Oklahoma Income Tax Act
+
+A. Individuals. For all taxable years beginning after December 31, 1998, and before January 1, 2006, a tax is hereby imposed upon the Oklahoma taxable income of every resident or nonresident individual, which tax shall be computed at the option of the taxpayer under one of the two following methods:
+
+1. METHOD 1.
+
+a. Single individuals and married individuals filing separately not deducting federal income tax:
+
+(1) 1/2% tax on first $1,000.00 or part thereof,
+
+(2) 1% tax on next $1,500.00 or part thereof,
+
+(3) 2% tax on next $1,250.00 or part thereof,
+
+(4) 3% tax on next $1,150.00 or part thereof,
+
+(5) 4% tax on next $1,300.00 or part thereof,
+
+(6) 5% tax on next $1,500.00 or part thereof,
+
+(7) 6% tax on next $2,300.00 or part thereof, and
+
+(8) (a) for taxable years beginning after December 31, 1998, and before January 1, 2002, 6.75% tax on the remainder,
+
+(b) for taxable years beginning on or after January 1, 2002, and before January 1, 2004, 7% tax on the remainder, and
+
+(c) for taxable years beginning on or after January 1, 2004, 6.65% tax on the remainder.
+
+b. Married individuals filing jointly and surviving spouse to the extent and in the manner that a surviving spouse is permitted to file a joint return under the provisions of the Internal Revenue Code of 1986, as amended, and heads of households as defined in the Internal Revenue Code of 1986, as amended, not deducting federal income tax:
+
+(1) 1/2% tax on first $2,000.00 or part thereof,
+
+(2) 1% tax on next $3,000.00 or part thereof,
+
+(3) 2% tax on next $2,500.00 or part thereof,
+
+(4) 3% tax on next $2,300.00 or part thereof,
+
+(5) 4% tax on next $2,400.00 or part thereof,
+
+(6) 5% tax on next $2,800.00 or part thereof,
+
+(7) 6% tax on next $6,000.00 or part thereof, and
+
+(8) (a) for taxable years beginning after December 31, 1998, and before January 1, 2002, 6.75% tax on the remainder,
+
+(b) for taxable years beginning on or after January 1, 2002, and before January 1, 2004, 7% tax on the remainder, and
+
+(c) for taxable years beginning on or after January 1, 2004, 6.65% tax on the remainder.
+
+2. METHOD 2.
+
+a. Single individuals and married individuals filing separately deducting federal income tax:
+
+(1) 1/2% tax on first $1,000.00 or part thereof,
+
+(2) 1% tax on next $1,500.00 or part thereof,
+
+(3) 2% tax on next $1,250.00 or part thereof,
+
+(4) 3% tax on next $1,150.00 or part thereof,
+
+(5) 4% tax on next $1,200.00 or part thereof,
+
+(6) 5% tax on next $1,400.00 or part thereof,
+
+(7) 6% tax on next $1,500.00 or part thereof,
+
+(8) 7% tax on next $1,500.00 or part thereof,
+
+(9) 8% tax on next $2,000.00 or part thereof,
+
+(10) 9% tax on next $3,500.00 or part thereof, and
+
+(11) 10% tax on the remainder.
+
+b. Married individuals filing jointly and surviving spouse to the extent and in the manner that a surviving spouse is permitted to file a joint return under the provisions of the Internal Revenue Code of 1986, as amended, and heads of households as defined in the Internal Revenue Code of 1986, as amended, deducting federal income tax:
+
+(1) 1/2% tax on the first $2,000.00 or part thereof,
+
+(2) 1% tax on the next $3,000.00 or part thereof,
+
+(3) 2% tax on the next $2,500.00 or part thereof,
+
+(4) 3% tax on the next $1,400.00 or part thereof,
+
+(5) 4% tax on the next $1,500.00 or part thereof,
+
+(6) 5% tax on the next $1,600.00 or part thereof,
+
+(7) 6% tax on the next $1,250.00 or part thereof,
+
+(8) 7% tax on the next $1,750.00 or part thereof,
+
+(9) 8% tax on the next $3,000.00 or part thereof,
+
+(10) 9% tax on the next $6,000.00 or part thereof, and
+
+(11) 10% tax on the remainder.
+
+B. Individuals. For all taxable years beginning on or after January 1, 2008, and ending any tax year which begins after December 31, 2015, for which the determination required pursuant to Sections 2355.1F and 2355.1G of this title is made by the State Board of Equalization, a tax is hereby imposed upon the Oklahoma taxable income of every resident or nonresident individual, which tax shall be computed as follows:
+
+1. Single individuals and married individuals filing separately:
+
+(a) 1/2% tax on first $1,000.00 or part thereof,
+
+(b) 1% tax on next $1,500.00 or part thereof,
+
+(c) 2% tax on next $1,250.00 or part thereof,
+
+(d) 3% tax on next $1,150.00 or part thereof,
+
+(e) 4% tax on next $2,300.00 or part thereof,
+
+(f) 5% tax on next $1,500.00 or part thereof,
+
+(g) 5.50% tax on the remainder for the 2008 tax year and any subsequent tax year unless the rate prescribed by subparagraph (h) of this paragraph is in effect, and
+
+(h) 5.25% tax on the remainder for the 2009 and subsequent tax years. The decrease in the top marginal individual income tax rate otherwise authorized by this subparagraph shall be contingent upon the determination required to be made by the State Board of Equalization pursuant to Section 2355.1A of this title.
+
+2. Married individuals filing jointly and surviving spouse to the extent and in the manner that a surviving spouse is permitted to file a joint return under the provisions of the Internal Revenue Code of 1986, as amended, and heads of households as defined in the Internal Revenue Code of 1986, as amended:
+
+(a) 1/2% tax on first $2,000.00 or part thereof,
+
+(b) 1% tax on next $3,000.00 or part thereof,
+
+(c) 2% tax on next $2,500.00 or part thereof,
+
+(d) 3% tax on next $2,300.00 or part thereof,
+
+(e) 4% tax on next $2,400.00 or part thereof,
+
+(f) 5% tax on next $2,800.00 or part thereof,
+
+(g) 5.50% tax on the remainder for the 2008 tax year and any subsequent tax year unless the rate prescribed by subparagraph (h) of this paragraph is in effect, and
+
+(h) 5.25% tax on the remainder for the 2009 and subsequent tax years. The decrease in the top marginal individual income tax rate otherwise authorized by this subparagraph shall be contingent upon the determination required to be made by the State Board of Equalization pursuant to Section 2355.1A of this title.
+
+C. Individuals. For tax years 2024 and 2025, a tax is hereby imposed upon the Oklahoma taxable income of every resident or nonresident individual, which tax shall be computed as follows:
+
+1. Single individuals and married individuals filing separately:
+
+(a) 0.25% tax on first $1,000.00 or part thereof,
+
+(b) 0.75% tax on next $1,500.00 or part thereof,
+
+(c) 1.75% tax on next $1,250.00 or part thereof,
+
+(d) 2.75% tax on next $1,150.00 or part thereof,
+
+(e) 3.75% tax on next $2,300.00 or part thereof, and
+
+(f) 4.75% tax on the remainder.
+
+2. Married individuals filing jointly and surviving spouse to the extent and in the manner that a surviving spouse is permitted to file a joint return under the provisions of the Internal Revenue Code of 1986, as amended, and heads of households as defined in the Internal Revenue Code of 1986, as amended:
+
+(a) 0.25% tax on first $2,000.00 or part thereof,
+
+(b) 0.75% tax on next $3,000.00 or part thereof,
+
+(c) 1.75% tax on next $2,500.00 or part thereof,
+
+(d) 2.75% tax on next $2,300.00 or part thereof,
+
+(e) 3.75% tax on next $4,600.00 or part thereof, and
+
+(f) 4.75% tax on the remainder.
+
+No deduction for federal income taxes paid shall be allowed to any taxpayer to arrive at taxable income.
+
+D. Individuals. For tax year 2026 and for subsequent tax years subject to rate reductions as provided by subsection E of this section, a tax is hereby imposed upon the Oklahoma taxable income of every resident or nonresident individual, which tax shall be computed as follows:
+
+1. Single individuals and married individuals filing separately:
+
+(a) 0% tax on first $3,750.00 or part thereof,
+
+(b) 2.5% tax on the next $1,150.00 or part thereof,
+
+(c) 3.5% tax on next $2,300.00 or part thereof, and
+
+(d) 4.5% tax on the remainder.
+
+2. Married individuals filing jointly and surviving spouse to the extent and in the manner that a surviving spouse is permitted to file a joint return under the provisions of the Internal Revenue Code of 1986, as amended, and heads of households as defined in the Internal Revenue Code of 1986, as amended:
+
+(a) 0% tax on first $7,500.00 or part thereof,
+
+(b) 2.5% tax on the next $2,300.00 or part thereof,
+
+(c) 3.5% tax on next $4,600.00 or part thereof, and
+
+(d) 4.5% tax on the remainder.
+
+No deduction for federal income taxes paid shall be allowed to any taxpayer to arrive at taxable income.
+
+E. As provided by subsection D of Section 34.103 of Title 62 of the Oklahoma Statutes, if the comparison year total collections exceeds the base year total collections plus the income tax rate reduction threshold, as certified by the State Board of Equalization pursuant to paragraph 2 of subsection D of Section 34.103 of Title 62 of the Oklahoma Statutes, the tax rates otherwise prescribed in paragraphs 1 and 2 of subsection D of this section shall each be reduced by twenty-five one-hundredths (0.25) of a percentage point (0.0025) until the applicable rate equals zero percent (0%). Each successive certification by the State Board of Equalization with respect to which the comparison year total collections exceeds the base year total collections plus the income tax rate reduction threshold, as determined by the State Board of Equalization as provided by subsection D of Section 34.103 of Title 62 of the Oklahoma Statutes, shall further reduce the individual income tax rates by twenty-five one-hundredths (0.25) of a percentage point (0.0025) until the applicable rate equals zero percent (0%). Any reduction in the income tax rates authorized by this section and by this act shall take effect on January 1 following the final certification by the State Board of Equalization, if any, made during its meeting in February each year.
+
+F. If a revenue failure is declared pursuant to the provisions of Section 34.49 of Title 62 of the Oklahoma Statutes prior to the end of the calendar year in which the Board makes a certification pursuant to paragraph 2 of subsection D of Section 34.103 of Title 62 of the Oklahoma Statutes, the reduction in tax rates, as otherwise provided for in this section, shall not occur until a subsequent certification is made by the State Board of Equalization pursuant to paragraph 2 of subsection D of Section 34.103 of Title 62 of the Oklahoma Statutes.
+
+G. Nonresident aliens. In lieu of the rates set forth in subsection A above, there shall be imposed on nonresident aliens, as defined in the Internal Revenue Code of 1986, as amended, a tax of eight percent (8%) instead of thirty percent (30%) as used in the Internal Revenue Code of 1986, as amended, with respect to the Oklahoma taxable income of such nonresident aliens as determined under the provision of the Oklahoma Income Tax Act.
+
+Every payer of amounts covered by this subsection shall deduct and withhold from such amounts paid each payee an amount equal to eight percent (8%) thereof. Every payer required to deduct and withhold taxes under this subsection shall for each quarterly period on or before the last day of the month following the close of each such quarterly period, pay over the amount so withheld as taxes to the Oklahoma Tax Commission, and shall file a return with each such payment. Such return shall be in such form as the Tax Commission shall prescribe. Every payer required under this subsection to deduct and withhold a tax from a payee shall, as to the total amounts paid to each payee during the calendar year, furnish to such payee, on or before January 31 of the succeeding year, a written statement showing the name of the payer, the name of the payee and the payee’s Social Security account number, if any, the total amount paid subject to taxation, and the total amount deducted and withheld as tax and such other information as the Tax Commission may require. Any payer who fails to withhold or pay to the Tax Commission any sums herein required to be withheld or paid shall be personally and individually liable therefor to the State of Oklahoma.
+
+H. Corporations. For all taxable years beginning after December 31, 2021, a tax is hereby imposed upon the Oklahoma taxable income of every corporation doing business within this state or deriving income from sources within this state in an amount equal to four percent (4%) thereof.
+
+There shall be no additional Oklahoma income tax imposed on accumulated taxable income or on undistributed personal holding company income as those terms are defined in the Internal Revenue Code of 1986, as amended.
+
+I. Certain foreign corporations. In lieu of the tax imposed in the first paragraph of subsection G of this section, for all taxable years beginning after December 31, 2021, there shall be imposed on foreign corporations, as defined in the Internal Revenue Code of 1986, as amended, a tax of four percent (4%) instead of thirty percent (30%) as used in the Internal Revenue Code of 1986, as amended, where such income is received from sources within this state, in accordance with the provisions of the Internal Revenue Code of 1986, as amended, and the Oklahoma Income Tax Act.
+
+Every payer of amounts covered by this subsection shall deduct and withhold from such amounts paid each payee an amount equal to four percent (4%) thereof. Every payer required to deduct and withhold taxes under this subsection shall for each quarterly period on or before the last day of the month following the close of each such quarterly period, pay over the amount so withheld as taxes to the Tax Commission, and shall file a return with each such payment. Such return shall be in such form as the Tax Commission shall prescribe. Every payer required under this subsection to deduct and withhold a tax from a payee shall, as to the total amounts paid to each payee during the calendar year, furnish to such payee, on or before January 31 of the succeeding year, a written statement showing the name of the payer, the name of the payee and the payee’s Social Security account number, if any, the total amounts paid subject to taxation, the total amount deducted and withheld as tax, and such other information as the Tax Commission may require. Any payer who fails to withhold or pay to the Tax Commission any sums herein required to be withheld or paid shall be personally and individually liable therefor to the State of Oklahoma.
+
+J. Fiduciaries. A tax is hereby imposed upon the Oklahoma taxable income of every trust and estate at the same rates as are provided in subsections B through D of this section for single individuals. Fiduciaries are not allowed a deduction for any federal income tax paid.
+
+K. Tax rate tables. For all taxable years beginning after December 31, 1991, in lieu of the tax imposed by subsections A through D of this section, as applicable there is hereby imposed for each taxable year on the taxable income of every individual, whose taxable income for such taxable year does not exceed the ceiling amount, a tax determined under tables, applicable to such taxable year which shall be prescribed by the Tax Commission and which shall be in such form as it determines appropriate. In the table so prescribed, the amounts of the tax shall be computed on the basis of the rates prescribed by subsections A through D of this section. For purposes of this subsection, the term “ceiling amount” means, with respect to any taxpayer, the amount determined by the Tax Commission for the tax rate category in which such taxpayer falls.
+
+Historical Data
+
+Laws 1971, HB 1191, c. 137, § 5, emerg. eff. May 11, 1971; Amended by Laws 1971, HJR 1026, pp. 1042, 1043, §§ 2A3 to 2A6, 3A, emerg. eff. June 22, 1971; Amended by Laws 1977, SB 53, c. 53, § 1, eff. January 1, 1979; Amended by Laws 1979, HB 1484, c. 195, § 2, emerg. eff. May 24, 1979; Amended by Laws 1980, HB 1041, c. 288, § 4, emerg. eff. July 1, 1980; Amended by Laws 1985, HB 1219, c. 179, § 93, emerg. eff. July 1, 1985; Amended by Laws 1985, HB 1428, c. 200, § 1, emerg. eff. July 1, 1985; Amended by Laws 1988, SB 626, c. 204, § 12, emerg. eff. July 1, 1988; Amended by Laws 1989, 1st Extr. Sess., HB 1017, c. 2, § 99, eff. January 1, 1990; Amended by Laws 1992, HB 2376, c. 311, § 1, eff. September 1, 1992; Amended by Laws 1998, HB 3152, c. 427, § 2, eff. January 1, 1999 (superseded document available); Amended by Laws 2001, HB 1933, c. 383, § 2, emerg. eff. July 1, 2001 (superseded document available); Amended by Laws 2004, HB 2660, c. 322, § 13, eff. December 1, 2004, State Question No. 713, Legis. Ref. 336, approved at the general election held November 2, 2004 (superseded document available); Amended by Laws 2005, SB 435, c. 413, § 4, emerg. eff. July 1, 2005; Amended by Laws 2005, HB 1547, c. 381, § 10, eff. January 1, 2006 (repealed by Laws 2006, HB 3139, c. 16, § 64, emerg. eff. March 29, 2006) (superseded document available); Amended by Laws 2006, HB 3139, c. 16, § 63, emerg. eff. March 29, 2006 (superseded document available); Amended by Laws 2006, 2nd Extr. Sess., HB 1172, c. 42, § 3, eff. January 1, 2007 (superseded document available); Amended by Laws 2007, SB 861, c. 136, § 7, eff. January 1, 2008 (superseded document available); Amended by Laws 2013, HB 2032, c. 253, § 2, emerg. eff. July 1, 2013 (superseded document available); Amended by Laws 2014, SB 1246, c. 195, §§ 1 and 2 (superseded document available); Amended by Laws 2021, HB 2960, c. 492, § 1, eff. January 1, 2022; Amended by Laws 2021, HB 2962, c. 493, § 1, eff. January 1, 2022 (superseded document available); Amended by Laws 2022, SB 1802, c. 228, § 45, emerg. eff. May 5, 2022; Amendment by Laws 2021, HB 2960, c. 492, § 1, repealed by Laws 2022, SB 1802, c. 228, § 44, emerg. eff. May 5, 2022 (superseded document available); Amended by Laws 2023, 1st Extr. Sess., HB 1040x, c. 27, § 1, eff. January 1, 2024 (superseded document available); Amended by Laws 2025, HB 2764, c. 307, § 2, eff. November 1, 2025 (superseded document available).
+
+Citationizer ® Summary of Documents Citing This Document
+
+Cite | Name | Level
+Oklahoma Attorney General's Opinions
+| Cite | Name | Level
+| 2000 OK AG 62, | Question Submitted by: The Honorable Jack Bonny, State Representative, District 55 | Cited
+| 2007 OK AG 25, | Question Submitted by: The Honorable Jim Wilson, State Senator, District 3 | Cited
+| 2012 OK AG 1, | Question Submitted by: The Honorable Mike Reynolds, State Representative, District 91 | Cited
+Oklahoma Court of Civil Appeals Cases
+| Cite | Name | Level
+| 2006 OK CIV APP 27, 132 P.3d 632, | GEOFFREY, INC. v. OKLAHOMA TAX COMMISSION | Discussed
+Oklahoma Supreme Court Cases
+| Cite | Name | Level
+| 1989 OK 9, 780 P.2d 665, 60 OBJ 130, | Income Tax Protest of Flint Resources, Matter of | Discussed
+| 2002 OK 22, 55 P.3d 1029, | WARD v. OKLAHOMA TAX COMM'N | Cited
+| 1995 OK 62, 901 P.2d 800, 66 OBJ 2037, | Oklahoma Assn. for Equitable Taxation v. City of Oklahoma City | Cited
+| 2004 OK 26, 89 P.3d 1075, | IN THE MATTER OF THE APPLIC. OF THE OKLA. DEVELOPMENT FINANCE AUTHORITY | Discussed at Length
+| 1976 OK 95, 552 P.2d 698, | SOWDERS v. OKLAHOMA TAX COMMISSION | Cited
+| 1980 OK 74, 610 P.2d 794, | Oklahoma Tax Commission v. Smith | Discussed at Length
+| 2018 OK 54, 435 P.3d 90, | COMPSOURCE MUTUAL INSUR. CO. v. STATE ex rel. OKLA. TAX COMM. and OKLA. ASSOC. OF ELECTRIC SELF INSURERS FUND v. STATE OF OKLA. TAX COMM. | Discussed at Length
+| 2022 OK 32, 512 P.3d 333, | IN THE MATTER OF THE INCOME TAX PROTEST OF RAYTHEON COMPANY | Cited
+| 2025 OK 48, 588 P.3d 179, | STROBLE v. OKLAHOMA TAX COMMISSION | Cited
+Title 62. Public Finance
+| Cite | Name | Level
+| 62 O.S. 34.102, | Revenue Stabilization Fund | Cited
+| 62 O.S. 34.103, | Revenue Certification and Apportionment by the State Board of Equalization | Discussed at Length
+Title 63. Public Health and Safety
+| Cite | Name | Level
+| 63 O.S. 3250.6, | Powers and Duties - Bylaws - Budget Provisions - Financial Audits - Bonds | Cited
+Title 68. Revenue and Taxation
+| Cite | Name | Level
+| 68 O.S. 2357.32A, | Tax Credit - Sale of Electricity Generated by Zero-Emission Facilities - Limit - Report | Discussed at Length
+| 68 O.S. 2357.22, | One-Time Credit Against Income Tax for Investments in Qualified Clean-Burning Motor Vehicle Fuel Property or in Hydrogen Fuel Cells | Discussed
+| 68 O.S. 2357.45, | Tax Credit - Donation to Independent Biomedical Research Institute | Cited
+| 68 O.S. 2358.7, | Volunteer Firefighter Tax Credit | Cited
+| 68 O.S. 3604, | Quarterly Incentive Payments - Application - Qualifications and Requirements | Cited
+| 68 O.S. 2355.2, | Oklahoma Taxpayer Relief Revolving Fund | Cited
+| 68 O.S. 2357.301, | Definitions | Cited
+| 68 O.S. 2357.302, | Tax Credit for Tuition Reimbursement for Qualified Employer | Cited
+| 68 O.S. 2357.303, | Tax Credit for Compensation Paid for Qualified Employer in Aerospace Sector | Cited
+| 68 O.S. 2357.304, | Tax Credit for Qualified Employee | Cited
+| 68 O.S. 3603, | Definitions - Incentive Approval Committee | Cited
+| 68 O.S. 216.4, | Voluntary Disclosure Initiative | Cited
+| 68 O.S. 2357.105, | Definitions - Project Tax Credit Allowances - Limitations - Promulgation of Rules | Cited
+| 68 O.S. 2357.601, | Definition - Tax Credit for Nonrecurring Adoption Expenses - Promulgation of Rules | Cited
+| 68 O.S. 2357.801, | Definitions - Tax Credit for Caregivers - Promulgation of Rules | Cited
+| 68 O.S. 2357.409, | Definitions - Tax Credit for Medical Preceptorship - Rule | Cited
+| 68 O.S. 2357.321, | Definitions | Cited
+| 68 O.S. 2357.322, | Tax Credit for Tuition Reimbursement for Qualified Employer | Cited
+| 68 O.S. 2357.323, | Tax Credit for for Compensation Paid to Qualified Employee for Qualified Employer | Cited
+| 68 O.S. 2357.324, | Tax Credit for Qualified Employee | Cited
+| 68 O.S. 2357.501, | Definitions - Tax Credit for Procedures to Detect Cancer for Firefighter | Cited
+| 68 O.S. 2357.22, | One-Time Credit Against Income Tax for Investments in Qualified Clean-Burning Motor Vehicle Fuel Property or in Hydrogen Fuel Cells | Discussed
+| 68 O.S. 2357.22, | One-Time Credit Against Income Tax for Investments in Qualified Clean-Burning Motor Vehicle Fuel Property or in Hydrogen Fuel Cells | Discussed
+| 68 O.S. 2352, | Purpose of Article - Distributions of Revenues - Refunds | Discussed
+| 68 O.S. 2358, | Taxable Income and Adjusted Gross Income - Adjustments to Arrive at Oklahoma Taxable Income | Cited
+| 68 O.S. 2373, | Payment of Refunds - Time Period - Extension of Time | Cited
+Title 69. Roads, Bridges, and Ferries
+| Cite | Name | Level
+| 69 O.S. 1521, | Rebuilding Oklahoma Access and Driver Safety Fund | Discussed
+Title 70. Schools
+| Cite | Name | Level
+| 70 O.S. 28-101, | Definitions - Tax Credit Requirements - Claiming the Credit | Discussed
+Title 74. State Government
+| Cite | Name | Level
+| 74 O.S. 5085.5, | Definitions | Discussed
+
+Citationizer: Table of Authority
+
+Cite | Name | Level
+Oklahoma Session Laws - 2025
+| Cite | Name | Level
+| 2025 O.S.L. 307, 2025 O.S.L. 307, | [HB 2764] - Revenue and taxation | Cited
+Title 62. Public Finance
+| Cite | Name | Level
+| 62 O.S. 34.49, | Allotment of Appropriations and Federal Funds - Exemption for Legislature | Cited
+| 62 O.S. 34.103, | Revenue Certification and Apportionment by the State Board of Equalization | Discussed at Length
+Title 68. Revenue and Taxation
+| Cite | Name | Level
+| 68 O.S. 2355, | Tax Imposed - Classes of Taxpayers | Cited
+| 68 O.S. 2355, | Tax Imposed - Classes of Taxpayers | Cited
+| 68 O.S. 2355, | Tax Imposed - Classes of Taxpayers | Cited
+| 68 O.S. 2355, | Tax Imposed - Classes of Taxpayers | Cited
+| 68 O.S. 2355, | Tax Imposed - Classes of Taxpayers | Cited
+| 68 O.S. 2355.1A, | Additional Determinations by the Board of Equalization | Discussed
+| 68 O.S. 2355, | Tax Imposed - Classes of Taxpayers | Cited
+| 68 O.S. 2355, | Tax Imposed - Classes of Taxpayers | Cited
+| 68 O.S. 2355.1F, | Implementation of 5% Top Marginal Rate for Individual Income Tax - Findings by State Board of Equalization | Cited
+| 68 O.S. 2355.1G, | Repealed | Cited
+| 68 O.S. 2355, | Tax Imposed - Classes of Taxpayers | Cited
+| 68 O.S. 2355, | Tax Imposed - Classes of Taxpayers | Cited
+| 68 O.S. 2355, | Tax Imposed - Classes of Taxpayers | Cited
+| 68 O.S. 2355, | Tax Imposed - Classes of Taxpayers | Cited
+| 68 O.S. 2355, | Tax Imposed - Classes of Taxpayers | Cited
+
+OKLAHOMA
+STATE
+COURTS
+NETWORK
+OSCN
+The Oklahoma Supreme Court
+2100 N. Lincoln Blvd., Suite 1
+Oklahoma City, OK 73105
