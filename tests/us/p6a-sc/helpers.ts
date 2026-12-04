@@ -97,6 +97,20 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
   const workers = complete(calculateWageBases(scenario, data.federal));
   const jurisdiction = data.jurisdictions.find(j => j.jurisdiction === c.jurisdiction);
   assert.ok(jurisdiction);
+  const column = structuredClone(jurisdiction);
+  if (column.jurisdiction === "US-AL") {
+    const base = column.incomeTax.base;
+    assert.equal(base.status, "available");
+    const program = base.programs.find(p => p.id === "al-base");
+    assert.ok(program);
+    // The pinned collector cases supply gifts already adjusted for Alabama's limits.
+    program.params["charitable-agi-floor"] = {
+      status: "available",
+      value: 0,
+      unit: "percent",
+      evidence: program.evidence,
+    };
+  }
   const elections = {
     federal: c.federalElection ?? "standard",
     state: c.stateElection ?? (c.jurisdiction === "US-TN" ? "no-deduction" : "standard"),
@@ -125,7 +139,7 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
   const common = {
     filingUnit: scenario.filingUnit,
     workers,
-    data: structuredClone(jurisdiction),
+    data: column,
     elections,
     quantities: {
       tenure: scenario.tenure,

@@ -151,8 +151,7 @@ export const alabama: StateBaseFormula = ({ input, program, options }) => {
       ) * number(group(limit["post-phaseout-multiplier"], "post-phaseout-multiplier"), status, "multiplier");
     const property = Math.round(Math.min(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax"), cap));
     const medical = medicalDeduction(input, (agi * number(p, "medical-agi-floor", "percent")) / 100);
-    // Earlier collector data accepts gifts already limited for Alabama.
-    const giftFloor = "charitable-agi-floor" in p ? (agi * number(p, "charitable-agi-floor", "percent")) / 100 : 0;
+    const giftFloor = (agi * number(p, "charitable-agi-floor", "percent")) / 100;
     const gifts = amount(input.quantities.annualCharitableGifts, "gifts");
     const charity = Math.round(Math.max(0, decimalSum(gifts, -giftFloor)));
     deduction =
