@@ -1,0 +1,2267 @@
+# Tax year 2026 only. Estimated values explain their derivation in evidence.
+jurisdiction: US-ID
+name: Idaho
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: id-resident-base
+        program: id-resident-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a1
+          sources:
+            - p4-w-id-standard
+            - p4-w-irs-2026-deductions
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Idaho statute adopts IRC section 63 deduction. Apply published IRS 2026 16100/24150/32200; state
+            derivation pending final 2026 return, not withholding HOH proxy.
+        params:
+          starting-base: Federal AGI; Section 125 and traditional 401(k) federal wage exclusions apply; Roth remains wages.
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 16100
+                unit: USD/year
+                evidence: *a1
+              head-of-household:
+                status: available
+                value: 24150
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 32200
+                unit: USD/year
+                evidence: *a1
+          itemized-election: Independent; federal Schedule A supported categories and federal limits, subtract
+            state/local income or general sales tax only to extent included in allowed federal SALT deduction.
+            Preserve allowed property-tax deduction.
+          state-local-income-or-sales-deductible: false
+          personal-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: &a7
+              sources:
+                - p4-w-id-standard
+                - p4-w-id-return
+              vintage: "2026"
+              basis: published
+              estimated: false
+          federal-schedule-1a: Follow 2026 Idaho conformity for ordinary wages; assume no separately identified
+            overtime, tips, auto-loan interest or age-65 income.
+      - id: id-aftertax-health-deduction
+        program: id-aftertax-health-deduction
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r1
+          sources:
+            - p4-w-id-health-deduction
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Carry final 2025 Form39R line18 and medical worksheet to 2026 pending final 2026 instructions;
+            nonindexed health-premium deduction. Idaho standard election ignores any federal ScheduleA
+            allocation; Idaho itemization cannot duplicate premiums already deducted.
+        params:
+          aftertax-health-premiums-deductible: true
+          medical-agi-floor:
+            status: available
+            value: 0.075
+            unit: fraction
+            evidence: *r1
+          medical-allocation: health-premiums-first-then-long-term-care
+          standard-election-reduces-for-federal-itemization: false
+          rule: "Deduct employee-paid after-tax health premiums for taxpayer/spouse/dependents not excluded or deducted
+            elsewhere. Section125 premiums never qualify. With Idaho standard deduction deduct the full
+            eligible premium, even if federal ScheduleA claimed it. With Idaho itemization allocate the
+            allowed medical deduction first to health premiums, then long-term care: additional health
+            subtraction=max(0,health premiums-min(health premiums,allowed itemized medical deduction)).
+            Include premiums in the medical pool once; do not deduct any premium twice. Floor final taxable
+            income at0."
+      - id: id-dependent-care-deduction-unmodelled
+        program: id-dependent-care-deduction-unmodelled
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r2
+          sources:
+            - p4-w-id-care-law
+            - p4-w-id-care-credits
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Idaho63-3022D cap12000 and2025Form39Rline6 procedures carried into2026 pending finalreturn;
+            federalcredit eligibility required; not assumed3000/6000.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          expense-cap:
+            status: available
+            value: 12000
+            unit: USD/year
+            evidence: *r2
+          subtract-excluded-dependent-care-benefits: true
+          rule: "Form39Rline6: federal carecreditclaimed; min(qualified
+            unreimbursedexpenses,12000-excludedbenefits,taxpayer earnedincome,spouse earnedincome ifjoint).
+            Same12000cap foroneormorequalifyingpersons."
+      - id: id-adoption-deduction-unmodelled
+        program: id-adoption-deduction-unmodelled
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r3
+          sources:
+            - p4-w-id-care-credits
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
+            statutory change identified. This is an explicit continuity estimate, not published2026
+            parameters.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum-per-adoption:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *r3
+          rule: Qualified legal/medicaladoptionexpenses not reimbursed/otherwise deducted;
+            unsuccessfuladoptiondoesnotqualify; seeForm39Rline12 allocation/timing.
+  schedule:
+    status: available
+    programs:
+      - id: id-flat-income-tax
+        program: id-flat-income-tax
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a2
+          sources:
+            - p4-w-id-tax-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          rate:
+            status: available
+            value: 0.053
+            unit: fraction
+            evidence: *a2
+          published-top-wage-rate:
+            status: available
+            value: 5.3
+            unit: percent
+            evidence: *a2
+          rounding: Whole-dollar annual resident return; floor taxable income at zero.
+          zero-tax-band:
+            fields:
+              single:
+                status: available
+                value: 4938
+                unit: USD/year
+                evidence: &a3
+                  sources:
+                    - p4-w-id-tax-law
+                    - p4-w-id-return
+                    - p4-w-bls-cpi
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: Project 2025 published zero-tax thresholds 4811 single and 9622 joint/HOH by official annual CPI-U
+                    321.943 / 313.689 under section 63-3024. Round single to nearest dollar 4938 and retain
+                    statutory double 9876 joint/HOH. Estimated pending Tax Commission 2026 threshold
+                    publication. Withholding table omits this annual-return zero bracket.
+              head-of-household:
+                status: available
+                value: 9876
+                unit: USD/year
+                evidence: *a3
+              married-filing-jointly:
+                status: available
+                value: 9876
+                unit: USD/year
+                evidence: *a3
+          calculation: 5.3% × max(0, Idaho taxable income minus filing-status zero-tax band); whole-dollar return
+            rounding.
+      - id: id-permanent-building-fund
+        program: id-permanent-building-fund
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a4
+          sources:
+            - p4-w-id-building-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          annual-charge:
+            status: available
+            value: 10
+            unit: USD/year
+            evidence: *a4
+          condition: One per return only if required to file the resident income tax return; not assessed on voluntary
+            refund/food-credit-only returns below federal filing requirement. Apply after nonrefundable income
+            credits, before refundable payments.
+  credits:
+    status: available
+    programs:
+      - id: id-food-credit
+        program: id-food-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a5
+          sources:
+            - p4-w-id-food
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Use statutory standard 155 per qualifying resident household person, not optional actual-receipts
+            election up to 250 because receipt totals are absent. Assume legal resident, no SNAP receipt or
+            incarceration during year, not claimed on another return; otherwise months prorate. Conservative
+            standard election per #425."
+        params:
+          refundable: true
+          per-person:
+            status: available
+            value: 155
+            unit: USD/year
+            evidence: *a5
+          actual-receipts-alternative-cap:
+            status: available
+            value: 250
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-w-id-food
+              vintage: "2026"
+              basis: published
+              estimated: false
+          election: Standard per-person credit; actual qualifying food sales-tax receipts not entered.
+          eligible-months-assumed:
+            status: available
+            value: 12
+            unit: months
+            evidence: *a5
+      - id: id-child-credit-expired
+        program: verified-zero
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a6
+          sources:
+            - p4-w-id-child-sunset
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a6
+          reason: Idaho Child Tax Credit sunsets after 2025; no credit in 2026.
+      - id: ordinary-wage-coverage-assumptions
+        program: ordinary-wage-coverage-assumptions
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence:
+          sources:
+            - p4-w-id-return
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Common-case scope per orchestrator #425: No special educational/youth charitable-credit
+            elections, live-organ donation, disability, care expenses, parental-choice approved tuition, aged
+            property relief or other targeted credits. No state EITC in ordinary credit inventory."
+        params:
+          model-enabled: false
+          assumptions: No special educational/youth charitable-credit elections, live-organ donation, disability, care
+            expenses, parental-choice approved tuition, aged property relief or other targeted credits. No
+            state EITC in ordinary credit inventory.
+          inventory-note: "Dependent-care and narrow-population parameters are retained in separately flagged
+            not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
+            assumption does not erase the inventory."
+      - id: id-aged-disabled-family-care-credit-unmodelled
+        program: id-aged-disabled-family-care-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r3
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          per-family-member:
+            status: available
+            value: 100
+            unit: USD/year
+            evidence: *r3
+          monthly-proration:
+            status: available
+            value: 8.33
+            unit: USD/month
+            evidence: *r3
+          alternative-deduction-per-member:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *r3
+          alternative-monthly-deduction:
+            status: available
+            value: 83.33
+            unit: USD/month
+            evidence: *r3
+          minimum-aged-person-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *r3
+          refundable: true
+          rule: Maintainhome andprovide>halfsupport for qualifyingfamilymember age65+orwithdevelopmentaldisability,
+            excludingtaxpayer/spouse; proratepartialmonths. Elect100creditOR1000deduction, neverboth.
+            Refundable resident credit may be claimed below filing threshold.
+      - id: id-live-organ-credit-unmodelled
+        program: id-live-organ-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r3
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *r3
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *r3
+          refundable: false
+          rule: Livingtaxpayer/dependentdonates qualifyingorgan toanotherindividual;
+            creditmin(qualifiedunreimbursedtravel,lodging,lostwages,5000) limitedliability; fiveyearcarry.
+      - id: id-parental-choice-credit-unmodelled
+        program: id-parental-choice-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r4
+          sources:
+            - p4-w-id-school-choice
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          per-eligible-child:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *r4
+          per-child-with-disability:
+            status: available
+            value: 7500
+            unit: USD/year
+            evidence: *r4
+          refundable: true
+          priority-poverty-level:
+            status: available
+            value: 3
+            unit: multiplier
+            evidence: *r4
+          rule: Approved2026qualifyingnonpubliceducationexpenses;
+            award/applicationrequired.2026taxcreditclaimedon2026returnbyOct15,2027. PriorityAGI<=300%2025FPL,
+            not absoluteincomeeligibilitycutoff. Advanceawardreconciliationseparate; do not
+            treat2026application for2025expenses as2026credit.
+      - id: id-educational-charities-credit-unmodelled
+        program: id-educational-charities-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r5
+          sources:
+            - p4-w-id-education-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          contribution-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *r5
+          tax-liability-fraction-cap:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *r5
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 500
+                unit: USD/year
+                evidence: *r5
+              head-of-household:
+                status: available
+                value: 500
+                unit: USD/year
+                evidence: *r5
+              married-filing-jointly:
+                status: available
+                value: 1000
+                unit: USD/year
+                evidence: *r5
+          refundable: false
+          rule: Qualified educational-charities donations tostatutoryIdahorecipients;
+            smallerof50%gift,liabilityfraction,andfilingcap. Specificrecipientdataabsent.
+      - id: id-youth-rehabilitation-credit-unmodelled
+        program: id-youth-rehabilitation-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r6
+          sources:
+            - p4-w-id-youth-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          contribution-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *r6
+          tax-liability-fraction-cap:
+            status: available
+            value: 0.2
+            unit: fraction
+            evidence: *r6
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 100
+                unit: USD/year
+                evidence: *r6
+              head-of-household:
+                status: available
+                value: 100
+                unit: USD/year
+                evidence: *r6
+              married-filing-jointly:
+                status: available
+                value: 200
+                unit: USD/year
+                evidence: *r6
+          refundable: false
+          rule: Qualified youth-rehabilitation donations tostatutoryIdahorecipients;
+            smallerof50%gift,liabilityfraction,andfilingcap. Specificrecipientdataabsent.
+  federalSubtraction:
+    status: available
+    programs:
+      - id: id-no-federal-subtraction
+        program: verified-zero
+        stage: state-federal-subtraction
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a7
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a7
+          reason: No deduction for federal income tax on ordinary Idaho wage return.
+employeePayroll:
+  status: available
+  programs:
+    - id: id-employee-payroll-zero
+      program: verified-zero
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence: &a8
+        sources:
+          - p4-w-id-ui
+          - p4-w-dol-tdi
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: State DOL explicitly says employees do not finance UI; federal TDI inventory excludes Idaho. Infer
+          no other mandatory ordinary employee program; flag continuity estimate.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a8
+        reason: No employee UI; no ordinary employee TDI/PFML contribution identified.
+housingCredits:
+  status: available
+  programs:
+    - id: id-no-ordinary-housing-credit
+      program: verified-zero
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence: &a9
+        sources:
+          - p4-w-id-return
+        vintage: "2025"
+        basis: derived
+        estimated: true
+        derivation: Under-65 ordinary household assumed not disabled; no qualifying property-tax reduction category.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a9
+        reason: No ordinary wage renter/owner income-tax credit.
+localIncome:
+  basicEffectivePercentOfGross:
+    evidence: &a10
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 2029733. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum. Common-case zero local employee income tax inferred from state income-tax
+        administration and local delegated-powers scope; no official exhaustive 2026 local levy inventory
+        located. This is an estimated default, not a published statewide zero-rate certification.
+      estimated: true
+      sources:
+        - p4-w-id-local-powers
+        - p4-w-population-west
+      vintage: 2025; 2026
+    status: available
+    unit: percent
+    value: 0
+  benchmark:
+    dependents: 0
+    filingStatus: single
+    grossAnnualWages:
+      evidence:
+        basis: derived
+        derivation: Selected single-worker benchmark; no dependents; same residence and workplace.
+        estimated: true
+        sources:
+          - p4-w-id-local-powers
+        vintage: "2026"
+      status: available
+      unit: USD/year
+      value: 75000
+    residenceAndWork: same-locality
+  cityEffectivePercentOfGross:
+    evidence: *a10
+    status: available
+    unit: percent
+    value: 0
+  countyEffectivePercentOfGross:
+    evidence: *a10
+    status: available
+    unit: percent
+    value: 0
+  population:
+    areas:
+      - cityAnnualTaxAtBenchmark:
+          evidence: &a11
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              2029733. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-w-id-local-powers
+              - p4-w-population-west
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a11
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-001
+        levies: []
+        residents:
+          evidence: *a11
+          status: available
+          unit: count
+          value: 546141
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a11
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a11
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-003
+        levies: []
+        residents:
+          evidence: *a11
+          status: available
+          unit: count
+          value: 5013
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a11
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a11
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-005
+        levies: []
+        residents:
+          evidence: *a11
+          status: available
+          unit: count
+          value: 91591
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a11
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a11
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-007
+        levies: []
+        residents:
+          evidence: *a11
+          status: available
+          unit: count
+          value: 6727
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a11
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a11
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-009
+        levies: []
+        residents:
+          evidence: *a11
+          status: available
+          unit: count
+          value: 10508
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a11
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a11
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-011
+        levies: []
+        residents:
+          evidence: *a11
+          status: available
+          unit: count
+          value: 51153
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a11
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a11
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-013
+        levies: []
+        residents:
+          evidence: &a12
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              2029733. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-w-id-local-powers
+              - p4-w-population-west
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 25517
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a12
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a12
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-015
+        levies: []
+        residents:
+          evidence: *a12
+          status: available
+          unit: count
+          value: 8545
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a12
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a12
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-017
+        levies: []
+        residents:
+          evidence: *a12
+          status: available
+          unit: count
+          value: 54420
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a12
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a12
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-019
+        levies: []
+        residents:
+          evidence: *a12
+          status: available
+          unit: count
+          value: 135771
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a12
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a12
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-021
+        levies: []
+        residents:
+          evidence: *a12
+          status: available
+          unit: count
+          value: 13997
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a12
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a12
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-023
+        levies: []
+        residents:
+          evidence: *a12
+          status: available
+          unit: count
+          value: 2783
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a12
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a12
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-025
+        levies: []
+        residents:
+          evidence: *a12
+          status: available
+          unit: count
+          value: 1316
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a12
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: &a13
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              2029733. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-w-id-local-powers
+              - p4-w-population-west
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-027
+        levies: []
+        residents:
+          evidence: *a13
+          status: available
+          unit: count
+          value: 275123
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a13
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a13
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-029
+        levies: []
+        residents:
+          evidence: *a13
+          status: available
+          unit: count
+          value: 7252
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a13
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a13
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-031
+        levies: []
+        residents:
+          evidence: *a13
+          status: available
+          unit: count
+          value: 26397
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a13
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a13
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-033
+        levies: []
+        residents:
+          evidence: *a13
+          status: available
+          unit: count
+          value: 783
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a13
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a13
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-035
+        levies: []
+        residents:
+          evidence: *a13
+          status: available
+          unit: count
+          value: 9118
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a13
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a13
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-037
+        levies: []
+        residents:
+          evidence: *a13
+          status: available
+          unit: count
+          value: 4636
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a13
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a13
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-039
+        levies: []
+        residents:
+          evidence: *a13
+          status: available
+          unit: count
+          value: 29465
+      - cityAnnualTaxAtBenchmark:
+          evidence: &a14
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              2029733. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-w-id-local-powers
+              - p4-w-population-west
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a14
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-041
+        levies: []
+        residents:
+          evidence: *a14
+          status: available
+          unit: count
+          value: 15889
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a14
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a14
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-043
+        levies: []
+        residents:
+          evidence: *a14
+          status: available
+          unit: count
+          value: 14208
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a14
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a14
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-045
+        levies: []
+        residents:
+          evidence: *a14
+          status: available
+          unit: count
+          value: 21773
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a14
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a14
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-047
+        levies: []
+        residents:
+          evidence: *a14
+          status: available
+          unit: count
+          value: 16446
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a14
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a14
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-049
+        levies: []
+        residents:
+          evidence: *a14
+          status: available
+          unit: count
+          value: 17874
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a14
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a14
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-051
+        levies: []
+        residents:
+          evidence: *a14
+          status: available
+          unit: count
+          value: 35297
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a14
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a14
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-053
+        levies: []
+        residents:
+          evidence: &a15
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              2029733. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-w-id-local-powers
+              - p4-w-population-west
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 26362
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a15
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-055
+        levies: []
+        residents:
+          evidence: *a15
+          status: available
+          unit: count
+          value: 191864
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a15
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-057
+        levies: []
+        residents:
+          evidence: *a15
+          status: available
+          unit: count
+          value: 41842
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a15
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-059
+        levies: []
+        residents:
+          evidence: *a15
+          status: available
+          unit: count
+          value: 8474
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a15
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-061
+        levies: []
+        residents:
+          evidence: *a15
+          status: available
+          unit: count
+          value: 3704
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a15
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-063
+        levies: []
+        residents:
+          evidence: *a15
+          status: available
+          unit: count
+          value: 5603
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a15
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-065
+        levies: []
+        residents:
+          evidence: *a15
+          status: available
+          unit: count
+          value: 55172
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a15
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: &a16
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              2029733. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-w-id-local-powers
+              - p4-w-population-west
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-067
+        levies: []
+        residents:
+          evidence: *a16
+          status: available
+          unit: count
+          value: 22911
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-069
+        levies: []
+        residents:
+          evidence: *a16
+          status: available
+          unit: count
+          value: 42905
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-071
+        levies: []
+        residents:
+          evidence: *a16
+          status: available
+          unit: count
+          value: 5085
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-073
+        levies: []
+        residents:
+          evidence: *a16
+          status: available
+          unit: count
+          value: 12661
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-075
+        levies: []
+        residents:
+          evidence: *a16
+          status: available
+          unit: count
+          value: 27824
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-077
+        levies: []
+        residents:
+          evidence: *a16
+          status: available
+          unit: count
+          value: 8246
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a16
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-079
+        levies: []
+        residents:
+          evidence: *a16
+          status: available
+          unit: count
+          value: 14130
+      - cityAnnualTaxAtBenchmark:
+          evidence: &a17
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              2029733. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-w-id-local-powers
+              - p4-w-population-west
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a17
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-081
+        levies: []
+        residents:
+          evidence: *a17
+          status: available
+          unit: count
+          value: 13254
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a17
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a17
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-083
+        levies: []
+        residents:
+          evidence: *a17
+          status: available
+          unit: count
+          value: 97539
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a17
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a17
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-085
+        levies: []
+        residents:
+          evidence: *a17
+          status: available
+          unit: count
+          value: 12831
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a17
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a17
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-087
+        levies: []
+        residents:
+          evidence: *a17
+          status: available
+          unit: count
+          value: 11583
+    stateTotal:
+      evidence:
+        basis: survey-proxy
+        derivation: Census county/state resident estimates retained as the 2026 allocation denominators.
+        estimated: true
+        sources:
+          - p4-w-population-west
+        vintage: "2025"
+      status: available
+      unit: count
+      value: 2029733
+  status: available
+sales:
+  stateRate:
+    status: available
+    value: 6
+    unit: percent
+    evidence:
+      sources:
+        - p4-w-id-sales
+      vintage: "2026"
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 0.03
+    unit: percent
+    evidence:
+      sources:
+        - p4-w-sales
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation population-weighted local component, January 1 2026; rounded published percent.
+  combinedRate:
+    status: available
+    value: 6.03
+    unit: percent
+    evidence:
+      sources:
+        - p4-w-sales
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation published population-weighted combined default, January 1 2026; retain publisher
+        rounding rather than summing rounded components.
+  spending:
+    evidence: &a18
+      basis: carry-forward
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.06. No current combined-rate substitution.
+      estimated: true
+      sources:
+        - p4-w-irs-2025
+      vintage: "2025"
+    familySizeUnit: count
+    headingRate:
+      evidence: *a18
+      status: available
+      unit: fraction
+      value: 0.06
+    incomeUnit: USD/year
+    method: irs-state-cell
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 504
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 611
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 688
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 747
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 798
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 871
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 671
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 813
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 914
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 994
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 1061
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 1158
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 752
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 911
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 1023
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 1112
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 1187
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 1295
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 818
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 991
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 1113
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 1210
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 1292
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 1409
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 875
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 1060
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 1190
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 1294
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 1381
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 1506
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 926
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1121
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1258
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1368
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1460
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1591
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 971
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1176
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1320
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1434
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1530
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1669
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1013
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1226
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1376
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1495
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1595
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1740
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1051
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1273
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1428
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1551
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1655
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1805
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1101
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1332
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1495
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1624
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1734
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1889
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1165
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1410
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1581
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1717
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1832
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1998
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1223
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1480
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1658
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1802
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1922
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 2095
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1276
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1543
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1730
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1879
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 2005
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 2184
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1324
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1601
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1796
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1950
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 2080
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 2267
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1374
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1661
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1863
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 2022
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 2157
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 2351
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1426
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1724
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1933
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 2099
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 2239
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 2439
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1475
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1783
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1999
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 2170
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 2315
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 2523
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1521
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1838
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 2061
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 2237
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 2387
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 2600
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1782
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2152
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2411
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2617
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2791
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 3040
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence: &a19
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-w-acs-id
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 1268528600
+  aggregateOwnerValue:
+    evidence: *a19
+    status: available
+    unit: USD
+    value: 302332020800
+  medianOwnerValue:
+    evidence: *a19
+    status: available
+    unit: USD
+    value: 457800
+  monthlyGrossRent:
+    evidence: *a19
+    status: available
+    unit: USD/month
+    value: 1462
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 1268528600 / 302332020800; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-w-acs-id
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.004195812923299853
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-w-fhwa-drivers
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 1416161
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 17523796400 miles/year."
+      estimated: true
+      sources:
+        - p4-w-fhwa-drivers
+        - p4-w-fhwa-vm2
+        - p4-w-fhwa-vm4
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 17523796400
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 17523796400 miles/year. Divide 17523796400 by 1416161
+        licensed drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-w-fhwa-drivers
+        - p4-w-fhwa-vm2
+        - p4-w-fhwa-vm4
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 12374.155480909303
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        rate:
+          status: available
+          value: 0.33
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-w-id-fuel
+              - p4-w-eia-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Statutory excise .32 plus EIA-published petroleum transfer fee .01 = .33 USD/gallon throughout
+              2026; upstream fee assumed passed through. No general sales tax.

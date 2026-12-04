@@ -1,0 +1,74 @@
+Title: Credits for Contributions to Certified School Tuition Organizations
+URL: https://azdor.gov/tax-credits/credits-contributions-certified-school-tuition-organizations
+Fetched: 2026-12-02
+SHA-256 of the original: 40b9f4745e582ec6cb7e59997b9715a806baa7458ce3eba25df150a86b5674d1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Credits for Contributions to Certified School Tuition Organizations
+
+Arizona provides tax credits for contributions made to Certified School Tuition Organizations which provide scholarships to students enrolled in Arizona private schools. Credits are available for donations made by individual taxpayers and for donations made by corporate taxpayers.
+
+## Credit Information by Taxpayer Type
+
+Two separate nonrefundable tax credits are available to individuals for contributions made to a Certified School Tuition Organization which provides scholarships for students enrolled in Arizona private schools. An individual who is a shareholder of an S corporation may also claim two separate nonrefundable credits for contributions made by the S corporation when the S corporation qualifies for a corporate credit and elects to pass the credit through to its individual shareholders.
+
+#### Credit for Contributions to Private School Tuition Organizations (Original Individual Income Tax Credit)
+
+This tax credit is claimed on Form 323.
+
+The maximum Original Individual Income Tax Credit donation amount for 2026:
+$787 single, married filing separate or head of household; $1,570 married filing joint.
+
+The maximum Original Individual Income Tax Credit donation amount for 2027:
+$797 single, married filing separate or head of household; $1,589 married filing joint.
+
+Please Note: Arizona law allows Original Individual Income Tax Credit donations made during 2026 or donations made from January 1, 2027 through April 15, 2027 to be claimed on the 2026 Arizona income tax return. The maximum credit that can be claimed on the 2026 Arizona return for donations made to School Tuition Organizations for the Original credit is $787 for single, married filing separate and head of household taxpayers, and $1,570 for married filing joint taxpayers. If a taxpayer makes an Original Individual Income Tax Credit donation from January 1, 2027 through April 15, 2027 and wants to claim the higher 2027 maximum credit amount, the taxpayer will need to claim the credit on the 2027 Arizona return filed in 2028.
+
+#### Credit for Contributions to Certified School Tuition Organizations (Switcher Individual Income Tax Credit)
+
+This tax credit is claimed on Form 348 and is available to individual taxpayers who donate the maximum amount allowed under the Credit for Contributions to Private School Tuition Organizations (Form 323) and make an additional donation to a Certified School Tuition Organization.
+
+The maximum Switcher Individual Income Tax Credit donation amount for 2026:
+$784 single, married filing separate or head of household; $1,561 married filing joint.
+
+The maximum Switcher Individual Income Tax Credit donation amount for 2027:
+$794 single, married filing separate or head of household; $1,580 married filing joint.
+
+Please Note: Arizona law allows Switcher Individual Income Tax Credit donations made during 2026 or donations made from January 1, 2027 through April 15, 2027 to be claimed on the 2026 Arizona income tax return. The maximum credit that can be claimed on the 2026 Arizona return for donations made to School Tuition Organizations for the Switcher credit is $784 for single, married filing separate and head of household, and $1,561 for married filing joint taxpayers. If a taxpayer makes a Switcher Individual Income Tax Credit donation from January 1, 2027 through April 15, 2027 and wants to claim the higher 2027 maximum credit amount, the taxpayer will need to claim the credit on the 2027 Arizona return filed in 2028.
+
+#### Credit for Business Contributions by an S Corporation to School Tuition Organizations
+
+This tax credit is claimed on Form 335-I is available for individual shareholders to claim their pro rata amount of contributions made by an S corporation to a Certified School Tuition Organization.
+
+#### Credit for Business Contributions by an S Corporation to School Tuition Organizations for Displaced Student or Students with Disabilities
+
+This tax credit is claimed on Form 341-I is available for individual shareholders to claim their pro rata amount of contributions made by an S corporation to a Certified School Tuition Organization.
+
+#### Resources
+
+- List of School Tuition Organizations Certified to Receive Donations for the Individual (PDF)
+- Publication 707 (PDF) - School Tax Credits
+
+There are two separate nonrefundable corporate tuition tax credits for donations made to Certified School Tuition Organizations which provides scholarships for students to attend Arizona private schools. Due to the statutory caps on the aggregate amount of credits allowed in a fiscal year, both the low-income corporate tax credits and the disabled/displaced corporate tax credits must be pre-approved by the Arizona Department of Revenue.
+
+#### Credit for Corporate Contributions to School Tuition Organizations (Low-Income)
+
+This tax credit is claimed on Form 335. Corporations interested in making a donation to a Certified School Tuition Organization for the low-income tax credit must contact a School Tuition Organization directly to discuss applying for a corporate credit donation pre-approval. Corporate partners, S corporation individual shareholders and exempt organizations subject to unrelated business taxable income may also be eligible to claim the low-income corporate credit.
+
+The Low-Income Corporate Tax Credit Cap each fiscal year is $110,000,000.
+
+#### Credit for Corporate Contributions to School Tuition Organizations for Displaced Students or Students with Disabilities
+
+This tax credit is claimed on Form 341. Corporations interested in making a donation to a School Tuition Organization for the disabled/displaced tax credit must contact a School Tuition Organization directly to discuss applying for a corporate credit donation pre-approval. Corporate partners, S corporation individual shareholders and exempt organizations subject to unrelated business taxable income may also be eligible to claim the disabled/displaced corporate credit.
+
+The Disabled/Displaced Corporate Tax Credit Cap each fiscal year is $6,000,000.
+
+#### Pre-Approval of Corporate Donations to School Tuition Organizations
+
+Corporations interested in making a donation for either corporate credit must contact a School Tuition Organization directly to discuss applying for a corporate credit donation pre-approval. School Tuition Organizations submit the corporate donation application for credit pre-approval to the Arizona Department of Revenue. Pre-approval applications submitted by a corporation to the Arizona Department of Revenue will not be accepted.
+
+#### Resources
+
+- List of School Tuition Organizations Certified to Receive Corporate Donations (PDF)
+- Credit Donation Pre-Approval Application – Corporations must contact a School Tuition Organization directly to discuss applying for donation pre-approval

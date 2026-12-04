@@ -1,0 +1,95 @@
+Title: acs-taxes-west
+URL: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+Fetched: 2026-12-02
+SHA-256 of the original: de416cf2b861cfe14e30ce1278a87d813fa30693450d7f6415e8e1b555a5ecd0
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Selection: Header and West state rows only, all estimate/margin columns unchanged. Summary-file E001 is the total estimate. API requires a key; table-based summary files are the same ACS one-year edition. Large tables exceed fetch-source CLI size cap, so the unmodified exported extractor is used before selecting rows.
+
+GEO_ID|B25090_E001|B25090_M001|B25090_E002|B25090_M002|B25090_E003|B25090_M003
+0400000US02|688738800|51010887|481877400|51064209|206861400|19826799
+0400000US04|4580250300|101925439|3001573800|110904213|1578676500|51462962
+0400000US06|54829879700|473114101|39539096400|383508475|15290783400|296654892
+0400000US08|5961991100|103641911|4232386000|93483741|1729605100|72259992
+0400000US15|967119900|45605102|557672400|33324102|409447500|30191208
+0400000US16|1268528600|51283060|765512900|30338331|503015700|45856871
+0400000US30|1103011800|43889458|630894800|35064735|472117100|33772698
+0400000US32|2142957400|84040351|1401937300|66378653|741020000|52401343
+0400000US35|1231812600|36799415|724813800|34517950|506998800|27470876
+0400000US41|4950964800|95813073|3204933500|95424016|1746031400|64995707
+0400000US49|2477550600|59094678|1664328900|48955301|813221600|31829288
+0400000US53|11279188000|165134077|7412095400|142958982|3867092600|111249051
+0400000US56|533152100|41922721|290130900|30102147|243021200|37956656
+
+Title: acs-value-west
+URL: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25082.dat
+Fetched: 2026-12-02
+SHA-256 of the original: 4db69c6f29eee4d7fe117c5c9dc054be8c1bf7f64cfb6ab29c8a6065b0b9a3c7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Selection: Header and West state rows only, all estimate/margin columns unchanged. Summary-file E001 is the total estimate. API requires a key; table-based summary files are the same ACS one-year edition. Large tables exceed fetch-source CLI size cap, so the unmodified exported extractor is used before selecting rows.
+
+GEO_ID|B25082_E001|B25082_M001|B25082_E002|B25082_M002|B25082_E003|B25082_M003
+0400000US02|78571993800|4851591539|49563573400|4717809738|29008420400|2196203984
+0400000US04|1052726931600|19298205124|681300277400|17252203917|371426654200|14470542396
+0400000US06|7787652183800|65147571656|5218290634500|51343380344|2569361549300|46902473477
+0400000US08|1132171268000|21473333888|781633580600|20955150111|350537687400|12443664480
+0400000US15|323358878800|11434701324|189134701800|9272209598|134224176900|8083330752
+0400000US16|302332020800|8704268713|185119688300|6606704999|117212332500|7175509005
+0400000US30|179695014900|6992812465|99582117500|5398758640|80112897300|5549661950
+0400000US32|412043853100|12082259615|265074064300|9287596749|146969788800|7845857160
+0400000US35|205853532800|7659726581|109037509300|4581389784|96816023500|6543778344
+0400000US41|619524101000|11739650501|397606618500|11095067564|221917482500|8520645016
+0400000US49|533131889400|9976667773|355740764500|8330425691|177391124900|7136280532
+0400000US53|1524163711700|26101606632|983930505300|19359277626|540233206400|18626301398
+0400000US56|100584929400|7335044829|52087424800|5547071869|48497504600|6296675066
+
+Title: acs-median-west
+URL: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25077.dat
+Fetched: 2026-12-02
+SHA-256 of the original: 7ab895b182348af2e79cb31e45717be5fdcc38ab1e1ad959cb4e0e7e9393b772
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Selection: Header and West state rows only, all estimate/margin columns unchanged. Summary-file E001 is the total estimate. API requires a key; table-based summary files are the same ACS one-year edition. Large tables exceed fetch-source CLI size cap, so the unmodified exported extractor is used before selecting rows.
+
+GEO_ID|B25077_E001|B25077_M001
+0400000US02|385100|8954
+0400000US04|427600|2683
+0400000US06|770700|3949
+0400000US08|567600|5009
+0400000US15|901500|16299
+0400000US16|457800|6135
+0400000US30|427500|6599
+0400000US32|459400|5404
+0400000US35|293400|5069
+0400000US41|507900|4066
+0400000US49|543400|4242
+0400000US53|605600|4205
+0400000US56|357300|9475
+
+Title: acs-rent-west
+URL: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25064.dat
+Fetched: 2026-12-02
+SHA-256 of the original: 64d6cb88fb9760c558f4255e27e722cf2fccd3b901a062a7155849f460627886
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Selection: Header and West state rows only, all estimate/margin columns unchanged. Summary-file E001 is the total estimate. API requires a key; table-based summary files are the same ACS one-year edition. Large tables exceed fetch-source CLI size cap, so the unmodified exported extractor is used before selecting rows.
+
+GEO_ID|B25064_E001|B25064_M001
+0400000US02|1500|44
+0400000US04|1698|17
+0400000US06|2160|9
+0400000US08|1839|16
+0400000US15|2009|69
+0400000US16|1462|31
+0400000US30|1208|43
+0400000US32|1692|21
+0400000US35|1145|30
+0400000US41|1629|18
+0400000US49|1646|22
+0400000US53|1873|16
+0400000US56|1087|57

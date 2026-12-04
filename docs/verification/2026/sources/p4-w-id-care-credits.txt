@@ -1,0 +1,574 @@
+Title: Great people Helping you Serving Idaho
+URL: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 952263e92f7c096b10aba50555cc7c166c78efc3b6ce6e5029d4837404553005
+Publication date modified: 2026-03-05
+PDF pages: 44-47,53-54 of 68
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 44 of 68 ---
+
+EIN00046 03-02-2026 Page 30 of 52
+Form 39R — Instructions 2025 (continued)
+Enter the energy efficiency upgrade installed in your
+Idaho residence. If you have more than one upgrade,
+enter multiple. Enter the total amount on line 4.
+Line 5 Alternative Energy Device Deduction
+If you install an alternative energy device in your
+Idaho residence, you can deduct a portion of the
+amount actually paid or accrued (billed but not paid).
+In the year the device is placed in service, you can
+deduct 40% of the cost to construct, reconstruct,
+remodel, install, or acquire the device, but not more
+than $5,000.
+In the three years after installation, you can deduct
+20% of these costs per year, but not more than
+$5,000 in any year.
+Qualifying devices include:
+• A system using solar radiation, wind, or
+geothermal resource primarily to provide
+heating or cooling or produce electrical power
+or any combination thereof.
+• A fluid-to-air heat pump operating on a fluid
+reservoir that solar radiation or a geothermal
+resource heats. An air-to-air heat pump doesn’t
+qualify unless it uses geothermal resources as
+part of the system.
+• A natural gas or propane heating unit that
+replaces a noncertified wood stove.
+• An Environmental Protection Agency
+(EPA)-certified wood stove or pellet stove
+meeting the most current industry and state
+standards that replaces a noncertified wood
+stove.
+A noncertified wood stove is one that doesn’t meet
+the most current EPA standards. You must take
+the noncertified wood stove to a site that the Idaho
+Division of Environmental Quality (DEQ) authorizes
+within 30 days from the date of purchasing of the
+qualifying device. The DEQ will give you a receipt
+to verify it received and destroyed the noncertified
+wood stove.
+You must surrender the nonqualifying wood stove to
+the DEQ in the same year you installed the natural gas
+or propane heating unit, or the EPA-certified wood or
+pellet stove.
+Lines 5a – 5d
+Complete the lines that apply to the year you acquired
+the device. For example, if you acquired the device
+in 2022, complete line 5d. Enter the device type and
+total cost. Multiply the total cost by the appropriate
+percentage. Line 5e can’t be more than $5,000.
+Line 6 Child and Dependent Care
+If you claimed the federal Credit for Child and
+Dependent Care Expenses, you can take an Idaho
+deduction for the child care expenses you paid for your
+dependents. The Idaho deduction is a different amount
+than the federal credit.
+Complete this worksheet to determine your Idaho
+deduction. See federal Form 2441 to determine
+amounts to enter on lines 1 through 6.
+Worksheet
+1. Enter the amount of qualified expenses
+you incurred and paid in 2025. Don’t
+include amounts paid by your employer
+or excluded from taxable income ...........
+2. Enter $12,000 for one or more children
+or dependents cared for during the year.
+3. Enter excluded benefits from Form
+2441, Part III ...........................................
+4. Subtract line 3 from line 2. If zero or
+less, stop. You can’t claim the
+deduction ................................................
+5. Enter your earned income ......................
+6. If married filing a joint return, enter your
+spouse’s earned income. All others
+enter the amount from line 5 ..................
+7. Enter the smallest of lines 1, 4, 5, or 6
+here and on Form 39R, Part B, line 6 .....
+Include federal Form 2441, Child and Dependent
+Care Expenses, with your return.
+Line 7 Social Security and Railroad Benefits
+Deduct the portion of your Social Security benefits,
+benefits that the Railroad Retirement Board pays,
+or Canadian Social Security benefits (OAS, QPP or
+CPP) that’s taxable on your federal return.
+Exempt payments from the Railroad Retirement
+Board include:
+• Retirement, supplemental, and disability
+annuities.
+• Unemployment and sickness benefits.
+Enter the taxable amount of:
+• Social Security benefits from Form SSA-1099.
+• Social Security equivalent railroad benefits from
+Form RRB-1099 included on your federal Form
+1040 or 1040-SR, line 6b.
+Don’t enter the amount from Form 1040 or 1040-
+SR, line 6a.
+
+--- PDF page 45 of 68 ---
+
+EIN00046 03-02-2026 Page 31 of 52
+Form 39R — Instructions 2025 (continued)
+Enter the taxable amount of non-Social Security
+equivalent railroad benefits from Form RRB-1099R
+from your federal Form 1040 or 1040-SR,
+line 5b. Don’t enter the amount from Form 1040 or
+1040-SR, line 5a.
+If subtracting benefits from the Railroad Retirement
+Board, you must include Form RRB-1099 or
+RRB-1099-R with your return.
+Disability pension that the federal Railroad
+Retirement Act paid might be included as wages on
+Form 1040 or 1040-SR, line 1 if you’re under the
+minimum retirement age.
+Line 8 Retirement Benefits Deduction
+You might be able to deduct some of the qualifying
+retirement benefits and annuities you receive.
+Line 8a. The maximum amounts you can deduct for
+2025 are:
+Single ....................................................... $48,216
+Married filing jointly .................................. $72,324
+The retirement benefits you and your spouse
+received under the federal Social Security Act and the
+federal Railroad Retirement Act further reduce these
+maximum amounts. The amount deducted can’t be
+more than the amount of qualified benefits included
+in federal income.
+Line 8b. Enter the amount of retirement benefits
+you (and your spouse) received under the federal
+Railroad Retirement Act.
+Include all of these on this line:
+• The net Social Security equivalent benefit
+portion from federal Form RRB-1099, Box 5.
+• The amount from federal Form RRB-1099-R,
+Box 7 (total gross paid), minus any amount in
+Box 8 (repayments).
+• Any railroad retirement disability benefit
+included as wages on federal Form 1040 or
+1040-SR, line 1.
+Line 8c. Enter the amount of retirement benefits you
+(and your spouse) received under the federal Social
+Security Act, Box 5 of your Form SSA-1099s. If you
+or your spouse received Canadian Social Security
+benefits that you included in your federal taxable
+income, also include those amounts.
+Line 8e. The Idaho Retirement Benefits Deduction
+for Retired Service Members. You must meet at
+least one of the following:
+• Classified as disabled (any age), or
+• Age 62 or older, or
+• Under age 62, employed during the year, and
+received sufficient income from such employment
+to be required to file a federal return.
+The Idaho Retirement Benefits Deduction for
+all other retirees has a two-part qualification.
+You must qualify for both parts to receive this
+deduction.
+Part One – Age, Disability, and Marital/Filing
+Status
+The recipients must be at least age 65 or be
+classified as disabled and be at least age 62.
+The following individuals are classified as disabled:
+• An individual recognized as disabled by
+the Social Security Administration, the
+Railroad Retirement Board, or the Office of
+Management and Budget
+• A veteran of a U.S. war with a service-connected
+disability rating of 10% or more
+• A veteran of a U.S. war with a
+nonservice-connected disability pension
+• A person who has a physician-certified
+permanent disability with no expectation of
+improvement
+If you’re married, you can’t claim this deduction if you
+file separately.
+If you’re an unremarried widow or widower of a
+pensioner and receive qualifying survivor benefits,
+you might be eligible to claim the retirement benefit
+deduction if you meet the age/disability requirements.
+Part Two – Qualified Retirement Benefits
+The recipients must meet the requirements in
+Part One, and their qualified retirement benefits must
+be one of the following:
+• Civil Service Employees: Retirement annuities
+paid by the U.S. Civil Service Retirement
+System (CSRS), the Foreign Service
+Retirement and Disability System (FSRDS), or
+the offset programs of these two systems.
+ To qualify for the deduction, the employee
+must have established eligibility before
+1984.
+ Retirement annuities paid to a retired
+federal employee under the Federal
+Employees Retirement System (FERS)
+don’t qualify for the deduction.
+You can tell if your benefits are paid under the
+CSRS or FERS by looking at the first digit of
+the account number on your CSA-1099, if you
+received one.
+
+--- PDF page 46 of 68 ---
+
+EIN00046 03-02-2026 Page 32 of 52
+Form 39R — Instructions 2025 (continued)
+ If the first digit is 0, 1, 2, 3, or 4, the benefits
+are paid out of CSRS.
+ If the first digit is 7 or 9, the benefits are
+paid out of FERS and don’t qualify.
+ If the first digit is 8, look at your Notice
+of Annuity Adjustment from the Office of
+Personnel Management. The notice shows
+how much of your benefits are paid from
+CSRS and how much are paid from FERS.
+Only the portion paid from CSRS qualifies
+for this deduction.
+• Idaho Firefighters: Retirement benefits paid by
+the Public Employee Retirement System of Idaho
+(PERSI) relating to the Firefighters Retirement
+Fund. If you received a 1099R and your account
+number includes the FRF (Firefighters Retirement
+Fund) designation, your benefits might qualify
+for the deduction. Benefits paid out of the PERSI
+Base Plan don’t qualify for the deduction.
+• Police Officers of an Idaho City: Retirement
+benefits paid from the Police Retirement
+Fund that no longer admits new members
+and, on January 1, 2012, was administered
+by an Idaho city or PERSI. Also, benefits that
+PERSI paid relating to Idaho police officer
+employment not included in the federal Social
+Security retirement system. For example,
+benefits paid out of the city police retirement
+funds for the cities of Coeur d’Alene, Lewiston,
+and Pocatello might qualify for the deduction.
+Similarly, benefits that PERSI paid relating to
+the old Idaho Falls Police Retirement Fund
+might qualify for the deduction. If you received
+a 1099R and your account number includes
+the IFP (Idaho Falls Police) designation, your
+benefits might qualify. Benefits paid out of
+the PERSI Base Plan don’t qualify for the
+deduction.
+Disability pension that the federal Railroad
+Retirement Act paid might not be included on your
+Form RRB-1099 or RRB-1099-R, if you’re under
+the minimum retirement age. Instead it might be
+included on Form 1040 or 1040-SR, line 1 as
+wages.
+Line 9 Technological Equipment Donation
+Enter the lesser of cost or fair market value of
+technological equipment donated to one or more of
+these Idaho educational institutions or libraries located
+in Idaho:
+• Public or nonprofit private elementary or
+secondary school.
+• Public or nonprofit private college or university.
+• Public library or library district.
+Items that qualify for this deduction are limited
+to computers, computer software, and scientific
+equipment or apparatus manufactured within five
+years of the date of donation. The amount deducted
+can’t reduce Idaho taxable income to less than zero.
+You can’t carry any unused deduction to another year.
+Include your distributive share from the appropriate
+column of Form ID K-1, Part IV, line 26. The deduction
+from a pass-through entity can’t be more than the
+amount of pass-through income minus deductions of
+the entity making the contribution.
+Line 10 Idaho Capital Gains Deduction
+You might be able to deduct 60% of the capital gain net
+income reported on federal Schedule D from the sale
+of any of the qualified Idaho property described below:
+(a) Real property held for at least 12 months
+(b) Tangible personal property used in a
+revenue-producing enterprise and held for at
+least 12 months. A revenue-producing enterprise
+means:
+• Producing, assembling, fabricating,
+manufacturing, or processing any agricultural,
+mineral, or manufactured product.
+• Storing, warehousing, distributing, or selling
+at wholesale any products of agriculture,
+mining, or manufacturing.
+• Feeding livestock at a feedlot.
+• Operating laboratories or other facilities for
+scientific, agricultural, animal husbandry,
+industrial research, development, or testing.
+(c) Cattle and horses held for at least 24 months and
+other livestock used for breeding held for at least
+12 months.
+(d) Timber held for at least 24 months.
+(e) Certain sales of partnership interests. (Idaho Code
+section 63-3022H(3)(f))
+Note: Gains from the sale of stocks, goodwill, and
+other intangibles don’t qualify.
+Complete Idaho Form CG to calculate your capital
+gains deduction.
+Line 11 Active Duty Military Pay Earned
+Outside of Idaho
+If you’re serving in the U.S. military on active-duty
+that’s continuous and uninterrupted for 120 days,
+Idaho doesn’t tax your active-duty military wages for
+service outside of Idaho. The continuous 120 days
+
+--- PDF page 47 of 68 ---
+
+EIN00046 03-02-2026 Page 33 of 52
+Form 39R — Instructions 2025 (continued)
+don’t have to be in the same tax year. Enter your
+nontaxable military wages.
+Don’t include military wages earned while stationed
+in Idaho. Your W-2 doesn’t show this amount
+separately, and you might have to calculate the
+amount of income earned outside of Idaho. You
+should see your unit of assignment or use your
+orders in making the calculation. Include a copy of
+your worksheet.
+National Guard or Reserve pay, including annual
+training pay, generally doesn’t qualify as active-duty
+pay unless you’ve been called into full-time duty
+for 120 days or more. However, your active-duty
+military wages earned outside Idaho qualify for this
+deduction if both of these are true:
+• You’re a commissioned officer of the Public
+Health Service or of the National Oceanic and
+Atmospheric Administration militarized by the
+President of the United States.
+• You’re attached to the armed forces.
+If this is true, enter your active-duty wages earned
+outside Idaho on this line.
+Line 12 Adoption Expenses
+You can deduct some expenses related to the
+adoption of a child.
+• You can claim legal and medical expenses up
+to a maximum of $10,000 per adoption.
+• If you incur expenses in two or more years,
+deduct the costs in the year paid until you
+meet the $10,000 limit.
+Travel expenses don’t qualify.
+Expenses related to an unsuccessful attempt to
+adopt don’t qualify. If you claim expenses in a year
+before you find the adoption won’t succeed, file an
+amended return to add back any deduction claimed
+for the unsuccessful attempt.
+Line 13 Idaho Medical Savings Account
+Contributions and Interest
+You can contribute up to $10,000 ($20,000 if
+married filing a joint return) to an Idaho medical
+savings account and deduct the contribution. You
+can’t deduct:
+• Reimbursements redeposited into your Idaho
+medical savings account.
+• Amounts deducted on federal Form 1040 or
+1040-SR.
+An Idaho medical savings account is generally
+established with a bank, savings and loan, or credit
+union. You establish the account to pay the eligible
+medical expenses for you as the account holder and
+your dependents.
+On this line include:
+• Your qualifying contributions.
+• Interest earned on the account, but only if it’s
+on Form 40, line 7.
+Enter the name of the financial institution and your
+account number in the spaces provided.
+Line 14 Idaho College Savings Program
+You can deduct up to $6,000 ($12,000 if married filing
+a joint return) per year in contributions to accounts in
+the Idaho College Savings Program (IDeal).
+Contributions to an out-of-state college savings
+program don’t qualify.
+Designate the account owner and beneficiary at the
+time you establish the account. The account owner
+can make withdrawals for a qualified education
+expense for the beneficiary as provided in 26
+U.S.C. section 529. Whoever withdraws the money
+must report it as income. Find more information at
+idsaves.org or by calling toll free (866) 433-2533.
+Line 15 Home for the Aged or Developmentally
+Disabled
+You can claim no more than three deductions of
+$1,000. If you claim this deduction, you can’t claim the
+$100 credit in Part E.
+Home for the Aged
+You can deduct $1,000 for each immediate family
+member age 65 or older (not including yourself or
+your spouse) for whom you do both of these:
+• Maintain a household for.
+• Provide more than one-half of that family
+member’s support for the year.
+Developmentally Disabled
+You can deduct $1,000 for each family member
+who’s developmentally disabled, including yourself
+and your spouse, for whom you do both of these:
+• Maintain a household for.
+• Provide more than one-half of this family
+member’s support for the year.
+Developmental disability means a chronic disability
+that meets all of these requirements:
+• It’s attributable to an impairment such as:
+ An intellectual disability.
+ Cerebral palsy.
+
+--- PDF page 53 of 68 ---
+
+EIN00046 03-02-2026 Page 39 of 52
+Form 39R — Instructions 2025 (continued)
+Line 3 Credit for Live Organ Donation Expenses
+A living taxpayer who donates (or whose dependent
+donates) a qualified organ that’s transplanted into
+another individual can claim a credit for expenses
+related to the donation.
+The credit can’t be more than the taxpayer’s tax
+liability and is limited to the smaller of:
+• The amount of live-organ donation expenses
+the taxpayer paid during the tax year.
+• $5,000.
+You can carry over any unused credit for five years.
+To claim the credit, you must donate one or more of
+these organs:
+• Human bone marrow
+• Any part of an:
+ Intestine
+ Kidney
+ Liver
+ Lung
+ Pancreas
+Qualified expenses are those that the taxpayer or
+dependent incurred for travel, lodging, or lost wages
+and that aren’t reimbursed to the taxpayer. The
+expenses must be directly related to the live organ
+donation by the taxpayer or a dependent of the
+taxpayer.
+Part E — Maintaining a Home for a Family
+Member Age 65 or Older or a Family Member
+with a Developmental Disability
+Only residents, including Idaho residents on active
+military duty outside Idaho, can claim this credit.
+If you didn’t claim the $1,000 deduction on Part B,
+line 15, you can claim a $100 credit for each family
+member who’s age 65 or older (not including yourself
+or your spouse) for whom you do both of these:
+• Maintain a household for
+• Provide more than one-half of the family
+member’s support for the year
+If you maintained the home for the family member
+for less than a full year, you can take the credit at
+the rate of $8.33 for each month you maintained the
+home.
+You can claim this credit if your gross income is less
+than the filing requirement. File Form 40 and include
+Form 39R.
+Lines 1 and 2. Answer the two questions. If you
+answered yes to either, you qualify.
+Line 3. Enter this information for the family member
+whose home you maintained and for whom you
+provided more than one-half of their support:
+• Their name
+• Their Social Security number
+• Their relationship to you
+If the claim is for a family member with a
+developmental disability, check the box.
+Line 4. Enter the total on Form 40, line 44.
+• If you’re filing Form 43, complete this Form
+39NR.
+• If you’re filing Form 40, complete Form 39R.
+
+--- PDF page 54 of 68 ---
+
+EIN00046 03-02-2026 Page 40 of 52
+Form 39NR — Instructions
+Part-year Resident and Nonresident
+Supplemental Schedule
+2025
+• If you’re filing Form 43, complete this Form
+39NR.
+• If you’re filing Form 40, complete Form 39R.
+Part A — Additions
+Line 1 Non-Idaho State and Local Bond Interest
+and Dividends
+Column A: Enter the amount of interest and
+dividends, minus related expenses, that you received
+from municipal bonds of other state governments, their
+counties, and their cities, or from obligations of any
+foreign country. This isn’t income you report on your
+federal return. Include any amount passed through
+to you from Form ID K-1, Part IV, Column A, line 21.
+Column B: Enter the amount in Column A earned
+while an Idaho resident or part-year resident. This
+includes your apportioned share passed through
+from S corporations, partnerships, trusts, and
+estates from Form ID K-1, Part IV, Column B,
+line 21.
+If Idaho requires you to file a return, you must report
+any amounts allocated or apportioned to Idaho.
+Line 2 Idaho College Savings Account
+Withdrawal
+Column A: If you made a nonqualified withdrawal
+from an Idaho college savings account (IDeal),
+enter the amount withdrawn minus any amounts
+reported on your federal Form 1040 or 1040-SR.
+Include withdrawals from Idaho college savings
+programs you transferred to a qualified program
+that another state operates, or to a qualified
+Achieving a Better Life Experience (ABLE)
+program. The amount added back is limited to your
+contributions deducted in the year of transfer and
+the previous tax year.
+Column B: If you made a nonqualified withdrawal
+from an Idaho college savings account, enter the
+total amount withdrawn.
+Line 3 Bonus Depreciation
+If you claimed bonus depreciation for federal
+purposes for property acquired before 2008 or
+after 2009
+OR
+If you claimed bonus depreciation for qualified
+production property which construction begins after
+January 19, 2025, and before January 1, 2029, and
+the property was placed in service before January 1,
+2031:
+• Complete a separate federal Form 4562 or
+detailed calculation for Idaho depreciation
+purposes as if you hadn’t claimed the special
+depreciation allowance.
+• Calculate the Idaho adjusted basis and any
+gains or losses from the sale or exchange of the
+property using the Idaho depreciation amounts.
+• If the federal depreciation (including gains and
+losses) is more than the Idaho depreciation
+(including Idaho gains and losses), include
+the difference on this line; otherwise, enter the
+difference on Part B, line 24.
+Include on this line your distributive share of bonus
+depreciation from Form ID K-1, Part IV, line 22.
+Don’t enter any amounts for property acquired during
+2008 and 2009.
+Column A: If the federal depreciation is more
+than the depreciation calculated without the bonus
+depreciation, include the difference on this line.
+If you’re a shareholder of an S corporation or a partner
+in a partnership that has Idaho source income, include
+your distributive share of bonus depreciation from
+Form ID K-1, Part IV, Column A, line 22.
+Column B: If the federal depreciation is more
+than the depreciation calculated without the bonus
+depreciation, include the difference on this line.
+Enter on this line your apportioned share of bonus
+depreciation from Form ID-K-1, Part IV, Column B,
+line 22. You must include this amount as part of your
+Idaho Adjusted Gross Income on Form 43, line 27.
+Check the box and include Form DBDA if you have a
+current-year loss limitation for the following:
+• At Risk (IRC Section 465)
+• Passive Loss (IRC Section 469)
+• Partnership Basis (IRC Section 704(d))
+• Shareholder Basis (IRC Section 1366(d))
+Line 4 Other Additions
+Complete this worksheet using the instructions
+below to determine your other additions.
+Column A Column B
+1. Federal net operating
+loss ...................................

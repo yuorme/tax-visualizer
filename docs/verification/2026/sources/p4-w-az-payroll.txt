@@ -1,0 +1,12 @@
+Title: 23-735 - Requiring or accepting payments from wages to finance employer's contribution; waiver of rights of employee; violation; classification
+URL: https://www.azleg.gov/ars/23/00735.htm
+Fetched: 2026-12-02
+SHA-256 of the original: 1bf13e495663d0ade3f9a7bd2d8459687c1fccaa891d1c8c4fcccde5e5ede460
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+23-735. Requiring or accepting payments from wages to finance employer's contribution; waiver of rights of employee; violation; classification
+
+A. No employer shall directly or indirectly make, require or accept a deduction from wages to finance the employer's contributions or payments in lieu of contributions required from him, or require or accept a waiver of any right under this chapter by any individual in his employ.
+
+B. An employer or officer or agent of an employer who violates any provision of this section is guilty of a class 2 misdemeanor.
