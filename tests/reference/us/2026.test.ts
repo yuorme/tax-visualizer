@@ -420,3 +420,24 @@ test("US 2026: Washington DOR verifies zero wage income tax", () => {
   assert.ok(westReferences.WA.topRateSources.some(source => schedule.evidence.sources.includes(source)));
   assert.equal(pilotAmount(schedule.params.amount), westReferences.WA.topWageRatePercent);
 });
+
+test("US 2026: Alaska DCRA verifies zero wage tax and DOL publishes the employee UI maximum", () => {
+  const column = pilotColumn("AK");
+  const reference = westReferences.AK;
+  const [schedule] = pilotPrograms(column.incomeTax.schedule);
+  assert.equal(schedule.id, "ak-wage-tax-zero");
+  assert.equal(schedule.program, "verified-zero");
+  assert.equal(schedule.evidence.estimated, false);
+  for (const status of statuses) assert.ok(schedule.filingStatuses.includes(status as "single"));
+  assert.ok(reference.topRateSources.some(source => schedule.evidence.sources.includes(source)));
+  assert.equal(pilotAmount(schedule.params.amount), reference.topWageRatePercent);
+
+  const unemployment = pilotPrograms(column.employeePayroll).find(program => program.id === "ak-unemployment-employee");
+  assert.ok(unemployment);
+  const { source, employeeRate, wageBase, annualMaximum } = reference.workedCases[0];
+  assert.ok(unemployment.evidence.sources.includes(source));
+  assert.equal(pilotAmount(unemployment.params.rate), employeeRate);
+  assert.equal(pilotAmount(unemployment.params["wage-base-cap"]), wageBase);
+  assert.equal(pilotAmount(unemployment.params["annual-maximum"]), annualMaximum);
+  assert.equal(employeeRate * wageBase, annualMaximum);
+});

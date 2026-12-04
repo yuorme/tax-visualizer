@@ -1,0 +1,24 @@
+Title: Alaska DCRA official Tax Facts (revised November 4, 2026)
+URL: https://www.commerce.alaska.gov/web/dcra/officeofthestateassessor/alaskataxfacts
+Fetched: 2026-12-02
+Extraction: official publication retrieved through web tool; direct fetch-source request returned HTTP 403.
+Selection: substantive official paragraphs only. No original-response hash is claimed.
+================================================================================
+
+  * Alaska is the largest of the United States; however, for all its vastness only a small portion of the land mass is subject to a property tax.
+  * There are approximately 321 communities in Alaska, many of which still remain unincorporated.
+  * There are 165 incorporated municipalities (local governments), 19 of which are incorporated into boroughs (boroughs are a rough equivalent to counties) and the remainder are incorporated as cities.
+  * Of the 19 boroughs in Alaska, only 15 levy a property tax.
+  * Only 9 cities located outside of boroughs levy a property tax; therefore, only 24 municipalities in Alaska (either cities or boroughs) levy a property tax.
+  * One hundred and seven municipalities (reporting) levy a general sales tax. Sales tax rates range from a low of 1% to a high of 7%.
+  * The "typical" sales tax rates within Alaska range from 2%-5%.
+  * Other types of local taxes levied are raw fish taxes, hotel/motel "bed" taxes, severance taxes, liquor and tobacco taxes, gaming (pull tabs) taxes and fuel transfer taxes.
+  * In 2024, local governments generated approximately $2.24 billion in revenues from property taxes, sales taxes and other taxes. Of that amount, $1.69 billion was from property taxes.
+  * Oil & Gas properties, such as the Trans-Alaska Pipeline, contribute a little over $510 million in property taxes to local government.
+  * Alaska exempts from property taxes the first $150,000 of assessed value for all senior citizens (65 years of age and over) and disabled veterans (50% or more service connected disability).
+  * The average assessed value exempted from taxes for senior citizens and disabled veterans is $144,030 which equated to a tax exemption of $1,970 for 2024.
+  * In 2024, the total full value for all municipalities was $148.3 billion (including TAPS). For 2024 the statewide population was 683,466, which means that the per-capita full value was $217,001.
+  * The average per-capita property tax paid in all municipalities, excluding oil and gas properties, was $3,095.
+  * There is no statewide sales tax levied.
+  * There is no personal state income tax.
+Revised 11/04/2026
