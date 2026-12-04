@@ -179,3 +179,44 @@ test("registered PreToolUse guard enforces its boundaries from any working direc
   assert.equal(run("Agent"), "");
   assert.equal(run("Bash", codex), "");
 });
+
+test("Bash guard identifies Codex exec by command and subcommand", t => {
+  const f = fixture(t);
+  f.claude(100);
+  const denied = [
+    "codex e",
+    "codex -C /tmp exec",
+    "codex -m x -c k=v e",
+    "codex --model=x --search exec resume abc",
+    "command -- codex -C/tmp e",
+    'fnm exec --using=26 codex --cd "/a b" exec',
+    "env MODE=test fnm exec --using 26 -- /usr/bin/codex e",
+    "true&&codex e || echo failed",
+    "false || codex exec",
+    "echo start; codex exec resume 123",
+    "printf prompt | codex e - < input > output 2>&1",
+    '"/usr/bin/codex" "exec" "a # inside the prompt"',
+    "npm run wait:limits # ignore this line\ncodex e",
+    "echo a#b && codex exec",
+  ];
+  const allowed = [
+    "npm run wait:limits # resume codex exec after reset",
+    "echo 'a | codex exec' \"; codex e\"",
+    "echo codex exec",
+    "printf '%s' '&&' codex e",
+    "echo \\| codex exec",
+    "fnm exec --using=26 echo codex exec",
+    "codex -m exec review",
+    "codex help exec",
+    "codex -- exec",
+    "codex exec-server",
+    "codex e &&",
+    "codex exec 'unfinished",
+    "codex e; echo $(date)",
+  ];
+  for (const command of [...denied, ...allowed]) {
+    const output = f.run("usage-guard", [], JSON.stringify({ tool_name: "Bash", tool_input: { command } }));
+    const decision = output ? JSON.parse(output).hookSpecificOutput.permissionDecision : "allow";
+    assert.equal(decision, denied.includes(command) ? "deny" : "allow", command);
+  }
+});
