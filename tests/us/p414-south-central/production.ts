@@ -18,6 +18,7 @@ interface ExpectedHousehold {
   payment: number;
   federalTaxable: number;
   stateTaxable: number[];
+  federalTaxSubtraction?: number[];
   score: number;
   netYearlyTax: number;
   lines: Record<string, number>;
@@ -119,10 +120,14 @@ export function incomplete(scenario: UsScenario, data: typeof year) {
   return bar.incomeTax.status === "incomplete" ? bar.incomeTax.gaps : [];
 }
 
-export function registerHouseholdTests(home: UsScenario["home"], golden: Record<string, ExpectedHousehold>) {
+export function registerHouseholdTests(
+  home: UsScenario["home"],
+  golden: Record<string, ExpectedHousehold>,
+  label = "South Central batch 1",
+) {
   const code = home.slice(3);
   for (const [id, expected] of Object.entries(golden)) {
-    test(`South Central batch 1 ${code} production household ${id}`, () => {
+    test(`${label} ${code} production household ${id}`, () => {
       const { bar, income } = complete(moved(id, home));
       assert.deepEqual(bar.selectedElections, { status: "complete", value: expected.elections });
       near(income.estimatedStateLocalIncomeTaxPaid.value, expected.payment, "preliminary payment");
@@ -131,7 +136,10 @@ export function registerHouseholdTests(home: UsScenario["home"], golden: Record<
         income.stateReturn.bases.map(base => base.taxableIncome),
         expected.stateTaxable,
       );
-      for (const base of income.stateReturn.bases) assert.equal(base.federalTaxSubtraction, 0);
+      assert.deepEqual(
+        income.stateReturn.bases.map(base => base.federalTaxSubtraction),
+        expected.federalTaxSubtraction ?? income.stateReturn.bases.map(() => 0),
+      );
       near(income.score, expected.score, "combined income tax");
 
       const { lines } = expected;
@@ -144,7 +152,7 @@ export function registerHouseholdTests(home: UsScenario["home"], golden: Record<
     });
   }
 
-  test(`South Central batch 1 ${code} publisher packets reproduce production defaults`, () => {
+  test(`${label} ${code} publisher packets reproduce production defaults`, () => {
     const column = year.jurisdictions.find(j => j.jurisdiction === home);
     assert.ok(column, home);
     const packet = (kind: string) =>
@@ -153,6 +161,7 @@ export function registerHouseholdTests(home: UsScenario["home"], golden: Record<
     assert.deepEqual(deriveHousing(packet("housing")).housing, column.housing);
     assert.deepEqual(deriveDriving(packet("driving")).driving, driving);
     assert.deepEqual(deriveIrsSpending(packet("spending")).sales.spending, column.sales.spending);
-    if (code === "KY") assert.deepEqual(deriveLocalIncome(packet("local")).localIncome, column.localIncome);
+    if (code === "KY" || code === "AL")
+      assert.deepEqual(deriveLocalIncome(packet("local")).localIncome, column.localIncome);
   });
 }

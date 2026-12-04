@@ -1,0 +1,39 @@
+Title: Reduced Occ QTR Letter  Form.pdf
+URL: https://www.opelika-al.gov/DocumentCenter/View/290/Occupational-Quarterly-Return-PDF
+Fetched: 2026-12-02
+SHA-256 of the original: 62ade23bd9b8b581c392ff96f1de244eeaa376f89b8e3bb10b25b9c2dc18de11
+Publication date modified: 2026-10-12
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+EMPLOYER'S QUARTERLY RETURN OF LICENSE FEE WITHHELD
+Make check payable and Mail to:
+City of Opelika
+Revenue Department
+P.O. Box 390
+Opelika, AL 36803-0390
+(334)705-5160
+revenue@opelika-al.gov
+Postmark credit not allowed by ordinance.
+Year:
+Quarter: ܆܆1st ܆2nd ܆3rd ܆4th Due Date _ _ / _ _ / _ _ _ _
+1. Number of Taxable Employees
+2. Total Gross Wages, Salaries and Other Compensation Paid
+3. Less Compensation not Subject to License Fee
+4. Earnings subject to License Fee (Line 2 minus line 3)
+5. Total Due for Quarter at 1% (Line 4 x .01)
+6. Penalty (Line 5 x 0.100 if paid after due date)
+7. Interest (Line 5 x 0.005 per month or fraction thereof late)
+8. Total Amount Due (Add lines 5,6 and 7)
+I hereby certify that the information and statements contained herein, and any schedules or exhibits attached are true and accurate
+to the best of my knowledge.
+Signature: Title: Date:
+* As of April 1, 2025, the City of Opelika reduced the withholding fee from 1.5% to 1% of total gross wages, salaried and other compensation paid for work done or services performed in the City.
+Account ID:
+FEIN:
+Business Name:
+Address:
+տ Change of Address

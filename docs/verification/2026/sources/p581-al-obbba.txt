@@ -1,0 +1,47 @@
+Title: ALDOR OBBBA Executive Summary, Appendix A, individual charitable floor
+URL: https://www.revenue.alabama.gov/wp-content/uploads/2025/11/OBBBA-Executive-Summary_FinalwAppendixA_10.31.25.pdf
+Fetched: 2026-12-04
+SHA-256 of the original: 2c8b7f4ca0cc83aa2e3abdecdd19ddc3ca4c3b90c4df79c3c08044d5ce19c460
+Publication date modified: 2025-11-10
+PDF pages: 19 of 60
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 19 of 60 ---
+
+P a g e | 19
+OBBBA Executive Summary – 2025 – Updated 11/10/2025
+I.R.C. § 45D(f)(1)(H) - Permanent Extension of New Markets Tax Credit
+This section permanently extends the New Markets Tax Credit (a tax credit for certain
+investments in eligible, low-income communities).
+Effective Date: Calendar Years Beginning After December 31, 2025
+Tied to Federal: No
+I.R.C. § 170(p) - Permanent and Expanded Reinstatement of Partial Deductions for
+Charitable Contributions of Individuals who do not Elect to Itemize
+The section creates a permanent deduction for charitable contributions for taxpayers
+who claim the standard deduction. The maximum deduction amount is $1,000 for
+taxpayers filing single and $2,000 for married taxpayers filing jointly.
+Effective Date: Taxable Years Beginning After December 31, 2025
+Tied to Federal: No
+Corresponding State Authority: §40-18-15(a)(10), Code of Ala. 1975
+Note: §40-18-15(a)(10) only applies to itemized deductions.
+I.R.C. Paragraph (1) of § 170(b) - 0.5 Percent Floor on Deduction of Contributions
+Made by Individuals
+This section imposes a new limitation on the itemized tax deduction for charitable
+contributions made by individuals beginning in 2026. Under this section, an itemized tax
+deduction for charitable contributions is allowed only to the extent that an individual’s
+aggregate charitable contributions exceed 0.5 percent of the individual’s contribution
+base.
+Effective Date: Taxable Years Beginning After December 31, 2025
+Tied to Federal: Yes
+Corresponding State Authority: §40-18-15(a)(10), Code of Ala. 1975
+I.R.C. § 170(n)(1) - Adjustment of Charitable Deduction for Certain Expenses
+Incurred in Support of Native Alaskan Subsistence Whaling
+This section increases to $50,000 (from $10,000) the limit on the tax deduction for
+expenses incurred by a whaling captain in carrying out sanctioned bowhead whaling
+activities.
+Effective Date: Taxable Years Beginning After December 31, 2025
+Tied to Federal: Yes
+Corresponding State Authority: §40-18-15(a)(10), Code of Ala. 1975
+I.R.C. § 460(e) - Exception to Percentage of Completion Method of Accounting for
+Certain Residential Construction Contracts

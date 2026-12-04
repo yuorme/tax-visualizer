@@ -1,0 +1,34 @@
+Title: Municipal occupational tax survey (selected HTML section)
+URL: https://www.almonline.org/TaxRates.aspx
+Fetched: 2026-12-02
+SHA-256 of the original: aa9485418997c87395ea8cd8d63e09ddea2c57304117a9a28dafd7c4af841164
+The standard fetch-source command found no text. Selected HTML OccupationalTax section decoded locally. This municipal association survey is secondary and uncertified; Opelika is superseded by its own current form. Hacklebug is the survey spelling of Hackleburg.
+================================================================================
+
+Municipal Occupational Taxes
+All city and county rates are those given to the League by survey and should be verified with the appropriate entity for updates.
+Attalla 2%
+Auburn 1%
+Bear Creek 1%
+Bessemer 1%
+Birmingham 1%
+Brilliant 1%
+Fairfield 1%
+Gadsden 2%
+Glencoe 2%
+Goodwater 0.75%
+Guin 1%
+Hacklebug 1%
+Haleyville 1%
+Hamilton 1%
+Leeds 1%
+Lynn 1%
+Midfield 1%
+Mosses 1%
+Opelika 1.5%
+Rainbow City 2%
+Red Bay 0.5%
+Shorter 1%
+Southside 2%
+Sulligent 1%
+Tuskegee 2%
