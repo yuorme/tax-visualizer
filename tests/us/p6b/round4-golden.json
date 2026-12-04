@@ -16,9 +16,9 @@
       "calculation": "AR1000ES page 2: 2221 + (80000 - 69999.99) × .037 = 2591.00037, cents 2591.00; adjoining 80001 row also gives 2591.00."
     },
     {
-      "id": "ar-raw-before-published-regular-start",
+      "id": "ar-last-dollar-before-published-regular-start",
       "jurisdiction": "US-AR",
-      "taxableIncome": 69999.99,
+      "taxableIncome": 69999,
       "election": "itemized",
       "expected": {
         "scheduleTax": 2221,
@@ -26,7 +26,7 @@
         "surcharges": 0,
         "taxBeforeCredits": 2221
       },
-      "calculation": "Retained provisional table uses raw-income band 69900–69999.99, midpoint 69950: 112 + 144 + 353.6 + (69950 - 26400) × .037 = 2220.95, rounds 2221. Rounding income first wrongly advances the midpoint to 70050."
+      "calculation": "Retained provisional table uses raw-income band 69900–69999.99, midpoint 69950: 112 + 144 + 353.6 + (69950 - 26400) × .037 = 2220.95, rounds 2221."
     },
     {
       "id": "ar-published-lower-regular-start",
@@ -40,19 +40,6 @@
         "taxBeforeCredits": 2221
       },
       "calculation": "AR1000ES page 2: 2221 + (70000 - 69999.99) × .037 = 2221.00037, cents 2221.00."
-    },
-    {
-      "id": "ar-published-lower-regular-last-cent",
-      "jurisdiction": "US-AR",
-      "taxableIncome": 80000.99,
-      "election": "itemized",
-      "expected": {
-        "scheduleTax": 2591.04,
-        "recapture": 0,
-        "surcharges": 0,
-        "taxBeforeCredits": 2591.04
-      },
-      "calculation": "AR1000ES page 2: 2221 + (80000.99 - 69999.99) × .037 = 2591.037, cents 2591.04. The source itself resets to 2591.00 at 80001; preserve this four-cent published difference."
     },
     {
       "id": "ar-provisional-exact-schedule-entry",

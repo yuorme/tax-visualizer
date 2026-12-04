@@ -210,18 +210,6 @@
       "net": 800
     },
     {
-      "id": "IL-property-ceiling-rounds-first",
-      "jurisdiction": "US-IL",
-      "programs": ["property-tax-fraction-nonrefundable"],
-      "income": 250000.49,
-      "tax": 1000,
-      "ownerTax": 4000,
-      "expected": {
-        "il-property-credit": 200
-      },
-      "net": 800
-    },
-    {
       "id": "IL-property-above-ceiling",
       "jurisdiction": "US-IL",
       "programs": ["property-tax-fraction-nonrefundable"],
@@ -362,7 +350,7 @@
       "net": 19350
     },
     {
-      "id": "OH-lesser-earned-minimum-rounds-first",
+      "id": "OH-lesser-earned-at-minimum",
       "jurisdiction": "US-OH",
       "programs": [
         "per-exemption-credit-below-income-limit",
@@ -372,7 +360,7 @@
       "income": 25000,
       "tax": 1000,
       "status": "married-filing-jointly",
-      "wages": [24500.5, 499.5],
+      "wages": [24500, 500],
       "expected": {
         "oh-exemption-credit": 40,
         "oh-joint-credit": 192,
@@ -426,7 +414,7 @@
         "joint-earned-income-percentage-credit",
         "federal-eitc-match"
       ],
-      "income": 29999.49,
+      "income": 29999,
       "tax": 100,
       "expected": {
         "oh-exemption-credit": 20,
@@ -435,14 +423,14 @@
       "net": 80
     },
     {
-      "id": "OH-exemption-rounds-to-limit",
+      "id": "OH-exemption-at-limit",
       "jurisdiction": "US-OH",
       "programs": [
         "per-exemption-credit-below-income-limit",
         "joint-earned-income-percentage-credit",
         "federal-eitc-match"
       ],
-      "income": 29999.5,
+      "income": 30000,
       "tax": 100,
       "expected": {
         "oh-exemption-credit": 0,
@@ -1346,7 +1334,7 @@
       "income": 25001,
       "tax": 1000,
       "status": "married-filing-jointly",
-      "wages": [12500.5, 12500.5],
+      "wages": [12501, 12500],
       "expected": {
         "oh-exemption-credit": 40,
         "oh-joint-credit": 144
@@ -1374,7 +1362,7 @@
       "income": 50001,
       "tax": 1000,
       "status": "married-filing-jointly",
-      "wages": [25000.5, 25000.5],
+      "wages": [25001, 25000],
       "expected": {
         "oh-exemption-credit": 0,
         "oh-joint-credit": 100
@@ -1402,7 +1390,7 @@
       "income": 75001,
       "tax": 1000,
       "status": "married-filing-jointly",
-      "wages": [37500.5, 37500.5],
+      "wages": [37501, 37500],
       "expected": {
         "oh-exemption-credit": 0,
         "oh-joint-credit": 50
@@ -2005,19 +1993,6 @@
         "mn-renter-credit": 1796
       },
       "net": -1796
-    },
-    {
-      "id": "MI-owner-taxable-value-rounds-down",
-      "jurisdiction": "US-MI",
-      "programs": ["mi-homestead-circuit-breaker"],
-      "income": 30000,
-      "tax": 0,
-      "ownerTax": 5000,
-      "homeValue": 339600.5,
-      "expected": {
-        "mi-homestead-credit": 1900
-      },
-      "net": -1900
     },
     {
       "id": "MI-owner-taxable-value-rounds-up",
