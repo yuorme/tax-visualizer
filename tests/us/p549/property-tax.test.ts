@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
-import { complete, scenario } from "../p5/helpers.ts";
+import { child, complete, scenario } from "../p5/helpers.ts";
 import { near, year } from "../p414-west/production.ts";
 import golden from "./golden.json" with { type: "json" };
 
@@ -11,9 +11,11 @@ function owner(
   homeValue: number,
   interest: number,
   bill: number,
-  { net = false, age = 40, medical }: { net?: boolean; age?: number; medical?: number } = {},
+  options: { net?: boolean; age?: number; medical?: number; dependent?: ReturnType<typeof child> } = {},
 ) {
-  const s = scenario([wages]);
+  const { net = false, age = 40, medical, dependent } = options;
+  const s = scenario([wages], dependent ? "head-of-household" : "single");
+  if (dependent) s.filingUnit.dependents.push(dependent);
   s.home = `US-${code}`;
   s.filingUnit.adults[0].age = age;
   s.household = {
@@ -107,6 +109,47 @@ test("Montana Schedule I restores only property taxes included in capped federal
   assert.equal(best.federal.allowedSalt, 40400);
   assert.equal(best.stateReturn.bases[0].returnLines.propertyExpenseAddback, 40400);
   assert.equal(best.stateTaxes[0].returnLines["credit:mt-elderly-homeowner-renter-credit:applied"], 1150);
+});
+
+const halfDollar = golden.MT2EC;
+for (const { homeValue, bill, relief } of [
+  ...halfDollar.grossEntries,
+  { homeValue: halfDollar.grossEntries[0].homeValue, bill: halfDollar.netBill, relief: 0 },
+]) {
+  test(`Montana half-dollar Schedule 2EC expense from a $${bill} bill`, () => {
+    const { wages, interest, age } = halfDollar;
+    const bar = owner("MT", wages, homeValue, interest, bill, { net: relief === 0, age });
+    const best = complete(bar.incomeTax);
+    const base = best.stateReturn.bases[0];
+    const ledger = best.stateTaxes[0].returnLines;
+    assert.equal(ledger["credit:mt-elderly-homeowner-renter-credit:applied"], halfDollar.credit);
+    assert.equal(base.returnLines.propertyExpenseAddback, halfDollar.addback);
+    assert.equal(ledger["credit:mt-property-tax-assistance:applied"], relief);
+    assert.equal(base.taxableIncome, halfDollar.stateTaxable);
+    near(bar.tax.netYearlyTax, halfDollar.yearlyTax, "yearly tax");
+  });
+}
+
+test("Montana includes the state EITC in Schedule 2EC income for the expense addback", () => {
+  const dependent = child("child", {
+    age: 18,
+    childTaxCreditQualifyingChild: false,
+    otherDependentCreditEligible: true,
+  });
+  const bar = owner("MT", 38000, 300000, 28000, 1390, { net: true, age: 64, dependent });
+  const best = complete(bar.incomeTax);
+  assert.equal(best.federal.earnedIncomeCredit, 2168);
+  assert.equal(best.stateTaxes[0].returnLines["credit:mt-earned-income-credit:applied"], 434);
+  assert.equal(best.stateTaxes[0].returnLines["credit:mt-elderly-homeowner-renter-credit:applied"], 0);
+  assert.equal(best.stateReturn.bases[0].returnLines.propertyExpenseAddback, 0);
+  near(bar.tax.netYearlyTax, 2462.67, "yearly tax");
+});
+
+test("Montana retains fractional cents below the Schedule 2EC half-dollar boundary", () => {
+  const { wages, age, interest } = halfDollar;
+  const best = complete(owner("MT", wages, 129277, interest, 1110, { age }).incomeTax);
+  assert.equal(best.stateTaxes[0].returnLines["credit:mt-elderly-homeowner-renter-credit:applied"], 0);
+  assert.equal(best.stateReturn.bases[0].returnLines.propertyExpenseAddback, 0);
 });
 
 test("Montana preliminary Schedule A uses the bill after PTAP", () => {

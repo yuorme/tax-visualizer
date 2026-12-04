@@ -11,7 +11,7 @@ import { decimalSum, totalIncomeWages } from "../../wage-arithmetic.ts";
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
 import { stateCreditJurisdictions, stateCreditRegistry } from "./registry.ts";
 import { bindSelectedUnits, type SelectedUnitInput } from "./selected-units.ts";
-import { CoverageError, dataRefundability, federalLines, unmodelled } from "./shared.ts";
+import { CoverageError, dataRefundability, federalLines, propertyTaxAfterRelief, unmodelled } from "./shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment, CreditRegistry } from "./types.ts";
 
 export { combineCreditRegistries, stateCreditRegistry } from "./registry.ts";
@@ -78,7 +78,7 @@ export function propertyTaxForDeductions(input: Omit<StateContext, "elections">)
       status: "available",
       unit: gross.unit,
       origin: "Default",
-      value: Math.max(0, decimalSum(gross.value, -rebate)),
+      value: propertyTaxAfterRelief(gross.value, rebate),
       evidence: combineEvidence([...evidence]),
     } satisfies JurisdictionInputs["annualOwnerTax"];
   });

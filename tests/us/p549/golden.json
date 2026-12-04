@@ -13,6 +13,20 @@
     "stateTaxable": 10350,
     "yearlyTax": 6266.45
   },
+  "MT2EC": {
+    "wages": 28060,
+    "age": 64,
+    "interest": 16000,
+    "netBill": 773.5,
+    "addback": 774,
+    "credit": 1,
+    "stateTaxable": 12060,
+    "yearlyTax": 4558.91,
+    "grossEntries": [
+      { "homeValue": 132040, "bill": 1109.42, "relief": 335.92 },
+      { "homeValue": 112170, "bill": 1107.6, "relief": 334.1 }
+    ]
+  },
   "WY": {
     "wages": 40000,
     "homeValue": 300000,

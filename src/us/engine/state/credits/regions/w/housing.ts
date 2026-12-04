@@ -8,6 +8,7 @@ import {
   itemizationCredit,
   number,
   propertyBillCredit,
+  propertyTaxAfterRelief,
   requiredCredit,
   rows,
 } from "../../shared.ts";
@@ -125,7 +126,7 @@ export const housingCredits: CreditRegistry = {
         input,
         p,
         () => requiredCredit(applied, "mt-earned-income-credit"),
-        () => ownerBill(input) - requiredCredit(applied, "mt-property-tax-assistance"),
+        () => propertyTaxAfterRelief(ownerBill(input), requiredCredit(applied, "mt-property-tax-assistance")),
       ),
   },
   "nm-county-low-income-property-rebate": propertyBillCredit(120, (input, { params: p }) => {

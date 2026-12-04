@@ -2,7 +2,7 @@ import type { Evidence, ResolvedInput, StateFilingStatus } from "../../../contra
 import type { ProgramSet } from "../../../data/schema.ts";
 import type { Program } from "../../federal/parameters.ts";
 import { amount, CoverageError, type Fields, group, number, positive, rows } from "../../federal/parameters.ts";
-import { totalIncomeWages } from "../../wage-arithmetic.ts";
+import { decimalSum, totalIncomeWages } from "../../wage-arithmetic.ts";
 import type {
   CreditComponentDefinition,
   CreditDefinition,
@@ -36,6 +36,11 @@ export function byStatus(params: Fields, key: string, status: StateFilingStatus)
 }
 export function federalLines(input: Pick<CreditInput, "federal">) {
   return input.federal.pass === "final" ? input.federal.lines : input.federal.linesBeforeIncomeTaxSalt;
+}
+
+/** Keep the paid expense at bill precision until the receiving form rounds it. */
+export function propertyTaxAfterRelief(bill: number, relief: number): number {
+  return Math.max(0, decimalSum(bill, -relief));
 }
 /** Use the same award in the state credit ledger and in Schedule A's net real estate tax. */
 export function propertyBillCredit(
