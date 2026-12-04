@@ -121,3 +121,8 @@
     gap: 0.65rem;
   }
 }
+@media (max-width: 430px) {
+  #us-form > .us-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

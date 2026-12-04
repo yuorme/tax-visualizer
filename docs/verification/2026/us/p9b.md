@@ -1,7 +1,7 @@
 # Editing a 2026 US wage household
 
 The offline US view edits gross annual wages, year-end ages, SSN eligibility, one eligible filing status and
-up to six dependents. Each dependent has an age, relationship, months in the home, student and disability status,
+up to six dependents. Each dependent has an age (0–120), relationship, months at home, student and disability status,
 and explicit federal credit eligibility. Selecting joint filing requires a second age and wage, including an
 entered zero for a spouse without wages. Six is a form limit. An over-limit link keeps its original household
 until the user chooses a supported count. Incomplete entries hide the amount and disable Copy link.
@@ -57,5 +57,6 @@ Run `npm ci`, then `npm run check:auto -- origin/main HEAD` under Node 26. The p
 both P8b households, missing and partial coverage, rounding of all entered monetary fields and link provenance.
 After building, `node tests/us/p9b/edit-household.mjs` exercises edits, invalid combinations, sharing, restoration
 and horizontal fit at 375, 430 and 1280 px in light and dark mode with the network disabled.
-`npm run e2e:country-links` verifies legacy Canadian and US routing. `npm run compare -- origin/main`
+`npm run e2e:country-links` runs both routing checks and the wage editor check in the CI features shard for
+US, Canadian and shared changes. `npm run compare -- origin/main`
 compares the Canadian view and control state through 13 steps in all six viewport and theme combinations.

@@ -76,7 +76,7 @@ function dependentRow(row: HTMLElement, n: number, dep?: Dependent) {
       .map(([key, name]) => check(`${key}-${n}`, name))
       .join("");
   row.innerHTML = `<legend>Dependent ${n}</legend>
-    ${numberField(`dependent-age-${n}`, "Age at year end")}
+    ${numberField(`dependent-age-${n}`, "Age at year end", 120)}
     ${checks(creditFacts)}
     <details><summary>Relationship and eligibility details</summary><div class="us-pair">
       ${field(`relationship-${n}`, "Relationship", `<select CONTROL>${options.join("")}</select>`)}

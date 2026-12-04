@@ -80,10 +80,9 @@ jobs:
     runs-on: ubuntu-latest
     steps: *node-test-steps
 
-  # Add US browser smoke to CI and check:us when the US UI lands in M12.
   e2e-features:
     needs: scope
-    if: needs.scope.outputs.scope == 'ca' || needs.scope.outputs.scope == 'shared'
+    if: needs.scope.outputs.scope != 'docs'
     runs-on: ubuntu-latest
     env:
       E2E_SHARD: features
@@ -107,7 +106,8 @@ jobs:
         run: npx playwright install --with-deps --only-shell chromium
       - if: env.E2E_SHARD == 'features'
         run: npm run e2e:country-links
-      - run: npm run e2e -- --shard "$E2E_SHARD"
+      - if: needs.scope.outputs.scope != 'us'
+        run: npm run e2e -- --shard "$E2E_SHARD"
 
   e2e-desktop:
     needs: scope
@@ -166,7 +166,7 @@ jobs:
           expect node-tests-1 "$NODE_TESTS_1_RESULT" "$app"
           expect node-tests-2 "$NODE_TESTS_2_RESULT" "$app"
           expect node-tests-3 "$NODE_TESTS_3_RESULT" "$app"
-          expect e2e-features "$FEATURES_RESULT" "$browser"
+          expect e2e-features "$FEATURES_RESULT" "$app"
           expect e2e-desktop "$DESKTOP_RESULT" "$browser"
           expect e2e-responsive "$RESPONSIVE_RESULT" "$browser"
       - if: &publish github.ref == 'refs/heads/main' && needs.scope.outputs.scope != 'docs'

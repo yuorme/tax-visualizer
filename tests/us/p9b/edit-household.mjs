@@ -60,6 +60,12 @@ try {
       restored.household.annualTaxableSpending = 12000.49;
       await open(restored);
       await total("$13,477");
+      if (width <= 430) {
+        assert.ok(
+          await page.locator("#us-filing").evaluate(select => select.offsetWidth === select.form.clientWidth),
+          "The filing status selector takes the full form width on phones",
+        );
+      }
       assert.deepEqual(draft().filingUnit, family.filingUnit);
       assert.deepEqual(draft().household, family.household);
       await page.fill("#us-wages-1", "64999.50");
@@ -69,6 +75,13 @@ try {
       await page.fill("#us-wages-2", "40999.5");
       await total("$13,870");
       assert.equal(draft().filingUnit.adults[1].grossAnnualWages, 41000);
+      await page.fill("#us-dependent-age-1", "121");
+      assert.match(await page.textContent("#us-form-error"), /age for dependent 1 from 0 to 120/);
+      assert.equal(await copy.isDisabled(), true);
+      assert.equal(await page.locator(".us-total").count(), 0);
+      await page.fill("#us-dependent-age-1", "120");
+      await total("$15,570");
+      assert.equal(draft().filingUnit.dependents[0].age, 120);
       await page.fill("#us-dependent-age-1", "17");
       await total("$15,570");
       await page.fill("#us-count", "0");
