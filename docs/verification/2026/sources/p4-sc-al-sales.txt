@@ -1,0 +1,156 @@
+Title: Sales Tax - Alabama Department of Revenue
+URL: https://www.revenue.alabama.gov/tax-types/sales-tax/
+Fetched: 2026-12-02
+SHA-256 of the original: a9d9c24bb6852cabc5c3fe4b271424cb7b38648b1f4589c1221edf02e6381f80
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip to content
+
+An official website of the Alabama State government.
+Here's how you know
+
+### The .gov means it's official
+
+Government websites often end in .gov or .mil. Before sharing sensitive information, make sure you’re on an official government site.
+
+### The site is secure
+
+The https:// ensures that you are connecting to the official website and that any information you provide is encrypted and transmitted securely.
+
+MyAlabamaTaxes
+MyDMV
+
+Services
+
+## Services
+
+[image: 10Asset 411]
+
+## Audit and Appeals
+
+[image: Asset 612]
+
+## Business and License
+
+[image: 10Asset 411]
+
+## Collections
+
+[image: Asset 212]
+
+## Entity Registration
+
+[image: Asset 212]
+
+## Human Resources
+
+[image: Asset 812]
+
+## Income Tax
+
+[image: Asset 712]
+
+## Legal
+
+[image: 10Asset 1112]
+
+## Motor Vehicle
+
+[image: I7xCE512]
+
+## Property Tax
+
+[image: Asset 712]
+
+## Sales and Use
+
+[image: Asset 112]
+
+## Tax Incentives
+
+[image: Asset 312]
+
+## Tax Policy
+
+## Sales Tax
+
+Tax Types >
+
+- Sales Tax
+
+## Resources
+
+- Admin Rules
+- Forms
+- FAQ
+- More Information
+
+### Authority
+
+Sections 40-23-1 through 40-23-39, Code of Ala. 1975.
+
+Application
+
+Gross proceeds from sale of all taxable items for consumption or other use to consumers (except as specifically exempted by law) within Alabama and the gross receipts from conducting or operating public places of amusement or entertainment.
+
+Rate
+
+4% of gross proceeds of sale of tangible personal property.
+
+4% of gross receipts from conducting or operating public places of amusement or entertainment.
+
+2% of gross proceeds of sale of food, as defined in 7 U.S.C. § 2011.
+
+2% of net trade difference of new or used automotive vehicles, truck trailers, semi-trailers or house trailers.
+
+2% of gross proceeds of sale of manufactured home set-up materials and related supplies.
+
+1.5% selling price of machinery used in mining or manufacturing tangible personal property.
+
+1.5% of net trade difference of new or used farm machines, machinery, and equipment that is used in production of agricultural produce or products, livestock, or poultry on farms.
+
+3% of retail selling price of food products sold through vending machines.
+
+In addition to the above, counties and municipalities may levy local sales taxes ranging in rate between .10% to 5%. Some of the local sales taxes are collected by ALDOR, third party administrators, and others are self-administered.
+
+Distribution
+
+Education Trust Fund, except as follows:
+$378,000 is distributed to the Counties.
+$1,322,000 is distributed to the Department of Human Resources.
+42% of the 2% tax on gross proceeds from sale of automotive vehicles and from sale of mobile home set-up materials and related supplies goes to the General Fund.
+
+An amount equal to 5% of the value of food stamp benefits issued statewide in excess of the amount paid by recipients is distributed to the Department of Human Resources.
+
+An amount for debt service is distributed to the Alabama Public School and College Authority.
+
+Act 2021-445 amended Section 40-23-35, Code of Alabama 1975, to provide that beginning October 1, 2021 and annually thereafter, $7 million will be distributed to the Department of Conservation and Natural Resources for capital outlay, repairs, and maintenance of the state parks system. Beginning with the fiscal year that starts on October 1, 2022, the State Treasurer shall annually adjust the amount distributed to the Department of Conservation and Natural Resources based on the cumulative change in the Consumer Price Index.
+
+Beginning January 1, 2016, all proceeds from the tax on sales of consumable vapor products will be disbursed to the General Fund.
+
+### Employment
+
+- Careers at aldor
+- human resources
+- state job application
+- state personnel
+- internship
+
+### Legal
+
+- Legal Division
+- Public Records Request
+
+To report a criminal tax violation,
+please call 251-344-4737
+
+### Contact
+
+- 375 South Ripley Street
+Montgomery, AL 36104
+- Contact Us
+
+THE CODE OF ALABAMA 1975
+[image: MainLogo]
+Facebook-f X-twitter Instagram Youtube

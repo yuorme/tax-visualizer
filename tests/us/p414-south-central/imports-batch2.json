@@ -1,0 +1,131 @@
+{
+  "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+  "branch": "feat/418-us-data-south-central",
+  "jurisdictions": ["AL"],
+  "files": [
+    {
+      "path": "data/us/2026/south-central/AL.yaml",
+      "sha256": "ce0896b16e0f56c1508d3dd354ca91f34b4a4dd485c5d28b2b13f8032a1edcbe"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/AL-driving.json",
+      "sha256": "0f4ea965d278542f0640c9123d6d7d64bf0965ebea8ceef45634eef9e42e03af"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/AL-housing.json",
+      "sha256": "c1631960147da974f9973b2389f5716cb6449eb5f15cfb7b0721ee81ec5c7cee"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/AL-local.json",
+      "sha256": "8b55f337f0a548e3edeb0aec109abfe5166fab31692483822a1f8d4540e46bde"
+    },
+    {
+      "path": "tests/us/p4-sc/packets/AL-spending.json",
+      "sha256": "7df96f8bb8dd7628146af6ff3f52eeae03c929c4c63008a3279d343e5d8d26cd"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-adoption-form.txt",
+      "sha256": "f64fda92637a3ae07401b344295dfdf64e165ae0687a28cce73d75302fdc15f9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-credit-instructions.txt",
+      "sha256": "2594f37290a973858116de7d6ff1598af34c84e71d2b325db793a9c6fcc20714"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-credit-schedule.txt",
+      "sha256": "ae965b36cf1a9b333b35f6036c7b8eba0ed5d15043e7b214d7d7566b32051206"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-credits-current.txt",
+      "sha256": "7b6d3ef4c00c6098476c0340b26947bc3f005edac59e96b1eabfa5879133507e"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-estimated.txt",
+      "sha256": "68edc55c6e163b396328022cc66dd3aa226f1e4bbaf1f4c760ec445c5967e10b"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-full-return.txt",
+      "sha256": "97541ad33fa71fc7476c2603dfaa3e313ee2121f540b8537744d7505bde3bb32"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-gas.txt",
+      "sha256": "0c45b6da1df07fcb7cd1dde8c98a012a95b4e369553baa2dbe084efc6a11f0f4"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-irondale.txt",
+      "sha256": "cf322a27bc935d5410809884978abf3f42b12e3125166078d116f930c80b02fa"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-local-law.txt",
+      "sha256": "d37ccba78a90cdfb79c2cbd96454ea5f9d07210d9be307ec5dba48f1d8c0c393"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-local-league.txt",
+      "sha256": "9de0c42d98b819eec6014f64ec9d749aa497f16c1d4b997c276c8737ab0874dd"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-macon.txt",
+      "sha256": "cc84048a04e37b7a434efb7d8b7a41585fb8da9b48450ff2f94033c9be6e1a78"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-notasulga.txt",
+      "sha256": "40bdf7ea7fd03b94d7975bc500716e054bc6f84e860bab6684fa81b3d78ac141"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-opelika.txt",
+      "sha256": "bfe783e03f8ac55448f9184d66c654bd568ce516e9a515a620ee855fc193bb97"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-overtime-law.txt",
+      "sha256": "24e8945175ac6f7c36bff50390da3559c87dc195478142a8d87cfaf5ed1b27d3"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-population.txt",
+      "sha256": "011b1ee7f30ab0bc806831c3daa4086ab5bf79818b5299e7359215fbbb2b8539"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-preceptor.txt",
+      "sha256": "76997c4f95357045b588ed0fa47057e55d46c0d46b8400604e68f869faeb62e4"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-rates.txt",
+      "sha256": "c260c6d4ae0aaf05e7becc990e73eff56bd06e1a15561fdc7a9648f04fcb5008"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-responder.txt",
+      "sha256": "bd6feb65a4340e4d8dfe5174707022ec3f3665e43323aedf75aa5af746fc721f"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-sales.txt",
+      "sha256": "98dcd4d500ff9be42dfcd9b0ca1f18c7a43c093fa261d222d54999e25209b9c9"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-sgo-law.txt",
+      "sha256": "62314da728ce7eb866dc9b60177205006e48109627db65e2f6f3906565d177a5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-storm-credit.txt",
+      "sha256": "9a968d0d02254ae939553452e7af31b8b656ff03e75cf7dc3df8f1e92953bebe"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-town-rates.txt",
+      "sha256": "a80e829628b8bef4282407b0063bb1fa62d24bc574c33670d65998433f0a06e4"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-al-withholding.txt",
+      "sha256": "ed10f8523a96e913c69a03ffac2a57b9862ee05b6014ffec762336ad52d2fb3d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-irs-salt-2026.txt",
+      "sha256": "bc1bd40dbb5f6d708c184c48ac44c13d86e708900cd8dc762be4e4a92d93372d"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-irs-salt-law.txt",
+      "sha256": "3c1a7f33b01bdb275f18046306803de9290683e4d43c3ec454c9a7d74b51a3f0"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-sc-irs-salt-worksheet.txt",
+      "sha256": "6e054ff9adf5d2f4200276730a47efa910aae22c9b05e381f415effcdd59742e"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+Title: Microsoft Word - Neumo Occupational Form 10132026
+URL: https://revds.com/taxpayerpdfs/Alabama/taxpayerforms/Occupational%20Withholding%20Tax/Neumo%20Occupational%20Form.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 26cc65ef431d9b8a25d88db378ee590b7df32991b0686a821b1265d3427491c5
+Publication date modified: 2026-10-13
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Occupational Withholding Tax – Updated 10/2026
+Occupational Tax Return
+Neumo Account #: Neumo Internal Code 66-66
+Please Mark the Period you are Filing on This Return
+Filing for Tax Period: Jan Feb Mar Apr May June July Aug Sept Oct Nov Dec Year: 20___
+NOTE: This return must be postmarked by the 20th of the following month to be considered timely and avoid late penalties.
+Jurisdiction
+Code
+Jurisdiction # of
+Employees
+REQUIRED
+Gross Wages Deductions Taxable
+Earnings
+Tax
+Rate
+Tax Due Penalty & Interest Net Tax Due
+9406 Attalla 2% 10% Penalty; 6% interest per
+annum; $1.00 minimum per
+employee
+9756 Beaverton 1% 10% Penalty; 6% interest per
+annum
+9024 Guin 1% 10% Penalty; 6% interest per
+annum
+9349 Hackleburg 1% 10% Penalty; 12% interest per
+annum; $10.00 minimum
+9359 Hamilton 1% 10% Penalty; 12% interest per
+annum; $10.00 minimum
+9401 Leeds 1% 10% Penalty; 12% interest per
+annum; $1.00 minimum
+7044 Macon
+County 1% 5% Penalty; 12% interest per
+annum; $250.00 minimum
+9375 Midfield 1% 10% Penalty; 12% interest per
+annum; $3.00 minimum
+9677 Mosses 1% 10% Penalty for 1st month;
+Additional 2% for each month or
+part of month after; Max 28%;
+Minimum $3.00
+9702 Shorter 1% 10% Penalty; 6% interest per
+annum; $1.00 minimum
+9046 Southside 2% 10% Penalty; 8% interest per
+annum; $10.00 minimum
+9392 Sulligent 1% 10% Penalty; 18% interest per
+annum; $50.00 minimum
+9625 Tarrant ½% 10% Penalty; 12% interest per
+annum; $25.00 minimum
+Total Due
+I declare, under penalties of perjury, that this return (and any accompanying schedules) has been examined by me and to the best of my knowledge is true, correct and complete.
+Signed:___________________________________________________________ Date:__________________________________________
+Print Name _____________________________________________Email Address ________________________Telephone # __________________________
+FORM DISCLAIMER: Please note that the administration and rate changes on the Neumo Advisory and Neumo tax forms are updated once the required information has been received, verified, and validated in compliance with
+Neumo policy. Any information received before or after the publication of an Neumo Advisory or tax form will not be guaranteed to appear on said forms until all such requirements have been met. Neumo is not responsible for incorrect
+information and/or improper use of the information provided. All updates are completed on a timely basis once the requirements have been met. For the most current Neumo administration and/or rate information provided, please visit
+our website at www.neumo.com.
+RETURNED CHECK DISCLAIMER: When you make a payment by check, you authorize us to use information from your check to make a one-time electronic fund transfer from your checking account according to the terms of your
+check or to process that transaction as a check. When we use your check to make an electronic fund transfer, funds may be withdrawn from your checking account the same day we receive your payment, and you will not receive your
+check back from your financial institution. If there are insufficient funds in your checking account, you authorize us to charge a Returned Payment Fee as applicable in the amount set forth by law and collect that amount through an
+electronic fund transfer from your checking account, if permitted by applicable law. If another payment method is returned unpaid, by your bank, we may, if permitted by applicable law, charge a Returned Payment Fee.
+Toll Free Phone: (800) 556-7274
+Toll Free Fax: (844) 528-6529
+Taxpayer Support:
+http://supportportal.neumo.com/tax
+Website: www.neumo.com
+Remittance address:
+Neumo Tax Remittance Department
+PO Box 830725
+Birmingham, AL 35283-0725
+Business Name & Address:
+_________________________________________________________
+_________________________________________________________
+_________________________________________________________
+Telephone # (____) _________________________________________
+Contact Name:_____________________________________________
+FEIN: ____________________________________________________ Enter your check amount here.
+$__________________________________________
+Make Check Payable to: Tax Trust Account

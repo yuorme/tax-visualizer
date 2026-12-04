@@ -1,0 +1,428 @@
+Title: Income Tax Incentives - Alabama Department of Revenue
+URL: https://www.revenue.alabama.gov/tax-incentives/income-tax-incentives/
+Fetched: 2026-12-02
+SHA-256 of the original: 73e26343d17f06fddaf23a8a8f07d384b2ed477c4fadb7a7cf167f93fc18d181
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip to content
+
+An official website of the Alabama State government.
+Here's how you know
+
+### The .gov means it's official
+
+Government websites often end in .gov or .mil. Before sharing sensitive information, make sure you’re on an official government site.
+
+### The site is secure
+
+The https:// ensures that you are connecting to the official website and that any information you provide is encrypted and transmitted securely.
+
+MyAlabamaTaxes
+MyDMV
+
+Services
+
+## Services
+
+[image: 10Asset 411]
+
+## Audit and Appeals
+
+[image: Asset 612]
+
+## Business and License
+
+[image: 10Asset 411]
+
+## Collections
+
+[image: Asset 212]
+
+## Entity Registration
+
+[image: Asset 212]
+
+## Human Resources
+
+[image: Asset 812]
+
+## Income Tax
+
+[image: Asset 712]
+
+## Legal
+
+[image: 10Asset 1112]
+
+## Motor Vehicle
+
+[image: I7xCE512]
+
+## Property Tax
+
+[image: Asset 712]
+
+## Sales and Use
+
+[image: Asset 112]
+
+## Tax Incentives
+
+[image: Asset 312]
+
+## Tax Policy
+
+## Income Tax Incentives
+
+Audit and Appeals >
+
+- Income Tax Incentives
+
+More In Audit and Appeals
+Rural Hospital Investment Tax Credit
+Employer Tax Credit
+Childcare Facility Tax Credit
+Railroad Modernization Act
+Income Tax Capital Credit
+Entertainment Rebate
+2017 Alabama Historic Rehabilitation Tax Credit
+2013 Alabama Historic Rehabilitation Tax Credit
+Procedures for Claiming a Facility Credit
+Procedures For Submitting Loan Out Payments
+Back To Audit and Appeals Home
+
+#### Alabama law offers several income tax incentives for new, existing, or expanding businesses in Alabama.
+
+Business Income Tax FAQ
+Financial Institution Excise Tax Filers FAQ
+Income Tax Filers FAQ
+Pass Through Entity Filers FAQ
+
+The Alabama Income Tax law is found in Chapter 18, Title 40, Code of Ala. 1975. Corporations and other business entities remit Alabama income tax based on the net taxable income derived from business conducted within the state. The amount of net income apportioned to Alabama is determined by applying the single sales apportionment factor. The single sales factor is the ratio of Alabama sales to overall sales. A brief description of tax incentives available to businesses in Alabama are listed below.
+
+## Constitutional Income Tax Limits and Federal Income Tax Deductions
+
+There are constitutional restrictions in the Alabama Constitution of 1901 that add to the stability of Alabama’s business income tax environment:
+
+- Amendment 25: Individual rate of income taxation is limited to no more than 5 percent.
+- Amendment 225: The individual taxpayer is allowed to deduct federal income tax paid from their individual gross income.
+- Amendment 662: Corporate rate of income taxation is limited to no more than 6.5 percent.
+- Amendment 662: Corporate taxpayer is allowed to deduct, from its gross apportioned and allocated Alabama income, the full apportioned Alabama amount of federal income taxes paid.
+
+## Income Tax Net Operating Loss Carryforward
+
+Section 40-18-35.1, Code of Ala. 1975
+
+Corporate income tax law provides for a 15-year carryforward of net operating losses. In computing net income, a corporation is allowed a deduction for the sum of the net operating losses which are carried forward. Each net operating loss may be carried forward and deducted only during the 15-consecutive-year period immediately following the year in which the loss arose.
+
+Section 40-18-15.1, Code of Ala. 1975
+
+For individual income tax filers, taxpayers are allowed to carryback a net operating loss to the two previous tax years. Any remaining amount of net operating loss can be carried forward for up to 15 years following the loss year. Individual taxpayers are allowed to forego the carryback period by making an election.
+
+## Enterprise Zone Credit or Exemption
+
+Sections 41-23-20 through 41-23-32, Code of Ala. 1975
+
+The enterprise zone credit or exemption is offered to encourage economic growth in areas of the state that are considered economically depressed. To qualify for either the credit (Section 5) or the exemption (Section 11), a business must meet detailed requirements within designated Enterprise Zones and meet certain employee qualifications. The Section 5 credit is equal to $2,500 per new permanent employee, and the Section 11 exemption is available up to five years pursuant to an executed contract between the governor and the qualifying company. This credit is set to expire on December 1, 2028, unless extended by the Legislature.
+
+Read more about Enterprise Zone Incentives:
+
+Enterprise Zone Incentives
+
+## Basic Skills Education Credit
+
+Sections 40-18-135 through 40-18-139, Code of Ala. 1975
+
+An employer may qualify to receive an income tax credit of 20 percent of the actual cost of an employer-sponsored educational program that enhances basic skills of employees up to and including the 12th-grade functional level. This includes programs that teach English as a second language.
+
+#### For more information:
+
+Adult and Community Education Program
+Centennial Hill Building, Room 508
+375 South Ripley Street
+Montgomery, AL 36104
+800-392-8086
+334-242-8181
+
+## Coal Credit
+
+Sections 40-18-220 through 40-18-221, Code of Ala. 1975
+
+For tax years beginning on and after January 1, 1995, every corporation doing business in Alabama as a producer of coal mined in Alabama is offered a credit in the amount of $1 per ton of increased production of coal over the previous year’s production of coal. The credit is based on coal produced after January 1, 1995, for the coal mined in Alabama as certified by the producer of the coal.
+
+#### The amount of the total credit in any one year is calculated as follows:
+
+The number of tons of Alabama coal produced by the corporation in current tax year
+(MINUS)
+The number of tons of Alabama coal produced by the corporation in base year
+(EQUALS)
+The amount of coal credit allowable in current tax year
+
+If a corporation did not produce Alabama coal during calendar year 1994, then the corporation must establish a base year by producing Alabama coal for 12 consecutive months. Base year begins with the first full year of production. Subsequently, the corporation will be eligible for the credit in the amount that is over the base year production.
+
+The provisions include:
+
+- The credit can be applied against the Alabama income tax liability and utility taxes paid.
+- A combination of income taxes and utility taxes paid, provided the credit is only utilized once.
+- The credit is not refundable, but any unused credit can be carried forward for up to five years.
+- For owners who are part of a pass-through entity, the credit can be allocated among them in any manner specified, regardless of their pro-rata share ownership.
+
+A corporation that qualifies for the Coal Credit must complete the precertification and allocation process through My Alabama Taxes before the Coal Credit can be claimed as an offset on the income tax return or against utility taxes paid. Establish a My Alabama Taxes account.
+
+Learn more about the Coal Credit:
+
+Coal Credit
+
+## Full Employment Act of 2011
+
+Sections 40-18-290 through 40-18-293, Code of Ala. 1975
+
+Section 40-18-293, Code of Ala. 1975, offers a one-time tax credit of $1,000 for each new job created by small businesses located in Alabama. This Act is effective for tax years beginning on or after January 1, 2011. A small business is defined as a business that employs 50 or fewer employees as of June 9, 2011. The tax credit is available in the tax year in which the newly hired employee completes 12 months of consecutive employment.
+
+#### To be eligible for the credit:
+
+- The company must be in existence as of June 9, 2011, and the new employee must be hired after June 9, 2011.
+- The wages for the new job must be more than $10 per hour.
+- The total number of full-time employees in Alabama on the last day of each tax year during which employees are hired must exceed the number of employees in Alabama as of the last day of the tax year immediately preceding the first employment year.
+
+#### Additional provisions:
+
+- The credit is not refundable or transferrable but is available to owners of pass-through entities on a pro rata basis.
+- This credit is not available to employers who claim the credit provided under the Alabama Small Business and Agribusiness Jobs Act Credit (expired January 1, 2019). However, both credits can be claimed by the same employer as long as both credits are not taken for the same employee.
+- The credit is allowed for income tax and for financial institution excise tax.
+- The credit is available through December 31, 2028, unless extended by the Legislature.
+
+An employer that qualifies for the Full Employment Act of 2011 Credit must precertify the credit through My Alabama Taxes before the Full Employment Act of 2011 Credit can be used to offset taxes on their Alabama income or excise tax return. Establish a My Alabama Taxes account.
+
+For instructions on how to begin the precertification process for Full Employment Act of 2011 Credit, please click on the FAQ link on top of this page based on your entity type.
+
+## Veterans Employment Act – Employer Credit
+
+Sections 40-18-320 through 40-18-324, Code of Ala. 1975
+
+Veterans Employment Act (previously known as the “Heroes for Hire” tax credit) provides a tax credit to qualifying businesses for each unemployed or combat veteran hired for a full-time position paying at least $14 per hour, the majority of the duties of which are at a business location within Alabama. This credit may not be claimed for an employee who has claimed the credit under Veterans Employer Act – Business Start-up Expense Credit.
+
+For tax years beginning on or after January 1, 2018, Sections 40-18-320 through 40-18-322, Code of Ala. 1975, allow for a $2,000 tax credit to a business that meets the requirements for a tax credit under the Full Employment Act of 2011 for each unemployed or combat veteran hired for a full-time position paying at least $14 per hour after March 12, 2018. The credit is available through December 31, 2028, unless extended by the Legislature.
+
+- The credit applies to individual and corporate income taxes or the state portion of the financial institution excise tax.
+- The additional credit shall be available in the tax year during which the employee has completed 12 months of consecutive employment.
+- An unemployed veteran is a veteran who was an Alabama resident at the time of entering military service, or who was mobilized to federal active duty from an Alabama National Guard or reserve unit regardless of home of record; who received an honorable or general discharge from federal active military service prior to being hired; and who, at the time of hire, is certified by the Alabama Department of Labor as receiving unemployment benefits, eligible to receive them, or having exhausted them.
+- A combat veteran is defined as a member of the Armed Forces of the United States who served in a U.S. Department of Defense designated combat zone and was a resident of Alabama at the time of his or her service.
+
+A business that qualifies for the Veterans Employment Act – Employer Credit must precertify the credit through My Alabama Taxes before the Veterans Employment Act – Employer Credit can be used to offset taxes on an income or excise tax return. Establish a My Alabama Taxes account.
+
+For instructions on how to begin the precertification process for Veterans Employment Act – Employer Credit, please click on the FAQ link on top of this page based on your entity type.
+
+## Veterans Employment Act – Business Start-Up Expense Credit
+
+Sections 40-18-320 through 40-18-324, Code of Ala. 1975
+
+For tax years beginning on or after January 1, 2012, Section 40-18-323, Code of Ala. 1975, allows a $2,000 nonrefundable credit against the income tax liability associated with one start-up business in which the recently deployed unemployed veteran holds at least 50 percent ownership interest. The credit is only applicable to business started after April 2, 2012, that is located within Alabama and that shows a net profit of at least $3,000 in the year in which the credit is taken. A qualifying veteran may not claim this credit if an employer has claimed a credit for the veteran’s hire under Veterans Employment Act – Employer Credit.
+
+The credit shall not be claimed until the status of the unemployed veteran has been verified by the Department of Workforce. This credit expires December 31, 2028, unless extended by the Legislature.
+
+A business that qualifies for the Veterans Employment Act – Business Start-up Expense Credit must precertify the credit through My Alabama Taxes before the Veterans Employment Act – Business Start-up Expense Credit can be used to offset taxes on an income tax return. Establish a My Alabama Taxes account.
+
+For instructions on beginning the precertification process, click on the FAQ link on top of this page based on your entity type.
+
+## Qualified Irrigation System/Reservoir System Tax Credit
+
+Sections 40-18-340 through 40-18-344, Code of Ala. 1975
+
+For tax years beginning after December 31, 2022, Section 40-18-342, Code of Ala. 1975, provides an income tax credit to an agricultural trade or business for the purchase and installation of qualified irrigation equipment, eligible costs associated with converting irrigation equipment from fuel to electricity, or the construction of a qualified reservoir.
+
+The tax credit is equal to 20 percent of eligible costs up to a maximum of $10,000. The credit must be taken in the year in which the qualified irrigation equipment or the qualified reservoir is placed in service.
+
+Pursuant to §40-18- 342(f), Code of Ala. 1975, an agriculture trade or business must file an annual informational report with the Alabama Department of Agriculture and Industries prior to claiming the credit. Only qualified irrigation systems or reservoirs for which the required annual informational report has been filed are eligible for the credit.
+
+#### For more information:
+
+Hassey Brooks
+334-240-3877
+
+1445 Federal Drive
+Montgomery, AL 36107
+
+An agricultural trade or business that qualifies for the Qualified Irrigation System/Reservoir System Tax Credit must have an active My Alabama Taxes account and must precertify the credit through My Alabama Taxes before the Qualified Irrigation System/Reservoir System Tax Credit can be used to offset taxes on an income tax return. Establish a My Alabama Taxes account.
+
+For instructions on beginning the precertification process select the FAQ link on top of this page that corresponds to your entity type.
+
+## Alabama Accountability Act – Scholarship Granting Organization (SGO) Credit
+
+Sections16-6D-1 through 16-6D-9, Code of Ala. 1975
+
+For tax years beginning on or after January 1, 2013, the Alabama Accountability Credit provides a tax credit for taxpayers that afford educational scholarships to qualifying schools. The credit is equal to 100 percent of the total contributions made to a scholarship granting organization for educational scholarships during the taxable year for which the credit is claimed up to 50 percent of the tax liability of the taxpayer. The credit may be carried forward for three years.
+
+Read more about the Alabama Accountability Act:
+
+Alabama Accountability Act
+
+A Pass-Through Entity (Partnership or S-Corporation) that contributes to a Scholarship Granting Organization (SGO) must complete the precertification process through My Alabama Taxes before they can pass the Alabama Accountability Act credit through to their members. The SGO must verify the Pass-Through Entity’s contribution before the Pass-Through Entity can begin the precertification process in My Alabama Taxes.
+
+The precertification process does not apply to Individual and Corporate taxpayers that are claiming the Alabama Accountability Act credit as a result of a direct contribution made to an approved SGO. Establish a My Alabama Taxes account.
+
+For instructions on how to begin the precertification process for Alabama Accountability Act – SGO Credit, please click on the FAQ link on top of this page based on your entity type.
+
+## Career-Technical Dual Enrollment Credit
+
+Sections 16-60-350 through 16-60-354, Code of Ala. 1975
+
+Career-technical dual enrollment credit provides an income tax credit beginning with the tax year January 1, 2015, to taxpayers that make contributions for qualifying educational expenses directly associated with the Career-Technical Dual Enrollment Program.
+
+#### The provisions include:
+
+- The tax credit equal to 50 percent of the total contribution(s) made to the Department of Postsecondary Education during the taxable year for which the credit is claimed.
+- The credit may not exceed 50 percent of the taxpayer’s total Alabama income tax liability and more than $500,000 for any given tax year.
+- The credit may be carried forward, in part or in full, for up to three years.
+
+## Investment Credit
+
+Sections 40-18-370 through 40-18-383, Code of Ala. 1975
+
+Section 40-18-376 provides for an investment credit to qualifying businesses for approved projects that create new jobs in Alabama. The projects are approved by the Department of Commerce in consultation with the governor.
+
+#### The provisions include:
+
+- Tax credit of up to 1.5 percent annually of the qualified capital investment for a qualifying project for up to 10 years.
+- For investments in targeted or jumpstart counties or underrepresented companies, the investment credit is available for an additional five years.
+- The credit can be applied against the Alabama income tax liability, financial institution excise tax, the insurance premium tax, utility taxes paid, or utility license tax (for utility companies only).
+- Any unused portion of this credit may be carried forward for up to five years.
+- The credit can be transferred or sold at 85 percent or more of face value for the first five years. Transferability is at the discretion of the governor and must be approved at the time the project agreement is executed.
+
+The investment credit is a discretionary credit that has certain jobs and project requirements set forth by the Department of Commerce that must be met in order to qualify the credit.
+
+Find out more about how to get the Investment Credit:
+
+Investment Credit
+
+## Port Credit
+
+Sections 40-18-400 through 40-18-403, Code of Ala. 1975
+
+Section 40-18-403, Code of Ala. 1975, provides a discretionary tax credit for businesses that utilize Alabama’s port facilities.
+
+#### The provisions include:
+
+- One-time tax credit of up to $50 per TEU*, $3 per net ton of bulk cargo, $0.04 per net kilogram for air cargo, or $2.91 per VEU**.
+- The credit can be applied against Alabama income tax liability.
+- The credit is not refundable or transferrable but may be carried forward for five years.
+- New distribution or warehouse shippers investing at least $20 million and creating at least 75 net new jobs are eligible to receive up to $100 per TEU over a three-year period if entering into a project agreement with the state.
+
+*TEU – 20-foot equivalent unit is a measure of volume in units of 20-foot-long containers.
+**VEU – Vehicle equivalent unit
+
+#### To qualify for the port credit:
+
+- The port user must be engaged in manufacturing, warehousing or distribution of goods.
+- The port user must ship more than 10 TEUs, more than 75 net tons, or more than 15,000 kilograms for air cargo, or more than 400 VEUs for cargo measured by VEU.
+- The port user must increase the shipping of its cargo volume by more than 105 percent over the prior year and must be approved by the Renewal of Alabama Commission.
+
+The total amount of the tax credit allowed is at the discretion of the Alabama Department of Commerce, and the approved company must enter into a state project agreement.
+
+Read more about the Port Credit:
+
+Port Credit
+
+## Growing Alabama Credit
+
+Sections 40-18-417 through Section 40-18-417.7, Code of Alabama 1975
+
+Section 40-18-417.4, Code of Alabama, provides a tax credit to taxpayers that make cash contributions to state and local Economic Development Organizations (EDOs) for qualifying projects that stimulate economic growth. EDOs may also seek funding to create workforce marketing campaigns to attract STEM workers, create technology accelerators, or develop certain agricultural centers.
+
+The approved donors receive a tax credit equal to their contribution and may offset up to 50 percent of the taxpayer’s income tax liability. The Growing Alabama Credit is not transferrable but may be passed through to the owners of pass-through entities. This credit may be carried forward for up to five years. The credit is set to expire on July 31, 2028, unless extended by the Legislature.
+
+Find out how to reserve a Growing Alabama Credit:
+
+Growing Alabama Credit
+
+## Innovating Alabama Credit
+
+Section 41-10-840 through Section 41-10-847, Code of Alabama 1975
+
+Section 41-10-844, Code of Alabama 1975, provides a tax credit to taxpayers that make cash contributions to state and local Economic Development Organizations (EDOs) for qualifying projects that stimulate economic growth. EDOs may also seek funding to create, operate, or support certain programs relating to technology accelerators and underrepresented companies
+
+The approved donors receive a tax credit equal to their contribution and may offset up to 50 percent of the taxpayer’s income tax liability. The Innovating Alabama Credit is not transferrable but may be passed through to the owners of pass-through entities. This credit may be carried forward for up to five years. The credit is set to expire on July 31, 2028, unless extended by the Legislature.
+
+Find out how to reserve an Innovating Alabama Credit:
+
+Innovating Alabama Credit
+
+## 2017 Alabama Historic Rehabilitation Tax Credit
+
+Sections 40-9F-30 through 40-9F-38, Code of Ala. 1975
+
+Section 40-9F-32, Code of Ala. 1975, provides an income tax credit against the tax liability of the taxpayer for the rehabilitation, preservation, and development of historic structures. The credit is equal to 25 percent of the qualified rehabilitation expenditures for certified historic structures.
+
+#### The provisions include:
+
+- The entire credit must be claimed by the taxpayer in the taxable year in which the reservation is allocated to a project, or the certified rehabilitation is placed in service. Any additional credit allocated to the taxpayer for any given project must be claimed in the taxable year the reservation is allocated: however, in no event shall the tax credit be claimed prior to the taxable year in which the certified rehabilitation is placed in service.
+- This credit is refundable and cannot be carried forward.
+- The credit is transferable once at the entity level.
+- The credit is set to expire in 2027.
+
+Learn more about the 2017 Alabama Historic Rehabilitation Tax Credit:
+
+2017 Alabama Historic Rehabilitation Tax Credit
+
+## Income Tax Capital Credit
+
+Sections 40-18-190 through 40-18-203, Code of Ala. 1975
+
+The income tax capital credit program sunset on January 2, 2016, and is no longer available for new projects. However, projects that filed a Form INT with ALDOR on or before January 2, 2016, can continue under the old terms.
+
+Find out how to claim the Capital Credit:
+
+Capital Credit
+
+## Alabama Entertainment Rebate
+
+Sections 41-7A-1 through 41-7A-48, Code of Ala. 1975
+
+Section 41-7A-43, Code of Ala. 1975, authorizes the Alabama Entertainment Office to award up to $20 million each year in incentives to qualified production companies for tax years beginning January 1, 2009. The amount increases to $22M for fiscal year ending September 30, 2026. Qualified productions include a wide variety of entertainment content as long as some portion of the project is produced in Alabama.
+
+#### The provisions include:
+
+- An income tax rebate equaling 25 percent of certain production expenditures on the project that are incurred in Alabama plus 35 percent of the payroll paid to Alabama residents. Small budget qualified production companies can receive a rebate equal to 45% of the payroll paid to Alabama residents, provided the total production expenditures are equal to or exceed at least $100,000 but shall not be available if the total production expenditures exceed $499,999.
+- The rebate may be used to offset any Alabama income tax liability of the qualified production company for the tax year during which such expenditures were paid or incurred.
+- If the amount of the rebate exceeds the qualified production company’s Alabama income tax liability, the excess is refundable.
+
+Learn more about the Alabama Entertainment Rebate:
+
+Alabama Entertainment Rebate
+
+## Railroad Modernization Act of 2019
+
+Sections 37-11C-1 through 37-11C-6, Code of Ala. 1975
+
+Section 37-11C-4, Code of Alabama 1975, provides a refundable income tax credit for tax years beginning on or after December 31, 2019, for eligible taxpayers with qualified railroad reconstruction or replacement expenditures. Railroads that are classified as a Class II or Class III are eligible for the credit. Taxpayers must obtain precertification from the Department of Commerce prior to claiming the credit on their income tax return. The act imposes an annual credit limit of $4.5 million with an aggregate cap of $22.5 million over the life of the credit. The credit is set to expire on December 31, 2027, unless extended by the Legislature.
+
+Learn more about the Railroad Modernization Act:
+
+Railroad Modernization Act
+
+### Employment
+
+- Careers at aldor
+- human resources
+- state job application
+- state personnel
+- internship
+
+### Legal
+
+- Legal Division
+- Public Records Request
+
+To report a criminal tax violation,
+please call 251-344-4737
+
+### Contact
+
+- 375 South Ripley Street
+Montgomery, AL 36104
+- Contact Us
+
+THE CODE OF ALABAMA 1975
+[image: MainLogo]
+Facebook-f X-twitter Instagram Youtube
