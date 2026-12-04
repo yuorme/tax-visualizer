@@ -16,7 +16,18 @@ function read(stage: string, file: string) {
 }
 
 const co = parse(gunzipSync(readFileSync(new URL("./co-owner-inputs.yaml.gz", import.meta.url))).toString());
-const sources = { ...pilot.sources, ...co.sources };
+const sources = {
+  ...pilot.sources,
+  ...co.sources,
+  "p545-wa-supplemental-pension": {
+    label: "WAC 296-17-920, worker assessment for the supplemental pension fund",
+    publisher: "Washington State Legislature",
+    url: "https://app.leg.wa.gov/WAC/default.aspx?cite=296-17-920",
+    vintage: "2026",
+    retrievedOn: "2026-12-03",
+    publicationStatus: "final",
+  },
+};
 for (const stage of ["p6a-w", "p6b", "p6c-w", "p7"]) Object.assign(sources, read(stage, "sources"));
 
 function west(code: "AK" | "CO" | "WA"): JurisdictionData {
@@ -77,15 +88,15 @@ function washington() {
     status: "available",
     value: 0.0956,
     unit: "USD",
-    evidence: { sources: ["p4-w-wa-wc-rates"], vintage: "2026", basis: "published", estimated: false },
+    evidence: { sources: ["p545-wa-supplemental-pension"], vintage: "2026", basis: "published", estimated: false },
   };
   return wa;
 }
 
-function owner(column: JurisdictionData) {
-  const s = scenario([100000]);
+function owner(column: JurisdictionData, wages = [100000], annualMortgageInterest = 20000) {
+  const s = scenario(wages);
   s.home = column.jurisdiction;
-  s.household = { annualMortgageInterest: 20000, annualTaxableSpending: 0, annualMiles: 0, homeValue: 400000 };
+  s.household = { annualMortgageInterest, annualTaxableSpending: 0, annualMiles: 0, homeValue: 400000 };
   s.homeOverrides = {
     home: s.home,
     year: s.year,
@@ -105,6 +116,16 @@ test("Alaska owner deducts employee unemployment up to the wage cap", () => {
   assert.equal(winner.federal.taxableIncome, 79729);
   assert.equal(winner.federal.netIncomeTax, 12252);
   assert.equal(bar.tax.netYearlyTax, 20173);
+});
+
+test("two Alaska earners itemizing jointly deduct both unemployment contributions", () => {
+  const bar = owner(west("AK"), [50000, 50000], 40000);
+  const winner = complete(bar.incomeTax);
+  assert.equal(winner.elections.federal, "itemized-income-tax");
+  assert.equal(winner.estimatedStateLocalIncomeTaxPaid.value, 500);
+  assert.equal(winner.federal.taxableIncome, 59500);
+  assert.equal(winner.federal.netIncomeTax, 6647);
+  assert.equal(bar.tax.netYearlyTax, 14797);
 });
 
 test("Washington owner deducts paid leave and supplemental pension and pays the full payroll assessment", () => {
@@ -139,7 +160,7 @@ for (const [region, code, payment] of [
   ["northeast", "ME", 500],
   ["midwest", "MN", 440],
   ["northeast", "NJ", 591.36],
-  ["west", "OR", 600],
+  ["west", "OR", 700],
   ["northeast", "PA", 70],
   ["northeast", "RI", 1100],
   ["west", "HI", 0],

@@ -338,12 +338,12 @@
     "property": 5000,
     "federal": "itemized-income-tax",
     "state": "itemized",
-    "payment": 12052.44650277308,
-    "taxable": 117947.55349722692,
-    "federalTax": 20905.4128393344608,
+    "payment": 12202.44650277308,
+    "taxable": 117797.55349722692,
+    "federalTax": 20869.4128393344608,
     "stateDeduction": 20042,
     "stateTax": 11110,
-    "score": 32057.8593421075408
+    "score": 32021.8593421075408
   },
   {
     "id": "OR homeowner deducts a 1% city income tax on OR-A",
@@ -354,12 +354,12 @@
     "cityPercent": 1,
     "federal": "itemized-income-tax",
     "state": "itemized",
-    "payment": 13366,
-    "taxable": 116634,
-    "federalTax": 20590.16,
+    "payment": 13516,
+    "taxable": 116484,
+    "federalTax": 20554.16,
     "stateDeduction": 21500,
     "stateTax": 10966,
-    "score": 33056.16
+    "score": 33020.16
   },
   {
     "id": "OR homeowner enters a half-dollar city payment on OR-A",
@@ -371,13 +371,13 @@
     "cityTax": 106.5,
     "federal": "itemized-income-tax",
     "state": "itemized",
-    "payment": 12109.5,
-    "taxable": 117890.5,
-    "federalTax": 20891.72,
+    "payment": 12259.5,
+    "taxable": 117740.5,
+    "federalTax": 20855.72,
     "stateDeduction": 20107,
     "stateTaxable": 129893,
     "stateTax": 11103,
-    "score": 32101.22
+    "score": 32065.22
   },
   {
     "id": "CO homeowner excludes a half-dollar city payment from the state addback",
