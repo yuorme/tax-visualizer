@@ -69,12 +69,12 @@ test("moved Colorado owner deducts FAMLI federally and adds it back on DR 0104",
   const winner = complete(bar.incomeTax);
   assert.equal(winner.elections.federal, "itemized-income-tax");
   near(bar.tax.lines.find(l => l.id === "co-famli")?.amount ?? NaN, 444.4);
-  near(winner.estimatedStateLocalIncomeTaxPaid.value, 3971.036323004457);
-  near(winner.federal.taxableIncome, 75922.57173135574);
+  near(winner.estimatedStateLocalIncomeTaxPaid.value, 3959.4);
+  near(winner.federal.taxableIncome, 75934.2080543602);
   assert.equal(winner.federal.netIncomeTax, 11416);
   const [base] = winner.stateReturn.bases;
-  assert.equal(base.returnLines.stateIncomeTaxAddback, 3959);
-  assert.equal(base.taxableIncome, 79882);
+  assert.equal(base.returnLines.stateIncomeTaxAddback, 3960);
+  assert.equal(base.taxableIncome, 79894);
   assert.equal(winner.stateTaxes[0].netIncomeTax, 3515);
   assert.equal(bar.tax.netYearlyTax?.toFixed(2), "26884.68");
 });

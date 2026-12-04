@@ -15,9 +15,9 @@ export const year = loadYear(2026);
 
 interface ExpectedHousehold {
   elections: { federal: string; state: string };
-  payment?: number;
-  federalTaxable?: number;
-  stateTaxable?: number;
+  payment: number;
+  federalTaxable: number;
+  stateTaxable: number;
   score: number;
   netYearlyTax: number;
   lines: Record<string, number | null>;
@@ -49,13 +49,10 @@ export function registerHouseholdTests(
       if (bar.incomeTax.status === "incomplete") assert.fail(JSON.stringify(bar.incomeTax.gaps));
       assert.deepEqual(bar.selectedElections, { status: "complete", value: expected.elections });
       const winner = bar.incomeTax.value;
-      if (expected.payment !== undefined)
-        near(winner.estimatedStateLocalIncomeTaxPaid.value, expected.payment, "preliminary payment");
-      if (expected.federalTaxable !== undefined)
-        near(winner.federal.taxableIncome, expected.federalTaxable, "federal taxable income");
+      near(winner.estimatedStateLocalIncomeTaxPaid.value, expected.payment, "preliminary payment");
+      near(winner.federal.taxableIncome, expected.federalTaxable, "federal taxable income");
       assert.equal(winner.stateReturn.bases.length, 1);
-      if (expected.stateTaxable !== undefined)
-        assert.equal(winner.stateReturn.bases[0].taxableIncome, expected.stateTaxable);
+      assert.equal(winner.stateReturn.bases[0].taxableIncome, expected.stateTaxable);
       assert.equal(winner.stateReturn.bases[0].federalTaxSubtraction, 0);
       near(winner.score, expected.score, "combined income tax");
 

@@ -22,6 +22,7 @@ import {
   type StateBaseOptions,
   stateBaseCandidates,
 } from "../state/base/index.ts";
+import { coloradoDeductibleLocalTax } from "../state/base/regions/w/taxable.ts";
 import { createStateCreditCalculator, propertyTaxForDeductions } from "../state/credits/index.ts";
 import { calculateFederalSubtraction } from "../state/federal-deduction/index.ts";
 import { calculateStateSchedule } from "../state/schedules/index.ts";
@@ -37,6 +38,7 @@ interface Inputs extends Omit<StateContext, "elections" | "filingUnit"> {
 }
 
 interface ElectionInputs extends Inputs {
+  deductibleLocalTax: number;
   deductibleRealPropertyTax: DeductionCandidate["deductibleRealPropertyTax"];
 }
 
@@ -257,9 +259,13 @@ const deductibleStatePlans: Partial<Record<StateContext["data"]["jurisdiction"],
   "US-WA": ["wa-paid-family-medical-leave", "wa-workers-compensation-employee"],
 };
 
-function estimatedPayment(inputs: Inputs, first: FirstPass, stateTax: number): Covered<EstimatedPayment["value"]> {
+function estimatedPayment(
+  inputs: ElectionInputs,
+  first: FirstPass,
+  stateTax: number,
+): Covered<EstimatedPayment["value"]> {
   return covered(() => {
-    let value = decimalSum(Math.max(0, stateTax), inputs.localIncomeTax);
+    let value = decimalSum(Math.max(0, stateTax), inputs.deductibleLocalTax);
     let evidence = inputs.paymentEvidence;
     const required = deductibleStatePlans[first.data.jurisdiction];
     if (first.elections.federal === "itemized-income-tax" && required) {
@@ -345,6 +351,7 @@ function* finishRoute(
   inputs: ElectionInputs,
   preliminary: PreliminaryRoute,
   deferred: readonly StateElection[],
+  stateUsesSalesTax: boolean,
 ): Generator<Covered<ScoredElection>> {
   const { federalData, eligibleGeneralSalesTax, localIncomeTax } = inputs;
   const { first, candidate } = preliminary;
@@ -355,7 +362,7 @@ function* finishRoute(
   }
   const { federal, payment } = priced.value;
   const itemizedIncomeOrSalesTax =
-    first.elections.federal === "itemized-sales-tax" && eligibleGeneralSalesTax.status === "available"
+    stateUsesSalesTax && eligibleGeneralSalesTax.status === "available"
       ? eligibleGeneralSalesTax.value
       : payment.value.value;
   for (const state of [first.elections.state, ...deferred]) {
@@ -374,7 +381,7 @@ function* finishRoute(
     };
     const route = finalRoute(
       final,
-      { federalData, itemizedIncomeOrSalesTax, localIncomeTaxPaid: localIncomeTax },
+      { federalData, itemizedIncomeOrSalesTax, localIncomeTaxPaid: inputs.deductibleLocalTax },
       candidate,
     );
     if (route.status === "incomplete") {
@@ -407,7 +414,11 @@ function* finishRoute(
   }
 }
 
-function* scoreFederal(inputs: ElectionInputs, federal: ElectionPair["federal"]): Generator<Covered<ScoredElection>> {
+function* scorePair(
+  inputs: ElectionInputs,
+  federal: ElectionPair["federal"],
+  stateUsesSalesTax: boolean,
+): Generator<Covered<ScoredElection>> {
   const { scenario, workers, data, quantities, jurisdictionInputs, federalData, eligibleGeneralSalesTax } = inputs;
   const filingUnit = scenario.filingUnit;
   const context = {
@@ -420,9 +431,7 @@ function* scoreFederal(inputs: ElectionInputs, federal: ElectionPair["federal"])
   const groups: { first: FirstPass; candidates: Iterable<StateBaseCandidate> }[] = [];
   const deferred: StateElection[] = [];
   const itemizedIncomeOrSalesTax =
-    federal === "itemized-sales-tax" && eligibleGeneralSalesTax.status === "available"
-      ? eligibleGeneralSalesTax.value
-      : 0;
+    stateUsesSalesTax && eligibleGeneralSalesTax.status === "available" ? eligibleGeneralSalesTax.value : 0;
   for (const state of ["standard", "itemized", "no-deduction"] as const) {
     const elections = { federal, state };
     const provisional = calculateFederalProvisional({
@@ -455,7 +464,7 @@ function* scoreFederal(inputs: ElectionInputs, federal: ElectionPair["federal"])
     const result = stateBaseCandidates(first, {
       federalData,
       itemizedIncomeOrSalesTax,
-      localIncomeTaxPaid: inputs.localIncomeTax,
+      localIncomeTaxPaid: inputs.deductibleLocalTax,
     });
     if (result.status === "complete") groups.push({ first, candidates: result.value });
     else if (result.gaps.every(gap => gap.path === "elections.state")) deferred.push(state);
@@ -470,16 +479,28 @@ function* scoreFederal(inputs: ElectionInputs, federal: ElectionPair["federal"])
   for (const { first, candidates } of groups) {
     for (const route of preliminaryRoutes(inputs, first, candidates)) {
       if (route.status === "incomplete") yield route;
-      else yield* finishRoute(inputs, route.value, deferred);
+      else yield* finishRoute(inputs, route.value, deferred, stateUsesSalesTax);
     }
   }
+}
+
+function* scoreFederal(inputs: ElectionInputs, federal: ElectionPair["federal"]) {
+  const federalUsesSalesTax = federal === "itemized-sales-tax";
+  yield* scorePair(inputs, federal, federalUsesSalesTax);
+  // N-11 Worksheet A-2 has its own income/sales box. Each choice keeps its preliminary payment in the final pass.
+  if (inputs.data.jurisdiction === "US-HI") yield* scorePair(inputs, federal, !federalUsesSalesTax);
 }
 
 export function selectElection(inputs: Inputs): Covered<ScoredElection> {
   const property = propertyTaxForDeductions({ ...inputs, filingUnit: inputs.scenario.filingUnit });
   if (property.status === "incomplete") return property;
+  const deductibleLocalTax = covered(() =>
+    inputs.data.jurisdiction === "US-CO" ? coloradoDeductibleLocalTax(inputs) : inputs.localIncomeTax,
+  );
+  if (deductibleLocalTax.status === "incomplete") return deductibleLocalTax;
   const electionInputs = {
     ...inputs,
+    deductibleLocalTax: deductibleLocalTax.value,
     deductibleRealPropertyTax: property.value,
   };
   let winner: ScoredElection | undefined;
