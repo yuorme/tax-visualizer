@@ -127,7 +127,7 @@ try {
 
 const window = claudeLimits().five_hour;
 if (window) {
-  const agent = event?.tool_name === "Agent" && window.used_percentage >= 85;
+  const agent = event?.tool_name === "Agent" && window.used_percentage >= 95;
   const codex =
     event?.tool_name === "Bash" && window.used_percentage >= 100 && matchesCodexExec(event.tool_input?.command);
   if (agent || codex) {
