@@ -1,0 +1,265 @@
+Title: Contribution Rates, Withholding Schedules, and Meals and Lodging Values
+URL: https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/
+Fetched: 2026-12-02
+SHA-256 of the original: 567b35ec84d8a3640e599abcfe443e4b6cfb23c00c3719ef860e6792b0bb8b90
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Español
+
+# Contribution Rates, Withholding Schedules, and Meals and Lodging Values
+
+Find this year's updated contribution rates, withholding schedules, and meals and lodging values below.
+
+## Contribution and Withholding Rates
+
+Your Unemployment Insurance (UI) and Employment Training Tax (ETT) rates are combined on the Notice of Contribution Rates and Statement of UI Reserve Account (DE 2088). The State Disability Insurance (SDI) tax rate can be found by visiting Tax-Rated Employers or logging in to e-Services for Business.
+
+## UI Rate
+
+New employers are assigned a 3.4 percent UI rate for two to three years. After that, your contribution tax rate varies, depending, partially on how much you’ve paid in UI benefits. The UI rate schedule and amount of taxable wages are determined annually.
+
+The UI rate schedule for 2027 is Schedule F+. This is Schedule F, plus a 15 percent emergency surcharge, rounded to the nearest tenth. Schedule F+ provides for UI contribution rates from 1.5 percent to 6.2 percent. The taxable wage limit is $7,000 per employee, per calendar year.
+
+## ETT Rate
+
+The ETT rate for 2027 is 0.1 percent. The ETT taxable wage limit is $7,000 per employee, per calendar year.
+
+## SDI Rate
+
+The SDI withholding rate for 2027 is 1.4 percent. Effective January 1, 2024, all wages are subject to SDI contributions.
+
+For past tax rates and taxable wage limits, refer to Tax Rates, Wage Limits, and Value of Meals and Lodging (DE 3395) (PDF) or below for historical information.
+
+## California Withholding Schedules
+
+California provides two methods for determining the withholding amount from wages and salaries for state personal income tax.
+
+- 2027 Withholding Schedules - Method A – Wage Bracket Table Method (PDF) – Includes instructions for:
+
+Low Income Exemption | Semi-Monthly Payroll Period
+Estimated Deduction | Monthly Payroll Period
+Weekly Payroll Period | Daily/Miscellaneous Payroll Period
+Biweekly Payroll Period
+
+- 2027 Withholding Schedules - Method B – Exact Calculation Method (PDF) – Includes instructions for:
+
+Low Income Exemption | Quarterly Payroll Period
+Estimated Deduction | Semi-Annual Payroll Period
+Standard Deduction | Semi-Monthly Payroll Period
+Personal Exemption Credit | Monthly Payroll Period
+Annual Payroll Period | Weekly Payroll Period
+Daily/Miscellaneous Payroll Period | Biweekly Payroll Period
+
+### Employee Withholding Allowance
+
+When you hire an employee, they must complete and sign both of the following withholding certificates:
+
+- Federal Form W-4 (Used for federal income tax)
+- State DE 4 (used for California Personal Income Tax)
+
+Since 2020, allowances are no longer included on the redesigned Form W-4 for Personal Income Tax (PIT) withholdings. New hires and existing employees making changes to their withholdings must submit both the Form W-4 and the Employee’s Withholding Allowance Certificate (DE 4) (PDF). If an employee does not give you a properly completed state DE 4, you must withhold state income taxes from the employee’s wages, as if the employee were single and claiming zero withholding allowances.
+
+Employees who submitted a Form W-4 before 2020 are not required to submit a new form if they have no changes to their withholding allowances. Continue to calculate withholdings based on previously submitted forms.
+
+#### IRS Resources
+
+- Employee’s Withholding Certificate (Form W-4) (PDF)
+- FAQs on the 2020 Federal Form W-4
+
+## Meals and Lodging Values
+
+### Non-Maritime Employees
+
+2027 Meal Values for Non-Maritime Employees
+Meal | Value
+Breakfast | $3.35
+Lunch | $5.05
+Dinner | $8.00
+Total | $16.40
+A meal not identified as either breakfast, lunch, or dinner | $5.90
+
+#### Lodging Value
+
+Value is set at 66-2/3 percent of the ordinary rental value to the public, but not more than $2,106 per month or less than $68.30 per week.
+
+#### Fishermen
+
+Maritime employees’ values of meals and lodging are different than all other employees. Lodging values for maritime employees apply only when the facilities meet specific minimum standards. Lodging value is $68.30 per week or $9.70 per day for periods of less than a week.
+
+2027 Meal and Quarters Values for Licensed Maritime Employees
+Licensed Personnel | Value
+Meals | $16.40
+Quarters | $14.25
+Total per day | $30.65
+
+2027 Meal and Quarters Values for Unlicensed Maritime Employees
+Unlicensed Personnel | Value
+Meals | $16.40
+Quarters | $9.70
+Total per day | $26.10
+
+Contact the Taxpayer Assistance Center at 1-888-745-3886 or visit your local Employment Tax Office.
+
+## Historical Information
+
+View previous years’ contribution rates, withholding schedules, and meals and lodging values, which serve as historical information.
+
+### UI, ETT, and SDI Rates
+
+Find past years’ rates for Unemployment Insurance (UI), Employment Training Tax (ETT), and State Disability Insurance (SDI).
+
+Your UI, ETT, and SDI tax rates are combined on a single rate notice, Notice of Contribution Rates and Statement of UI Reserve Account (DE 2088). The DE 2088 will be mailed to you in December, with a mailing date of December 31. You will have 60 days from the December 31 mailing date to protest any item on the DE 2088 except SDI and ETT, which are specifically set by law.
+
+New employers: You are assigned a 3.4 percent UI tax rate for a period of two to three years. This will depend on when you meet the criteria under section 982(b) of the California Unemployment Insurance Code (CUIC). If you purchased an established business, you have the option of keeping the previous owner’s UI tax rate (refer to Purchasing a Business With Employees).
+
+## 2026
+
+Tax rates and taxable wage limits for the last several years are listed on Tax Rates, Wage Limits, and Value of Meals and Lodging (DE 3395) (PDF).
+
+#### UI Rate
+
+The UI rate schedule for 2026 is Schedule F+. This is Schedule F, plus a 15 percent emergency surcharge, rounded to the nearest tenth. Schedule F+ provides for UI contribution rates from 1.5 percent to 6.2 percent. The taxable wage limit is $7,000 per employee, per calendar year.
+
+Exception: Employers subject to section 977(c) of the CUIC must pay at the highest rate provided by law plus an additional 2 percent, see SUTA Dumping (AB 664).
+
+The taxable wage limit is $7,000 per employee. For more information about how your UI rate is determined, refer to Information Sheet: California System of Experience Rating (DE 231Z) (PDF).
+
+#### ETT Rate
+
+The ETT rate for 2026 is 0.1 percent. The ETT taxable wage limit is $7,000 per employee, per calendar year.
+
+#### SDI Rate
+
+The SDI withholding rate for 2026 is 1.3 percent. Effective January 1, 2024, Senate Bill 951 removes the taxable wage limit and maximum withholdings for each employee subject to SDI contributions.
+
+## 2025
+
+Tax rates and taxable wage limits for the last several years are listed on Tax Rates, Wage Limits, and Value of Meals and Lodging (DE 3395) (PDF).
+
+#### UI Rate
+
+The UI rate schedule for 2025 is Schedule F+. This is Schedule F, plus a 15 percent emergency surcharge, rounded to the nearest tenth. Schedule F+ provides for UI contribution rates from 1.5 percent to 6.2 percent. The taxable wage limit is $7,000 per employee, per calendar year.
+
+Exception: Employers subject to section 977(c) of the CUIC must pay at the highest rate provided by law plus an additional 2 percent, see SUTA Dumping (AB 664).
+
+The taxable wage limit is $7,000 per employee. For more information about how your UI rate is determined, refer to Information Sheet: California System of Experience Rating (DE 231Z) (PDF).
+
+#### ETT Rate
+
+The ETT rate for 2025 is 0.1 percent. The ETT taxable wage limit is $7,000 per employee, per calendar year.
+
+#### SDI Rate
+
+The SDI withholding rate for 2025 is 1.2 percent. Effective January 1, 2024, Senate Bill 951 removes the taxable wage limit and maximum withholdings for each employee subject to SDI contributions.
+
+## 2024
+
+Tax rates and taxable wage limits for the last several years are listed on Tax Rates, Wage Limits, and Value of Meals and Lodging (DE 3395) (PDF).
+
+#### UI Rate
+
+The UI rate schedule for 2024 is Schedule F+. This is Schedule F, plus a 15 percent emergency surcharge, rounded to the nearest tenth. Schedule F+ provides for UI contribution rates from 1.5 percent to 6.2 percent. The taxable wage limit is $7,000 per employee, per calendar year.
+
+Exception: Employers subject to section 977(c) of the CUIC must pay at the highest rate provided by law plus an additional 2 percent, see SUTA Dumping (AB 664).
+
+The taxable wage limit is $7,000 per employee. For more information about how your UI rate is determined, refer to Information Sheet: California System of Experience Rating (DE 231Z) (PDF).
+
+#### ETT Rate
+
+The ETT rate for 2024 is 0.1 percent. The ETT taxable wage limit is $7,000 per employee, per calendar year.
+
+#### SDI Rate
+
+The SDI withholding rate for 2024 is 1.1 percent. Effective January 1, 2024, Senate Bill 951 removes the taxable wage limit and maximum withholdings for each employee subject to SDI contributions.
+
+## Withholding Schedules
+
+#### 2026
+
+- Method A – Wage Bracket Table Method (PDF)
+- Method B – Exact Calculation Method (PDF)
+
+#### 2025
+
+- Method A – Wage Bracket Table Method (PDF)
+- Method B – Exact Calculation Method (PDF)
+
+#### 2024
+
+- Method A – Wage Bracket Table Method (PDF)
+- Method B – Exact Calculation Method (PDF)
+
+## Meals and Lodging Values
+
+#### Non-Maritime Employees
+
+Lodging value is set at 66-2/3 percent of the ordinary rental value to the public. The following table includes the minimum and maximum amounts each year.
+
+Lodging Value Range for Non-Maritime Employees
+Lodging Value | 2026 | 2025 | 2024
+Minimum | $66.10 | $63.15 | $60.05
+Maximum | $2,038 | $1,946 | $1,852
+
+Meal Values for Non-Maritime Employees
+Meal | 2026 | 2025 | 2024
+Breakfast | $3.25 | $3.15 | $3.05
+Lunch | $4.90 | $4.75 | $4.55
+Dinner | $7.70 | $7.50 | $7.25
+Total | $15.85 | $15.40 | $14.85
+A meal not identified as either breakfast, lunch, or dinner | $5.70 | $5.50 | $5.35
+
+#### Fishermen
+
+Maritime employees’ values of meals and lodging are different than all other employees. Lodging values for maritime employees apply only when the facilities meet specific minimum standards. Lodging value is set per week or per day for periods of less than a week.
+
+Lodging Value Range for Maritime Employees
+Lodging Value | 2026 | 2025 | 2024
+Weekly | $66.10 | $63.15 | $60.05
+Daily | $9.35 | $8.95 | $8.50
+
+Meal and Quarters Values for Licensed Maritime Employees
+Licensed Personnel | 2026 | 2025 | 2024
+Meals | $15.85 | $15.40 | $14.85
+Quarters | $13.75 | $13.15 | $12.50
+Total per day | $29.60 | $28.55 | $27.35
+
+Meal and Quarters Values for Unlicensed Maritime Employees
+Unlicensed Personnel | 2026 | 2025 | 2024
+Meals | $15.85 | $15.40 | $14.85
+Quarters | $9.35 | $8.95 | $8.50
+Total per day | $25.20 | $24.35 | $23.35
+
+### e-Services for Business
+
+Use e-Services for Business to manage your employer payroll tax account online.
+
+Log In Enroll User Guide
+
+### Stay Up-to-Date
+
+- Check Required Filings and Due Dates
+- Find Payroll Tax Webinars
+- Visit Employer News and Updates
+- Get My UI Rate
+- Get EDD email notices
+- Get Forms and Publications
+
+### Contact Us
+
+If you have questions, Contact Payroll Taxes. You can also contact the Taxpayer Assistance Center at 1-888-745-3886 or visit your local Employment Tax Office.
+
+### Tax Resources
+
+- Payroll Taxes Resources
+- Employer Services Online
+- Determine Taxable Wages and Calculate Taxes
+- Required Filings and Due Dates
+- Calendar – Payroll Tax Due Dates
+- Payroll Taxes – Forms and Publications
+- Payroll Tax Webinars
+- California Employer News and Updates
+- Unemployment Insurance Employer Information
+- State Disability Insurance Employer Information
+- Help Fight Fraud
+- Taxpayer Advocate

@@ -1,0 +1,285 @@
+Title: 2025 Schedule P (540) Alternative Minimum Tax and Credit Limitations - Residents
+URL: https://www.ftb.ca.gov/forms/2025/2025-540-p.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 87b27d1611d4085da26b9f68e4957f9cbe08592c14eefc4b7ff35d12de0475ef
+Publication date modified: 2025-12-10
+PDF pages: all 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+7971253 Schedule P (540) 2025 Side 1
+Alternative Minimum Tax and
+Credit Limitations — Residents
+CALIFORNIA SCHEDULE
+P (540)
+Attach this schedule to Form 540.
+Part I Alternative Minimum Taxable Income (AMTI) Important: See instructions for information regarding California/federal differences.
+a Circulation expenditures . . . g Mining costs . . . . . . . . . . . .
+b Depletion . . . . . . . . . . . . . . . h Patron’s adjustment. . . . . . .
+c Installment sales . . . . . . . . . i Pollution control facilities . .
+d Intangible drilling costs . . . . j Research and experimental .
+e Long-term contracts . . . . . . k Tax shelter farm activities . .
+f Loss limitations . . . . . . . . . . l Related adjustments . . . . . .
+TAXABLE YEAR
+2025
+Name(s) as shown on Form 540 Your SSN or I T I N
+( )
+( )
+1 If you itemized deductions, go to line 2. If you did not itemize deductions, enter your standard
+deduction from Form 540, line 18, and go to line 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+2 Medical and dental expenses. Enter the smaller of federal Schedule A (Form 1040), line 4, or 2½% (.025)
+of federal Form 1040 or 1040-SR, line 11b. See instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+3 Personal property taxes and real property taxes. See instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+7 Investment interest expense adjustment. See instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+4 Certain interest on a home mortgage not used to buy, build, or improve your home. See instructions . . . . . . 4
+8 Post-1986 depreciation. See instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+5 Miscellaneous itemized deductions. See instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+9 Adjusted gain or loss. See instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+6 Refund of personal property taxes and real property taxes. See instructions . . . . . . . . . . . . . . . . . . . . . . 6
+Do not include your state income tax refund on this line.
+10 Incentive stock options (ISOs) and California qualified stock options (CQSOs). See instructions . . . . . . . . . 10
+11 Passive activities adjustment. See instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+12 Beneficiaries of estates and trusts. Enter the amount from Schedule K-1 (541), line 12a . . . . . . . . . . . . . . 12
+Add amounts on line a through line l, and enter total here . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+14 Total Adjustments and Preferences. Combine line 1 through line 13 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+15 Enter taxable income from Form 540, line 19. See instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+16 Net operating loss (NOL) deductions from Schedule CA (540), Part I, Section B, line 9b1, line 9b2,
+and line 9b3, column B. Enter as a positive amount . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+17 AMTI exclusion. See instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+13 Other adjustments and preferences. Enter the amount, if any, for each item, a through I. See instructions.
+For Privacy Notice, get FTB 1131 EN-SP.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+. .
+. .
+. .
+. .
+. .
+. .
+.
+.
+.
+.
+.
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00 00
+00 00
+00 00
+00 00
+00 00
+00 00
+00
+00
+00
+00
+00
+
+--- PDF page 2 of 4 ---
+
+7972253Side 2 Schedule P (540) 2025
+18 If your federal adjusted gross income (AGI) is less than the amount for your filing status (listed below), skip
+this line and go to line 19. If you itemized deductions and your federal AGI is more than the amount for your
+filing status, see instructions. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+19 Combine line 14 through line 18 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+20 Alternative minimum tax NOL deduction. See instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+24 Tentative Minimum Tax. Multiply line 23 by 7.0% (.07) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+25 Regular tax before credits from Form 540, line 31 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+Single or married/RDP filing separately . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $252,203
+Married/RDP filing jointly or qualifying surviving spouse/RDP . . . . . . . . . . . . . . . . . . . . $504,411
+Head of household . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $378,310
+21 Alternative Minimum Taxable Income. Subtract line 20 from line 19 (if married/RDP filing separately and
+line 21 is more than $479,188, see instructions) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+26 Alternative Minimum Tax. Subtract line 25 from line 24. If zero or less, enter -0- here and on Form 540,
+line 61. If more than zero, enter here and on Form 540, line 61. If you make estimated tax payments for
+taxable year 2026, enter amount from line 26 on the 2026 Form 540-ES, California Estimated Tax Worksheet,
+line 16. (Exception: If you have carryover credit for solar energy or commercial solar energy, first enter the
+result on Side 4, Part III, Section C, line 23 or 24) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+Part II Alternative Minimum Tax (AMT)
+Part III Credits that Reduce Tax Note: Be sure to attach your credit forms to Form 540.
+22 Exemption Amount . (If this schedule is for a certain child under age 24, see instructions.)
+If your filing status is: And line 21 is not over: Enter on line 22:
+Single or head of household $347,808 $92,749
+Married/RDP filing jointly or qualifying surviving spouse/RDP $463,745 $123,667 22
+Married/RDP filing separately $231,868 $61,830 }If Part I, line 21 is more than the amount shown above for your filing status, see instructions.
+23 Subtract line 22 from line 21. If zero or less, enter -0-. See instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+1 Enter the amount from Form 540, line 35 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+2 Enter the tentative minimum tax from Part II, line 24 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+( )
+. 00
+. 00
+. 00
+. 00
+. 00
+. 00
+. 00
+. 00
+. 00
+. 00
+. 00
+(a) Credit amount
+(a) Credit amount
+(a) Credit amount
+(b) Credit used this year
+(b)* Credit used this year
+(b)* Credit used this year
+(c) Tax balance that may be offset by credits
+(c) Tax balance that may be offset by credits
+(c) Tax balance that may be offset by credits
+(d) Credit carryover
+(d) Credit carryover
+(d) Credit carryover
+Section A – Credits that reduce excess tax .
+3 Subtract line 2 from line 1. If zero or less enter -0- and see instructions. This is your excess tax which may be offset by credits.
+4 Code: 162 Prison inmate labor credit (FTB 3507)
+5 Code: 232 Child and dependent care expenses credit (FTB 3506)
+A1 Credits that reduce excess tax and have no carryover provisions .
+*If the taxpayer is subject to the business credit limitation, the total of the business credits in Part III, Sections A and B, column (b) cannot exceed $5,000,000. See instructions.
+
+--- PDF page 3 of 4 ---
+
+7973253 Schedule P (540) 2025 Side 3
+(a) Credit amount
+(a) Credit amount
+(a) Credit amount
+(a) Credit amount
+(a) Credit amount
+(b)* Credit used this year
+(b)* Credit used this year
+(b)* Credit used this year
+(b)* Credit used this year
+(b)* Credit used this year
+(c) Tax balance that may be offset by credits
+(c) Tax balance that may be offset by credits
+(c) Tax balance that may be offset by credits
+(c) Tax balance that may be offset by credits
+(c) Tax balance that may be offset by credits
+(d) Credit carryover
+(d) Credit carryover
+(d) Credit carryover
+(d) Credit carryover
+(d) Credit carryover
+Credit Name:
+Credit Name:
+Credit Name:
+Credit Name:
+Credit for prior year alternative minimum tax
+6 Code:
+8 Code:
+7 Code:
+9 Code:
+10 Code: 188
+(a) Credit amount
+(a) Credit amount
+(a) Credit amount
+(a) Credit amount
+(a) Credit amount
+(b) Credit used this year
+(b)* Credit used this year
+(b)* Credit used this year
+(b)* Credit used this year
+(b)* Credit used this year
+(c) Tax balance that may be offset by credits
+(c) Tax balance that may be offset by credits
+(c) Tax balance that may be offset by credits
+(c) Tax balance that may be offset by credits
+(c) Tax balance that may be offset by credits
+(d) Credit carryover
+(d) Credit carryover
+(d) Credit carryover
+(d) Credit carryover
+(d) Credit carryover
+B1 Credits that reduce net tax and have no carryover provisions .
+Section B – Credits that may reduce tax below tentative minimum tax .
+11 If Part III, line 3 is zero, enter the amount from line 1. If line 3 is more than zero, enter the total of line 2 and the last entry in column (c).
+12 Code: 170 Credit for joint custody head of household
+13 Code: 173 Credit for dependent parent
+14 Code: 163 Credit for senior head of household
+15 Nonrefundable renter’s credit
+A2 Credits that reduce excess tax and have carryover provisions. See instructions.
+*If the taxpayer is subject to the business credit limitation, the total of the business credits in Part III, Sections A and B, column (b) cannot exceed $5,000,000. See instructions.
+
+--- PDF page 4 of 4 ---
+
+7974253Side 4 Schedule P (540) 2025
+(a) Credit amount
+(a) Credit amount
+(a) Credit amount
+(a) Credit amount
+(b)* Credit used this year
+(b)* Credit used this year
+(b)* Credit used this year
+(b)* Credit used this year
+(c) Tax balance that may be offset by credits
+(c) Tax balance that may be offset by credits
+(c) Tax balance that may be offset by credits
+(c) Tax balance that may be offset by credits
+(d) Credit carryover
+(d) Credit carryover
+(d) Credit carryover
+(d) Credit carryover
+Credit Name:
+Credit Name:
+Credit Name:
+Credit Name:
+16 Code:
+18 Code:
+17 Code:
+19 Code:
+B4 Pass-through entity elective tax credit. See instructions.
+B3 Other state tax credit .
+20 Code: 187 Other state tax credit
+21 Code: 242 Pass-through entity elective tax credit
+22 Enter your alternative minimum tax from Side 2, Part II, line 26.
+23 Code: 180 Solar energy credit carryover from Section B2, column (d)
+24 Code: 181 Commercial solar energy credit carryover from Section B2, column (d)
+25 Adjusted AMT. Enter the balance from line 24, column (c) here and on Form 540, line 61.
+B2 Credits that reduce net tax and have carryover provisions. See instructions.
+Section C – Credits that may reduce alternative minimum tax .
+(a) Credit amount
+(a) Credit amount
+(a) Credit amount
+(a) Credit amount
+(a) Credit amount
+(a) Credit amount
+(b)* Credit used this year
+(b)* Credit used this year
+(b) Credit used this year
+(b) Credit used this year
+(b) Credit used this year
+(b) Credit used this year
+(c) Tax balance that may be offset by credits
+(c) Tax balance that may be offset by credits
+(c) Tax balance that may be offset by credits
+(c) Tax balance that may be offset by credits
+(c) Tax balance that may be offset by credits
+(c) Tax balance that may be offset by credits
+(d) Credit carryover
+(d) Credit carryover
+(d) Credit carryover
+(d) Credit carryover
+(d) Credit carryover
+(d) Credit carryover
+*If the taxpayer is subject to the business credit limitation, the total of the business credits in Part III, Sections A and B, column (b) cannot exceed $5,000,000. See instructions.

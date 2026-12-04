@@ -1,0 +1,66 @@
+Title: California City & County Sales & Use Tax Rate Information Español
+URL: https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm
+Fetched: 2026-12-02
+SHA-256 of the original: ecdd753abfc5b0dd5f73b9a93f2ae4f482b2d8449e738a5bf67a9a3dff79060a
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# California City & County Sales & Use Tax Rate Information Español
+
+## Current Tax Rates
+
+- Tax Rates Effective October 1, 2026
+- Find a Sales and Use Tax Rate by Address
+- Tax Rates by County and City
+- Tax Rate Charts (CDTFA-180 Sales Tax Reimbursement Schedules)
+
+## Upcoming Tax Rates
+
+- Tax Rates by County and City Operative January 1, 2027
+- Special Notice: New Sales and Use Tax Rates Effective January 1, 2027
+
+## Historical Tax Rates
+
+- Prior Tax Rates
+
+## Tax Resources
+
+- Need help charging the correct tax rate?
+- Detailed Description of the Sales and Use Tax Rate
+- Detailed Description of the Sales and Use Tax Rate for Sales of Fuel
+- District Taxes, Rates, and Effective Dates
+- Active District Tax Rates with Operative and Sunset Dates
+- Publication 44, District Taxes (Sales and Use Taxes)
+- Publication 105, District Taxes and Sales Delivered in California
+- Rates and Other Taxes and Fees
+- Explanation of Tax Rate Changes
+
+## Download
+
+The following files are provided to download tax rates for California Cities and Counties (all have 3 digits after the decimal).
+
+Please Note: Some communities located within a county or a city may not be listed.
+
+Tax Rates Effective October 1, 2026
+
+### Tax Rates Effective October 1, 2026
+
+Excel Version 2012 (xlsx)
+Excel Version 97-2003 (xls)
+
+### Coming Soon
+
+#### Tax Rates Effective January 1, 2027
+
+Excel Version 2012 (xlsx)
+Excel Version 97-2003 (xls)
+
+## Tax Districts
+
+The statewide tax rate is 7.25%. In most areas of California, local jurisdictions have added district taxes that increase the tax owed by a seller. Those district tax rates range from 0.10% to 2.00%. Some areas may have more than one district tax in effect. Sellers are required to report and pay the applicable district taxes for their taxable sales and purchases.
+
+If you need help identifying the correct rate, you may look up the rate by address, contact our Customer Service Center at 1-800-400-7115 (TTY: 711), or call the local CDTFA office closest to you for assistance. Customer service representatives are available Monday through Friday from 7:30 a.m. to 5:00 p.m. (Pacific time), except state holidays.
+
+## Database of Addresses
+
+Some cities have developed lists of addresses to help retailers and consumers in identifying addresses located within their city. If you have any questions about these lists, please contact the cities directly.

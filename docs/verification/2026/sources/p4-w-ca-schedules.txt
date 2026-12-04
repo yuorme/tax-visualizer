@@ -1,0 +1,95 @@
+Title: 2026 California Tax Rate Schedules
+URL: https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 17d22dcf30285cc45c692f6c7ad2805593d95d5c264887da14156d4b992643b3
+Publication date modified: 2026-10-27
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+2026 California Tax Rate Schedules
+To e-file and eliminate the math, go to ftb.ca.gov. To figure your tax online, go to ftb.ca.gov/tax-rates.
+Use only if your taxable income on Form 540, line 19 is more than $100,000. If $100,000 or less, use the Tax Table.Personal Income Tax Booklet 2026
+Schedule X –
+Use if your filing status is
+Single or Married/RDP Filing Separately
+over – but not over –
+Enter on Form 540,
+line 31
+of the
+amount over–
+$ 0 $ 11,456 $ 0.00 + 1.00% $ 0
+11,456 27,157 114.56 + 2.00% 11,456
+27,157 42,861 428.58 + 4.00% 27,157
+42,861 59,498 1,056.74 + 6.00% 42,861
+59,498 75,197 2,054.96 + 8.00% 59,498
+75,197 384,109 3,310.88 + 9.30% 75,197
+384,109 460,927 32,039.70 + 10.30% 384,109
+460,927 768,213 39,951.95 + 11.30% 460,927
+768,213 AND OVER 74,675.27 + 12.30% 768,213
+If the amount on
+Form 540, line 19 is If the amount on Form 540, line 19 is
+Schedule Y –
+Use if your filing status is
+Married/RDP Filing Jointly or Qualifying
+Surviving Spouse/RDP
+If the amount on Form 540,
+line 19 is over – If the amount on Form 540, line
+19 is, but not over – Enter on Form 540, line 31 of the amount over–
+$ 0 $ 22,912 $ 0.00 + 1.00% $ 0
+22,912 54,314 229.12 + 2.00% 22,912
+54,314 85,722 857.16 + 4.00% 54,314
+85,722 118,996 2,113.48 + 6.00% 85,722
+118,996 150,394 4,109.92 + 8.00% 118,996
+150,394 768,218 6,621.76 + 9.30% 150,394
+768,218 921,854 64,079.39 + 10.30% 768,218
+921,854 1,536,426 79,903.90 + 11.30% 921,854
+1,536,426 AND OVER 149,350.54 + 12.30% 1,536,426
+Schedule Z –
+Use if your filing status is
+Head of Household
+If the amount on Form 540,
+line 19 is over – If the amount on Form 540, line
+19 is, but not over – Enter on Form 540, line 31 of the amount over–
+$ 0 $ 22,927 $ 0.00 + 1.00% $ 0
+22,927 54,316 229.27 + 2.00% 22,927
+54,316 70,018 857.05 + 4.00% 54,316
+70,018 86,654 1,485.13 + 6.00% 70,018
+86,654 102,356 2,483.29 + 8.00% 86,654
+102,356 522,385 3,739.45 + 9.30% 102,356
+522,385 626,864 42,802.15 + 10.30% 522,385
+626,864 1,044,771 53,563.49 + 11.30% 626,864
+1,044,771 AND OVER 100,786.98 + 12.30% 1,044,771
+How to Figure Tax Using the 2026 California Tax Rate Schedules
+Example: Chris and Pat Smith are filing a joint tax return using Form 540. Their taxable income on Form 540, line 19 is $125,000.
+Step 1: Using Schedule Y, they find the taxable income range that includes their taxable income of $125,000.
+Step 2: They subtract the amount at the beginning of their range from
+their taxable income.
+Example
+$ 125,000
+– 118,996
+$ 6,004
+Your Income
+$
+–
+$
+Step 3: They multiply the result from Step 2 by the percentage for
+their range.
+$ 6,004
+x .08
+$ 480.32
+$
+x
+$
+Step 4: They round the amount from Step 3 to two decimals (if
+necessary) and add it to the tax amount for their income
+range. After rounding the result, they will enter $4,590 on
+Form 540, line 31.
+$4,109.92
++ 480.32
+$4,590.24
+$
++
+$

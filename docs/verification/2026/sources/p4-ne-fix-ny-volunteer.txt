@@ -1,0 +1,27 @@
+Title: Volunteer firefighters' and ambulance workers' credit
+URL: https://www.tax.ny.gov/pit/credits/volunteerfirefighters.htm
+Fetched: 2026-12-02
+SHA-256 of the original: 099073f1d088f2ef4a1e2d89e9fadd2f731bce41af28e1e35070b2c13aa5b893
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Volunteer firefighters' and ambulance workers' credit
+
+## Who is eligible?
+
+You are entitled to claim this refundable credit if for all of the tax year you:
+
+- were an active volunteer firefighter or volunteer ambulance worker, and
+- were a resident of New York State.
+
+Note: You cannot claim this credit if you receive a real property tax exemption that relates to your volunteer service. However, if the property has multiple owners, the owner(s) whose volunteer service was not the basis of the exemption may be eligible to claim the credit.
+
+## How much is the credit?
+
+The credit amount is $200 ($400 for married filing joint taxpayers where both spouses are eligible).
+
+## Additional information
+
+- Form IT-245, Claim for Volunteer Firefighters' and Ambulance Workers' Credit, and its instructions
+
+Updated: December 16, 2024
