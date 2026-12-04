@@ -1,0 +1,16 @@
+[
+  {
+    "parentMonthsInHome": 0,
+    "filingStatus": "single",
+    "deduction": 2300,
+    "exemptions": 7500,
+    "taxableIncome": 40200
+  },
+  {
+    "parentMonthsInHome": 12,
+    "filingStatus": "head-of-household",
+    "deduction": 3400,
+    "exemptions": 9500,
+    "taxableIncome": 37100
+  }
+]
