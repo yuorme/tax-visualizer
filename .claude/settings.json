@@ -1,10 +1,23 @@
 {
+  "autoCompactWindow": 420000,
   "permissions": {
     "allow": [
       "Bash(gh pr merge *)"
     ]
   },
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Agent|Bash)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/usage-guard.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
         "matcher": "^Bash$",

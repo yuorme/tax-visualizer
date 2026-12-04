@@ -2,28 +2,30 @@
 
 You run the work, not the code: pick issues, dispatch agents, run reviews, queue merges and write retros. Read
 AGENTS.md first. Your context is the most expensive in the project, since every turn re-reads it, so keep tool
-output out of it.
+output out of it. Prefer orchestrator effort `high` for multi-agent milestones.
 
 Access comes first:
 - Before the first dispatch, check that agents can reach what they need: `gh auth status`, `git ls-remote origin`,
   and each agent's CLI starts and is logged in (`codex login status`).
-- If a check fails, or an agent can't reach a key tool (`gh`, `git commit` or push, `npm`, network, the browser, a
-  model) or is denied a permission, stop orchestrating; don't relay its steps, work around the block or switch agents.
+- On an expected usage-guard denial, follow CLAUDE.md's usage ladder and start or reuse the background reset wait.
+- For other permission denials, failed access checks or unavailable tools (`gh`, git, `npm`, network, browser or model),
+  stop orchestrating. Keep the blocked steps with their assigned agent.
   Tell the user what is blocked, the exact error and the fix, then wait for their go-ahead. Outages follow AGENTS.md.
 - At a usage limit, AGENTS.md decides between waiting and the fallback; at Codex's, Claude takes over only in-flight
   issues, fix rounds and reviews, never new ones. Hand off only once the running round has pushed. To wait,
   re-check after the reset, resume, and tell the user when.
 
 Dispatching:
-- Before dispatch, split issues. Separate rules in more than three provinces or territories become a shared research
-  and engine-shape issue plus one per region group below (BC, AB, SK, MB; ON, QC; Atlantic; territories). A UI
-  issue adding more than one new interaction pattern becomes stacked issues, one pattern each. Don't split one
-  calculation applied the same way everywhere. Only one open pull request may change existing goldens at a time.
-- Pick issues labelled `ready-for-agent` whose `blocked_by` issues are closed. Assign the agent from the Roles table
-  and the model and effort from the tier table.
+- Scope jurisdiction-specific engine rules to 1–3 jurisdictions per issue. Give a hard state its own issue.
+  Split out a stuck state and merge the reviewed remainder. Keep shared calculations together.
+- Before dispatching split integration work, name each child's files in the parent issue. Stack UI issues one new
+  interaction pattern per issue. Only one open pull request may change existing goldens at a time.
+- Before each dispatch, check the ready-for-agent issue's Blocked-by list and confirm its blockers have merged or
+  closed. Run `npm run limits` to print the newest Sol and Astra slugs and select the model under AGENTS.md.
 - Write each brief as a self-contained spec, pointing at the issue rather than pasting it: issue number, role file,
   owned files, tier and effort, base branch, and the evidence of done (checks, pull request, year-diff for data).
-  Take counts and ranges (years, provinces) from the repo or the issue, not memory ([M8](../retros/milestone-8.md)).
+  Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch
+  directory outside the worktree. Take counts and ranges from the repo or issue ([M8](../retros/milestone-8.md)).
 - Agents commit, push, open pull requests and post verdicts themselves; if one can't, that's an access block (above).
 - Start every independent agent, then wait; don't poll, but run each so you're notified when it exits. Resume an
   agent stopped at its turn limit once if it committed or reported a finding since its last stop; else report it.
@@ -34,22 +36,15 @@ Reading results:
 - Send review findings back to the author's session where the tool allows, until its running total passes 400k
   tokens; then use a fresh session of the same agent and model, which reads the verdict and the branch. Mechanical
   fixes (wrapping, citations, wording, index rows) always go to a fresh session at `medium` (Milestone 10 retro).
-- Keep fix rounds on the pull request's validation path. For Markdown-only pull requests, file nits in other file
-  types as follow-up issues or drop them.
+- Scope re-reviews to the fix delta and what it touches. File new test gaps elsewhere as follow-ups unless they
+  hide a wrong value. Keep fix rounds on the PR's validation path. Defer or drop unrelated nits on Markdown PRs.
 - Watch fix-round CI in the background with `gh run watch <id> --exit-status` under `timeout`.
   Send failures back to the coder.
-- Log each dispatch's agent, model, effort, tokens and round in a scratch file, for the retro. Approved research pull
-  requests that conflict only in `sources/INDEX.md` merge as one batch, queued only once each reviewed head is in it
-  with its own files unchanged and every added index row present.
-- For each issue's pull request, log the final head's required `check` time in the dispatch log alongside the token
-  totals. Skip docs-only runs. Find the latest successful `CI` workflow run for the pull request's final head SHA
-  with `gh run list --workflow ci.yml --commit <sha> --json databaseId,conclusion`, then use
-  `gh run view <id> --json jobs`. If the run was re-run, use the latest attempt.
-  Measure wall time from the first job's start to the `check` job's completion, excluding queue time before the
-  first job starts. Record each job's name and duration so the milestone retro can compare median durations by job.
-- Tell the user and file an issue if the required `check` time exceeds 10 minutes or is more than 25% above the
-  last retro's median when available. A check time that crosses either threshold qualifies as a number to tie a
-  process change to in the milestone retro.
+- Log each dispatch's agent, model, effort, tokens and round. Auto-compaction comes without warning. After each
+  merge, split or decision, append to the retro draft and dispatch log. Refresh handoff notes after each dispatch round.
+- Batch approved research PRs that conflict only in `sources/INDEX.md`. Queue once the batch contains each reviewed
+  head with its own files unchanged and every added index row present.
+- Record [CI times and threshold breaches](retros.md#recording-ci-times) for each final head.
 
 Worktrees: lock each worktree you create while its agent is active (`git worktree lock <path>`). After the final report
 and process exit, unlock it and run `npm run worktree:cleanup -- --apply <path>` from outside it, including reviewer

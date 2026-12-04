@@ -1,0 +1,255 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { type TestContext, test } from "node:test";
+
+function fixture(t: TestContext) {
+  const home = mkdtempSync(join(tmpdir(), "tax-usage-"));
+  t.after(() => rmSync(home, { recursive: true, force: true }));
+  const write = (name: string, contents: string) => {
+    const path = join(home, name);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, contents);
+    return path;
+  };
+  const reset = Math.floor(Date.now() / 1000) + 300;
+  const claude = (used: number, resets_at = reset) =>
+    write(
+      ".claude/rate-limits.json",
+      JSON.stringify({
+        five_hour: { used_percentage: used, resets_at },
+        seven_day: { used_percentage: 90, resets_at: reset },
+      }),
+    );
+  const env = { ...process.env, TAX_LIMITS_HOME: home };
+  const run = (name: string, args: string[] = [], input = "", nodeArgs: string[] = []) =>
+    execFileSync(process.execPath, [...nodeArgs, resolve(import.meta.dirname, `../scripts/${name}.mjs`), ...args], {
+      env,
+      input,
+      encoding: "utf8",
+      timeout: 5000,
+    }).trim();
+  return { home, write, reset, claude, run, env };
+}
+
+test("limits selects the last weekly window from the rollout with the newest mtime", t => {
+  const f = fixture(t);
+  const record = (used_percent: number, window_minutes: number, slot: string) =>
+    JSON.stringify({ payload: { rate_limits: { [slot]: { used_percent, window_minutes, resets_at: f.reset } } } });
+  const newerName = f.write(".codex/sessions/2026/rollout-z.jsonl", record(91, 10080, "primary"));
+  utimesSync(newerName, 200, 200);
+  const latest = f.write(
+    ".codex/sessions/2025/12/rollout-a.jsonl",
+    [record(1, 10080, "primary"), record(19, 10080, "secondary"), record(99, 300, "primary"), '{"rate_limits":'].join(
+      "\n",
+    ),
+  );
+  utimesSync(latest, 300, 300);
+  f.write(".codex/sessions/ignore.jsonl", record(98, 10080, "primary"));
+  f.write(
+    ".codex/models_cache.json",
+    JSON.stringify({
+      models: ["gpt-6.9-sol", "gpt-6.10-sol", "gpt-7-sol-preview", "gpt-6.1-astra"].map(slug => ({ slug })),
+    }),
+  );
+  f.claude(100, 100);
+  const state = JSON.parse(f.run("limits", ["--json"]));
+  assert.deepEqual(state.claude, {
+    five_hour: { used_percentage: 0, resets_at: 100 },
+    seven_day: { used_percentage: 90, resets_at: f.reset },
+  });
+  assert.deepEqual(state.codex, {
+    weekly: { used_percentage: 19, resets_at: f.reset },
+    models: { sol: "gpt-6.10-sol", astra: "gpt-6.1-astra" },
+  });
+  assert.ok(f.run("limits").includes(`Codex weekly: 19% (resets ${new Date(f.reset * 1000).toISOString()})`));
+  f.write(".codex/sessions/rollout-empty.jsonl", record(99, 300, "primary"));
+  assert.equal(JSON.parse(f.run("limits", ["--json"])).codex.weekly, null);
+});
+
+test("missing or unreadable usage is unknown and leaves tools available", t => {
+  const f = fixture(t);
+  const agent = JSON.stringify({ tool_name: "Agent" });
+  for (const corrupt of [false, true]) {
+    if (corrupt) f.write(".claude/rate-limits.json", "{");
+    assert.match(f.run("limits"), /Claude five-hour: unknown\nClaude seven-day: unknown\nCodex weekly: unknown/);
+    assert.match(f.run("wait-limits"), /unknown/);
+    assert.equal(f.run("usage-guard", [], agent), "");
+  }
+});
+
+test("a status file with only seven-day usage reports a reset five-hour window", t => {
+  const f = fixture(t);
+  const sevenDay = { used_percentage: 90, resets_at: f.reset };
+  f.write(".claude/rate-limits.json", JSON.stringify({ seven_day: sevenDay }));
+  assert.deepEqual(JSON.parse(f.run("limits", ["--json"])).claude, {
+    five_hour: { used_percentage: 0, resets_at: null },
+    seven_day: sevenDay,
+  });
+  assert.match(f.run("limits"), /^Claude five-hour: 0%\n/);
+  assert.equal(f.run("wait-limits"), "Claude five-hour: 0%");
+  assert.equal(f.run("usage-guard", [], JSON.stringify({ tool_name: "Agent" })), "");
+});
+
+test("wait exits below the threshold and prints fresh usage at reset plus 60 seconds", t => {
+  const f = fixture(t);
+  // Advance the child clock by exactly the requested sleep, without a real five-minute wait.
+  const preload = f.write(
+    "clock.cjs",
+    `
+    const timers = require("node:timers/promises");
+    Date.now = () => ${(f.reset - 300) * 1000};
+    timers.setTimeout = async delay => {
+      require("node:assert/strict").equal(delay, 360000);
+      Date.now = () => ${(f.reset + 60) * 1000};
+    };
+    require("node:module").syncBuiltinESMExports();
+  `,
+  );
+  for (const [threshold, args] of [
+    [85, []],
+    [60, ["60"]],
+  ] as const) {
+    f.claude(threshold - 0.01);
+    assert.equal(f.run("wait-limits", [...args], "", ["--require", preload]), "");
+    f.claude(threshold);
+    assert.match(f.run("wait-limits", [...args], "", ["--require", preload]), /Claude five-hour: 0%/);
+  }
+  f.claude(100, 1);
+  assert.equal(f.run("wait-limits"), "");
+});
+
+test("registered PreToolUse guard enforces its boundaries from any working directory", t => {
+  const f = fixture(t);
+  const project = resolve(import.meta.dirname, "..");
+  const config = JSON.parse(readFileSync(join(project, ".claude/settings.json"), "utf8"));
+  const [{ matcher, hooks }] = config.hooks.PreToolUse;
+  const run = (tool_name: string, command?: string, cwd = import.meta.dirname) => {
+    assert.match(tool_name, new RegExp(matcher));
+    return execFileSync("sh", ["-c", hooks[0].command], {
+      cwd,
+      env: { ...f.env, CLAUDE_PROJECT_DIR: project },
+      input: JSON.stringify({ tool_name, tool_input: { command } }),
+      encoding: "utf8",
+    }).trim();
+  };
+  const codex = "fnm exec --using=26 codex exec resume 123";
+  for (const used of [59.99, 60, 84.99, 85, 99.99, 100]) {
+    f.claude(used);
+    for (const [tool, command, denied] of [
+      ["Agent", undefined, used >= 85],
+      ["Bash", codex, used >= 100],
+      ["Bash", "npm run wait:limits", false],
+    ] as const) {
+      const output = run(tool, command);
+      if (!denied) {
+        assert.equal(output, "");
+        continue;
+      }
+      const { hookSpecificOutput: decision } = JSON.parse(output);
+      assert.equal(decision.hookEventName, "PreToolUse");
+      assert.equal(decision.permissionDecision, "deny");
+      assert.ok(decision.permissionDecisionReason.includes(`${used}%`));
+      assert.ok(decision.permissionDecisionReason.includes(new Date(f.reset * 1000).toISOString()));
+    }
+  }
+  const repo = join(f.home, "repo");
+  const worktree = join(f.home, "older worktree");
+  const git = (...args: string[]) =>
+    execFileSync("git", ["-c", "user.name=fixture", "-c", "user.email=fixture@example.com", ...args], {
+      cwd: f.home,
+      env: { ...f.env, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" },
+      stdio: "pipe",
+    });
+  git("init", repo);
+  git("-C", repo, "commit", "--allow-empty", "-m", "Before the usage guard");
+  git("-C", repo, "worktree", "add", "--detach", worktree);
+  f.claude(100);
+  for (const cwd of [worktree, f.home]) {
+    for (const [tool, command] of [
+      ["Agent", undefined],
+      ["Bash", codex],
+    ] as const) {
+      assert.equal(JSON.parse(run(tool, command, cwd)).hookSpecificOutput.permissionDecision, "deny");
+    }
+  }
+  f.claude(100, 1);
+  assert.equal(run("Agent"), "");
+  assert.equal(run("Bash", codex), "");
+});
+
+test("Bash guard identifies Codex exec by command and subcommand", t => {
+  const f = fixture(t);
+  f.claude(100);
+  const denied = [
+    "codex e",
+    "codex -C /tmp exec",
+    "codex -m x -c k=v e",
+    "codex --model=x --search exec resume abc",
+    "command -- codex -C/tmp e",
+    'fnm exec --using=26 codex --cd "/a b" exec',
+    "env MODE=test fnm exec --using 26 -- /usr/bin/codex e",
+    "true&&codex e || echo failed",
+    "false || codex exec",
+    "echo start; codex exec resume 123",
+    "printf prompt | codex e - < input > output 2>&1",
+    '"/usr/bin/codex" "exec" "a # inside the prompt"',
+    "npm run wait:limits # ignore this line\ncodex e",
+    "echo a#b && codex exec",
+    "codex exec - <<'X'\na brief\nX",
+    'codex exec "$(cat brief.md)"',
+    "codex exec x &",
+    "(cd wt && codex exec x)",
+    "(echo '#') && codex exec x",
+    "{ codex e x; }",
+    "codex exec x &> log",
+    "codex exec x |& tee log",
+    "for wt in a b; do codex exec x; done",
+    "if ready; then codex e x; fi",
+    "codex e &&",
+    "codex exec 'unfinished",
+    "codex e; echo $(date)",
+    "timeout 3600 codex exec",
+    "timeout -s TERM --kill-after 5s --foreground -- 2m codex -C wt e",
+    "nice codex exec",
+    "nice -n 10 codex exec",
+    "time -p codex exec",
+    "caffeinate -disu -t 60 codex e",
+    "npx --yes codex exec",
+    "sudo -u builder codex e",
+    "bash -c 'codex exec resume 123'",
+    "sh -c 'timeout 60 codex e'",
+    "timeout 10 bash -lc 'cd wt && codex exec \"$(cat brief)\"'",
+  ];
+  const allowed = [
+    "npm run wait:limits # resume codex exec after reset",
+    "echo 'a | codex exec' \"; codex e\"",
+    "echo codex exec",
+    "printf '%s' '&&' codex e",
+    "echo \\| codex exec",
+    "fnm exec --using=26 echo codex exec",
+    "codex -m exec review",
+    "codex help exec",
+    "codex -- exec",
+    "codex exec-server",
+    "(npm run wait:limits) # resume codex exec after reset",
+    "(echo 'codex exec' \"run codex e later\")",
+    "(codex exec-server; codex help exec; codex resume)",
+    "timeout -k 10s 60 echo codex exec",
+    "nice -n 5 codex login status",
+    "npx codex mcp list",
+    'git commit -m "codex exec"',
+    "gh pr comment 535 --body 'codex exec ok'",
+    "grep -n 'codex exec' CLAUDE.md",
+    "sudo sh -c 'echo \"codex exec\"'",
+    "bash -c 'npm run wait:limits # codex exec later'",
+    "bash script.sh -c 'codex exec'",
+  ];
+  for (const command of [...denied, ...allowed]) {
+    const output = f.run("usage-guard", [], JSON.stringify({ tool_name: "Bash", tool_input: { command } }));
+    const decision = output ? JSON.parse(output).hookSpecificOutput.permissionDecision : "allow";
+    assert.equal(decision, denied.includes(command) ? "deny" : "allow", command);
+  }
+});

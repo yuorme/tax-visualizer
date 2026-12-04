@@ -70,46 +70,43 @@ cold. Role files: `docs/agents/<role>.md`. This table is the only place that ass
 | Work | Role | Agent | Fallback |
 | --- | --- | --- | --- |
 | Planning, dispatch, merge decisions, retros | orchestrator | Claude Code | Codex |
-| Complex: complicated UI changes, engine refactors | coder | Codex | Claude Code |
-| All other code: engine, rules, schema, scripts, tests, UI, debugging | coder | Codex | Claude Code |
+| Code: engine, rules, schema, scripts, tests, UI, debugging | coder | Codex | Claude Code |
 | A year's or a program's figures | data-collector | Codex | Claude Code |
 
-**Reviews cross models:** the reviewer is a different model from the one that wrote the branch, and Sol and Astra
-count as different models. The table sets the default reviewer; the orchestrator may choose another reviewer from
-expected Claude and Codex token use and limits, and says why in the dispatch. An issue touching both UI and engine
-is split into stacked branches (engine first), or goes to whoever owns most of it.
+Split mixed UI and engine issues into stacked branches (engine first), or assign the issue to whoever owns most of it.
 
 ### Models and effort
-The orchestrator classes each issue, sets the model and effort from this table on every dispatch, and records both
+The orchestrator classes each issue, selects the coder by class and the reviewer by usage, and records model and effort
 in the brief; frontmatter and tool defaults are only fallbacks. Standard: Claude `sonnet`/Sol; Strong: Claude
 `opus`/Astra. Always use each family's newest version: the Claude aliases resolve to it. For `codex -m`, take the
 slug in `~/.codex/models_cache.json` matching exactly `gpt-<version>-sol` (or `-astra`) with the highest version,
 compared numerically (6.10 > 6.9). Record the exact ID used.
 
-| Class | Examples | Coder | Reviewer |
-| --- | --- | --- | --- |
-| Simple | mechanical work, Markdown, one-area fixes, small UI tweaks | Codex Sol `high` | Codex Astra, `medium` |
-| Data | a year's or a program's figures | Codex Sol, `xhigh` | Codex Astra, `high` |
-| Normal | engine rules, schema, scripts, tests, ordinary UI | Codex Sol, `xhigh` | Codex Astra, `high` |
-| Complex | complicated UI changes, engine refactors | Codex Astra, `xhigh` | Claude `opus`, `high` |
+| Class | Examples | Coder |
+| --- | --- | --- |
+| Simple | mechanical work, Markdown, one-area fixes, small UI tweaks | Codex Sol `high` |
+| Data | a year's or a program's figures | Codex Sol `xhigh` |
+| Normal | engine rules | Codex Astra `high` |
+| Normal | schema, scripts, tests, ordinary UI | Codex Sol `xhigh` |
+| Complex | engine refactors | Codex Astra `high` |
+| Complex | complicated UI changes | Codex Astra `xhigh` |
 
-Use Claude `opus` only for Complex reviews, other reviews assigned to Claude and the outage fallbacks below.
-Effort defaults to `high` and is capped there except for Sol and Astra coding at `xhigh` as listed above. Use
-`medium` only for Claude reviews, Simple-tier Astra reviews and Markdown-only or mechanical work
-(renames, dependency bumps, lint fixes).
-Pick the higher class when unsure. Retros report class, model and effort per issue.
+**Reviews cross models.** Exclude every model that authored any part of the branch from single, paired and fallback
+reviews. Sol and Astra are distinct models. Consider Opus `high` only below both Claude usage cutoffs (60% five-hour,
+90% seven-day). From the remaining models, choose Opus `high` first, then Sol `max`, then Astra `high`. Wait if none
+qualifies. Once per milestone, pair Opus and Sol on a Complex head that neither authored while usage permits both.
+Reserve Opus for reviews and outage fallbacks. Effort defaults to `high` and is capped there except where listed above.
+Use `medium` only for Markdown or mechanical work. Pick the higher class if unsure.
+Retros report class, model and effort per issue.
 
 ### When an agent or model is out
 An agent or model is unavailable when it is down, its plugin fails, or a usage limit won't reset before the work is
-needed. If a limit resets within a few hours and nothing is waiting on the work, wait instead. When the model a task's
-tier calls for is out, stay on the same agent and say so in the dispatch:
+needed. If a limit resets within a few hours and nothing is waiting on the work, wait instead. Apply outage rules
+after selecting an eligible model by class or usage. Stay on the same agent where possible and record the fallback:
 - Standard work, including Standard reviews, moves up to Strong;
 - coding may step down from Strong to Standard;
-- a Strong review never steps down. If the reviewing agent has no model at or above the review's tier, treat that
-  agent as unavailable.
-
-When no other model is available, a fresh session of the author's model reviews with no shared coder context, at
-`high` effort. Every same-model review's verdict header says "same-model review".
+- if the selected Strong reviewer is out, use another eligible Strong reviewer or wait. Selecting Sol at the Claude
+  usage cutoff is the normal assignment.
 
 ## Running agents
 The orchestrator gives each agent one issue, its role file and an explicit list of files it owns; never run two agents
