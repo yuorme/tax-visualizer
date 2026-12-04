@@ -92,5 +92,101 @@
     "unsourced": [
       "No annual wage-income worked case applicable; no final2026 bill refund tables; county supplemental housing refunds assumed absent."
     ]
+  },
+  "CO": {
+    "topWageRatePercent": 4.4,
+    "topRateSources": ["p4-w-co-bluebook"],
+    "workedCases": [
+      {
+        "label": "2026 Blue Book current-law tax, not proposed 2027 schedule",
+        "source": "p4-w-co-bluebook",
+        "taxableIncome": 125000,
+        "tax": 5500
+      },
+      {
+        "label": "2026 charity publication, credited gifts excluded",
+        "source": "p4-w-co-charity",
+        "agi": 500000,
+        "netGifts": 12500,
+        "subtraction": 9500
+      }
+    ],
+    "estimates": [
+      "FAMLI full employee share and uniform months; local inventory continuation after Aurora repeal.",
+      "HOH high-income cap uses single; narrow credits absent; TABOR zero pending final accounts.",
+      "Unmodelled enacted2026 dependentcare70%federaleligiblecredit/60000AGI and careworker1200 retained; HOHcareworker75000 threshold is conservative nonjoint estimate."
+    ]
+  },
+  "HI": {
+    "topWageRatePercent": 11,
+    "topRateSources": ["p4-w-hi-act46", "p4-w-hi-rates"],
+    "workedCases": [
+      {
+        "source": "p4-w-hi-2025-tables",
+        "description": "Brown joint taxable23275, mandatory tax-table band23250–23300",
+        "taxableIncome": 23275,
+        "tax": 399
+      },
+      {
+        "source": "p4-w-hi-tdi-wages",
+        "description": "Official TDI example weeklywage300, planpremium2.40: halfpremium1.20 below.5%wage1.50",
+        "weeklyWages": 300,
+        "weeklyPremium": 2.4,
+        "employeeWeekly": 1.2
+      }
+    ],
+    "estimates": [
+      "2025 nonindexed credit/itemization carryforward; Act35-derived2026 charity implementation; localzero inference; TDI statutorymaximum/52weeks; PHChours/monthlyassumption; taxable rental/commoncase; shared defaults.",
+      "PHC employee-only cap excludesincrementaldependentcoverage. Unsplitfamilyoverride usesfederalsingleworkerdefault forcomponentallocation, estimated.2025creditprocedures/amounts explicitlycarriedestimated; unmodelledcare/disabilityparametersretained."
+    ],
+    "unsourced": ["Final2026N11 not located; actual employer TDIpremium unknown; localzero not exhaustive."]
+  },
+  "NM": {
+    "topWageRatePercent": 5.9,
+    "topRateSources": ["p4-w-nm-rate-law"],
+    "workedCases": [
+      {
+        "label": "2025PITRC published LosAlamos owner rebate; 2026 nonindexed formula continuation",
+        "source": "p4-w-nm-rc",
+        "propertyTax": 800,
+        "modifiedGrossIncome": 19000,
+        "rateFraction": 0.45,
+        "uncappedRebate": 360,
+        "cappedRebate": 350
+      }
+    ],
+    "estimates": [
+      "Child2026 amounts 656/437/218/109/82/54/27 using statutory CPI floor; LICTR2026 full table indexed similarly.",
+      "Federal standard adoption; nonindexed2025 procedures and county rebate continuation; MGI and county eligibility proxy.",
+      "Four quarters workers-comp assessment; zero local income inference."
+    ]
+  },
+  "WA": {
+    "topWageRatePercent": 0,
+    "topRateSources": ["p4-w-wa-income"],
+    "workedCases": [
+      {
+        "source": "p4-w-wa-wftc-rule",
+        "name": "John and Mary, WAC example3; historical2022 parameters, methodology reference only",
+        "earnedIncome": 44700,
+        "reducedThreshold": 44622,
+        "maximum": 600,
+        "reductionRate": 0.12,
+        "unroundedRefund": 590.64,
+        "refund": 591
+      },
+      {
+        "source": "p4-w-wa-wc-rates",
+        "name": "Published2026 risk4904 employee withholding per exposure hour",
+        "employeeHourly": 0.1007
+      }
+    ],
+    "estimates": [
+      "WFTC indexed projection using last complete Seattle CPI-W window; full-year/common eligibility assumptions; clerical workerscomp2080hours; county-weighted age61+ housing with Mason state levy component proxy and local relief conservatively omitted; UIzero inference; all common IRS/ACS/FHWA/TF defaults; barrel aggregation and unobserved wholesale PPT omitted.",
+      "Age is precedingDec31 (year-end age minus1). All39county2025 localregular/excesslevies carried as2026estimates; .003×official3.13priceforecast adds.00939/gallon estimated throughout2026."
+    ],
+    "unsourced": [
+      "Final taxyear2026 WFTC indexed card; occupation/actual hours/employer experience; exact homeowner county/local levy composition/historical frozen value; wholesale gasoline value for .3% PPT."
+    ]
   }
 }

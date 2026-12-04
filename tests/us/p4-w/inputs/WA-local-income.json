@@ -1,0 +1,511 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-WA",
+  "sources": {
+    "p4-w-population-west": {
+      "label": "population-west",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-wa-local-law": {
+      "label": "RCW 1.90.100",
+      "publisher": "Washington Legislature",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=1.90.100",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-w-population-west",
+      "path": "../../../../docs/verification/2026/sources/p4-w-population-west.txt",
+      "sha256": "1d740bdac79d24cc975d54acaacc30c0d0ed22c9f53088795d6996ea2b86a855"
+    },
+    {
+      "source": "p4-w-wa-local-law",
+      "path": "../../../../docs/verification/2026/sources/p4-w-wa-local-law.txt",
+      "sha256": "e7316899faed45743920ad9152994ef39254414629bde05e2dfcaf1add5a0fd5"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-w-wa-local-law"
+  },
+  "populationSource": "p4-w-population-west",
+  "statePopulation": 8001020,
+  "counties": [
+    {
+      "id": "county-001",
+      "residents": 21488,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-001",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-003",
+      "residents": 22545,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-003",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-005",
+      "residents": 221722,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-005",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-007",
+      "residents": 81941,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-007",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-009",
+      "residents": 78202,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-009",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-011",
+      "residents": 532119,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-011",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-013",
+      "residents": 4141,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-013",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-015",
+      "residents": 114885,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-015",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-017",
+      "residents": 46473,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-017",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-019",
+      "residents": 7517,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-019",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-021",
+      "residents": 102612,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-021",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-023",
+      "residents": 2416,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-023",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-025",
+      "residents": 105727,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-025",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-027",
+      "residents": 78144,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-027",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-029",
+      "residents": 85657,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-029",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-031",
+      "residents": 33970,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-031",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-033",
+      "residents": 2344939,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-033",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-035",
+      "residents": 283374,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-035",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-037",
+      "residents": 48803,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-037",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-039",
+      "residents": 24331,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-039",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-041",
+      "residents": 88062,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-041",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-043",
+      "residents": 11982,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-043",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-045",
+      "residents": 71165,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-045",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-047",
+      "residents": 45230,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-047",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-049",
+      "residents": 24357,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-049",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-051",
+      "residents": 14457,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-051",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-053",
+      "residents": 946288,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-053",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-055",
+      "residents": 18577,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-055",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-057",
+      "residents": 132975,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-057",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-059",
+      "residents": 12669,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-059",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-061",
+      "residents": 870656,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-061",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-063",
+      "residents": 558344,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-063",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-065",
+      "residents": 49668,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-065",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-067",
+      "residents": 304261,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-067",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-069",
+      "residents": 4873,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-069",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-071",
+      "residents": 62361,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-071",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-073",
+      "residents": 236392,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-073",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-075",
+      "residents": 48512,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-075",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    },
+    {
+      "id": "county-077",
+      "residents": 259185,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-077",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wa-local-law"
+        }
+      ]
+    }
+  ],
+  "levies": []
+}

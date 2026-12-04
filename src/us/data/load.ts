@@ -78,6 +78,7 @@ export function loadYear(year: number, root = DATA_DIR): UsYearData {
   const supplements: Record<string, (column: JurisdictionData) => ProgramSet[]> = {
     credit: column => [column.incomeTax.credits, column.housingCredits],
     schedule: column => [column.incomeTax.schedule],
+    payroll: column => [column.employeePayroll],
   };
   for (const [kind, sets] of Object.entries(supplements)) {
     const folder = path.join(directory, `${kind}-parameters`);

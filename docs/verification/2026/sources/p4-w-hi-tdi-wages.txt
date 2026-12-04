@@ -1,0 +1,209 @@
+Title: Frequently asked questions about Temporary Disability Insurance
+URL: https://labor.hawaii.gov/dcd/frequently-asked-questions/tdi/
+Fetched: 2026-12-02
+SHA-256 of the original: a1962a632fc5fc82e48c28159defc30064a753091856aa77c0f52d7033f49146
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Home / Frequently Asked Questions /
+
+# Frequently asked questions about Temporary Disability Insurance
+
+(For other FAQs, see Workers’ Comp or Prepaid Health Care)
+
+Employee’s section
+Who is eligible for TDI benefits?
+Who is not eligible for TDI benefits?
+How much benefit am I entitled to receive?
+How do I file a TDI claim?
+What are subrogation rights?
+What is the TDI Special Fund and who may file a claim against it?
+What is the timeframe for the employer to complete the claim form?
+What if I am denied benefits or disagree with my benefit amount?
+While on TDI, can my employer terminate my employment?
+If my employer does not have a TDI policy for the employees, what recourse do I have?
+If I am a State or City and County employee, am I entitled to TDI benefits?
+
+Employer’s section
+Who is required to provide TDI coverage?
+How does an employer provide TDI coverage?
+My accounting service is withholding money from the employees’ paychecks for state disability. How do I submit the state disability insurance tax payment to Hawaii?
+
+Insurance Carrier’s Section
+What is a TDI policy?
+
+Who is eligible for TDI benefits?
+
+To be eligible for TDI benefits, you must have at least 14 weeks of Hawaii employment during each of which you were paid for 20 hours or more, and earned not less than $400 in the 52 weeks preceding the first day of disability. The 14 weeks need not be consecutive nor with only one employer.
+
+You must also meet the following conditions in addition to the eligibility requirements described above:
+
+- Your injury or illness is not work related; not caused by your job.
+- Your injury or illness prevents you from performing your regular duty.
+- Your disability is certified by and you are under the care of a licensed physician, surgeon, dentist, chiropractor, osteopath, naturopath, physician assistant, advanced practice registered nurse, or an accredited practitioner of a faith-healing group.
+- You must be in current employment to qualify for benefits. You are considered to be in current employment if you were employed immediately before the date you suffered your injury or illness, or if you were separated from your job, your disability occurred within two weeks from your last day of work. Current employment includes the period you were receiving vacation or sick leave pay, TDI benefits or workers’ compensation benefits for temporary total disability.
+
+Any employee who meets the eligibility requirements must be provided with TDI coverage by the employer. If you were in concurrent employment or had more than one job, whether full-time or part-time, you may qualify for TDI benefits from each employer if you meet the eligibility requirements.
+
+Back to top
+
+Who is not eligible for TDI benefits?
+
+Some employees are excluded from coverage (refer to section 392-5 of the Hawaii Revised Statues for exclusions) such as the employees of the federal government, certain domestic workers, insurance agents and real estate salespersons paid solely on a commission basis, individuals under 18 years of age in the delivery or distribution of newspapers, certain family employees, student nurses, interns and workers in other categories specifically excluded by the law.
+
+Besides the exclusions mentioned above, you are not eligible for benefits if:
+
+- You performed work for pay for any day during your period of disability.
+- You were denied unemployment insurance benefits because of a work stoppage due to a labor dispute.
+- Your injury was willfully and intentionally self-inflicted or it was received while committing a criminal offense.
+- You received or will receive unemployment insurance, workers’ compensation or federal disability benefits.
+- You knowingly made a false statement or failed to disclose information in order to obtain benefits.
+- You filed your claim beyond 90 days from the commencement of your disability period with no valid reason.
+
+Back to top
+
+How much benefit am I entitled to receive?
+
+Your employer’s plan determines how much benefit you will receive each week, how long you will be paid and whether you have to serve a waiting period.
+
+If your employer has a statutory plan, i.e. a plan that provides benefits according to minimum benefit standards, you are entitled to:
+
+- 58% of your average weekly wages rounded to the next higher dollar, but not more than the maximum weekly benefit amount annually set by the Disability Compensation Division. Example: The maximum weekly benefit for 2021 is $640. Your weekly benefit amount will be based on your earnings and will not be more than $640.
+- Benefits from the eighth day of disability; in other words, there is a seven-consecutive-day waiting period.
+- A maximum of 26 weeks of benefit payments during a benefit year.
+
+If your employer has a plan that differs from statutory benefits and has been approved by this Division, your weekly benefit amount, duration of payments, and whether or not a waiting period is required will be determined by the plan. Ask your employer for details of the plan.
+
+TDI benefits paid or payable to you are solely to partially replace the wage loss resulting from your inability to work. Your employer or insurance carrier is prohibited from receiving benefit assignments, in whole or in part, to pay for a debt or obligation you incurred. Benefits are also exempt from levy, execution, attachment, and garnishment except for child support with a Family Court order, as allowed under Section 571-52, HRS.
+
+Back to top
+
+How do I file a TDI claim?
+
+If you suffered a nonwork-related sickness or injury, you should follow the procedures described below:
+
+- Notify your employer immediately of your disability.
+- Ask for Form TDI-45, Claim for TDI Benefits, from your employer. Or contact us. A TDI claim must be filed within 90 days after commencement of the disability period.
+- Complete Part A, Claimant’s Statement, of the claim form.
+- Take the form to your physician to certify your disability on Part C, Doctor’s Statement.
+- Have your employer complete Part B, Employer’s Statement.
+- Mail the form to your employer’s TDI insurance company if your employer is not self-insured.
+- Your employer or the insurance carrier will notify you of your entitlement to benefits.
+
+The law requires that you file your claim within 90 days from the date you were disabled. If you file your claim after 90 days, you may lose part of your benefits unless good cause can be shown. If you file your claim more than 26 weeks after your disability, you will not be entitled to any benefits. To avoid partial or complete loss of benefits, file your claim within 90 days.
+
+Back to top
+
+What are subrogation rights?
+
+A work-related disability is covered under the workers’ compensation law, while a nonwork-related disability should be filed as a TDI claim. Occasionally, there may be doubt as to whether an injury or sickness had anything to do with work.
+
+If you filed a workers’ compensation claim and it is being denied or controverted, you can then file a TDI claim, and your employer or the insurance carrier must pay the TDI benefits first provided you meet the eligibility requirements for TDI benefits. If you are later awarded workers’ compensation benefits for the same disability, your employer or the TDI insurance carrier has the right to be paid back the amount of TDI benefits that were paid to you. This amount can be taken from your workers’ compensation benefits.
+
+Subrogation may also extend to benefits resulting from a legal action on liability if such benefits are awarded subsequently for the same disability covering the same disability period. Here is an example of what subrogation is:
+
+Suppose while walking in a restaurant, you slipped on wet pavement and suffered a broken ankle. During your disability, you received TDI benefits from your employer or the insurance carrier. As a result of a suit you filed against the restaurant or of an agreement concluded between you and the restaurant, you received a cash settlement, which compensated you for wages lost during your disability. Since your employer or the insurance carrier paid you TDI benefits to replace your lost wages, the employer or the insurance carrier has the right to claim from the cash settlement or to require reimbursement from you for the amount of TDI benefits paid you.
+
+Back to top
+
+What is the TDI Special Fund and who may file a claim against it?
+
+The TDI Special Fund pays benefits to:
+
+- Employees whose employers have failed to provide TDI coverage or who have gone bankrupt; and
+- Unemployed claimants who
+
+- were receiving unemployment insurance (UI) benefits before a disability began;
+- became disabled; and
+- were denied further UI benefits only because of the disability.
+
+If you fall in either one of the above categories at the time you became disabled, contact us.
+
+Back to top
+
+What is the timeframe for the employer to complete Part B of the claim form?
+
+The Hawaii TDI law does not provide a specific timeframe within which the employer must complete Part B. If, however, your employer does not fill out Part B in a timely manner (for instance, within a week or so), you may contact the Investigation Section or the Department of Labor and Industrial Relations District Office nearest you for assistance.
+
+Back to top
+
+What if I am denied benefits or disagree with my weekly benefit amount?
+
+Your employer or insurance carrier is required to send you a written notice (three copies of the Denial of Claim for Disability Benefits Form TDI-46) if your claim is denied. If you disagree with the denial, you may appeal by explaining why you disagree on the notice, and then send two copies to this Division in Honolulu or to the Department of Labor & Industrial Relations field office nearest you. You have 20 calendar days from the mailing date of the denial notice to appeal.
+
+You may also submit your written appeal to the Honolulu office or the Department of Labor and Industrial Relations District Office nearest you if you disagree with the amount of benefits paid you by your employer or the TDI insurance carrier. Bring evidence such as pay slips or check stubs to prove you are entitled to more benefits. This Division will notify you of the time and place of the appeal hearing. An impartial referee will hear your case.
+
+Back to top
+
+While on TDI, can my employer terminate my employment?
+
+The Hawaii TDI law does not specifically indicate that it is unlawful to suspend any employee solely because that employee has suffered a nonwork-related disability. However, you may contact the Civil Rights Commission at (808) 586-8636 for more information.
+
+If my employer does not have a TDI policy for the employees, what recourse do I have?
+
+You may contact the Investigation Section in Honolulu or on the neighbor-island, the Department of Labor and Industrial Relations District Office nearest you for assistance.
+
+Back to top
+
+If I am a State or County employee, am I entitled to receive TDI benefits?
+
+The sick leave provided by the employer is the TDI benefits for a state or county employee. However, if your combined total of used and unused sick leave credits within a benefit year is less than three weeks prior to the disability, you may be entitled to additional TDI benefits. Contact your personnel office to file a claim.
+
+Who is required to provide TDI coverage?
+
+Other than those excluded (refer to section 392-5 of the Hawaii Revised Statutes for exclusions), every employer is required to provide TDI when its eligible employees are unable to work because of a nonwork-related illness or injury. The State does not pay TDI benefits; instead, it requires every employer covered by the law to provide benefits to the eligible employees. As for the cost of providing TDI coverage, the employer may pay for the entire cost or share the cost with the employees eligible for coverage, in which case the employer may deduct one-half the premium cost but not more than 0.5% of the employees’ weekly wages up to the maximum set annually by this Division, which is $5.51 per week during 2021. (Please refer to the Maximum Weekly Wage Base and Maximum Weekly Benefit Amount). Example: An employee’s weekly wage is $300. The premium cost is 80 cents per $100 of covered wages, or $2.40 for this employee. Since the employer cannot charge the employee more than one-half the premium cost, the employee’s share could be up to $1.20. To further determine whether this amount is within statutory limit, calculate 0.5% of the employee’s weekly wage of $300, which equals $1.50. The $1.20 premium cost withheld from employee per week is within the statutory limit.
+
+Back to top
+
+How does an employer provide TDI coverage?
+
+An employer may adopt one or more of the following methods of providing TDI benefits:
+
+- By purchasing insurance, called an “insured” plan, from an insurance carrier authorized to write TDI policies in Hawaii.
+- By adopting a sick leave policy, called a “self-insured” plan, which must be approved by this Division. A self-insured employer pays benefits directly to its disabled employees. As a self-insurer, the employer must show proof of financial solvency and ability to pay benefits by:
+
+- Furnishing this Division with the latest audited financial statements for review. Following the initial approval, the audited financial statements must be submitted annually for continued approval of the employer’s self-insured plan, or
+- Depositing securities, or
+- Posting surety bonds in an amount determined pursuant to sections 12-11-69 and 12-11-70, Hawaii Administrative Rules.
+
+- By a collective bargaining agreement that contains sick leave benefits at least as favorable as required by the TDI Law.
+
+All plans must be submitted to this Division for review with Form TDI-15 and must be approved before they can be put into effect. The benefits provided by an employer’s plan will fall into one of the following categories:
+
+- Statutory benefits, meaning benefits that follow the minimum standards as set forth in Sections 392-22, 392-23, 392-24 and 392-41 of the Hawaii Revised Statutes.
+- Equivalent benefits, meaning benefits “as favorable as” statutory benefits, as determined by this Division. See Equivalency Tables (Form TDI-14).
+- Better-than-statutory benefits, meaning benefits that are superior to statutory benefits.
+
+Back to top
+
+My accounting service is withholding money from the employees’ paychecks for state disability. How do I submit the state disability insurance tax payment to Hawaii?
+
+Do not submit payment to the State. The State of Hawaii does not assess a disability tax (SDI) and does not collect a disability tax payment since employers are required to obtain coverage. If the employer chooses to take a deduction from employees’ paychecks, the employer uses that amount to pay for part of the cost of the TDI coverage.
+
+If you have chosen to share the cost with the employee, verify that the deduction taken by the accounting service meets the following requirements. The employer may pay for the entire cost of providing TDI coverage, or share the cost with the employees eligible for coverage, in which case the employer may deduct one-half the premium cost but not more than 0.5% of the employees’ weekly wages up to the maximum set annually by this Division ($5.51 per week during 2021. Refer to the Maximum Weekly Wage Base and Maximum Weekly Benefit Amount for the current maximum). Example: An employee’s weekly wage is $300. The premium cost is 80 cents per $100 of covered wages, or $2.40 for this employee. Since the employer cannot charge the employee more than one-half the premium cost, the employee’s share could be up to $1.20. To further determine whether this amount is within statutory limit, calculate 0.5% of the employee’s weekly wage of $300, which equals $1.50. The $1.20 premium cost withheld from employee per week is within the statutory limit.
+
+Back to top
+
+What is a TDI policy?
+
+Every TDI policy issued by an authorized TDI insurance carrier covers the entire liability of the employer to its employees. The classes of employees covered must be specifically indicated in the policy and the Certification of Issuance (Form TDI-62) shall contain the following information:
+
+- Insurer’s name
+- Employer’s (insured) name
+- Employer’s business name (d.b.a.) if different from above
+- Department of Labor (DOL) account number of insured
+- Policy or rider form number
+- Effective date of coverage
+- Classes of employees covered or excluded
+- Benefits provided
+
+The Certification of Issuance must be submitted to this Division within thirty days after purchase of insurance. It must signed by an officer of the insurance carrier or its authorized representative. The carrier will be notified if the Certificate of Issuance is accepted.
+
+When canceling an insurance policy, the following guidelines should be observed:
+
+- A minimum 10-day notice of intent to cancel on a specified date and the reason therefore must be filed with and served on this Division and the employer.
+- If the reason for cancellation is “coverage provided by a new carrier,” the cancellation date can be the effective date of the new policy provided the new carrier has already filed the Certification of Issuance with this Division.
+
+A self-insurer who terminates self-insured status with the approval of this Division may have the security deposit returned after 24 months from termination as specified in Section 12-11-72 of the Hawaii Administrative Rules.
+
+Back to top

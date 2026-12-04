@@ -1,0 +1,207 @@
+Title: Official Colorado publication co-famli-rate
+URL: https://content.govdelivery.com/accounts/CODLE/bulletins/42ffc1a
+Fetched: 2026-12-02
+Extraction: official publisher text via web tool; direct fetch-source Colorado domain requests returned HTTP 403. Exact tool response below; no original-response hash asserted. Packet hashes pin these extract bytes.
+
+FAMLI Business Brief: FAMLI & IRS Updates, plus Q3 wage report deadlines (https://content.govdelivery.com/accounts/CODLE/bulletins/42ffc1a)
+citeturn27view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://content.govdelivery.com/accounts/CODLE/bulletins/42ffc1a","lineno":null}); Total lines: 200
+L0: # FAMLI Business Brief: FAMLI & IRS Updates, plus Q3 wage report deadlines
+L1: 
+L2: Colorado Department of Labor and Employment sent this bulletin at 10/21/2026 02:30 PM MDT
+L3: 
+L4: 【0†View as a webpage  /  Share】
+L5: 【1†Image: FAMLI logo】
+L6: 【2†Image: The FAMLI business brief】October 21, 2026
+L7: 
+L8: * * *
+L9: This is an official communication from the Colorado Department of Labor and Employment’s
+L10: Family & Medical Leave Insurance Division.
+L11: The FAMLI Business Brief provides employers with
+L12: operational updates on the FAMLI program.
+L13: 【3†Image: Tracy Marshall, Director of FAMLI】
+L14: ## Letter from the Division Director
+L15: Dear Colorado Employers, As part of 【4†new IRS guidance†www.irs.gov】, some FAMLI benefits will soon be treated differently for tax purposes. These changes begin in January 2027, and while they don’t require you to take any action this year, we know it’s important to keep you informed early.
+L16: Our commitment at FAMLI is to make these changes as straightforward as possible.  The most important thing for you to know is: Beginning in 2027, the IRS will require employers with 10 or more employees to cover their portion of Social Security and Medicare taxes (FICA) and federal unemployment taxes (FUTA) on certain FAMLI medical leave benefits. Setting aside funds ahead of time can help you avoid surprises when these federal taxes come due in 2027.
+L17: The second most important thing for you to know is: we’re keeping the administrative lift as light as possible. FAMLI will handle withholding the employee portion of FICA taxes, send you notices through MyFAMLI+ Employer, and provide year-end statements with all the details you and your accountant need. The third most important thing for you to know is: you’ll have plenty of lead time.
+L18: We’ll continue sharing updates throughout the end of this year, so you know exactly what’s coming before the new rules take effect in January 2027. Below, you’ll find an initial overview of the IRS guidance regarding paid leave, and what FAMLI is doing to make that impact as easy to manage as possible.  Thank you for your ongoing partnership in making sure Colorado workers and families can access the leave they need. Sincerely, Tracy Marshall
+L19: # Table of Contents
+L20: 
+L21: * * *
+L22: 
+L23:   * 【5†IRS Update: Taxes on FAMLI Medical Leave Benefits】
+L24:   * 【6†Employer Actions & Deadlines 】
+L25:   * 【7†My FAMLI+ Employer Portal Report】
+L26:   * 【8†What You Can Require, and When】
+L27: 
+L28:   * 【9†Beyond FAMLI】
+L29:   * 【10†Before You Call 】
+L30:   * 【11†FAMLI Business Toolkit】
+L31:   * 【12†Questions or Feedback】
+L32: # IRS Update: Taxes on FAMLI Medical Leave Benefits
+L33: 
+L34: * * *
+L35: 
+L36: What employers with 10 or more employees need to know for 2027.
+L37: 
+L38: * * *
+L39: 
+L40: If you have fewer than 10 employees, this does not apply to you. For more information, see our 【13†FAMLI & IRS Rev. Rul 2025-4 FAQ packet. †docs.google.com】
+L41:   * What is changing: Under IRS Rev. Rul. 2025-4, part of your employees’ FAMLI medical-leave benefits is treated as taxable wages (“third-party sick pay”) beginning in 2027.
+L42:   * The taxable portion is 50% of the medical-leave benefit. You pay the employer share of FICA and FUTA on that portion, and FAMLI withholds and pays the employee share of FICA.
+L43:   * How FAMLI keeps the lift light: You will not have to calculate this yourself.
+L44: Starting in 2027, FAMLI will deliver a daily CSV to your My FAMLI+ Employer inbox listing each affected employee, their benefit amount, the taxable amount, and the figures your payroll team needs. FAMLI also provides year-end sick pay notices ready to hand to payroll or your accountant.  Full guidance will soon live on the new FAMLI & Taxes page at 【14†famli.colorado.gov/employers/irs-tax-guidance†famli.colorado.gov】.
+L45: ## What to report, and when:
+L46: 
+L47: When Employers with 10+ employees FAMLI
+L48: 2027 File Form 941 under your FEIN to report your share of FICA and FUTA on the taxable portion of medical-leave benefits. Files Form 941 under FAMLI’s FEIN for the employee share it withholds.
+L49: 2028 Report the taxable portion of medical-leave benefits on employee W-2s (Box 1 gross wages). Issues Form 1099-G only for non-medical leave benefits.
+L50: 
+L51: * * *
+L52:   * The ruling does not address private plans. Private-plan employers should confirm their treatment with a tax advisor.
+L53: 
+L54:   * Reminder: no FAMLI benefits are taxable for Colorado state income tax.
+L55: 
+L56: * * *
+L57: 
+L58: 【15†Image: A woman hands a pen to a man to her right, gesturing for him to sign a document.】
+L59: # Employer Actions & Deadlines
+L60: 
+L61: * * *
+L62: 
+L63: Time-sensitive to-do’s for Colorado employers.
+L64: 
+L65: * * *
+L66: 
+L67: ## 2026 Q3 Wage Reports and Premiums
+L68: ### Deadline: October 31, 2026
+L69: 
+L70: Applies to all employers using a FAMLI plan & reporting wages in My FAMLI+ Employer.  Q3 filing opens October 1. Submit 2026 Q3 wage reports and premium payments in 【16†My FAMLI+ Employer†myfamliplusemployer.state.co.us】 by October 31. For help, see FAMLI’s 【17†how-to-videos†famli.colorado.gov】, 【18†user guides†famli.colorado.gov】, 【19†file specifications†drive.google.com】, and 【20†sample templates†famli.colorado.gov】.
+L71: 
+L72: * * *
+L73: ## Private Plan Applications (1/1/2027 effective date)
+L74: 
+L75: ### Deadline: November 1, 2026
+L76: 
+L77: Applies to employers applying for a private plan to take effect January 1, 2027. Submit your application in 【16†My FAMLI+ Employer†myfamliplusemployer.state.co.us】 by November 1. Pay the application fee as soon as you can and attach all required documents at the time of application. An application missing its fee or documents cannot be approved.
+L78: 
+L79: * * *
+L80: 
+L81: ## Material Changes to a Private Plan
+L82: ### Deadline: November 1, 2026
+L83: 
+L84: Applies to employers with an approved private plan making a material change. Email your request to cdle_famli_privateplans@state.co.us  by November 1. If you are only changing carriers, you have until November 26, 2026.
+L85: 
+L86: * * *
+L87: 
+L88: ## Private Plan Annual Maintenance Fee
+L89: ### Due: December 31, 2026
+L90: 
+L91: Applies to employers with an approved private plan in effect from 7/1/2025 to 6/30/2026. Pay through My FAMLI+ Employer, or mail a check with your FAMLI ID in the memo line to: Division of Family and Medical Leave Insurance, PO Box 5070, Denver CO 80217-5070. Invoices will be sent on November 12, 2026 to your My FAMLI+ Employer account. Retain this invoice for your records. If by that time you’ve already paid your maintenance fee, no further action is required.
+L92: 
+L93: * * *
+L94: ## Heads-up: 2027 Premium Rate
+L95: 
+L96: ### Effective January 1, 2027
+L97: 
+L98: Applies to all employers using a FAMLI plan. The 2027 premium rate will be 0.86% of wages, down from 0.88% in 2026.  Updating your payroll settings before your first 2027 pay run keeps deductions accurate from the start.
+L99: 【21†Image: A woman uses a laptop in a darkened conference room.】
+L100: 
+L101: # My FAMLI+ Employer Portal Report
+L102: 
+L103: * * *
+L104: 
+L105: You asked, we changed it.
+L106: 
+L107: * * *
+L108: ## Coming November 11, 2026:
+L109:   * Save a wage report and finish later. Start a wage report, save it as a draft, and come back to submit it, so quarter-end filing no longer has to happen in one sitting. Launching in English and Spanish.
+L110:   * Faster payment plan decisions. If you arrange to pay premiums over time, eligible payment plan requests will be approved automatically, so you get an answer without waiting on a manual review.
+L111:   * Smoother account-type changes. Changing your account type, including to or from a PEO or TPA, will move through the portal more cleanly.
+L112: ## Recent Portal Performance
+L113: 
+L114:   Baseline  Target August 2026 September 2026
+L115: Ticket Resolution  84 hours 72 hours 53 hours 75 hours
+L116: Bulk Payments 10 hours 5 hours 3 minutes 3 minutes
+L117: Wage Uploads 27 minutes 15 minutes 4 minutes 3.5 hours*
+L118: Premium Calculation 6.25 hours 30 minutes 34 minutes 5 minutes
+L119: 
+L120: * * *
+L121: * A one-time cleanup of duplicate employee records held up some wage file uploads this month, which raised the average. A September 30 update added a check that prevents it, and wage files have processed normally since.
+L122: 【22†Image: A group of professionals in an office setting stand around a conference table】
+L123: # What You Can Require, and When
+L124: 
+L125: * * *
+L126: 
+L127: How FAMLI works alongside PTO, sick leave, FMLA, and your own benefits.
+L128: 
+L129: * * *
+L130: 
+L131: Can you require an employee to... Answer
+L132: Use PTO or sick leave before or during FAMLI leave No
+L133: Exhaust FMLA leave before using FAMLI No
+L134: Use FAMLI before receiving discretionary employer benefits (employer-paid parental or bonding leave, most short- and long-term disability) Yes, with written notice
+L135: 
+L136: * * *
+L137: ## Three reminders that prevent most payroll questions:
+L138: Top-offs. An employee can top off their FAMLI benefit with accrued PTO or sick leave, as long as the combined total stays at or below their average weekly wage. Coordinating your own paid leave. If you offer short-term disability, long-term disability, or paid parental leave, you can coordinate it with FAMLI so the employee receives their policy-level pay and your plan or payroll covers the difference above the FAMLI benefit. Spell this out in your policy terms, with advance written notice to staff.
+L139: FMLA overlap. When an employee uses FAMLI for a reason that also qualifies under FMLA, the two generally run concurrently. Your FMLA designation and tracking practices affect how they interact, so confirm your approach with your own counsel. You can direct employees to our 【23†FAMLI and FMLA page†famli.colorado.gov】 and the 【24†U.S. Department of Labor.†www.dol.gov】 Review your leave policies against these rules, and any time your handbook changes.
+L140: # Beyond FAMLI
+L141: 
+L142: * * *
+L143: 
+L144: Programs and credits outside FAMLI that may apply to your workforce.
+L145: 
+L146: * * *
+L147: 
+L148: ## Colorado Paid Sick Leave (HFWA)
+L149: 
+L150: 【25†Paid sick leave under the Healthy Families and Workplaces Act†cdle.colorado.gov】 is a separate CDLE program with its own rules. Employees earn one hour of paid sick leave for every 30 hours worked, up to 48 hours a year, for shorter absences. FAMLI covers longer leave for a serious health condition, family care, bonding, and safe leave.
+L151: 
+L152: * * *
+L153: ## Colorado SecureSavings
+L154: 
+L155: Employers that don’t offer a workplace retirement plan may need to 【26†register with Colorado SecureSavings†coloradosecuresavings.com】, the state’s retirement savings program, or certify an exemption. The program charges employers no fees.
+L156: # Before You Call
+L157: 
+L158: * * *
+L159: 
+L160: Answers to the most common Call Center questions that save you time now.
+L161: 
+L162: * * *
+L163:   * Got a “new message” email from FAMLI? Log in to 【16†My FAMLI+ Employer†myfamliplusemployer.state.co.us】 to read it. If you also have individual elective coverage, check 【27†My FAMLI+†myfamliplus.state.co.us】 too, since the email doesn’t yet name the portal.
+L164:   * Following up on a closed ticket? Start a new message in the messaging center. Replies to a ticket that’s already closed don’t receive a response.
+L165:   * Checking a bulk file’s results? Starting October 1, full results for each bulk wage file go by email to your account’s primary contact. Check that inbox before calling.
+L166:   * A notice went to the wrong person, or never arrived? You control who receives which FAMLI communications under “Correspondence Preferences” in your 【16†My FAMLI+ Employer†myfamliplusemployer.state.co.us】 account. Updating your contacts there fixes it going forward.
+L167: * * *
+L168: ## When a call is the right move:
+L169: 
+L170:   * a submitted wage report showing an error you can't correct in the portal
+L171:   * a notice that contradicts your records
+L172:   * or if you want to check the status of an open ticket.
+L173: # FAMLI Business Toolkit
+L174: 
+L175: * * *
+L176: 
+L177: Key resources to help employers manage reporting, compliance, and employee leave.
+L178: 
+L179: * * *
+L180:   * 【28†Required FAMLI Program Notice†drive.google.com】
+L181:   * 【29†My FAMLI+ Employer User Guide†famli.colorado.gov】
+L182:   * 【30†Employer FAQ†famli.colorado.gov】
+L183:   * 【19†Wage Report File Specifications†drive.google.com】
+L184:   * 【31†Wage Report API Specifications†drive.google.com】
+L185:   * 【32†FAMLI Employer Help†famli.colorado.gov】
+L186: 【33†Image: Two workers look at a laptop in a server room environment.】
+L187: # Questions or Feedback
+L188: 
+L189: * * *
+L190: 
+L191: Have a suggestion for the My FAMLI+ Employer portal or for this brief? Write to us at cdle_famli_info@state.co.us.
+L192: ## Let’s Get Social!
+L193: 
+L194: Connect with us! Find us on Instagram, Facebook, and LinkedIn. 【34†website†famli.colorado.gov】  |  contact us (CDLE_FAMLI_info@state.co.us) 【35†Manage Subscriptions†public.govdelivery.com】  |  【36†Unsubscribe】  |  【37†Subscriber Help†subscriberhelp.govdelivery.com】
+L195: 
+L196: 
+L197: Powered by
+L198: 
+L199: 【38†Privacy Policy†www.colorado.gov】 | | 【39†Help†subscriberhelp.granicus.com】

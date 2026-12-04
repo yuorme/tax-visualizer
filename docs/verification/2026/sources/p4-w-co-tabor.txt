@@ -1,0 +1,65 @@
+Title: Schedule of TABOR Revenue Fiscal Year 2026
+URL: https://content.leg.colorado.gov/sites/default/files/documents/audits/2657p-schedule-of-tabor-revenue-fy26-accessible.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 19f373716a43a810d95650f0d26ad7437a59bd8c35715e39f17a682b96d55694
+Publication date modified: 2026-11-02
+PDF pages: 8,25 of 70
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 8 of 70 ---
+
+2 Colorado Office of the State Auditor
+• The Office of the State Auditor is required to audit the TABOR Financial Report by September 15 of each year.
+As noted in the State Controller’s September 8, 2026 recertification, the amounts in the TABOR Financial
+Report are based on unaudited account balances and are subject to change. Any adjustments are expected to be
+reflected in the final audited Schedule of TABOR Revenue and Computations, which will be included in the
+State’s Fiscal Year 2026 Annual Comprehensive Financial Report.
+• The State Controller reported on September 8, 2026 that Fiscal Year 2026 revenue is under the Excess State
+Revenues Cap by $275,083,885; therefore, there is no TABOR refund for Fiscal Year 2026.
+Audit Recommendations Made Agency Responses
+4
+Agree Partially Agree Disagree
+4 0 0
+
+--- PDF page 25 of 70 ---
+
+Colorado Office of the State Auditor 19
+requirements are defined by Sections 24-77-102(3)(a) and (b), C.R.S., which indicates that the
+enterprise must: (1) be a government-owned business that has the authority to issue its own revenue
+bonds and (2) receive less than 10 percent of its total annual revenues in grants from all state and
+local governments in Colorado combined.
+Refunding
+If the State Controller reports an excess of state revenues greater than the Excess State Revenues
+Cap within the TABOR Financial Report, then the State has various methods noted in statute to
+issue a refund. There are currently four refund mechanisms available for refunding excess revenues
+in Fiscal Year 2026—the property tax exemptions reimbursement, the temporary income tax rate
+reduction, the sales tax refund mechanism, and the sales and use tax rate reduction. However, since
+the State Controller did not identify excess state revenues in the Fiscal Year 2026 TABOR Financial
+Report, none of these refund mechanisms will be used for Fiscal Year 2026. The following are
+descriptions of those mechanisms in the order the mechanism will apply for refunds:
+• Property Tax Exemptions Reimbursement. Senate Bill 24-228 modified this first TABOR refund
+mechanism by combining the previous senior citizen and disabled veteran property tax
+exemptions reimbursement mechanism with an additional reimbursement for the reduced
+valuation for assessment of qualified-senior primary residence real property. Under the senior
+citizen and disabled veteran property tax exemption reimbursement mechanism, reimbursements
+will be made to local governments to offset their property tax losses resulting from the senior
+homestead exemption and the disabled veterans’ property tax exemption. In 2000, voters
+approved an amendment to the State Constitution [Article X, Section 3.5], which established a
+property tax exemption for qualifying seniors and disabled veterans. Specifically, these taxpayers
+receive an annual property tax exemption of 50 percent of the first $200,000 of the value of their
+primary residence. Under the qualified senior primary residence real property valuation for
+assessment reimbursement mechanism, reimbursements will be made to local governments to
+offset their property tax losses resulting from reductions in the assessed value of owner-
+occupied senior primary residences for those who have previously qualified for the existing
+senior homestead exemption. For Colorado seniors who moved to a new home and lost their
+senior homestead exemption, Senate Bill 24-111 created a temporaty program to help provide
+them the senior homestead tax savings for tax years 2025 and 2026.
+• Temporary Income Tax Rate Reduction. Under this mechanism, the income tax rate will be
+reduced for tax years 2024 through 2034 pursuant to Senate Bill 24-228. For tax year 2025 and
+subsequent years, the amount of the income tax rate reduction that is triggered will depend on
+the amount of the TABOR surplus remaining after reimbursements to local governments for the
+property tax exemption; then, the state individual income tax rate will be temporarily reduced by
+the following percentages according to the total amount of excess state revenues remaining after
+the local government property tax exemption reimbursement are paid (remaining excess state
+revenues):

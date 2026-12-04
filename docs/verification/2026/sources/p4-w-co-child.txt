@@ -1,0 +1,165 @@
+Title: Colorado Department of Revenue co-child
+URL: https://tax.colorado.gov/income-tax-topics-child-tax-credit
+Fetched: 2026-12-02
+Extraction: official publisher text retrieved through the web tool. Direct fetch-source requests returned HTTP 403. The following is the exact tool response, not an original-response hash claim. Packet SHA-256 pins the saved extract bytes.
+
+Income Tax Topics: Child Tax Credit | Department of Revenue - Taxation (https://tax.colorado.gov/income-tax-topics-child-tax-credit)
+citeturn17view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://tax.colorado.gov/income-tax-topics-child-tax-credit","lineno":null}); Total lines: 158
+L0: 【0†Skip to main content】 【1†iframe†www.googletagmanager.com】
+L1: 
+L2: 【2†Image】 【3†Image】
+L3: 
+L4: Search [Input] 【2†Image: Search】
+L5: 
+L6: [Button: Menu]
+L7: 
+L8: Languages
+L9: 
+L10:   * 【4†English】
+L11:   * 【4†Español (Spanish)】
+L12:   * 【4†አማርኛ (Amharic)】
+L13:   * 【4†العربية (Arabic)】
+L14:   * 【4†简体中文 (Chinese, Simplified)】
+L15:   * 【4†Français (French)】
+L16:   * 【4†Deutsch (German)】
+L17:   * 【4†한국어 (Korean)】
+L18:   * 【4†Русский (Russian)】
+L19:   * 【4†Tagalog (Tagalog)】
+L20:   * 【4†Tiếng Việt (Vietnamese)】
+L21: 
+L22: 【5†Image: Close main menu】
+L23:   * Individuals
+L24:     * 【6†All resources for individuals】
+L25:     * 【7†Where's my refund?】
+L26:     * 【8†TABOR】
+L27:     * 【9†File income taxes】
+L28:     * 【10†Payments】
+L29:     * 【11†I got a letter in the mail】
+L30:     * 【12†Credits & Rebates】
+L31:     * 【13†Estates & Trusts】
+L32:     * 【14†Severance Tax】
+L33:     * 【15†Consumer Use Tax】
+L34:     * 【16†Charities & Nonprofits】
+L35:     * 【17†Tax Fraud Prevention】
+L36:   * Businesses
+L37:     * 【18†Businesses】
+L38:     * 【19†Start a business in Colorado】
+L39:     * 【20†Sales & Use Tax】
+L40:     * 【21†Business Income Tax】
+L41:     * 【22†Withholding Tax】
+L42:     * 【23†Excise Taxes】
+L43:     * 【16†Charities & Nonprofits】
+L44:     * 【24†SALT Parity】
+L45:     * 【11†I got a letter in the mail】
+L46:     * 【19†New Business】
+L47:   * Learning & Guidance
+L48:     * 【25†All Training Materials】
+L49:     * 【26†Individual income tax help】
+L50:     * 【27†Online services assistance】
+L51:     * 【28†Sales & Use tax questions】
+L52:     * 【29†Employee wage withholding guidance】
+L53:     * 【30†Special event sales tax information】
+L54:     * 【31†Resources for tax professionals】
+L55:     * 【32†Tax Guidance Publications】
+L56:     * 【33†Tax Help Videos】
+L57:     * 【34†Tax Tips】
+L58:     * 【35†Webinars】
+L59:   * 【36†Forms】
+L60:   * 【37†Tax Newsroom】
+L61:   * 【38†Contact Us】
+L62: # Income Tax Topics: Child Tax Credit
+L63: 
+L64: 【39†Download Income Tax Topics: Child Tax Credit】
+L65: 
+L66: Revised November 2026
+L67: Qualifying resident individuals can claim a refundable child tax credit for tax years 2022 and later. Income restrictions apply in determining eligibility for the credit. The credit is allowed only for eligible children under the age of 6. However, a separate credit may be allowed for children age 16 and younger. For additional information, please see Department publication 【40†Income Tax Topics: Family Affordability Tax Credit】.
+L68: This publication is designed to provide general guidance regarding the child tax credit and to supplement guidance provided in the 【41†Colorado Individual Income Tax Guide】. Nothing in this publication modifies or is intended to modify the requirements of Colorado’s statutes and regulations. Taxpayers are encouraged to consult their tax advisors for guidance regarding specific situations.
+L69: ## Residency requirements
+L70: 
+L71: The child tax credit is allowed only to Colorado residents. An individual may qualify for a credit if they are either a full-year resident or part-year resident of Colorado for the tax year. Individuals who are not Colorado residents are not eligible for the credit. Please see Part 1 of the 【41†Colorado Individual Income Tax Guide】 for additional information about Colorado residency.
+L72: ## Income limits
+L73: 
+L74: An individual may claim the credit only if their federal adjusted gross income (AGI) does not exceed the applicable limitations, shown below, based on filing status. Any taxpayer whose federal filing status is single, head of household, or married filing separately is considered a single filer for the purpose of the credit.
+L75: AGI Limits
+L76: Tax Year  | Single Filers  | Joint Filers
+L77: --- | --- | ---
+L78: 2022  | $75,000  | $85,000
+L79: 2023  | $75,000  | $85,000
+L80: 2024  | $75,000  | $85,000
+L81: 2025  | $77,000  | $87,000
+L82: 2026  | $79,000  | $89,000
+L83: ## Eligible children
+L84: 
+L85: In general, the credit is allowed for eligible children that satisfy certain requirements. The child must be under age 6 at the end of the tax year. Additionally, the child generally must meet the requirements for the federal child tax credit, such as the relationship test and the residency test described in 【42†IRS Publication 501†www.irs.gov】. However, a child does not need a social security number to qualify for the Colorado child tax credit.
+L86: ### Relationship test
+L87: 
+L88: The taxpayer must have a qualifying relationship with the child to claim the credit. The qualifying child may be any of the following:
+L89: 
+L90:   * the taxpayer’s child, son, daughter, stepchild, or foster child, or a descendant (such as a grandchild) of any of them; or
+L91:   * the taxpayer’s sibling, brother, sister, half-sibling, half-brother, half-sister, stepsibling, stepbrother, or stepsister, or a descendant (such as a niece or nephew) of any of them.
+L92: For additional information, please see the section on the Relationship Test in 【42†IRS Publication 501†www.irs.gov】.
+L93: ### Residency test
+L94: 
+L95: The child must live with the taxpayer claiming the credit for more than half of the tax year. There are certain exceptions to this requirement for temporary absences, children who were born or died during the year, adopted or foster children, kidnapped children, and children of divorced or separated parents. For additional information, please see the section on the Residency Test in 【42†IRS Publication 501†www.irs.gov】.
+L96: ### Other requirements
+L97: 
+L98: Certain other requirements apply. For example, special rules apply if a child is an eligible child of more than one person. Please see 【42†IRS Publication 501†www.irs.gov】 for additional information.
+L99: 
+L100: ## Credit amounts
+L101: 
+L102: The amount of the allowable credit differs by tax year.
+L103: ### Tax years 2022 and 2023
+L104: 
+L105: For tax years 2022 and 2023, the credit is based on the federal child tax credit a taxpayer claimed or could have claimed if the child had had a Social Security Number. For additional information about credit calculations for these tax years, please see:
+L106: 
+L107:   * 【43†2022 form DR 0104CN, Colorado Child Tax Credit】
+L108:   * 【44†2023 form DR 0104CN, Colorado Child Tax Credit】
+L109: #### Tax years 2024 and later
+L110: 
+L111: For tax years 2024 and later, the credit is a fixed amount for each eligible child based on the taxpayer’s filing status and adjusted gross income. Any taxpayer whose federal filing status is single, head of household, or married filing separately is considered a single filer for the purpose of the credit. Adjusted gross income thresholds for tax year 2026 appear in the following tables. For information about the income thresholds for tax years 2024 and 2025, please see:
+L112:   * 【45†2024 form DR 0104CN, Colorado Child Tax Credit】
+L113:   * 【46†2025 form DR 0104CN, Colorado Child Tax Credit】
+L114: 
+L115: Credit Amounts for Single Filers for Tax Year 2026
+L116: Adjusted Gross Income  | Credit Amount for Each Child
+L117: --- | ---
+L118: $27,000 or less  | $1,200
+L119: $27,001 to $52,000  | $600
+L120: $52,001 to $79,000  | $200
+L121: Credit Amounts for Joint Filers for Tax Year 2026
+L122: Adjusted Gross Income  | Credit Amount for Each Child
+L123: --- | ---
+L124: $37,000 or less  | $1,200
+L125: $37,001 to $62,000  | $600
+L126: $62,001 to $89,000  | $200
+L127: ### Part-year residents
+L128: 
+L129: The credit for part-year residents is apportioned using the percentage on line 34 of their Colorado Form 104PN or 100%, whichever is less.
+L130: ## Claiming the credit
+L131: 
+L132: Taxpayers must file each of the following forms to claim the credit:
+L133: 
+L134:   1. 【47†Colorado Individual Income Tax Return (DR 0104);】
+L135:   2. 【48†Individual Credit Schedule (Form 104CR); and】
+L136:   3. 【49†Child Tax Credit (DR 0104CN).】
+L137: 
+L138: If the amount of the credit exceeds the taxpayer’s Colorado income tax liability, the excess credit will be refunded to the taxpayer.
+L139: ## Additional resources
+L140: 
+L141: The following is a list of statutes, regulations, forms and guidance pertaining to the child tax credit. This list is not, and is not intended to be, an exhaustive list of authorities that govern the tax treatment of every situation. Individuals and businesses with specific questions should consult their tax advisors.
+L142: 
+L143: ### Statutes and regulations
+L144: 
+L145:   * § 39-22-129. Child tax credit.
+L146:   * Rule 39-22-129. Child Tax Credit.
+L147: ### Forms and guidance
+L148: 
+L149:   * 【50†Tax.Colorado.gov】
+L150:   * 【41†Colorado Individual Income Tax Guide】
+L151:   * 【51†Income Tax Topics: Child and Dependent Care Expenses Credit】
+L152:   * 【52†Income Tax Topics: Low-Income Child Care Credit】
+L153:   * 【40†Income Tax Topics: Family Affordability Tax Credit】
+L154:   * 【42†IRS Publication 501†www.irs.gov】
+L155:   * 【47†Colorado Individual Income Tax Return (DR 0104)】
+L156:   * 【48†Individual Credit Schedule (Form 0104CR)】
+L157:   * 【49†Child Tax Credit (DR 0104CN)】

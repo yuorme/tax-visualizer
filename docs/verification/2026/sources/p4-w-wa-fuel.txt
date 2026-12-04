@@ -1,0 +1,116 @@
+Title: Motor Vehicle Fuel Tax
+URL: https://dor.wa.gov/about/statistics-reports/tax-manuals/tax-reference-manual/motor-vehicle-fuel-tax
+Fetched: 2026-12-02
+SHA-256 of the original: 56b6f6038517282a1a7dec1f0e9907f74b476eaa784baa400c2fd0f1a51f3eca
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- About
+- Statistics & Reports
+- Tax Manuals
+- Tax Reference Manual
+- Motor Vehicle Fuel Tax
+
+# Motor Vehicle Fuel Tax
+
+Applicable RCW(s): Chapter 82.38
+
+Levied By: State
+
+Administered By: Department of Licensing
+
+## Tax Base
+
+Fuel suppliers, distributors, refiners, and blenders pay tax on each gallon of fuel imported, produced, or delivered from a terminal rack in Washington.
+
+Fuel includes motor vehicle fuel and special fuel:
+
+- Motor vehicle fuel (MVF) is gasoline and other inflammable gases or liquids used to propel motor vehicles or boats.
+- Special fuel is all combustible gases and liquids used to propel motor vehicles, such as diesel, biodiesel, natural gas, propane, and butane.
+
+## Tax Rate
+
+Through June 30, 2027:
+
+- 56.5 cents per gallon for motor vehicle fuel.
+- 59.5 cents per gallon for special fuel.
+
+Through June 30, 2028:
+
+- 57.6 cents per gallon for motor vehicle fuel.
+- 63.6 cents per gallon for special fuel.
+
+In lieu of the per-gallon tax, natural gas and propane-powered vehicle owners pay an annual license fee based on gross vehicle weight. The fee is calculated by multiplying the appropriate annual fee below by the special fuel tax rate and dividing by 12 cents.
+
+Vehicle Tonnage (Gross Vehicle Weight) | Annual Fee
+0 – 6,000 | $45
+6,001 - 10,000 | $45
+10,001 – 18,000 | $80
+18,001 – 28,000 | $110
+28,001 – 36,000 | $150
+36,001 and above | $250
+
+Federal motor vehicle tax rates also apply:
+
+- 18.4 cents per gallon for gasoline.
+- 18.3 cents per gasoline gallon equivalent for compressed natural gas and propane.
+- 24.4 cents per gallon for diesel and biodiesel.
+- 24.3 cents per diesel gallon equivalent for liquified natural gas.
+
+## Ten-Year Summary of Tax Collections
+
+Fiscal Year | Collections ($000) | YoY % Change | % of All State Taxes
+2025 | $1,516,420 | -0.8% | 4.2%
+2024 | $1,528,378 | -2.1% | 4.4%
+2023 | $1,560,589 | -2.4% | 4.4%
+2022 | $1,598,404 | 5.7% | 4.8%
+2021 | $1,512,759 | -3.2% | 5.0%
+2020 | $1,562,300 | -7.4% | 5.8%
+2019 | $1,686,401 | -1.6% | 6.6%
+2018 | $1,713,092 | -5.3% | 7.2%
+2017 | $1,809,856 | 26.1% | 8.2%
+2016 | $1,435,191 | 16.9% | 7.0%
+
+Source: Washington State Department of Licensing
+
+## Distribution of Receipts
+
+The Motor Vehicle Fund receives the MVF license fee.
+
+The MVF per-gallon rates are distributed as follows (rates effective through June 30, 2027):
+
+Account or Fund | MVF Distribution | Special Fuel Distribution
+Motor Vehicle Fund | 28.7166% | 32.0582%
+Connecting Washington Account | 21.4801% | 20.3973%
+Transportation Partnership Account | 14.2900% | 13.5696%
+Nickel Account | 9.0253% | 8.5703%
+Transportation Improvement Account | 5.4941% | 5.2171%
+Special Category C Account | 1.3538% | 1.2856%
+Rural Arterial Trust Account | 1.0530% | 0.9999%
+County Arterial Preservation Account | 0.8123% | 0.7713%
+Puget Sound Ferry Capital Construction Account | 0.9850% | 0.9354%
+Puget Sound Ferry Operations Account | 0.9666% | 0.9179%
+Cities | 9.6828% | 9.3207%
+Counties | 6.1404% | 5.9568%
+
+The Washington Joint Transportation Committee's Transportation Resource Manual provides detailed information on how this tax is used.
+
+## History of the Motor Vehicle Fuel Tax
+
+Year | Event Description
+2025 | Increased the MVF tax rate by 6 cents per gallon, effective July 1, 2025. Increased the special fuel tax rate by 9 cents per gallon effective July 1, 2025, and again by 3 cents per gallon effective July 1, 2027. Beginning July 1, 2026, the MVF and special fuel tax rates increase by 2% annually. The Motor Vehicle Fund receives the revenue from these increases, except that unincorporated cities and counties each receive 2.5%.
+2015 | Increased the state tax rate by 7 cents per gallon in fiscal year 2016 and by an additional 4.9 cents per gallon in fiscal year 2017 with the Connecting Washington Transportation Act.
+2013 | Merged Chapter 82.36 RCW with Chapter 82.38 RCW effective July 1, 2016.
+2005 | Created and adopted the Transportation Partnership Act, which resulted in a phased-in 7-cent per gallon state motor vehicle and special fuel tax increase.
+2003 | Created the Nickel Transportation Account, funded by a 5-cent increase in the state motor vehicle and special fuel tax rates. Each county in a regional transportation investment district may levy a local fuel tax equal to up to 10% of the state rate. Responsibility for administration moved from the Department of Licensing to the Department of Revenue.
+1998 | The reporting of MVF tax shifted from the distributor to the fuel owner when delivered from a refinery or terminal facility into Washington.
+1991 | Allowed border jurisdiction areas to create an MVF tax of up to 1 cent per gallon.
+1990 | Allowed county fuel taxes.
+1983 | Ended the fluctuating fuel tax rate.
+1978 | Created a fluctuating fuel tax rate calculated using the average price of fuel and highway budgetary needs
+1971 | Created the special fuel tax with a rate of 9 cents per gallon.
+1944 | Voters approved the 18th Amendment to the state constitution, requiring the use of fuel tax revenues for highway purposes.
+1941 | Created a separate fuel “use” tax of 5 cents per gallon for diesel fuel.
+1933 | Created refunds for off-highway vehicle use.
+1921 | Created the motor vehicle fuel tax.

@@ -1,0 +1,1012 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-CO",
+  "sources": {
+    "p4-w-population-west": {
+      "label": "population-west",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-co-places": {
+      "label": "co-places",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_8.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-co-local-boulder": {
+      "label": "Boulder 2015 occupational privilege tax inventory",
+      "publisher": "City of Boulder",
+      "url": "https://documents.bouldercolorado.gov/WebLink/edoc/129158/2B%20%20Occupational%20Privilege%20Tax%20%28OPT%29%20aka%20Head%20Tax.pdf?dbid=0&repo=LF8PROD2",
+      "vintage": "2015",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-co-aurora-repeal": {
+      "label": "Official publisher selection co-aurora-repeal",
+      "publisher": "City of Aurora",
+      "url": "https://www.auroragov.org/cms/One.aspx?pageId=16562746&portalId=16242704",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-co-denver-2026": {
+      "label": "City and County of Denver Mayor’s 2026 Budget",
+      "publisher": "City and County of Denver",
+      "url": "https://denvergov.org/files/assets/public/v/4/finance/documents/budget/2026/final-2026-budget-book.pdf",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-co-glendale": {
+      "label": "Official Colorado publication co-glendale",
+      "publisher": "City of Glendale",
+      "url": "https://www.glendale.co.us/355/Occupational-Privilege-Tax",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-co-greenwood": {
+      "label": "Official Colorado publication co-greenwood",
+      "publisher": "City of Greenwood Village",
+      "url": "https://www.greenwoodvillage.com/1220/Occupational-Privilege-Tax-OPT",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-co-sheridan": {
+      "label": "Occupational Privilege Tax",
+      "publisher": "City of Sheridan",
+      "url": "https://ci.sheridan.co.us/288/Occupational-Privilege-Tax",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-w-population-west",
+      "path": "../../../../docs/verification/2026/sources/p4-w-population-west.txt",
+      "sha256": "1d740bdac79d24cc975d54acaacc30c0d0ed22c9f53088795d6996ea2b86a855"
+    },
+    {
+      "source": "p4-w-co-places",
+      "path": "../../../../docs/verification/2026/sources/p4-w-co-places.txt",
+      "sha256": "35e724782709a3225354ae492344b21f292cb61405f97b5683cc617519c5e9bf"
+    },
+    {
+      "source": "p4-w-co-local-boulder",
+      "path": "../../../../docs/verification/2026/sources/p4-w-co-local-boulder.txt",
+      "sha256": "590c657ed31f397c19eb18ed37963c965b8b551fecd008ab206d059c099981bf"
+    },
+    {
+      "source": "p4-w-co-aurora-repeal",
+      "path": "../../../../docs/verification/2026/sources/p4-w-co-aurora-repeal.txt",
+      "sha256": "e0f46f8483b6f7d4c06246585e9273ee9ac0f1f5169f65e3c65783535e2a20db"
+    },
+    {
+      "source": "p4-w-co-denver-2026",
+      "path": "../../../../docs/verification/2026/sources/p4-w-co-denver-2026.txt",
+      "sha256": "7420978273e5afa471cdd834cc98938712709be04abfa404b891fb837824f671"
+    },
+    {
+      "source": "p4-w-co-glendale",
+      "path": "../../../../docs/verification/2026/sources/p4-w-co-glendale.txt",
+      "sha256": "6ea8678f98fc95c82ff940ea02a6c3367b1935f5c4d382ab5d7c1a8c4e7f24eb"
+    },
+    {
+      "source": "p4-w-co-greenwood",
+      "path": "../../../../docs/verification/2026/sources/p4-w-co-greenwood.txt",
+      "sha256": "ac9fbd7a60dde990777689e6bc607e89b7f7157956ec4177b13357c8d47e6c3e"
+    },
+    {
+      "source": "p4-w-co-sheridan",
+      "path": "../../../../docs/verification/2026/sources/p4-w-co-sheridan.txt",
+      "sha256": "f093bdcbcd52f118fc729834e0167e112180e4e9681dca399cc4be917f9e6a83"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-w-co-local-boulder"
+  },
+  "populationSource": "p4-w-population-west",
+  "statePopulation": 6012561,
+  "counties": [
+    {
+      "id": "county-001",
+      "residents": 554668,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-001",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-003",
+      "residents": 16688,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-003",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-005",
+      "residents": 673820,
+      "places": [
+        {
+          "id": "glendale",
+          "source": "p4-w-co-places",
+          "residents": 4475,
+          "areaIds": ["glendale"]
+        },
+        {
+          "id": "greenwood",
+          "source": "p4-w-co-places",
+          "residents": 15323,
+          "areaIds": ["greenwood"]
+        },
+        {
+          "id": "sheridan",
+          "source": "p4-w-co-places",
+          "residents": 5972,
+          "areaIds": ["sheridan"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "glendale",
+          "levyKeys": ["glendale"]
+        },
+        {
+          "id": "greenwood",
+          "levyKeys": ["greenwood"]
+        },
+        {
+          "id": "sheridan",
+          "levyKeys": ["sheridan"]
+        },
+        {
+          "id": "untaxed-005",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-007",
+      "residents": 14306,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-007",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-009",
+      "residents": 3347,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-009",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-011",
+      "residents": 5716,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-011",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-013",
+      "residents": 328560,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-013",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-014",
+      "residents": 79174,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-014",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-015",
+      "residents": 20831,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-015",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-017",
+      "residents": 1713,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-017",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-019",
+      "residents": 8994,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-019",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-021",
+      "residents": 7529,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-021",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-023",
+      "residents": 3679,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-023",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-025",
+      "residents": 5677,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-025",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-027",
+      "residents": 5590,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-027",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-029",
+      "residents": 32178,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-029",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-031",
+      "residents": 740613,
+      "places": [
+        {
+          "id": "denver",
+          "source": "p4-w-co-places",
+          "residents": 740613,
+          "areaIds": ["denver"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "denver",
+          "levyKeys": ["denver"]
+        },
+        {
+          "id": "untaxed-031",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-033",
+      "residents": 2466,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-033",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-035",
+      "residents": 399396,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-035",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-037",
+      "residents": 54291,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-037",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-039",
+      "residents": 30534,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-039",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-041",
+      "residents": 757040,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-041",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-043",
+      "residents": 50039,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-043",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-045",
+      "residents": 63474,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-045",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-047",
+      "residents": 6073,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-047",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-049",
+      "residents": 16496,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-049",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-051",
+      "residents": 17439,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-051",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-053",
+      "residents": 753,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-053",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-055",
+      "residents": 7011,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-055",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-057",
+      "residents": 1211,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-057",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-059",
+      "residents": 580451,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-059",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-061",
+      "residents": 1412,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-061",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-063",
+      "residents": 7069,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-063",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-065",
+      "residents": 7552,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-065",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-067",
+      "residents": 56898,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-067",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-069",
+      "residents": 377292,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-069",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-071",
+      "residents": 14391,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-071",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-073",
+      "residents": 5645,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-073",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-075",
+      "residents": 20654,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-075",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-077",
+      "residents": 162845,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-077",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-079",
+      "residents": 910,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-079",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-081",
+      "residents": 13122,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-081",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-083",
+      "residents": 26678,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-083",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-085",
+      "residents": 44591,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-085",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-087",
+      "residents": 30306,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-087",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-089",
+      "residents": 17683,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-089",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-091",
+      "residents": 5265,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-091",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-093",
+      "residents": 18314,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-093",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-095",
+      "residents": 4420,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-095",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-097",
+      "residents": 16625,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-097",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-099",
+      "residents": 11884,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-099",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-101",
+      "residents": 169277,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-101",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-103",
+      "residents": 6683,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-103",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-105",
+      "residents": 11087,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-105",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-107",
+      "residents": 25329,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-107",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-109",
+      "residents": 6732,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-109",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-111",
+      "residents": 813,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-111",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-113",
+      "residents": 7753,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-113",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-115",
+      "residents": 2247,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-115",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-117",
+      "residents": 31517,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-117",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-119",
+      "residents": 24756,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-119",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-121",
+      "residents": 4732,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-121",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-123",
+      "residents": 378426,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-123",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    },
+    {
+      "id": "county-125",
+      "residents": 9896,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-125",
+          "levyKeys": [],
+          "noLevySource": "p4-w-co-local-boulder"
+        }
+      ]
+    }
+  ],
+  "levies": [
+    {
+      "key": "denver",
+      "id": "denver",
+      "component": "city",
+      "source": "p4-w-co-denver-2026",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "per-worker",
+        "definition": "Employee monthly occupational levy 5.75 USD; monthly wages threshold 500 USD. Assume 12 evenly paid months and no exemption; 6250/month benchmark qualifies. Employer share excluded."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 69,
+        "derivation": "12 qualifying months × 5.75 = 69 USD employee annual levy; no employer matching amount."
+      }
+    },
+    {
+      "key": "glendale",
+      "id": "glendale",
+      "component": "city",
+      "source": "p4-w-co-glendale",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "per-worker",
+        "definition": "Employee monthly occupational levy 5 USD; monthly wages threshold 750 USD. Assume 12 evenly paid months and no exemption; 6250/month benchmark qualifies. Employer share excluded."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 60,
+        "derivation": "12 qualifying months × 5 = 60 USD employee annual levy; no employer matching amount."
+      }
+    },
+    {
+      "key": "greenwood",
+      "id": "greenwood",
+      "component": "city",
+      "source": "p4-w-co-greenwood",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "per-worker",
+        "definition": "Employee monthly occupational levy 2 USD; monthly wages threshold 250 USD. Assume 12 evenly paid months and no exemption; 6250/month benchmark qualifies. Employer share excluded."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 24,
+        "derivation": "12 qualifying months × 2 = 24 USD employee annual levy; no employer matching amount."
+      }
+    },
+    {
+      "key": "sheridan",
+      "id": "sheridan",
+      "component": "city",
+      "source": "p4-w-co-sheridan",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "per-worker",
+        "definition": "Employee monthly occupational levy 3 USD; monthly wages threshold 0 USD. Assume 12 evenly paid months and no exemption; 6250/month benchmark qualifies. Employer share excluded."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 36,
+        "derivation": "12 qualifying months × 3 = 36 USD employee annual levy; no employer matching amount."
+      }
+    }
+  ]
+}

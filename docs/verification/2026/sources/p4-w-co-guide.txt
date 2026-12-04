@@ -1,0 +1,352 @@
+Title: Colorado Department of Revenue co-guide
+URL: https://tax.colorado.gov/individual-income-tax-guide
+Fetched: 2026-12-02
+Extraction: official publisher text retrieved through the web tool. Direct fetch-source requests returned HTTP 403. The following is the exact tool response, not an original-response hash claim. Packet SHA-256 pins the saved extract bytes.
+
+Individual Income Tax Guide | Department of Revenue - Taxation (https://tax.colorado.gov/individual-income-tax-guide)
+citeturn16view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://tax.colorado.gov/individual-income-tax-guide","lineno":null}); Total lines: 883
+L0: 【0†Skip to main content】 【1†iframe†www.googletagmanager.com】
+L1: 
+L2: 【2†Image】 【3†Image】
+L3: 
+L4: Search [Input] 【2†Image: Search】
+L5: 
+L6: [Button: Menu]
+L7: 
+L8: Languages
+L9: 
+L10:   * 【4†English】
+L11:   * 【4†Español (Spanish)】
+L12:   * 【4†አማርኛ (Amharic)】
+L13:   * 【4†العربية (Arabic)】
+L14:   * 【4†简体中文 (Chinese, Simplified)】
+L15:   * 【4†Français (French)】
+L16:   * 【4†Deutsch (German)】
+L17:   * 【4†한국어 (Korean)】
+L18:   * 【4†Русский (Russian)】
+L19:   * 【4†Tagalog (Tagalog)】
+L20:   * 【4†Tiếng Việt (Vietnamese)】
+L21: 
+L22: 【5†Image: Close main menu】
+L23:   * Individuals
+L24:     * 【6†All resources for individuals】
+L25:     * 【7†Where's my refund?】
+L26:     * 【8†TABOR】
+L27:     * 【9†File income taxes】
+L28:     * 【10†Payments】
+L29:     * 【11†I got a letter in the mail】
+L30:     * 【12†Credits & Rebates】
+L31:     * 【13†Estates & Trusts】
+L32:     * 【14†Severance Tax】
+L33:     * 【15†Consumer Use Tax】
+L34:     * 【16†Charities & Nonprofits】
+L35:     * 【17†Tax Fraud Prevention】
+L36:   * Businesses
+L37:     * 【18†Businesses】
+L38:     * 【19†Start a business in Colorado】
+L39:     * 【20†Sales & Use Tax】
+L40:     * 【21†Business Income Tax】
+L41:     * 【22†Withholding Tax】
+L42:     * 【23†Excise Taxes】
+L43:     * 【16†Charities & Nonprofits】
+L44:     * 【24†SALT Parity】
+L45:     * 【11†I got a letter in the mail】
+L46:     * 【19†New Business】
+L47:   * Learning & Guidance
+L48:     * 【25†All Training Materials】
+L49:     * 【26†Individual income tax help】
+L50:     * 【27†Online services assistance】
+L51:     * 【28†Sales & Use tax questions】
+L52:     * 【29†Employee wage withholding guidance】
+L53:     * 【30†Special event sales tax information】
+L54:     * 【31†Resources for tax professionals】
+L55:     * 【32†Tax Guidance Publications】
+L56:     * 【33†Tax Help Videos】
+L57:     * 【34†Tax Tips】
+L58:     * 【35†Webinars】
+L59:   * 【36†Forms】
+L60:   * 【37†Tax Newsroom】
+L61:   * 【38†Contact Us】
+L62: # Individual Income Tax Guide
+L63: 
+L64: 【39†Download the Individual Income Tax Guide】
+L65: 
+L66: Colorado imposes a tax on the income of every Colorado resident individual. Colorado income tax also applies to the Colorado-source income of any nonresident individual. In the case of an individual who is a Colorado resident for only part of the year, Colorado tax is imposed both on the income recognized while the individual was a Colorado resident, as well as any income derived from Colorado sources.
+L67: In general, each Colorado resident, part-year resident, or nonresident with income from Colorado sources is required to file a Colorado return if they are required to file a federal income tax return or they incur a Colorado tax liability. If an individual is not required to file a federal income tax return, they generally are not required to file a Colorado income tax return.
+L68: Colorado income tax is based generally on federal taxable income, although various modifications and adjustments are made in the calculation of Colorado income tax. Colorado law requires certain additions, and permits certain subtractions, in the calculation of Colorado taxable income.
+L69: Colorado allows a variety of income tax credits that may be applied against an individual’s income tax liability. Additionally, many Colorado income tax credits are refundable, to the extent they exceed the tax otherwise due. Information about refundable and nonrefundable credits is available online at 【40†Income Tax Credits】.
+L70: Individuals are generally required to remit Colorado income tax as they receive income throughout the year. If the individual earns wage income as an employee, their employer will generally withhold Colorado income tax from their wages. If an individual receives income from other sources, they may be required to remit quarterly estimated tax payments in anticipation of the Colorado income tax they will owe.
+L71: A refund is allowed for any overpayment of an individual’s tax resulting from either wage withholding or estimated tax payments.
+L72: This publication is designed to provide taxpayers with general guidance regarding Colorado individual income tax, including the calculation of the tax, filing of returns, and other related requirements. Nothing in this publication modifies or is intended to modify the requirements of Colorado’s statutes and regulations. Taxpayers are encouraged to consult their tax advisors for guidance regarding specific situations.
+L73: 
+L74: [Button: Expand all ]
+L75: ## Part 1: Colorado Residency
+L76: 
+L77: ## Part 1: Colorado Residency
+L78: 
+L79: An individual is subject to Colorado income tax for a given tax year if that individual is either:
+L80: 
+L81:   * a Colorado resident for all or part of the tax year; or
+L82:   * a nonresident who realizes income from sources in Colorado.
+L83: 
+L84: This Part 1 describes rules that determine whether an individual is a full-year resident, a part-year resident, or a nonresident for Colorado income tax purposes.
+L85: ### Colorado residency
+L86: The entirety of a resident individual’s income is subject to Colorado income tax, regardless of whether the income was derived from sources inside or outside of Colorado. For information about the credit Colorado residents can claim for income derived from sources in, and taxed by, another state, please see Department publication Income Tax Topics: Credit for Tax Paid to Another State, available online at 【41†Individual Income Tax Guidance Publications】.
+L87: In general, an individual is a Colorado resident if either:
+L88:   * the individual is domiciled in Colorado; or
+L89:   * the individual maintains a permanent place of abode in Colorado and spends, in aggregate, more than six months of the tax year in Colorado.
+L90: 
+L91: The following sections provide further guidance for determining whether a person is a Colorado resident. For questions regarding residency not addressed in this publication, please see Department Rule 39-22-103(8)(a) in 【42†1 CCR 201 2†www.sos.state.co.us】.
+L92: ### Military servicemembers
+L93: 
+L94: Specific state and federal laws apply in determining the residency of military servicemembers. For additional information, please see Department publication 【43†Income Tax Topics: Military Servicemembers】.
+L95: ### Domicile
+L96: 
+L97: In general, a person’s domicile is the place they consider their home. It is the permanent place of abode to which a person intends to return, whenever they are away. A person’s permanent place of abode may include, but is not limited to, a house, condominium, apartment, room in a house, or mobile home.
+L98: Various factors may be considered in determining domicile and a person’s domicile is demonstrated by objective evidence. No one factor is determinative and not all factors may be relevant or equally weighted. Evidence of domicile may include:
+L99:   * state tax return filed as a resident of that state;
+L100:   * driver’s license;
+L101:   * motor vehicle registration;
+L102:   * voter registration;
+L103:   * residency of spouse and dependents;
+L104:   * ownership and occupation of real property; and
+L105:   * residency status for the purpose of college tuition.
+L106: Once a person’s domicile is established in a state, it will continue to be the person’s domicile until the person establishes domicile in another state. A person who is domiciled in a state remains a domiciliary of that state even if the person temporarily resides outside that state.
+L107: ##### College students
+L108: 
+L109: A student who moves to another state to attend college, but who does not intend to remain in that state after graduation, has not changed domicile. Moreover, a student who is being supported by a parent or parents does not establish a domicile separate from the parent(s) simply by attending school in another state, regardless of whether the student takes such steps as acquiring a driver's license or registering to vote in the state in which he or she attends school.
+L110: #### Statutory residents
+L111: 
+L112: A person who is not domiciled in Colorado is nonetheless a Colorado resident for income tax purposes if that person both maintains a permanent place of abode in Colorado and spends, in aggregate, more than six months of the tax year in Colorado.
+L113: A person who changes domicile by moving into or out of Colorado during the tax year generally is not considered a statutory resident under these rules, even if that person spends more than six months living in Colorado. Instead, the person is considered a part-year resident for that part of the year during which they were domiciled in Colorado. Please see the following section regarding part-year residents for additional information.
+L114: ### Part-year residents
+L115: 
+L116: In general, a part-year Colorado resident is anyone who is either:
+L117: 
+L118:   * domiciled in Colorado at the beginning of the tax year, but then abandons their Colorado domicile during the tax year; or
+L119:   * domiciled outside of Colorado at the beginning of the tax year but then moves to Colorado during the tax year and establishes domicile in the state.
+L120: At any given time, a person has only one domicile. A part-year resident is a Colorado resident for that part of the year during which they are domiciled in Colorado and a non-resident for that part of the year during which they are domiciled outside of Colorado.
+L121: All of the income realized by a taxpayer when they are domiciled in Colorado is subject to Colorado taxation. Additionally, any income they realize while they are not domiciled in Colorado is subject to Colorado taxation if it is derived from Colorado sources. For additional information, please see Department publication 【44†Income Tax Topics: Part-Year Residents & Nonresidents】.
+L122: ### Nonresidents
+L123: 
+L124: Anyone who is not a Colorado resident at any time during the tax year is a nonresident. A nonresident is subject to Colorado taxation and may incur a Colorado income tax liability if they realize any income from Colorado sources during the tax year. For additional information, please see Department publication 【44†Income Tax Topics: Part-Year Residents & Nonresidents】.
+L125: ### Additional resources
+L126: 
+L127: The following is a list of statutes, regulations, forms, and guidance pertaining to Colorado residency and the imposition of Colorado income tax on individuals. This list is not, and is not intended to be, an exhaustive list of authorities that govern the tax treatment of every situation. Taxpayers with specific questions should consult their tax advisors.
+L128: #### Statutes and regulations
+L129: 
+L130:   * § 39-22-103, C.R.S. Definitions.
+L131:   * § 39-22-104, C.R.S. Income tax imposed on individuals.
+L132:   * § 39-22-601, C.R.S. Returns.
+L133:   * Rule 39-22-103(8)(a). Resident Individual.
+L134: 
+L135: #### Forms and guidance
+L136: 
+L137:   * 【41†Individual Income Tax Guidance Publications】
+L138:   * Income Tax Topics: Credit for Tax Paid to Another State
+L139:   * 【44†Income Tax Topics: Part-Year Residents & Nonresidents】
+L140:   * 【43†Income Tax Topics: Military Servicemembers】
+L141: 
+L142: ## Part 2: Calculating Colorado Tax
+L143: ## Part 2: Calculating Colorado Income Tax
+L144: In general, Colorado imposes an income tax on the modified federal taxable income of each individual, whether they are a Colorado resident, a nonresident, or a part-year resident. In the case of part-year residents and nonresidents, the tax is apportioned as described in Department publication 【44†Income Tax Topics: Part-Year Residents & Nonresidents】.
+L145: This Part 2 provides information regarding the calculation of Colorado taxable income (also known as modified federal taxable income), the Colorado income tax rate, and alternative minimum tax.
+L146: ### Colorado taxable income
+L147: 
+L148: For the calculation of Colorado income tax, an individual’s federal taxable income must be modified as required by Colorado law. Most individuals must prepare IRS Form 1040 or IRS Form 1040-SR to determine their federal taxable income. Additional federal forms, such as IRS Schedule 1 and IRS Schedule A, may also be required to compute an individual’s federal taxable income.
+L149: Modifications to federal taxable income required by Colorado law include both additions and subtractions. Part 3 of this publication discusses required additions to taxable income. Allowable subtractions are described in Part 4.
+L150: ### Colorado income tax rate
+L151: 
+L152: Colorado income tax is calculated as a percentage of Colorado taxable income. The Colorado income tax rate varies by tax year. The tax rates for recent tax years are shown below.
+L153: 
+L154: 
+L155: 
+L156: Colorado Income Tax Rates
+L157: Tax Year  | Tax Rate
+L158: --- | ---
+L159: 2019  | 4.5%
+L160: 2020  | 4.55%
+L161: 2021  | 4.5%
+L162: 2022  | 4.4%
+L163: 2023  | 4.4%
+L164: 2024  | 4.25%
+L165: 2025  | 4.4%
+L166: For individuals with Colorado taxable incomes of less than $50,000, the Department publishes tax tables which approximate the individual’s Colorado tax determined at the applicable prescribed rate.
+L167: ###
+L168: Alternative minimum tax (AMT)
+L169: 
+L170: Colorado law establishes an alternative minimum tax (AMT) for individuals. Colorado AMT is based largely on federal alternative minimum taxable income, making it likely that a taxpayer who owes federal AMT will also owe Colorado AMT. The Colorado AMT is in addition to the normal Colorado income tax a taxpayer owes and is equal to the amount by which the tentative minimum tax exceeds the normal tax.
+L171: #### Calculating Colorado AMT
+L172: 
+L173: Colorado AMT is computed using the Colorado Alternative Minimum Tax Computation Schedule (DR 0104AMT). Individuals must first prepare IRS Form 6251 before completing Colorado form DR 0104AMT. In general, Colorado AMT is calculated in four steps:
+L174:   1. A taxpayer’s federal alternative minimum taxable income is first reduced by the applicable federal exemption (please see IRS Form 6251 for the exemption amount).
+L175:   2. The resulting amount is then modified by any applicable Colorado additions and subtractions (except for state income tax addback and the state income tax refund subtraction) in order to determine Colorado alternative minimum taxable income.
+L176:   3. Next, Colorado tentative minimum tax is calculated by multiplying Colorado alternative minimum taxable income by 3.47% and, in the case of part-year residents and nonresidents, apportioning the result as described in the instructions for form DR 0104AMT.
+L177:   4. Finally, Colorado alternative minimum tax is calculated by subtracting the taxpayer’s normal Colorado income tax from the taxpayer’s tentative Colorado minimum tax.
+L178:  If a taxpayer’s tentative Colorado minimum tax is less than their normal Colorado income tax, the taxpayer owes no Colorado AMT. See form DR 0104AMT for additional information regarding the calculation of AMT.
+L179: ### Additional resources
+L180: 
+L181: The following is a list of statutes, regulations, forms, and guidance pertaining to the calculation of Colorado individual income tax. This list is not, and is not intended to be, an exhaustive list of authorities that govern the tax treatment of every situation. Taxpayers with specific questions should consult their tax advisors.
+L182: #### Statutes and regulations
+L183: 
+L184:   * § 39-22-103, C.R.S. Definitions – construction of terms.
+L185:   * § 39-22-104, C.R.S. Income tax imposed on individuals.
+L186:   * § 39-22-105, C.R.S. Alternative minimum tax.
+L187:   * § 39-22-627, C.R.S. Temporary adjustment of rate of income tax – refund of excess state revenues – authority of executive director.
+L188: #### Forms and guidance
+L189: 
+L190:   * 【9†Individual Income Tax】
+L191:   * 【45†Income Tax Forms for Individuals】
+L192:   * 【46†Colorado Individual Income Tax Return】 (DR 0104)
+L193:   * 【47†Colorado Minimum Tax Computation Schedule】 (DR 0104AMT)
+L194:   * 【44†Income Tax Topics: Part-Year Residents & Nonresidents】
+L195:   * 【48†IRS Topic No. 556 Alternative Minimum Tax†www.irs.gov】
+L196:   * 【49†IRS Form 6251, Alternative Minimum Tax - Individuals†www.irs.gov】
+L197: 
+L198: ## Part 3: Additions to Taxable Income
+L199: ## Part 3: Additions to Taxable Income
+L200: 
+L201: Colorado income tax is based on federal taxable income. However, Colorado law provides for a number of modifications to federal taxable income that apply in the calculation of Colorado tax. Additions are generally required for one of three reasons:
+L202:   1. To impose Colorado income tax on certain types of income that are exempt from federal taxation;
+L203:   2. To eliminate or reduce a deduction that is allowed under federal law, but not under state law (referred to as an “addback” of the amount deducted); or
+L204:   3. To recapture a previously claimed subtraction.
+L205: 
+L206: This Part 3 provides information regarding the additions to federal taxable income that are required under Colorado law.
+L207: ### Income exempt from federal tax
+L208: 
+L209: Certain income is exempt from federal income tax, but subject to Colorado income tax. Consequently, this income must be added to federal taxable income for Colorado income tax purposes.
+L210: #### Non-Colorado state and local bond interest
+L211: 
+L212: Interest on state and local bonds is generally exempt from federal income tax and therefore not included in federal taxable income. However, any state or local bond interest, other than interest from the State of Colorado or any political subdivision thereof, is subject to Colorado income tax and therefore must be added to federal taxable income. Political subdivisions include any city, county, or special district in Colorado.
+L213: The required addition does not include any amortization of the bond premium and is reduced by the amount of the deductions required by the Internal Revenue Code to be allocated to the interest income.
+L214: ### Addbacks of federal deductions
+L215: 
+L216: Colorado generally conforms to federal law and permits in the calculation of Colorado tax the same deductions that are allowed in calculating federal tax. However, Colorado law disallows or reduces certain federal deductions for the purpose of calculating Colorado tax. Individuals that claim any of the following deductions in the calculation of their federal taxable income must make the required addition in the calculation of their Colorado tax.
+L217: #### Deductions for state taxes paid
+L218: An individual who claims an itemized deduction on their federal income tax return for state income tax must add back on their Colorado returns the amount of state income tax deducted, subject to certain limitations. Individuals must add back the state income taxes they deduct, regardless of whether the state income taxes were paid to Colorado or to another state.
+L219: A state income tax addback is also required for any partner or shareholder in a partnership or S corporation that claims a federal deduction for state income taxes. For additional information, please see Department publication 【50†Income Tax Topics: State Income Tax Addback】.
+L220: #### Overtime compensation deduction addback
+L221: 
+L222: For tax years 2026 and later, an individual who claims a deduction for overtime compensation on their federal income tax return must add back the amount of the deduction on their Colorado return. The addback is required for the full amount of the federal deduction claimed on the taxpayer’s IRS Schedule 1-A (Form 1040).
+L223: 
+L224: No addback is required on the taxpayer’s Colorado return for any deduction claimed on their federal return for qualified tips.
+L225: #### Qualified business income deduction
+L226: 
+L227: An individual who claims a qualified business income (QBI) deduction on their federal income tax return may be required to add back on their Colorado returns the full amount of the deduction.
+L228: For tax years 2018 and later, an individual who is a partner or shareholder in a partnership or S corporation that makes a SALT Parity election for the tax year must add back any QBI deduction the individual is allowed on their federal return. The individual must add back the full amount of their QBI deduction and not only the amount of the QBI deduction attributable to the partnership or S corporation that makes the SALT Parity election.
+L229: For tax years 2018 through 2021, this addback may be made as part of the composite amended return filed by the partnership or S corporation making the election.
+L230: For tax years 2021 and later, the addback is required for single filers whose adjusted gross income (AGI) exceeds $500,000 and for joint filers whose AGI exceeds $1,000,000. The addback is not required for any taxpayer who files a Schedule F as an attachment to their federal income tax return for the tax year in which they claimed the qualified business income deduction.
+L231: #### Federal itemized or standard deductions
+L232: 
+L233: For tax years 2022 and later, an individual may be required to add back on their Colorado return a portion of their itemized deductions or standard deduction from their federal return.
+L234: ##### Tax year 2022
+L235: 
+L236: For tax year 2022 only, the addback is required for any single or joint filer whose adjusted gross income exceeds $400,000 and who claims itemized deductions on their federal return in excess of the limit shown in the following table.
+L237: 
+L238: 
+L239: Deduction Limit for Tax Year 2022
+L240: Filing Status  | Limit
+L241: --- | ---
+L242: Single  | $30,000
+L243: Joint  | $60,000
+L244: The required addback is the amount by which the itemized deductions the taxpayer claims on their federal return exceeds the applicable limit. The addback is not required for tax year 2022 for any taxpayer who claims the standard deduction on their federal return.
+L245: ##### Tax year 2023 and later
+L246: 
+L247: For tax year 2023 and later, the addback is required for any single or joint filer whose adjusted gross income exceeds $300,000 and who claims either itemized deductions or the standard deduction on their federal return in excess of the limit shown in the following table.
+L248: 
+L249: 
+L250: 
+L251: Deduction Limit for Tax Years 2023 and Later
+L252: Tax Years  | Single Filers  | Joint Filers
+L253: --- | --- | ---
+L254: 2023 – 2025  | $12,000  | $16,000
+L255: 2026 and later  | $1,000  | $2,000
+L256: The required addback is the amount by which the standard deduction or itemized deductions the taxpayer claims on their federal return exceeds the applicable limit. The addback is required for tax years 2023 and later regardless of whether the taxpayer claims itemized deductions or the standard deduction on their federal return.
+L257: #### Gross conservation easement deduction
+L258: Individuals may be able to claim both a federal charitable contribution deduction and a Colorado income tax credit for the donation of a gross conservation easement on property located in Colorado. If a taxpayer claims both a federal deduction and a Colorado credit for the same donation, the taxpayer must make an addition on their Colorado return in the amount of the federal deduction, subject to applicable limitations described below.
+L259: If the taxpayer carries part of the federal deduction forward to subsequent tax years, the addition is required for any year in which the taxpayer claims the deduction to reduce federal taxable income. The addition is required regardless of whether all or part of the credit is:
+L260:   * waitlisted by the Division of Conservation;
+L261:   * carried forward to a subsequent tax year; or
+L262:   * transferred to another taxpayer.
+L263: 
+L264: With respect to any single gross conservation easement donation, the aggregate addition required for all tax years in which federal deductions are claimed is limited to the contribution amount upon which the gross conservation easement credit claim is based.
+L265: #### Deductions for certain business expenses
+L266: Certain business expenses, discussed below, that are deductible in the calculation of federal taxable income must be added back in the calculation of Colorado income tax. These additions are required regardless of whether the individual claimed the deduction as the sole proprietor of the business on Schedule C of their federal return or if the deduction was taken in the calculation of their income from a partnership or S corporation in which they were a partner or shareholder.
+L267: A partner or shareholder must add back on their Colorado return their distributive or pro rata share of the deduction claimed by a partnership or S corporation.
+L268: ##### Unauthorized alien labor services
+L269: 
+L270: Individuals must make an addition on their Colorado income tax returns for any business expenses deducted in the calculation of federal taxable income for wages or remuneration paid to an unauthorized alien for the physical performance of services in Colorado. An individual is not required to make any addition if:
+L271:   * the business did not know of the unauthorized status of the worker at the time of hiring; or
+L272:   * the business is domiciled in Colorado and is exempt from compliance with federal employment verification procedures under federal law that makes the employment of unauthorized aliens unlawful.
+L273: Furthermore, the addition is not required if the worker:
+L274:   * was lawfully admitted to the United States for permanent residence;
+L275:   * was authorized to work in the United States by Chapter 12 of Title 8 of the U.S. Code or by the U.S. Attorney General;
+L276:   * was paid less than $600 in wages or remuneration for the year;
+L277:   * was hired by the business prior to December 31, 2006;
+L278:   * was not directly compensated or employed by the business; or
+L279:   * holds and presents to the business a valid license or identification card issued by the Colorado Department of Revenue.
+L280: ##### Clubs that restrict membership
+L281: 
+L282: Individuals must make an addition on their Colorado returns for any expenses deducted in the calculation of federal taxable income that were incurred with respect to expenditures made at, or payments made to, any club that both:
+L283:   * is licensed pursuant to section 44-3-418, C.R.S., to sell alcohol beverages by the drink only to members of the club and guests for consumption on the premises of the club; and
+L284:   * has a policy to restrict membership on the basis of sex, sexual orientation, gender identity, gender expression, marital status, race, creed, religion, color, ancestry, or national origin.
+L285: ##### Food and beverage expense deduction
+L286: For tax year 2022, individuals must make an addition on their Colorado returns for a portion of any business deduction claimed for food and beverage expenses. In general, the allowable federal deduction is limited to 50% of the expense. However, for tax years 2021 and 2022, section 274(n)(2)(D) of the Internal Revenue Code generally permits deduction of 100% of the expense for food and beverages provided by a restaurant.
+L287: The required addback is equal to the amount of the deduction claimed in excess of 50% of the expense.
+L288: ##### Business meals deduction
+L289: 
+L290: For tax years 2024 through 2030, individuals must make an addition on their Colorado returns for any business deduction claimed for business meals. The required addback is equal to the full amount of the deduction claimed pursuant to section 274(k) of the Internal Revenue Code.
+L291: #### Federal net operating loss (NOL) deduction
+L292: Individuals who have a federal net operating loss (NOL) may be able to carry the loss either forward or back and claim the loss as a deduction for a subsequent or prior tax year. In general, an individual is not required to make any further adjustment on their Colorado return for the NOL deduction claimed on their federal return. However, individuals may need to add back on their Colorado return some or all of the federal NOL deduction claimed if either it was sourced to another state.
+L293: ##### Non-Colorado NOL deductions
+L294: 
+L295: An individual must make an addition on their Colorado return for any deduction claimed on their federal return for an NOL that is not allocated to Colorado.
+L296: If an individual is a Colorado resident for the entire tax year in which the NOL was sustained, the entire NOL is allocated to Colorado.
+L297: If an individual is not a Colorado resident for any part of the tax year in which the NOL was sustained, the NOL is allocated to Colorado to the extent that it is derived from sources within Colorado. Guidance for determining the source of income and losses can be found in Department publication 【44†Income Tax Topics: Part-Year Residents & Nonresidents】.
+L298: If an individual is a Colorado resident for only part of the tax year in which the NOL was sustained, the loss is allocated to Colorado in two steps. First, the NOL is allocated to Colorado to the extent that it is derived from sources within Colorado. Then, any remaining part of the NOL that is not allocated to Colorado based on source is allocated to Colorado by multiplying it by a fraction.
+L299: The numerator of the fraction is number of days during the tax year that the taxpayer was a Colorado resident and the denominator is the total number of days in the tax year.
+L300: ### Recapture of prior subtractions
+L301: 
+L302: Various subtractions are allowed under Colorado law as outlined in Part 4 of this publication. However, under certain circumstances, taxpayers must recapture a previously claimed subtraction in a subsequent year. The required recapture must be reported as an addition to federal taxable income on the taxpayer’s Colorado income tax return.
+L303: #### CollegeInvest contributions
+L304: 
+L305: A subtraction is allowed to taxpayers who make a contribution to a 529 savings plan administered by CollegeInvest. If, in any subsequent tax year, there is a non-qualifying distribution, refund, or withdrawal, the account holder must make an addition on their Colorado return for the distribution, refund, or withdrawal. For additional information, please see Department publication 【51†Income Tax Topics: CollegeInvest Contribution Subtraction】.
+L306: #### ABLE contributions
+L307: For tax years 2023 through 2030, a subtraction is allowed to taxpayers who make a contribution to a qualified Achieving a Better Life Experience (ABLE) program administered by Colorado ABLE. If, in any subsequent tax year, there is a non-qualifying distribution, refund, or withdrawal, the account holder must make an addition on their Colorado return for the distribution, refund, or withdrawal.
+L308: For additional information, please see Department publication 【52†Income Tax Topics: ABLE Contribution Subtraction】.
+L309: #### Qualifying home savings accounts
+L310: For tax years 2024 through 2026, individuals may claim a subtraction for any employer contribution made to their qualifying home savings account and included in their federal taxable income. If the individual ends their employment with the employer or uses money from the account for something other than eligible expenses, the individual must add to their federal taxable income the full amount of any employer contributions the employee subtracted on their Colorado return for any prior year.
+L311: For additional information, please see Department publication Income Tax Topics: Employer Contributions to Home Savings Accounts, available online at 【41†Individual Income Tax Guidance Publications】.
+L312: ### Additional resources
+L313: 
+L314: The following is a list of statutes, regulations, forms, and guidance pertaining to required additions to taxable income. This list is not, and is not intended to be, an exhaustive list of authorities that govern the tax treatment of every situation. Taxpayers with specific questions should consult their tax advisors.
+L315: #### Statutes and regulations
+L316: 
+L317:   * § 39-22-104, C.R.S. Income tax imposed on individuals.
+L318:   * § 39-22-504, C.R.S. Net operating losses.
+L319:   * § 39-22-529, C.R.S. Business expense deduction – labor services – unauthorized alien – definitions.
+L320:   * Rule 39-22-104(3)(g). Gross conservation easement addition.
+L321: #### Forms and guidance
+L322: 
+L323:   * 【9†Individual Income Tax】
+L324:   * 【41†Individual Income Tax Guidance Publications】
+L325:   * 【52†Income Tax Topics: ABLE Contribution Subtraction】
+L326:   * 【51†Income Tax Topics: CollegeInvest Contribution Subtraction】
+L327:   * 【50†Income Tax Topics: State Income Tax Addback】
+L328:   * Income Tax Topics: Employer Contributions to Home Savings Accounts
+L329: 
+L330: ## Part 4: Subtractions from Taxable Income
+L331: ## Part 4: Subtractions from Taxable Income
+L332: Colorado income tax is based on federal taxable income. However, Colorado law provides for a number of modifications to federal taxable income that apply in the calculation of Colorado tax. Subtractions are generally allowed to either fully or partially exempt from state taxation an item of income that is subject to federal taxation or provide a state-level tax deduction for an expense or contribution that is not deductible in the calculation of federal income tax.
+L333:  This Part 4 provides information regarding the subtractions from federal taxable income that are allowed under Colorado law. Department publications referenced in Part 4 are available online at 【41†Individual Income Tax Guidance Publications】.
+L334: ### Income exempted from Colorado taxation
+L335: 
+L336: Various types of income are subject to federal income tax, and therefore included in federal taxable income, but fully or partially exempt from Colorado taxation. A subtraction is allowed for the following types of income, if included in a taxpayer’s federal taxable income, in order to fully or partially exempt this income from Colorado taxation.
+L337: ### Social security, pensions, and annuities
+L338: 
+L339: Depending on their age at the end of the tax year, taxpayers may be allowed to subtract some or all of the social security, pension, and annuity income included in their federal taxable income. For additional information, please see Department publication 【53†Income Tax Topics: Social Security, Pensions, and Annuities】.
+L340: #### Income from U.S. government obligations
+L341: A subtraction is allowed for certain types of income from U.S. government obligations to the extent such income is included in federal taxable income. The subtraction applies to interest income on obligations of the United States and its possessions, as well as any income from stocks or obligations of the United States government. No subtraction is allowed for any obligation or payment from the U.S.
+L342: government for services rendered or for income from instruments issued by private financial institutions and guaranteed by the U.S. government. For additional information, please see Department publication FYI Income 20: U.S. Government Interest, available online at 【41†Individual Income Tax Guidance Publications】.
+L343: #### State income tax refunds
+L344: A subtraction is allowed for the amount of any state income tax refunds, credits, or offsets reported on an individual’s federal return and included in their federal taxable income. An individual is generally required to report a state income tax refund on their federal return only if they claimed itemized deduction for the tax year in which the state income tax was paid.

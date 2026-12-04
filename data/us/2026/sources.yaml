@@ -1413,3 +1413,564 @@ p6cw-mt-homestead-2026:
   vintage: "2026"
   retrievedOn: 2026-12-03
   publicationStatus: final
+p4-w-co-sheridan:
+  label: Occupational Privilege Tax
+  publisher: City of Sheridan
+  url: https://ci.sheridan.co.us/288/Occupational-Privilege-Tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-bluebook:
+  label: 2026 Colorado State Ballot Information Booklet
+  publisher: Colorado Legislative Council
+  url: https://content.leg.colorado.gov/sites/default/files/2026-bluebook-english-accessible_1.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-tabor:
+  label: Schedule of TABOR Revenue Fiscal Year 2026
+  publisher: Colorado Office of the State Auditor
+  url: https://content.leg.colorado.gov/sites/default/files/documents/audits/2657p-schedule-of-tabor-revenue-fy26-accessible.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-denver-2026:
+  label: City and County of Denver Mayor’s 2026 Budget
+  publisher: City and County of Denver
+  url: https://denvergov.org/files/assets/public/v/4/finance/documents/budget/2026/final-2026-budget-book.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-places:
+  label: co-places
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_8.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-guide:
+  label: Colorado Department of Revenue co-guide
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/individual-income-tax-guide
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-child:
+  label: Colorado Department of Revenue co-child
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/income-tax-topics-child-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-eitc:
+  label: Colorado Department of Revenue co-eitc
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/income-tax-topics-earned-income-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-family:
+  label: Colorado Department of Revenue co-family
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/income-tax-topics-family-affordability-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-sales:
+  label: Official Colorado publication co-sales
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/sales-tax-guide
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-fuel-rates:
+  label: Official Colorado publication co-fuel-rates
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/fuel-tax-and-fee-rates
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-charity:
+  label: Colorado qualifying charitable contribution subtraction
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/income-tax-topics-charitable-contributions
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-famli-rate:
+  label: Official Colorado publication co-famli-rate
+  publisher: Colorado Department of Labor and Employment
+  url: https://content.govdelivery.com/accounts/CODLE/bulletins/42ffc1a
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-famli-wages:
+  label: Official Colorado publication co-famli-wages
+  publisher: Colorado Department of Labor and Employment
+  url: https://content.govdelivery.com/accounts/CODLE/bulletins/3705eb4
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-famli-share:
+  label: Colorado State University -->
+  publisher: Colorado State University
+  url: https://hr.colostate.edu/csu-famli-sunlife/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-glendale:
+  label: Official Colorado publication co-glendale
+  publisher: City of Glendale
+  url: https://www.glendale.co.us/355/Occupational-Privilege-Tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-greenwood:
+  label: Official Colorado publication co-greenwood
+  publisher: City of Greenwood Village
+  url: https://www.greenwoodvillage.com/1220/Occupational-Privilege-Tax-OPT
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-local-boulder:
+  label: Boulder 2015 occupational privilege tax inventory
+  publisher: City of Boulder
+  url: https://documents.bouldercolorado.gov/WebLink/edoc/129158/2B%20%20Occupational%20Privilege%20Tax%20%28OPT%29%20aka%20Head%20Tax.pdf?dbid=0&repo=LF8PROD2
+  vintage: "2015"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-aurora-repeal:
+  label: Official publisher selection co-aurora-repeal
+  publisher: City of Aurora
+  url: https://www.auroragov.org/cms/One.aspx?pageId=16562746&portalId=16242704
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ssa-wage-base:
+  label: Official publisher selection ssa-wage-base
+  publisher: Social Security Administration
+  url: https://www.ssa.gov/oact/cola/cbb.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-co:
+  label: ACS 2025 one-year Colorado housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-2025:
+  label: CONTACTING THE DEPARTMENT
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-rc:
+  label: INSTRUCTIONS FOR 2025 PIT-RC
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://realfile.tax.newmexico.gov/2025pit-rc-ins.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-rc-form:
+  label: "*250380200*"
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://realfile.tax.newmexico.gov/2025pit-rc.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-child:
+  label: New Mexico Child Tax Credit
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://www.tax.newmexico.gov/new-mexico-child-tax-credit/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-payroll:
+  label: Withholding Tax and Workers Compensation
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://www.tax.newmexico.gov/businesses/withholding-tax-and-workers-compensation/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-tax-package:
+  label: HB0291
+  publisher: New Mexico Legislature
+  url: https://www.nmlegis.gov/Sessions/26%20Regular/final/HB0291.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-local:
+  label: Local Option Taxes
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://www.tax.newmexico.gov/governments/municipal-county-governments/local-option-taxes/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-statutes:
+  label: 03 NMAC 03  PIT [PUB]
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/856ebf4b-3814-49dd-8631-ebe579d6a42b/Personal%20Income%20Tax.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-rebate-law:
+  label: 03 NMAC 03  PIT [PUB]
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/856ebf4b-3814-49dd-8631-ebe579d6a42b/Personal%20Income%20Tax.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-fuel:
+  label: Gasoline Tax
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://www.tax.newmexico.gov/businesses/2020/10/23/gasoline-tax/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-rate-law:
+  label: HB0252TRS
+  publisher: New Mexico Legislature
+  url: https://www.nmlegis.gov/Sessions/24%20Regular/final/HB0252.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-bill-status:
+  label: New Mexico2026 proposed wage-tax changes, official dispositions
+  publisher: New Mexico Legislature
+  url: https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legno=93&legtype=B&year=26
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-bls-cpi-sept:
+  label: BLS September2025 CPI-U all items
+  publisher: Bureau of Labor Statistics
+  url: https://www.bls.gov/news.release/archives/cpi_10242025.htm
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-bls-cpi-base:
+  label: BLS September2022 CPI-U, New Mexico statutory child-credit base
+  publisher: Bureau of Labor Statistics
+  url: https://www.bls.gov/news.release/archives/cpi_10132022.htm
+  vintage: 2021; 2022
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-nm:
+  label: ACS 2025 one-year New Mexico housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-act46:
+  label: Department of Taxation Announcement No. 2024-03
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/news/announce/ann24-03.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-2026:
+  label: Outline of the Hawaii Tax System as of July 1, 2026
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/news/pubs/26outline.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-tdi:
+  label: 2026 Maximum Weekly Wage Base and Maximum Weekly Benefit Amount
+  publisher: Hawaii Department of Labor and Industrial Relations
+  url: https://labor.hawaii.gov/dcd/files/2025/12/2026-Maximum-Weekly-Wage-Base.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-tdi-wages:
+  label: Frequently asked questions about Temporary Disability Insurance
+  publisher: Hawaii Department of Labor and Industrial Relations
+  url: https://labor.hawaii.gov/dcd/frequently-asked-questions/tdi/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-rates:
+  label: Tax Rate Schedules For Taxable Years Beginning After December 31, 2024
+  publisher: Hawaii Department of Taxation
+  url: https://tax.hawaii.gov/forms/d_25table-on/d_25table-on_p13/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-2025:
+  label: Instructions for Form N-11 Rev 2025
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/forms/current/n11ins.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-2025-tables:
+  label: Instructions for Form N-11 Rev 2025
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/forms/current/n11ins.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-food:
+  label: Form N-311, Rev. 2025, Refundable Food/Excise Tax Credit
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/forms/current/n311_i.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-eitc:
+  label: N-356, Rev. 2025, Earned Income Tax Credit
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/forms/current/n356_i.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-fuel:
+  label: Tax Facts 99-1, Hawaii's Fuel Tax
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/legal/taxfacts/tf99-1.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-conform:
+  label: JOSH GREEN, M.D.
+  publisher: Hawaii Legislature
+  url: https://data.capitol.hawaii.gov/sessions/session2026/bills/GM1135_.PDF
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-hi:
+  label: ACS 2025 one-year Hawaii housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-income:
+  label: Income tax
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/taxes-rates/income-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-local-law:
+  label: RCW 1.90.100
+  publisher: Washington Legislature
+  url: https://app.leg.wa.gov/RCW/default.aspx?cite=1.90.100
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-pfml:
+  label: Estimate your Paid Leave payments
+  publisher: Washington Employment Security Department
+  url: https://paidleave.wa.gov/estimate-your-paid-leave-payments/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-cares:
+  label: How the Fund Works
+  publisher: Washington DSHS
+  url: https://wacaresfund.wa.gov/how-it-works
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wftc-law:
+  label: RCW 82.08.0206
+  publisher: Washington Legislature
+  url: https://app.leg.wa.gov/rcw/default.aspx?cite=82.08.0206
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-fuel:
+  label: Motor Vehicle Fuel Tax
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/about/statistics-reports/tax-manuals/tax-reference-manual/motor-vehicle-fuel-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-hazsub:
+  label: Hazardous substance tax
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/taxes-rates/other-taxes/hazardous-substance-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-sales:
+  label: Retail sales tax
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/taxes-rates/retail-sales-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-property:
+  label: Property tax exemptions and deferrals
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/taxes-rates/property-tax/property-tax-exemptions-and-deferrals
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wc-rates:
+  label: Page 1
+  publisher: Washington Labor and Industries
+  url: https://lni.wa.gov/insurance/_docs/2026RatesByClassCodeFund.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wc-share:
+  label: Final Rates
+  publisher: Washington Labor and Industries
+  url: https://lni.wa.gov/insurance/rates-risk-classes/rates-for-workers-compensation/rates-notice
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-property-thresholds:
+  label: Income Thresholds Tax Years 2024-2026
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/sites/default/files/2023-08/Income_ThreshTY24-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-property-law:
+  label: RCW 84.36.381
+  publisher: Washington Legislature
+  url: https://app.leg.wa.gov/RCW/default.aspx?cite=84.36.381
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wftc-cpi:
+  label: p4-w-wa-wftc-cpi
+  publisher: Bureau of Labor Statistics
+  url: https://api.bls.gov/publicAPI/v2/timeseries/data/CWURS49DSA0?startyear=2023&endyear=2025
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-fuel-law:
+  label: RCW 82.38.030
+  publisher: Washington Legislature
+  url: https://app.leg.wa.gov/RCW/default.aspx?cite=82.38.030
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wftc-eta:
+  label: Excise Tax Advisory
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/sites/default/files/2026-07/ETA3240.2026.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-property-2026:
+  label: Changes to property tax relief programs and state school levy
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/forms-publications/publications-subject/special-notices/changes-property-tax-relief-programs-and-state-school-levy
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wftc-rule:
+  label: WAC 458-20-285
+  publisher: Washington Legislature
+  url: https://app.leg.wa.gov/wac/default.aspx?cite=458-20-285
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-property-levy:
+  label: The 2026 Mason County Levy Book is available at
+    https://www.masoncountywa.gov/forms/assessor/2026-levy-book.pdf
+  publisher: Mason County Assessor
+  url: https://cms2.revize.com/revize/masonwa/Documents/Departments/Assessor/Levies/2026-levy-report.pdf?t=202602091407570
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-wa:
+  label: ACS 2025 one-year Washington housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wholesale-price:
+  label: 1 Contents 27 Transportation CPI
+  publisher: King County Economic and Revenue Forecast Council
+  url: https://cdn.kingcounty.gov/-/media/king-county/independent/governance-and-leadership/government-oversight/forecasting/documents/march2026_pdfadopted.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-petroleum-tax:
+  label: Petroleum products tax
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/taxes-rates/other-taxes/petroleum-products-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-phc-dependent:
+  label: Frequently asked questions about Prepaid Health Care
+  publisher: Hawaii Department of Labor and Industrial Relations
+  url: https://labor.hawaii.gov/dcd/frequently-asked-questions/phc/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-local-levies-all:
+  label: 2022 Tit
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/sites/default/files/2025-10/PropTx2025_2.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-schedule-x:
+  label: Schedule X, Rev 2025, Tax Credits for Hawaii Residents
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/forms/current/schx_i.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-care-law:
+  label: Title 39 - Taxation - Colorado Revised Statutes 2026
+  publisher: Colorado General Assembly
+  url: https://olls.info/crs/crs2026-title-39.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-targeted-law:
+  label: Title 39 - Taxation - Colorado Revised Statutes 2026
+  publisher: Colorado General Assembly
+  url: https://olls.info/crs/crs2026-title-39.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-denver-inflation:
+  label: CPI History and Forecast September 2026
+  publisher: Colorado Legislative Council Staff (BLS historical series)
+  url: https://content.leg.colorado.gov/sites/default/files/2026-09/cpi-history-and-forecast-september-2026-accessible.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-king-parks-ballot:
+  label: "2025 Proposition 1: Parks levy beginning in 2026 and senior exemption"
+  publisher: King County Elections
+  url: https://info.kingcounty.gov/kcelections/Vote/contests/ballotmeasures.aspx?cid=101698&groupname=County&lang=en-US
+  vintage: "2025; 2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-king-2026-levies:
+  label: "2026 property tax highlights: King County parks levy"
+  publisher: King County Assessor
+  url: https://cdn.kingcounty.gov/en/dept/assessor/buildings-and-property/property-taxes/property-tax-overview/2026-taxes
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-phc-plan-types:
+  label: "About Prepaid Health Care: 7(b) dependent premium sharing"
+  publisher: Hawaii Department of Labor and Industrial Relations
+  url: https://labor.hawaii.gov/dcd/home/about-phc/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p545-wa-supplemental-pension:
+  label: WAC 296-17-920, Assessment for supplemental pension fund
+  publisher: Washington State Legislature
+  url: https://app.leg.wa.gov/WAC/default.aspx?cite=296-17-920
+  vintage: "2026"
+  retrievedOn: 2026-12-03
+  publicationStatus: final

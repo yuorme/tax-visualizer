@@ -1,0 +1,218 @@
+{
+  "CO": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "itemized"
+      },
+      "payment": 3971.036323004457,
+      "federalTaxable": 75922.57173135574,
+      "stateTaxable": 79882.0,
+      "score": 14942.636323004457,
+      "netYearlyTax": 26884.684617074763,
+      "lines": {
+        "sales": 1578,
+        "county-income": 0,
+        "city-income": 11.636323004456836,
+        "property": 2106.3919456398007,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 100.67519469676904,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "co-famli": 444.4,
+        "federal-income": 11416.0,
+        "state-income": 3515.0
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "standard"
+      },
+      "payment": 2774.981956361025,
+      "federalTaxable": 62800,
+      "stateTaxable": 62800,
+      "score": 7617.9819563610245,
+      "netYearlyTax": 16672.381956361023,
+      "lines": {
+        "sales": 946.8,
+        "county-income": 0,
+        "city-income": 11.981956361024862,
+        "property": 0,
+        "federal-gasoline": 0.0,
+        "state-gasoline": 0.0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "co-famli": 457.6,
+        "federal-income": 4843,
+        "state-income": 2763.0
+      }
+    }
+  },
+  "HI": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "itemized"
+      },
+      "payment": 4946,
+      "federalTaxable": 75857.65752925786,
+      "stateTaxable": 79660.0,
+      "score": 16351.0,
+      "netYearlyTax": 26612.844893175556,
+      "lines": {
+        "sales": 900,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 1196.3424707421393,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 62.921268699680255,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "hi-temporary-disability": 390.0,
+        "hi-prepaid-health-premium-limit": null,
+        "federal-income": 11405.0,
+        "state-income": 4946
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "standard"
+      },
+      "payment": 3607,
+      "federalTaxable": 62800,
+      "stateTaxable": 75568,
+      "score": 8450,
+      "netYearlyTax": 17160.0,
+      "lines": {
+        "sales": 540,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 0,
+        "federal-gasoline": 0.0,
+        "state-gasoline": 0.0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "hi-temporary-disability": 520.0,
+        "hi-prepaid-health-premium-limit": null,
+        "federal-income": 4843,
+        "state-income": 3607
+      }
+    }
+  },
+  "NM": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "itemized"
+      },
+      "payment": 3358.694,
+      "federalTaxable": 76247.73503088423,
+      "stateTaxable": 79607.0,
+      "score": 14840.743,
+      "netYearlyTax": 26554.09182267147,
+      "lines": {
+        "sales": 1534,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 2393.5709691157654,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 64.19669982197107,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "nm-workers-compensation-assessment": 9,
+        "federal-income": 11482.0,
+        "state-income": 3358.743
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "standard"
+      },
+      "payment": 2231.6,
+      "federalTaxable": 62800,
+      "stateTaxable": 62800,
+      "score": 7074.6,
+      "netYearlyTax": 15663.0,
+      "lines": {
+        "sales": 920.4,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 0,
+        "federal-gasoline": 0.0,
+        "state-gasoline": 0.0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "nm-workers-compensation-assessment": 18,
+        "federal-income": 4843,
+        "state-income": 2231.6
+      }
+    }
+  },
+  "WA": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-sales-tax",
+        "state": "no-deduction"
+      },
+      "payment": 0,
+      "federalTaxable": 77137.90118294588,
+      "stateTaxable": 0,
+      "score": 11680.0,
+      "netYearlyTax": 26071.100663825207,
+      "lines": {
+        "sales": 1902.0,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 2960.0988170541286,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 205.93410303734223,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "wa-paid-family-medical-leave": 815.23059,
+        "wa-cares-long-term-care": 585.8,
+        "wa-workers-compensation-employee": 209.456,
+        "wa-ui-employee-zero": 0,
+        "federal-income": 11680.0,
+        "state-income": 0
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "no-deduction"
+      },
+      "payment": 0,
+      "federalTaxable": 62800,
+      "stateTaxable": 0,
+      "score": 4843,
+      "netYearlyTax": 15495.75736,
+      "lines": {
+        "sales": 1141.2,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 0,
+        "federal-gasoline": 0.0,
+        "state-gasoline": 0.0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "wa-paid-family-medical-leave": 839.44536,
+        "wa-cares-long-term-care": 603.2,
+        "wa-workers-compensation-employee": 418.912,
+        "wa-ui-employee-zero": 0,
+        "federal-income": 4843,
+        "state-income": 0
+      }
+    }
+  }
+}

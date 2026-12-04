@@ -20,7 +20,7 @@ interface ExpectedHousehold {
   stateTaxable: number;
   score: number;
   netYearlyTax: number;
-  lines: Record<string, number>;
+  lines: Record<string, number | null>;
 }
 
 export function moved(id: string, home: UsScenario["home"]) {
@@ -56,9 +56,13 @@ export function registerHouseholdTests(
       assert.equal(winner.stateReturn.bases[0].federalTaxSubtraction, 0);
       near(winner.score, expected.score, "combined income tax");
 
-      const lines: Record<string, number> = expected.lines;
+      const { lines } = expected;
       assert.deepEqual(bar.tax.lines.map(line => line.id).sort(), Object.keys(lines).sort());
-      for (const line of bar.tax.lines) near(line.amount, lines[line.id], line.id);
+      for (const line of bar.tax.lines) {
+        const amount = lines[line.id];
+        if (amount === null) assert.equal(line.status, "inapplicable", line.id);
+        else near(line.amount, amount, line.id);
+      }
       assert.equal(bar.tax.status, "complete");
       assert.equal(bar.tax.eligibleForRanking, true);
       near(bar.tax.netYearlyTax, expected.netYearlyTax, "yearly tax");

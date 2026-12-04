@@ -1,0 +1,614 @@
+Title: 03 NMAC 03  PIT [PUB]
+URL: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/856ebf4b-3814-49dd-8631-ebe579d6a42b/Personal%20Income%20Tax.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 2a11e072926ccad58bfff9ccb4dd9b9ccf03cc6613c0a90280d172f03ea174fc
+Publication date modified: 2023-06-20
+PDF pages: 35-39,60-69 of 257
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 35 of 257 ---
+
+3.3 NMAC Page 23
+Over $19,500 but not over $21,000 $6,000
+Over $21,000 but not over $22,500 $5,000
+Over $22,500 but not over $24,000 $4,000
+Over $24,000 but not over $25,500 $3,000
+Over $25,500 but not over $27,000 $2,000
+Over $27,000 but not over $28,500 $1,000
+Over $28,500 0.
+(Laws 1987, Chapter 264, Section 6)
+3.3.4.9 - APPORTIONMENT OF SECTION 7-2-5.2 NMSA 1978 EXEMPTION
+A. Any individual who is blind or sixty-five years of age or older, who has income
+both within and without this state and who claims the exemption provided by Section 7-2-5.2
+NMSA 1978 shall apportion the exemption amount claimed in accordance with this section
+(3.3.4.9 NMAC).
+B. For taxable years beginning in 1987, 1988 or 1989, apportionment shall be
+accomplished by reducing the individual's deduction for non-New Mexico income by an amount
+equal to the product of the maximum allowable amount for the individual's filing status and
+adjusted gross income multiplied by the percentage of non-New Mexico income computed on the
+individual's New Mexico income tax return or any schedules or attachments thereto.
+(1) Example 1: X is a single individual over sixty-five years of age whose
+total adjusted gross income is $19,000. Thirty percent of X's adjusted gross income is non-New
+Mexico income. X must reduce X's non-New Mexico income by $2,100, computed as follows:
+Maximum allowable amount for a single
+individual with $19,000 AGI $ 7,000
+30% x $7,000 x .30
+Adjustment to non-New Mexico Income $ 2,100
+(2) Example 2: A and B are married and file a joint return. A is over 65. B is
+62 and blind. 10% of their $25,000 adjusted gross income is from outside New Mexico. A & B
+must reduce their non-New Mexico income by an amount of 1,600 computed as follows:
+Maximum allowable amount per individual for a
+married couple filing jointly with $25,000 AGI $ 8,000
+Multiply by 2 since both individuals qualify x 2
+$16,000
+10% x $16,000 x .10
+Adjustment to non-New Mexico Income $ 1,600
+C. For taxable years beginning on or after January 1, 1990, apportionment is accomplished
+in the process of determining tax due and the amount of the credit available pursuant to Subsection C of
+Section 7-2-11 NMSA 1978. Accordingly, no separate process is necessary to apportion the exemption
+provided by Section 7-2-5.2 NMSA 1978.
+D. This version of this section (3.3.4.9 NMAC) is retroactively applicable to taxable years
+beginning on or after January 1, 1990.
+[3/3/89, 12/29/89, 3/16/92, 1/15/97; 3.3.4.9 NMAC - Rn & A, 3 NMAC 3.4.9, 12/14/00]
+
+--- PDF page 36 of 257 ---
+
+3.3 NMAC Page 24
+*** REPEALED EFFECTIVE January 1, 2007
+BY LAWS 2007, CHAPTER 45, SECTION 14 ***
+7-2-5.4. EXEMPTION--ADOPTED SPECIAL NEEDS CHILD.--
+A. Any individual who has adopted a special needs child on or after
+January 1, 1988 may claim an exemption for each such child in an amount
+specified in Subsection B of this section not to exceed two thousand five hundred
+dollars ($2,500) of income includable, except for this exemption, in net income
+until the taxable year in which the special needs child may no longer be claimed
+as a dependent for federal income tax purposes. Individuals having income both
+within and without this state shall apportion this exemption in accordance with
+regulations of the secretary.
+B. For single individuals, heads of household and married individuals
+filing joint returns, for any taxable year beginning on or after January 1, 1988,
+the amount of the exemption under this section shall be two thousand five
+hundred dollars ($2,500). For married individuals filing separate returns, for any
+taxable year beginning on or after January 1, 1988, the amount of the exemption
+under this section shall be one thousand two hundred fifty dollars ($1,250).
+C. As used in this section, "special needs child" means an individual
+under eighteen years of age who is certified by the human services department or
+a licensed child placement agency as meeting the definition of a "difficult to place
+child" in Subsection B of Section 32A-5-44 NMSA 1978; provided, however, that
+no such classification shall be based upon physical or mental handicap or
+emotional disturbance that is less than moderately disabling.
+(Laws 1995, Chapter 11, Section 1)
+
+--- PDF page 37 of 257 ---
+
+3.3 NMAC Page 25
+7-2-5.5. EXEMPTION--EARNINGS BY INDIANS, THEIR INDIAN
+SPOUSES AND INDIAN DEPENDENTS ON INDIAN LANDS.-- Income
+earned by a member of a New Mexico federally recognized Indian nation,
+tribe, band or pueblo, the member's spouse or dependent, who is a member of
+a New Mexico federally recognized Indian nation, tribe, band or pueblo, is
+exempt from state income tax if the income is earned from work performed
+within and the member, spouse or dependent is domiciled within the
+boundaries of the Indian member's or the spouse's reservation or pueblo grant
+or within the boundaries of land defined as "Indian country" pursuant to 18
+U.S.C. Section 1151, as that section may be amended or renumbered, for that
+nation, tribe, band or pueblo.
+(Laws 2023, Chapter 85, Section 7)
+3.3.4.12 - PENSION INCOME OF TRIBAL MEMBERS AND SPOUSES WHO ARE
+TRIBAL MEMBERS
+A. For the purposes of Section 7-2-5.5 NMSA 1978, pension income of a New Mexico
+resident who is a member of an Indian nation, tribe or pueblo and who resides on the tribal
+territory of the resident’s or the spouse’s Indian nation, tribe or pueblo is qualified for the
+exemption provided by Section 7-2-5.5 NMSA 1978 to the extent the pension derives from the
+resident’s employment within the boundaries of the resident’s or the spouse’s Indian nation, tribe
+or pueblo during marriage to that spouse.
+B. A pension received from the United States armed forces qualifies for the exemption
+provided by Section 7-2-5.5 NMSA 1978 to the extent the pension derives from service of the
+resident while stationed on the tribal territory of the resident’s or, during the marriage, the
+spouse’s Indian nation, tribe or pueblo or while the resident’s home of record was on the tribal
+territory of the resident’s or, during the marriage, the spouse’s Indian nation, tribe or pueblo.
+C. Except for wages and pensions described in Subsections A and B of this section, income
+received by a member of an Indian nation, tribe or pueblo while the member resides in New
+Mexico on the tribal territory of the member’s or the spouse’s Indian nation, tribe or pueblo
+generally is net income subject to New Mexico income tax and generally is not exempt under
+Section 7-2-5.5 NMSA 1978. To the extent, however, the income derives from property or
+activities on the tribal territory of the member’s or, during the marriage, the spouse’s Indian
+nation, tribe or pueblo, the income may be excluded from net income only to the extent state
+taxation is prohibited by federal law. For example, rents from property owned by the member on
+the tribal territory of the member’s Indian nation, tribe or pueblo are excluded from net income
+but rents from property not on tribal territory are not. If a negligible portion of the income derives
+from property or activities on the tribal territory of the member’s or spouse’s Indian nation, tribe
+or pueblo, the entire amount is net income.
+D. For the purposes of this regulation, “spouse” means an individual who is a
+member of an Indian nation, tribe or pueblo and is married to the resident or member of an Indian
+nation, tribe or pueblo.
+[3.3.4.12 NMAC - N, 5/15/01]
+
+--- PDF page 38 of 257 ---
+
+3.3 NMAC Page 26
+7-2-5.6. EXEMPTION--MEDICAL CARE SAVINGS ACCOUNTS.--Except
+as provided in Section 6 of this act, employer and employee contributions to
+medical care savings accounts established pursuant to the Medical Care
+Savings Account Act, the interest earned on those accounts and money
+reimbursed to an employee for eligible medical expenses from those accounts
+or money advanced to the employee by the employer for eligible medical
+expenses pursuant to that act are exempt from taxation.
+(Laws of 1995, Chapter 93, Section 8)
+3.3.4.11 - MEDICAL CARE SAVINGS ACCOUNT AMOUNTS
+Any amount exempt from taxation under the Income Tax Act by the provisions of the
+Medical Care Savings Account Act that is excluded, exempted or deducted in determining
+federal taxable income may not be deducted from base income in determining net income. With
+respect to such an amount, the exemption under Section 7-2-5.6 NMSA 1978 is provided through
+the process of determining federal taxable income.
+[9/15/97; 3.3.4.11 NMAC - Rn & A, 3 NMAC 3.4.11, 12/14/00]
+7-2-5.7. EXEMPTION--INCOME OF INDIVIDUALS ONE HUNDRED
+YEARS OF AGE OR OLDER.--The income of an individual who is a natural
+person, who is one hundred years of age or older and who is not a dependent
+of another individual is exempt from state income tax.
+(Laws 2002, Chapter 58, Section 1)
+
+--- PDF page 39 of 257 ---
+
+3.3 NMAC Page 27
+7-2-5.8. EXEMPTION FOR LOW- AND MIDDLE-INCOME
+TAXPAYERS.--
+A. An individual may claim an exemption in an amount specified in
+Subsections B through D of this section not to exceed an amount equal to the
+number of federal exemptions multiplied by two thousand five hundred
+dollars ($2,500) of income includable, except for this exemption, in net
+income.
+B. For a married individual filing a separate return with adjusted
+gross income up to twenty-seven thousand five hundred dollars ($27,500):
+(1) if the adjusted gross income is not over fifteen thousand
+dollars ($15,000), the amount of the exemption pursuant to this section shall
+be two thousand five hundred dollars ($2,500) for each federal exemption;
+and
+(2) if the adjusted gross income is over fifteen thousand dollars
+($15,000) but not over twenty-seven thousand five hundred dollars ($27,500),
+the amount of the exemption pursuant to this section for each federal
+exemption shall be calculated as follows:
+(a) two thousand five hundred dollars ($2,500); less
+(b) twenty percent of the amount obtained by
+subtracting fifteen thousand dollars ($15,000) from the adjusted gross
+income.
+C. For single individuals with adjusted gross income up to thirty-six
+thousand six hundred sixty-seven dollars ($36,667):
+(1) if the adjusted gross income is not over twenty thousand
+dollars ($20,000), the amount of the exemption pursuant to this section shall
+be two thousand five hundred dollars ($2,500) for each federal exemption;
+and
+(2) if the adjusted gross income is over twenty thousand dollars
+($20,000) but not over thirty-six thousand six hundred sixty-seven dollars
+($36,667), the amount of the exemption pursuant to this section for each
+federal exemption shall be calculated as follows:
+(a) two thousand five hundred dollars ($2,500); less
+(b) fifteen percent of the amount obtained by
+subtracting twenty thousand dollars ($20,000) from the adjusted gross
+income.
+D. For married individuals filing joint returns, surviving spouses or
+for heads of households with adjusted gross income up to fifty-five thousand
+dollars ($55,000):
+(1) if the adjusted gross income is not over thirty thousand dollars
+($30,000), the amount of the exemption pursuant to this section shall be two
+thousand five hundred dollars ($2,500) for each federal exemption; and
+(2) if the adjusted gross income is over thirty thousand dollars
+($30,000) but not over fifty-five thousand dollars ($55,000), the amount of the
+exemption pursuant to this section for each federal exemption shall be
+calculated as follows:
+(a) two thousand five hundred dollars ($2,500); less
+(b) ten percent of the amount obtained by subtracting thirty
+
+--- PDF page 60 of 257 ---
+
+3.3 NMAC Page 48
+forms furnished by the department. A full scale definition may be obtained from the department.
+(2) All computer generated tax forms must include space for the preparer's
+signature (other than taxpayer) and the preparer's taxation and revenue department identification
+or social security number.
+(3) Drop-out colors are not required on computer-generated forms. Persons
+wishing to include a drop-out color should contact the department for color specifications.
+(4) Computer-generated tax forms must be on 8 1/2" by 11" good quality
+standard stock machine stationery not less than 0.0030 inch thick (20 lb. paper). The image size
+of printed material shall be as close as possible to that of the official form.
+(5) The format must be exact; target marks and bar codes must be included.
+These conditions are critical because the department uses imaging technology for data capture
+which requires definition of placement for each data field, and uses target marks to make sure
+forms are properly aligned for imaging.
+(6) Line instructions may be omitted, but all line numbers and items shall be
+printed even though the amount entered may be zero.
+(7) All computer-generated forms shall be printed back-to-back or page 2
+face-to-back of page 1 so the form will be readable left to right without flipping top to bottom
+(head-to-head).
+(8) Computer-generated forms shall have a high standard of legibility. The
+department will reject any substitutes which are not legible for microfilm purposes.
+(9) An asterisk (*) or other accepted symbol shall appear on the
+computer-generated form to designate those lines which are identified on the official form
+through the use of a solid triangle.
+(10) The computer generated form must provide the necessary number of "For
+Department Use Only" squares on the right margin. The specific number of "For Department Use
+Only" boxes, and their placement, for any taxable year may be obtained by contacting the
+department.
+C. Conditions and additional requirements.
+(1) All formats must receive prior approval from the secretary or the
+secretary's delegate.
+(2) Internal control numbers and identifying symbols of the computer form
+preparer may be shown on the form if the use of such numbers or symbols is acceptable to the
+taxpayer or the taxpayer's representative. If shown, such information may be printed only in the
+margin at the top of the form and must not interfere with any of the format on the form.
+(3) Negative line entries must be properly identified by indicating negative
+amounts in parentheses or brackets, i.e., "( )" or "[ ]".
+(4) Taxpayer(s)' and preparer signature(s) on forms to be filed with the
+department must be original signatures. Only the tax practitioner's firm name and taxation and
+revenue department identification number or social security number can be a facsimile (stamp) or
+preprinted.
+D. This regulation is applicable to taxable years beginning on or after January 1,
+1995.
+[9/4/87, 12/29/89, 3/16/92, 1/31/96; 3.3.12.10 NMAC - Rn, 3 NMAC 3.12.10, 12/14/00]
+3.3.12.11 - FILING OF TENTATIVE INCOME TAX RETURNS NOT ALLOWED
+The filing of a "tentative" return is not allowed by taxpayers filing New Mexico income
+tax returns within the meaning of Section 7-2-12 NMSA 1978. Taxpayers wishing to make a
+prepayment of their tentative or estimated tax liability prior to the due date of the return should
+
+--- PDF page 61 of 257 ---
+
+3.3 NMAC Page 49
+use a prepayment form PIT-P. The instructions on the form PIT-P should be followed carefully to
+ensure that any prepayment is applied to the correct taxable year. This regulation is applicable to
+taxable years beginning on or after January 1, 1995.
+[3/16/92, 6/24/93, 1/31/96; 3.3.12.11 NMAC - Rn & A, 3 NMAC 3.12.11, 12/14/00]
+3.3.12.12 - FILING STATUS; TAXPAYER NAME
+A. A taxpayer filing a New Mexico income tax return shall use the same filing status
+for New Mexico purposes as for federal purposes for the taxable year. Spouses using the status
+"married filing jointly" for federal purposes must use the same status for New Mexico purposes;
+those using the status "married filing separately" for federal purposes must do likewise for New
+Mexico.
+B. Spouses who report income to the federal government for income tax purposes
+using different last names, whether they report jointly or separately, must report their income to
+New Mexico using the same names as used on the federal return. Spouses who report to the
+United States under one surname must also report to New Mexico under the same surname.
+[7/20/90, 3/16/92, 1/15/97; 3.3.12.12 NMAC - Rn, 3 NMAC 3.12.12, 12/14/00]
+3.3.12.13 - ELECTRONICALLY FILED RETURNS
+A taxpayer, a taxpayer's representative or a tax return preparer may file the personal
+income tax return and associated schedules in an electronic format that meets all criteria for filing
+through an electronic media as set forth by the department. Returns filed through an electronic
+media must use computer programming determined by the department to be compatible with the
+computer programming and equipment used by the department for processing income tax returns.
+The returns must be submitted in an approved format using a computer language designated by
+the department. The product used to generate the electronic return must receive prior approval
+from the department for the method of filing.
+[7/20/90, 3/16/92, 1/15/97; 3.3.12.13 NMAC - Rn & A, 3 NMAC 3.12.13, 12/14/00; A, 1/31/08]
+3.3.12.14 - [RESERVED]
+[8/30/95, 1/15/97, 12/15/98, 7/30/99; 3.3.12.14 NMAC - Rn & A, 3 NMAC 3.12.14, 12/14/00,
+A, 10/31/05; Repealed, 12/30/10]
+
+--- PDF page 62 of 257 ---
+
+3.3 NMAC Page 50
+7-2-12.1. LIMITATION ON CLAIMING OF CREDITS AND TAX
+REBATES.--
+A. Except as provided otherwise in this section, a credit or tax rebate
+provided in the Income Tax Act that is claimed shall be disallowed if the claim
+for the credit or tax rebate was first made after the end of the third calendar
+year following the calendar year in which the return upon which the credit or
+tax rebate was first claimable was initially due.
+B. Subsection A of this section does not apply to
+(1) the credit authorized by Section 7-2-13 NMSA 1978 for
+income taxes paid another state or
+(2) the credit authorized by Section 7-2-19 NMSA 1978 for
+income taxes paid another state.
+(Laws 1990, Chapter 23, Section 1)
+
+--- PDF page 63 of 257 ---
+
+3.3 NMAC Page 51
+7-2-12.2. ESTIMATED TAX DUE--PAYMENT OF ESTIMATED TAX--
+PENALTY.--
+A. Except as otherwise provided in this section, an individual who is
+required to file an income tax return under the Income Tax Act shall pay the
+required annual payment in installments through either withholding or
+estimated tax payments.
+B. For the purposes of this section:
+(1) "required annual payment" means the lesser of:
+(a) ninety percent of the tax shown on the return of the
+taxable year or, if no return is filed, ninety percent of the tax for the taxable
+year; or
+(b) one hundred percent of the tax shown on the return
+for the preceding taxable year if the preceding taxable year was a taxable
+year of twelve months and the taxpayer filed a New Mexico tax return for
+that preceding taxable year; and
+(2) "tax" means the tax imposed under Section 7-2-3 NMSA
+1978 less any amount allowed for applicable credits and rebates provided by
+the Income Tax Act.
+C. There shall be four required installments for each taxable year. If a
+taxpayer is not liable for estimated tax payments on March 31, but becomes
+liable for estimated tax at some point after March 31, the taxpayer must
+make estimated tax payments as follows:
+(1) if the taxpayer becomes required to pay estimated tax after
+March 31 and before June 1, fifty percent of the required annual payment
+must be paid on or before June 15, twenty-five percent on September 15 and
+twenty-five percent on or before January 15 of the following taxable year;
+(2) if the taxpayer becomes required to pay estimated tax after
+May 31, but before September 1, the taxpayer must pay seventy-five percent
+of the required annual payment on or before September 15 and twenty-five
+percent on or before January 15 of the following taxable year; and
+(3) if the taxpayer becomes required to pay estimated tax after
+August 31, the taxpayer must pay one hundred percent of the required
+annual payment on or before January 15 of the following taxable year.
+D. Except as otherwise provided in this section, for taxpayers
+reporting on a calendar year basis, estimated payments of the required
+annual payment are due on or before April 15, June 15 and September 15 of
+the taxable year and January 15 of the following taxable year. For taxpayers
+reporting on a fiscal year other than a calendar year, the due dates for the
+installments are the fifteenth day of the fourth, sixth and ninth months of the
+fiscal year and the fifteenth day of the first month following the fiscal year.
+E. A rancher or farmer who expects to receive at least two-thirds of
+the rancher's or farmer's gross income for the taxable year from ranching or
+farming, or who has received at least two-thirds of the rancher's or farmer's
+gross income for the previous taxable year from ranching or farming, may:
+(1) pay the required annual payment for the taxable year in
+one installment on or before January 15 of the following taxable year; or
+(2) on or before March 1 of the following taxable year, file a
+
+--- PDF page 64 of 257 ---
+
+3.3 NMAC Page 52
+return for the taxable year and pay in full the amount computed on the
+return as payable. A penalty under Subsection G of this section shall not be
+imposed unless the rancher or farmer underpays the tax by more than one-
+third. If a joint return is filed, a rancher or farmer must consider the
+rancher's or farmer's spouse's gross income in determining whether at least
+two-thirds of gross income is from ranching or farming.
+F. For the purposes of this section, the amount of tax deducted and
+withheld with respect to a taxpayer under the Withholding Tax Act or the
+Oil and Gas Proceeds and Pass-Through Entity Withholding Tax Act shall
+be deemed a payment of estimated tax. An equal part of the amount of
+withheld tax shall be deemed paid on each due date for the applicable taxable
+year unless the taxpayer establishes the dates on which all amounts were
+actually withheld. In that case, the amounts withheld shall be deemed
+payments of estimated tax on the dates on which the amounts were actually
+withheld. The taxpayer may apply the provisions of this subsection
+separately to wage withholding and any other amounts withheld under the
+Withholding Tax Act or the Oil and Gas Proceeds and Pass-Through Entity
+Withholding Tax Act. Amounts of tax paid by taxpayers pursuant to Section
+7-3A-3 NMSA 1978 shall not be deemed a payment of estimated tax.
+G. Except as otherwise provided in this section, in the case of an
+underpayment of the required annual payment by a taxpayer, there shall be
+added to the tax a penalty determined by applying the rate specified in
+Subsection B of Section 7-1-67 NMSA 1978 to the amount of the
+underpayment for the period of the underpayment, provided:
+(1) the amount of the underpayment shall be the excess of the
+amount of the required annual payment over the amount, if any, paid on or
+before the due date for the installment;
+(2) the period of the underpayment runs from the due date for
+the installment to whichever of the following dates is earlier:
+(a) the fifteenth day of the fourth month following the
+close of the taxable year; or
+(b) with respect to any portion of the underpayment, the
+date on which the portion was paid; and
+(3) a payment of estimated tax shall be credited against unpaid
+or underpaid installments in the order in which the installments are required
+to be paid.
+H. No penalty shall be imposed under Subsection G of this section for
+any taxable year if:
+(1) the difference between the following is less than one
+thousand dollars ($1,000):
+(a) the tax shown on the return for the taxable year or,
+when no return is filed, the tax for the taxable year; and
+(b) any amount withheld under the provisions of the
+Withholding Tax Act or the Oil and Gas Proceeds and Pass-Through Entity
+Withholding Tax Act for that taxpayer for that taxable year;
+(2) the taxpayer's preceding taxable year was a taxable year of
+twelve months, the taxpayer did not have a tax liability for the preceding
+taxable year and the taxpayer was a resident of New Mexico for the entire
+
+--- PDF page 65 of 257 ---
+
+3.3 NMAC Page 53
+taxable year;
+(3) through either withholding or estimated tax payments, the
+taxpayer paid the required annual payment as defined in Subsection B of this
+section; or
+(4) the secretary determines that the underpayment was not
+due to fraud, negligence or disregard of rules and regulations.
+I. If on or before January 31 of the following taxable year the
+taxpayer files a return for the taxable year and pays in full the amount
+computed on the return as payable, then a penalty under Subsection G of
+this section shall not be imposed on an underpayment of the fourth required
+installment for the taxable year.
+J. This section applies to taxable years of less than twelve months and
+to taxpayers reporting on a fiscal year other than a calendar year in the
+manner determined by regulation or instruction of the secretary.
+K. Except as otherwise provided in Subsection L of this section, this
+section applies to any estate or trust.
+L. This section does not apply to any trust that is subject to the tax
+imposed by Section 511 of the Internal Revenue Code or that is a private
+foundation. For a taxable year that ends before the date two years after the
+date of the decedent's death, this section does not apply to:
+(1) the estate of the decedent; or
+(2) any trust all of which was treated under Subpart E of Part I
+of Subchapter J of Chapter 1 of the Internal Revenue Code as owned by the
+decedent and to which the residue of the decedent's estate will pass under the
+decedent's will or, if no will is admitted to probate, that is the trust primarily
+responsible for paying debts, taxes and expenses of administration.
+M. The provisions of this section do not apply to first-year residents.
+(Laws 2011, Chapter 116, Section 1 – Applicable to tax years beginning on or
+after January 1, 2012)
+3.3.12.15 - WHEN WITHHELD TAX NOT CONSIDERED ESTIMATED TAX
+Payment pursuant to the Oil and Gas Proceeds and Pass-Through Entity Withholding Tax
+Act by an oil and gas proceeds remitter or a pass-through entity of withholding tax required to be
+withheld from payments to a remittee or an owner relate to the remittee’s or owner’s income tax
+or corporate income tax liability, not to the remitter’s or pass-through entity’s. Accordingly,
+when a remitter or pass-through entity is a person subject to personal income tax and has an
+obligation to pay estimated tax pursuant to Section 7-2-12.2 NMSA 1978, the person may not
+credit the amounts it withheld under Section 7-3A-3 NMSA 1978 from payments the person
+owes to remittees or owners against the person’s own estimated tax liability. See 3.3.5.17 NMAC
+for treatment of withholding owed by remitter or pass-through entity but paid by remittee or
+owner pursuant to an agreement.
+[3.3.12.15 NMAC - N, 12/15/10]
+
+--- PDF page 66 of 257 ---
+
+3.3 NMAC Page 54
+7-2-13. CREDIT FOR TAXES PAID OTHER STATES BY RESIDENT
+INDIVIDUALS.—
+A. When a resident individual is liable to another state for tax upon
+income derived from sources outside this state but also included in net
+income under the Income Tax Act as income allocated or apportioned to New
+Mexico pursuant to Section 7-2-11 NMSA 1978, the individual, upon filing
+with the secretary satisfactory evidence of the payment of the tax to the other
+state, shall receive a credit against the tax due this state in the amount of the
+tax paid the other state with respect to income that is required to be either
+allocated or apportioned to New Mexico. However, in no case shall the credit
+exceed the amount of the taxpayer's New Mexico income tax liability on that
+portion of income that is required to be either allocated or apportioned to
+New Mexico on which the tax payable to the other state was determined. The
+credit provided by this section does not apply to or include income taxes paid
+to any municipality, county or other political subdivision of a state.
+B. The credit allowed pursuant to Subsection A of this section shall be
+calculated without regard to the credit allowed pursuant to Section 7-3A-10
+NMSA 1978.
+(Laws 2023, Chapter 159, Section 2)
+
+--- PDF page 67 of 257 ---
+
+3.3 NMAC Page 55
+7-2-14. LOW INCOME COMPREHENSIVE TAX REBATE.--
+A. Except as otherwise provided in Subsection B of this section, any
+resident who files an individual New Mexico income tax return and who is not
+a dependent of another individual may claim a tax rebate for a portion of state
+and local taxes to which the resident has been subject during the taxable year
+for which the return is filed. The tax rebate may be claimed even though the
+resident has no income taxable under the Income Tax Act. Married individuals
+who file separate returns for a taxable year in which they could have filed a
+joint return may each claim only one-half of the tax rebate that would have
+been allowed on a joint return.
+B. No claim for the tax rebate provided in this section shall be filed by a
+resident who was an inmate of a public institution for more than six months
+during the taxable year for which the tax rebate could be claimed or who was
+not physically present in New Mexico for at least six months during the taxable
+year for which the tax rebate could be claimed.
+C. For the purposes of this section, the total number of exemptions for
+which a tax rebate may be claimed or allowed is determined by adding the
+number of federal exemptions allowable for federal income tax purposes for
+each individual included in the return who is domiciled in New Mexico plus
+two additional exemptions for each individual domiciled in New Mexico
+included in the return who is sixty-five years of age or older plus one additional
+exemption for each individual domiciled in New Mexico included in the return
+who, for federal income tax purposes, is blind plus one exemption for each
+minor child or stepchild of the resident who would be a dependent for federal
+income tax purposes if the public assistance contributing to the support of the
+child or stepchild was considered to have been contributed by the resident.
+D. Except as provided in Subsection F of this section, the tax rebate
+provided for in this section may be claimed in the amount shown in the
+following table:
+Modified gross And the total number
+income is: of exemptions is:
+But Not 6 or
+Over Over 1 2 3 4 5 More
+$ 0 $ 1,000 $ 195 $ 260 $ 325 $ 390 $ 455 $ 520
+1,000 1,500 220 315 405 505 570 675
+1,500 2,500 220 315 405 505 570 705
+2,500 7,500 220 315 405 505 570 730
+7,500 8,000 205 310 390 495 575 730
+8,000 9,000 185 285 375 480 575 700
+9,000 10,000 170 250 340 425 510 665
+10,000 11,500 145 210 275 360 445 600
+11,500 13,000 130 185 235 295 365 480
+13,000 14,500 115 170 220 275 315 390
+14,500 16,500 105 155 185 235 285 335
+16,500 18,000 100 130 165 210 250 300
+18,000 19,500 90 115 145 180 220 260
+19,500 21,000 80 105 140 165 185 230
+
+--- PDF page 68 of 257 ---
+
+3.3 NMAC Page 56
+21,000 23,000 80 105 140 165 185 230
+23,000 24,500 75 100 120 145 170 195
+24,500 26,000 65 90 115 140 155 180
+26,000 27,500 55 80 105 130 140 170
+27,500 29,500 50 75 100 115 130 155
+29,500 31,000 40 55 80 100 115 130
+31,000 32,500 35 50 65 80 100 105
+32,500 34,000 25 40 50 65 80 90
+34,000 36,000 15 35 40 55 65 75.
+E. If a taxpayer's modified gross income is zero, the taxpayer may claim
+a credit in the amount shown in the first row of the table appropriate for the
+taxpayer's number of exemptions as adjusted by the provisions of Subsection F
+of this section.
+F. For the 2022 taxable year and each subsequent taxable year, the
+amount of rebate shown in the table in Subsection D of this section shall be
+adjusted to account for inflation. The department shall make the adjustment
+by
+multiplying each amount of rebate by a fraction, the numerator of which is the
+consumer price index ending during the prior taxable year and the
+denominator of which is the consumer price index ending in tax year 2021. The
+result of the multiplication shall be rounded down to the nearest one dollar
+($1.00), except that if the result would be an amount less than the
+corresponding amount for the preceding taxable year, then no adjustment
+shall be made.
+G. The tax rebates provided for in this section may be deducted from
+the taxpayer's New Mexico income tax liability for the taxable year. If the tax
+rebates exceed the taxpayer's income tax liability, the excess shall be refunded
+to the taxpayer.
+H. For purposes of this section:
+(1) "consumer price index" means the consumer price index for
+all urban consumers published by the United States department of labor for
+the month ending September 30; and
+(2) "dependent" means "dependent" as defined by Section 152
+of the Internal Revenue Code of 1986, as that section may be amended or
+renumbered, but also includes any minor child or stepchild of the resident who
+would be a dependent for federal income tax purposes if the public assistance
+contributing to the support of the child or stepchild was considered to have
+been contributed by the resident.
+(Laws 2021, Chapter 116, Section 1)
+
+--- PDF page 69 of 257 ---
+
+3.3 NMAC Page 57
+7-2-14.3. TAX REBATE OF PART OF PROPERTY TAX DUE FROM
+LOW-INCOME TAXPAYER--LOCAL OPTION--REFUND.--
+A. The tax rebate provided by this section may be claimed for the
+taxable year for which the return is filed by an individual who:
+(1) has his principal place of residence in a county that has
+adopted an ordinance pursuant to Subsection G of this section;
+(2) is not a dependent of another individual;
+(3) files a return; and
+(4) incurred a property tax liability on his principal place of
+residence in the taxable year.
+B. The tax rebate provided by this section shall be allowed for any
+individual eligible to claim the refund pursuant to Subsection A of this
+section and who:
+(1) was not an inmate of a public institution for more than six
+months during the taxable year;
+(2) was physically present in New Mexico for at least six
+months during the taxable year for which the rebate is claimed; and
+(3) is eligible for the rebate as a low-income property taxpayer
+in accordance with the provisions of Subsection D of this section.
+C. A husband and wife who file separate returns for the taxable year
+in which they could have filed a joint return may each claim only one-half of
+the tax rebate that would have been allowed on the joint return.
+D. As used in the table in this subsection, "property tax liability"
+means the amount of property tax resulting from the imposition of the
+county and municipal property tax operating impositions on the net taxable
+value of the taxpayer's principal place of residence calculated for the year for
+which the rebate is claimed. The tax rebate provided in this section is as
+specified in the following table:
+LOW-INCOME TAXPAYER'S PROPERTY TAX REBATE TABLE
+Taxpayer's Modified Gross Income Property Tax Rebate
+But Not
+Over Over
+$ 0 $ 8,000 75% of property tax liability
+8,000 10,000 70% of property tax liability
+10,000 12,000 65% of property tax liability
+12,000 14,000 60% of property tax liability
+14,000 16,000 55% of property tax liability
+16,000 18,000 50% of property tax liability
+18,000 20,000 45% of property tax liability
+20,000 22,000 40% of property tax liability
+22,000 24,000 35% of property tax liability.
+E. If a taxpayer's modified gross income is zero, the taxpayer may
+claim a tax rebate in the amount shown in the first row of the table. The tax
+rebate provided for in this section shall not exceed three hundred fifty

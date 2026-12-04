@@ -1,0 +1,110 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { validateYear } from "../../../src/us/data/load.ts";
+import type { ProgramSet } from "../../../src/us/data/schema.ts";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import golden from "./golden-batch3.json" with { type: "json" };
+import { moved, near, registerHouseholdTests, year } from "./production.ts";
+
+for (const code of ["CO", "HI", "NM", "WA"] as const) {
+  registerHouseholdTests(3, `US-${code}`, golden[code]);
+}
+
+function washingtonItemizer() {
+  const scenario = moved("ny-owner", "US-WA");
+  Object.assign(scenario.filingUnit.adults[0], { grossAnnualWages: 100000, annualHealthPremium: 0 });
+  Object.assign(scenario.household, {
+    annualMortgageInterest: 20000,
+    annualTaxableSpending: 0,
+    annualMiles: 0,
+  });
+  scenario.homeOverrides = { home: "US-WA", year: 2026, annualPropertyBill: 0 };
+  return scenario;
+}
+
+test("West batch 3 Washington Schedule A deducts paid leave and only the supplemental pension portion", () => {
+  const scenario = washingtonItemizer();
+  const bar = calculateHousehold(scenario, year).results.find(result => result.jurisdiction === scenario.home);
+  assert.ok(bar && bar.incomeTax.status === "complete");
+  const winner = bar.incomeTax.value;
+  assert.equal(winner.elections.federal, "itemized-income-tax");
+  near(winner.estimatedStateLocalIncomeTaxPaid.value, 1006.007, "Schedule A line 5a");
+  near(winner.federal.taxableIncome, 78993.993, "federal taxable income");
+  assert.equal(winner.federal.netIncomeTax, 12087);
+  near(
+    bar.tax.lines.find(line => line.id === "wa-workers-compensation-employee")?.amount,
+    209.456,
+    "full workers' compensation",
+  );
+  assert.equal(bar.tax.eligibleForRanking, true);
+  near(bar.tax.netYearlyTax, 21333.615, "yearly tax");
+});
+
+function lowIncomeRenter(home: "US-HI" | "US-NM" | "US-WA") {
+  const scenario = moved("tx-renting-family", home);
+  for (const adult of scenario.filingUnit.adults) {
+    Object.assign(adult, { grossAnnualWages: 10000, annualHealthPremium: 0, traditional401kAnnual: 0 });
+  }
+  return scenario;
+}
+
+function hawaiiHeadOfHousehold() {
+  const scenario = moved("tx-renting-family", "US-HI");
+  scenario.filingUnit.filingStatus = "head-of-household";
+  scenario.filingUnit.adults.pop();
+  return scenario;
+}
+
+for (const [scenarioFor, programId, field, gapPath] of [
+  [() => moved("ny-owner", "US-CO"), "co-earned-income-credit", "ordinary-childless-minimum-age"],
+  [() => moved("ny-owner", "US-HI"), "hi-schedule-single", "table-below", "US-HI.incomeTax.schedule"],
+  [hawaiiHeadOfHousehold, "hi-schedule-head-of-household", "table-below", "US-HI.incomeTax.schedule"],
+  [
+    () => moved("tx-renting-family", "US-HI"),
+    "hi-schedule-married-filing-jointly",
+    "table-below",
+    "US-HI.incomeTax.schedule",
+  ],
+  [() => moved("ny-owner", "US-HI"), "hi-published-tax-table", "table-below", "US-HI.incomeTax.schedule"],
+  [() => lowIncomeRenter("US-HI"), "hi-refundable-food-excise", "income-band-count"],
+  [() => lowIncomeRenter("US-HI"), "hi-refundable-food-excise", "presence-months-over"],
+  [() => lowIncomeRenter("US-HI"), "hi-refundable-food-excise", "birth-year-age"],
+  [() => lowIncomeRenter("US-HI"), "hi-low-income-renter-credit", "presence-months-over"],
+  [() => lowIncomeRenter("US-HI"), "hi-low-income-renter-credit", "extra-exemption-age-from"],
+  [() => lowIncomeRenter("US-NM"), "nm-low-income-comprehensive-rebate", "exemption-count-cap"],
+  [
+    () => moved("ny-owner", "US-NM"),
+    "nm-county-low-income-property-rebate",
+    "refundable",
+    "nm-county-low-income-property-rebate",
+  ],
+  [() => lowIncomeRenter("US-WA"), "wa-working-families-credit", "qualifying-child-count-cap"],
+  [() => moved("ny-owner", "US-WA"), "wa-senior-property-exemption", "refundable", "wa-senior-property-exemption"],
+  [washingtonItemizer, "wa-workers-compensation-employee", "supplemental-pension-hourly-rate"],
+] as const) {
+  test(`West batch 3 ${programId} reports a coverage gap without ${field}`, () => {
+    const scenario = scenarioFor();
+    const data = structuredClone(year);
+    const column = data.jurisdictions.find(j => j.jurisdiction === scenario.home);
+    assert.ok(column);
+    const sets: ProgramSet[] = [
+      column.incomeTax.schedule,
+      column.incomeTax.credits,
+      column.housingCredits,
+      column.employeePayroll,
+    ];
+    const program = sets.flatMap(set => (set.status === "available" ? set.programs : [])).find(p => p.id === programId);
+    assert.ok(program && Object.hasOwn(program.params, field));
+    delete program.params[field];
+
+    const bar = calculateHousehold(scenario, validateYear(data)).results.find(r => r.jurisdiction === scenario.home);
+    assert.ok(bar && bar.incomeTax.status === "incomplete");
+    assert.ok(
+      bar.incomeTax.gaps.some(gap => gap.path === (gapPath ?? field)),
+      JSON.stringify(bar.incomeTax.gaps),
+    );
+    assert.equal(bar.tax.status, "incomplete");
+    assert.equal(bar.tax.netYearlyTax, null);
+    assert.equal(bar.tax.eligibleForRanking, false);
+  });
+}

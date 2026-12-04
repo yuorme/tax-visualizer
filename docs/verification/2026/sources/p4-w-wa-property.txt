@@ -1,0 +1,221 @@
+Title: Property tax exemptions and deferrals
+URL: https://dor.wa.gov/taxes-rates/property-tax/property-tax-exemptions-and-deferrals
+Fetched: 2026-12-02
+SHA-256 of the original: 03e6c6f5bdc4346bb52a776cfb9927257a61945b5aa5a8faea027d5ecd9f1097
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- Taxes & Rates
+- Property Tax
+- Property Tax Exemptions And Deferrals
+
+# Property tax exemptions and deferrals
+
+Note: These programs are only available to individuals whose primary residence is located in the State of Washington
+
+Property tax assistance program for widows or widowers of veterans
+
+## Available To:
+
+A widow or widower of a veteran who died as a result of a service-connected disability; OR was rated 100% disabled by VA for 10 years prior to death; OR was a former POW and rated 100% disabled for one year prior to death; OR died in active duty or training status. The widow/widower must be at least 62 years of age by December 31 of the year the taxes are due OR be retired from regular gainful employment by reason of disability. The widow/widower must not have remarried.
+
+## Program Benefits:
+
+The qualifying applicant receives assistance for payment of property taxes in the form of a grant. The assistance amount is based on the applicant’s income, the value of the residence, and the local levy rates. The grant does not have to be repaid as long as the applicant continues to live in the residence until at least December 15 in the year a grant is received.
+
+## Qualifying Activity:
+
+Own and occupy a primary residence in the State of Washington; have combined disposable income of $40,000 or less. Beginning in 2025, have combined disposable income of Income Threshold 3 or less for your county. See income thresholds.
+
+## Reporting/Documentation Requirements:
+
+- Completion of Property Tax Assistance Claim Form for Widows/Widowers of Veterans (PDF 243.58KB) and a Combined Disposable Income Worksheet (PDF 2.17MB).
+- Disabled person must provide written acknowledgment by Social Security or Veterans Administration – OR – Proof of Disability Affidavit (PDF 202.58KB).
+
+Annual renewal
+
+## Special notices & publications
+
+Property tax assistance program for widows or widowers of veterans
+
+### RCW
+
+84.39
+
+### Contact
+
+For questions about the program, call our Property Tax Division at 360-534-1400.
+
+Property tax deferral program for homeowners with limited income
+
+## Available To:
+
+Homeowners with combined disposable income of $57,000 or less.
+
+## Program Benefits:
+
+For the qualifying applicant, the laws governing this program allow payment of the second half property tax installment due in October of the current year. Applications are due by September 1. The deferred amount accrues simple interest until repayment is complete. The interest rate varies and is based on an average of the federal short-term rate, plus 2%. The application form provides the rate for the current year. Deferrals must be repaid when the home is sold, the applicant passes away, or the home is no longer used as the primary residence.
+
+## Qualifying Activity:
+
+Own home in Washington for five years; occupy as a primary residence; have combined disposable income of $57,000 or less; and have enough equity to secure the interest of the State of Washington in the property.
+
+## Reporting/Documentation Requirements:
+
+Completion of Deferral Application for Homeowners with Limited Income (PDF 299.42KB) and a Combined Disposable Income Worksheet (PDF 2.17MB).
+
+Annual renewal
+
+## Special notices & publications
+
+Property tax deferral for homeowners with limited income
+
+### RCW
+
+84.37
+
+### WAC
+
+WAC 458-18A
+
+### Contact
+
+For questions about the program, contact your county assessor’s office.
+
+Property tax deferral program for senior citizens and people with disabilities
+
+## Available to:
+
+Taxpayers who are at least 60 years of age or older by December 31 of the year the application for deferral is filed; OR retired from regular gainful employment by reason of disability.
+
+## Program benefits:
+
+For the qualifying applicant, the laws governing this program allow payment of property taxes and special assessments for current and delinquent years. The deferred amount accrues 5% simple interest until repayment is complete. Deferrals must be repaid when the home is sold, the applicant passes away, or the home is no longer used as the primary residence.
+
+## Qualifying activity:
+
+Own and occupy a primary residence in the State of Washington; have enough equity to secure the interest of the State of Washington in the property; and have a combined disposable income equal to or less than the Deferral Threshold for your county. See income thresholds.
+
+## Reporting/documentation requirements:
+
+- Completion of Deferral Application for Senior Citizens and People with Disabilities (PDF 377.60KB) and a Combined Disposable Income Worksheet (PDF 2.17MB).
+- Disabled person must provide written acknowledgment by Social Security or Veterans Administration or Proof of Disability Affidavit (PDF 202.58KB).
+
+Annual renewal
+
+## Special notices & publications
+
+Property tax deferral for senior citizens and people with disabilities
+
+### RCW
+
+84.38
+
+### WAC
+
+458-18
+
+### Contact
+
+For questions about the program, contact your county assessor’s office.
+
+Property tax exemption for nonprofit organizations
+
+## Available To:
+
+Qualifying organizations conducting an activity specifically identified in Chapter 84.36 of the Revised Code of Washington. Not all nonprofits have a purpose and activity that entitles them to an exemption. The use of the property determines the exemption. Typical organizations receiving property tax exemption are schools, churches, cemeteries, hospitals, social service agencies, character building organizations, nursing homes, homes for the aging, museums, performing arts facilities, and public meeting halls.
+
+## Program Benefits:
+
+The qualifying organizations receive abatement (exemption) of their property taxes. Special assessments are not eligible for this exemption. Please note: Property tax exemptions are only applicable to real and personal property located in Washington State.
+
+## Qualifying Activity:
+
+Nonprofit organizations, even though they may be exempt from federal taxes, are not generally exempt from taxes in Washington. Typically, organizations must own and exclusively use their property to conduct an activity specifically exempted by the Legislature to qualify for the exemption.
+
+## Reporting/Documentation Requirements:
+
+- Completion of an initial Application for Property Tax Exemption (PDF 711.48KB)
+- Annually on or before March 31
+
+- Submit a renewal declaration online (instructions (PDF 614.76KB)) OR
+- Call 360-534-1372 to request a renewal declaration via mail.
+
+- Report any changes in use or ownership of the property within 60 days.
+
+## Contact
+
+For questions regarding nonprofit property tax exemptions, please call our Property Tax Division at 360-534-1400.
+
+### Special notices & publications
+
+Application (PDF 711.48KB) for Property Tax Exemption
+
+Property Tax Exemption for Nonprofits: Administrative Offices of a Religious Organization (PDF 330.38KB) (informational brochure)
+
+Property Tax Exemption for Nonprofits: Emergency or Transitional Housing (PDF 833.36KB) (informational brochure)
+
+Property Tax Exemption for Nonprofits: Churches (PDF 293.95KB) (informational brochure)
+
+Property Tax Exemptions for Nonprofits: Social Service Organizations (PDF 546.19KB) (informational brochure)
+
+PTA 13.1.2009 (PDF 76.05KB) Impact of Local Zoning Ordinances on Property Tax Exemptions Granted under Chapter 84.36 RCW
+
+PTA 10.1.2009 (PDF 92.85KB) “True Lease” or Security Agreement
+
+### RCW
+
+84.36
+
+### WAC
+
+458-16
+458-16A
+
+Property tax exemption program for senior citizens and people with disabilities
+
+## Available to:
+
+Taxpayers who meet one of the following requirements as of December 31 of the year before the taxes are due:
+
+- At least 61 years of age or older.
+- Retired from regular gainful employment due to a disability.
+- Veteran of the armed forces of the United States receiving compensation from the United States Department of Veterans Affairs at one of the following:
+
+- Combined service-connected evaluation rating of 80% or higher.
+- Total disability rating for a service-connected disability without regard to evaluation percent.
+
+Find your county assessor office to learn more or apply.
+
+## Program benefits:
+
+The qualifying applicant receives a reduction in the amount of property taxes due. The amount of the reduction is based on the applicant's income, the value of the residence, and the local levy rates.
+
+## Qualifying activity:
+
+Own and occupy a primary residence in the State of Washington and have combined disposable income of Income Threshold 3 or less for your county. See income thresholds.
+
+## Reporting/documentation requirements:
+
+- Completion of Application for Senior Citizen and Disabled Persons Exemption from Real Property Taxes (PDF 279.00KB) and a Combined Disposable Income Worksheet (PDF 2.17MB).
+- Disabled person must provide written acknowledgment by Social Security or Veterans Administration or Proof of Disability Affidavit (PDF 202.58KB).
+- Renewal required at least once every six years as determined by local assessor.
+
+Must report Changes in Status (PDF 434.35KB) affecting program eligibility and/or benefit level.
+
+## Special notices & publications
+
+Property tax exemption for senior citizens and people with disabilities
+
+### RCW
+
+84.36.379 – 84.36.389
+
+### WAC
+
+458-16A-100 – 458-16A-150
+
+### Contact
+
+Find your county assessor office to learn more or apply

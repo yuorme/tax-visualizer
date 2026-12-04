@@ -1,0 +1,11 @@
+wa-workers-compensation-employee:
+  supplemental-pension-hourly-rate:
+    status: available
+    value: 0.0956
+    unit: USD
+    evidence:
+      sources:
+        - p545-wa-supplemental-pension
+      vintage: "2026"
+      basis: published
+      estimated: false
