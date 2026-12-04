@@ -1,0 +1,61 @@
+Title: population-2024-national
+URL: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Fetched: 2026-12-02
+SHA-256 of the original: 4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Selection: Only state and DC rows, Census Vintage2025 population estimates for July1,2024. Used only to approximate source-period national included sales tax in CE2024; not Alaska2026 local population.
+
+SUMLEV|STATE|STNAME|POPESTIMATE2024
+040|01|Alabama|5163055
+040|02|Alaska|736537
+040|04|Arizona|7556424
+040|05|Arkansas|3096080
+040|06|California|39364774
+040|08|Colorado|5988502
+040|09|Connecticut|3674449
+040|10|Delaware|1050123
+040|11|District of Columbia|691310
+040|12|Florida|23265838
+040|13|Georgia|11204208
+040|15|Hawaii|1434952
+040|16|Idaho|2000872
+040|17|Illinois|12703033
+040|18|Indiana|6934754
+040|19|Iowa|3230454
+040|20|Kansas|2965252
+040|21|Kentucky|4584046
+040|22|Louisiana|4614878
+040|23|Maine|1408438
+040|24|Maryland|6245314
+040|25|Massachusetts|7138560
+040|26|Michigan|10099962
+040|27|Minnesota|5797405
+040|28|Mississippi|2950172
+040|29|Missouri|6243544
+040|30|Montana|1137557
+040|31|Nebraska|2005591
+040|32|Nevada|3253543
+040|33|New Hampshire|1408518
+040|34|New Jersey|9506354
+040|35|New Mexico|2126774
+040|36|New York|20001419
+040|37|North Carolina|11052061
+040|38|North Dakota|793387
+040|39|Ohio|11860621
+040|40|Oklahoma|4097758
+040|41|Oregon|4265324
+040|42|Pennsylvania|13045848
+040|44|Rhode Island|1110415
+040|45|South Carolina|5490316
+040|46|South Dakota|927110
+040|47|Tennessee|7251291
+040|48|Texas|31318578
+040|49|Utah|3502983
+040|50|Vermont|646521
+040|51|Virginia|8819642
+040|53|Washington|7927958
+040|54|West Virginia|1767402
+040|55|Wisconsin|5957168
+040|56|Wyoming|586722

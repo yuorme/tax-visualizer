@@ -1,0 +1,13 @@
+Title: Alaska DCRA official municipal sales tax authority
+URL: https://www.commerce.alaska.gov/web/dcra/LocalGovernmentResourceDesk/TaxationAssessment/SalesTax.aspx
+Fetched: 2026-12-02
+Extraction: official publication retrieved through web tool; direct fetch-source request returned HTTP 403.
+Selection: substantive official paragraphs only. No original-response hash is claimed.
+================================================================================
+
+At present, the State of Alaska does not levy a sales tax. There are, however, several municipal governments that do. The state constitution and other state law give very broad authority to cities and boroughs regarding sales tax; however, a sales tax is not authorized unless an election is held on the question and it is approved by a majority of the voters.
+There are very few non-taxable items (exemptions) required by state law. This allows a municipality a lot of power to decide what is and is not taxable. State law also allows municipalities that levy a sales tax to levy a use tax, which is a tax levied on the storage, use, or consumption of goods in a municipality.
+
+【6†Narrative】
+There is currently little state regulation of sales and use tax. State law gives local government’s broad authority in enacting a sales tax ordinance and determining what is and is not taxable. At one time there was a limit on the maximum amount a municipality could charge for a sales tax, but that limit has been removed. For information on what is not taxable, contact the municipality directly.
+There are some exemptions spelled out in state law; however, other than these few required exemptions, exemptions are a local issue. Out of 162 municipal governments on the state approximately 110 levy some form of a sales tax which range from a low of 1% to a high of 7%. If both a borough and a city located within that borough levy sales taxes, the sales tax due from the consumer is the sum of the two taxes.

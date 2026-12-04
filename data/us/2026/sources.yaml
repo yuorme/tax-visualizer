@@ -1974,3 +1974,87 @@ p545-wa-supplemental-pension:
   vintage: "2026"
   retrievedOn: 2026-12-03
   publicationStatus: final
+p4-w-ak-ui:
+  label: 2026 Unemployment Insurance Tax Rates
+  publisher: Alaska Department of Labor
+  url: https://labor.alaska.gov/estax/2026-experience-rates.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-ui-wages:
+  label: ES Tax FAQs
+  publisher: Alaska Department of Labor
+  url: https://labor.alaska.gov/estax/faq/WagesDeductions.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-fuel:
+  label: Chapter 43.40. MOTOR FUEL TAX
+  publisher: Alaska Department of Revenue
+  url: https://dor.alaska.gov/docs/taxdivisionlibraries/tax-type-docs/motor-fuel-tax/statutes/as-43.40.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-bls-ce-guide:
+  label: Consumer Expenditure Surveys Public Use Microdata Getting Started Guide
+  publisher: Bureau of Labor Statistics
+  url: https://blsmon1.bls.gov/cex/pumd-getting-started-guide.htm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-ui-handbook:
+  label: Employment Security Tax
+  publisher: Alaska Department of Labor
+  url: https://labor.alaska.gov/estax/documents/taxbook.pdf
+  vintage: "2022"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-income:
+  label: Alaska DCRA official Tax Facts (revised November 4, 2026)
+  publisher: Alaska Department of Commerce
+  url: https://www.commerce.alaska.gov/web/dcra/officeofthestateassessor/alaskataxfacts
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-sales:
+  label: Alaska DCRA official municipal sales tax authority
+  publisher: Alaska Department of Commerce
+  url: https://www.commerce.alaska.gov/web/dcra/LocalGovernmentResourceDesk/TaxationAssessment/SalesTax.aspx
+  vintage: "2013"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-population-2024-national:
+  label: population-2024-national
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-sales-2024-midyear:
+  label: State and Local Sales Tax Rates, Midyear 2024
+  publisher: Tax Foundation
+  url: https://taxfoundation.org/data/all/state/2024-sales-tax-rates-midyear/
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-bls-manifest:
+  label: CE2024 source-selected normalized microdata manifest
+  publisher: Bureau of Labor Statistics
+  url: https://blsmon1.bls.gov/cex/pumd/data/csv/intrvw24.zip
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-source-sales-rates:
+  label: Tax Foundation July2024 combined rates with Census2024 state populations
+  publisher: Tax Foundation
+  url: https://taxfoundation.org/wp-content/uploads/2024/07/LOST_July_2024_Rate_Table.xlsx
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-ak:
+  label: ACS 2025 one-year Alaska housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
