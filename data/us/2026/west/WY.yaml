@@ -1,0 +1,2038 @@
+# Tax year 2026 only. Estimated values explain their derivation in evidence.
+jurisdiction: US-WY
+name: Wyoming
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: wy-no-wage-base
+        program: verified-zero
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r1
+          sources:
+            - p4-w-wy-income
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Official 2025 no-income/earnings-tax statement carried forward to2026; no later imposition
+            identified. This is a continuity estimate, not a2026 publication.
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *r1
+          reason: No natural-person wage-income tax or associated deductions/exemptions.
+  schedule:
+    status: available
+    programs:
+      - id: wy-wage-tax-zero
+        program: verified-zero
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r1
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *r1
+          reason: State Auditor verifies no income, earnings or other wage-based tax.
+  credits:
+    status: available
+    programs:
+      - id: wy-no-wage-income-credit
+        program: verified-zero
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r1
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *r1
+          reason: No personal income-tax return; property refund is housing credit.
+      - id: wy-dependent-care-income-credit-unmodelled
+        program: wy-dependent-care-income-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r2
+          sources:
+            - p4-w-wy-income
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: No state personal wage-income tax in2026, so no personal income-tax credit in this category.
+            Separate housing relief is retained in housingCredits; this entry does not declare municipal
+            property exemptions absent. No-income statutory continuation/default is estimated where the source
+            predates2026.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *r2
+          rule: No state personal wage-income tax in2026, so no personal income-tax credit in this category. Separate
+            housing relief is retained in housingCredits; this entry does not declare municipal property
+            exemptions absent. No-income statutory continuation/default is estimated where the source
+            predates2026.
+      - id: wy-narrow-population-income-credit-unmodelled
+        program: wy-narrow-population-income-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r2
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *r2
+          rule: No state personal wage-income tax in2026, so no personal income-tax credit in this category. Separate
+            housing relief is retained in housingCredits; this entry does not declare municipal property
+            exemptions absent. No-income statutory continuation/default is estimated where the source
+            predates2026.
+  federalSubtraction:
+    status: available
+    programs:
+      - id: wy-federal-subtraction-inapplicable
+        program: verified-zero
+        stage: state-federal-subtraction
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r1
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *r1
+          reason: No state income tax.
+employeePayroll:
+  status: available
+  programs:
+    - id: wy-employee-payroll-zero
+      program: verified-zero
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence: &a2
+        sources:
+          - p4-w-wy-ui-rates
+          - p4-w-dol-tdi
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Official UI employer-rate inventory and federal TDI inventory support employer-only UI/noTDI.
+          Absence of other employee programs inferred and carried forward.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a2
+        reason: No ordinary employee nonFICA contribution identified; employer UI/workers compensation excluded.
+housingCredits:
+  status: available
+  programs:
+    - id: wy-property-tax-refund
+      program: wy-property-tax-refund
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence: &a3
+        sources:
+          - p4-w-wy-refund-form
+          - p4-w-wy-refund
+          - p4-w-wy-median-income
+          - p4-w-wy-median-tax
+          - p4-w-population-west
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: "Use official2026 application for tax bills2025, county2025 income/cap tables and2025 Census
+          county populations as2026 housing-refund proxy. Current gross cash wages proxy all household
+          taxable+nontaxable income. Assume ordinary established resident meets5year/9month ownership and
+          asset test, timely tax payment/application, no outside household income. Form asset169866 overrides
+          stale overview156900. County unknown: apply each county rule then weight by county/state residents,
+          never apply rule to averaged thresholds."
+      params:
+        owner-only: true
+        asset-limit-per-adult:
+          status: available
+          value: 169866
+          unit: USD
+          evidence:
+            sources:
+              - p4-w-wy-refund-form
+            vintage: "2025"
+            basis: derived
+            estimated: true
+            derivation: Official2025 publication parameter carried into2026 pendingfinal2026 evidence;
+              unchangednonindexedrule assumed. 2026refundapplication concerns2025bills; parameters
+              proxy2026bill-year relief.
+        county-weights-and-limits:
+          - fields:
+              county: county-001
+              weight:
+                status: available
+                value: 0.06549096140486757
+                unit: fraction
+                evidence: *a3
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a3
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a3
+              refund-cap:
+                status: available
+                value: 815.91
+                unit: USD/year
+                evidence: *a3
+          - fields:
+              county: county-003
+              weight:
+                status: available
+                value: 0.020422825870950977
+                unit: fraction
+                evidence: *a3
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a3
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a3
+              refund-cap:
+                status: available
+                value: 436.79
+                unit: USD/year
+                evidence: *a3
+          - fields:
+              county: county-005
+              weight:
+                status: available
+                value: 0.08177453023593935
+                unit: fraction
+                evidence: *a3
+              full-refund-income-through:
+                status: available
+                value: 116775
+                unit: USD/year
+                evidence: *a3
+              reduced-refund-income-through:
+                status: available
+                value: 135459
+                unit: USD/year
+                evidence: *a3
+              refund-cap:
+                status: available
+                value: 645.91
+                unit: USD/year
+                evidence: *a3
+          - fields:
+              county: county-007
+              weight:
+                status: available
+                value: 0.02380115260559182
+                unit: fraction
+                evidence: *a3
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a3
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a3
+              refund-cap:
+                status: available
+                value: 412.3
+                unit: USD/year
+                evidence: *a3
+          - fields:
+              county: county-009
+              weight:
+                status: available
+                value: 0.023480135133069385
+                unit: fraction
+                evidence: *a3
+              full-refund-income-through:
+                status: available
+                value: 107138
+                unit: USD/year
+                evidence: *a3
+              reduced-refund-income-through:
+                status: available
+                value: 124280
+                unit: USD/year
+                evidence: *a3
+              refund-cap:
+                status: available
+                value: 563.73
+                unit: USD/year
+                evidence: &a4
+                  sources:
+                    - p4-w-wy-refund-form
+                    - p4-w-wy-refund
+                    - p4-w-wy-median-income
+                    - p4-w-wy-median-tax
+                    - p4-w-population-west
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: "Use official2026 application for tax bills2025, county2025 income/cap tables and2025 Census
+                    county populations as2026 housing-refund proxy. Current gross cash wages proxy all
+                    household taxable+nontaxable income. Assume ordinary established resident
+                    meets5year/9month ownership and asset test, timely tax payment/application, no outside
+                    household income. Form asset169866 overrides stale overview156900. County unknown: apply
+                    each county rule then weight by county/state residents, never apply rule to averaged
+                    thresholds."
+          - fields:
+              county: county-011
+              weight:
+                status: available
+                value: 0.01333666240341875
+                unit: fraction
+                evidence: *a4
+              full-refund-income-through:
+                status: available
+                value: 108175
+                unit: USD/year
+                evidence: *a4
+              reduced-refund-income-through:
+                status: available
+                value: 125483
+                unit: USD/year
+                evidence: *a4
+              refund-cap:
+                status: available
+                value: 585.79
+                unit: USD/year
+                evidence: *a4
+          - fields:
+              county: county-013
+              weight:
+                status: available
+                value: 0.0670298070668005
+                unit: fraction
+                evidence: *a4
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a4
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a4
+              refund-cap:
+                status: available
+                value: 650.2
+                unit: USD/year
+                evidence: *a4
+          - fields:
+              county: county-015
+              weight:
+                status: available
+                value: 0.021469105040653722
+                unit: fraction
+                evidence: *a4
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a4
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a4
+              refund-cap:
+                status: available
+                value: 456.62
+                unit: USD/year
+                evidence: *a4
+          - fields:
+              county: county-017
+              weight:
+                status: available
+                value: 0.007813123669858158
+                unit: fraction
+                evidence: *a4
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a4
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a4
+              refund-cap:
+                status: available
+                value: 446.99
+                unit: USD/year
+                evidence: *a4
+          - fields:
+              county: county-019
+              weight:
+                status: available
+                value: 0.015130283837194884
+                unit: fraction
+                evidence: *a4
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a4
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a4
+              refund-cap:
+                status: available
+                value: 736.5
+                unit: USD/year
+                evidence: &a5
+                  sources:
+                    - p4-w-wy-refund-form
+                    - p4-w-wy-refund
+                    - p4-w-wy-median-income
+                    - p4-w-wy-median-tax
+                    - p4-w-population-west
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: "Use official2026 application for tax bills2025, county2025 income/cap tables and2025 Census
+                    county populations as2026 housing-refund proxy. Current gross cash wages proxy all
+                    household taxable+nontaxable income. Assume ordinary established resident
+                    meets5year/9month ownership and asset test, timely tax payment/application, no outside
+                    household income. Form asset169866 overrides stale overview156900. County unknown: apply
+                    each county rule then weight by county/state residents, never apply rule to averaged
+                    thresholds."
+          - fields:
+              county: county-021
+              weight:
+                status: available
+                value: 0.17484072267996936
+                unit: fraction
+                evidence: *a5
+              full-refund-income-through:
+                status: available
+                value: 105938
+                unit: USD/year
+                evidence: *a5
+              reduced-refund-income-through:
+                status: available
+                value: 122888
+                unit: USD/year
+                evidence: *a5
+              refund-cap:
+                status: available
+                value: 796.72
+                unit: USD/year
+                evidence: *a5
+          - fields:
+              county: county-023
+              weight:
+                status: available
+                value: 0.03597433898425995
+                unit: fraction
+                evidence: *a5
+              full-refund-income-through:
+                status: available
+                value: 121638
+                unit: USD/year
+                evidence: *a5
+              reduced-refund-income-through:
+                status: available
+                value: 141100
+                unit: USD/year
+                evidence: *a5
+              refund-cap:
+                status: available
+                value: 800.47
+                unit: USD/year
+                evidence: *a5
+          - fields:
+              county: county-025
+              weight:
+                status: available
+                value: 0.13677382535630392
+                unit: fraction
+                evidence: *a5
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a5
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a5
+              refund-cap:
+                status: available
+                value: 608.35
+                unit: USD/year
+                evidence: *a5
+          - fields:
+              county: county-027
+              weight:
+                status: available
+                value: 0.003976200545899554
+                unit: fraction
+                evidence: *a5
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a5
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a5
+              refund-cap:
+                status: available
+                value: 229.44
+                unit: USD/year
+                evidence: *a5
+          - fields:
+              county: county-029
+              weight:
+                status: available
+                value: 0.05294410389416275
+                unit: fraction
+                evidence: *a5
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a5
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a5
+              refund-cap:
+                status: available
+                value: 965.46
+                unit: USD/year
+                evidence: &a6
+                  sources:
+                    - p4-w-wy-refund-form
+                    - p4-w-wy-refund
+                    - p4-w-wy-median-income
+                    - p4-w-wy-median-tax
+                    - p4-w-population-west
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: "Use official2026 application for tax bills2025, county2025 income/cap tables and2025 Census
+                    county populations as2026 housing-refund proxy. Current gross cash wages proxy all
+                    household taxable+nontaxable income. Assume ordinary established resident
+                    meets5year/9month ownership and asset test, timely tax payment/application, no outside
+                    household income. Form asset169866 overrides stale overview156900. County unknown: apply
+                    each county rule then weight by county/state residents, never apply rule to averaged
+                    thresholds."
+          - fields:
+              county: county-031
+              weight:
+                status: available
+                value: 0.014664893427294637
+                unit: fraction
+                evidence: *a6
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a6
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a6
+              refund-cap:
+                status: available
+                value: 484.08
+                unit: USD/year
+                evidence: *a6
+          - fields:
+              county: county-033
+              weight:
+                status: available
+                value: 0.05646000954559892
+                unit: fraction
+                evidence: *a6
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a6
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a6
+              refund-cap:
+                status: available
+                value: 894.84
+                unit: USD/year
+                evidence: *a6
+          - fields:
+              county: county-035
+              weight:
+                status: available
+                value: 0.015165952445252933
+                unit: fraction
+                evidence: *a6
+              full-refund-income-through:
+                status: available
+                value: 112663
+                unit: USD/year
+                evidence: *a6
+              reduced-refund-income-through:
+                status: available
+                value: 130689
+                unit: USD/year
+                evidence: *a6
+              refund-cap:
+                status: available
+                value: 720.95
+                unit: USD/year
+                evidence: *a6
+          - fields:
+              county: county-037
+              weight:
+                status: available
+                value: 0.07009221184435578
+                unit: fraction
+                evidence: *a6
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a6
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a6
+              refund-cap:
+                status: available
+                value: 606.29
+                unit: USD/year
+                evidence: *a6
+          - fields:
+              county: county-039
+              weight:
+                status: available
+                value: 0.0396312205627827
+                unit: fraction
+                evidence: *a6
+              full-refund-income-through:
+                status: available
+                value: 175650
+                unit: USD/year
+                evidence: *a6
+              reduced-refund-income-through:
+                status: available
+                value: 203754
+                unit: USD/year
+                evidence: *a6
+              refund-cap:
+                status: available
+                value: 4369.55
+                unit: USD/year
+                evidence: &a7
+                  sources:
+                    - p4-w-wy-refund-form
+                    - p4-w-wy-refund
+                    - p4-w-wy-median-income
+                    - p4-w-wy-median-tax
+                    - p4-w-population-west
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: "Use official2026 application for tax bills2025, county2025 income/cap tables and2025 Census
+                    county populations as2026 housing-refund proxy. Current gross cash wages proxy all
+                    household taxable+nontaxable income. Assume ordinary established resident
+                    meets5year/9month ownership and asset test, timely tax payment/application, no outside
+                    household income. Form asset169866 overrides stale overview156900. County unknown: apply
+                    each county rule then weight by county/state residents, never apply rule to averaged
+                    thresholds."
+          - fields:
+              county: county-041
+              weight:
+                status: available
+                value: 0.035206614658439106
+                unit: fraction
+                evidence: *a7
+              full-refund-income-through:
+                status: available
+                value: 103750
+                unit: USD/year
+                evidence: *a7
+              reduced-refund-income-through:
+                status: available
+                value: 120350
+                unit: USD/year
+                evidence: *a7
+              refund-cap:
+                status: available
+                value: 566.42
+                unit: USD/year
+                evidence: *a7
+          - fields:
+              county: county-043
+              weight:
+                status: available
+                value: 0.01290354359128531
+                unit: fraction
+                evidence: *a7
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a7
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a7
+              refund-cap:
+                status: available
+                value: 509.54
+                unit: USD/year
+                evidence: *a7
+          - fields:
+              county: county-045
+              weight:
+                status: available
+                value: 0.011617775196049956
+                unit: fraction
+                evidence: *a7
+              full-refund-income-through:
+                status: available
+                value: 98313
+                unit: USD/year
+                evidence: *a7
+              reduced-refund-income-through:
+                status: available
+                value: 114043
+                unit: USD/year
+                evidence: *a7
+              refund-cap:
+                status: available
+                value: 438.28
+                unit: USD/year
+                evidence: *a7
+        fraction-of-bill:
+          status: available
+          value: 0.75
+          unit: fraction
+          evidence: *a7
+        upper-tier-multiplier:
+          status: available
+          value: 0.65
+          unit: fraction
+          evidence: *a7
+        rule: "For each county: gross cash household wages<=full threshold refund=min(.75×resolved actual-or-default
+          property bill, county cap); above full through reduced threshold multiply that refund by.65; above
+          reduced0. Sum county refund×weight; never exceed bill. Assume assets below limit (unless
+          propertytax>10%income exemption),5year residency,9month primary ownership, timely filing/payment.
+          Renter0. Local optional county supplement assumed absent. Actual annual property-tax bill overrides
+          the ACS-derived bill. If override already includes this relief, do not subtract again."
+        bill-basis: resolved-actual-override-or-acs-default
+        skip-if-actual-bill-includes-relief: true
+localIncome:
+  basicEffectivePercentOfGross:
+    evidence:
+      sources:
+        - p4-w-wy-income
+        - p4-w-population-west
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: State Auditor no-wage-tax statement used as conservative local-zero continuation; no
+        exhaustive2026 municipal wage-tax certification located.
+    status: available
+    unit: percent
+    value: 0
+  benchmark:
+    dependents: 0
+    filingStatus: single
+    grossAnnualWages:
+      evidence:
+        basis: derived
+        derivation: Selected single-worker benchmark; no dependents; same residence and workplace.
+        estimated: true
+        sources:
+          - p4-w-wy-income
+        vintage: "2025"
+      status: available
+      unit: USD/year
+      value: 75000
+    residenceAndWork: same-locality
+  cityEffectivePercentOfGross:
+    evidence: &a8
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 588753. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
+      sources:
+        - p4-w-population-west
+        - p4-w-wy-income
+      vintage: "2025"
+    status: available
+    unit: percent
+    value: 0
+  countyEffectivePercentOfGross:
+    evidence: *a8
+    status: available
+    unit: percent
+    value: 0
+  population:
+    areas:
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-001
+        levies: []
+        residents:
+          evidence: *a8
+          status: available
+          unit: count
+          value: 38558
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-003
+        levies: []
+        residents:
+          evidence: *a8
+          status: available
+          unit: count
+          value: 12024
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-005
+        levies: []
+        residents:
+          evidence: *a8
+          status: available
+          unit: count
+          value: 48145
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-007
+        levies: []
+        residents:
+          evidence: *a8
+          status: available
+          unit: count
+          value: 14013
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-009
+        levies: []
+        residents:
+          evidence: *a8
+          status: available
+          unit: count
+          value: 13824
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a8
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-011
+        levies: []
+        residents:
+          evidence: *a8
+          status: available
+          unit: count
+          value: 7852
+      - cityAnnualTaxAtBenchmark:
+          evidence: &a9
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              588753. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-w-population-west
+              - p4-w-wy-income
+            vintage: "2025"
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-013
+        levies: []
+        residents:
+          evidence: *a9
+          status: available
+          unit: count
+          value: 39464
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-015
+        levies: []
+        residents:
+          evidence: *a9
+          status: available
+          unit: count
+          value: 12640
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-017
+        levies: []
+        residents:
+          evidence: *a9
+          status: available
+          unit: count
+          value: 4600
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-019
+        levies: []
+        residents:
+          evidence: *a9
+          status: available
+          unit: count
+          value: 8908
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-021
+        levies: []
+        residents:
+          evidence: *a9
+          status: available
+          unit: count
+          value: 102938
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-023
+        levies: []
+        residents:
+          evidence: *a9
+          status: available
+          unit: count
+          value: 21180
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a9
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-025
+        levies: []
+        residents:
+          evidence: &a10
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              588753. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-w-population-west
+              - p4-w-wy-income
+            vintage: "2025"
+          status: available
+          unit: count
+          value: 80526
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a10
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a10
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-027
+        levies: []
+        residents:
+          evidence: *a10
+          status: available
+          unit: count
+          value: 2341
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a10
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a10
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-029
+        levies: []
+        residents:
+          evidence: *a10
+          status: available
+          unit: count
+          value: 31171
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a10
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a10
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-031
+        levies: []
+        residents:
+          evidence: *a10
+          status: available
+          unit: count
+          value: 8634
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a10
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a10
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-033
+        levies: []
+        residents:
+          evidence: *a10
+          status: available
+          unit: count
+          value: 33241
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a10
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a10
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-035
+        levies: []
+        residents:
+          evidence: *a10
+          status: available
+          unit: count
+          value: 8929
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a10
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a10
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-037
+        levies: []
+        residents:
+          evidence: *a10
+          status: available
+          unit: count
+          value: 41267
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a10
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: &a11
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              588753. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-w-population-west
+              - p4-w-wy-income
+            vintage: "2025"
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-039
+        levies: []
+        residents:
+          evidence: *a11
+          status: available
+          unit: count
+          value: 23333
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a11
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a11
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-041
+        levies: []
+        residents:
+          evidence: *a11
+          status: available
+          unit: count
+          value: 20728
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a11
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a11
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-043
+        levies: []
+        residents:
+          evidence: *a11
+          status: available
+          unit: count
+          value: 7597
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a11
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a11
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-045
+        levies: []
+        residents:
+          evidence: *a11
+          status: available
+          unit: count
+          value: 6840
+    stateTotal:
+      evidence:
+        basis: survey-proxy
+        derivation: Census county/state resident estimates retained as the 2026 allocation denominators.
+        estimated: true
+        sources:
+          - p4-w-population-west
+        vintage: "2025"
+      status: available
+      unit: count
+      value: 588753
+  status: available
+sales:
+  stateRate:
+    status: available
+    value: 4
+    unit: percent
+    evidence:
+      sources:
+        - p4-w-wy-sales-law
+      vintage: "2026"
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 1.56
+    unit: percent
+    evidence:
+      sources:
+        - p4-w-sales
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation population-weighted local component, January 1 2026; rounded published percent.
+  combinedRate:
+    status: available
+    value: 5.56
+    unit: percent
+    evidence:
+      sources:
+        - p4-w-sales
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation published population-weighted combined default, January 1 2026; retain publisher
+        rounding rather than summing rounded components.
+  spending:
+    evidence: &a12
+      basis: carry-forward
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.04. No current combined-rate substitution.
+      estimated: true
+      sources:
+        - p4-w-irs-2025
+      vintage: "2025"
+    familySizeUnit: count
+    headingRate:
+      evidence: *a12
+      status: available
+      unit: fraction
+      value: 0.04
+    incomeUnit: USD/year
+    method: irs-state-cell
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 247
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 281
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 304
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 321
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 335
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 354
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 343
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 391
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 421
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 446
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 466
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 494
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 391
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 445
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 480
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 508
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 530
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 563
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 431
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 490
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 529
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 560
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 585
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 619
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 465
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 529
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 572
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 605
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 632
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 669
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 496
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 565
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 610
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 645
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 674
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 714
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 524
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 596
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 645
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 681
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 712
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 755
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 549
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 626
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 676
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 715
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 746
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 791
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 573
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 653
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 706
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 746
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 779
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 826
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 604
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 689
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 744
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 787
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 822
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 871
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 645
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 734
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 793
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 839
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 876
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 929
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 681
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 776
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 839
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 887
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 927
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 982
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 715
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 814
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 880
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 930
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 973
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1031
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 745
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 850
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 918
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 972
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1015
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1075
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 778
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 887
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 959
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1014
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1059
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1122
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 812
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 925
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1000
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1058
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1106
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1172
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 844
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 962
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1040
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1100
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1149
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1218
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 874
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 996
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1077
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1138
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1190
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1261
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1047
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1193
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1290
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1365
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1426
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1511
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence: &a13
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-w-acs-wy
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 533152100
+  aggregateOwnerValue:
+    evidence: *a13
+    status: available
+    unit: USD
+    value: 100584929400
+  medianOwnerValue:
+    evidence: *a13
+    status: available
+    unit: USD
+    value: 357300
+  monthlyGrossRent:
+    evidence: *a13
+    status: available
+    unit: USD/month
+    value: 1087
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 533152100 / 100584929400; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-w-acs-wy
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.005300516719356568
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-w-fhwa-drivers
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 450658
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 7397826800 miles/year."
+      estimated: true
+      sources:
+        - p4-w-fhwa-drivers
+        - p4-w-fhwa-vm2
+        - p4-w-fhwa-vm4
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 7397826800
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 7397826800 miles/year. Divide 7397826800 by 450658 licensed
+        drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-w-fhwa-drivers
+        - p4-w-fhwa-vm2
+        - p4-w-fhwa-vm4
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 16415.611838689205
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        rate:
+          status: available
+          value: 0.24
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-w-wy-fuel
+              - p4-w-eia-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: OfficialWYDOT gasoline23¢license +1¢additional license =24¢/gallon throughout2026; no general
+              sales tax.

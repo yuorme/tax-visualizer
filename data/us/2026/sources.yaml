@@ -1237,3 +1237,179 @@ p414-id-who-must-file:
   vintage: "2025"
   retrievedOn: 2026-12-03
   publicationStatus: final
+p4-w-mt-rate:
+  label: "HB337: 2026–2027 Montana Individual Income Tax Changes"
+  publisher: Montana Department of Revenue
+  url: https://revenue.mt.gov/news/recent-news/HB-337
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-guide:
+  label: 2026 Montana Publication 1 - A Guide to Montana Tax Withholding and Estimated Payments with Worksheets
+    ESW, ESA, and ESW-TMSI
+  publisher: Montana Department of Revenue
+  url: https://revenuefiles.mt.gov/files/Forms/Publication-1/Publication-1-2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-2025:
+  label: 2025 Montana Form 2 Individual Income Tax Instructions
+  publisher: Montana Department of Revenue
+  url: https://revenue.mt.gov/files/forms/Montana-Individual-Income-Tax-Return-Form-2-Instructions/2025_Montana_Individual_Income_Tax_Return_Form_2_Instructions.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-elder-credit:
+  label: Montana Elderly Homeowner/Renter Credit
+  publisher: Montana Department of Revenue
+  url: https://revenue.mt.gov/property/property-tax-help/montana-elderly-homeowner-renter-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-ui:
+  label: Employer Handbook
+  publisher: Montana Department of Labor and Industry
+  url: https://uid.dli.mt.gov/_docs/contributions-bureau/employer-handbook.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-fuel:
+  label: Motor Fuel Tax Rates
+  publisher: Montana Department of Transportation
+  url: https://www.mdt.mt.gov/business/fueltax/rates.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-population-irs:
+  label: population-irs
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-local:
+  label: It’s Easy to File and Pay
+  publisher: Montana Department of Revenue
+  url: https://revenue.mt.gov/files/forms/Montana-Individual-Income-Tax-Return-Form-2-Instructions/2022_Montana_Individual_Income_Tax_Return_Form_2_Instructions.pdf
+  vintage: "2022"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-sales:
+  label: Sales Tax Guidance for Montana Business and Residents
+  publisher: Montana Department of Revenue
+  url: https://revenue.mt.gov/taxes/general-sales-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-2ec:
+  label: 2025 Montana Individual Income Tax Return - Schedule 2EC
+  publisher: Montana Department of Revenue
+  url: https://revenue.mt.gov/files/Forms/Montana-Individual-Income-Tax-Return-Form-2/Form_2_2025_Schedule_2EC.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-ptap-2026:
+  label: Montana PTAP tax year 2026 retained publisher edition
+  publisher: Montana Department of Revenue
+  url: https://revenue.mt.gov/files/Forms/Property_Tax_Assistance_Program_PTAP_Application_Form_PTAP.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-mt:
+  label: ACS 2025 one-year Montana housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-ptap-cap:
+  label: Retained 2026 Montana PTAP value cap
+  publisher: Montana Department of Revenue
+  url: https://revenue.mt.gov/files/Forms/Property_Tax_Assistance_Program_PTAP_Application_Form_PTAP.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-income:
+  label: 0-2025 ACFR State of Wyoming
+  publisher: Wyoming State Auditor
+  url: https://sao.wyo.gov/wp-content/uploads/2026/01/2025-ACFR-12.22.25.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-refund:
+  label: Wyo DOR - Admin FAQs
+  publisher: Wyoming Department of Revenue
+  url: https://revenue.wyo.gov/admin-faqs
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-refund-form:
+  label: WYOMING PROPERTY TAX REFUND PROGRAM
+  publisher: Wyoming Department of Revenue
+  url: https://drive.google.com/uc?export=download&id=1IxtADyKNUYWOPmFh7rh_dtQBkeMScgYm
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-sales-law:
+  label: SESSION
+  publisher: Wyoming Legislature
+  url: https://wyoleg.gov/2026/SessionLaws.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-fuel:
+  label: Tax Rates
+  publisher: Wyoming Department of Transportation
+  url: https://dot.state.wy.us/home/business_with_wydot/fuel_tax/tax_rates.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-median-income:
+  label: p4-w-wy-median-income
+  publisher: Wyoming Department of Revenue
+  url: https://docs.google.com/spreadsheets/d/1FCL_b_L-b1GpCWam-MYbv9UivzfH_SG6/export?format=csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-median-tax:
+  label: p4-w-wy-median-tax
+  publisher: Wyoming Department of Revenue
+  url: https://docs.google.com/spreadsheets/d/1KAC6v387jYnAzeAqCEH70zxL8vpo0DUw/export?format=csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-ui-rates:
+  label: Unemployment Insurance
+  publisher: Wyoming Department of Workforce Services
+  url: https://dws.wyo.gov/dws-division/unemployment-insurance/employers/unemployment-tax-rates/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-wy:
+  label: ACS 2025 one-year Wyoming housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-adoption:
+  label: Montana Code Annotated 2025
+  publisher: Montana Legislature
+  url: https://mca.legmt.gov/bills/mca/title_0150/chapter_0300/part_0230/section_0210/0150-0300-0230-0210.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p6cw-mt-etr-2026:
+  label: Montana ARM 42.19.206 effective tax rates and PTAP rounding
+  publisher: Montana Department of Revenue
+  url: https://revenuefiles.mt.gov/files/Posts/rules-hearings/MAR%20Notice%20No.%202025-430.2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p6cw-mt-homestead-2026:
+  label: Montana 2026 homestead taxable-value rates
+  publisher: Montana Department of Revenue
+  url: https://revenue.mt.gov/property/property-tax-changes/homesteads-and-long-term-rentals
+  vintage: "2026"
+  retrievedOn: 2026-12-03
+  publicationStatus: final

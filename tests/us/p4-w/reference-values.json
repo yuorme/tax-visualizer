@@ -61,5 +61,36 @@
       "Final newborn statute double-counts qualifying birth-year dependents; age0birth-year mapping estimated. Draft2026 adoption procedures flagged; other unmodelled credit parameters retained."
     ],
     "unsourced": ["Final2026 TC40 instructions remain draft; exhaustive local income zero certificate unavailable."]
+  },
+  "MT": {
+    "topWageRatePercent": 5.65,
+    "topRateSources": ["p4-w-mt-rate", "p4-w-mt-guide"],
+    "workedCases": [
+      {
+        "label": "Publication1 installment illustration; estimates include unspecified credits, not a schedule-liability case",
+        "source": "p4-w-mt-guide",
+        "revisedAnnualEstimate": 2700,
+        "quarterlyInstallment": 675,
+        "catchup": 175,
+        "secondQuarterPayment": 850
+      }
+    ],
+    "estimates": [
+      "Nonindexed2EC formula carried; prior receipt/co-resident and qualifying rental assumptions.",
+      "PTAP uses 2024AGI proxy current wages and first418000 value share; retained2026 publisher edition pending original archive.",
+      "2025 IRS all46 donor fallback; local statutory continuation; usual common defaults."
+    ]
+  },
+  "WY": {
+    "topWageRatePercent": 0,
+    "topRateSources": ["p4-w-wy-income"],
+    "workedCases": [],
+    "estimates": [
+      "County-weighted property refund with prior-year bills/income/caps, gross-wage income proxy, ordinary residency/assets/filing assumptions; local zero continuation; employee other-program absence; common IRS/ACS/FHWA/TF defaults and fuel aggregation.",
+      "Resolved actualpropertybill takesprecedence overACS and cannotreceive duplicate relief. All2025statement/parameter carryforwards explicitly estimated."
+    ],
+    "unsourced": [
+      "No annual wage-income worked case applicable; no final2026 bill refund tables; county supplemental housing refunds assumed absent."
+    ]
   }
 }

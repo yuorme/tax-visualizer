@@ -1,0 +1,43 @@
+Title: p4-w-wy-median-income
+URL: https://docs.google.com/spreadsheets/d/1FCL_b_L-b1GpCWam-MYbv9UivzfH_SG6/export?format=csv
+Fetched: 2026-12-02
+SHA-256 of the original: 9280fb704fbf2dea5d9394217c69730470e5f55229375194a468287f2bbfbf94
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Wyoming and County 2025 Median Household Income Estimate,,,,,,
+,,,,,,
+,Median,,125%,,,145%
+,,,,,,
+Wyoming,"$78,650",,"$98,313",,,"$114,043"
+,,,,,,
+Albany,"$66,000",,"$82,500",,,"$95,700"
+Big Horn,"$66,600",,"$83,250",,,"$96,570"
+Campbell,"$93,420",,"$116,775",,,"$135,459"
+Carbon,"$75,240",,"$94,050",,,"$109,098"
+Converse,"$85,710",,"$107,138",,,"$124,280"
+Crook,"$86,540",,"$108,175",,,"$125,483"
+Fremont,"$68,330",,"$85,413",,,"$99,079"
+Goshen,"$61,570",,"$76,963",,,"$89,277"
+Hot Springs,"$63,090",,"$78,863",,,"$91,481"
+Johnson,"$77,370",,"$96,713",,,"$112,187"
+Laramie,"$84,750",,"$105,938",,,"$122,888"
+Lincoln,"$97,310",,"$121,638",,,"$141,100"
+Natrona,"$75,310",,"$94,138",,,"$109,200"
+Niobrara,"$65,550",,"$81,938",,,"$95,048"
+Park,"$76,740",,"$95,925",,,"$111,273"
+Platte,"$70,320",,"$87,900",,,"$101,964"
+Sheridan,"$77,890",,"$97,363",,,"$112,941"
+Sublette,"$90,130",,"$112,663",,,"$130,689"
+Sweetwater,"$78,650",,"$98,313",,,"$114,043"
+Teton,"$140,520",,"$175,650",,,"$203,754"
+Uinta,"$83,000",,"$103,750",,,"$120,350"
+Washakie,"$68,630",,"$85,788",,,"$99,514"
+Weston,"$77,950",,"$97,438",,,"$113,028"
+,,,,,,
+,,,,,,
+Denotes 125% of Median ,,,,,,
+Denotes 145% of Median ,,,,,,
+,,,,,,
+,,,,,,
+"Prepared by Wyoming Economic Analysis Division (February 19, 2026)",,,,,,

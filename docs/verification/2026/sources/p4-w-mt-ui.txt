@@ -1,0 +1,49 @@
+Title: Employer Handbook
+URL: https://uid.dli.mt.gov/_docs/contributions-bureau/employer-handbook.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 1b3e10cd376c74de624e8254108ffebb63efcdc3ab626f4879ce8bdd3c62eed3
+Publication date modified: 2026-03-04
+PDF pages: 7 of 35
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 7 of 35 ---
+
+Employer Handbook
+JANUARY 2025 2
+SECTION 1: REGISTRATION
+Who pays Unemployment Insurance taxes?
+Employers pay state unemployment insurance (UI) taxes. If you are an employer subject to the UI law, you are a
+“covered” employer and must pay UI taxes. It is against the law to deduct UI taxes from your employees’ wages.
+Any year you meet the criteria for a covered employer, you must report all wages paid for the entire year
+(retroactively to January 1) and all wages paid in the next calendar year regardless of the amount of wages in
+the second year.
+You are a “covered” employer if you meet one or more of the following criteria:
+• Your total annual payroll for the current or preceding calendar year equals or exceeds $1,000.
+(Total payroll is gross wages paid to all employees before deductions).
+• You acquired all or part of a business already subject to Montana Unemployment Insurance.
+• You are subject under the Federal Unemployment Tax Act (FUTA).
+• You employed agricultural workers and paid $20,000 or more in cash for agricultural labor in any
+quarter during the current or preceding calendar year.
+• You employed 10 or more workers in agricultural labor in 20 different weeks during the
+current or preceding calendar year.
+• You employed domestic (or household) workers and paid $1,000 or more in cash for domestic
+services in any quarter during the current or preceding calendar year.
+Are governmental entities covered?
+All state and local governmental entities must be covered by Unemployment Insurance. Governmental entities
+maybe assigned a governmental experience rate or may elect to become a reimbursable employer.
+May I get UI coverage for my workers if I’m not a covered employer?
+Yes. If you do not qualify as a covered employer but want UI coverage for your workers, call the Registration Unit
+at (406) 444-3834. We can instruct you on how to complete an Application for Voluntary Coverage. Voluntary
+coverage cannot be retroactive, and if approved, you must cover your employees for at least two calendar years.
+Who must register?
+An employer who meets the above criteria is subject to Unemployment Insurance and must register. Register
+online at uieservices.mt.gov.
+A new employer that acquires an existing business cannot use the prior owner’s UI account number; a new UI
+account number is needed. You should also apply for a new federal identification number.
+An entity change occurs any time you change from one type of ownership to another and requires a new
+registration. The change from a sole proprietor to a corporation or a partnership is a type of entity change.
+Changing stock ownership in a corporation is not an entity change. Changing members of a limited liability
+company (LLC) may result in an entity change. Call (406) 444-3834 to report entity changes and determine if a
+new account is needed.
+Failure to register does not relieve an employer of his/her responsibility to remit UI taxes timely.
