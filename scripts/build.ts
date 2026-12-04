@@ -5,9 +5,11 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 import * as esbuild from "esbuild";
 import { loadCanadaBuild } from "../src/canada/build.ts";
-import { regions } from "../src/us/data/load.ts";
+import { taxYearSchema } from "../src/us/contracts/values.ts";
+import { loadYear as loadUsYear, regions } from "../src/us/data/load.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const out = path.join(root, "dist/index.html");
@@ -63,9 +65,20 @@ export async function countryModules(country: CountryBuild) {
 async function build() {
   const t0 = Date.now();
   const canada = loadCanadaBuild();
-  const countries = [canada];
+  const us = loadUsYear(taxYearSchema.value);
+  const countries = [
+    canada,
+    {
+      id: "us",
+      latestYear: us.year,
+      workerEntry: "src/us/ui/wages/worker.ts",
+      modules: {
+        compressedYear: JSON.stringify(gzipSync(JSON.stringify(us)).toString("base64")),
+        regions: JSON.stringify(regions),
+      },
+    },
+  ];
   const plugins = await Promise.all(countries.map(countryModules));
-  plugins.push(virtualModules("us", new Map([["virtual:us/regions", JSON.stringify(regions)]])));
   const js = (await bundle("src/ui/app.ts", plugins)).replaceAll("</script", "<\\/script");
   const sourceCss = fs.readFileSync(path.join(root, "src/ui/styles.css"), "utf8");
   const css = watch ? sourceCss : (await esbuild.transform(sourceCss, { loader: "css", minify: true })).code;

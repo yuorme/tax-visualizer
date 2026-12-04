@@ -114,6 +114,7 @@ export const scenarioSchema = z
       });
     }
   });
+/** US views submit monetary entries in whole USD. The engine also accepts historical fractional-dollar fixtures. */
 export type UsScenario = z.infer<typeof scenarioSchema>;
 
 /** Parsing saved links uses exactly the same validation as edits. No coercion of blanks, null, or strings. */

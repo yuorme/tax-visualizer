@@ -3,12 +3,12 @@
 // input contract in docs/verification/146-retirement-payroll.md, including each way that contract can throw.
 import assert from "node:assert/strict";
 import test from "node:test";
+import { calculateJob } from "../src/canada/calculation-jobs.ts";
 import { listYears, loadCpi, loadYear } from "../src/data/load.ts";
 import type { YearData } from "../src/data/schema.ts";
 import { historyComparison, scaleHousehold } from "../src/engine/history.ts";
 import { blank, compute, type Household, type Person } from "../src/engine/index.ts";
 import type { RetirementPayroll } from "../src/engine/payroll.ts";
-import { calculateJob } from "../src/ui/calculation-jobs.ts";
 import { retirementTooltips } from "../src/ui/notes.ts";
 import {
   compactRetirements,

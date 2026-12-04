@@ -1,0 +1,208 @@
+// Run against the single-file build. All displayed amounts below use P8b or the independent schedules in p9b.md.
+import assert from "node:assert/strict";
+import { globSync, readFileSync } from "node:fs";
+import { chromium } from "playwright";
+import { settle } from "../../e2e/page.mjs";
+
+const file = new URL("../../../dist/index.html", import.meta.url).href;
+const fixtures = JSON.parse(readFileSync(new URL("../p8b/households.json", import.meta.url), "utf8"));
+const [owner, family] = fixtures.map(fixture => fixture.scenario);
+const regionFiles = globSync("{northeast,midwest,south-atlantic,south-central,west}/*.yaml", {
+  cwd: new URL("../../../data/us/2026/", import.meta.url),
+});
+const collected = regionFiles.map(path => `US-${path.split("/").at(-1).split(".")[0]}`);
+function address({ country, year, ...draft }) {
+  return `${file}#${new URLSearchParams({ s: "1", country, year: String(year), draft: JSON.stringify(draft) })}`;
+}
+const browser = await chromium.launch();
+try {
+  for (const width of [375, 430, 1280]) {
+    for (const colorScheme of ["light", "dark"]) {
+      const context = await browser.newContext({ viewport: { width, height: 850 }, colorScheme, offline: true });
+      const page = await context.newPage();
+      const errors = [];
+      page.on("pageerror", error => errors.push(error.message));
+      page.on("request", request => {
+        if (/^https?:/.test(request.url())) errors.push(request.url());
+      });
+      const arrivals = [];
+      page.on("worker", worker => arrivals.push(worker.url()));
+      const total = async amount => {
+        await page.locator(".us-total").waitFor();
+        assert.equal(await page.textContent(".us-total"), amount, `${width} ${colorScheme}`);
+      };
+      const draft = () => JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft"));
+      const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      const copy = page.locator("#copy-link");
+      const open = async scenario => {
+        await page.goto("about:blank");
+        await page.goto(address(scenario));
+      };
+      await page.goto(`${file}#s=1&country=US&year=2026`);
+      assert.equal(await page.textContent("#us-origin-wages-1"), "Default");
+      await page.fill("#us-wages-1", "1");
+      await page.fill("#us-wages-1", "0");
+      await page.reload();
+      assert.equal(await page.textContent("#us-origin-wages-1"), "User-entered");
+      assert.equal(await page.textContent("#us-origin-age-1"), "Default");
+
+      await open(owner);
+      await total("$29,660");
+      assert.equal(await page.getByRole("heading", { name: "Wage household", exact: true }).count(), 1);
+      await page.getByText("Household assumptions", { exact: true }).click();
+      await page.getByRole("button", { name: "Source for earner 1 roth 401(k)" }).focus();
+      assert.ok((await page.textContent("#tip")).length > 0);
+      await page.keyboard.press("Escape");
+      await fits();
+
+      const restored = structuredClone(family);
+      restored.filingUnit.adults[0].grossAnnualWages = 63999.5;
+      restored.household.annualTaxableSpending = 12000.49;
+      await open(restored);
+      await total("$13,477");
+      if (width <= 430) {
+        assert.ok(
+          await page.locator("#us-filing").evaluate(select => select.offsetWidth === select.form.clientWidth),
+          "The filing status selector takes the full form width on phones",
+        );
+      }
+      assert.deepEqual(draft().filingUnit, family.filingUnit);
+      assert.deepEqual(draft().household, family.household);
+      await page.fill("#us-wages-1", "64999.50");
+      await page.locator("#us-wages-1").blur();
+      await total("$13,674");
+      assert.equal(await page.inputValue("#us-wages-1"), "65000");
+      await page.fill("#us-wages-2", "40999.5");
+      await total("$13,870");
+      assert.equal(draft().filingUnit.adults[1].grossAnnualWages, 41000);
+      await page.fill("#us-dependent-age-1", "121");
+      assert.match(await page.textContent("#us-form-error"), /age for dependent 1 from 0 to 120/);
+      assert.equal(await copy.isDisabled(), true);
+      assert.equal(await page.locator(".us-total").count(), 0);
+      await page.fill("#us-dependent-age-1", "120");
+      await total("$15,570");
+      assert.equal(draft().filingUnit.dependents[0].age, 120);
+      await page.fill("#us-dependent-age-1", "17");
+      await total("$15,570");
+      await page.fill("#us-count", "0");
+      await total("$16,070");
+
+      await page.fill("#us-count", "1");
+      assert.match(await page.textContent("#us-form-error"), /age for dependent 1/);
+      await page.fill("#us-dependent-age-1", "8");
+      await page.check("#us-childTaxCreditQualifyingChild-1");
+      await total("$13,870");
+      await page.fill("#us-count", "7");
+      assert.match(await page.textContent("#us-form-error"), /dependents from 0 to 6/);
+      assert.equal(await copy.isDisabled(), true);
+      assert.equal(await page.locator(".us-total").count(), 0);
+      await page.fill("#us-count", "1");
+      await page.fill("#us-age-2", "");
+      assert.match(await page.textContent("#us-form-error"), /age for earner 2/);
+      await page.fill("#us-age-2", "40");
+      await total("$13,870");
+      await page.locator("#us-dependents summary").click();
+      await page.selectOption("#us-relationship-1", "stepchild");
+      await page.fill("#us-months-1", "10");
+      await page.check("#us-fullTimeStudent-1");
+      await page.check("#us-permanentlyDisabled-1");
+      await page.uncheck("#us-eligibleSsn-1");
+      await total("$15,570");
+      await page.uncheck("#us-childTaxCreditQualifyingChild-1");
+      await total("$16,070");
+      await page.check("#us-otherDependentCreditEligible-1");
+      await total("$15,570");
+      const dep = draft().filingUnit.dependents[0];
+      assert.deepEqual(
+        [dep.relationship, dep.monthsInHome, dep.fullTimeStudent, dep.permanentlyDisabled],
+        ["stepchild", 10, true, true],
+      );
+      await fits();
+      await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
+      await copy.click();
+      const shared = await page.inputValue("#share-url");
+      assert.equal(shared, page.url());
+      await page.goto("about:blank");
+      await page.goto(shared);
+      await total("$15,570");
+      assert.equal(await page.inputValue("#us-relationship-1"), "stepchild");
+      assert.equal(await page.locator("#us-permanentlyDisabled-1").isChecked(), true);
+      assert.equal(await page.textContent("#us-origin-months-1"), "User-entered");
+      assert.equal(await page.textContent("#us-origin-eitcQualifyingChild-1"), "Default");
+
+      const oversizedFamily = structuredClone(family);
+      oversizedFamily.filingUnit.dependents = Array.from({ length: 7 }, (_, i) => ({
+        ...family.filingUnit.dependents[0],
+        id: `child-${i}`,
+      }));
+      await open(oversizedFamily);
+      assert.match(await page.textContent("#us-form-error"), /dependents from 0 to 6/);
+      assert.equal(await copy.isDisabled(), true);
+      assert.equal(draft().filingUnit.dependents.length, 7);
+      await page.fill("#us-count", "6");
+      await page.locator(".us-total").waitFor();
+      assert.equal(draft().filingUnit.dependents.length, 6);
+      await fits();
+
+      const low = structuredClone(family);
+      low.filingUnit = {
+        filingStatus: "single",
+        eligibleForFilingStatus: true,
+        adults: [{ id: "adult-1", age: 24, eligibleSsn: true, grossAnnualWages: 5000, annualHealthPremium: 0 }],
+        dependents: [],
+      };
+      low.household = { annualMiles: 0, annualTaxableSpending: 0, monthlyQualifyingRent: 0 };
+      await open(low);
+      await total("$383");
+      await page.fill("#us-age-1", "25");
+      await total("-$2");
+      await page.uncheck("#us-ssn-1");
+      await total("$383");
+      await page.check("#us-ssn-1");
+      await page.fill("#us-age-1", "24");
+      await page.selectOption("#us-filing", "married-filing-jointly");
+      assert.equal(await copy.isDisabled(), true);
+      await page.fill("#us-wages-2", "5000");
+      assert.match(await page.textContent("#us-form-error"), /age for earner 2/);
+      await page.fill("#us-age-2", "24");
+      await total("$765");
+      await page.fill("#us-age-2", "25");
+      await total("$101");
+      await page.fill("#us-count", "1");
+      await page.fill("#us-dependent-age-1", "8");
+      await page.check("#us-eitcQualifyingChild-1");
+      await total("-$2,644");
+      await page.selectOption("#us-filing", "head-of-household");
+      await page.fill("#us-wages-1", "100000");
+      // No child tax credit claimed, no remaining EITC, zero other taxes except FICA.
+      await total("$17,244");
+      await page.selectOption("#us-filing", "single");
+      await total("$20,826");
+      assert.equal(await page.locator("#us-wages-2").count(), 0);
+      await fits();
+
+      const codes = await page.locator("#us-home option").evaluateAll(options => options.map(el => el.value));
+      const missing = codes.find(code => !collected.includes(code));
+      if (missing) {
+        await page.selectOption("#us-home", missing);
+        await page.getByRole("heading", { name: "Coverage gap" }).waitFor();
+        assert.equal(await page.locator(".us-total").count(), 0);
+      }
+
+      await page.click("#switch-country");
+      await settle(page);
+      assert.equal(await page.inputValue("#income"), "75,000");
+      await page.click("#switch-country");
+      assert.equal(await page.inputValue("#us-wages-1"), "100000");
+      assert.equal(await page.inputValue("#us-home"), missing ?? "US-TX");
+      assert.ok(arrivals.some(url => url.startsWith("blob:")));
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  }
+  console.log(
+    "US wage edits, worker totals, coverage, validation and share links passed offline at three widths in both themes.",
+  );
+} finally {
+  await browser.close();
+}

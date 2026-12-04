@@ -40,6 +40,7 @@ Steps:
 7. Check that the change satisfies the task specification and stays within its scope. For rounding findings, use
    whole-dollar money inputs and rate or override precision reachable through supported inputs. A computed rounding
    error that moves a result by $1 or more on such an input blocks.
+   Findings that require a fractional-dollar US money input are out of scope.
    Sub-dollar differences, including display rounding, are minor unless they reorder a comparison.
 
 Throwaway scripts go in files under `$TMPDIR`, not heredocs. Send long output to a file and read only its summary
