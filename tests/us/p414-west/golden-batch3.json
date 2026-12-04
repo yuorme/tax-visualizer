@@ -5,9 +5,6 @@
         "federal": "itemized-income-tax",
         "state": "itemized"
       },
-      "payment": 3971.036323004457,
-      "federalTaxable": 75922.57173135574,
-      "stateTaxable": 79882.0,
       "score": 14942.636323004457,
       "netYearlyTax": 26884.684617074763,
       "lines": {
@@ -30,7 +27,6 @@
         "federal": "standard",
         "state": "standard"
       },
-      "payment": 2774.981956361025,
       "federalTaxable": 62800,
       "stateTaxable": 62800,
       "score": 7617.9819563610245,

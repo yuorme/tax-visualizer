@@ -245,13 +245,13 @@ $400,000. The eight [batch 3 goldens][batch3-goldens] pin each complete ledger a
 [P8b inputs][p8b] · [Default-input packets][packets] · [Federal table][irs-table]
 
 **Colorado owner.** FAMLI is $101,000 × 0.44% = $444.40. The estimated $2,106.391946 property bill gives
-preliminary DR 0104 taxable income of $79,894 and tax of $3,515 at 4.4%. Schedule A line 5a adds state tax,
-$11.636323 local tax and $444.40 FAMLI, yielding $3,971.036323. Federal taxable income is $75,922.571731,
-and the $75,900 table row gives $11,416. The DR 0104 addback is the lesser of $6,077 − $2,106 − $12 and
-$24,077 − $16,100. The $3,959 addback takes state taxable to $79,882 and state tax remains $3,515. Add
-FICA, local tax, FAMLI, property, $1,578 sales and fuel ($62.581154 federal and $100.675195 state).
-The yearly total is **$26,884.68**. The joint renter's $62,800 gives $2,763 state income tax and **$16,672.38**
-yearly. [Schedule A state plans][state-plans] · [Colorado Blue Book][co-bluebook] · [FAMLI rate][co-famli]
+preliminary DR 0104 taxable income of $79,894 and tax of $3,515 at 4.4%. Schedule A line 5a is $3,515 plus
+$444.40 FAMLI, yielding **$3,959.40**. Federal taxable income is $75,934.208054 and the $75,900 table row
+gives $11,416. The $11.636323 occupational privilege levy belongs in the yearly ledger. FICA, both income
+taxes, the levy, FAMLI, property, $1,578 sales and both fuel lines give **$26,884.68** yearly. The joint
+renter's $62,800 gives $2,763 state income tax and **$16,672.38** yearly. Both goldens pin the totals and
+every tax line. The occupational-tax follow-up covers both payment assertions and the owner's taxable incomes.
+[Colorado Blue Book][co-bluebook] · [FAMLI rate][co-famli] · [Occupational-tax classification][irs-occupation]
 
 **Hawaii owner.** N-11 removes property of $1,196 and interest of $18,000 plus the $1,144 personal exemption.
 This gives $79,660 taxable. The mandatory $79,650–$79,700 single row charges $4,946. Federal Schedule A
@@ -305,14 +305,79 @@ return. The regular receipt is after year-end. Schedule A's instructions disting
 in the payment year from a later recovery of a deduction. [PIT-RC Section 4][nm-property-rebate]
 · [Schedule A line 5b][irs-real-estate]
 
+### Known engine gaps from the batch 3 review
+
+The published parameters already cover the five cases below. Each discrepancy arises in the calculation
+that consumes them. The reproducers belong here until their calculation rules can be tested with the
+correct expectations. [Batch 3 review][batch3-review]
+
+**New Mexico child credit and LICTR.** Use a single $20,000 earner renting for $1,500 a month. The earner's
+23-year-old full-time student lives with them all year and pays over half their own support from prior
+savings. Use zero premiums, deferrals, taxable spending and miles. Set the student eligible for EITC only.
+The child credit must apply IRC §152(c)'s support test, and LICTR must count only allowable exemptions.
+In `src/us/engine/state/credits/regions/w/income.ts`, the calculators award $656 and $124. They should give
+$0 and $94. The $1,107 Working Families credit still applies. Federal tax of −$4,034, $21 NM tax before
+credits, $1,530 FICA and $9 payroll yield **−$3,675** yearly after state credits ($686 above the engine).
+[PIT-RC instructions][nm-property-rebate] · [IRS dependent tests][irs-dependents]
+
+**Washington Working Families credit.** Use a joint renter with $10,000 wages per spouse, one qualifying
+child and zero premiums, deferrals, mileage and taxable purchases. A resident is generally presumed to
+have paid Washington sales or use tax. This household explicitly paid none. The eligibility check in
+`src/us/engine/state/credits/regions/w/income.ts` must give **$0** WFTC and **−$3,900.66** yearly.
+The engine awards $675 and returns −$4,575.66. A positive-spending control still gets $675.
+[RCW 82.08.0206][wa-wftc-law] · [WAC 458-20-285][wa-wftc-rule]
+
+**Hawaii food and renter credits.** Use the same self-supporting student case as New Mexico. N-311 and
+Schedule X count only the parent. The food and renter calculations in
+`src/us/engine/state/credits/regions/w/income.ts` and `src/us/engine/state/credits/regions/w/housing.ts`
+award $340 and $100. The correct amounts are **$170 and $50**. Add $175 Hawaii tax before credits, $1,530
+FICA and $100 disability to −$4,034 federal tax, then subtract $1,771 Hawaii EITC and both credits.
+Yearly tax is **−$4,220**, and the engine returns −$4,440. [N-311][hi-food] · [Schedule X][hi-renter]
+
+**Hawaii independent sales election.** Use a single $35,000 earner with $5,500 mortgage interest, a
+$2,000 property bill, $30,000 taxable spending, and zero premium, deferrals and miles.
+`src/us/engine/household/elections.ts` ties the state tax category to the federal choice. Keep the
+federal standard deduction and elect $1,350 of sales tax on Hawaii Worksheet A-2. After subtracting
+$8,850 itemized deductions and $1,144 exemption, $25,006 taxable gives $929 in the table and $819 after
+the $110 food credit. Yearly tax is **$9,044.50**, and the engine returns $9,074.50.
+[N-11 Worksheet A-2][hi-form] · [Hawaii table][hi-table]
+
+**Colorado occupational privilege tax.** Keep the $11.636323 weighted flat levy in the annual ledger
+and exclude it from Schedule A line 5a. `src/us/engine/household/elections.ts` adds it to the income-tax
+payment, and the Colorado addback in `src/us/engine/state/base/regions/w/taxable.ts` receives the aggregate
+local amount. At $18,000 interest the correct line 5a is **$3,959.40**. The engine uses $3,971.036323.
+At $17,980 interest line 5a is $3,516 plus $444.40 FAMLI = **$3,960.40**. Federal taxable income of
+$75,953.208054 gives $11,427 in the $75,950 row. With $3,516 Colorado tax the yearly total is
+**$26,896.68**. The engine uses the $75,900 row and returns $26,885.68. Restore the affected golden
+intermediates after the payment and Colorado addback consume the deductible local amount.
+[Denver levy][co-occupation] · [Occupational-tax classification][irs-occupation]
+· [Current employee deduction rule][irs-employee-deductions] · [Federal table][irs-table]
+
+### Review assertions
+
+- Colorado's $10,000 childless earner gets $0 at age 18 and $166 at 19. The 2026 EITC table gives a $664
+  notional federal amount and Colorado applies 25%. [Colorado EITC][co-eitc] · [Federal table][irs-table]
+- Hawaii's $20,000 joint renter qualifies for $170 of food credit and $50 of renter credit per qualifying
+  person. Nine months of child presence yields $340 and $100. Ten months yields $510 and $150. A newborn
+  present one month adds $170 food credit while renter credit stays $100. [N-311][hi-food]
+  · [Schedule X][hi-renter]
+- New Mexico's seven-person household on $2,000 gross uses the six-or-more column. The statutory $705
+  scaled by 324.800 / 274.310 and rounded down gives the projected $834. [NM rebate law][nm-rebate-law]
+- Washington's $20,000 joint renter with $1,000 taxable purchases and four qualifying children uses the
+  three-or-more column. The projected maximum rounds $1,330 × 1.026063639 to the nearest $5, giving $1,365.
+  The one-child control projects $675. [WA WFTC projection][west-credits]
+
 ### Mutation checks
 
-- Colorado 4.4% → 4.5% changed the owner's Schedule A payment from $3,971.036323 to $4,051.036323.
+- Colorado 4.4% → 4.5% changed the owner's combined income tax from $14,942.64 to $15,000.64.
 - Hawaii's joint standard deduction $16,000 → $16,100 changed the renter's state table tax from $3,607 to $3,600.
 - New Mexico's single 4.9% → 5.0% changed the owner's preliminary payment from $3,358.694 to $3,371.80.
 - Washington $0.0956 → $0.0856 per hour changed the itemizer's line 5a from $1,006.007 to $985.207.
 
 Each change failed its case. The original values were restored before the full check.
+The review assertions also failed after raising Colorado's age from 19 to 20, changing each Hawaii
+presence threshold from 9 to 10, changing Hawaii's newborn age from 0 to 1, lowering New Mexico's cap
+from six to five and lowering Washington's cap from three to two.
 
 [collector]: https://github.com/yuorme/tax-visualizer/pull/442
 [collector-note]: https://github.com/yuorme/tax-visualizer/blob/bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4/docs/verification/2026/us/p4-w.md
@@ -368,3 +433,14 @@ Each change failed its case. The original values were restored before the full c
 [nm-child]: ../sources/p4-w-nm-child.txt
 [wa-wage-tax]: ../sources/p4-w-wa-income.txt
 [payroll-note]: p7.md
+[batch3-review]: https://github.com/yuorme/tax-visualizer/pull/553#issuecomment-7399438518
+[irs-dependents]: https://www.irs.gov/publications/p501
+[wa-wftc-law]: ../sources/p4-w-wa-wftc-law.txt
+[wa-wftc-rule]: ../sources/p4-w-wa-wftc-rule.txt
+[hi-food]: ../sources/p4-w-hi-food.txt
+[hi-renter]: ../sources/p4-w-hi-schedule-x.txt
+[co-occupation]: https://www.denvergov.org/files/assets/public/v/2/finance/documents/treasury/tax-guides/taxguidetopic61_occupationalprivilegetaxes_1.pdf
+[irs-occupation]: https://www.irs.gov/pub/irs-prior/p529--2017.pdf#page=5
+[irs-employee-deductions]: https://www.irs.gov/publications/p529
+[co-eitc]: ../sources/p4-w-co-eitc.txt
+[nm-rebate-law]: ../sources/p4-w-nm-rebate-law.txt
