@@ -1,11 +1,17 @@
-import type { AppliedCredit, StateCreditCalculator } from "../../../contracts/stages.ts";
+import type {
+  AppliedCredit,
+  JurisdictionInputs,
+  StateContext,
+  StateCreditCalculator,
+} from "../../../contracts/stages.ts";
 import type { Evidence } from "../../../contracts/values.ts";
 import type { FederalData } from "../../../data/schema.ts";
 import { covered, type Program, validateWorkerIds } from "../../federal/parameters.ts";
+import { decimalSum, totalIncomeWages } from "../../wage-arithmetic.ts";
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
 import { stateCreditJurisdictions, stateCreditRegistry } from "./registry.ts";
 import { bindSelectedUnits, type SelectedUnitInput } from "./selected-units.ts";
-import { CoverageError, dataRefundability, federalLines } from "./shared.ts";
+import { CoverageError, dataRefundability, federalLines, propertyTaxAfterRelief, unmodelled } from "./shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment, CreditRegistry } from "./types.ts";
 
 export { combineCreditRegistries, stateCreditRegistry } from "./registry.ts";
@@ -34,9 +40,48 @@ export const stateCreditCoverage = {
     "Dependent-care and narrow-population credits are not computed at launch; explicitly disabled program entries remain inventory only.",
 } as const;
 
-function unmodelled(program: Program): boolean {
-  const p = program.params;
-  return p["model-enabled"] === false || p["modelled-at-launch"] === false || p["not-yet-modelled"] === true;
+/** Bill relief is determined by household facts before SALT. Keep the gross bill for pricing the credits. */
+export function propertyTaxForDeductions(input: Omit<StateContext, "elections">) {
+  return covered(() => {
+    const gross = input.jurisdictionInputs.annualOwnerTax;
+    const set = input.data.housingCredits;
+    if (set.status !== "available" || gross.status !== "available") return gross;
+    const evidence = new Set<Evidence>();
+    let rebate = 0;
+    for (const rule of set.programs) {
+      if (unmodelled(rule)) continue;
+      const definition = stateCreditRegistry[rule.program];
+      if (!definition || !("propertyBillRelief" in definition) || !definition.propertyBillRelief) continue;
+      if (!rule.filingStatuses.includes(input.filingUnit.filingStatus)) continue;
+      if (!(definition.refundability ?? dataRefundability)(rule))
+        throw new CoverageError(rule.id, "Property bill relief must be independent of state income tax liability");
+      const award = definition.propertyBillRelief(
+        trackEvidence(
+          {
+            ...input,
+            filingStatus: input.filingUnit.filingStatus,
+            adjustedGrossIncome: totalIncomeWages(input.workers),
+          },
+          evidence,
+        ),
+        trackEvidence(rule, evidence),
+      );
+      if (award.amount > 0) {
+        rebate = decimalSum(rebate, award.amount);
+        evidence.add(rule.evidence);
+        for (const item of award.evidence ?? []) evidence.add(item);
+      }
+    }
+    if (!rebate) return gross;
+    if (gross.origin === "Default") evidence.add(gross.evidence);
+    return {
+      status: "available",
+      unit: gross.unit,
+      origin: "Default",
+      value: propertyTaxAfterRelief(gross.value, rebate),
+      evidence: combineEvidence([...evidence]),
+    } satisfies JurisdictionInputs["annualOwnerTax"];
+  });
 }
 
 /** Bind shared national parameters once, then call the unchanged P3 StateCreditCalculator per state unit. */
@@ -119,6 +164,7 @@ export function createStateCreditCalculator(
       const returnLines: Record<string, number> = { ...input.schedule.returnLines };
       let usedNonrefundable = 0;
       let usedRefundable = 0;
+      let refundableIncomeTaxCredits = 0;
       for (const { program, component, id } of selected) {
         const used = new Set<Evidence>([program.evidence]);
         const trackedProgram = trackEvidence(program, used);
@@ -170,6 +216,9 @@ export function createStateCreditCalculator(
         if (refundable) {
           refundableCredits.push(credit);
           usedRefundable += amount;
+          // ANCHOR reimburses a prior year's housing. Neither it nor relief on this bill pays state income tax.
+          if (!component.propertyBillRelief && program.program !== "nj-anchor-prior-year-proxy")
+            refundableIncomeTaxCredits += amount;
         } else {
           nonrefundableCredits.push(credit);
           usedNonrefundable += amount;
@@ -182,6 +231,8 @@ export function createStateCreditCalculator(
           returnLines[`credit:${program.id}:applied`] = applied.get(program.program) ?? 0;
         }
       }
+      returnLines.incomeTaxAfterCredits =
+        input.schedule.taxBeforeCredits - usedNonrefundable - refundableIncomeTaxCredits;
       return {
         unitId: input.base.unitId,
         taxBeforeCredits: input.schedule.taxBeforeCredits,

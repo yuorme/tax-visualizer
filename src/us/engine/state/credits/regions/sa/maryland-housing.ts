@@ -46,7 +46,7 @@ class Fraction {
 
 export const decimal = Fraction.from;
 
-export function housingIncome(input: CreditInput) {
+export function housingIncome(input: Pick<CreditInput, "workers">) {
   return input.workers.reduce((sum, worker) => sum.plus(decimal(worker.grossAnnualWages)), decimal(0));
 }
 

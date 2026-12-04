@@ -1,4 +1,5 @@
 import type { Fields } from "../../../../federal/parameters.ts";
+import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundPercent, roundShare } from "../../../federal-deduction/rounding.ts";
 import { number, positive, rows } from "../../shared.ts";
 
@@ -26,6 +27,8 @@ export function ptapBenefit(value: number, bill: number, reduction: number, p: F
   const baseline = assessedTaxableValue(0, value, 100);
   if (baseline <= 0) return 0;
   const reduced = assessedTaxableValue(0, eligible, remainingPercent) + assessedTaxableValue(eligible, value, 100);
-  // The county applies millage to whole-dollar taxable values. The supplied bill implies the parcel's millage.
-  return Math.min(bill, Math.max(0, (bill * (baseline - reduced)) / baseline));
+  if (reduced >= baseline) return 0;
+  // Apply the implied millage to the reduced assessment directly so an exact half-dollar expense stays a tie.
+  const remainingBill = decimalProduct(bill, reduced) / baseline;
+  return decimalSum(bill, -remainingBill);
 }

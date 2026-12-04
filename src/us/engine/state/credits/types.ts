@@ -24,7 +24,17 @@ export interface CreditResult {
   /** Nonrefundable credits may be barred from offsetting AMT or a surcharge. */
   liabilityLimit?: number;
 }
+export type PropertyBillReliefInput = Pick<
+  CreditInput,
+  "filingUnit" | "workers" | "jurisdictionInputs" | "quantities"
+> & {
+  filingStatus: CreditInput["base"]["filingStatus"];
+  adjustedGrossIncome: number;
+};
+export type PropertyBillRelief = (input: PropertyBillReliefInput, program: Program) => CreditResult;
 export interface CreditComponentDefinition {
+  /** Same-year refund of the owner bill, determined before either deduction election. */
+  propertyBillRelief?: PropertyBillRelief;
   /** Statutory ordering belongs to the formula, never to YAML array order. */
   order: number;
   /** Defaults to the entry's params.refundable. Composite shapes may read their named component metadata. */

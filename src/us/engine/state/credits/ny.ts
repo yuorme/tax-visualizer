@@ -1,3 +1,4 @@
+import type { Fields } from "../../federal/parameters.ts";
 import {
   amount,
   CoverageError,
@@ -10,9 +11,48 @@ import {
   resolvedEvidence,
   upperRow,
 } from "./shared.ts";
-import type { CreditRegistry } from "./types.ts";
+import type { CreditInput, CreditRegistry } from "./types.ts";
 
 const monthsPerYear = 12;
+
+/** IT-214 supplies both the refundable income-tax credit and the owner's IT-196 line 6 reduction. */
+export function newYorkPropertyCredit(
+  input: Pick<CreditInput, "federal" | "quantities" | "jurisdictionInputs" | "filingUnit">,
+  params: Fields,
+) {
+  const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
+  if (income > number(params, "agi-maximum", "USD/year")) return { amount: 0 };
+  let tax: number;
+  if (input.quantities.tenure === "owner") {
+    if (amount(input.quantities.homeValue, "quantities.homeValue") > number(params, "property-value-maximum", "USD"))
+      return { amount: 0 };
+    tax = Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
+  } else {
+    const months = amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
+    if (months < number(params, "same-residence-minimum-months", "months")) return { amount: 0 };
+    const rent = Math.round(
+      amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),
+    );
+    if (Math.round(rent / months) > number(params, "rent-monthly-maximum", "USD/month")) return { amount: 0 };
+    // The common rent input is already qualifying out-of-pocket rent; ACS gross rent is a labelled proxy.
+    tax = Math.round(rent * percentage(params, "rent-tax-equivalent"));
+  }
+  const share = upperRow(params, "income-share-table", income);
+  const senior = [...input.filingUnit.adults, ...input.filingUnit.dependents].some(
+    person => person.age >= number(params, "senior-age-from", "years"),
+  );
+  const credit = upperRow(params, senior ? "senior-credit-table" : "under-65-credit-table", income);
+  return {
+    amount:
+      share && credit && tax > Math.round(income * percentage(share, "rate"))
+        ? number(credit, "amount", "USD/year")
+        : 0,
+    evidence:
+      input.quantities.tenure === "owner"
+        ? resolvedEvidence(input.quantities.homeValue, input.jurisdictionInputs.annualOwnerTax)
+        : resolvedEvidence(input.quantities.qualifyingRentMonths, input.jurisdictionInputs.annualQualifyingRent),
+  };
+}
 
 export const newYorkCredits: CreditRegistry = {
   "ny-household": {
@@ -91,41 +131,6 @@ export const newYorkCredits: CreditRegistry = {
   "ny-real-property-credit": {
     order: 120,
     scope: "filing-unit",
-    calculate: ({ input }, { params }) => {
-      const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
-      if (income > number(params, "agi-maximum", "USD/year")) return { amount: 0 };
-      let tax: number;
-      if (input.quantities.tenure === "owner") {
-        if (
-          amount(input.quantities.homeValue, "quantities.homeValue") > number(params, "property-value-maximum", "USD")
-        )
-          return { amount: 0 };
-        tax = Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
-      } else {
-        const months = amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
-        if (months < number(params, "same-residence-minimum-months", "months")) return { amount: 0 };
-        const rent = Math.round(
-          amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),
-        );
-        if (Math.round(rent / months) > number(params, "rent-monthly-maximum", "USD/month")) return { amount: 0 };
-        // The common rent input is already qualifying out-of-pocket rent; ACS gross rent is a labelled proxy.
-        tax = Math.round(rent * percentage(params, "rent-tax-equivalent"));
-      }
-      const share = upperRow(params, "income-share-table", income);
-      const senior = [...input.filingUnit.adults, ...input.filingUnit.dependents].some(
-        person => person.age >= number(params, "senior-age-from", "years"),
-      );
-      const credit = upperRow(params, senior ? "senior-credit-table" : "under-65-credit-table", income);
-      return {
-        amount:
-          share && credit && tax > Math.round(income * percentage(share, "rate"))
-            ? number(credit, "amount", "USD/year")
-            : 0,
-        evidence:
-          input.quantities.tenure === "owner"
-            ? resolvedEvidence(input.quantities.homeValue, input.jurisdictionInputs.annualOwnerTax)
-            : resolvedEvidence(input.quantities.qualifyingRentMonths, input.jurisdictionInputs.annualQualifyingRent),
-      };
-    },
+    calculate: ({ input }, { params }) => newYorkPropertyCredit(input, params),
   },
 };

@@ -58,12 +58,12 @@
         "state": "no-deduction"
       },
       "payment": 0,
-      "federalTaxable": 78767.79331225737,
+      "federalTaxable": 79355.33792611127,
       "stateTaxable": 0,
-      "score": 11455.455386146103,
-      "netYearlyTax": 22481.87081944908,
+      "score": 11587.455386146103,
+      "netYearlyTax": 22613.87081944908,
       "lines": {
-        "federal-income": 12043.0,
+        "federal-income": 12175.0,
         "state-income": -587.544613853898,
         "county-income": 0,
         "city-income": 0,
