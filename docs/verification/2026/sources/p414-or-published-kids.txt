@@ -1,0 +1,128 @@
+Title: Oregon 2027–29 Tax Expenditure Report, section 1.412
+URL: https://www.oregon.gov/dor/programs/gov-research/Documents/2027-29%20Tax%20Expenditure%20Report.pdf
+Fetched: 2026-12-03
+SHA-256 of the original: b1d4a00244012fdd33bc30005d189daa4c304aa8c9e22b91c20f8f7ff5702e75
+Publication date modified: 2026-12-01
+PDF pages: 154-155 of 451
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 154 of 451 ---
+
+Income Group
+of Full-Vear Filers"'
+Below $22,000
+$22,000 - $45,400
+$45,400 - $75,600
+$75,600 - $131,600
+Above $131,600
+All Full-Year Fi lers
+Part-Year and
+Nonresident Filers
+2024 Personal Income Tax Filers
+Revenue
+Number of Filers Average Revenue Impact
+Using Credit Impact of Credit ($ mi llions)
+18,720 $1,260 $23.7
+9,800 $910 $8.9
+230 $1,310 $0.3
+90 $1,310 $0.1
+20 $1,370 <$0.1
+28,860 $1,140 $33 .0
+2,610 $760 $2.0
+Percent of Revenue
+Impact by Income
+Group
+72%
+27%
+-1% I
+<1%
+<1%
+100%
+* Each income group contains 20 percent of the full-year filers (approximately 385,000)
+Chapter 1 – Personal & Corporate Income Taxes Section 1.4 - Oregon Credits
+1.412 OREGON KIDS CREDIT
+Oregon Statute: 315.273
+Sunset Date: 12-31-2028
+Year Enacted: 2023
+Carryforward: No
+Refundable: Yes
+Transferable: No
+Revenue Impact
+Corporation Personal Total
+2025-27 Not Applicable $75,000,000 $75,000,000
+2027-29 Not Applicable $78,500,000 $78,500,000
+NOTE: The revenue impact includes both the portion used to reduce tax liability, and the portion paid directly to taxpayers.
+The revenue impact estimate includes the effect of the sunset.
+DESCRIPTION
+A refundable personal income tax credit is available for families with dependent children under the age six at the close
+of the tax year and with modified adjusted gross income below $32,250, the inflation-adjusted threshold for tax year
+2026. Modified adjusted gross income is defined as Oregon income after additions and subtractions, plus any losses
+exceeding $20,000. Legislation enacted in 2025 (HB 2339) requires taxpayers to include any foreign earned income
+excluded from federal AGI when calculating the qualifying income limit. This means that both excess losses and
+excluded foreign earned income must now be added back, which may reduce eligibility for the credit. These changes
+apply to tax years beginning on or after January 1, 2025.
+The credit may be claimed for up to five qualifying children per taxpayer. Taxpayers without a Social Security number
+may claim the credit using an individual taxpayer identification number and may claim it for dependents using
+individual taxpayer identification numbers.
+For tax year 2026, the credit amount is $1,050 per qualifying child. The credit phases out proportionally for taxpayers
+with qualifying income between $27,250 and $32,250. Both the credit amount and the phase-out income thresholds
+are adjusted annually for inflation. The credit is prorated for nonresidents and part-year residents, and it may not be
+claimed by taxpayers filing as married filing separately.
+PURPOSE
+The statute that allows this expenditure does not explicitly state a purpose. According to the legislative staff revenue
+impact statement for HB 3235 (2023), the purpose "is to decrease childhood poverty in Oregon, understanding that
+early childhood investments can be particularly effective in increasing the lifetime well-being of an individual."
+WHO BENEFITS
+Low-income taxpayers with qualifying children under age six.
+The table below shows usage of this credit for tax year 2024.
+145
+
+--- PDF page 155 of 451 ---
+
+Chapter 1 – Personal & Corporate Income Taxes Section 1.4 - Oregon Credits
+EVALUATION
+Provided by the Oregon Department of Human Services
+This is a relatively new credit that is available to very low-income families. The credit is available even if the taxpayer
+has no taxable income. It is also available to families who are not eligible for a Social Security Number because of their
+immigration status.
+The dollar value of this credit is high and significantly impacts the financial position of eligible families, particularly
+when the credit supplements the EITC, the Oregon EIC and the Child Tax Credit. Sometimes, however, the taxpayer’s
+income is so low that they are not eligible for the Child Tax Credit, or the EITC, so the OR Kids Credit is the only credit
+they receive. This general applicability generously fills some gaps in the tax code that otherwise exclude needy families.
+The data shows that as many as two-thirds of eligible families are not receiving this credit. Data pulled from the Oregon
+Health Plan database estimated that 80,000 to 100,000 families were potentially eligible for this credit in tax year 2023.
+Only 31,000 families received the credit that year. About 29,000 families received the OR Kids Credit in 2024.
+Many families are unaware that this credit is available and others may need assistance filing but do not have access to
+free tax help. For those families that do file, they often pay a preparer $500 or more to file their return, reducing the
+full benefit of the credit. Access to free tax preparation assistance statewide is critical to ensuring that the full amount
+of this important and valuable credit reaches all eligible families.
+1.413 AGRICULTURE WORKFORCE HOUSING CONSTRUCTION
+Oregon Statute: 315.164 Carryforward: 9 years
+Sunset Date: 12-31-2031 (new projects) Refundable: No
+Year Enacted: 1989 Transferable: Yes
+Revenue Impact
+Corporation Personal Total
+2025-27 $5,100,000 $1,200,000 $6,300,000
+2027-29 $5,300,000 $1,200,000 $6,500,000
+DESCRIPTION
+A credit against corporation or personal income taxes is allowed for construction, rehabilitation, or acquisition of
+agriculture workforce housing in Oregon. The credit is 50 percent of the eligible costs for housing projects and may be
+taken for the tax year in which the project is completed or in any of the nine tax years succeeding the tax year in which
+the project is completed. The maximum allowable credit claimed by a taxpayer for any one tax year cannot exceed 20
+percent of the total allowable credit. Taxpayer eligibility for the credit is determined by Oregon Housing and
+Community Services Department (OHCS).
+Legislation in 2021 (HB 2433) increased the existing limit on eligible agriculture workforce housing construction tax
+credits to no more than $16.75 million in total potential credits claimed per biennium, effective July 1, 2021.
+The agriculture workforce housing must meet certain qualifications for the taxpayer to be eligible for the credit.
+Rehabilitation projects must restore housing to a condition that meets building code requirements. Agriculture
+workforce housing must also be registered, if required, as an agriculture workforce camp with the Department of
+Consumer and Business Services. The housing units for which the credit is being claimed must be occupied by
+agricultural workers.
+Any portion of the credit allowed in a given tax year exceeding the taxpayer’s tax liability may be carried forward for up
+to nine years. A taxpayer eligible to claim the credit may transfer the entire amount of the credit to another taxpayer
+who contributed to the project. In the case of a transfer, the credit is still taken for the tax year in which the project is
+completed or in any of the nine tax years succeeding the tax year in which the project is completed.
+Legislation in 2023 (HB 2071) extended the sunset of this tax credit program to December 31, 2031. A credit may not be
+claimed for agriculture workforce housing projects completed in tax years beginning on or after January 1, 2032.
+146

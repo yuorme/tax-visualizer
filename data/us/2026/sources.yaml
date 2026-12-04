@@ -2058,3 +2058,207 @@ p4-w-acs-ak:
   vintage: "2025"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-w-or-estimate:
+  label: 2026 Publication OR-ESTIMATE, Oregon Estimated Income Tax Instructions, 150-101-026
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/forms/FormsPubs/publication-or-estimate_101-026_2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-basic-facts:
+  label: 2026 OREGON
+  publisher: Oregon Legislative Revenue Office
+  url: https://www.oregonlegislature.gov/lro/Documents/Basic%20Facts%202026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-2025:
+  label: 2025 Publication OR-40-FY, Oregon Income Tax Full-Year Resident Forms and Instructions, 150-101-040-1
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-transit:
+  label: tag, as divs are not allowed in 's --> Statewide Transit Tax
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/programs/businesses/Pages/statewide-transit-tax.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-paidleave:
+  label: Common questions about Paid Leave
+  publisher: Oregon Employment Department
+  url: https://paidleave.oregon.gov/resources/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-wbf:
+  label: tag, as divs are not allowed in 's --> Workers' Benefit Fund
+  publisher: Oregon Department of Consumer and Business Services
+  url: https://www.oregon.gov/dcbs/wbf/pages/index.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-2026-legislation:
+  label: tag, as divs are not allowed in 's --> 2026 Summary of Legislation
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/Pages/2026-summary-of-legislation.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-arts:
+  label: Arts Education Tax Filing and Payment Information
+  publisher: Portland Revenue Division
+  url: https://www.portland.gov/revenue/arts-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-local:
+  label: Personal Income Tax Filing and Payment Information
+  publisher: Portland Revenue Division
+  url: https://www.portland.gov/revenue/personal-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-sb1507:
+  label: SB1507
+  publisher: Oregon Legislature
+  url: https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/SB1507/Enrolled
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-withholding:
+  label: Oregon Withholdings Tax Formulas, 150-206-436
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/forms/FormsPubs/withholding-tax-formulas_206-436_2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-fuel:
+  label: March 2026 Newsletter
+  publisher: Oregon Department of Energy
+  url: https://energyinfo.oregon.gov/blog/2026/3/31/march-2026-newsletter
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-kids-law:
+  label: Oregon Revised Statutes
+  publisher: Oregon Legislature
+  url: https://www.oregonlegislature.gov/bills_laws/ors/ors315.html
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-places:
+  label: or-places
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_41.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-cpi:
+  label: p4-w-or-cpi
+  publisher: Bureau of Labor Statistics
+  url: https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2022&endyear=2025
+  vintage: 2022-2025
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-eugene:
+  label: Eugene ordinance20616, employee payroll tax
+  publisher: City of Eugene
+  url: https://www.eugene-or.gov/DocumentCenter/View/46633/Signed-Community-Safety-Payroll-Tax-Ordinance
+  vintage: "2019"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-or:
+  label: ACS 2025 one-year Oregon housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-wbf-detail:
+  label: Workers’ Benefit Fund (WBF) Assessment
+  publisher: Oregon Department of Consumer and Business Services
+  url: https://www.oregon.gov/DCBS/wbf/Documents/4999.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-eugene-guide:
+  label: Eugene employee payroll calculation guide
+  publisher: City of Eugene
+  url: https://www.eugene-or.gov/DocumentCenter/View/77194/Guide-to-calculating-Employee-Payroll-Tax
+  vintage: "2022"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-sales-zero:
+  label: tag, as divs are not allowed in 's --> Sales Tax in Oregon
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/programs/businesses/Pages/sales-tax.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-load-fee:
+  label: Explanatory Notes
+  publisher: Oregon Department of Transportation
+  url: https://www.oregon.gov/odot/Data/Revenue%20Forecasts%20%20Economic%20Reports/WesternStatesTaxComp_Jan_2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-care-2025:
+  label: 2025 Schedule OR-WFHDC Instructions, Oregon Working Family Household and Dependent Care Credit,
+    150-101-195-1
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/forms/FormsPubs/schedule-or-wfhdc-inst_101-195-1_2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-care-tables:
+  label: 2025 Publication OR-WFHDC-TB, Working Family Household and Dependent Care (WFHDC) Tables, 150-101-458
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/forms/FormsPubs/publication-or-wfhdc-tb_101-458_2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-narrow-credits:
+  label: 2025 Publication OR-17, Oregon Individual Income Tax Guide, 150-101-431
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/forms/FormsPubs/publication-or-17_101-431_2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-fpl-2026:
+  label: Poverty Guidelines
+  publisher: US Department of Health and Human Services
+  url: https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-ems-2026:
+  label: "Rural volunteer EMS credit: enacted 2026 increase under HB 3380"
+  publisher: Oregon Office of Rural Health, Oregon Health and Science University
+  url: https://www.ohsu.edu/oregon-office-of-rural-health/tax-credits
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p414-or-published-kids:
+  label: Oregon 2027–29 Tax Expenditure Report, section 1.412, published 2026 Kids Credit and phaseout
+  publisher: Oregon Department of Revenue and Department of Administrative Services
+  url: https://www.oregon.gov/dor/programs/gov-research/Documents/2027-29%20Tax%20Expenditure%20Report.pdf#page=154
+  vintage: "2026"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p414-or-a:
+  label: 2025 Schedule OR-A instructions, Oregon itemized deductions
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/forms/FormsPubs/schedule-or-a-inst_101-007-1_2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p414-or-code-363:
+  label: 2021 Publication OR-17, nonitemized charitable contribution subtraction code 363
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/forms/FormsPubs/publication-or-17_101-431_2021.pdf
+  vintage: "2021"
+  retrievedOn: 2026-12-03
+  publicationStatus: final

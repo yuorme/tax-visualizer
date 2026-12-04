@@ -19,6 +19,7 @@ interface ExpectedHousehold {
   payment: number;
   federalTaxable: number;
   stateTaxable: number;
+  federalTaxSubtraction?: number;
   score: number;
   netYearlyTax: number;
   lines: Record<string, number | null>;
@@ -54,7 +55,7 @@ export function registerHouseholdTests(
       near(winner.federal.taxableIncome, expected.federalTaxable, "federal taxable income");
       assert.equal(winner.stateReturn.bases.length, 1);
       assert.equal(winner.stateReturn.bases[0].taxableIncome, expected.stateTaxable);
-      assert.equal(winner.stateReturn.bases[0].federalTaxSubtraction, 0);
+      assert.equal(winner.stateReturn.bases[0].federalTaxSubtraction, expected.federalTaxSubtraction ?? 0);
       near(winner.score, expected.score, "combined income tax");
 
       const { lines } = expected;

@@ -1,0 +1,373 @@
+Title: 2025 Publication OR-WFHDC-TB, Working Family Household and Dependent Care (WFHDC) Tables, 150-101-458
+URL: https://www.oregon.gov/dor/forms/FormsPubs/publication-or-wfhdc-tb_101-458_2025.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 49fb68fbd1b62bd5bee1282a7d1dc3f132ee76f0fd5ceb5f06fcba2a5ef8ef48
+Publication date modified: 2026-02-18
+PDF pages: all 6
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 6 ---
+
+Publication OR-WFHDC-TB
+Working Family Household and Dependent Care (WFHDC) Tables
+Tax year 2025
+General information
+The working family household and dependent care
+(WFHDC) credit is calculated by multiplying qualified
+expenses by a certain percentage. Due to the complex-
+ity in manually calculating the percentage, we have
+created a calculator to determine your percentage;
+look for the WFHDC calculator on Revenue Online at
+www.oregon.gov/dor. However, the following tables
+may be used as a manual method for determining the
+percentage. Doing so requires two tables:
+• Household size tables, part A.
+• Percentage table, part B.
+The percentage represents multiple variables:
+• The household size (variable 1);
+• The taxpayer’s federal or Oregon adjusted gross
+income (AGI), whichever is greater, in relation to the
+federal poverty level for the household size (variable 2);
+• The age of the household’s youngest qualifying indi-
+vidual as of January 1 of the tax year (variable 3); and
+• In some cases, whether the youngest qualifying indi-
+vidual is disabled (part of variable 3).
+For complete instructions for claiming the WFHDC
+credit, refer to Schedule OR-WFHDC.
+Household size tables, part A. These tables represent
+variables (1) and (2), above. For purposes of this credit,
+household sizes range from two to eight. A taxpayer
+with a household size of one doesn’t qualify for this
+credit. A taxpayer with a household size of nine or more
+uses the same table as for a household size of eight.
+Each row has a dollar amount range for AGI and ends
+with a letter of the alphabet from A through Y. These
+letters correspond to the rows in the percentage table.
+Percentage table, part B. This table combines variable (3)
+with the corresponding letter from the household size
+tables. Refer to the Schedule OR-WFHDC Instructions
+to determine household size and age of the youngest
+qualifying individual.
+Instructions
+1. Locate the appropriate household size table in part A.
+2. Locate the row with the dollar range that matches the
+greater of the taxpayer’s federal or Oregon AGI.
+3. Note the corresponding letter (A through Y) in the
+right-hand column of the correct row.
+4. Using this letter, locate the corresponding row in the
+percentage table in part B.
+5. Use the column headings to locate the column that
+corresponds to the age of the taxpayer’s youngest
+qualifying individual. Follow this column down to
+the row with the corresponding letter from part A.
+This is the taxpayer’s percentage.
+6. The taxpayer will enter this as a decimal on Schedule
+OR-WFHDC, line 23.
+Example 1: Dan and Ashley have a household size of
+five. Their youngest qualifying individual is four years
+old on January 1 of the tax year. Their AGI is $70,000.
+Using the “Household size = 5” table in part A, locate
+their AGI range on the row ending with the letter P.
+Next, find row P in the Percentage table in part B and
+use the column for individuals who are at least three
+years old but not yet six years old. Their WFHDC per-
+centage is 45 percent, so they will enter 0.45 on Schedule
+OR-WFHDC, line 23.
+Example 2: Gary has a household size of 10. His young-
+est qualifying individual is 15 years old on January 1 of
+the tax year and has a disability. Gary’s AGI is $120,000.
+Using the “Household size = 8” table in part A, find his
+AGI range on the row ending with the letter S. Next,
+find row S in the Percentage table and use the column
+for disabled individuals who are at ‘At least age 13, but
+under age 18.’ His WFHDC percentage is 30 percent, so
+he will enter 0.30 on Schedule OR-WFHDC, line 23.
+Do you have questions or need help?
+www.oregon.gov/dor
+503-378-4988 or 800-356-4222
+questions.dor@dor.oregon.gov
+Contact us for ADA accommodations or assistance in
+other languages.
+150-101-458 (Rev. 09-04-25) Page 1 of 6 2025 Publication OR-WFHDC-TB
+
+--- PDF page 2 of 6 ---
+
+WFHDC tables—Tax year 2025
+Part A: Household size tables
+Household size = 2
+If your federal or Oregon AGI is:
+Greater Less than or
+than— equal to—
+Use this
+row:
+$0 – $2,115 A
+$2,115 – $4,230 B
+$4,230 – $6,345 C
+$6,345 – $8,460 D
+$8,460 – $10,575 E
+$10,575 – $12,690 F
+$12,690 – $14,805 G
+$14,805 – $16,920 H
+$16,920 – $19,035 I
+$19,035 – $23,265 J
+$23,265 – $25,380 K
+$25,380 – $27,495 L
+$27,495 – $29,610 M
+$29,610 – $31,725 N
+$31,725 – $33,840 O
+$33,840 – $42,300 P
+$42,300 – $44,415 Q
+$44,415 – $46,530 R
+$46,530 – $48,645 S
+$48,645 – $50,760 T
+$50,760 – $52,875 U
+$52,875 – $54,990 V
+$54,990 – $59,220 W
+$59,220 – $63,450 X
+$63,450 Y
+Household size = 3
+If your federal or Oregon AGI is:
+Greater Less than or
+than— equal to—
+Use this
+row:
+$0 – $2,665 A
+$2,665 – $5,330 B
+$5,330 – $7,995 C
+$7,995 – $10,660 D
+$10,660 – $13,325 E
+$13,325 – $15,990 F
+$15,990 – $18,655 G
+$18,655 – $21,320 H
+$21,320 – $23,985 I
+$23,985 – $29,315 J
+$29,315 – $31,980 K
+$31,980 – $34,645 L
+$34,645 – $37,310 M
+$37,310 – $39,975 N
+$39,975 – $42,640 O
+$42,640 – $53,300 P
+$53,300 – $55,965 Q
+$55,965 – $58,630 R
+$58,630 – $61,295 S
+$61,295 – $63,960 T
+$63,960 – $66,625 U
+$66,625 – $69,290 V
+$69,290 – $74,620 W
+$74,620 – $79,950 X
+$79,950 Y
+150-101-458 (Rev. 09-04-25) Page 2 of 6 2025 Publication OR-WFHDC-TB
+
+--- PDF page 3 of 6 ---
+
+WFHDC tables—Tax year 2025
+Part A: Household size tables
+Household size = 4
+If your federal or Oregon AGI is:
+Greater Less than or
+than— equal to—
+Use this
+row:
+$0 – $3,215 A
+$3,215 – $6,430 B
+$6,430 – $9,645 C
+$9,645 – $12,860 D
+$12,860 – $16,075 E
+$16,075 – $19,290 F
+$19,290 – $22,505 G
+$22,505 – $25,720 H
+$25,720 – $28,935 I
+$28,935 – $35,365 J
+$35,365 – $38,580 K
+$38,580 – $41,795 L
+$41,795 – $45,010 M
+$45,010 – $48,225 N
+$48,225 – $51,440 O
+$51,440 – $64,300 P
+$64,300 – $67,515 Q
+$67,515 – $70,730 R
+$70,730 – $73,945 S
+$73,945 – $77,160 T
+$77,160 – $80,375 U
+$80,375 – $83,590 V
+$83,590 – $90,020 W
+$90,020 – $96,450 X
+$96,450 Y
+Household size = 5
+If your federal or Oregon AGI is:
+Greater Less than or
+than— equal to—
+Use this
+row:
+$0 – $3,765 A
+$3,765 – $7,530 B
+$7,530 – $11,295 C
+$11,295 – $15,060 D
+$15,060 – $18,825 E
+$18,825 – $22,590 F
+$22,590 – $26,355 G
+$26,355 – $30,120 H
+$30,120 – $33,885 I
+$33,885 – $41,415 J
+$41,415 – $45,180 K
+$45,180 – $48,945 L
+$48,945 – $52,710 M
+$52,710 – $56,475 N
+$56,475 – $60,240 O
+$60,240 – $75,300 P
+$75,300 – $79,065 Q
+$79,065 – $82,830 R
+$82,830 – $86,595 S
+$86,595 – $90,360 T
+$90,360 – $94,125 U
+$94,125 – $97,890 V
+$97,890 – $105,420 W
+$105,420 – $112,950 X
+$112,950 Y
+150-101-458 (Rev. 09-04-25) Page 3 of 6 2025 Publication OR-WFHDC-TB
+
+--- PDF page 4 of 6 ---
+
+WFHDC tables—Tax year 2025
+Part A: Household size tables
+Household size = 6
+If your federal or Oregon AGI is:
+Greater Less than or
+than— equal to—
+Use this
+row:
+$0 – $4,315 A
+$4,315 – $8,630 B
+$8,630 – $12,945 C
+$12,945 – $17,260 D
+$17,260 – $21,575 E
+$21,575 – $25,890 F
+$25,890 – $30,205 G
+$30,205 – $34,520 H
+$34,520 – $38,835 I
+$38,835 – $47,465 J
+$47,465 – $51,780 K
+$51,780 – $56,095 L
+$56,095 – $60,410 M
+$60,410 – $64,725 N
+$64,725 – $69,040 O
+$69,040 – $86,300 P
+$86,300 – $90,615 Q
+$90,615 – $94,930 R
+$94,930 – $99,245 S
+$99,245 – $103,560 T
+$103,560 – $107,875 U
+$107,875 – $112,190 V
+$112,190 – $120,820 W
+$120,820 – $129,450 X
+$129,450 Y
+Household size = 7
+If your federal or Oregon AGI is:
+Greater Less than or
+than— equal to—
+Use this
+row:
+$0 – $4,865 A
+$4,865 – $9,730 B
+$9,730 – $14,595 C
+$14,595 – $19,460 D
+$19,460 – $24,325 E
+$24,325 – $29,190 F
+$29,190 – $34,055 G
+$34,055 – $38,920 H
+$38,920 – $43,785 I
+$43,785 – $53,515 J
+$53,515 – $58,380 K
+$58,380 – $63,245 L
+$63,245 – $68,110 M
+$68,110 – $72,975 N
+$72,975 – $77,840 O
+$77,840 – $97,300 P
+$97,300 – $102,165 Q
+$102,165 – $107,030 R
+$107,030 – $111,895 S
+$111,895 – $116,760 T
+$116,760 – $121,625 U
+$121,625 – $126,490 V
+$126,490 – $136,220 W
+$136,220 – $145,950 X
+$145,950 Y
+150-101-458 (Rev. 09-04-25) Page 4 of 6 2025 Publication OR-WFHDC-TB
+
+--- PDF page 5 of 6 ---
+
+WFHDC tables—Tax year 2025
+Part A: Household size tables
+Household size = 8 or larger
+If your federal or Oregon AGI is:
+Greater Less than or
+than— equal to—
+Use this
+row:
+$0 – $5,415 A
+$5,415 – $10,830 B
+$10,830 – $16,245 C
+$16,245 – $21,660 D
+$21,660 – $27,075 E
+$27,075 – $32,490 F
+$32,490 – $37,905 G
+$37,905 – $43,320 H
+$43,320 – $48,735 I
+$48,735 – $59,565 J
+$59,565 – $64,980 K
+$64,980 – $70,395 L
+$70,395 – $75,810 M
+$75,810 – $81,225 N
+$81,225 – $86,640 O
+$86,640 – $108,300 P
+$108,300 – $113,715 Q
+$113,715 – $119,130 R
+$119,130 – $124,545 S
+$124,545 – $129,960 T
+$129,960 – $135,375 U
+$135,375 – $140,790 V
+$140,790 – $151,620 W
+$151,620 – $162,450 X
+$162,450 Y
+150-101-458 (Rev. 09-04-25) Page 5 of 6 2025 Publication OR-WFHDC-TB
+
+--- PDF page 6 of 6 ---
+
+WFHDC tables—Tax year 2025
+Part B: Percentage table
+As of January 1 of the tax year, if your youngest qualifying individual is:
+All individuals Disabled individuals only
+At least age 3, At least age 6,
+Under but under but under
+age 3— age 6— age 13—
+At least age Age 18 or
+13, but under older—
+age 18—
+Your percentage is:
+A 10% 8% 5% 5% 5%
+B 20% 18% 15% 15% 5%
+C 30% 28% 25% 25% 10%
+D 40% 38% 35% 35% 20%
+E 50% 48% 45% 45% 30%
+F 55% 53% 50% 50% 35%
+G 60% 58% 55% 55% 40%
+H 65% 63% 60% 60% 45%
+I 70% 68% 65% 65% 50%
+J 75% 73% 70% 70% 55%
+K 71% 69% 66% 66% 50%
+L 66% 64% 61% 61% 45%
+M 61% 59% 56% 56% 39%
+N 55% 53% 50% 50% 33%
+O 50% 48% 45% 45% 28%
+P 47% 45% 42% 42% 25%
+Q 45% 43% 40% 40% 22%
+R 40% 38% 35% 35% 20%
+S 35% 33% 30% 30% 15%
+T 30% 28% 25% 25% 10%
+U 20% 18% 15% 15% 5%
+V 10% 8% 5% 5% 5%
+W 6% 6% 4% 4% 4%
+X 4% 4% 4% 4% 4%
+Y 0% 0% 0% 0% 0%
+150-101-458 (Rev. 09-04-25) Page 6 of 6 2025 Publication OR-WFHDC-TB

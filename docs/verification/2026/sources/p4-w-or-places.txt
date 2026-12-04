@@ -1,0 +1,16 @@
+Title: or-places
+URL: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_41.csv
+Fetched: 2026-12-02
+SHA-256 of the original: d053ba1f5ca4838aa89c6b155b3b7b8bc089df6a10f2dddb3ad3dccc5d24a8e3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Selection: Census2025 Portland/Eugene totals and county parts, unchanged selected publisher columns.
+
+SUMLEV|STATE|COUNTY|PLACE|NAME|POPESTIMATE2025
+162|41|000|23850|Eugene city|178618
+162|41|000|59000|Portland city|635109
+157|41|005|59000|Portland city (pt.)|850
+157|41|039|23850|Eugene city|178618
+157|41|051|59000|Portland city (pt.)|632627
+157|41|067|59000|Portland city (pt.)|1632

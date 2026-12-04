@@ -1,0 +1,1497 @@
+Title: 2025 Publication OR-17, Oregon Individual Income Tax Guide, 150-101-431
+URL: https://www.oregon.gov/dor/forms/FormsPubs/publication-or-17_101-431_2025.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 3ccfb6b46d9e221cefa0f3f867d0799bb53192005486b90446d9205f2b9cc7f6
+Publication date modified: 2026-05-11
+PDF pages: 97-111 of 143
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 97 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 97
+Credits
+Types of credits
+There are three types of Oregon tax credits: standard,
+carryforward, and refundable. In addition, some of
+these credits require certification from another state
+agency. Certain credits must be prorated on part-year
+and nonresident returns. Refer to the instructions for
+the credit you are claiming for specific details.
+Standard credits. These credits aren’t refundable.
+They can’t exceed your tax liability for the current
+tax year. Unused credit in excess of your tax liability
+can’t be carried forward to a later tax year.
+Carryforward credits. These credits aren’t refund-
+able. They can’t exceed your tax liability for the cur-
+rent tax year, but you may carry forward the unused
+amount to a later tax year.
+Refundable credits. Refundable credits may exceed
+your tax liability for the year. Any excess amount is
+treated like an overpayment and may be refunded to
+you.
+Certified credits. For certain credits, you must qual-
+ify, apply, and be certified before you can claim them
+on your return. Other agencies, not the Department
+of Revenue, are responsible for certifying these cred-
+its. Contact information can be found in the instruc-
+tions for each certified credit in this section.
+Full-year residents. All credits you qualify for are
+allowed on Form OR-40.
+Part-year residents and nonresidents. You must pro-
+rate certain Oregon credits by multiplying your total
+credit by your Oregon percentage from Form OR-
+40-N or OR-40-P to figure the amount you can claim
+on your Oregon return. You must prorate the follow-
+ing credits:
+• ABLE account contributions.
+• Agricultural employer overtime tax credit.
+• Agriculture workforce housing.
+• Crop donation.
+• Earned income.
+• Employer scholarship.
+• Fish screening devices.
+• Oregon higher education savings plan account
+contributions.
+• Oregon Cultural Trust.
+• Oregon Kids Credit.
+• Oregon Veterans’ Home physicians.
+• Personal exemption.
+• Reservation enterprise zone.
+• Rural emergency medical service providers.
+• Rural medical practitioners.
+• Short line railroad rehabilitation.
+• University Venture Development Fund
+contributions.
+• Working family household and dependent care.
+S corporation shareholders. Certain carryforward
+credits earned by S corporations pass through to
+shareholders, who then claim these credits on their
+personal income tax returns. Each of these credits
+may only be claimed on an Oregon personal income
+tax return by shareholders of an S corporation that
+qualifies for the credit or, if the credit is transferable,
+is a qualified transferee of the credit from another
+corporation that earned the credit. Except as noted,
+each credit is limited to the shareholder’s income tax
+liability for the year, although the carryforward pro-
+visions may vary. For more information about credits
+available to S corporations, visit our website.
+Tax recaptures. Forfeited credits are reported as
+tax recaptures on Schedule OR-ASC, section C, or
+Schedule OR-ASC-NP, section F, and on your Oregon
+return as an addition to tax. See “Additions to tax” in
+“Oregon tax” for more information.
+Claiming credits. The exemption credit, political
+contribution credit (full-year filers), earned income
+credit, and Oregon Kids Credit are claimed on spe-
+cific lines on the return. All other credits are reported
+on Schedule OR-ASC or Schedule OR-ASC-NP. The
+schedule contains sections that are specific for each
+of the three types of credits. Enter the credit code and
+the amount you are claiming in the applicable sec-
+tion. The total dollar amount of the credits entered in
+each section is reported on your return.
+See the explanation for the specific credit on the
+following pages to find its code number and more
+detailed instructions. A list of all credits and their
+code numbers is included in the Appendix. If you
+claim any credits on Schedule OR-ASC or OR-ASC-
+NP, include the schedule when you file your return.
+Credits
+
+--- PDF page 98 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 98
+Standard credits
+Exemption credit (ORS 316.085)
+This year’s maximum credit is $256 for each quali-
+fying personal exemption. The exemption amount is
+indexed for inflation.
+A personal exemption credit isn’t allowed if your fed-
+eral AGI on line 7 of Form OR-40, or line 29F of Form
+OR-40-N or Form OR-40-P exceeds:
+• $200,000 for married filing jointly, head of house-
+hold, or qualifying surviving spouse; or
+• $100,000 if your filing status is single or married
+filing separately.
+Part-year residents and nonresidents. Multiply your
+personal exemption credit by your Oregon percentage.
+Personal exemption
+The term “personal exemption” refers to an individ-
+ual who qualifies for a personal exemption deduction
+on the federal return under IRC Section 151. Through
+tax year 2025, the amount of the federal deduction
+is $0; however, the qualifications for the deduction
+under IRC Sections 151 and 152 haven’t changed, and
+neither have the qualifications for claiming the Ore-
+gon personal exemption credit.
+An individual who qualifies for a personal exemption
+deduction under IRC Sections 151 and 152 includes:
+• The taxpayer (including both the primary and sec-
+ondary taxpayers who file a joint return);
+• The taxpayer’s spouse, if the taxpayer is filing a
+separate return and the spouse has no gross income
+and doesn’t qualify for an exemption deduction on
+another taxpayer’s return; and
+• The taxpayer’s qualifying child or qualifying
+relative.
+Qualifying child. A qualifying child is an individual
+who is the taxpayer’s:
+• Child or the child’s descendant, or
+• Sibling or stepsibling, or their descendant.
+The term “child” includes stepchildren, legally-
+adopted children, and foster children who have been
+placed with the taxpayer by an authorized placement
+agency or by court order.
+At the end of the calendar year, the child must be:
+• Under the age of 19; or
+• A student under the age of 24; or
+• An individual with a permanent and total disability,
+regardless of age.
+A “student” is an individual who attended an edu-
+cational organization on a full-time basis during
+each of five calendar months during the tax year. The
+educational organization must have a regular faculty
+and curriculum, with a regularly-enrolled student
+body who attend where the organization’s educa-
+tional activities normally take place.
+An “individual with a permanent and total disabil-
+ity” is one who is unable to engage in any “substantial
+gainful activity,” as that term is defined under federal
+law, due to a physical or mental impairment that is
+medically determinable and can be expected to result
+in death, or which has lasted, or can be expected to
+last, for at least 12 continuous months.
+Qualifying relative. A qualifying relative is an indi-
+vidual for whom the taxpayer pays over one-half of
+the individual’s support for the year, and who is the
+taxpayer’s:
+• Child, sibling, stepsibling, or half sibling, or their
+descendant, who isn’t also a qualifying child of the
+taxpayer;
+• Parent, or their ancestor;
+• Stepparent or parent-in-law;
+• Sibling-in-law;
+• Parent’s sibling; or
+• An individual who isn’t listed above but is a mem-
+ber of the taxpayer’s household and has the same
+principal place of abode as the taxpayer.
+The qualifying relative can’t have gross income for 2025
+that exceeds $5,200, and can’t be claimed on another tax-
+payer’s return. They must also be a U.S. citizen or national,
+or a resident of the United States, Mexico, or Canada.
+Special rule for divorced or separated parents. If a
+qualifying child receives over one-half of their sup-
+port from parents who are divorced, legally sepa-
+rated, or living apart for the last six months of the
+year, and the child is in the custody of one or both
+parents for more than half of the year, the personal
+exemption credit for the child may be claimed by the
+noncustodial parent if the custodial parent (the par-
+ent who has custody for the greater part of the year)
+makes a written statement releasing the exemption
+to the noncustodial parent for the tax year. The cus-
+todial parent’s written statement should be kept with
+the taxpayer’s records; we may ask for it later.
+For additional information about requirements for
+the personal exemption deduction, including details
+about certain exceptions and support limitations, see
+IRS Publication 501, Dependents, Standard Deduction,
+and Filing Information.
+Credits–Standard
+
+--- PDF page 99 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 99
+You and your spouse
+You are allowed one personal exemption credit for
+yourself if no one else can claim you as a dependent.
+You are allowed one personal exemption credit for
+your spouse if no one else can claim your spouse as
+a dependent and:
+• You’re filing a joint return, or
+• Your filing status is married filing separately and
+your spouse has no income.
+If someone else can claim you as a dependent, you
+can’t claim an exemption for yourself. If someone else
+can claim your spouse as a dependent, you can’t claim
+their exemption. This is true even if the other person
+doesn’t claim you (or your spouse) as a dependent.
+Severe disability (ORS 316.752, 316.758)
+Did you have a severe disability at the end of the
+tax year? If so, you can claim an additional personal
+exemption credit if your federal AGI doesn’t exceed
+$100,000, regardless of your filing status. You may
+qualify for the additional exemption even if someone
+else can claim you as a dependent. You’re considered
+to have a severe disability if any of the following apply:
+• You permanently lost the use of one or both feet or
+legs; or
+• You permanently lost the use of both hands; or
+• You’re permanently blind; or
+• You have a permanent condition or an impairment
+of indefinite duration that limits your ability to:
+— Earn a living, or
+— Maintain a household, or
+— Transport yourself.
+Deafness or hearing impairment alone don’t qualify
+as a severe disability for purposes of this additional
+exemption credit.
+This is true regardless of any special equipment you
+may use in your home or workplace.
+You don’t qualify for this exemption if:
+• You have a temporary disability from an injury or
+illness and are expected to recover; or
+• Your condition keeps you from doing your former
+work but not from doing other kinds of work with-
+out special equipment; or
+• Your federal AGI is more than $100,000, regardless
+of your filing status.
+To confirm that you have a permanent severe disabil-
+ity, your physician must write a letter describing it.
+Keep the letter with your permanent health records.
+If you qualify, check the “Severe disability” exemp-
+tion box on your return. If your spouse qualifies, they
+may also claim this additional exemption credit.
+All dependents
+You are allowed one personal exemption credit for:
+• Each qualifying child you're able to claim as a
+dependent, and
+• Each of your other qualifying relatives.
+On your Oregon return, you must include the fol-
+lowing information for all dependents: first and last
+name, relationship to you, Social Security number,
+and date of birth.
+Child with a disability (ORS 316.099)
+You may be entitled to an additional exemption credit
+for your dependent child who has a qualifying dis-
+ability. To qualify, all of the following must be true.
+Your federal AGI isn’t more than $100,000, regardless
+of your filing status, and your child:
+• Qualified as your dependent for the year, and
+• Was eligible for early intervention or special edu-
+cation services, as defined by the Department of
+Education, and
+• Was considered to have a disability as of Decem-
+ber 31, 2025, under the federal Individuals with
+Disabilities Education Act, and
+• Was age 21 or younger at the end of the tax year.
+Eligible disabilities include:
+— Autism spectrum disorder.
+— Communication disorder.
+— Deafblindness.
+— Developmental delay.
+— Emotional disturbance.
+— Hearing impairment (including deafness).
+— Intellectual disability.
+— Orthopedic impairment.
+— Other health impairment.
+— Specific learning disability.
+— Traumatic brain injury.
+— Visual impairment (including blindness).
+Each year, you must be able to provide an eligibility
+statement that confirms one of the disabilities listed
+above and the cover sheet from the child’s Individu-
+alized Education Program (IEP) or Individualized
+Family Service Plan (IFSP). Keep the eligibility state-
+ment and cover sheet with your permanent health
+records. If your dependent qualifies, mark the “Child
+with qualifying disability” box by your dependent’s
+name on your return.
+No carryforward. The credit can’t be more than your
+tax liability for the year. Any credit not used this year
+is lost.
+Credits–Standard
+
+--- PDF page 100 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 100
+Income taxes paid to another state
+on mutually-taxed income
+(ORS 316.082, 316.131)
+[Credit code 802]
+You may be able to claim a credit on your Oregon
+return if you have income that was taxed by Oregon
+and another state. If you pay tax to both Oregon and
+the other state, you have “mutually-taxed income.”
+Jurisdiction to tax. Certain types of income can be
+taxed by only one state. This credit is allowed only
+if Oregon taxed the income and the other state also
+had a right to tax the same income. For instance, if
+you live in Oregon, other states can’t tax your pen-
+sion income. Only the state you live in can tax your
+pension income. Therefore, if you pay tax to Oregon
+and another state on your pension income, you can’t
+take a credit for that tax. You can’t take a credit for
+paying tax you don’t owe.
+State income tax only. This credit is only for state
+income tax. You can’t claim the credit for any city tax,
+county tax, school tax, sales tax, excise tax, alterna-
+tive minimum tax (AMT), property tax, or other state
+taxes that aren’t based on income. For example, the
+Idaho Permanent Building Fund Tax and the Wash-
+ington Business and Occupation (B & O) Tax and
+Capital Gains Tax don’t qualify because they aren’t
+based on income.
+Nonresident reciprocity. Oregon is one of five states
+that allow a credit to be claimed by a nonresident for
+tax paid to the nonresident’s home state on income
+that is taxed by Oregon and the home state. The other
+four states are Arizona, California, Indiana, and Vir-
+ginia. If you are a resident of one of those four states,
+you may claim a credit on your Oregon nonresident
+return for tax you paid to your home state on the
+mutually-taxed income.
+Sale of residence. If you sell your home and pay tax to
+Oregon and another state or country on the gain from
+that sale, you can claim either this credit or the credit
+for mutually-taxed gain on the sale of residential prop-
+erty. You can’t claim both credits. See “Taxes imposed
+by other jurisdiction on mutually-taxed gain from sale
+of residence“ for more information about that credit.
+When can this credit be claimed?
+You can claim this credit only if you pay the other
+state’s tax before or at the same time that you file your
+Oregon return. If you pay tax to another state for a
+prior tax year, you must amend your Oregon return
+for that year to claim the credit.
+Tax paid in different years. If you paid tax to Oregon
+and another state on the same income, but in different
+tax years, Oregon will allow a credit for the year the
+tax is paid to Oregon (OAR 150-316-0090). Visit our
+website for more information.
+Who may claim this credit?
+Full-year residents. Claim the credit on your Oregon
+return only if the income is taxed by both Oregon
+and a state other than Arizona, California, Indiana,
+or Virginia. If you are a full-year Oregon resident
+with income that is taxed by Arizona, California,
+Indiana, or Virginia, you must claim the credit on the
+nonresident return that you file with that state; don’t
+claim the credit on your Oregon return. See “Note
+for full-year residents” and “Exception for Oregon
+resident partners and S corporation shareholders.”
+Example 1: Roy is a full-year Oregon resident. He has
+wages from a job in Idaho and income from rental
+property he owns in California. His Idaho wages and
+California rental income are taxed by Oregon as well
+as those states. Roy may claim a credit on his Oregon
+return for taxes paid to Idaho. He must claim a credit
+on his California nonresident return for taxes paid to
+Oregon.
+Note for full-year residents. If one of the listed states
+doesn’t allow the credit on your nonresident return,
+you may amend your Oregon return to claim the
+credit for taxes paid to that state. You must provide
+proof of the following:
+1. You paid tax to Arizona, California, Indiana, or
+Virginia on income that was also taxed by Oregon;
+2. You paid that state’s tax at or before the time you
+filed your Oregon return;
+3. You properly claimed the credit for taxes paid to
+Oregon on the nonresident return you filed with
+that state; and
+4. That state didn’t allow your credit.
+Part-year residents. Your credit is a combination of
+an amount based on your mutually-taxed income
+during the part of the year that you were a nonresi-
+dent and an amount based on your mutually-taxed
+income during the part of the year that you were a
+resident.
+• Claim the credit on your Oregon return for the part
+of the year you were a nonresident of Oregon only
+if you pay taxes on income that is mutually taxed
+by Oregon and Arizona, California, Indiana, or
+Virginia. If the income was taxed by Oregon and a
+state other than those listed, you must claim a credit
+for taxes paid to Oregon on the return you file with
+the other state. See “Note for nonresidents.”
+• Claim the credit on your Oregon return for the part
+of the year you were a resident of Oregon if you
+pay Oregon tax on income that was mutually taxed
+by a state other than Arizona, California, Indiana,
+Credits–Standard
+
+--- PDF page 101 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 101
+or Virginia (or you meet the “Exception for Oregon
+resident partners and S corporation shareholders”).
+See “Note for full-year residents“ above.
+Example 2: Charlotte operates a business in Oregon.
+She moved from Oregon to Virginia in May, but con-
+tinued to have income from her Oregon business
+after she moved. She also had income during the year
+from rental properties she owns in Oregon, Virginia,
+and Georgia. She files a part-year Oregon return, a
+part-year Virginia return, and a nonresident Geor-
+gia return. She will claim a credit for taxes paid to
+another state on each kind of income as follows:
+• Oregon business income. Charlotte will pay tax to
+Oregon for the part of the year she was a resident, and
+to both Oregon and Virginia for the part of the year
+she was a nonresident. She may claim a credit on her
+Oregon return for taxes paid to Virginia for the part
+of the year that she was a nonresident of Oregon.
+• Georgia rental income. Charlotte will pay tax to
+both Oregon and Georgia on this income only dur-
+ing the part of the year that she was a resident of
+Oregon. Once she moved to Virginia and was no
+longer an Oregon resident, Oregon stopped having
+the right to tax this income. She may claim a credit
+on her Oregon return for tax paid to Georgia only
+for the part of the year that she was an Oregon resi-
+dent. She will claim a credit on her Virginia return
+for tax paid to Georgia for the part of the year that
+she was a Virginia resident.
+• Virginia rental income. Charlotte will pay tax to
+both Oregon and Virginia for the part of the year
+that she was a resident of Oregon, and only to Vir-
+ginia after she moves. She can’t claim a credit on
+her Oregon return for taxes paid to Virginia on this
+income when she was an Oregon resident. Instead,
+she must claim a credit for taxes paid to Oregon on
+her Virginia return for the part of the year that she
+was a nonresident of Virginia.
+Example 3: Kim and Jimmy lived and worked in New
+Mexico. At the end of August, they quit their jobs and
+moved to Oregon. In September they both got new
+jobs in Oregon. Their wages were their only source
+of income for the year. Kim and Jimmy paid tax to
+New Mexico only on the wages they earned when
+they lived in New Mexico, and they paid Oregon
+tax only on the wages they earned after they moved
+to Oregon. They can’t claim a credit for tax paid to
+either state because they didn’t have income that was
+mutually taxed by both states.
+Nonresidents. You may claim a credit on your Ore-
+gon return for tax paid to your state of residence on
+mutually-taxed income if your state offers a recipro-
+cal credit for Oregon residents. As noted above, the
+states with a reciprocal credit are Arizona, Califor-
+nia, Indiana, or Virginia. If you pay Oregon tax on
+income that is also taxed by a state other than those
+listed, you must claim the credit for taxes you paid to
+Oregon on the return you file with the other state. See
+“Note for nonresidents.“
+Example 4: Elisa, a calendar-year taxpayer, was a
+resident of Indiana who receives income from an
+upscale boutique she owns in Oregon. Last year,
+Elisa claimed a credit for taxes paid to Indiana on
+the mutually-taxed income from the boutique on her
+Oregon nonresident return. On January 1 of this year,
+Elisa moved away from Indiana and became a resident
+of Hawaii. She still receives income from the boutique
+in Oregon. Because Hawaii isn’t one of the nonresident
+reciprocity states, Elisa must claim a credit for taxes
+paid to Oregon on the return she files with Hawaii.
+Note for nonresidents. If a state (other than those
+listed above) doesn’t allow your credit, you may
+amend your Oregon nonresident return to claim the
+credit for taxes paid to that state. You must provide
+proof of the following:
+1. You paid tax to a state (other than Arizona, Cali-
+fornia, Indiana, or Virginia) on income that was
+also taxed by Oregon; and
+2. You paid the other state’s tax at or before the time
+you filed your Oregon return; and
+3. You properly claimed the credit for taxes paid to
+Oregon on the other state’s return; and
+4. The other state didn’t allow your credit.
+How do I calculate the credit amount?
+The procedure for calculating the credit depends
+on whether you are a full-year resident, a part-year
+resident, or a nonresident of Oregon. If you paid tax
+to multiple states on income that is also taxed by
+Oregon, calculate the credit for each state separately,
+without regard to any credit for tax paid to any other
+state.
+Use these formulas and definitions to calculate the
+credit amount according to your residency status.
+Formula I
+Modified AGI taxed by both states
+Modified AGI x
+Your Oregon tax
+after all other
+credits
+Formula II
+Modified AGI taxed by both states
+Total income on the other
+state’s return
+x
+Other state’s tax
+after all other
+credits
+Modified AGI
+• Full-year residents. Your modified AGI is your fed-
+eral AGI modified by certain Oregon additions and
+subtractions.
+Credits–Standard
+
+--- PDF page 102 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 102
+• Part-year residents and nonresidents. Your modi-
+fied AGI is the part of your federal AGI that is tax-
+able to Oregon, modified by certain Oregon addi-
+tions and subtractions.
+Oregon additions. These are generally items of
+income that are taxed by Oregon but not by the federal
+government. See “Additions” for more information.
+Oregon subtractions. These are generally items of
+income that are taxed by the federal government but
+not by Oregon. For example, U.S. bond interest is an
+Oregon subtraction because it’s income reported on
+your federal return that isn’t taxed by Oregon. Note:
+Don’t subtract the federal tax you paid on the sub-
+tracted income, because it isn’t an income item. See
+“Subtractions” for more information.
+Oregon tax after all other credits
+Your Oregon tax after all other credits is your tax
+after all credits except the credit for taxes paid to
+another state on mutually-taxed income, the surplus
+refund, the credit for taxes imposed by another juris-
+diction on mutually-taxed gain from the sale of a per-
+sonal residence, the claim of right income repayment
+credit, and the credit for PTE-E taxes paid.
+Full-year residents
+Claim the credit on your Oregon return only if your
+income is taxed by Oregon and a state other than Ari-
+zona, California, Indiana, or Virginia.
+The credit for a full-year resident is the smallest of:
+• Your Oregon tax after all other credits; or
+• The tax you actually paid to the other state; or
+• The amount calculated with Formula I.
+Note: Full-year residents don't use Formula II.
+Example 5: Manar's AGI is $44,000. This includes
+$10,000 of rental income taxed by both Oregon and
+Idaho and $5,000 of U.S. bond interest. She received
+$1,000 in interest from municipal bonds from another
+state. She has a federal tax liability of $3,000. Her
+Idaho income tax is $300. Her net Oregon tax is $2,000
+(before her credit for income taxes paid to another
+state). Here’s how she calculates her modified AGI
+and Formula I:
+Federal AGI $ 44,000
+Modifications
+Add municipal bond interest + 1,000
+$ 45,000
+Less U.S. bond interest – (5,000 )
+Modified AGI $ 40,000
+Note: The federal tax subtraction isn’t used in this
+computation because it isn’t an income item.
+Formula I: ($10,000 ÷ $40,000) × $2,000 = $500.
+Manar’s credit is $300, the smallest of:
+• Her Oregon tax after all other credits ($2,000); or
+• The tax actually paid to Idaho ($300); or
+• The amount from Formula I ($500).
+Part-year residents
+Your credit for the part of the year that you were a
+nonresident is the smallest of:
+• Your Oregon tax on mutually-taxed income from
+the nonresident period after all other credits; or
+• The tax you actually paid to Arizona, California,
+Indiana, or Virginia on that same income; or
+• The amount figured using Formula I; or
+• The amount figured using Formula II.
+For the part of the year that you were a resident, your
+credit is the smallest of:
+• Your Oregon tax on mutually-taxed income while
+you were a resident after all other credits; or
+• The tax on that same income you actually paid to
+a state other than Arizona, California, Indiana, or
+Virginia; or
+• The amount calculated with Formula I.
+Important—Don't use Formula II to calculate
+the credit for the part of the year that you were a
+resident.
+Example 6: Ezra moved from Idaho to Oregon on
+September 1. He sold Oregon property on June 10,
+and sold Idaho property on October 18. He worked
+in Idaho all year. His Idaho income tax after credits is
+$2,000; of this amount, $700 is on income he received
+when he was an Oregon resident. His Oregon income
+tax liability after other credits is $400; of this amount,
+$150 is on income received during the part of the year
+when he wasn't an Oregon resident. His income on
+his Oregon and Idaho returns is:
+Oregon income
+Sale of Oregon property June 10 $ 13,500
+Wages September 1 to December 31 9,000
+Interest September 1 to December 31 500
+Sale of Idaho property October 18:
+Idaho capital gain reported + 6,000*
+Total AGI taxable to Oregon $ 29,000
+Idaho income
+Sale of Oregon property June 10 $ 13,500
+Wages January 1 to December 31 27,000
+Interest January 1 to August 31 1,000
+Sale of Idaho property October 18:
+Idaho capital gain reported. 6,000
+Credits–Standard
+
+--- PDF page 103 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 103
+Less Idaho capital gain exclusion* ($3,600)
+Net capital gain taxed by Idaho 2,400
+Total AGI taxable to Idaho $ 43,900
+*If the other state has any income exclusion that applies to
+the mutually-taxed income, you must adjust the mutually-
+taxed income by the exclusion amount.
+In this example, Ezra’s federal capital gain is $19,500.
+Idaho allows Ezra to exclude 60 percent, or $3,600,
+of his $6,000 capital gain from the sale of the Idaho
+property. Ezra’s mutually-taxed income is $24,900
+[($6,000 – $3,600) + 13,500 + 9,000].
+Nonresident period. Ezra had $13,500 in mutually-
+taxed income while he was a nonresident. However,
+because Idaho isn’t one of the four listed states, Ezra
+must claim his credit for the tax paid to Oregon while
+he was an Idaho resident on his Idaho part-year
+return.
+Residency period. Ezra had $11,400 in mutually-
+taxed income when he was an Oregon resident: the
+$9,000 in wages earned from working in Idaho, and
+the $2,400 portion of the capital gain taxed by Idaho.
+His total income while he was a resident was $16,000:
+the $9,000 in wages, $1,000 in interest, and $6,000 cap-
+ital gain from the Idaho property.
+Ezra compares the tax paid to Oregon and Idaho on
+income received while he was an Oregon resident to
+the result he gets from Formula I:
+Formula I: ($11,400 ÷ $16,000) × $250 = $178
+His credit for the resident part of the year is $178, the
+smallest of:
+• His Oregon tax after all other credits ($250);
+• The tax actually paid to Idaho ($700); or
+• The amount from Formula I ($178).
+Nonresidents
+The credit for a nonresident is the smallest of:
+• Your Oregon tax after all other credits; or
+• The tax you actually paid to Arizona, California,
+Indiana, or Virginia; or
+• The amount figured using Formula I; or
+• The amount figured using Formula II.
+Example 7: Mary is a full-year resident of California.
+She lived in Oregon for 10 years prior to retiring to
+California. While living in Oregon, she acquired and
+maintained rental property there. She now receives
+installment payments from the sale of the property
+and pays tax to California on the gain and inter-
+est. Her California income tax after credits is $100.
+Because she is an Oregon nonresident, only the gain
+is taxed on her Oregon nonresident return. Her Ore-
+gon tax after credits is $350. Her income is as follows:
+Oregon income
+Capital gain on installment sale
+of real property $ 10,000
+Total AGI taxable to Oregon $ 10,000
+California income
+Capital gain on installment sale
+of real property $ 10,000
+Interest on installment sale 5,000
+Other interest 8,000
+Business loss (20,000)
+Total AGI taxable to California $3,000
+Her income taxed by both states is $10,000. To figure
+her credit, Mary compares the tax she paid to Oregon
+and California to the results of both Formula I and
+Formula II.
+• Formula I: ($10,000 ÷ $10,000) × $350 ($350).
+• Formula II: ($10,000 ÷ $3,000) × $100 ($333).
+Her Oregon credit is $100, the smallest of:
+• Her Oregon tax after all other credits ($350); or
+• The tax actually paid to California ($100); or
+• The amount from Formula I ($350); or
+• The amount from Formula II ($333).
+Where do I claim the credit?
+A credit for taxes paid on income taxed by more than
+one state is reported on Schedule OR-ASC, section D
+or Schedule OR-ASC-NP, section F. Use credit code
+802. Enter the dollar amount of the credit and the
+two-letter postal abbreviation for the other state. If
+you are claiming a credit for taxes paid to more than
+one state, list each state separately. Include Schedule
+OR-ASC or OR-ASC-NP when you file your Oregon
+return, and keep the following with your tax records:
+1. A complete copy of the other state’s income tax
+return; and
+2. Proof of payment of the tax, such as:
+— A copy of the check written to pay the tax at the
+time the other state’s return is filed;
+— Copies of W-2 statements verifying withhold-
+ing paid to the other state;
+— A copy of a cashier’s check or other negotiable
+instrument;
+— A copy of a canceled check showing payment of
+tax or estimated tax payments; or
+— A receipt of tax payment.
+No carryforward. The credit can’t be more than your
+Oregon tax liability for the year.
+Itemized deduction
+You can’t take a credit and a deduction for the same
+item on your return. If you're claiming a credit for
+taxes paid to another state on your Oregon return,
+Credits–Standard
+
+--- PDF page 104 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 104
+you must omit the tax on which the credit is based
+from your Oregon itemized deductions. See the
+instructions for Schedule OR-A.
+Fiduciary returns. See the note under “Income taxes
+paid to another state by a pass-through entity” in
+“Additions” if the tax on which the credit is based is
+deducted on federal Form 1041.
+Exception for Oregon resident
+partners and S corporation
+shareholders
+Pass-through income taxes paid to another
+state
+[Credit code 815]
+Owners of companies taxed in Oregon as partner-
+ships or S corporations may be able to claim a credit
+on their resident Oregon return for their proportion-
+ate share of income taxes paid to another state by the
+entity. The tax must be an income tax, not a mini-
+mum tax. For example, Washington state's B & O tax
+doesn't qualify for this credit.
+Claim the credit on your resident return, if:
+• You elected to be included in the entity’s group/
+composite filing for the other state and the entity
+paid your tax liability; or
+• The entity was taxed directly by the other state.
+You’re considered to have paid a pro rata share of
+the income tax imposed on the entity by the other
+state.
+For an Oregon resident partner or S corporation
+shareholder, the allowable credit is the smallest of
+the following:
+• Oregon tax on the individual’s return; or
+• The individual’s pro rata share of the other state’s
+tax; or
+• The individual’s pro rata share of the mutually-
+taxed income from an S corporation or partnership
+return:
+— Divided by the individual’s modified Oregon
+income, and
+— Multiplied by the Oregon tax liability from the
+individual return.
+Example 1: Oliver is a full-year Oregon resident with
+modified Oregon income of $30,400 and Oregon tax
+(after all other credits) of $1,538. Oliver is a 10 percent
+shareholder of My Corp., an electing S corporation in
+California. California has a corporate tax of 1.5 per-
+cent of income, with a minimum corporate franchise
+tax of $800. For this tax year, My Corp. earned $10,000
+in ordinary business income, so Oliver’s share is
+$1,000. The corporation must pay California $800 of
+tax, and only $150 is attributable to income ($10,000
+× 1.5%). Oliver’s share of this tax is $15. The $650 bal-
+ance paid by My Corp is a minimum franchise tax
+and doesn’t qualify for this credit.
+Oliver’s Oregon credit for income taxes paid to
+another state is $15, the smallest of:
+• Oregon tax after all other credit: $1,538.
+• Pro rata share of California’s tax: $15.
+• ($1,000 ÷ $30,400) × $1,538 = $51.
+Oliver claims the credit on Schedule OR-ASC using
+credit code 815.
+Example 2: Monte, an Oregon resident, receives part-
+nership income from Virginia sources and joins in a
+multiple nonresident filing with that state. If Virginia
+doesn’t allow a credit for taxes paid to Oregon on
+the multiple nonresident tax return, then Monte can
+claim a credit on his Oregon resident return.
+Example 3: Kate, an Oregon resident, receives income
+from a partnership doing business in Hawaii. She
+reports AGI of $21,000, including gain on the sale
+of partnership property in Hawaii of $5,000. For
+Oregon tax purposes, the gain is reduced by a basis
+adjustment of $1,000. Kate’s modified AGI is $20,000
+($21,000 of AGI minus the $1,000 basis adjustment).
+The mutually-taxed income is $4,000 ($5,000 gain
+minus the $1,000 basis adjustment). Her Oregon tax
+after all other credits is $1,100. Her pro rata share of
+Hawaii tax is $360.
+Kate’s Oregon credit for income taxes paid to Hawaii
+is $220, the smallest of:
+• Oregon tax after all other credits: $1,100.
+• Pro rata share of Hawaii’s tax: $360.
+• Formula I: ($4,000 ÷ $20,000) x $1,100 = $220.
+Note: Because Kate is an Oregon resident, she doesn’t
+use Formula II.
+Addition. If the PTE paid income tax to another state
+for itself or on your behalf and is deducting the tax
+on its own return, you’ll need to add the tax payment
+on your return. See “Income taxes paid to another
+state by a pass-through entity” in “Additions.”
+Oregon Cultural Trust contributions
+(ORS 315.675)
+[Credit code 807]
+Did you make a donation to an Oregon nonprofit cul-
+tural organization during the tax year? If so, you can
+make a matching donation to the Trust for Cultural
+Development Account and get an Oregon tax credit.
+Credits–Standard
+
+--- PDF page 105 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 105
+How much is the credit?
+You may get a credit of up to 100 percent of the amount
+of the matching contribution, to a maximum credit of
+$500 per taxpayer ($1,000 on jointly filed returns). For
+spouses who file separate returns, each may claim a
+share that would have been allowed on a joint return
+in proportion to the contribution each spouse made.
+Be sure to keep receipts from both organizations with
+your tax records.
+Part-year residents and nonresidents. Multiply the
+credit amount allowable to a full-year resident by
+your Oregon percentage.
+No carryforward. The credit can’t be more than your
+tax liability for the year. Any credit not used this year
+is lost.
+Itemized deduction
+You can’t claim an itemized deduction for a contri-
+bution to a charitable organization to the extent that
+you received something of value, such as a tax credit,
+for your contribution. If you’re itemizing deductions
+for Oregon, don’t include the portion of your contri-
+butions to the Oregon Cultural Trust for which you
+received a credit on Schedule OR-A.
+For more information, contact the Oregon Cul-
+tural Trust at 503-986-0088 or visit their website at
+www.culturaltrust.org.
+Oregon Veterans’ Home physicians
+(ORS 315.624)
+[Credit code 808]
+Physicians who provide medical care to residents of
+an Oregon Veterans’ Home (OVH) may be eligible for
+a credit of up to $5,000 per year.
+Who can claim the credit?
+Any resident or nonresident individual physician may
+qualify for the credit. The physician must be licensed to
+practice in Oregon (ORS chapter 677). They must pro-
+vide care to a minimum of at least eight residents at an
+OVH. S corporation shareholders and partnership mem-
+bers may only claim a credit based on the care they pro-
+vided. The full amount of the credit shall be allowed to
+each taxpayer who qualifies in an individual capacity.
+How much is the credit?
+The credit is equal to the lesser of:
+• $1,000 for every eight residents for whom the physi-
+cian provides care at an OVH; or
+• $5,000.
+Part-year residents and nonresidents. Multiply the
+credit amount allowable to a full-year resident by
+your Oregon percentage.
+Certification required
+You must obtain a letter from the OVH where you
+provided care. The letter must state that you missed
+no more than 5 percent of your scheduled visits dur-
+ing the tax year. Keep the letter with your tax records;
+we may request it at a later date.
+No carryforward. The credit can’t be more than your
+tax liability for the year. Any credit not used this year
+is lost.
+Political contributions
+(ORS 316.102)
+[Credit code 809—Schedule OR-ASC-NP only]
+Oregon law allows a tax credit for political contribu-
+tions. You may not claim this credit if your federal
+AGI exceeds $150,000 on a jointly filed return, or
+$75,000 on all other returns.
+To qualify, you must have contributed money in
+the tax year you claim the credit. You must reduce
+the amount of your contribution by the fair market
+value (FMV) of any items or services you receive in
+exchange for your contribution. Contributions of
+goods or services don’t qualify. Keep receipts from
+the candidate or organization with your tax records.
+You can use copies of canceled checks as your receipt.
+How much is the credit?
+Your credit is equal to your contribution, limited to
+$100 on a joint return or $50 on a single or separate
+return. The $3 check-off on the Oregon tax return
+doesn’t qualify for this credit.
+Partners or S corporation shareholders can claim a
+credit for their share of political contributions made
+by the partnership or S corporation. The contribu-
+tion must meet all statutory requirements. The $50
+and $100 limits apply individually to each partner’s
+or shareholder’s return.
+Which contributions qualify?
+Candidates and their principal campaign commit-
+tees. You can claim a credit for a contribution to a
+candidate for federal, state, or local elective office, or
+to the candidate’s principal campaign committee. To
+qualify, at least one of the following must occur in
+Oregon in the same calendar year in which you made
+your contribution:
+• The candidate’s name must be listed on a primary,
+general, or special election ballot,
+Credits–Standard
+
+--- PDF page 106 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 106
+• A prospective petition of nomination must be filed
+by or for the candidate,
+• A declaration of candidacy must be filed by or for
+the candidate,
+• A certificate of nomination must be filed by or for
+the candidate, or
+• A designation of a principal campaign committee
+must be filed with the Oregon Secretary of State’s
+Office. Note: The designation must be made in each
+year that a contribution is made in order to qualify
+under this provision.
+Political action committees. You can claim a credit for
+contributions to political action committees (PACs).
+The PAC must have certified the name of its politi-
+cal treasurer with the appropriate filing officer, usu-
+ally the Secretary of State for statewide or regional
+elections, your county clerk for county elections, or
+your city recorder for city elections. PACs registered
+with the Federal Elections Commission may not be
+required to register in Oregon.
+Political parties. Political parties can be national,
+state, or local committees of major political parties.
+Oregon also allows a tax credit for contributions
+made to minor political parties that qualify under
+state law. Contact the Oregon Secretary of State’s
+Office in Salem at 503-986-1518 to see if a particular
+party qualifies.
+Newsletter fund–credit not allowed. Oregon doesn’t
+allow a credit for contributions made to a newsletter
+fund.
+Example 1: Holly contributes $275 for a fund-raising
+dinner for a presidential candidate. The FMV of the
+dinner was $35. Holly’s political contribution is $240,
+because she must reduce her $275 contribution by the
+$35 FMV of the dinner she received. Being single,
+Holly’s political contribution credit is limited to $50.
+Example 2: Burt donated a desk, chair, and a four-
+drawer file cabinet to his favorite PAC headquarters.
+The FMV of the furniture is $410. Burt has a written
+receipt from the PAC. He can’t claim a political contri-
+bution credit because he didn’t contribute money to
+the PAC. His contribution of office furniture doesn’t
+qualify for the credit.
+No carryforward. The credit can’t be more than your tax
+liability for the year. Any credit not used this year is lost.
+Reservation enterprise zone
+(ORS 315.506)
+[Credit code 810]
+Businesses in an Oregon reservation enterprise zone
+that pay tax to tribal governments can claim a credit
+against their Oregon income tax.
+The credit is equal to either:
+• The tribal property tax on a business facility that is
+paid or incurred during the tax year; or
+• Any tribal tax paid or incurred during the tax year
+the business first begins to operate in the reserva-
+tion enterprise zone.
+The credit is allowed only if the tax is imposed uni-
+formly in the territory.
+Contact the Oregon Business Development Depart-
+ment for the location of reservation enterprise zones
+at: www.oregon.gov/biz.
+Who can claim the credit?
+The credit is available to individuals, partnerships, and
+corporations. Any business activity qualifies, except
+property leasing. The business must have begun in
+2002 or later. To compute your credit, fill out Schedule
+OR-REZT, Reservation Enterprise Zone Tax Credit. Down-
+load the schedule from our website or call us to order
+it. Keep the completed schedule with your tax records.
+Part-year residents and nonresidents. Multiply the
+credit allowable to a full-year resident by your Ore-
+gon percentage.
+No carryforward. The credit can’t be more than your tax
+liability for the year. Any credit not used this year is lost.
+Retirement income (ORS 316.157)
+[Credit code 811]
+Who can claim the credit?
+If you were age 62 or older at the end of the year, and
+receive taxable retirement income, you may qualify
+for this credit. Retirement income includes payments
+in Oregon taxable income from:
+• State or local government public pensions.
+• Employee pensions.
+• Individual retirement plans.
+• Employee annuity plans.
+• Deferred compensation plans including defined
+benefits, profit sharing, and 401(k)s.
+• Federal pensions (includes military) not subtracted
+from Oregon taxable income.
+How do you qualify for the credit?
+• Your household income is less than $22,500 ($45,000
+if married filing jointly); and
+• Your Social Security and/or Tier 1 Railroad Retire-
+ment Board (RRB) benefits are less than $7,500
+($15,000 if married filing jointly), and
+• Your household income plus your Social Security
+and Tier 1 RRB benefits is less than $22,500 ($45,000
+if married filing jointly).
+Credits–Standard
+
+--- PDF page 107 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 107
+What’s included in household income?
+Household income generally includes all income (both
+taxable and nontaxable) each spouse received during the
+year. Household income includes gross income reduced
+by adjustments as reported in your federal AGI.
+You also need to include items not in your federal
+AGI. These items include but aren’t limited to:
+• Veteran’s and military benefits.
+• Gifts, grants, and scholarships (totaling more than
+$500 in value).
+• Disability pay.
+• Nontaxable dividends (other than “return of capital”).
+• Inheritance.
+• Insurance proceeds.
+• Nontaxable interest.
+• Lottery winnings.
+• RRB benefits (Tier 2 only).
+• IRA conversions included in AGI.
+See the Household income checklist in the Appen-
+dix for more help. Don’t include:
+• Social Security and Tier 1 RRB benefits.
+• Your state tax refund.
+• Pension income excluded from federal AGI that is a
+return of your contributions.
+• Pensions that are rolled over into an IRA that aren’t
+included in AGI.
+To determine household income, you must separate
+income (or loss) from businesses, farms, rentals or roy-
+alties, and dispositions of tangible or intangible prop-
+erty. Combine all income from similar sources for net
+income or loss. Any net loss from the source is lim-
+ited to $1,000. NOL carrybacks or carryforwards aren’t
+allowed. Capital loss carryforwards aren’t allowed.
+If the combined total of your depreciation, depletion, and
+amortization deductions is more than $5,000, you must
+add the excess back into household income. You must
+also increase your household income by the Oregon
+income tax modification for depletion in excess of basis.
+How much is the credit?
+Use this worksheet to calculate your credit:
+1. Enter the retirement income of the eligible
+individual(s) included on Form OR-40, line 7; or
+Form OR-40-N or OR-40-P Oregon column, lines
+15S and 16S. (Don’t include Social
+Security/RRB benefits). 1.
+2. Enter any federal pension income
+subtracted from Oregon income.
+See “Federal pension income.“ 2.
+3. Net Oregon taxable pension. Line 1
+minus line 2. 3.
+4. Enter $7,500 ($15,000 if married
+filing jointly). 4.
+5. Enter both spouses’ total Social
+Security and Tier 1 RRB benefits. 5.
+6. Line 4 minus line 5, but not less
+than $0. 6.
+7. Enter your household income.
+See the next section to determine
+household income. 7.
+8. Household income base. Enter
+$15,000 ($30,000 if married filing
+a joint return). 8.
+9. Line 7 minus line 8, but not less
+than $0. 9.
+10. Line 6 minus line 9, but not less
+than $0. 10.
+11. Enter the smaller of line 3 or line 10. 11.
+12. Multiply line 11 by 9% (0.09).
+This is your credit. 12.
+Example 1: Jack owns a farm and has a $4,000 loss. He
+is also in a partnership whose main activity is farming.
+Jack has income from the partnership of $1,500. His net
+farm loss is $2,500. He may claim only $1,000 of this loss
+to compute his household income. Any net loss Jack has
+from other sources is also limited to $1,000 each. If Jack
+is claiming more than a $1,000 loss on any line, he must
+include a worksheet showing his computations.
+Example 2: Callie has a business with gross income of
+$32,000 for the year. She has an $11,000 depreciation
+deduction. Other business expenses are $24,500. She
+reports a business loss for federal purposes of $3,500.
+She recomputed her business income for household
+income purposes. The allowable depreciation deduc-
+tion is limited to $5,000. She reports $2,500 business
+income, computed as follows:
+$32,000 – ($5,000 + $24,500) = $2,500.
+No carryforward. The credit can’t be more than your tax
+liability for the year. Any credit not used this year is lost.
+Rural emergency medical service
+providers (ORS 315.622)
+[Credit code 812]
+A tax credit is available for emergency medical ser-
+vice providers in qualifying rural areas of Oregon.
+The credit is based solely on determination of eligi-
+bility by the Office of Rural Health.
+Who can claim the credit?
+Emergency medical service providers who provide
+volunteer services in a qualifying rural area may
+be eligible to claim this tax credit. However, the
+Credits–Standard
+
+--- PDF page 108 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 108
+volunteer services must comprise at least 20 percent
+of the total services provided by the individual in the
+tax year. A qualifying rural area is an area in Oregon
+that is located at least 25 miles from any city with a
+population of 30,000 or more.
+How much is the credit?
+The credit is the lesser of $250 or your tax liability for
+the year.
+Certification required
+You must apply to the Office of Rural Health each year
+for confirmation of eligibility. Forms are available on
+their website at www.ohsu.edu/oregonruralhealth.
+Contact Rural Health in Portland at 503-494-4450 if
+you have questions or need assistance. Keep a copy of
+the confirmation letter with your tax records for each
+year you claim the credit.
+Part-year residents and nonresidents. If you meet
+the eligibility requirements, you may receive a credit.
+Multiply the credit amount certified by the Office of
+Rural Health by your Oregon percentage.
+No carryforward. The credit can’t be more than your
+Oregon tax liability for the year. Any credit not used
+this year is lost.
+Rural health practitioners
+(ORS 315.613)
+[Credit code 813]
+A tax credit is available for health practitioners in certain
+rural areas of Oregon. The credit is based on eligibility
+requirements determined by the Office of Rural Health.
+Who can claim the credit?
+Physicians, dentists, podiatrists, optometrists, physi-
+cian associates, certified registered nurse anesthetists,
+and nurse practitioners can qualify for the credit.
+You qualify for the credit if during the tax year you:
+• Engage in a rural practice for at least 20 hours per
+week, averaged over the month.
+• Remain willing to serve patients with Medicare
+coverage and medical assistance.
+• Have AGI of $300,000 or less (unless you meet an
+exception). The AGI limitation doesn’t apply to a
+physician who does one of the following:
+— Practices as a general surgeon.
+— Specializes in obstetrics.
+— Specializes in family or general practice and
+provides obstetrical services.
+— Practices emergency medicine in a frontier rural
+practice county.
+The percentage of your patients who have Medicare
+coverage or receive medical assistance must bear the
+same or greater proportion to the ratio of such persons
+in need of care in the county served by your practice.
+This ratio is determined by the Office of Rural Health
+and may not exceed 20 percent Medicare patients or
+15 percent medical assistance patients.
+S corporations and partnerships don’t qualify for
+the credit. However, shareholders and partners can
+take the credit on their individual Oregon income tax
+returns if they meet the eligibility requirements.
+The credit may be claimed each year for up to a max-
+imum of ten years.
+Certification required
+You must apply to the Office of Rural Health each year
+for confirmation of eligibility. Visit their website at www.
+ohsu.edu/oregonruralhealth for more information. Con-
+tact Rural Health in Portland at 503-494-4450 to request
+an application. Keep a copy of the confirmation letter
+with your tax records for each year you claim the credit.
+How much is the credit?
+The credit is based on the distance from your prac-
+tice or hospital where you have a membership and a
+major population center in a metropolitan statistical
+area. The credit is the lesser of the amount shown in
+Table 13 and certified by the Office of Rural Health,
+or your tax liability for the year. You can claim the
+credit as long as you have a qualifying practice.
+Part-year residents and nonresidents. If you meet
+the eligibility requirements, you may receive a credit.
+Multiply the credit amount certified by the Office of
+Rural Health by your Oregon percentage.
+No carryforward. The credit can’t be more than your
+Oregon tax liability for the year. Any credit not used
+this year is lost.
+Table 13. Rural health practitioner credit
+Distance between practice/hospital
+and major population center, in miles Credit amount
+At least 10, but less than 20 $3,000
+At least 20, but less than 50 $4,000
+50 or more $5,000
+Taxes imposed by other jurisdiction
+on mutually-taxed gain from sale of
+residence (ORS 316.109)
+[Credit code 806]
+If you sell your personal residence, your Oregon
+taxable gain will be the same as your federal tax-
+able gain. Generally, any gain you included on your
+Credits–Standard
+
+--- PDF page 109 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 109
+federal return will also be included on your Oregon
+return.
+Note: If you have used the property as a rental and
+as a personal residence, your Oregon basis may be
+different from your federal adjusted basis due to
+depreciation differences. However, for purposes of
+this credit, your Oregon adjusted basis is the same as
+your federal adjusted basis.
+You may qualify for this credit only if the gain on
+the sale of your personal residence is taxed by both
+Oregon and another state or country. You may claim
+either this credit or the credit for income taxes paid to
+another state on mutually-taxed income, but not both.
+You aren’t eligible to claim this credit if you qualify
+for a credit for income taxes paid to another state on
+the other state’s tax return.
+How much is the credit?
+The credit is the smaller of:
+•
+Mutually-taxed gain
+×
+Other state’s/coun-
+try’s tax after all
+other credits
+Total income on the return of
+the other state/country
+or
+• Eight percent of the gain taxed by the other state/
+country.
+Mutually-taxed gain. Your mutually-taxed gain is the
+total gain from the sale of your personal residence
+that is included in your federal income and taxed by
+both the other state/country and Oregon.
+No carryforward. The credit can’t be more than your
+Oregon tax liability for the year. Any credit not used
+this year is lost.
+Itemized deduction
+If you claim this credit, you must omit the tax on
+which the credit is based from your Oregon itemized
+deductions. See the instructions for Schedule OR-A.
+Credits–Standard
+
+--- PDF page 110 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 110
+Carryforward credits
+These credits aren’t refundable. They can’t exceed
+your tax liability for the current tax year, but you may
+carry forward the unused amount to a later tax year.
+For each credit you claim, you’ll report on Schedule
+OR-ASC or OR-ASC-NP:
+• Any unused amount of the credit that was avail-
+able to use (“awarded”) from a prior year and car-
+ried forward to this year;
+• Any amount awarded for the first time this year;
+and
+• The total amount you’re using this year.
+Report any amounts carried forward from a prior
+year or awarded for the first time in 2025 even if
+you’re not using the credit this year. Use credits that
+expire soonest first. Note: You can’t claim an amount
+carried forward from a prior year unless you filed a
+return and claimed the credit for that year, even if
+none of the credit was used. Refer to the instructions
+for the credit you are claiming for specific details.
+Transferable credits. Certain carryforward credits
+may be transferred to another taxpayer. If you will
+be transferring a credit, you and the transferee must
+complete and submit Form OR-TFR, Transfer Notice for
+Certain Credits, on or before the earliest of:
+• Thirty days after the transfer takes place;
+• The date that the transferee files their return on
+which they claim the credit; or
+• The due date of the transferee’s return, including
+extensions.
+For more details about credit transfer requirements,
+see Form OR-TFR Instructions. Download the form
+and instructions from our website or contact us to
+order a copy.
+Agriculture workforce housing
+(ORS 315.164)
+[Credit code 835]
+Who can claim the credit?
+You may be eligible for a credit if you construct or
+rehabilitate agriculture workforce housing for sea-
+sonal or year-round agricultural workers and their
+immediate families in Oregon. The housing must be
+occupied at some time during the year by an agricul-
+tural worker to qualify for the credit. Housing can’t
+be used for any purpose except housing for agri-
+cultural workers. Your family members aren’t con-
+sidered agricultural workers under this credit. The
+credit is available for projects that physically began
+on or after January 1, 1990. The project must be com-
+pleted before you can claim the credit.
+S corporations and partnerships. Individual share-
+holders must claim the tax credit based on their
+percentage of S corporation ownership interest. Indi-
+vidual partners must claim the tax credit based on
+their distributive share of partnership income. Your
+percentage should be listed on your Oregon K-1.
+Part-year residents and nonresidents. The credit is
+available to nonresidents and part-year residents
+who build or restore agriculture workforce housing
+located in Oregon. Multiply the credit amount allow-
+able to a full-year resident by your Oregon percentage.
+How much is the credit?
+The total credit is 50 percent of the eligible costs actu-
+ally paid or incurred to complete the agriculture
+workforce housing project. The credit may be taken
+in any of the 10 consecutive tax years beginning with
+the tax year the agriculture workforce housing proj-
+ect is completed. The amount of the credit allowed
+in any one tax year is 20 percent of the total credit.
+The amount of credit you can use in any one tax year,
+however, can’t exceed the lesser of:
+• Twenty percent of the total credit; or
+• Your tax liability for the year.
+Construction and rehabilitation costs include those
+for financing, construction, excavation, installation,
+and permits. Construction costs also include acquisi-
+tion of new or used prefabricated or manufactured
+housing. However, rehabilitation costs don’t include
+the costs of acquiring a building or an interest in a
+building. In either type of project, construction or
+rehabilitation, acquisition costs of land and existing
+improvements on that land used for the project aren’t
+eligible costs.
+Depreciation and basis. Depreciation and amortiza-
+tion expenses associated with the agriculture work-
+force housing project aren’t decreased by the amount
+of the tax credit. Your adjusted basis in the housing
+project isn’t decreased by the tax credit.
+Certification required
+Oregon Housing and Community Services (OHCS)
+must inspect the agriculture workforce housing proj-
+ect prior to occupancy. For an application, call OHCS
+in Salem at 503-986-2000 or visit their website at
+www.oregon.gov/ohcs.
+If your project qualifies, you’ll get a tax credit approval
+letter. Keep the letter with your tax records.
+Credits–Carryforward
+
+--- PDF page 111 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 111
+Carryforward. The amount used can’t be more than
+your tax liability for the year. Any unused credit may
+be carried forward for up to nine years after the year
+it was first allowed (awarded). If you don’t use the
+carryforward within nine years, it’s lost.
+Example 1: Ann completes an agricultural workforce
+housing project in tax year 1 with eligible costs of
+$1,500,000. She receives a tax credit approval letter
+certifying a credit of $750,000 ($1,500,000 x 0.50). Ann
+may choose to claim her credit in any of the 10 con-
+secutive tax years beginning with tax year 1.
+Chart A shows Ann’s tax liabilities for the next 12
+years. Because Ann’s tax liability is relatively small
+for tax years 1 and 2, she chooses to claim her credit
+in tax year 3. Ann is allowed $150,000 (0.20 x 750,000)
+of her credit in any given tax year. She reports the
+allowed amount on the “Amount awarded this
+year” line on Schedule OR-ASC. Chart A shows the
+allowed amounts she will report as “awarded” each
+year on Schedule OR-ASC, and the credit remaining
+after each year.
+Chart A: Ann’s allowed and remaining credits per year
+Year Tax liability
+Amount
+awarded this
+year
+Remaining
+credit
+1 $500 $0 $750,000
+2 $1,000 $0 $750,000
+3 $90,000 $150,000 $600,000
+4 $127,000 $150,000 $450,000
+5 $170,000 $150,000 $300,000
+6 $50,000 $0 $300,000
+7 $95,000 $150,000 $150,000
+8 $40,000 $0 $150,000
+9 $32,000 $0 $150,000
+10 $60,000 $150,000 $0
+11 $0 $0 $0
+12 $250,000 $0 $0
+Chart B shows Ann’s tax liability and amount allowed
+each year from Chart A. It also shows the amount she
+uses each year and any unused amount carried for-
+ward as they’d be entered on Schedule OR-ASC. The
+amount she can use each year is limited to her tax
+liability for the year or $150,000, whichever is less. For
+example, in Year 3, Ann uses $90,000 of the $150,000
+awarded for the year; for Year 4, she reports $60,000
+($150,000 – $90,000) as the amount carried forward
+from a prior year.
+Chart B: Ann’s prior year, awarded, and used credit
+amounts
+Year Tax
+liability
+Amount
+from prior
+year
+Amount
+awarded
+this year
+Amount
+used this
+year
+1 $500 N/A $0 $0
+2 $1,000 N/A $0 $0
+3 $90,000 N/A $150,000 $90,000
+4 $127,000 $60,000 $150,000 $127,000
+5 $170,000 $83,000 $150,000 $150,000
+6 $50,000 $83,000 $0 $50,000
+7 $95,000 $33,000 $150,000 $95,000
+8 $40,000 $88,000 $0 $40,000
+9 $32,000 $48,000 $0 $32,000
+10 $60,000 $16,000 $150,000 $60,000
+11 $0 $106,000 $0 $0
+12 $250,000 $106,000 $0 $106,000
+Example 2: Use the same facts as Example 1, except
+that Ann decides to transfer her credit in tax year
+6, when Chart A shows she has $300,000 available
+to transfer. Chart B shows that if she transfers the
+remaining credit in tax years 6 and 7, Ann would still
+have $33,000 carried forward from the credit allowed
+in tax year 5. She may use this amount until it’s gone
+or until the carryforward expires in tax year 14 (the
+ninth year after tax year 5), whichever happens first.
+Bovine manure production/
+collection carryforward
+(ORS 315.176)
+[Credit code 869]
+This credit was for producers or collectors of bovine
+(cattle) manure that was used in Oregon as biofuel
+or to produce biofuel. The credit was last awarded
+for tax years beginning before January 1, 2022. Any
+unused credit could be carried forward for up to four
+years after the year it was first awarded. Enter your
+carryforward amount on the “Amount from prior
+year” line and $0 on the “Amount awarded this year”
+line on Schedule OR-ASC or OR-ASC-NP.
+The amount used can’t be more than your tax liability
+for the year. If you don’t use the carryforward within
+four years after it was first awarded, it’s lost.
+Credits–Carryforward

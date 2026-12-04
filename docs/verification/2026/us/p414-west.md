@@ -517,3 +517,197 @@ rate to the statewide 0% gave $0 instead of $262.736382. Both mutations failed t
 [ak-handbook]: https://labor.alaska.gov/estax/documents/taxbook.pdf#page=22
 [ak-fuel]: ../sources/p4-w-ak-fuel.txt
 [ak-eia]: ../sources/p4-w-eia-2026.txt
+
+## Batch 5 · Oregon
+
+The production column, four publisher packets, 26 new collector extracts and Oregon's reference block came from
+`origin/feat/419-us-data-west` at `bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4`. The packets, extracts and
+reference block match that commit byte for byte. The source registry reuses eight matching records and appends
+the 26 collector records, the Kids Credit report and the cached OR-A and code 363 instructions. Regional column
+edits update the credit and deduction evidence, describe the OR-A and code 363 treatment, and link WBF hours
+and annual cost to the payroll derivation. All four packets reproduce their production defaults.
+[Collector PR #442][collector] · [OR-A][or5-a] · [Code 363][or5-363] · [Oregon goldens][batch5-goldens]
+
+The column covers the wage base, independent state deduction election, three resident schedules, federal tax
+subtraction, personal exemption, EIC, Kids Credit, Paid Leave, statewide transit, Workers' Benefit Fund,
+sales and spending, housing and property tax, local income, driving and fuel. The loader's credit supplement
+adds the enacted under-three EIC cutoff that was missing from the collector column. Removing it from a qualifying
+household, removing the transit rate, or replacing the combined sales rate with missing evidence on positive
+spending makes the Oregon bar incomplete, nulls its yearly total and removes it from ranking.
+[SB 1507, §§3 and 10][or5-sb] · [LRO 2026 rates and deductions][or5-lro]
+
+The expenditure report confirms the $1,050 amount and $27,250–$32,250 phaseout for 2026. The projected
+amounts now carry published evidence, and the prior-year worksheet method remains estimated. The below-$50,000
+state tax is a bracket estimate pending the final OR-40 table. The 2025 instructions require the table in that
+range. The Oregon schedule handlers in `src/us/engine/state/schedules/index.ts` will need the lookup when
+those values are available. The published rate-chart procedure applies to both moved pilots.
+[2026 Kids Credit report][or5-kids] · [OR-40, pp. 17 and 22–23][or5-form]
+
+### Independent household calculations
+
+**Moved NY owner.** Section 125 premiums reduce $101,000 to $100,000 AGI and FICA wages. ACS property tax is
+$400,000 × $4,950,964,800 / $619,524,101,000 = $3,196.624501. The local benchmark weights Portland's $50
+and Eugene's $330 by their populations, then divides by $75,000 benchmark wages. Applying the resulting
+0.028297668515% to $101,000 gives $28.580645. OR-A lines 5 and 6 round those taxes to $29 and $3,197.
+Adding $18,000 interest gives $21,226 on line 23. The preliminary state return has $78,774 taxable and
+rounds $679 + ($78,774 − $11,400) × 8.75% to $6,574. The $263 exemption leaves $6,311. Federal Schedule A
+line 5a estimates $6,311 + $28.580645 + $600 Paid Leave + $100 transit = $7,039.580645.
+[ACS and local packets][packets] · [OR-A][or5-a] · [IRS treatment of Paid Leave][or5-irs-pfml]
+
+Federal taxable income is $100,000 − $18,000 − $3,196.624501 − $7,039.580645 = $71,763.794854.
+The $71,750 single row yields $10,503. OR-40 line 10 takes the smaller $8,750 cap. Line 19 falls to
+$70,024 and state tax is round($679 + ($70,024 − $11,400) × 8.75%) − $263 = $5,546.
+FICA is $7,650. Workers' Benefit Fund is $18.72 for one assumed 2,080-hour worker. The 10,000 miles at
+8 L/100 km use 340.114966 US gallons, giving $62.581154 federal and $136.386101 Oregon fuel at $0.184
+and $0.401 per gallon. Sales tax is zero. Adding federal and Oregon income tax, local tax, the three
+state payroll amounts, FICA, fuel and the property bill gives **$27,841.89**. The $1,000 employee
+premium is separate. [IRS tax table][irs-table] · [Oregon withholding cap][or5-withholding] · [Fuel fee][or5-fuel]
+
+**Moved TX renting family.** Federal AGI is $104,000 less $4,000 Section 125 premiums and a $5,000
+traditional deferral, or $95,000. Federal taxable income is $62,800 after the $32,200 standard deduction.
+The table gives $7,043 less $2,200 child credit, leaving $4,843. Oregon initially subtracts $5,820
+and computes round($1,357 + ($89,180 − $22,800) × 8.75%) − 3 × $263 = $6,376. The local benchmark is
+$29.429575 on $104,000 gross, so the preliminary payment is $6,405.429575. The final OR-40 subtracts
+$4,843 federal liability. Taxable income $84,337 gives round($1,357 + ($84,337 − $22,800) × 8.75%) −
+$789 = $5,952. The eight-year-old is outside Kids Credit eligibility and income exceeds the EIC limit.
+Both workers together have $100,000 FICA and Paid Leave wages. Paid Leave is $600, transit on $95,000
+is $95 and WBF is $37.44. Adding $4,843 federal, $5,952 state, $29.429575 local, $7,650 FICA and those
+payroll amounts gives **$19,206.87**. The $4,000 premium is separate. [OR-40][or5-form] · [LRO rates][or5-lro]
+
+### Whole-dollar probes
+
+**Kids Credit.** Joint renters with one two-year-old, one worker, no premiums, deferrals, local tax, purchases
+or miles. Federal regular tax after CTC is zero, so OR-40 line 15 equals wages. Routine tax uses the
+$5,820 Oregon deduction, the joint schedule and $789 of personal exemptions. Federal EITC is $4,427 in the
+first two rows and $4,257 in the $32,200 band. The 17% Oregon match rounds to $753 or $724. The federal
+refund adds $1,700 ACTC in every row. The yearly total adds wages × (7.65% FICA + 0.6% Paid Leave +
+0.1% transit) and $18.72 WBF to federal and Oregon net income tax.
+[IRS tax tables][irs-table] · [Oregon EIC statute][or5-sb] · [Kids worksheet and rounding][or5-form]
+
+| Wages | Rounded phaseout ratio | Kids Credit calculation | State tax before credits | State net | Yearly tax |
+| ---: | ---: | --- | ---: | ---: | ---: |
+| $27,274 | 0.00 | $1,050 × 1.00 = $1,050 | $1,266 | −$1,326 | −$5,156.90 |
+| $27,275 | 0.01 | $1,050 × .99 = $1,039.50 → $1,040 | $1,266 | −$1,316 | −$5,146.82 |
+| $32,224 | 0.99 | $1,050 × .01 = $10.50 → $11 | $1,672 | $148 | −$3,099.58 |
+| $32,225 | 1.00 | $1,050 × 0 = $0 | $1,672 | $159 | −$3,088.49 |
+
+**Code 363 and OR-A.** The same family earns $29,275, owns a home with a $0 property bill and gives $2,000
+cash. Federal standard leaves zero regular tax and the federal refunds total $4,427 EITC + $1,700 ACTC =
+$6,127. OR-A allows $2,000 − round($29,275 × .005) = $1,854 of gifts. Oregon compares OR-A on line 16 with
+the $5,820 standard deduction on line 17 and uses the larger deduction on line 18. Code 363 reduces line 15
+when both returns take standard. Payroll is $29,275 × .0835 + $18.72 = $2,463.1825, and Oregon EIC is
+round($4,427 × .17) = $753. [Issue #568][or5-568] · [Engine fix #569][or5-569] · [Code 363][or5-363]
+
+At $5,966 interest, OR-A is $7,820. At $5,000 interest, it is $6,854. Both exceed $5,820. Itemization
+leaves line 15 at $29,275. The Kids Credit ratio is ($29,275 − $27,250) / $5,000 = 40.5%, rounded to
+41%. The remaining $1,050 × 59% = $619.50 rounds to $620. Regular tax is $432 plus 6.75% of taxable
+income above $9,100, rounded to dollars. The Oregon net subtracts $789 of exemptions, $753 EIC and $620
+Kids Credit. The yearly total then subtracts $6,127 of federal refunds and adds $2,463.1825 of payroll.
+[OR-40 worksheet][or5-form] · [2026 Kids Credit report][or5-kids] · [Oregon rates][or5-lro]
+
+| Mortgage interest | OR-A | Line 19 taxable | Regular tax | Oregon net | Yearly tax |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $5,000 | $6,854 | $29,275 − $6,854 = $22,421 | $1,331 | −$831 | −$4,494.82 |
+| $5,966 | $7,820 | $29,275 − $7,820 = $21,455 | $1,266 | −$896 | −$4,559.82 |
+| $5,967 | $7,821 | $29,275 − $7,821 = $21,454 | $1,266 | −$896 | −$4,559.82 |
+
+At $3,966 interest, OR-A is exactly $5,820 and either deduction qualifies. Standard with code 363 puts
+$27,275 on line 15 and $21,455 on line 19. The 1% rounded phaseout leaves $1,039.50, reported as $1,040.
+Regular tax $1,266 less $789, $753 and $1,040 gives −$1,316 of Oregon tax. With federal refunds and payroll
+as above, the standard path wins with **−$4,979.82** yearly. [Engine verification][or5-engine-note]
+
+**Portland, Multnomah County and Metro.** Single owner with $200,895 wages, $35,000 mortgage interest and
+$5,000 property tax. Use $160,000 Oregon taxable income on the local resident forms. Metro takes 1% of
+$32,000 over $128,000, Multnomah takes 1.5% of $35,000 over $125,000 and Portland's Arts Tax is $50.
+These $320, $525 and $50 payments are entered as county and city effective rates on gross wages. OR-A
+deducts $35,000 + $5,000 + $895 = $40,895, which gives $160,000 taxable as assumed. There is no federal
+subtraction or exemption at this AGI. State tax is $10,619 + $35,000 × .099 = $14,084.
+The Paid Leave cap gives $1,107 and transit on gross wages gives $200.895. Estimated federal line 5a is
+$14,084 + $895 + $1,107 + $200.895 = $16,286.895. Federal taxable income is $144,608.105, giving
+$17,966 + ($144,608.105 − $105,700) × .24 = $27,303.9452. Add $14,084 state, $895 local, $11,439
+Social Security, $2,912.9775 Medicare, $8.055 additional Medicare, $1,307.895 Paid Leave and transit,
+$18.72 WBF and $5,000 property tax for **$62,969.59**.
+[Portland rates][or5-local] · [MET-40][or5-met40] · [MC-40][or5-mc40] · [OR-A][or5-a]
+
+**Age three and ITIN newborn.** At $20,000 wages, the same joint renters have $775 estimated Oregon regular
+tax and $789 of exemptions, which reduce regular tax to zero. A three-year-old with an SSN gets $1,050
+Kids Credit and ordinary EIC of round($4,427 × .14) = $620. Federal refund is $6,127, and $1,688.72
+payroll gives **−$6,108.28** yearly. An otherwise qualifying ITIN newborn lives with the couple the
+whole month the child was alive. The state uses the one-child notional $4,427, giving $753 at 17%, and
+the $1,050 Kids Credit. Federal EIC uses the childless $20,000 joint row, $520, and there is no CTC or
+available ODC liability. Yearly tax is $1,688.72 − $520 − $753 − $1,050 = **−$634.28**.
+[OR-EIC-ITIN][or5-itin] · [IRS EIC table][irs-table] · [Kids Credit statute][or5-kids-law]
+
+### Dependent eligibility follow-up for #565
+
+- **Custodial release.** The joint renters earn $20,000 and release the exemption for their two-year-old.
+  The custodial parent retains $4,427 federal EITC and the $1,050 Kids Credit. Federal ACTC is zero.
+  Oregon's $775 regular tax less two $263 exemptions leaves $249. The engine fix uses 14% for a return
+  without a claimed under-three dependent, so $4,427 × .14 rounds to **$620**. State net tax is
+  $249 − $620 − $1,050 = −$1,421. Add $1,688.72 payroll and subtract $4,427 federal EITC for
+  **−$4,159.28** yearly. The ITIN instructions label their separate line 8 by youngest qualifying child
+  and the final 2026 schedule remains a source refresh item.
+  [OR-40 line 37][or5-form] · [SB 1507][or5-sb] · [ITIN line 8][or5-itin] · [Engine fix #569][or5-569]
+- **Kids Credit.** OR-40 line 38 and ORS 315.273 use §152(c) qualification, age five or younger and up to five
+  children, with ITINs permitted. The form keeps the credit with an otherwise qualifying custodial parent
+  after release and excludes a child listed solely because the other parent released the exemption. The
+  custodial release test correctly gives **$1,050** and a $526 personal exemption. The EITC flag alone
+  does not establish the §152(c) support test. If the same child instead pays over half their own support
+  from their own funds and there is no dependency claim, the contract supplies the same flags. The Kids
+  Credit should be **$0**, ordinary EIC should be $620 and the yearly amount should be **−$3,109.28**.
+  The remaining gap gives $1,050 Kids Credit and −$4,159.28 yearly. A separate Oregon qualifying-child fact
+  or equivalent federal support information is needed in `src/us/contracts/household.ts` and the Kids calculator in
+  `src/us/engine/state/credits/regions/w/income.ts`. [OR-40 line 38][or5-form] · [ORS 315.273][or5-kids-law]
+  · [Federal dependency support test][irs-dependents]
+
+The Portland probe uses the home-only effective-rate controls. The automatic local estimate is still the
+population-weighted $75,000 benchmark. Neither locality selection nor statutory SHS, PFA or Arts Tax
+calculations are available in `src/us/engine/defaults/resolve.ts` and `src/us/engine/defaults/taxes.ts`.
+The collector's local footprint and coverage assumptions, WBF hours, IRS and ACS defaults, and
+$0.001/gallon fuel-fee pass-through remain estimates. Oregon's senior or disabled property deferral is
+a loan, and the ordinary wage column has no currently applicable housing tax credit. Other narrow or
+dependent-care programs remain stored with their model flags disabled. [Collector details][collector-note]
+· [Property relief treatment][or5-housing]
+
+### Mutation checks
+
+All 15 isolated data mutations failed their targeted household assertions in a scratch copy. The batch passed
+again after restoring the production values. The review correction changes four expected fields in the
+$5,966 batch case. The $5,000 and $3,966 cases and the custodial-release expectations extend batch 5 coverage.
+
+| Production rule | Deliberate mutation |
+| --- | --- |
+| State standard deduction | Joint deduction $5,820 → $5,800 |
+| Resident rate chart | Third joint bracket 8.75% → 9% |
+| Federal subtraction | Maximum $8,750 → $8,500 |
+| Exemption credit | Per-person amount $263 → $260 |
+| Ordinary and enhanced EIC | Ordinary match 14% → 9%, and separately under-three cutoff 3 → 4 |
+| Kids Credit | Phaseout width $5,000 → $5,100 |
+| Code 363 | Joint cash-gift cap $2,000 → $1,999 |
+| Paid Leave | Per-worker cap $184,500 → $180,000 |
+| Statewide transit | Rate 0.1% → 0.2% |
+| Workers' Benefit Fund | Annual hours 2,080 → 2,000 |
+| Sales | Combined rate 0% → 1% |
+| Housing | Effective property rate → 0.8% |
+| Fuel | Estimated rate $0.401 → $0.400 per gallon |
+| Local | Remove the weighted city component from the Basic default |
+
+[batch5-goldens]: ../../../../tests/us/p414-west/golden-batch5.json
+[or5-lro]: ../sources/p4-w-or-basic-facts.txt
+[or5-form]: ../sources/p4-w-or-2025.txt
+[or5-kids]: ../sources/p414-or-published-kids.txt
+[or5-kids-law]: ../sources/p4-w-or-kids-law.txt
+[or5-sb]: ../sources/p4-w-or-sb1507.txt
+[or5-a]: ../sources/p414-or-a.txt
+[or5-363]: ../sources/p414-or-code-363.txt
+[or5-itin]: ../sources/p414-or-eic-itin.txt
+[or5-irs-pfml]: https://www.irs.gov/irb/2025-07_IRB#REV-RUL-2025-4
+[or5-local]: ../sources/p4-w-or-local.txt
+[or5-met40]: https://www.portland.gov/revenue/2025met40-instructions
+[or5-mc40]: https://www.portland.gov/revenue/2025mc40-instructions
+[or5-withholding]: ../sources/p4-w-or-withholding.txt
+[or5-fuel]: ../sources/p4-w-or-load-fee.txt
+[or5-568]: https://github.com/yuorme/tax-visualizer/issues/568
+[or5-569]: https://github.com/yuorme/tax-visualizer/pull/569
+[or5-engine-note]: p568.md
+[or5-housing]: p549.md
