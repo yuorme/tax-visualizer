@@ -4,6 +4,7 @@ import {
   amount,
   byStatus,
   CoverageError,
+  claimedDependents,
   federalLines,
   group,
   number,
@@ -11,6 +12,7 @@ import {
   qualifyingChildren,
   resolvedEvidence,
   rows,
+  section24Dependent,
 } from "../../shared.ts";
 import type { CreditInput, CreditRegistry } from "../../types.ts";
 import {
@@ -28,9 +30,7 @@ import {
   wageCents,
 } from "./common.ts";
 
-export function section24Dependent(d: CreditInput["filingUnit"]["dependents"][number]): boolean {
-  return d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible;
-}
+export { section24Dependent };
 
 function exemptionCount(input: CreditInput): number {
   return input.filingUnit.adults.length + input.filingUnit.dependents.filter(section24Dependent).length;
@@ -225,17 +225,12 @@ export const incomeCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: (environment, { params: p }) => {
       const eitc = notionalEitc(environment);
+      const youngDependent = claimedDependents(environment.input).some(
+        d => d.age < number(p, "young-dependent-age-under", "years"),
+      );
+      const rate = youngDependent ? "youngest-dependent-under3-fraction" : "ordinary-federal-eitc-fraction";
       return {
-        amount: roundProduct(
-          eitc.amount,
-          number(
-            p,
-            environment.input.filingUnit.dependents.some(d => d.age < number(p, "young-dependent-age-under", "years"))
-              ? "youngest-dependent-under3-fraction"
-              : "ordinary-federal-eitc-fraction",
-            "fraction",
-          ),
-        ),
+        amount: roundProduct(eitc.amount, number(p, rate, "fraction")),
         evidence: eitc.evidence,
       };
     },
@@ -328,7 +323,7 @@ export const incomeCredits: CreditRegistry = {
       amount:
         federalAgi(input) <= number(p, "household-agi-limit", "USD/year") &&
         input.workers.some(w => wageCents(w) / 100 <= number(p, "parent-earned-income-limit", "USD/year"))
-          ? input.filingUnit.dependents.filter(
+          ? claimedDependents(input).filter(
               d =>
                 d.age === number(p, "infant-age-at-year-end", "years") &&
                 ["child", "stepchild", "foster-child"].includes(d.relationship),

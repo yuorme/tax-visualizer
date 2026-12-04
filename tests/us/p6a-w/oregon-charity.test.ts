@@ -8,7 +8,7 @@ import { createStateCreditCalculator } from "../../../src/us/engine/state/credit
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { assertExpected, complete, data, type GoldenCase, inputFor } from "./helpers.ts";
 
-type KidsCase = Pick<GoldenCase, "id" | "status" | "wages" | "gifts" | "mortgage" | "expected"> & {
+type KidsCase = Pick<GoldenCase, "id" | "status" | "wages" | "gifts" | "mortgage" | "stateElection" | "expected"> & {
   kidsCredit: number;
 };
 const cases: KidsCase[] = JSON.parse(fs.readFileSync(new URL("./oregon-charity-golden.json", import.meta.url), "utf8"));
@@ -24,6 +24,15 @@ const calculateCredits = createStateCreditCalculator({ federalData: data.federal
 for (const c of cases) {
   test(`Oregon code 363 and Kids Credit: ${c.id}`, () => {
     const input = inputFor({ ...c, jurisdiction: "US-OR", dependents: 1, dependentAge: 4 });
+    if (c.stateElection === "itemized") {
+      const standard = { ...input, elections: { ...input.elections, state: "standard" as const } };
+      const result = calculateStateBase(standard, { federalData: data.federal });
+      assert.equal(result.status, "incomplete");
+      assert.deepEqual(
+        result.gaps.map(gap => gap.path),
+        ["elections.state"],
+      );
+    }
     const [base] = complete(calculateStateBase(input, { federalData: data.federal }));
     const schedule = complete(calculateStateSchedule({ ...input, data: scheduleData, base }));
     const credits = complete(calculateCredits({ ...input, data: creditData, base, schedule }));

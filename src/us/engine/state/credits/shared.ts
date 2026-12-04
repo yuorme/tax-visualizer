@@ -67,6 +67,12 @@ export function propertyBillCredit(
 export function earnedIncome(input: Pick<CreditInput, "workers">): number {
   return totalIncomeWages(input.workers);
 }
+export function section24Dependent(d: CreditInput["filingUnit"]["dependents"][number]): boolean {
+  return d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible;
+}
+export function claimedDependents(input: Pick<CreditInput, "filingUnit">) {
+  return input.filingUnit.dependents.filter(section24Dependent);
+}
 export function qualifyingChildren(input: CreditInput) {
   // Flags attest to the otherwise unrepresented relationship, student, disability and residency tests.
   return input.filingUnit.dependents.filter(child => child.eitcQualifyingChild);

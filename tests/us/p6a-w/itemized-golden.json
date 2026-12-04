@@ -63,7 +63,7 @@
     "gifts": 1000,
     "mortgage": 2500,
     "stateElection": "standard",
-    "expected": [{ "subtractions": 1000, "adjustedGrossIncome": 99000, "deduction": 2910, "taxableIncome": 96090 }]
+    "expected": "rejected-election"
   },
   {
     "id": "OR-code-363-election-itemized-wins-by-one",
@@ -81,7 +81,7 @@
     "gifts": 1000,
     "mortgage": 3410,
     "stateElection": "standard",
-    "expected": [{ "subtractions": 1000, "adjustedGrossIncome": 99000, "deduction": 2910, "taxableIncome": 96090 }]
+    "expected": "rejected-election"
   },
   {
     "id": "OR-code-363-election-positive-tie-itemized",
@@ -99,7 +99,7 @@
     "gifts": 1000,
     "mortgage": 3000,
     "stateElection": "standard",
-    "expected": [{ "subtractions": 1000, "adjustedGrossIncome": 2000, "deduction": 2910, "taxableIncome": 0 }]
+    "expected": "rejected-election"
   },
   {
     "id": "OR-code-363-election-zero-tie-itemized",
@@ -152,15 +152,7 @@
     "mortgage": 2500,
     "stateElection": "standard",
     "preliminary": true,
-    "expected": [
-      {
-        "adjustedGrossIncome": 99000,
-        "subtractions": 1000,
-        "federalTaxSubtraction": 0,
-        "deduction": 2910,
-        "taxableIncome": 96090
-      }
-    ]
+    "expected": "rejected-election"
   },
   {
     "id": "OR-code-363-preliminary-election-itemized",
@@ -170,7 +162,16 @@
     "mortgage": 2500,
     "stateElection": "itemized",
     "preliminary": true,
-    "expected": "rejected-election"
+    "expected": [
+      {
+        "adjustedGrossIncome": 100000,
+        "subtractions": 0,
+        "federalTaxSubtraction": 0,
+        "deduction": 3000,
+        "exemptions": 0,
+        "taxableIncome": 97000
+      }
+    ]
   },
   {
     "id": "OR-code-363-line10-tie-standard",
@@ -180,15 +181,7 @@
     "mortgage": 2500,
     "stateElection": "standard",
     "federalSubtraction": 520,
-    "expected": [
-      {
-        "adjustedGrossIncome": 3000,
-        "subtractions": 1000,
-        "federalTaxSubtraction": 520,
-        "deduction": 2910,
-        "taxableIncome": 0
-      }
-    ]
+    "expected": "rejected-election"
   },
   {
     "id": "OR-code-363-line10-tie-itemized",

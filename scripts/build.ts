@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import * as esbuild from "esbuild";
 import { loadCanadaBuild } from "../src/canada/build.ts";
+import { regions } from "../src/us/data/load.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const out = path.join(root, "dist/index.html");
@@ -49,6 +50,8 @@ function virtualModules(namespace: string, modules: Map<string, string>): esbuil
 }
 
 export async function countryModules(country: CountryBuild) {
+  if (Object.hasOwn(country.modules, "worker"))
+    throw new Error(`${country.id}: country module key "worker" is reserved`);
   const prefix = `virtual:${country.id}/`;
   const data = new Map(Object.entries(country.modules).map(([name, expression]) => [prefix + name, expression]));
   // Workers are separate bundles, so a country can import its own data there if needed.
@@ -62,6 +65,7 @@ async function build() {
   const canada = loadCanadaBuild();
   const countries = [canada];
   const plugins = await Promise.all(countries.map(countryModules));
+  plugins.push(virtualModules("us", new Map([["virtual:us/regions", JSON.stringify(regions)]])));
   const js = (await bundle("src/ui/app.ts", plugins)).replaceAll("</script", "<\\/script");
   const sourceCss = fs.readFileSync(path.join(root, "src/ui/styles.css"), "utf8");
   const css = watch ? sourceCss : (await esbuild.transform(sourceCss, { loader: "css", minify: true })).code;
