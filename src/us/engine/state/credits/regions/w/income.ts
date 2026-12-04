@@ -225,17 +225,12 @@ export const incomeCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: (environment, { params: p }) => {
       const eitc = notionalEitc(environment);
+      const youngDependent = claimedDependents(environment.input).some(
+        d => d.age < number(p, "young-dependent-age-under", "years"),
+      );
+      const rate = youngDependent ? "youngest-dependent-under3-fraction" : "ordinary-federal-eitc-fraction";
       return {
-        amount: roundProduct(
-          eitc.amount,
-          number(
-            p,
-            environment.input.filingUnit.dependents.some(d => d.age < number(p, "young-dependent-age-under", "years"))
-              ? "youngest-dependent-under3-fraction"
-              : "ordinary-federal-eitc-fraction",
-            "fraction",
-          ),
-        ),
+        amount: roundProduct(eitc.amount, number(p, rate, "fraction")),
         evidence: eitc.evidence,
       };
     },
