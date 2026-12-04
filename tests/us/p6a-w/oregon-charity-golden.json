@@ -40,7 +40,10 @@
     "wages": [28975],
     "gifts": 1000,
     "mortgage": 2500,
-    "expected": [{ "subtractions": 1000, "adjustedGrossIncome": 27975, "deduction": 2910, "taxableIncome": 25065 }],
-    "kidsCredit": 893
+    "stateElection": "itemized",
+    "expected": [
+      { "adjustedGrossIncome": 28975, "subtractions": 0, "deduction": 3355, "exemptions": 0, "taxableIncome": 25620 }
+    ],
+    "kidsCredit": 683
   }
 ]

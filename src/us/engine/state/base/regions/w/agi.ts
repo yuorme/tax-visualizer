@@ -200,12 +200,14 @@ export const oregon: StateBaseFormula = context => {
         itemizedAfterTaxRemoval(federal, excess(federal.itemizedBeforeLimitation, total), 3)
       : // OR-A excludes Oregon tax at line 5, before rounding each eligible form line and adding line 23.
         total;
-  if (input.elections.state === "itemized" && itemized < standard) {
-    throw new CoverageError("elections.state", "OR-40 line 18 requires at least the Oregon standard deduction");
+  const takingStandard = input.elections.state === "standard";
+  const deduction = takingStandard ? standard : itemized;
+  if (deduction < Math.max(standard, itemized)) {
+    throw new CoverageError("elections.state", "OR-40 line 18 requires the larger Oregon deduction");
   }
   // On the Oregon standard path, OR-ASC code 363 reduces line 15 before the line 18 deduction.
   const giftSubtraction =
-    input.elections.federal === "standard"
+    takingStandard && input.elections.federal === "standard"
       ? Math.round(
           Math.min(
             amount(input.quantities.annualCharitableGifts, "gifts"),
@@ -214,20 +216,15 @@ export const oregon: StateBaseFormula = context => {
           ),
         )
       : 0;
-  const standardBase = makeBase(input, {
-    ...income,
-    adjustedGrossIncome: income.adjustedGrossIncome - giftSubtraction,
-    subtractions: income.subtractions + giftSubtraction,
-    deduction: standard,
-    exemptions: 0,
-  });
-  const itemizedBase = makeBase(input, { ...income, deduction: itemized, exemptions: 0 });
-  const elected = input.elections.state === "standard" ? standardBase : itemizedBase;
-  // Compare completed OR-40 line 19 amounts. A tie preserves the requested eligible election.
-  if (elected.taxableIncome > Math.min(standardBase.taxableIncome, itemizedBase.taxableIncome)) {
-    throw new CoverageError("elections.state", "The other Oregon deduction election gives lower taxable income");
-  }
-  return [elected];
+  return [
+    makeBase(input, {
+      ...income,
+      adjustedGrossIncome: income.adjustedGrossIncome - giftSubtraction,
+      subtractions: income.subtractions + giftSubtraction,
+      deduction,
+      exemptions: 0,
+    }),
+  ];
 };
 
 export const newMexico: StateBaseFormula = context => {
