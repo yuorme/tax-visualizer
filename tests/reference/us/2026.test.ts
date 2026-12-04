@@ -468,7 +468,9 @@ test("US 2026: Oregon LRO top wage brackets and OR-ESTIMATE Allan and Louise exa
 const southCentralBrackets = (code: "KY" | "LA" | "OK", id: string) => {
   const schedule = pilotPrograms(pilotColumn(code).incomeTax.schedule).find(p => p.id === id);
   assert.ok(schedule && Array.isArray(schedule.params.brackets), id);
-  return { schedule, rows: schedule.params.brackets.map(pilotFields) };
+  const fields = schedule.params.brackets.map(pilotFields);
+  // Oklahoma adds its final Form 511 worksheet as a published-base row; the statutory rows exclude it.
+  return { schedule, rows: fields.filter(row => !row["base-tax"]), worksheet: fields.find(row => row["base-tax"]) };
 };
 // South Central rates are stored in percent units.
 const southCentralTax = (rows: ReturnType<typeof southCentralBrackets>["rows"], income: number) =>
@@ -539,13 +541,26 @@ test("US 2026: Louisiana RIB 26-019 deduction applied to a $75,000 single wage e
   assert.equal(Math.round(southCentralTax(rows, example.taxableIncome)), example.roundedStateTaxBeforeCredits);
 });
 
-test("US 2026: Oklahoma statutory $95,000 tax and the draft joint worksheet's $1 discrepancy", () => {
+test("US 2026: Oklahoma statutory $95,000 tax and the final Form 511 worksheet bases", () => {
   const example = southCentralReferences.OK.collectorWorkedCase;
-  const single = southCentralTax(southCentralBrackets("OK", "ok-schedule-single").rows, example.taxableIncome);
-  const joint = southCentralTax(southCentralBrackets("OK", "ok-schedule-joint").rows, example.taxableIncome);
+  const singleSchedule = southCentralBrackets("OK", "ok-schedule-single");
+  const jointSchedule = southCentralBrackets("OK", "ok-schedule-joint");
+  const single = southCentralTax(singleSchedule.rows, example.taxableIncome);
+  const joint = southCentralTax(jointSchedule.rows, example.taxableIncome);
   assert.ok(Math.abs(single - example.statutorySingleBeforeRounding) < 1e-9);
   assert.equal(Math.round(single), example.publishedSingleBaseTax);
   assert.ok(Math.abs(joint - example.statutoryJointBeforeRounding) < 1e-9);
   assert.equal(Math.round(joint), example.conservativeJointRoundedTax);
   assert.equal(example.conservativeJointRoundedTax - example.publishedJointBaseTax, 1);
+  // The final 2026 Form 511 packet (p. 35) keeps the $4,060 and $3,845 bases the draft printed.
+  for (const [{ schedule, worksheet }, base] of [
+    [singleSchedule, example.publishedSingleBaseTax],
+    [jointSchedule, example.publishedJointBaseTax],
+  ] as const) {
+    assert.ok(worksheet && schedule.evidence.sources.includes("p414-ok-511-tax-worksheet"));
+    const at = (income: number) =>
+      pilotAmount(worksheet["base-tax"]) + ((income - pilotAmount(worksheet.from)) * pilotAmount(worksheet.rate)) / 100;
+    assert.ok(Math.abs(at(example.taxableIncome) - base) < 1e-9);
+    assert.ok(Math.abs(at(example.taxableIncome + 1000) - (base + 45)) < 1e-9);
+  }
 });

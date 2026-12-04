@@ -14,13 +14,17 @@ import { child, complete, household, incomplete, moved, near, registerHouseholdT
 const root = path.resolve(import.meta.dirname, "../../..");
 const { probes } = golden;
 
-test("South Central batch 1 files match collector commit 89bcccf byte for byte", () => {
+test("South Central batch 1 files match collector commit 89bcccf byte for byte, except reviewed changes", () => {
   assert.equal(imports.commit, "89bcccffca9837c80d18a55f3b03a8ae8230ddb5");
   assert.equal(imports.files.length, 166);
+  const changed: string[] = [];
   for (const file of imports.files) {
     const bytes = fs.readFileSync(path.join(root, file.path));
-    assert.equal(createHash("sha256").update(bytes).digest("hex"), file.sha256, file.path);
+    const expected = "productionSha256" in file ? file.productionSha256 : file.sha256;
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), expected, file.path);
+    if ("change" in file) changed.push(file.path);
   }
+  assert.deepEqual(changed, ["data/us/2026/south-central/OK.yaml"]);
   for (const code of imports.jurisdictions) assert.ok(year.jurisdictions.some(j => j.jurisdiction === `US-${code}`));
 });
 
@@ -183,6 +187,16 @@ for (const expected of probes.okStudent) {
     assert.equal(ok.credit("ok-eitc"), expected.eitc);
     assert.equal(ok.credit("ok-sales-relief"), expected.relief);
     assert.equal(ok.tax("state-income"), expected.state);
+    near(ok.bar.tax.netYearlyTax, expected.yearly, "yearly tax");
+  });
+}
+
+for (const expected of probes.okWorksheet) {
+  test(`South Central batch 1 OK final Form 511 worksheet, ${expected.status} at $${expected.stateTaxable}`, () => {
+    const ok = complete(household("US-OK", { status: expected.status as "single", wages: expected.wages }));
+    assert.equal(ok.income.stateReturn.bases[0].taxableIncome, expected.stateTaxable);
+    assert.equal(ok.tax("state-income"), expected.state);
+    assert.equal(ok.tax("federal-income"), expected.federal);
     near(ok.bar.tax.netYearlyTax, expected.yearly, "yearly tax");
   });
 }

@@ -258,6 +258,24 @@
       },
       { "studentAge": 24, "status": "single", "schedule": 356, "eitc": 0, "relief": 40, "state": 316, "yearly": 2239 }
     ],
+    "okWorksheet": [
+      {
+        "status": "married-filing-jointly",
+        "wages": [60000, 49700],
+        "stateTaxable": 95000,
+        "state": 3845,
+        "federal": 8807,
+        "yearly": 21044.05
+      },
+      {
+        "status": "single",
+        "wages": [102356],
+        "stateTaxable": 95006,
+        "state": 4060,
+        "federal": 13693,
+        "yearly": 25583.234
+      }
+    ],
     "tnItemizer": { "sales": 3900, "federalTaxable": 123100, "federal": 22142, "yearly": 40517 },
     "tnSaltCap": {
       "sales": 19220,

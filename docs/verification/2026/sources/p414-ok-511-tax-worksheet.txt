@@ -1,0 +1,200 @@
+Title: 2026 Form 511 Oklahoma Resident Individual Income Tax Forms Packet & Instructions
+URL: https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-Pkt.pdf
+Fetched: 2026-12-04
+SHA-256 of the original: bb72d165c5781db1118a027978c214a22426abd2551901fe3154a50422764f23
+Publication date modified: 2026-12-01
+PDF pages: 35 of 38
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 35 of 38 ---
+
+2026 OKLAHOMA INCOME TAX TABLE
+$93,000
+$94,000
+$99,000
+And you are: And you are: And you are:If Oklahoma
+taxable income is:
+If Oklahoma
+taxable income is:
+If Oklahoma
+taxable income is:
+At
+least
+At
+least
+At
+least
+But
+less
+than
+But
+less
+than
+But
+less
+than
+Single or
+married
+filing
+separate
+Single or
+married
+filing
+separate
+Single or
+married
+filing
+separate
+Married*
+filing
+joint or
+head of
+household
+Married*
+filing
+joint or
+head of
+household
+Married*
+filing
+joint or
+head of
+household
+Your tax is: Your tax is: Your tax is:
+* This column must also be used by a Qualified Surviving Spouse.
+Fast, free, 24/7 online filing services on OkTAP at oktap.tax.ok.gov 35
+$91,000 $92,000
+91,000 91,050 3,881 3,667
+91,050 91,100 3,884 3,669
+91,100 91,150 3,886 3,671
+91,150 91,200 3,888 3,673
+91,200 91,250 3,890 3,676
+91,250 91,300 3,893 3,678
+91,300 91,350 3,895 3,680
+91,350 91,400 3,897 3,682
+91,400 91,450 3,899 3,685
+91,450 91,500 3,902 3,687
+91,500 91,550 3,904 3,689
+91,550 91,600 3,906 3,691
+91,600 91,650 3,908 3,694
+91,650 91,700 3,911 3,696
+91,700 91,750 3,913 3,698
+91,750 91,800 3,915 3,700
+91,800 91,850 3,917 3,703
+91,850 91,900 3,920 3,705
+91,900 91,950 3,922 3,707
+91,950 92,000 3,924 3,709
+92,000 92,050 3,926 3,712
+92,050 92,100 3,929 3,714
+92,100 92,150 3,931 3,716
+92,150 92,200 3,933 3,718
+92,200 92,250 3,935 3,721
+92,250 92,300 3,938 3,723
+92,300 92,350 3,940 3,725
+92,350 92,400 3,942 3,727
+92,400 92,450 3,944 3,730
+92,450 92,500 3,947 3,732
+92,500 92,550 3,949 3,734
+92,550 92,600 3,951 3,736
+92,600 92,650 3,953 3,739
+92,650 92,700 3,956 3,741
+92,700 92,750 3,958 3,743
+92,750 92,800 3,960 3,745
+92,800 92,850 3,962 3,748
+92,850 92,900 3,965 3,750
+92,900 92,950 3,967 3,752
+92,950 93,000 3,969 3,754
+93,000 93,050 3,971 3,757
+93,050 93,100 3,974 3,759
+93,100 93,150 3,976 3,761
+93,150 93,200 3,978 3,763
+93,200 93,250 3,980 3,766
+93,250 93,300 3,983 3,768
+93,300 93,350 3,985 3,770
+93,350 93,400 3,987 3,772
+93,400 93,450 3,989 3,775
+93,450 93,500 3,992 3,777
+93,500 93,550 3,994 3,779
+93,550 93,600 3,996 3,781
+93,600 93,650 3,998 3,784
+93,650 93,700 4,001 3,786
+93,700 93,750 4,003 3,788
+93,750 93,800 4,005 3,790
+93,800 93,850 4,007 3,793
+93,850 93,900 4,010 3,795
+93,900 93,950 4,012 3,797
+93,950 94,000 4,014 3,799
+94,000 94,050 4,016 3,802
+94,050 94,100 4,019 3,804
+94,100 94,150 4,021 3,806
+94,150 94,200 4,023 3,808
+94,200 94,250 4,025 3,811
+94,250 94,300 4,028 3,813
+94,300 94,350 4,030 3,815
+94,350 94,400 4,032 3,817
+94,400 94,450 4,034 3,820
+94,450 94,500 4,037 3,822
+94,500 94,550 4,039 3,824
+94,550 94,600 4,041 3,826
+94,600 94,650 4,043 3,829
+94,650 94,700 4,046 3,831
+94,700 94,750 4,048 3,833
+94,750 94,800 4,050 3,835
+94,800 94,850 4,052 3,838
+94,850 94,900 4,055 3,840
+94,900 94,950 4,057 3,842
+94,950 95,000 4,059 3,844
+Calculating Tax on Taxable Income of
+$95,000
+or more for Single
+or Married Filing Separate
+If your taxable income
+is $95,000 or more,
+use the tax computation
+worksheets.
+For Single or Married
+Filing Separate, use the
+worksheet on the left.
+For Married Filing Joint,
+Head of Household, or
+Qualified Widow(er),
+use the worksheet on the right.
+1. Taxable
+Income
+2. Less - 95,000
+3. Total: Line 1 minus line 2
+and enter here
+=
+4. Multiply line 3
+by 0.045
+and enter here
+5. Tax on
+$95,000 4,060
+6. Total Tax:
+Add line 4 to line 5.
+Enter total here.
+This is your
+Total Tax
+=
+$4,060 plus 0.045 over $95,000
+Calculating Tax on Taxable Income of
+$95,000
+or more for Married Filing Joint, Head of
+Household or Qualified Widow(er)
+1. Taxable
+Income
+2. Less - 95,000
+3. Total: Line 1 minus line 2
+and enter here
+=
+4. Multiply line 3
+by 0.045
+and enter here
+5. Tax on
+$95,000 3,845
+6. Total Tax: Add line 4 to line 5.
+Enter total here.
+This is your Total Tax
+=
+$3,845 plus 0.045 over $95,000

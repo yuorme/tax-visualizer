@@ -124,6 +124,21 @@ $20,000 + $4,427 + $174 earns $80. State tax is −$225 and yearly tax **−$3,1
 gives a single return with one exemption and $356 of tax. Exactly $20,000 of household income meets the $20,000
 no-dependent limit for $40. State tax is $316 and yearly tax **$2,239**. [Rev. Proc. 2019-44][ok-eitc]
 
+**Oklahoma worksheet from $95,000.** The final 2026 Form 511 packet, page 35, replaces the table at $95,000 or more.
+Single filers pay $4,060 plus 4.5% over $95,000. Joint, head-of-household and widow(er) filers pay $3,845 plus 4.5%.
+The statutory brackets give $4,060.25 and $3,845.50 at $95,000. The $1 joint and 25¢ single differences change the
+rounded tax. The collector's statutory reference stays as a separate check. The schedules add a published-base
+row from $94,999 with base $4,059.955 or $3,844.955. The engine charges a bracket's upper bound in the lower
+bracket, so this is the only way a row reaches exactly $95,000. Every income of $95,000 or more then equals the
+worksheet to the cent, checked through $1,000,000 against exact integer arithmetic. Incomes below $95,000 use the
+$50 midpoint and never reach the row. The midpoint method matches all 80 rows on page 35.
+- Joint renters earn $60,000 and $49,700 with no dependents, spending or miles. Oklahoma taxable income is $109,700
+  − $12,700 − $2,000 = $95,000, so tax is $3,845 (the statutory amount would be $3,846). Federal taxable is
+  $77,500, and the $77,500 joint row gives $8,807. FICA is $8,392.05, for **$21,044.05** yearly.
+- A single $102,356 earner has $95,006 of Oklahoma taxable income. The worksheet gives $4,060.27, or $4,060
+  (statutory $4,061). Federal tax on $86,256 is $13,693 and FICA $7,830.234, for **$25,583.23** yearly.
+[Form 511 worksheet][ok-511]
+
 **Tennessee itemizer.** A single $150,000 owner has $20,000 interest, $40,000 spending at an override 9.75% and
 a $3,000 bill. Line 5a elects $3,900 of sales tax. Taxable income is $123,100 and tax is $17,966 + 24% × $17,400 =
 $22,142. The yearly total is **$40,517**. A single $600,000 owner has $200,000 spending and a $5,000 bill.
@@ -133,7 +148,7 @@ Medicare and $3,600 additional Medicare gives **$212,063.25**. [Schedule A instr
 
 ### Mutation checks
 
-Each of 25 isolated data mutations failed its targeted household or probe assertion. The original bytes were restored.
+Each of 27 isolated data mutations failed its targeted household or probe assertion. The original bytes were restored.
 
 | Rule | Mutation |
 | --- | --- |
@@ -146,23 +161,34 @@ Each of 25 isolated data mutations failed its targeted household or probe assert
 | OK schedule and base | Top rate 4.5% → 4.6%; itemized cap $17,000 → $18,000; exemption $1,000 → $1,100 |
 | OK credits | Child 5% → 6%; relief limits $50,000 → $49,000 and $20,000 → $19,999; one-child maximum $3,584 → $3,600 |
 | OK supplement | Student age 24 → 20 |
+| OK worksheet | Joint and single published bases moved to the statutory $3,845.50 and $4,060.25 |
 | TN | Combined sales 9.61% → 9.6%; fuel 27.4¢ → 27¢; owner effective rate → 0.47% |
 
-### Known engine gap
+### Known engine gaps
 
-**Kentucky self-supporting student.** A single parent earns $20,000 with a 22-year-old full-time student at home all
-year. The student pays over half their own support, so no federal claim flag is set. KRS 141.066 uses §152(c), whose
-support test excludes this student. The family is one, and $20,000 is 125.3% of $15,960. The credit is 30% of $582,
-or $175, so state tax is **$407**. The yearly total is **$2,659.13**. `residentChild` in
+The orchestrator tracks both gaps separately. The batch goldens avoid them.
+
+**Kentucky self-supporting student (#572).** A single parent earns $20,000 with a 22-year-old full-time student
+at home all year. The student pays over half their own support, so no federal claim flag is set.
+KRS 141.066 uses §152(c), whose support test excludes this student. The family is one, and $20,000 is 125.3% of $15,960.
+The credit is 30% of $582, or $175, so state tax is **$407**. The yearly total is **$2,659.13**. `residentChild` in
 `src/us/engine/state/credits/regions/sc/rules.ts` counts the student, awards $582 and returns $2,252.13. Its inputs
 can't separate this case from a custodial child released to the other parent, who does count. This needs the same
 support fact identified for Oregon's Kids Credit in `src/us/contracts/household.ts`. [Oregon follow-up][or-support]
 
+**Oklahoma frozen EITC at the sales-relief cutoff.** A head of household earns $47,630 with two children and a $231
+Section 125 premium, so federal AGI is $47,399. The 2020 table row gives a $1 Oklahoma credit. With the current-year
+receipt proxy, Form 538-S household income is $50,001, so there is no relief. Oklahoma tax is **$926**, and the yearly
+total is **$215.02**. The continuous frozen formula in `frozenEitc` (`src/us/engine/state/credits/regions/sc/rules.ts`)
+gives $0 EITC. That lowers household income to $50,000 and triggers $120 of relief, so the engine gives $807 and
+$96.02. [Form 511-EIC][ok-511-eic] · [Form 538-S][ok-relief]
+
 ### Open questions and limits
 
-- Oklahoma's child credit is 5% of the child tax credit allowed by the IRC. The engine includes the federal ODC
-  in that amount because Schedule 8812 combines it. The resident instructions name only the nonrefundable CTC and
-  ACTC. No golden depends on this reading, and the 24-year-old probe avoids it.
+- Oklahoma's child credit includes the federal credit for other dependents. 68 O.S. §2357 allows 5% of the credit
+  allowed by 26 U.S.C. §24, and §24(h)(4) adds the $500 ODC to that credit. A single renter claiming a dependent
+  parent with a $500 federal ODC therefore gets $25 from Oklahoma. The engine already computes this.
+  [26 U.S.C. §24][irc-24]
 - Kentucky's local default is an effective rate on gross wages. Kenton County supports that base.
   Ordinances that tax Medicare wages would exclude Section 125 premiums.
 - The collector's estimates remain flagged. They include carried 2025 filing shapes, Oklahoma's draft packet,
@@ -196,6 +222,9 @@ support fact identified for Oregon's Kids Credit in `src/us/contracts/household.
 [ok-rates]: https://www.oscn.net/applications/oscn/deliverdocument.asp?citeid=92565
 [ok-relief]: https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/538-S.pdf
 [ok-eitc]: https://www.irs.gov/pub/irs-drop/rp-19-44.pdf
+[ok-511]: https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-Pkt.pdf#page=35
+[ok-511-eic]: https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-EIC.pdf#page=9
+[irc-24]: https://uscode.house.gov/us/usc/t26/s24/
 [tn-constitution]: https://publications.tnsosfiles.com/pub/2023%20TN%20Constitution.pdf
 [tn-hall]: https://www.tn.gov/content/dam/tn/revenue/documents/tax_manuals/august-2022/Hall-Income-Tax.pdf
 [or-support]: p414-west.md#dependent-eligibility-follow-up-for-565

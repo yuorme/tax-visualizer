@@ -102,11 +102,12 @@ incomeTax:
           sources:
             - p4-sc-ok-rates-law
             - p4-sc-ok-return-2026
+            - p414-ok-511-tax-worksheet
           vintage: "2026"
           basis: derived
           estimated: true
-          derivation: "Enacted brackets retained. Below $95,000, final annual table not located: use the $50-band
-            midpoint statutory calculation as an estimated approximation."
+          derivation: "Enacted brackets retained. From $95,000 the final Form 511 worksheet adds 4.5% to $4,060. Below
+            $95,000, evaluate the statutory brackets at the $50-band midpoint, which matches the final table rows checked."
         params:
           top-rate-percent:
             status: available
@@ -158,6 +159,33 @@ incomeTax:
                   value: 4.5
                   unit: percent
                   evidence: *a1
+            # Final Form 511 worksheet for $95,000 or more: $4,060 plus 4.5% over $95,000. The engine takes the
+            # lower bracket at its inclusive upper bound, so this row starts $1 earlier with its base reduced by
+            # 4.5% of $1 ($4,060 - $0.045). Every income of $95,000 or more gets the worksheet amount exactly;
+            # incomes below $95,000 use the table midpoint and never reach this row.
+            - fields:
+                from:
+                  status: available
+                  value: 94999
+                  unit: USD/year
+                  evidence: &ok-worksheet
+                    sources:
+                      - p414-ok-511-tax-worksheet
+                    vintage: "2026"
+                    basis: derived
+                    estimated: true
+                    derivation: Final 2026 Form 511 high-income worksheet base moved back $1 at the 4.5% rate so the
+                      engine's inclusive bracket lookup reproduces the published worksheet from $95,000.
+                rate:
+                  status: available
+                  value: 4.5
+                  unit: percent
+                  evidence: *ok-worksheet
+                base-tax:
+                  status: available
+                  value: 4059.955
+                  unit: USD/year
+                  evidence: *ok-worksheet
           tax-table-ceiling:
             status: available
             value: 95000
@@ -169,7 +197,7 @@ incomeTax:
             unit: USD/year
             evidence: *a2
           table-method: below $95,000 evaluate statutory brackets at $50-band midpoint, estimated pending final annual
-            table; at/above ceiling use exact statutory brackets
+            table; at or above the ceiling use the final Form 511 worksheet base plus 4.5% of the excess
           rounding: nearest-whole-dollar
       - id: ok-schedule-joint
         program: us-marginal-brackets
@@ -184,12 +212,13 @@ incomeTax:
           sources:
             - p4-sc-ok-rates-law
             - p4-sc-ok-return-2026
+            - p414-ok-511-tax-worksheet
           vintage: "2026"
           basis: derived
           estimated: true
-          derivation: "Enacted brackets retained; conservative nearest-dollar statutory result overrides the draft
-            high-income worksheet base by $1 at $95,000 joint taxable income. Below $95,000, final annual
-            table not located: use midpoint of $50 band as estimated statutory-formula approximation."
+          derivation: "Enacted brackets retained. From $95,000 the final Form 511 worksheet adds 4.5% to $3,845, $0.50
+            below the statutory amount. Below $95,000, evaluate the statutory brackets at the $50-band midpoint, which
+            matches the final table rows checked."
         params:
           top-rate-percent:
             status: available
@@ -247,6 +276,23 @@ incomeTax:
                   value: 4.5
                   unit: percent
                   evidence: *a3
+            # Final Form 511 worksheet: $3,845 plus 4.5% over $95,000, one row back as in the single schedule.
+            - fields:
+                from:
+                  status: available
+                  value: 94999
+                  unit: USD/year
+                  evidence: *ok-worksheet
+                rate:
+                  status: available
+                  value: 4.5
+                  unit: percent
+                  evidence: *ok-worksheet
+                base-tax:
+                  status: available
+                  value: 3844.955
+                  unit: USD/year
+                  evidence: *ok-worksheet
           tax-table-ceiling:
             status: available
             value: 95000
@@ -258,9 +304,9 @@ incomeTax:
             unit: USD/year
             evidence: *a2
           table-method: below $95,000 evaluate statutory brackets at $50-band midpoint, estimated pending final annual
-            table; at/above ceiling use exact statutory brackets
-          rounding: nearest-whole-dollar; at $95,000 use enacted brackets $3845.50 rounded to $3846, a conservative
-            estimate rather than the draft worksheet $3845; discrepancy awaits final packet
+            table; at or above the ceiling use the final Form 511 worksheet base plus 4.5% of the excess
+          rounding: nearest-whole-dollar; from $95,000 the final Form 511 worksheet starts at $3,845, not the
+            statutory $3,845.50
   credits:
     status: available
     programs:

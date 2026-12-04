@@ -3278,3 +3278,10 @@ p4-sc-ky-formula:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p414-ok-511-tax-worksheet:
+  label: 2026 Form 511 packet, tax table and worksheets for taxable income of $95,000 or more
+  publisher: Oklahoma Tax Commission
+  url: https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-Pkt.pdf#page=35
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
