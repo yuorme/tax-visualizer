@@ -66,6 +66,7 @@ export const familyCredits: CreditRegistry = {
       // section 152 eligibility, including a released noncustodial claim; EITC-only children use residence facts.
       amount: input.filingUnit.dependents.some(
         d =>
+          !d.providedOverHalfOwnSupport &&
           d.age < number(params, "child-age-exclusive", "years") &&
           relatedChild(d) &&
           (d.childTaxCreditQualifyingChild ||

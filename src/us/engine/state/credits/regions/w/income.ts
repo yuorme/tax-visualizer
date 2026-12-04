@@ -241,7 +241,9 @@ export const incomeCredits: CreditRegistry = {
     calculate: ({ input }, { params: p }) => {
       const count = Math.min(
         number(p, "maximum-children", "count"),
-        qualifyingChildren(input).filter(d => d.age <= number(p, "maximum-age", "years")).length,
+        qualifyingChildren(input).filter(
+          d => !d.providedOverHalfOwnSupport && d.age <= number(p, "maximum-age", "years"),
+        ).length,
       );
       // OR-40 line 15 includes the separately supplied federal-tax subtraction.
       const income = Math.round(input.base.adjustedGrossIncome) - Math.round(input.base.federalTaxSubtraction);
