@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { federal, parameter, value } from "../../us/p4-fed/parameters.ts";
 import { pilotAmount, pilotColumn, pilotFields, pilotPrograms } from "../../us/p4-fed/pilot-parameters.ts";
+import westReferences from "../../us/p4-w/reference-values.json" with { type: "json" };
 
 const statuses = ["single", "head-of-household", "married-filing-jointly"];
 
@@ -297,4 +298,48 @@ test("US 2026: KFF worker contributions, federal gasoline including LUST and exa
     assert.equal(datum.status, "available");
     if (datum.status === "available") assert.equal(datum.value, expected);
   }
+});
+
+for (const [code, programId] of [
+  ["AZ", "az-flat-income-tax"],
+  ["ID", "id-flat-income-tax"],
+  ["NV", "nv-wage-tax-zero"],
+  ["UT", "ut-flat-income-tax"],
+] as const) {
+  test(`US 2026: ${code} published top wage rate for each filing status`, () => {
+    const column = pilotColumn(code);
+    const schedules = pilotPrograms(column.incomeTax.schedule);
+    const reference = westReferences[code];
+    const schedule = schedules.find(p => p.id === programId);
+    assert.ok(schedule);
+    for (const status of statuses) assert.ok(schedule.filingStatuses.includes(status as "single"));
+    assert.ok(reference.topRateSources.some(source => schedule.evidence.sources.includes(source)));
+    if (code === "NV") {
+      assert.equal(schedule.program, "verified-zero");
+      assert.equal(schedule.evidence.estimated, false);
+      assert.equal(pilotAmount(schedule.params.amount), reference.topWageRatePercent);
+    } else {
+      assert.equal(pilotAmount(schedule.params.rate) * 100, reference.topWageRatePercent);
+    }
+  });
+}
+
+test("US 2026: ADOR withholding and Utah legislative taxpayer-credit examples", () => {
+  const az = pilotPrograms(pilotColumn("AZ").incomeTax.schedule).find(p => p.id === "az-flat-income-tax");
+  assert.ok(az);
+  const azCase = westReferences.AZ.workedCases[0];
+  assert.equal(azCase.taxablePaycheck * pilotAmount(az.params.rate), azCase.withholdingBeforeExtra);
+
+  const ut = pilotColumn("UT");
+  const schedule = pilotPrograms(ut.incomeTax.schedule).find(p => p.id === "ut-flat-income-tax");
+  const program = pilotPrograms(ut.incomeTax.credits).find(p => p.id === "ut-taxpayer-credit");
+  assert.ok(schedule && program);
+  const utCase = westReferences.UT.workedCases[0];
+  const params = program.params;
+  const start = pilotAmount(pilotFields(params["phaseout-start"])["married-filing-jointly"]);
+  const credit =
+    Math.round(utCase.deduction * pilotAmount(params["credit-rate"])) -
+    Math.round((utCase.income - start) * pilotAmount(params["phaseout-rate"]));
+  assert.equal(credit, utCase.credit);
+  assert.equal(utCase.income * pilotAmount(schedule.params.rate) - credit, utCase.tax);
 });

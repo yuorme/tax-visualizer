@@ -1,0 +1,143 @@
+Title: Sales and Use Taxes: Basics Guide
+URL: https://tax.idaho.gov/taxes/sales-use/online-guide/
+Fetched: 2026-12-02
+SHA-256 of the original: 75c1c27e87ef76b21ea688c6215e60c1033393c5c2e312adb843e5d8ea31426a
+Publication date modified: 2026-11-23T15:13:20
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+You owe sales or use tax on the following items, even if they’re separately stated on the invoice:
+
+Freight-in to the retailer
+
+Fees charged for shipping goods to the retailer, who then passes the charges to the buyer
+
+Manufacturer’s or importer’s excise tax
+
+U.S. federal taxes that are charged to the retailer before the retail sale, but might still be a separate item on the invoice to the buyer
+
+Example: Taxes on cars, gasoline, beer, wine, and cigarettes
+
+Certain services the seller performs as part of the sale
+
+Certain services
+
+Example: Assembling an item for a fee; Clothing alterations charged at the time of the sale
+
+Certain fees
+
+Certain surcharges or fees
+
+- Service fees for paying with a credit card, debit card, or gift card
+- Environmental or disposal fees (except those that a government agency directly imposes)
+- Fuel surcharges that aren’t tied to delivery
+
+## What's not in the taxable purchase price
+
+You don’t owe sales or use tax on the following items, if they’re separately stated on the invoice:
+
+Shipping and handling
+
+Shipping and handling charges for shipping the goods directly to the buyer
+
+Installation labor
+
+Installation labor, such as the labor to install a television in a home at the time of the sale
+
+Repair labor
+
+Repair labor, such as the labor to fix a customer’s television
+
+- Parts used to make repairs are taxable.
+- Labor to install parts isn’t taxable (e.g., installing parts in a car after the sale of the car).
+- Labor to repair goods you own isn’t taxable. (See the Repair Shops guide.)
+
+Insurance charges
+
+Charges for optional insurance on goods rented or sold.
+
+Certain interest charges
+
+Interest, carrying charges, service charges or financing charges on goods sold
+
+Note: Special rules apply to interest, service, and financing charges on leases. See Renting and Leasing Tangible Personal Property.
+
+U.S. federal excise taxes
+
+U.S. federal excise taxes that the retailer charges the customer at the time of the retail sale. The retailer pays the supplier the tax when the retailer buys the items for resale. The retailer then charges and separately states the excise tax on the invoice.
+
+Example: New, large tractor-trailer units
+
+Trade-in allowances
+
+Trade-in allowances on merchandise traded in for other goods
+
+- Can cover all or part of the purchase price.
+- Goods traded in must be added to the seller’s inventory.
+
+Example: Donna buys a range from Sam’s Appliances for $800. Sam’s agrees to give Donna a $250 trade-in allowance on her old range. Sam’s agrees to deliver the range for an additional $25. Sam’s doesn’t charge Donna sales tax. Donna owes use tax on $550 ($800 minus the $250 trade-in; the $25 delivery fee isn’t taxable).
+
+## Taxable purchase price and discounts and rebates
+
+The following table explains how discounts or rebates can affect the taxable purchase price.
+
+Type of discount allowed
+
+How the discount or allowance works
+
+Does it reduce the taxable purchase price?
+
+Manufacturer’s rebate
+
+Reduction of the buyer’s cost that a third party offers. The rebate is only valid if there’s proof of purchase.
+
+No, except motor vehicle rebates paid to the seller. See Motor Vehicles – Dealers
+
+Retailer’s coupon
+
+Electronic or paper coupon or other price reduction that the retailer gives but receives no reimbursement for.
+
+Yes
+
+Retailer’s trade discount
+
+Discount given to good customers or customers in a certain industry (e.g., a lumber yard that gives contractors a 3% discount).
+
+Yes
+
+Prompt-payment discount
+
+Discount that encourages the buyer to pay the bill on time (e.g., a 2% discount if the customer pays the bill within a certain number of days).
+
+No
+
+## Laws and rules
+
+### Sales Tax
+
+- Sales Tax (Idaho Code section Title 63, Chapter 36)
+- Sales and Use Tax Rules
+- Decisions: Sales & Use
+- Sales Tax Rules Committee
+
+### Use Tax
+
+Learn more about use tax:
+
+- Retailer Engaged in Business in This State (Idaho Code section 63-3611)
+- Sales Price (Idaho Code section 63-3613)
+- Storage (Idaho Code section 63-3615)
+- Tangible Personal Property (Idaho Code section 63-3616)
+- Imposition and Rate of the Use Tax – Exemptions (Idaho Code section 63-3621)
+- Use Tax on Transient Equipment (Idaho Code section 63-3621A)
+- Returns and Payments (Idaho Code section 63-3623)
+- Retail Sales: Sale at Retail (Sales Tax Rule 011)
+- Sales Price or Purchase Price Defined (Sales Tax Rule 043)
+- Application and Payment of Use Tax (Sales Tax Rule 072)
+- Tangible Personal Property Bought or Shipped to Idaho (Sales Tax Rule 073)
+- Time and Imposition of Tax, Returns, Payments and Partial Payments (Sales Tax Rule 105)
+- Vehicles and Vessels – Gifts, Military Personnel, Nonresident, New Resident, Tax Paid to Another State, Sales to Family Members, Sales to American Indians, and Other Exemptions (Sales Tax Rule 107)
+
+Learn more about Idaho tax statutes
+
+Learn more about our Rules

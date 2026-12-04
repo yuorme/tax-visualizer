@@ -1,0 +1,17 @@
+az-family-income-credit:
+  dependent-count-cap:
+    fields:
+      married-filing-jointly:
+        status: available
+        value: 4
+        unit: count
+        evidence: &family
+          sources: [p4-w-az-family]
+          vintage: "2026"
+          basis: published
+          estimated: false
+      head-of-household:
+        status: available
+        value: 5
+        unit: count
+        evidence: *family

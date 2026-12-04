@@ -1,0 +1,300 @@
+Title: Great people Helping you Serving Idaho
+URL: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 952263e92f7c096b10aba50555cc7c166c78efc3b6ce6e5029d4837404553005
+Publication date modified: 2026-03-05
+PDF pages: 47-49 of 68
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 47 of 68 ---
+
+EIN00046 03-02-2026 Page 33 of 52
+Form 39R — Instructions 2025 (continued)
+don’t have to be in the same tax year. Enter your
+nontaxable military wages.
+Don’t include military wages earned while stationed
+in Idaho. Your W-2 doesn’t show this amount
+separately, and you might have to calculate the
+amount of income earned outside of Idaho. You
+should see your unit of assignment or use your
+orders in making the calculation. Include a copy of
+your worksheet.
+National Guard or Reserve pay, including annual
+training pay, generally doesn’t qualify as active-duty
+pay unless you’ve been called into full-time duty
+for 120 days or more. However, your active-duty
+military wages earned outside Idaho qualify for this
+deduction if both of these are true:
+• You’re a commissioned officer of the Public
+Health Service or of the National Oceanic and
+Atmospheric Administration militarized by the
+President of the United States.
+• You’re attached to the armed forces.
+If this is true, enter your active-duty wages earned
+outside Idaho on this line.
+Line 12 Adoption Expenses
+You can deduct some expenses related to the
+adoption of a child.
+• You can claim legal and medical expenses up
+to a maximum of $10,000 per adoption.
+• If you incur expenses in two or more years,
+deduct the costs in the year paid until you
+meet the $10,000 limit.
+Travel expenses don’t qualify.
+Expenses related to an unsuccessful attempt to
+adopt don’t qualify. If you claim expenses in a year
+before you find the adoption won’t succeed, file an
+amended return to add back any deduction claimed
+for the unsuccessful attempt.
+Line 13 Idaho Medical Savings Account
+Contributions and Interest
+You can contribute up to $10,000 ($20,000 if
+married filing a joint return) to an Idaho medical
+savings account and deduct the contribution. You
+can’t deduct:
+• Reimbursements redeposited into your Idaho
+medical savings account.
+• Amounts deducted on federal Form 1040 or
+1040-SR.
+An Idaho medical savings account is generally
+established with a bank, savings and loan, or credit
+union. You establish the account to pay the eligible
+medical expenses for you as the account holder and
+your dependents.
+On this line include:
+• Your qualifying contributions.
+• Interest earned on the account, but only if it’s
+on Form 40, line 7.
+Enter the name of the financial institution and your
+account number in the spaces provided.
+Line 14 Idaho College Savings Program
+You can deduct up to $6,000 ($12,000 if married filing
+a joint return) per year in contributions to accounts in
+the Idaho College Savings Program (IDeal).
+Contributions to an out-of-state college savings
+program don’t qualify.
+Designate the account owner and beneficiary at the
+time you establish the account. The account owner
+can make withdrawals for a qualified education
+expense for the beneficiary as provided in 26
+U.S.C. section 529. Whoever withdraws the money
+must report it as income. Find more information at
+idsaves.org or by calling toll free (866) 433-2533.
+Line 15 Home for the Aged or Developmentally
+Disabled
+You can claim no more than three deductions of
+$1,000. If you claim this deduction, you can’t claim the
+$100 credit in Part E.
+Home for the Aged
+You can deduct $1,000 for each immediate family
+member age 65 or older (not including yourself or
+your spouse) for whom you do both of these:
+• Maintain a household for.
+• Provide more than one-half of that family
+member’s support for the year.
+Developmentally Disabled
+You can deduct $1,000 for each family member
+who’s developmentally disabled, including yourself
+and your spouse, for whom you do both of these:
+• Maintain a household for.
+• Provide more than one-half of this family
+member’s support for the year.
+Developmental disability means a chronic disability
+that meets all of these requirements:
+• It’s attributable to an impairment such as:
+ An intellectual disability.
+ Cerebral palsy.
+
+--- PDF page 48 of 68 ---
+
+EIN00046 03-02-2026 Page 34 of 52
+Form 39R — Instructions 2025 (continued)
+ Epilepsy.
+ Autism.
+ Other condition found to be closely related
+to, or similar to, one of these impairments.
+• Results in substantial functional limitation in
+three or more of these areas of life activity:
+ Self-care
+ Receptive and expressive language
+ Learning
+ Mobility
+ Self-direction
+ Capacity for independent living
+ Economic self-sufficiency
+• Reflects the need for a combination and
+sequence of special, interdisciplinary, or generic
+care, treatment, or other services which are of
+lifelong or extended duration and individually
+planned and coordinated.
+If you maintained the home for the family member
+for less than a full year, you can take a deduction of
+$83.33 for each month you maintained the home.
+A family member is any person who meets the
+relationship test to be claimed as a dependent on
+income tax returns. See the federal Form 1040
+instructions for more information.
+Maintaining a household means paying more than
+one-half of the expenses incurred for the benefit
+of all the household’s occupants. Social Security
+benefits aren’t support provided by you but must be
+included in the calculation of total support provided.
+Some examples of expenses of maintaining a
+household include:
+• Property taxes
+• Mortgage interest
+• Rent
+• Utility charges
+• Upkeep and repairs
+• Property insurance
+• Food consumed on the premises
+Line 16 Idaho Lottery Winnings
+You can deduct Idaho lottery prizes of less than
+$600 per prize included in federal adjusted gross
+income on Form 40, line 7. You can’t deduct lottery
+prizes from other states.
+Line 17 Income an American Indian Earned on a
+Reservation
+You can deduct all your income from working on the
+reservation only when you meet all these criteria:
+• You’re enrolled in a federally recognized tribe.
+• You live and work on a reservation.
+• You included the earned income on Form 40,
+line 7 of your tax return.
+You can’t deduct either of these:
+• Income earned off a reservation.
+• Income earned on a reservation, if you live off a
+reservation.
+Line 18 Health Insurance Premiums
+Deduct premiums you paid for health insurance for
+yourself, your spouse, and your dependents if those
+premiums haven’t already been deducted or excluded
+from your income.
+If you claimed a deduction for health insurance
+premiums on your federal Form 1040 or 1040-SR,
+Schedule A, use the worksheet on page 35 to
+calculate the Idaho deduction. The worksheet follows
+the priority that itemized deductions first apply to
+health insurance premiums and then to long-term care
+insurance.
+Idaho Medical Savings Account
+You can’t take the deduction for money you take from
+your Idaho medical savings account to pay health
+insurance premiums. This is because you’ve already
+deducted health insurance costs, or they’ve already
+been accounted for.
+Salary Reduction Plans
+You can’t include premiums paid through a cafeteria
+plan or other salary-reduction arrangement in the
+Idaho deduction for health insurance costs. For
+example, health insurance payments deducted from
+your paycheck pretax don’t qualify for the deduction.
+Business Deductions
+You can’t include in this Idaho deduction the premiums
+you already deducted as a business expense. This
+includes self-employed health insurance premiums
+deducted in arriving at federal adjusted gross income.
+Social Security Medicare A, B, and D
+Medicare A:
+• Generally, you can’t deduct the amount paid
+for employer-required Social Security Medicare
+A. This is the amount listed as a deduction on
+almost every federal Form W-2.
+
+--- PDF page 49 of 68 ---
+
+EIN00046 03-02-2026 Page 35 of 52
+Form 39R — Instructions 2025 (continued)
+• You can deduct premiums for Medicare A if you
+voluntarily enrolled, or if you aren’t covered
+under Social Security.
+Medicare B and D:
+• You can deduct the premiums for Medicare B,
+D, or both if you voluntarily enrolled.
+Idaho Standard Deduction
+If you use the Idaho standard deduction instead of
+itemizing your deductions for Idaho purposes, you
+don’t have to reduce your health insurance costs by
+any amount claimed as a federal itemized deduction.
+Federal Itemized Deduction Limitations
+Reduce the amount of medical expenses allowed
+as a deduction on federal Form 1040 or 1040-SR,
+Schedule A, by 7.5% of adjusted gross income.
+Line 19 Long-term Care Insurance Premiums
+You can deduct premiums you paid for qualified
+long-term care insurance that you haven’t otherwise
+deducted or accounted for. If you claimed a
+deduction for long-term care insurance on your
+federal Form 1040 or 1040-SR, Schedule A, use the
+following worksheet to calculate the long-term care
+insurance allowed as an Idaho deduction.
+Qualified long-term care insurance includes any
+insurance policy that provides coverage for at least
+12 consecutive months for yourself, your spouse,
+or your dependents for one or more necessary
+diagnostic, preventive, therapeutic, rehabilitative,
+maintenance, or personal care services provided in
+a setting other than an acute care unit of a hospital.
+Group and individual annuities and life insurance
+policies that directly provide or supplement long-term
+care insurance qualify. This includes a policy that
+provides for payment of benefits based on cognitive
+impairment or loss of functional capacity.
+Qualified long-term care insurance doesn’t include
+any insurance policy that’s offered primarily to
+provide coverage for any of these:
+• Basic Medicare supplement
+• Basic hospital expense
+• Basic medical surgical expense
+• Hospital confinement indemnity
+• Major medical expense
+• Disability income or related asset protection
+• Accident only
+• Specified disease or specified accident
+• Limited benefit health
+Life insurance policies that accelerate death
+benefits generally don’t qualify.
+Worksheet
+This worksheet shows how the federal limitation
+affects the amount of health insurance costs
+deductible for Idaho purposes.
+If you aren’t itemizing deductions for Idaho, skip lines
+1-6 and enter zeros on lines 8, 12, and 13.
+Health Insurance and Long-term Care Insurance
+Deduction Limitations
+1. Amount claimed for health insurance
+costs on federal Form 1040 or 1040-SR,
+Schedule A .............................................
+2. Amount claimed for long-term care
+insurance on federal Form 1040 or
+1040-SR, Schedule A ...............................
+3. Additional medical expenses claimed
+on federal Form 1040 or 1040-SR,
+Schedule A ..............................................
+4. Total medical expenses. Add lines 1,
+2, and 3 ...................................................
+5. Enter 7.5% of federal adjusted gross
+income ....................................................
+6. Medical expense deduction allowed
+on federal Form 1040 or 1040-SR,
+Schedule A. (Subtract line 5 from line 4.
+If less than zero, enter zero.) .......................
+Health Insurance
+7. Enter the total paid for health insurance .....
+8. Portion of health insurance deduction
+allowed on federal Form 1040
+or 1040-SR, Schedule A. Enter the
+lesser of lines 1 or 6 .................................
+9. Enter the total health insurance costs
+deducted elsewhere on the federal return ....
+10. Idaho health insurance deduction
+allowed. Subtract lines 8 and 9 from line 7.
+Enter this amount on Form 39R, line 18 ....
+Long-term Care Insurance
+11. Enter the total paid for long-term care
+insurance .................................................
+12. Medical expense deduction not
+allocated to health insurance costs.
+Subtract line 1 from line 6. If less than
+zero, enter zero .......................................

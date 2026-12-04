@@ -1,0 +1,223 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-AZ",
+  "sources": {
+    "p4-w-population-west": {
+      "label": "population-west",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-az-local": {
+      "label": "43-201 - Preemption by state of income taxation",
+      "publisher": "Arizona Legislature",
+      "url": "https://www.azleg.gov/ars/43/00201.htm",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-w-population-west",
+      "path": "../../../../docs/verification/2026/sources/p4-w-population-west.txt",
+      "sha256": "1d740bdac79d24cc975d54acaacc30c0d0ed22c9f53088795d6996ea2b86a855"
+    },
+    {
+      "source": "p4-w-az-local",
+      "path": "../../../../docs/verification/2026/sources/p4-w-az-local.txt",
+      "sha256": "dcb77be82774bb08c02c17cb314adee86ce2728a1c032b0d9084f03488cd323b"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-w-az-local"
+  },
+  "populationSource": "p4-w-population-west",
+  "statePopulation": 7623818,
+  "counties": [
+    {
+      "id": "county-001",
+      "residents": 64445,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-001",
+          "levyKeys": [],
+          "noLevySource": "p4-w-az-local"
+        }
+      ]
+    },
+    {
+      "id": "county-003",
+      "residents": 126332,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-003",
+          "levyKeys": [],
+          "noLevySource": "p4-w-az-local"
+        }
+      ]
+    },
+    {
+      "id": "county-005",
+      "residents": 144368,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-005",
+          "levyKeys": [],
+          "noLevySource": "p4-w-az-local"
+        }
+      ]
+    },
+    {
+      "id": "county-007",
+      "residents": 53801,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-007",
+          "levyKeys": [],
+          "noLevySource": "p4-w-az-local"
+        }
+      ]
+    },
+    {
+      "id": "county-009",
+      "residents": 40157,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-009",
+          "levyKeys": [],
+          "noLevySource": "p4-w-az-local"
+        }
+      ]
+    },
+    {
+      "id": "county-011",
+      "residents": 9312,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-011",
+          "levyKeys": [],
+          "noLevySource": "p4-w-az-local"
+        }
+      ]
+    },
+    {
+      "id": "county-012",
+      "residents": 16711,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-012",
+          "levyKeys": [],
+          "noLevySource": "p4-w-az-local"
+        }
+      ]
+    },
+    {
+      "id": "county-013",
+      "residents": 4689558,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-013",
+          "levyKeys": [],
+          "noLevySource": "p4-w-az-local"
+        }
+      ]
+    },
+    {
+      "id": "county-015",
+      "residents": 228102,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-015",
+          "levyKeys": [],
+          "noLevySource": "p4-w-az-local"
+        }
+      ]
+    },
+    {
+      "id": "county-017",
+      "residents": 109946,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-017",
+          "levyKeys": [],
+          "noLevySource": "p4-w-az-local"
+        }
+      ]
+    },
+    {
+      "id": "county-019",
+      "residents": 1074685,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-019",
+          "levyKeys": [],
+          "noLevySource": "p4-w-az-local"
+        }
+      ]
+    },
+    {
+      "id": "county-021",
+      "residents": 539380,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-021",
+          "levyKeys": [],
+          "noLevySource": "p4-w-az-local"
+        }
+      ]
+    },
+    {
+      "id": "county-023",
+      "residents": 50020,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-023",
+          "levyKeys": [],
+          "noLevySource": "p4-w-az-local"
+        }
+      ]
+    },
+    {
+      "id": "county-025",
+      "residents": 252552,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-025",
+          "levyKeys": [],
+          "noLevySource": "p4-w-az-local"
+        }
+      ]
+    },
+    {
+      "id": "county-027",
+      "residents": 224449,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-027",
+          "levyKeys": [],
+          "noLevySource": "p4-w-az-local"
+        }
+      ]
+    }
+  ],
+  "levies": []
+}

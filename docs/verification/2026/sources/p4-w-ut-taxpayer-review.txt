@@ -1,0 +1,79 @@
+Title: 2026 Tax Credit Review
+URL: https://le.utah.gov/interim/2026/pdf/00003360.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 9263a6c02f32698d4ba1cb548c44f18f4ef88c09a88e253892bf2aab5c61fac1
+Publication date modified: 2026-09-15
+PDF pages: 2-4 of 6
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 6 ---
+
+Taxpayer Tax Credit (Utah Code Ann. § 59-10-1018)
+• Credit amount
+6% x (federal standard deduction/Utah itemized deduction + Utah personal exemption)
+Utah personal exemption = $2,167 x qualifying dependents
+• Income phaseout
+• Credit reduced by $.013 for each dollar a claimant’s income exceeds:
+• Single = $18,696
+• Head of household = $28,045
+• Married filing jointly (MFJ) = $37,392
+• Nonrefundable
+• No carry forward
+22026 Tax Credit Review | Legislative Research and General Counsel
+* Amounts for personal exemption and income phaseouts are for tax year 2026; adjusts for inflation. Federal standard deduction = $31,500.
+
+--- PDF page 3 of 6 ---
+
+Example – Effect of Income Phaseout
+State
+Taxable
+Income
+State
+Income Tax
+Liability
+Initial
+Credit1
+Income above
+$37,392
+Remaining
+Credit
+Available
+Liability
+After Credit
+$27,000 $02 $2,150 $0 $2,150 $0
+$60,000 $2,670 $2,150 $22,608 $1,856 $841
+$100,000 $4,450 $2,150 $62,608 $1,336 $3,114
+$150,000 $6,675 $2,150 $112,608 $686 $5,989
+$220,000 $9,790 $2,150 $182,608 $0 $9,790
+32026 Tax Credit Review | Legislative Research and General Counsel
+Assumptions: MFJ, standard deduction, 2 dependents, no other tax credits
+1 [.06 x 31,500] + [.06 x (2,167 x 2)]
+2 Utah Code § 59-10-104.1 provides that there is no liability if AGI is under the federal standard deduction
+As income increases, the amount of available credit decreases
+
+--- PDF page 4 of 6 ---
+
+Example – Effect of Dependents
+Dependents Initial
+Credit*
+State Income
+Tax Liability
+Income
+above
+$37,392
+Remaining
+Credit
+Available
+Liability After
+Credit
+0 $1,890 $4,005 $52,608 $1,206 $2,799
+1 $2,020 $4,005 $52,608 $1,336 $2,669
+2 $2,150 $4,005 $52,608 $1,466 $2,539
+3 $2,280 $4,005 $52,608 $1,596 $2,409
+4 $2,410 $4,005 $52,608 $1,726 $2,279
+5 $2,540 $4,005 $52,608 $1,856 $2,149
+42026 Tax Credit Review | Legislative Research and General Counsel
+Assumptions: MFJ, standard deduction, $90,000 state taxable income, no other tax credits
+* [.06 x 31,500] + [.06 x (2,167 x # of dependents)]
+As the number of dependents increases, the amount of available credit increases

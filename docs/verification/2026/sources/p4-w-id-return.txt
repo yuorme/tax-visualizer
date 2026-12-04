@@ -1,0 +1,779 @@
+Title: Great people Helping you Serving Idaho
+URL: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 952263e92f7c096b10aba50555cc7c166c78efc3b6ce6e5029d4837404553005
+Publication date modified: 2026-03-05
+PDF pages: 8-12,23-25 of 68
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 8 of 68 ---
+
+EIN00046 03-02-2026 Page 6 of 52
+General Information 2025 (continued)
+What to Include and What to Keep
+Include
+Include all schedules and other forms in the
+following order:
+1. W-2s and/or 1099s placed on top of Form 40 or 43
+2. Form 40 or 43
+3. Form 39R or 39NR
+4. Form 75
+5. Form 44
+6. Additional schedules in numerical order
+7. Additional forms in alphabetical order
+8. Form ID K-1
+9. Complete copy of federal return
+Include legible copies of Form W-2s, 1099s, and
+other information forms that show Idaho withholding
+with your return.
+If you’re claiming credit for taxes paid to another
+state, you must include Idaho Form 39R or 39NR
+and a copy of the other state’s income tax return.
+If the credit applies to more than one state, use a
+separate Form 39R or 39NR for each state.
+Keep
+Keep copies of any receipts, tax forms, worksheets,
+and other records to support any income, deduction,
+exemption, and credit you’ve reported.
+Rounding
+Round the amounts on your return to the nearest
+whole dollar. Round down if under 50 cents, round
+up if 50 cents or more.
+Extension of Time to File
+This isn’t an extension of time to pay your
+taxes—it’s an extension to file your return.
+You automatically get an extension of up to six
+months to file your return if you’ve paid at least one
+of these:
+• 100% of what you paid for state income taxes
+the year before
+• 80% of your current year’s tax liability
+You can avoid a penalty for late filing, but we must
+charge interest on the remaining tax until you pay
+it. Complete the worksheet on Form 51 to see if you
+meet the extension requirements.
+To avoid a penalty, pay online at
+tax.idaho.gov/epay or mail your payment with
+Form 51 by April 15, 2026.
+If you qualify for an extension to file your
+Idaho return, send the return and pay in full by
+October 15, 2026.
+Penalties
+Idaho law provides penalties for not filing tax returns
+by the due date, not paying tax due on time, not
+prepaying enough on extension returns, not paying
+when you file on extension returns, and other
+situations. For more information or to calculate a
+penalty, see our Interest and Penalties page at
+tax.idaho.gov/penalties.
+Interest
+We charge interest on the amount of tax due from the
+original due date of the return until paid at the rate of
+6% per year (rate effective for 2026).
+Amended Returns
+Use Form 40 or 43 to amend your return. Check the
+amended return box at the top of the form and enter
+the reason for amending. See Amended Return on
+page 7 or 15 for more information.
+If your taxable income or tax credits change because
+of an audit, you must send written notice including
+an amended return to the Tax Commission within
+120 days of the final determination. Include copies of
+all federal and state schedules that apply to you.
+If you owe additional Idaho tax and don’t send
+written notice within 120 days of the final federal
+determination, we apply a 5% negligence penalty.
+We charge interest on any tax due.
+If the final determination results in an Idaho refund,
+you must file an amended Idaho income tax return
+with the written notice. If the statute of limitations is
+closed, you have one year from the date of the final
+determination to file for the refund.
+Deadlines to Claim a Refund
+To qualify for a refund, you must file a return within
+the later of one of these timeframes:
+• Three years from the original return filing date.
+• Three years from the original return due date
+(not including extensions).
+For amended returns, you must file a claim for refund
+one of these timeframes:
+• Three years from the original return filing date.
+• One year from when the IRS closed its audit (for
+an amended return due to that audit).
+
+--- PDF page 9 of 68 ---
+
+EIN00046 03-02-2026 Page 7 of 52
+Form 40 — Instructions
+Individual Income Tax Return 2025
+Instructions are for lines not fully explained on the
+form. General Information instructions beginning on
+page 2 also apply to this form.
+Food Tax Credit Refund Only
+If you’re not required to file an income tax return but
+are filing Form 40 to receive a Food Tax Credit refund,
+you don’t need to include a copy of a federal return. If
+you or your spouse are over age 65, see Form 24.
+You must complete Form 40 as follows:
+1. Complete the top of the form through line 6.
+2. Write “NRF” (Not Required to File) on line 7.
+3. Skip lines 8 through 11.
+4. Complete line 12a if you (or your spouse) are
+age 65 or older.
+5. Skip lines 12b through 30.
+6. Cross through the $10 on line 31, Permanent
+Building Fund, and write “NRF.”
+7. Skip lines 32 through 42.
+8. Enter your Food Tax Credit amount on line 43
+using the Food Tax Credit worksheet on page
+12.
+9. Complete applicable lines 44 through 57.
+10. Skip lines 58 through 61.
+11. Complete the bottom of Form 40 below line 61.
+Identification Information
+Enter your name and address in the spaces
+provided.
+In the Social Security number (SSN) field, enter your
+SSN. If you don’t have an SSN:
+• Enter your Individual Tax Identification Number
+(ITIN). If you receive an SSN after filing using
+the ITIN, you must provide the SSN to the Tax
+Commission so we can finish processing your
+return.
+• If you’ve applied for an ITIN and haven’t
+received it from the Internal Revenue Service
+(IRS) before you file your Idaho return, enter
+“Form W-7.” Include a copy of your federal
+Form W-7 with this return. When you receive
+your ITIN, you must provide it to the Tax
+Commission so we can finish processing your
+return.
+• If you don’t have or aren’t required to have an
+SSN or ITIN, enter “NRA” (Nonresident Alien).
+Be sure that your return and W-2 forms show the
+correct SSN or ITIN. Errors will delay any refund.
+Amended Return
+You can use this form as an original return or an
+amended return.
+If you’re filing this form as an amended return, check
+the box at the top of the form. Enter the number from
+the following list that best describes your reason for
+amending:
+1. Federal Audit.
+2. Net Operating Loss Carryback – Include Form 56
+or a schedule showing the application of the loss.
+3. Federal Amended – Include a complete copy of
+your amended federal return.
+4. Other – Include an explanation.
+Complete the entire form and schedules using the
+corrected amounts. Don’t include a copy of your original
+return with the amended return.
+Lines 1 through 5 Filing Status
+Check the box for your Idaho filing status. See General
+lnformation on page 2 for more about filing status.
+Line 6 Household
+Line 6a. Yourself. Enter “1” unless someone else
+claims you as a dependent on their return.
+Line 6b. Spouse. Enter “1” if you’re filing a joint return.
+Enter “1” if your spouse died during 2025 and you’re
+filing a joint return.
+Leave the line blank if someone else claims your
+spouse as a dependent on their return.
+Line 6c. Dependents. List your dependents. Include
+their SSN and birthdate. If you have more than four
+dependents, continue on Form 39R, Part F. Enter the
+total number of dependents on the line.
+If you’re the noncustodial parent of a dependent and are
+claiming them on your return, include federal Form 8332
+or a copy of the court order with your return. See
+irs.gov/pub/irs-pdf/f8332.pdf for more information.
+Line 6d. Total Household. Add lines 6a through 6c.
+Line 7 Federal Adjusted Gross Income
+Enter your federal adjusted gross income from
+Form 1040 or 1040-SR, line 11.
+Line 11 Total Adjusted Income
+If your total adjusted income is negative, see
+Form 56 and instructions.
+
+--- PDF page 10 of 68 ---
+
+EIN00046 03-02-2026 Page 8 of 52
+Form 40 — Instructions 2025 (continued)
+Tax Calculation
+Line 12a Age 65 or Older
+The boxes you check here must match your federal
+return.
+• If you’re 65 or older, check the box for “Yourself.”
+• If you’re filing a joint return and your spouse is
+65 or older, check the box for “Spouse.”
+• If your 65th birthday was on January 1, 2026,
+you may consider yourself 65 on December 31,
+2025.
+Line 12b Blind
+The boxes you check here must match your federal
+return.
+• Check the box for “Yourself” if you’re blind.
+• If you’re filing a joint return and your spouse is
+blind, check the box for “Spouse.”
+Line 12c Claimed Dependent
+Check this box if someone else, such as a parent,
+can claim you as a dependent.
+Lines 13 – 16
+Standard Deduction
+Most people can find their standard deduction by
+looking at the instructions to the left of Form 40,
+line 16. Use the Standard Deduction Worksheet
+beginning on this page to calculate your standard
+deduction if either of these is true:
+• You checked any boxes on lines 12a through 12c.
+• Someone can claim you or your spouse, if filing
+jointly, as a dependent.
+You can use either your federal itemized deductions
+or standard deduction, whichever benefits you more.
+You Must Itemize If:
+• Your filing status is married filing separately and
+your spouse itemizes.
+• You had dual status as a nonresident alien for
+part of 2025, and you were a resident alien or
+U.S. citizen during the rest of the year.
+You don’t have to itemize if you file a joint return with
+your spouse who was a U.S. citizen or resident at
+the end of 2025, and you and your spouse agree to
+be taxed on your combined worldwide income.
+Idaho requires you to subtract state income tax, local
+income tax, or general sales tax on federal Schedule
+A from your total itemized amount before you use
+that amount to reduce your income. Because of this
+addback, it might be more beneficial to itemize for
+federal purposes but use the standard deduction for
+Idaho.
+If the IRS considers you or your spouse a nonresident
+alien and you aren’t from India, your standard deduction
+is zero. If you’re nonresident aliens from India, use the
+standard deduction for your filing status.
+If line 15 is more than line 16, use your itemized
+deductions on line 15. If line 16 is more than line 15,
+use your standard deduction on line 16.
+Itemized Deductions
+If you use federal Schedule A to itemize, follow these
+instructions for line 14.
+If federal Schedule A, line 5d, is:
+• $40,000 or less ($20,000 if married filing
+separately), enter the amount from federal
+Schedule A, line 5a.
+• More than $40,000 ($20,000 if married filing
+separately), subtract lines 5b and 5c from line
+5e, and enter the amount here. Enter zero for
+any result less than zero.
+Federal Foreign Tax Credit: If you claim the federal
+foreign tax credit, Idaho allows that amount as a
+deduction. Idaho doesn’t have a credit that matches the
+federal foreign tax credit.
+Add the amount you claimed for the federal foreign tax
+credit to your Idaho itemized deductions.
+Standard Deduction Worksheet
+1. Enter the amount shown below for your
+filing status:
+• Single or married filing separately,
+enter $15,750
+• Married filing jointly or qualifying
+surviving spouse, enter $31,500
+• Head of household, enter $23,625 ...
+2. Can someone else claim you as a
+dependent?
+No. Enter the amount from line 1
+on line 4. Skip line 3.
+Yes. Go to line 3.
+3. Is your earned income* more
+than $900?
+Yes. Add $450 to your earned
+income.
+Enter the total.
+No. Enter $1,350 ...........................
+
+--- PDF page 11 of 68 ---
+
+EIN00046 03-02-2026 Page 9 of 52
+Form 40 — Instructions 2025 (continued)
+4. If someone else can claim you as a
+dependent, enter the smaller of lines 1 or
+3. If born after January 1, 1961, and not
+blind, skip to line 6.
+Otherwise, go to line 5 ..........................
+5. If born before January 2, 1961, or blind,
+multiply the total number of boxes
+checked on Form 40, lines 12a and 12b,
+by $1,600 ($2,000 if single or head of
+household) ............................................
+6. Add lines 4 and 5. Enter the total here
+and on Form 40, line 16 .........................
+*Earned income includes wages, salaries, tips,
+professional fees, and other compensation received
+for personal services you performed. It also includes
+any amount received as a scholarship that you
+must include in your income. See Gross Income in
+General Information.
+Line 18 Qualified Business Income and
+Federal Schedule 1-A Deductions
+Add lines 13a and 13b from federal Form 1040 or
+1040-SR and enter the total on this line.
+Line 20 Tax
+Enter the Idaho income tax due on this line.
+If you don’t meet the filing requirements (see page 2)
+and are filing only to receive a refund of withheld
+taxes, write “NRF” (Not Required to File) on this line.
+Otherwise, complete the worksheet below to calculate
+the Idaho tax due.
+Worksheet
+1. Enter the amount of Idaho taxable
+income from Form 40, line 19 ..............
+2. Enter the amount shown below for your
+filing status:
+• Single or married filing separately,
+enter $4,811
+• Married filing jointly, head of
+household, or qualifying surviving
+spouse, enter $9,622 .......................
+3. Subtract line 2 from line 1. Enter the
+subtotal .....................................................
+4. Multiply subtotal by 5.3% .....................
+5. Idaho tax. Enter the total here and on
+Form 40, line 20.
+If zero or less, enter zero .........................
+Credits
+Line 21 Income Tax Paid to Other States
+When both Idaho and another state tax the same
+income, you might qualify for a credit for tax paid to
+the other state. Use Form 39R to calculate the credit.
+You must include a copy of the other state’s income
+tax return and Form 39R. If the credit applies to more
+than one state, use a separate Form 39R for each
+state. See instructions, page 37.
+You might qualify for a credit for tax that a pass-
+through entity (PTE) paid to another state on
+your behalf. The PTE should report that payment
+information to you.
+Examples of income that both Idaho and another
+state might tax include:
+• Wages earned in another state that has an
+income tax, such as Oregon or Utah, while
+you’re living in Idaho.
+• Income from a business or profession earned in
+another state that has an income tax while you’re
+a resident of Idaho.
+Line 22 Total Credits for Charitable Contributions
+and Live Organ Donations
+You might qualify for a credit if you made a donation to
+one or more of these:
+• Qualified Idaho educational entity
+• Center for independent living
+• Youth or rehabilitation facility or its foundation
+• Nonprofit substance abuse center that the Idaho
+Department of Health and Welfare licenses
+You might also qualify for a credit if you donated a live
+organ that’s transplanted into another individual.
+Complete Form 39R, Part D and see page 37 for
+specific instructions. Enter the total allowed credit from
+Form 39R, Part D, line 4. Include Form 39R with your
+return.
+Line 24 Idaho Child Tax Credit Worksheet
+To qualify for the Idaho Child Tax Credit, the child must
+be both of these:
+• Your qualifying child.
+• Age 16 or under as of December 31, 2025.
+You can’t claim the credit if you don’t have a qualifying
+child.
+For divorced parents or parents who don’t live together,
+only one parent can claim the qualifying child. Typically,
+the custodial parent claims the qualifying child.
+The noncustodial parent can claim the child if either of
+these is true:
+
+--- PDF page 12 of 68 ---
+
+EIN00046 03-02-2026 Page 10 of 52
+Form 40 — Instructions 2025 (continued)
+• A court has awarded the right to claim the child for
+tax purposes to the noncustodial parent.
+• The custodial parent signs a written declaration
+that the noncustodial parent can claim the child for
+the child tax credit.
+The noncustodial parent must include a copy of the
+court order or the written declaration with their income
+tax return.
+Note: This credit is limited to your tax liability after any
+credit for tax paid to other states and credits from Forms
+39R and 44.
+Child Tax Credit Worksheet
+1. Enter the number of your qualifying
+children* ..............................................
+2. Multiply line 1 by $205 .........................
+3. Enter the amount from Form 40, line 20
+4. Enter the amount from Form 40, line 21
+5. Enter the amount from Form 40, line 22
+6. Enter the amount from Form 40, line 23
+7. Subtract lines 4 through 6 from line 3. If
+less than zero, enter zero .................
+8. Enter the lesser of lines 2 or 7 here
+and on Form 40, line 24 ......................
+*See federal Form 1040 instructions for more
+information on qualifying children.
+Other Taxes
+Line 27 Fuels Tax Due
+You owe fuel tax if you did both of these:
+• Don’t pay fuels tax on gasoline, aircraft fuel, or
+special fuels (diesel, propane, or natural gas)
+you buy.
+• Later use this fuel in licensed vehicles or
+aircraft.
+Add the amounts on Form 75, Section IV, lines 3
+and 4, and enter the total. Include Form 75.
+Line 28 Sales/Use Tax Due
+You owe use tax if you did either of these during the
+year:
+• Bought items without paying Idaho sales tax.
+• Bought items from an out-of-state seller (including
+internet, catalog, radio, and TV purchases) and
+the seller didn’t collect sales tax.
+Multiply the total amount of purchases by 6% (.06).
+• If you don’t have an Idaho seller’s permit: Add
+this use tax to any use tax you calculated on
+Form 75. Enter the total on this line.
+• If you have an Idaho seller’s permit: Don’t report
+the use tax you owe on this line. Report it on
+your sales and use tax return, along with the
+other sales and use taxes you owe.
+Line 29 Total Tax from Recapture of Income Tax
+Credits
+If you’ve claimed Idaho tax credits that no longer
+qualify, enter the amount from Form 44, Part II, line
+6 (total tax from recapture of income tax credits).
+Include Form 44.
+Line 30 Tax from Recapture of Qualified Investment
+Exemption (QIE)
+If you’ve claimed Idaho exemption of property taxes
+from property that no longer qualifies, you must
+calculate the recapture of the QIE. Include Form 49ER.
+Line 31 Permanent Building Fund (PBF) Tax
+You must pay the $10 PBF tax if Idaho requires you to
+file an Idaho income tax return. See Who Must File on
+page 2.
+You don’t have to pay the $10 PBF tax if any of these
+were true:
+• Your gross income was less than the amount
+specified for your filing status. Draw a line through
+the $10 and enter “NRF” (Not Required to File).
+• You were receiving Idaho public assistance
+payments at the end of the tax year. Check the box
+on this line and draw a line through the $10. Food
+stamps and WIC payments don’t qualify as Idaho
+public assistance.
+• You (or your spouse) are legally blind at the end of
+the tax year. Draw a line through the $10.
+Donations
+The donations on lines 33 through 40 are voluntary and
+will either reduce your refund or increase your tax due.
+Once you make the donation, you can’t change it.
+You might be able to include these donations as
+charitable deductions if you itemize on your 2026
+income tax return. Contact the agencies listed below if
+you have questions about your donations.
+If you’re filing an amended return, your donations can’t
+be less than the amounts on the original return.
+If you make a donation and owe tax, you must pay
+the tax at the time of filing.
+Line 33 Idaho Nongame Wildlife Fund
+Contributions are used to ensure the conservation
+and management of nongame wildlife, rare plants,
+and their habitats in Idaho; to promote greater
+
+--- PDF page 23 of 68 ---
+
+EIN00046 03-02-2026 Page 21 of 52
+Form 43 — Instructions 2025 (continued)
+Credits
+Line 43 Income Tax Paid to Other States
+Nonresidents don’t qualify for this credit.
+Part-year resident: When both Idaho and another
+state tax the same income while you’re an Idaho
+resident, you might qualify for a credit for tax paid to
+the other state. Use Form 39NR, Part C, to calculate
+the credit. You must include a copy of the other
+state’s income tax return and Form 39NR. If the
+credit applies to more than one state, use a separate
+Form 39NR for each state.
+Certain part-year residents might qualify for a credit
+for tax that a pass-through entity paid to another state
+on their behalf. The entity should report that payment
+information to you.
+Idaho resident on active military duty: Use
+Form 39NR, Part D to calculate the credit.
+Line 44 Total Credits for Charitable Contributions
+and Live Organ Donations
+You might qualify for a credit if you made a donation to
+one or more of these:
+• Qualified Idaho educational entity.
+• Center for independent living.
+• Youth or rehabilitation facility or its foundation.
+• Nonprofit substance abuse center that the Idaho
+Department of Health and Welfare licenses.
+You might also qualify for a credit if you donated a live
+organ that’s transplanted into another individual.
+Complete Form 39NR, Part E and see page 51 for
+specific instructions. Enter the total allowed credit
+from Form 39NR, Part E, line 4. Include Form 39NR
+with your return.
+Line 46 Idaho Child Tax Credit
+Nonresidents don’t qualify for this credit.
+To qualify for the Idaho Child Tax Credit, the child must
+be both of these:
+• Your qualifying child.
+• Age 16 or under as of December 31, 2025.
+You can’t claim the credit if you don’t have a qualifying
+child.
+For divorced parents or parents who don’t live together,
+the custodial parent claims the qualifying child.
+The noncustodial parent can claim the child if one of
+these is true:
+• A court has awarded the right to claim the child for
+tax purposes to the noncustodial parent.
+• The custodial parent signs a written declaration
+that the noncustodial parent can claim the child for
+the child tax credit.
+The noncustodial parent must include a copy of the
+court order or the written declaration with their income
+tax return.
+Idaho part-year residents qualify for the Idaho child
+tax credit for the part of the year they were an Idaho
+resident. Calculate the prorated credit using the
+following worksheet.
+Note: This credit is limited to your tax liability after any
+credit for tax paid to other states, Food Tax Credit, and
+credits from Forms 39NR and 44. See Line 63 Food
+Tax Credit for more limitations to part-year resident
+Food Tax Credit.
+Worksheet
+1. Enter the business information in the table below using information from your K-1s and federal Form 8995. Then add your totals
+for Column (c) and for column (e).
+(a)
+Business name
+(b)
+Taxpayer
+identification number
+(c)
+Total qualified business
+income or (loss)
+(d)
+Idaho apportionment
+factor
+(e)
+Idaho source qualified
+business income or (loss)
+(Multiply Column c by
+Column d)
+Total: Total:
+2. Divide the total of Column (e) by the total of Column (c) for your Idaho percentage of qualified
+business income. It can’t exceed 100% ........................................................................................... 2
+3. Enter the qualified business income deduction you claimed on your federal return ........................ 3
+4. Multiply line 2 by line 3 to calculate your Idaho Qualified business income deduction. Enter on
+Idaho Worksheet 1-A part V, line 2 or Form 43, line 40 .................................................................... 4
+
+--- PDF page 24 of 68 ---
+
+EIN00046 03-02-2026 Page 22 of 52
+Form 43 — Instructions 2025 (continued)
+Worksheet
+1. Enter the number of months you lived in
+Idaho (more than 15 days is treated as a
+full month) ..................................................
+2. Multiply line 1 by $17.08 ............................
+3. Multiply line 2 by the number of your
+qualifying children* ....................................
+4. Enter the amount from Form 43, line 42 ...
+5. Enter the amount from Form 43, line 43 ...
+6. Part-year residents: Enter the amount from
+Form 43, line 63. (See line 63 instructions
+for calculating the Food Tax Credit.) ..........
+7. Enter the amount from Form 43, line 44 ...
+8. Enter the amount from Form 43, line 45 ...
+9. Subtract lines 5 through 8 from line 4. If
+less than zero, enter zero ..........................
+10. Enter the lesser of lines 3 or 9 here and on
+Form 43, line 46 ........................................
+*See federal Form 1040 instructions for more about
+qualifying children.
+Other Taxes
+Line 48 Fuels Tax Due
+You owe fuels tax if you did both of these:
+• Don’t pay fuels tax on gasoline, aircraft fuel, or
+special fuels (diesel, propane, or natural gas)
+you buy.
+• Later use this fuel in licensed vehicles or
+aircraft.
+Add the amounts on Form 75, Section IV, lines 3 and
+4, and enter the total. Include Form 75.
+Line 49 Sales/Use Tax Due
+You owe use tax if you did either of these during the
+year:
+• Bought items without paying Idaho sales tax.
+• Bought items from an out-of-state seller (including
+internet, catalog, radio, and TV purchases) and
+the seller didn’t collect sales tax.
+Multiply the total amount of purchases by 6% (.06).
+• If you don’t have an Idaho seller’s permit: Add
+this use tax to any use tax you calculated on
+Form 75. Enter the total on this line.
+• If you have an Idaho seller’s permit: Don’t report
+the use tax you owe on this line. Report it on your
+sales and use tax return, along with the other sales
+and use taxes you owe.
+Line 50 Total Tax from Recapture of Income Tax
+Credits
+If you’ve claimed Idaho tax credits that no longer
+qualify, enter the amount from Form 44, Part II, line
+6 (total tax from recapture of income tax credits).
+Include Form 44.
+Line 51 Tax from Recapture of Qualified Investment
+Exemption (QIE)
+If you’ve claimed Idaho exemption of property taxes
+from property that no longer qualifies, you must
+compute the recapture of the QIE. Include Form 49ER.
+Line 52 Permanent Building Fund (PBF) Tax
+You must pay the $10 PBF tax if Idaho requires you to
+file an Idaho income tax return. See Who Must File on
+page 2.
+You don’t have to pay the $10 PBF tax if:
+• Your gross income was less than the amount
+specified for your filing status. Draw a line
+through the $10 and enter “NRF” (Not Required
+to File).
+• You were receiving Idaho public assistance
+payments at the end of the tax year. Check the
+box on this line and draw a line through the $10.
+Food stamps and WIC payments don’t qualify as
+Idaho public assistance.
+• You (or your spouse) were legally blind at the end
+of the tax year. Draw a line through the $10.
+Donations
+The donations on lines 54 through 61 are voluntary
+and will either reduce your refund or increase your tax
+due. Once you make the donation, you can’t change
+it.
+You might be able to include these donations as
+charitable deductions if you itemize on your 2026
+income tax return. If you have questions about your
+donations, contact the agencies listed.
+If you’re filing an amended return, your donations can’t
+be less than the amounts on the original return.
+If you make a donation and owe tax, you must pay the
+tax at the time of filing.
+Line 54 Idaho Nongame Wildlife Fund
+Contributions are used to ensure the conservation
+and management of nongame wildlife, rare plants,
+and their habitats in Idaho; to promote greater
+awareness of and appreciation for species that
+aren’t hunted, fished, or trapped; and to increase
+opportunities to view and enjoy “watchable” wildlife.
+For more information visit the Department of Fish and
+
+--- PDF page 25 of 68 ---
+
+EIN00046 03-02-2026 Page 23 of 52
+Form 43 — Instructions 2025 (continued)
+Game website at idfg.idaho.gov/wildlife/funding or
+call (208) 334-2920.
+Line 55 Idaho Children’s Trust Fund/Prevent Child
+Abuse Idaho
+Contributions are used to protect our children,
+Idaho’s single greatest resource. The Children’s
+Trust supports work in communities throughout Idaho
+to prevent child abuse and neglect before it ever
+occurs. For more information visit the Idaho Children’s
+Trust Fund/Prevent Child Abuse Idaho website at
+idahochildrenstrustfund.org or call (208) 386-9317.
+Line 56 Special Olympics Idaho
+Contributions provide support for year-round sports
+training and competition for children and adults
+with developmental disabilities in Idaho. For more
+information visit the Special Olympics Idaho website at
+specialolympicsidaho.org or call (208) 323-0482.
+Line 57 Idaho Guard and Reserve Family Support
+Fund
+Contributions are used to assist military reservists and
+their families to promote the overall readiness for them
+to support our state and federal missions. For more
+information visit the Idaho Guard and Reserve Family
+Support Fund, Inc. website at imd.idaho.gov/igr-
+family-support or call (208) 801-4225.
+Line 58 American Red Cross of Idaho Fund
+Contributions prevent and alleviate human
+suffering in the face of emergencies. For more
+information visit the American Red Cross website at
+redcross.org/local/idaho or call (800) 733-2767.
+Line 59 Veterans Support Fund
+Contributions fund programs that support Idaho
+veterans. For more information visit the Idaho Division
+of Veterans Services website at veterans.idaho.gov/
+publications/idaho-veterans-support-fund or call
+(208) 780-1300.
+Line 60 Idaho Food Bank Fund
+Contributions assist Idaho hunger relief organizations in
+meeting the demand for emergency food for hungry
+Idaho families, children, and senior citizens. For more
+information visit the Idaho Food Bank Fund website at
+idahofoodbankfund.org or call (208) 336-9643.
+Line 61 Opportunity Scholarship Program
+Contributions help provide need-based scholarship
+funds to Idaho high school graduates who attend
+approved higher education institutions within Idaho.
+For more information visit the Idaho Opportunity
+Scholarship Program website at boardofed.idaho.gov/
+scholarships/Idaho-opportunity-scholarship.
+Payments and Other Credits
+Line 63 Food Tax Credit
+Nonresidents don’t qualify for this credit.
+You can’t claim this credit if someone else, such as a
+parent, can claim you as a dependent.
+If you’re a part-year resident, you’re eligible for a
+prorated credit based on the number of months you
+were domiciled in Idaho during the tax year. For this
+purpose, more than 15 days of a month is treated as
+a full month.
+The credit allowed for part-year residents can’t be
+more than the amount on line 42 minus line 43. Food
+Tax Credit isn’t refunded to part-year residents.
+The credit is either $155 each (prorated for the
+number of months based on residency) for you, your
+spouse, and your qualifying dependents or the actual
+amount of sales tax paid for food during the year (up
+to $250 each). To claim actual costs, include scanned
+copies of receipts with qualifying food purchases that
+occurred in Idaho with your return.
+Examples of foods that don’t qualify for the credit
+include:
+• Candy.
+• Soda.
+• Restaurant sales of food.
+• Food sold in a heated state or heated by a retail
+seller.
+• Food ingredients mixed or combined by a retail
+seller for a single sale.
+• Food sold with an eating utensil provided by a
+retail seller, such as a plate, knife, fork, spoon,
+glass, cup, napkin, or straw.
+An individual doesn’t qualify for the credit for any month
+or part of a month for which that person:
+• Received assistance from the federal food stamp
+program,
+• Was incarcerated, or
+• Lived illegally in the United States
+Members of the Armed Forces
+You can take the Food Tax Credit if you’re a member of
+the U.S. Armed Forces and you’re domiciled in Idaho.
+You can’t take the credit if you live in Idaho but you’re a
+nonresident under the Servicemembers Civil Relief Act.
+A spouse or dependent of a nonresident military person
+stationed in Idaho can be an Idaho resident or part-year
+resident. The domicile of a dependent child is the same
+as that of the nonmilitary spouse.
