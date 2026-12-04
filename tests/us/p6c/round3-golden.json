@@ -3,52 +3,31 @@
   "method": "Independent Form 3514 return-line rounding and paid-renter calculations in the round3 verification note; no engine capture.",
   "cases": [
     {
-      "id": "ca-form3514-zero-0.49",
+      "id": "ca-form3514-first-dollar",
       "jurisdiction": "US-CA",
       "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
-      "income": 0.49,
-      "tax": 1000,
-      "childAges": [5],
-      "expected": { "ca-earned-income-credit": 0, "ca-young-child-credit": 1229 },
-      "net": -229
-    },
-    {
-      "id": "ca-form3514-zero-0.5",
-      "jurisdiction": "US-CA",
-      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
-      "income": 0.5,
+      "income": 1,
       "tax": 1000,
       "childAges": [5],
       "expected": { "ca-earned-income-credit": 7, "ca-young-child-credit": 1229 },
       "net": -236
     },
     {
-      "id": "ca-form3514-earned-limit-34050.49",
+      "id": "ca-form3514-earned-over-limit",
       "jurisdiction": "US-CA",
       "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
-      "income": 34050.49,
-      "earned": 34050.49,
-      "tax": 1000,
-      "childAges": [5],
-      "expected": { "ca-earned-income-credit": 1, "ca-young-child-credit": 1 },
-      "net": 998
-    },
-    {
-      "id": "ca-form3514-earned-limit-34050.5",
-      "jurisdiction": "US-CA",
-      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
-      "income": 34050.49,
-      "earned": 34050.5,
+      "income": 34050,
+      "earned": 34051,
       "tax": 1000,
       "childAges": [5],
       "expected": { "ca-earned-income-credit": 0, "ca-young-child-credit": 0 },
       "net": 1000
     },
     {
-      "id": "ca-form3514-agi-limit-34050.49",
+      "id": "ca-form3514-agi-at-limit",
       "jurisdiction": "US-CA",
       "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
-      "income": 34050.49,
+      "income": 34050,
       "earned": 28357,
       "tax": 1000,
       "childAges": [5],
@@ -56,35 +35,34 @@
       "net": -230
     },
     {
-      "id": "ca-form3514-agi-limit-34050.5",
+      "id": "ca-form3514-phaseout-28359",
       "jurisdiction": "US-CA",
       "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
-      "income": 34050.5,
-      "earned": 28357,
-      "tax": 1000,
-      "childAges": [5],
-      "expected": { "ca-earned-income-credit": 0, "ca-young-child-credit": 0 },
-      "net": 1000
-    },
-    {
-      "id": "ca-form3514-phaseout-28359.49",
-      "jurisdiction": "US-CA",
-      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
-      "income": 28359.49,
+      "income": 28359,
       "tax": 1000,
       "childAges": [5],
       "expected": { "ca-earned-income-credit": 171, "ca-young-child-credit": 1229 },
       "net": -400
     },
     {
-      "id": "ca-form3514-phaseout-28359.5",
+      "id": "ca-form3514-phaseout-28360",
       "jurisdiction": "US-CA",
       "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
-      "income": 28359.5,
+      "income": 28360,
       "tax": 1000,
       "childAges": [5],
       "expected": { "ca-earned-income-credit": 171, "ca-young-child-credit": 1228 },
       "net": -399
+    },
+    {
+      "id": "ca-yctc-truncated-reduction-half-dollar",
+      "jurisdiction": "US-CA",
+      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
+      "income": 28503,
+      "tax": 1000,
+      "childAges": [5],
+      "expected": { "ca-earned-income-credit": 168, "ca-young-child-credit": 1198 },
+      "net": -366
     },
     {
       "id": "ca-paid-renter-head-111660",

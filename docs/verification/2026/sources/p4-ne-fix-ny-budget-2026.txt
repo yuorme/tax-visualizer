@@ -1,0 +1,434 @@
+Title: AB
+URL: https://www.assembly.state.ny.us/2026budget/2026_bills/enacted/A10009c.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 9cfffef3c714be23dbbc7c44e0e30c1be74c4afd0a4d4fe96c3dd736a95b3b7d
+Publication date modified: 2026-05-27
+PDF pages: 5-11 of 117
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 117 ---
+
+AB
+S. 9009--C 5 A. 10009--C
+1 division of the budget, the speaker of the assembly and the temporary
+2 president of the senate.
+3 § 2. Section 606 of the tax law is amended by adding a new subsection
+4 (c-2) to read as follows:
+5 (c-2) New York state child and dependent care credit. (1) For taxable______________________________________________________________________
+6 years beginning on or after January first, two thousand twenty-six, an________________________________________________________________________
+7 eligible taxpayer shall be allowed a credit as provided herein to enable________________________________________________________________________
+8 the eligible taxpayer to be gainfully employed or a full-time student at________________________________________________________________________
+9 an educational institution for any period of the taxable year. If the________________________________________________________________________
+10 amount of the credit allowed under this subsection for any taxable year________________________________________________________________________
+11 shall exceed the eligible taxpayer's tax for such year, the excess shall________________________________________________________________________
+12 be treated as an overpayment of tax to be credited or refunded in________________________________________________________________________
+13 accordance with the provisions of six hundred eighty-six of this arti-________________________________________________________________________
+14 cle, provided, however, that no interest shall be paid thereon._______________________________________________________________
+15 (2) For the purposes of this subsection:________________________________________
+16 (A) "Eligible taxpayer" shall mean a resident individual as defined in______________________________________________________________________
+17 paragraph one of subsection (b) of section six hundred five of this________________________________________________________________________
+18 article who, during the taxable year: (i) is not a dependent of another________________________________________________________________________
+19 taxpayer pursuant to section one hundred fifty-two of the internal________________________________________________________________________
+20 revenue code; and (ii) is not a resident married individual filing a________________________________________________________________________
+21 separate return unless such individual meets the conditions in paragraph________________________________________________________________________
+22 four of subdivision (e) of section twenty-one of the internal revenue________________________________________________________________________
+23 code. Provided, however, where married individuals file a joint federal________________________________________________________________________
+24 return, but are required to determine their New York taxes separately________________________________________________________________________
+25 pursuant to subsection (b) of section six hundred fifty-one of this________________________________________________________________________
+26 article, the credit allowed pursuant to this subsection may only be________________________________________________________________________
+27 applied against the tax imposed on the spouse with the lower New York________________________________________________________________________
+28 adjusted gross income.______________________
+29 (B) "Qualifying individual" shall mean an individual who: (i) is under______________________________________________________________________
+30 the age of thirteen at the close of the taxable year or is physically or________________________________________________________________________
+31 mentally incapable of caring for themselves during the taxable year;________________________________________________________________________
+32 (ii) resides with the eligible taxpayer for more than one-half of the________________________________________________________________________
+33 taxable year; and (iii) is claimed as a dependent pursuant to section________________________________________________________________________
+34 one hundred fifty-two of the internal revenue code, or could otherwise________________________________________________________________________
+35 be claimed as a dependent. Provided, a qualifying individual shall also________________________________________________________________________
+36 include an individual where a noncustodial parent claims such individual________________________________________________________________________
+37 under subsection (e) of section one hundred fifty-two of the internal________________________________________________________________________
+38 revenue code or the individual is the eligible taxpayer's spouse who is________________________________________________________________________
+39 physically or mentally incapable of caring for themselves during the________________________________________________________________________
+40 taxable year and resides with the eligible taxpayer for more than one-________________________________________________________________________
+41 half of the taxable year._________________________
+42 (C) "Earned income" shall mean the wages, salaries, tips and other______________________________________________________________________
+43 employee compensation, and those items of gross income which are inclu-________________________________________________________________________
+44 dible in the computation of net earnings from self-employment.______________________________________________________________
+45 (D) (i) "Qualifying expenses" shall mean the sum of the amount______________________________________________________________________
+46 incurred and paid in the taxable year directly by an eligible taxpayer________________________________________________________________________
+47 for: a. services provided in and about the eligible taxpayer's resi-________________________________________________________________________
+48 dence to provide care for any qualifying individual, including such________________________________________________________________________
+49 expenses for the room and board of any such caregiver; and b. non-over-________________________________________________________________________
+50 night services provided outside of the eligible taxpayer's residence to________________________________________________________________________
+51 provide care for any qualifying individual; provided, however, that________________________________________________________________________
+52 amounts incurred or paid for which the primary purpose is educational________________________________________________________________________
+53 shall not be included.______________________
+54 (ii) Provided, however, "qualifying expenses" shall not include: a.______________________________________________________________________
+55 any amounts paid whereby the taxpayer receives reimbursement or are paid________________________________________________________________________
+56 from funds provided by a government entity, dependent care account, or________________________________________________________________________
+
+--- PDF page 6 of 117 ---
+
+AB
+S. 9009--C 6 A. 10009--C
+1 other third party; b. any amounts paid to a dependent of the taxpayer________________________________________________________________________
+2 for which the taxpayer or the taxpayer's spouse is entitled to a________________________________________________________________________
+3 deduction for the taxable year under subsection (c) of section one________________________________________________________________________
+4 hundred fifty-one of the internal revenue code; or c. any amounts paid________________________________________________________________________
+5 to a child of the taxpayer as defined in paragraph one of subsection (f)________________________________________________________________________
+6 of section one hundred fifty-two of the internal revenue code who has________________________________________________________________________
+7 not attained the age of nineteen at the close of the taxable year.__________________________________________________________________
+8 (iii) For the purposes of the credit provided pursuant to this______________________________________________________________________
+9 subsection, an eligible taxpayer's qualifying expenses shall not exceed:________________________________________________________________________
+10 a. three thousand dollars, in the case of an eligible taxpayer with______________________________________________________________________
+11 one qualifying individual;__________________________
+12 b. six thousand dollars, in the case of an eligible taxpayer with two______________________________________________________________________
+13 qualifying individuals;_______________________
+14 c. seven thousand five hundred dollars, in the case of an eligible______________________________________________________________________
+15 taxpayer with three qualifying individuals;___________________________________________
+16 d. eight thousand five hundred dollars, in the case of an eligible______________________________________________________________________
+17 taxpayer with four qualifying individuals; and______________________________________________
+18 e. nine thousand dollars, in the case of an eligible taxpayer with______________________________________________________________________
+19 five or more qualifying individuals.____________________________________
+20 Provided, further, that an eligible taxpayer's qualifying expenses______________________________________________________________________
+21 shall not exceed such eligible taxpayer's earned income as defined in________________________________________________________________________
+22 subparagraph (C) of this paragraph, or in the case of a married eligible________________________________________________________________________
+23 taxpayer filing a joint return, the lesser of the earned income of each________________________________________________________________________
+24 spouse determined separately._____________________________
+25 (E) "Applicable percentage" shall mean: (i) fifty-five percent in the______________________________________________________________________
+26 case of an eligible taxpayer with a New York adjusted gross income________________________________________________________________________
+27 determined pursuant to section six hundred twelve of this article of________________________________________________________________________
+28 fifteen thousand dollars or less; or (ii) fifty-five percent reduced by________________________________________________________________________
+29 twenty-five hundred thousandths of a percentage point for each dollar of________________________________________________________________________
+30 an eligible taxpayer's New York adjusted gross income determined pursu-________________________________________________________________________
+31 ant to section six hundred twelve of this article in excess of fifteen________________________________________________________________________
+32 thousand dollars. Provided, however, that the applicable percentage for________________________________________________________________________
+33 an eligible taxpayer shall not be reduced below four percent._____________________________________________________________
+34 (3) The amount of the credit allowed to an eligible taxpayer under______________________________________________________________________
+35 this subsection shall be the product of the eligible taxpayer's qualify-________________________________________________________________________
+36 ing expenses determined pursuant to subparagraph (D) of paragraph two of________________________________________________________________________
+37 this subsection and the applicable percentage determined pursuant to________________________________________________________________________
+38 subparagraph (E) of paragraph two of this subsection. Provided, however,________________________________________________________________________
+39 the credit allowed under this subsection shall be reduced by twenty________________________________________________________________________
+40 dollars for each one thousand dollars by which the eligible taxpayer's________________________________________________________________________
+41 New York adjusted gross income determined pursuant to section six________________________________________________________________________
+42 hundred twelve of this article exceeds seven hundred fifty thousand________________________________________________________________________
+43 dollars.________
+44 (4) To be eligible for the credit provided by this subsection, an______________________________________________________________________
+45 eligible taxpayer shall provide the following information to the satis-________________________________________________________________________
+46 faction of the commissioner: (i) the amount of qualifying expenses; (ii)________________________________________________________________________
+47 identifying information related to the care provider; (iii) identifying________________________________________________________________________
+48 information related to the qualifying individual for whom the expenses________________________________________________________________________
+49 were incurred; and (iv) any other information as required.__________________________________________________________
+50 (5) Any references to the internal revenue code in this subsection______________________________________________________________________
+51 shall be to the internal revenue code as it existed prior to January________________________________________________________________________
+52 first, two thousand twenty-five.________________________________
+53 § 3. Paragraph 3 of subsection (e) of section 697 of the tax law, as
+54 amended by chapter 284 of the laws of 2016, is amended to read as
+55 follows:
+
+--- PDF page 7 of 117 ---
+
+AB
+S. 9009--C 7 A. 10009--C
+1 (3) Nothing herein shall be construed to prohibit the department, its
+2 officers or employees from furnishing information to the office of
+3 temporary and disability assistance relating to the payment of the cred-
+4 it for certain household and dependent care services necessary for gain-
+5 ful employment under subsection (c) of section six hundred six of this
+6 article, the New York state child and dependent care credit under_________________________________________________________________
+7 subsection (c-2) of section six hundred six of this article, and the________________________________________________________________
+8 earned income credit under subsection (d) of section six hundred six of
+9 this article and the enhanced earned income credit under subsection
+10 (d-1) of section six hundred six of this article, or pursuant to a local
+11 law enacted by a city having a population of one million or more pursu-
+12 ant to subsection (f) of section thirteen hundred ten of this chapter,
+13 only to the extent necessary to calculate qualified state expenditures
+14 under paragraph seven of subdivision (a) of section four hundred nine of
+15 the federal social security act or to document the proper expenditure of
+16 federal temporary assistance for needy families funds under section four
+17 hundred three of such act. The office of temporary and disability
+18 assistance may redisclose such information to the United States depart-
+19 ment of health and human services only to the extent necessary to calcu-
+20 late such qualified state expenditures or to document the proper expend-
+21 iture of such federal temporary assistance for needy families funds.
+22 Nothing herein shall be construed to prohibit the delivery by the
+23 commissioner to a commissioner of jurors, appointed pursuant to section
+24 five hundred four of the judiciary law, or, in counties within cities
+25 having a population of one million or more, to the county clerk of such
+26 county, or to the clerk of the court or jury administrator of a United
+27 States district court appointed pursuant to title twenty-eight of the
+28 United States Code, section 1836(b)(2), of a mailing list of individuals
+29 to whom income tax forms are mailed by the commissioner for the sole
+30 purpose of compiling a list of prospective jurors as provided in article
+31 sixteen of the judiciary law or title twenty-eight of the United States
+32 Code. Provided, however, such delivery shall only be made pursuant to an
+33 order of the chief administrator of the courts, appointed pursuant to
+34 section two hundred ten of the judiciary law or an order of a chief
+35 judge of any United States district court in New York State. No such
+36 order may be issued unless such chief administrator or chief judge of
+37 such United States district court is satisfied that such mailing list is
+38 needed to compile a proper list of prospective jurors for the county or
+39 such United States district court for which such order is sought and
+40 that, in view of the responsibilities imposed by the various laws of the
+41 state on the department, it is reasonable to require the commissioner to
+42 furnish such list. Such order shall provide that such list shall be used
+43 for the sole purpose of compiling a list of prospective jurors and that
+44 such commissioner of jurors, or such county clerk, or clerk of the court
+45 or jury administrator of such United States district court shall take
+46 all necessary steps to insure that the list is kept confidential and
+47 that there is no unauthorized use or disclosure of such list. Further-
+48 more, nothing herein shall be construed to prohibit the delivery to a
+49 taxpayer or [his or her] their duly authorized representative of a_____
+50 certified copy of any return or report filed in connection with [his or
+51 her] their tax or to prohibit the publication of statistics so classi-_____
+52 fied as to prevent the identification of particular reports or returns
+53 and the items thereof, or the inspection by the attorney general or
+54 other legal representatives of the state of the report or return of any
+55 taxpayer or of any employer filed under section one hundred
+56 seventy-one-h of this chapter, where such taxpayer or employer shall
+
+--- PDF page 8 of 117 ---
+
+AB
+S. 9009--C 8 A. 10009--C
+1 bring action to set aside or review the tax based thereon, or against
+2 whom an action or proceeding under this chapter or under this chapter
+3 and article eighteen of the labor law has been recommended by the
+4 commissioner, the commissioner of labor with respect to unemployment
+5 insurance matters, or the attorney general or has been instituted, or
+6 the inspection of the reports or returns required under this article by
+7 the comptroller or duly designated officer or employee of the state
+8 department of audit and control, for purposes of the audit of a refund
+9 of any tax paid by a taxpayer under this article, or the furnishing to
+10 the state department of labor of unemployment insurance information
+11 obtained or derived from quarterly combined withholding, wage reporting
+12 and unemployment insurance returns required to be filed by employers
+13 pursuant to paragraph four of subsection (a) of section six hundred
+14 seventy-four of this article, for purposes of administration of such
+15 department's unemployment insurance program, employment services
+16 program, federal and state employment and training programs, employment
+17 statistics and labor market information programs, worker protection
+18 programs, federal programs for which the department has administrative
+19 responsibility or for other purposes deemed appropriate by the commis-
+20 sioner of labor consistent with the provisions of the labor law, and
+21 redisclosure of such information in accordance with the provisions of
+22 sections five hundred thirty-six and five hundred thirty-seven of the
+23 labor law or any other applicable law, or the furnishing to the state
+24 office of temporary and disability assistance of information obtained or
+25 derived from New York state personal income tax returns as described in
+26 paragraph (b) of subdivision two of section one hundred seventy-one-g of
+27 this chapter for the purpose of reviewing support orders enforced pursu-
+28 ant to title six-A of article three of the social services law to aid in
+29 the determination of whether such orders should be adjusted, or the
+30 furnishing of information obtained from the reports required to be
+31 submitted by employers regarding newly hired or re-hired employees
+32 pursuant to section one hundred seventy-one-h of this chapter to the
+33 state office of temporary and disability assistance, the state depart-
+34 ment of health, the state department of labor and the workers' compen-
+35 sation board for purposes of administration of the child support
+36 enforcement program, verification of individuals' eligibility for one or
+37 more of the programs specified in subsection (b) of section eleven
+38 hundred thirty-seven of the federal social security act and for other
+39 public assistance programs authorized by state law, and administration
+40 of the state's employment security and workers' compensation programs,
+41 and to the national directory of new hires established pursuant to
+42 section four hundred fifty-three-A of the federal social security act
+43 for the purposes specified in such section, or the furnishing to the
+44 state office of temporary and disability assistance of the amount of an
+45 overpayment of income tax and interest thereon certified to the comp-
+46 troller to be credited against past-due support pursuant to section one
+47 hundred seventy-one-c of this chapter and of the name and social securi-
+48 ty number of the taxpayer who made such overpayment, or the disclosing
+49 to the commissioner of finance of the city of New York, pursuant to
+50 section one hundred seventy-one-l of this chapter, of the amount of an
+51 overpayment and interest thereon certified to the comptroller to be
+52 credited against a city of New York tax warrant judgment debt and of the
+53 name and social security number of the taxpayer who made such overpay-
+54 ment, or the furnishing to the New York state higher education services
+55 corporation of the amount of an overpayment of income tax and interest
+56 thereon certified to the comptroller to be credited against the amount
+
+--- PDF page 9 of 117 ---
+
+AB
+S. 9009--C 9 A. 10009--C
+1 of a default in repayment of any education loan debt, including judg-
+2 ments, owed to the federal or New York state government that is being
+3 collected by the New York state higher education services corporation,
+4 and of the name and social security number of the taxpayer who made such
+5 overpayment, or the furnishing to the state department of health of the
+6 information required by paragraph (f) of subdivision two and subdivision
+7 two-a of section two thousand five hundred eleven of the public health
+8 law and by subdivision eight of section three hundred sixty-six-a of the
+9 social services law, or the furnishing to the state university of New
+10 York or the city university of New York respectively or the attorney
+11 general on behalf of such state or city university the amount of an
+12 overpayment of income tax and interest thereon certified to the comp-
+13 troller to be credited against the amount of a default in repayment of a
+14 state university loan pursuant to section one hundred seventy-one-e of
+15 this chapter and of the name and social security number of the taxpayer
+16 who made such overpayment, or the disclosing to a state agency, pursuant
+17 to section one hundred seventy-one-f of this chapter, of the amount of
+18 an overpayment and interest thereon certified to the comptroller to be
+19 credited against a past-due legally enforceable debt owed to such agency
+20 and of the name and social security number of the taxpayer who made such
+21 overpayment, or the furnishing of employee and employer information
+22 obtained through the wage reporting system, pursuant to section one
+23 hundred seventy-one-a of this chapter, as added by chapter five hundred
+24 forty-five of the laws of nineteen hundred seventy-eight, to the state
+25 office of temporary and disability assistance, the department of health
+26 or to the state office of the medicaid inspector general for the purpose
+27 of verifying eligibility for and entitlement to amounts of benefits
+28 under the social services law or similar law of another jurisdiction,
+29 locating absent parents or other persons legally responsible for the
+30 support of applicants for or recipients of public assistance and care
+31 under the social services law and persons legally responsible for the
+32 support of a recipient of services under section one hundred eleven-g of
+33 the social services law and, in appropriate cases, establishing support
+34 obligations pursuant to the social services law and the family court act
+35 or similar provision of law of another jurisdiction for the purpose of
+36 evaluating the effect on earnings of participation in employment, train-
+37 ing or other programs designed to promote self-sufficiency authorized
+38 pursuant to the social services law by current recipients of public
+39 assistance and care and by former applicants and recipients of public
+40 assistance and care, (except that with regard to former recipients,
+41 information which relates to a particular former recipient shall be
+42 provided with client identifying data deleted), to the state office of
+43 temporary and disability assistance for the purpose of determining the
+44 eligibility of any child in the custody, care and custody or custody and
+45 guardianship of a local social services district or of the office of
+46 children and family services for federal payments for foster care and
+47 adoption assistance pursuant to the provisions of title IV-E of the
+48 federal social security act by providing information with respect to the
+49 parents, the stepparents, the child and the siblings of the child who
+50 were living in the same household as such child during the month that
+51 the court proceedings leading to the child's removal from the household
+52 were initiated, or the written instrument transferring care and custody
+53 of the child pursuant to the provisions of section three hundred fifty-
+54 eight-a or three hundred eighty-four-a of the social services law was
+55 signed, provided however that the office of temporary and disability
+56 assistance shall only use the information obtained pursuant to this
+
+--- PDF page 10 of 117 ---
+
+AB
+S. 9009--C 10 A. 10009--C
+1 subdivision for the purpose of determining the eligibility of such child
+2 for federal payments for foster care and adoption assistance pursuant to
+3 the provisions of title IV-E of the federal social security act, and to
+4 the state department of labor, or other individuals designated by the
+5 commissioner of labor, for the purpose of the administration of such
+6 department's unemployment insurance program, employment services
+7 program, federal and state employment and training programs, employment
+8 statistics and labor market information programs, worker protection
+9 programs, federal programs for which the department has administrative
+10 responsibility or for other purposes deemed appropriate by the commis-
+11 sioner of labor consistent with the provisions of the labor law, and
+12 redisclosure of such information in accordance with the provisions of
+13 sections five hundred thirty-six and five hundred thirty-seven of the
+14 labor law, or the furnishing of information, which is obtained from the
+15 wage reporting system operated pursuant to section one hundred seventy-
+16 one-a of this chapter, as added by chapter five hundred forty-five of
+17 the laws of nineteen hundred seventy-eight, to the state office of
+18 temporary and disability assistance so that it may furnish such informa-
+19 tion to public agencies of other jurisdictions with which the state
+20 office of temporary and disability assistance has an agreement pursuant
+21 to paragraph (h) or (i) of subdivision three of section twenty of the
+22 social services law, and to the state office of temporary and disability
+23 assistance for the purpose of fulfilling obligations and responsibil-
+24 ities otherwise incumbent upon the state department of labor, under
+25 section one hundred twenty-four of the federal family support act of
+26 nineteen hundred eighty-eight, by giving the federal parent locator
+27 service, maintained by the federal department of health and human
+28 services, prompt access to such information as required by such act, or
+29 to the state department of health to verify eligibility under the child
+30 health insurance plan pursuant to subdivisions two and two-a of section
+31 two thousand five hundred eleven of the public health law, to verify
+32 eligibility under the medical assistance and family health plus programs
+33 pursuant to subdivision eight of section three hundred sixty-six-a of
+34 the social services law, and to verify eligibility for the program for
+35 elderly pharmaceutical insurance coverage under title three of article
+36 two of the elder law, or to the office of vocational and educational
+37 services for individuals with disabilities of the education department,
+38 the commission for the blind and any other state vocational rehabili-
+39 tation agency, for purposes of obtaining reimbursement from the federal
+40 social security administration for expenditures made by such office,
+41 commission or agency on behalf of disabled individuals who have achieved
+42 economic self-sufficiency or to the higher education services corpo-
+43 ration for the purpose of assisting the corporation in default
+44 prevention and default collection of education loan debt, including
+45 judgments, owed to the federal or New York state government; provided,
+46 however, that such information shall be limited to the names, social
+47 security numbers, home and/or business addresses, and employer names of
+48 defaulted or delinquent student loan borrowers, or to the office of the
+49 state comptroller for purposes of verifying the income of a retired
+50 member of a retirement system or pension plan administered by the state
+51 or any of its political subdivisions who returns to public employment.
+52 Provided, however, that with respect to employee information the
+53 office of temporary and disability assistance shall only be furnished
+54 with the names, social security account numbers and gross wages of those
+55 employees who are (A) applicants for or recipients of benefits under the
+56 social services law, or similar provision of law of another jurisdiction
+
+--- PDF page 11 of 117 ---
+
+AB
+S. 9009--C 11 A. 10009--C
+1 (pursuant to an agreement under subdivision three of section twenty of
+2 the social services law) or, (B) absent parents or other persons legally
+3 responsible for the support of applicants for or recipients of public
+4 assistance and care under the social services law or similar provision
+5 of law of another jurisdiction (pursuant to an agreement under subdivi-
+6 sion three of section twenty of the social services law), or (C) persons
+7 legally responsible for the support of a recipient of services under
+8 section one hundred eleven-g of the social services law or similar
+9 provision of law of another jurisdiction (pursuant to an agreement under
+10 subdivision three of section twenty of the social services law), or (D)
+11 employees about whom wage reporting system information is being
+12 furnished to public agencies of other jurisdictions, with which the
+13 state office of temporary and disability assistance has an agreement
+14 pursuant to paragraph (h) or (i) of subdivision three of section twenty
+15 of the social services law, or (E) employees about whom wage reporting
+16 system information is being furnished to the federal parent locator
+17 service, maintained by the federal department of health and human
+18 services, for the purpose of enabling the state office of temporary and
+19 disability assistance to fulfill obligations and responsibilities other-
+20 wise incumbent upon the state department of labor, under section one
+21 hundred twenty-four of the federal family support act of nineteen
+22 hundred eighty-eight, and, only if, the office of temporary and disabil-
+23 ity assistance certifies to the commissioner that such persons are such
+24 applicants, recipients, absent parents or persons legally responsible
+25 for support or persons about whom information has been requested by a
+26 public agency of another jurisdiction or by the federal parent locator
+27 service and further certifies that in the case of information requested
+28 under agreements with other jurisdictions entered into pursuant to
+29 subdivision three of section twenty of the social services law, that
+30 such request is in compliance with any applicable federal law. Provided,
+31 further, that where the office of temporary and disability assistance
+32 requests employee information for the purpose of evaluating the effects
+33 on earnings of participation in employment, training or other programs
+34 designed to promote self-sufficiency authorized pursuant to the social
+35 services law, the office of temporary and disability assistance shall
+36 only be furnished with the quarterly gross wages (excluding any refer-
+37 ence to the name, social security number or any other information which
+38 could be used to identify any employee or the name or identification
+39 number of any employer) paid to employees who are former applicants for
+40 or recipients of public assistance and care and who are so certified to
+41 the commissioner by the commissioner of the office of temporary and
+42 disability assistance. Provided, further, that with respect to employee
+43 information, the department of health shall only be furnished with the
+44 information required pursuant to the provisions of paragraph (f) of
+45 subdivision two and subdivision two-a of section two thousand five
+46 hundred eleven of the public health law and subdivision eight of section
+47 three hundred sixty-six-a of the social services law, with respect to
+48 those individuals whose eligibility under the child health insurance
+49 plan, medical assistance program, and family health plus program is to
+50 be determined pursuant to such provisions and with respect to those
+51 members of any such individual's household whose income affects such
+52 individual's eligibility and who are so certified to the commissioner or
+53 by the department of health. Provided, further, that wage reporting
+54 information shall be furnished to the office of vocational and educa-
+55 tional services for individuals with disabilities of the education
+56 department, the commission for the blind and any other state vocational

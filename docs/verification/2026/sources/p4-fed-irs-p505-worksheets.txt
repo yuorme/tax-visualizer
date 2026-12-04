@@ -1,0 +1,118 @@
+Title: 2026 Publication 505
+URL: https://www.irs.gov/pub/irs-prior/p505--2026.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: c69e87caa93cdefa4493f0ec1d8478b1ff9ec1329ee18c7b9d442f2dcb79c621
+Publication date modified: 2026-04-03
+PDF pages: 34-37 of 48
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 34 of 48 ---
+
+2026 Estimated Tax Worksheet—Lines 1 and 9
+Estimated Self-Employment Tax and Deduction Worksheet
+Worksheet 2-3. Keep for Your Records
+1 a. Enter your expected income and profits subject to self-employment
+tax* . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1a. .
+b. If you will have farm income and also receive social security retirement or
+disability benefits, enter your expected Conservation Reserve Program
+payments that will be included on Schedule F (Form 1040) or listed on
+Schedule K-1 (Form 1065) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1b.
+2. Subtract line 1b from line 1a . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2.
+3. Multiply line 2 by 92.35% (0.9235). If less than $400, don’t complete this
+worksheet; you won’t owe self-employment tax on your expected net
+earnings from self-employment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+4. Multiply line 3 by 2.9% (0.029) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+5. Maximum income subject to social security tax . . . . . . . . . . . . . . . . . . . . . 5. $184,500
+6. Enter your expected wages (if subject to social security tax or the
+6.2% portion of tier 1 railroad retirement tax) . . . . . . . . . . . . . . . . . . . . . . . 6.
+7. Subtract line 6 from line 5 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7.
+Note: If line 7 is zero or less, enter -0- on line 9 and skip to line 10.
+8. Enter the smaller of line 3 or line 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8.
+9. Multiply line 8 by 12.4% (0.124) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9.
+10. Add line 4 and line 9. Enter the result here and on line 9 of your 2026 Estimated Tax Worksheet
+(Worksheet 2-1) (or line 15 of the Annualized Estimated Tax Worksheet (Worksheet 2-9)) . . . . . . . . . . 10.
+11. Multiply line 10 by 50% (0.50). This is your expected deduction for self-employment tax on Schedule 1
+(Form 1040), line 15. Subtract this amount when figuring your AGI on line 1 of your 2026 Estimated
+Tax Worksheet (Worksheet 2-1) (or Annualized Estimated Tax Worksheet (Worksheet 2-9)) . . . . . . . . 11.
+* Net profit from self-employment is found on Schedule C, Schedule F, and Schedule K-1 (Form 1065).
+34 Chapter 2 Estimated Tax for 2026 Publication 505 (2026)
+
+--- PDF page 35 of 48 ---
+
+2026 Estimated Tax Worksheet—Line 2a
+Standard Deduction Worksheet
+Worksheet 2-4. Keep for Your Records
+Caution: Don’t complete this worksheet if you expect your spouse to itemize on a separate return or you expect to be a dual-status alien. In
+either case, your standard deduction will be zero.
+1. Enter the amount shown below for your filing status.
+• Single or Married filing separately—$16,100
+• Married filing jointly or Qualifying surviving spouse—$32,200
+• Head of household—$24,150 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1.
+2. Can you (or your spouse if filing jointly) be claimed as a dependent on someone else’s
+return?
+No. Skip line 3; enter the amount from line 1 on line 4.
+Yes. Go to line 3.
+3. Is your earned income* more than $900?
+Yes. Add $450 to your earned income. Enter the total.
+No. Enter $1,350 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+4. Enter the smaller of line 1 or line 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+5. Were you (or your spouse if filing jointly) born before January 2, 1962, or blind?
+No. Go to line 6.
+Yes. Check if:
+a. You were Born before January 2, 1962 Blind
+b. Your spouse was Born before January 2, 1962 Blind
+c. Total boxes checked in 5a and 5b
+▶ Multiply $1,650 ($2,050 if Single or Head of household) by the number in the box on line 5c . . . . . . . 5.
+6. Standard deduction. Add lines 4 and 5. Enter the result here and on line 2 of your 2026 Estimated Tax
+Worksheet (Worksheet 2-1) (or line 7 of your 2026 Annualized Estimated Tax Worksheet (Worksheet
+2-9)) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6.
+* Earned income includes wages, salaries, tips, professional fees, and other compensation received for personal services you performed. It also includes taxable scholarships and
+fellowship grants. Reduce your earned income by your allowed deduction for self-employment tax (Worksheet 2-3, line 11).
+Publication 505 (2026) Chapter 2 Estimated Tax for 2026 35
+
+--- PDF page 36 of 48 ---
+
+2026 Estimated Tax Worksheet—Line 2a
+Expected Charitable Contribution Deduction
+Worksheet 2-5. Keep for Your Records
+Caution: For 2026, if you plan to take an itemized deduction for a charitable contribution, you can only deduct charitable contributions that
+are more than 0.5% of your AGI.
+1. Enter the amount of your estimated charitable contributions by cash or check . . . . . . . . . . . 1.
+2. Enter the amount of your estimated charitable contributions other than by cash or
+check . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2.
+3. Add lines 1 and 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+4. Enter the amount from line 1 of the 2026 Estimated Tax Worksheet (Worksheet 2-1) . . . . . . 4.
+5. Multiply line 4 by 0.5% (0.005) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5.
+6. Subtract line 5 from line 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6.
+7. Enter the amount from line 6 here and on line 1 of your 2026 Overall Limitation on Itemized Deductions
+Worksheet (Worksheet 2-6) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7.
+36 Chapter 2 Estimated Tax for 2026 Publication 505 (2026)
+
+--- PDF page 37 of 48 ---
+
+2026 Estimated Tax Worksheet—Line 2a
+Overall Limitation on Itemized Deductions
+Worksheet 2-6. Keep for Your Records
+Caution: For 2026, your total itemized deductions may be reduced if your taxable income is more than the amount shown on line 10 for
+your filing status.
+1. Enter the amount from line 7 of your 2026 Estimated Charitable Contribution Deduction Worksheet (Worksheet
+2-5) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1.
+2. Enter the amount of total estimated itemized deductions not included on line 1 . . . . . . . . . . . . . . . . . . . . . . . . . . 2.
+3. Add lines 1 and 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+4. Enter the amount from line 1 of your 2026 Estimated Tax Worksheet (Worksheet 2-1) . . . . . . . . . . . . . . . . . . . . . 4.
+5. Enter the amount from line 2b of your 2026 Estimated Tax Worksheet (Worksheet 2-1) . . . . . . . . . . . . . . . . . . . . 5.
+6. Enter the amount from line 2c of your 2026 Estimated Tax Worksheet (Worksheet 2-1) . . . . . . . . . . . . . . . . . . . . 6.
+7. Add lines 5 and 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7.
+8. Subtract line 7 from line 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8.
+9. Enter $768,700 if married filing jointly or qualifying surviving spouse; $640,600 if head of household or single; or
+$384,350 if married filing separately . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9.
+10. Is the amount on line 8 more than the amount on line 9?
+No. Your deduction isn’t limited. Enter the amount from line 3 on line 2a of your 2026 Estimated Tax
+Worksheet (Worksheet 2-1). Don’t complete the rest of this worksheet.
+Yes. Subtract line 9 from line 8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10.
+11. Enter the smaller of line 3 or line 10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11.
+12. Multiply line 11 by 5.4% (0.054) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12.
+13. Total itemized deductions. Subtract line 12 from line 3. Enter the result here and on line 2a of your 2026
+Estimated Tax Worksheet (Worksheet 2-1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13.
+Publication 505 (2026) Chapter 2 Estimated Tax for 2026 37

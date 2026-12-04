@@ -1,29 +1,19 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { gunzipSync } from "node:zlib";
 import { parse } from "yaml";
 import type { ResolvedInput } from "../../../src/us/contracts/values.ts";
 import { validateYear } from "../../../src/us/data/load.ts";
 import { type JurisdictionData, jurisdictionDataSchema } from "../../../src/us/data/schema.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../../src/us/engine/household.ts";
-import { complete, data as federal, near, scenario } from "../p5/helpers.ts";
+import { complete, near, scenario } from "../p5/helpers.ts";
 import alaskaSales from "./fixtures-alaska-sales.json" with { type: "json" };
 import fixtures from "./fixtures-integrated.json" with { type: "json" };
+import { newYork, pilot, texas } from "./production.ts";
 
 function read(stage: string, file: string) {
-  const zipped = stage === "p8a";
-  const bytes = readFileSync(new URL(`../${stage}/inputs/2026/${file}.yaml${zipped ? ".gz" : ""}`, import.meta.url));
-  return parse((zipped ? gunzipSync(bytes) : bytes).toString());
+  return parse(readFileSync(new URL(`../${stage}/inputs/2026/${file}.yaml`, import.meta.url), "utf8"));
 }
-const texas = jurisdictionDataSchema.parse(read("p8a", "south-central/TX"));
-const nyPilot = jurisdictionDataSchema.parse(read("p8a", "northeast/NY"));
-const nyCredits = jurisdictionDataSchema.parse(read("p6c", "northeast/NY"));
-const newYork = {
-  ...nyPilot,
-  incomeTax: { ...nyPilot.incomeTax, credits: nyCredits.incomeTax.credits },
-  housingCredits: nyCredits.housingCredits,
-};
 const akPayroll = jurisdictionDataSchema.parse(read("p7", "west/AK"));
 const alaska = jurisdictionDataSchema.parse({
   ...akPayroll,
@@ -35,9 +25,8 @@ const alaska = jurisdictionDataSchema.parse({
   },
 });
 const fixture = validateYear({
-  year: 2026,
-  sources: Object.assign({}, ...["p5", "p6a-w", "p6c", "p7", "p8a"].map(stage => read(stage, "sources"))),
-  federal,
+  ...pilot,
+  sources: { ...read("p6a-w", "sources"), ...read("p7", "sources"), ...pilot.sources },
   jurisdictions: [texas, newYork, alaska],
 });
 function year(...jurisdictions: JurisdictionData[]) {

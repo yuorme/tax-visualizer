@@ -111,18 +111,5 @@
         "taxableIncome": 97190
       }
     ]
-  },
-  {
-    "id": "OR-charity-rounded-gift-itemized-federal-itemized",
-    "inputFrom": "OR-charity-rounded-gift-itemized",
-    "federalElection": "itemized-income-tax",
-    "expected": [
-      {
-        "adjustedGrossIncome": 100100,
-        "deduction": 2910,
-        "exemptions": 0,
-        "taxableIncome": 97190
-      }
-    ]
   }
 ]

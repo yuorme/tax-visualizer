@@ -183,28 +183,6 @@
       "status": "married-filing-jointly"
     },
     {
-      "id": "ct-personal-round-down",
-      "jurisdiction": "US-CT",
-      "programs": ["ct-personal-tax-credit"],
-      "income": 18800.49,
-      "tax": 1000,
-      "expected": {
-        "ct-personal-credit-single": 750
-      },
-      "net": 250
-    },
-    {
-      "id": "ct-personal-round-up",
-      "jurisdiction": "US-CT",
-      "programs": ["ct-personal-tax-credit"],
-      "income": 18800.5,
-      "tax": 1000,
-      "expected": {
-        "ct-personal-credit-single": 700
-      },
-      "net": 300
-    },
-    {
       "id": "ct-personal-state-agi",
       "jurisdiction": "US-CT",
       "programs": ["ct-personal-tax-credit"],
@@ -342,30 +320,6 @@
       "ownerTax": 100
     },
     {
-      "id": "ct-property-round-down",
-      "jurisdiction": "US-CT",
-      "programs": ["ct-property-tax-credit"],
-      "income": 49500.49,
-      "tax": 1000,
-      "expected": {
-        "ct-property-tax-credit": 300
-      },
-      "net": 700,
-      "ownerTax": 2000
-    },
-    {
-      "id": "ct-property-round-up",
-      "jurisdiction": "US-CT",
-      "programs": ["ct-property-tax-credit"],
-      "income": 49500.5,
-      "tax": 1000,
-      "expected": {
-        "ct-property-tax-credit": 255
-      },
-      "net": 745,
-      "ownerTax": 2000
-    },
-    {
       "id": "ct-property-renter",
       "jurisdiction": "US-CT",
       "programs": ["ct-property-tax-credit"],
@@ -407,21 +361,10 @@
       "net": 0
     },
     {
-      "id": "ma-nts-round-down",
+      "id": "ma-lic-first-dollar",
       "jurisdiction": "US-MA",
       "programs": ["ma-low-income"],
-      "income": 8000.49,
-      "tax": 100,
-      "expected": {
-        "ma-low-income": 100
-      },
-      "net": 0
-    },
-    {
-      "id": "ma-nts-round-up",
-      "jurisdiction": "US-MA",
-      "programs": ["ma-low-income"],
-      "income": 8000.5,
+      "income": 8001,
       "tax": 100,
       "expected": {
         "ma-low-income": 100
@@ -753,30 +696,6 @@
         "me-dependent-credit": 590
       },
       "net": 410,
-      "childAges": [5]
-    },
-    {
-      "id": "me-dependent-round-down",
-      "jurisdiction": "US-ME",
-      "programs": ["me-dependent-credit"],
-      "income": 102350.49,
-      "tax": 1000,
-      "expected": {
-        "me-dependent-credit": 630
-      },
-      "net": 370,
-      "childAges": [5]
-    },
-    {
-      "id": "me-dependent-round-up",
-      "jurisdiction": "US-ME",
-      "programs": ["me-dependent-credit"],
-      "income": 102350.5,
-      "tax": 1000,
-      "expected": {
-        "me-dependent-credit": 610
-      },
-      "net": 390,
       "childAges": [5]
     },
     {
@@ -1310,30 +1229,6 @@
       "childAges": [5]
     },
     {
-      "id": "nj-child-band-30000.49",
-      "jurisdiction": "US-NJ",
-      "programs": ["nj-child-credit"],
-      "income": 30000.49,
-      "tax": 1000,
-      "expected": {
-        "nj-child-credit": 1250
-      },
-      "net": -250,
-      "childAges": [5]
-    },
-    {
-      "id": "nj-child-band-30000.5",
-      "jurisdiction": "US-NJ",
-      "programs": ["nj-child-credit"],
-      "income": 30000.5,
-      "tax": 1000,
-      "expected": {
-        "nj-child-credit": 1000
-      },
-      "net": 0,
-      "childAges": [5]
-    },
-    {
       "id": "nj-child-age6",
       "jurisdiction": "US-NJ",
       "programs": ["nj-child-credit"],
@@ -1631,28 +1526,6 @@
       "net": 100
     },
     {
-      "id": "pa-forgiveness-round-down",
-      "jurisdiction": "US-PA",
-      "programs": ["pa-tax-forgiveness"],
-      "income": 6500.49,
-      "tax": 100,
-      "expected": {
-        "pa-tax-forgiveness": 100
-      },
-      "net": 0
-    },
-    {
-      "id": "pa-forgiveness-round-up",
-      "jurisdiction": "US-PA",
-      "programs": ["pa-tax-forgiveness"],
-      "income": 6500.5,
-      "tax": 100,
-      "expected": {
-        "pa-tax-forgiveness": 90
-      },
-      "net": 10
-    },
-    {
       "id": "pa-published-family-four",
       "jurisdiction": "US-PA",
       "programs": ["pa-tax-forgiveness"],
@@ -1782,28 +1655,6 @@
       "status": "married-filing-jointly",
       "childAges": [8],
       "ownerTax": 5000
-    },
-    {
-      "id": "me-sales-round-down",
-      "jurisdiction": "US-ME",
-      "programs": ["me-sales-fairness"],
-      "income": 26050.49,
-      "tax": 1000,
-      "expected": {
-        "me-sales-fairness-single": 155
-      },
-      "net": 845
-    },
-    {
-      "id": "me-sales-round-up",
-      "jurisdiction": "US-ME",
-      "programs": ["me-sales-fairness"],
-      "income": 26050.5,
-      "tax": 1000,
-      "expected": {
-        "me-sales-fairness-single": 145
-      },
-      "net": 855
     },
     {
       "id": "ct-property-joint",

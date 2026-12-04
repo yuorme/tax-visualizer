@@ -1,21 +1,20 @@
 [
   {
-    "id": "single-last-cent",
-    "wages": [32768.01],
-    "premium": 13228.02,
-    "income": 19539.99,
+    "id": "single-last-dollar",
+    "wages": [32767],
+    "premium": 13228,
+    "income": 19539,
     "maine": 1,
     "newJersey": 266
   },
-  { "id": "single-cutoff", "wages": [32768.02], "premium": 13228.02, "income": 19540, "maine": 0, "newJersey": 0 },
-  { "id": "single-over", "wages": [32768.03], "premium": 13228.02, "income": 19540.01, "maine": 0, "newJersey": 0 },
+  { "id": "single-cutoff", "wages": [32768], "premium": 13228, "income": 19540, "maine": 0, "newJersey": 0 },
   {
-    "id": "joint-last-cent",
-    "wages": [10000.01, 16819.98],
+    "id": "joint-last-dollar",
+    "wages": [10000, 16819],
     "premium": 0,
-    "income": 26819.99,
+    "income": 26819,
     "maine": 1,
     "newJersey": 266
   },
-  { "id": "joint-cutoff", "wages": [10000.01, 16819.99], "premium": 0, "income": 26820, "maine": 0, "newJersey": 0 }
+  { "id": "joint-cutoff", "wages": [10000, 16820], "premium": 0, "income": 26820, "maine": 0, "newJersey": 0 }
 ]

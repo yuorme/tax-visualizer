@@ -374,3 +374,30 @@ test("production loader checks filenames/regions and joins specialist local data
   fs.writeFileSync(path.join(directory, "midwest/OH.yaml"), stringify(column));
   assert.throws(() => loadYear(2026, temporaryRoot), /already owns/);
 });
+
+test("credit supplements require an existing jurisdiction, a unique credit and absent parameters", t => {
+  const temporaryRoot = fs.mkdtempSync(path.join(os.tmpdir(), "us-credit-"));
+  t.after(() => fs.rmSync(temporaryRoot, { recursive: true, force: true }));
+  fs.cpSync(root, temporaryRoot, { recursive: true });
+  const directory = path.join(temporaryRoot, "2026");
+  const supplements = path.join(directory, "credit-parameters");
+  fs.mkdirSync(supplements);
+  const file = path.join(supplements, "TX.yaml");
+  fs.writeFileSync(path.join(supplements, "NY.yaml"), "fixture-credit: { refundable: true }");
+  assert.throws(() => loadYear(2026, temporaryRoot), /no matching regional jurisdiction/);
+  fs.renameSync(path.join(supplements, "NY.yaml"), file);
+  assert.throws(() => loadYear(2026, temporaryRoot), /expected one credit program/);
+
+  const column = fixture().jurisdictions[0];
+  const { schedule } = column.incomeTax;
+  assert.equal(schedule.status, "available");
+  const credit = { ...schedule.programs[0], id: "fixture-credit", stage: "state-credit" as const };
+  column.incomeTax.credits = { status: "available", programs: [credit] };
+  const regional = path.join(directory, "south-central/TX.yaml");
+  fs.writeFileSync(regional, stringify(column));
+  fs.writeFileSync(file, "fixture-credit: { amount: true }");
+  assert.throws(() => loadYear(2026, temporaryRoot), /duplicate parameter fixture-credit.amount/);
+  column.housingCredits = { status: "available", programs: [{ ...credit, stage: "housing-credit" }] };
+  fs.writeFileSync(regional, stringify(column));
+  assert.throws(() => loadYear(2026, temporaryRoot), /expected one credit program/);
+});

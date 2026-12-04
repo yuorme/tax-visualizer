@@ -1,0 +1,95 @@
+Title: 2025 Montana Individual Income Tax Return - Schedule 2EC
+URL: https://revenue.mt.gov/files/Forms/Montana-Individual-Income-Tax-Return-Form-2/Form_2_2025_Schedule_2EC.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 26bbaf536960a756831259e2d143645bdbd357fe7b1b5ec4a797a67f6a4b2154
+Publication date modified: 2025-12-23
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+M M D D Y Y Y Y
+.
+*25CE1001*
+*25CE1001*
+.
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+Form 2 – Page 10 – 2025
+2025v3
+12/2025
+2025 Montana Form 2 Schedule 2EC –
+Elderly Homeowner/Renter Credit
+Claimant Name Initial Last Name Social Security Number Date of Death
+Physical address City State ZIP Code + 4
+Attestation
+I reached age 62 by December 31, 2025
+I resided in Montana for a minimum of nine months during 2025
+I occupied a Montana residence as a renter, owner, or lessee for at least six months during 2025
+The combined gross household income was less than $45,000 for 2025 (See instructions)
+I am the only member of my household claiming this credit
+Household Occupancy
+How many people lived in your household during 2025?
+Gross Household Income
+1 Wages, salaries, tips, etc. 1
+2 Interest 2
+3 Dividends 3
+4 IRA distributions from Form 1099-R (See instructions) 4
+5 Pensions and annuities from Form 1099-R and Tier II Railroad Retirement benefits
+(See instructions) 5
+6 Social Security benefits and Tier I Railroad Retirement benefits (See instructions) 6
+7 Capital gain, including any exclusion 7
+8 Refundable credits received, including your elderly homeowner renter credit received in 2025 8
+9 Alimony 9
+10 Business income 10
+11 Other gains 11
+12 Rental real estate, royalties, partnerships, S corporations, trusts, etc. 12
+13 Farm income 13
+14 Unemployment compensation 14
+15 Other income not included above (See instructions) 15
+16 Government assistance and support money 16
+17 Income received by other members of your household 17
+18 Add lines 1 through 17. This is your gross household income. 18
+Net Household Income
+19 Your standard exclusion is entered here for you 19 1 2 6 0 0
+20 Subtract line 19 from line 18 and enter the result here, but not less than zero 20
+21 Enter your multiplier rate from the Household Income Reduction Table. (See instructions) 21
+22 Multiply line 20 by line 21. This is your net household income. 22
+Credit Calculation
+23 Enter the property tax you were billed for your Montana residence and up to one acre in 2025 23
+24 Enter the rent that you paid in 2025 for your Montana residence 24
+25 Multiply line 24 by 15% (0.15) 25
+26 Add lines 23 and 25 26
+27 Subtract line 22 from line 26 and enter the result here, but not less than zero 27
+28 Enter the lesser of line 27 or $1,150 28
+29 Enter the percentage from the Credit Multiplier Table that corresponds to your gross
+household income on line 18 (See instructions) 29
+30 Multiply line 28 by the percentage on line 29. Enter the total here and on page 1, line 16.
+This is your elderly homeowner/renter credit. 30

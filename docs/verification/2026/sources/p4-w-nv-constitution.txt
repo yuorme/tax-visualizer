@@ -1,0 +1,20 @@
+Title: THE CONSTITUTION OF THE STATE OF NEVADA
+URL: https://www.leg.state.nv.us/division/legal/lawlibrary/Const/NvConst.html
+Fetched: 2026-12-02
+SHA-256 of the original: 726067b645f47709f00c2cf23ee6a514f7fc64381fd6c1f6eb0b1f48b31c51cc
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Selection: Article10 section1(9) and surrounding subsections only; unmodified fetch-source exported extractor used because full constitution exceeds CLI250KB extract limit.
+
+tories are exempt from taxation. The Legislature may exempt any other personal property, including livestock.
+
+7. No inheritance tax shall ever be levied.
+
+8. The Legislature may exempt by law property used for municipal, educational, literary, scientific or other charitable purposes, or to encourage the conservation of energy or the substitution of other sources for fossil sources of energy.
+
+9. No income tax shall be levied upon the wages or personal income of natural persons. Notwithstanding the foregoing provision, and except as otherwise provided in subsection 1 of this Section, taxes may be levied upon the income or revenue of any business in whatever form it may be conducted for profit in the State.
+
+10. The Legislature may provide by law for an abatement of the tax upon or an exemption of part of the assessed value of a single-family residence occupied by the owner to the extent necessary to avoid severe economic hardship to the owner of the residence.
+
+[Amended in 1902, 1906, 1942, 1960, 1962, 1974, 1978, 1982, 1986, 1989, 1990 and 2002. The first amendment was proposed and passed by the 1899 Legislature; agreed to and passed by the 1901 Legislature; and approved and ratified by the people at the 1902 General Election. See: Statutes of Nevada 1899, p. 139; Statutes of Nevada 1901, p. 136. The second amendment was proposed and passed by the 1903 Legislature; agreed to and passed by the 1905 Legislature; and approved and ratified by the people at the 1906 General Election. See: Statutes of Nevada 1903, p. 240; Statutes of Nevada 1905, p. 277. The third amendment was proposed and passed by the 1939 Legislature; agreed to and passed by the 1941 Legislature; and approved and ratified by the people at the 1942 General Election. See: Statutes of Nevada 1939, p. 360; Statutes of Nevada 1941, p. 559. The fourth amendment was proposed and passed by the 1957 Legislature; agreed to and passed by the 1959 Legislature; and approved and ratified by the people at the 1960 General Election. See: Statutes of Nevada 1957, p. 805; Statutes of Nevada 1959, p. 939. The fifth amendment was proposed and passed by the 1960 Legislature; agreed to and passed by the 1961 Legislatu

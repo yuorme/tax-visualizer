@@ -1,0 +1,3 @@
+wy-property-tax-refund:
+  # The Department of Revenue refunds part of the property bill, per p4-w-wy-refund-form.
+  refundable: true

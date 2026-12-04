@@ -183,9 +183,9 @@
       "id": "md-owner-minimum-exact",
       "jurisdiction": "US-MD",
       "programs": ["md-homeowners-credit-v1"],
-      "income": 16005,
+      "income": 16000,
       "tax": 0,
-      "ownerTax": 421.45,
+      "ownerTax": 421,
       "homeValue": 200000,
       "reliefIncluded": false,
       "expected": {

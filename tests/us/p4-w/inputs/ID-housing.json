@@ -1,0 +1,30 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-ID",
+  "sources": {
+    "p4-w-acs-id": {
+      "label": "ACS 2025 one-year Idaho housing; four-table pinned packet",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-w-acs-id",
+      "path": "../../../../docs/verification/2026/sources/p4-w-acs-id.txt",
+      "sha256": "45f869469aab129ab1ccf390b65bcdb17590797aba37bfd8d2e9bfc8b2c696bc"
+    }
+  ],
+  "acs": {
+    "source": "p4-w-acs-id",
+    "series": "acs1",
+    "ownerUniverse": "Owner-occupied housing units",
+    "B25077_001E": 457800,
+    "B25090_001E": 1268528600,
+    "B25082_001E": 302332020800,
+    "B25064_001E": 1462
+  }
+}

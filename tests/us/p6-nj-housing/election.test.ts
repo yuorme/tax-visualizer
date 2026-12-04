@@ -2,16 +2,21 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { parse } from "yaml";
+import type { Datum } from "../../../src/us/contracts/values.ts";
 import { jurisdictionDataSchema } from "../../../src/us/data/schema.ts";
 import { calculateStateBase, stateBaseCandidates } from "../../../src/us/engine/state/base/index.ts";
 import { calculateStateCredits as calculateCredits } from "../../../src/us/engine/state/credits/index.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { complete, type GoldenCase, inputFor } from "../p6a-ne/helpers.ts";
 
-type Household = Omit<GoldenCase, "expected" | "id" | "jurisdiction"> & { newbornWithItin?: boolean };
+type Household = Omit<GoldenCase, "expected" | "id" | "jurisdiction"> & {
+  newbornWithItin?: boolean;
+  homeValue?: number;
+};
 interface HousingCase {
   id: string;
   input: Household;
+  estimatedOwnerTax?: number;
   medicalDeduction: number;
   routes: {
     elected: 0 | 1 | null;
@@ -30,9 +35,25 @@ function loadNewJersey(stage: "p6b" | "p6c-ne") {
 }
 const schedule = loadNewJersey("p6b");
 const credit = loadNewJersey("p6c-ne");
+// NJ collector d6f9e0bb, housing.ownerEffectiveRate (ACS 2025).
+const ownerRate: Datum<"fraction"> = {
+  status: "available",
+  unit: "fraction",
+  value: 23015962900 / 1436187203700,
+  evidence: {
+    sources: ["p4-ne-nj-acs-2025"],
+    vintage: "2025",
+    basis: "derived",
+    estimated: true,
+    derivation: "Aggregate owner taxes (B25090_001E) divided by aggregate owner value (B25082_001E).",
+  },
+};
 
 function inputWithHousing(household: Household) {
-  const input = inputFor({ ...household, jurisdiction: "US-NJ" });
+  const input = inputFor(
+    { ...household, jurisdiction: "US-NJ" },
+    household.homeValue === undefined ? undefined : { homeValue: household.homeValue, rate: ownerRate },
+  );
   input.data.incomeTax.schedule = schedule.incomeTax.schedule;
   const housing = structuredClone(credit.housingCredits);
   const income = structuredClone(credit.incomeTax.credits);
@@ -59,6 +80,11 @@ for (const c of cases) {
   test(`NJ Worksheet H: ${c.id}`, () => {
     for (const preliminary of [true, false]) {
       const input = inputWithHousing({ ...c.input, preliminary });
+      if (c.estimatedOwnerTax !== undefined) {
+        const bill = input.jurisdictionInputs.annualOwnerTax;
+        assert.ok(bill.status === "available" && bill.origin === "Default");
+        assert.equal(Math.round(bill.value * 10000) / 10000, c.estimatedOwnerTax);
+      }
       const before = structuredClone(input);
       const iterable = complete(stateBaseCandidates(input));
       const candidates = [...iterable];

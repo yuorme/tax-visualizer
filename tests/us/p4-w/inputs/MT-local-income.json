@@ -1,0 +1,715 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-MT",
+  "sources": {
+    "p4-w-population-west": {
+      "label": "population-west",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-mt-local": {
+      "label": "It’s Easy to File and Pay",
+      "publisher": "Montana Department of Revenue",
+      "url": "https://revenue.mt.gov/files/forms/Montana-Individual-Income-Tax-Return-Form-2-Instructions/2022_Montana_Individual_Income_Tax_Return_Form_2_Instructions.pdf",
+      "vintage": "2022",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-w-population-west",
+      "path": "../../../../docs/verification/2026/sources/p4-w-population-west.txt",
+      "sha256": "1d740bdac79d24cc975d54acaacc30c0d0ed22c9f53088795d6996ea2b86a855"
+    },
+    {
+      "source": "p4-w-mt-local",
+      "path": "../../../../docs/verification/2026/sources/p4-w-mt-local.txt",
+      "sha256": "d81129b996793dfa6b84399d946c257abb49881ca53a016f4693e1e5dfc70644"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-w-mt-local"
+  },
+  "populationSource": "p4-w-population-west",
+  "statePopulation": 1144694,
+  "counties": [
+    {
+      "id": "county-001",
+      "residents": 10043,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-001",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-003",
+      "residents": 12752,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-003",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-005",
+      "residents": 6860,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-005",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-007",
+      "residents": 8493,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-007",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-009",
+      "residents": 11466,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-009",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-011",
+      "residents": 1383,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-011",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-013",
+      "residents": 85029,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-013",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-015",
+      "residents": 5865,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-015",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-017",
+      "residents": 12034,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-017",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-019",
+      "residents": 1612,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-019",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-021",
+      "residents": 8692,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-021",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-023",
+      "residents": 9709,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-023",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-025",
+      "residents": 2959,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-025",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-027",
+      "residents": 11825,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-027",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-029",
+      "residents": 115429,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-029",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-031",
+      "residents": 128740,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-031",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-033",
+      "residents": 1148,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-033",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-035",
+      "residents": 13463,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-035",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-037",
+      "residents": 844,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-037",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-039",
+      "residents": 3658,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-039",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-041",
+      "residents": 16167,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-041",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-043",
+      "residents": 13329,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-043",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-045",
+      "residents": 2162,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-045",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-047",
+      "residents": 33392,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-047",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-049",
+      "residents": 75331,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-049",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-051",
+      "residents": 1957,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-051",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-053",
+      "residents": 22328,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-053",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-055",
+      "residents": 1720,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-055",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-057",
+      "residents": 10026,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-057",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-059",
+      "residents": 2137,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-059",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-061",
+      "residents": 5185,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-061",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-063",
+      "residents": 123513,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-063",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-065",
+      "residents": 5582,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-065",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-067",
+      "residents": 18214,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-067",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-069",
+      "residents": 548,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-069",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-071",
+      "residents": 4203,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-071",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-073",
+      "residents": 6072,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-073",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-075",
+      "residents": 1781,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-075",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-077",
+      "residents": 7157,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-077",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-079",
+      "residents": 1112,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-079",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-081",
+      "residents": 48582,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-081",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-083",
+      "residents": 11377,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-083",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-085",
+      "residents": 10242,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-085",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-087",
+      "residents": 8253,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-087",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-089",
+      "residents": 14062,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-089",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-091",
+      "residents": 3436,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-091",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-093",
+      "residents": 36118,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-093",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-095",
+      "residents": 9445,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-095",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-097",
+      "residents": 3762,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-097",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-099",
+      "residents": 6496,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-099",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-101",
+      "residents": 5211,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-101",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-103",
+      "residents": 728,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-103",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-105",
+      "residents": 7385,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-105",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-107",
+      "residents": 2100,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-107",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-109",
+      "residents": 885,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-109",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    },
+    {
+      "id": "county-111",
+      "residents": 172692,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-111",
+          "levyKeys": [],
+          "noLevySource": "p4-w-mt-local"
+        }
+      ]
+    }
+  ],
+  "levies": []
+}

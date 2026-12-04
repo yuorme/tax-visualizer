@@ -1,0 +1,150 @@
+Title: for Fiscal Year Ended March 31, 2025
+URL: https://www.osc.ny.gov/files/about/pdf/oil-spill-annual-report-2025.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 562a28c8f96e670161e19130b0b0de6a8bd917e5985848833b21945b402ae483
+Publication date modified: 2025-08-21
+PDF pages: 1-6 of 14
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 14 ---
+
+for Fiscal Year Ended March 31, 2025
+STATE OF NEW YORK
+One Line Title
+STATE OF NEW YORKfor Fiscal Year Ended March 31, 2025
+New York Environmental Protection
+and Spill Compensation Fund
+Annual Financial Report and Other Supplementary Information
+
+--- PDF page 2 of 14 ---
+
+
+
+--- PDF page 3 of 14 ---
+
+Office of the New York State Comptroller
+New York Environmental Protection and Spill Compensation Fund
+Annual Report 2024-25
+TABLE OF CONTENTS
+Introduction ................................................................................................................... 1
+Basic Financial Statements
+Balance Sheet ............................................................................................................ 2
+Statement of Revenues, Expenditures and
+Changes in Fund Balances ....................................................................................... 3
+Notes to the Basic Financial Statements ................................................................. 4
+Supplemental Data
+Statement of Receipts, Disbursements and
+Changes in Cash Balances ....................................................................................... 7
+Miscellaneous Data .................................................................................................... 8
+Last Ten Fiscal Years - Charts ................................................................................... 10
+
+--- PDF page 4 of 14 ---
+
+Introduction
+The New York Environmental Protection and Spill Compensation Fund (the Fund) was
+established in 1978 by Article 12 of the New York State Navigation Law, and assigns the State
+Comptroller administrative and operational responsibility for the Fund. Article 12 also
+establishes strict liability for petroleum contamination in New York State. Responsible
+parties are obligated to pay for cleanup. The Fund pays for the cleanup and removal of
+petroleum spills when the parties responsible for the spills are unable or unwilling to do so.
+Cleanup and removal activities are conducted with the technical assistance and oversight
+of the New York State Department of Environmental Conservation.
+As required by Section 196 of the Navigation Law, the Comptroller prepares an annual
+report to the State Legislature and the Governor. The report includes: a description of the
+costs and damages paid by and recovered for the Fund; the monies spent pursuant to
+Section 186 (including amounts spent for oil spill prevention, training activities and
+equipment purchased), and the economic and environmental impacts on the State.
+The Fund’s major sources of revenue are license fees and surcharges imposed on each
+barrel of petroleum imported into New York State. The license fee on barrels imported for
+sale in New York is currently 9.5 cents per barrel. The license fee surcharge on those
+barrels is assessed at a rate of 4.25 cents per barrel and is reserved for the use of a
+separate fund, the Hazardous Waste Remedial Fund. A separate surcharge fee for barrels
+that are imported into and then exported out of New York State is assessed at an equivalent
+rate of 13.75 cents per barrel.
+The Comptroller is responsible for all monies received and expended by the Fund. The
+Fund reviews and processes all cleanup vouchers submitted for payment, and maintains
+a detailed file for each cleanup project. Statements of cleanup costs are prepared from an
+account analysis conducted for each spill project. The Fund seeks reimbursement for
+cleanup costs through the New York State Office of the Attorney General from those entities
+or individuals responsible for the discharge of petroleum. The Fund also reviews all eligible
+damage claims, and administers them until they are settled by third parties or paid by the
+Fund. In addition, the New York State Department of Health certifies to the Fund both the
+necessity of any emergency relocation of spill victims and the actual expenses to be
+reimbursed by the Fund for those relocations.
+Effective April 1, 2017, the New York Environmental Protection and Spill Remediation
+Account was created within the State’s miscellaneous capital projects fund. All cleanup
+and related expenditures are paid from this account, which is then reimbursed from license
+fees collected by the Fund in an amount equal to those expenditures. This account is also
+administered by the Comptroller.1
+
+--- PDF page 5 of 14 ---
+
+ASSETS:
+Cash and investments…............................................................................................ 2,380$
+Accounts receivable, net of allowance for uncollectibles…....................................... 90,643
+Due from other funds….............................................................................................. 2
+Total assets…...................................................................................................... 93,025$
+LIABILITIES:
+Accounts payable…................................................................................................... 20$
+Accrued liabilities….................................................................................................... 763
+Total liabilities….................................................................................................. 783
+DEFERRED INFLOWS OF RESOURCES…............................................................ 80,537
+FUND BALANCE:
+Restricted…................................................................................................................ 11,705
+Total fund balance…........................................................................................... 11,705
+Total liabilities, deferred inflows of resources and fund balance….............. 93,025$
+See accompanying notes to the financial statements.
+(Amounts in thousands)
+Balance Sheet
+March 31, 2025
+Office of the New York State Comptroller
+New York Environmental Protection and Spill Compensation Fund2
+
+--- PDF page 6 of 14 ---
+
+Office of the New York State Comptroller
+Environmental
+Protection and
+Oil Spill Hazardous Waste Spill Remediation
+REVENUES: Account Remedial Account Capital Account Total
+Fees and reimbursements:
+License fees…..................................................................................... 21,355$ -$ -$ 21,355$
+Bulk storage fees…............................................................................. 1,746 - - 1,746
+License fee surcharges….................................................................... 929 9,938 - 10,867
+Interest from spillers…......................................................................... 59 - - 59
+Penalties from spillers…...................................................................... 8 - - 8
+Reimbursements from spillers, net of refunds….................................. 17,076 - - 17,076
+Net fees and reimbursements…............................................................ 41,173 9,938 - 51,111
+Short-Term Investment Pool interest…................................................. 134 20 - 154
+Site monitoring (DEC)…........................................................................ 436 - - 436
+Fines, penalties, forfeitures (DEC)…..................................................... 946 - - 946
+Total revenues…............................................................................. 42,689 9,958 - 52,647
+EXPENDITURES:
+Spill costs:
+Cleanup costs, net of overpayments…................................................ - - 17,247 17,247
+Damage claims…................................................................................ - - 14 14
+Expert witnesses….............................................................................. - - - -
+Prompt payment interest….................................................................. - - 34 34
+Total spill costs…................................................................................. - - 17,295 17,295
+Oil spill prevention and training costs…................................................ 375 - - 375
+Administrative costs:
+Office of the State Comptroller (OSC)….............................................. 968 - - 968
+Department of Health (DOH)…............................................................ 204 - - 204
+Department of Environmental Conservation (DEC)…......................... 14,644 - - 14,644
+Office of the Attorney General (OAG)….............................................. 2,804 - - 2,804
+Total administrative costs….................................................................. 18,620 - - 18,620
+Total expenditures…..................................................................... 18,995 - 17,295 36,290
+Excess (deficiency) of revenues over expenditures…....................... 23,694 9,958 (17,295) 16,357
+OTHER FINANCING SOURCES (USES):
+Transfers from other funds…................................................................. 18,844 320 18,198 37,362
+Transfers to other funds…..................................................................... (41,362) (10,277) - (51,639)
+Net other financing sources (uses)….......................................... (22,518) (9,957) 18,198 (14,277)
+Net change in fund balance…............................................................... 1,176 1 903 2,080
+Fund balance at April 1, 2024…............................................................ 10,527 1 (903) 9,625
+Fund balance at March 31, 2025…....................................................... 11,703$ 2$ -$ 11,705$
+See accompanying notes to the financial statements.
+New York Environmental Protection and Spill Compensation Fund
+Statement of Revenues, Expenditures and Changes in Fund Balances
+For the Year Ended March 31, 2025
+(Amounts in thousands)3

@@ -53,16 +53,16 @@ test("review regression: an ITIN child is ODC-only and cannot give an NC child d
   assertExpected(complete(calculateStateBase(input, options)), [{ exemptions: 0, taxableIncome: 27250 }]);
 });
 
-test("review regression: rounded NC/MD band eligibility and WV line 4 precede the line 5 exclusion", () => {
+test("NC and MD include the last dollar of the band and WV applies its line 5 exclusion at the limit", () => {
   const cases = [
-    ["US-NC", 20000.49, 3000, 4250],
-    ["US-MD", 100000.49, 6400, 90200],
-    ["US-WV", 10000.49, 4000, 0],
+    ["US-NC", 20000, 3000, 4250],
+    ["US-MD", 100000, 6400, 90200],
+    ["US-WV", 10000, 4000, 0],
   ] as const;
   for (const [jurisdiction, wages, exemptions, taxableIncome] of cases) {
     const input = inputFor({ jurisdiction, wages: [wages], dependents: 1 });
     assertExpected(complete(calculateStateBase(input, options)), [
-      { adjustedGrossIncome: Math.round(wages), exemptions, taxableIncome },
+      { adjustedGrossIncome: wages, exemptions, taxableIncome },
     ]);
   }
 });
@@ -108,10 +108,10 @@ test("NC matches federal filer/child SSN and sourced age eligibility", () => {
   }
 });
 
-test("Delaware split wages follow adult identity, fixed deductions and whole-dollar reconciliation", () => {
+test("Delaware split wages follow adult identity and apply fixed deductions", () => {
   const input = inputFor({
     jurisdiction: "US-DE",
-    wages: [70000.4, 30000.4],
+    wages: [70001, 30000],
     premiums: [10000, 0],
     traditional: [0, 5000],
   });

@@ -1,0 +1,23 @@
+Title: Tax Rates
+URL: https://dot.state.wy.us/home/business_with_wydot/fuel_tax/tax_rates.html
+Fetched: 2026-12-02
+SHA-256 of the original: ecc788f651427c337575284d62b9acb58518fdf360d02c44a5772b761f7842ac
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: WYDOT]
+[image: Wyoming Department of Transportation]
+Tax Rates
+Current Fuel Tax Rates
+
+The taxation rates for gasoline, aviation fuels, undyed diesel, dyed diesel, and compressed and liquified natural gas are found in W. S. 39-17-104, 39-17-204 and 39-17-304.
+
+Fuel type | License Tax | Additional License Tax | Total Tax
+Gasoline/Gasohol/Propane/Compressed Natural Gas | $ 0.23 | $ 0.01 | $ 0.24
+Aviation Gas/Jet Fuel | $ 0.04 | $ 0.01 | $ 0.05
+Undyed Diesel/Kerosene/Biodiesel Blend/Liquified Natural gas | $ 0.23 | $ 0.01 | $ 0.24
+Dyed Diesel/Dyed Kerosene/Dyed Biodiesel Blend | $ 0.00 | $ 0.01 | $ 0.01
+
+Effective April 1, 2014, the License Tax on Compressed Natural Gas and Liquified Natural Gas will be $0.23 for a Total Tax of $0.24. Compressed natural gas will be taxed by gasoline gallon equivalent (GGE) and Liquified Natural Gas will be taxed by diesel gallon equivalent (DGE).
+
+Effective July 1, 2015, LPG will be taxed on the equivalency of 1.35 gallons of LPG equals 1 gallon of gasoline.

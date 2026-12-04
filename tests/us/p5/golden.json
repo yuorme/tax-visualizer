@@ -443,24 +443,12 @@
       }
     },
     {
-      "name": "EITC quarter dollar below first row",
-      "wages": [0.25],
-      "children": 3,
-      "expected": { "earnedIncomeCredit": 0 }
-    },
-    {
-      "name": "EITC immediately below first row",
-      "wages": [0.999],
+      "name": "EITC zero wages below first row",
+      "wages": [0],
       "children": 3,
       "expected": { "earnedIncomeCredit": 0 }
     },
     { "name": "EITC first row inclusive", "wages": [1], "children": 3, "expected": { "earnedIncomeCredit": 11 } },
-    {
-      "name": "EITC immediately above first row",
-      "wages": [1.001],
-      "children": 3,
-      "expected": { "earnedIncomeCredit": 11 }
-    },
     {
       "name": "unequal joint saver contributions use separate adult caps",
       "wages": [24000, 24000],

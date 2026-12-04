@@ -1,0 +1,39 @@
+Title: p4-w-wy-median-tax
+URL: https://docs.google.com/spreadsheets/d/1KAC6v387jYnAzeAqCEH70zxL8vpo0DUw/export?format=csv
+Fetched: 2026-12-02
+SHA-256 of the original: a656d293c846bf8e84e8d6bae0ebae2095fdd92050ffe814fdb3840c7296153b
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+County Median Property Tax Calculation Estimate 2025,,,
+,,,
+,,,
+,,,
+Albany ,1631.81,, $ 815.91
+Big Horn ,873.58,, $ 436.79
+Campbell,1291.82,, $ 645.91
+Carbon,824.59,, $ 412.30
+Converse,1127.45,, $ 563.73
+Crook ,1171.58,, $ 585.79
+Fremont,1300.4,, $ 650.20
+Goshen ,913.24,, $ 456.62
+Hot Springs ,893.97,, $ 446.99
+Johnson,1472.99,, $ 736.50
+Laramie ,1593.43,, $ 796.72
+Lincoln ,1600.94,, $ 800.47
+Natrona ,1216.7,, $ 608.35
+Niobrara,458.87,, $ 229.44
+Park ,1930.91,, $ 965.46
+Platte,968.16,, $ 484.08
+Sheridan ,1789.68,, $ 894.84
+Sublette ,1441.9,, $ 720.95
+Sweetwater ,1212.58,, $ 606.29
+Teton ,8739.09,," $ 4,369.55 "
+Uinta  ,1132.84,, $ 566.42
+Washakie,1019.08,, $ 509.54
+Weston ,876.56,, $ 438.28
+,,,
+Figures supplied by Counties and Propery Tax Division( * Figures supplied by County),,,
+Note: All figures supplied by Property Tax Division,,,
+,,,
+,denotes 1/2 of median property tax calculation,,

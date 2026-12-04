@@ -1,0 +1,319 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-WY",
+  "sources": {
+    "p4-w-population-west": {
+      "label": "population-west",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-wy-income": {
+      "label": "0-2025 ACFR State of Wyoming",
+      "publisher": "Wyoming State Auditor",
+      "url": "https://sao.wyo.gov/wp-content/uploads/2026/01/2025-ACFR-12.22.25.pdf",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-w-population-west",
+      "path": "../../../../docs/verification/2026/sources/p4-w-population-west.txt",
+      "sha256": "1d740bdac79d24cc975d54acaacc30c0d0ed22c9f53088795d6996ea2b86a855"
+    },
+    {
+      "source": "p4-w-wy-income",
+      "path": "../../../../docs/verification/2026/sources/p4-w-wy-income.txt",
+      "sha256": "dcf9cf90f7813e879e80fd219343d9ecee884727d0cea818b5662d525787f138"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-w-wy-income"
+  },
+  "populationSource": "p4-w-population-west",
+  "statePopulation": 588753,
+  "counties": [
+    {
+      "id": "county-001",
+      "residents": 38558,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-001",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-003",
+      "residents": 12024,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-003",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-005",
+      "residents": 48145,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-005",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-007",
+      "residents": 14013,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-007",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-009",
+      "residents": 13824,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-009",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-011",
+      "residents": 7852,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-011",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-013",
+      "residents": 39464,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-013",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-015",
+      "residents": 12640,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-015",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-017",
+      "residents": 4600,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-017",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-019",
+      "residents": 8908,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-019",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-021",
+      "residents": 102938,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-021",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-023",
+      "residents": 21180,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-023",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-025",
+      "residents": 80526,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-025",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-027",
+      "residents": 2341,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-027",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-029",
+      "residents": 31171,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-029",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-031",
+      "residents": 8634,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-031",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-033",
+      "residents": 33241,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-033",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-035",
+      "residents": 8929,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-035",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-037",
+      "residents": 41267,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-037",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-039",
+      "residents": 23333,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-039",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-041",
+      "residents": 20728,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-041",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-043",
+      "residents": 7597,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-043",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    },
+    {
+      "id": "county-045",
+      "residents": 6840,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-045",
+          "levyKeys": [],
+          "noLevySource": "p4-w-wy-income"
+        }
+      ]
+    }
+  ],
+  "levies": []
+}

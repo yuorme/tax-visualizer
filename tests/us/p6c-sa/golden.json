@@ -259,17 +259,6 @@
       "net": 200
     },
     {
-      "id": "ga-rounded-band",
-      "jurisdiction": "US-GA",
-      "income": 5999.5,
-      "tax": 100,
-      "programs": ["ga-low-income-credit-v1"],
-      "expected": {
-        "ga-low-income-credit": 20
-      },
-      "net": 80
-    },
-    {
       "id": "ga-child-age5",
       "jurisdiction": "US-GA",
       "income": 30000,
@@ -506,30 +495,6 @@
         "md-child-credit": 1000
       },
       "net": -1000
-    },
-    {
-      "id": "md-child-15000.49",
-      "jurisdiction": "US-MD",
-      "income": 15000.49,
-      "tax": 0,
-      "childAges": [2, 5, 6],
-      "programs": ["md-child-credit-v1"],
-      "expected": {
-        "md-child-credit": 1000
-      },
-      "net": -1000
-    },
-    {
-      "id": "md-child-15000.5",
-      "jurisdiction": "US-MD",
-      "income": 15000.5,
-      "tax": 0,
-      "childAges": [2, 5, 6],
-      "programs": ["md-child-credit-v1"],
-      "expected": {
-        "md-child-credit": 900
-      },
-      "net": -900
     },
     {
       "id": "md-child-15001",

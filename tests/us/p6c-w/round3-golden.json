@@ -118,13 +118,39 @@
       "income": 10000,
       "adultAge": 62,
       "tenure": "renter",
-      "annualRent": 6003.48,
-      "months": 6,
+      "annualRent": 6003,
+      "months": 9,
       "expected": {
         "mt-earned-income-credit": 0,
         "mt-elderly-homeowner-renter-credit": 900
       },
       "net": -900
+    },
+    {
+      "id": "MT-schedule-2ec-rent-half-dollar",
+      "jurisdiction": "US-MT",
+      "programs": ["mt-earned-income-credit", "mt-elderly-homeowner-renter-credit"],
+      "tax": 0,
+      "income": 10000,
+      "adultAge": 62,
+      "tenure": "renter",
+      "annualRent": 6670,
+      "months": 10,
+      "expected": { "mt-earned-income-credit": 0, "mt-elderly-homeowner-renter-credit": 1001 },
+      "net": -1001
+    },
+    {
+      "id": "MT-schedule-2ec-seven-months",
+      "jurisdiction": "US-MT",
+      "programs": ["mt-earned-income-credit", "mt-elderly-homeowner-renter-credit"],
+      "tax": 0,
+      "income": 10000,
+      "adultAge": 62,
+      "tenure": "renter",
+      "annualRent": 4669,
+      "months": 7,
+      "expected": { "mt-earned-income-credit": 0, "mt-elderly-homeowner-renter-credit": 700 },
+      "net": -700
     },
     {
       "id": "UT-odc-only-child-return",

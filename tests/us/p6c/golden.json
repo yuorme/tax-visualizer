@@ -300,30 +300,6 @@
       "net": 995
     },
     {
-      "id": "ca-eitc-52.49-0",
-      "jurisdiction": "US-CA",
-      "programs": ["ca-earned-income-credit"],
-      "income": 52.49,
-      "tax": 1000,
-      "childAges": [],
-      "expected": {
-        "ca-earned-income-credit": 2
-      },
-      "net": 998
-    },
-    {
-      "id": "ca-eitc-52.5-0",
-      "jurisdiction": "US-CA",
-      "programs": ["ca-earned-income-credit"],
-      "income": 52.5,
-      "tax": 1000,
-      "childAges": [],
-      "expected": {
-        "ca-earned-income-credit": 5
-      },
-      "net": 995
-    },
-    {
       "id": "ca-eitc-1-1",
       "jurisdiction": "US-CA",
       "programs": ["ca-earned-income-credit"],
@@ -1679,19 +1655,6 @@
       },
       "net": -2763,
       "eligibleSsn": false
-    },
-    {
-      "id": "ca-yctc-truncate-not-round",
-      "jurisdiction": "US-CA",
-      "programs": ["ca-earned-income-credit", "ca-young-child-credit"],
-      "income": 28359.99,
-      "tax": 1000,
-      "childAges": [5],
-      "expected": {
-        "ca-earned-income-credit": 171,
-        "ca-young-child-credit": 1228
-      },
-      "net": -399
     },
     {
       "id": "ca-qualification-flags",

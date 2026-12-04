@@ -1,0 +1,472 @@
+Title: population-west
+URL: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Fetched: 2026-12-02
+SHA-256 of the original: 4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Selection: West state and county rows; columns SUMLEV, STATE, COUNTY, STNAME, CTYNAME and POPESTIMATE2025, unchanged publisher counts.
+
+SUMLEV|STATE|COUNTY|STNAME|CTYNAME|POPESTIMATE2025
+040|02|000|Alaska|Alaska|737270
+050|02|013|Alaska|Aleutians East Borough|3479
+050|02|016|Alaska|Aleutians West Census Area|5240
+050|02|020|Alaska|Anchorage Municipality|287155
+050|02|050|Alaska|Bethel Census Area|18391
+050|02|060|Alaska|Bristol Bay Borough|847
+050|02|063|Alaska|Chugach Census Area|6553
+050|02|066|Alaska|Copper River Census Area|2666
+050|02|068|Alaska|Denali Borough|1616
+050|02|070|Alaska|Dillingham Census Area|4483
+050|02|090|Alaska|Fairbanks North Star Borough|93972
+050|02|100|Alaska|Haines Borough|2068
+050|02|105|Alaska|Hoonah-Angoon Census Area|2271
+050|02|110|Alaska|Juneau City and Borough|31609
+050|02|122|Alaska|Kenai Peninsula Borough|61951
+050|02|130|Alaska|Ketchikan Gateway Borough|13549
+050|02|150|Alaska|Kodiak Island Borough|12387
+050|02|158|Alaska|Kusilvak Census Area|7932
+050|02|164|Alaska|Lake and Peninsula Borough|1357
+050|02|170|Alaska|Matanuska-Susitna Borough|118666
+050|02|180|Alaska|Nome Census Area|9830
+050|02|185|Alaska|North Slope Borough|10582
+050|02|188|Alaska|Northwest Arctic Borough|7095
+050|02|195|Alaska|Petersburg Borough|3394
+050|02|198|Alaska|Prince of Wales-Hyder Census Area|5777
+050|02|220|Alaska|Sitka City and Borough|8319
+050|02|230|Alaska|Skagway Municipality|1104
+050|02|240|Alaska|Southeast Fairbanks Census Area|7270
+050|02|275|Alaska|Wrangell City and Borough|2007
+050|02|282|Alaska|Yakutat City and Borough|672
+050|02|290|Alaska|Yukon-Koyukuk Census Area|5028
+040|04|000|Arizona|Arizona|7623818
+050|04|001|Arizona|Apache County|64445
+050|04|003|Arizona|Cochise County|126332
+050|04|005|Arizona|Coconino County|144368
+050|04|007|Arizona|Gila County|53801
+050|04|009|Arizona|Graham County|40157
+050|04|011|Arizona|Greenlee County|9312
+050|04|012|Arizona|La Paz County|16711
+050|04|013|Arizona|Maricopa County|4689558
+050|04|015|Arizona|Mohave County|228102
+050|04|017|Arizona|Navajo County|109946
+050|04|019|Arizona|Pima County|1074685
+050|04|021|Arizona|Pinal County|539380
+050|04|023|Arizona|Santa Cruz County|50020
+050|04|025|Arizona|Yavapai County|252552
+050|04|027|Arizona|Yuma County|224449
+040|06|000|California|California|39355309
+050|06|001|California|Alameda County|1636630
+050|06|003|California|Alpine County|1043
+050|06|005|California|Amador County|41876
+050|06|007|California|Butte County|209211
+050|06|009|California|Calaveras County|46605
+050|06|011|California|Colusa County|21836
+050|06|013|California|Contra Costa County|1170070
+050|06|015|California|Del Norte County|26410
+050|06|017|California|El Dorado County|192323
+050|06|019|California|Fresno County|1035456
+050|06|021|California|Glenn County|28141
+050|06|023|California|Humboldt County|131647
+050|06|025|California|Imperial County|181411
+050|06|027|California|Inyo County|18158
+050|06|029|California|Kern County|927068
+050|06|031|California|Kings County|154327
+050|06|033|California|Lake County|67772
+050|06|035|California|Lassen County|28117
+050|06|037|California|Los Angeles County|9694934
+050|06|039|California|Madera County|167927
+050|06|041|California|Marin County|253694
+050|06|043|California|Mariposa County|16918
+050|06|045|California|Mendocino County|88122
+050|06|047|California|Merced County|297260
+050|06|049|California|Modoc County|8426
+050|06|051|California|Mono County|12505
+050|06|053|California|Monterey County|433729
+050|06|055|California|Napa County|132949
+050|06|057|California|Nevada County|101911
+050|06|059|California|Orange County|3149507
+050|06|061|California|Placer County|442081
+050|06|063|California|Plumas County|18583
+050|06|065|California|Riverside County|2544916
+050|06|067|California|Sacramento County|1618460
+050|06|069|California|San Benito County|70082
+050|06|071|California|San Bernardino County|2224091
+050|06|073|California|San Diego County|3282248
+050|06|075|California|San Francisco County|826079
+050|06|077|California|San Joaquin County|823815
+050|06|079|California|San Luis Obispo County|282367
+050|06|081|California|San Mateo County|743568
+050|06|083|California|Santa Barbara County|442065
+050|06|085|California|Santa Clara County|1914391
+050|06|087|California|Santa Cruz County|258852
+050|06|089|California|Shasta County|181648
+050|06|091|California|Sierra County|3098
+050|06|093|California|Siskiyou County|42013
+050|06|095|California|Solano County|455376
+050|06|097|California|Sonoma County|486444
+050|06|099|California|Stanislaus County|557719
+050|06|101|California|Sutter County|98787
+050|06|103|California|Tehama County|64665
+050|06|105|California|Trinity County|15720
+050|06|107|California|Tulare County|485146
+050|06|109|California|Tuolumne County|53160
+050|06|111|California|Ventura County|830851
+050|06|113|California|Yolo County|224410
+050|06|115|California|Yuba County|88691
+040|08|000|Colorado|Colorado|6012561
+050|08|001|Colorado|Adams County|554668
+050|08|003|Colorado|Alamosa County|16688
+050|08|005|Colorado|Arapahoe County|673820
+050|08|007|Colorado|Archuleta County|14306
+050|08|009|Colorado|Baca County|3347
+050|08|011|Colorado|Bent County|5716
+050|08|013|Colorado|Boulder County|328560
+050|08|014|Colorado|Broomfield County|79174
+050|08|015|Colorado|Chaffee County|20831
+050|08|017|Colorado|Cheyenne County|1713
+050|08|019|Colorado|Clear Creek County|8994
+050|08|021|Colorado|Conejos County|7529
+050|08|023|Colorado|Costilla County|3679
+050|08|025|Colorado|Crowley County|5677
+050|08|027|Colorado|Custer County|5590
+050|08|029|Colorado|Delta County|32178
+050|08|031|Colorado|Denver County|740613
+050|08|033|Colorado|Dolores County|2466
+050|08|035|Colorado|Douglas County|399396
+050|08|037|Colorado|Eagle County|54291
+050|08|039|Colorado|Elbert County|30534
+050|08|041|Colorado|El Paso County|757040
+050|08|043|Colorado|Fremont County|50039
+050|08|045|Colorado|Garfield County|63474
+050|08|047|Colorado|Gilpin County|6073
+050|08|049|Colorado|Grand County|16496
+050|08|051|Colorado|Gunnison County|17439
+050|08|053|Colorado|Hinsdale County|753
+050|08|055|Colorado|Huerfano County|7011
+050|08|057|Colorado|Jackson County|1211
+050|08|059|Colorado|Jefferson County|580451
+050|08|061|Colorado|Kiowa County|1412
+050|08|063|Colorado|Kit Carson County|7069
+050|08|065|Colorado|Lake County|7552
+050|08|067|Colorado|La Plata County|56898
+050|08|069|Colorado|Larimer County|377292
+050|08|071|Colorado|Las Animas County|14391
+050|08|073|Colorado|Lincoln County|5645
+050|08|075|Colorado|Logan County|20654
+050|08|077|Colorado|Mesa County|162845
+050|08|079|Colorado|Mineral County|910
+050|08|081|Colorado|Moffat County|13122
+050|08|083|Colorado|Montezuma County|26678
+050|08|085|Colorado|Montrose County|44591
+050|08|087|Colorado|Morgan County|30306
+050|08|089|Colorado|Otero County|17683
+050|08|091|Colorado|Ouray County|5265
+050|08|093|Colorado|Park County|18314
+050|08|095|Colorado|Phillips County|4420
+050|08|097|Colorado|Pitkin County|16625
+050|08|099|Colorado|Prowers County|11884
+050|08|101|Colorado|Pueblo County|169277
+050|08|103|Colorado|Rio Blanco County|6683
+050|08|105|Colorado|Rio Grande County|11087
+050|08|107|Colorado|Routt County|25329
+050|08|109|Colorado|Saguache County|6732
+050|08|111|Colorado|San Juan County|813
+050|08|113|Colorado|San Miguel County|7753
+050|08|115|Colorado|Sedgwick County|2247
+050|08|117|Colorado|Summit County|31517
+050|08|119|Colorado|Teller County|24756
+050|08|121|Colorado|Washington County|4732
+050|08|123|Colorado|Weld County|378426
+050|08|125|Colorado|Yuma County|9896
+040|15|000|Hawaii|Hawaii|1432820
+050|15|001|Hawaii|Hawaii County|210043
+050|15|003|Hawaii|Honolulu County|988703
+050|15|005|Hawaii|Kalawao County|82
+050|15|007|Hawaii|Kauai County|73400
+050|15|009|Hawaii|Maui County|160592
+040|16|000|Idaho|Idaho|2029733
+050|16|001|Idaho|Ada County|546141
+050|16|003|Idaho|Adams County|5013
+050|16|005|Idaho|Bannock County|91591
+050|16|007|Idaho|Bear Lake County|6727
+050|16|009|Idaho|Benewah County|10508
+050|16|011|Idaho|Bingham County|51153
+050|16|013|Idaho|Blaine County|25517
+050|16|015|Idaho|Boise County|8545
+050|16|017|Idaho|Bonner County|54420
+050|16|019|Idaho|Bonneville County|135771
+050|16|021|Idaho|Boundary County|13997
+050|16|023|Idaho|Butte County|2783
+050|16|025|Idaho|Camas County|1316
+050|16|027|Idaho|Canyon County|275123
+050|16|029|Idaho|Caribou County|7252
+050|16|031|Idaho|Cassia County|26397
+050|16|033|Idaho|Clark County|783
+050|16|035|Idaho|Clearwater County|9118
+050|16|037|Idaho|Custer County|4636
+050|16|039|Idaho|Elmore County|29465
+050|16|041|Idaho|Franklin County|15889
+050|16|043|Idaho|Fremont County|14208
+050|16|045|Idaho|Gem County|21773
+050|16|047|Idaho|Gooding County|16446
+050|16|049|Idaho|Idaho County|17874
+050|16|051|Idaho|Jefferson County|35297
+050|16|053|Idaho|Jerome County|26362
+050|16|055|Idaho|Kootenai County|191864
+050|16|057|Idaho|Latah County|41842
+050|16|059|Idaho|Lemhi County|8474
+050|16|061|Idaho|Lewis County|3704
+050|16|063|Idaho|Lincoln County|5603
+050|16|065|Idaho|Madison County|55172
+050|16|067|Idaho|Minidoka County|22911
+050|16|069|Idaho|Nez Perce County|42905
+050|16|071|Idaho|Oneida County|5085
+050|16|073|Idaho|Owyhee County|12661
+050|16|075|Idaho|Payette County|27824
+050|16|077|Idaho|Power County|8246
+050|16|079|Idaho|Shoshone County|14130
+050|16|081|Idaho|Teton County|13254
+050|16|083|Idaho|Twin Falls County|97539
+050|16|085|Idaho|Valley County|12831
+050|16|087|Idaho|Washington County|11583
+040|30|000|Montana|Montana|1144694
+050|30|001|Montana|Beaverhead County|10043
+050|30|003|Montana|Big Horn County|12752
+050|30|005|Montana|Blaine County|6860
+050|30|007|Montana|Broadwater County|8493
+050|30|009|Montana|Carbon County|11466
+050|30|011|Montana|Carter County|1383
+050|30|013|Montana|Cascade County|85029
+050|30|015|Montana|Chouteau County|5865
+050|30|017|Montana|Custer County|12034
+050|30|019|Montana|Daniels County|1612
+050|30|021|Montana|Dawson County|8692
+050|30|023|Montana|Deer Lodge County|9709
+050|30|025|Montana|Fallon County|2959
+050|30|027|Montana|Fergus County|11825
+050|30|029|Montana|Flathead County|115429
+050|30|031|Montana|Gallatin County|128740
+050|30|033|Montana|Garfield County|1148
+050|30|035|Montana|Glacier County|13463
+050|30|037|Montana|Golden Valley County|844
+050|30|039|Montana|Granite County|3658
+050|30|041|Montana|Hill County|16167
+050|30|043|Montana|Jefferson County|13329
+050|30|045|Montana|Judith Basin County|2162
+050|30|047|Montana|Lake County|33392
+050|30|049|Montana|Lewis and Clark County|75331
+050|30|051|Montana|Liberty County|1957
+050|30|053|Montana|Lincoln County|22328
+050|30|055|Montana|McCone County|1720
+050|30|057|Montana|Madison County|10026
+050|30|059|Montana|Meagher County|2137
+050|30|061|Montana|Mineral County|5185
+050|30|063|Montana|Missoula County|123513
+050|30|065|Montana|Musselshell County|5582
+050|30|067|Montana|Park County|18214
+050|30|069|Montana|Petroleum County|548
+050|30|071|Montana|Phillips County|4203
+050|30|073|Montana|Pondera County|6072
+050|30|075|Montana|Powder River County|1781
+050|30|077|Montana|Powell County|7157
+050|30|079|Montana|Prairie County|1112
+050|30|081|Montana|Ravalli County|48582
+050|30|083|Montana|Richland County|11377
+050|30|085|Montana|Roosevelt County|10242
+050|30|087|Montana|Rosebud County|8253
+050|30|089|Montana|Sanders County|14062
+050|30|091|Montana|Sheridan County|3436
+050|30|093|Montana|Silver Bow County|36118
+050|30|095|Montana|Stillwater County|9445
+050|30|097|Montana|Sweet Grass County|3762
+050|30|099|Montana|Teton County|6496
+050|30|101|Montana|Toole County|5211
+050|30|103|Montana|Treasure County|728
+050|30|105|Montana|Valley County|7385
+050|30|107|Montana|Wheatland County|2100
+050|30|109|Montana|Wibaux County|885
+050|30|111|Montana|Yellowstone County|172692
+040|32|000|Nevada|Nevada|3282188
+050|32|001|Nevada|Churchill County|25851
+050|32|003|Nevada|Clark County|2407226
+050|32|005|Nevada|Douglas County|50111
+050|32|007|Nevada|Elko County|54815
+050|32|009|Nevada|Esmeralda County|729
+050|32|011|Nevada|Eureka County|1867
+050|32|013|Nevada|Humboldt County|17267
+050|32|015|Nevada|Lander County|5872
+050|32|017|Nevada|Lincoln County|4320
+050|32|019|Nevada|Lyon County|65088
+050|32|021|Nevada|Mineral County|4407
+050|32|023|Nevada|Nye County|57336
+050|32|027|Nevada|Pershing County|6421
+050|32|029|Nevada|Storey County|4260
+050|32|031|Nevada|Washoe County|509386
+050|32|033|Nevada|White Pine County|8661
+050|32|510|Nevada|Carson City|58571
+040|35|000|New Mexico|New Mexico|2125498
+050|35|001|New Mexico|Bernalillo County|667601
+050|35|003|New Mexico|Catron County|3827
+050|35|005|New Mexico|Chaves County|63364
+050|35|006|New Mexico|Cibola County|26807
+050|35|007|New Mexico|Colfax County|12184
+050|35|009|New Mexico|Curry County|46655
+050|35|011|New Mexico|De Baca County|1647
+050|35|013|New Mexico|Doña Ana County|229091
+050|35|015|New Mexico|Eddy County|62509
+050|35|017|New Mexico|Grant County|27252
+050|35|019|New Mexico|Guadalupe County|4343
+050|35|021|New Mexico|Harding County|617
+050|35|023|New Mexico|Hidalgo County|3929
+050|35|025|New Mexico|Lea County|74749
+050|35|027|New Mexico|Lincoln County|19844
+050|35|028|New Mexico|Los Alamos County|19407
+050|35|029|New Mexico|Luna County|25407
+050|35|031|New Mexico|McKinley County|68119
+050|35|033|New Mexico|Mora County|4051
+050|35|035|New Mexico|Otero County|70368
+050|35|037|New Mexico|Quay County|8454
+050|35|039|New Mexico|Rio Arriba County|39832
+050|35|041|New Mexico|Roosevelt County|18615
+050|35|043|New Mexico|Sandoval County|159565
+050|35|045|New Mexico|San Juan County|120340
+050|35|047|New Mexico|San Miguel County|26260
+050|35|049|New Mexico|Santa Fe County|156907
+050|35|051|New Mexico|Sierra County|11395
+050|35|053|New Mexico|Socorro County|15838
+050|35|055|New Mexico|Taos County|34564
+050|35|057|New Mexico|Torrance County|16100
+050|35|059|New Mexico|Union County|3844
+050|35|061|New Mexico|Valencia County|82013
+040|41|000|Oregon|Oregon|4273586
+050|41|001|Oregon|Baker County|16658
+050|41|003|Oregon|Benton County|97728
+050|41|005|Oregon|Clackamas County|426280
+050|41|007|Oregon|Clatsop County|40926
+050|41|009|Oregon|Columbia County|54091
+050|41|011|Oregon|Coos County|63992
+050|41|013|Oregon|Crook County|27564
+050|41|015|Oregon|Curry County|22621
+050|41|017|Oregon|Deschutes County|213072
+050|41|019|Oregon|Douglas County|111951
+050|41|021|Oregon|Gilliam County|1971
+050|41|023|Oregon|Grant County|7075
+050|41|025|Oregon|Harney County|7380
+050|41|027|Oregon|Hood River County|23720
+050|41|029|Oregon|Jackson County|221795
+050|41|031|Oregon|Jefferson County|25740
+050|41|033|Oregon|Josephine County|87867
+050|41|035|Oregon|Klamath County|70274
+050|41|037|Oregon|Lake County|8187
+050|41|039|Oregon|Lane County|381584
+050|41|041|Oregon|Lincoln County|50636
+050|41|043|Oregon|Linn County|132843
+050|41|045|Oregon|Malheur County|32261
+050|41|047|Oregon|Marion County|355777
+050|41|049|Oregon|Morrow County|12602
+050|41|051|Oregon|Multnomah County|795391
+050|41|053|Oregon|Polk County|90037
+050|41|055|Oregon|Sherman County|2051
+050|41|057|Oregon|Tillamook County|27384
+050|41|059|Oregon|Umatilla County|81119
+050|41|061|Oregon|Union County|25900
+050|41|063|Oregon|Wallowa County|7595
+050|41|065|Oregon|Wasco County|26310
+050|41|067|Oregon|Washington County|611708
+050|41|069|Oregon|Wheeler County|1472
+050|41|071|Oregon|Yamhill County|110024
+040|49|000|Utah|Utah|3538904
+050|49|001|Utah|Beaver County|7301
+050|49|003|Utah|Box Elder County|65320
+050|49|005|Utah|Cache County|145000
+050|49|007|Utah|Carbon County|20680
+050|49|009|Utah|Daggett County|934
+050|49|011|Utah|Davis County|381227
+050|49|013|Utah|Duchesne County|20856
+050|49|015|Utah|Emery County|10177
+050|49|017|Utah|Garfield County|5256
+050|49|019|Utah|Grand County|9790
+050|49|021|Utah|Iron County|67141
+050|49|023|Utah|Juab County|13567
+050|49|025|Utah|Kane County|8597
+050|49|027|Utah|Millard County|14057
+050|49|029|Utah|Morgan County|13383
+050|49|031|Utah|Piute County|1509
+050|49|033|Utah|Rich County|2687
+050|49|035|Utah|Salt Lake County|1220916
+050|49|037|Utah|San Juan County|14542
+050|49|039|Utah|Sanpete County|31453
+050|49|041|Utah|Sevier County|22827
+050|49|043|Utah|Summit County|43141
+050|49|045|Utah|Tooele County|87461
+050|49|047|Utah|Uintah County|38278
+050|49|049|Utah|Utah County|759859
+050|49|051|Utah|Wasatch County|38514
+050|49|053|Utah|Washington County|213670
+050|49|055|Utah|Wayne County|2587
+050|49|057|Utah|Weber County|278174
+040|53|000|Washington|Washington|8001020
+050|53|001|Washington|Adams County|21488
+050|53|003|Washington|Asotin County|22545
+050|53|005|Washington|Benton County|221722
+050|53|007|Washington|Chelan County|81941
+050|53|009|Washington|Clallam County|78202
+050|53|011|Washington|Clark County|532119
+050|53|013|Washington|Columbia County|4141
+050|53|015|Washington|Cowlitz County|114885
+050|53|017|Washington|Douglas County|46473
+050|53|019|Washington|Ferry County|7517
+050|53|021|Washington|Franklin County|102612
+050|53|023|Washington|Garfield County|2416
+050|53|025|Washington|Grant County|105727
+050|53|027|Washington|Grays Harbor County|78144
+050|53|029|Washington|Island County|85657
+050|53|031|Washington|Jefferson County|33970
+050|53|033|Washington|King County|2344939
+050|53|035|Washington|Kitsap County|283374
+050|53|037|Washington|Kittitas County|48803
+050|53|039|Washington|Klickitat County|24331
+050|53|041|Washington|Lewis County|88062
+050|53|043|Washington|Lincoln County|11982
+050|53|045|Washington|Mason County|71165
+050|53|047|Washington|Okanogan County|45230
+050|53|049|Washington|Pacific County|24357
+050|53|051|Washington|Pend Oreille County|14457
+050|53|053|Washington|Pierce County|946288
+050|53|055|Washington|San Juan County|18577
+050|53|057|Washington|Skagit County|132975
+050|53|059|Washington|Skamania County|12669
+050|53|061|Washington|Snohomish County|870656
+050|53|063|Washington|Spokane County|558344
+050|53|065|Washington|Stevens County|49668
+050|53|067|Washington|Thurston County|304261
+050|53|069|Washington|Wahkiakum County|4873
+050|53|071|Washington|Walla Walla County|62361
+050|53|073|Washington|Whatcom County|236392
+050|53|075|Washington|Whitman County|48512
+050|53|077|Washington|Yakima County|259185
+040|56|000|Wyoming|Wyoming|588753
+050|56|001|Wyoming|Albany County|38558
+050|56|003|Wyoming|Big Horn County|12024
+050|56|005|Wyoming|Campbell County|48145
+050|56|007|Wyoming|Carbon County|14013
+050|56|009|Wyoming|Converse County|13824
+050|56|011|Wyoming|Crook County|7852
+050|56|013|Wyoming|Fremont County|39464
+050|56|015|Wyoming|Goshen County|12640
+050|56|017|Wyoming|Hot Springs County|4600
+050|56|019|Wyoming|Johnson County|8908
+050|56|021|Wyoming|Laramie County|102938
+050|56|023|Wyoming|Lincoln County|21180
+050|56|025|Wyoming|Natrona County|80526
+050|56|027|Wyoming|Niobrara County|2341
+050|56|029|Wyoming|Park County|31171
+050|56|031|Wyoming|Platte County|8634
+050|56|033|Wyoming|Sheridan County|33241
+050|56|035|Wyoming|Sublette County|8929
+050|56|037|Wyoming|Sweetwater County|41267
+050|56|039|Wyoming|Teton County|23333
+050|56|041|Wyoming|Uinta County|20728
+050|56|043|Wyoming|Washakie County|7597
+050|56|045|Wyoming|Weston County|6840

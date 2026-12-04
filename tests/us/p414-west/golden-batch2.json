@@ -1,0 +1,106 @@
+{
+  "MT": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "itemized"
+      },
+      "payment": 4043.0425,
+      "federalTaxable": 75501.66000471039,
+      "stateTaxable": 79545.0,
+      "score": 15371.0425,
+      "netYearlyTax": 25653.709950029523,
+      "lines": {
+        "federal-income": 11328.0,
+        "state-income": 4043.0425,
+        "county-income": 0,
+        "city-income": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "mt-employee-payroll-zero": 0,
+        "sales": 0,
+        "property": 2455.2974952896147,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 114.78880100617344
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "standard"
+      },
+      "payment": 2951.6,
+      "federalTaxable": 62800,
+      "stateTaxable": 62800,
+      "score": 7794.6,
+      "netYearlyTax": 15444.6,
+      "lines": {
+        "federal-income": 4843,
+        "state-income": 2951.6,
+        "county-income": 0,
+        "city-income": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "mt-employee-payroll-zero": 0,
+        "sales": 0,
+        "property": 0,
+        "federal-gasoline": 0.0,
+        "state-gasoline": 0.0
+      }
+    }
+  },
+  "WY": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-sales-tax",
+        "state": "no-deduction"
+      },
+      "payment": 0,
+      "federalTaxable": 78767.79331225737,
+      "stateTaxable": 0,
+      "score": 11455.455386146103,
+      "netYearlyTax": 22481.87081944908,
+      "lines": {
+        "federal-income": 12043.0,
+        "state-income": -587.544613853898,
+        "county-income": 0,
+        "city-income": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "wy-employee-payroll-zero": 0,
+        "sales": 1112.0,
+        "property": 2120.2066877426273,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 81.62759182661222
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "no-deduction"
+      },
+      "payment": 0,
+      "federalTaxable": 62800,
+      "stateTaxable": 0,
+      "score": 4843,
+      "netYearlyTax": 13160.2,
+      "lines": {
+        "federal-income": 4843,
+        "state-income": 0,
+        "county-income": 0,
+        "city-income": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "wy-employee-payroll-zero": 0,
+        "sales": 667.2,
+        "property": 0,
+        "federal-gasoline": 0.0,
+        "state-gasoline": 0.0
+      }
+    }
+  }
+}

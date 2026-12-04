@@ -1,0 +1,45 @@
+Title: Sales Tax Guidance for Montana Business and Residents
+URL: https://revenue.mt.gov/taxes/general-sales-tax
+Fetched: 2026-12-02
+SHA-256 of the original: abb39d1213f2e3f76ede38adede98460168b2e43a8bf69cd2a6275b1c99e3d35
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Sales Tax Guidance for Montana Business and Residents
+
+Montana does not have a general-use sales tax. However, businesses and residents may still have questions about resale certificates, shopping out of state, or online purchases. Expand the sections below to learn more.
+
+If you are a Montana business and need to send a resale certificate to your vendor, you may use the Montana Business Registry Resale Certificate.
+
+Do not file this form with the Department of Revenue.
+
+Give the completed form to your out-of-state vendor when you make a purchase. The vendor may accept this certificate as a substitute “resale certificate” and exempt the transaction from the state's sales, use, or transaction tax, but they are not required to accept it.
+
+Some states, including Washington, may require you to use their state-specific form or provide additional information.
+
+If your vendor refuses to sell to you without a Montana sales tax permit or exemption number, please have them contact us for clarification.
+
+Montana does not have a sales tax exemption certificate.
+
+If you're a Montana resident working or shopping in a state with a sales tax, and want to know about that state's rules for exempting nonresidents from the tax, contact that state's Department of Revenue.
+
+You cannot claim another state's sales tax on your Montana income tax return.
+
+On June 21, 2018, the US Supreme Court ruled that a state may collect sales tax from taxpayers located outside the state if the taxpayers are selling to state residents and there is a sufficient connection between the taxpayer and the state. For example, under the South Dakota law, a company must collect sales tax for online retail sales if:
+
+- The company's gross sales exceed $100,000, or
+- The company conducted more than 200 transactions to South Dakota
+
+### Impacts to Montanans Shopping Online
+
+The Wayfair decision does not affect Montanans purchasing goods or services online because Montana does not have a general sales tax.
+
+Montanans do not generally owe sales tax to another state, but exceptions may exist for other taxes.
+
+For example, when making online travel arrangements, you will be charged federal taxes on airline tickets and may be charged state and local taxes on your hotel or rental car.
+
+### Impacts to Montana Businesses Selling Products Online
+
+Montana businesses selling online products to buyers in a state, such as South Dakota, that requires online retailers to collect sales tax will need to collect and pay those sales taxes.
+
+If you are an online retailer, please seek competent legal advice on how to proceed with collecting and remitting sales tax for sales tax states such as South Dakota.

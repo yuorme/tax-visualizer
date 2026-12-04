@@ -1,0 +1,57 @@
+Title: Retained 2026 Montana PTAP value cap
+URL: https://revenue.mt.gov/files/Forms/Property_Tax_Assistance_Program_PTAP_Application_Form_PTAP.pdf
+Fetched: 2026-12-02
+Extraction: official web-indexed 2026 edition page1; live filename now serves2027. No original-response hash asserted; pins hash extract bytes.
+
+Clear Form
+Form PTAP
+Property Tax Assistance Progr (https://revenue.mt.gov/files/Forms/Property_Tax_Assistance_Program_PTAP_Application_Form_PTAP.pdf#page=1)
+citeturn58search0 [wordlim: 200] Published: 7 months ago; Form PTAP
+Property Tax Assistance Program ... Application for Tax Year 2026 ... ●The benefit only applies to the first $418,000 of value of your primary residence.
+Clear Form
+Form PTAP
+Property Tax Assistance Program
+V1 7/2025
+Application for Tax Year 2026
+ASSESSMENT CODE:
+15-6-302, MCA, 15-6-305, MCA,
+ARM 42.19.401, ARM 42.19.402
+Part I. General Information	
+●Apply by April 15.	
+●You must meet income and property ownership/occupancy requirements each year.	
+●The benefit only applies to the first $418,000 of value of your primary residence. For agricultural and timber
+parcels, the only land eligible is the one-acre home site.	
+●Once you have applied for the program, we will notify you each year whether you qualify. You will be included in
+the program’s annual income verification as long as you own the home and it is your primary residence.
+Part II. Required Information Property Owner Name SSN | | | | | | | | | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---Phone
+0-Birth | | 2-M | 3-M | 4-D | 5-D | 6-Y | 7-Y | 8-Y | 9-Y | 10-Male Female None | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- 0-Birth | | 2-M | 3-M | 4-D | 5-D | 6-Y | 7-Y | 8-Y | 9-Y | 10-Male Female | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |Email
+Spouse’s Name
+SSN
+Date of Birth
+Male
+Female
+0-Birth | | 2-M | 3-M | 4-D | 5-D | 6-Y | 7-Y | 8-Y | 9-Y --- | --- | --- | --- | --- | --- | --- | --- | --- | ---Phone
+County
+Applicant’s Mailing Address
+City
+State
+ZIP
+Applicant’s Primary Residence Physical Address
+City
+State
+ZIP
+Did you file a Montana income tax return for Tax Year 2024?
+Yes
+No
+If Yes, you do not need to provide income documentation with your completed application.
+If No, you must provide the following applicable income documentation with your completed application:	
+●a copy of your 2024 federal income tax return if you are a new Montana resident; or	
+●a copy of your Social Security statement and/or other income documentation if your only income is from Social
+Security, veterans’ benefits, and/or other nontaxable sources.
+If this application is for a mobile or manufactured home, 
+do you own the land upon which your home is located?
+Yes
+No
+If Yes, provide the geocode for the land.
+actured home, e is located? | | | | | | | | Yes | | | | No | | | | | | | | | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- actured home, | | - | | | | | - | | | - | | - | | | - | | | - | | | |General Comments
+

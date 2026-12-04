@@ -1,0 +1,530 @@
+{
+  "CA": {
+    "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+    "branch": "feat/419-us-data-west",
+    "files": [
+      {
+        "path": "data/us/2026/west/CA.yaml",
+        "sha256": "a687c05de11fc7c773c46cf04b0667c72b41ba32e019e5f62de1e602c322921d"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-acs-ca.txt",
+        "sha256": "45f869469aab129ab1ccf390b65bcdb17590797aba37bfd8d2e9bfc8b2c696bc"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-2026-manual.txt",
+        "sha256": "885c16496a0e1546193702ce20e815074057617deadae696781ae20f9688faf0"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-3514-form.txt",
+        "sha256": "062bb7414cae1b8dd5ffa181d5605da1bacdd01f6b75af20c7eeb091162d807c"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-amt.txt",
+        "sha256": "bfb19bd8288f5c62051f5bd142b9808b757ff7805c4776936e67a0520cbdec55"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-care-instructions.txt",
+        "sha256": "635bb95e65bc1225614acd123278542a592e344ca97f6a5da52bf831183aaf6e"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-dependent-care.txt",
+        "sha256": "87d3230b9969096698364491d78b81967e37b6593e9466944f105e06bdbf3786"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-eitc.txt",
+        "sha256": "7141a16935fc60ea73478406015ec79d1d23a9700ebe2ab5991a33e0d1e37f7a"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-fuel-fees.txt",
+        "sha256": "ca2f86a8c429ef3e81a30c4c359fe85daec7b1ca02e89d3b569bf8a9e1afc484"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-fuel.txt",
+        "sha256": "340aca358e97b2146762de867421a46ad2a710cc3c7b6573be478919a1a40f39"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-indexing.txt",
+        "sha256": "27c5c4f5f7a27eaa1c9c8bdf92431719af17035ba8ba0c73b83f9f660884545f"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-itemized.txt",
+        "sha256": "918a78f3e33999a74fe1bfb7d99c87d4aa68d8c5c52826983c8834e00009c032"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-local-irs.txt",
+        "sha256": "d12098c9252ab533e299764eb61583a6e9767d3776f7b79d04612de8bfe2ba9d"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-narrow-credits.txt",
+        "sha256": "5c362dc63532ed8de2189b29e2cb4cd212ab1a51d0a6627539526deb87de6511"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-payroll-overview.txt",
+        "sha256": "1b0343d76352d9d1e923a8910918c73f40d5b3af1c37f4f3aa3dd9899420745a"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-payroll.txt",
+        "sha256": "eebe985e2e1d1b14367e9ca3163130c0700cbabb57beb162e26857939514d15f"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-return.txt",
+        "sha256": "8064d6bf59a080246fff6a498fb6593678b55c2e9fe6e8dacf728dc0781aafd3"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-sales.txt",
+        "sha256": "1931f15bdec43846dd4dcc789bab4c88080cb351b8a5cde9b26a770149dfc492"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-schedules.txt",
+        "sha256": "6f5f572d29e616c0f6547abc63cbf0bbb323a372fb9774251f04ffdf0f6efc6e"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-spill.txt",
+        "sha256": "b3bcd77489e1a09df9500eb37103aae6818a9ac3adf2583b28cbd55c4faa40f1"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-taxtable.txt",
+        "sha256": "8fdb83d944a25d5139383de31b50520c4799ddc359399b20201b6ead88878fb8"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-top-rate.txt",
+        "sha256": "e84b43c101933441528b1e35007dac2b33b98b5b5531eec0c66c410765415741"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-ca-wages.txt",
+        "sha256": "38f622776c76c9479a0b26af793dc3ef03aaf05efbbc157f0168c9c536ef199a"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-eia-2026.txt",
+        "sha256": "c05fce52c9a55c6af956faf0f17539bdaf32dc787c6197b2f714a7cb0998e624"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-fhwa-drivers.txt",
+        "sha256": "0d838308bebe5ed2ac2560a22152e13c651aeaef6cf3651f3a3396d264372150"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-fhwa-vm2.txt",
+        "sha256": "f7f4aa5f63bf3c271c6831176d1d54d61304598c1e778bb4478c2a001d4587bc"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-fhwa-vm4.txt",
+        "sha256": "067713113859bb3b7d7f93d1ac0d6b93c4bd707fbbedebdb048eb4a979d0608c"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-irs-2025.txt",
+        "sha256": "e51346518f09917c3ce198b79431d2b7d79408f9351306fdc47bd0df0f3e1c50"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-population-west.txt",
+        "sha256": "1d740bdac79d24cc975d54acaacc30c0d0ed22c9f53088795d6996ea2b86a855"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-w-sales.txt",
+        "sha256": "9128eb00e3db91a06df419ec483747f3a5772dc27e86b705a0036ad32c8dbdff"
+      },
+      {
+        "path": "docs/verification/2026/us/p4-w.md",
+        "sha256": "38c7ae797579a33796c060cfe80b33b22fd086f891dddbd1dcb208461f97a178"
+      },
+      {
+        "path": "tests/us/p4-w/inputs/CA-driving.json",
+        "sha256": "63aaea8d5d9e952d9b721c0acb58afc0e97e4928606186760060b5a9754e141d"
+      },
+      {
+        "path": "tests/us/p4-w/inputs/CA-housing.json",
+        "sha256": "62754660e2329d236c8f4210c782f1719f4e9aa0fc2d32df2b7bafdb6bf65ed5"
+      },
+      {
+        "path": "tests/us/p4-w/inputs/CA-irs.json",
+        "sha256": "520e4ad1fc41dd0661fbf8849651090a333de0e525d1e87d5e6fc46c9d92821a"
+      },
+      {
+        "path": "tests/us/p4-w/inputs/CA-local-income.json",
+        "sha256": "4b9f10e8089e1dba46fec65eccc7a86b4f45237dc05a87fb90bbcba064db655f"
+      }
+    ],
+    "sources": {
+      "p4-w-acs-ca": "docs/verification/2026/sources/p4-w-acs-ca.txt",
+      "p4-w-ca-2026-manual": "docs/verification/2026/sources/p4-w-ca-2026-manual.txt",
+      "p4-w-ca-3514-form": "docs/verification/2026/sources/p4-w-ca-3514-form.txt",
+      "p4-w-ca-amt": "docs/verification/2026/sources/p4-w-ca-amt.txt",
+      "p4-w-ca-care-instructions": "docs/verification/2026/sources/p4-w-ca-care-instructions.txt",
+      "p4-w-ca-dependent-care": "docs/verification/2026/sources/p4-w-ca-dependent-care.txt",
+      "p4-w-ca-eitc": "docs/verification/2026/sources/p4-w-ca-eitc.txt",
+      "p4-w-ca-fuel": "docs/verification/2026/sources/p4-w-ca-fuel.txt",
+      "p4-w-ca-fuel-fees": "docs/verification/2026/sources/p4-w-ca-fuel-fees.txt",
+      "p4-w-ca-indexing": "docs/verification/2026/sources/p4-w-ca-indexing.txt",
+      "p4-w-ca-itemized": "docs/verification/2026/sources/p4-w-ca-itemized.txt",
+      "p4-w-ca-local-irs": "docs/verification/2026/sources/p4-w-ca-local-irs.txt",
+      "p4-w-ca-narrow-credits": "docs/verification/2026/sources/p4-w-ca-narrow-credits.txt",
+      "p4-w-ca-payroll": "docs/verification/2026/sources/p4-w-ca-payroll.txt",
+      "p4-w-ca-payroll-overview": "docs/verification/2026/sources/p4-w-ca-payroll-overview.txt",
+      "p4-w-ca-return": "docs/verification/2026/sources/p4-w-ca-return.txt",
+      "p4-w-ca-sales": "docs/verification/2026/sources/p4-w-ca-sales.txt",
+      "p4-w-ca-schedules": "docs/verification/2026/sources/p4-w-ca-schedules.txt",
+      "p4-w-ca-spill": "docs/verification/2026/sources/p4-w-ca-spill.txt",
+      "p4-w-ca-taxtable": "docs/verification/2026/sources/p4-w-ca-taxtable.txt",
+      "p4-w-ca-top-rate": "docs/verification/2026/sources/p4-w-ca-top-rate.txt",
+      "p4-w-ca-wages": "docs/verification/2026/sources/p4-w-ca-wages.txt",
+      "p4-w-eia-2026": "docs/verification/2026/sources/p4-w-eia-2026.txt",
+      "p4-w-fhwa-drivers": "docs/verification/2026/sources/p4-w-fhwa-drivers.txt",
+      "p4-w-fhwa-vm2": "docs/verification/2026/sources/p4-w-fhwa-vm2.txt",
+      "p4-w-fhwa-vm4": "docs/verification/2026/sources/p4-w-fhwa-vm4.txt",
+      "p4-w-irs-2025": "docs/verification/2026/sources/p4-w-irs-2025.txt",
+      "p4-w-population-west": "docs/verification/2026/sources/p4-w-population-west.txt",
+      "p4-w-sales": "docs/verification/2026/sources/p4-w-sales.txt"
+    },
+    "referenceSelections": [
+      {
+        "sourcePath": "tests/us/p4-w/reference-values.json",
+        "sourceSha256": "14061a1f1cd0652145d3efeab9b27859be36ec70c1992307bd22d61d0e5b73c7",
+        "path": "tests/us/p4-fed/pilot/CA-references.json"
+      }
+    ]
+  },
+  "TX": {
+    "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+    "branch": "feat/418-us-data-south-central",
+    "files": [
+      {
+        "path": "data/us/2026/south-central/TX.yaml",
+        "sha256": "eb972b8dea3679016d25d2aa89560227548f98184ab54e97f25dd434456ca6bc"
+      },
+      {
+        "path": "docs/verification/2026/sources/p3a-fhwa-drivers-2024.txt",
+        "sha256": "b8704a67450667eaf24e06103abd16a92e1091305080ec0677702c745596a7f9"
+      },
+      {
+        "path": "docs/verification/2026/sources/p3a-fhwa-vm2-2024.txt",
+        "sha256": "570452f5b13794de398132b2d1f2bdebaeee002a50950b9942f27126f7a1cba1"
+      },
+      {
+        "path": "docs/verification/2026/sources/p3a-fhwa-vm4-2024.txt",
+        "sha256": "1c9453734940bc139cba35d650da0b10a8e5cf25814a0e8052abd5ff9b2d6b76"
+      },
+      {
+        "path": "docs/verification/2026/sources/p3a-irs-2025.txt",
+        "sha256": "0d39e0f690dd309271165b95ec55f4de732105a83bd76e2d6e1aa9b11d3e3926"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-acs-housing.txt",
+        "sha256": "6e4026cd8f36c5e5ec4c2fa7940e441d60fec9fc67ebd73e098a24fc7f5f1c5d"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-eia-fuel-2026.txt",
+        "sha256": "a96a8973b24b1dfff0b40973465703e2f96810c4d133be225429567c96bcc114"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-sales-2026.txt",
+        "sha256": "0919c47517dcd74f5237fa386d478edb41338a402855968f094a6b8a2f2b52f9"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-tx-field-guide.txt",
+        "sha256": "a0a41ce84e76190be4d14a724b9c203cb4d2f685dc1dee0cc53137f74b0bda25"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-tx-gasoline.txt",
+        "sha256": "c75882b5cc4725c0f3edd220d4e470d01486aa40566087df688e818d4eca5e26"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-tx-homestead-2026.txt",
+        "sha256": "68a68c96b67b45cc3be9d5673343246af88134556b03326f6fc2812dc2d998bd"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-tx-leave.txt",
+        "sha256": "7c25ba9905751d54f227507860d5a5d15124a4bc7e106ad6de2f47b7b666117b"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-tx-sales.txt",
+        "sha256": "6d9bef414dd06f0e7220c16dec9989b47fd43b48a9280f8981da56eeef9ae3ad"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-tx-taxes.txt",
+        "sha256": "42535a791b0f150fd4453278150dd1e59e774466748662f8fff9de95f40c6908"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-tx-ui.txt",
+        "sha256": "5448a2c8e7bb607142b503bf93eb41b7d725dbdfefe31466ecfab3e980c15ee5"
+      },
+      {
+        "path": "docs/verification/2026/us/p4-sc.md",
+        "sha256": "41289dcf08fa7b167451a7350d08dcbaa380de4363a6106e3ffbd5826c82899c"
+      },
+      {
+        "path": "tests/us/p4-sc/packets/TX-driving.json",
+        "sha256": "1241d78e37241b0d3f997e227cb5f0442b3a92ce741b7a3d3edda6f0dfa3fa9c"
+      },
+      {
+        "path": "tests/us/p4-sc/packets/TX-housing.json",
+        "sha256": "133f889232493cfc00e2e76127d00c124f05dbdcc8beec83a73c3a7510720612"
+      },
+      {
+        "path": "tests/us/p4-sc/packets/TX-spending.json",
+        "sha256": "10c843813a0862aa6aa931d4ae13ac45a127eb6f90c3db67343dc78350e85d84"
+      }
+    ],
+    "sources": {
+      "p4-sc-acs-housing": "docs/verification/2026/sources/p4-sc-acs-housing.txt",
+      "p4-sc-eia-fuel-2026": "docs/verification/2026/sources/p4-sc-eia-fuel-2026.txt",
+      "p4-sc-fhwa-drivers": "docs/verification/2026/sources/p3a-fhwa-drivers-2024.txt",
+      "p4-sc-fhwa-vm2": "docs/verification/2026/sources/p3a-fhwa-vm2-2024.txt",
+      "p4-sc-fhwa-vm4": "docs/verification/2026/sources/p3a-fhwa-vm4-2024.txt",
+      "p4-sc-irs-2025": "docs/verification/2026/sources/p3a-irs-2025.txt",
+      "p4-sc-sales-2026": "docs/verification/2026/sources/p4-sc-sales-2026.txt",
+      "p4-sc-tx-gasoline": "docs/verification/2026/sources/p4-sc-tx-gasoline.txt",
+      "p4-sc-tx-guide": "docs/verification/2026/sources/p4-sc-tx-field-guide.txt",
+      "p4-sc-tx-homestead-2026": "docs/verification/2026/sources/p4-sc-tx-homestead-2026.txt",
+      "p4-sc-tx-leave": "docs/verification/2026/sources/p4-sc-tx-leave.txt",
+      "p4-sc-tx-sales": "docs/verification/2026/sources/p4-sc-tx-sales.txt",
+      "p4-sc-tx-taxes": "docs/verification/2026/sources/p4-sc-tx-taxes.txt",
+      "p4-sc-tx-ui": "docs/verification/2026/sources/p4-sc-tx-ui.txt"
+    },
+    "referenceSelections": [
+      {
+        "sourcePath": "tests/us/p4-sc/reference.json",
+        "sourceSha256": "f8842d760f0a24f2306497d722cb7765a1c7baaa7346e2085bcee9981b655c1f",
+        "path": "tests/us/p4-fed/pilot/TX-references.json"
+      }
+    ]
+  },
+  "NY": {
+    "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+    "branch": "feat/415-us-data-northeast",
+    "files": [
+      {
+        "path": "data/us/2026/northeast/NY.yaml",
+        "sha256": "ecef98331480df637b49d40214d497cc7b507facb895fec50025b8e0ce52bbf6"
+      },
+      {
+        "path": "docs/verification/2026/sources/p3a-fhwa-drivers-2024.txt",
+        "sha256": "b8704a67450667eaf24e06103abd16a92e1091305080ec0677702c745596a7f9"
+      },
+      {
+        "path": "docs/verification/2026/sources/p3a-fhwa-vm2-2024.txt",
+        "sha256": "570452f5b13794de398132b2d1f2bdebaeee002a50950b9942f27126f7a1cba1"
+      },
+      {
+        "path": "docs/verification/2026/sources/p3a-fhwa-vm4-2024.txt",
+        "sha256": "1c9453734940bc139cba35d650da0b10a8e5cf25814a0e8052abd5ff9b2d6b76"
+      },
+      {
+        "path": "docs/verification/2026/sources/p3a-irs-2025.txt",
+        "sha256": "0d39e0f690dd309271165b95ec55f4de732105a83bd76e2d6e1aa9b11d3e3926"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-fix-ny-budget-2026.txt",
+        "sha256": "b9efed8d98298edb87c90b8b8cd74a4cc6546c8fd31894ac3b05f15ba905fbd4"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-fix-ny-care-form.txt",
+        "sha256": "7508bfbc4f57f56a5123c3dfa602ffb8d4e076d1f1600d0d33038f95357dd237"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-fix-ny-cbd-toll.txt",
+        "sha256": "34a2bc9f99692e336d448a6a63cb3ff110d44bb5bbff81d0d11e0f5af1cd49ed"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-fix-ny-child-instructions.txt",
+        "sha256": "b62849852b6470aac4e1baf590f60123fa099b46929f18cdd1e01f1876f253a4"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-fix-ny-clean-heating.txt",
+        "sha256": "2ba642c12beb8762c02c5cf624989eda75c902bc331b248abfb7d24984aaa0b3"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-fix-ny-college-form272.txt",
+        "sha256": "b1f07c4c0dcb0d42bc9d4db9906586303cda756681c9fb6f6f353d87b59dd356"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-fix-ny-college.txt",
+        "sha256": "5e5ffa5fa17efdf51aeb9e5acf0fb899ebd9f77d7a50c090c3eda259f4aa09f8"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-fix-ny-credit-expenditures-2026.txt",
+        "sha256": "f918c95b521f86a0333d41e150394ac120e86b9538615b98d31e01e8cbd922c0"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-fix-ny-cross-credits-2026.txt",
+        "sha256": "79d4d1f12613b1b694f3cd61dfe22b6f1c0a63dfbc3e094058689c3a264c2279"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-fix-ny-itemized-form.txt",
+        "sha256": "af78d0c2a900b8b94482e572c1640fa3fbde0b3f9108b0267d0530b6ceb8af0e"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-fix-ny-ltc.txt",
+        "sha256": "37120715162d2908bf2c7ce563688cd017fcc28eea4e7519781085b89b8fa26d"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-fix-ny-noncustodial.txt",
+        "sha256": "d7b60e25c45762e1e5eca9a14d284b74270d7b67a4bba9dd911bc63fc7586558"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-fix-ny-nursing.txt",
+        "sha256": "ad369d2ade021df7a32de36cd5ecc62e6cdc67f929db7e1fd7ed412cbfbcbd55"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-fix-ny-nyc-credits.txt",
+        "sha256": "57c85604c93c2a97c8743758643361f72371886876925177c88631edf1923642"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-fix-ny-organ.txt",
+        "sha256": "071a6c0f13795a6ff617016896b34fe9c26f2482c811179c8a0996b279490abe"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-fix-ny-volunteer.txt",
+        "sha256": "2812a499747cafaac0e77b6073cf259b4e74acd8d54a023019fdc79110a9289c"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-kff-2026.txt",
+        "sha256": "8855b6b0151d9c35c20e9e4d7cc07c45522dfb03aef7d01ecf8aba0d624f0ae5"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-ny-acs-2025.txt",
+        "sha256": "f8cf2e5a241a3b338ed7c7ef3df583203b3bc1d162a2d60f4c2cb95f00b3f06c"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-ny-child-2026.txt",
+        "sha256": "7bc063a9de2e641a16768a57c6ce3cf973f4b0504e7b73508cbcb91972180514"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-ny-disability.txt",
+        "sha256": "215a41e51fa2e623e188461fe9373b7d8df2e55a90281991d0b228d6d4fa1e85"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-ny-eitc.txt",
+        "sha256": "5abb2d6ca02e7034a8cef1ddf47bc270f84b899d27f97028f4e0132fd633c6bf"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-ny-estimated-2026.txt",
+        "sha256": "06ea7d5e52dd41563a25428253e8b244c851c6997e9415b704919f8568fe9cda"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-ny-fuel-2026.txt",
+        "sha256": "e05bd4351142a2e11e2b930bb1e73e87be7ea3c528bdf4c4f009bd5be71ca50d"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-ny-it214-2025.txt",
+        "sha256": "b4b3eed38967a219cbbdf2b0d5db9a1b2e10ffb61936a53c7f93568be87355e2"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-ny-it214-form-2025.txt",
+        "sha256": "41dd0f06a227b64e907b7a5c5da29cba20b7f949f91d97e5047d9da8284fe9fa"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-ny-itemized-2025.txt",
+        "sha256": "7422c711b78a3fa43c24da249786b7baff7d42a047ad17c0d99084204d90aef1"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-ny-pfl-2026.txt",
+        "sha256": "811ececae746a30e52daef3aa96b7ae4bcb531e6f257ba38a7c446473b60e01b"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-ny-pfl-examples-2026.txt",
+        "sha256": "0be6952e4070421b7d9da3d3f9711f6c1e808ee9f42e51e5eada26d49729a978"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-ny-population-2025.txt",
+        "sha256": "dc33a0d75128368ac602623a91fc0c977e2baaa020308b3a9a21ca5e3bf30fe0"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-ny-resident-2025.txt",
+        "sha256": "657a43e98658e29f902d98e9aaece7e77eb29a5acc9cfaaf3d237ca11f3526f1"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-ny-sales.txt",
+        "sha256": "28b034a9b1c520f5748af84b5a4fe3fb10b2d75483167de10eda81e9cda09300"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-ny-spill.txt",
+        "sha256": "89a58370fab22c8ee701afaca31da564e346cebceb52aaf060c79d98063cb44f"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-ny-star.txt",
+        "sha256": "16d5ee171179c29680f10abbe51206c4e906dd32a12d5e16fb73e2f9bbc0a834"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-r2-ny-historic-instructions.txt",
+        "sha256": "edc5df273d3a55bdd3dadddec6d456db03f58781d8f399159cc39df0a37f29bc"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-ne-sales-2026.txt",
+        "sha256": "0919c47517dcd74f5237fa386d478edb41338a402855968f094a6b8a2f2b52f9"
+      },
+      {
+        "path": "docs/verification/2026/us/p4-ne.md",
+        "sha256": "771082b1f70a1b945873315f9a7b05fd7c3c154a47081b882c18a36fb1497e6e"
+      },
+      {
+        "path": "tests/us/p4-ne/packets/NY-driving.json",
+        "sha256": "def7d6970c00f290b3cdfeb4cdb5ee8b1a1c0b6eb26dab2b5d8c83ef19502a89"
+      },
+      {
+        "path": "tests/us/p4-ne/packets/NY-housing.json",
+        "sha256": "07fff4bac4c182baa54f4dd1b1cb383aa3de9818aa6d894deded40e29d08495a"
+      },
+      {
+        "path": "tests/us/p4-ne/packets/NY-irs-spending.json",
+        "sha256": "f948ad6a4926ccfa0df016c2701aba3dfb9bb51f3579ddeeae18a81d7b95c6ac"
+      },
+      {
+        "path": "tests/us/p4-ne/packets/NY-local-income.json",
+        "sha256": "63230c13c5bc599bb9ad091303ddf82f23861c381c23dc6d8dbb2d48b68f6457"
+      }
+    ],
+    "sources": {
+      "p4-ne-fhwa-drivers-2024": "docs/verification/2026/sources/p3a-fhwa-drivers-2024.txt",
+      "p4-ne-fhwa-vm2-2024": "docs/verification/2026/sources/p3a-fhwa-vm2-2024.txt",
+      "p4-ne-fhwa-vm4-2024": "docs/verification/2026/sources/p3a-fhwa-vm4-2024.txt",
+      "p4-ne-fix-ny-budget-2026": "docs/verification/2026/sources/p4-ne-fix-ny-budget-2026.txt",
+      "p4-ne-fix-ny-care-form": "docs/verification/2026/sources/p4-ne-fix-ny-care-form.txt",
+      "p4-ne-fix-ny-cbd-toll": "docs/verification/2026/sources/p4-ne-fix-ny-cbd-toll.txt",
+      "p4-ne-fix-ny-child-instructions": "docs/verification/2026/sources/p4-ne-fix-ny-child-instructions.txt",
+      "p4-ne-fix-ny-clean-heating": "docs/verification/2026/sources/p4-ne-fix-ny-clean-heating.txt",
+      "p4-ne-fix-ny-college": "docs/verification/2026/sources/p4-ne-fix-ny-college.txt",
+      "p4-ne-fix-ny-college-form272": "docs/verification/2026/sources/p4-ne-fix-ny-college-form272.txt",
+      "p4-ne-fix-ny-credit-expenditures-2026": "docs/verification/2026/sources/p4-ne-fix-ny-credit-expenditures-2026.txt",
+      "p4-ne-fix-ny-cross-credits-2026": "docs/verification/2026/sources/p4-ne-fix-ny-cross-credits-2026.txt",
+      "p4-ne-fix-ny-itemized-form": "docs/verification/2026/sources/p4-ne-fix-ny-itemized-form.txt",
+      "p4-ne-fix-ny-ltc": "docs/verification/2026/sources/p4-ne-fix-ny-ltc.txt",
+      "p4-ne-fix-ny-noncustodial": "docs/verification/2026/sources/p4-ne-fix-ny-noncustodial.txt",
+      "p4-ne-fix-ny-nursing": "docs/verification/2026/sources/p4-ne-fix-ny-nursing.txt",
+      "p4-ne-fix-ny-nyc-credits": "docs/verification/2026/sources/p4-ne-fix-ny-nyc-credits.txt",
+      "p4-ne-fix-ny-organ": "docs/verification/2026/sources/p4-ne-fix-ny-organ.txt",
+      "p4-ne-fix-ny-volunteer": "docs/verification/2026/sources/p4-ne-fix-ny-volunteer.txt",
+      "p4-ne-irs-2025": "docs/verification/2026/sources/p3a-irs-2025.txt",
+      "p4-ne-kff-2026": "docs/verification/2026/sources/p4-ne-kff-2026.txt",
+      "p4-ne-ny-acs-2025": "docs/verification/2026/sources/p4-ne-ny-acs-2025.txt",
+      "p4-ne-ny-child-2026": "docs/verification/2026/sources/p4-ne-ny-child-2026.txt",
+      "p4-ne-ny-disability": "docs/verification/2026/sources/p4-ne-ny-disability.txt",
+      "p4-ne-ny-eitc": "docs/verification/2026/sources/p4-ne-ny-eitc.txt",
+      "p4-ne-ny-estimated-2026": "docs/verification/2026/sources/p4-ne-ny-estimated-2026.txt",
+      "p4-ne-ny-fuel-2026": "docs/verification/2026/sources/p4-ne-ny-fuel-2026.txt",
+      "p4-ne-ny-it214-2025": "docs/verification/2026/sources/p4-ne-ny-it214-2025.txt",
+      "p4-ne-ny-it214-form-2025": "docs/verification/2026/sources/p4-ne-ny-it214-form-2025.txt",
+      "p4-ne-ny-itemized-2025": "docs/verification/2026/sources/p4-ne-ny-itemized-2025.txt",
+      "p4-ne-ny-pfl-2026": "docs/verification/2026/sources/p4-ne-ny-pfl-2026.txt",
+      "p4-ne-ny-pfl-examples-2026": "docs/verification/2026/sources/p4-ne-ny-pfl-examples-2026.txt",
+      "p4-ne-ny-population-2025": "docs/verification/2026/sources/p4-ne-ny-population-2025.txt",
+      "p4-ne-ny-resident-2025": "docs/verification/2026/sources/p4-ne-ny-resident-2025.txt",
+      "p4-ne-ny-sales": "docs/verification/2026/sources/p4-ne-ny-sales.txt",
+      "p4-ne-ny-spill": "docs/verification/2026/sources/p4-ne-ny-spill.txt",
+      "p4-ne-ny-star": "docs/verification/2026/sources/p4-ne-ny-star.txt",
+      "p4-ne-r2-ny-historic-instructions": "docs/verification/2026/sources/p4-ne-r2-ny-historic-instructions.txt",
+      "p4-ne-sales-2026": "docs/verification/2026/sources/p4-ne-sales-2026.txt"
+    },
+    "referenceSelections": [
+      {
+        "sourcePath": "tests/us/p4-ne/references.json",
+        "sourceSha256": "07b18aa4b028f411a61a7578709e4a4c422776788891dac83b20dfc4152e6d46",
+        "path": "tests/us/p4-fed/pilot/NY-references.json"
+      },
+      {
+        "sourcePath": "tests/us/p4-ne/operative-references.json",
+        "sourceSha256": "c621aaed69eb5f22e9819c6537532712aa3c040e2020401b1c4b71e613be60c5",
+        "path": "tests/us/p4-fed/pilot/NY-schedule-references.json"
+      }
+    ]
+  }
+}

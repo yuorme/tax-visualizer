@@ -1,0 +1,465 @@
+Title: BLS 2025 annual average CPI-U
+URL: https://www.bls.gov/news.release/archives/cesan_10292026.htm
+Fetched: 2026-12-02
+Extraction: official publisher web text after fetch-source HTTP403. No original-response hash asserted; pins hash these extract bytes.
+
+Consumer Expenditures News Release - 2025 A01 Results (https://www.bls.gov/news.release/archives/cesan_10292026.htm)
+citeturn48view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"https://www.bls.gov/news.release/archives/cesan_10292026.htm","pattern":"321.943"}); Total lines: 456
+L0: 【0†Skip to Content】
+L1: 
+L2:   *   * 【1†Home】
+L3:     * 【2†About BLS】
+L4:     * 【3†History】
+L5:     * 【4†Our Leadership】
+L6:     * 【5†Budget and Performance】
+L7:     * 【6†Questions and Answers】
+L8:     * 【7†A-Z Index】
+L9:     * 【8†Glossary】
+L10:     * 【9†BLS Speakers Available】
+L11:     * 【10†Errata】
+L12:     * 【11†Contact BLS】
+L13:     * 【12†Overview of BLS Statistics】
+L14:     * 【13†Guide to Programs & Services】
+L15:     * 【14†Demographics】
+L16:     * 【15†Industries】
+L17:     * 【16†Business Costs】
+L18:     * 【17†Occupations】
+L19:     * 【18†Geography】
+L20:     * 【19†Resources For】
+L21:     * 【20†Business Leaders】
+L22:     * 【21†Consumers】
+L23:     * 【22†Developers】
+L24:     * 【23†Economists】
+L25:     * 【24†Investors】
+L26:     * 【25†Jobseekers】
+L27:     * 【26†Media】
+L28:     * 【27†Public Policymakers】
+L29:     * 【28†Researcher】
+L30:     * 【29†Students & Teachers】
+L31:     * 【30†Survey Respondents】
+L32:   * 【31†Subjects】
+L33:     * 【32†Inflation & Prices】
+L34:     * 【33†Consumer Price Index】
+L35:     * 【34†Producer Price Indexes】
+L36:     * 【35†Import/Export Price Indexes】
+L37:     * 【36†Contract Escalation】
+L38:     * 【37†Price Index Research】
+L39:     * 【38†Pay & Benefits】
+L40:     * 【39†Employment Cost Index】
+L41:     * 【40†Employer Costs for Employee Compensation】
+L42:     * 【41†Wage Data by Occupation】
+L43:     * 【42†Earnings by Demographics】
+L44:     * 【43†Earnings by Industry】
+L45:     * 【44†County Wages】
+L46:     * 【45†Benefits】
+L47:     * 【46†Modeled Wage Estimates】
+L48:     * 【47†Compensation Research】
+L49:     * 【48†Strikes & Lockouts】
+L50:     * 【49†Wage Records from Unemployment Insurance】
+L51:     * 【50†Occupational Requirements】
+L52:     * 【51†Unemployment】
+L53:     * 【52†National Unemployment Rate】
+L54:     * 【53†State & Local Unemployment Rates】
+L55:     * 【54†Unemployment Research】
+L56:     * 【55†Employment】
+L57:     * 【43†National Employment】
+L58:     * 【56†State & Local Employment】
+L59:     * 【44†County Employment】
+L60:     * 【52†Worker Characteristics】
+L61:     * 【57†American Indian Report】
+L62:     * 【58†Employment Projections】
+L63:     * 【59†Job Openings & Labor Turnover Survey】
+L64:     * 【60†Business Response Survey】
+L65:     * 【41†Employment by Occupation】
+L66:     * 【61†Work Experience Over Time】
+L67:     * 【62†Business Employment Dynamics】
+L68:     * 【63†Foreign Direct Investment】
+L69:     * 【54†Employment Research】
+L70:     * 【64†Workplace Injuries】
+L71:     * 【65†Productivity】
+L72:     * 【66†Labor and Total Factor Productivity】
+L73:     * 【67†Productivity Research】
+L74:     * 【68†Spending & Time Use】
+L75:     * 【69†Consumer Expenditures】
+L76:     * 【70†How Americans Spend Time】
+L77:     * 【71†International】
+L78:     * 【72†International Technical Cooperation】
+L79:     * 【35†Import/Export Price Indexes】
+L80:     * 【73†Geographic Information】
+L81:     * 【74†Northeast (Boston-New York)】
+L82:     * 【75†Mid-Atlantic (Philadelphia)】
+L83:     * 【76†Southeast (Atlanta)】
+L84:     * 【77†Midwest (Chicago)】
+L85:     * 【78†Southwest (Dallas)】
+L86:     * 【79†Mountain-Plains (Kansas City)】
+L87:     * 【80†West (San Francisco)】
+L88:   * 【81†Data Tools】
+L89:     * 【82†Data Retrieval Tools】
+L90:     * 【83†BLS Popular Series†data.bls.gov】
+L91:     * 【84†Series Report†data.bls.gov】
+L92:     * 【85†Top Picks, One Screen, Multi-Screen, and Maps】
+L93:     * 【86†Data Finder†data.bls.gov】
+L94:     * 【87†Public Data API】
+L95:     * 【88†Charts and Applications】
+L96:     * 【89†Charts for Economic News Releases】
+L97:     * 【90†CPI Inflation Calculator】
+L98:     * 【91†Injury and Illness Calculator†data.bls.gov】
+L99:     * 【92†Pay Measure Comparison†data.bls.gov】
+L100:     * 【93†Demographic Data Sources†data.bls.gov】
+L101:     * 【94†COVID-19 Economic Trends†data.bls.gov】
+L102:     * 【95†Industry Productivity Viewer†data.bls.gov】
+L103:     * 【96†Employment and Wages Data Viewer†data.bls.gov】
+L104:     * 【97†Industry Finder from the Quarterly Census of Employment and Wages†data.bls.gov】
+L105:     * 【98†Customized Tables】
+L106:     * 【99†U.S. Economy at a Glance】
+L107:     * 【100†Regions, States & Areas at a Glance】
+L108:     * 【101†Industry at a Glance】
+L109:     * 【102†Text Files†download.bls.gov】
+L110:     * 【103†News Release Tables】
+L111:     * 【104†More Sources of Data】
+L112:     * 【105†Restricted Data Access】
+L113:     * 【106†Discontinued Databases】
+L114:     * 【107†Questions & Answers】
+L115:     * 【108†Special Notices】
+L116:   * 【109†Publications】
+L117: 
+L118:     * 【109†Latest Publications】
+L119:     * 【110†The Economics Daily】
+L120:     * 【111†Monthly Labor Review】
+L121:     * 【112†Beyond the Numbers】
+L122:     * 【113†Spotlight on Statistics】
+L123:     * 【114†Reports】
+L124:     * 【115†Videos】
+L125:     * 【116†Career Outlook】
+L126:     * 【117†Occupational Outlook Handbook】
+L127:     * 【118†Geographic Profile】
+L128:     * 【119†Handbook of Methods】
+L129:     * 【120†Research Papers】
+L130:     * 【121†Copyright Information】
+L131:     * 【122†Contact & Help】
+L132:     * 【123†Weekly Update】
+L133: 
+L134:   * 【124†Economic Releases】
+L135:     * 【125†Latest Releases】
+L136:     * 【126†Major Economic Indicators】
+L137:     * 【127†Schedules for news Releases】
+L138:     * 【128†By Month】
+L139:     * 【129†By News Release】
+L140:     * 【130†Current Year】
+L141:     * 【131†Prior Years】
+L142:     * 【132†Archived News Releases】
+L143:     * 【133†Employment & Unemployment】
+L144:     * 【133†Monthly】
+L145:     * 【133†Quarterly, annual, and other】
+L146:     * 【134†Inflation & Prices】
+L147:     * 【135†Pay & Benefits & Workplace Injuries】
+L148:     * 【136†Productivity & Technology】
+L149:     * 【137†Employment Projections】
+L150:     * 【138†Regional News Releases】
+L151:   * 【139†Classroom】
+L152: 
+L153:     * 【139†K-12 Student & Teacher Resources】
+L154:     * 【140†Games & Quizzes】
+L155:     * 【141†Student's Desk】
+L156:     * 【142†Teacher's Desk】
+L157:     * 【143†Questions & Answers】
+L158: 
+L159: 【124†Economic News Release】
+L160: 
+L161: 【144†PRINT:†data.bls.gov】
+L162: 
+L163: 【145†CE】
+L164: 
+L165: Consumer Expenditure Survey
+L166: 
+L167:   * 【69†CE Homepage】
+L168:   * 【146†CE FAQs】
+L169:   * 【147†Contact CE】
+L170: 
+L171: [Button: Close]
+L172: # Consumer Expenditures News Release
+L173: 
+L174:     For release 10:00 a.m.  (ET) Thursday, October 29, 2026                     USDL-26-1619
+L175: 
+L176:     Technical information:  (202) 691-6900  *  CEXInfo@bls.gov  *  www.bls.gov/cex
+L177:     Media contact:          (202) 691-5902  *  PressOffice@bls.gov
+L178: 
+L179: 
+L180:     				Consumer Expenditures--2025
+L181: 
+L182: 
+L183:     Average annual expenditures for all consumer units in 2025 were $81,905, a 4.3-percent
+L184:     increase from 2024, the U.S. Bureau of Labor Statistics reported today. (See table 1.)
+L185:     Average income before taxes was $110,847 in 2025, a 6.4-percent increase from 2024. During
+L186:     the same period, the Consumer Price Index for All Urban Consumers (CPI-U) rose 2.6 percent.
+L187: 
+L188:     Focusing on statistically significant changes from 2024 to 2025 in the major components of
+L189:     total expenditures, average expenditures increased for food and housing. (See table 1.) The
+L190:     4.6-percent increase in the average annual expenditures on food is due in part to an
+L191:     11.7-percent increase in expenditures on meats, poultry, fish, and eggs. Average annual
+L192:     expenditures on housing increased 5.8 percent in 2025, mostly due to an 8.0-percent increase
+L193:     in expenditures on shelter.
+L194: 
+L195:     On average, consumer units spent $27,790 on housing in 2025, which was 33.9 percent of total
+L196:     average annual expenditures. The next largest shares of total expenditures were transportation
+L197:     (16.5 percent), food (13.0 percent), and personal insurance and pensions (12.4 percent).
+L198:     (See table 2.)
+L199: 
+L200:     In 2025, average annual expenditures ranged from $37,935 for consumer units in the lowest
+L201:     income quintile to $159,512 for consumer units in the highest income quintile, while average
+L202:     income before taxes ranged from $18,125 to $286,188, respectively, for these income quintiles.
+L203:     (See table 3.) For information about how income quintiles are constructed, see the technical
+L204:     notes section.
+L205: 
+L206:     ---------------------------------------------------------------------------------------------------------------
+L207:                                     Lapse in Federal Appropriations
+L208: 
+L209:     Due to the 2025 lapse in federal appropriations, the Census Bureau could not collect the Consumer
+L210:     Expenditure Surveys (CE) for the U.S. Bureau of Labor Statistics (BLS) in October and November 2025. BLS used
+L211:     a weight adjustment approach to account for these missing 2025 data. The Census Bureau resumed collection of
+L212:     CE data on December 5, 2025.
+L213: 
+L214:     Additional information is available online at www.bls.gov/cex/2025-federal-government-shutdown-impact-ce.htm.
+L215: 
+L216:     ---------------------------------------------------------------------------------------------------------------
+L217: 
+L218:     Table 1. Average income and expenditures of all consumer units, Consumer Expenditure Surveys, 2024-2025
+L219:     _______________________________________________________________________________________________________
+L220:                                                                                       Percent change
+L221:         Item                                                   2024           2025      2024-2025
+L222:     -------------------------------------------------------------------------------------------------------
+L223:     Number of consumer units (in thousands)(a)               135,760        137,994        1.6
+L224:     Average income before taxes                             $104,207       $110,847        6.4*
+L225:     Average annual expenditures                              $78,527(b)     $81,905        4.3*
+L226:       Food                                                    10,169         10,633        4.6*
+L227:         Food at home                                           6,224          6,491        4.3
+L228:           Cereals and bakery products                            779            741       -4.9
+L229:           Meats, poultry, fish, and eggs                       1,414          1,579       11.7*
+L230:           Dairy products                                         631            644        2.1
+L231:           Fruits and vegetables                                  953            988        3.7
+L232:           Other food at home                                   2,447          2,539        3.8
+L233:         Food away from home                                    3,945          4,142        5.0
+L234:       Alcoholic beverages                                        643            630       -2.0
+L235:       Housing                                                 26,266         27,790        5.8*
+L236:         Shelter                                               16,317         17,626        8.0*
+L237:           Owned dwellings                                      9,310          9,988        7.3
+L238:           Rented dwellings                                     5,660          6,272       10.8*
+L239:           Other lodging                                        1,347          1,366        1.4
+L240:         Utilities, fuels, and public services                  4,736          4,931        4.1*
+L241:         Household operations                                   1,921          2,034        5.9
+L242:         Housekeeping supplies                                    877            844       -3.8
+L243:         Household furnishings and equipment                    2,414          2,355       -2.4
+L244:       Apparel and services                                     2,001          2,010        0.4
+L245:       Transportation                                          13,318         13,492        1.3
+L246:         Vehicle purchases (net outlay)                         5,337          5,023       -5.9
+L247:         Gasoline and other fuels                               2,645          2,503       -5.4*
+L248:         Other vehicle expenses(c)                              4,206          4,765       13.3*
+L249:         Public and other transportation                        1,131          1,199        6.0
+L250:       Healthcare                                               6,197          6,470        4.4
+L251:         Health insurance                                       4,055          4,310        6.3*
+L252:         Medical services                                       1,252          1,260        0.6
+L253:         Drugs                                                    658            672        2.1
+L254:         Medical supplies                                         233            228       -2.1
+L255:       Entertainment                                            3,609          4,084       13.2
+L256:       Personal care products and services                        978            986        0.8
+L257:       Reading                                                    125            114       -8.8
+L258:       Education                                                1,569          1,583        0.9
+L259:       Tobacco products and smoking supplies                      352            365        3.7
+L260:       Miscellaneous                                            1,210(b)       1,335       10.3
+L261:       Cash contributions                                       2,292          2,237       -2.4
+L262:       Personal insurance and pensions                          9,797         10,175        3.9
+L263: 
+L264: 
+L265:     a Change over time in number of consumer units is not evaluated for statistical significance.
+L266:     b Estimates differ from those published in previous annual news releases due to corrections
+L267:     that occurred post-publication. These corrections did not meet the BLS threshold for republication
+L268:     of CE estimates.
+L269:     c To improve data quality, BLS changed the publication source of a subcomponent of other vehicle
+L270:     expenses from the Interview Survey to the Diary Survey, contributing to the statistically significant
+L271:     increase in this component in 2025. For more information, see www.bls.gov/cex/csxfaqs.htm#DataProducts.
+L272:     * The differences in the means associated with the percent change are significant at the 95 percent
+L273:     confidence level. See the technical notes section for more information.
+L274:     _______________________________________________________________________________________________________
+L275: 
+L276:     Table 2. Shares of total average annual expenditures by major components, for all consumer units,
+L277:     Consumer Expenditure Surveys, 2025
+L278:     _________________________________________________
+L279: 
+L280:         Spending Component                   2025
+L281:     -------------------------------------------------
+L282:     Average annual expenditures              100.0
+L283:       Food                                    13.0
+L284:       Alcoholic beverages                      0.8
+L285:       Housing                                 33.9
+L286:       Apparel and services                     2.5
+L287:       Transportation                          16.5
+L288:       Healthcare                               7.9
+L289:       Entertainment                            5.0
+L290:       Personal care products and services      1.2
+L291:       Reading                                  0.1
+L292:       Education                                1.9
+L293:       Tobacco products and smoking supplies    0.4
+L294:       Miscellaneous                            1.6
+L295:       Cash contributions                       2.7
+L296:       Personal insurance and pensions         12.4
+L297: 
+L298:     Note: Percentages may not add to 100.0 due to rounding.
+L299: 
+L300:     ___________________________________________________________________________________________________________________
+L301: 
+L302:     Table 3. Average income before taxes and average annual expenditures by income quintile, Consumer Expenditure
+L303:     Surveys, 2025
+L304:     ___________________________________________________________________________________________________________________
+L305:           Estimate                              All         Lowest      Second       Third        Fourth       Highest
+L306:                                               consumer     quintile    quintile     quintile     quintile     quintile
+L307:                                                units
+L308:     -------------------------------------------------------------------------------------------------------------------
+L309:     Number of consumer units (in thousands)   137,994       27,770      27,543       27,778       27,353       27,551
+L310:     Average income before taxes              $110,847      $18,125     $46,080      $78,584     $126,349     $286,188
+L311:     Average annual expenditures               $81,905      $37,935     $51,405      $68,983      $92,250     $159,512
+L312:     ___________________________________________________________________________________________________________________
+L313:     Additional Information
+L314: 
+L315:     Data Products
+L316: 
+L317:     In addition to expenditures, BLS also produces CE data on income, demographics, assets, and liabilities. Published
+L318:     tables with more expenditure detail than are presented here, as well as tables showing annual aggregate expenditures
+L319:     (total dollars spent in the economy) for various items, are available at www.bls.gov/cex/tables.htm. These tables
+L320:     provide 2025 CE data for all consumer units and by the following classifications: income before taxes; quintiles of
+L321:     income before taxes; deciles of income before taxes; region of residence; population size of area; type of area of
+L322:     consumer unit (e.g., urban or rural); composition of consumer unit (e.g., married couples, married couples with
+L323:     children, etc.); highest education level of any consumer unit member; housing tenure of consumer unit (e.g., owner,
+L324:     renter, etc.); number of earners in consumer unit; size of consumer unit; military status within consumer unit; age
+L325:     of reference person; generation of reference person; selected age ranges of reference person; Hispanic or Latino
+L326:     origin of reference person; occupation of reference person; and race of reference person. These tables include
+L327:     expenditure means, shares of total expenditures, standard errors, relative standard errors, and percent reporting.
+L328:     A table showing results for all consumer units including the most detailed breakdown of expenditures is available at
+L329:     www.bls.gov/cex/tables/top-line-means.htm. Annual historical published tables dating back to 1984 are also available
+L330:     at www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error.htm.
+L331: 
+L332:     To aid in the interpretation of CE tables, the CE website includes the Tables Getting Started Guide, available at
+L333:     www.bls.gov/cex/tables-getting-started-guide.htm. The guide includes an overview of tables, concepts, and other
+L334:     information to help data users.
+L335: 
+L336:     The CE database, which provides tools to access CE estimates, is available at www.bls.gov/cex/data.htm. The database
+L337:     includes estimates of annual means from 1984 forward. It also includes estimates of standard errors, relative
+L338:     standard errors, shares of total expenditures, and percent reporting from 2010-2025, and aggregate expenditures and
+L339:     their shares from 2011-2025. Detailed level estimates are also available from 2010-2025 for the classifications
+L340:     mentioned above and for all consumer units. Documentation on how to use the CE database is available at
+L341:     www.bls.gov/cex/labstat/ce-labstat-getting-started-guide.htm.
+L342:     Additionally, CE public use microdata (PUMD) for 1980 through 2025 are available at www.bls.gov/cex/pumd_data.htm.
+L343:     The PUMD comprise the Interview Survey files, which include paradata (information about the data collection process),
+L344:     and the Diary Survey files. Documentation of the PUMD, its conventions, files, sample code, and methodology can be
+L345:     found at www.bls.gov/cex/pumd-getting-started-guide.htm.
+L346: 
+L347: 
+L348:     New Product for the 2025 Data Release
+L349:     The 2025 data release will include a table showing military status within a consumer unit. These data were previously
+L350:     available as a research product. The table includes three main categories: all consumer units, military consumer units,
+L351:     and non-military consumer units. Military consumer units comprise three groups: all veteran and/or active duty, veteran
+L352:     only, and active duty only. Military consumer units with both types of members (at least one veteran and at least one
+L353:     active duty member) are included in the first military consumer unit group; however, they are not listed as a separate
+L354:     group due to small sample size. In addition, data from this table are available in the CE database starting with the 2025
+L355:     data release. The CE population excludes, among others, those living on military bases.
+L356: 
+L357: 
+L358:     Publications
+L359: 
+L360:     BLS publishes additional information on the CE related to survey data, trends, analysis, and methods. These
+L361:     publications are available at www.bls.gov/cex/csxreport.htm. Additional CE program publications, documents, and
+L362:     presentations are available via the CE Library at www.bls.gov/cex/research_papers/research-paper-catalog.htm.
+L363:     Information on the methodology used to calculate and collect CE data is available at www.bls.gov/opub/hom/cex/home.htm.
+L364: 
+L365:     The 2025 Data Quality Profile, which reports quality metrics and indicators for the Interview and Diary Surveys
+L366:     regarding measurement, nonresponse, and processing error, will be available at www.bls.gov/cex/cecomparison.htm
+L367:     shortly after publication of this release.
+L368: 
+L369:     The 2025 Annual Report, which includes more detailed information on spending patterns, is planned for publication
+L370:     in 2027. The 2024 Annual Report, published in August 2026, is available at
+L371:     www.bls.gov/opub/reports/consumer-expenditures/2024/home.htm.
+L372: 
+L373: 
+L374:     Technical Notes
+L375:     Terminology. For more information on how terms used in this release are defined (such as consumer units, reference
+L376:     person, owned dwellings, etc.), see the CE glossary at www.bls.gov/cex/csxgloss.htm.
+L377: 
+L378:     Consumer Price Index Citation. The change in the Consumer Price Index for All Urban Consumers (CPI-U) cited in the
+L379:     text was calculated as the percentage change between the 2024 annual average CPI-U for all items (313.689) and the
+L380:     2025 annual average CPI-U for all items (321.943). For 2025, the annual average is calculated using 11 months of
+L381:     data since the October 2025 CPI-U is unavailable due to the lapse in federal appropriations. These data were
+L382:     obtained from the CPI databases, which can be found at data.bls.gov/timeseries/CUUR0000SA0. BLS does not test this
+L383:     change for statistical significance.
+L384:     Two-year Tables. The 2024-2025 tabular estimates ('Two-year means tables by geographic areas' and 'Two-year means
+L385:     cross-tabulated tables') will not be published with the 2025 annual release of CE data. BLS used the standard
+L386:     Balanced Repeated Replication (BRR) method for estimating standard errors prior to the 2025 annual release. BLS
+L387:     will calculate standard errors using Fay's method, a variant of BRR, with the 2025 annual release. This new method
+L388:     will produce more robust variance measures. Due to the difference in variance estimation methodology across the two
+L389:     years, BLS will not produce 2024-2025 two-year tabular estimates. For more information, see
+L390:     www.bls.gov/cex/ce-standarderrors.htm.
+L391: 
+L392:     Significance Testing. Significance tests for differences in means shown in Table 1 were performed using t-tests.
+L393:     Differences denoted with an asterisk are statistically significant at the 95 percent confidence level due to their
+L394:     t-values being 2.02 or greater in absolute value, while differences without an asterisk are not statistically
+L395:     significant due to their t-values being less than 2.02 in absolute value. While the asterisks in Table 1 are shown
+L396:     next to percent changes, it is the differences in dollar amounts that were tested for statistical significance. The
+L397:     standard errors used in the t-tests were computed using Fay's method of BRR with 44 degrees of freedom.
+L398:     Components of Income Before Taxes. Income before taxes in the CE includes the following components: wages and salaries;
+L399:     self-employment income; Social Security; private and government retirement; interest and dividends; rental and other
+L400:     property income; unemployment, workers' compensation, and veterans' benefits; public assistance, supplemental security
+L401:     income, and food stamps; regular contributions for support; and other income. Not included in these estimates are
+L402:     government subsidies for businesses, as these are out of scope for the CE.
+L403: 
+L404:     Income Quintiles. Every year, BLS constructs income quintiles by sorting consumer units in the sample from lowest to
+L405:     highest income before taxes. Because there were approximately 138 million consumer units in the population in 2025,
+L406:     each quintile includes about 28 million consumer units. However, the counts are not identical across quintiles because
+L407:     the cumulative frequency count is performed within each quarter of the year, not for the year as a whole. In the 2025
+L408:     quintiles of income before taxes table, the lower income bounds were $32,623 for the second quintile, $60,056 for the
+L409:     third quintile, $99,007 for the fourth quintile, and $160,635 for the highest quintile.
+L410: 
+L411:     Geographic Revisions. Every 10 years, BLS updates the geographic areas in the CE sample based on the results of the
+L412:     latest U.S. census. The most recent update occurred in 2025. This means some Metropolitan Statistical Areas (MSAs)
+L413:     (or other geographic areas) that were in the sample in 2024 are no longer included, while other MSAs that were not
+L414:     in the sample in 2024 are now included. These updates to the sample affect the weighting of the data and the statistics
+L415:     derived from them, such as mean estimates and standard errors.
+L416: 
+L417: 
+L418:     Contact Information
+L419:     For further information, contact BLS at (202) 691-6900 or by email at cexinfo@bls.gov. If you are deaf, hard of hearing,
+L420:     or have a speech disability, please dial 7-1-1 to access telecommunications relay services.
+L421: Last Modified Date: October 30, 2026
+L422: 
+L423: 
+L424: 
+L425:   * 【1†Home】
+L426:   * 【31†Subjects】
+L427:   * 【81†Data Tools】
+L428:   * 【109†Publications】
+L429:   * 【124†Economic Releases】
+L430:   * 【139†Classroom】
+L431:   * 【148†Beta】
+L432: 
+L433: 【149†Image: U.S. Bureau of Labor Statistics Logo 】
+L434: 
+L435: U.S. Bureau of Labor Statistics Consumer Expenditure Surveys Office of Prices and Living Conditions Suitland Federal Center Floor 7 4600 Silver Hill Road Washington, DC 20212-0002 Telephone: 202-691-6900 【150†www.bls.gov/CEX】 【151†Contact Us】
+L436: 
+L437: resources
+L438:   * 【152†Inspector General (OIG)†www.oig.dol.gov】
+L439:   * 【5†Budget and Performance】
+L440:   * 【153†Department of Labor Grants†www.dol.gov】
+L441:   * 【154†No Fear Act】
+L442:   * 【155†USA.gov†www.usa.gov】
+L443: 
+L444: about the site
+L445: 
+L446:   * 【156†Sitemap】
+L447:   * 【157†Freedom of Information Act】
+L448:   * 【158†Privacy and Security Statement】
+L449:   * 【159†Disclaimers】
+L450:   * 【160†Linking and Copyright Info】
+L451:   * 【161†Important Website Notices】
+L452:   * 【162†Help and Tutorials】
+L453:   * 【163†Accessibility Statement】
+L454: 
+L455: Connect With BLS
+
+

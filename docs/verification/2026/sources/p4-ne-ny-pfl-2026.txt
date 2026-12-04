@@ -1,0 +1,31 @@
+Title: NYS Paid Family Leave: Employee Notice of PFL Deduction for 2026
+URL: https://www.wcb.ny.gov/content/main/forms/PFLDocs/pfl-pay-deduction-notice-2026.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 92a472e8e339716faa153fd7bb4b4d2774c557c60c38808e20dee36e271c7df1
+Publication date modified: 2025-09-05
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Employee Notice of Paid Family Leave
+Payroll Deduction for 2026
+Employee Name ________________________________________________________
+Employer Name ________________________________________________________
+New York’s Paid Family Leave provides employees with job-protected, paid time of to bond
+with a newly born, adopted, or fostered child; care for a family member with a serious health
+condition; or assist loved ones when a family member is deployed abroad on active military
+service.
+Employees pay for these benefts through a small payroll deduction, which is a percentage of
+their wages up to a cap set annually. The 2026 payroll contribution is 0.432% of an employee’s
+wages each pay period and is capped at an annual maximum of $411.91. Employees earning
+less than the New York State Average Weekly Wage ($1,833.63 per week), will have an annual
+contribution amount less than the cap of $411.91, consistent with their actual wages.
+Based on your average pay period earnings of $ _____________. ________,
+your estimated pay period deduction will be: $ _____________. ________.
+Note: This deduction may fuctuate pay period to pay period, depending on your hours worked.
+For more information, visit PaidFamilyLeave.ny.gov or call the
+Paid Family Leave Helpline for assistance at (844) 337-6303.
+PAIDFAMILYLEAVE.NY.GOV
+PFL-PayDeduction-notice-2026 9-25

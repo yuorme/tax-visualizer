@@ -1,0 +1,24 @@
+id-permanent-building-fund:
+  wage-only-filing-threshold:
+    fields:
+      single:
+        status: available
+        value: 16100
+        unit: USD/year
+        evidence: &filing
+          sources: [p4-w-id-standard, p4-w-irs-2026-deductions, p4-w-id-return, p414-id-who-must-file]
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Use the Idaho-adopted federal filing threshold for ordinary independent under-65 wage-only
+            filers, pending final 2026 Idaho instructions. The model assumes no special fund exemption.
+      head-of-household:
+        status: available
+        value: 24150
+        unit: USD/year
+        evidence: *filing
+      married-filing-jointly:
+        status: available
+        value: 32200
+        unit: USD/year
+        evidence: *filing

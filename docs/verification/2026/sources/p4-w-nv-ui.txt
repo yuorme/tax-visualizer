@@ -1,0 +1,199 @@
+Title: Nevada DETR employer UI financing 2026
+URL: https://detr.nv.gov/Page/UI_Information_for_Employers
+Fetched: 2026-12-02
+Extraction: official web text after fetch-source HTTP403; no original-response hash asserted; pins hash extract bytes.
+
+UI Information for Employers - Nevada Department of Employment, Training and Rehabilitation (https://detr.nv.gov/Page/UI_Information_for_Employers)
+citeturn63view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://detr.nv.gov/Page/UI_Information_for_Employers","lineno":null}); Total lines: 190
+L0: 【0†iframe†www.googletagmanager.com】
+L1: 
+L2:   * 【1†Public Notices】
+L3:     * 【2†Public Meetings】
+L4:     * 【3†Grant Funding Disclosures】
+L5:     * 【4†WIOA Public Comment】
+L6: 
+L7: [Input] [Input] [Input] [Input] 【5†Image: Banner Image】
+L8: 
+L9: Menus
+L10: 
+L11: # Unemployment Insurance Information
+L12: ##  Contents:
+L13:   * 【6†What is Unemployment Insurance?】
+L14:   * 【7†Who Must Pay?】
+L15:   * 【8†Unemployment Insurance Rates】
+L16:   * 【9†Tax Rate Schedule for 2026】
+L17:   * 【10†Taxable Wage Base】
+L18:   * 【11†Experience Record】
+L19:   * 【12†Transfer of Experience Record】
+L20:   * 【13†How Do Employers Control Their Costs?】
+L21:   * 【14†Independent Contractor Criteria】
+L22:   * 【15†Frequently Asked Questions (FAQ'S)】
+L23:   * 【16†Nevada Revised Statutes (NRS)†leg.state.nv.us】
+L24:   * 【17†Nevada Administrative Code (NAC)†leg.state.nv.us】
+L25:   * 【18†Alternate Base Period】
+L26: 
+L27: * * *
+L28: ## What is Unemployment Insurance?
+L29: 
+L30: Unemployment Insurance is a joint Federal/State insurance system established to protect workers by paying benefits during periods of involuntary unemployment and aid the business community by stabilizing the available work force. The system is funded through payroll taxes on employers.
+L31: ## Who Must Pay?
+L32: 
+L33: Generally, any employing unit that has paid wages for employment in Nevada of $225 or more during any calendar quarter must register with the Employment Security Division and pay taxes on those wages.
+L34: 
+L35: As defined in NRS 612.060, an "employing unit" means any individual or type of organization, including any partnership, association, trust, estate, joint-stock company, insurance company, corporation, or a receiver or trustee in bankruptcy.
+L36: NRS 612.065 states: "Employment" means service, including service in interstate commerce, performed for wages or under any contract of hire, written or oral, express or implied.
+L37: ## Unemployment Insurance Rates
+L38: Employing Units in Nevada, who meet registration requirements, must pay unemployment insurance (UI) tax at a rate of 2.95 percent (.0295) of wages paid to each employee up to the taxable wage limit. The employer retains this rate for a period of 14 to 17 calendar quarters (this is dependent on the quarter in which the employer becomes subject to the law), after which the rate will be determined under the "Experience Rating" system.
+L39: An additional .05 percent (.0005) tax is charged for the Career Enhancement Program (CEP).
+L40: ## Tax Rate Schedule 2026
+L41: 
+L42: The administrator, by regulation, establishes a reserve ratio schedule to apply to each of the tax rates for each calendar year. The tax rate schedule for 2026 is as follows:
+L43: When Reserve Ratio is ...
+L44: ---
+L45: At Least  | But Less Than  | UI Rate
+L46: 16.50  | 10,000,000.00  | 0.25
+L47: 14.90  | 16.50  | 0.55
+L48: 13.30  | 14.90  | 0.85
+L49: 11.70  | 13.30  | 1.15
+L50: 10.10  | 11.70  | 1.45
+L51: 8.50  | 10.10  | 1.75
+L52: 6.90  | 8.50  | 2.05
+L53: 5.30  | 6.90  | 2.35
+L54: 3.70  | 5.30  | 2.65
+L55: 2.10  | 3.70  | 2.95
+L56: 0.50   | 2.10  | 3.25
+L57: -1.10  | 0.50  | 3.55
+L58: -2.70  | -1.10  | 3.85
+L59: -4.30  | -2.70  | 4.15
+L60: -5.90  | -4.30  | 4.45
+L61: -7.50  | -5.90  | 4.75
+L62: -9.10  | -7.50  | 5.05
+L63: -10,000,000.00  | -9.10  | 5.40
+L64: ## Taxable Wage Base
+L65: 
+L66: Employers are taxed on wages paid to each employee up to the taxable wage base in effect during a calendar year. The tax base is calculated annually and is equal to 66 2/3 percent of the average annual wage for Nevada employees. Although the total wages paid to each employee must be reported to the division each quarter, any wages paid to an individual which exceed the taxable wage base during the calendar year are not taxed.
+L67: Taxable Wage Base
+L68: ---
+L69: 2024  | $40,600
+L70: 2025  | $41,800
+L71: 2026  | $43,700
+L72: 2027  | $45,400
+L73: ## Experience Record
+L74: 
+L75: Once an employer becomes eligible for "experience rating," they will receive one of 18 unemployment insurance (UI) tax rates, ranging from .25 percent to 5.40 percent of taxable wages. Each employer's tax rate may vary from year to year, depending on previous experience with unemployment and the rate schedule in effect.
+L76: Like most states, Nevada uses the "Reserve Ratio" formula to determine previous experience. The Employment Security Division maintains a permanent "Experience Record" for each employer, consisting of accumulated taxes paid, accumulated benefits charged to their account, and average taxable payroll for the prior 3 years. Each year, the employer's reserve ratio is calculated using their experience record to determine the tax rate under the schedule in effect.
+L77: Generally, the higher the reserve ratio, the lower the employer's tax rate will be.
+L78: ### Reserve Ratio Formula:
+L79: 
+L80: Contributions Paid - Benefits Charged = Reserve Ratio
+L81: Average Taxable Payroll, Prior 3 years
+L82: 
+L83: ### Example:
+L84: 
+L85: $10,000 - $6,000 = .10,or 10.0% Reserve Ratio
+L86: $40,000
+L87: ## Transfer of Experience Record
+L88: 
+L89: If an employer purchases a Nevada business, the experience record of the seller may be transferred to the buyer upon mutual written consent. The purchaser must notify the Employment Security Division within 90 days after the acquisition. A joint application to transfer must be submitted within one year after the date of issuance by the division of the official notice of eligibility to transfer.
+L90: Until the transfer of the experience record is completed by the division, the unemployment insurance rate will be 2.95 percent (.0295) of the taxable wages. If this results in an overpayment, the employer account will be credited, or a refund may be requested.
+L91: ## How Do Employers Control Their Costs?
+L92: 
+L93: There are a number of things employers can do to help control costs, all of which impact their "reserve ratio" or the unemployment insurance trust fund:
+L94:   * Pay unemployment insurance taxes on time. This is a factor used in "reserve ratio" calculations. (Timely payment also ensures full credit against the employers Federal Unemployment Tax.)
+L95:   * Respond to division notices timely, honestly, and accurately. Whether benefits are paid, and how much, are often determined by employer responses. Without sufficient facts, the division must act on whatever information is available. Benefits paid in error will likely impact the employer's future tax rates.
+L96:   * Employers who feel a determination from the division is in error should file a timely appeal and attend all hearings.
+L97:   * Review benefit charge statements and tax rate notices carefully for errors.
+L98:   * Keep accurate, written personnel records of employee's performance and conduct. Be particularly specific when responding to the division regarding reasons for separations.
+L99:   * Offer job openings to unemployed workers, if possible. This reduces overall cost and possibly the employer's individual tax rate. Take advantage of the free statewide services offered by the Division's Job Connect offices.
+L100:   * Avoid layoffs whenever feasible. Workers could possibly be used temporarily in a part-time position or in some other capacity. Contact other employers in the same industry for possible job openings.
+L101:   * Employers must notify the division if an individual refuses suitable work, or any other instance of system abuse.
+L102: ## Independent Contractor Criteria
+L103: Nevada Unemployment Compensation Law does not define "independent contractor." It uses what is commonly referred to as the "ABC" test. This test is unique to the Unemployment Compensation Program. Unless otherwise specifically excluded, payment for personal services is deemed subject to unemployment taxes unless the following conditions are met. All three conditions must be met. A written contract, in itself, does not establish "independent contractor" status.
+L104: The burden of proof rests upon the employer to demonstrate the existence of these conditions:
+L105:   1. The person has been and will continue to be free from control or direction over the performance of the services, both under his/her contract of service and in fact; and
+L106:   2. The service is either outside the usual course of the business for which the service is performed or that the service is performed outside of all the places of business of the enterprise for which the service is performed; and
+L107:   3. The service is performed in the course of an independently established trade, occupation, profession or business in which the person is customarily engaged, of the same nature as that involved in the contract of service.
+L108: If the above conditions cannot be demonstrated, the person is an employee. If in doubt, contact the Contributions Section at (702) 486-0250 for additional assistance.
+L109: ## Alternative Base Period
+L110: Nevada Revised Statute 612.025 allows an alternate base period for determining entitlement to unemployment insurance benefits. A standard base period for a benefit claim is defined as the first four of the last five completed calendar quarters. If a claimant is monetarily ineligible under a standard base period, the law allows wages paid in the most recently completed calendar quarter to be considered for determining entitlement.
+L111: Therefore, the most recently completed four calendar quarters will be used as the "alternate base period."
+L112: Nevada employers may be asked to provide wage information for a specific former employee, for the most recently completed quarter (prior to the usual quarterly reporting due dates), if an alternate base period claim is filed.
+L113: ### Note:
+L114: 
+L115: Even if an employer supplies wage information "early" for an alternate base period, they must report that same information when they file and pay their quarterly unemployment insurance tax report.
+L116: 
+L117: If wage information is needed prior to the usual due date for the Employer's Quarterly Contribution and Wage Report, the employer will receive a request to provide the total amount of gross wages and any tips paid during the most recently completed quarter.
+L118: The most likely months in which additional requests will be necessary are the months prior to each reporting cycle:
+L119: 
+L120: January – Wages for the 4th quarter (prior to January 31 due date).
+L121: April – Wages for the 1st quarter (prior to April 30 due date).
+L122: July – Wages for 2nd quarter (prior to July 31 due date).
+L123: October – Wages for the 3rd quarter (prior to October 31 due date).
+L124: Timely cooperation in supplying wage information, if requested, is important. The quarterly wages are necessary to determine a person's entitlement to unemployment insurance benefits and, if claimant is eligible, will allow the benefits to begin without delay.
+L125: 
+L126: 【19†Image】
+L127: #### We are working hard to keep Nevadans safe from fraud.
+L128: 
+L129: Please review fraud information to avoid accidental fraud.
+L130: 
+L131:   * 【20†Fraud Information】
+L132:   * 【21†Report UI Fraud†nui.nv.gov】
+L133: 
+L134: NV Relay 711 or 800-326-6868
+L135: An equal opportunity employer/program.
+L136: Auxiliary aids and services available on request by individuals with disabilities
+L137: 
+L138: [Input]
+L139: #### Request for OTP
+L140: 
+L141: 【22†Image: Loading】
+L142: 
+L143: We have added a one - time password authentication (a single-use disposable password) to submit a Public Record Request Form. * A one-time password is a system in which a one-time user number is entered at login time in order to prevent fraud.
+L144: Please enter valid email address to send 'One Time Password'
+L145: 
+L146: Enter Your Email
+L147: 
+L148: [Input]
+L149: A One Time Passcode has been sent to to submit Public record request online form reference number :
+L150: Please enter OTP below to verify your Email address. If you cannot see the email from "noreply-detr@detr.nv.gov" in your inbox, make sure to check your SPAM folder.
+L151: 
+L152: Enter Your OTP
+L153: 
+L154: [Input]
+L155: # Title
+L156: 
+L157: Test
+L158: 
+L159: 【23†Image: State Seal】
+L160: 
+L161: ### Director's Office
+L162: 
+L163: 500 E. Third Street - Carson City, NV 89713
+L164: Northern Nevada: detradmn@detr.nv.gov
+L165: 
+L166: 2800 E. St. Louis Ave - Las Vegas, NV 89104
+L167: Southern Nevada: detradmn@detr.nv.gov
+L168: 
+L169: ### Newsroom
+L170: 
+L171:   * 【24†Press Releases】
+L172:   * 【25†Stories】
+L173: 
+L174: ### Explore
+L175: 
+L176:   * 【2†Public Meetings】
+L177:   * 【26†About Us】
+L178:   * 【27†Contact Us】
+L179: 
+L180: ### Follow Us
+L181: ### Subscribe to Newsletter
+L182: 
+L183: [Input]
+L184: 
+L185: © Copyright - Nevada Department of Employment Training and Rehabilitation
+L186: 
+L187:   * 【28†Privacy Policy†nv.gov】
+L188:   * 【29†ADA Standards†nv.gov】
+L189:   * 【30†State ADA Assistance†adahelp.nv.gov】
+
+

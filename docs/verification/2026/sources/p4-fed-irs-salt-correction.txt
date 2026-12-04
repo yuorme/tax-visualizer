@@ -1,0 +1,12 @@
+Title: Correction to state and local income tax deduction amount in the 2026 Form 1040-ES
+URL: https://www.irs.gov/forms-pubs/correction-to-state-and-local-income-tax-deduction-amount-in-the-2026-form-1040-es
+Fetched: 2026-12-02
+SHA-256 of the original: 0fde979709b675889290c2ed94ba1c2a01a992a7eca3ebc69b06efdaa63102dc
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+If you downloaded or printed 2026 Form 1040-ES, please note the following correction to the Reminders section.
+
+The text for the Reminder, State and local income tax deduction increased should read: The overall limit on the deduction for state and local income, sales, and property taxes has increased. For 2026, the limit is $40,400 ($20,200 if married filing separately) and the overall limit is reduced if your modified adjusted gross income is more than $505,000 ($252,500 if married filing separately) but will not be reduced below $10,000 ($5,000 if married filing separately).
+
+The 2026 Form 1040-ES will not be revised.
