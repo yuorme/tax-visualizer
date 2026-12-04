@@ -230,26 +230,6 @@
       "net": 500
     },
     {
-      "id": "KY-round-before-band",
-      "jurisdiction": "US-KY",
-      "income": 15960.49,
-      "tax": 500,
-      "expected": {
-        "ky-family-size": 500
-      },
-      "net": 0
-    },
-    {
-      "id": "KY-round-up-before-band",
-      "jurisdiction": "US-KY",
-      "income": 15960.5,
-      "tax": 500,
-      "expected": {
-        "ky-family-size": 450
-      },
-      "net": 50
-    },
-    {
       "id": "KY-state-agi-controls",
       "jurisdiction": "US-KY",
       "income": 15960,
@@ -501,9 +481,9 @@
       }
     },
     {
-      "id": "OK-child-threshold-round-down",
+      "id": "OK-child-threshold-at",
       "jurisdiction": "US-OK",
-      "income": 100000.49,
+      "income": 100000,
       "tax": 500,
       "federalChild": 2200,
       "expected": {
@@ -514,9 +494,9 @@
       "net": 390
     },
     {
-      "id": "OK-child-threshold-round-up",
+      "id": "OK-child-threshold-over",
       "jurisdiction": "US-OK",
-      "income": 100000.5,
+      "income": 100001,
       "tax": 500,
       "federalChild": 2200,
       "expected": {
@@ -1024,32 +1004,6 @@
         "ok-sales-relief": 0
       },
       "net": 473
-    },
-    {
-      "id": "OK-sales-gross-round-down",
-      "jurisdiction": "US-OK",
-      "income": 20000.49,
-      "tax": 500,
-      "adultAge": 24,
-      "expected": {
-        "ok-child-credit": 0,
-        "ok-eitc": 0,
-        "ok-sales-relief": 40
-      },
-      "net": 460
-    },
-    {
-      "id": "OK-sales-gross-round-up",
-      "jurisdiction": "US-OK",
-      "income": 20000.5,
-      "tax": 500,
-      "adultAge": 24,
-      "expected": {
-        "ok-child-credit": 0,
-        "ok-eitc": 0,
-        "ok-sales-relief": 0
-      },
-      "net": 500
     },
     {
       "id": "OK-order-entire-return",

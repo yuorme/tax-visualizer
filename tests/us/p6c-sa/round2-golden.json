@@ -87,9 +87,9 @@
       "id": "md-owner-prorated-subminimum",
       "jurisdiction": "US-MD",
       "programs": ["md-homeowners-credit-v1"],
-      "ownerTax": 841.99,
+      "ownerTax": 332,
       "homeValue": 600000,
-      "income": 16000,
+      "income": 12077,
       "reliefIncluded": false,
       "tax": 0,
       "expected": {
@@ -112,13 +112,13 @@
       "net": -1
     },
     {
-      "id": "md-renter-fractional-rent",
+      "id": "md-renter-fractional-deemed-tax",
       "jurisdiction": "US-MD",
       "programs": ["md-renters-credit-v1"],
-      "income": 11010,
+      "income": 11008,
       "tenure": "renter",
       "adultAge": 61,
-      "annualRent": 1776.72,
+      "annualRent": 1776,
       "tax": 0,
       "expected": {
         "md-renters-credit": 0
@@ -129,10 +129,10 @@
       "id": "md-renter-just-below-minimum",
       "jurisdiction": "US-MD",
       "programs": ["md-renters-credit-v1"],
-      "income": 11010,
+      "income": 11171,
       "tenure": "renter",
       "adultAge": 61,
-      "annualRent": 1776.99,
+      "annualRent": 1836,
       "tax": 0,
       "expected": {
         "md-renters-credit": 0
@@ -143,10 +143,10 @@
       "id": "md-renter-just-above-minimum",
       "jurisdiction": "US-MD",
       "programs": ["md-renters-credit-v1"],
-      "income": 11010,
+      "income": 11269,
       "tenure": "renter",
       "adultAge": 61,
-      "annualRent": 1777.01,
+      "annualRent": 1872,
       "tax": 0,
       "expected": {
         "md-renters-credit": 1

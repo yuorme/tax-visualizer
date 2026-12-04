@@ -3,17 +3,18 @@
   "method": "Independent Form 5695 line-by-line arithmetic and IRS 2026 calculations documented in docs/verification/2026/us/p6d.md. Previous golden inputs and expectations remain unchanged.",
   "cases": [
     {
-      "id": "mo-line6-spouse-premiums-round-before-sum",
+      "id": "mo-line17-equal-spouse-shares",
       "jurisdiction": "US-MO",
       "filingStatus": "married-filing-jointly",
-      "premiums": [500.5, 500.5],
+      "premiums": [501, 501],
+      "medical": 13923,
       "premiumTreatment": "after-tax",
       "election": "itemized-income-tax",
       "federal": {
-        "adjustedGrossIncome": 100502,
+        "adjustedGrossIncome": 100500,
         "taxableIncome": 50000,
         "taxBeforeCredits": 10000,
-        "additionalLines": { "medicalDeduction": 500.5 }
+        "additionalLines": { "medicalDeduction": 7387.5 }
       },
       "expected": 1500
     },

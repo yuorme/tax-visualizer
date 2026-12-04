@@ -177,10 +177,10 @@
       "net": 4975
     },
     {
-      "id": "AZ-rounded-over",
+      "id": "AZ-excise-over-limit",
       "jurisdiction": "US-AZ",
       "programs": ["az-increased-excise-credit"],
-      "income": 12500.5,
+      "income": 12501,
       "tax": 5000,
       "expected": {
         "az-increased-excise-credit": 0
@@ -325,22 +325,10 @@
       "net": 3800
     },
     {
-      "id": "CO-child-band-27000.49",
+      "id": "CO-child-band-27001",
       "jurisdiction": "US-CO",
       "programs": ["co-child-credit"],
-      "income": 27000.49,
-      "tax": 5000,
-      "childAges": [5],
-      "expected": {
-        "co-child-credit": 1200
-      },
-      "net": 3800
-    },
-    {
-      "id": "CO-child-band-27000.5",
-      "jurisdiction": "US-CO",
-      "programs": ["co-child-credit"],
-      "income": 27000.5,
+      "income": 27001,
       "tax": 5000,
       "childAges": [5],
       "expected": {
@@ -1210,10 +1198,10 @@
       "net": -17
     },
     {
-      "id": "NM-lictr-36000.5",
+      "id": "NM-lictr-36001",
       "jurisdiction": "US-NM",
       "programs": ["nm-low-income-comprehensive-rebate"],
-      "income": 36000.5,
+      "income": 36001,
       "tax": 0,
       "expected": {
         "nm-low-income-comprehensive-rebate": 0

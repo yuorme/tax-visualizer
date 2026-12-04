@@ -199,9 +199,18 @@
       ]
     },
     {
+      "id": "ny-pfl-last-whole-wage-below-cap",
+      "jurisdiction": "US-NY",
+      "workers": [{ "grossAnnualWages": 95349 }],
+      "expected": [
+        { "id": "ny-paid-family-leave", "status": "calculated", "amount": 411.90768 },
+        { "id": "ny-disability", "status": "estimated", "amount": 31.2 }
+      ]
+    },
+    {
       "id": "ny-pfl-above-cap",
       "jurisdiction": "US-NY",
-      "workers": [{ "grossAnnualWages": 95349.54 }],
+      "workers": [{ "grossAnnualWages": 95350 }],
       "expected": [
         { "id": "ny-paid-family-leave", "status": "calculated", "amount": 411.91 },
         { "id": "ny-disability", "status": "estimated", "amount": 31.2 }
@@ -231,6 +240,15 @@
       "workers": [{ "grossAnnualWages": 95349.53 }, { "grossAnnualWages": 95349.54 }],
       "expected": [
         { "id": "ny-paid-family-leave", "status": "calculated", "amount": 823.8199696 },
+        { "id": "ny-disability", "status": "estimated", "amount": 62.4 }
+      ]
+    },
+    {
+      "id": "ny-joint-whole-wages-straddle-cap",
+      "jurisdiction": "US-NY",
+      "workers": [{ "grossAnnualWages": 95349 }, { "grossAnnualWages": 95350 }],
+      "expected": [
+        { "id": "ny-paid-family-leave", "status": "calculated", "amount": 823.81768 },
         { "id": "ny-disability", "status": "estimated", "amount": 62.4 }
       ]
     },
