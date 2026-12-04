@@ -5,7 +5,9 @@
   "files": [
     {
       "path": "data/us/2026/south-central/AL.yaml",
-      "sha256": "ce0896b16e0f56c1508d3dd354ca91f34b4a4dd485c5d28b2b13f8032a1edcbe"
+      "sha256": "ce0896b16e0f56c1508d3dd354ca91f34b4a4dd485c5d28b2b13f8032a1edcbe",
+      "productionSha256": "fedf452eb4b15ff81f8c01377c67379f4bcdb1c006467f920dbb6b5b638079f9",
+      "change": "#581"
     },
     {
       "path": "tests/us/p4-sc/packets/AL-driving.json",
