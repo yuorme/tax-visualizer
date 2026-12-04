@@ -197,6 +197,143 @@ $96.02. [Form 511-EIC][ok-511-eic] · [Form 538-S][ok-relief]
   Narrow-population and dependent-care programs stay stored with their model flags disabled.
   [Collector note][collector-note]
 
+## Batch 2 · Alabama
+
+The Alabama column, four default-input packets and 26 publisher extracts come from the same collector commit.
+`tests/us/p414-south-central/imports-batch2.json` pins all 31 SHA-256 hashes and the test compares each byte.
+The column cites 35 sources. Ten were already in production and match the collector records exactly, so the
+registry appends the other 25 in collector order. Twenty-five extracts are cited by the column. The local packet
+also pins `p4-sc-al-local-law.txt`, the 2020 occupational-tax bill, so it is imported too. `INDEX.md` gets the
+collector's two matching rows. The reference block in `tests/us/p4-sc/reference-values.json` keeps the collector's
+values and adds 16 Form 40 tax-table rows transcribed from the booklet. No credit supplement is needed: the column has
+no child, earned-income or renter credit, and the engine's Head of Family test reads only scenario facts.
+
+### Alabama rules checked against the publications
+
+- **Rates.** 2%, 4% and 5% above $500 and $3,000, doubled for joint returns. Head of family and separate filers use
+  the single column. [ALDOR rates][al-rates]
+- **Tax table.** Form 40 taxes $100 bands at the midpoint, and the two $50 bands under $100 owe $0 and $1. At $100,000
+  or more the worksheet adds 5% of the excess to $4,958, or $4,918 for joint filers. Brackets alone would give $4,960
+  and $4,920. All 16 transcribed rows match the midpoint rule and the stored parameters. [Form 40 table][al-table]
+  · [Worksheet][al-worksheet]
+- **Standard deduction.** The chart allows $3,000 single, $5,200 head of family and $8,500 joint through $25,999 of
+  Alabama AGI. Each $500 step from $26,000 removes $25, $135 or $175, down to $2,500, $2,500 or $5,000 from $35,500.
+  The January 2026 withholding booklet prints the same tiers. [Withholding formula][al-withholding]
+- **Exemptions.** Personal exemptions are $1,500 single and $3,000 joint or head of family. Each dependent adds
+  $1,000 through $50,000 of Alabama AGI, $500 through $100,000 and $300 above. [Dependent chart][al-dependents]
+- **Itemized deductions.** Schedule A allows withheld Social Security and Medicare, W-2 city, county and occupational
+  tax, mortgage interest and medical above 4% of Alabama AGI. It excludes state income and sales tax. Real estate tax
+  follows IRC §164 limits computed with Alabama AGI. Alabama's election is independent of the federal one.
+  [Schedule A instructions][al-schedule-a] · [IRS 2026 limit][irs-salt-2026]
+- **Federal income tax deduction.** The worksheet takes Form 1040 line 22 plus net investment income tax, less EIC,
+  ACTC, refundable AOTC and adoption credits and Form 2439 credits, floored at zero. [Worksheet][al-federal]
+- **Filing gate.** Alabama's filing thresholds are $4,500 single, $8,200 head of family, $11,500 joint and $5,750
+  separate. Each equals the maximum standard deduction plus the personal exemption, so income below a threshold
+  already has no taxable income. No gate is needed. [Who must file][al-filing]
+
+The withholding booklet's M-2 example also checks the data. $44,200 less the $5,000 joint minimum, $1,830 federal
+withholding, $3,000 and 2 × $1,000 leaves $32,370. The joint brackets give $1,538.50, or $29.59 weekly.
+
+### Independent household calculations
+
+The moved households, federal lines, fuel volume and FICA are as in batch 1. Local tax is 0.0015998188% county and
+0.1057207195% city on gross wages. Schedule A takes their sum, rounded. Alabama property is ACS B25090 aggregate taxes
+divided by B25082 aggregate value, times $400,000, which is $1,466.423885. Sales tax is 9.46% and gasoline is 31¢:
+30¢ excise and the 1¢ storage-tank charge. [ACS packets][packets] · [EIA][al-eia]
+
+**Alabama owner.** Itemizing beats the $2,500 floor. The deduction is $7,650 FICA, $108 occupational tax,
+$1,466 property and $18,000 interest, or $27,224. The preliminary pass has no federal deduction, so taxable
+income is $100,000 − $27,224 − $1,500 = $71,276. The $71,200 row gives $3,523, and the payment adds $108.393744 local
+tax. Federal itemizing takes that $3,631.393744 payment, the property tax and the interest, for $23,097.82. Federal
+taxable income is $76,902.182372 and the $76,900 row gives $11,636. No credit or refundable credit applies, so
+Alabama deducts $11,636. Taxable income is $59,640 and the published $59,600 row gives **$2,943**. With $1,892
+sales and $105.435639 state fuel, the yearly total is **$25,863.83**.
+
+**Alabama renting family.** FICA is $7,650 on $100,000 of FICA wages and occupational tax rounds to $112. The $7,762
+beats the $5,000 joint floor. Exemptions are $3,000 plus $500 for the child, because AGI is in the middle band. The
+preliminary $83,738 gives $4,108 from the joint table and a $4,219.613360 payment, which does not change the federal
+standard election. Alabama deducts the $4,843 federal tax: $7,043 less the $2,200 child credit. Taxable income is
+$95,000 − $7,762 − $3,500 − $4,843 = $78,895. The published joint $78,800 row gives **$3,863**. Sales are $1,135.20
+and the yearly total is **$17,602.81**.
+
+| 2026 yearly tax | AL |
+| --- | ---: |
+| NY owner | $25,863.83 |
+| TX renting family | $17,602.81 |
+
+The [batch 2 goldens][goldens-2] pin the same fields as batch 1, plus the federal subtraction on each state base.
+
+### Alabama edge-case probes
+
+Probes use whole-dollar wages with no premiums, deferrals, spending or miles. Every state amount below is a
+published table row or the published worksheet. Yearly totals add FICA, 0.1073205384% local tax and federal tax.
+
+**Standard deduction steps.** A single $25,999 earner deducts $3,000. Federal tax is $988 from the $9,850 row, so
+Alabama taxable income is $20,511. A $26,000 earner deducts $2,975, and the $9,900 row gives $993 federal, so taxable
+income is $20,532. Both fall in the $20,500 row, at $988. Yearly totals are **$3,992.83** and **$3,997.90**. A joint
+couple earning $20,000 and $15,499 deducts $5,175. Federal tax is $328 on $3,299, leaving $26,996 and **$1,268**. At
+$35,500 the deduction falls to $5,000, federal tax is $333 and taxable income is $27,167, giving **$1,278**.
+
+**Dependent exemption bands.** A joint couple has a 20-year-old child who is not a student. The child is an Alabama
+dependent and earns the $500 federal ODC, but no EITC or CTC. At $50,000 the standard deduction is $5,000, exemptions
+are $4,000 and federal tax is $1,783 − $500 = $1,283, so taxable income is $39,717 and tax **$1,908**. One more dollar
+drops the dependent amount to $500. Taxable income becomes $40,218 and tax **$1,933**. At $100,000 Schedule A gives
+$7,650 + $107 = $7,757 and federal tax is $7,643 − $500 = $7,143. Taxable income is $81,600, tax **$4,003**. At
+$100,001 the dependent gives $300, so taxable income is $81,801 and tax **$4,013**.
+
+**Federal deduction net of refundable credits.**
+- A single $18,000 earner owes $191 federal from the $1,900 row. The no-child EITC at the $18,025 midpoint is
+  $664 − 7.65% × $7,165 = $115.88, or $116. Alabama deducts $191 − $116 = $75, leaving $13,425 and **$633**.
+- A head of household earns $48,000 with an eight-year-old. Federal tax is $2,511 less the $2,200 child credit, or
+  $311. The EITC is $4,427 − 15.98% × $24,135 = $570. Alabama deducts nothing. Schedule A gives $3,672 + $52, and
+  exemptions are $3,000 + $1,000. Taxable income is $40,276 and the single-column row gives **$1,973**.
+- At $20,000 the same family owes no federal income tax and receives $4,427 EITC and $1,700 ACTC. Alabama deducts
+  nothing. The $5,200 head-of-family standard deduction and $4,000 exemptions leave $10,800 and **$503**.
+
+**First table bands.** Single earners at $4,549, $4,550 and $4,600 have $49, $50 and $100 of taxable income after
+$3,000 and $1,500. The table gives **$0**, **$1** and **$3**. Their federal EITCs are $346, $350 and $354, and no
+federal tax is deducted.
+
+**High-income worksheet.** A single $150,000 renter deducts $11,475 FICA and $161 occupational tax. Federal tax is
+$17,966 + 24% × $28,200 = $24,734. Taxable income is $112,130, and $4,958 + 5% × $12,130 = $5,564.50 rounds to
+**$5,565**. A cent-exact return would show $5,564.50, a rounding-only difference.
+
+**Property limit with Alabama AGI.** A single $600,000 owner has a $15,000 property bill and $30,000 interest. FICA
+is $11,439 + $8,700 + $3,600 additional Medicare withheld = $23,739, and occupational tax is $644. The IRC §164 limit
+is $40,400 − 30% × $95,000 = $11,900, so Alabama deducts $11,900 of property tax, for $66,283 in total. Federal
+itemizing also uses the $11,900 limit, giving taxable income of $558,100 and federal tax of $164,104.25, as in
+batch 1's Tennessee probe. Alabama deducts $164,104, leaving $368,113. The worksheet gives $4,958 + $13,405.65, or
+**$18,364**.
+
+**Medical floor.** A single $60,000 renter has $5,000 of unreimbursed medical expenses. Alabama deducts the amount
+above 4% of AGI, $2,600, plus $4,590 FICA and $64 occupational tax. Federal tax is $5,023 on $43,900 under the
+standard deduction. Alabama taxable income is $46,223, giving **$2,273**.
+
+### Alabama mutation checks
+
+Each of 29 isolated mutations of `AL.yaml` failed a targeted household, probe or reference assertion, besides the
+byte check. The original bytes were restored.
+
+| Rule | Mutation |
+| --- | --- |
+| Standard deduction | Single maximum $3,000 → $3,100; reduction start $26,000 → $26,001; joint minimum $5,000 → $4,900; joint step $175 → $170; head-of-family maximum $5,200 → $5,100 |
+| Exemptions | Single $1,500 → $1,600; joint $3,000 → $3,100; head of family $3,000 → $2,900 |
+| Dependent bands | $1,000 → $900; $500 → $600; $300 → $400; band ends $50,000 → $49,999 and $100,000 → $99,999 |
+| Itemized limits | Medical floor 4% → 5%; property phase-out 30% → 25%; single limit $40,400 → $40,000 |
+| Schedules | Single top rate 5% → 5.1%; joint 5% start $6,000 → $6,100; band width $100 → $50; second $50 band $1 → $2 |
+| Worksheet bases | Single $4,958 → $4,960; joint $4,918 → $4,920 |
+| Federal deduction | Program replaced by a verified zero |
+| Other lines | County or city rate +1%, with the basic sum; sales 9.46% → 9.4%; fuel 31¢ → 30¢; owner rate → 0.37%; payroll zero → missing |
+
+### Alabama limits
+
+- Dependent bands are stored as whole-dollar ranges, so the gap between $50,000 and $50,001 holds no band. AGI is
+  whole-dollar in every current scenario, because wages, premiums and deferrals are whole-dollar inputs.
+- Schedule A deducts all Medicare withheld, including the 0.9% additional tax, as W-2 box 6 reports it.
+- The federal payment uses the documented preliminary pass with no Alabama federal deduction. [P8b][p8b]
+- The column's estimates stay flagged: the carried 2025 filing shapes and annual table, the population-weighted
+  local occupational rates and sales rate, and the ACS, FHWA and IRS proxies. [Collector note][collector-note]
+
 [collector]: https://github.com/yuorme/tax-visualizer/pull/443
 [collector-note]: https://github.com/yuorme/tax-visualizer/blob/89bcccffca9837c80d18a55f3b03a8ae8230ddb5/docs/verification/2026/us/p4-sc.md
 [goldens]: ../../../../tests/us/p414-south-central/golden-batch1.json
@@ -228,3 +365,14 @@ $96.02. [Form 511-EIC][ok-511-eic] · [Form 538-S][ok-relief]
 [tn-constitution]: https://publications.tnsosfiles.com/pub/2023%20TN%20Constitution.pdf
 [tn-hall]: https://www.tn.gov/content/dam/tn/revenue/documents/tax_manuals/august-2022/Hall-Income-Tax.pdf
 [or-support]: p414-west.md#dependent-eligibility-follow-up-for-565
+[goldens-2]: ../../../../tests/us/p414-south-central/golden-batch2.json
+[al-rates]: ../sources/p4-sc-al-rates.txt
+[al-table]: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf#page=25
+[al-worksheet]: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf#page=30
+[al-federal]: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf#page=31
+[al-filing]: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf#page=5
+[al-dependents]: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf#page=10
+[al-schedule-a]: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf#page=19
+[al-withholding]: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/whbooklet_0126.pdf#page=8
+[al-eia]: ../sources/p4-sc-eia-fuel-2026.txt
+[irs-salt-2026]: ../sources/p4-sc-irs-salt-2026.txt
