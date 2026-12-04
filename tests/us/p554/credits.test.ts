@@ -81,6 +81,17 @@ test("NM counts a child claimed by the noncustodial parent for the child credit 
   assert.deepEqual(result(s, Object.keys(expected)).credits, expected);
 });
 
+test("NM custodial parent releases the dependent claim and keeps the EITC child", () => {
+  const s = renter("US-NM");
+  s.filingUnit.dependents = [child("child", { monthsInHome: 8, childTaxCreditQualifyingChild: false })];
+  const expected = {
+    "nm-child-income-credit": 0,
+    "nm-low-income-comprehensive-rebate": 94,
+    "nm-working-families-credit": 1107,
+  };
+  assert.deepEqual(result(s, Object.keys(expected)).credits, expected);
+});
+
 for (const [claimed, age, months, food, rent] of [
   [false, 0, 1, 170, 50],
   [true, 0, 1, 340, 50],

@@ -22,7 +22,7 @@ import {
   type StateBaseOptions,
   stateBaseCandidates,
 } from "../state/base/index.ts";
-import { coloradoDeductibleLocalTax } from "../state/base/regions/w/taxable.ts";
+import { coloradoDeductibleLocalTax as apportionLocalIncomeTax } from "../state/base/regions/w/taxable.ts";
 import { createStateCreditCalculator, propertyTaxForDeductions } from "../state/credits/index.ts";
 import { calculateFederalSubtraction } from "../state/federal-deduction/index.ts";
 import { calculateStateSchedule } from "../state/schedules/index.ts";
@@ -494,9 +494,12 @@ function* scoreFederal(inputs: ElectionInputs, federal: ElectionPair["federal"])
 export function selectElection(inputs: Inputs): Covered<ScoredElection> {
   const property = propertyTaxForDeductions({ ...inputs, filingUnit: inputs.scenario.filingUnit });
   if (property.status === "incomplete") return property;
-  const deductibleLocalTax = covered(() =>
-    inputs.data.jurisdiction === "US-CO" ? coloradoDeductibleLocalTax(inputs) : inputs.localIncomeTax,
-  );
+  const local = inputs.data.localIncome;
+  const hasFlatLevy =
+    inputs.localIncomeTax > 0 &&
+    local.status === "available" &&
+    local.population?.areas.some(area => area.levies.some(levy => levy.statutoryBase.kind === "per-worker"));
+  const deductibleLocalTax = covered(() => (hasFlatLevy ? apportionLocalIncomeTax(inputs) : inputs.localIncomeTax));
   if (deductibleLocalTax.status === "incomplete") return deductibleLocalTax;
   const electionInputs = {
     ...inputs,
