@@ -233,26 +233,51 @@ function finalRoute(
   return { status: "complete", value: undefined };
 }
 
-// Mandatory contributions to the pilot state plans qualify for Schedule A line 5a (Rev. Rul. 2025-4).
-const pilotStatePlans: Partial<Record<StateContext["data"]["jurisdiction"], readonly string[]>> = {
+// Schedule A line 5a names the disability, unemployment and WA supplemental funds.
+// Rev. Rul. 2025-4 covers employee payments to state PFML plans. See docs/verification/2026/us/p545.md.
+// Minnesota also needs its fund ID because its capped-wage formula can serve other purposes.
+const deductibleStatePlans: Partial<Record<StateContext["data"]["jurisdiction"], readonly string[]>> = {
+  "US-AK": ["ak-unemployment-employee"],
   "US-CA": ["ca-state-disability"],
+  "US-CO": ["co-famli"],
+  "US-CT": ["ct-paid-leave"],
+  "US-DE": ["de-full-coverage-state-plan-v1"],
+  "US-MA": ["ma-pfml-family", "ma-pfml-medical"],
+  "US-ME": ["me-pfml"],
+  "US-MN": ["mn-paid-leave"],
+  "US-NJ": ["nj-family-leave", "nj-temporary-disability", "nj-unemployment"],
   "US-NY": ["ny-paid-family-leave", "ny-disability"],
+  "US-OR": ["or-paid-family-medical-leave", "or-statewide-transit"],
+  "US-PA": ["pa-employee-unemployment"],
+  "US-RI": ["ri-tdi-tci"],
+  "US-WA": ["wa-paid-family-medical-leave", "wa-workers-compensation-employee"],
 };
 
 function estimatedPayment(inputs: Inputs, first: FirstPass, stateTax: number): Covered<EstimatedPayment["value"]> {
   return covered(() => {
     let value = decimalSum(Math.max(0, stateTax), inputs.localIncomeTax);
     let evidence = inputs.paymentEvidence;
-    const required = pilotStatePlans[first.data.jurisdiction];
+    const required = deductibleStatePlans[first.data.jurisdiction];
     if (first.elections.federal === "itemized-income-tax" && required) {
       const set = first.data.employeePayroll;
       if (set.status === "missing") throw new CoverageError("employeePayroll", set.reason);
       if (set.status === "inapplicable") evidence = [...evidence, set.evidence];
       if (set.status === "available") {
-        const programs = set.programs.filter(p => required.includes(p.program));
-        for (const name of required) {
-          if (!programs.some(p => p.program === name)) throw new CoverageError(name, "Missing state-plan contribution");
-        }
+        const programs = required.flatMap(name => {
+          const periods = set.programs.filter(p =>
+            name === "mn-paid-leave"
+              ? p.id === name && p.program === "capped-worker-wage-contribution"
+              : p.program === name,
+          );
+          if (!periods.length) throw new CoverageError(name, "Missing state-plan contribution");
+          if (name !== "wa-workers-compensation-employee") return periods;
+          // Price just the supplemental fund with payroll's normal hours, active-worker and coverage rules.
+          return periods.map(p => {
+            const key = "supplemental-pension-hourly-rate";
+            number(p.params, key, "USD");
+            return { ...p, params: { ...p.params, "employee-hourly-amount": p.params[key] } };
+          });
+        });
         const lines = calculateEmployeePayroll({
           filingUnit: first.filingUnit,
           workers: first.workers,
