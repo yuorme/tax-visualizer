@@ -480,6 +480,153 @@ reference assertion, besides the byte check. The original bytes were restored.
 - The column's other estimates stay flagged: the carried 2025 itemization shape, the Tax Foundation local sales
   rate and the ACS, FHWA and IRS proxies. [Collector note][collector-note]
 
+## Batch 4 · Mississippi
+
+The Mississippi column, three default-input packets and eight publisher extracts come from the same collector
+commit. `tests/us/p414-south-central/imports-batch4.json` pins all 12 SHA-256 hashes and the test compares each byte.
+The column and packets cite 16 sources. Nine were already in production and match the collector records exactly, so
+the registry appends the other seven in collector order. The collector cached DOR's 2026 withholding guide (89-700-25,
+revised January 13, 2026) without citing it. It prints the 2026 exemptions, deductions and rate, so the registry
+gains a record for it and the reference test cites it. The collector's `INDEX.md` has one Mississippi row, for SB
+3124, so eight rows are built from the extract headers.
+
+No supplement is needed. The base parameters match the P6a fixture the engine was reviewed against. The schedule
+is ordinary brackets and the only income-tax credit is a verified zero. Both moved households complete without one.
+
+### Mississippi rules checked against the publications
+
+- **Rate.** Taxable income above $10,000 is taxed at 4% in 2026, after 4.4% in 2025 and before 3.75% in 2027. Every
+  filing status uses the same schedule. The withholding guide prints the same 2026 table.
+  [General information][ms-general] · [Withholding guide][ms-guide] · [Instructions][ms-return]
+- **Exemptions and standard deductions.** Exemptions are $6,000 single or separate, $8,000 head of family and $12,000
+  married, plus $1,500 for each federal dependent. Standard deductions are $2,300, $3,400 and $4,600. The guide prints
+  head of family as $8,000 plus the required dependent, $9,500. These statutory amounts are not indexed.
+- **Head of family.** The taxpayer must keep a home for a dependent who lives there the whole year. A married
+  taxpayer must also live apart from the spouse all year. A federal head of household whose dependent lived in the
+  home part of the year files single but keeps the dependent's $1,500. [Instructions, p. 6][ms-return]
+- **Married filing.** A joint return puts everything in one column. A combined return, for two earners, gives each
+  spouse a column, divides the $4,600 and $12,000 in any way and applies the schedule to each column, so each spouse
+  has a $10,000 zero band. One spouse's income cannot be moved to the other. DOR's John and Mary example shows the
+  per-column schedule. The engine compares the joint return with every whole-dollar combined split and keeps the
+  lowest tax. Separate returns are never cheaper than the best combined split, so the engine does not model them.
+- **Itemized deductions.** Schedule A follows federal Schedule A with medical above 7.5% of federal AGI, but state
+  income tax and taxes in lieu of it are removed from taxes paid. The instructions note the federal SALT limit. The
+  state election is independent of the federal one. Federal income tax is not deductible. [Schedule A][ms-return]
+- **Filing gate.** A return is required above $8,300 single or $16,600 married, plus $1,500 per dependent. Each
+  threshold is the standard deduction plus the exemption, so income below it has no taxable income. The $10,000
+  zero band then covers more, so no gate is needed. [General information][ms-general]
+- **Credits.** No state earned-income, child or renter credit applies to the common case. The dependent-care credit
+  (25% of the federal credit, federal AGI of $50,000 or less) and 15 other credits are stored as unmodelled programs.
+  [FAQ][ms-faq] · [Incentives][ms-incentives]
+
+DOR's 2025 example also checks the data. John's $23,000 at 4.4% above $10,000 is $572. With Mary's $40,000 in her
+own column, the couple owes $1,892. At the stored 2026 rate the same incomes give $520 and $1,720.
+
+### Mississippi household calculations
+
+The moved households, federal lines, fuel volume and FICA are as in batch 1. The column has no local income tax.
+Property is ACS B25090 aggregate taxes divided by B25082 aggregate value, $1,101,790,400 ÷ $210,343,587,700, times
+$400,000, which is $2,095.220324. Sales tax is 7.06%. Gasoline is 21.4¢ through June 30 and 24.4¢ from July 1,
+excise plus the 0.4¢ environmental fee, or 22.912329¢ weighted by 181 and 184 days. [ACS packets][packets] ·
+[Fuel rates][ms-gas]
+
+**Mississippi owner.** Schedule A takes the $18,000 interest and $2,095.22 property tax, rounded to $20,095, over the
+$2,300 standard deduction. Taxable income is $100,000 − $20,095 − $6,000 = $73,905. Tax is 4% × $63,905 = $2,556.20,
+or **$2,556**. Federal itemizing takes the $2,556 payment, the property tax and the interest, for $22,651.220324.
+Federal taxable income is $77,348.779676 and the $77,300 row gives $5,800 + 22% × $26,925 = $11,723.50, or
+$11,724. With $1,412 sales, $62.581154 federal and $77.928259 state fuel, the yearly total is **$25,577.73**.
+
+**Mississippi renting family.** Mississippi wages are $55,000 and $40,000 after the cafeteria premium and the 401(k)
+deferral. The deduction and exemptions are $4,600 + $12,000 + $1,500 = $18,100. Filing jointly, $76,900 is taxable and
+the tax is $2,676. A combined return taxes each column above its own $10,000. Any split that leaves both columns at
+$10,000 or more taxes $76,900 − $20,000 = $56,900 at 4%, or **$2,276**. The golden pins the first such split in the
+engine's order, with all $18,100 in the second column: $55,000 and $21,900, taxed $1,800 and $476. Federal tax is
+$4,843 as in batch 1. Sales are $847.20 and the yearly total is **$15,616.20**.
+
+| 2026 yearly tax | MS |
+| --- | ---: |
+| NY owner | $25,577.73 |
+| TX renting family | $15,616.20 |
+
+The [batch 4 goldens][goldens-4] pin the same fields as batch 1.
+
+### Mississippi edge-case probes
+
+Probes use whole-dollar wages with no premiums, deferrals, spending or miles. Each pins the Mississippi base,
+the schedule tax and the state tax. Combined-return probes pin the totals across both columns, because every split
+that uses the same zero band gives the same tax. Federal tax does not enter Mississippi, so the yearly total is
+checked as FICA plus federal tax plus the hand-calculated state tax and any entered property bill.
+
+**Zero band and rounding.** A single $18,300 earner deducts $2,300 and $6,000 and has $10,000 taxable, owing $0. At
+$18,312 the $12 above the band gives $0.48, or **$0**. At $18,313 it gives $0.52, or **$1**. A single $8,000 earner is
+below the $8,300 filing threshold and has no taxable income.
+
+**Joint, dependents and combined returns.**
+- One $60,000 earner filing jointly has $43,400 taxable and owes 4% × $33,400 = **$1,336**. A combined return needs
+  two earners.
+- The same couple with an 8-year-old and a 20-year-old non-student dependent adds $3,000. Taxable income is $40,400
+  and tax **$1,216**.
+- Two $30,000 earners share $16,600 of deductions and exemptions. Total taxable income is $43,400. Both zero bands
+  are used, so a combined return owes 4% × $23,400 = **$936**, against $1,336 jointly.
+- With $50,000 and $5,000, total taxable income is $38,400. The second spouse's column can hold only its own $5,000,
+  so the zero bands cover $15,000 and the tax is 4% × $23,400 = **$936**, against $1,136 jointly.
+- With $40,000, $10,000 and a child, total taxable income is $50,000 − $18,100 = $31,900. The second column's $10,000
+  fills its band, and the tax is 4% × $11,900 = **$476**, against $876 jointly.
+
+**Head of family.** A federal head of household with a 10-year-old sibling who lived in the home all year deducts
+$3,400, $8,000 and $1,500. Taxable income is $27,100 and tax **$684**. If the sibling lived there seven months, the
+taxpayer files single: $40,000 − $2,300 − $6,000 − $1,500 = $30,200, and tax **$808**.
+
+**Medical floor.** A single $60,000 renter deducts medical costs above $4,500. At $6,812 that is $2,312, which leaves
+$51,688 and $1,667.52. The $2,300 standard deduction leaves $51,700 and $1,668, the same rounded tax, so the
+standard deduction is kept at **$1,668**. At $6,813 Schedule A gives $2,313, $51,687 taxable and $1,667.48, or
+**$1,667**. Federal medical above 7.5% is under the $16,100 standard deduction, so the federal return stays
+standard.
+
+**Property-tax limit.** A single owner has a $15,000 property bill and $30,000 interest. At $505,000 the federal
+limit is still $40,400, so Schedule A takes $45,000. Taxable income is $454,000 and tax **$17,760**. Federal
+itemizing takes $15,000 + $17,760 + $30,000, leaving $442,240 taxable. At $600,000 the limit is
+$40,400 − 30% × $95,000 = $11,900. Schedule A takes $41,900, leaving $552,100 and tax **$21,684**. Federal taxable
+income is $558,100, as in batch 2's Alabama probe.
+
+**Coverage gaps kept visible.** A federal head of household with the taxpayer's own child returns the
+`filingUnit.mississippiMaritalStatus` gap, because a married parent living apart could file federal head of household
+but not Mississippi head of family. A federal single filer with a full-year resident child returns the
+`filingUnit.headOfFamilyMaintenance` gap. Neither moved household reaches these checks. #578 tracks a related
+predicate that ignores the new dependent support fact.
+
+### Mississippi mutation checks
+
+Each of 27 isolated mutations of `MS.yaml` failed a targeted household, probe or reference assertion, besides the
+byte check. The original bytes were restored.
+
+| Rule | Mutation |
+| --- | --- |
+| Deductions | Single $2,300 → $2,400; head of family $3,400 → $3,500; joint $4,600 → $4,700; separate $2,300 → $2,400; medical floor 7.5% → 10% |
+| Exemptions | Single $6,000 → $6,100; head of family $8,000 → $8,100; joint $12,000 → $12,100; separate $6,000 → $6,100; dependent $1,500 → $1,600 |
+| Schedule | Top-rate field 4% → 4.4%; zero-band rate 0% → 1%; band end $10,000 → $10,100; excess rate 4% → 4.4%; per-unit schedule true → false |
+| Credits | Verified-zero amount $0 → $10; dependent-care percent 25% → 20% |
+| Other lines | Payroll zero $0 → $10; sales 7.06% → 7%; first IRS spending cell $611 → $612; median owner value; ACS aggregate owner taxes +1%; gross rent; licensed drivers; January fuel 21.4¢ → 21¢; July fuel 24.4¢ → 24¢ |
+
+A positive county rate, even with the basic sum, fails schema validation without benchmark inputs, so it is not
+counted. The separate-return amounts, medical floor, per-unit flag, verified-zero amount and dependent-care fields are
+caught only by reference assertions. The engine takes the medical floor from federal Schedule A, which also uses 7.5%.
+
+### Mississippi limits
+
+- The engine applies the federal SALT phase-down to Mississippi's taxes line. The 2025 instructions print only the
+  $40,000 limit and say to enter federal Schedule A amounts. The $600,000 probe follows the federal line.
+- The engine also applies the 2026 federal limit on itemized deductions (IRC §68) to Mississippi Schedule A. The 2025
+  Schedule A adds its lines without a limit, and no 2026 form is published. It changes the result only above the 37%
+  bracket. A single $900,000 owner would itemize $37,838 instead of $40,000, about $86 less tax. No probe pins it;
+  it is an open question for the 2026 Schedule A.
+- Combined-return goldens and probes depend on the engine keeping the first lowest-tax split. Every tied split gives
+  the same tax, so the probes pin totals only.
+- Separate returns (two returns) are not modelled; they are never cheaper than the best combined split.
+- Age 65 and blind exemptions are outside the scenario contract, which caps adults at 64.
+- The column's estimates stay flagged: the carried 2025 filing-unit and itemization instructions, the Tax Foundation
+  local sales rate, the zero local-income inference, and the ACS, FHWA and IRS proxies. [Collector note][collector-note]
+
 [collector]: https://github.com/yuorme/tax-visualizer/pull/443
 [collector-note]: https://github.com/yuorme/tax-visualizer/blob/89bcccffca9837c80d18a55f3b03a8ae8230ddb5/docs/verification/2026/us/p4-sc.md
 [goldens]: ../../../../tests/us/p414-south-central/golden-batch1.json
@@ -533,3 +680,10 @@ reference assertion, besides the byte check. The original bytes were restored.
 [ar-filing]: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf#page=10
 [ar-withholding]: ../sources/p4-sc-ar-withholding.txt
 [ar-gas]: ../sources/p4-sc-ar-gas-october.txt
+[goldens-4]: ../../../../tests/us/p414-south-central/golden-batch4.json
+[ms-general]: ../sources/p4-sc-ms-general.txt
+[ms-guide]: ../sources/p4-sc-ms-guide.txt
+[ms-return]: ../sources/p4-sc-ms-return.txt
+[ms-faq]: ../sources/p4-sc-ms-faq.txt
+[ms-incentives]: ../sources/p4-sc-ms-incentives-2026.txt
+[ms-gas]: ../sources/p4-sc-ms-gas.txt
