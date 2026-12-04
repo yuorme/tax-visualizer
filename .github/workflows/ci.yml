@@ -105,6 +105,8 @@ jobs:
           key: playwright-shell-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.version }}
       - if: steps.browser-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps --only-shell chromium
+      - if: needs.scope.outputs.scope == 'shared' && env.E2E_SHARD == 'features'
+        run: npm run e2e:country-links
       - run: npm run e2e -- --shard "$E2E_SHARD"
 
   e2e-desktop:

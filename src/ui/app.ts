@@ -713,7 +713,7 @@ $("copy-link").addEventListener("click", async () => {
   }
 });
 window.addEventListener("hashchange", () => {
-  if (readCountryScenario(location.hash, readCanadaScenario)) location.reload();
+  if (countries.showingUs || readCountryScenario(location.hash, readCanadaScenario)) location.reload();
 });
 
 // Text that quotes the year's figures: footer notes, info tooltips and the withholding presets (see notes.ts)

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { loadYear } from "../../../src/data/load.ts";
-import { usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
+import { defaultUsScenario, restoreUsScenario, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import { portfolioAssumptions } from "../../../src/ui/portfolio.ts";
 import { readCountryScenario, readScenario, scenarioDefaults } from "../../../src/ui/scenario-url.ts";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
@@ -53,6 +53,23 @@ test("unknown, oversized and ambiguous envelopes open the clean Canadian default
     `#s=1&country=US&year=2026&pad=${"a".repeat(50000)}`,
   ])
     assert.deepEqual(read(hash), fallback, hash.slice(0, 90));
+});
+
+test("US fragments fit the size limit before and after canonical encoding, including restored device drafts", () => {
+  const scenario = defaultUsScenario();
+  const adult = scenario.filingUnit.adults[0];
+  const original = usScenarioHash(scenario);
+  const expanded = original.replace(adult.id, "!".repeat(20_000));
+  assert.equal(expanded.length, 20_486);
+  assert.equal(`#${new URLSearchParams(expanded.slice(1))}`.length, 60_486);
+  assert.deepEqual(read(expanded), fallback);
+  adult.id = "a".repeat(50_000 - original.length + adult.id.length);
+  const limit = usScenarioHash(scenario);
+  assert.equal(limit.length, 50_000);
+  assert.deepEqual(read(limit), { country: "US", state: scenario });
+  adult.id += "a";
+  assert.throws(() => usScenarioHash(scenario), RangeError);
+  assert.throws(() => restoreUsScenario(scenario), RangeError);
 });
 
 test("links reject mismatched home overrides and invalid household entries before they reach an editor", () => {

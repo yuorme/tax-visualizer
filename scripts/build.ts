@@ -50,6 +50,8 @@ function virtualModules(namespace: string, modules: Map<string, string>): esbuil
 }
 
 export async function countryModules(country: CountryBuild) {
+  if (Object.hasOwn(country.modules, "worker"))
+    throw new Error(`${country.id}: country module key "worker" is reserved`);
   const prefix = `virtual:${country.id}/`;
   const data = new Map(Object.entries(country.modules).map(([name, expression]) => [prefix + name, expression]));
   // Workers are separate bundles, so a country can import its own data there if needed.

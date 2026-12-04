@@ -1,5 +1,6 @@
-import { scenarioSchema, type UsScenario } from "../../us/contracts/household.ts";
+import { parseScenario, type UsScenario } from "../../us/contracts/household.ts";
 import { taxYearSchema } from "../../us/contracts/values.ts";
+import { MAX_SCENARIO_HASH_LENGTH } from "./fragment.ts";
 
 /** Starting editor inputs. Empty household entries let the engine resolve the home's defaults. */
 export function defaultUsScenario(): UsScenario {
@@ -23,7 +24,16 @@ export function defaultUsScenario(): UsScenario {
 export function usScenarioHash(scenario: UsScenario): string {
   const { country, year, ...draft } = scenario;
   const params = new URLSearchParams({ s: "1", country, year: String(year), draft: JSON.stringify(draft) });
-  return `#${params}`;
+  const hash = `#${params}`;
+  if (hash.length > MAX_SCENARIO_HASH_LENGTH) throw new RangeError("US scenario exceeds the fragment size limit");
+  return hash;
+}
+
+/** A device draft or incoming link must still fit after canonical percent encoding. */
+export function restoreUsScenario(input: unknown): UsScenario {
+  const scenario = parseScenario(input);
+  usScenarioHash(scenario);
+  return scenario;
 }
 
 /** The envelope owns country and year. P3 validates the whole household, including home-only overrides. */
@@ -36,8 +46,7 @@ export function readUsDraft(params: URLSearchParams): UsScenario | null {
     const draft: unknown = JSON.parse(drafts[0]);
     if (!draft || typeof draft !== "object" || Array.isArray(draft) || "country" in draft || "year" in draft)
       return null;
-    const parsed = scenarioSchema.safeParse({ ...draft, country: "US", year: taxYearSchema.value });
-    return parsed.success ? parsed.data : null;
+    return restoreUsScenario({ ...draft, country: "US", year: taxYearSchema.value });
   } catch {
     return null;
   }

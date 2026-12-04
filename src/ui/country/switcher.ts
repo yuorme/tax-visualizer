@@ -1,14 +1,15 @@
 import regions from "virtual:us/regions";
-import { changeHome, scenarioSchema, type UsScenario } from "../../us/contracts/household.ts";
+import { changeHome, type UsScenario } from "../../us/contracts/household.ts";
 import { jurisdictionSchema } from "../../us/contracts/values.ts";
 import { $, must, qs } from "../dom.ts";
 import { hideTip } from "../tooltips.ts";
-import { defaultUsScenario, usScenarioHash } from "./us-scenario.ts";
+import { jurisdictionNames } from "./jurisdiction-names.ts";
+import { defaultUsScenario, restoreUsScenario, usScenarioHash } from "./us-scenario.ts";
 
 function savedUsDraft() {
   try {
-    const saved = scenarioSchema.safeParse(JSON.parse(localStorage.getItem("taxcmp-us") ?? "null"));
-    if (saved.success) return saved.data;
+    const saved = localStorage.getItem("taxcmp-us");
+    if (saved) return restoreUsScenario(JSON.parse(saved));
   } catch {}
   return defaultUsScenario();
 }
@@ -18,7 +19,8 @@ let lastWrittenHash = location.hash;
 export function updateAddress(hash: string) {
   if (location.hash !== lastWrittenHash) {
     const pending = new URLSearchParams(location.hash.slice(1));
-    if (pending.has("s") || pending.has("country")) return;
+    const leavingUs = new URLSearchParams(lastWrittenHash.slice(1)).get("country") === "US";
+    if (leavingUs || pending.has("s") || pending.has("country")) return;
   }
   try {
     history.replaceState(null, "", hash);
@@ -35,11 +37,12 @@ export function countrySwitcher(linkedUs: UsScenario | null) {
 
   function renderUs(scenario: UsScenario) {
     if (!usPanel.hasChildNodes()) {
-      usPanel.innerHTML = `<h2>Wage household</h2>
+      usPanel.innerHTML = `<h2>Wage household <button type="button" class="info" aria-label="About US tax estimates"
+        data-tip="Tax estimates are not yet available.">i</button></h2>
         <label for="us-home">Home jurisdiction</label> <select id="us-home" class="year-select"></select>
-        <p id="us-region"></p><p>Tax estimates are not yet available.</p>`;
+        <p id="us-region"></p>`;
       const select = $<HTMLSelectElement>("us-home");
-      for (const code of jurisdictionSchema.options) select.add(new Option(code.slice(3), code));
+      for (const code of jurisdictionSchema.options) select.add(new Option(jurisdictionNames[code], code));
       select.addEventListener("change", () => {
         if (!draft) return;
         draft = changeHome(draft, jurisdictionSchema.parse(select.value));

@@ -3,6 +3,7 @@ import type { PortfolioAssumptions } from "../data/schema.ts";
 import { blank, type Person } from "../engine/types.ts";
 import type { UsScenario } from "../us/contracts/household.ts";
 import { chartMetricOf } from "./chart-model.ts";
+import { supportedVersion } from "./country/fragment.ts";
 import { readUsDraft } from "./country/us-scenario.ts";
 
 export { type ChartMetric, chartMetricOf, chartMetrics } from "./chart-model.ts";
@@ -242,10 +243,6 @@ export function readCountryScenario(
   }
   const state = readCanada(hash);
   return state ? { country: "CA", state } : null;
-}
-
-function supportedVersion(params: URLSearchParams, hash: string) {
-  return params.get("s") === "1" && params.getAll("s").length === 1 && hash.length <= 50000;
 }
 
 /** null means ordinary navigation (use local storage); a malformed scenario means clean defaults. */

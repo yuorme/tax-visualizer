@@ -50,8 +50,34 @@ try {
 
       await toggle.click();
       assert.equal(await page.inputValue("#us-home"), "US-CA");
+      const oversizedOnWrite = new URL(page.url()).hash.replace("adult-1", "!".repeat(20_000));
+      assert.equal(await page.textContent("#us-home option:checked"), "California");
+      assert.equal(await page.locator("#us-home option").count(), 51);
       assert.equal(await page.textContent("#us-region"), "West · 2026 · USD");
-      await page.selectOption("#us-home", "US-DC");
+      const info = page.getByRole("button", { name: "About US tax estimates" });
+      const explanation = page.getByText("Tax estimates are not yet available.", { exact: true });
+      assert.equal(await explanation.isVisible(), false);
+      await info.focus();
+      assert.equal(await info.getAttribute("aria-describedby"), "tip");
+      assert.equal(await explanation.isVisible(), true);
+      await info.press("Escape");
+      assert.equal(await explanation.isVisible(), false);
+      await page.selectOption("#us-home", { label: "District of Columbia" });
+      for (const anchor of ["#notes", "#unrelated-anchor", ""]) {
+        await page.evaluate(anchor => {
+          location.hash = anchor;
+        }, anchor);
+        await page.locator("#canada-view").waitFor({ state: "visible" });
+        await settle(page);
+        assert.equal(new URL(page.url()).hash, caHash);
+        await page.reload();
+        await settle(page);
+        assert.equal(await page.inputValue("#home"), "QC");
+        assert.equal(await page.inputValue("#income"), "54,321");
+        assert.equal(new URL(page.url()).hash, caHash);
+        await toggle.click();
+        assert.equal(await page.inputValue("#us-home"), "US-DC");
+      }
       await toggle.click();
       await settle(page);
       assert.equal(new URL(page.url()).hash, caHash);
@@ -100,7 +126,7 @@ try {
         undefined,
       );
 
-      for (const hash of ["#s=1&country=XX&home=%22BC%22", "#s=99&country=US&year=2024"]) {
+      for (const hash of ["#s=1&country=XX&home=%22BC%22", "#s=99&country=US&year=2024", oversizedOnWrite]) {
         await Promise.all([
           page.waitForEvent("load"),
           page.evaluate(hash => {
