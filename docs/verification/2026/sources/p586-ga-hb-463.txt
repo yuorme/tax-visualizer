@@ -1,0 +1,196 @@
+Title: Georgia signed HB 463 §§2-1–2-3 and 5-1, 2026 income tax rate and deductions
+URL: https://gov.georgia.gov/document/2026-signed-legislation/hb-463/download
+Fetched: 2026-12-04
+SHA-256 of the original: 1c5fa7abcb2ab99964c09144384d774bceea9a1531ea235c7e637925459f6066
+Publication date modified: 2026-04-07
+PDF pages: 2-6,11 of 12
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 12 ---
+
+26 HB 463/AP
+buildings; to allow for the continued use of a certificate of exemption issued prior to the date20
+of repeal relating to the sale of machinery and equipment used for the primary purpose of21
+reducing or eliminating air or water pollution; to amend Part 1 of Article 4 of Chapter 12 of22
+Title 45 of the Official Code of Georgia Annotated, relating to management of budgetary and23
+financial affairs, so as to change provisions relative to surplus funds of the Revenue Shortfall24
+Reserve; to provide for conforming changes; to provide for related matters; to provide for an25
+effective date and applicability; to provide a short title; to repeal conflicting laws; and for26
+other purposes.27
+BE IT ENACTED BY THE GENERAL ASSEMBLY OF GEORGIA:28
+PART I29
+SECTION 1-1.30
+This Act shall be known and may be cited as the "Georgia Economic Growth and Tax Relief31
+Act of 2026."32
+PART II33
+SECTION 2-1.34
+Title 48 of the Official Code of Georgia Annotated, relating to revenue and taxation, is35
+amended in Code Section 48-7-20, relating to individual tax rates, credit for withholding and36
+other payments, and applicability to estates and trusts, by revising subsection (a.1) as37
+follows:38
+"(a.1)(1) On and after January 1, 2025 2026, the tax imposed pursuant to subsection (a)39
+of this Code section shall be 5.19 percent 4.99 percent for taxable years beginning on or40
+after January 1, 2025 2026; provided, however, that such rate shall be reduced by 0.1041
+0.125 percent annually beginning on January 1, 2026 2027, until the rate reaches 4.9942
+percent, 3.99 percent; provided that such annual reductions in the tax rate shall be subject43
+H. B. 463
+- 2 -
+
+--- PDF page 3 of 12 ---
+
+26 HB 463/AP
+to delays as provided in paragraph (2) of this subsection delayed by one year for each44
+year that prospective annual reductions in the standard deduction are delayed for any of45
+the reasons provided in paragraph (1.1) of subsection (a) of Code Section 48-7-27.46
+(2) Each prospective annual reduction in the tax rate that would otherwise occur as47
+provided in paragraph (1) of this subsection shall be delayed by one year for each year48
+that any of the following are true as of December 1:49
+(A) The Governor's revenue estimate for the succeeding fiscal year is not at least 350
+percent above the Governor's revenue estimate for the present fiscal year;51
+(B) The prior fiscal year's net revenue collection was not higher than each of the52
+preceding three fiscal years' net tax revenue collection; or53
+(C) The Revenue Shortfall Reserve provided for in Code Section 45-12-93 does not54
+contain a sum that exceeds the amount of the decrease in state revenue projected to55
+occur as a result of the prospective reduction in the tax rates set to occur the following56
+year.57
+(3) The Office of Planning and Budget shall make the determinations necessary to58
+implement the provisions of paragraph (2) of this subsection and shall report its59
+determinations by December 1 of each year to the department, the Speaker of the House60
+of Representatives, the President of the Senate, and the chairpersons of the House61
+Committee on Appropriations Committee, the House Committee on Ways and Means62
+Committee, the Senate Appropriations Committee, and the Senate Finance Committee.63
+This paragraph shall not be applicable after the final reduction to the rate of 4.99 percent64
+occurs."65
+SECTION 2-2.66
+Said title is further amended by revising subsection (b) of Code Section 48-7-26, relating to67
+personal exemptions, as follows:68
+H. B. 463
+- 3 -
+
+--- PDF page 4 of 12 ---
+
+26 HB 463/AP
+"(b) Each taxpayer shall be allowed as a deduction in computing his or her Georgia taxable69
+income a personal exemption in the amount of $4,000.00 $5,000.00 for each dependent of70
+such taxpayer; provided, however, that such deduction shall be increased by $125.0071
+annually beginning on January 1, 2027, until such deduction reaches $6,000.00, provided72
+that such increases in such deduction shall be subject to the same delays as those applied73
+to standard deductions as provided in paragraph (1.1) of subsection (a) of Code Section74
+48-7-27."75
+SECTION 2-3.76
+Said title is further amended in subsection (a) of Code Section 48-7-27, relating to77
+computation of taxable net income, by revising the introductory language and paragraph (1),78
+by adding a new paragraph and a new division, and by revising divisions (a)(5)(A)(xii) and79
+(a)(5)(A)(xiii) as follows:80
+"(a) Georgia taxable net income of an individual shall be the taxpayer's federal adjusted81
+gross income, as defined in the United States Internal Revenue Code of 1986, less:82
+(1) At the taxpayer's election, either:83
+(A) The sum of all itemized nonbusiness deductions used in computing such taxpayer's84
+federal taxable income; or85
+(B) A standard deduction in an amount as follows:86
+(i) In the case of a married couple filing a joint return, $24,000.00 $30,000.00;87
+provided, however, that such deduction shall be increased by $750.00 annually88
+beginning on January 1, 2027, until such deduction reaches $36,000.00, provided that89
+such increases in such deduction shall be subject to delays as provided in paragraph90
+(1.1) of this subsection; or91
+(ii) In the case of a single taxpayer, head of household, or married taxpayer filing a92
+separate return, $12,000.00 $15,000.00; provided, however, that such deduction shall93
+be increased by $375.00 annually beginning on January 1, 2027, until such deduction94
+H. B. 463
+- 4 -
+
+--- PDF page 5 of 12 ---
+
+26 HB 463/AP
+reaches $18,000.00, provided that such increases in such deduction shall be subject95
+to delays as provided in paragraph (1.1) of this subsection;96
+(1.1)(A) Each prospective increase in the standard deduction that would otherwise97
+occur as provided in divisions (i) and (ii) of subparagraph (B) of paragraph (1) of this98
+subsection shall be delayed by one year for each year that any of the following are true99
+as of December 1:100
+(i) The Governor's revenue estimate for the succeeding fiscal year is not at least 3101
+percent above the Governor's revenue estimate for the present fiscal year;102
+(ii) The prior fiscal year's net revenue collection was not higher than each of the103
+preceding three fiscal years' net tax revenue collection; or104
+(iii) The Revenue Shortfall Reserve provided for in Code Section 45-12-93 does not105
+contain a sum that exceeds the amount of the decrease in state revenue projected to106
+occur as a result of the prospective reduction in the tax rates set to occur the following107
+year.108
+(B) The Office of Planning and Budget shall make the determinations provided in109
+subparagraph (A) of this paragraph and shall report its determinations by December 1110
+of each year to the department, the Speaker of the House of Representatives, the111
+President of the Senate, and the chairpersons of the House Committee on112
+Appropriations, the House Committee on Ways and Means, the Senate Appropriations113
+Committee, and the Senate Finance Committee. This paragraph shall not be applicable114
+after the final increases in the standard deductions provided under divisions (i) and (ii)115
+of subparagraph (B) of paragraph (1) of this subsection occur;"116
+"(xii) For taxable years beginning on or after January 1, 2008, and prior to January117
+1, 2012, retirement income from any source not to exceed an exclusion amount of118
+$35,000.00; and119
+(xiii) For taxable years beginning on or after January 1, 2012, and ending on or120
+before December 31, 2026, retirement income from any source not to exceed an121
+H. B. 463
+- 5 -
+
+--- PDF page 6 of 12 ---
+
+26 HB 463/AP
+exclusion amount of $35,000.00 for each taxpayer meeting the eligibility requirement122
+set forth in division (i) or (ii) of subparagraph (D) of this paragraph or an amount of123
+$65,000.00 for each taxpayer meeting the eligibility requirement set forth in division124
+(iii) of subparagraph (D) of this paragraph; and125
+(xiv) For taxable years beginning on or after January 1, 2027, retirement income from126
+any source not to exceed an exclusion amount of $35,000.00 for each taxpayer127
+meeting the eligibility requirement set forth in division (i) or (ii) of subparagraph (D)128
+of this paragraph or an amount of $70,000.00 for each taxpayer meeting the eligibility129
+requirement set forth in division (iii) of subparagraph (D) of this paragraph."130
+SECTION 2-4.131
+Said title is further amended in subsection (a) of Code Section 48-7-27, relating to132
+computation of taxable net income, by striking "and" at the end of paragraph (14), by133
+replacing the period at the end of paragraph (15) with a semicolon, and by adding new134
+paragraphs to read as follows:135
+"(16)(A) For all taxable years beginning on or after January 1, 2026, and ending on136
+December 31, 2028, any amount of qualified overtime compensation, as such term is137
+defined in Section 225 of the Internal Revenue Code, up to $1,750.00 received by a138
+full-time employee paid by an hourly wage.139
+(B) Notwithstanding subparagraph (A) of this paragraph, for employers governed by140
+the federal National Railway Labor Act, the exemption provided in this paragraph shall141
+apply to hourly component overtime compensation as defined in applicable collective142
+bargaining agreements.143
+(C) For each tax year beginning on or after January 1, 2026, and ending on144
+December 31, 2028, each employer shall submit to the department, on forms prescribed145
+by the department, the total amount of qualified overtime compensation received by146
+full-time employees paid by an hourly wage and the total number of employees to147
+H. B. 463
+- 6 -
+
+--- PDF page 11 of 12 ---
+
+26 HB 463/AP
+SECTION 4-8.239
+Said title is further amended by repealing and reserving Code Section 48-7-40.20, relating240
+to tax credits for businesses engaged in manufacturing cigarettes for exportation.241
+SECTION 4-9.242
+Said title is further amended by repealing and reserving Code Section 48-7-40.22, relating243
+to tax credits for business enterprises that purchase or lease a motor vehicle to provide244
+transportation for employees.245
+SECTION 4-10.246
+Said title is further amended by repealing and reserving paragraphs (24), (61), and (69),247
+repealing paragraph (33.1), and repealing and reenacting paragraph (36) of Code Section248
+48-8-3, relating to exemptions relative to state sales and use taxes, to read as follows:249
+"(36) After the effective date of this Act, no new certificates of exemption from sales and250
+use tax for the sale of machinery and equipment or repair, replacement, or component251
+parts for such machinery and equipment which is used for the primary purpose of252
+reducing or eliminating air or water pollution shall be issued pursuant to the former253
+provisions of this paragraph as such provisions existed prior to the effective date of this254
+Act; provided, however, that any certificate of exemption issued prior to the effective255
+date of this Act shall continue to be governed by the provisions of this paragraph as such256
+provisions existed immediately prior to the effective date of this Act;"257
+PART V258
+SECTION 5-1.259
+This Act shall become effective upon its approval by the Governor or upon its becoming law260
+without such approval and shall be applicable to all taxable years beginning on or after261
+January 1, 2026.262
+H. B. 463
+- 11 -

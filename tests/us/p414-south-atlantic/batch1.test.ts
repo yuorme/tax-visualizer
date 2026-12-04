@@ -24,8 +24,9 @@ import imports from "./imports-batch1.json" with { type: "json" };
 
 const root = path.resolve(import.meta.dirname, "../../..");
 const label = "South Atlantic batch 1";
+const codes = ["DE", "FL", "GA", "NC"] as const;
 type Status = UsScenario["filingUnit"]["filingStatus"];
-type Code = "DE" | "FL" | "GA" | "NC";
+type Code = (typeof codes)[number];
 
 // The South Atlantic collector keeps its publisher packets in p4-sa/inputs/derive, named by derive script.
 const packetNames: Record<PacketKind, string> = {
@@ -42,22 +43,25 @@ function packetFile(code: string, kind: PacketKind) {
 test(`${label} files match collector commit e5c15f6 byte for byte, except reviewed changes`, () => {
   assert.equal(imports.commit, "e5c15f62c23d13b2a32b29edd7386f59c5392011");
   assert.equal(imports.files.length, 103);
+  assert.deepEqual(imports.jurisdictions, codes);
   const changed: string[] = [];
   for (const file of imports.files) {
     const bytes = fs.readFileSync(path.join(root, file.path));
     const expected = "productionSha256" in file ? file.productionSha256 : file.sha256;
     assert.equal(createHash("sha256").update(bytes).digest("hex"), expected, file.path);
-    if ("change" in file) changed.push(file.path);
+    if ("change" in file) {
+      assert.equal(file.change, "#586 review", file.path);
+      changed.push(file.path);
+    }
   }
   assert.deepEqual(
     changed,
-    imports.jurisdictions.map(code => `data/us/2026/south-atlantic/${code}.yaml`),
+    codes.map(code => `data/us/2026/south-atlantic/${code}.yaml`),
   );
-  for (const code of imports.jurisdictions) assert.ok(year.jurisdictions.some(j => j.jurisdiction === `US-${code}`));
+  for (const code of codes) assert.ok(year.jurisdictions.some(j => j.jurisdiction === `US-${code}`));
 });
 
-for (const code of ["DE", "FL", "GA", "NC"] as const)
-  registerHouseholdTests(`US-${code}`, golden[code], label, packetFile);
+for (const code of codes) registerHouseholdTests(`US-${code}`, golden[code], label, packetFile);
 
 test(`${label} DE local-income packet reproduces the Wilmington default`, () => {
   assert.ok(packetFile("DE", "local"));
@@ -91,6 +95,7 @@ interface Probe {
   wages: number[];
   age?: number;
   children?: number[];
+  childMonthsInHome?: number;
   owner?: { annualMortgageInterest: number; homeValue: number; annualPropertyBill: number };
   taxable: number[];
   schedule: number[];
@@ -106,7 +111,7 @@ function scenario(spec: Probe) {
   const built = household(`US-${spec.home}`, {
     status: spec.status as Status | undefined,
     wages: spec.wages,
-    dependents: (spec.children ?? []).map(age => child(age)),
+    dependents: (spec.children ?? []).map(age => child(age, { monthsInHome: spec.childMonthsInHome ?? 12 })),
     tenure: owner ? "owner" : "renter",
     entries: owner ? { annualMortgageInterest: owner.annualMortgageInterest, homeValue: owner.homeValue } : undefined,
     overrides: owner ? { annualPropertyBill: owner.annualPropertyBill } : undefined,
@@ -156,11 +161,7 @@ for (const expected of golden.probes as Probe[]) {
       result.tax(payrollLine[expected.home]),
       expected.payroll ??
         (expected.home === "DE"
-          ? 0.004 *
-            Math.min(
-              184500,
-              expected.wages.reduce((a, b) => a + b, 0),
-            )
+          ? 0.004 * expected.wages.reduce((cappedWages, wages) => cappedWages + Math.min(184500, wages), 0)
           : 0),
       "state payroll",
     );
@@ -279,6 +280,8 @@ test("US 2026: Georgia deductions, SALT cap, credits and wage exclusion", () => 
   const child = creditParams("GA", "ga-qualifying-child-under-six");
   assert.equal(pilotAmount(child["per-child"]), reference.underSixCredit.perChild);
   assert.equal(pilotAmount(child["age-under"]), reference.underSixCredit.ageUnder);
+  assert.equal(pilotAmount(child["custody-months-must-exceed"]), 6);
+  assert.equal(pilotAmount(creditParams("GA", "ga-eligible-itemizer")["per-taxpayer"]), 300);
   const low = creditParams("GA", "ga-low-income-credit")["per-person-bands"] as Parameters<typeof pilotFields>[0][];
   assert.deepEqual(
     low.map(pilotFields).map(row => [pilotAmount(row.from), pilotAmount(row["per-person"])]),

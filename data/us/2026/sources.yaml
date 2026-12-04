@@ -4160,3 +4160,17 @@ p414-ga-salt-addback:
   vintage: "2024"
   retrievedOn: 2026-12-04
   publicationStatus: final
+p6c-sa-ga-itemizer-law:
+  label: Georgia signed SB 56 §2-5, eligible itemizer credit (O.C.G.A. §48-7-27.1)
+  publisher: State of Georgia
+  url: https://gov.georgia.gov/document/2023-signed-legislation/sb-56/download
+  vintage: "2023"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p586-ga-hb-463:
+  label: Georgia signed HB 463 §§2-1–2-3 and 5-1, 2026 income tax rate and deductions
+  publisher: State of Georgia
+  url: https://gov.georgia.gov/document/2026-signed-legislation/hb-463/download
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final

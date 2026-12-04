@@ -84,11 +84,11 @@
         "federal": "itemized-income-tax",
         "state": "itemized"
       },
-      "payment": 3936,
-      "federalTaxable": 74945.8288593367,
-      "stateTaxable": [74946],
-      "score": 14936,
-      "netYearlyTax": 27328.431600150958,
+      "payment": 3636,
+      "federalTaxable": 75245.8288593367,
+      "stateTaxable": [75246],
+      "score": 14717,
+      "netYearlyTax": 27109.431600150958,
       "lines": {
         "sales": 1498,
         "county-income": 0,
@@ -100,8 +100,8 @@
         "federal-medicare": 1450,
         "federal-additional-medicare": 0,
         "ga-employee-program-default": 0,
-        "federal-income": 11196,
-        "state-income": 3740
+        "federal-income": 11262,
+        "state-income": 3455
       }
     },
     "tx-renting-family": {
@@ -399,6 +399,41 @@
     },
     {
       "home": "GA",
+      "name": "head of household with a five-year-old in custody all year takes the $250 credit",
+      "status": "head-of-household",
+      "wages": [60000],
+      "children": [5],
+      "taxable": [40000],
+      "schedule": [1996],
+      "credits": 250,
+      "state": 1746
+    },
+    {
+      "home": "GA",
+      "name": "head of household with six months of custody has no under-six credit",
+      "status": "head-of-household",
+      "wages": [60000],
+      "children": [5],
+      "childMonthsInHome": 6,
+      "taxable": [40000],
+      "schedule": [1996],
+      "credits": 0,
+      "state": 1996
+    },
+    {
+      "home": "GA",
+      "name": "head of household with seven months of custody takes the $250 credit",
+      "status": "head-of-household",
+      "wages": [60000],
+      "children": [5],
+      "childMonthsInHome": 7,
+      "taxable": [40000],
+      "schedule": [1996],
+      "credits": 250,
+      "state": 1746
+    },
+    {
+      "home": "GA",
       "name": "age 62 excludes $5,000 of wages",
       "wages": [40000],
       "age": 62,
@@ -428,8 +463,8 @@
       },
       "taxable": [170000],
       "schedule": [8483],
-      "credits": 0,
-      "state": 8483
+      "credits": 300,
+      "state": 8183
     },
     {
       "home": "NC",
