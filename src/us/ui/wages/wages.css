@@ -1,0 +1,123 @@
+.us-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 28px);
+  align-items: start;
+  max-width: 70rem;
+}
+.us-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: clamp(16px, 2.5vw, 32px);
+  min-width: 0;
+}
+.us-card h2 {
+  margin: 0;
+  font: 500 1.6rem / 1.2 var(--font-display);
+}
+.us-card form,
+.us-card fieldset {
+  margin-top: 1.25rem;
+}
+.us-card fieldset {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  padding: 0.75rem 0 0;
+  margin-inline: 0;
+  min-width: 0;
+}
+.us-card legend {
+  padding: 0 0.6rem 0 0;
+  font-weight: 600;
+}
+.us-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.us-field label,
+.us-check {
+  font-size: 0.9rem;
+}
+.us-label,
+.us-check {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 0.6em;
+  align-items: baseline;
+}
+.us-origin,
+#us-region {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.us-field input,
+.us-field select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.55rem 0.45rem;
+  margin-top: 0.2rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  border-radius: 4px;
+  font: inherit;
+}
+.us-field input[aria-invalid] {
+  border-color: var(--loss);
+}
+#us-form-error {
+  margin: 0.25rem 0;
+  color: var(--loss);
+  font-size: 0.9rem;
+}
+#us-adults,
+.us-check,
+.us-card details {
+  margin-bottom: 0.75rem;
+}
+.us-check,
+.us-card details {
+  margin-top: 0.75rem;
+}
+.us-card summary {
+  cursor: pointer;
+}
+.us-card details .us-pair {
+  margin-top: 0.5rem;
+}
+#us-region {
+  margin: 0 0 0.4rem;
+}
+.us-result {
+  border-top: 3px solid var(--accent);
+  overflow-wrap: anywhere;
+}
+.us-result h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 1rem 0 0;
+}
+.us-total {
+  margin: 0.15rem 0 1rem;
+  font: 500 2.2rem / 1.2 var(--font-display);
+}
+.us-result dt {
+  font-weight: 500;
+}
+.us-result dd {
+  margin: 0 0 0.65em;
+  color: var(--muted);
+}
+#us-estimate {
+  margin-top: 1rem;
+}
+@media (max-width: 700px) {
+  .us-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .us-pair {
+    gap: 0.65rem;
+  }
+}

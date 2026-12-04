@@ -27,7 +27,7 @@
     "worktree:cleanup": "node scripts/worktree-cleanup.mjs",
     "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run e2e:inventory && npm run e2e:country-links && npm run e2e",
     "check:us": "npm run lint && npm run typecheck && npm run test:shard -- all us && npm run build && npm run e2e:inventory",
-    "check:ca": "npm run lint && npm run typecheck && npm run test:shard -- all ca && npm run build && npm run e2e:inventory && npm run e2e",
+    "check:ca": "npm run lint && npm run typecheck && npm run test:shard -- all ca && npm run build && npm run e2e:inventory && npm run e2e:country-links && npm run e2e",
     "check:auto": "node scripts/check-scope.mjs --run",
     "golden:capture": "node --import tsx tests/golden/capture.ts",
     "golden:capture-legacy": "node tests/golden/capture-legacy.mjs",
