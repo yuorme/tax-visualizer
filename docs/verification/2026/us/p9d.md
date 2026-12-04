@@ -35,6 +35,10 @@ coverage gap. Tapping or focusing the column shows its full name and the known s
   With interest omitted, federal income tax is $13,176 and New York income tax is $4,861. Payroll, city,
   sales and gasoline taxes add $11,226.07. The contract rejects an explicit renter interest entry, including zero.
   [Shared household fixture](../../../../tests/us/p8b/households.json)
+- The browser restores a New York renter from both local draft formats with mortgage interest absent, $0 or $40,000.
+  After switching to the US view, the saved household matches the original with interest omitted. The wrapped format
+  also retains the editor defaults and view. A homeowner keeps the original mortgage interest.
+  [Local draft upgrade check](../../../../tests/us/p9d/select-region.mjs)
 
 The renter's subsidy default uses the label `Unknown`. The offline browser checks exercise the tenure and subsidy
 fields, all five regions, full names on tap and focus, arrow keys, focus rings, invalid input, share restoration

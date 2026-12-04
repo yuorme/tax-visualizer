@@ -21,6 +21,38 @@ function address({ country, year, ...draft }) {
   return `${file}#${new URLSearchParams({ s: "1", country, year, draft: JSON.stringify(draft) })}`;
 }
 
+async function checkLocalDraftUpgrade(page) {
+  async function restore(stored) {
+    await page.goto("about:blank");
+    await page.goto(file);
+    await page.evaluate(draft => localStorage.setItem("taxcmp-us", JSON.stringify(draft)), stored);
+    await page.click("#switch-country");
+    await page.locator("#us-region-plot .us-bar-code").first().waitFor();
+    return page.evaluate(() => JSON.parse(localStorage.getItem("taxcmp-us")));
+  }
+
+  const renter = structuredClone(family.scenario);
+  renter.home = "US-NY";
+  renter.filingUnit.adults[0].grossAnnualWages = 101000;
+  renter.homeOverrides = { home: renter.home, year: renter.year, cityEffectivePercentOfGross: 1 };
+  // P9a stored the scenario itself. Later editors wrapped it with the user's defaults and view.
+  const editor = {
+    defaults: ["ssn-1"],
+    view: { topic: "Home", advanced: ["Home"], units: "metric", destination: "US-CA" },
+  };
+  for (const wrapped of [true, false]) {
+    const expected = { scenario: renter, ...(wrapped ? editor : { defaults: [] }) };
+    for (const interest of [undefined, 0, 40000]) {
+      const scenario = structuredClone(renter);
+      if (interest !== undefined) scenario.household.annualMortgageInterest = interest;
+      const stored = wrapped ? { scenario, ...editor } : scenario;
+      assert.deepEqual(await restore(stored), expected);
+    }
+  }
+  const homeowner = { scenario: owner.scenario, ...editor };
+  assert.deepEqual(await restore(homeowner), homeowner);
+}
+
 async function exercise(page, width, theme) {
   const plot = page.locator("#us-region-plot");
   const radio = name => page.getByRole("radio", { name, exact: true });
@@ -153,6 +185,9 @@ async function exercise(page, width, theme) {
 
 const browser = await chromium.launch();
 try {
+  const upgradePage = await browser.newPage({ offline: true });
+  await checkLocalDraftUpgrade(upgradePage);
+  await upgradePage.close();
   for (const width of [375, 430, 1280]) {
     for (const theme of ["light", "dark"]) {
       const context = await browser.newContext({
