@@ -601,7 +601,7 @@ back-fill issue in the History milestone then. The existing Canadian History mil
 [brackets]: ../src/engine/brackets.ts
 [household]: ../src/engine/household.ts
 [app]: ../src/ui/app.ts
-[jobs]: ../src/ui/calculation-jobs.ts
+[jobs]: ../src/canada/calculation-jobs.ts
 [links]: ../src/ui/scenario-url.ts
 [build]: ../scripts/build.ts
 [chart-test]: ../tests/e2e/chart-labels.mjs

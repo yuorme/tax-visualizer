@@ -524,6 +524,7 @@ function active(
     cacheHit = "",
     publish = "",
   }: { scope: string; ref?: string; check?: string; cacheHit?: string; publish?: string },
+  env: Job["env"] = {},
 ) {
   if (typeof condition !== "string") return condition ?? true;
   const expression = condition
@@ -531,6 +532,7 @@ function active(
     .replaceAll("steps.browser-cache.outputs.cache-hit", 'steps["browser-cache"].outputs["cache-hit"]');
   return Boolean(
     vm.runInNewContext(expression, {
+      env,
       github: { ref, event_name: ref === mainRef ? "push" : "pull_request" },
       needs: { scope: { outputs: { scope } }, check: { outputs: { scope }, result: check } },
       steps: { "browser-cache": { outputs: { "cache-hit": cacheHit } }, current: { outputs: { deploy: publish } } },
@@ -554,7 +556,7 @@ function assertRequiredStepsRun(jobs: Record<string, Job>) {
           const expected = scopes.includes(scope) && (!cacheMissOnly || cacheHit !== "true");
           const context = { ref, scope, cacheHit };
           assert.equal(
-            active(job.if, context) && active(step.if, context),
+            active(job.if, context) && active(step.if, context, job.env),
             expected,
             `${label} must ${expected ? "run" : "skip"} on ${ref} (scope=${scope}, cache-hit=${cacheHit})`,
           );
@@ -570,10 +572,13 @@ function assertRequiredStepsRun(jobs: Record<string, Job>) {
   }
   for (const shard of shards) {
     const jobId = `e2e-${shard}`;
-    for (const command of ["npm ci", "npm run build", "playwright", "browser-cache", smokeCommand]) {
-      requireStep(jobId, command, browserScopes);
+    const scopes = shard === "features" ? appScopes : browserScopes;
+    for (const command of ["npm ci", "npm run build", "playwright", "browser-cache"]) {
+      requireStep(jobId, command, scopes);
     }
-    requireStep(jobId, installCommand, browserScopes, true);
+    requireStep(jobId, installCommand, scopes, true);
+    requireStep(jobId, "npm run e2e:country-links", shard === "features" ? appScopes : []);
+    requireStep(jobId, smokeCommand, browserScopes);
   }
 }
 
@@ -944,6 +949,7 @@ test("the required check reports and requires exactly the successful jobs for th
     if (scope === "docs") required.add("docs");
     else {
       for (const job of ["node-static", ...nodeShardJobs]) required.add(job);
+      if (scope === "us") required.add("e2e-features");
       if (browserScopes.includes(scope)) for (const shard of shards) required.add(`e2e-${shard}`);
     }
     const expected = Object.fromEntries(dependencies.map(job => [job, required.has(job) ? "success" : "skipped"]));

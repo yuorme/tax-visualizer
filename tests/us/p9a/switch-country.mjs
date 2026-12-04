@@ -55,7 +55,10 @@ try {
       assert.equal(await page.locator("#us-home option").count(), 51);
       assert.equal(await page.textContent("#us-region"), "West · 2026 · USD");
       const info = page.getByRole("button", { name: "About US tax estimates" });
-      const explanation = page.getByText("Tax estimates are not yet available.", { exact: true });
+      const explanation = page.getByText(
+        "Estimates assume full-year residence and work in your home jurisdiction and one covered private-sector job per earner.",
+        { exact: true },
+      );
       assert.equal(await explanation.isVisible(), false);
       await info.focus();
       assert.equal(await info.getAttribute("aria-describedby"), "tip");

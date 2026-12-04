@@ -1,18 +1,8 @@
-import regions from "virtual:us/regions";
-import { changeHome, type UsScenario } from "../../us/contracts/household.ts";
-import { jurisdictionSchema } from "../../us/contracts/values.ts";
-import { $, must, qs } from "../dom.ts";
+import type { UsScenario } from "../../us/contracts/household.ts";
+import { linkedDraft, savedDraft, wageHash } from "../../us/ui/wages/draft.ts";
+import { wageEditor } from "../../us/ui/wages/editor.ts";
+import { $, qs } from "../dom.ts";
 import { hideTip } from "../tooltips.ts";
-import { jurisdictionNames } from "./jurisdiction-names.ts";
-import { defaultUsScenario, restoreUsScenario, usScenarioHash } from "./us-scenario.ts";
-
-function savedUsDraft() {
-  try {
-    const saved = localStorage.getItem("taxcmp-us");
-    if (saved) return restoreUsScenario(JSON.parse(saved));
-  } catch {}
-  return defaultUsScenario();
-}
 
 // A resize or worker reply may render between a pasted fragment and its hashchange event.
 let lastWrittenHash = location.hash;
@@ -32,44 +22,15 @@ export function updateAddress(hash: string) {
 
 export function countrySwitcher(linkedUs: UsScenario | null) {
   let showingUs = linkedUs !== null;
-  let draft = linkedUs;
+  let draft = linkedUs ? linkedDraft(linkedUs, location.hash) : null;
   const usPanel = $("us-view");
-
-  function renderUs(scenario: UsScenario) {
-    if (!usPanel.hasChildNodes()) {
-      usPanel.innerHTML = `<h2>Wage household <button type="button" class="info" aria-label="About US tax estimates"
-        data-tip="Tax estimates are not yet available.">i</button></h2>
-        <label for="us-home">Home jurisdiction</label> <select id="us-home" class="year-select"></select>
-        <p id="us-region"></p>`;
-      const select = $<HTMLSelectElement>("us-home");
-      for (const code of jurisdictionSchema.options) select.add(new Option(jurisdictionNames[code], code));
-      select.addEventListener("change", () => {
-        if (!draft) return;
-        draft = changeHome(draft, jurisdictionSchema.parse(select.value));
-        renderUs(draft);
-      });
-    }
-    $<HTMLSelectElement>("us-home").value = scenario.home;
-    const [region] = must(
-      Object.entries(regions).find(([, codes]) => codes.some(code => code === scenario.home)),
-      `region for ${scenario.home}`,
-    );
-    const name = region
-      .split("-")
-      .map(word => word[0].toUpperCase() + word.slice(1))
-      .join(" ");
-    $("us-region").textContent = `${name} · ${scenario.year} · USD`;
-    try {
-      localStorage.setItem("taxcmp-us", JSON.stringify(scenario));
-    } catch {}
-    updateAddress(usScenarioHash(scenario));
-  }
+  let editor: ReturnType<typeof wageEditor> | undefined;
 
   return {
     get showingUs() {
       return showingUs;
     },
-    shareHash: () => (showingUs && draft ? usScenarioHash(draft) : null),
+    shareHash: () => (showingUs && draft ? wageHash(draft) : null),
     mount(renderCanada: () => void, suspendCanada: () => void) {
       const button = $("switch-country");
       const year = $<HTMLSelectElement>("tax-year");
@@ -89,10 +50,18 @@ export function countrySwitcher(linkedUs: UsScenario | null) {
           suspendCanada();
           $("notes").hidden = true;
           document.body.dataset.calculating = "false";
-          draft ??= savedUsDraft();
-          document.title = `US Tax Compare ${draft.year}`;
-          renderUs(draft);
+          draft ??= savedDraft();
+          document.title = `US Tax Compare ${draft.scenario.year}`;
+          editor ??= wageEditor(usPanel, (edited, hash) => {
+            draft = edited;
+            try {
+              localStorage.setItem("taxcmp-us", JSON.stringify(edited));
+            } catch {}
+            updateAddress(hash);
+          });
+          editor.restore(draft);
         } else {
+          editor?.suspend();
           document.title = `${canadianName} ${year.value}`;
           renderCanada();
         }
