@@ -1,0 +1,76 @@
+{
+  "hawaii": [
+    {
+      "label": "sales tax with federal standard",
+      "interest": 5500,
+      "spending": 30000,
+      "payment": 819,
+      "deduction": 8850,
+      "taxable": 25006,
+      "tableTax": 929,
+      "stateTax": 819,
+      "yearly": 9044.5
+    },
+    {
+      "label": "income tax with smaller sales tax",
+      "interest": 5500,
+      "spending": 0,
+      "payment": 877,
+      "deduction": 8377,
+      "taxable": 25479,
+      "tableTax": 959,
+      "stateTax": 849,
+      "yearly": 7724.5
+    },
+    {
+      "label": "sales tax half-dollar at a table boundary",
+      "interest": 5502,
+      "spending": 30100,
+      "payment": 815,
+      "deduction": 8857,
+      "taxable": 24999,
+      "tableTax": 925,
+      "stateTax": 815,
+      "yearly": 9045
+    }
+  ],
+  "colorado": [
+    {
+      "interest": 18000,
+      "cityTax": 11.636323004456836,
+      "countyTax": 0,
+      "payment": 3959.4,
+      "federalTaxable": 75934.2080543602,
+      "federalTax": 11416,
+      "addback": 3960,
+      "stateTaxable": 79894,
+      "stateTax": 3515,
+      "yearly": 26884.68
+    },
+    {
+      "interest": 17980,
+      "cityTax": 11.636323004456836,
+      "countyTax": 0,
+      "payment": 3960.4,
+      "federalTaxable": 75953.2080543602,
+      "federalTax": 11427,
+      "addback": 3961,
+      "stateTaxable": 79914,
+      "stateTax": 3516,
+      "yearly": 26896.68
+    },
+    {
+      "interest": 17980,
+      "localOverrides": { "countyEffectivePercentOfGross": 0.05, "cityEffectivePercentOfGross": 0.1 },
+      "cityTax": 101,
+      "countyTax": 50.5,
+      "payment": 4010.9,
+      "federalTaxable": 75902.7080543602,
+      "federalTax": 11416,
+      "addback": 3960,
+      "stateTaxable": 79863,
+      "stateTax": 3514,
+      "yearly": 27023.55
+    }
+  ]
+}
