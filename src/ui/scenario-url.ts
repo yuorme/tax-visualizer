@@ -1,7 +1,10 @@
 // Versioned scenario fragments. Fragments stay on the device; no server or account stores the inputs.
 import type { PortfolioAssumptions } from "../data/schema.ts";
 import { blank, type Person } from "../engine/types.ts";
+import type { UsScenario } from "../us/contracts/household.ts";
 import { chartMetricOf } from "./chart-model.ts";
+import { supportedVersion } from "./country/fragment.ts";
+import { readUsDraft } from "./country/us-scenario.ts";
 
 export { type ChartMetric, chartMetricOf, chartMetrics } from "./chart-model.ts";
 
@@ -222,12 +225,31 @@ export function normalizeScenario(value: unknown, context: ScenarioContext): Sta
   return result;
 }
 
+/** Route the fragment before consulting either device draft. Unmarked visits retain Canadian restore semantics. */
+export function readCountryScenario(
+  hash: string,
+  readCanada: (hash: string) => State | null,
+): { country: "CA"; state: State } | { country: "US"; state: UsScenario } | null {
+  const params = new URLSearchParams(hash.replace(/^#/, ""));
+  if (params.has("country")) {
+    const countries = params.getAll("country");
+    const valid = countries.length === 1 && supportedVersion(params, hash);
+    if (valid && countries[0] === "US") {
+      const state = readUsDraft(params);
+      if (state) return { country: "US", state };
+    }
+    // A bad envelope is an explicit default. Never borrow a recipient's saved household.
+    if (!valid || countries[0] !== "CA") hash = "#s=1";
+  }
+  const state = readCanada(hash);
+  return state ? { country: "CA", state } : null;
+}
+
 /** null means ordinary navigation (use local storage); a malformed scenario means clean defaults. */
 export function readScenario(hash: string, context: ScenarioContext): State | null {
   const params = new URLSearchParams(hash.replace(/^#/, ""));
   if (!params.has("s")) return null;
-  if (params.get("s") !== "1" || params.getAll("s").length !== 1 || hash.length > 50000)
-    return scenarioDefaults(context);
+  if (!supportedVersion(params, hash)) return scenarioDefaults(context);
   const input: State = {};
   const keys = [
     ...Object.keys(scenarioDefaults(context)).filter(key => key !== "v"),

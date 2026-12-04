@@ -36,6 +36,7 @@ import { renderChart } from "./chart.ts";
 import { type ChartMetric, chartMetricOf, chartMetrics, chartValue } from "./chart-model.ts";
 import { ChildcareEditor, childcareComparison } from "./childcare.ts";
 import { comparisonTable, differenceCell, formatCell, comparisonRow as row } from "./comparison-ledger.ts";
+import { countrySwitcher, updateAddress } from "./country/switcher.ts";
 import { DEFAULT_INCOME, spendEst } from "./defaults.ts";
 import { $, closest, must, qs } from "./dom.ts";
 import {
@@ -93,6 +94,7 @@ import {
   normalizeSurvivorAllowance,
   normalizeTerritorialRelief,
   type ResultsView,
+  readCountryScenario,
   resultsViewOf,
   TERRITORIAL_RELIEF_OPTIONS,
   territorialReliefDefaults,
@@ -129,7 +131,9 @@ import {
 import { hideTip, refreshChartTip } from "./tooltips.ts";
 import { type AdvancedValues, isTopic, noAdvancedValues, type Topic, TopicEditor, valueKey } from "./topics.ts";
 
-const linked = readCanadaScenario(location.hash);
+const link = readCountryScenario(location.hash, readCanadaScenario);
+const countries = countrySwitcher(link?.country === "US" ? link.state : null);
+const linked = link?.country === "CA" ? link.state : null;
 let initialState: Record<string, unknown> = linked ?? {};
 if (!linked) {
   try {
@@ -684,19 +688,14 @@ function scenarioState() {
 }
 function shareUrl() {
   const url = new URL(location.href);
-  url.hash = canadaScenarioHash(scenarioState());
+  url.hash = countries.shareHash() ?? canadaScenarioHash(scenarioState());
   return url.href;
 }
 function save() {
   try {
     localStorage.setItem("taxcmp", JSON.stringify(scenarioState()));
   } catch {}
-  // Replace, rather than append, history on each edit. The fragment is never sent with network requests.
-  try {
-    history.replaceState(null, "", shareUrl());
-  } catch {}
-  $("share-status").textContent = "";
-  $("share-fallback").hidden = true;
+  updateAddress(canadaScenarioHash(scenarioState()));
 }
 
 $("copy-link").addEventListener("click", async () => {
@@ -714,7 +713,7 @@ $("copy-link").addEventListener("click", async () => {
   }
 });
 window.addEventListener("hashchange", () => {
-  if (readCanadaScenario(location.hash)) location.reload();
+  if (countries.showingUs || readCountryScenario(location.hash, readCanadaScenario)) location.reload();
 });
 
 // Text that quotes the year's figures: footer notes, info tooltips and the withholding presets (see notes.ts)
@@ -1162,6 +1161,7 @@ function renderRelief(relief: Result["breakdown"]["propertyRelief"]) {
   $("school-tax-label").textContent = net ? "School tax after the advance" : "School tax on your bill";
 }
 function render() {
+  if (countries.showingUs) return;
   const revision = ++renderRevision;
   void renderPage(revision).catch(error => {
     if (revision !== renderRevision) return;
@@ -2707,4 +2707,8 @@ $("history-nominal").addEventListener("click", () => {
   render();
 });
 rentIn.value = rent.toLocaleString("en-CA");
-render();
+countries.mount(render, () => {
+  renderRevision++;
+  calculator.cancel();
+  badgeCalculator.cancel();
+});
