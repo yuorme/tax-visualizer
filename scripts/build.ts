@@ -79,6 +79,15 @@ async function build() {
     },
   ];
   const plugins = await Promise.all(countries.map(countryModules));
+  // The view schema and its Node tests import the loader's map. Expose just that export in the browser.
+  plugins.push({
+    name: "us-region-map",
+    setup(b) {
+      b.onLoad({ filter: /[/\\]us[/\\]data[/\\]load\.ts$/ }, () => ({
+        contents: 'export { default as regions } from "virtual:us/regions";',
+      }));
+    },
+  });
   const js = (await bundle("src/ui/app.ts", plugins)).replaceAll("</script", "<\\/script");
   const sourceCss = fs.readFileSync(path.join(root, "src/ui/styles.css"), "utf8");
   const css = watch ? sourceCss : (await esbuild.transform(sourceCss, { loader: "css", minify: true })).code;

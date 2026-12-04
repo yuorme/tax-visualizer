@@ -68,6 +68,24 @@ async function exercise(page) {
   async function fits() {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Viewport overflow");
   }
+  const nyOwner = structuredClone(ny);
+  delete nyOwner.homeOverrides;
+  await open(link(nyOwner));
+  await topic("Home");
+  await level("Advanced");
+  await fill("annualMortgageInterest", 40000);
+  assert.equal(await total(), "$24,756");
+  await select("tenure", "renter");
+  const switchedTotal = await total();
+  assert.equal(await field("annualMortgageInterest").count(), 0);
+  assert.equal(draft().household.annualMortgageInterest, undefined);
+  const freshRenter = structuredClone(nyOwner);
+  freshRenter.tenure = "renter";
+  delete freshRenter.household.annualMortgageInterest;
+  await open(link(freshRenter));
+  assert.equal(await total(), "$29,263");
+  assert.equal(switchedTotal, await total());
+
   // Defaults follow the home even when the destination has different housing, spending and driving data.
   const fromHome = structuredClone(owner);
   fromHome.household = {};

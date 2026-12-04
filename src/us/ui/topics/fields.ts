@@ -233,9 +233,10 @@ export function fieldsFor(
       ],
       v => {
         s.tenure = v === "renter" ? "renter" : "owner";
-        if (s.tenure === "renter" && s.homeOverrides) {
-          delete s.homeOverrides.annualPropertyBill;
-          delete s.homeOverrides.propertyReliefAlreadyIncluded;
+        if (s.tenure === "renter") {
+          delete s.household.annualMortgageInterest;
+          delete s.homeOverrides?.annualPropertyBill;
+          delete s.homeOverrides?.propertyReliefAlreadyIncluded;
         }
       },
       "Owners can enter an actual bill for their home jurisdiction. Renters can enter qualifying rent for housing credits.",

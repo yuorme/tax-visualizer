@@ -3,8 +3,9 @@
 The chart opens in the home's region. Selecting a different region changes the chart and saves that selection in
 the US link and device draft. Home and destination stay selectable nationwide. Changing home selects its region.
 Membership comes from the build's `virtual:us/regions` module, the same map used to validate the regional data
-files. South Atlantic includes DC. South Central combines the Census East South Central and West South Central
-divisions. The five groups cover 51 jurisdictions and range from 8 to 13 columns.
+files. Its keys also validate the region in saved drafts and links. South Atlantic includes DC.
+South Central combines the Census East South Central and West South Central divisions. The five groups cover
+51 jurisdictions and range from 8 to 13 columns.
 [Region map](../../../../src/us/data/load.ts) · [Census regions and divisions][census]
 
 The worker requests the selected region, home and destination together. P8b resolves the household once and
@@ -28,10 +29,16 @@ coverage gap. Tapping or focusing the column shows its full name and the known s
   higher-paid worker pays $7,471 and the other pays $0. Separate golden cases check both tier and payment.
   They reject counting only adults, ignoring a spouse, always returning single, and charging everyone the family rate.
   [KFF survey extract](../sources/p4-fed-kff.txt) · [Premium fixtures](../../../../tests/us/p9d/golden.json)
+- The New York homeowner without home overrides pays **$24,756** after entering $40,000 of mortgage interest.
+  Switching to renter clears the interest and gives the same **$29,263** as a fresh renter link. Before the fix,
+  carrying $40,000 into renting gave $21,163. Carrying the fixture's original $18,000 gave $26,935.
+  With interest omitted, federal income tax is $13,176 and New York income tax is $4,861. Payroll, city,
+  sales and gasoline taxes add $11,226.07. The contract rejects an explicit renter interest entry, including zero.
+  [Shared household fixture](../../../../tests/us/p8b/households.json)
 
-The Home topic displays mortgage interest for owners. The renter's subsidy default uses the label `Unknown`.
-The offline browser checks exercise both fields, all five regions, full names on tap and focus, arrow keys,
-focus rings, invalid input, share restoration and page and column bounds. The screenshots show all 13 West columns
+The renter's subsidy default uses the label `Unknown`. The offline browser checks exercise the tenure and subsidy
+fields, all five regions, full names on tap and focus, arrow keys, focus rings, invalid input, share restoration
+and page and column bounds. The screenshots show all 13 West columns
 at 375, 430 and 1280 px in light and dark.
 [Topic checks](../../../../tests/us/p9c/edit-topics.mjs) · [Region checks](../../../../tests/us/p9d/select-region.mjs) ·
 [Screenshots](../../../../tests/us/p9d/screenshots)

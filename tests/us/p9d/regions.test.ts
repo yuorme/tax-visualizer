@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
 import { loadYear, regions } from "../../../src/us/data/load.ts";
 import { calculateWageBases } from "../../../src/us/engine/federal/wages.ts";
@@ -48,6 +49,18 @@ test("regional totals use the P8b household, including home defaults and home-on
     assert.deepEqual(result.quantities, ledger.quantities);
     assert.deepEqual(result.home, ledger.home);
     assert.deepEqual(result.destination, ledger.destination);
+    assert.deepEqual(result.sources, ledger.sources);
+  }
+});
+
+test("renter links reject an explicit mortgage interest entry, including zero", () => {
+  const renter = parseScenario(households[1].scenario);
+  const read = () => readUsDraft(new URLSearchParams(usScenarioHash(renter).slice(1)));
+  assert.deepEqual(read(), renter);
+  for (const interest of [40000, 0]) {
+    renter.household.annualMortgageInterest = interest;
+    assert.throws(() => parseScenario(renter), /annualMortgageInterest/);
+    assert.equal(read(), null);
   }
 });
 
