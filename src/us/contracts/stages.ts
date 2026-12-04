@@ -13,6 +13,8 @@ export interface WorkerWageBases {
   traditional401kReduction: number;
   roth401kPayment: number;
   healthPremium: ResolvedInput<"USD/year">;
+  /** Household default selected by P5. Callers supplying only wage bases may omit it. */
+  healthPremiumTier?: "single" | "family";
   healthPremiumTreatment: "section125" | "after-tax";
   treatmentOrigin: "Default" | "User-entered";
   traditional401k: ResolvedInput<"USD/year">;

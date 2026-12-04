@@ -83,6 +83,9 @@ async function exercise(page) {
   assert.deepEqual(await amounts("comparison"), ownerDefaults);
   await topic("Home");
   await select("tenure", "renter");
+  assert.equal(await field("subsidy").textContent(), "Unknown");
+  await level("Advanced");
+  assert.equal(await field("subsidy").locator("option:checked").textContent(), "Default · Unknown");
   const renterDefaults = await amounts("estimate");
   assert.ok(renterDefaults.some(value => value.endsWith("/month · Default")));
   await away("US-CA");
@@ -224,7 +227,7 @@ async function exercise(page) {
   assert.match(await page.locator("#us-form-error").textContent(), /0 to 12/);
   await fill("qualifyingRentMonths", 10);
   await select("subsidy", "subsidized");
-  await fill("annualMortgageInterest", "1200.49");
+  assert.equal(await field("annualMortgageInterest").count(), 0);
   await topic("Driving");
   await level("Advanced");
   await fill("annualMiles", 12000);
@@ -259,7 +262,6 @@ async function exercise(page) {
     annualTaxableSpending: 20000,
     monthlyQualifyingRent: 1400,
     qualifyingRentMonths: 10,
-    annualMortgageInterest: 1200,
     annualCharitableGifts: 1500,
     annualUnreimbursedMedical: 9000,
     annualMiles: 12000,
@@ -289,6 +291,8 @@ async function exercise(page) {
   await topic("Home");
   await select("tenure", "owner");
   assert.equal(await field("monthlyQualifyingRent").count(), 0);
+  await fill("annualMortgageInterest", "1200.49");
+  assert.equal(draft().household.annualMortgageInterest, 1200);
   await fill("homeValue", "399999.5");
   const ownerValues = await amounts("estimate");
   assert.ok(ownerValues.includes("$400,000 · User-entered"));

@@ -1,0 +1,5 @@
+[
+  { "adults": 1, "dependents": 0, "tier": "single", "premiums": [1672] },
+  { "adults": 1, "dependents": 1, "tier": "family", "premiums": [7471] },
+  { "adults": 2, "dependents": 0, "tier": "family", "premiums": [7471, 0] }
+]
