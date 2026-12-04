@@ -120,10 +120,15 @@ export function incomplete(scenario: UsScenario, data: typeof year) {
   return bar.incomeTax.status === "incomplete" ? bar.incomeTax.gaps : [];
 }
 
+/** Where a region keeps its publisher packets; South Central's `p4-sc/packets` layout is the default. */
+export type PacketKind = "housing" | "driving" | "spending" | "local";
+export type PacketFile = (code: string, kind: PacketKind) => string | undefined;
+
 export function registerHouseholdTests(
   home: UsScenario["home"],
   golden: Record<string, ExpectedHousehold>,
   label = "South Central batch 1",
+  packetFile?: PacketFile,
 ) {
   const code = home.slice(3);
   for (const [id, expected] of Object.entries(golden)) {
@@ -155,13 +160,21 @@ export function registerHouseholdTests(
   test(`${label} ${code} publisher packets reproduce production defaults`, () => {
     const column = year.jurisdictions.find(j => j.jurisdiction === home);
     assert.ok(column, home);
-    const packet = (kind: string) =>
-      readPinned(fileURLToPath(new URL(`../p4-sc/packets/${code}-${kind}.json`, import.meta.url)));
+    const file = (kind: PacketKind) =>
+      packetFile
+        ? packetFile(code, kind)
+        : kind !== "local" || code === "KY" || code === "AL"
+          ? fileURLToPath(new URL(`../p4-sc/packets/${code}-${kind}.json`, import.meta.url))
+          : undefined;
+    const packet = (kind: PacketKind) => {
+      const found = file(kind);
+      assert.ok(found, `${code} ${kind} packet`);
+      return readPinned(found);
+    };
     const { gasoline: _gasoline, ...driving } = column.driving;
     assert.deepEqual(deriveHousing(packet("housing")).housing, column.housing);
     assert.deepEqual(deriveDriving(packet("driving")).driving, driving);
     assert.deepEqual(deriveIrsSpending(packet("spending")).sales.spending, column.sales.spending);
-    if (code === "KY" || code === "AL")
-      assert.deepEqual(deriveLocalIncome(packet("local")).localIncome, column.localIncome);
+    if (file("local")) assert.deepEqual(deriveLocalIncome(packet("local")).localIncome, column.localIncome);
   });
 }

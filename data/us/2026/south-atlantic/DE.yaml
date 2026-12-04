@@ -1,0 +1,1711 @@
+# 2026 only. Sources staged in tests/us/p4-sa/sources.json for P4-fed integration.
+# Collected rule definitions; P6/P7 implement the engine.
+jurisdiction: US-DE
+name: Delaware
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: de-resident-base
+        program: de-resident-base-v1
+        stage: state-base
+        effective: &a2
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a1
+          sources:
+            - p4-sa-de-law-base
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: &a3
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          starting-income: federal-adjusted-gross-income
+          section125-treatment: exclude qualifying employee health salary reductions once through federal income wages
+          traditional401k-treatment: exclude qualifying elective deferrals once through federal income wages
+          roth401k-treatment: no deduction
+          national-inputs: Use P4-fed shared KFF premiums, federal wage/credit outputs, retirement limits and
+            deduction-election inputs; do not duplicate national constants.
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 3250
+                unit: USD/year
+                evidence: *a1
+              head-of-household:
+                status: available
+                value: 3250
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 6500
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 3250
+                unit: USD/year
+                evidence: *a1
+          personal-exemption-deduction:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a1
+          deduction-election: State standard or supported itemized; state/local income taxes excluded from itemized;
+            state election independent of federal. Federal joint spouses may elect separate Delaware returns;
+            allocate income, deductions and dependents once.
+  schedule:
+    status: available
+    programs:
+      - id: de-resident-schedule
+        program: de-resident-schedule-v1
+        stage: state-schedule
+        effective: *a2
+        evidence: &a4
+          sources:
+            - p4-sa-de-law-rates
+            - p4-sa-de-tax-rates
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a3
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 0
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 2000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 2.2
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 5000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 3.9
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 10000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 4.8
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 20000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 5.2
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 25000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 5.55
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 60000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 6.6
+                  unit: percent
+                  evidence: *a4
+          table-bin:
+            status: available
+            value: 50
+            unit: USD/year
+            evidence: *a4
+          rounding: Below table-below use midpoint of the $50 taxable-income bin and whole-dollar half-up. At or above
+            $60000 calculate exact income, round excess-bracket tax to cents, add bracket base and round
+            whole-dollar half-up. Exactly $60000 gives $2944.
+          table-below:
+            status: available
+            value: 60000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-fix-de-table
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry forward official table boundary; table is for taxable income BELOW $60000. Rates unchanged.
+  credits:
+    status: available
+    programs:
+      - id: de-personal-credit
+        program: de-personal-credit-v1
+        stage: state-credit
+        effective: *a2
+        evidence: *a1
+        filingStatuses: *a3
+        params:
+          per-person:
+            status: available
+            value: 110
+            unit: USD/year
+            evidence: *a1
+          refundable: false
+          eligibility: Each taxpayer, spouse on joint return and eligible dependent; dependent allocation cannot
+            duplicate.
+          additional-age-credit:
+            status: available
+            value: 110
+            unit: USD/year
+            evidence: &a5
+              sources:
+                - p4-sa-fix-de-personal-credit
+              vintage: "2026"
+              basis: published
+              estimated: false
+          additional-age-minimum:
+            status: available
+            value: 60
+            unit: years
+            evidence: *a5
+          additional-age-rule: "Section1110(b): additional credit for each resident taxpayer and spouse age60 or over;
+            nonrefundable. Includes ages60-64 in launch coverage. Not an extra dependent credit."
+      - id: de-eitc-election
+        program: de-eitc-election-v1
+        stage: state-credit
+        effective: *a2
+        evidence:
+          sources:
+            - p4-sa-de-faq
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Resident form structural parameters carried forward unchanged to 2026; no contrary enacted rule
+            located. Unindexed statutory dollars are not inflated.
+        filingStatuses: *a3
+        params:
+          nonrefundable-federal-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence:
+              sources:
+                - p4-sa-de-faq
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Resident form structural parameters carried forward unchanged to 2026; no contrary enacted rule
+                located. Unindexed statutory dollars are not inflated.
+          refundable-federal-percent:
+            status: available
+            value: 4.5
+            unit: percent
+            evidence:
+              sources:
+                - p4-sa-de-faq
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Resident form structural parameters carried forward unchanged to 2026; no contrary enacted rule
+                located. Unindexed statutory dollars are not inflated.
+          election: Choose one for greatest benefit; separate spouses allocate the entire joint federal EITC to the
+            higher Delaware liability, once.
+      - id: de-dependent-care
+        program: de-dependent-care-v1
+        stage: state-credit
+        effective: *a2
+        evidence: &a6
+          sources:
+            - p4-sa-fix-de-personal-credit
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a3
+        params:
+          federal-credit-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a6
+          refundable: false
+          eligible-expenses-default:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-collection-assumptions
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Authorized common-case collection assumptions; see the verification note. Values are explicit
+                estimates, not verified absence of a program.
+          default-explanation: Qualifying paid care expenses are not supplied by the household contract; use zero
+            expenses conservatively.
+          separate-spouse-allocation: If federal joint but DE separate, only spouse with lower taxable income may claim,
+            limited to that spouse tax.
+          modelled-at-launch: false
+          not-modelled-reason: No qualifying care-expense/provider/subsidy inputs at launch; retain statutory rules for
+            later modelling.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: de-volunteer-service-credit
+        program: de-volunteer-service-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a6
+        filingStatuses: &a7
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          annual-credit:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a6
+          refundable: false
+          eligibility: Active resident volunteer fire, ambulance, rescue company or auxiliary member under company
+            bylaws; §1113.
+          modelled-at-launch: false
+          not-modelled-reason: Volunteer service and membership not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: de-organ-bone-marrow-donation-credit
+        program: de-organ-bone-marrow-donation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a6
+        filingStatuses: *a7
+        params:
+          annual-and-per-transplant-cap:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a6
+          refundable: true
+          eligible-expenses: Unreimbursed travel, lodging, lost wages and medical expenses of living organ/bone marrow
+            donor or dependent; do not also itemize medical expenses used for this credit. Prior-year costs
+            claimed in transplant year; following costs within12months subject to same transplant/annual cap.
+          modelled-at-launch: false
+          not-modelled-reason: Organ donation and unreimbursed costs not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: de-land-conservation-credit
+        program: de-land-conservation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a8
+          sources:
+            - p4-sa-fix-de-land-rules
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a7
+        params:
+          fair-market-value-percent:
+            status: available
+            value: 40
+            unit: percent
+            evidence: *a8
+          credit-cap:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a8
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a8
+          refundable: false
+          rule: Unconditional perpetual qualified land/easement donation in Delaware to qualifying conservation agency;
+            appraised FMV; no same-year state charitable deduction of same donation; certificate and statewide
+            allocation limits apply.
+          modelled-at-launch: false
+          not-modelled-reason: Certified conservation donation and carryover not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: de-historic-home-credit
+        program: de-historic-home-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a9
+          sources:
+            - p4-sa-fix-de-historic-rules
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a7
+        params:
+          owner-home-percent:
+            status: available
+            value: 30
+            unit: percent
+            evidence: *a9
+          low-income-home-percent:
+            status: available
+            value: 40
+            unit: percent
+            evidence: *a9
+          owner-project-cap:
+            status: available
+            value: 30000
+            unit: USD/year
+            evidence: *a9
+          minimum-expenses:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a9
+          minimum-months-between-awards:
+            status: available
+            value: 24
+            unit: months
+            evidence: *a9
+          resident-curator-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a9
+          resident-curator-cap:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a9
+          carryforward-years:
+            status: available
+            value: 10
+            unit: years
+            evidence: *a9
+          refundable: false
+          rule: Qualified owner-occupied certified historic rehabilitation and completion certificate; resident curator
+            has separate100%/5000 route; awards subject to fiscal allocations; transferable except curator.
+          modelled-at-launch: false
+          not-modelled-reason: Rehabilitation certification, project expenses and low-income classification not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+  federalSubtraction:
+    status: available
+    programs:
+      - id: de-no-federal-tax-subtraction
+        program: verified-zero
+        stage: state-federal-subtraction
+        effective: *a2
+        evidence: &a10
+          sources:
+            - p4-sa-de-law-base
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Resident deduction/subtraction inventory contains no deduction for federal income tax in the
+            scoped ordinary wage calculation; assume zero, not a deduction inferred from federal SALT.
+        filingStatuses: *a3
+        params:
+          annual-amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a10
+          explanation: No federal income-tax subtraction in ordinary resident wage route.
+employeePayroll:
+  status: available
+  programs:
+    - id: de-full-coverage-state-plan
+      program: de-full-coverage-state-plan-v1
+      stage: employee-payroll
+      effective: *a2
+      evidence: &a11
+        sources:
+          - p4-sa-de-leave
+          - p4-sa-de-labor
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: "Orchestrator decision #427/P7: assume25+employee Delaware employer on state plan, all three
+          coverages, maximum permitted50% employee share. No private plans. Employee parental .32%/2=.16%,
+          medical .40%/2=.20%, family .08%/2=.04%. Cap uses statutory OASDI wage definition and published2026
+          SSA wage base corroborated by Maryland FAMLI FAQ."
+      filingStatuses: *a3
+      params:
+        wage-base: social-security-wages after Section125; traditional401k does not reduce this base
+        per-worker-wage-cap:
+          status: available
+          value: 184500
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-sa-de-leave
+              - p4-sa-md-leave
+            vintage: "2026"
+            basis: published
+            estimated: false
+        employee-parental-rate:
+          status: available
+          value: 0.16
+          unit: percent
+          evidence: *a11
+        employee-medical-rate:
+          status: available
+          value: 0.2
+          unit: percent
+          evidence: *a11
+        employee-family-care-rate:
+          status: available
+          value: 0.04
+          unit: percent
+          evidence: *a11
+        combined-employee-rate:
+          status: available
+          value: 0.4
+          unit: percent
+          evidence: *a11
+        maximum-annual-per-worker:
+          status: available
+          value: 738
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-sa-de-leave
+              - p4-sa-md-leave
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 184500 * .004 =738 under the authorized full-coverage maximum-share assumption.
+        employer-total-rate:
+          status: available
+          value: 0.8
+          unit: percent
+          evidence:
+            sources:
+              - p4-sa-de-leave
+            vintage: "2026"
+            basis: published
+            estimated: false
+        employee-share:
+          status: available
+          value: 50
+          unit: percent
+          evidence:
+            sources:
+              - p4-sa-de-leave
+            vintage: "2026"
+            basis: published
+            estimated: false
+        employer-size-at-least:
+          status: available
+          value: 25
+          unit: count
+          evidence:
+            sources:
+              - p4-sa-de-leave
+            vintage: "2026"
+            basis: published
+            estimated: false
+        private-plans-modelled: false
+housingCredits:
+  status: available
+  programs:
+    - id: de-ordinary-housing-relief-default
+      program: de-ordinary-housing-relief-default-v1
+      stage: housing-credit
+      effective: *a2
+      evidence: &a12
+        sources:
+          - p4-sa-de-law-base
+          - p4-sa-collection-assumptions
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Adults under65 and ordinary wage household; unknown disability, veteran, local relief, asset and
+          special qualifying facts assumed ineligible conservatively. ACS owner tax numerator already reflects
+          reductions in reported bills, so do not subtract bill-level relief again.
+      filingStatuses: *a3
+      params:
+        annual-amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a12
+        explanation: No additional ordinary-housing income-tax refund assumed. Do not treat this as verified absence
+          of every local property-relief program.
+localIncome:
+  basicEffectivePercentOfGross:
+    evidence:
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 1059952. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
+      sources:
+        - p4-sa-census-counties
+        - p4-sa-census-places
+        - p4-sa-fix-de-wilmington
+        - p4-sa-local-assumptions
+      vintage: 2025; 2026
+    status: available
+    unit: percent
+    value: 0.0866926049481486
+  benchmark:
+    dependents: 0
+    filingStatus: single
+    grossAnnualWages:
+      evidence:
+        basis: derived
+        derivation: Selected single-worker benchmark; no dependents; same residence and workplace.
+        estimated: true
+        sources:
+          - p4-sa-local-assumptions
+        vintage: "2026"
+      status: available
+      unit: USD/year
+      value: 75000
+    residenceAndWork: same-locality
+  cityEffectivePercentOfGross:
+    evidence:
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 1059952. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
+      sources:
+        - p4-sa-census-counties
+        - p4-sa-census-places
+        - p4-sa-fix-de-wilmington
+        - p4-sa-local-assumptions
+      vintage: 2025; 2026
+    status: available
+    unit: percent
+    value: 0.0866926049481486
+  countyEffectivePercentOfGross:
+    evidence:
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 1059952. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
+      sources:
+        - p4-sa-census-counties
+        - p4-sa-census-places
+        - p4-sa-fix-de-wilmington
+        - p4-sa-local-assumptions
+      vintage: 2025; 2026
+    status: available
+    unit: percent
+    value: 0
+  population:
+    areas:
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-census-places
+              - p4-sa-fix-de-wilmington
+              - p4-sa-local-assumptions
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-census-places
+              - p4-sa-fix-de-wilmington
+              - p4-sa-local-assumptions
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: rest-001
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-census-places
+              - p4-sa-fix-de-wilmington
+              - p4-sa-local-assumptions
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 194786
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-census-places
+              - p4-sa-fix-de-wilmington
+              - p4-sa-local-assumptions
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-census-places
+              - p4-sa-fix-de-wilmington
+              - p4-sa-local-assumptions
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: rest-003
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-census-places
+              - p4-sa-fix-de-wilmington
+              - p4-sa-local-assumptions
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 514514
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-census-places
+              - p4-sa-fix-de-wilmington
+              - p4-sa-local-assumptions
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 937.5
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-census-places
+              - p4-sa-fix-de-wilmington
+              - p4-sa-local-assumptions
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: wilmington
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: City Council2026 budget presentation page12 directly publishes resident gross earned income
+                  and1.25% wage tax; $75000 gross benchmark wages have no salary reductions. This replaces the
+                  state-law ceiling proxy. Base 75000; marginal brackets [{"from":0,"rateFraction":0.0125}];
+                  add annual fixed 0, subtract nonrefundable credit 0, floor at zero; multiply 365/365 for
+                  uniform benchmark wages. Use a worksheet for other timing or statutory rounding.
+                estimated: true
+                sources:
+                  - p4-sa-fix-de-wilmington
+                  - p4-sa-local-assumptions
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 937.5
+            component: city
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: City Council2026 budget presentation page12 directly publishes resident gross earned income
+                  and1.25% wage tax; $75000 gross benchmark wages have no salary reductions. This replaces the
+                  state-law ceiling proxy. Base 75000; marginal brackets [{"from":0,"rateFraction":0.0125}];
+                  add annual fixed 0, subtract nonrefundable credit 0, floor at zero; multiply 365/365 for
+                  uniform benchmark wages. Use a worksheet for other timing or statutory rounding. Period
+                  liability 937.5 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-fix-de-wilmington
+                  - p4-sa-local-assumptions
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1.25
+            evidence:
+              basis: derived
+              derivation: City Council2026 budget presentation page12 directly publishes resident gross earned income
+                and1.25% wage tax; $75000 gross benchmark wages have no salary reductions. This replaces the
+                state-law ceiling proxy. Base 75000; marginal brackets [{"from":0,"rateFraction":0.0125}]; add
+                annual fixed 0, subtract nonrefundable credit 0, floor at zero; multiply 365/365 for uniform
+                benchmark wages. Use a worksheet for other timing or statutory rounding.
+              estimated: true
+              sources:
+                - p4-sa-fix-de-wilmington
+                - p4-sa-local-assumptions
+              vintage: "2026"
+            id: wilmington
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Resident gross earned wages; benchmark has no salary reductions.
+              kind: gross-wages
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-census-places
+              - p4-sa-fix-de-wilmington
+              - p4-sa-local-assumptions
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 73512
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-census-places
+              - p4-sa-fix-de-wilmington
+              - p4-sa-local-assumptions
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-census-places
+              - p4-sa-fix-de-wilmington
+              - p4-sa-local-assumptions
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: rest-005
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              1059952. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-census-places
+              - p4-sa-fix-de-wilmington
+              - p4-sa-local-assumptions
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 277140
+    stateTotal:
+      evidence:
+        basis: survey-proxy
+        derivation: Census county/state resident estimates retained as the 2026 allocation denominators.
+        estimated: true
+        sources:
+          - p4-sa-census-counties
+        vintage: "2025"
+      status: available
+      unit: count
+      value: 1059952
+  status: available
+sales:
+  stateRate:
+    status: available
+    value: 0
+    unit: percent
+    evidence:
+      sources:
+        - p4-sa-de-sales
+      vintage: "2026"
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 0
+    unit: percent
+    evidence:
+      sources:
+        - p4-sa-sales-defaults
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January1,2026 population-weighted local sales component, published January20.
+        Survey-weighted default held for2026; Virginia mandatory1%local levy is included in5.3%state component
+        by publisher convention.
+  combinedRate:
+    status: available
+    value: 0
+    unit: percent
+    evidence:
+      sources:
+        - p4-sa-sales-defaults
+      vintage: "2026"
+      basis: published
+      estimated: false
+  spending:
+    evidence:
+      basis: derived
+      derivation: "For each identical income/family cell, sum Census residents × (IRS cell / its source-edition
+        heading fraction), then divide by donor population 333154013. Donors: US-AL, US-AR, US-AZ, US-CA,
+        US-CO, US-CT, US-DC, US-FL, US-GA, US-HI, US-IA, US-ID, US-IL, US-IN, US-KS, US-KY, US-LA, US-MA,
+        US-MD, US-ME, US-MI, US-MN, US-MO, US-MS, US-NC, US-ND, US-NE, US-NJ, US-NM, US-NV, US-NY, US-OH,
+        US-OK, US-PA, US-RI, US-SC, US-SD, US-TN, US-TX, US-UT, US-VA, US-VT, US-WA, US-WI, US-WV, US-WY. 2026
+        spending proxy; no tax-amount averaging."
+      estimated: true
+      sources:
+        - p4-sa-census-counties
+        - p4-sa-irs-cells
+      vintage: "2025"
+    familySizeUnit: count
+    incomeUnit: USD/year
+    method: population-weighted-irs
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 6187.344756153032
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 7144.804687613659
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 7793.327387008944
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 8298.063622564816
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 8712.164035071559
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 9301.971992411545
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 8489.267433745548
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 9801.70016200609
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 10683.136310831496
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 11372.788561021829
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 11946.510887118042
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 12751.108858274327
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 9615.689395313648
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 11100.148973637954
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 12103.020801270042
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 12879.137455344888
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 13525.814104042493
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 14434.725786321056
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 10557.521181859742
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 12183.856453480383
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 13280.38520355213
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 14136.31933146127
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 14843.8605492554
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 15841.08897716106
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 11378.016884740271
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 13127.254029798465
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 14305.837270158696
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 15228.167305258097
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 15987.4529710859
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 17065.1502312926
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 12097.524889931921
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 13959.45973756967
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 15215.585208800054
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 16192.256996105683
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 17004.238392190844
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 18145.383493740766
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 12755.443931683343
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 14714.27563508651
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 16037.310489849555
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 17066.25124935586
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 17922.325230390026
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 19123.44740716222
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 13354.822662504292
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 15406.922116462094
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 16793.517263481433
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 17872.06325669184
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 18767.27107229965
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 20021.25707254404
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 13912.295722455503
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 16047.175532680207
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 17489.133009826142
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 18613.46535859523
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 19539.89884085735
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 20851.922487147676
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 14639.991450955515
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 16886.07645471993
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 18409.034608702077
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 19585.993954245452
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 20567.397133907318
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 21941.469025621118
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 15575.633719825964
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 17967.97135762701
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 19581.0664218728
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 20833.189009369253
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 21875.431609154035
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 23337.70252584389
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 16429.280358600387
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 18948.890277277926
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 20648.871778592555
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 21973.906394351583
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 23072.368438144444
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 24613.210667604068
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 17204.855701881035
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 19842.25363998678
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 21624.451277541393
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 23006.936268681533
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 24155.948797561927
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 25772.401675879333
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 17930.500415892686
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 20676.892355630753
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 22531.670039766013
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 23974.116665595957
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 25167.64803696422
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 26854.199858504893
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 18675.604517054508
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 21532.285054933982
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 23464.781872548407
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 24967.07054469211
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 26210.300855061156
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 27959.790560502028
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 19460.049404384234
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 22443.211005378413
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 24450.581944104597
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 26014.4070396782
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 27311.334321030816
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 29136.26512985002
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 20192.5383806574
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 23283.075144539594
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 25372.72946890938
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 26992.861892794677
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 28337.9697091938
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 30230.6927612809
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 20887.46839790664
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 24084.407452060208
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 26240.412821961712
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 27919.69643892252
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 29308.383087184953
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 31263.44883837532
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 24856.022084870718
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 28651.15697797747
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 31214.585324093896
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 33206.27498572966
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 34860.019837600215
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 37178.37626667309
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 673193200
+  aggregateOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 136561101900
+  medianOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 392600
+  monthlyGrossRent:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD/month
+    value: 1614
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 673193200 / 136561101900; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.004929611658325378
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-sa-drivers
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 907403
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 8698766000 miles/year."
+      estimated: true
+      sources:
+        - p4-sa-drivers
+        - p4-sa-vm2
+        - p4-sa-vm4
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 8698766000
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 8698766000 miles/year. Divide 8698766000 by 907403 licensed
+        drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-sa-drivers
+        - p4-sa-vm2
+        - p4-sa-vm4
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 9586.441746390523
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        rate:
+          status: available
+          value: 0.23
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-sa-eia-fuel
+              - p4-sa-de-fuel
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: EIA/Delaware excise23cents per gallon. General retail sales tax0; no federal18.4cents duplicated.
