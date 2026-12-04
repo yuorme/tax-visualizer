@@ -1,5 +1,7 @@
+import { product } from "../../../../defaults/resolve.ts";
 import { roundPercent, roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
 import {
+  amount,
   byStatus,
   CoverageError,
   federalLines,
@@ -7,6 +9,7 @@ import {
   number,
   positive,
   qualifyingChildren,
+  resolvedEvidence,
   rows,
 } from "../../shared.ts";
 import type { CreditInput, CreditRegistry } from "../../types.ts";
@@ -26,7 +29,7 @@ import {
   wageCents,
 } from "./common.ts";
 
-function section24Dependent(d: CreditInput["filingUnit"]["dependents"][number]): boolean {
+export function section24Dependent(d: CreditInput["filingUnit"]["dependents"][number]): boolean {
   return d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible;
 }
 
@@ -140,8 +143,9 @@ export const incomeCredits: CreditRegistry = {
         input.filingUnit.adults.length +
         input.filingUnit.dependents.filter(
           d =>
-            d.age === number(p, "birth-year-age", "years") ||
-            d.monthsInHome > number(p, "presence-months-over", "months"),
+            section24Dependent(d) &&
+            (d.age === number(p, "birth-year-age", "years") ||
+              d.monthsInHome > number(p, "presence-months-over", "months")),
         ).length;
       return {
         evidence: payrollEvidence(input),
@@ -170,7 +174,15 @@ export const incomeCredits: CreditRegistry = {
     order: 110,
     scope: "filing-unit",
     calculate: ({ input }, { params: p }) => ({
-      amount: childBand(input, p, "bands", qualifyingChildren(input).length),
+      // PIT-RC line 25 uses §152(c). An older qualifying child also has to meet the dependent support test.
+      amount: childBand(
+        input,
+        p,
+        "bands",
+        input.filingUnit.dependents.filter(
+          d => d.childTaxCreditQualifyingChild || (d.eitcQualifyingChild && d.otherDependentCreditEligible),
+        ).length,
+      ),
       evidence: payrollEvidence(input),
     }),
   },
@@ -185,7 +197,8 @@ export const incomeCredits: CreditRegistry = {
       );
       if (!row) throw new CoverageError("rows", "Missing modified gross income band within the rebate limit");
       const cap = number(p, "exemption-count-cap", "count");
-      return { amount: arrayNumber(row, "amounts", Math.min(people(input), cap) - 1, "USD/year", cap) };
+      const exemptions = input.filingUnit.adults.length + input.filingUnit.dependents.filter(section24Dependent).length;
+      return { amount: arrayNumber(row, "amounts", Math.min(exemptions, cap) - 1, "USD/year", cap) };
     },
   },
   "or-personal-exemption-credit": {
@@ -331,6 +344,15 @@ export const incomeCredits: CreditRegistry = {
       const ceiling = arrayNumber(p, ceilingKey, children, "USD/year", cap + 1);
       const earned = Math.round(taxableWages(input));
       if (Math.max(earned, federalAgi(input)) >= ceiling) return { amount: 0, evidence: eitc.evidence };
+      // WAC 458-20-285(1)(e), (6). Either spouse's purchase can satisfy the payment condition.
+      const salesTax = product(
+        [input.quantities.annualTaxableSpending, input.jurisdictionInputs.combinedSalesPercent],
+        "USD/year",
+        1 / 100,
+        "Washington sales or use tax on household taxable purchases.",
+      );
+      const evidence = [...(eitc.evidence ?? []), ...resolvedEvidence(salesTax)];
+      if (amount(salesTax, "wa-working-families-credit.salesTaxPaid") === 0) return { amount: 0, evidence };
       const maximum = arrayNumber(p, "maximum-by-eitc-children", children, "USD/year", cap + 1);
       const reduction = roundProduct(
         Math.max(0, earned - ceiling + arrayNumber(p, "phaseout-width-by-children", children, "USD/year", cap + 1)),
@@ -338,7 +360,7 @@ export const incomeCredits: CreditRegistry = {
       );
       return {
         amount: Math.max(number(p, "minimum-positive-refund", "USD/year"), maximum - reduction),
-        evidence: eitc.evidence,
+        evidence,
       };
     },
   },
