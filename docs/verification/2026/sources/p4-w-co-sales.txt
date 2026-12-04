@@ -1,0 +1,341 @@
+Title: Official Colorado publication co-sales
+URL: https://tax.colorado.gov/sales-tax-guide
+Fetched: 2026-12-02
+Extraction: official publisher text via web tool; direct fetch-source Colorado domain requests returned HTTP 403. Exact tool response below; no original-response hash asserted. Packet hashes pin these extract bytes.
+
+Sales Tax Guide | Department of Revenue - Taxation (https://tax.colorado.gov/sales-tax-guide)
+citeturn25view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://tax.colorado.gov/sales-tax-guide","lineno":null}); Total lines: 806
+L0: 【0†Skip to main content】 【1†iframe†www.googletagmanager.com】
+L1: 
+L2: 【2†Image】 【3†Image】
+L3: 
+L4: Search [Input] 【2†Image: Search】
+L5: 
+L6: [Button: Menu]
+L7: 
+L8: Languages
+L9: 
+L10:   * 【4†English】
+L11:   * 【4†Español (Spanish)】
+L12:   * 【4†አማርኛ (Amharic)】
+L13:   * 【4†العربية (Arabic)】
+L14:   * 【4†简体中文 (Chinese, Simplified)】
+L15:   * 【4†Français (French)】
+L16:   * 【4†Deutsch (German)】
+L17:   * 【4†한국어 (Korean)】
+L18:   * 【4†Русский (Russian)】
+L19:   * 【4†Tagalog (Tagalog)】
+L20:   * 【4†Tiếng Việt (Vietnamese)】
+L21: 
+L22: 【5†Image: Close main menu】
+L23:   * Individuals
+L24:     * 【6†All resources for individuals】
+L25:     * 【7†Where's my refund?】
+L26:     * 【8†TABOR】
+L27:     * 【9†File income taxes】
+L28:     * 【10†Payments】
+L29:     * 【11†I got a letter in the mail】
+L30:     * 【12†Credits & Rebates】
+L31:     * 【13†Estates & Trusts】
+L32:     * 【14†Severance Tax】
+L33:     * 【15†Consumer Use Tax】
+L34:     * 【16†Charities & Nonprofits】
+L35:     * 【17†Tax Fraud Prevention】
+L36:   * Businesses
+L37:     * 【18†Businesses】
+L38:     * 【19†Start a business in Colorado】
+L39:     * 【20†Sales & Use Tax】
+L40:     * 【21†Business Income Tax】
+L41:     * 【22†Withholding Tax】
+L42:     * 【23†Excise Taxes】
+L43:     * 【16†Charities & Nonprofits】
+L44:     * 【24†SALT Parity】
+L45:     * 【11†I got a letter in the mail】
+L46:     * 【19†New Business】
+L47:   * Learning & Guidance
+L48:     * 【25†All Training Materials】
+L49:     * 【26†Individual income tax help】
+L50:     * 【27†Online services assistance】
+L51:     * 【28†Sales & Use tax questions】
+L52:     * 【29†Employee wage withholding guidance】
+L53:     * 【30†Special event sales tax information】
+L54:     * 【31†Resources for tax professionals】
+L55:     * 【32†Tax Guidance Publications】
+L56:     * 【33†Tax Help Videos】
+L57:     * 【34†Tax Tips】
+L58:     * 【35†Webinars】
+L59:   * 【36†Forms】
+L60:   * 【37†Tax Newsroom】
+L61:   * 【38†Contact Us】
+L62: # Sales Tax Guide
+L63: 
+L64: 【39†Download the Colorado Sales Tax Guide】
+L65: 
+L66: Colorado imposes sales tax on retail sales of tangible personal property. In general, the tax does not apply to sales of services, except for those services specifically taxed by law. However, in the case of a mixed transaction that involves a bundled sale of both tangible personal property and service (whether or not such service is specifically taxed), the entire purchase price may be taxable unless certain conditions exist.
+L67: The Colorado Department of Revenue administers not only state sales tax, but also the sales taxes imposed by a number of cities, counties, and special districts in Colorado. However, the Department does not administer and collect sales taxes imposed by certain home-rule cities that instead administer their own sales taxes. The information in this publication pertains only to state and local sales taxes administered by the Colorado Department of Revenue.
+L68: In general, any retailer making sales in Colorado is required to collect the applicable state and state-administered local sales taxes. The requirement to collect tax applies regardless of whether the sale is made at a retailer’s location in Colorado or delivered to the customer at a location in Colorado. A retailer may be required to collect tax even if it has no physical presence in Colorado.
+L69: Any retailer that is required to collect Colorado sales tax must obtain and maintain a Colorado sales tax license. They must also file returns and remit collected taxes at regular intervals, generally on a monthly basis. Retailers must maintain all records necessary to determine the correct amount of tax and provide these records to the Department upon request.
+L70: This publication is designed to provide retailers with general guidance regarding sales tax licensing, collection, filing, remittance, and recordkeeping requirements prescribed by law. Additional information about license applications and renewals, filing options, forms, and instructions can be found online at 【40†Tax.Colorado.gov/sales-use-tax】. Nothing in this publication modifies or is intended to modify the requirements of Colorado’s statutes and regulations.
+L71: Retailers are encouraged to consult their tax advisors for guidance regarding specific situations.
+L72: [Button: Expand all ]
+L73: ## Part 1: Retail Sales
+L74: 
+L75: ## Part 1: Retail Sales
+L76: 
+L77: Colorado imposes sales tax on retail sales of tangible personal property, prepared food and drink, and certain services, as well as the furnishing of rooms and accommodations. Wholesale sales are not subject to sales tax. This Part 1 outlines criteria for determining whether a particular transaction is a sale, whether a particular sale is a retail sale, and whether a retail sale is made in Colorado and therefore subject to Colorado tax.
+L78: ### Sales
+L79: 
+L80: A sale is any transaction whereby a person, in exchange for any consideration either:
+L81: 
+L82:   1. transfers or agrees to transfer a full or partial interest in any taxable property to any other person; or
+L83:   2. performs, furnishes, or agrees to perform or furnish any taxable service for any other person.
+L84: Whether a transaction is absolute or conditional, it is considered a sale if it transfers from a seller to a buyer the title or possession of any tangible personal property or service. The consideration exchanged in a sale may include money in any form, property, the rendering of a service, or the promise of any of these things. A transaction involving taxable property is a sale whether the seller acts on her own behalf or as the agent for another party.
+L85: A transaction involving a taxable service is a sale whether the seller performs the service or contracts with another party to perform or furnish the service.
+L86: A bona fide gift of tangible personal property is not a “sale”.
+L87: ### Retail & wholesale sales
+L88: Every sale that is not a wholesale sale is a retail sale. A wholesale sale is a sale by a wholesaler or jobber to a retail merchant, jobber, dealer, or other wholesaler for the purpose of resale.
+L89: Sales of ingredients or component parts to manufacturers for incorporation into a product for sale to an end user or consumer are also regarded as wholesale sales (for additional information, please see Department publication Sales & Use Tax Topics: Manufacturing available online at 【40†Tax.Colorado.gov/sales-use-tax-guidance-publications】). A sale by a wholesaler or jobber to an end user or consumer is a retail sale and not a wholesale sale.
+L90: If a wholesaler or retailer makes a tax-free wholesale purchase of an item for resale, but subsequently withdraws that item from inventory for their own use, they will owe use tax on that item. Please see the 【41†Colorado Consumer Use Tax Guide】 for additional information.
+L91: #### Leases
+L92: In general, leases of tangible personal property are considered retail sales and are subject to Colorado sales tax. However, a lease for a term of 36 months or less (a “short-term lease”) is tax-exempt if the lessor has paid Colorado sales or use tax on the acquisition of the leased property.
+L93:  A lessor may submit a completed 【42†Lessor Registration for Sales Tax Collection】 (DR 0440) to the Department to request permission to acquire tangible personal property tax-free for short-term lease on the condition that the lessor agrees to collect sales tax on all lease payments received on the property.
+L94: For additional information about sales tax on leased property, please see Department publication Sales & Use Tax Topics: Leases, accessible online at 【40†Tax.Colorado.gov/sales-use-tax-guidance-publications】.
+L95: ### Sourcing sales
+L96: 
+L97: Any retail sale that is made in Colorado is subject to Colorado taxation. A retail sale is considered to be made in Colorado if it is sourced to Colorado in accordance with Colorado law. In general, a retail sale is sourced to the location where the purchaser takes possession of the purchased property (“destination sourcing”).
+L98: The sourcing rules described in this section apply to both state and state-administered local sales taxes. Please see Part 4 and Part 8 of this publication for additional information regarding state and local sales tax collection requirements.
+L99: #### General destination sourcing rules
+L100: 
+L101: In general, a retail sale is made at the location to which it is sourced in accordance with the following rules:
+L102:   1. If the purchaser takes possession of the purchased property or first uses the purchased service at the seller’s business location, the sale is sourced to that business location.
+L103:   2. If the property or service is delivered to the purchaser at a location other than seller’s business location, the sale is sourced to the location where the purchaser receives the purchased property or first uses the purchased service.
+L104:   3. If the purchaser requests delivery of the property or service to another person, as a bona fide gift from the purchaser, the sale is sourced to the location that person takes possession of the purchased property or first uses the purchased service.
+L105: If a sale cannot be sourced using the preceding rules, section 39-26-104(3)(a), C.R.S., provides additional guidelines for sourcing retail sales based upon the seller’s records, the purchaser’s payment instrument, or the location from which the property was shipped.
+L106: These sourcing rules do not apply to payments made on leased property. For sourcing rules for lease payments, please see Department publication Sales & Use Tax Topics: Leases, available online at 【40†Tax.Colorado.gov/sales-use-tax-guidance-publications】.
+L107: ### Additional resources
+L108: 
+L109: The following is a list of statutes, regulations, forms, and guidance pertaining to sales, retail sales, and the sourcing of sales. This list is not, and is not intended to be, an exhaustive list of authorities that govern the tax treatment of every situation. Individuals and businesses with specific questions should consult their tax advisors.
+L110: #### Statutes and regulations
+L111: 
+L112:   * § 29-2-105, C.R.S. Contents of sales tax ordinances.
+L113:   * § 39-26-102, C.R.S. Definitions.
+L114:   * § 39-26-104, C.R.S. Property and service taxed.
+L115:   * § 39-26-105, C.R.S. Vendor liable for tax.
+L116:   * § 39-26-106, C.R.S. Schedule of sales tax.
+L117:   * § 39-26-713, C.R.S. Tangible personal property.
+L118:   * Rule 39-26-102(10).
+L119:   * Rule 39-26-102(23).
+L120:   * Rule 39-26-104-2. Sourcing Retail Sales.
+L121:   * Rule 39-26-713-1.
+L122: #### Forms and guidance
+L123: 
+L124:   * 【20†Tax.Colorado.gov/sales-use-tax】
+L125:   * 【40†Tax.Colorado.gov/sales-use-tax-guidance-publications】
+L126:   * 【41†Colorado Consumer Use Tax Guide】
+L127:   * Sales & Use Tax Topics: Leases
+L128:   * Sales & Use Tax Topics: Manufacturing
+L129: 
+L130: ## Part 2: Taxable Sales
+L131: ## Part 2: Taxable Sales
+L132: 
+L133: Colorado imposes a sales tax on retail sales of tangible personal property except when such sales qualify for an exemption specifically authorized by law. Taxable sales of tangible personal property include, but are not limited to, the amount charged for mainframe computer access, photocopying, and packing and crating. Sales of services are generally not subject to Colorado sales tax. However, sales of the following services are specifically taxable under Colorado law:
+L134:   * gas and electric service for commercial use
+L135:   * telephone and telegraph services.
+L136: 
+L137: Additionally, sales tax applies to prepared food and drink sold by restaurants, bars, and other similar establishments. Short-term rentals of rooms and accommodations are also subject to Colorado sales tax.
+L138: 
+L139: This Part 2 discusses taxable sales and exemptions.
+L140: ### Tangible personal property
+L141: 
+L142: Tangible personal property subject to sales tax includes all goods, wares, merchandise, products, and commodities, and all tangible or corporeal things and substances that are dealt in and capable of being possessed and exchanged. However, Colorado law exempts several types of tangible personal property from sales tax. Additional information regarding exemptions can be found at the end of this Part 2.
+L143: Tangible personal property includes digital goods that are delivered or stored by digital means, including, but not limited to, video, music, or electronic books. The method of delivery does not impact the taxability of a sale of tangible personal property. Examples of methods used to deliver tangible personal property under current technology include but are not limited to compact disc, electronic download, and internet streaming.
+L144: Colorado sales tax does not apply to subscriptions for cable television, satellite television, or satellite radio. The digital content delivered to the customer as part of these subscriptions is tangible personal property. However, these subscriptions are inseparably mixed transactions, including not only the digital content, but also the service of transmitting it to subscribers via satellite or fiber optic and coaxial cable.
+L145: As inseparably mixed transactions, the taxability of these subscriptions is determined by application of the true object test. The true object of these subscriptions is the service provided. Therefore, these subscriptions are not taxable.
+L146: Colorado has specific rules regarding the taxability of computer software. For additional information, please see Department publication Sales & Use Tax Topics: Computer Software, available online at 【40†Tax.Colorado.gov/sales-use-tax-guidance-publications】.
+L147: #### Mainframe computer access
+L148: 
+L149: Mainframe computer access that is subject to Colorado sales tax is the provision of access to computer equipment for the purpose of storing or processing data. However, sales tax does not apply under the conditions described below.
+L150: 
+L151: Taxable mainframe computer access does not include the provision of access to computer equipment for the purpose of examining or acquiring data maintained by the vendor.
+L152: Taxable mainframe computer access also does not include the provision of access to computer equipment incident to the electronic delivery of computer software.
+L153: 
+L154: Additionally, taxable mainframe computer access does not include the provision of computer access incident to the use of computer software hosted by an application service provider that retains custody over or hosts computer software for use by third parties.
+L155: #### Packing and crating
+L156: 
+L157: Packing and crating that is subject to Colorado sales tax is any tangible personal property furnished to prepare tangible personal property purchased at retail for delivery to a location designated by the purchaser.
+L158: #### Photocopying
+L159: 
+L160: Photocopying that is subject to Colorado sales tax is the sale of a document rendered on paper or other similar material by a machine that creates an accurate reproduction of the original. Taxable photocopying does not include the provision of a photocopy in connection with services if the purchaser is not charged separately for photocopying.
+L161: ### Non-taxable property
+L162: 
+L163: Real property and intangible personal property are not subject to Colorado sales tax. However, if intangible personal property is included with tangible personal property in a mixed transaction, the entire purchase price of the transaction may be subject to sales tax.
+L164: #### Intangible personal property
+L165: 
+L166: Intangible personal property constitutes mere rights of action with no intrinsic value. Examples of intangible personal property include contracts, deeds, mortgages, stocks, bonds, or certificates of deposit.
+L167: #### Real property
+L168: 
+L169: Land and buildings are real property. Real property also includes any tangible personal property that lost its identity as tangible personal property when it was incorporated into and became an integral and inseparable part of real property and that is removable only with substantial damage to the real property.  If some part of real property is severed and removed, it once again becomes tangible personal property and may be subject to sales tax if sold.
+L170: ### Services
+L171: 
+L172: Colorado does not generally impose sales tax on services. However, sales tax is imposed specifically on telephone and telegraph services, as well as gas and electric service for commercial consumption. Additionally, charges for otherwise nontaxable services may be included in the taxable purchase price of a transaction involving the sale of tangible personal property. Please see Part 3 and Part 4 of this publication for additional information.
+L173: #### Telephone and telegraph service
+L174: 
+L175: Sales tax applies to all telephone and telegraph service. Taxable telephone services include mobile telecommunications services if the service is provided to a customer whose place of primary use is within Colorado, private line services, and Voice over Internet Protocol (VoIP).  The service provider must charge and collect state and any applicable state-administered local sales taxes.
+L176: For additional information regarding sales tax on telephone and telegraph service, please see Department publication 【43†Sales & Use Tax Topics: Telecommunications.】
+L177: #### Gas and electric service
+L178: 
+L179: Sales of gas and electric service for commercial consumption and not for resale are taxable. Tax also applies to sales of steam when consumed or used by the purchaser and not resold in its original form. Sales tax applies to such sales of steam and gas and electric service regardless of whether the seller or provider is a municipal, public, or private corporation or enterprise.
+L180: Colorado does not impose sales tax on sales of gas, electricity, or steam for use in any of the following activities:
+L181: 
+L182:   * processing,
+L183:   * manufacturing,
+L184:   * mining,
+L185:   * refining,
+L186:   * irrigation,
+L187:   * construction,
+L188:   * telegraph communication,
+L189:   * telephone communication,
+L190:   * radio communication,
+L191:   * street and railroad transportation services,
+L192:   * all industrial uses, and
+L193:   * all residential uses.
+L194: For additional information regarding sales tax on gas and electric service, please see the following forms and publications, available online at 【44†Tax.Colorado.gov】:
+L195: 
+L196:   * 【45†Sales & Use Tax Topics: Residential Energy Use】
+L197:   * 【46†Retail Food Established Computation Worksheet for Sales Tax Deduction For Gas and/or Electricity】 (DR 1465)
+L198:   * 【47†Sales Tax Exempt Certificate Electricity & Gas for Industrial Use】 (DR 1666)
+L199: ### Prepared food and drink
+L200: 
+L201: Colorado sales tax applies to the sale of food and drink served or furnished in or by dining establishments and other like places of business at which prepared food or drink is regularly sold. Such establishments and businesses include the following:
+L202:   * restaurants, cafes, and cafeterias,
+L203:   * lunch counters, snack bars, and carryout shops,
+L204:   * caterers, hotels, and resorts,
+L205:   * social clubs, nightclubs, and cabarets,
+L206:   * pushcarts, motor vehicles, and other mobile facilities.
+L207: 
+L208: For additional information, please see Department publication Sales & Use Tax Topics: Dining Establishments, available online at 【40†Tax.Colorado.gov/sales-use-tax-guidance-publications】.
+L209: ### Rooms and accommodations
+L210: Colorado imposes sales tax on the entire amount charged for rooms and accommodations. In general, the tax applies to any charge paid for the use, possession, or the right to use or possess any room in a hotel, apartment hotel, inn, lodging house, motor hotel, motel, guest house, guest ranch, dude ranch, trailer coach, or mobile home and to any space in any auto camp or trailer court and park.
+L211: Under certain circumstances, the rental of rooms and accommodations to a permanent resident for a period of at least 30 consecutive days is exempt from sales tax. For additional information, please see Department publication 【48†Sales & Use Tax Topics: Rooms & Accommodations】.
+L212: ### Exemptions
+L213: 
+L214: Colorado exempts several types of property and sales from sales tax. While retailers will not collect tax on exempt sales, they must maintain appropriate records and report exempt sales on the applicable lines of the 【49†Colorado Retail Sales Tax Return】 (DR 0100) and associated Schedule A and Schedule B.
+L215: Some of these exemptions apply automatically to state-administered local sales taxes and are generally reported on Schedule A. For others, reported on Schedule B, each local jurisdiction may generally choose whether to adopt the exemption. Information about specific exemptions can be found in Department publication 【50†Colorado Sales/Use Tax Rates】 (DR 1002) and the 【51†Supplemental Instructions for Form DR 0100†docs.google.com】.
+L216: ### Additional resources
+L217: 
+L218: The following is a list of statutes, regulations, forms, and guidance pertaining to taxable sales. This list is not, and is not intended to be, an exhaustive list of authorities that govern the tax treatment of every situation. Individuals and businesses with specific questions should consult their tax advisors.
+L219: #### Statutes and regulations
+L220:   * § 29-2-105, C.R.S. Contents of sales tax ordinances.
+L221:   * § 39-26-102, C.R.S. Definitions.
+L222:   * § 39-26-104, C.R.S. Property and service taxed.
+L223:   * § 39-26-105, C.R.S. Vendor liable for tax.
+L224:   * § 39-26-106, C.R.S. Schedule of sales tax.
+L225:   * § 39-26-704, C.R.S. Miscellaneous sales tax exemptions – hotel residents.
+L226:   * § 39-26-713, C.R.S. Tangible personal property.
+L227:   * § 39-26-715, C.R.S. Fuel and oil.
+L228:   * Rule 39-26-102(10).
+L229:   * Rule 39-26-102(11).
+L230:   * Rule 39-26-102(15).
+L231:   * Rule 39-26-102(23).
+L232:   * Rule 39-26-713-1.
+L233: #### Forms and guidance
+L234:   * 【20†Tax.Colorado.gov/sales-use-tax】
+L235:   * 【52†Tax.Colorado.gov/sales-use-tax-forms】
+L236:   * 【40†Tax.Colorado.gov/sales-use-tax-guidance-publications】
+L237:   * 【49†Colorado Retail Sales Tax Return (DR 0100)】
+L238:   * 【50†Colorado Sales/Use Tax Rates (DR 1002)】
+L239:   * 【46†Retail Food Established Computation Worksheet for Sales Tax Deduction for Gas and/or Electricity (DR 1465)】
+L240:   * 【47†Sales Tax Exempt Certificate Electricity & Gas for Industrial Use (DR 1666)】
+L241:   * Sales Tax Topics: Computer Software
+L242:   * Sales & Use Tax Topics: Dining Establishments
+L243:   * 【45†Sales & Use Tax Topics: Residential Energy Use】
+L244:   * 【48†Sales & Use Tax Topics: Rooms & Accommodations】
+L245:   * 【43†Sales & Use Tax Topics: Telecommunications】
+L246: ## Part 3: Calculation of Tax
+L247: ## Part 3: Calculation of Tax
+L248: Colorado state sales tax is imposed at a rate of 2.9%. Any sale made in Colorado may also be subject to state-administered local sales taxes. A sale may also be subject to self-collected home-rule city sales taxes, which are not administered by the Department. Tax rates for state-administered local sales taxes can be found online in Department publication 【50†Colorado Sales/Use Tax Rates】 (DR 1002). This Part 3 discusses the calculation of sales tax on the taxable purchase price.
+L249: ### Purchase price
+L250: 
+L251: Sales tax is calculated on the full purchase price. The purchase price includes the full amount paid, or promised to be paid, by the buyer at the time of purchase of the property, excluding only the following taxes and fees that may be imposed on the sale:
+L252: 
+L253:   * any direct federal tax;
+L254:   * any state and local sales tax; and
+L255:   * any retail delivery fees imposed pursuant to section 43-4-218, C.R.S.
+L256: The taxable purchase price includes the gross value of all material, labor, and service, and the profit thereon included in the price charged to the user or consumer.
+L257: #### State income tax credits
+L258: 
+L259: The taxable purchase price is not affected by either the discount required for the 【53†Electric Bicycle Credit】 or the compensation provided to the purchaser or lessee for assignment of the 【54†Innovative Motor Vehicle Credit】 or 【55†Innovative Truck Credit】. The applicable sales tax is calculated on the full purchase price without reduction for the required discount provided by the qualified retailer to the qualified purchaser.
+L260: #### Coupons
+L261: 
+L262: Retailers may accept coupons from their customers for a reduction in the amount paid by the customer. For tax purposes, coupons are classified as either manufacturer's coupons or store coupons.
+L263: A manufacturer's coupon is issued by the manufacturer and allows the customer a reduction in the sales price of the product upon presentation of the coupon to the retailer. Because the retailer is reimbursed by the manufacturer for the amount of the reduction, sales tax applies to the full selling price before the deduction for the manufacturer's coupon.
+L264: A store coupon is issued by the retailer for a reduction in the sales price when the coupon is presented to the retailer by the customer. Because there is no reimbursement to the retailer for such reduction, the sales tax applies to the reduced selling price of the item.
+L265: #### Exchanged property
+L266: 
+L267: Under certain conditions, the fair market value of tangible personal property exchanged by the purchaser as part of a taxable sale is excluded from the taxable purchase price. The fair market value of the tangible personal property exchanged by the purchaser is excluded from the taxable purchase price, if either:
+L268:   * such exchanged property is to be sold thereafter in the usual course of the retailer's business; or
+L269:   * such exchanged property is a vehicle and is exchanged for another vehicle and both vehicles are subject to licensing, registration, or certification under the laws of this state, including, but not limited to, vehicles operating upon public highways, off-highway recreation vehicles, watercraft, and aircraft.
+L270: If the purchaser transfers intangible property or performs services in exchange for tangible personal property, the fair market value of the intangible property or service is not excluded from the purchase price.
+L271: ### Associated service charges
+L272: Service charges associated with the sale of tangible personal property, such as charges for installation or delivery, are generally included in the taxable purchase price, regardless of whether the service is performed by the seller or a third party, unless two conditions are met. To be excluded from the taxpayer purchase price, associated service charges must be both separable from the sale of the property and separately stated from the price of the property sold on the invoice or receipt.
+L273: An associated service charge is separable from the sale of the property if the service is performed after the taxable property is offered for sale and the purchaser has the option not to purchase the associated service. For example, if delivery is optional and the purchaser may elect to pick up the property at the seller’s store, without paying the delivery charge, the delivery charge is separable.
+L274: An associated service charge is separately stated if it appears as a distinct line item on a written sales contract, retailer’s invoice, or other written document issued in connection with the sale, apart from the price of the property sold. However, the statement of a charge as a separate line item does not necessarily indicate that the charge is also separable.
+L275: A service charge that is overstated or intended to shift cost and avoid the proper taxation of the property sold is not excluded from the purchase price, even if the service charge is both separable and separately stated.
+L276: #### Maintenance agreements and warranties
+L277: The taxability of maintenance agreements and warranties sold along with tangible personal property is generally determined under the same rules as other associated service charges. If the charge for the maintenance agreement or warranty is both separately stated and separable, the charge is not subject to tax. Otherwise, the charge for the maintenance agreement or warranty is included in the taxable purchase price.
+L278: Please see Department publication Sales & Use Tax Topics: Leases for information about maintenance services included in lease contracts.
+L279: ### Additional resources
+L280: 
+L281: The following is a list of statutes, regulations, forms, and guidance pertaining to the calculation of tax on sales of tangible personal property. This list is not, and is not intended to be, an exhaustive list of authorities that govern the tax treatment of every situation. Individuals and businesses with specific questions should consult their tax advisors.
+L282: #### Statutes and regulations
+L283: 
+L284:   * § 39-26-102, C.R.S. Definitions.
+L285:   * § 39-26-104, C.R.S. Property and service taxed.
+L286:   * § 39-26-105, C.R.S. Vendor liable for tax.
+L287:   * § 39-26-106, C.R.S. Schedule of sales tax.
+L288:   * Rule 39-26-102(7)(a).
+L289:   * Rule 39-26-102(12).
+L290:   * Rule 39-26-104-3. Exchanged Tangible Personal Property.
+L291:   * Rule 39-26-105-4.
+L292:   * Special Rule 11. Coupons.
+L293:   * Special Rule 18. Transportation Charges.
+L294: #### Forms and guidance
+L295: 
+L296:   * 【20†Tax.Colorado.gov/sales-use-tax】
+L297:   * 【52†Tax.Colorado.gov/sales-use-tax-forms】
+L298:   * 【50†Colorado Sales/Use Tax Rates (DR 1002)】
+L299: 
+L300: ## Part 4: Retailers Who Must Collect Tax
+L301: ## Part 4: Retailers Who Must Collect Tax
+L302: A retailer is required to obtain a sales tax license and collect sales tax on any retail sale of tangible personal property or taxable service made in Colorado if the retailer is “doing business in Colorado,” as defined below. Please see Part 1 of this publication for guidance in determining whether a sale is made in Colorado.
+L303: Sales tax licensing and collection requirements apply not only to for-profit businesses, but also to charitable organizations and state and local governmental entities that make retail sales of tangible personal property or taxable services.
+L304: A retailer who makes sales only through a marketplace may be exempt from sales tax licensing, collection, and filing requirements if the marketplace facilitator collects all applicable state and state-administered local sales taxes on the retailer’s behalf. For additional information about marketplaces, please see Department publication Sales & Use Tax Topics: Marketplaces, available online at 【40†Tax.Colorado.gov/sales-use-tax-guidance-publications】.
+L305: Any retailer that is subject to licensing and collection requirements is liable and responsible for the applicable sales tax, whether or not the retailer actually collected such tax at the time of the sale.
+L306: ### Doing business in Colorado
+L307: In general, a retailer is doing business in Colorado if the retailer sells, leases, or delivers tangible personal property or taxable services in Colorado or engages in any activity in Colorado in connection with the selling, leasing, or delivering of tangible personal property or taxable services for use, storage, distribution, or consumption in Colorado.
+L308: Whether a retailer is deemed to be doing business in Colorado depends in part on whether the retailer maintains a physical location in Colorado and, if not, on the aggregate total of retail sales the retailer makes into Colorado in the current and previous calendar years.
+L309: #### Retailers with physical locations in Colorado
+L310: 
+L311: A retailer is doing business in Colorado and subject to all sales tax licensing and collection requirements if the retailer maintains any place of business in Colorado directly, indirectly, or by a subsidiary. Such a place of business may include an office, distribution facility, salesroom, warehouse, storage place, or home office of a Colorado resident employee.
+L312: A retailer who maintains a place of business in Colorado is subject to all Colorado sales tax licensing and collection requirements for as long as the retailer maintains that place of business. If a retailer ceases to maintain any place of business in Colorado, the retailer may no longer be doing business in Colorado, depending on its other activities within Colorado, as described below.
+L313: A retailer that makes sales or takes orders at special events located in Colorado is deemed to maintain a place of business in Colorado at the location of the special event for the duration of the special event.
+L314: #### Retailers with no physical location in Colorado
+L315: 
+L316: A retailer may be doing business in Colorado even if that retailer maintains no physical location in the state, but not if the retailer meets the small retailer exception described below. A retailer is doing business in Colorado if the retailer solicits business and receives orders from Colorado residents by any means whatsoever. Solicitation may be done by:
+L317:   1. direct representatives, indirect representatives, or manufacturers' agents;
+L318:   2. distribution of catalogues or other advertising;
+L319:   3. use of any communication media; or
+L320:   4. use of the newspaper, radio, or television advertising media.
+L321: #### Small retailer exception
+L322: Any retailer who does not maintain a physical location in Colorado is exempted from state sales tax licensing and collection requirements if the retail sales of tangible personal property, commodities, and/or services made annually by the retailer into Colorado in both the current and previous calendar years are less than $100,000. All retail sales are considered for the purpose of the $100,000 threshold, regardless of whether those sales would be subject to Colorado tax.
+L323: Please see Part 1 of this publication for rules for determining the location of a sale.
+L324: If the retailer’s retail sales in Colorado in the previous year were less than $100,000, then the retailer must begin collecting sales tax if its retail sales into Colorado during the current calendar year exceed $100,000. The retailer must apply for and obtain a sales tax license and begin collecting Colorado sales tax by the first day of the first month commencing at least 90 days after the retailer’s aggregate Colorado sales in the current year exceed $100,000.
+L325:  If a retailer fails to obtain a sales tax license and begin collecting sales tax within the prescribed period of time, the retailer is nonetheless liable for all applicable state and state-administered sales taxes for any subsequent sale made into Colorado.
+L326: If the retailer’s Colorado sales in the previous year exceed $100,000, the retailer is subject to Colorado sales tax licensing and collection requirements for the entire calendar year.
+L327: 
+L328: The following examples demonstrate the application of the small retailer exception for retailers who maintain no physical location in Colorado.
+L329: ##### Example #1
+L330: 
+L331: A retailer maintains no physical location in Colorado. During the previous calendar year, the retailer’s retail sales in Colorado exceeded $100,000. As a result, the retailer is doing business in Colorado and is required to obtain a Colorado sales tax license and collect sales tax on all sales made in Colorado during the entire current calendar year.
+L332: ##### Example #2
+L333:

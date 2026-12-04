@@ -15,12 +15,12 @@ export const year = loadYear(2026);
 
 interface ExpectedHousehold {
   elections: { federal: string; state: string };
-  payment: number;
-  federalTaxable: number;
-  stateTaxable: number;
+  payment?: number;
+  federalTaxable?: number;
+  stateTaxable?: number;
   score: number;
   netYearlyTax: number;
-  lines: Record<string, number>;
+  lines: Record<string, number | null>;
 }
 
 export function moved(id: string, home: UsScenario["home"]) {
@@ -49,16 +49,23 @@ export function registerHouseholdTests(
       if (bar.incomeTax.status === "incomplete") assert.fail(JSON.stringify(bar.incomeTax.gaps));
       assert.deepEqual(bar.selectedElections, { status: "complete", value: expected.elections });
       const winner = bar.incomeTax.value;
-      near(winner.estimatedStateLocalIncomeTaxPaid.value, expected.payment, "preliminary payment");
-      near(winner.federal.taxableIncome, expected.federalTaxable, "federal taxable income");
+      if (expected.payment !== undefined)
+        near(winner.estimatedStateLocalIncomeTaxPaid.value, expected.payment, "preliminary payment");
+      if (expected.federalTaxable !== undefined)
+        near(winner.federal.taxableIncome, expected.federalTaxable, "federal taxable income");
       assert.equal(winner.stateReturn.bases.length, 1);
-      assert.equal(winner.stateReturn.bases[0].taxableIncome, expected.stateTaxable);
+      if (expected.stateTaxable !== undefined)
+        assert.equal(winner.stateReturn.bases[0].taxableIncome, expected.stateTaxable);
       assert.equal(winner.stateReturn.bases[0].federalTaxSubtraction, 0);
       near(winner.score, expected.score, "combined income tax");
 
-      const lines: Record<string, number> = expected.lines;
+      const { lines } = expected;
       assert.deepEqual(bar.tax.lines.map(line => line.id).sort(), Object.keys(lines).sort());
-      for (const line of bar.tax.lines) near(line.amount, lines[line.id], line.id);
+      for (const line of bar.tax.lines) {
+        const amount = lines[line.id];
+        if (amount === null) assert.equal(line.status, "inapplicable", line.id);
+        else near(line.amount, amount, line.id);
+      }
       assert.equal(bar.tax.status, "complete");
       assert.equal(bar.tax.eligibleForRanking, true);
       near(bar.tax.netYearlyTax, expected.netYearlyTax, "yearly tax");

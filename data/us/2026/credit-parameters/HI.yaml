@@ -1,0 +1,44 @@
+hi-refundable-food-excise:
+  income-band-count:
+    status: available
+    value: 8
+    unit: count
+    evidence: &a1
+      sources:
+        - p4-w-hi-food
+      vintage: "2025"
+      basis: derived
+      estimated: true
+      derivation: Carry final2025 nonindexed food/excise credit bands and amounts
+        into2026 pending final2026 credit instructions; no change identified.
+        Explicit prior-year continuity estimate, not published2026 parameters.
+  presence-months-over:
+    status: available
+    value: 9
+    unit: months
+    evidence: *a1
+  birth-year-age:
+    status: available
+    value: 0
+    unit: years
+    evidence: *a1
+hi-low-income-renter-credit:
+  presence-months-over:
+    status: available
+    value: 9
+    unit: months
+    evidence: &a2
+      sources:
+        - p4-w-hi-2025
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Nonindexed renter credit50/qualifiedexemption andAGI<30000 carried
+        into2026. Assume ordinary taxable rental/no owner partial exemption,
+        >9monthpresence, no outside dependents or public subsidy. Special owner
+        exemptions are embedded in ACS proxy or assumed absent.
+  extra-exemption-age-from:
+    status: available
+    value: 65
+    unit: years
+    evidence: *a2

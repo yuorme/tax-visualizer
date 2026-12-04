@@ -365,3 +365,58 @@ test("US 2026: Wyoming State Auditor verifies zero wage income tax", () => {
   for (const status of statuses) assert.ok(schedule.filingStatuses.includes(status as "single"));
   assert.equal(pilotAmount(schedule.params.amount), westReferences.WY.topWageRatePercent);
 });
+
+test("US 2026: Colorado Blue Book current-law rate and worked calculation", () => {
+  const [schedule] = pilotPrograms(pilotColumn("CO").incomeTax.schedule);
+  assert.equal(schedule.id, "co-flat-income-tax");
+  for (const status of statuses) assert.ok(schedule.filingStatuses.includes(status as "single"));
+  const reference = westReferences.CO;
+  const rate = pilotAmount(schedule.params.rate);
+  assert.ok(Math.abs(rate * 100 - reference.topWageRatePercent) < 1e-12);
+  const { source, taxableIncome, tax } = reference.workedCases[0];
+  assert.ok(schedule.evidence.sources.includes(source));
+  assert.ok(typeof taxableIncome === "number");
+  assert.equal(Math.round(taxableIncome * rate), tax);
+});
+
+for (const [code, starts] of [
+  ["HI", [325000, 487500, 650000]],
+  ["NM", [210000, 315000, 315000]],
+] as const) {
+  test(`US 2026: ${code} published highest wage bracket for each filing status`, () => {
+    const schedules = pilotPrograms(pilotColumn(code).incomeTax.schedule);
+    const reference = westReferences[code];
+    for (const [index, status] of statuses.entries()) {
+      const schedule = schedules.find(p => p.id === `${code.toLowerCase()}-schedule-${status}`);
+      assert.ok(schedule && Array.isArray(schedule.params.brackets));
+      assert.ok(reference.topRateSources.some(source => schedule.evidence.sources.includes(source)));
+      const top = pilotFields(schedule.params.brackets.at(-1));
+      assert.equal(pilotAmount(top.from), starts[index]);
+      assert.ok(Math.abs(pilotAmount(top.rate) * 100 - reference.topWageRatePercent) < 1e-12, status);
+    }
+  });
+}
+
+test("US 2026: Hawaii N-11 mandatory joint table reproduces the published Brown example", () => {
+  const table = pilotPrograms(pilotColumn("HI").incomeTax.schedule).find(p => p.id === "hi-published-tax-table");
+  assert.ok(table && Array.isArray(table.params.rows));
+  const { taxableIncome, tax } = westReferences.HI.workedCases[0];
+  assert.ok(typeof taxableIncome === "number");
+  const row = table.params.rows
+    .map(pilotFields)
+    .find(
+      fields => pilotAmount(fields.from) <= taxableIncome && taxableIncome < pilotAmount(fields["through-exclusive"]),
+    );
+  assert.ok(row);
+  assert.equal(pilotAmount(row["married-filing-jointly"]), tax);
+});
+
+test("US 2026: Washington DOR verifies zero wage income tax", () => {
+  const [schedule] = pilotPrograms(pilotColumn("WA").incomeTax.schedule);
+  assert.equal(schedule.id, "wa-wage-tax-zero");
+  assert.equal(schedule.program, "verified-zero");
+  assert.equal(schedule.evidence.estimated, false);
+  for (const status of statuses) assert.ok(schedule.filingStatuses.includes(status as "single"));
+  assert.ok(westReferences.WA.topRateSources.some(source => schedule.evidence.sources.includes(source)));
+  assert.equal(pilotAmount(schedule.params.amount), westReferences.WA.topWageRatePercent);
+});

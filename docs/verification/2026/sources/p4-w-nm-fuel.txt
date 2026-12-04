@@ -1,0 +1,353 @@
+Title: Gasoline Tax
+URL: https://www.tax.newmexico.gov/businesses/2020/10/23/gasoline-tax/
+Fetched: 2026-12-02
+SHA-256 of the original: 99f41573451304755ba7d0fe745edf8d0616f43be224517529d9618032b1219a
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Translation Disclaimer
+NM Taxation & Revenue Department
+MVD New Mexico
+
+[image: Instagram Logo] [image: LinkedIn Logo] [image: X Logo] [image: Youtube Logo] [image: facebook logo] [image: NAME Logo]
+
+- Home
+- Forms & Publications
+- Tax Resources
+- News & Alerts
+- Contact Us
+- About Us
+
+Search
+Close
+
+- Businesses
+
+- Businesses
+- Online Services
+- Online Account Management
+- Who must register a business?
+- NAICS Codes
+- Business Types
+- Close My Business
+- Business Preference Certification
+- Commercial Vehicle Services
+- Commercial Vehicle Services online
+- E-Filing and E-Pay Mandates
+- Forms & Publications
+- How to Make a Payment
+- Independent Contractors vs Employees
+- Information for Non-Profits
+- Request an Extension
+- Unclaimed Property
+
+- Gross Receipts Tax
+
+- Overview
+- Who Must File?
+- Determining Nexus?
+- Gross Receipts Location Code and Tax Rate Map
+- Tax Tables
+- GIS Data Files and Tools
+- Non-Taxable Transaction Certificates (NTTC)
+- Special Events and Vendors
+
+- Other Business Taxes
+
+- Overview
+- Cannabis Excise Tax
+- Compensating Tax
+- Corporate Income & Franchise Tax
+
+- Overview
+- Filing Requirements
+- Determining Nexus
+- Register / Close a Corporation
+
+- Health Care Delivery and Access Assessment
+- Insurance Premium Tax and Self-Insured Group Tax
+- Oil, Natural Gas, and Mineral Extraction Taxes
+- Pass-Through Entity
+- Withholding Tax and Workers Compensation
+
+- Resources & Information
+
+- Audit
+- Request a Managed Audit
+- New Business Workshops
+- Statutes with Regulations
+- Tax Resources
+- Taxpayer Advocate
+
+- Property Tax
+
+- Overview
+- Appraisal Bureau
+
+- About the Bureau
+- Resources for County Assessors
+- County Evaluations
+- Sales Ratio Study
+- Useful Links
+
+- Delinquent Property Tax
+
+- Delinquent Property Tax Auctions
+- Active Property Tax Installments By County
+
+- State Assessed Properties
+
+- Overview
+- Filing Requirement
+- State Assessed E-File Portal
+- State Assessed Property Valuation Appeal Process
+- Additional Information & Resources
+- Contact Us
+
+- Geographic Information System
+
+- Geographic Information System (GIS)
+- Maps
+- GIS Data Files and Tools
+- New Mexico Property Tax Districts
+
+- County Officials
+- Oil & Gas Outreach
+
+- Online Services
+
+- Individuals
+- Online Services Overview
+- Where Is My Refund?
+- Manage My Account
+- Filing Your Tax Return Online
+- Make A Payment
+- MVD
+- Taxpayer Advocate
+- Personal Income Tax Forms
+- What’s New on TAP?
+
+- File Your Taxes
+
+- How to Make Payment
+- Filing Assistance
+- Correcting a return
+- Credits & Rebates
+- Extension of Time to File
+- Estimated Payments
+
+- Personal Income Tax Information
+
+- Overview
+- New Mexico Child Tax Credit
+- New Mexico Angel Investment Credit
+- Social Security Income Tax Exemption
+- Refunds
+- Refund Intercepts
+- Managed Audits
+- Collections
+- Taxpayer Rights & Remedies
+- Independent Contractors vs Employees
+- Estate, Trust, and Fiduciary Income Tax
+- Property Tax
+
+- Unclaimed Property
+
+- What is Unclaimed Property?
+- Search Unclaimed Property
+- Locators
+- File a Claim
+- Holders
+
+- Overview
+- Effective Reporting
+- Holder Due Diligence
+- When to File an Extension
+- Reporting Methods & Requirements
+- Unclaimed Property Holder Compliance
+
+- Learn About Unclaimed Property
+
+- Overview
+- How Property Becomes Abandoned
+- How to Prevent Unclaimed Property
+- Who Must Report Unclaimed Property
+
+- Online Services
+
+- Tax Professionals
+- Online Services Overview
+- Make a Payment
+- File a Return
+- View Your Client’s Filing History
+
+- E-filing Mandates
+
+- Overview
+- Gross Receipts Tax
+- Personal Income Tax
+- Request a Managed Audit
+- Software Developers
+
+- Taxpayer Representative
+
+- Tax Practitioner Liaison
+- Protest Office
+- Tax Authorization Procedure
+- Taxpayer Rights & Responsibilities
+- Payment Plans
+
+- Tax Updates
+
+- NM Taxation & Revenue Department Notification Service
+- Public Regulation Hearings
+
+- Tax Credits
+
+- Tax Credits Overview & Forms
+- Film Production Tax Credit
+
+- Governments
+
+- Overview
+- Local Government Liaison
+- Monthly Local Government Distribution Reports (RP-500)
+- Monthly Local Government Distribution Reports (CAN Distribution Detail by location)
+- Motor Vehicle Taxes & Fees
+- Request for Tax Reports
+- Gross Receipts Location Code and Tax Rate Map
+- Property Tax Districts Map
+
+- Types of Taxes
+
+- Compensating Tax
+- Gross Receipts Tax
+- Governmental Gross Receipts Tax
+- Non-Taxable Transaction Certificates
+- Wage Withholding Tax
+- LEDA GRT/CMP
+- Local Option Taxes
+
+- Tribal Governments
+
+- Overview
+- Cigarette Tax Credit Stamp Listing
+- Tribal Cooperative Agreements
+- Information Sharing Agreements
+- Tax Sharing Agreements
+- Reports
+
+- Municipal & County Governments
+
+- Overview
+- Forming Tax Increment Districts
+- Municipal Annexations
+- Enactment Rate Tables
+- Municipal Incorporations
+- Property Tax Rebate for Personal Income Tax
+
+- Economic & Statistical Information
+
+- Overview
+- Gross Receipts Taxes
+
+- Overview
+- Monthly Local Government Distribution Reports (RP-500)
+- Monthly RP-80 Reports: Gross Receipts by Geographic Area and NAICS Code
+- Quarterly RP-80 Reports: Gross Receipts by Geographic Area and NAICS Code
+- Fiscal Year RP-80 Reports: Gross Receipts by Geographic Area and NAICS code
+
+- Monthly Local Government Distribution Reports (CAN Distribution Detail by location)
+- Combined Fuel Tax Distribution Reports (CFT)
+- Corporate Income Tax Reports
+- Property Tax Reports
+- Oil Natural Gas & Mineral Extraction Taxes
+- Motor Vehicle Taxes & Fees
+- Other Reports
+
+- Overview
+- Monthly Alcohol Beverage Excise Tax Report
+- Monthly Cigarette Stamps Distribution Report
+- Monthly Business Tax – Historical Combined Reporting System (CRS) Distribution Matrix
+
+- Statutes & Department Directives
+
+- Overview
+- Agreements
+
+- Overview
+- U.S Government Agreement – Type 15 NTTC
+- Tribal Cooperative Agreements
+- Information Sharing Agreements
+
+- Proposed Regulations & Hearing Notices
+- Rulings
+- Statutes with Regulations
+- Decisions & Orders
+
+- All NM Taxes
+
+- Compliance
+- Other / All NM Taxes
+- Penalty Interest Rates
+- Protest Office
+- Legislative Session Summary Bulletins
+- Current Historic Tax Rates Overview
+- Current & Historic Enactment Date Tables
+- Inspection of Public Records
+
+- Businesses
+- All NM Taxes
+- Gasoline Tax
+
+# Gasoline Tax
+
+The gasoline tax is an excise tax imposed on distributors of gasoline for the privilege of receiving gasoline in New Mexico.
+
+The gasoline tax rate is $0.17 per gallon and is reported monthly by the 25th day of the month following the month in which gasoline is received. Some deductions are allowed for this tax. The gasoline tax is reported on form RPD-41306,Combined Fuel Tax Report (page 1), (page 2), Schedules A,B, C, and instructions. Electronic filing is required for Gasoline Tax beginning December 1, 2010.
+
+The revenues from the gasoline tax are distributed as follows:
+
+- State aviation fund – .26%
+- Motorboat fuel tax fund – .13%
+- Counties and municipalities – 10.38%
+- County government road fund – 5.76%
+- Road funds of municipalities – 5.76%
+- Municipal arterial program – 1.44%
+- General fund $33,333 per month
+- Qualified Tribes 40% of the net receipts attributable to the gasoline tax paid to the Department on 2,500,000 gallons of gasoline each month
+- State road fund – Residual
+
+### Links
+
+Manage combined fuel tax reports online
+File a report online
+Forms and Publications
+Statutory Reference: Look for Chapter 7, Article 13 NMSA 1978 in the New Mexico State Statutes.
+
+### Motor Fuel Tax Forms and Documents
+
+back to list
+
+
+
+## Online Services
+
+Find an Online Service to Serve Your Needs
+
+Visit Our Online Services Page
+
+[image: new mexico taxation and revenue department logo]
+1200 South St. Francis Drive
+Santa Fe, NM 87504
+
+1-866-285-2996
+
+- Home
+- Privacy & Security
+- Accessibility
+- About Us
+- Site Map
+- Contact Information
+
+Powered by Real Time Solutions – Website Design & Document Management

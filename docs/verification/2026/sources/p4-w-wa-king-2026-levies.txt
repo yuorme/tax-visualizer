@@ -1,0 +1,148 @@
+Title: 2026 Property Taxes
+URL: https://cdn.kingcounty.gov/en/dept/assessor/buildings-and-property/property-taxes/property-tax-overview/2026-taxes
+Fetched: 2026-12-02
+SHA-256 of the original: 1c5dbc5ec36532302610fe3a5bc871f88b5f616f62d0aadf298e9c9e441e3cf7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# 2026 Property Taxes
+
+Learn more about paying your current-year taxes. Find valuable resources and see where your money goes.
+
+## Where do my property tax dollars go?
+
+We collect taxes for the state, the county, cities, and taxing districts like schools. Then we distribute the revenue back to them. Taxes also fund voter-approved measures for veterans, seniors, fire protection, and parks. For the most part these voter-approved measures, and not increasing property values, are responsible for increases in property taxes.
+
+King County gets about 20% of your property taxes to fund services like roads, criminal justice, and public health.
+
+Here's how it breaks down:
+
+[image: 2026 Property Taxes]
+
+## 2026 PROPERTY TAX HIGHLIGHTS
+
+Overall property taxes for the 2026 tax year are $8.4 billion, an increase of approximately $770 million or 10% from the previous year of $7.7 billion. Total County property value increased by approximately 5.4%, from $873 billion in 2025 to $920 billion in 2026.
+
+Listed below are other contributing factors to the above statistics.
+
+Lid lifts and Special Levies Passed for the 2026 tax year:
+
+Voters in these Cities approved the following property tax measures.
+
+- Bothell: 10 yr Renewal of Safe Streets and Sidewalks Lid Lift (Sr) Temp ($1.65/$1,000)
+- Mercer Island: GO Bond: Construct new Facility ($103,160,000 - 25 years)
+- Seattle: 10 yr SR Lid I-122 Election Vouchers ($0.01500/$1,000)
+- Seattle: 6yr Renewal lift for Families, Education, Pre-School, etc. ($0.72/$1,000)
+
+Voters in these Fire Districts approved the following property tax measures.
+
+- FD 04 – Shoreline: New Shoreline Regional Fire Authority $0.70/$1,000
+- FD 16 – Northshore: New Shoreline Regional Fire Authority $0.70/$1,000
+- FD 40 - Spring Glen: Annexation into FD 63
+- FD 63 - Renton Regional: Approving Annexation of FD 40 into FD 63
+- FD 50 – Skykomish: Lid lift to $1.50 ($1.50/$1,000)
+
+Voters in these School Districts approved the following property tax measures.
+
+- SD 001: Replacement Capital Levy ($300,000,000 - $0.93/$1,000)
+- SD 001: Replacement Education and Operations Levy ($250,000,000 - $0.78/$1,000)
+- SD 412: 1 yr Supplemental Educational Programs and Operations ($7,250,000 - $0.34/$1,000)
+- SD 408: Technology Capital Projects Levy - 6-years ($17,144,318 - $0.77/$1,000)
+
+Voters in these Misc. Districts approved the following property tax measures.
+
+- EMS: Renewal for 6 years (rate not to exceed $0.25) – ($0.25/$1,000)
+- Hospital District #1: Permanent lid lift to $0.75/$1,000 - Health Care Services ($0.75/$1,000)
+- Hospital District#2: Permanent lid lift to $0.50/$1,000 - Health Care Services ($0.50/$1,000)
+- Northshore Park & Rec: 6 yr Replacement Levy for repair, maintenance and operation 0.60/1,000 ($0.05/$1,000)
+- King County: 7-year AFIS Sr lid lift (not to exceed $.0275/$1,000)
+- King County: 6-year Parks, Recreation, Trails, and Open Space Lid ($0.23290/$1,000)
+
+### Important dates
+
+- April 30: First half of property taxes due (If taxes are less than $50, full payment is due.)
+Pay your property taxes
+- April 30: Personal property listing forms due
+- May 1: monthly late charges accrue
+- July 1: Appeals to the County Board of Equalization due
+- September 1: Applications for limited-income deferrals due
+- October 31: Second half of property taxes due
+Pay your property taxes
+
+Full 2026 Property Tax Calendar (.PDF, External link)
+
+[image: Assessor eReal Property Search]
+
+eReal Property Search
+
+View valuations, property characteristics, levy rates, and sale history
+
+Contact us
+
+General Info: 206-296-7300
+TTY: 1-800-833-6388
+Senior Exemptions: 206-296-3920
+Email: assessor.info@kingcounty.gov
+
+[image: King County Tax Advisor]
+
+King County Tax Advisor
+
+Provide advice and assistance on property tax related matters including appeals
+
+Contact us
+
+Telephone: 206-477-1060
+Toll Free: 1-800-325-6165 ext. 7-1060
+TTY Relay: 711
+Fax: 206-296-0948
+Email: taxadvisor@kingcounty.gov
+
+[image: Pay your property taxes]
+
+Pay your property taxes
+
+First half of 2025 property taxes are due
+April 30th
+Sign up for TEXT or EMAIL Reminders
+
+Contact us
+
+Property Tax Hotline: 206-263-2890
+Foreclosure: 206-263-2649
+Email: PropertyTax.CustomerService
+@kingcounty.gov
+201 S. Jackson St., Second Floor
+Seattle, WA 98104
+
+### Are you a senior or do you have a disability?
+
+You may be eligible for King County's tax relief programs. Learn more and apply.
+
+### 2025 commercial area reports
+
+Commercial - Central
+
+Commercial - Multifamily
+
+Commercial - North
+
+Commercial - South
+
+Commercial - Specialty
+
+Commercial - Notice mailing date
+
+### 2025 residential area reports
+
+Residential - Northeast
+
+Residential - Northwest
+
+Residential - Southeast
+
+Residential - Southwest
+
+Residential - West-Central
+
+Residential - Notice mailing date

@@ -1,0 +1,88 @@
+Title: The 2026 Mason County Levy Book is available at https://www.masoncountywa.gov/forms/assessor/2026-levy-book.pdf
+URL: https://cms2.revize.com/revize/masonwa/Documents/Departments/Assessor/Levies/2026-levy-report.pdf?t=202602091407570
+Fetched: 2026-12-02
+SHA-256 of the original: 3325f34b6889adf1ea6b5e709799377dc425a30dd254713022c30f3202a8c0a8
+Publication date modified: 2026-02-09
+PDF pages: 1-3 of 6
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+Chart transcription: page 2, visually checked against the rendered original PDF.
+2026 state levy Part 1: 1.5067096 USD per 1000 assessed value.
+2026 state levy Part 2: 0.8119179 USD per 1000 assessed value.
+================================================================================
+
+--- PDF page 1 of 6 ---
+
+The 2026 Mason County Levy Book is available at https://www.masoncountywa.gov/forms/assessor/2026-levy-book.pdf
+Patti McLean
+Mason County
+Assessor
+411 N 5Th
+St PO Box J
+Shelton WA 98584
+Ciara Stiles
+Chief Deputy
+Phone (360) 427-9670
+Fax (360) 427-7792
+2026 Levy Report
+In addition to the assessment function of the assessor’s office, it is also our responsibility to calculate
+and certify the levy rates for most taxing districts, assuring that the limits to the levy rates are not
+exceeded.
+o Levy rates are expressed in terms of dollars and cents per $1,000 of assessed valuation.
+o Tax Code Areas (TCA) are geographical areas made up of a unique combination of one or more
+taxing districts.
+2026 Levy Rates
+The average levy rate of improved tax code areas increased, from $7.56 to $7.59 per $1,000 of assessed
+valuation. Increases in tax code area levy rates were primarily impacted by decreases in assessed
+valuation during the 2025 assessment.
+Note: Individual property taxes may vary, based on property assessed valuations and consolidated levy
+rates.
+2026 Voter-Approved MeasuresTaxing District Type Purpose # of Years Levy Amount
+Fire District #12 Expense Lid Lift N/A 1.50$
+Fire District #16 Expense Lid Lift N/A 1.30$
+Fire District #18 Expense Lid Lift N/A 0.89$
+Hood Canal School District # 404 Capital Project New 6-Years 19,089,605$
+North Mason School District # 403 Enrichment failed
+
+--- PDF page 2 of 6 ---
+
+The 2026 Mason County Levy Book is available at https://www.masoncountywa.gov/forms/assessor/2026-levy-book.pdf
+State School Levy
+During the 2017 legislative session, EHB 2242 was passed temporarily changing the state levy from a budget-based tax to a rate-based tax, and
+created a second levy, State Levy Part 2. In a rate-based tax, the rate each property owner must pay is established by the legislature.
+For property taxes collected in 2022, the State Levy reverts back to a budget-based tax, however, the State Levy Part 2 does not go away. In a
+budget-based tax, the rate is established by the district’s levy request (budget), subject to several limitations (see example below).
+District’s Levy Request (budget) / Assessed Valuation X 1,000 = Levy Rate
+o The state school levy rate decreased from $2.39 to $2.32 per $1,000 of assessed valuation.
+o For collection year 2026, the aggregate rate limit is $3.60 per $1,000 of assessed valuation.
+o For collection year 2026, Part 1 and Part 2 of the State Levy are subject to the levy growth limit in accordance with RCW 84.55.
+
+--- PDF page 3 of 6 ---
+
+The 2026 Mason County Levy Book is available at https://www.masoncountywa.gov/forms/assessor/2026-levy-book.pdf
+Local School Levy (Enrichment Levy)
+(Formerly known as maintenance and operation levy)
+During the 2021 legislative session, ESHB 1476 was passed increasing the per-pupil limit to the greater of the 2019/2020 or 2020/2021 school
+year average annual full-time equivalent student enrolled in the district (total amount determined by the Office of Superintendent of Public
+Instruction and adjusted for inflation). Local school enrichment levies are limited to the lesser of:
+o $2.50 per $1,000 of assessed valuation (ESSB 5313).
+o A per-pupil limit set forth by the Office of Superintendent of Public Instruction (OSPI).
+o The school district’s certified levy request (voter-approved amount).
+*Joint District
+“Total Excess Value” + “½ TAV” (Timber Assessed Value) = Enrichment Levy Tax Base
+“2026 Max Levy” / Enrichment Levy Tax Base X 1,000 = Levy Rate# School District Total Excess Value 1/2 TAV
+Voter
+Approved
+(Ballot)
+Rollback 2.50 Rate Per Pupil Certified Levy
+Request 2026 Max Levy 2026 Limit
+42 Southside 470,579,467 982,969 742,968.00$ -$ 1,178,906.09$ 1,186,044 752,662.65$ 752,662.65$ Certified Levy Request
+54 Grapeview 1,547,694,445 3,727,599 990,095.00$ -$ 3,878,555.11$ 1,117,487 990,095.00$ 990,095.00$ Certified Levy Request
+65 McCleary* 538,734,082 6,985,648 1,280,000.00$ -$ 1,364,299.33$ 1,681,835 1,280,544.76$ 1,280,544.76$ Certified Levy Request
+68/137 Elma* 1,580,144,176 46,306,354 3,150,500.00$ -$ 4,066,126.33$ 5,748,389 3,150,500.00$ 3,150,500.00$ Certified Levy Request
+309 Shelton 3,617,894,835 28,417,928 8,200,000.00$ -$ 9,115,781.91$ 14,514,093 8,201,026.56$ 8,201,026.56$ Certified Levy Request
+311 Mary M. Knight* 292,901,422 51,511,295 818,200.00$ -$ 861,031.79$ 2,881,315 818,200.00$ 818,200.00$ Certified Levy Request
+402 Pioneer 2,877,955,754 8,521,593 2,972,758.00$ -$ 7,216,193.37$ 4,004,791 2,991,195.54$ 2,991,195.54$ Certified Levy Request
+403 North Mason* 4,391,735,137 22,076,738 -$ -$ 11,034,529.69$ 8,572,240 -$ -$
+404 Hood Canal 2,206,065,414 76,652,069 1,775,000.00$ -$ 5,706,793.71$ 1,790,429 1,777,057.08$ 1,777,057.08$ Certified Levy Request
+Local School Districts Enrichment Levy Figures - 2026 Max Levy Limit
+Limitations

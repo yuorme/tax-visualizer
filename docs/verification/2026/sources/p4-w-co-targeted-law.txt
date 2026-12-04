@@ -1,0 +1,726 @@
+Title: Title 39 - Taxation - Colorado Revised Statutes 2026
+URL: https://olls.info/crs/crs2026-title-39.htm
+Fetched: 2026-12-02
+SHA-256 of the original: 50036ea3c7581c7455e59eedede23cca5fe67eb4f7b8694528d6d646a2de8166
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Selection: 2026 targeted individual credit statutes; operative sections39-31-104.5,39-22-544,538,541 and adjacent text.
+
+39-31-104.5. Tax credit for assistance for individuals with a disability - tax preference performance statement - legislative declaration - definitions.
+
+(1) (a) The general assembly finds and declares that in accordance with section 39-21-304, the tax expenditure created in this section is intended to reduce net taxes paid by certain individuals. Specifically, the tax expenditure is intended to provide assistance through an income tax credit for individuals with a disability who do not have income above a certain threshold amount.
+
+(b) The general assembly and the state auditor shall measure the effectiveness of the tax expenditure in achieving the purpose specified in subsection (1)(a) of this section based on the number of taxpayers who have claimed the credit and the total amount of credits claimed.
+
+(2) As used in this section, unless the context otherwise requires:
+
+(a) "Credit" means the credit against income tax that is created in this section.
+
+(b) "Inflation" means the annual percentage change in the United States department of labor, bureau of labor statistics, consumer price index for Denver-Aurora-Lakewood for all items and all urban consumers, or its successor index.
+
+(c) (I) "Qualified individual" means a resident individual who has a disability during the entire income tax year to a degree sufficient to qualify for the payment to the individual of full benefits from any bona fide public or private plan or source based solely upon such disability.
+
+(II) An individual has a disability for purposes of subsection (2)(c)(I) of this section if the individual is unable to engage in any substantial gainful activity by reason of any medically determinable physical or mental impairment that can be expected to result in death or that has lasted for a continuous period of not less than twelve months.
+
+(3) For income tax years commencing on or after January 1, 2025, a qualified individual is allowed a credit against the tax imposed by article 22 of this title 39 in an amount set forth in subsection (4) of this section.
+
+(4) (a) The credit may be claimed in an amount equal to:
+
+(I) One thousand two hundred dollars for:
+
+(A) A qualified individual filing a single return who has a federal adjusted gross income less than or equal to ten thousand dollars;
+
+(B) Two qualified individuals filing a joint return with a federal adjusted gross income less than or equal to sixteen thousand dollars; or
+
+(C) A qualified individual and a nonqualified individual filing a joint return with a federal adjusted gross income less than or equal to sixteen thousand dollars;
+
+(II) One thousand dollars for:
+
+(A) A qualified individual filing a single return who has a federal adjusted gross income greater than ten thousand dollars but less than or equal to twelve thousand five hundred dollars;
+
+(B) Two qualified individuals filing a joint return with a federal adjusted gross income greater than sixteen thousand dollars but less than or equal to twenty thousand dollars; or
+
+(C) A qualified individual and a nonqualified individual filing a joint return with a federal adjusted gross income greater than sixteen thousand dollars but less than or equal to twenty thousand dollars;
+
+(III) Eight hundred dollars for:
+
+(A) A qualified individual filing a single return who has a federal adjusted gross income greater than twelve thousand five hundred dollars but less than or equal to fifteen thousand dollars;
+
+(B) Two qualified individuals filing a joint return with a federal adjusted gross income greater than twenty thousand dollars but less than or equal to twenty-four thousand dollars; or
+
+(C) A qualified individual and a nonqualified individual filing a joint return with a federal adjusted gross income greater than twenty thousand dollars but less than or equal to twenty-four thousand dollars;
+
+(IV) Six hundred dollars for:
+
+(A) A qualified individual filing a single return who has a federal adjusted gross income greater than fifteen thousand dollars but less than or equal to seventeen thousand five hundred dollars;
+
+(B) Two qualified individuals filing a joint return with a federal adjusted gross income greater than twenty-four thousand dollars but less than or equal to twenty-eight thousand dollars; or
+
+(C) A qualified individual and a nonqualified individual filing a joint return with a federal adjusted gross income greater than twenty-four thousand dollars but less than or equal to twenty-eight thousand dollars; and
+
+(V) Four hundred dollars for:
+
+(A) A qualified individual filing a single return who has a federal adjusted gross income greater than seventeen thousand five hundred dollars but less than or equal to twenty thousand dollars;
+
+(B) Two qualified individuals filing a joint return with a federal adjusted gross income greater than twenty-eight thousand dollars but less than or equal to thirty-two thousand dollars; or
+
+(C) A qualified individual and a nonqualified individual filing a joint return with a federal adjusted gross income greater than twenty-eight thousand dollars but less than or equal to thirty-two thousand dollars.
+
+(b) (I) A qualified individual who files a single return and has a federal adjusted gross income greater than twenty thousand dollars is not allowed a credit under this section.
+
+(II) Two qualified individuals, or a qualified individual and a nonqualified individual, who file a joint return with a federal adjusted gross income greater than thirty-two thousand dollars are not allowed a credit under this section.
+
+(c) (I) The department of revenue shall annually adjust for inflation the credit amounts set forth in subsection (4)(a) of this section if cumulative inflation since the last adjustment, when applied to the current credit amounts, results in an increase of at least ten dollars when the adjusted credit amounts are rounded to the nearest ten dollars.
+
+(II) The department of revenue shall annually adjust for inflation the adjusted gross income amounts set forth in subsections (4)(a) and (4)(b) of this section if cumulative inflation since the last adjustment, when applied to the current adjusted gross income amounts, results in an increase of at least one hundred dollars when the adjusted gross income amounts, as adjusted, are rounded to the nearest one hundred dollars.
+
+(5) If the credit exceeds the income taxes due on the qualified individual's income, the amount of the credit not used to offset income taxes is not carried forward and must be refunded to the qualified individual.
+
+(6) A qualified individual who claims the credit cannot in the same tax year also claim the grant allowed pursuant to section 39-31-101.
+
+(7) The credit received pursuant to this section is not treated as income for purposes of determining the eligibility of any individual for old age pension benefits under article 2 of title 26.
+
+(8) Notwithstanding section 39-21-304 (4), the credit continues indefinitely.
+
+(9) The credit allowed by this section is administered in the same manner as other credits against the tax imposed by article 22 of this title 39.
+
+Source: L. 2024: Entire section added, (HB 24-1268), ch. 475, p. 3331, § 4, effective August 7.
+
+39-31-105. Executive director - rule-making - collection of erroneous payments - waiver.
+
+(1) The executive director of the department of revenue may promulgate rules necessary for the administration of this article 31. Such rules shall be promulgated in accordance with article 4 of title 24.
+
+(2) If the department of revenue incorrectly pays a grant under section 39-31-101 as a result of a departmental error, the executive director of the department may waive the reimbursement of the grant and any related interest or penalties that accrue.
+
+Source: L. 2004: Entire section added, p. 399, § 2, effective August 4. L. 2014: Entire section amended, (SB 14-014), ch. 249, p. 971, § 6, effective July 1. L. 2024: Entire section amended, (HB 24-1268), ch. 475, p. 3334, § 5, effective August 7.
+
+Cross references: For the legislative declaration in SB 14-014, see section 1 of chapter 249, Session Laws of Colorado 2014.
+
+Rural Technology Enterprise Zone Act
+
+ARTICLE 32
+
+Rural Technology Enterprise Zone Act
+
+39-32-101. Short title.
+
+39-32-102. Legislative declaration.
+
+39-32-103. Needs assessment and inventory - public hearing.
+
+39-32-104. Zones established.
+
+39-32-105. Credit against tax - investment in technology infrastructure.
+
+39-32-106. Report to the general assembly. (Repealed)
+
+39-32-107. Rules.
+
+39-32-101. Short title.
+
+This article shall be known and may be cited as the "Rural Technology Enterprise Zone Act".
+
+Source: L. 98: Entire article added, p. 695, § 1, effective May 18.
+
+39-32-102. Legislative declaration.
+
+(1) The general assembly hereby finds and declares that:
+
+(a) The ability of the people in all parts of this state to access the internet, also known as the information superhighway, is an important component in the ability of the state to remain competitive in the fields of business and education as well as the ability of government to provide services to these people both now and in the future; and
+
+(b) A disparity currently exists in the state between the ability of people living in urban areas and people living in rural areas to access the internet because of a lack of adequate technology, infrastructure, and advance telecommunications service in rural areas.
+
+(2) The general assembly further finds and declares that it is the policy of the state, in order to provide incentives for private businesses to invest in the infrastructure needed to improve the ability of the people living in rural areas to access the internet, to establish a program to provide a tax incentive to enterprises that provide such infrastructure in designated areas to be known as rural technology enterprise zones.
+
+Source: L. 98: Entire article added, p. 695, § 1, effective May 18.
+
+39-32-103. Needs assessment and inventory - public hearing.
+
+(1) In order to determine the extent to which the internet can be accessed in rural areas of the state, the public utilities commission shall conduct a technology infrastructure needs assessment and inventory in such areas to determine the status of internet access in rural areas. Such needs assessment and inventory shall specifically examine the following:
+
+(a) The need and ability to provide or improve internet access in rural areas in the state;
+
+(b) The existence and identification of any barriers that prevent or reduce internet access in rural areas; and
+
+(c) The types of technology infrastructure, including advanced and emerging technologies, that would improve internet access in rural areas.
+
+(2) After conducting the needs and assessment inventory pursuant to subsection (1) of this section, the public utilities commission shall conduct a public hearing on the designation of rural technology enterprise zones pursuant to section 39-32-104. The commission shall provide public notice of such hearing to residents living within any proposed rural technology enterprise zone and to any other interested parties the commission may identify. The commission shall consider any testimony or other evidence presented at such hearing in designating any rural technology enterprise zone pursuant to section 39-32-104.
+
+Source: L. 98: Entire article added, p. 696, § 1, effective May 18.
+
+39-32-104. Zones established.
+
+(1) Based upon the needs and assessment inventory and the evidence received during the public hearing conducted pursuant to section 39-32-103, the public utilities commission may designate rural areas in the state as rural technology enterprise zones. In designating such zones, the commission shall specify by rule, based upon the needs and assessment inventory and the evidence received at the public hearing, the specific technology infrastructure needs of each rural technology enterprise zone and the types of investments that will meet those needs. For each rural technology enterprise zone designated pursuant to this section, the commission shall further specify the following:
+
+(a) The boundaries of the rural technology enterprise zone;
+
+(b) The potential for increasing internet access within the rural technology enterprise zone;
+
+(c) The specific technology infrastructure required to provide adequate internet access within the zone and any unique needs or characteristics of the zone;
+
+(d) The specific investments in technology infrastructure that will qualify for income tax credits in the zone pursuant to section 39-32-105; and
+
+(e) Any other information the commission deems pertinent.
+
+Source: L. 98: Entire article added, p. 696, § 1, effective May 18.
+
+39-32-105. Credit against tax - investment in technology infrastructure.
+
+(1) There shall be allowed to any person as a credit against the tax imposed by article 22 of this title, for income tax years commencing on or after January 1, 1999, but prior to January 1, 2005, an amount equal to ten percent of the amount of the total investment made during such years in technology infrastructure required to provide internet access in rural technology enterprise zones. Such credit may be claimed only for specific capital investments in technology infrastructure that will qualify for income tax credits in such zone as specified by the public utilities commission pursuant to section 39-32-104 (1)(d). The credit claimed by a person pursuant to this section shall not exceed one hundred thousand dollars in any one tax year.
+
+(2) If the credit allowed under this section exceeds the income taxes otherwise due on the claimant's income, the amount of the credit not used as an offset against income taxes may be carried forward as a tax credit against subsequent years' income tax liability for a period not to exceed ten years and shall be applied first to the earliest years possible.
+
+Source: L. 98: Entire article added, p. 697, § 1, effective May 18.
+
+39-32-106. Report to the general assembly. (Repealed)
+
+Source: L. 98: Entire article added, p. 697, § 1, effective May 18. L. 2008: Entire section repealed, p. 1914, § 131, effective August 5.
+
+39-32-107. Rules.
+
+The public utilities commission shall promulgate rules necessary for the administration of sections 39-32-103 and 39-32-104. The department of revenue shall promulgate rules necessary for the administration of section 39-32-105. Rules promulgated pursuant to this section shall be promulgated in accordance with article 4 of title 24, C.R.S.
+
+Source: L. 98: Entire article added, p. 698, § 1, effective May 18. L. 2008: Entire section amended, p. 1914, § 132, effective August 5.
+
+Alternative Fuels Rebate
+
+ARTICLE 33
+
+Alternative Fuels Rebate
+
+39-33-101. Definitions. (Repealed)
+
+Source: L. 98: Entire article added, p. 1303, § 3, effective June 1. L. 2000: (4) amended, p. 1447, § 2, effective August 2. L. 2002: (2) repealed, p. 1067, § 4, effective August 7. L. 2009: Entire section amended, (HB 09-1331), ch. 416, p. 2303, § 5, effective June 4. L. 2011: Entire section repealed, (SB 11-163), ch. 13, p. 36, § 1, effective March 9.
+
+39-33-102. Rebate for motor vehicles using alternative fuels. (Repealed)
+
+Source: L. 98: Entire article added, p. 1304, § 3, effective June 1. L. 2000: IP(1) amended, p. 1447, § 3, effective August 2. L. 2009: IP(1) amended and (2) added, (HB 09-1331), ch. 416, p. 2306, § 6, effective June 4. L. 2011: Entire section repealed, (SB 11-163), ch. 13, p. 36, § 1, effective March 9.
+
+39-33-103. Amount of rebate for costs incurred prior to July 1, 2009 - repeal. (Repealed)
+
+Source: L. 98: Entire article added, p. 1304, effective June 1. L. 99: (2)(f) repealed, p. 984, § 11, effective May 28. L. 2000: (2)(a)(I) and (3) amended, p. 1447, § 4, effective August 2. L. 2002: (2)(b) amended, p. 1067, § 5, effective August 7. L. 2009: IP(1), (2)(a)(I), and (3) amended and (4) added, (HB 09-1331), ch. 416, p. 2306, § 7, effective June 4.
+
+Editor's note: Subsection (4) provided for the repeal of this section, effective July 1, 2010. (See L. 2009, p. 2306.)
+
+39-33-103.5. Amount of rebate for costs incurred prior to July 1, 2015 - repeal. (Repealed)
+
+Source: L. 2009: Entire section added, (HB 09-1331), ch. 416, p. 2307, § 8, effective June 4. L. 2011: Entire section repealed, (SB 11-163), ch. 13, p. 36, § 1, effective March 9.
+
+39-33-104. Rules. (Repealed)
+
+Source: L. 98: Entire article added, p. 1306, § 3, effective June 1. L. 2011: Entire section repealed, (SB 11-163), ch. 13, p. 36, § 1, effective March 9.
+
+39-33-105. Alternative fuels rebate fund - repeal. (Repealed)
+
+Source: L. 98: Entire article added, p. 1306, § 3, effective June 1. L. 2000: (1)(c) added, p. 1448, § 5, effective August 2. L. 2010: (3) added, (HB 10-1388), ch. 362, p. 1717, § 4, effective June 7. L. 2011: IP(1), (2), and (3) amended and (4) added, (SB 11-163), ch. 13, p. 36, § 2, effective March 9.
+
+Editor's note: Subsection (4) provided for the repeal of this section, effective July 1, 2012. (See L. 2011, p. 36.)
+
+39-33-106. Repeal of article. (Repealed)
+
+Source: L. 98: Entire article added, p. 1307, § 3, effective June 1. L. 2007: Entire section amended, p. 2050, § 99, effective June 1. L. 2009: Entire section amended, (HB 09-1331), ch. 416, p. 2309, § 9, effective June 4. L. 2011: Entire section repealed, (SB 11-163), ch. 13, p. 36, § 1, effective March 9.
+
+Taxation Commission
+
+ARTICLE 34
+
+Colorado Commission on Taxation
+
+39-34-101 to 39-34-105. (Repealed)
+
+Editor's note: (1) This article was added in 2000. For amendments to this article prior to its repeal in 2003, consult the Colorado statutory research explanatory note beginning on page vii in the front of this volume.
+
+(2) Section 39-34-105 provided for the repeal of this article, effective January 1, 2003. (See L. 2001, p. 94.)
+
+(3) Senate Bill 03-321 provided for the repeal of § 39-34-103 (2) and (4), effective August 6, 2003. However, due to the repeal of this article on January 1, 2003, the repeals made by Senate Bill 03-321 did not take effect.
+
+Aviation Development Zone Act
+
+A
+
+39-22-544. Credit against tax - qualifying seniors - creation - legislative declaration - definitions - repeal.
+
+(1) (a) The general assembly hereby finds and declares that:
+
+(I) Colorado's affordable housing shortage is hurting seniors, making it more difficult for many seniors to afford housing;
+
+(II) The senior property tax exemption was adopted by Colorado voters in 2000 in order to help seniors afford to stay in their homes;
+
+(III) Many seniors are ineligible for the senior property tax exemption because they have owned their home for fewer than ten years or because they rent; and
+
+(IV) Property tax rebates or tax-equivalent rebates for renters available under section 39-31-102 only assist seniors with incomes below very low thresholds.
+
+(b) (I) Therefore, in order to help more seniors afford the high cost of housing in Colorado, the general assembly hereby intends to establish a refundable income tax credit for income-qualified seniors who do not qualify for the senior property tax exemption to help them afford the high cost of housing.
+
+(II) In accordance with section 39-21-304 (1), the purpose of the tax expenditure created in this section is to provide tax relief for income-qualified seniors.
+
+(c) The general assembly and the state auditor shall measure the effectiveness of the exemption in achieving the purpose specified in subsection (1)(b)(II) of this section based on the number of taxpayers who have claimed the exemption.
+
+(2) As used in this section, unless the context otherwise requires:
+
+(a) "Credit" means a credit against income tax that is created in this section.
+
+(b) Repealed.
+
+(3) (a) (I) For the income tax year commencing on January 1, 2022, a qualifying senior is allowed a credit against the tax imposed by this article 22 in an amount set forth in subsection (4) of this section.
+
+(II) As used in this subsection (3)(a), "qualifying senior" means a resident individual who:
+
+(A) Is sixty-five years of age or older at the end of 2022;
+
+(B) Has a federal adjusted gross income that is less than or equal to seventy-five thousand dollars for the income tax year commencing on January 1, 2022; and
+
+(C) Has not claimed a property tax exemption under section 39-3-203 for the property tax year commencing on January 1, 2022.
+
+(b) (I) For the income tax year commencing on January 1, 2024, a qualifying senior is allowed a credit against the tax imposed by this article 22 in an amount set forth in subsection (4.5) of this section.
+
+(II) As used in this subsection (3)(b), "qualifying senior" means a resident individual who:
+
+(A) Is sixty-five years of age or older at the end of 2024;
+
+(B) Has, for the income tax year commencing on January 1, 2024, a federal adjusted gross income less than or equal to seventy-five thousand dollars for an individual filing a single return, or has a federal adjusted gross income less than or equal to one hundred twenty-five thousand dollars for an individual filing a joint return; and
+
+(C) Has not claimed a property tax exemption under section 39-3-203 for the property tax year commencing on January 1, 2024, on or before August 15, 2024.
+
+(4) (a) For the income tax year commencing on January 1, 2022, the amount of the credit is one thousand dollars for a qualifying senior with federal adjusted gross income that is twenty-five thousand dollars or less. For every five hundred dollars of adjusted gross income above twenty-five thousand dollars, the amount of the credit is reduced by ten dollars.
+
+(b) For the income tax year commencing on January 1, 2022, the credit is the same whether it is claimed by one taxpayer filing a single return or two taxpayers filing a joint return. In the case of two taxpayers who share the same primary residence and who may legally file a joint return but actually file separate returns, both taxpayers may claim the credit, but the maximum credit for each is five hundred dollars and, for every five hundred dollars of adjusted gross income above twenty-five thousand dollars, the amount of the credit is reduced by five dollars.
+
+(c) (I) For the income tax year commencing on January 1, 2022, notwithstanding subsections (4)(a) and (4)(b) of this section, a taxpayer who also qualifies for a grant under article 31 of this title 39 during calendar year 2022 is eligible to receive the full credit without an income-based reduction that otherwise applies for the taxpayer under subsection (4)(a) or (4)(b) of this section.
+
+(II) This subsection (4)(c) is repealed, effective December 31, 2026.
+
+(4.5) For the income tax year commencing on January 1, 2024:
+
+(a) The amount of the credit is eight hundred dollars for a qualifying senior filing a single return with a federal adjusted gross income that is twenty-five thousand dollars or less. For every five hundred dollars of adjusted gross income above twenty-five thousand dollars, the amount of the credit is reduced by eight dollars.
+
+(b) The amount of the credit is eight hundred dollars for two taxpayers filing a joint return with a federal adjusted gross income that is twenty-five thousand dollars or less. For every five hundred dollars of adjusted gross income above twenty-five thousand dollars, the amount of the credit is reduced by four dollars.
+
+(c) In the case of two taxpayers who share the same primary residence and who may legally file a joint return but actually file separate returns, both taxpayers may claim the credit, but the maximum credit for each taxpayer is four hundred dollars and, for every five hundred dollars of adjusted gross income above twenty-five thousand dollars, the amount of the credit is reduced by four dollars.
+
+(d) Notwithstanding subsections (4.5)(a), (4.5)(b), and (4.5)(c) of this section, a taxpayer who also qualifies for a grant under article 31 of this title 39 during calendar year 2024 is eligible to receive the full credit without an income-based reduction that otherwise applies for the taxpayer pursuant to subsections (4.5)(a), (4.5)(b), and (4.5)(c) of this section.
+
+(e) In the case of a part-year resident, the credit allowed under this subsection (4.5) is apportioned in the ratio determined under section 39-22-110 (1).
+
+(5) (a) Any amount of the credit that exceeds the qualifying senior's income taxes due is refunded to the qualifying senior.
+
+(b) To the extent permitted by federal law, the credit is not income or resources for the purpose of determining eligibility for the payment of public assistance benefits and medical assistance benefits authorized under state law or for a payment made under any other publicly funded programs.
+
+(6) The department of revenue may use the reports received from the property tax administrator in accordance with section 39-3-207 (8) for purposes of confirming that a taxpayer meets the eligibility requirement set forth in subsection (3)(b)(II)(C) of this section.
+
+Source: L. 2022: Entire section added, (HB 22-1205), ch. 436, p. 3071, § 2, effective August 10. L. 2024: (2)(b) repealed, (3), (4), and (6) amended, and (4.5) added, (HB 24-1052), ch. 473, p. 3322, § 2, effective August 7. L. 2025: (4)(c) amended, (HB 25-1296), ch. 202, p. 914, § 11, effective May 16.
+
+Cross references: For the legislative declaration in HB 25-1296, see section 1 of chapter 202, Session Laws of Colorado 2025.
+
+39-22-545. Credit against tax - heat pump systems - heat pump water heaters - tax preference performance statement - legislative declaration - definitions - repeal.
+
+(1) (a) The general assembly hereby finds and declares that:
+
+(I) The general assembly has committed to reduce greenhouse gases through numerous policy and regulatory measures to meet the goals established in 2019;
+
+(II) Great quantities of emissions are released in the traditional process of heating and cooling private sector residential buildings;
+
+(III) There is great potential for businesses and individuals in the state to reduce greenhouse gas emissions generated in the heating and cooling of residential buildings by installing heat pump systems or heat pump water heaters, which reduce net greenhouse gas emissions;
+
+(IV) Providing an income tax credit for heat pump systems and heat pump water heaters will encourage businesses and individuals to purchase and use heat pump systems and heat pump water heaters rather than traditional heating and cooling methods; and
+
+(V) The purchase and use of heat pump systems and heat pump water heaters will benefit public health in the heating and cooling of homes and businesses and take advantage of latent heat sources and available renewable power during low demand periods.
+
+(b) In accordance with section 39-21-304 (1), which requires each bill that creates a new tax expenditure to include a tax preference performance statement as part of a statutory legislative declaration, the general assembly hereby finds and declares that the purposes of the tax expenditure created in subsection (3) of this section are to:
+
+(I) Induce certain designated behavior by taxpayers, specifically the purchase and use of heat pump systems and heat pump water heaters; and
+
+(II) Contribute to the state's effort to achieve its climate goals.
+
+(c) The general assembly and the state auditor shall measure the effectiveness of the tax credits in achieving the purposes specified in subsection (1)(b) of this section based on the number of heat pump systems and the number of heat pump water heaters sold and used in the state. The Colorado energy office shall provide the state auditor with any available information that would assist the state auditor's measurement.
+
+(2) As used in this section, unless the context otherwise requires:
+
+(a) "Air-source heat pump system" has the same meaning set forth in section 39-26-732 (2)(a).
+
+(b) "Ground-source heat pump system" has the same meaning set forth in section 39-26-732 (2)(b).
+
+(c) "Heat pump system" means an air-source heat pump system, ground-source heat pump system, water-source heat pump system, or variable refrigerant flow heat pump system.
+
+(d) "Heat pump water heater" has the same meaning set forth in section 39-26-732 (2)(d).
+
+(e) "Purchase price" means the amount actually paid by the purchaser for the tangible personal property installed, including charges for sales tax and freight, but not including any charges for assembly, installation, or other construction services, or permit fees.
+
+(f) "Purchaser" means a taxpayer who is the buyer of a heat pump system or heat pump water heater.
+
+(g) "Seller" means the entity that sells a heat pump system or heat pump water heater to a purchaser.
+
+(h) "Taxpayer" means a person subject to tax under this article 22, or a person or political subdivision of this state who is exempt from tax under section 39-22-112 (1), but does not include insurance companies subject to the tax imposed on gross premiums by section 10-3-209. For purposes of this section, a person or political subdivision of this state who is exempt from tax under section 39-22-112 (1) is a taxpayer even if the person or political subdivision has no unrelated business income.
+
+(i) "Variable refrigerant flow heat pump system" has the same meaning set forth in section 39-26-732 (2)(f).
+
+(j) "Water-source heat pump system" has the same meaning set forth in section 39-26-732 (2)(e).
+
+(3) (a) Subject to the provisions of subsection (4) of this section, for income tax years commencing on or after January 1, 2023, but before January 1, 2024, any purchaser that installs a residential or commercial heat pump system into real property in this state or that installs a residential or commercial heat pump water heater into real property in this state is allowed a credit against the tax imposed by this article 22 in an amount equal to ten percent of the purchase price paid by the purchaser for the heat pump system or heat pump water heater.
+
+(b) The credit allowed pursuant to this section is for the income tax year in which the heat pump system or heat pump water heater is purchased.
+
+(4) (a) (I) To be eligible to claim a tax credit pursuant to this section, the purchaser shall certify, as specified in subsection (4)(b) of this section, that all necessary mechanical, plumbing, and electrical work performed in connection with the installation of a heat pump system or heat pump water heater in a new or existing industrial, commercial, or multifamily residential building containing twenty thousand square feet or more of conditioned floor space was or will be performed by a contractor on the certified contractor list created pursuant to section 40-3.2-105.6 (3)(a), or by employees of a utility, subject to state licensing requirements and all applicable state and local rules, codes, and standards.
+
+(II) The requirements of this subsection (4)(a) do not apply to the installation of a heat pump system or heat pump water heater that is limited to in-unit work in a multifamily building or unit and that is initiated by the owner or tenant of the multifamily building or unit.
+
+(b) The purchaser shall certify, in a form and manner to be determined by the department of revenue, that the heat pump system or heat pump water heater was or will be installed in accordance with the provisions of subsection (4)(a) of this section, if applicable. The seller shall provide the certification to the purchaser for the purposes of subsection (5) of this section.
+
+(5) (a) A purchaser may assign the tax credit allowed in this section to the purchaser's seller as follows:
+
+(I) The assignment to the seller must be completed at the time of purchase of a new heat pump system or heat pump water heater by entering into an agreement as set forth in subsection (5)(c) of this section;
+
+(II) The purchaser must certify in writing that the purchaser will comply with the provisions regarding installation of the heat pump system or heat pump water heater specified in subsection (4) of this section, if applicable;
+
+(III) The purchaser must assign the tax credit to the seller and forfeit the right to claim the tax credit on the purchaser's tax return in exchange for good and valuable consideration; and
+
+(IV) The seller must compensate the purchaser for the full nominal value of the tax credit. The compensation paid to the purchaser is considered a refund of state taxes and is not state taxable income.
+
+(b) Notwithstanding section 39-21-108 (3), if a purchaser assigns the tax credit to a seller pursuant to this subsection (5), the seller receives the full amount of the tax credit that the purchaser is allowed in this section. Any unpaid balance or unpaid debt of the purchaser may not be credited from the amount of the tax credit allowed in this section.
+
+(c) To complete the tax credit assignment, the purchaser and the seller must enter into an agreement that:
+
+(I) Includes the purchaser's written certification to comply with the provisions regarding installation of the heat pump system or heat pump water heater specified in subsection (4) of this section, if applicable; and
+
+(II) Affirms that the requirements specified in subsection (5)(a) of this section were met.
+
+(d) The seller may authorize an agent or a designee to sign the agreement on its behalf.
+
+(e) The seller shall electronically submit a report containing the information required in the agreement described in subsection (5)(c) of this section to the department of revenue within thirty days of the purchase of a heat pump system or heat pump water heater in a form and manner to be determined by the department.
+
+(f) The seller shall also file the agreement described in subsection (5)(c) of this section with the original tax return for the taxable year in which the heat pump system or heat pump water heater is purchased.
+
+(g) The department of revenue, in consultation with the Colorado energy office, shall develop a model report and agreement no later than December 1, 2022.
+
+(6) If a credit authorized in this section exceeds the income tax due on the income of the seller for the taxable year, the excess credit may not be carried forward and shall be refundable to the seller.
+
+(7) Making a purchaser aware of the income tax credit allowed in this section or helping a purchaser assign the income tax credit to a seller as allowed in this section does not rise to the level of providing the purchaser with unauthorized tax advice.
+
+(8) This section is repealed, effective January 1, 2028.
+
+Source: L. 2022: Entire section added, (SB 22-051), ch. 333, p. 2346, § 2, effective August 10. L. 2023: (3)(a) amended, (HB 23-1272), ch. 167, p. 775, § 4, effective May 11.
+
+Cross references: For the legislative declaration in HB 23-1272, see section 1 of chapter 167, Session Laws of Colorado 2023.
+
+39-22-546. Credit against tax - residential energy storage systems - tax preference performance statement - legislative declaration - definition - repeal.
+
+(1) (a) In accordance with section 39-21-304 (1), which requires each bill that creates a new tax expenditure to include a tax preference performance statement as part of a statutory legislative declaration, the general assembly hereby finds and declares that the purposes of the tax expenditure created in subsection (3) of this section are to:
+
+(I) Induce certain designated behavior by taxpayers, specifically the purchase and installation of residential energy storage systems; and
+
+(II) Contribute to the state's effort to achieve its climate goals.
+
+(b) The general assembly and the state auditor shall measure the effectiveness of the tax credits in achieving the purposes specified in subsection (1)(a) of this section based on the number of residential energy storage systems installed in the state. The Colorado energy office shall provide the state auditor with any available information that would assist the state auditor's measurement.
+
+(2) As used in this section, unless the context otherwise requires:
+
+(a) "Energy storage system" means any commercially available, customer-sited system, including batteries and the batteries paired with on-site generatio
+
+39-22-538. Credit for health-care preceptors working in health professional shortage areas - legislative declaration - definitions.
+
+(1) (a) The general assembly finds, determines, and declares that:
+
+(I) to (III) (Deleted by amendment, L. 2022.)
+
+(IV) The COVID-19 pandemic and subsequent economic crisis have caused significant challenges for Colorado's health-care system and exacerbated the workforce shortage across multiple disciplines and sectors of the health-care industry;
+
+(V) While the pandemic has had lasting impacts on the entire health-care system across the state, rural Colorado is experiencing the most severe workforce turnover and shortages, and as a result these communities experience reduced access to primary care services and exhibit poorer health outcomes;
+
+(VI) Rural communities often face challenges in recruiting an adequate health workforce, making it difficult to provide needed patient care or to meet staffing requirements for their facilities. Therefore, rural health-care facilities should be proactive and strategic about recruiting and retaining primary care personnel, which includes professionals in physical, dental, behavioral, and mental health.
+
+(VII) Most of Colorado's forty-seven rural and frontier counties are also designated as primary care health professional shortage areas by the Colorado primary care office;
+
+(VIII) Preceptorship programs are a critical component of clinical training and a proven approach to developing one-on-one relationships between expert professionals and students needing to develop the clinical skills and practical experience of working with patients in rural settings;
+
+(IX) Health professional students who obtain a significant amount of their clinical training in rural communities and under the guidance of rural health-care providers are much more likely to live and work in a rural or frontier area after completing their health professional training;
+
+(X) Recent studies and surveys by the American academy of family physicians have shown that primary care physicians are more likely to engage in preceptorships when professional recognition and financial incentives are provided; and
+
+(XI) The general assembly therefore finds that maintaining a highly qualified and sustainable rural health-care workforce depends on the extension and expansion of the rural and frontier health-care preceptor tax credit to provide sufficient financial incentives to preceptors statewide.
+
+(b) and (c) (Deleted by amendment, L. 2022.)
+
+(d) In accordance with section 39-21-304 (1), which requires each bill that extends an expiring tax expenditure to include a tax preference performance statement as part of a statutory legislative declaration, the general assembly hereby finds and declares that:
+
+(I) The general legislative purposes of the tax credit allowed by this section are:
+
+(A) To induce certain designated behavior by taxpayers, specifically the offering of professional instruction, training, and supervision to students seeking careers as primary health-care providers in rural areas and frontier areas of the state; and
+
+(B) To provide tax relief to preceptors in rural and frontier areas of the state who offer the professional instruction, training, and supervision described in subsection (1)(d)(I)(A) of this section; and
+
+(II) The specific legislative purpose of the tax credit allowed by this section is to encourage preceptors to offer professional instruction, training, and supervision to students matriculating at Colorado institutions of higher education who are seeking careers as primary health-care providers in rural and frontier areas of the state. In order to allow the general assembly and the state auditor to measure the effectiveness of the credit, the department of revenue, when administering the credit, shall require each taxpayer who claims the credit to submit a certification form with each income tax return form in accordance with subsection (4) of this section. The certification form must verify that the taxpayer has satisfied the requirements for allowance of the tax credit as specified in this section and state the number of eligible health professional students that the taxpayer has instructed, trained, or supervised during the applicable income tax year.
+
+(2) As used in this section, unless the context otherwise requires:
+
+(a) "AHEC" or "AHEC program" means the area health education center.
+
+(b) "Frontier area" means a county in the state that has a population density of six or fewer individuals per one square mile.
+
+(c) Repealed.
+
+(c.5) "Health professional student" means an individual matriculating at any accredited Colorado institution of higher education seeking a degree or certification in a primary health-care field.
+
+(d) "Preceptor" means a medical doctor, doctor of osteopathic medicine, advanced practice nurse, physician assistant, doctor of dental surgery, doctor of dental medicine, registered nurse, registered dental hygienist, pharmacist, licensed clinical or counseling psychologist, licensed clinical social worker, licensed professional counselor, licensed marriage and family therapist, psychiatric nurse specialist, licensed addiction counselor, or certified addiction counselor working in an outpatient clinical setting who has been licensed in his or her primary health-care field in the state by the applicable licensing authority.
+
+(e) "Preceptorship" means an uncompensated mentoring experience in which a preceptor provides a program of personalized instruction, training, and supervision for a total of not less than four consecutive or nonconsecutive working weeks or twenty consecutive or nonconsecutive business days per calendar year that is offered to eligible health professional students to enable the students to obtain eligible professional degrees or certifications.
+
+(f) "Primary health-care" means the provision of integrated, equitable, and accessible health-care services provided by clinicians who are accountable for addressing a large majority of personal health-care needs, developing a sustained partnership with patients, and practicing in the context of family and community. Integrated health-care encompasses the provision of comprehensive, coordinated, and continuous services that provide a seamless process of care.
+
+(g) "Rural area" means an area listed as eligible for rural health funding by the federal office of rural health policy.
+
+(h) "Taxpayer" means a preceptor who files an income tax return under this article.
+
+(3) (a) (I) For income tax years commencing on or after January 1, 2017, but prior to January 1, 2025, and subject to the requirements of subsection (3)(b)(I)(A) of this section, a taxpayer is allowed a credit against the income taxes imposed by this article 22 in an amount equal to one thousand dollars for a preceptorship provided by the taxpayer during the applicable income tax year for which the credit is claimed.
+
+(II) For income tax years commencing on or after January 1, 2025, but prior to January 1, 2033, and subject to the requirements of subsection (3)(b)(I)(B) of this section, a taxpayer is allowed a credit against the income taxes imposed by this article 22 in an amount equal to two thousand dollars for each preceptorship provided by the taxpayer during the applicable income tax year for which the credit is claimed. A credit is allowed for a maximum of three preceptorships per applicable income tax year. The maximum total credit in a taxable year is six thousand dollars.
+
+(b) Notwithstanding any other provision of this section:
+
+(I) (A) For income tax years commencing before January 1, 2025, the aggregate amount of the credit awarded to any one taxpayer under this section shall not exceed one thousand dollars for any one income tax year regardless of the number of preceptorships undertaken by the taxpayer during the applicable income tax year or the number of eligible health professional students the taxpayer instructs, trains, or supervises during the applicable income tax year.
+
+(B) For income tax years commencing on or after January 1, 2025, but prior to January 1, 2033, the aggregate amount of the credit awarded to any one taxpayer under this section shall not exceed six thousand dollars for any one income tax year regardless of the number of preceptorships undertaken by the taxpayer during the applicable income tax year or the number of eligible health professional students the taxpayer instructs, trains, or supervises during the applicable income tax year.
+
+(II) A taxpayer is eligible to claim the credit allowed by this section if the taxpayer performs a preceptorship that lasts a total of not less than four consecutive or nonconsecutive working weeks or twenty consecutive or nonconsecutive business days during the income tax year in which the credit is claimed and the preceptor is practicing in the preceptor's primary health-care field in a rural or frontier area; and
+
+(III) Not more than three hundred preceptors are entitled to claim the credit authorized by this section for any one income tax year. The department shall promulgate by rule, in accordance with article 4 of title 24, a method for determining the manner in which taxpayers who have obtained certification under subsection (4) of this section are able to claim the tax credit.
+
+(4) To qualify for the credit provided by this section, the taxpayer shall submit a certification form with each income tax return. Certification may be provided by either the institution for which the taxpayer teaches, whether it is an institution of higher education or a hospital, clinic, or other medical facility, or by the particular regional office of the AHEC program with jurisdiction over the area in which the preceptor's medical practice is located. In the case of certification by an institution for which the taxpayer teaches, the institution must execute the form certifying that the taxpayer has satisfied the requirements for allowance of the tax credit as specified in this section and identifying the number of eligible health professional students that the taxpayer has instructed, trained, or supervised during the applicable income tax year through all preceptorships provided by the taxpayer. In the case of certification by the AHEC program, the certification form must be obtained from the particular regional office of the AHEC program with jurisdiction over the area in which the preceptor is practicing, which office shall certify that the taxpayer has satisfied the requirements for allowance of the tax credit as specified in this section and identify the number of eligible health professional students the taxpayer has instructed, trained, or supervised during the applicable income tax year through all preceptorships provided by the taxpayer. The AHEC program may charge the taxpayer a reasonable fee for providing such certification, which fee shall not exceed the actual costs incurred by the AHEC in completing the certification.
+
+(5) Where a taxpayer claims the credit provided by this section but fails to satisfy the requirements of this section during the income tax year for which the credit is claimed, the taxpayer shall repay the entire amount of the total credit that is attributed to him or her pursuant to this section. The taxpayer shall report the recapture required by this subsection (5) by increasing his or her income tax liability by the amount of the total credit claimed for the year in which the recapture occurs.
+
+(6) If the amount of the credit allowed pursuant to this section exceeds the amount of the income tax otherwise due on the taxpayer's income in the income tax year for which the credit is being claimed, the amount of the credit not used as an offset against income taxes in the income tax year is not allowed as a refund but may be carried forward and applied against the income tax due in each of the five succeeding income tax years, but must first be applied against the income tax due for the earliest of the income tax years possible.
+
+(7) Nothing in this section modifies or changes the definition of "public employee" specified in section 24-10-103 (4)(b)(II) and (4)(b)(V), C.R.S.
+
+(8) Repealed.
+
+Source: L. 2016: Entire section added, (HB 16-1142), ch. 229, p. 891, § 1, effective August 10. L. 2017: (2)(e) amended, (SB 17-294), ch. 264, p. 1418, § 119, effective May 25. L. 2019: (2)(e), (3)(a), and (3)(b)(II) amended and (8) repealed, (HB 19-1088), ch. 363, p. 3355, § 1, effective August 2. L. 2022: (1), (2)(d), (2)(e), (2)(f), (2)(g), (3), and (4) amended, (2)(c) repealed, and (2)(c.5) added, (HB 22-1005), ch. 299, p. 2137, § 1, effective August 10. L. 2024: (3)(a) and (3)(b)(I) amended, (HB 24-1036), ch. 373, p. 2534, § 31, effective August 7.
+
+Cross references: For the legislative declaration in HB 24-1036, see section 1 of chapter 373, Session Laws of Colorado 2024.
+
+39-22-539. Credit for employer contributions to employee 529 qualified state tuition programs - legislative declaration - definitions - repeal.
+
+(1) The general assembly hereby finds and declares that the qualified state tuition savings program administered by collegeinvest helps empower families to save for higher education and enables residents to further educational opportunities and pursue professional goals. The purpose of this section is to provide an incentive for employers to help their employees enhance education savings goals by contributing directly to the employees' qualified state tuition program accounts administered by collegeinvest.
+
+(2) As used in this section:
+
+(a) "529 qualified state tuition program account" means a qualified state tuition program account established by collegeinvest created in section 23-3.1-203.
+
+(b) "Employee" means any person in the employment of an employer for a salary or for hourly wages, whether full-time or part-time and whether temporary or permanent.
+
+(c) "Employer" means any person doing business in the state.
+
+(3) For income tax years commencing on or after January 1, 2019, but prior to January 1, 2032, if an employer makes a contribution of money to a 529 qualified state tuition program account owned by an employee during the income tax year, without regard to the named beneficiary of the account, then the employer is allowed a credit against the income taxes imposed by this article 22 in an amount equal to twenty percent of the contribution. The maximum total credit an employer may claim under this section for each employee in a taxable year is five hundred dollars.
+
+(4) If the amount of the credit allowed in this section exceeds the amount of income taxes otherwise due on the employer's income in the income tax year for which the credit is being claimed, the amount of the credit not used as an offset against income taxes in the current income tax year may be carried forward and used as a credit against subsequent years' income tax liability for a period not to exceed three years and must be applied first to the earliest income tax years possible. Any credit remaining after the period may not be refunded or credited to the employer.
+
+(5) No later than January 1, 2019, and quarterly thereafter, collegeinvest shall provide the department with an electronic report containing information for 529 qualified state tuition program account holders, beneficiaries, and donors that the department determines is necessary for the administration of the credit allowed in this section. The report must include, but is not limited to:
+
+(a) The name and social security number of the account holder of each 529 qualified state tuition program account;
+
+(b) The name, date of birth, and social security number of the beneficiary of each 529 qualified state tuition program account; and
+
+(c) Contribution data that contains the:
+
+(I) Amount of each contribution;
+
+(II) Date of each contribution; and
+
+(III) Source of each contribution, including the social security number or federal employee identification number of the contributor.
+
+(6) The department of revenue may seek, accept, and expend gifts, grants, or donations from private or public sources for the department's costs in administering the income tax credit allowed in this section. The department may expend money received through gifts, grants, or donations consistent with any terms and conditions imposed as a condition of receiving such money for administering the income tax credit allowed in this section within existing appropriations; except that, notwithstanding part 13 of article 75 of title 24, the general assembly may appropriate state funds to the department in the future to administer the income tax credit allowed in this section.
+
+(7) This section is repealed, effective December 31, 2036.
+
+Source: L. 2018: Entire section added, (HB 18-1217), ch. 287, p. 1777, § 2, effective August 8. L. 2020: (3) and (7) amended, (HB 20-1109), ch. 182, p. 837, § 2, effective September 14.
+
+Cross references: (1) For the short title ("Working Families College Savings Act") in HB 18-1217, see section 1 of chapter 287, Session Laws of Colorado 2018.
+
+(2) For the legislative declaration in HB 20-1109, see section 1 of chapter 182, Session Laws of Colorado 2020.
+
+39-22-540. Credit - organ donor - leave of absence period - legislative declaration - definitions.
+
+(1) (a) The general assembly hereby finds and declares that:
+
+(I) Nearly two thousand four hundred Coloradans are currently on the waiting list for lifesaving organ transplants, and ninety-six percent of those people could receive an organ, such as a kidney or liver, from a living donor;
+
+(II) Last year, two hundred fifty-eight Coloradans died or became too sick to remain on the waiting list, which is thirty-eight percent more than all the homicides in the state;
+
+(III) These lives would be saved if more people became living donors;
+
+(IV) If just one out of one thousand one hundred adults in the state became living donors, the waiting list for kidney and liver transplants in the state would be
+
+39-22-541. Credit for retrofitting a residence to increase a residence's visitability - tax preference performance statement - legislative declaration - definitions - repeal.
+
+(1) In accordance with section 39-21-304 (1), which requires any bill that creates a new tax expenditure or extends an expiring tax expenditure to include a tax preference performance statement as part of a statutory legislative declaration, the general assembly finds and declares that:
+
+(a) The general legislative purpose of the tax credit allowed by this section is to provide tax relief for certain individuals;
+
+(b) The specific legislative purpose of the tax credit allowed by this section is to make retrofitting a residence for health, welfare, and safety reasons more affordable; and
+
+(c) The credit certificates required from the division of housing pursuant to subsection (3)(b)(I) of this section will allow the general assembly and the state auditor to measure the effectiveness of the credit in achieving its purpose based on the number and amount of credits that are claimed.
+
+(2) As used in this section:
+
+(a) "Dependent" means:
+
+(I) A qualifying child or qualifying relative as defined in sections 152 (c) and 152 (d), respectively, of the internal revenue code; and
+
+(II) A qualified individual's spouse or the person in a civil union with the qualified individual.
+
+(b) "Division of housing" means the division of housing in the department of local affairs created in section 24-32-704.
+
+(c) "Qualified individual" means an individual with a family income at or below one hundred fifty thousand dollars for the income tax year commencing on or after January 1, 2019, and as adjusted for inflation for each income tax year thereafter.
+
+(d) "Retrofit" means changes made to a residence that must:
+
+(I) Be necessary to ensure the health, welfare, and safety of a qualified individual or a dependent;
+
+(II) Increase the residence's visitability;
+
+(III) Enable greater accessibility and independence in the residence for a qualified individual or a dependent;
+
+(IV) Be required due to a qualified individual's or dependent's illness, impairment, or disability; and
+
+(V) Allow a qualified individual or dependent to age in place.
+
+(e) "Visitability" means a measure of a residence's ease of access for persons with disabilities.
+
+(3) (a) (I) Except as provided in subsection (3)(b)(III) of this section, for income tax years commencing on or after January 1, 2019, but prior to January 1, 2029, a qualified individual who retrofits or hires someone to retrofit the qualified individual's residence and who meets any additional requirements established by the division of housing is allowed a credit against the income taxes imposed by this article 22 in an amount equal to the cost of the retrofit or five thousand dollars per residence, whichever is less. Only one credit is allowed per residence; except that, if a retrofit is required for the qualified individual and for one or more dependents residing in the qualified individual's residence or a retrofit is required for more than one dependent residing in the qualified individual's residence, then a credit is allowed in an amount equal to the cost of the retrofit or five thousand dollars per individual for whom the retrofit is required, whichever is less.
+
+(II) The division of housing shall consult with stakeholders in establishing any additional requirements for the income tax credit as required in subsection (3)(a)(I) of this section.
+
+(b) (I) The division of housing is responsible for issuing credit certificates to qualified individuals. The credit certificate must identify the taxpayer and certify that the individual meets the requirements set forth in this section.
+
+(II) To claim the credit under this section, the qualified individual must include the credit certificate with the income tax return filed with the department of revenue.
+
+(III) The division of housing shall track all the credit certificates issued under this section in each income tax year and, when the total amount of credit certificates issued equals one million dollars per income tax year, shall cease issuing credit certificates in that income tax year. Until the one million dollar per income tax year cap is reached, the credit certificates shall be issued in the order in which they are requested.
+
+(4) If the amount of the credit allowed in this section exceeds the amount of income taxes otherwise due on the qualified individual's income in the income tax year for which the credit is being claimed, the amount of the credit not used as an offset against income taxes in the current income tax year may be carried forward and used as a credit against subsequent years' income tax liability for a period not to exceed eight years and must be applied first to the earliest income tax years possible. Any credit remaining after the period may not be refunded or credited to the qualified individual.
+
+(5) No later than January 1, 2020, and no later than January 1 of each year thereafter through January 1, 2029, the division of housing shall provide the department of revenue with an electronic report of the taxpayers receiving a credit certificate as allowed in this section for the previous calendar year that includes the following information:
+
+(a) Each taxpayer's name;
+
+(b) Each taxpayer's social security number or federal employee identification number; and
+
+(c) The amount of the credit allocated.
+
+(6) This section is repealed, effective December 31, 2041.
+
+Source: L. 2018: Entire section added, (HB 18-1267), ch. 345, p. 2061, § 1, effective August 8. L. 2019: (2)(a), (2)(d), (3)(a)(I), (3)(b)(II), and (4) amended, (HB 19-1135), ch. 107, p. 381, § 1, effective August 2. L. 2023: (1), (3)(a)(I), (4), IP(5), and (6) amended, (SB 23-196), ch. 280, p. 1657, § 1, effective August 7.
+
+39-22-542. Employee ownership tax credit - definitions - legislative declaration - repeal.
+
+(1) Legislative declaration.
+
+(a) The general assembly hereby finds and declares that:
+
+(I) The purpose of this section is to provide an incentive for businesses to establish employee stock ownership plans or employee ownership trusts or to convert to a worker-owned cooperative, and to provide an incentive to entities that support businesses in such establishment or conversion;
+
+(II) An employee stock ownership plan allows companies to share ownership with employees without requiring employees to invest their own money;
+
+(III) This section encourages business owners to sell their businesses to the very employees that contributed to their success; and
+
+(IV) This section will help to ensure that local businesses are not sold to out-of-state buyers, which is often detrimental to the fabric of local communities.
+
+(b) It is the general assembly's intent that the Colorado office of economic development provide relevant and ascertainable metrics and collect any necessary data to allow the state auditor to measure the effectiveness of the tax credit in this section in achieving the purpose set forth in subsection (1)(a) of this section.
+
+(2) Definitions. As used in this section, unless the context otherwise requires:
+
+(a) (I) "Alternate equity structure" means a mechanism under which an employer grants to employees a form of employee ownership, including but not limited to an employee stock purchase plan, LLC membership, phantom stock, profit interest, restricted stock, stock appreciation right, stock option, or synthetic equity. An alternate equity structure must at a minimum:
+
+(A) Grant rights to or be offered to at least twenty percent of an employer's eligible workers, or grant rights to or be offered to at least twenty percent of eligible workers of an employer that is owned by or operated for the benefit of eligible workers in a broad-based employee ownership transition. For purposes of this subsection (2)(a)(I), "eligible workers" means all full-time employees, regular employees, non-seasonal employees, non-managerial employees, and contract labor.
+
+(B) Have the participation of at least twenty percent of an employer's eligible workers;
+
+(C) Allocate at least twenty percent of the fully diluted securities or rights to a synthetic interest in securities to participating eligible workers, or allocate twenty percent of net profit from operations to participating eligible workers; and
+
+(D) Grant to participating eligible workers informational rights, decision-making rights, and non-financial rights that are equal to or greater than the rights that are granted to holders of the employer's common stock or holders of the employer's residual membership interest.
+
+(II) The office shall develop guidelines that clarify the types of employee ownership grants that qualify as an alternate equity structure. The office may develop guidelines that adjust the percentages set forth in subsection (2)(a)(I) of this section; except that the percentages shall not be adjusted to an amount less than twenty percent. The office may periodically update any guidelines issued pursuant to this subsection (2)(a)(II).
+
+(b) "Colorado office of economic development" or "office" means the Colorado office of economic development created in section 24-48.5-101.
+
+(c) "Conversion costs" means professional services, including accounting, legal, and business advisory services, as detailed in the guidelines issued by the office, for the transition of a business to employee ownership trust, an employee stock ownership plan, or a worker-owned cooperative. "Conversion costs" include costs to audit the cost certification as required in subsection (7)(b) of this section.
+
+(c.5) "Corporate headquarters" means the sole location within a regional or national area where the majority of the taxpayer's or qualified support entity's staff members or employees are domiciled and employed and where the majority of the taxpayer's or qualified support entity's financial, personnel, legal, planning, or other business functions are conducted on a regional or national basis.
+
+(d) "Department" means the Colorado department of revenue.
+
+(e) "Employee ownership trust" means an indirect form of employee ownership in which a trust holds at least twenty percent of the fully diluted securities in a qualified business and benefits all employees on an equal basis.
+
+(f) "Employee stock ownership plan" has the same meaning as set forth in section 4975 (e)(7) of the internal revenue code, as amended.
+
+(g) "Expansion costs" means professional services, including accounting, legal, and business advisory services, as detailed in the guidelines issued by the office, for the expansion of a qualified employee-owned business's employee ownership trust, employee stock ownership plan, worker-owned cooperative, or alternate equity structure. Expansion costs include costs to audit the cost certification as required in subsection (7)(b) of this section.
+
+(h) "Owner" means the owner of a qualified business before a conversion occurs.
+
+(i) "Qualified business" means a taxpayer subject to tax under this article 22, including but not limited to a C corporation, S corporation, limited liability company, partnership, limited liability partnership, a sole proprietorship, or other similar pass-through entity, that is not owned in whole or in part by an employee ownership trust, that does not have an employee stock ownership plan, that is not, in whole or in part, a worker-owned cooperative, or does not have an alternate equity structure, and that is approved by the office for the tax incentives in this section.
+
+(j) "Qualified employee-owned business" means a taxpayer that is subject to tax under this article 22, including but not limited to a C corporation, S corporation, limited liability company, partnership, limited liability partnership, sole proprietorship, or other similar pass-through entity, that:
+
+(I) Repealed.
+
+(II) Has its corporate headquarters located in this state;
+
+(III) (A) Is owned in whole or in part by an employee ownership trust;
+
+(B) Has an employee stock ownership plan;
+
+(C) Is in whole or in part a worker-owned cooperative; or
+
+(D) Has an alternate equity structure; and
+
+(IV) Is approved by the office for the tax incentives in this section.
+
+(j.5) "Qualified support entity" means an organization exempt from taxation under section 501 (c)(3) of the internal revenue code or a taxpayer subject to tax under this article 22, including a C corporation, S corporation, limited liability company, partnership, limited liability partnership, sole proprietorship, or other similar pass-through entity that:
+
+(I) Has been in existence for not less than twelve months prior to January 1 of the income tax year for which the qualified support entity claims the credit;
+
+(II) Either has provided services that have supported at least one successful conversion to or expansion of a qualified employee-owned business in the income tax year or has provided services that have supported at least three either qualified businesses that have the intent of converting to qualified employee-owned businesses or qualified employee-owned businesses that have the intent of expanding;
+
+(III) Has its corporate headquarters located in this state; and
+
+(IV) Is approved by the office for the tax incentives in this section.
+
+(k) "Securities" has the same meaning as the term "security" set forth in 15 U.S.C. sec. 77b (a)(1).
+
+(k.5) (I) "Support costs" means, subject to guidelines developed by the office pursuant to subsection (5)(a) of this section, costs that are or are related to:
+
+(A) Staff salaries and benefits for staff involved in business development, marketing, and outreach;
+
+(B) Marketing and outreach for producing educational materials or hosting workshops or conferences on converting a business to employee-ownership and similar costs; and
+
+(C) A proportional amount of basic organizational overhead costs including general or administrative costs, expenses, rent, and facilities costs.
+
+(II) "Support costs" does not include any costs that are conversion or expansion costs.
+
+(l) "Worker-owned cooperative" has the same meaning as set forth in section 1042 (c)(2) of the internal revenue code, as amended.
+
+(3) (a) Except as otherwise provided in subsection (3)(a.3) of this section and subject to certification by the office pursuant to this section, for income tax years commencing on or after January 1, 2022, but before January 1, 2032, a qualified business is allowed a credit with respect to the income taxes imposed pursuant to this article 22 as follows:
+
+(I) Up to fifty percent of the conversion costs, not to exceed forty thousand dollars, incurred by a qualified business for converting the qualified business to a worker-owned cooperative or an employee ownership trust;
+
+(II) Up to fifty percent of the conversion costs, not to exceed one hundred fifty thousand dollars, incurred by a qualified business for converting the qualified business to an employee stock ownership plan; or
+
+(III) Up to fifty percent of the conversion costs, not to exceed twenty-five thousand dollars, incurred by a qualified business for converting the qualified business to an alternate equity structure.
+
+(a.3) For income tax years commencing on or after January 1, 2026, but before January 1, 2032, the allowable percentage of conversion costs incurred by a qualified business for the applicable conversion of the qualified business set forth in subsections (3)(a)(I), (3)(a)(II), and (3)(a)(III) of this section for purposes of calculating the credit is up to seventy-five percent of the conversion costs.
+
+(a.5) (I) Except as otherwise provided in subsection (3)(a.5)(III) of this section and subject to certification by the office pursuant to this section, for income tax years commencing on or after January 1, 2024, but before January 1, 2032, a qualified employee-owned business is allowed a credit with respect to the income taxes imposed pursuant to this article 22 of up to fifty percent of the expansion costs, not to exceed twenty-five thousand dollars, incurred to expand a qualified employee-owned business's employee ownership trust, employee stock ownership plan, worker-owned cooperative, or alternate equity structure.
+
+(II) To be eligible for the credit allowed pursuant to this subsection (3), a qualified employee-owned business must expand its employee ownership trust, employee stock ownership plan, worker-owned cooperative, or alternate equity structure by an increment of at least twenty percent of the total ownership of the entire qualified employee-owned business.
+
+(III) For income tax years commencing on or after January 1, 2026, but before January 1, 2032, the allowable percentage of expansion costs incurred by a qualified employee-owned business to expand a qualified employee-owned business as set forth in subsection (3)(a.5)(I) of this section for purposes of calculating the credit is up to seventy-five percent of the expansion costs.
+
+(a.7) Subject to certification by the office pursuant to this section, for income tax years commencing on or after January 1, 2027, but prior to January 1, 2032, a qualified support entity is allowed a credit with respect to the income taxes imposed pursuant to this article 22 of up to seventy-five percent of the support costs, but not to exceed one hundred sixty-seven thousand dollars, incurred in providing services that support the conversion of qualified businesses to qualified employee-owned businesses or the expansion of qualified employee-owned businesses.
+
+(b) (I) In the case of a qualified business or qualified employee-owned business that is a C corporation, the credit is allowed to the qualified business or the qualified employee-owned business.
+
+(II) In the case of a qualified business or qualified employee-owned business that is a partnership or an S corporation, the credit is allowed to the owner of the business.
+
+(III) In the case of a qualified support entity, the credit is allowed to the qualified support entity.
+
+(c) The

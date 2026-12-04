@@ -1,0 +1,52 @@
+Title: WAC 296-17-920
+URL: https://app.leg.wa.gov/WAC/default.aspx?cite=296-17-920
+Fetched: 2026-12-03
+SHA-256 of the original: e5dd3993dae5c65a6a98b17f75d2eb19d261ed5614174f95f381c17e5fd928a4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: Washington State Legistlature logo of a ring surrounding the capital building dome and oculus]
+Website Search Term
+
+Home / State laws and rules / WACs / Title 296 / Chapter 296-17 / Section 296-17-920
+Print
+296-17-907 << 296-17-920 >> 296-17-925
+PDF
+
+# WAC 296-17-920
+
+## Assessment for supplemental pension fund.
+
+Agency filings affecting this section
+
+The amount of 95.6 mils ($0.0956) shall be retained by each employer from the earnings of each worker for each hour or fraction thereof the worker is employed. The amount of money so retained from the employee shall be matched in an equal amount by each employer, except as otherwise provided in these rules, all such moneys shall be remitted to the department on or before the last day of January, April, July, and October of each year for the preceding calendar quarter, provided self-insured employers shall remit to the department as provided under WAC 296-15-229. All such moneys shall be deposited in the supplemental pension fund.
+[Statutory Authority: RCW 51.16.035, 51.32.073, 51.18.010, and 51.04.020(1). WSR 25-24-041, s 296-17-920, filed 11/26/25, effective 1/1/26; WSR 24-24-046, s 296-17-920, filed 11/26/24, effective 1/1/25; WSR 23-24-039, § 296-17-920, filed 11/30/23, effective 1/1/24; WSR 22-24-019, § 296-17-920, filed 11/30/22, effective 1/1/23; WSR 21-24-066, § 296-17-920, filed 11/30/21, effective 1/1/22; WSR 20-24-094, § 296-17-920, filed 11/30/20, effective 1/1/21; WSR 19-24-029, § 296-17-920, filed 11/25/19, effective 1/1/20; WSR 18-24-073, § 296-17-920, filed 11/30/18, effective 1/1/19; WSR 17-24-041, § 296-17-920, filed 11/30/17, effective 1/1/18; WSR 16-24-014, § 296-17-920, filed 11/29/16, effective 1/1/17; WSR 15-24-103, § 296-17-920, filed 12/1/15, effective 1/1/16; WSR 14-24-084, § 296-17-920, filed 12/1/14, effective 1/1/15; WSR 13-24-073, § 296-17-920, filed 11/30/13, effective 1/1/14. Statutory Authority: RCW 51.16.035, 51.32.073, 51.08.010, and 51.04.020(1). WSR 12-24-048, § 296-17-920, filed 11/30/12, effective 1/1/13. Statutory Authority: RCW 51.04.020, 51.16.035, and 51.16.100. WSR 12-11-109, § 296-17-920, filed 5/22/12, effective 7/1/12. Statutory Authority: RCW 51.16.035, 51.32.073, and 51.04.020(1). WSR 11-24-057, § 296-17-920, filed 12/5/11, effective 1/5/12. Statutory Authority: RCW 51.16.035, 51.32.073, 51.18.010, and 51.04.020(1). WSR 11-04-069, § 296-17-920, filed 1/28/11, effective 2/28/11; WSR 09-24-086, § 296-17-920, filed 11/30/09, effective 1/1/10; WSR 08-24-074, § 296-17-920, filed 12/1/08, effective 1/1/09; WSR 07-24-046, § 296-17-920, filed 12/1/07, effective 1/1/08; WSR 06-24-054, § 296-17-920, filed 12/1/06, effective 1/1/07. Statutory Authority: RCW 51.04.020, 51.16.035, and 51.32.073. WSR 05-23-162, § 296-17-920, filed 11/22/05, effective 1/1/06; WSR 04-24-025, § 296-17-920, filed 11/23/04, effective 1/1/05. Statutory Authority: RCW 51.04.020, 51.16.035, 51.32.073, and 51.18.010. WSR 03-24-066, § 296-17-920, filed 12/1/03, effective 1/1/04. Statutory Authority: RCW 51.16.035, 51.32.073, 51.18.010, and 51.04.020(1). WSR 02-24-029, § 296-17-920, filed 11/27/02, effective 1/1/03. Statutory Authority: RCW 51.04.020, 51.16.035, 51.32.073, 51.18.010. WSR 01-23-061, § 296-17-920, filed 11/20/01, effective 1/1/02; WSR 00-23-101, § 296-17-920, filed 11/21/00, effective 1/1/01. Statutory Authority: RCW 51.04.020, 51.16.035 and 51.32.073. WSR 99-24-055, § 296-17-920, filed 11/29/99, effective 12/31/99; WSR 98-24-094, § 296-17-920, filed 12/1/98, effective 1/1/99; WSR 97-24-062, § 296-17-920, filed 12/1/97, effective 1/1/98; WSR 96-24-063, § 296-17-920, filed 11/29/96, effective 1/1/97. Statutory Authority: RCW 51.16.035 and 51.32.073. WSR 96-06-025, § 296-17-920, filed 2/28/96, effective 4/1/96. Statutory Authority: RCW 51.04.020. WSR 95-23-080, § 296-17-920, filed 11/20/95, effective 1/1/96; WSR 94-24-007, § 296-17-920, filed 11/28/94, effective 1/1/95; WSR 93-24-114, § 296-17-920, filed 12/1/93, effective 1/1/94. Statutory Authority: RCW 51.04.020(1) and 51.16.035. WSR 92-24-063, § 296-17-920, filed 11/30/92, effective 1/1/93; WSR 91-24-053, § 296-17-920, filed 11/27/91, effective 1/1/92; WSR 89-24-051 (Order 89-22), § 296-17-920, filed 12/1/89, effective 1/1/90. Statutory Authority: RCW 51.04.020 and 51.32.073. WSR 87-04-006 (Order 86-49), § 296-17-920, filed 1/23/87. Statutory Authority: RCW 51.16.035. WSR 86-12-041 (Order 86-18), § 296-17-920, filed 5/30/86, effective 7/1/86; WSR 83-24-017 (Order 83-36), § 296-17-920, filed 11/30/83, effective 1/1/84; WSR 82-24-047 (Order 82-38), § 296-17-920, filed 11/29/82, effective 1/1/83; WSR 81-24-042 (Order 81-30), § 296-17-920, filed 11/30/81, effective 1/1/82; WSR 80-17-016 (Order 80-23), § 296-17-920, filed 11/13/80, effective 1/1/81. Statutory Authority: RCW 51.04.030 and 51.16.035. WSR 79-12-086 (Order 79-18), § 296-17-920, filed 11/30/79, effective 1/1/80. Statutory Authority: RCW 51.04.020(1) and 51.16.035. WSR 78-12-043 (Order 78-23), § 296-17-920, filed 11/27/78, effective 1/1/79; Order 77-27, § 296-17-920, filed 11/30/77, effective 1/1/78; Order 77-10, § 296-17-920, filed 5/31/77; Order 76-36, § 296-17-920, filed 11/30/76; Order 75-38, § 296-17-920, filed 11/24/75, effective 1/1/76; Order 75-28, § 296-17-920, filed 8/29/75, effective 10/1/75; Order 74-40, § 296-17-920, filed 11/27/74, effective 1/1/75; Order 74-6, § 296-17-920, filed 1/23/74.]
+
+## Legislative questions or comments
+
+Call the Legislative Hotline
+1-800-562-6000
+TTY for deaf/hard of hearing: 1-800-833-6388
+
+Learn more about the Legislative Hotline
+
+- Studies, audits, and reports
+
+- Performance audits
+- Actuarial reporting
+- Transportation studies and reports
+- Reports from outside organizations
+- Investigation reports
+
+- Accessibility
+- Jobs
+- Public records requests
+- Site help
+- Contact us
+- Email updates (GovDelivery)
+
+- [image: Washington State Legistlature logo of a ring surrounding the capital building dome and oculus]
+- Disclaimer
+- Privacy Notice
+
+Copyright 2025. All Rights Reserved.

@@ -1,0 +1,25 @@
+wa-working-families-credit:
+  qualifying-child-count-cap:
+    status: available
+    value: 3
+    unit: count
+    evidence:
+      sources:
+        - p4-w-wa-wftc-eta
+        - p4-w-wa-wftc-law
+        - p4-w-wa-wftc-cpi
+        - p4-w-irs-2026-deductions
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Final tax2026 WFTC card unavailable. Project tax2025
+        [335,660,995,1330] by official Seattle CPI-W series CWURS49DSA0 last
+        complete twelve-month window Sep2024-Aug2025 / Sep2023-Aug2024 =
+        1.0260636392677709; each of six bimonthly observations equally weighted;
+        October2025 missing due federal shutdown. Nearest5 gives
+        [345,675,1020,1365]; minimum50 remains50. Reduction rates projected as
+        maximum/2500 or5000, matching published2025 ETA method. This window
+        substitution and projections are estimates, not enacted2026 DOR amounts.
+wa-senior-property-exemption:
+  # Bill relief applies independently of income-tax liability (p4-w-wa-property-law).
+  refundable: true

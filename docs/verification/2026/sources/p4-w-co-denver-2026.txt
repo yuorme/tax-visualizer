@@ -1,0 +1,56 @@
+Title: City and County of Denver Mayor’s 2026 Budget
+URL: https://denvergov.org/files/assets/public/v/4/finance/documents/budget/2026/final-2026-budget-book.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: f31334d56f431942cb4c851b8353df25c27243483aed454321dfb0a5ca068428
+Publication date modified: 2026-03-11
+PDF pages: 80 of 744
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 80 of 744 ---
+
+2026 Final Budget80
+General Fund - Discussion of General Fund Revenues
+Occupational Privilege Tax Collections (in 000s)
+49,86449,86449,864 50,95550,95550,955 53,09353,09353,093 54,94054,94054,940 50,66950,66950,669 52,31952,31952,319 56,38356,38356,383 56,62456,62456,624 57,13357,13357,133 57,13357,13357,133 57,13357,13357,133
+2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+Est.
+2026
+Est.
+$0
+$10,000
+$20,000
+$30,000
+$40,000
+$50,000
+$60,000
+Occupational Privilege Tax
+Denver’s occupational privilege tax (OPT) applies to both employees and businesses. Any person working within
+city limits and earning at least $500 per month pays the tax, along with any business that maintains a fixed or
+temporary location in Denver. Exemptions apply to religious and charitable organizations, though employees of
+those organizations are still subject to the employee portion. Employees pay $5.75 per month, while employers
+pay $4.00 per month for each taxable employee, owner, partner, or manager.
+2025 Estimate
+The revised 2025 estimate for OPT is $57.1 million, essentially flat compared to 2024 collections. This stability
+reflects slow labor force growth and a rising unemployment rate. The revised forecast also aligns with June
+year-to-date actuals.
+2026 Forecast
+The 2026 forecast is unchanged from 2025, with OPT revenue expected to remain flat.
+Property Tax Collections (in 000s)
+117,482117,482117,482 120,292120,292120,292 129,299129,299129,299 131,257131,257131,257 152,554152,554152,554 164,429164,429164,429 170,613170,613170,613 173,630173,630173,630 185,401185,401185,401 188,219188,219188,219 195,045195,045195,045
+2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+Est.
+2026
+Est.
+$0
+$20,000
+$40,000
+$60,000
+$80,000
+$100,000
+$120,000
+$140,000
+$160,000
+$180,000
+$200,000
+$220,000

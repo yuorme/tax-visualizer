@@ -1,0 +1,41 @@
+Title: 1 Contents 27 Transportation CPI
+URL: https://cdn.kingcounty.gov/-/media/king-county/independent/governance-and-leadership/government-oversight/forecasting/documents/march2026_pdfadopted.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 06073f255575ae178f78b25d34a961618d3c939246f35c37eb63708a8035b329
+Publication date modified: 2026-03-16
+PDF pages: 29 of 53
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 29 of 53 ---
+
+Year Diesel Annual
+Growth Gasoline Annual
+Growth
+2017 $1.81 - $2.11 -
+2018 $2.22 22.40% $2.39 13.45%
+2019 $2.05 -7.48% $2.37 -0.84%
+2020 $1.32 -35.61% $1.85 -21.94%
+2021 $2.25 70.45% $2.62 41.62%
+2022 $3.84 70.67% $3.44 31.30%
+2023 $3.46 -9.86% $3.39 -1.59%
+2024 $2.86 -17.49% $3.06 -9.74%
+2025 $3.22 12.57% $3.08 0.64%
+2026 $3.44 7.10% $3.13 1.81%
+2027 $3.39 -1.69% $3.17 1.18%
+2028 $3.50 3.53% $3.19 0.86%
+2029 $3.64 3.94% $3.28 2.53%
+2030 - - - -
+2031 - - - -
+2032 - - - -
+2033 - - - -
+2034 - - - -
+2035 - - - -
+Notes:
+1. Forecast diesel values are average annual Tacoma rack price for King County's
+ultra-low sulfur diesel purchases.
+2. Forecast gasoline values are WA state fuel prices for UNL Regular 9.0 RVP
+excluding delivery charges and taxes.
+Page 29
+March 2026 Diesel and Gasoline Dollar per Gallon Forecast
+Office of Economic and Financial Analysis

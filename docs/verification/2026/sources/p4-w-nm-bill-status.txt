@@ -1,0 +1,207 @@
+Title: New Mexico2026 proposed wage-tax changes, official dispositions
+URL: https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legno=93&legtype=B&year=26
+Fetched: 2026-12-02
+Extraction: web tool official bill histories after direct fetch-source returned no text. Each response below includes its URL. No original-response hash asserted; pins hash extract bytes.
+
+Legislation - New Mexico Legislature (https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legno=93&legtype=B&year=26)
+citeturn77view0 [wordlim: 200] Crawled: yesterday; Content type: text/html; Source: open({"ref_id":"https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legno=93&legtype=B&year=26","lineno":null}); Total lines: 61
+L0: [Input] [Input] [Input] [Input]
+L1: 
+L2: [Input]
+L3: #
+L4: 2026 Regular Session - HB 93
+L5: 
+L6: ID
+L7: HB 93
+L8: Title
+L9: STANDARD INCOME TAX DEDUCTION INCREASE
+L10: Sponsor
+L11: 【0†Elaine Sena Cortez】
+L12: 【1†Rebecca Dow】
+L13: Current Location
+L14: Died (API.)
+L15: 
+L16: Text
+L17: 【2†Introduced (PDF)   1/16/26】 【3†Introduced (HTML)   1/16/26】
+L18: 
+L19: * * *
+L20: 
+L21: 【4†2 Sponsors】 【4†0 Votes】 【4†1 Analysis】
+L22: 【4†1 Committee Reports】
+L23: 【4†0 Committee Substitutions & Amendments】
+L24: 【4†0 Floor Amendments】 【4†4 Actions】 【4†0 Gov. Vetoes】
+L25: 
+L26: 【1†Representative Rebecca Dow】
+L27: 【0†Representative Elaine Sena Cortez】
+L28: 
+L29: No Votes Found
+L30: 【5†Fiscal Impact Report】
+L31: 【6†Click here for Agency Analysis List】
+L32: 
+L33: 【7†HGEIC Committee Report   2/13/26】
+L34: 
+L35: Submitted
+L36: 
+L37: Proposed
+L38: 
+L39: Adopted
+L40: 
+L41: Not Adopted
+L42: 
+L43: Proposed
+L44: 
+L45: Adopted
+L46: 
+L47: Not Adopted
+L48: ActionText: HPREF [1] HGEIC/HTRC-HGEIC [8] DP-HTRC API.
+L49: 【8†Key to Abbreviations】
+L50: 【9†Legislative Days with Corresponding Calendar Days】
+L51: Sent to HPREF - Referrals: HPREF
+L52: Legislative Day: 1
+L53: Calendar Day: 01/22/2026
+L54: Sent to HGEIC - Referrals: HGEIC/HTRC
+L55: Legislative Day: 8
+L56: Calendar Day: 02/13/2026
+L57: HGEIC: Reported by committee with Do Pass recommendation
+L58: Action Postponed Indefinitely
+L59: 
+L60: No Gov. Vetoes Found
+--------------------------------------------------------------------------------
+Legislation - New Mexico Legislature (https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legno=264&legtype=B&year=26)
+citeturn77view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legno=264&legtype=B&year=26","lineno":null}); Total lines: 69
+L0: [Input] [Input] [Input] [Input]
+L1: 
+L2: [Input]
+L3: #
+L4: 2026 Regular Session - HB 264
+L5: 
+L6: ID
+L7: HB 264
+L8: Title
+L9: VARIOUS INCOME TAX DEDUCTIONS
+L10: Sponsor
+L11: 【0†Mark Duncan】
+L12: 【1†Mark B. Murphy】
+L13: 【2†Jonathan A. Henry】
+L14: 【3†Rebecca Dow】
+L15: 【4†William A. Hall II】
+L16: Current Location
+L17: Died (API.)
+L18: 
+L19: Text
+L20: 【5†Introduced (PDF)   1/30/26】 【6†Introduced (HTML)   1/30/26】
+L21: 
+L22: * * *
+L23: 
+L24: 【7†6 Sponsors】 【7†0 Votes】 【7†0 Analysis】
+L25: 【7†0 Committee Reports】
+L26: 【7†0 Committee Substitutions & Amendments】
+L27: 【7†0 Floor Amendments】 【7†4 Actions】 【7†0 Gov. Vetoes】
+L28: 【3†Representative Rebecca Dow】
+L29: 【0†Representative Mark Duncan】
+L30: 【4†Representative William A. Hall II】
+L31: 【2†Representative Jonathan A. Henry】
+L32: 【1†Representative Mark B. Murphy】
+L33: 【8†Representative Luis M. Terrazas】
+L34: 
+L35: No Votes Found
+L36: 
+L37: No Analyses Found
+L38: 
+L39: No Committee Reports Found
+L40: 
+L41: Submitted
+L42: 
+L43: Proposed
+L44: 
+L45: Adopted
+L46: 
+L47: Not Adopted
+L48: 
+L49: Proposed
+L50: 
+L51: Adopted
+L52: 
+L53: Not Adopted
+L54: ActionText: [3] HHHC/HTRC-HHHC [4] w/drn - ref HTRC-HTRC API.
+L55: 【9†Key to Abbreviations】
+L56: 【10†Legislative Days with Corresponding Calendar Days】
+L57: Legislative Day: 3
+L58: Calendar Day: 01/30/2026
+L59: Sent to HHHC - Referrals: HHHC/HTRC
+L60: Legislative Day: 4
+L61: Calendar Day: 02/02/2026
+L62: Withdrawn from committee or daily calendar for subsequent action
+L63: Legislative Day: 4
+L64: Calendar Day: 02/02/2026
+L65: Referred to: HTRC
+L66: Action Postponed Indefinitely
+L67: 
+L68: No Gov. Vetoes Found
+--------------------------------------------------------------------------------
+Legislation - New Mexico Legislature (https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legno=296&legtype=B&year=26)
+citeturn77view2 [wordlim: 200] Crawled: yesterday; Content type: text/html; Source: open({"ref_id":"https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legno=296&legtype=B&year=26","lineno":null}); Total lines: 62
+L0: [Input] [Input] [Input] [Input]
+L1: 
+L2: [Input]
+L3: #
+L4: 2026 Regular Session - HB 296
+L5: 
+L6: ID
+L7: HB 296
+L8: Title
+L9: INCREASE WORKING FAMILY TAX CREDIT
+L10: Sponsor
+L11: 【0†Derrick J. Lente】
+L12: 【1†Cristina Parajón】
+L13: 【2†Luis M. Terrazas】
+L14: Current Location
+L15: Died (API.)
+L16: 
+L17: Text
+L18: 【3†Introduced (PDF)   2/03/26】 【4†Introduced (HTML)   2/03/26】
+L19: 
+L20: * * *
+L21: 
+L22: 【5†3 Sponsors】 【5†0 Votes】 【5†1 Analysis】
+L23: 【5†1 Committee Reports】
+L24: 【5†0 Committee Substitutions & Amendments】
+L25: 【5†0 Floor Amendments】 【5†3 Actions】 【5†0 Gov. Vetoes】
+L26: 【0†Representative Derrick J. Lente】
+L27: 【1†Representative Cristina Parajón】
+L28: 【2†Representative Luis M. Terrazas】
+L29: 
+L30: No Votes Found
+L31: 
+L32: 【6†Fiscal Impact Report】
+L33: 【7†Click here for Agency Analysis List】
+L34: 
+L35: 【8†HHHC Committee Report   2/09/26】
+L36: 
+L37: Submitted
+L38: 
+L39: Proposed
+L40: 
+L41: Adopted
+L42: 
+L43: Not Adopted
+L44: 
+L45: Proposed
+L46: 
+L47: Adopted
+L48: 
+L49: Not Adopted
+L50: ActionText: [5] HHHC/HTRC-HHHC [6] DP-HTRC API.
+L51: 【9†Key to Abbreviations】
+L52: 【10†Legislative Days with Corresponding Calendar Days】
+L53: Legislative Day: 5
+L54: Calendar Day: 02/03/2026
+L55: Sent to HHHC - Referrals: HHHC/HTRC
+L56: Legislative Day: 6
+L57: Calendar Day: 02/09/2026
+L58: HHHC: Reported by committee with Do Pass recommendation
+L59: Action Postponed Indefinitely
+L60: 
+L61: No Gov. Vetoes Found
+
+

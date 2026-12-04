@@ -1,0 +1,19 @@
+Title: co-places
+URL: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_8.csv
+Fetched: 2026-12-02
+SHA-256 of the original: 4fff35f177e2156f06d157609a7277f25b54d8549027db2bbadafc0654344dd0
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Selection: Colorado current 2025 total and county-part place populations for occupational-tax cities; official selected columns unchanged.
+
+SUMLEV|STATE|COUNTY|PLACE|NAME|POPESTIMATE2025
+162|08|000|04000|Aurora city|410053
+162|08|000|20000|Denver city|740613
+162|08|000|30340|Glendale city|4475
+162|08|000|33035|Greenwood Village city|15323
+162|08|000|69645|Sheridan city|5972
+157|08|005|30340|Glendale city|4475
+157|08|005|33035|Greenwood Village city|15323
+157|08|005|69645|Sheridan city|5972
+157|08|031|20000|Denver city|740613

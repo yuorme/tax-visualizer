@@ -1,0 +1,10 @@
+co-earned-income-credit:
+  ordinary-childless-minimum-age:
+    status: available
+    value: 19
+    unit: years
+    evidence:
+      sources: [p4-w-co-eitc]
+      vintage: "2026"
+      basis: published
+      estimated: false

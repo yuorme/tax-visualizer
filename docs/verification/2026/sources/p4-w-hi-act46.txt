@@ -1,0 +1,115 @@
+Title: Department of Taxation Announcement No. 2024-03
+URL: https://files.hawaii.gov/tax/news/announce/ann24-03.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 35dcd6a1b9f5d22b31f49fd2fdd7b8ac04445166d9f85c2a93e6a2ab83dcdde9
+Publication date modified: 2026-02-26
+PDF pages: 1-3 of 8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 8 ---
+
+JOSH GREEN, M.D.
+GOVERNOR
+SYLVIA LUKE
+LT. GOVERNOR
+STATE OF HAWAIʻI
+DEPARTMENT OF TAXATION
+Ka ʻOihana ʻAuhau
+P.O. BOX 259
+HONOLULU, HAWAIʻI 96809
+PHONE NO: 808-587-1530
+GARY S. SUGANUMA
+DIRECTOR OF TAXATION
+KRISTEN M.R. SAKAMOTO
+DEPUTY DIRECTOR
+FAX NO: 808-587-1584
+June 3, 2024
+DEPARTMENT OF TAXATION ANNOUNCEMENT NO. 2024-03
+RE: Act 46, Session Laws of Hawaiʻi 2024, Relating to Income Tax
+On June 3, 2024, H.B. 2404, H.D. 1, S.D. 1, C.D. 1 was signed into law by Governor
+Josh Green, M.D. and became Act 46, Session Laws of Hawaiʻi 2024. Act 46 is effective upon
+approval and applies to taxable years beginning after December 31, 2023.
+Act 46 increases the standard deduction amounts, with amendments taking effect in tax
+years 2024, 2026, 2028, 2030, and 2031. Act 46 also amends the income tax brackets by
+increasing the income limits in each bracket, with amendments taking effect in tax years 2025,
+2027, and 2029. The specific amendments that apply in each tax year are summarized below.
+The Department will be amending Form HW-4, Employee’s Withholding Allowance and
+Status Certificate, and Booklet A, Employer’s Tax Guide, later this year for tax years 2025 and
+beyond. Form HW-4 and Booklet A will not be amended for tax year 2024.
+Tax Year 2024
+For tax year 2024, the standard deduction amounts will be as follows:
+Standard Deduction (effective tax year 2024)
+Filing Status Amount
+Joint or Surviving Spouse $8,800
+Head of Household $6,424
+Single or Married Filing Separate $4,400
+The income tax brackets will be the same as in tax year 2023.
+Tax Year 2025
+For tax year 2025, the standard deduction amounts will be the same as in tax year 2024.
+The income tax brackets will be as follows:
+
+--- PDF page 2 of 8 ---
+
+Department of Taxation Announcement No. 2024-03
+June 3, 2024
+Page 2 of 8
+Joint or Surviving Spouse (effective tax year 2025)
+Taxable Income Tax
+Not Over $19,200 1.4% of taxable income
+Over $19,200 but not over $28,800 $269 plus 3.2% of excess over $19,200
+Over $28,800 but not over $38,400 $576 plus 5.5% of excess over $28,800
+Over $38,400 but not over $48,000 $1,104 plus 6.4% of excess over $38,400
+Over $48,000 but not over $72,000 $1,718 plus 6.8% of excess over $48,000
+Over $72,000 but not over $96,000 $3,350 plus 7.2% of excess over $72,000
+Over $96,000 but not over $250,000 $5,078 plus 7.6% of excess over $96,000
+Over $250,000 but not over $350,000 $16,782 plus 7.9% of excess over $250,000
+Over $350,000 but not over $450,000 $24,682 plus 8.25% of excess over $350,000
+Over $450,000 but not over $550,000 $32,932 plus 9% of excess over $450,000
+Over $550,000 but not over $650,000 $41,932 plus 10% of excess over $550,000
+Over $650,000 $51,932 plus 11% of excess over $650,000
+Head of Household (effective tax year 2025)
+Taxable Income Tax
+Not over $14,400 1.4% of taxable income
+Over $14,400 but not over $21,600 $202 plus 3.2% of excess over $14,400
+Over $21,600 but not over $28,800 $432 plus 5.5% of excess over $21,600
+Over $28,800 but not over $36,000 $828 plus 6.4% of excess over $28,800
+Over $36,000 but not over $54,000 $1,289 plus 6.8% of excess over $36,000
+Over $54,000 but not over $72,000 $2,513 plus 7.2% of excess over $54,000
+Over $72,000 but not over $187,500 $3,809 plus 7.6% of excess over $72,000
+Over $187,500 but not over $262,500 $12,587 plus 7.9% of excess over $187,500
+Over $262,500 but not over $337,500 $18,512 plus 8.25% of excess over $262,500
+Over $337,500 but not over $412,500 $24,699 plus 9% of excess over $337,500
+Over $412,500 but not over $487,500 $31,449 plus 10% of excess over $412,500
+Over $487,500 $38,949 plus 11% of excess over $487,500
+
+--- PDF page 3 of 8 ---
+
+Department of Taxation Announcement No. 2024-03
+June 3, 2024
+Page 3 of 8
+Single or Married Filing Separate (effective tax year 2025)
+Taxable Income Tax
+Not over $9,600 1.4% of taxable income
+Over $9,600 but not over $14,400 $134 plus 3.2% of excess over $9,600
+Over $14,400 but not over $19,200 $288 plus 5.5% of excess over $14,400
+Over $19,200 but not over $24,000 $552 plus 6.4% of excess over $19,200
+Over $24,000 but not over $36,000 $859 plus 6.8% of excess over $24,000
+Over $36,000 but not over $48,000 $1,675 plus 7.2% of excess over $36,000
+Over $48,000 but not over $125,000 $2,539 plus 7.6% of excess over $48,000
+Over $125,000 but not over $175,000 $8,391 plus 7.9% of excess over $125,000
+Over $175,000 but not over $225,000 $12,341 plus 8.25% of excess over $175,000
+Over $225,000 but not over $275,000 $16,466 plus 9% of excess over $225,000
+Over $275,000 but not over $325,000 $20,966 plus 10% of excess over $275,000
+Over $325,000 $25,966 plus 11% of excess over $325,000
+Tax Year 2026
+For tax year 2026, the standard deduction amounts will be as follows:
+Standard Deduction (effective tax year 2026)
+Filing Status Amount
+Joint or Surviving Spouse $16,000
+Head of Household $12,000
+Single or Married Filing Separate $8,000
+The income tax brackets will be the same as in tax year 2025.
+Tax Year 2027
+For tax year 2027, the standard deductions amounts will be the same as in tax year 2026.
+The income tax brackets will be as follows:

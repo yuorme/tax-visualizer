@@ -1,0 +1,55 @@
+Title: Income Thresholds Tax Years 2024-2026
+URL: https://dor.wa.gov/sites/default/files/2023-08/Income_ThreshTY24-26.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 25c4b527d07a86b6065f37e65069df55a146eeb58fe713a92ec6bb8558e5c2ee
+Publication date modified: 2023-08-01
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+County Income Threshold 1 Income Threshold 2 Income Threshold 3 Deferral Threshold
+Adams 30,300$ 36,000$ 41,000$ 45,450$
+Asotin 30,300$ 36,000$ 42,000$ 45,450$
+Benton 40,000$ 48,000$ 56,000$ 59,118$
+Chelan 35,000$ 41,000$ 48,000$ 51,012$
+Clallam 33,000$ 40,000$ 46,000$ 49,239$
+Clark 44,000$ 53,000$ 62,000$ 65,548$
+Columbia 31,000$ 37,000$ 43,000$ 45,836$
+Cowlitz 39,000$ 46,000$ 54,000$ 57,273$
+Douglas 33,000$ 40,000$ 46,000$ 48,822$
+Ferry 30,300$ 35,350$ 40,400$ 45,450$
+Franklin 43,000$ 52,000$ 61,000$ 64,408$
+Garfield 34,000$ 40,000$ 47,000$ 49,562$
+Grant 33,000$ 40,000$ 46,000$ 52,064$
+Grays Harbor 30,300$ 35,350$ 40,400$ 45,450$
+Island 39,000$ 46,000$ 54,000$ 57,370$
+Jefferson 32,000$ 39,000$ 45,000$ 47,730$
+King 60,000$ 72,000$ 84,000$ 88,998$
+Kitsap 46,000$ 56,000$ 65,000$ 68,803$
+Kittitas 31,000$ 37,000$ 43,000$ 46,713$
+Klickitat 33,000$ 40,000$ 47,000$ 49,422$
+Lewis 34,000$ 41,000$ 48,000$ 50,932$
+Lincoln 35,000$ 41,000$ 48,000$ 51,177$
+Mason 39,000$ 47,000$ 55,000$ 58,452$
+Okanogan 30,300$ 35,350$ 41,000$ 45,450$
+Pacific 31,000$ 37,000$ 43,000$ 45,702$
+Pend Oreille 30,300$ 35,350$ 40,400$ 45,450$
+Pierce 46,000$ 55,000$ 64,000$ 68,319$
+San Juan 35,000$ 42,000$ 49,000$ 51,699$
+Skagit 34,000$ 41,000$ 48,000$ 50,487$
+Skamania 42,000$ 50,000$ 58,000$ 61,846$
+Snohomish 54,000$ 64,000$ 75,000$ 79,578$
+Spokane 36,000$ 43,000$ 50,000$ 53,014$
+Stevens 32,000$ 38,000$ 45,000$ 47,431$
+Thurston 42,000$ 51,000$ 59,000$ 62,519$
+Wahkiakum 34,000$ 41,000$ 48,000$ 50,678$
+Walla Walla 34,000$ 40,000$ 47,000$ 49,553$
+Whatcom 37,000$ 44,000$ 52,000$ 54,779$
+Whitman 30,300$ 35,350$ 40,400$ 45,450$
+Yakima 33,000$ 39,000$ 45,000$ 48,005$
+Income Thresholds
+For Senior Citizen and Disabled Persons
+Property Tax Exemption and Deferral
+For Tax Years 2024-2026

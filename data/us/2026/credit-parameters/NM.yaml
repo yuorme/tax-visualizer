@@ -1,0 +1,24 @@
+nm-low-income-comprehensive-rebate:
+  exemption-count-cap:
+    status: available
+    value: 6
+    unit: count
+    evidence:
+      sources:
+        - p4-w-nm-rebate-law
+        - p4-w-nm-rc
+        - p4-w-bls-cpi-sept
+        - p4-w-bls-cpi-base
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Project2026 LICTR statutory credit
+        amounts×September2025CPI324.800/September2021CPI274.310, floor whole
+        USD; preserve nonindexed income ranges and household-exemption columns.
+        Published2025 cells verify indexing shape; final2026 table pending. MGI
+        conservatively uses gross cash wages before retirement/health
+        deductions, no outside income or gifts/assistance; contract does not
+        carry all statutory MGI facts.
+nm-county-low-income-property-rebate:
+  # PIT-RC pays this rebate independently of income-tax liability (p4-w-nm-rc).
+  refundable: true

@@ -1,0 +1,54 @@
+Title: RCW 1.90.100
+URL: https://app.leg.wa.gov/RCW/default.aspx?cite=1.90.100
+Fetched: 2026-12-02
+SHA-256 of the original: c78be43c243e6514957a1b553785f3f31cb105ab9ef90199c2a31cf39814ae5d
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: Washington State Legistlature logo of a ring surrounding the capital building dome and oculus]
+Website Search Term
+
+Home / State laws and rules / RCWs / Title 1 / Chapter 1.90 / Section 1.90.100
+Print
+PDF
+
+# RCW 1.90.100
+
+## Personal income tax prohibition.
+
+(1) Neither the state nor any county, city, or other local jurisdiction in the state of Washington may tax any individual person on any form of personal income. For the purposes of this chapter, "income" has the same meaning as "gross income" in 26 U.S.C. Sec. 61.
+(2) Subsection (1) of this section does not apply to the tax authorized in chapter 82A.04 RCW so long as the standard deduction is at least $1,000,000 for a household.
+[ 2026 c 238 s 1201; 2024 c 5 s 1 (Initiative Measure No. 2111).]
+
+### Notes:
+
+Findings—Intent—Effect of invalidation of 2026 c 238 s 201—Automatic expiration date and tax preference performance statement exemption—Necessity of act—Intent—Implementation by department of revenue—2026 c 238: See notes following RCW 82A.04.030.
+
+## Legislative questions or comments
+
+Call the Legislative Hotline
+1-800-562-6000
+TTY for deaf/hard of hearing: 1-800-833-6388
+
+Learn more about the Legislative Hotline
+
+- Studies, audits, and reports
+
+- Performance audits
+- Actuarial reporting
+- Transportation studies and reports
+- Reports from outside organizations
+- Investigation reports
+
+- Accessibility
+- Jobs
+- Public records requests
+- Site help
+- Contact us
+- Email updates (GovDelivery)
+
+- [image: Washington State Legistlature logo of a ring surrounding the capital building dome and oculus]
+- Disclaimer
+- Privacy Notice
+
+Copyright 2025. All Rights Reserved.

@@ -1,0 +1,48 @@
+hi-schedule-single:
+  table-below:
+    status: available
+    value: 100000
+    unit: USD/year
+    evidence:
+      sources:
+        - p4-w-hi-act46
+        - p4-w-hi-rates
+      vintage: "2026"
+      basis: published
+      estimated: false
+hi-schedule-head-of-household:
+  table-below:
+    status: available
+    value: 100000
+    unit: USD/year
+    evidence:
+      sources:
+        - p4-w-hi-act46
+        - p4-w-hi-rates
+      vintage: "2026"
+      basis: published
+      estimated: false
+hi-schedule-married-filing-jointly:
+  table-below:
+    status: available
+    value: 100000
+    unit: USD/year
+    evidence:
+      sources:
+        - p4-w-hi-act46
+        - p4-w-hi-rates
+      vintage: "2026"
+      basis: published
+      estimated: false
+hi-published-tax-table:
+  table-below:
+    status: available
+    value: 100000
+    unit: USD/year
+    evidence:
+      sources:
+        - p4-w-hi-act46
+        - p4-w-hi-rates
+      vintage: "2026"
+      basis: published
+      estimated: false
