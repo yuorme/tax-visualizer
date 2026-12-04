@@ -1,9 +1,7 @@
 {
   "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
   "branch": "feat/418-us-data-south-central",
-  "jurisdictions": [
-    "MS"
-  ],
+  "jurisdictions": ["MS"],
   "files": [
     {
       "path": "data/us/2026/south-central/MS.yaml",
