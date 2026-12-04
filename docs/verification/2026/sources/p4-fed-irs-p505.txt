@@ -1,0 +1,1829 @@
+Title: 2026 Publication 505
+URL: https://www.irs.gov/pub/irs-prior/p505--2026.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: c69e87caa93cdefa4493f0ec1d8478b1ff9ec1329ee18c7b9d442f2dcb79c621
+Publication date modified: 2026-04-03
+PDF pages: 1-3,22-30 of 48
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 48 ---
+
+Introduction
+The federal income tax is a pay-as-you-go tax.
+You must pay the tax as you earn or receive in-
+come during the year. There are two ways to
+pay as you go.
+• Withholding. If you are an employee, your
+employer probably withholds income tax
+from your pay. In addition, tax may be with-
+held from certain other income, such as
+pensions, bonuses, commissions, and
+gambling winnings. The amount withheld is
+paid to the IRS in your name.
+• Estimated tax. If you don’t pay your tax
+through withholding or don’t pay enough
+tax that way, you might have to pay estima-
+ted tax. People who are in business for
+themselves will generally have to pay their
+tax this way. You may have to pay estima-
+ted tax if you receive income such as divi-
+dends, interest, capital gains, rents, and
+royalties. Estimated tax is used to pay not
+only income tax but other taxes such as
+self-employment tax and alternative mini-
+mum tax.
+This publication explains both of these meth-
+ods. It also explains how to take credit on your
+return for the tax that was withheld and for your
+estimated tax payments.
+If you didn’t pay enough tax during the year,
+either through withholding or by making estima-
+ted tax payments, you may have to pay a pen-
+alty. Generally, the IRS can figure this penalty
+for you.
+Nonresident aliens. Before completing
+Form W-4, nonresident alien employees should
+see Notice 1392, Supplemental Form W-4 In-
+structions for Nonresident Aliens (Rev. January
+2020), which provides nonresident aliens who
+are not exempt from withholding instructions for
+completing Form W-4, and the Instructions for
+Form 8233, Exemption From Withholding on
+Compensation for Independent (and Certain
+Dependent) Personal Services of a Nonresident
+Alien Individual. Also, see chapter 8 of Pub.
+519.
+Final regulations on income tax with-
+holding. Final regulations on income tax with-
+holding were published in the Federal Register
+on October 6, 2020 (at 85 FR 63019). The regu-
+lations implement changes made by the Tax
+Cuts and Jobs Act and reflect the redesigned
+withholding certificate (Form W-4). See the reg-
+ulations for detailed information on income tax
+withholding.
+Comments and suggestions. We welcome
+your comments about this publication and sug-
+gestions for future editions.
+You can send us comments through
+IRS.gov/FormComments. Or, you can write to
+the Internal Revenue Service, Tax Forms and
+Publications, 1111 Constitution Ave. NW,
+IR-6526, Washington, DC 20224.
+Although we can’t respond individually to
+each comment received, we do appreciate your
+feedback and will consider your comments and
+suggestions as we revise our tax forms, instruc-
+tions, and publications. Don’t send tax ques-
+tions, tax returns, or payments to the above ad-
+dress.
+Publication 505
+Tax
+Withholding
+and Estimated
+Tax
+For use in 2026
+Get forms and other information faster and easier at:
+• IRS.gov (English)
+• IRS.gov/Spanish (Español)
+• IRS.gov/Chinese (中文)
+• IRS.gov/Korean (한국어)
+• IRS.gov/Russian (Pусский)
+• IRS.gov/Vietnamese (Tiếng Việt)
+Publication 505 (2026) Catalog Number 15008E
+Mar 31, 2026 Department of the Treasury Internal Revenue Service www.irs.gov
+
+--- PDF page 2 of 48 ---
+
+Getting answers to your tax questions.
+If you have a tax question not answered by this
+publication or the How To Get Tax Help section
+at the end of this publication, go to the IRS In-
+teractive Tax Assistant page at IRS.gov/
+Help/ITA where you can find topics by using the
+search feature or viewing the categories listed.
+Getting tax forms, instructions, and pub-
+lications. Go to IRS.gov/Forms to download
+current and prior-year forms, instructions, and
+publications.
+Ordering tax forms, instructions, and
+publications. Go to IRS.gov/OrderForms to or-
+der current forms, instructions, and publica-
+tions; call 800-829-3676 to order prior-year
+forms and instructions. The IRS will process
+your order for forms and publications as soon
+as possible. Don’t resubmit requests you’ve al-
+ready sent us. You can get forms and publica-
+tions faster online.
+What’s New for 2026
+Use your 2025 tax return as a guide in figuring
+your 2026 estimated tax, but be sure to
+consider the following.
+Standard deduction amount increased. For
+2026, the standard deduction amount has been
+increased for all filers, and the amounts are as
+follows.
+• Single or Married filing sepa-
+rately—$16,100.
+• Married filing jointly or Qualifying surviving
+spouse—$32,200.
+• Head of household—$24,150.
+Retirement savings contribution credit in-
+come limits increased. In order to claim this
+credit for 2026, your MAGI must not be more
+than $40,250 ($80,500 if Married filing jointly;
+$60,375 if Head of household).
+Adoption credit or exclusion. The maximum
+adoption credit or exclusion for employer-provi-
+ded adoption benefits has increased to
+$17,670. In order to claim either the credit or ex-
+clusion, your MAGI must be less than $305,080.
+For 2026, up to $5,120 of the adoption credit is
+now refundable. The refundable portion is de-
+termined per child.
+Changes to QBID. Recent legislation made
+the qualified business income deduction (QBID)
+permanent. In addition, beginning in 2026, if
+you have a minimum of $1,000 in total qualified
+business income from an active trade or busi-
+ness, you may be able to claim a minimum
+QBID of $400. Also, the phase-in range for tax-
+payers who are married filing jointly will in-
+crease to $150,000 and to $75,000 for all other
+filing statuses.
+Casualty loss deduction made permanent
+and expanded. The deduction for certain per-
+sonal casualty losses has been made perma-
+nent. In addition, beginning in 2026, a personal
+casualty loss deduction can also include losses
+associated with a state-declared disaster. For
+more information, see the Instructions for Form
+4684 and Pub. 547.
+Deduction for educator expenses. Begin-
+ning in 2026, if you are an eligible educator with
+qualifying expenses, you may be able to claim a
+deduction for those expenses on Form 1040,
+Schedule 1, as well as an itemized deduction
+on Schedule A (Form 1040). You will take the
+deduction on Schedule 1 (Form 1040) and then
+determine the amount of any itemized deduc-
+tion you can take on Schedule A. The type of
+expenses that qualify for each deduction is
+slightly different.
+Mortgage insurance premiums. Beginning in
+2026, the election to deduct qualified mortgage
+insurance premiums paid under a mortgage in-
+surance contract issued after December 31,
+2006, in connection with a home acquisition
+debt that was secured by a first or second home
+has been made permanent.
+Limit on itemized deductions. For 2026, your
+overall itemized deductions may be reduced. If
+your taxable income is more than the following
+amounts, your itemized deductions will be re-
+duced by 5.4% of the lesser of (1) your total
+itemized deductions or (2) the amount your tax-
+able income is more than the following
+amounts.
+• $768,700 if Married filing jointly or Qualify-
+ing surviving spouse,
+• $640,600 if Head of household or Single,
+or
+• $384,350 if Married filing separately.
+The limitation will be applied after any other
+applicable limitations on your itemized deduc-
+tions and will not apply when figuring any QBID.
+Moving expense deduction for members of
+the intelligence community. Beginning in
+2026, in addition to members of the Armed
+Forces, members of the intelligence community
+may be able to deduct their moving expenses
+on Schedule 1 (Form 1040). For more informa-
+tion, see the instructions for Schedule 1 (Form
+1040).
+Limitation on deductible gambling losses.
+Beginning in 2026, your gambling loss deduc-
+tion on Schedule A (Form 1040) will be limited
+to lesser of (1) 90% of your gambling losses or
+(2) your gambling winnings.
+Changes to the child and dependent care
+credit. For 2026, recent legislation has en-
+hanced the credit for qualifying child and de-
+pendent care expenses paid for the care of an
+eligible child. The credit amount remains $3,000
+($6,000 for two or more qualifying children) but
+the maximum credit rate has increased from
+35% to 50% of your qualifying expenses.
+Charitable contribution deduction for
+non-itemizers. Beginning in 2026, you can
+claim a deduction for cash contributions made
+to eligible tax-exempt organizations. You don’t
+have to itemize to take the deduction. The maxi-
+mum deduction is $1,000 ($2,000 for married
+filing jointly) with certain other limitations.
+Charitable contribution deduction floor for
+itemized deductions. Beginning in 2026, if
+you itemize, you can only deduct charitable
+contributions that are more than 0.5% of your
+adjusted gross income. Any amount that falls
+under the 0.5% floor can’t be deducted in 2026.
+This limitation is in addition to the overall limit on
+itemized deductions.
+Expiration of credits. The following credits
+have expired and you can no longer claim them
+on your return in 2026.
+• Credit for energy efficient home improve-
+ments.
+• Credit for residential clean energy systems.
+The credit for alternative refueling property
+expires in 2026 for property acquired and
+placed in service after June 30, 2026.
+SSN required for education credits. Begin-
+ning in 2026, a valid social security number is-
+sued before the due date of the return (includ-
+ing extensions) is required in order to be eligible
+to claim the American Opportunity Credit and
+Lifetime Learning Credit. If you are claiming the
+American Opportunity Credit, you must include
+the EIN of the institution to which you paid quali-
+fied tuition and related expenses on Form 8863.
+Changes to the premium tax credit. Begin-
+ning in 2026, the following changes apply to the
+premium tax credit.
+• If your household income is more than
+400% of the federal poverty line, you are
+no longer eligible for the premium tax
+credit.
+• There is no longer a limit on the amount
+you will have to pay back if you received
+too much in advanced credit; this is true
+even if your household income is less than
+400% of the federal poverty line.
+Changes to information returns for quali-
+fied tips. If you received qualified tips in 2026,
+these tips should be reported to you as follows.
+• Form W-2, box 12, code “TP.”
+• Form 1099-MISC, box 13a.
+• Form 1099-NEC, box 1b.
+• Form 1099-K, box 1c.
+The Treasury Tipped Occupation Code(s)
+for the occupation in which you earned the
+qualified tips should be reported to you as fol-
+lows.
+• Form W-2, box 14b.
+• Form 1099-MISC, box 13b.
+• Form 1099-NEC, box 1c.
+• Form 1099-K, box 1d.
+You can use this information when figuring
+your 2026 deduction for qualified tips on Sched-
+ule 1-A (Form 1040). Also, see IRS.gov/
+TippedOccupations.
+Changes to information returns for quali-
+fied overtime. If you received qualified over-
+time in 2026, the amount should be reported to
+you as follows.
+• Form W-2, box 12, code “TT.”
+• Form 1099-MISC, box 14.
+• Form 1099-NEC, box 1d.
+You can use this information when figuring
+your 2026 deduction for qualified overtime on
+Schedule 1-A (Form 1040).
+Increase in threshold for backup withhold-
+ing. Beginning in 2026, the amount of winnings
+subject to backup withholding and information
+reporting has increased. If you have winnings of
+at least $2,000 from bingo or slot machines,
+keno, and certain other gambling winnings, the
+payer will withhold a flat 24%.
+Reminders
+Future developments. The IRS has created a
+page on IRS.gov for information about Pub. 505
+at IRS.gov/Pub505. Information about any fu-
+ture developments affecting Pub. 505 (such as
+legislation enacted after we release it) will be
+posted on that page.
+Social security tax. Generally, each employer
+for whom you work during the tax year must
+2 Publication 505 (2026)
+
+--- PDF page 3 of 48 ---
+
+withhold social security tax up to the annual
+limit. The annual limit is $184,500 in 2026.
+Form 1040-SS filers. The Estimated Tax
+Worksheet for filers of Form 1040-SS is inclu-
+ded on the Form 1040-ES. See Form 1040-ES
+and its instructions for more information.
+Trump account and new Form 4547. Recent
+legislation allows parents, guardians, and other
+authorized individuals to elect to establish a
+new type of individual retirement account,
+called a Trump account, for the exclusive benefit
+of certain children. If the child was born after
+2024 and before 2029, is a U.S. citizen, and
+meets certain other requirements, the author-
+ized individual may also elect to receive a
+$1,000 pilot program contribution to the child’s
+Trump account. Both elections can be made on
+Form 4547, which can be filed at the same time
+as the authorized individual’s 2026 income tax
+return. For more information on Trump ac-
+counts, and to learn how to make these elec-
+tions, see Form 4547 and its instructions.
+Expired individual taxpayer identification
+number (ITIN) and renewal. If you have an
+ITIN that you haven’t included on a tax return in
+the last 3 consecutive years, it may be expired
+and you may need to renew it. If your ITIN has
+expired and you don’t have an SSN, you can
+make estimated tax payments before you renew
+your ITIN. To renew your ITIN, and for more in-
+formation, see the Instructions for Form W-7.
+Advance payments of the premium tax
+credit. If you buy health insurance through the
+Health Insurance Marketplace, you may be eli-
+gible to have advance payments of the premium
+tax credit paid on your behalf to the insurance
+company. Receiving too little or too much in ad-
+vance will affect your refund or balance due.
+Promptly report changes in your income or fam-
+ily size to your Marketplace. See Form 8962
+and its instructions for more information.
+No tax on tips. You may be eligible to take a
+deduction for qualified tips paid to you in 2026.
+You can’t deduct more than $25,000 of those
+tips. Your deduction will be limited if your modi-
+fied adjusted gross income is more than
+$150,000 ($300,000 if married filing jointly). To
+be eligible, you and/or your spouse who re-
+ceived the tips must have a valid SSN. If you are
+married, you must file a joint return.
+No tax on overtime. If you earned qualified
+overtime, you may be eligible to deduct up to
+$12,500 ($25,000 if married filing jointly) of your
+qualified overtime compensation. Your deduc-
+tion will be limited if your modified adjusted
+gross income is more than $150,000 ($300,000
+if married filing jointly). To be eligible, you and/or
+your spouse who received the overtime must
+have a valid SSN. If you are married, you must
+file a joint return.
+No tax on car loan interest. If you paid or ac-
+crued qualified passenger vehicle loan interest
+in 2026 on a vehicle you purchased after 2024
+for personal use, you may be eligible to deduct
+up to $10,000 of that interest. Your deduction
+will be limited if your modified adjusted gross in-
+come is more than $100,000 ($200,000 if mar-
+ried filing jointly).
+Enhanced deduction for seniors. If you were
+born before January 2, 1962, you may be eligi-
+ble for an enhanced deduction for seniors. Your
+deduction will be limited if your modified adjus-
+ted gross income is more than $75,000
+($150,000 if married filing jointly). To be eligible,
+you and/or your spouse must have a valid SSN.
+If you are married, you must file a joint return.
+The maximum amount of the deduction is
+$6,000 ($12,000 if both spouses are eligible).
+State and local tax deduction increased.
+The overall limit on the deduction for state and
+local income, sales, and property taxes has in-
+creased. For 2026, the limit is $40,400 ($20,200
+if married filing separately) and the overall limit
+is reduced if your modified adjusted gross in-
+come is more than $505,000 ($252,500 if mar-
+ried filing separately) but will not be reduced be-
+low $10,000 ($5,000 if married filing
+separately). For more information, see the In-
+structions for Schedule A (Form 1040).
+Changes to the child tax credit and addi-
+tional child tax credit. To be eligible to claim
+the child tax credit (CTC) or additional child tax
+credit (ACTC), you must have a valid SSN,
+which means it must be valid for employment
+and issued before the due date of your return
+(including extensions). If you are filing a joint re-
+turn, only one spouse is required to have a valid
+SSN in order to be eligible for the CTC and
+ACTC. The other spouse must have either an
+SSN or ITIN, and it must have been issued on
+or before the due date of the return (including
+extensions).
+Changes to the adoption credit. In addition
+to a portion of the adoption credit being refund-
+able, Indian tribal governments now have parity
+with state governments in determinations of
+special needs adoptions.
+Election to pay tax on farmland sale or ex-
+change in installments. If you sold or ex-
+changed qualified farmland to a qualified
+farmer, you can elect to pay the net income tax
+liability on the sale or exchange in four equal in-
+stallments. For more information, see Form
+1062 and its instructions.
+Relief from additions to tax for underpay-
+ments applicable to an election made under
+section 1062. The IRS will waive the portion of
+the estimated tax penalty attributable to a quali-
+fied sale or exchange of qualified farmland to
+qualified farmers for which an election under
+section 1062(a) is properly made. Taxpayers
+that make an election under section 1062 to de-
+fer payment of tax may figure their required esti-
+mated tax payments using the guidance in No-
+tice 2026-3. See Notice 2026-3, 2026-02 I.R.B.
+307, available at IRS.gov/irb/
+2026-02_IRB#NOT-2026-3.
+Additional Medicare Tax. Generally, a 0.9%
+Additional Medicare Tax applies to Medicare
+wages, Railroad Retirement Tax Act compensa-
+tion, and self-employment income over
+$200,000 if you are filing as Single, Head of
+household, or Qualifying surviving spouse; over
+$250,000 if you are Married filing jointly; and
+over $125,000 if you are Married filing sepa-
+rately. You may need to include this amount
+when figuring your estimated tax. You may also
+request that your employer deduct and withhold
+an additional amount of income tax withholding
+from your wages on Form W-4.
+Net Investment Income Tax (NIIT). You may
+be subject to NIIT. NIIT is a 3.8% tax on the
+lesser of net investment income or the excess of
+your MAGI over $200,000 ($250,000 if Married
+filing jointly or Qualifying surviving spouse;
+$125,000 if Married filing separately). NIIT may
+need to be included when figuring estimated
+tax. You may also request that your employer
+deduct and withhold an additional amount of in-
+come tax withholding from your wages on Form
+W-4.
+Access your online account. Go to IRS.gov/
+Account to securely access information about
+your federal tax account.
+• View the amount you owe and a break-
+down by tax year.
+• See payment plan details or apply for a
+new payment plan.
+• Make a payment and view 5 years of pay-
+ment history and any pending or sched-
+uled payments.
+• Access your tax records, including key
+data from your most recent tax return, your
+economic impact payment amounts, and
+transcripts.
+• View digital copies of select notices from
+the IRS.
+• Approve or reject authorization requests
+from tax professionals.
+• Update your address or manage your com-
+munication preferences.
+Photographs of missing children. The IRS is
+a proud partner with the National Center for
+Missing & Exploited Children® (NCMEC). Pho-
+tographs of missing children selected by the
+Center may appear in this publication on pages
+that would otherwise be blank. You can help
+bring these children home by looking at the
+photographs and calling 800-THE-LOST
+(800-843-5678) if you recognize a child.
+1.
+Tax Withholding
+for 2026
+Introduction
+This chapter discusses income tax withholding
+on:
+• Salaries and wages,
+• Tips,
+• Taxable fringe benefits,
+• Sick pay,
+• Pensions and annuities,
+• Gambling winnings,
+• Unemployment compensation, and
+• Certain federal payments.
+This chapter explains in detail the rules for with-
+holding tax from each of these types of income.
+The discussion of salaries and wages includes
+an explanation of how to complete Form W-4.
+This chapter also covers backup withholding
+on interest, dividends, and other payments.
+Publication 505 (2026) Chapter 1 Tax Withholding for 2026 3
+
+--- PDF page 22 of 48 ---
+
+Farming and Fishing
+If at least two-thirds of your gross income for
+2025 or 2026 is from farming or fishing, substi-
+tute 662/3% for 90% in (2a) under General Rule,
+earlier.
+Gross income. Your gross income is all in-
+come you receive in the form of money, goods,
+property, and services that isn’t exempt from
+tax. To determine whether two-thirds of your
+gross income for 2025 was from farming or fish-
+ing, use as your gross income the total of the in-
+come (not loss) amounts.
+Joint returns. On a joint return, you must add
+your spouse’s gross income to your gross in-
+come to determine if at least two-thirds of your
+total gross income is from farming or fishing.
+Gross income from farming. This is income
+from cultivating the soil or raising agricultural
+commodities. It includes the following amounts.
+• Income from operating a stock, dairy, poul-
+try, bee, fruit, or truck farm.
+• Income from a plantation, ranch, nursery,
+range, orchard, or oyster bed.
+• Crop shares for the use of your land.
+• Gains from sales of draft, breeding, dairy,
+or sporting livestock.
+For 2025, gross income from farming is the
+total of the following amounts.
+• Schedule F (Form 1040), Profit or Loss
+From Farming, line 9.
+• Form 4835, Farm Rental Income and Ex-
+penses, line 7.
+• Your share of the gross farming income
+from a partnership, S corporation, estate or
+trust from Schedule K-1 (Form 1065),
+Schedule K-1 (Form 1120-S), or Sched-
+ule K-1 (Form 1041).
+• Your gains from sales of draft, breeding,
+dairy, or sporting livestock shown on Form
+4797, Sales of Business Property.
+Wages you receive as a farm employee and
+wages you receive from a farm corporation are
+not gross income from farming.
+Gross income from fishing. This is income
+from catching, taking, harvesting, cultivating, or
+farming any kind of fish, shellfish (for example,
+clams and mussels), crustaceans (for example,
+lobsters, crabs, and shrimp), sponges, sea-
+weeds, or other aquatic forms of animal and
+vegetable life.
+Gross income from fishing includes the fol-
+lowing amounts.
+• Schedule C (Form 1040), Profit or Loss
+From Business, line 7.
+• Income for services as an officer or crew
+member of a vessel while the vessel is en-
+gaged in fishing.
+• Your share of the gross fishing income
+from a partnership, S corporation, estate or
+trust from Schedule K-1 (Form 1065),
+Schedule K-1 (Form 1120S), or Sched-
+ule K-1 (Form 1041).
+• Certain taxable interest and punitive dam-
+age awards received in connection with the
+Exxon Valdez litigation.
+• Income for services normally performed in
+connection with fishing.
+Services normally performed in connection with
+fishing include:
+• Shore service as an officer or crew mem-
+ber of a vessel engaged in fishing; and
+• Services that are necessary for the imme-
+diate preservation of the catch, such as
+cleaning, icing, and packing the catch.
+Household Employers
+When estimating the tax on your 2026 tax re-
+turn, include your household employment taxes
+if either of the following applies.
+• You will have federal income tax withheld
+from wages, pensions, annuities, gambling
+winnings, or other income.
+• You would be required to make estimated
+tax payments to avoid a penalty even if you
+didn’t include household employment
+taxes when figuring your estimated tax.
+Higher Income Taxpayers
+If your AGI for 2025 was more than $150,000
+($75,000 if your filing status for 2026 is Married
+filing a separate return), substitute 110% for
+100% in (2b) under General Rule, earlier.
+For 2025, AGI is the amount shown on Form
+1040 or 1040-SR, line 11b.
+Note: If at least two-thirds of your gross in-
+come for 2025 or 2026 is from farming or fish-
+ing, this rule doesn’t apply.
+Aliens
+Resident and nonresident aliens may also have
+to pay estimated tax. Resident aliens should fol-
+low the rules in this publication, unless noted
+otherwise. Nonresident aliens should get Form
+1040-ES (NR), U.S. Estimated Tax for Nonresi-
+dent Alien Individuals.
+You are an alien if you are not a citizen or na-
+tional of the United States. You are a resident
+alien if you either have a green card or meet the
+substantial presence test.
+For more information about withholding, the
+substantial presence test, and Form 1040-ES
+(NR), see Pub. 519.
+Estates and Trusts
+Estates and trusts must also pay estimated tax.
+However, estates (and certain grantor trusts
+that receive the residue of the decedent’s estate
+under the decedent’s will) are exempt from pay-
+ing estimated tax for the first 2 years after the
+decedent’s death.
+Estates and trusts must use Form 1041-ES,
+Estimated Income Tax for Estates and Trusts, to
+figure and pay estimated tax.
+How To Figure
+Estimated Tax
+To figure your estimated tax, you must figure
+your expected AGI, taxable income, taxes, de-
+ductions, and credits for the year.
+When figuring your 2026 estimated tax, it
+may be helpful to use your income, deductions,
+and credits for 2025 as a starting point. Use
+your 2025 federal tax return as a guide. You can
+use Form 1040-ES to figure your estimated tax.
+Nonresident aliens use Form 1040-ES (NR) to
+figure estimated tax.
+You must make adjustments both for
+changes in your own situation and for recent
+changes in the tax law. Some of these changes
+are discussed earlier under What’s New for
+2026 and the Reminders section. For informa-
+tion about these and other changes in the law,
+visit the IRS website at IRS.gov.
+The instructions for Form 1040-ES include a
+worksheet to help you figure your estimated tax.
+Keep the worksheet for your records.
+2026 Estimated Tax
+Worksheet
+If you file Form 1040-SS use the Esti-
+mated Tax Worksheet for Filers of Form
+1040-SS, in Form 1040-ES to figure
+your estimated tax.
+Use Worksheet 2-1 to help guide you
+through the information about completing the
+2026 Estimated Tax Worksheet. You can also
+find a copy of the worksheet in the instructions
+for Form 1040-ES.
+Expected AGI—Line 1
+Your expected AGI for 2026 (line 1) is your ex-
+pected total income minus your expected ad-
+justments to income.
+Total income. Include in your total income all
+the income you expect to receive during the
+year, even income that is subject to withholding.
+However, don’t include income that is tax ex-
+empt.
+Total income includes all income and loss
+for 2026 that, if you had received it in 2025,
+would have been included on your 2025 tax re-
+turn in the total on line 9 of Form 1040 or
+1040-SR.
+Social security and railroad retire-
+ment benefits. If you expect to receive
+social security or tier 1 railroad retire-
+ment benefits during 2026, use Worksheet 2-2
+to figure the amount of expected taxable bene-
+fits you should include on line 1.
+Adjustments to income. Be sure to subtract
+from your expected total income all of the ad-
+justments you expect to take on your 2026 tax
+return.
+Self-employed. If you expect to have
+income from self-employment, use
+Worksheet 2-3 to figure your expected
+self-employment tax and your allowable deduc-
+tion for self-employment tax. Include the
+amount from Worksheet 2-3 in your expected
+adjustments to income. If you file a joint return
+and both you and your spouse have net earn-
+ings from self-employment, each of you must
+complete a separate worksheet.CAUTION
+!
+22 Chapter 2 Estimated Tax for 2026 Publication 505 (2026)
+
+--- PDF page 23 of 48 ---
+
+Expected Taxable Income—
+Line 2
+Reduce your expected AGI for 2026 (line 1) by
+either your expected itemized deductions or
+your standard deduction.
+Itemized deductions—line 2a. If you expect
+to claim itemized deductions on your 2026 tax
+return, enter the estimated amount on line 2a.
+Itemized deductions are the deductions that
+can be claimed on Schedule A (Form 1040).
+For 2026, if you plan to take an item-
+ized deduction for a charitable contri-
+bution, you can only deduct charitable
+contributions that are more than 0.5% of your
+AGI. Use Worksheet 2-5 to figure your expected
+charitable contribution deduction. Also, see
+Worksheet 2-6.
+For 2026, your total itemized deduc-
+tions may be reduced if your taxable in-
+come is more than the amount shown
+next for your filing status.
+Married filing jointly or Qualifying
+surviving spouse . . . . . . . . . . . . . $768,700
+Head of household or Single . . . . . . . $640,600
+Married filing separately . . . . . . . . . $384,350
+If you expect your taxable income to be more
+than this amount, use Worksheet 2-6. Also, see
+Worksheet 2-5 if you plan to take an itemized
+deduction for a charitable contribution.
+Standard deduction—line 2a. If you expect
+to claim the standard deduction on your 2026
+tax return, enter the amount on line 2a. Use
+Worksheet 2-4 to figure your standard deduc-
+tion.
+Charitable contribution deduction for
+non-itemizers. If you expect to take the stand-
+ard deduction on your 2026 tax return, you (or
+you and your spouse if filing jointly) may be able
+to take a charitable contribution deduction of up
+to $1,000 ($2,000 if married filing jointly) for
+contributions made by cash or check. Add this
+amount to the standard deduction amount en-
+tered on line 2a.
+Generally, this includes contributions made
+to organizations that are religious, charitable,
+educational, scientific, or literary in purpose.
+See Pub. 526 for more information on the types
+of organizations that qualify.
+No standard deduction. The standard de-
+duction for some individuals is zero. Your stand-
+ard deduction will be zero if you:
+• File a separate return and your spouse
+itemizes deductions,
+• Are a dual-status alien, or
+• File a return for a period of less than 12
+months because you change your ac-
+counting period.
+Expected Taxes and Credits—
+Lines 4–11c
+After you have figured your expected taxable in-
+come (line 3), follow the steps next to figure
+your expected taxes, credits, and total tax for
+2026. Most people will have entries for only aCAUTION
+!CAUTION
+!
+few of these steps. However, you should check
+every step to be sure you don’t overlook any-
+thing.
+Step 1. Figure your expected income tax
+(line 4). Generally, you will use the 2026 Tax
+Rate Schedules to figure your expected income
+tax.
+However, see below for situations where you
+must use a different method to figure your esti-
+mated tax.
+Tax on child’s investment income. You
+must use a special method to figure tax on the
+income of the following children who have more
+than $2,700 of investment income.
+1. Children under age 18 at the end of 2026.
+2. The following children if their earned in-
+come isn’t more than half their support.
+a. Children age 18 at the end of 2026.
+b. Children who are full-time students at
+least age 19 but under age 24 at the
+end of 2026.
+Tax on net capital gain. The regular in-
+come tax rates for individuals don’t apply to a
+net capital gain. Instead, your net capital gain is
+taxed at a lower maximum rate.
+The term “net capital gain” means the
+amount by which your net long-term capital gain
+for the year is more than your net short-term
+capital loss.
+Tax on capital gain and qualified
+dividends. If the amount on line 1 in-
+cludes a net capital gain or qualified
+dividends, use Worksheet 2-7 to figure your tax.
+Note: The tax rate on your capital gains and
+dividends will depend on your income.
+Tax if excluding foreign earned in-
+come or excluding or deducting for-
+eign housing. If you expect to claim
+the foreign earned income exclusion or the
+housing exclusion or deduction on Form 2555,
+use Worksheet 2-8 to figure your estimated tax.
+Step 2. Total your expected taxes (line 6). In-
+clude on line 6 the sum of the following.
+1. Your tax on line 6.
+2. Your expected alternative minimum tax
+(AMT) from Form 6251.
+3. Your expected additional taxes from Form
+8814, Parents’ Election To Report Child’s
+Interest and Dividends, and Form 4972,
+Tax on Lump-Sum Distributions.
+4. Any recapture of education credits.
+Step 3. Subtract your expected credits (line 7).
+If you are using your 2025 return as a guide and
+filed Form 1040 or 1040-SR, your total credits
+for 2025 were shown on line 21.
+If your credits on line 7 are more than your
+taxes on line 6, enter -0- on line 8 and go to
+Step 4.
+When figuring your credits, keep in
+mind the following credits can’t be
+claimed in 2026.
+• Credit for new clean vehicles.CAUTION
+!
+• Credit for previously owned clean vehicles.
+• Credit for commercial clean vehicles.
+• Credit for energy efficient home improve-
+ments.
+• Credit for residential clean energy systems.
+The credit for alternative refueling property ex-
+pires in 2026 for property acquired and placed
+in service after June 30, 2026.
+Step 4. Add your expected self-employment
+tax (line 9). You should already have figured
+your self-employment tax (see Self-employed
+under Expected AGI—Line 1, earlier).
+Step 5. Add your expected other taxes
+(line 10).
+Other taxes include the following. The total
+of these taxes are entered on line 10.
+1. Additional tax on early distributions from:
+a. An IRA or other qualified retirement
+plan,
+b. A tax-sheltered annuity, or
+c. A modified endowment contract en-
+tered into after June 20, 1988.
+2. Household employment taxes if:
+a. You will have federal income tax with-
+held from wages, pensions, annuities,
+gambling winnings, or other income;
+or
+b. You would be required to make esti-
+mated tax payments even if you didn’t
+include household employment taxes
+when figuring your estimated tax.
+3. Amounts entered on Schedule 2 (Form
+1040), lines 14 through 17z and 19. But
+don’t include the following.
+a. Line 17b, recapture of a federal mort-
+gage subsidy;
+b. Line 17k, tax on excess golden para-
+chute payments;
+c. Line 17m, excise tax on insider stock
+compensation from an expatriated
+corporation; or
+d. Line 17n, look-back interest due un-
+der section 167(g) or 460(b) of the In-
+ternal Revenue Code.
+4. Additional Medicare Tax. A 0.9% Addi-
+tional Medicare Tax applies to your com-
+bined Medicare wages and self-employ-
+ment income and/or your RRTA
+compensation that exceeds the amount
+listed in the following chart, based on your
+filing status.
+Filing Status Threshold Amount
+Married filing jointly $250,000
+Married filing separately $125,000
+Single $200,000
+Head of household $200,000
+Qualifying surviving spouse $200,000
+Medicare wages and self-employment
+income are combined to determine if your
+income exceeds the threshold. A
+Publication 505 (2026) Chapter 2 Estimated Tax for 2026 23
+
+--- PDF page 24 of 48 ---
+
+self-employment loss should not be con-
+sidered for purposes of this tax. RRTA
+compensation should be separately com-
+pared to the threshold. Your employer is
+responsible for withholding the 0.9% Addi-
+tional Medicare Tax on Medicare wages or
+RRTA compensation it pays to you in ex-
+cess of $200,000 in 2026. You should con-
+sider this withholding, if applicable, in de-
+termining whether you need to make an
+estimated payment.
+5. Net Investment Income Tax (NIIT). The
+NIIT is 3.8% of the lesser of your net in-
+vestment income or the excess of your
+MAGI over the amount listed in the follow-
+ing chart, based on your filing status.
+Filing Status Threshold Amount
+Married filing jointly $250,000
+Married filing separately $125,000
+Single $200,000
+Head of household $200,000
+Qualifying surviving spouse $250,000
+Step 6. Subtract your refundable credits
+(line 11c). These include the earned income
+credit, additional child tax credit, fuel tax credit,
+net premium tax credit, refundable American
+opportunity credit, refundable adoption credit,
+and section 1341 credit.
+To figure your expected fuel tax credit, don’t
+include fuel tax for the first 3 quarters of the
+year that you expect to have refunded to you.
+The result of Steps 1 through 6 is your total
+estimated tax for 2026 (line 11c).
+Required Annual Payment—
+Line 12c
+On lines 12a through 12c, figure the total
+amount you must pay for 2026, through with-
+holding and estimated tax payments, to avoid
+paying a penalty.
+General rule. The total amount you must pay
+is the smaller of:
+1. 90% of your total expected tax for 2026, or
+2. 100% of the total tax shown on your 2025
+return. Your 2025 tax return must cover all
+12 months.
+Special rules. There are special rules for
+those who have income from farming and fish-
+ing, for certain higher income taxpayers, and for
+those who make a valid section 1062 election..
+Higher income taxpayers. If your AGI for
+2025 was more than $150,000 ($75,000 if your
+filing status for 2026 is Married filing sepa-
+rately), substitute 110% for 100% in (2) above. If
+at least two-thirds of your gross income for 2025
+or 2026 is from farming or fishing, this rule
+doesn’t apply.
+For 2025, AGI is the amount shown on Form
+1040 or 1040-SR, line 11b.
+Example. Your total tax on the 2025 return
+was $42,581, and the expected tax for 2026 is
+$71,253. Your 2025 AGI was $180,000. Be-
+cause you had more than $150,000 of AGI in
+2025, you figure the required annual payment
+as follows. You determine that 90% of the ex-
+pected tax for 2026 is $64,128 (90% (0.90) ×
+$71,253). Next, you determine that 110% of the
+tax shown on the 2025 return is $46,839 (110%
+(1.10) x $42,581). Finally, you determine that
+the required annual payment is $46,839, the
+smaller of the two.
+Farming and fishing. If at least two-thirds
+of your gross income for 2025 or 2026 is from
+farming or fishing, your required annual pay-
+ment is the smaller of:
+1. 662/3% (0.6667) of your total tax for 2026,
+or
+2. 100% of the total tax shown on your 2025
+return. (Your 2025 tax return must cover all
+12 months.)
+For definitions of “gross income from farm-
+ing” and “gross income from fishing,” see Farm-
+ing and Fishing, earlier, under Special Rules.
+Valid section 1062 election. If you sold or
+exchanged qualified farmland to a qualified
+farmer, and you properly made the election un-
+der section 1062 to pay the net income tax lia-
+bility on the sale or exchange in four equal in-
+stallments, a limited waiver of the
+underpayment penalty will apply to the deferred
+amount of the applicable net income tax liability.
+For the year of the sale, you may exclude
+75% of the net applicable income tax liability
+when you are figuring your required annual pay-
+ment for the year. When figuring your required
+annual payment, you must include the portion of
+the applicable net income tax liability (25%) that
+will be paid when you file your Form 1040 or
+1040-SR for the year. For more information, see
+Notice 2026-3.
+Total tax for 2025—line 12b. Your 2025 total
+tax is the amount on Form 1040 or 1040–SR,
+line 24 reduced by the following.
+1. Unreported social security and Medicare
+tax or RRTA tax from Forms 4137 or 8919
+included on Schedule 2 (Form 1040), lines
+5 and 6.
+2. Amounts from Form 5329, Parts III through
+IX only.
+3. The following amounts from Schedule 2
+(Form 1040).
+a. Excise tax on excess golden para-
+chute payments (Schedule 2,
+line 17k).
+b. Excise tax on insider stock compen-
+sation from an expatriated corporation
+(Schedule 2, line 17m).
+c. Look-back interest due under section
+167(g) (Schedule 2, line 17n).
+d. Look-back interest due under section
+460(b) (Schedule 2, line 17n).
+e. Recapture of federal mortgage sub-
+sidy (Schedule 2, line 17b).
+f. Uncollected social security and Medi-
+care tax or RRTA tax on tips or
+group-term life insurance (Schedule 2,
+line 13).
+4. Any refundable credit amounts on Form
+1040 or 1040-SR, lines 27a, 28, 29, and
+30; and Schedule 3 (Form 1040), lines 9
+and 12.
+Total Estimated Tax Payments
+Needed—Line 14a
+Use lines 13 and 14a to figure the total estima-
+ted tax you may be required to pay for 2026.
+Subtract your expected withholding from your
+required annual payment (line 12c). You must
+usually pay this difference in four equal install-
+ments. See When To Pay Estimated Tax and
+How To Figure Each Payment, later.
+You don’t have to pay estimated tax if:
+• Line 12c minus line 13 is zero or less, or
+• Line 11c minus line 13 is less than $1,000.
+Withholding—line 13. Your expected with-
+holding for 2026 (line 13) includes the income
+tax you expect to be withheld from all sources
+(wages, pensions and annuities, etc.). It in-
+cludes excess social security and tier 1 railroad
+retirement tax you expect to be withheld from
+your wages and compensation. For this pur-
+pose, you will have excess social security or tier
+1 railroad retirement tax withholding for 2026
+only if your wages and compensation from two
+or more employers are more than $184,500.
+It also includes Additional Medicare Tax you
+expect to be withheld from your wages or com-
+pensation. Your employer is responsible for
+withholding the 0.9% Additional Medicare Tax
+on Medicare wages or RRTA compensation it
+pays to you in excess of $200,000.
+When To Pay
+Estimated Tax
+For estimated tax purposes, the year is divided
+into four payment periods. Each period has a
+specific payment due date. If you don’t pay
+enough tax by the due date of each of the pay-
+ment periods, you may be charged a penalty
+even if you are due a refund when you file your
+income tax return.
+If a payment is mailed, the date of the U.S.
+postmark is considered the date of payment.
+The general payment periods and due dates for
+estimated tax payments are shown next. For ex-
+ceptions to the dates listed, see Saturday, Sun-
+day, holiday rule.
+Recent clarification to the U.S. Postal
+Service (USPS) postmark rules makes
+clear that for purposes of the “timely
+mailing treated as timely filing/paying” rule for
+tax returns and payments, the postmarked date
+of a return/payment is the date the return is pro-
+cessed at a facility. This date may or may not be
+the date you drop your payment off in the mail-
+box or at a USPS location.CAUTION
+!
+24 Chapter 2 Estimated Tax for 2026 Publication 505 (2026)
+
+--- PDF page 25 of 48 ---
+
+For the period:
+General due
+date:
+Tax year 2026
+due date:
+Jan. 11
+– March 31 . . . . April 15 April 15, 2026
+April 1
+– May 31 . . . . . . June 15 June 15, 2026
+June 1
+– Aug. 31 . . . . . Sept. 15 Sept. 15, 2026
+Sept. 1
+– Dec. 31 . . . . . Jan. 15, next year2 Jan. 15, 2027
+1 If your tax year does not begin on January 1, see
+Fiscal-year taxpayers, later.
+2 See January payment, later.
+Saturday, Sunday, holiday rule. If the due
+date for an estimated tax payment falls on a
+Saturday, Sunday, or legal holiday, the payment
+will be on time if you make it on the next day
+that isn’t a Saturday, Sunday, or a holiday. See
+Pub. 509 for a list of all legal holidays.
+January payment. If you file your 2026 Form
+1040 or 1040-SR by January 31, 2027, and pay
+the rest of the tax you owe, you don’t need to
+make the payment due on January 15, 2027.
+Example. You do not pay any estimated tax
+for 2026. You file the 2026 income tax return
+and pay the balance due shown on the return
+on January 26, 2027.
+Your estimated tax for the fourth payment
+period is considered to have been paid on time.
+However, you may owe a penalty for not making
+the first three estimated tax payments, if re-
+quired. Any penalty for not making those pay-
+ments will be figured up to January 26, 2027.
+Fiscal-year taxpayers. If your tax year does
+not start on January 1, your payment due dates
+are:
+1. The 15th day of the 4th month of your fis-
+cal year,
+2. The 15th day of the 6th month of your fis-
+cal year,
+3. The 15th day of the 9th month of your fis-
+cal year, and
+4. The 15th day of the 1st month after the
+end of your fiscal year.
+You don’t have to make the last payment lis-
+ted above if you file your income tax return by
+the last day of the first month after the end of
+your fiscal year and pay all the tax you owe with
+your return.
+When To Start
+You don’t have to make estimated tax payments
+until you have income on which you will owe in-
+come tax. If you have income subject to estima-
+ted tax during the first payment period, you
+must make your first payment by the due date
+for the first payment period.
+You have several options when paying esti-
+mated taxes. You can:
+• Apply an overpayment from the previous
+tax year,
+• Pay all your estimated tax by the due date
+of your first payment, or
+• Pay it in installments.
+If you choose to pay in installments, make
+your first payment by the due date for the first
+payment period. Make your remaining install-
+ment payments by the due dates for the later
+periods.
+To avoid any estimated tax penalties, all in-
+stallments must be paid by their due date and
+for the required amount.
+No income subject to estimated tax during
+first period. If you don’t have income subject
+to estimated tax until a later payment period,
+you must make your first payment by the due
+date for that period. You can pay your entire es-
+timated tax by the due date for that period or
+you can pay it in installments by the due date for
+that period and the due dates for the remaining
+periods. Table 2-1 shows the general due dates
+for making installment payments when the due
+date does not fall on a Saturday, Sunday, or hol-
+iday.
+General Due Dates for
+Estimated Tax
+Installment Payments
+Table 2-1.
+If you first have
+income on which
+you must pay
+estimated tax:
+Make a
+payment
+by:*
+Make later
+installments
+by:*
+Before April 1 April 15 June 15
+Sept. 15
+Jan. 15 next year
+April 1–May 31 June 15 Sept. 15
+Jan. 15 next year
+June 1–Aug. 31 Sept. 15 Jan. 15 next year
+After Aug. 31 Jan. 15
+next year
+(None)
+* See January payment and Saturday, Sunday,
+holiday rule, earlier.
+How much to pay to avoid penalty. To deter-
+mine how much you should pay by each pay-
+ment due date, see How To Figure Each Pay-
+ment, later.
+Farming and Fishing
+If at least two-thirds of your gross income for
+2025 or 2026 is from farming or fishing, you
+have only one payment due date for your 2026
+estimated tax: January 15, 2027. The due dates
+for the first three payment periods, discussed
+under When To Pay Estimated Tax, earlier, don’t
+apply to you.
+If you file your 2026 Form 1040 or 1040-SR
+by March 1, 2027, and pay all the tax you owe
+at that time, you don’t need to make an estima-
+ted tax payment.
+Fiscal year. If at least two-thirds of your gross
+income for 2025 or 2026 is from farming or fish-
+ing but your tax year does not start on January
+1, you can either:
+• Pay all your estimated tax by the 15th day
+after the end of your tax year, or
+• File your return and pay all the tax you owe
+by the 1st day of the 3rd month after the
+end of your tax year.
+How To Figure
+Each Payment
+After you have figured your total estimated tax,
+figure how much you must pay by the due date
+of each payment period. You should pay
+enough by each due date to avoid a penalty for
+that period. If you don’t pay enough during any
+payment period, you may be charged a penalty
+even if you are due a refund when you file your
+tax return. The penalty is discussed in the In-
+structions for Form 2210.
+Regular Installment Method
+If your first estimated tax payment is due April
+15, 2026, you can figure your required payment
+for each period by dividing your annual estima-
+ted tax due (line 14a of the 2026 Estimated Tax
+Worksheet (Worksheet 2-1)) by 4. Enter this
+amount on line 15. However, use this method
+only if your income is basically the same
+throughout the year.
+Change in estimated tax. After you make an
+estimated tax payment, changes in your in-
+come, adjustments, deductions, or credits may
+make it necessary for you to refigure your esti-
+mated tax. Pay the unpaid balance of your
+amended estimated tax by the next payment
+due date after the change or in installments by
+that date and the due dates for the remaining
+payment periods.
+If you don’t receive your income evenly
+throughout the year, your required estimated tax
+payments may not be the same for each period.
+See Annualized Income Installment Method,
+later.
+Amended estimated tax. If you refig-
+ure your estimated tax during the year
+or if your first estimated tax payment is
+due after April 15, 2026, figure your required
+payment for each remaining payment period us-
+ing Worksheet 2-12.
+Example. Early in 2026, you figure estima-
+ted tax due of $1,800. You make estimated tax
+payments on April 15 and June 15 of $450 each
+($1,800 ÷ 4).
+On July 10, you sell investment property at a
+gain. Your refigured estimated tax is $4,100.
+The required estimated tax payment for the third
+payment period is $2,175.
+If your estimated tax does not change again,
+the required estimated tax payment for the
+fourth payment period will be $1,025.
+Underpayment penalty. The penalty is fig-
+ured separately for each payment period. If you
+figure your payments using the regular install-
+ment method and later refigure your payments
+because of an increase in income, you may be
+charged a penalty for underpayment of estima-
+ted tax for the period(s) before you changed
+your payments. To see how you may be able to
+avoid or reduce this penalty, see Sched-
+ule AI—Annualized Income Installment Method
+in the Instructions for Form 2210.
+Publication 505 (2026) Chapter 2 Estimated Tax for 2026 25
+
+--- PDF page 26 of 48 ---
+
+Amended Estimated Tax WorksheetWorksheet 2-12. Keep for Your Records
+1. Amended total estimated tax due . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1.
+2. Multiply line 1 by:
+50% (0.50) if next payment is due June 15, 2026
+75% (0.75) if next payment is due September 15, 2026
+100% (1.00) if next payment is due January 15, 2027 . . . . . . . . . . . . . . . . . 2.
+3. Estimated tax payments for all previous periods . . . . . . . . . . . . . . . . . . . . . . 3.
+4. Next required payment: Subtract line 3 from line 2 and enter the result (but not
+less than zero) here and on your payment voucher for your next required
+payment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+Note: If the payment on line 4 is due January 15, 2027, stop here. Otherwise,
+go to line 5.
+5. Add lines 3 and 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5.
+6. Subtract line 5 from line 1 and enter the result (but not less than zero) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6.
+7. Each following required payment: If the payment on line 4 is due June 15, 2026, enter one-half of the
+amount on line 6 here and on the payment vouchers for your payments due September 15, 2026, and January
+15, 2027. If the amount on line 4 is due September 15, 2026, enter the amount from line 6 here and on the
+payment voucher for your payment due January 15, 2027 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7.
+26 Chapter 2 Estimated Tax for 2026 Publication 505 (2026)
+
+--- PDF page 27 of 48 ---
+
+Annualized Income
+Installment Method
+If you don’t receive your income evenly through-
+out the year (for example, your income from a
+repair shop you operate is much larger in the
+summer than it is during the rest of the year),
+your required estimated tax payment for one or
+more periods may be less than the amount fig-
+ured using the regular installment method.
+The annualized income installment method
+annualizes your tax at the end of each period
+based on a reasonable estimate of your in-
+come, deductions, and other items relating to
+events that occurred from the beginning of the
+tax year through the end of the period. To see
+whether you can pay less for any period, com-
+plete the 2026 Annualized Estimated Tax Work-
+sheet (Worksheet 2-9).
+You first must complete the 2026 Esti-
+mated Tax Worksheet (Worksheet 2-1)
+through line 14b.
+Use the result you figure on line 32 of Work-
+sheet 2-9 to make your estimated tax payments
+and complete your payment vouchers.
+Note: If you use the annualized income in-
+stallment method to figure your estimated tax
+payments, you must file Form 2210 with your
+2026 tax return. See Schedule AI—Annualized
+Income Installment Method in the Instructions
+for Form 2210 for more information.
+Instructions for the 2026
+Annualized Estimated Tax
+Worksheet (Worksheet 2-9)
+Use Worksheet 2-9 to help you follow
+these instructions.
+The purpose of this worksheet is to deter-
+mine your estimated tax liability as your income
+accumulates throughout the year, rather than di-
+viding your entire year’s estimated tax liability by
+4 as if your income was earned equally through-
+out the year. The top of the worksheet shows
+the dates for each payment period. The periods
+build; that is, each period includes all previous
+periods. After the end of each payment period,
+complete the corresponding worksheet column
+to figure the payment due for that period.
+Line 1. Enter your AGI for the period. This is
+your gross income for the period, including your
+share of partnership or S corporation income or
+loss, minus your adjustments to income for that
+period. See Expected AGI—Line 1, earlier.
+Self-employment income. If you had
+self-employment income, first complete Sec-
+tion B of this worksheet. Use the amounts on
+line 41 when figuring your expected AGI to enter
+in each column of Section A, line 1.
+Line 4. Be sure to consider deduction limits fig-
+ured on Schedule A (Form 1040), such as the
+$40,400 ($20,200 for married individuals filing
+separately) limit on state and local taxes. Figure
+your deduction limits using your expected AGI
+in the corresponding column of line 1 (2026 An-CAUTION
+!TIP
+nualized Estimated Tax Worksheet (Worksheet
+2-9)).
+For 2026, if you plan to take an item-
+ized deduction for a charitable contri-
+bution, you can only deduct charitable
+contributions that are more than 0.5% of your
+AGI. Use Worksheet 2-5 to figure your expected
+charitable contribution deduction. Also, see
+Worksheet 2-6.
+For 2026, your total itemized deduc-
+tions may be reduced if your taxable in-
+come is more than the amount shown
+next for your filing status.
+Married filing jointly or Qualifying surviving
+spouse . . . . . . . . . . . . . . . . . . . . $768,700
+Head of household or Single . . . . . . . . . $640,600
+Married filing separately . . . . . . . . . . . $384,350
+If you expect your taxable income to be than
+this amount, use Worksheet 2-6. Also, see
+Worksheet 2-5 if you plan to take an itemized
+deduction for a charitable contribution.
+Line 7. If you won’t itemize your deductions,
+use Worksheet 2-4 to figure your standard de-
+duction.
+Line 12. Generally, you will use the Tax Rate
+Schedules to figure the tax on your annualized
+income. However, see below for situations
+where you must use a different method to figure
+your estimated tax.
+Tax on child’s investment income. You
+must use a special method to figure tax on the
+income of the following children who have more
+than $2,700 of investment income.
+1. Children under age 18 at the end of 2026.
+2. The following children if their earned in-
+come isn’t more than half their support.
+a. Children age 18 at the end of 2026.
+b. Children who are full-time students at
+least age 19 but under age 24 at the
+end of 2026.
+Tax on net capital gain. The regular in-
+come tax rates for individuals don’t apply to a
+net capital gain. Instead, your net capital gain is
+taxed at a lower maximum rate.
+The term “net capital gain” means the
+amount by which your net long-term capital gain
+for the year is more than your net short-term
+capital loss.
+Tax on qualified dividends and capital
+gains. For 2026, your capital gain and divi-
+dends rate will depend on your income.
+Tax on capital gain or qualified divi-
+dends. If the amount on line 1 includes
+a net capital gain or qualified divi-
+dends, use Worksheet 2-10 to figure the
+amount to enter on line 12.
+Tax if excluding foreign earned in-
+come or excluding or deducting for-
+eign housing. If you expect to claim
+the foreign earned income exclusion or the
+housing exclusion or deduction on Form 2555,
+use Worksheet 2-11 to figure the amount to en-
+ter on line 12.CAUTION
+!CAUTION
+!
+Line 13. Add the tax from Forms 8814, 4972,
+and 6251 for the period. Also, include any re-
+capture of an education credit for each period.
+You may owe this tax if you claimed an educa-
+tion credit in an earlier year and you received ei-
+ther tax-free educational assistance or a refund
+of qualifying expenses for the same student af-
+ter filing your 2025 return.
+Use the 2025 forms or worksheets to see if
+you will owe any of the taxes just discussed.
+Figure the tax based on your income and de-
+ductions during the period shown in the column
+headings. Multiply this amount by the annuali-
+zation amounts shown for each column on
+line 2 of the 2026 Annualized Estimated Tax
+Worksheet (Worksheet 2-9). Enter the result on
+line 13 of this worksheet.
+Line 15. Include all the nonrefundable credits
+you expect to claim because of events that will
+occur during the period.
+Note: When figuring your credits for each
+period, annualize any item of income or deduc-
+tion to figure each credit. For example, if you
+need to use your AGI to figure a credit, use
+line 3 of Worksheet 2-9 to figure the credit for
+each column.
+Line 18. Add your expected other taxes.
+Other taxes include the following.
+1. Additional tax on early distributions from:
+a. An IRA or other qualified retirement
+plan,
+b. A tax-sheltered annuity, or
+c. A modified endowment contract en-
+tered into after June 20, 1988.
+2. Household employment taxes if:
+a. You will have federal income tax with-
+held from wages, pensions, annuities,
+gambling winnings, or other income;
+or
+b. You would be required to make esti-
+mated tax payments even if you didn’t
+include household employment taxes
+when figuring your estimated tax.
+3. Amounts on Schedule 2 (Form 1040),
+lines 14 through 16, and 17a, 17c through
+17j, 17l, and 17o through 17z and 19.
+4. Additional Medicare Tax. A 0.9% Addi-
+tional Medicare Tax applies to your com-
+bined Medicare wages and self-employ-
+ment income and/or your RRTA
+compensation that exceeds the amount
+listed in the following chart, based on your
+filing status.
+Filing Status Threshold Amount
+Married filing jointly $250,000
+Married filing separately $125,000
+Single $200,000
+Head of household $200,000
+Qualifying surviving spouse $200,000
+Medicare wages and self-employment
+income are combined to determine if your
+income exceeds the threshold. A self-em-
+ployment loss should not be considered
+Publication 505 (2026) Chapter 2 Estimated Tax for 2026 27
+
+--- PDF page 28 of 48 ---
+
+for purposes of this tax. RRTA compensa-
+tion should be separately compared to the
+threshold.
+Your employer is responsible for with-
+holding the 0.9% Additional Medicare Tax
+on Medicare wages or RRTA compensa-
+tion it pays you in excess of $200,000 in
+2026. You should consider this withhold-
+ing, if applicable, in determining whether
+you need to make an estimated payment.
+5. Net Investment Income Tax (NIIT). The
+NIIT is 3.8% of the lesser of your net in-
+vestment income or the excess of your
+MAGI over a specified threshold amount.
+Threshold amounts:
+Filing Status Threshold Amount
+Married filing jointly $250,000
+Married filing separately $125,000
+Single $200,000
+Head of household $200,000
+Qualifying surviving
+spouse
+$250,000
+Line 20. Include all the refundable credits
+(other than withholding credits) you can claim
+because of events that occurred during the pe-
+riod. These include the earned income credit,
+additional child tax credit, fuel tax credit, net
+premium tax credit, refundable adoption credit,
+and refundable American opportunity credit.
+Note: When figuring your refundable credits
+for each period, annualize any item of income or
+deduction used to figure each credit.
+Line 29. If line 28 is smaller than line 25 and
+you are not certain of the estimate of your 2026
+tax, you can avoid a penalty by entering the
+amount from line 25 on line 29.
+Line 31. For each period, include estimated
+tax payments made and any excess social se-
+curity and railroad retirement tax.
+Also, include estimated federal income tax
+withholding. One-fourth of your estimated with-
+holding is considered withheld on the due date
+of each payment period. To figure the amount to
+include on line 31 for each period, multiply your
+total expected withholding for 2026 by:
+• 25% (0.25) for the first period,
+• 50% (0.50) for the second period,
+• 75% (0.75) for the third period, and
+• 100% (1.00) for the fourth period.
+However, you may choose to include your
+withholding according to the actual dates on
+which the amounts will be withheld. For each
+period, include withholding made from the be-
+ginning of the period up to and including the
+payment due date. You can make this choice
+separately for the taxes withheld from your wa-
+ges and all other withholding. For an explana-
+tion of what to include in withholding, see Total
+Estimated Tax Payments Needed—Line 14a,
+earlier.
+Nonresident aliens. If you will file Form
+1040-NR and you don’t receive wages as an
+employee subject to U.S. income tax withhold-
+ing, the instructions for the worksheet are modi-
+fied as follows.
+1. Skip column (a).
+2. On line 1, enter your income for the period
+that is effectively connected with a U.S.
+trade or business.
+3. On line 21, increase your entry by the
+amount determined by multiplying your in-
+come for the period that isn’t effectively
+connected with a U.S. trade or business by
+the following.
+a. 72% (0.72) for column (b).
+b. 45% (0.45) for column (c).
+c. 30% (0.30) for column (d).
+However, if you can use a treaty rate
+lower than 30%, use the percentages de-
+termined by multiplying your treaty rate by
+2.4, 1.5, and 1, respectively.
+4. On line 26, enter one-half of the amount
+from line 14c of the Form 1040-ES (NR)
+2025 Estimated Tax Worksheet in column
+(b) and one-fourth in columns (c) and (d)
+of Worksheet 2-9.
+5. On lines 24 and 27, skip column (b).
+6. On line 31, if you don’t use the actual with-
+holding method, include one-half of your
+total expected withholding in column (b)
+and one-fourth in columns (c) and (d).
+See Pub. 519 for more information.
+Estimated Tax
+Payments Not Required
+You don’t have to pay estimated tax if your with-
+holding in each payment period is at least as
+much as:
+• One-fourth of your required annual pay-
+ment, or
+• Your required annualized income install-
+ment for that period.
+You also don’t have to pay estimated tax if
+you will pay enough through withholding to keep
+the amount you will owe with your return under
+$1,000.
+How To Pay
+Estimated Tax
+There are several ways to pay estimated tax.
+• Credit an overpayment on your 2025 return
+to your 2026 estimated tax.
+• Pay by direct transfer from your bank ac-
+count, or pay by debit or credit card using a
+pay-by-phone system or the Internet.
+• Send in your payment (check or money or-
+der) with a payment voucher from Form
+1040-ES.
+Credit an Overpayment
+If you show an overpayment of tax after com-
+pleting your Form 1040 or 1040-SR for 2025,
+you can apply part or all of it to your estimated
+tax for 2026. On Form 1040 or 1040-SR, enter
+the amount you want credited to your estimated
+tax rather than refunded. Take the amount you
+have credited into account when figuring your
+estimated tax payments. If you timely file your
+2025 return, treat the credit as a payment made
+on April 15, 2026.
+If you are a beneficiary of an estate or trust
+and the trustee elects to credit 2026 trust pay-
+ments of estimated tax to you, you can treat the
+amount credited as paid by you on January 15,
+2027.
+If you choose to have an overpayment of tax
+credited to your estimated tax, you can’t have
+any of that amount refunded to you until you file
+your tax return for the following year. You also
+can’t use that overpayment in any other way.
+Example. When you finished filling out the
+2025 tax return, the result was an overpayment
+of $750. You knew additional tax would be owed
+in 2026. You credited $600 of the overpayment
+to the 2026 estimated tax and had the remain-
+ing $150 issued as a refund.
+In September, you amended the 2025 return
+by filing Form 1040-X, Amended U.S. Individual
+Income Tax Return. It turned out that you owed
+$250 more in tax than was originally thought.
+This reduced the 2025 overpayment from $750
+to $500. Because the $750 had already been
+applied to the 2026 estimated tax or refunded,
+the IRS billed you for the additional $250 owed,
+plus penalties and interest. You could not use
+any of the $600 that had been credited to the
+2026 estimated tax to pay this bill.
+Pay Online
+Paying online is convenient and secure and
+helps make sure we get your payments on time.
+To pay your taxes online or for more information,
+go to IRS.gov/ModernPayments. Payments of
+U.S. tax must be remitted to the IRS in U.S. dol-
+lars. Digital assets are not accepted. You can
+pay using any of the following methods.
+• Your Online Account. You can make tax
+payments through your online account, in-
+cluding balance payments, estimated tax
+payments, or other types. You can also see
+your payment history and other tax records
+there. Go to IRS.gov/Account.
+• IRS Direct Pay. For online transfers di-
+rectly from your checking or savings ac-
+count at no cost to you, go to IRS.gov/
+Payments.
+• Debit Card, Credit Card, or Digital Wal-
+let. To pay by debit or credit card or digital
+wallet, go to IRS.gov/Payments. There is a
+fee charged by these service providers.
+You can also pay by phone with a debit or
+credit card. See Debit or credit card under
+Pay by Phone, later.
+• Electronic Funds Withdrawal (EFW) is
+an integrated e-file/e-pay option offered
+when filing your federal taxes electronically
+using tax preparation software, through a
+tax professional, or the IRS at IRS.gov/
+Payments.
+• Online Payment Agreement. If you can’t
+pay in full by the due date of your tax re-
+turn, you can apply for an online monthly
+installment agreement at IRS.gov/OPA.
+Once you complete the online process,
+you will receive immediate notification of
+whether your agreement has been ap-
+proved. A user fee is charged.
+28 Chapter 2 Estimated Tax for 2026 Publication 505 (2026)
+
+--- PDF page 29 of 48 ---
+
+Electronic Federal Tax
+Payment System (EFTPS)
+Allows you to pay your taxes online or by phone
+directly from your checking or saving account.
+There is no fee for this service but you must be
+enrolled. See EFTPS under Pay by Phone, later.
+Pay by Phone
+Paying by phone is another safe and secure
+method of paying electronically. Use one of the
+following methods: (1) call one of the debit or
+credit card service providers or (2) use the
+Electronic Federal Tax Payment System
+(EFTPS) to pay directly from your checking or
+savings account.
+Debit or credit card. Call one of our service
+providers. Each charges a fee that varies by
+provider, card type, and payment amount.
+ACI Payments, Inc.
+888-UPAY-TAXTM (888-872-9829)
+fed.acipayonline.com
+Link2GOV Corporation
+888-PAY-1040TM (888-729-1040)
+www.PAY1040.com
+EFTPS. To get more information about EFTPS,
+visit EFTPS.gov or call 800-555-4477. To con-
+tact EFTPS using Telecommunications Relay
+Services (TRS) for people who are deaf, hard of
+hearing, or have a speech disability, dial 711
+and then provide the TRS assistant the
+800-555-4477 number above or 800-733-4829.
+Additional information about EFTPS is also
+available in Pub. 966.
+Pay by Mobile Device
+To pay through your mobile device, download
+the IRS2Go application.
+Pay by Cash
+You can pay your taxes in cash. To find out
+about the different cash payment methods, go
+to IRS.gov/PayCash. Don’t send cash payments
+through the mail.
+Pay by Check or Money
+Order Using the Estimated
+Tax Payment Voucher
+Before submitting a payment through the mail,
+please consider alternative methods. One of
+our safe, quick, and easy electronic payment
+options might be right for you. Each payment of
+estimated tax by check or money order must be
+accompanied by a payment voucher from Form
+1040-ES. If you use your own envelopes (and
+not the window envelope that comes with the
+1040-ES package), make sure you mail your
+payment vouchers to the address shown in the
+Form 1040-ES instructions for the place where
+you live.
+Don’t use the address shown in the In-
+structions for Form 1040.
+If you didn’t pay estimated tax last year, get
+a copy of Form 1040-ES from the IRS (see How
+To Get Tax Help, later). Follow the instructions
+to make sure you use the vouchers correctly.CAUTION
+!
+Notice to taxpayers presenting checks.
+When you provide a check as payment, you au-
+thorize us either to use information from your
+check to make a one-time electronic fund trans-
+fer from your account or to process the payment
+as a check transaction. When we use informa-
+tion from your check to make an electronic fund
+transfer, funds may be withdrawn from your ac-
+count as soon as the same day we receive your
+payment, and you will not receive your check
+back from your financial institution.
+No checks of $100 million or more accep-
+ted. The IRS can’t accept a single check (in-
+cluding a cashier’s check) for amounts of
+$100,000,000 ($100 million) or more. If you are
+sending $100 million or more by check, you’ll
+need to spread the payment over two or more
+checks with each check made out for an
+amount less than $100 million. This limit doesn’t
+apply to other methods of payment (such as
+electronic payments). Please consider a
+method of payment other than check if the
+amount of the payment is over $100 million.
+Joint estimated tax payments. If you file a
+joint return and are making joint estimated tax
+payments, enter the names and social security
+numbers on the payment voucher in the same
+order as they will appear on the joint return.
+Change of address. You must notify the IRS if
+you are making estimated tax payments and
+you changed your address during the year.
+Complete Form 8822 and mail it to the address
+shown in the instructions for that form.
+Publication 505 (2026) Chapter 2 Estimated Tax for 2026 29
+
+--- PDF page 30 of 48 ---
+
+Worksheets for Chapter 2
+Use the following worksheets and tables to figure your correct estimated tax.
+IF you need... THEN use...
+2026 Tax Rate Schedules 2026 Tax Rate Schedules
+the 2026 Estimated Tax Worksheet Worksheet 2-1
+to estimate your taxable social security and railroad retirement benefits—line 1 of ES Worksheet (or
+Annualized ES Worksheet (Worksheet 2-9)) Worksheet 2-2
+to estimate your self-employment (SE) tax and your deduction for SE tax—lines 1 and 11 of ES Worksheet
+(lines 1 and 17 of Annualized ES Worksheet (Worksheet 2-9)) Worksheet 2-3
+to estimate your standard deduction—line 2 of ES Worksheet (line 7 of Annualized ES Worksheet
+(Worksheet 2-9)) Worksheet 2-4
+to estimate your charitable contribution deduction based on 0.5% of your estimated AGI Worksheet 2-5
+to reduce your itemized deductions because your estimated annualized taxable income is expected to be
+more than $768,700 if married filing jointly or qualifying widower; $640,600 if head of household or single;
+$384,350 if married filing separately
+Worksheet 2-6
+to estimate your income tax if line 1 of your ES Worksheet includes a net capital gain or qualified
+dividends—line 4 of ES Worksheet Worksheet 2-7
+to estimate your income tax if you expect to claim a foreign earned income exclusion or foreign housing
+exclusion or deduction on Form 2555—line 4 of ES Worksheet Worksheet 2-8
+the 2026 Annualized Estimated Tax Worksheet (Annualized ES Worksheet) Worksheet 2-9
+to estimate your income tax if line 1 of your Annualized ES Worksheet includes a net capital gain or
+qualified dividends—line 12 of Annualized ES Worksheet Worksheet 2-10
+to estimate your income tax if you expect to claim a foreign earned income exclusion or foreign housing
+exclusion or deduction on Form 2555—line 12 of Annualized ES Worksheet Worksheet 2-11
+to refigure (amend) your estimated tax during the year Worksheet 2-12
+30 Chapter 2 Estimated Tax for 2026 Publication 505 (2026)

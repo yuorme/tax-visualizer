@@ -9,17 +9,15 @@ import { validateYear } from "../../../src/us/data/load.ts";
 import { type JurisdictionData, jurisdictionDataSchema, type UsYearData } from "../../../src/us/data/schema.ts";
 import { type Fields, number, rows } from "../../../src/us/engine/federal/parameters.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
-import { child, complete, data as federal, scenario } from "../p5/helpers.ts";
+import { child, complete, scenario } from "../p5/helpers.ts";
 import cases from "./core-elections.json" with { type: "json" };
+import { newYork, pilot, texas } from "./production.ts";
 import virginiaCases from "./virginia-independent.json" with { type: "json" };
 
 const sources: UsYearData["sources"] = {};
 const stages = new Set<string>();
 function read(stage: string, file: string) {
-  const zipped = stage === "p8a";
-  const url = new URL(`../${stage}/inputs/2026/${file}.yaml${zipped ? ".gz" : ""}`, import.meta.url);
-  const bytes = readFileSync(url);
-  return parse((zipped ? gunzipSync(bytes) : bytes).toString());
+  return parse(readFileSync(new URL(`../${stage}/inputs/2026/${file}.yaml`, import.meta.url), "utf8"));
 }
 function column(stage: string, region: string, code: string) {
   if (!stages.has(stage)) {
@@ -28,7 +26,6 @@ function column(stage: string, region: string, code: string) {
   }
   return jurisdictionDataSchema.parse(read(stage, `${region}/${code}`));
 }
-const texas = column("p8a", "south-central", "TX");
 const oregonLocal = parse(gunzipSync(readFileSync(new URL("./core-oregon-local.yaml.gz", import.meta.url))).toString());
 Object.assign(sources, oregonLocal.sources);
 function joined(code: string, region: string, suffix: string): JurisdictionData {
@@ -36,7 +33,6 @@ function joined(code: string, region: string, suffix: string): JurisdictionData 
   const schedule = column("p6b", region, code);
   const credits = column(`p6c${suffix}`, region, code);
   const payroll = column("p7", region, code);
-  const defaults = code === "NY" ? column("p8a", region, code) : base;
   // Regional base/credit projections intentionally omit unrelated stages.
   assert.equal(base.incomeTax.base.status, "available");
   const federalSubtraction =
@@ -59,9 +55,9 @@ function joined(code: string, region: string, suffix: string): JurisdictionData 
             estimated: false,
           },
         }
-      : defaults.localIncome;
+      : base.localIncome;
   return {
-    ...defaults,
+    ...base,
     localIncome,
     incomeTax: {
       base: base.incomeTax.base,
@@ -77,7 +73,7 @@ const columns = [
   texas,
   joined("NJ", "northeast", "-ne"),
   joined("MA", "northeast", "-ne"),
-  joined("NY", "northeast", ""),
+  newYork,
   joined("DC", "south-atlantic", ""),
   joined("VA", "south-atlantic", "-sa"),
   joined("IA", "midwest", "-mw"),
@@ -89,8 +85,7 @@ const columns = [
   joined("CO", "west", "-w"),
 ];
 
-Object.assign(sources, read("p5", "sources"));
-const fixture = validateYear({ year: 2026, federal, sources, jurisdictions: columns });
+const fixture = validateYear({ ...pilot, sources: { ...sources, ...pilot.sources }, jurisdictions: columns });
 function year(...jurisdictions: JurisdictionData[]): UsYearData {
   return { ...fixture, jurisdictions };
 }

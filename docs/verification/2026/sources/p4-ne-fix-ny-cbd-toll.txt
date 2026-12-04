@@ -1,0 +1,36 @@
+Title: Central Business District toll tax credit
+URL: https://www.tax.ny.gov/pit/credits/central-business-district-toll-credit.htm
+Fetched: 2026-12-02
+SHA-256 of the original: 28aaff9d33253e13293d759dcd1d6c08a41f6b270cff1739c7814976e879c3bd
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Central Business District toll tax credit
+
+## Who is eligible?
+
+You are eligible for this refundable tax credit if:
+
+- your primary residence is located in New York City’s Central Business District (also known as the Congestion Relief Zone);
+- your New York adjusted gross income is less than $60,000 for the year; and
+- you paid Central Business District tolls (Congestion Relief Zone tolls) during the year that were not business expenses.
+
+For additional information about the program, visit Congestion Relief Zone - MTA.
+
+## How much is the tax credit?
+
+The tax credit is equal to the total amount of Central Business District tolls (Congestion Relief Zone tolls) paid during the year.
+
+## How do I claim the tax credit?
+
+Report the tolls you paid in the tax year on Form IT-268, Central Business District Toll Credit, and submit the form with your income tax return.
+
+## What are the recordkeeping requirements?
+
+After we review your tax return, we may ask you to prove that you are entitled to the credit. Keep any statements or receipts showing the amount of tolls you paid, whether paid to the toll authority directly, or paid to a transportation provider. To learn more about recordkeeping requirements, see our Recordkeeping suggestions for Central Business District tolls paid.
+
+## Additional information
+
+- Form IT-268, Central Business District Toll Credit
+
+Updated: November 19, 2025

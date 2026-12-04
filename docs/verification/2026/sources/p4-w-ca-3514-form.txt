@@ -1,0 +1,155 @@
+Title: 2025 Form 3514 California Earned Income Tax Credit
+URL: https://www.ftb.ca.gov/forms/2025/2025-3514.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 6aebc0e26320bd3cf06b601b6437a29f63237b14ac86ab1b1406bf292e0e37a4
+Publication date modified: 2026-01-05
+PDF pages: 3-4 of 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 4 ---
+
+8463253 FTB 3514 2025 Side 3
+Part VI Part-Year Resident California Earned Income Tax Credit (See Step 7 in the instructions.)
+21 CA exemption credit percentage from Form 540NR, line 38. See instructions . . . .
+•
+•
+22 Part-year resident EITC. Multiply line 20 by line 21.
+This amount should also be entered on Form 540NR, line 85 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . • 22
+1,189
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+00
+00
+00
+00
+00
+00
+00
+.
+Primary Taxpayer Spouse/RDP
+••
+••
+21
+22
+Part VII Young Child Tax Credit (See Step 8 in the instructions before completing this part.)
+23 California earned income. Enter the amount from form FTB 3514, line 19. If the amount entered here
+is greater than $0, do not complete line 23a or line 23b and continue on to line 24 . . . . . . . . . . . . . . . . . . . . 23
+a Total wages, salaries, tips, and other employee compensation. See instructions . .
+b If your total net loss exceeds $35,640 or your federal AGI exceeds $32,900,
+check the box. See instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+24 Available Young Child Tax Credit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+• If the amount on line 23 is $27,425 or less, skip line 25 through line 27 and enter $1,189 on line 28.
+If applicable, complete line 29 and line 30.
+• If the amount on line 23 is greater than $27,425, complete line 25 through line 28. If applicable,
+complete line 29 and line 30.
+25 Excess earned income over threshold. Subtract $27,425 from line 23 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+26 Divide line 25 by 100. Enter the result as a decimal out to two decimal places, do not round. . . . . . . . . . . . .
+27 Reduction amount. Multiply line 26 by $21.71. Enter the result as a decimal out to two decimal places,
+do not round . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+28 Young Child Tax Credit.
+• If you did not need to complete line 25 through line 27, your credit is the $1,189 from line 24.
+• If you completed lines 25 through 27, to compute your credit, subtract line 27 from line 24. If your credit
+amount is between $0 and $1, enter $1. If your credit amount is over $1, round to the nearest whole dollar.
+This amount should also be entered on Form 540, line 76; or Form 540 2EZ, line 23b . . . . . . . . . . . . . . . . . .
+Part VIII Part-Year Resident Young Child Tax Credit (See Step 9 in the instructions.)
+29 CA exemption credit percentage from Form 540NR, line 38. See instructions . . . .
+30 Part-year resident YCTC. Multiply line 28 by line 29.
+This amount should also be entered on Form 540NR, line 86 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Part IX Foster Youth Tax Credit (See Step 10 in the instructions before completing this part.)
+31 Who is claiming the FYTC? If both spouses/RDPs qualify, you must each check the box that applies to you. See instructions.
+a Primary Taxpayer: My name is the first name listed on this return . . . . . . . . . . . . . . .
+b Spouse/RDP: My name is listed as the spouse/RDP on this joint return . . . . . . . . . . .
+32 Qualifying foster youth information. See instructions.
+a First name . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+b Last name . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+23a
+24
+• 25
+26
+◼ 27
+• 28
+29
+• 30
+•
+•
+•
+
+--- PDF page 4 of 4 ---
+
+8464253Side 4 FTB 3514 2025
+39 Foster Youth Tax Credit.
+• If you did not need to complete line 36 through line 38, and either the taxpayer or spouse/RDP is
+claiming the FYTC, the credit is the $1,189 from line 35.
+• If you did not need to complete line 36 through line 38, and both taxpayer and spouse/RDP are claiming
+the FYTC, the credit is the $2,378 from line 35.
+• If you completed line 36 through line 38, to compute your credit, subtract line 38 from line 35. If your credit
+amount is between $0 and $1, enter $1. If your credit amount is over $1, round to the nearest whole dollar.
+This amount should also be entered on Form 540, line 77; or Form 540 2EZ, line 23c . . . . . . . . . . . . . . . . . .
+Part X Part-Year Resident Foster Youth Tax Credit (See Step 11 in the instructions.)
+34 California earned income. Enter the amount from form FTB 3514, line 19 . . . . . . . . . . . . . . . . . . . . . . . . . .
+a Primary Taxpayer: By checking the box and signing the tax return to which this
+form is attached, I certify that I am the primary taxpayer listed on this return and
+voluntarily consent and authorize the California Department of Social Services
+and any of its affiliated programs (including, but not limited to, CalWORKS and
+CalFRESH) to confirm or deny, and disclose relevant information to the State of
+California Franchise Tax Board regarding, my eligibility for the FYTC . . . . . . . . . . . . .
+b Spouse/RDP: By checking the box and signing the tax return to which this form is
+attached, I certify that I am the spouse/RDP listed on this joint return and voluntarily
+consent and authorize the California Department of Social Services and any of
+its affiliated programs (including, but not limited to, CalWORKS and CalFRESH)
+to confirm or deny, and disclose relevant information to the State of California
+Franchise Tax Board regarding, my eligibility for the FYTC . . . . . . . . . . . . . . . . . . . . .
+Note: Each individual who claims the FYTC and does not check the applicable box above must attach
+to this return a letter issued by a county or state agency confirming that individual’s status as a
+foster youth at or after age 13, or other proof of status, as a condition of receiving the FYTC.
+.
+.
+.
+.
+.
+00
+00
+00
+00
+00
+33 To better assist us in verifying your eligibility, please check the applicable box(es) below. See instructions.
+•
+•
+.
+.
+.
+34
+35
+• If the amount on line 34 is $27,425 or less, skip line 36 through line 38 and enter on line 35 and line 39
+the following amount.
+> If either the taxpayer or spouse/RDP is claiming the FYTC, enter $1,189 on line 35 and line 39.
+> If both taxpayer and spouse/RDP are claiming the FYTC, enter $2,378 on line 35 and line 39.
+If applicable, complete line 40 and line 41.
+• If the amount on line 34 is greater than $27,425, complete line 36 through line 38 and enter on line 35
+the following amount.
+> If either the taxpayer or spouse/RDP is claiming the FYTC, enter $1,189 on line 35.
+> If both taxpayer and spouse/RDP are claiming the FYTC, enter $2,378 on line 35.
+If applicable, complete line 40 and line 41.
+35 Available Foster Youth Tax Credit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+• 3636 Excess earned income over threshold. Subtract $27,425 from line 34 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+37 Divide line 36 by 100. Enter the result as a decimal out to two decimal places, do not round. . . . . . . . . . . . . 37
+38 Reduction amount . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ◼ 38
+• If either the taxpayer or spouse/RDP is claiming the FYTC, multiply line 37 by $21.71.
+Enter the result as a decimal out to two decimal places, do not round.
+• If both taxpayer and spouse/RDP are claiming the FYTC, multiply line 37 by $43.42.
+Enter the result as a decimal out to two decimal places, do not round.
+• 39
+4040 CA exemption credit percentage from Form 540NR, line 38. See instructions . . . .
+• 41
+41 Part-year resident FYTC. Multiply line 39 by line 40. This amount should also be entered on
+Form 540NR, line 87 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+•
