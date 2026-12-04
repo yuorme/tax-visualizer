@@ -1,0 +1,709 @@
+{
+  "MD": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "itemized"
+      },
+      "payment": 6375.433701916952,
+      "federalTaxable": 71974.835518699,
+      "stateTaxable": [75150],
+      "score": 16922.43370191695,
+      "netYearlyTax": 29642.941492091817,
+      "lines": {
+        "sales": 1200,
+        "county-income": 2589.273927646189,
+        "city-income": 268.1597742707627,
+        "property": 3649.7307793840537,
+        "federal-gasoline": 62.581153733736045,
+        "state-gasoline": 158.1958570570762,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "md-no-2026-famli-contribution": 0,
+        "federal-income": 10547,
+        "state-income": 3518
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "standard"
+      },
+      "payment": 6565.307970290723,
+      "federalTaxable": 62800,
+      "stateTaxable": [77350],
+      "score": 11408.307970290723,
+      "netYearlyTax": 19778.30797029072,
+      "lines": {
+        "sales": 720,
+        "county-income": 2666.183054209937,
+        "city-income": 276.12491608078534,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "md-no-2026-famli-contribution": 0,
+        "federal-income": 4843,
+        "state-income": 3623
+      }
+    }
+  },
+  "SC": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "standard"
+      },
+      "payment": 4244,
+      "federalTaxable": 75958.51951696422,
+      "stateTaxable": [100000],
+      "score": 15671,
+      "netYearlyTax": 26776.84468947848,
+      "lines": {
+        "sales": 1498,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 1797.4804830357798,
+        "federal-gasoline": 62.581153733736045,
+        "state-gasoline": 97.78305270896257,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "sc-employee-program-default": 0,
+        "federal-income": 11427,
+        "state-income": 4244
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "standard"
+      },
+      "payment": 2091,
+      "federalTaxable": 62800,
+      "stateTaxable": [64050],
+      "score": 6934,
+      "netYearlyTax": 15482.8,
+      "lines": {
+        "sales": 898.8,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "sc-employee-program-default": 0,
+        "federal-income": 4843,
+        "state-income": 2091
+      }
+    }
+  },
+  "VA": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "itemized"
+      },
+      "payment": 4230,
+      "federalTaxable": 74744.12609277738,
+      "stateTaxable": [78044],
+      "score": 15382,
+      "netYearlyTax": 27417.314528514817,
+      "lines": {
+        "sales": 1154,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 3025.873907222615,
+        "federal-gasoline": 62.581153733736045,
+        "state-gasoline": 142.85946755846544,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "va-no-2026-paid-leave-contribution": 0,
+        "federal-income": 11152,
+        "state-income": 4230
+      }
+    }
+  },
+  "WV": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-income-tax",
+        "state": "no-deduction"
+      },
+      "payment": 3692,
+      "federalTaxable": 76434.0224776115,
+      "stateTaxable": [98000],
+      "score": 15243.95359573328,
+      "netYearlyTax": 26269.933314697595,
+      "lines": {
+        "sales": 1318,
+        "county-income": 0,
+        "city-income": 25.953595733278927,
+        "property": 1873.9775223884944,
+        "federal-gasoline": 62.581153733736045,
+        "state-gasoline": 121.4210428420857,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "wv-employee-program-default": 0,
+        "federal-income": 11526,
+        "state-income": 3692
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "no-deduction"
+      },
+      "payment": 3280,
+      "federalTaxable": 62800,
+      "stateTaxable": [89000],
+      "score": 8149.724494616446,
+      "netYearlyTax": 16590.524494616446,
+      "lines": {
+        "sales": 790.8,
+        "county-income": 0,
+        "city-income": 26.72449461644563,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "wv-employee-program-default": 0,
+        "federal-income": 4843,
+        "state-income": 3280
+      }
+    }
+  },
+  "gaps": {
+    "VA tx-renting-family": {
+      "reason": "Virginia's separate-return candidate (two Forms 760, status 3) needs each spouse's dependent claim; with a dependent the engine reports a coverage gap instead of the cheaper joint return.",
+      "engineGap": "virginia.dependentAllocation",
+      "expected": {
+        "elections": {
+          "federal": "standard",
+          "state": "standard"
+        },
+        "payment": 3779,
+        "federalTaxable": 62800,
+        "stateTaxable": [74710],
+        "jointTax": 4038,
+        "spouseTaxAdjustment": 259,
+        "separateAlternatives": [3780, 3781],
+        "score": 8622,
+        "netYearlyTax": 16964.4,
+        "lines": {
+          "sales": 692.4,
+          "county-income": 0,
+          "city-income": 0,
+          "property": 0,
+          "federal-gasoline": 0,
+          "state-gasoline": 0,
+          "federal-social-security": 6200,
+          "federal-medicare": 1450,
+          "federal-additional-medicare": 0,
+          "va-no-2026-paid-leave-contribution": 0,
+          "federal-income": 4843,
+          "state-income": 3779
+        }
+      }
+    }
+  },
+  "probes": [
+    {
+      "home": "MD",
+      "name": "single $100,000 keeps the $3,200 exemption",
+      "wages": [100000],
+      "taxable": [93400],
+      "schedule": [4385],
+      "state": 4385
+    },
+    {
+      "home": "MD",
+      "name": "single $100,001 drops to a $1,600 exemption",
+      "wages": [100001],
+      "taxable": [95001],
+      "schedule": [4461],
+      "state": 4461
+    },
+    {
+      "home": "MD",
+      "name": "single $104,999 uses the last table row",
+      "wages": [104999],
+      "taxable": [99999],
+      "schedule": [4696],
+      "state": 4696
+    },
+    {
+      "home": "MD",
+      "name": "single $105,000 uses the rate schedule at $100,000",
+      "wages": [105000],
+      "taxable": [100000],
+      "schedule": [4698],
+      "state": 4698
+    },
+    {
+      "home": "MD",
+      "name": "joint $50,000/$30,000 caps the two-income subtraction at $1,200",
+      "status": "married-filing-jointly",
+      "wages": [50000, 30000],
+      "taxable": [65550],
+      "schedule": [3062],
+      "state": 3062
+    },
+    {
+      "home": "MD",
+      "name": "joint $50,000/$900 subtracts the lesser $900",
+      "status": "married-filing-jointly",
+      "wages": [50000, 900],
+      "taxable": [36750],
+      "schedule": [1694],
+      "state": 1694
+    },
+    {
+      "home": "MD",
+      "name": "head of household $15,000 with a five-year-old: child credit, 45% EITC and renters' credit",
+      "status": "head-of-household",
+      "wages": [15000],
+      "children": [5],
+      "taxable": [1750],
+      "schedule": [43],
+      "state": -3449,
+      "credits": {
+        "md-eitc-reconciliation": 1992,
+        "md-child-credit": 500,
+        "md-renters-credit": 1000
+      },
+      "federalEitc": 4427
+    },
+    {
+      "home": "MD",
+      "name": "head of household $16,000 with a five-year-old: $450 child credit",
+      "status": "head-of-household",
+      "wages": [16000],
+      "children": [5],
+      "taxable": [2750],
+      "schedule": [81],
+      "state": -3361,
+      "credits": {
+        "md-eitc-reconciliation": 1992,
+        "md-child-credit": 450,
+        "md-renters-credit": 1000
+      },
+      "federalEitc": 4427
+    },
+    {
+      "home": "MD",
+      "name": "head of household $16,000 with a six-year-old: no child credit",
+      "status": "head-of-household",
+      "wages": [16000],
+      "children": [6],
+      "taxable": [2750],
+      "schedule": [81],
+      "state": -2911,
+      "credits": {
+        "md-eitc-reconciliation": 1992,
+        "md-child-credit": 0,
+        "md-renters-credit": 1000
+      },
+      "federalEitc": 4427
+    },
+    {
+      "home": "MD",
+      "name": "single $12,000: childless EITC at 100%, refundable beyond tax",
+      "wages": [12000],
+      "taxable": [5400],
+      "schedule": [205],
+      "state": -370,
+      "credits": {
+        "md-eitc-reconciliation": 575,
+        "md-renters-credit": 0
+      },
+      "federalEitc": 575
+    },
+    {
+      "home": "MD",
+      "name": "single $250,000 owner: 7.5% itemized phase-out",
+      "wages": [250000],
+      "owner": {
+        "annualMortgageInterest": 30000,
+        "homeValue": 600000,
+        "annualPropertyBill": 10000
+      },
+      "taxable": [213750],
+      "schedule": [10766],
+      "state": 10766
+    },
+    {
+      "home": "SC",
+      "name": "joint $60,000: $30,000 taxable in the first upper-rate row",
+      "status": "married-filing-jointly",
+      "wages": [60000, 0],
+      "taxable": [30000],
+      "schedule": [600],
+      "state": 600
+    },
+    {
+      "home": "SC",
+      "name": "single $40,036: a $9.82 SCIAD reduction floors to $0",
+      "wages": [40036],
+      "taxable": [25036],
+      "schedule": [498],
+      "state": 498
+    },
+    {
+      "home": "SC",
+      "name": "single $40,037: a $10.09 SCIAD reduction floors to $10",
+      "wages": [40037],
+      "taxable": [25047],
+      "schedule": [498],
+      "state": 498
+    },
+    {
+      "home": "SC",
+      "name": "single $94,999 keeps $10 of SCIAD",
+      "wages": [94999],
+      "taxable": [94989],
+      "schedule": [3981],
+      "state": 3981
+    },
+    {
+      "home": "SC",
+      "name": "single $95,000 loses SCIAD",
+      "wages": [95000],
+      "taxable": [95000],
+      "schedule": [3986],
+      "state": 3986
+    },
+    {
+      "home": "SC",
+      "name": "single $99,999 uses the last table row",
+      "wages": [99999],
+      "taxable": [99999],
+      "schedule": [4241],
+      "state": 4241
+    },
+    {
+      "home": "SC",
+      "name": "joint $60,000/$20,000 with a five-year-old: under-six deduction",
+      "status": "married-filing-jointly",
+      "wages": [60000, 20000],
+      "children": [5],
+      "taxable": [39920],
+      "schedule": [1115],
+      "state": 975,
+      "credits": {
+        "sc-two-wage-earner": 140
+      }
+    },
+    {
+      "home": "SC",
+      "name": "joint $60,000/$20,000 with a six-year-old: no under-six deduction",
+      "status": "married-filing-jointly",
+      "wages": [60000, 20000],
+      "children": [6],
+      "taxable": [44960],
+      "schedule": [1376],
+      "state": 1236,
+      "credits": {
+        "sc-two-wage-earner": 140
+      }
+    },
+    {
+      "home": "SC",
+      "name": "joint $60,000/$60,000: two-wage-earner credit capped at $350",
+      "status": "married-filing-jointly",
+      "wages": [60000, 60000],
+      "taxable": [100900],
+      "schedule": [4291],
+      "state": 3941,
+      "credits": {
+        "sc-two-wage-earner": 350
+      }
+    },
+    {
+      "home": "VA",
+      "name": "single $11,949 is below the filing threshold; 20% EITC refunded",
+      "wages": [11949],
+      "taxable": [2269],
+      "schedule": [0],
+      "state": -117,
+      "credits": {
+        "va-low-income-credit-election": 117
+      },
+      "federalEitc": 583
+    },
+    {
+      "home": "VA",
+      "name": "single $11,950 owes $45 less the 20% refundable EITC",
+      "wages": [11950],
+      "taxable": [2270],
+      "schedule": [45],
+      "state": -71,
+      "credits": {
+        "va-low-income-credit-election": 116
+      },
+      "federalEitc": 579
+    },
+    {
+      "home": "VA",
+      "name": "single $15,000: $300 low-income credit clears $136",
+      "wages": [15000],
+      "taxable": [5320],
+      "schedule": [136],
+      "state": 0,
+      "credits": {
+        "va-low-income-credit-election": 136
+      },
+      "federalEitc": 345
+    },
+    {
+      "home": "VA",
+      "name": "head of household $20,000 with a child: 20% refundable EITC beats the low-income credit",
+      "status": "head-of-household",
+      "wages": [20000],
+      "children": [8],
+      "taxable": [9390],
+      "schedule": [340],
+      "state": -545,
+      "credits": {
+        "va-low-income-credit-election": 885
+      },
+      "federalEitc": 4427
+    },
+    {
+      "home": "VA",
+      "name": "joint $50,000/$50,000: $259 spouse tax adjustment",
+      "status": "married-filing-jointly",
+      "wages": [50000, 50000],
+      "taxable": [80640],
+      "schedule": [4379],
+      "state": 4120,
+      "credits": {
+        "va-spouse-tax-adjustment": 259
+      }
+    },
+    {
+      "home": "VA",
+      "name": "owner $100,000 deducts a $45,000 property bill above the federal SALT cap",
+      "wages": [100000],
+      "owner": {
+        "annualMortgageInterest": 10000,
+        "homeValue": 500000,
+        "annualPropertyBill": 45000
+      },
+      "taxable": [44070],
+      "schedule": [2277],
+      "state": 2277
+    },
+    {
+      "home": "VA",
+      "name": "owner $600,000: limited itemized deduction and income-tax modification",
+      "wages": [600000],
+      "owner": {
+        "annualMortgageInterest": 20000,
+        "homeValue": 900000,
+        "annualPropertyBill": 30000
+      },
+      "taxable": [555349],
+      "schedule": [31675],
+      "state": 31675
+    },
+    {
+      "home": "WV",
+      "name": "single $10,000: low-income earned income exclusion",
+      "wages": [10000],
+      "taxable": [0],
+      "schedule": [0],
+      "state": 0
+    },
+    {
+      "home": "WV",
+      "name": "single $10,001: no exclusion; family tax credit clears $170",
+      "wages": [10001],
+      "taxable": [8001],
+      "schedule": [170],
+      "state": 0,
+      "credits": {
+        "wv-family-tax-credit": 170
+      }
+    },
+    {
+      "home": "WV",
+      "name": "single $101,999 uses the last table row",
+      "wages": [101999],
+      "taxable": [99999],
+      "schedule": [3781],
+      "state": 3781
+    },
+    {
+      "home": "WV",
+      "name": "single $102,000 uses the rate schedule at $100,000",
+      "wages": [102000],
+      "taxable": [100000],
+      "schedule": [3783],
+      "state": 3783
+    },
+    {
+      "home": "WV",
+      "name": "owner $40,000 with a $2,500 bill: $900 HEPTC",
+      "wages": [40000],
+      "owner": {
+        "annualMortgageInterest": 0,
+        "homeValue": 200000,
+        "annualPropertyBill": 2500
+      },
+      "taxable": [38000],
+      "schedule": [1043],
+      "state": 143,
+      "credits": {
+        "wv-homestead-excess-property-tax-credit": 900
+      }
+    },
+    {
+      "home": "WV",
+      "name": "owner $40,000 with a $3,000 bill: HEPTC capped at $1,000",
+      "wages": [40000],
+      "owner": {
+        "annualMortgageInterest": 0,
+        "homeValue": 200000,
+        "annualPropertyBill": 3000
+      },
+      "taxable": [38000],
+      "schedule": [1043],
+      "state": 43,
+      "credits": {
+        "wv-homestead-excess-property-tax-credit": 1000
+      }
+    },
+    {
+      "home": "WV",
+      "name": "owner $47,880 at 300% of poverty keeps HEPTC",
+      "wages": [47880],
+      "owner": {
+        "annualMortgageInterest": 0,
+        "homeValue": 200000,
+        "annualPropertyBill": 3000
+      },
+      "taxable": [45880],
+      "schedule": [1354],
+      "state": 354,
+      "credits": {
+        "wv-homestead-excess-property-tax-credit": 1000
+      }
+    },
+    {
+      "home": "WV",
+      "name": "owner $47,881 above 300% of poverty loses HEPTC",
+      "wages": [47881],
+      "owner": {
+        "annualMortgageInterest": 0,
+        "homeValue": 200000,
+        "annualPropertyBill": 3000
+      },
+      "taxable": [45881],
+      "schedule": [1354],
+      "state": 1354,
+      "credits": {
+        "wv-homestead-excess-property-tax-credit": 0
+      }
+    },
+    {
+      "home": "WV",
+      "name": "owner $12,000 with a $1,500 bill: HEPTC refunded",
+      "wages": [12000],
+      "owner": {
+        "annualMortgageInterest": 0,
+        "homeValue": 200000,
+        "annualPropertyBill": 1500
+      },
+      "taxable": [10000],
+      "schedule": [212],
+      "state": -1000,
+      "credits": {
+        "wv-family-tax-credit": 212,
+        "wv-homestead-excess-property-tax-credit": 1000
+      }
+    },
+    {
+      "home": "WV",
+      "name": "owner $12,000 with a $489 bill: $9 excess not refunded",
+      "wages": [12000],
+      "owner": {
+        "annualMortgageInterest": 0,
+        "homeValue": 200000,
+        "annualPropertyBill": 489
+      },
+      "taxable": [10000],
+      "schedule": [212],
+      "state": 0,
+      "credits": {
+        "wv-family-tax-credit": 212,
+        "wv-homestead-excess-property-tax-credit": 0
+      }
+    },
+    {
+      "home": "WV",
+      "name": "owner $12,000 with a $490 bill: $10 refunded",
+      "wages": [12000],
+      "owner": {
+        "annualMortgageInterest": 0,
+        "homeValue": 200000,
+        "annualPropertyBill": 490
+      },
+      "taxable": [10000],
+      "schedule": [212],
+      "state": -10,
+      "credits": {
+        "wv-family-tax-credit": 212,
+        "wv-homestead-excess-property-tax-credit": 10
+      }
+    },
+    {
+      "home": "WV",
+      "name": "joint family $27,620: 90% family tax credit",
+      "status": "married-filing-jointly",
+      "wages": [27620, 0],
+      "children": [8],
+      "taxable": [21620],
+      "schedule": [538],
+      "state": 54,
+      "credits": {
+        "wv-family-tax-credit": 484
+      }
+    },
+    {
+      "home": "WV",
+      "name": "joint family $30,020: 10% at poverty plus $2,700",
+      "status": "married-filing-jointly",
+      "wages": [30020, 0],
+      "children": [8],
+      "taxable": [24020],
+      "schedule": [606],
+      "state": 545,
+      "credits": {
+        "wv-family-tax-credit": 61
+      }
+    },
+    {
+      "home": "WV",
+      "name": "joint family $30,021: no family tax credit",
+      "status": "married-filing-jointly",
+      "wages": [30021, 0],
+      "children": [8],
+      "taxable": [24021],
+      "schedule": [606],
+      "state": 606,
+      "credits": {
+        "wv-family-tax-credit": 0
+      }
+    }
+  ]
+}
