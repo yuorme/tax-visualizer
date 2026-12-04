@@ -5,9 +5,10 @@ import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $, must } from "../../../ui/dom.ts";
 import { changeHome, type UsScenario } from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
+import { topicEditor } from "../topics/editor.ts";
+import type { EstimateRequest, TopicEstimate } from "../topics/estimate.ts";
 import { type WageDraft, wageHash, wholeDollarScenario } from "./draft.ts";
-import type { WageEstimate } from "./estimate.ts";
-import { field, input, maxDependents, numberField, readFilingUnit, showPeople } from "./fields.ts";
+import { field, input, maxDependents, numberField, readFilingUnit, showPeople, wageDollars } from "./fields.ts";
 import { showEstimate } from "./result.ts";
 import css from "./wages.css" with { type: "text" };
 
@@ -30,10 +31,12 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
     )}</div>
     <div id="us-adults"></div>
     ${numberField("count", "Number of dependents", maxDependents)}
-    <div id="us-dependents"></div></form></section>
-    <section class="us-card us-result" aria-label="Home jurisdiction estimate">
+    <div id="us-dependents"></div></form><section id="us-topics" aria-label="Household assumptions editor"></section></section>
+    <section class="us-card us-result" aria-label="Jurisdiction estimates">
       <p id="us-region"></p><h2 id="us-result-home"></h2>
-      <div id="us-estimate" role="status"></div></section></div>`;
+      <div id="us-estimate" role="status"></div>
+      <label class="us-destination">Compare with <select id="us-destination"></select></label>
+      <div id="us-comparison" role="status"></div></section></div>`;
   const form = $<HTMLFormElement>("us-form");
   const errorMessage = document.createElement("p");
   errorMessage.id = "us-form-error";
@@ -42,7 +45,8 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
   for (const code of jurisdictionSchema.options) home.add(new Option(jurisdictionNames[code], code));
   const results = $("us-estimate");
   const copy = $<HTMLButtonElement>("copy-link");
-  const calculator = new CalculationClient<UsScenario, WageEstimate>(workerSource);
+  const calculator = new CalculationClient<EstimateRequest, TopicEstimate>(workerSource);
+  const topics = topicEditor($("us-topics"), update);
   let base: UsScenario;
   let defaults: Set<string>;
   let generation = 0;
@@ -50,8 +54,20 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
   async function calculate(scenario: UsScenario, current: number) {
     results.textContent = "Calculating…";
     try {
-      const answer = await calculator.calculate(scenario);
-      if (answer && current === generation) showEstimate(results, answer, jurisdictionNames[scenario.home]);
+      const { destination } = topics.view;
+      const comparison = $("us-comparison");
+      comparison.replaceChildren();
+      const answer = await calculator.calculate({ scenario, destination });
+      if (answer && current === generation) {
+        topics.render(scenario, answer);
+        showEstimate(results, answer.home, jurisdictionNames[scenario.home], answer.sources);
+        if (destination) {
+          showEstimate(comparison, answer.destination, jurisdictionNames[destination], answer.sources);
+          const heading = document.createElement("h2");
+          heading.textContent = jurisdictionNames[destination];
+          comparison.prepend(heading);
+        }
+      }
     } catch {
       if (current === generation) results.textContent = "The estimate could not be calculated for this household.";
     }
@@ -59,7 +75,9 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
 
   function update() {
     const current = ++generation;
-    base = changeHome(base, jurisdictionSchema.parse(home.value));
+    const selectedHome = jurisdictionSchema.parse(home.value);
+    if (base.home !== selectedHome) base = changeHome(base, selectedHome);
+    topics.setHome(base);
     const [region] = must(
       Object.entries(regions).find(([, codes]) => codes.some(code => code === base.home)),
       "US region",
@@ -72,26 +90,34 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
     showPeople(base.filingUnit, defaults);
     const controls = form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[name]");
     errorMessage.remove();
+    for (const el of root.querySelectorAll('[aria-invalid="true"]')) el.removeAttribute("aria-invalid");
     for (const control of controls) {
-      control.removeAttribute("aria-invalid");
       const origin = $(`us-origin-${control.name}`);
       control.setAttribute("aria-describedby", origin.id);
       origin.textContent = control.value === "" ? "" : defaults.has(control.name) ? "Default" : "User-entered";
     }
     try {
-      const scenario = { ...base, filingUnit: readFilingUnit(base.filingUnit) };
-      const draft = { scenario, defaults: Array.from(controls, el => el.name).filter(key => defaults.has(key)) };
+      const scenario = topics.read({ ...structuredClone(base), filingUnit: readFilingUnit(base.filingUnit) });
+      const seeded = Array.from(controls, el => el.name).filter(key => defaults.has(key));
+      if (topics.defaultTenure) seeded.push("tenure");
+      const view = topics.view;
+      const hasView = view.destination || view.topic !== "Household" || view.units !== "us" || view.advanced.length;
+      const draft = { scenario, defaults: seeded, ...(hasView && { view: structuredClone(view) }) };
       const hash = wageHash(draft);
       base = scenario;
       commit(draft, hash);
+      topics.setInvalid(false);
+      topics.accept(scenario);
       copy.disabled = false;
       void calculate(scenario, current);
     } catch (error) {
       calculator.cancel();
+      topics.setInvalid(true);
+      $("us-comparison").replaceChildren();
       copy.disabled = true;
       $("share-fallback").hidden = true;
       $("share-status").textContent = "";
-      const invalid = form.querySelector<HTMLInputElement>('[aria-invalid="true"]');
+      const invalid = root.querySelector<HTMLInputElement>('[aria-invalid="true"]');
       errorMessage.textContent = error instanceof Error ? error.message : "Check the household entries.";
       if (invalid) {
         invalid.after(errorMessage);
@@ -114,15 +140,16 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
       el instanceof HTMLInputElement &&
       el.hasAttribute("data-money") &&
       el.validity.valid &&
-      Number.isSafeInteger(Math.round(el.valueAsNumber))
+      Number.isSafeInteger(wageDollars(el.value))
     )
-      el.value = String(Math.round(el.valueAsNumber));
+      el.value = wageDollars(el.value).toLocaleString("en-US");
   });
 
   return {
     restore(draft: WageDraft) {
       base = wholeDollarScenario(draft.scenario);
       defaults = new Set(draft.defaults);
+      topics.restore(draft.view, defaults.has("tenure"));
       home.value = base.home;
       $<HTMLSelectElement>("us-filing").value = base.filingUnit.filingStatus;
       input("count").value = String(base.filingUnit.dependents.length);

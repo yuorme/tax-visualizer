@@ -1,0 +1,337 @@
+// Exercise the public, offline editor and share action. Independent amounts are documented in p9c.md.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { chromium } from "playwright";
+
+const file = new URL("../../../dist/index.html", import.meta.url).href;
+const fixtures = JSON.parse(readFileSync(new URL("../p8b/households.json", import.meta.url), "utf8"));
+const [ny, family] = fixtures.map(f => f.scenario);
+const owner = structuredClone(ny);
+owner.home = "US-TX";
+delete owner.homeOverrides;
+Object.assign(owner.filingUnit.adults[0], { grossAnnualWages: 100000, annualHealthPremium: 0 });
+owner.household = { homeValue: 400000, annualTaxableSpending: 10000, annualMiles: 0 };
+function link({ country, year, ...draft }) {
+  return `${file}#${new URLSearchParams({ s: "1", country, year, draft: JSON.stringify(draft) })}`;
+}
+
+async function exercise(page) {
+  const field = id => page.locator(`#us-topic-${id}`);
+  const origin = id => field(`${id}-origin`).textContent();
+  const hash = () => new URLSearchParams(new URL(page.url()).hash.slice(1));
+  const draft = () => JSON.parse(hash().get("draft"));
+  const settled = () => page.locator("#us-estimate .us-total").waitFor();
+  const topic = async name => {
+    await page.selectOption("#us-topic", name);
+    await settled();
+  };
+  const level = async name => {
+    await page.selectOption("#us-level", name);
+    await settled();
+  };
+  const away = async code => {
+    await page.selectOption("#us-destination", code);
+    await settled();
+  };
+  const total = (where = "estimate") => page.locator(`#us-${where} .us-total`).textContent();
+  const lines = where => page.locator(`#us-${where} [data-line]`).allTextContents();
+  const amounts = where => page.locator(`#us-${where} details:last-child dd`).allTextContents();
+  const open = async url => {
+    await page.goto("about:blank");
+    await page.goto(url);
+    await settled();
+  };
+  const fill = async (id, value) => {
+    await field(id).fill(String(value));
+    await settled();
+  };
+  const select = async (id, value) => {
+    await field(id).selectOption(value);
+    await settled();
+  };
+  const clear = async name => {
+    await page.getByRole("button", { name: `Clear ${name}`, exact: true }).click();
+    await settled();
+  };
+  async function share() {
+    await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true }));
+    await page.click("#copy-link");
+    const saved = await page.inputValue("#share-url");
+    assert.equal(saved, page.url());
+    const before = draft(),
+      view = hash().get("topics");
+    await open(saved);
+    assert.deepEqual(draft(), before);
+    assert.equal(hash().get("topics"), view);
+    return before;
+  }
+  async function fits() {
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Viewport overflow");
+  }
+  // Defaults follow the home even when the destination has different housing, spending and driving data.
+  const fromHome = structuredClone(owner);
+  fromHome.household = {};
+  delete fromHome.filingUnit.adults[0].annualHealthPremium;
+  await open(link(fromHome));
+  const ownerDefaults = await amounts("estimate");
+  assert.ok(ownerDefaults.some(value => /^[\d,]+ miles\/year · Default$/.test(value)));
+  assert.ok(ownerDefaults.includes("$1,672/year · Default"));
+  await away("US-CA");
+  assert.deepEqual(await amounts("comparison"), ownerDefaults);
+  await away("US-NY");
+  assert.deepEqual(await amounts("estimate"), ownerDefaults);
+  assert.deepEqual(await amounts("comparison"), ownerDefaults);
+  await topic("Home");
+  await select("tenure", "renter");
+  const renterDefaults = await amounts("estimate");
+  assert.ok(renterDefaults.some(value => value.endsWith("/month · Default")));
+  await away("US-CA");
+  assert.deepEqual(await amounts("comparison"), renterDefaults);
+  await fits();
+  await open(link(owner));
+  await away("US-CA");
+  const basicHome = await lines("estimate"),
+    basicAway = await lines("comparison"),
+    basicTotal = await total();
+  assert.equal(await field("premium-tier").textContent(), "Single");
+  await level("Advanced");
+  assert.equal(await origin("combinedSalesPercent"), "Default");
+  await field("combinedSalesPercent").fill("101");
+  assert.match(await page.locator("#us-form-error").textContent(), /0 to 100/);
+  assert.equal(await page.locator("#copy-link").isDisabled(), true);
+  assert.equal(await page.locator(".us-total").count(), 0);
+  await fill("combinedSalesPercent", 100);
+  assert.equal(draft().homeOverrides.combinedSalesPercent, 100);
+  await fill("combinedSalesPercent", 5);
+  await fill("countyEffectivePercentOfGross", 1);
+  await fill("cityEffectivePercentOfGross", 2);
+  await level("Basic");
+  assert.equal(await origin("cityEffectivePercentOfGross"), "User-entered");
+  await page.getByRole("button", { name: "Show city effective % of gross wages" }).click();
+  assert.equal(await page.inputValue("#us-level"), "Advanced");
+  assert.equal(await field("cityEffectivePercentOfGross").evaluate(el => el === document.activeElement), true);
+  await topic("Home");
+  assert.equal(await page.inputValue("#us-level"), "Basic");
+  await level("Advanced");
+  await field("annualPropertyBill").fill("");
+  await field("annualPropertyBill").pressSequentially("2999.50");
+  await settled();
+  assert.equal(draft().homeOverrides.annualPropertyBill, 3000);
+  await select("relief", "false");
+  assert.equal(await total(), "$27,326");
+  assert.deepEqual(await lines("estimate"), [
+    "$500 at 5% · User-entered",
+    "$1,000 at 1% · User-entered",
+    "$2,000 at 2% · User-entered",
+    "$3,000 · User-entered",
+  ]);
+  assert.deepEqual(await lines("comparison"), basicAway);
+  await level("Basic");
+  assert.equal(await total(), "$27,326");
+  await fits();
+  const scoped = await share();
+  assert.deepEqual(scoped.homeOverrides, {
+    home: "US-TX",
+    year: 2026,
+    combinedSalesPercent: 5,
+    countyEffectivePercentOfGross: 1,
+    cityEffectivePercentOfGross: 2,
+    annualPropertyBill: 3000,
+    propertyReliefAlreadyIncluded: false,
+  });
+  assert.equal(await total(), "$27,326");
+  await page.selectOption("#us-home", "US-CA");
+  await settled();
+  assert.equal(await page.inputValue("#us-destination"), "US-TX");
+  assert.equal(draft().homeOverrides, undefined);
+  await page.selectOption("#us-home", "US-TX");
+  await settled();
+  assert.equal(draft().homeOverrides, undefined);
+  assert.equal(draft().household.annualTaxableSpending, 10000);
+  assert.deepEqual(await lines("estimate"), basicHome);
+  assert.deepEqual(await lines("comparison"), basicAway);
+  assert.equal(await total(), basicTotal);
+
+  // NY's nonzero weighted city prefill returns to the exact Basic value after an explicit zero.
+  await page.selectOption("#us-home", "US-NY");
+  await settled();
+  await topic("Household");
+  await level("Basic");
+  const cityBasic = await field("cityEffectivePercentOfGross").textContent();
+  const countyBasic = await field("countyEffectivePercentOfGross").textContent();
+  assert.ok(Number(cityBasic) > 0);
+  await level("Advanced");
+  assert.equal(await field("cityEffectivePercentOfGross").inputValue(), cityBasic);
+  assert.equal(await field("countyEffectivePercentOfGross").inputValue(), countyBasic);
+  assert.equal(draft().homeOverrides, undefined);
+  await page.getByRole("button", { name: "About city effective % of gross wages" }).focus();
+  assert.match(await page.locator("#tip").textContent(), /gross wages.*single worker earning/s);
+  assert.ok(
+    (await page.locator("#tip").textContent()).includes(
+      `total ${Number(cityBasic) + Number(countyBasic)}% of gross wages`,
+    ),
+  );
+  await page.keyboard.press("Escape");
+  await fill("cityEffectivePercentOfGross", 0);
+  assert.equal(await origin("cityEffectivePercentOfGross"), "User-entered");
+  await clear("city effective % of gross wages");
+  assert.equal(await field("cityEffectivePercentOfGross").inputValue(), cityBasic);
+  assert.equal(await origin("cityEffectivePercentOfGross"), "Default");
+  await page.selectOption("#us-home", "US-DC");
+  await page.waitForFunction(() => !document.querySelector("#us-topic-cityEffectivePercentOfGross"));
+  assert.equal(await field("countyEffectivePercentOfGross").count(), 0);
+
+  await open(link(family));
+  await away("US-CA");
+  await level("Advanced");
+  await fill("annualTaxableSpending", "19999.50");
+  assert.equal(await total(), "$14,133");
+  assert.equal(await total("comparison"), "$16,677");
+  await fill("combinedSalesPercent", 10);
+  assert.equal(await total(), "$14,493");
+  assert.equal(await total("comparison"), "$16,677");
+  assert.equal(await field("premium-tier").textContent(), "Family");
+  await clear("earner 1 annual health premium (usd)");
+  await clear("earner 2 annual health premium (usd)");
+  assert.equal(await field("premium-1").inputValue(), "7471");
+  assert.equal(await field("premium-2").inputValue(), "0");
+  await select("payer", "second");
+  assert.equal(await field("premium-1").inputValue(), "0");
+  assert.equal(await field("premium-2").inputValue(), "7471");
+  await fill("premium-1", "100.49");
+  await fill("premium-2", "200.50");
+  await select("treatment-1", "after-tax");
+  const afterTax = await total();
+  await select("treatment-1", "section125");
+  assert.notEqual(await total(), afterTax);
+  await select("treatment-1", "after-tax");
+  await select("treatment-2", "section125");
+  await field("annualCharitableGifts").fill("-1");
+  assert.match(await page.locator("#us-form-error").textContent(), /nonnegative/);
+  await fill("annualCharitableGifts", "1499.50");
+  await fill("annualUnreimbursedMedical", "9000.49");
+  await topic("Retirement");
+  await level("Advanced");
+  await fill("traditional401kAnnual-1", "1999.50");
+  await fill("roth401kAnnual-1", "300.49");
+  await fill("traditional401kAnnual-2", "999.50");
+  await fill("roth401kAnnual-2", 0);
+  await topic("Home");
+  await level("Advanced");
+  assert.equal(await field("annualPropertyBill").count(), 0);
+  await fill("monthlyQualifyingRent", "1399.50");
+  await field("qualifyingRentMonths").fill("13");
+  assert.match(await page.locator("#us-form-error").textContent(), /0 to 12/);
+  await fill("qualifyingRentMonths", 10);
+  await select("subsidy", "subsidized");
+  await fill("annualMortgageInterest", "1200.49");
+  await topic("Driving");
+  await level("Advanced");
+  await fill("annualMiles", 12000);
+  await fill("litresPer100Km", 30);
+  assert.equal(await field("gallons").textContent(), "400");
+  const canonical = draft().household;
+  await page.selectOption("#us-units", "metric");
+  await settled();
+  assert.equal(await field("annualMiles").inputValue(), "19312");
+  await fill("annualMiles", "16093.44");
+  await fill("litresPer100Km", 8);
+  assert.ok(Math.abs(draft().household.annualMiles - 10000) < 1e-8);
+  await page.selectOption("#us-units", "us");
+  await settled();
+  assert.equal(await field("annualMiles").inputValue(), "10000");
+  await fill("annualMiles", 12000);
+  await fill("litresPer100Km", 0);
+  await field("litresPer100Km").blur();
+  assert.equal(await field("litresPer100Km").inputValue(), "∞");
+  assert.equal(await field("gallons").textContent(), "0");
+  await fill("litresPer100Km", 30);
+  await page.selectOption("#us-units", "metric");
+  await settled();
+  assert.deepEqual(draft().household, canonical);
+  const common = await amounts("estimate");
+  assert.ok(common.includes("12,000 miles/year · User-entered"));
+  assert.ok(common.includes("30 US mpg · User-entered"));
+  assert.ok(common.includes("400 US gallons/year"));
+  assert.deepEqual(await amounts("comparison"), common);
+  const saved = await share();
+  assert.deepEqual(saved.household, {
+    annualTaxableSpending: 20000,
+    monthlyQualifyingRent: 1400,
+    qualifyingRentMonths: 10,
+    annualMortgageInterest: 1200,
+    annualCharitableGifts: 1500,
+    annualUnreimbursedMedical: 9000,
+    annualMiles: 12000,
+    litresPer100Km: canonical.litresPer100Km,
+  });
+  assert.equal(saved.housingSubsidyStatus, "subsidized");
+  assert.equal(saved.filingUnit.defaultPremiumPayerId, "second");
+  assert.deepEqual(
+    saved.filingUnit.adults.map(a => [
+      a.annualHealthPremium,
+      a.healthPremiumTreatment,
+      a.traditional401kAnnual,
+      a.roth401kAnnual,
+    ]),
+    [
+      [100, "after-tax", 2000, 300],
+      [201, "section125", 1000, 0],
+    ],
+  );
+  assert.equal(await page.inputValue("#us-topic"), "Driving");
+  assert.equal(await page.inputValue("#us-level"), "Advanced");
+  assert.equal(await page.inputValue("#us-units"), "metric");
+  assert.equal(await page.inputValue("#us-destination"), "US-CA");
+  await away("US-NY");
+  assert.deepEqual(await amounts("comparison"), common);
+  assert.deepEqual(await amounts("estimate"), common);
+  await topic("Home");
+  await select("tenure", "owner");
+  assert.equal(await field("monthlyQualifyingRent").count(), 0);
+  await fill("homeValue", "399999.5");
+  const ownerValues = await amounts("estimate");
+  assert.ok(ownerValues.includes("$400,000 · User-entered"));
+  await away("US-CA");
+  assert.deepEqual(await amounts("comparison"), ownerValues);
+  await fill("annualPropertyBill", 0);
+  assert.equal(draft().homeOverrides.annualPropertyBill, 0);
+  await fill("annualPropertyBill", 1500);
+  await select("relief", "true");
+  await clear("actual annual property tax bill (usd)");
+  assert.equal(draft().homeOverrides.annualPropertyBill, undefined);
+  assert.equal(draft().homeOverrides.propertyReliefAlreadyIncluded, undefined);
+  await share();
+  assert.equal(draft().household.homeValue, 400000);
+  await fill("annualPropertyBill", 1);
+  await select("tenure", "renter");
+  assert.equal(draft().homeOverrides.annualPropertyBill, undefined);
+  assert.equal(await field("relief").count(), 0);
+  await page.click("#switch-country");
+  await page.goto(file); // Start in Canada, then reopen the US device draft.
+  await page.click("#switch-country");
+  await settled();
+  assert.equal(draft().household.monthlyQualifyingRent, 1400);
+  assert.equal(await page.inputValue("#us-topic"), "Home");
+  assert.equal(await origin("monthlyQualifyingRent"), "User-entered");
+  await fits();
+}
+
+const browser = await chromium.launch();
+try {
+  for (const width of [375, 430, 1280])
+    for (const colorScheme of ["light", "dark"]) {
+      const context = await browser.newContext({ viewport: { width, height: 850 }, colorScheme, offline: true });
+      const page = await context.newPage();
+      const errors = [];
+      page.on("pageerror", e => errors.push(e.message));
+      await exercise(page);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  console.log(
+    "US topic edits, independent tax totals, home-only overrides, unit switches and share links passed offline at three widths in both themes.",
+  );
+} finally {
+  await browser.close();
+}
