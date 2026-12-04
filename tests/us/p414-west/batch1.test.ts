@@ -108,3 +108,48 @@ for (const [home, section, program, field, gapPath] of [
     assert.equal(bar.tax.netYearlyTax, null);
   });
 }
+
+for (const [filingStatus, wages, charge] of [
+  ["single", 16099, 0],
+  ["single", 16100, 10],
+  ["head-of-household", 24149, 0],
+  ["head-of-household", 24150, 10],
+  ["married-filing-jointly", 32199, 0],
+  ["married-filing-jointly", 32200, 10],
+] as const) {
+  test(`Production Idaho building-fund charge for ${filingStatus} at $${wages}`, () => {
+    const scenario = moved("tx-renting-family", "US-ID");
+    const filing = scenario.filingUnit;
+    filing.filingStatus = filingStatus;
+    const joint = filingStatus === "married-filing-jointly";
+    if (!joint) filing.adults.pop();
+    if (filingStatus !== "head-of-household") filing.dependents = [];
+    Object.assign(filing.adults[0], {
+      grossAnnualWages: joint ? 16000 : wages,
+      annualHealthPremium: 0,
+      traditional401kAnnual: 0,
+    });
+    if (joint) filing.adults[1].grossAnnualWages = wages - 16000;
+
+    const bar = calculateHousehold(scenario, year).results.find(r => r.jurisdiction === "US-ID");
+    assert.ok(bar && bar.incomeTax.status === "complete");
+    assert.equal(bar.tax.eligibleForRanking, true);
+    assert.equal(bar.incomeTax.value.stateTaxes[0].returnLines["id-permanent-building-fund"], charge);
+  });
+}
+
+for (const [age, entitlement] of [
+  [0, 100],
+  [1, 0],
+] as const) {
+  test(`Production Utah at-home-parent credit with a child aged ${age}`, () => {
+    const scenario = moved("tx-renting-family", "US-UT");
+    Object.assign(scenario.filingUnit.adults[0], { grossAnnualWages: 49000, traditional401kAnnual: 0 });
+    scenario.filingUnit.adults[1].grossAnnualWages = 0;
+    scenario.filingUnit.dependents[0].age = age;
+
+    const bar = calculateHousehold(scenario, year).results.find(r => r.jurisdiction === "US-UT");
+    assert.ok(bar && bar.incomeTax.status === "complete");
+    assert.equal(bar.incomeTax.value.stateTaxes[0].returnLines["credit:ut-at-home-parent:entitlement"], entitlement);
+  });
+}

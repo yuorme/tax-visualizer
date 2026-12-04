@@ -132,6 +132,48 @@ The tested ordinary-wage households have complete ledgers through the existing e
 - Use each moved P8b household for the production comparison. Use an additional reachable input for a
   supplemental parameter outside both pilot households' qualifying range. [Collector handoff][collector]
 
+## Batch 2 preflight · Colorado, Montana and Wyoming
+
+A scratch import from the same collector pin used six parameters from the reviewed P6c fixtures. Colorado
+needed the ordinary childless EITC age of 19. Montana needed the elderly credit's housing-month threshold,
+the property tax assistance refundability flag, graduated homestead tiers and the effective-rate rounding
+increment. Wyoming needed the property refund's refundability flag. Missing Colorado age and Montana and
+Wyoming refundability produced explicit gaps in the initial runs. With those supplements, all six pilot
+households ranked, including a Colorado owner whose tax was too high. [West credit parameters][west-credits]
+
+### Colorado itemized FAMLI premium
+
+The moved owner has $101,000 gross wages. FAMLI payroll is $101,000 × 0.44% = $444.40. The engine includes
+that line in the ledger. Its Schedule A state-plan lookup covers CA and NY, so the Colorado federal preliminary
+payment is only $3,515 state tax + $11.636323 city tax = $3,526.636323. The payer's mandatory FAMLI premium
+belongs on federal Schedule A line 5a, and Colorado includes that premium in the DR 0104 line 2 addback.
+[IRS Rev. Rul. 2025-4][pfml-ruling] · [Colorado addback worksheet][co-addback] · [Colorado FAMLI rate][co-famli]
+
+The correct payment is $3,971.036323. Deducting this, $18,000 interest and $2,106.391946 in property tax from
+$100,000 AGI gives $75,922.571731 federal taxable income. The $75,900 table row gives $11,416 federal tax.
+On the Colorado return, the rounded $6,077 of SALT less $2,106 property and $12 city tax adds back $3,959.
+Adding that to $75,923 leaves $79,882 of Colorado taxable income, or $3,515 tax at 4.4%. The current engine
+gives $76,366.971731 federally taxable and $11,515 federal tax. The yearly total is $26,983.68, **$99 above
+the $26,884.68 result with the premium included**. The federal sales and standard elections remain costlier.
+[Federal tax table][irs-table] · [Colorado addback worksheet][co-addback]
+
+The Colorado production import is pending the engine's treatment of FAMLI in election scoring. The collector
+YAML, packets and references for all three states can be brought in together after that fix.
+
+### Batch 1 review follow-up
+
+Idaho's printed page 2 confirms the resident filing requirement follows federal filing. Form 40 line 31 charges
+$10 per required return. The production cases pin $0 one dollar below each threshold and $10 at equality
+($16,100 single, $24,150 HOH and $32,200 joint). The joint cases split wages between the two workers.
+[Cached Who Must File page][id-filing-cache] · [Idaho instructions][id-form] · [2026 federal amounts][irs-rp]
+
+The Utah tests put an otherwise eligible family below the AGI and parent wage limits. Age zero gives a $100
+at-home-parent entitlement and age one gives $0, reflecting the conservative age-in-years mapping.
+[Utah draft instructions][ut-form] · [Batch 1 review][batch1-review]
+
+One-dollar changes to each Idaho threshold failed its boundary test. Changing Utah's infant age from zero
+to one failed both age tests.
+
 [collector]: https://github.com/yuorme/tax-visualizer/pull/442
 [collector-note]: https://github.com/yuorme/tax-visualizer/blob/bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4/docs/verification/2026/us/p4-w.md
 [pilot]: https://github.com/yuorme/tax-visualizer/pull/538
@@ -153,3 +195,8 @@ The tested ordinary-wage households have complete ledgers through the existing e
 [irs-rp]: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
 [irs-table]: https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf
 [irs-salt]: https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf
+[pfml-ruling]: https://www.irs.gov/pub/irs-drop/rr-25-04.pdf
+[co-addback]: https://tax.colorado.gov/income-tax-topics-state-income-tax-addback
+[co-famli]: https://content.govdelivery.com/accounts/CODLE/bulletins/42ffc1a
+[id-filing-cache]: ../sources/p414-id-who-must-file.txt
+[batch1-review]: https://github.com/yuorme/tax-visualizer/pull/542#issuecomment-7397292746

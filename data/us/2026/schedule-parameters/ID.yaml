@@ -6,7 +6,7 @@ id-permanent-building-fund:
         value: 16100
         unit: USD/year
         evidence: &filing
-          sources: [p4-w-id-standard, p4-w-irs-2026-deductions, p4-w-id-return]
+          sources: [p4-w-id-standard, p4-w-irs-2026-deductions, p4-w-id-return, p414-id-who-must-file]
           vintage: "2026"
           basis: derived
           estimated: true

@@ -1230,3 +1230,10 @@ p4-w-az-credit-carryforwards:
   vintage: "2025"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p414-id-who-must-file:
+  label: Idaho 2025 individual income tax instructions, Who Must File
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
