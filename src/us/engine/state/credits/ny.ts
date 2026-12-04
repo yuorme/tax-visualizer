@@ -2,6 +2,7 @@ import type { Fields } from "../../federal/parameters.ts";
 import {
   amount,
   CoverageError,
+  claimedDependents,
   federalEitc,
   federalLines,
   number,
@@ -70,10 +71,7 @@ export const newYorkCredits: CreditRegistry = {
           "Separate NY returns are outside the full-year same-jurisdiction pilot",
         );
       const row = upperRow(params, "joint-head-table", income);
-      const dependents = input.filingUnit.dependents.filter(
-        d => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible,
-      ).length;
-      const exemptions = input.filingUnit.adults.length + dependents;
+      const exemptions = input.filingUnit.adults.length + claimedDependents(input).length;
       const credit = row
         ? number(row, "one-exemption", "USD/year") +
           (exemptions - 1) * number(row, "per-additional-exemption", "USD/year")
