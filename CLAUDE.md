@@ -12,7 +12,7 @@ say so in the dispatch.
 `.claude/agents/` registers `coder`, `data-collector` and `reviewer`; the harness gives each its own worktree, so the
 brief names the base branch and you don't create one. Their bodies and `.claude/skills/` only point at `docs/agents/`,
 so rules go there. Use `coder` as the fallback for Codex's coder rows, `data-collector` for the data fallback and
-`reviewer` for Claude's reviews. Pass `model` and `effort` on every Agent call from AGENTS.md's tier table.
+`reviewer` for Claude's reviews. Pass `model` and `effort` on every Agent call under AGENTS.md's model rules.
 
 ## Dispatching Codex
 Create and lock the worktree (`git worktree add .claude/worktrees/<name> -b <branch> origin/main`), write the brief to
@@ -32,11 +32,17 @@ run the browser steps itself. Don't use the plugin's `task` command (approvals o
 When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash call so its exit wakes the session.
 
 ## Usage limits
-The status line writes `~/.claude/rate-limits.json`: `five_hour` and `seven_day`, each with `used_percentage` and
-`resets_at` (epoch seconds; once it has passed, the window is at 0%). Codex's weekly window is the newest `rate_limits`
-record with `window_minutes == 10080` in `~/.codex/sessions/**/rollout-*.jsonl`. Read both before each dispatch and
-fix round. At 90% of Claude's five-hour window or 95% of Codex's weekly one, start one `run_in_background` wait that
-exits 60 s after its `resets_at`, keep the session open, and re-check when it wakes you.
+Run `npm run limits` before each dispatch and fix round. Follow Claude's five-hour usage:
+
+- Below 60%, continue normally. Opus reviews also require seven-day usage below 90%.
+- From 60% to below 85%, use Sol `max` under the cross-model rule. Continue Codex dispatches and merges.
+- From 85% to below 100%, handle merges and finished results only. Start one background `npm run wait:limits`.
+- At 100% (extra-usage credits), pause all new tasks, including Codex dispatches and fix rounds. Run only the wait.
+  Acknowledge notifications in one line and handle them after reset.
+
+At 95% or higher Codex weekly usage, hold Codex dispatches and fix rounds. If the Claude wait is idle, start a
+background Bash call that sleeps until the Codex weekly reset plus 60 seconds, then runs `npm run limits`.
+Either wait replaces the hourly check-in. Recheck both windows on wake before resuming.
 
 ## Permissions
 `.claude/settings.json` allows `gh pr merge *`. If auto mode denies a merge, the rule is missing: tell the user rather

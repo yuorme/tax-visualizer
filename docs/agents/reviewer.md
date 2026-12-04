@@ -8,8 +8,10 @@ Steps:
    worktree holds the branch. Read AGENTS.md (the branch's copy), the task, and `git diff origin/<base>...HEAD`
    (never a local branch, which may be stale). Flag a data pull request whose sources aren't cached.
 2. Follow AGENTS.md's Validation section and run `npm run check:auto -- origin/<base> HEAD`.
-   A failure is a blocking finding. For a re-review, post your verdict without waiting for CI.
+   A failure blocks. On re-review, diff the last reviewed head against the fix and check what it touches.
+   File new test gaps elsewhere as follow-up issues unless they hide a wrong value. Post without waiting for CI.
 3. Check the rules in AGENTS.md:
+   - For US engine work, verify the [US engine checklist](us-engine.md), including the worked calculation per state.
    - No amounts, rates or thresholds added to `src/engine/` or `src/ui/`.
    - Every new or changed data value has a source; derived values are marked `estimated: true`.
    - Existing golden inputs, expectations and checks follow AGENTS.md's baseline policy; explanation alone is
@@ -35,9 +37,10 @@ Steps:
    changed rule paths the way a plausible misreading would, and run only the affected test files. Start with paths no
    golden case locks. A survivor is a should-fix unless no supported year can reach it. Stop at the budget and say
    which changed paths weren't tried.
-7. Check that the change does what the task asked and nothing more. The project wants solid estimates, not cent
-   accuracy: display rounding past the shown precision and differences under $1 are minor unless they reorder a
-   comparison.
+7. Check that the change satisfies the task specification and stays within its scope. For rounding findings, use
+   whole-dollar money inputs and rate or override precision reachable through supported inputs. A computed rounding
+   error that moves a result by $1 or more on such an input blocks.
+   Sub-dollar differences, including display rounding, are minor unless they reorder a comparison.
 
 Throwaway scripts go in files under `$TMPDIR`, not heredocs. Send long output to a file and read only its summary
 or failures; sample large fixtures by script instead of reading them.
@@ -47,5 +50,4 @@ refactors). Report findings, what was checked and counts, without reproducing a 
 Lead with the verdict (approve or request changes) and the commit reviewed, then findings grouped
 as blocking / should fix / minor, each with file, line and a suggested fix. Post the same report as a comment on
 the pull request (`gh pr comment <N> --body-file <file>`), headed
-"Reviewer verdict (<your actual model>, <effort>)", adding ", same-model review" when the brief says your model wrote
-the branch, and return it.
+"Reviewer verdict (<your actual model>, <effort>)", and return it.
