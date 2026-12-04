@@ -1,0 +1,52 @@
+{
+  "jointStandard": [
+    { "wages": 30000, "claimed": true, "tax": 1335, "taxpayer": 1335, "eitc": 0, "home": 100, "yearly": -3832 },
+    { "wages": 30000, "claimed": false, "tax": 1335, "taxpayer": 1335, "eitc": 0, "home": 0, "yearly": -2132 },
+    { "wages": 40000, "claimed": true, "tax": 1780, "taxpayer": 1780, "eitc": 0, "home": 100, "yearly": -1367 },
+    { "wages": 40000, "claimed": false, "tax": 1780, "taxpayer": 1780, "eitc": 0, "home": 0, "yearly": 833 },
+    { "wages": 48000, "claimed": true, "tax": 2136, "taxpayer": 2054, "eitc": 82, "home": 100, "yearly": 1323 },
+    { "wages": 48000, "claimed": false, "tax": 2136, "taxpayer": 1794, "eitc": 342, "home": 0, "yearly": 3523 }
+  ],
+  "jointItemized": [
+    {
+      "deduction": 10000,
+      "claim": "ctc",
+      "taxpayer": 696,
+      "eitc": 282,
+      "child": 1000,
+      "home": 100,
+      "applied": 100,
+      "net": 147
+    },
+    {
+      "deduction": 13291,
+      "claim": "ctc",
+      "taxpayer": 894,
+      "eitc": 282,
+      "child": 1000,
+      "home": 100,
+      "applied": 49,
+      "net": 0
+    },
+    {
+      "deduction": 10000,
+      "claim": "released",
+      "taxpayer": 436,
+      "eitc": 282,
+      "child": 0,
+      "home": 0,
+      "applied": 0,
+      "net": 1507
+    },
+    {
+      "deduction": 10000,
+      "claim": "odc-itin",
+      "taxpayer": 696,
+      "eitc": 0,
+      "child": 1000,
+      "home": 100,
+      "applied": 100,
+      "net": 429
+    }
+  ]
+}

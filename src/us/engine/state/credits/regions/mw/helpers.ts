@@ -3,9 +3,7 @@ import { bracketTax, ScheduleGap } from "../../../schedules/parameters.ts";
 import { amount, CoverageError, number, rows } from "../../shared.ts";
 import type { CreditInput } from "../../types.ts";
 
-export function dependents(input: CreditInput) {
-  return input.filingUnit.dependents.filter(d => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible);
-}
+export { claimedDependents as dependents } from "../../shared.ts";
 
 export function childResidence(child: CreditInput["filingUnit"]["dependents"][number], params: Fields): boolean {
   // For a newborn, ordinary lifetime residence is assumed; the contract has no birth date/lifetime history.

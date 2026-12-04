@@ -1,13 +1,11 @@
 import type { Fields, Program } from "../../../../federal/parameters.ts";
-import { CoverageError, number } from "../../shared.ts";
+import { CoverageError, claimedDependents, number } from "../../shared.ts";
 import type { CreditInput } from "../../types.ts";
 
-export function dependents(input: CreditInput) {
-  return input.filingUnit.dependents.filter(d => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible);
-}
+export { claimedDependents as dependents };
 
 export function familySize(input: CreditInput): number {
-  return input.filingUnit.adults.length + dependents(input).length;
+  return input.filingUnit.adults.length + claimedDependents(input).length;
 }
 
 export function householdSize(input: CreditInput): number {
