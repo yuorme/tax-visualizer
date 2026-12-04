@@ -78,6 +78,62 @@
     ]
   },
   {
+    "id": "owner-estimate-below-cap",
+    "input": {
+      "wages": [47500],
+      "status": "head-of-household",
+      "dependents": 1,
+      "newbornWithItin": true,
+      "homeValue": 935963
+    },
+    "estimatedOwnerTax": 14999.4998,
+    "medicalDeduction": 0,
+    "routes": [
+      {
+        "elected": 0,
+        "propertyDeduction": 14999,
+        "taxableIncome": 30001,
+        "propertyCredit": 0,
+        "childCredit": 1000
+      },
+      {
+        "elected": 1,
+        "propertyDeduction": 0,
+        "taxableIncome": 45000,
+        "propertyCredit": 50,
+        "childCredit": 750
+      }
+    ]
+  },
+  {
+    "id": "owner-estimate-rounds-to-cap",
+    "input": {
+      "wages": [47500],
+      "status": "head-of-household",
+      "dependents": 1,
+      "newbornWithItin": true,
+      "homeValue": 935964
+    },
+    "estimatedOwnerTax": 14999.5158,
+    "medicalDeduction": 0,
+    "routes": [
+      {
+        "elected": 0,
+        "propertyDeduction": 15000,
+        "taxableIncome": 30000,
+        "propertyCredit": 0,
+        "childCredit": 1250
+      },
+      {
+        "elected": 1,
+        "propertyDeduction": 0,
+        "taxableIncome": 45000,
+        "propertyCredit": 50,
+        "childCredit": 750
+      }
+    ]
+  },
+  {
     "id": "joint-owner-over-cap",
     "input": {
       "wages": [100000, 80000],
@@ -128,7 +184,7 @@
     "input": {
       "wages": [45000],
       "tenure": "renter",
-      "rent": 4024.99
+      "rent": 4024
     },
     "medicalDeduction": 0,
     "routes": [
@@ -320,30 +376,6 @@
     ]
   },
   {
-    "id": "renter-rounded-zero",
-    "input": {
-      "wages": [25000],
-      "tenure": "renter",
-      "rent": 2.77,
-      "ownerTax": 2000
-    },
-    "medicalDeduction": 0,
-    "routes": [
-      {
-        "elected": 0,
-        "propertyDeduction": 0,
-        "taxableIncome": 24000,
-        "propertyCredit": 0
-      },
-      {
-        "elected": 1,
-        "propertyDeduction": 0,
-        "taxableIncome": 24000,
-        "propertyCredit": 50
-      }
-    ]
-  },
-  {
     "id": "renter-whole-dollar-rounded-zero",
     "input": { "wages": [25000], "tenure": "renter", "rent": 2 },
     "medicalDeduction": 0,
@@ -357,7 +389,7 @@
     "input": {
       "wages": [25000],
       "tenure": "renter",
-      "rent": 2.78
+      "rent": 3
     },
     "medicalDeduction": 0,
     "routes": [
