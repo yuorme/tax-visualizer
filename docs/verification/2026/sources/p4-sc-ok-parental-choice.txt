@@ -1,0 +1,468 @@
+Title: Individuals
+URL: https://oklahoma.gov/tax/individuals/parental-choice-tax-credit/pctc-taxpayers.html
+Fetched: 2026-12-02
+SHA-256 of the original: 1668a8025ff92d11007b5b70959ea738871d66aeb880065b0395bc5c7a1a48ea
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Cancel
+
+# Individuals
+
+- OVERVIEW
+- FILE TAXES
+- PAY TAXES
+- EXEMPTIONS
+- PARENTAL CHOICE TAX CREDIT
+- SCHOLARSHIP GRANTING ORGANIZATIONS
+- FORMS
+- REPORTING & RESOURCES
+
+# Parental Choice Tax Credit - Taxpayer Resources
+
+### For School Year 2027-2028 Applications
+
+The Parental Choice Tax Credit application for school year 2027-2028 will be available for taxpayers to complete from Monday, March 15, 2027 at 9 a.m. to Tuesday, June 15, 2027 at 11:59 p.m. Once the application window closes, no late submissions will be accepted. Resources designed to guide applicants through the process (videos, fact sheet, and FAQs) can all be found below.
+
+Important Reminders:
+
+- If you wish to apply for more than one student, you will need to complete an application for each individual student.
+- The following information is needed to complete your application:
+
+- Enrollment Verification Number (EVN)
+- Personal Information
+- Parental Consent Form (if applicable)
+- Student Information
+- Federal Adjusted Gross Income (AGI)
+- Case Number/Member ID and Confirmation of Benefits for the Parent who is filling out the application (if applicable)
+
+- Failure to provide the required documentation or providing inaccurate information will result in denial of your application.
+- Approved applicants may submit school change requests and tuition adjustments through December 31 of the applicable application year.
+- If you withdraw your application from the program, you will not be able to resubmit or reopen the application.
+
+General Application Walkthrough
+General Application Walkthrough
+Applicants Receiving SNAP, TANF, SoonerCare/SoonerSelect
+Non-Parent or Legal Guardian Applicants
+Applicants Required to
+Provide IRS 1040
+Applicants with Filing Status:
+Married Filing Separately
+Applicants Receiving SNAP, TANF, SoonerCare/SoonerSelect
+Non-Parent or Legal Guardian Applicants
+Applicants Required to
+Provide IRS 1040
+Applicants with Filing Status:
+Married Filing Separately
+.
+.
+
+###### PARTICIPATING ACCREDITED SCHOOLS
+
+Is your student's Oklahoma private school participating in the Parental Choice Tax Credit (PCTC) program? Click the link below for the participating accredited school directory.
+
+#### PARTICIPATING ACCREDITED SCHOOLS LIST
+
+### HOMESCHOOL TAX CREDIT
+
+Beginning in tax year 2024, a refundable income tax credit of up to $1,000 per student is allowed for Oklahoma taxpayers who pay qualified expenses on behalf of an eligible student who is homeschooled.
+
+### HERE'S HOW IT WORKS
+
+UP TO $1,000
+
+Homeschooled students may be eligible for the credit based on the amount of annual qualified expenses paid on behalf of each eligible student, not to exceed $1,000 per student.
+
+QUALIFIED EXPENSE
+Qualified expenses include:
+
+• Expenses the taxpayer paid during the tax year for tuition and fees for nonpublic online learning programs;
+
+• Academic tutoring services provided by an individual or a private academic tutoring facility;
+
+• Textbooks, curriculum, or other instructional materials including, but not limited to, supplemental materials or associated online instruction required by an education service provider;
+
+• Fees for nationally standardized assessments including, but not limited to, assessments used to determine college admission and advanced placement examinations as well as tuition and fees for tutoring or preparatory courses for the assessments.
+
+CLAIMED ON TAX RETURN
+The credit will be claimed on the Oklahoma income tax return for the tax year in which the qualified expenses are actually paid.
+
+ATTACHMENTS
+Proof of purchase for qualifying expenses must be shown for each student.
+
+HERE'S HOW IT WORKS
+
+UP TO $1,000
+
+Homeschooled students may be eligible for the credit based on the amount of annual qualified expenses paid on behalf of each eligible student, not to exceed $1,000 per student.
+
+QUALIFIED EXPENSE
+Qualified expenses include:
+
+- Expenses the taxpayer paid during the tax year for tuition and fees for nonpublic online learning programs;
+- Academic tutoring services provided by an individual or a private academic tutoring facility;
+
+## FREQUENTLY ASKED QUESTIONS
+
+A refundable income tax credit between $5,000-$7,500 is allowed for eligible Oklahoma taxpayers who pay, or expect to pay, qualified expenses such as tuition and fees to an eligible private school on behalf of an eligible student that attends or plans to attend an eligible private school during that school year.
+The Oklahoma Tax Commission may only authorize tax credits up to the amount established by law. Priority will be given to applicants for students who received the credit in the previous school year and applicants whose parents or legal guardians have a combined Federal Adjusted Gross Income (AGI) of $150,000 or less.
+
+To receive priority consideration, applicants must submit their applications within 60 days of the application opening. Approved credits will be issued in one installment payment. Income eligibility will be based on federal AGI from the second preceding tax year.
+
+#### Taxpayer Eligibility
+
+- An eligible taxpayer is someone who is subject to the tax laws of the state of Oklahoma, and who is a biological or adoptive parent, grandparent, aunt, uncle, legal guardian, custodian, or other person with legal authority to act on behalf of the eligible student.
+- A nonresident military service member stationed in Oklahoma qualifies as an eligible Oklahoma taxpayer.
+
+Student Eligibility
+
+- An eligible student is a resident of Oklahoma and is eligible to enroll in an Oklahoma public school for grades pre-k through 12th grade. Please note that the child must be 4 years old on or before September 1st of the ensuing school year to qualify. Additionally, the student must be enrolled in and attending or planning to enroll in an eligible private school in Oklahoma.
+
+School Eligibility
+
+- An eligible school must be physically located in Oklahoma and accredited by the Oklahoma State Board of Education or another accrediting association. The Oklahoma Tax Commission is not an accrediting association. Each eligible school must register with the Oklahoma Tax Commission on OkTAP and complete the School Participation Form in order for its students to participate in the program.
+
+- Taxpayers must submit a separate application for each individual student.
+
+- Taxpayers will be required to provide an Enrollment Verification Number (EVN) for each student as part of the application. Applicants must request an EVN from their eligible participating private school.
+
+- Taxpayers must provide the student’s parent or legal guardian’s Federal Adjusted Gross Income (AGI) from the second preceding tax year. Taxpayers may be required to provide a copy of the applicable Oklahoma or federal income tax return.
+
+The application will be available for taxpayers to complete on Monday, March 15, 2027 at 9:00 a.m. CST.
+
+Enrollment Verification Number
+
+The parent or legal guardian must request an Enrollment Verification Number (EVN) for each student from an eligible participating private school their student(s) attends or plans to attend. The school will provide a unique EVN for each student that will be submitted on an individual application. The EVN will be provided via email.
+
+Personal Information
+
+- Taxpayer(s) and/or parent/legal guardian’s information, to include:
+
+1. Name
+
+2. Address
+
+3. Phone number
+
+4. Email
+
+5. Social Security Number (SSN) or Individual Taxpayer Identification Number (ITIN)
+
+- Student Information, to include:
+
+1. Name
+
+2. Date of birth
+
+3. Social Security Number (SSN) or Individual Taxpayer Identification Number (ITIN).
+
+Parental Consent Form (if applicable)
+
+If you are not the student’s parent or legal guardian, you will be required to provide a Parental Consent Form. The form is used to obtain verifiable consent from the parent or legal guardian of the eligible student(s) for another taxpayer to participate in the program.
+
+Federal Adjusted Gross Income
+
+Federal Adjusted Gross Income (AGI) of the student’s parent or legal guardian from the second preceding tax year.
+
+- Individuals who have not yet filed their required Oklahoma income tax return for the applicable tax year must file the return before submitting an application or provide a copy of their Federal Form 1040 for that tax year.
+- Individuals who were not required to file an Oklahoma income tax return for the applicable tax year must attest that they did not have a filing requirement.
+
+Case Number/Member ID and Confirmation of Benefits (if applicable)
+
+If the student’s parent or legal guardian receives income-based government benefits, including Supplemental Nutrition Assistance Program (SNAP), Temporary Assistance for Needy Families (TANF), or SoonerCare/SoonerSelect, the parent or legal guardian’s Case Number/Member ID and Confirmation of Benefits must be provided for each applicable benefit.
+
+PRIORITY PERIOD
+
+The priority period is the first 60 days following the application open date.
+
+During the 60-day priority period, applications will be reviewed in the following order:
+
+FIRST PRIORITY
+
+Taxpayers with a Federal Adjusted Gross Income (AGI) of $150,000 or less.
+
+This includes both returning and new participants. Priority is determined by the taxpayer’s AGI, not by the individual student. Any new students applying under the same eligible taxpayer are included in this category.
+
+SECOND PRIORITY
+
+Applicants who received the Parental Choice Tax Credit in the previous year.
+
+Priority is determined by the taxpayer, not by the individual student. Any new students applying under the same eligible taxpayer are included in this category.
+
+THIRD PRIORITY
+
+After all first- and second-priority applications submitted during the priority period have been reviewed and final determinations made, remaining applications will be processed.
+
+Applicants in this group can expect notification approximately 30 days after the priority period ends, or within 30 days of submission if applying after the priority period.
+
+Note that each application is reviewed individually. A manual review may be required to ensure accuracy, which could extend processing times.
+
+IMPORTANT
+
+To qualify under the “previously received the credit” category, the taxpayer must indicate on each application that they received the credit in the prior year. This applies to all students submitted under that taxpayer, including siblings.
+
+If prior receipt of the credit cannot be verified, the application will be moved to the non-priority category and processed accordingly.
+
+Once a completed application is submitted, taxpayers may view the status of the application via OkTAP by accessing the ‘Parental Choice Tax Credit Application Status’ link. The following information will be required to view the status of your application:
+
+- Taxpayer's Social Security Number (SSN) or Individual Taxpayer Identification Number (ITIN)
+- Taxpayer's Legal Last Name
+- Taxpayer's Zip Code
+- Application ID
+
+Upon submission, taxpayers will receive an email confirming receipt of the application. Note that it may take up to six hours to receive the confirmation email due to the high volume of applications. The application will go through the following steps:
+
+- Verification that the application was filled out completely.
+
+- Verification of student’s parent/legal guardian’s Federal Adjusted Gross Income (AGI), if applicable.
+
+- Verification of the student’s parent or legal guardian’s income-based government benefits, including Supplemental Nutrition Assistance Program (SNAP), Temporary Assistance for Needy Families (TANF), or SoonerCare/SoonerSelect, if applicable.
+
+- Verification of documentation provided by the student’s parent or legal guardian on the application, if applicable.
+
+Once verification has been completed, the taxpayer will be notified of the status of the application via email. Taxpayers may also view the status of the application online at OkTAP.
+
+Applications with a priority status will be reviewed during the priority period.
+
+- The priority period is 60 days from the application open date.
+- Priority applicants include taxpayers with a Federal Adjusted Gross Income (AGI) of $150,000 or less and applicants who received the credit in the previous year.
+- Priority applicants will be notified of their application status within 30 days of submission.
+
+After all priority applications submitted during the priority period have been reviewed and a final determination is made, all other applicants can expect to be notified of their status within approximately 30 days of the priority period ending or within 30 days of application submission if submitted at a later date. Please note, each application is unique, and as such, a manual review may be conducted to ensure accuracy.
+
+Your application may have been denied due to one of the following reasons below. To review your completed application, navigate to OkTAP and click the Parental Choice Tax Credit Application Status link.
+
+• Duplicate application
+
+o This means an application has already been received for this student's Social Security Number (SSN) or Individual Taxpayer Identification Number (ITIN).
+
+- Below are a few examples:
+
+• You submitted two applications for two individual students but entered the same SSN on both applications.
+
+• An application was submitted for the student by two individual taxpayers.
+
+• Two applications were submitted for two different schools for one student.
+
+• Unable to verify taxpayer information
+
+o Below are a few examples:
+
+- The taxpayer entered their SSN incorrectly which resulted in the Oklahoma Tax Commission being unable to verify tax return information.
+
+-The taxpayer stated that they filed their Oklahoma income tax return for the applicable tax year, but a processed return was not found on or before the date of application submission.
+
+- The taxpayer state that they filed their Oklahoma income tax return for the applicable tax year, but the return was reversed, rejected, or invalid.
+
+• Unable to verify income-based government benefits
+
+o DHS and/or OHCA were unable to verify that the taxpayer is a recipient of an income-based government benefits: Supplemental Nutrition Assistance Program (SNAP), Temporary Assistance for Needy Families (TANF), or SoonerCare/SoonerSelect.
+
+- For example: the taxpayer entered the student’s SoonerCare Member ID rather than their own. Statute requires the taxpayer to be receiving the benefit not the student.
+
+Yes. In addition to taxpayer and student identification information and an Enrollment Verification Number for each student, active military service members stationed in Oklahoma may need to submit their federal tax return (Form 1040) for the applicable tax year. To be eligible to apply, the student must reside in Oklahoma with the military service member who is stationed in the state.
+
+To be eligible to apply, your student(s) must reside in Oklahoma at the time of the application. If you need additional information, contact the Oklahoma Tax Commission.
+
+- Individuals who did not have an Oklahoma tax filing requirement for the applicable tax year or have not yet filed their required Oklahoma income tax return must submit a Federal Form 1040 for the applicable tax year.
+
+- Individuals who did not have an Oklahoma tax filing requirement for the applicable tax year must attest that they did not have a filing requirement.
+
+Browse through the list of participating schools to see if your school is participating. Click the link below to download the most updated list of accredited schools.
+
+Participating Accredited Schools List
+
+All accredited private schools must register to participate in the Parental Choice Tax Credit program and be approved to generate Enrollment Verification Numbers for students. Taxpayers are encouraged to point school officials to OkTAP to submit their registration.
+
+In the case of having multiple eligible students, the taxpayer may receive the tax credit for each eligible student. For example, if the Federal Adjusted Gross Income (AGI) of the parent or legal guardian of the student is $75,000 or less, the taxpayer may qualify for up to $7,500 per year per eligible student. It is important to note that separate Enrollment Verification Numbers are required for each student and a separate application must be submitted for each individual student.
+
+Beginning school year 2025-2026, and for all subsequent school years, the credit amount per eligible student is equal to the Maximum Credit Amount Per Student, as shown in the table below, or the anticipated private school tuition and fees for the school year, whichever is less. The anticipated tuition and fees for school year must be reflected in the student’s Enrollment Verification information provided by the eligible school. The Maximum Credit Amount is determined by the total federal Adjusted Gross Income (AGI) of the student's parent/legal guardian during the second preceding tax year. For example, if you are participating in the program for school year 2025-2026, the second preceding tax year would be 2023.
+
+Credit Eligibility Per School Year
+Student Parent/Legal Guardian Federal AGI | Maximum Credit Amount Per Student
+Up to $75,000 | $7,500
+$75,001 - $150,000 | $7,000
+$150,001 - $225,000 | $6,500
+$225,001 - $250,000 | $6,000
+$250,001 and up | $5,000
+
+For school year 2027-2028, the Oklahoma Tax Commission is authorized to approve up to $275 million in tax credits.
+
+The credit will be issued as a one-time payment by August 31 of the applicable application year. Payments will be processed in the order applications are approved and issued by paper check made payable to the taxpayer. Checks will be sent directly to the schools.
+
+Yes. Each year you wish to receive the credit, a new application must be submitted for each eligible student.
+
+An Enrollment Verification Number (EVN) is a unique identifier for an eligible student who attends or plans to attend a registered private school which verifies the details of the student’s enrollment, including tuition, fees, and scholarships. This will replace the Enrollment Verification Form (EVF) used in year one of the program.
+
+Taxpayers must request an EVN for each student from the school their student(s) attends or plans to attend. An email containing the EVN will be sent directly to the taxpayer on behalf of the participating school, which will be used during the Parental Choice Tax Credit program application process.
+
+Only a registered accredited private school can provide an EVN to a taxpayer and the unique EVN can only be used once.
+
+If you identify an error in your Enrollment Verification information, contact your student’s school directly. The school will need to update the information and generate a new Enrollment Verification Number (EVN).
+
+If a change is needed after you have submitted your Parental Choice Tax Credit application, you must withdraw the application before the school can update the Enrollment Verification information. You may submit a new application with the corrected EVN only if the application window is still open. Your position in line from the original application will not be retained.
+
+If you withdraw your application after the application window closes, you will not be able to reopen or correct the withdrawn application or submit a new application.
+
+- Individuals who are not the student’s parent or legal guardian will be required to provide a Parental Consent Form.
+- Individuals who have an Oklahoma income tax filing requirement but have not yet filed their return for the applicable tax year will be required to attach a copy of their Federal Form 1040 for that tax year.
+- If the student’s parent or legal guardian receives income-based government benefits, including Supplemental Nutrition Assistance Program (SNAP), Temporary Assistance for Needy Families (TANF), or SoonerCare/SoonerSelect, the parent or legal guardian’s Confirmation of Benefits must be attached for each applicable benefit. The benefit information must be for the parent or legal guardian, not the student.
+
+Enrollment Verification emails are sent to the primary parent or legal guardian. If you did not receive an Enrollment Verification email for your student(s), please contact your student’s school to confirm the email on file for the primary parent is accurate and request that the email be resent.
+
+Taxpayers must be an Oklahoma taxpayer and student must reside in Oklahoma to be eligible to apply.
+
+The Oklahoma Tax Commission (OTC) acknowledges that there may be circumstances where a taxpayer is not the parent or legal guardian of the eligible student(s) but may claim qualified expense(s) for the Parental Choice Tax Credit program.
+
+Parental Choice Tax Credit Consent Form
+
+The OTC has established the Parental Consent Form to:
+
+- Validate that no other person is claiming a credit for the eligible student(s);
+- Protect the privacy of the individuals identified on the application(s) for the program; and
+- Obtain verifiable consent from the parent or legal guardian of the eligible student(s) for another Taxpayer, the “authorized taxpayer,” to participate in the Parental Choice Tax Credit program.
+
+Please note: if a Parental Consent Form is provided, we will use the parent or legal guardian’s Federal Adjusted Gross Income (AGI) not the taxpayer’s.
+
+If your application is denied, you will receive an email notification, which will include information as to the reason the application was denied and instructions on how to protest the denial before an Administrative Law Judge and the Oklahoma Tax Commissioners. If you request a hearing you will have the opportunity to appear in-person and provide further documentation and/or information to show why you believe your application should be approved. You also may choose to have your protest determined based on information and documentation provided with your protest form rather than appear in-person.
+
+Form L-27 Protest of Denial of Parental Choice Tax Credit
+
+Please note: a protest must be submitted within 15 days from the date of the denial email notification. Failure to protest within this time period will result in the denial being final.
+
+Note: If you do not wish to file a protest but believe you may have submitted an application with a correctable error, you may submit a corrected application via OkTAP or visit our website for more information.
+
+A protest must be submitted within 15 days from the date of the denial email notification. Failure to protest within this time period will result in the denial becoming final and absolute.
+
+Protests should be filed using Form L-27 Protest of Denial of Parental Choice Tax Credit and submitted online or by mail. The form is available for download via tax.ok.gov.
+
+• Online: Email Form L-27 to
+PCTCHearing@tax.ok.gov.
+
+• Mail: Send Form L-27 to Oklahoma Tax Commission, PO Box 269060, Oklahoma City, OK 73126-0930.
+
+Form L-27 Protest of Denial of Parental Choice Tax Credit is available on tax.ok.gov.
+
+If there have been changes to your student’s Net Tuition since their application was submitted and approved, you will need to request your student’s existing Enrollment Verification Information to be updated by their school.
+
+Once your student’s school has updated your Enrollment Verification Information, you may submit a Tuition Adjustment Request via OkTAP under ‘Parental Choice Tax Credit Application Status.’
+
+The following information will be required to submit a Tuition Adjustment Request:
+
+• Taxpayer's Social Security Number (SSN) or Individual Taxpayer Identification Number (ITIN)
+
+• Taxpayer's Legal Last Name
+
+• Taxpayer's Zip Code
+
+• Application ID
+
+Tuition adjustment requests may be submitted through December 31 of the applicable application year. Increases to an approved credit are only available if the annual cap has not been reached at the time the request is submitted. Only one tuition adjustment request may be submitted per application.
+
+As of May 5, 2025, all communications related to the Parental Choice Tax Credit will be sent via email.
+
+Yes. However, there is not an application process for the homeschool tax credit, rather it must be claimed on your tax return. The homeschool tax credit is a maximum of $1,000 per eligible student. Receipts for the eligible expenses claimed must be submitted with the form 591-D Parental Choice Tax Credit for Homeschool Expenses.
+
+2024 Form 591-D Parental Choice Tax Credit for Homeschool Expenses
+
+Qualifying expenses are tuition and fees paid to an eligible private school that is accredited by the Oklahoma State Board of Education or another accrediting association.
+
+Eligible fees may include enrollment, registration, or application fees; textbook fees; technology fees; activity fees; testing and assessment fees; and fees paid for school uniforms if paid directly to the school.
+
+School change requests are intended to be used if a student is transferring from one participating accredited private school to a different participating accredited private school.
+
+If your student(s) is transferring to another participating accredited private school, you will need to request an Enrollment Verification Number from the new school.
+
+Once you have received your Enrollment Verification Number, you may submit a School Change Request via OkTAP by accessing the ‘Parental Choice Tax Credit Application Status’ link.
+
+The following information will be required to submit a School Change Request:
+
+• Taxpayer's Social Security Number (SSN) or Individual Taxpayer Identification Number (ITIN)
+
+• Taxpayer's Legal Last Name
+
+• Taxpayer's Zip Code
+
+• Application ID
+
+• Enrollment Verification Number from your student’s new school
+
+IMPORTANT DEADLINE: December 31
+
+School change requests must be submitted by December 31 of the applicable application year to qualify for an adjustment to an approved credit. Increases to an approved credit are only available if the annual cap has not been reached at the time the request is submitted.
+
+It is the taxpayer’s responsibility to inform the Oklahoma Tax Commission (OTC) if their student(s) is no longer attending a participating accredited private school and would like to withdraw from the Parental Choice Tax Credit program.
+
+To withdraw your student(s) from the program, submit a Withdrawal Request via OkTAP by accessing the ‘Parental Choice Tax Credit Application Status’ link.
+
+The following information will be required to submit your request to withdraw:
+
+• Taxpayer's Social Security Number (SSN) or Individual Taxpayer Identification Number (ITIN)
+
+• Taxpayer's Legal Last Name
+
+• Taxpayer's Zip Code
+
+• Application ID
+
+The OTC is authorized to recapture any credits claimed for unauthorized expenditures or credits claimed for a student who no longer attends a participating accredited private school. Taxpayers are responsible for repayment of any recaptured tax credits to the OTC; the OTC will use all available avenues for collection of recaptured amounts.
+Note: If you withdraw your application after the application window closes, you will not be able to reopen or correct the withdrawn application or submit a new application.
+
+The Oklahoma Tax Commission obtained information from your participating private school indicating that you did not qualify for all or a portion of the credit. Reasons you may not qualify for the credit may include but are not limited to:
+
+• The credit was claimed for expenditures that were not qualified expenses;
+
+• The taxpayer has claimed an eligible student who no longer attends a private school or has enrolled in a public school for the period for which the credit was claimed;
+
+• or taxpayer fails to comply with the applicable Oklahoma statutes and regulations.
+
+• Your individual income tax refund may be intercepted.
+
+• If the balance is not paid in full by the due date, penalty and interest will be assessed.
+
+• You may have a tax lien issued, your wages garnished, or your bank account levied, be subject to the federal Treasury Offset Program (TOP), and/or be referred to a third party collection agency with additional fees added to the amount you owe.
+
+Statute requires the taxpayer to be receiving the benefit not the student.
+
+Your SoonerCare/ SoonerSelect Medicaid Member ID can be found on your confirmation of benefits letter. An example can be found here.
+
+Your Supplemental Nutrition Assistance Program (SNAP) Case Number can be found on your confirmation of benefits letter. An example can be found here.
+
+Your Temporary Assistance for Needy Families (TANF) Member ID can be found on your confirmation of benefits letter. An example can be found here.
+
+Pursuant to Internal Revenue Code § 6050E, a Form 1099-G must be issued for certain types of government payments, including state or local income tax refunds, credits, or offsets. The OTC is required to issue a Form 1099-G to taxpayers who receive a Parental Choice Tax Credit payment. This does not mean the credit is taxable. Please consult a tax professional if you need more information.
+
+HB3388 exempted the Parental Choice Tax Credit from Oklahoma income tax.
+
+The Oklahoma Tax Commission cannot make a determination on whether a Parental Choice Tax Credit payment is taxable to a taxpayer for federal income tax purposes; that determination is based on each taxpayer’s individual facts and circumstances. Please contact your tax professional if you need more information.
+
+###### Taxes
+
+- Individuals
+- Businesses
+- Ad Valorem
+- Forms
+
+###### Information
+
+- About
+- Newsroom
+- Careers
+- Reporting & Resources
+- Calendar
+
+###### Assistance
+
+- Help Center
+- Appointments
+- Contact Us
+- Visit Us
+
+###### Follow Us
+
+- About
+- Newsroom
+- Careers
+- Contact Us
+
+©2019The State of Oklahoma | Terms of Use

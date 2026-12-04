@@ -1,0 +1,30 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-TN",
+  "sources": {
+    "p4-sc-acs-housing": {
+      "label": "ACS 2025 one-year B25064, B25077, B25090, B25082 state totals",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-sc-acs-housing",
+      "path": "../../../../docs/verification/2026/sources/p4-sc-acs-housing.txt",
+      "sha256": "6e4026cd8f36c5e5ec4c2fa7940e441d60fec9fc67ebd73e098a24fc7f5f1c5d"
+    }
+  ],
+  "acs": {
+    "source": "p4-sc-acs-housing",
+    "series": "acs1",
+    "ownerUniverse": "Owner-occupied housing units",
+    "B25077_001E": 341200,
+    "B25090_001E": 3994186500,
+    "B25082_001E": 856769742400,
+    "B25064_001E": 1356
+  }
+}

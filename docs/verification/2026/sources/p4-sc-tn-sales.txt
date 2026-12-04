@@ -1,0 +1,72 @@
+Title: Sales and Use Tax
+URL: https://www.tn.gov/revenue/taxes/sales-and-use-tax.html
+Fetched: 2026-12-02
+SHA-256 of the original: cd6bbfe259813a28cc4fbe606eb6749ddc62c3612cfbdea67ff058938ca31681
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip to Main Content
+
+Go to TN.gov
+[image: Tennessee State Government, Revenue department homepage logo]
+
+Pursuant to Governor Lee’s directive, enforcement of dyed diesel restrictions on persons engaged in agricultural or forestry operations, while that person is using a vehice on the highways of this State in connection with the harvesting and hauling of crops, livestock, timber, and other forest products and the transportation of farm and forestry supplies and equipment, is suspended through December 31.
+
+# Sales and Use Tax
+
+### Overview
+
+The sales tax is Tennessee’s principal source of state tax revenue accounting for approximately 60% of all tax collections. The sales tax is comprised of two parts, a state portion and a local portion. The general state tax rate is 7%. The local tax rate varies by county and/or city. Please click on the links to the left for more information about tax rates, registration and filing.
+
+#### Use Tax
+
+The use tax is the counterpart to the sales tax. All individuals, as well as businesses operating in the state, must pay use tax when the sales tax was not collected by the seller on otherwise taxable products brought or shipped into Tennessee. The use tax applies to all items otherwise subject to sales tax except for services and amusements.
+
+Individual consumers that are not otherwise required to be registered for sales and use tax may pay the use tax on the consumer use tax return that is available in the Tennessee Taxpayer Access Point (TNTAP).
+
+Social Media
+- facebook
+- twitter
+- youtube
+- instagram
+
+Careers
+
+- Employment Opportunities
+- Audit Internships
+- Get to Know Revenue
+
+Local Governments
+
+- For County Clerks
+- For Local Government and City Officials
+
+Tax Fraud
+
+- How to Report Tax Fraud
+- Revenue Newsroom
+
+About Us
+
+- Contact Us
+- Revenue Leadership
+- Title VI Policy
+- Accessibility
+- Partner Sites
+
+Department of Revenue
+David Gerregano, Commissioner
+500 Deaderick Street
+Nashville, TN 37242
+Department Contact Information
+
+- Flag Status
+- Chat
+
+- Help
+- Translate
+- Font Size
+
+- TN.gov Services TN.gov Directory Transparent TN Web Policies Mobile App
+
+- About Tennessee Title VI Accessibility Help & Contact Survey

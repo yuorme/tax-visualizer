@@ -1,0 +1,396 @@
+Title: Microsoft Word - Business Licenses New App 2023.docx
+URL: https://web.sos.ky.gov/occupationaltaxes/129-1145.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 5e5686721f54f7d0492bd9281489924e433274f5dd578e503dd46877c8e28fa6
+Publication date modified: 2023-07-14
+PDF pages: all 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+CITY OF OAK GROVE
+P.O. BOX 250
+OAK GROVE, KY 42262
+Phone (270) 439-4646
+Fax (270) 439-1201
+APPLICATION FOR OCCUPATIONAL BUSINESS LICENSE
+ORDINANCE #2023-07
+NAME OF
+APPLICANT______________________________________________________________________________
+TRADE NAME OR
+DBA_____________________________________________________________________________________
+Mailing Address:
+Street___________________________________________________City______________________________
+State____________________ Zip _______________ Telephone # (_____)_____________________________
+Email Address _____________________________________________________________________________
+Oak Grove Location (If Applicable)____________________________________________________________
+CHECK TYPE OF OWNERSHIP Corporation Sole Proprietor Partnership LLC
+CORPORATION INFORMATION
+If applicant is a corporation, please list corporate name exactly as it appears on your state and federal income tax forms.
+Corporate Name _________________________________ Date of Incorporation _________________________
+OWNER(S) OF BUSINESS
+If an individual, give name, date of birth, residence address, and social security number; if a partnership, give this information for each
+partner, if a corporation, give the same information for the President, Vice President, Secretary and Treasurer.
+Name Date of Birth Social Security #
+List duly authorized representative of the business who is responsible for operating and managing the business in the City;
+Name ___________________________D.O.B.___________ SS. # ________________ Title _____________________
+Residence Address_________________________________________________________________________________
+Home Telephone # ________________________________________ Night Emergency # ________________________
+ACCOUNTING PERIOD
+Calendar Year (January thru December)
+Fiscal Year_____/________to______/_________(please specify beginning and end of fiscal year)
+OFFICIAL US
+License # ____________________
+Invoice # ____________________
+Date ____________________
+
+--- PDF page 2 of 4 ---
+
+IDENTIFICATION NUMBERS
+Enter any of the following identification numbers which apply to your company:
+FEDERAL EMPLOYER I.D. NUMBER (The number used to file Federal Income Tax) ______________________________
+KENTUCKY STATE LICENSE # _________________________________________
+Is the applicant the owner of the premises YES NO If the answer is no, provide the following:
+NAME (Premises Owner) ____________________________________ Address____________________________________
+PHONE #__________________________________________
+OCCUPATIONAL (PAYROLL) LICENSE FEE
+A.) Will you have employees working in Oak Grove? YES _______ # Of Employees ____________ NO ______
+If YES to Employees Please provide us with:
+NAME _________________ ADDRESS_______________________ NAME ___________________ ADDRESS_______________________
+NAME _________________ ADDRESS_______________________ NAME ___________________ ADDRESS_______________________
+NAME _________________ ADDRESS_______________________ NAME ___________________ ADDRESS_______________________
+Attach additional sheet if more employees than above.
+The City of Oak Grove has an occupational license fee of 1.5% of the gross wages paid to employees while they are working within
+the city limits. It is the responsibility of the business owner to withhold these fees and submit them to the City of Oak Grove on a
+monthly or quarterly basis, depending on the total amount remitted. Forms will be provided upon request or can be found at
+www.oakgroveky.org.
+NAME____________________________ADDRESS ____________________________________________________________
+9. DATES OF BUSINESS ACTIVITY
+A.) Date Business Activity began or will begin in Oak Grove: ______________________________________________________
+B.) Is Business in Oak Grove to be: Permanent Temporary
+If temporary, give approximate dates of activity in City: ________________________to _______________________________
+10. TYPE OF BUSINESS ACTIVITY
+Give brief description of primary business activity:
+______________________________________________________________________________________________________________
+______________________________________________________________________________________________________________
+11. ADDITIONAL BUSINESS ACTIVITIES
+A. Will business serve alcohol of any kind? Yes No
+If yes have you applied for a Kentucky liquor license?
+If yes list liquor license number _______________________
+If yes have you applied for an Oak Grove liquor license?
+If yes list liquor license number _______________________
+B. Will business serve food of any kind? Yes No
+If yes, do you have a Christian County health inspection certification? Yes No
+
+--- PDF page 3 of 4 ---
+
+Each business shall provide the City of Oak Grove a comprehensive list of all vendors with whom it conducts business within
+the City. This list shall be updated when the business provides the City with a tax return; as required by Section VI of
+Ordinance 2023-07.
+Name:_____________________________________________________________________________
+Address:___________________________________________________________________________
+City:______________ State:____________ ZIP:____________ Telephone:_____________________
+Name:_____________________________________________________________________________
+Address:___________________________________________________________________________
+City:______________ State:____________ ZIP:____________ Telephone:_____________________
+Name:_____________________________________________________________________________
+Address:___________________________________________________________________________
+City:______________ State:____________ ZIP:____________ Telephone:_____________________
+Name:_____________________________________________________________________________
+Address:___________________________________________________________________________
+City:______________ State:____________ ZIP:____________ Telephone:_____________________
+Name:_____________________________________________________________________________
+Address:___________________________________________________________________________
+City:______________ State:____________ ZIP:____________ Telephone:_____________________
+Name:_____________________________________________________________________________
+Address:___________________________________________________________________________
+City:______________ State:____________ ZIP:____________ Telephone:_____________________
+
+--- PDF page 4 of 4 ---
+
+12. AMOUNT OF LICENSE FEE
+The minimum license fee is $100.00 due at the time of this application.
+DENIAL TO DELINQUENT TAXPAYERS
+NO LICENSE WILL BE ISSUED TO ANY BUSINESS OR BUSINESS OWNER WHICH OWES THE CITY OF OAK GROVE ANY
+DELINQUENT REAL ESTATE OR TANGIBLE TAXES, ANY OCCUPATIONAL OR PAYROLL WITHHOLDING LICENSE
+FEES, ANY OTHER FEES, TAXES, OR ASSESSMENTS OF ANY KIND.
+I hereby certify all information and statements herein are true and correct.
+Signed __________________________________________ Date: ____________________
+Official Title________________________________________________________________
+(Owner, Partner, Member, Treasurer, Agents, Etc.)
+______________________________________________________________________________________________________________
+--------------FOR OFFICIAL USE--------------
+I certify that the above named individual/ business does not owe the City of Oak Grove any delinquent real estate or tangible taxes or any
+occupational or payroll withholding license fee or any other fee, taxes or assessments of any kind.
+____________________________________ ____________________________________
+Utilities Director Property Tax Clerk
+____________________________________ ____________________________________
+City Clerk Finance Director
+13. OAK GROVE BUSINESS LOCATION APPROVAL
+Since your business will be located within Oak Grove city limits, your business location must be inspected and approved by the
+following city departments. No license can be issued to you until your location has been approved.
+X __________________________________________________________________
+Planning & Zoning (270) 439-4646
+X__________________________________________________________________
+Building Inspector (270) 439-4646
+ Make checks payable to City of Oak Grove.
+ Send payments to P.O. Box 250 Oak Grove, KY 42262.
+If you want to overnight a check or send through UPS or FedEx then our
+physical address is 8505 Pembroke Oak Grove Rd Oak Grove, KY 42262.
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+
+CITY OF OAK GROVE
+P.O. BOX 250
+OAK GROVE, KY 42262
+Phone (270) 439-4646
+Fax (270) 439-1201
+
+APPLICATION FOR OCCUPATIONAL BUSINESS LICENSE
+ORDINANCE #2023-07
+
+NAME OF
+APPLICANT______________________________________________________________________________
+
+TRADE NAME OR
+DBA_____________________________________________________________________________________
+
+Mailing Address:
+
+Street___________________________________________________City______________________________
+
+State____________________ Zip _______________ Telephone # (_____)_____________________________
+
+Email Address _____________________________________________________________________________
+
+Oak Grove Location (If Applicable)____________________________________________________________
+
+CHECK TYPE OF OWNERSHIP
+Corporation          Sole Proprietor          Partnership          LLC
+
+CORPORATION INFORMATION
+If applicant is a corporation, please list corporate name exactly as it appears on your state and federal income tax forms.
+Corporate Name _________________________________ Date of Incorporation _________________________
+
+OWNER(S) OF BUSINESS
+If an individual, give name, date of birth, residence address, and social security number; if a partnership, give this information for each
+partner, if a corporation, give the same information for the President, Vice President, Secretary and Treasurer.
+
+Name
+Date of Birth
+Social Security #
+
+
+
+
+
+
+
+
+
+
+
+
+List duly authorized representative of the business who is responsible for operating and managing the business in the City;
+
+Name ___________________________D.O.B.___________ SS. # ________________ Title _____________________
+
+Residence Address_________________________________________________________________________________
+
+Home Telephone # ________________________________________ Night Emergency # ________________________
+
+ACCOUNTING PERIOD
+
+
+Calendar Year (January thru December)
+
+
+Fiscal Year_____/________to______/_________(please specify beginning and end of fiscal year)
+OFFICIAL US
+
+License # ____________________
+
+Invoice # ____________________
+
+Date        ____________________
+
+IDENTIFICATION NUMBERS
+
+Enter any of the following identification numbers which apply to your company:
+
+FEDERAL EMPLOYER I.D. NUMBER (The number used to file Federal Income Tax) ______________________________
+
+KENTUCKY STATE LICENSE # _________________________________________
+
+
+Is the applicant the owner of the premises       YES       NO      If the answer is no, provide the following:
+
+NAME (Premises Owner) ____________________________________ Address____________________________________
+
+PHONE #__________________________________________
+
+OCCUPATIONAL (PAYROLL) LICENSE FEE
+
+A.) Will you have employees working in Oak Grove?  YES _______ # Of Employees ____________ NO ______
+If YES to Employees Please provide us with:
+
+NAME _________________ ADDRESS_______________________ NAME ___________________ ADDRESS_______________________
+
+NAME _________________ ADDRESS_______________________ NAME ___________________ ADDRESS_______________________
+
+NAME _________________ ADDRESS_______________________ NAME ___________________ ADDRESS_______________________
+
+Attach additional sheet if more employees than above.
+
+The City of Oak Grove has an occupational license fee of 1.5% of the gross wages paid to employees while they are working within
+the city limits. It is the responsibility of the business owner to withhold these fees and submit them to the City of Oak Grove on a
+monthly or quarterly basis, depending on the total amount remitted. Forms will be provided upon request or can be found at
+www.oakgroveky.org.
+
+NAME____________________________ADDRESS ____________________________________________________________
+
+9. DATES OF BUSINESS ACTIVITY
+
+A.) Date Business Activity began or will begin in Oak Grove: ______________________________________________________
+B.) Is Business in Oak Grove to be:       Permanent             Temporary
+If temporary, give approximate dates of activity in City: ________________________to _______________________________
+
+10. TYPE OF BUSINESS ACTIVITY
+
+Give brief description of primary business activity:
+
+______________________________________________________________________________________________________________
+
+
+______________________________________________________________________________________________________________
+
+
+
+
+
+11. ADDITIONAL BUSINESS ACTIVITIES
+
+A. Will business serve alcohol of any kind?      Yes         No
+If yes have you applied for a Kentucky liquor license?
+
+If yes list liquor license number _______________________
+If yes have you applied for an Oak Grove liquor license?
+
+If yes list liquor license number _______________________
+B. Will business serve food of any kind?       Yes          No
+If yes, do you have a Christian County health inspection certification?        Yes          No
+
+Each business shall provide the City of Oak Grove a comprehensive list of all vendors with whom it conducts business within
+the City. This list shall be updated when the business provides the City with a tax return; as required by Section VI of
+Ordinance 2023-07.
+
+Name:_____________________________________________________________________________
+
+Address:___________________________________________________________________________
+
+City:______________ State:____________ ZIP:____________ Telephone:_____________________
+
+
+Name:_____________________________________________________________________________
+
+Address:___________________________________________________________________________
+
+City:______________ State:____________ ZIP:____________ Telephone:_____________________
+
+
+Name:_____________________________________________________________________________
+
+Address:___________________________________________________________________________
+
+City:______________ State:____________ ZIP:____________ Telephone:_____________________
+
+
+
+Name:_____________________________________________________________________________
+
+Address:___________________________________________________________________________
+
+City:______________ State:____________ ZIP:____________ Telephone:_____________________
+
+
+Name:_____________________________________________________________________________
+
+Address:___________________________________________________________________________
+
+City:______________ State:____________ ZIP:____________ Telephone:_____________________
+
+
+Name:_____________________________________________________________________________
+
+Address:___________________________________________________________________________
+
+City:______________ State:____________ ZIP:____________ Telephone:_____________________
+
+
+
+
+
+
+12. AMOUNT OF LICENSE FEE
+The minimum license fee is $100.00 due at the time of this application.
+
+
+DENIAL TO DELINQUENT TAXPAYERS
+
+NO LICENSE WILL BE ISSUED TO ANY BUSINESS OR BUSINESS OWNER WHICH OWES THE CITY OF OAK GROVE ANY
+DELINQUENT REAL ESTATE OR TANGIBLE TAXES, ANY OCCUPATIONAL OR PAYROLL WITHHOLDING LICENSE
+FEES, ANY OTHER FEES, TAXES, OR ASSESSMENTS OF ANY KIND.
+
+I hereby certify all information and statements herein are true and correct.
+
+Signed   __________________________________________ Date: ____________________
+
+Official Title________________________________________________________________
+                                                            (Owner, Partner, Member, Treasurer, Agents, Etc.)
+
+
+______________________________________________________________________________________________________________
+
+
+--------------FOR OFFICIAL USE--------------
+
+
+I certify that the above named individual/ business does not owe the City of Oak Grove any delinquent real estate or tangible taxes or any
+occupational or payroll withholding license fee or any other fee, taxes or assessments of any kind.
+
+
+____________________________________                                            ____________________________________
+
+Utilities Director                                                                                            Property Tax Clerk
+
+____________________________________                                            ____________________________________
+
+      City Clerk
+      Finance Director
+
+
+13. OAK GROVE BUSINESS LOCATION APPROVAL
+
+        Since your business will be located within Oak Grove city limits, your business location must be inspected and approved by the
+following city departments. No license can be issued to you until your location has been approved.
+
+
+X __________________________________________________________________
+                 Planning & Zoning (270) 439-4646
+
+             X__________________________________________________________________
+                 Building Inspector (270) 439-4646
+
+
+
+
+
+
+
+
+
+ Make checks payable to City of Oak Grove.
+ Send payments to P.O. Box 250 Oak Grove, KY 42262.
+If you want to overnight a check or send through UPS or FedEx then our
+physical address is 8505 Pembroke Oak Grove Rd Oak Grove, KY 42262.

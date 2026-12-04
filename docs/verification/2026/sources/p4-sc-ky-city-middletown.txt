@@ -1,0 +1,124 @@
+Title: CITY OF MIDDLETOWN
+URL: https://web.sos.ky.gov/occupationaltaxes/237-1157.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: a4e96299c266f2d9904085f6d59fba7c469ccba82aa754dc39b9644fddc4a641
+Publication date modified: 2023-08-10
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+CITY OF MIDDLETOWN
+Phone: 502-245-2762 web: cityofmiddletownky.org
+EMPLOYER’S QUARTERLY RETURN OF LICENSE FEE WITHHELD
+Return to: 11803 Old Shelbyville Road, Middletown, KY 40243
+e-mail: license@cityofmiddletownky.org
+Business Name: ___________________________________________________________________________________
+For Period Ended: ______________ Due on or Before: _______________ Business License Number: ____________
+This return must be filed whether you had payroll or not during this period. Line 1 must be completed.
+1. Number of Taxable Employees working in the City of Middletown: __________________
+2. Total Gross Salaries, Wages, Commissioner and other Compensation Paid: __________________
+3. Less Compensation Paid for Services Outside City of Middletown: __________________
+4. Taxable Earnings (Line 2 minus Line 3): __________________
+5. City Tax Due (Line 4 X 1%): __________________
+6. Less Estimated Payments: __________________
+7. Net Taxes Due on or Before Due Date (Line 5 minus Line 6): __________________
+8. Interest – 12% per annum after due date: __________________
+9. Penalty – 5% of tax due per month or fraction of month not to exceed 25% total tax __________________
+a. Not less that $25.00
+10. Total Tax, Penalty and Interest __________________
+Signature: ____________________________________________ Date: _____________________
+Printed Name: ________________________________________ Title: _____________________
+Instructions to Taxpayer
+Make Payment to City of Middletown, 11803 Old Shelbyville Road, Middletown, KY 40243
+Office hours are Monday – Friday, 8:30am – 5pm
+If the business changes address, ownership or tax entity, please notify City of Middletown immediately.
+The employer must submit an annual reconciliation of gross wages and taxes filed on or before the last day of February each year.
+Please retain a copy for your records.
+Office use only: Date Received _____________ Amount Received: _________
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+CITY OF MIDDLETOWN
+Phone: 502-245-2762  web: cityofmiddletownky.org
+EMPLOYER’S QUARTERLY RETURN OF LICENSE FEE WITHHELD
+
+Return to: 11803 Old Shelbyville Road, Middletown, KY  40243
+e-mail: license@cityofmiddletownky.org
+
+
+Business Name: ___________________________________________________________________________________
+For Period Ended: ______________
+Due on or Before: _______________ Business License Number: ____________
+This return must be filed whether you had payroll or not during this period.  Line 1 must be completed.
+1. Number of Taxable Employees working in the City of Middletown:
+
+
+__________________
+2. Total Gross Salaries, Wages, Commissioner and other Compensation Paid:
+
+__________________
+3. Less Compensation Paid for Services Outside City of Middletown:
+
+
+__________________
+4. Taxable Earnings (Line 2 minus Line 3):
+
+
+
+
+
+__________________
+5. City Tax Due (Line 4 X 1%):
+
+
+
+
+
+
+
+__________________
+6. Less Estimated Payments:
+
+
+
+
+
+
+
+__________________
+7. Net Taxes Due on or Before Due Date (Line 5 minus Line 6):
+
+
+
+__________________
+8. Interest – 12% per annum after due date:
+
+
+
+
+
+__________________
+9. Penalty – 5% of tax due per month or fraction of month not to exceed 25% total tax
+__________________
+a. Not less that $25.00
+10. Total Tax, Penalty and Interest
+
+
+
+
+
+
+__________________
+Signature: ____________________________________________
+Date: _____________________
+Printed Name: ________________________________________
+Title: _____________________
+Instructions to Taxpayer
+Make Payment to City of Middletown, 11803 Old Shelbyville Road, Middletown, KY  40243
+Office hours are Monday – Friday, 8:30am – 5pm
+If the business changes address, ownership or tax entity, please notify City of Middletown immediately.
+The employer must submit an annual reconciliation of gross wages and taxes filed on or before the last day of February each year.
+Please retain a copy for your records.
+Office use only: Date Received _____________
+ Amount Received: _________

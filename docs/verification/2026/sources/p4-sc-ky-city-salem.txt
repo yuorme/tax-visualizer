@@ -1,0 +1,59 @@
+Title: p4-sc-ky-city-salem
+URL: https://web.sos.ky.gov/occupationaltaxes/245-1362.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 491e109749eb3e6d1e199f0426353f2279f6c1608df58e4e4521d92d0b7a890a
+Publication date modified: 2026-09-29
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+CITY OF SALEM KENTUCKY OCCUPATIONAL TAX
+ANNUAL RECONCILIATION OF QUARTERLY PAYROLL FEE WITHHELD
+FOR YEAR ENDED
+*Please make a copy of this form for your records.
+Instructions: Lines 1 through 4: "CITY OF SALEM PAYROLL" enter total quarterly GROSS wages paid to employees in the City of Salem "1% WITHHELD" Total per quarter, "PENALTY"
+paid by employer, "INTEREST paid by employer, "AMOUNT REMITTED" total amount per quarter; Line 5 Use for adjustments, if necessary, otherwise leave blank; Line 6
+Yearly / Column totals. Line 7 Report any "differences in amounts "paid" and "owed" AND give reason for difference. RETURN FORM WITH W-3 & W-2 COPIES ATTACHED BY APRIL
+15TH OF THE FOLLOWING YEAR.
+"CITY OF SALEM PAYROLL
+1% WITHHELD
+PENALTY
+INTEREST
+AMOUNT REMITTED
+1ST Quarter ended Mar 31
+2 2nd Quarter ended June 30
+3 3rd Quarter ended Sept. 30
+4 4th Quarter ended Dec. 31
+5 Use for Adjustments, if necessary
+6 TOTAL ALL QUARTERS
+× 1%
+× 1% =
+× 1% =
+× 1% =
+~
+"$* Difference between 1% Withheld and Amount Remitted Totals (minus Penalty & Interest)
+Account #
+Reason:
+(Rounding, etc.)
+UNDER-PAYMENTS
+DUE NO LATER THAN FEBRUARY 28th
+Contact:
+Address:
+City, State, Zip:
+Reconciliation, W-2 & W-3 Copies Due by February 28th
+Number of Employees Reported On
+Phone #
+Federal ID#
+MAIL FORMS TO:
+CITY OF SALEM KY
+ATTN: TAX ADMINISTRATOR
+PO BOX 234
+SALEM, KY 42078
+Prepaired by:
+Authorized Signature
+Date

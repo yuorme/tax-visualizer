@@ -1,0 +1,129 @@
+Title: p4-sc-ky-city-cynthiana
+URL: https://web.sos.ky.gov/occupationaltaxes/188-520.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 9d5d326fb27f941669988cc3c755ad64aa941260df54ee6437bc6ce8cb7f1dea
+Publication date modified: 2012-12-27
+PDF pages: 1-5 of 8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 8 ---
+
+
+
+--- PDF page 2 of 8 ---
+
+
+
+--- PDF page 3 of 8 ---
+
+
+
+--- PDF page 4 of 8 ---
+
+
+
+--- PDF page 5 of 8 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+CITY OF CYNTHIANA, KENTUCKY
+ORDINANCE NO. 1150
+TO THE IMPOSITION AND ADMINISTRATION OF AN OCCUPATIONAL
+CYNTHIANA, KENTUCKY, SUPERCEDING THE PROVISIONS OF
+CITY OF CYNTHIANA.
+WHEREAS, the legislature has deemed it necessary and desirable that certain changes be
+conducting businesses, occupations, and professions within cities and taxing districts including the
+City of Cynthiana, so that the assessment and payment of Occupational License Taxes can be
+KRS 67.750 to 67.790.
+Kentucky as follows:
+Ordinance No. 1450
+_is hereby enacted and shall read in full as follows:
+Sections:
+Definitions
+License Application Required
+Occupational License Tax Payment Required
+Apportionment
+Employers to Withhold
+Returns Required
+Extensions
+Refunds
+Federal Audit Provisions
+Administrative Provisions
+Information to Remain Confidential
+Penalties
+Use of Occupational License Tax
+Severability
+income tax return become final and unappealable;
+(6)
+Revenue Service.
+(7)
+month other than December;
+officer, employee, or elected official of the United States, a state, or any political
+(9)
+Code shall not be considered an employee.
+"Employer" means the person for whom an individual performs or performed any
+service, of whatever nature, as the employee of such person, except that:
+(a)
+if the person for whom the individual performs or performed the services
+"employer" means the person having control of the payment of such wages,
+and
+(b)
+in the case of a person paying wages on behalf of a nonresident alien
+individual, foreign partnership, or foreign corporation, not engaged in trade or
+business within the United States, the term "employer" means such person;
+(10)
+31, 2006, exclusive of any amendments made subsequent to that date, other than
+amendments that extend provisions in effect on December 31, 2006, that would
+otherwise terminate;
+(11)
+Code minus all the deductions from gross income allowed by Chapter 1 of the
+Internal Revenue Code, and adjusted as follows:
+(a)
+computed, in whole or in part, by reference to gross or net income and which
+is paid or accrued to any state of the United States, local taxing authority in a
+state, the District of Columbia, the Commonwealth of Puerto Rico, any
+subdivision thereof;
+§ 2 - Occupational License Application Required
+inaccurate.
+§ 3 - Occupational License Tax Payment Required
+(1.5%) of:
+performed or rendered in the city by every resident and nonresident who is an
+employee;
+(b)
+business entity, or $50.00, whichever is greater.
+or business entities:
+(a)
+loan association whether state or federally chartered;
+duty training, unit training assemblies and annual field training;
+election booths in state, county, and local primary, regular, or special elections;
+(a)
+also engaged in public service activity are required to pay a license fee on their net
+profit derived from the non-public service activities apportioned to the city;
+4
+(4)
+(5)
+time spent performing that income- producing activity.
+(c)
+district where the property is located.
+(a)
+(b)
+(c)
+Separate accounting;
+The exclusion of any one (1) or more of the factors;
+The inclusion of one (1) or more additional factors which will fairly represent the
+business entity's business activity in the city; or
+(a)
+apportionment of net profit.
+records.
+owners.
+(7)
+under this section.
+(8)
+employer.
+§ 6 - Returns Required
+()
+be supplied by the city.
+(2)
+(3)

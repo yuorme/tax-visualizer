@@ -1,0 +1,239 @@
+Title: p4-sc-ky-city-lebanon
+URL: https://web.sos.ky.gov/occupationaltaxes/96-279.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: f928c5149363e04700f60c13814c7c443faab4d7693de66e618a91c853648f10
+Publication date modified: 2012-12-07
+PDF pages: 1-5 of 19
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 19 ---
+
+
+
+--- PDF page 2 of 19 ---
+
+
+
+--- PDF page 3 of 19 ---
+
+
+
+--- PDF page 4 of 19 ---
+
+
+
+--- PDF page 5 of 19 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+OCCUPATIONAL LICENSE TAX
+CITY OF LEBANON
+ORDINANCE NO. 07-17
+RELATING TO THE IMPOSITION AND ADMINISTRATION OF AN
+OCCUPATIONAL LICENSE REQUIREMENT AND PAYMENT OF AN
+OCCUPATIONAL LICENSE TAX BY PERSONS AND BUSINESS ENTITIES
+KENTUCKY.
+to existing ordinances imposing Occupational License Taxes on persons and business
+more efficiently.
+follows:
+Ordinance No. 07-17 is hereby enacted and shall read in full as follows:
+Sections:
+initia
+10.
+11.
+12.
+13.
+14.
+15.
+16.
+Definitions
+Application and Updates Required
+Occupational License Tax Payment Required
+Apportionment
+Employers to Withhold
+Returns Required
+Extensions
+Refunds
+Federal Audit provisions
+Administrative Provisions
+Information to Remain Confidential
+Penalties
+Use of Occupational License Tax
+Annual Business License Fee Imposed
+Severability
+Effective Date
+SECTION ONE
+Definitions
+intended:
+()
+(2)
+(3)
+(4)
+"Business Entity" means each separate corporation, limited liability
+business development
+pompenship, resistered fited liability paratership, arte proprietimit,
+association, joint stock company, receivership, trust, professional service
+organization, or other legal entity through which business is conducted;
+"Business" means any enterprise, activity, trade, occupation, profession or
+undertaking of any nature conducted for gain or profit. "Business" shall
+not include a board of trade, Chambers of Commerce, trade associations,
+Revenue Service.
+"Business" shall not include funds, foundations,
+sole purpose of religious, charitable, scientific, literary, educational, civic
+or fraternal purposes, where no part of the earnings, incomes or receipts of
+such unit, group or association inures to the benefit of may private
+shareholder or other person;
+"City" means the City of Lebanon, Kentucky.
+"Compensation" means wages, salaries commissions, or any other form of
+remuneration paid or payable by an employer for services performed by an
+employee, which are required to be reported for federal income tax
+purposes and adjusted as follows:
+(a)
+Include any amounts contributed by an employee to any
+retirement, profit sharing, or deferred compensation plan, which
+are deferred for federal income tax purposes under a salary
+reduction agreement or similar arrangement, including but not
+limited to salary reduction arrangements under Section 401 (a),
+401 (k), 402 (e), 403 (a), 403 (b), or 408, 414 (h) or 457 of the
+Internal Revenue Code; and,
+(b)
+Include any amounts contributed by an employce to any welfare
+benefit, fringe benefit, or other benefit plan made by salary
+reduction or other payment method that permits employees to
+elect to reduce federal taxable compensation under the Internal
+Revenue Code, including but not limited to Sections 125 and 152
+of the Internal revenue Code;
+2
+(5)
+"Conclusion of the federal audit" means the date that the adjustments
+business entity's federal income tax retur become final and unappealable;
+(6)
+(7)
+(8)
+(9)
+(10)
+or other documents reflecting the final and unappealable adjustments
+made by the Internal Revenue Service;
+"Fiscal Year" means fiscal year as defined in Section 7701 (a)(24) of the
+Internal Revenue Code;
+"Employee" means any person who renders services to another person or
+and any officer, employee or elected official of the United States, a state,
+or any political subdivision of a state, or any agency of instrumentality of
+any one (1) or more of the above. A person classified as independent
+employee;
+"Employer" means the [person for whom an individual performs or
+performed any service, of whatever nature, as the employee of such
+person, except that:
+(a)
+if the person for whom the individual performs or performed the
+service does not have control of the payment of wages for such
+Services, the term "employer" means the person having control of
+the payment of such wages; and
+(b)
+in case of the person paying wages on behalf of a non-resident
+alien individual, foreign partnership, or foreign corporation not
+engaged in trade or business within the United States, the term
+"employer" means such person;
+"Net Profit" means gross income as defined in Section 61 of the Internal
+Revenue Code minus all the deductions from the gross income allowed by
+Chapter 1 of the Internal Revenue Code, and adjusted as follows:
+(a)
+Include any amount claimed as a deduction for state tax or local
+tax which is computed in whole or in part, by reference to gross or
+net income and which is paid or accrued to any state of the United
+States, local taxing authority in a state, the District of Columbia,
+the Commonwealth of Puerto Rico, any territory or possession of
+the United States, or any foreign country or political subdivision
+thereof;
+(12)
+(13)
+(14)
+(15)
+(16)
+(16)
+(b)
+Include any amount claimed as a deduction that directly or
+indirectly is allocable to income which is either exempt from
+taxation or otherwise not taxed;
+( c)
+Include any amount claimed as a net operating loss carryback or
+carryforward allowed under Section 172 of the Internal Revenue
+Code;
+(d)
+Include any amount of income and expenses passed through
+separately as required by the Internal Revenue Code to an owner of
+a business entity that is a pass-through entity for federal tax
+purposes; and
+(e)
+Exclude any amount of income that is exempt from state taxation
+by the Kentucky Constitution or the Constitution and statutory
+laws of the United States;
+"Person" shall mean every natural person, whether a resident or non-
+resident of the City of Lebanon. Whenever the word "person" is used in a
+clause prescribing and imposing a penalty in the nature of a fine or
+imprisonment, the word, as applied to a partnership or other form of
+unincorporated enterprise, shall mean the partners or members thereof,
+and as applied to corporations, shall mean the officers and directors
+thereof;
+"Return" or "Report" means any properly completed and, if required,
+signed form, statement, certification, declaration, or any other document
+permitted or required to be submitted or filed with the City of Lebanon;
+"Sales Revenue" means receipts from the sale, lease, or rental of goods,
+services, or property;
+"Tax District" means any county or city with the authority to levy net
+profits or occupational license taxes;
+"Taxable Net Profit" in case of a business entity having payroll or sales
+revenue only within the City of Lebanon means Net Profit as defines in
+subsection (8) of this section;
+"Taxable Net Profit" in case of a business entity having payroll or sales
+revenue both within and without the City of Lebanon means Net Profit as
+defines in subsection (8) of this section, and as apportioned under Section
+(4) of this Ordinance;
+"Taxable Year" means the calendar year or fiscal year ending during the
+calendar year upon the basis of which net income is computed;
+4
+(1)
+(2)
+(1)
+(2)
+SECTION TWO
+Application and Updates Required
+Every Person or business entity engaged in any trade, occupation, or
+profession, or other activity for profit, or anyone required to file a retur
+under this Ordinance in the City of Lebanon shall be required to complete
+and execute a questionnaire prescribed by the Occupational Tax Office.
+Each person shall be required to complete a separate questionnaire for
+each separate business before the commencement of business or in the
+event of a status change other than change of address. Licensees are
+required to notify the Occupational Tax Office of changes of address, or
+the cessation of business activity, and of other changes which render
+inaccurate the information supplied in the completed questionnaire.
+Every Person or business entity engaged in any trade, occupation or
+profession, or other activity for profit, or anyone required to file a retur
+under this Ordinance in the City of Lebanon shall be required to obtain a
+business license annually on January Ist or prior to the commencement of
+business operations within the Lebanon City Limits pursuant to Section
+Fourteen (14) of this Ordinance.
+SECTION THREE
+Occupational License Tax Payment Required
+Except as provided in this section, subsection (2) and subsection (5) of this
+section every person or business entity engaged in any business for profit
+and any person or business entity that is required to make a filing with the
+Internal Revenue Service or the Kentucky Revenue Cabinet shall be
+required to file and pay to the City of Lebanon an Occupational License
+Tax for the privilege of engaging in such activities within the Lebanon
+City Limits.
+The Occupational License Tax shall be measured by 1% of the following:
+(a)
+(b)
+all wages and compensation paid or payable in the City of Lebanon
+for work done or services performed or rendered in the City of
+Lebanon by every resident and non-resident who is an employee;
+the net profit from business conducted in the City of Lebanon by a
+resident or non-resident business entity.
+All partnerships, S Corporations, and all other entities where income is
+"passed through" to the owners are subject to this Ordinance. The
+Occupational License tax imposed in this Ordinance is assessed against
+income before it is "passed through" these entities to the owners.

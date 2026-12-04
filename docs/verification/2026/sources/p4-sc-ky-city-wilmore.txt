@@ -1,0 +1,116 @@
+Title: p4-sc-ky-city-wilmore
+URL: https://web.sos.ky.gov/occupationaltaxes/174-919.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 9a0ba0e87e2332cf14eab35a0bdf035dd5ecc575ad7c6fd8c3dc4f61d3082d72
+Publication date modified: 2019-04-05
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+
+
+--- PDF page 2 of 2 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+Wilmore
+NET PROFITS LICENSE FEE RETURN
+For Office Use Only
+Received
+Check No.
+Amount
+Company Name
+Address
+City State Zip
+LICENSE FEE RETURN
+CALENDAR FISCAL YEAR ENDED
+MONTH
+DAY
+YEAR
+ACCOUNT NUMBER
+FEDERAL TAX ID OR SSN
+COMPUTATION OF LICENSE FEE
+1. Net Profits Subject to License Fee (Enter Line 7, Schedule A, Page 2)
+2. City of Wilmore License Fee @ 2%
+3. Interest @ 12% per annum
+4. Penalty @ 5%
+S. Total (Items 2, 3, and 4)
+6. Less Credits (Enter Line 2, Schedule D, Page 2)
+7. Balance Due
+QUESTIONS (ANSWER FULLY)
+1. Check ane
+_Corporation_Partnership Individual Owner_Fiduciary _
+2. If Organization was discontinued, state whether by dissolution _
+If by sale, give Name & Address of Successor Organization_
+__ or by sale_
+3. Did you have any Employees in Wilmore during the taxable year? _Yes No
+4. Has the Wilmore 2% License Fee been withheld from all subject employees and remitted in accordance with regulations?
+_Yes _
+No, Please explain
+5. Please attach any 1099's for those contractors working within the City limits.
+6. Check whether this return is prepared on Cash
+_ or Accrual_ Basis.
+I HEREBY CERTIFY THAT THE STATEMENTS MADE HEREIN AND IN ANY SUPPORTING SCHEDULES ARE TRUE, CORRECT AND COMPLETE TO
+THE BEST OF MY KNOWLEDGE.
+Signature of Individual Preparing Return
+Date
+Signature of Taxpayer
+Date
+THIS RETURN MUST BE FILED AND PAID IN FULL ON OR BEFORE APRIL 15. PLEASE SUBMIT A COPY OF SUPPORTING FEDERAL INCOME
+TAX RETURN ALONG WITH THIS RETURN.
+Make Check Payable To: City of Wilmore
+Mall To: City Clerk 335 E. Main St. Wilmore, KY 40390
+SCHEDULE A
+Computation of Net Profits Subject to License Fee
+1. Net Income Per Federal Return, Form 1040
+1041 1065 1120
+2. Add Items Not Deductible Under License Fee Ordinance (Schedule 8)
+3. Total (Line 1 plus Line 2)
+4. Deduct Item Not Subject under License Fee Ordinance (Schedule B)
+5. Adjusted Income for Calendar Year 20
+_ or Fiscal Year Ending.
+6. Percent (As Determined by Schedule C)
+7. Net Profits Subject to Wilmore License Fee - Enter as Item 1, Page 1
+SCHEDULE B
+Adjustment of Net Profits for Federal Tax Purposes to Provisions of Wilmore License Fee Ordinance
+NOTE: Add and/or Deduct Only Those Items Which Are Included in Calculating Net Income per Federal Return
+ITEMS NOT DEDUCTIBLE - ADD
+A. State or Local Taxes Based on Income
+ITEMS NOT SUBJECT - DEDUCT
+G. Dividends & Interest
+8. License Fee under this Ordinance
+H. Other items (list)
+C. Net Operating Loss Deduction
+D. Partners Salaries (attach schedule)
+E. Other Items (list)
+F. Total Additional
+(Enter as Line 2, Schedule A)
+1. Total Deductions
+(Enter as Line 4, Schedule A)
+SCHEDULE C
+Business Allocation Percentage Formula
+Divide (A) by (B) to obtain Decima! - Carry out Decimal at least 6 Places
+Column 1
+Wilmore Factor (A)
+Column 2
+Total Factor (B)
+ALLOCATION FACTORS
+1. Gross Sales of Merchandise, Less Returns
+and Allowance
+Charges for Work or Services Performed
+Other Income
+Total Business Receipts Factor
+2. Wages, Salaries, and Other Personal Service
+Compensation
+Total Net Wages Factor
+3. Total Percents
+4. Average Percentage (Carry Percentage in
+Column 3 to Line 6, Schedule A)
+Column 3
+SCHEDULE D
+Credits
+1. Estimates & Extension Payments)
+2. Total Credit (Enter As Item 6, Page 1)

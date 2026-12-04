@@ -1,0 +1,79 @@
+Title: p4-sc-ky-city-augusta
+URL: https://web.sos.ky.gov/occupationaltaxes/220-724.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: ed0fa31d7689f60b84b73de9f029e1cfe26c8ad9f34522d97839277ce14665a7
+Publication date modified: 2017-08-14
+PDF pages: all 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 3 ---
+
+
+
+--- PDF page 2 of 3 ---
+
+
+
+--- PDF page 3 of 3 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+COMMONWEALTH OF KENTUCKY
+COUNTY OF BRACKEN
+CITY OF AUGUSTA
+ORDINANCE # -2016-03
+REQUIREMENT, AND PAYMENT OF OCCUPATIONAL LICENSE TAX BY
+PERSONS AND BUSINESS ENTITIES CONDUCTING BUSINESSES, OCCUPATIONS
+AND PROFESSIONS WITHIN THE CITY OF AUGUSTA, KENTUCKY
+IT IS HEREBY ORDAINED BY THE CITY AUGUSTA, KENTUCKY THAT
+§3- Occupational License Tax Payment Required
+(1) Except as provided in subsection (2) of this section, every person or business entity
+engaged in any business for profit and any person or business entity that is required to
+be required to file and pay to the city an occupational license tax for the privilege of
+engaging in such activities within the city. The occupational license tax shall be
+measured by [1.00%] 1.25% of:
+(a) all wages and compensation paid or payable in the city for work done or services
+performed or rendered in the city by every resident or nonresident who is an
+employee;
+(b) the net profit from business conducted in the city by a resident or nonresident
+business entity;
+(c) the minimum tax shall be $50.00 as to net profits and 0 as to wages and compensation
+and the maximum tax shall be [$400.00] $900.00 for both categories, except as noted
+in (d), below;
+persons or business entities:
+(a) Any bank, trust company, combined bank and trust company, or trust, banking and
+title insurance company organized and doing business in this state, any savings and
+loan association, whether state or federally chartered;
+duty training, unit training assemblies and annual field training;
+election booths in any state, county, and local primary, regular, and special elections;
+also engaged in public service activity are required to pay a license fee on their net
+profit derived from the non-public service activities apportioned to the city;
+engage in manufacturing or trafficking in alcoholic beverages. Persons engaged in
+the manufacturing or trafficking in alcoholic beverages are required to file a return,
+but may exclude the portion of the net profits derived from the manufacturing or
+trafficking in alcoholic beverages.
+Commonwealth of Kentucky.
+This Amending Ordinance shall be in full force and effect upon its passage
+and publication as required by law.
+many zag
+CITY OF AUGUSTA
+March 16h, 2016
+April 20h, 2016
+April 21*, 2016
+April 215, 2016
+May 12", 2016
+Passed on first reading:
+Adopted on second reading:
+Signed by Mayor:
+Recorded by Clerk:
+Published:
+ATTEST:
+Fetchen Uleaman
+Gretchen Usleaman, AUGUSTA CITY CLERK
+PREPARED BY:
+Cynthia C. Thompson, Esq.
+Legal Counsel, City of Augusta
+202 East Riverside Drive
+Augusta, KY 41002

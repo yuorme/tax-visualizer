@@ -1,0 +1,152 @@
+Title: p4-sc-ky-city-hartford
+URL: https://web.sos.ky.gov/occupationaltaxes/193-548.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 23017a54c0277f10e60a313328ce09206faa346e9e8ec4d06d13f1e97fa384d1
+Publication date modified: 2013-09-12
+PDF pages: 1-5 of 16
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 16 ---
+
+
+
+--- PDF page 2 of 16 ---
+
+
+
+--- PDF page 3 of 16 ---
+
+
+
+--- PDF page 4 of 16 ---
+
+
+
+--- PDF page 5 of 16 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+CITY OF HARTFORD, KENTUCKY
+ORDINANCE NO. 2013-06
+AN ORDINANCE RELATING TO THE IMPOSITION AND ADMINISTRATION OF AN OCCUPATIONAL
+LICENSE REQUIREMENT AND PAYMENT OF AN OCCUPATIONAL LICENSE TAX BY PERSONS AND
+BUSINESS ENTITIES CONDUCTING BUSINESSES, OCCUPATIONS, AND PROFESSIONS WITHIN THE
+CITY OF HARTFORD, KENTUCKY.
+WHEREAS, the Hartford city council deems it necessary and desirable to impose
+occupations, and professions within the City of Hartford, and
+to 67.795 so that the assessment and payment of Occupational License Taxes can be efficiently
+administered.
+follows:
+Section:
+Definitions
+License Application Required
+Occupational License Tax Payment Required
+Apportionment
+Employers to Withhold
+Returns Required
+Extensions
+Refunds
+Federal Audit Provisions
+Administrative Provisions
+Information to Remain Confidential
+Penalties
+Use of Occupational License Tax
+Severability
+Effective Date
+§ 1-Definitions
+As used in this ordinance, the following terms and their derivatives shall have the
+following meanings unless the context clearly indicates that a different meaning is intended:
+(1)
+partnership, sole proprietorship, association, joint stock company, receivership, trust,
+board trade, chambers of commerce, trade associations, or unions, or other associations
+performing services usually performed by trade associations or unions. "Business" shall not
+include funds, foundations, corporations, or associations organized and operated for the
+exclusive and sole purpose of religious, charitable, scientific, literary, educational, civic, or
+association, inures to the benefit of any private shareholder or other person.
+(3)
+"City" means the city of Hartford, Kentucky.
+(4)
+sharing, or deferred compensation plan, which are deferred for federal income tax purposes
+reduction arrangements under Section 401(a), 401(k), 402(e), 403(a), 403(b), 408, 414(h), or
+457 of the Internal Revenue Code; and
+permits employees to elect to reduce federal taxable compensation under the Internal Revenue
+(5)
+Internal Revenue Service to net income as reported on the business entity's federal income tax
+return become final and unappealable;
+Service.
+"Fiscal year" means an accounting period of 12 months ending on the last day of any
+month other than December;
+"Employee" means any person who renders services to another person or any business
+contractor under the Internal Revenue Code shall not be considered an employee.
+(9)
+service, of whatever nature, as the employee of such person, except that:
+(a) if the person for whom the individual performs or performed the services does
+person having control of the payment of such wages, and
+(b)
+States, the term "employer" means such person;
+Ordinance, and any amendments made subsequent to that date;
+Code, and adjusted as follows:
+(a)
+or any foreign country or political subdivision thereof;
+(c)
+allowed under Section 172 of the Internal Revenue Code;
+(d)
+entity for federal tax purposes; and
+(e)
+occupational tax ordinance.
+(13)
+corporations, shall mean the officers and directors thereof;
+submitted or filed with the city;
+(15)
+property;
+license taxes;
+(17)
+within the city means net profit as defined in subsection (11) of this section;
+(18)
+"Taxable net profit" in case of a business entity having payroll or sales revenue both
+as apportioned under Section (4) of this Ordinance; and
+(19)
+"Taxable year" means the calendar year or fiscal year ending during the calendar year,
+upon the basis of which net income is computed.
+§ 2-Occupational License Application Required
+license from the city of Hartford before the commencement of business or in the event of a
+change of business status. Licensees are required to notify the city of any changes in address,
+administered pursuant to Ordinance No. 01-06.
+§ 3-Occupational License Tax Payment Required
+(1)
+Except as provided in subsection (3) of this section, every person or business entity
+file and pay to the city an occupational license tax for the privilege of engaging in such
+(a)
+employee;
+1.00% of all wages and compensation paid or payable in the city for work done
+or services performed or rendered in the city by every resident and nonresident who is an
+(b)
+nonresident business entity.
+(2)
+exemptions shall apply:
+4
+(a)
+net profits, and remunerations in the city of Hartford is less than Five Thousand Dollars
+all taxes withheld under this ordinance during such year.
+(b)
+net profits, and remunerations in the city of Hartford is between Five Thousand and 01/100
+Dollars ($5,000.01) and Sixteen Thousand Six Hundred and Forty Dollars ($16,640) in any
+all taxes withheld under this ordinance during such year.
+whose net profits therefrom are less than Five Thousand and No/100 Dollars ($5,000) in any
+year, but shall not be exempt from filing a return.
+(3)
+The occupational license tax imposed in this section shall not apply to the following
+persons or business entities:
+(a)
+and loan association whether state or federally chartered;
+(b)
+(c)
+(d)
+Licensees whose businesses are predominantly non-public service who are also engaged in
+public service activity are required to pay a license fee on their net profits derived from the
+non-public service activities apportioned to the city;
+the Commonwealth of Kentucky.
+would not be taxable to an individual investor.
+communications services as defined in KRS 136.602. If only a portion of an entity's business is

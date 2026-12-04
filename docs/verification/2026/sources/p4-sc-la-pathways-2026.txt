@@ -1,0 +1,23 @@
+Title: Louisiana Workforce Child Care Tax Credit
+URL: https://www.nsula.edu/pathways/louisiana-workforce-child-care-tax-credit/
+Fetched: 2026-12-02
+SHA-256 of the original: d14ba78ea5e66731981257bc2533b3f44d1a492a369c6d28c112f7a8fe7c492f
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Louisiana Workforce Child Care Tax Credit
+
+Home » Louisiana Pathways » Louisiana Workforce Child Care Tax Credit
+
+##### LOUISIANA WORKFORCE CHILD CARE TAX CREDIT REQUIREMENTS FOR TEACHERS AND DIRECTORS
+
+Here’s great news for directors and teachers at Louisiana’s Quality Start Child Care Centers. If your center participated in Quality Start, then you may be eligible to apply for the SRTC. Eligible teachers and directors must meet all of the educational requirements (Level I – IV corresponds to Teacher I-Master Teacher on Classroom track or Director I-IV on Administrator Track) and must have worked at least 6 months of the calendar year at the same child care center.
+
+In order to claim this credit you will have to file a federal and state income tax return, even if you do not owe any taxes. On or before January 31st of each year, you will be mailed a tax form from the Department of Education (via Louisiana Pathways) that states the level of training and education you have achieved (Level I-IV). You must submit or maintain the certificate as required by the Secretary of the Department of Revenue in subsequent forms and instructions.
+
+Care Staff Qualification | 2025 Credit | Increase | Credit for 2026
+
+Level Four Director or Level Four Staff | $4,381.00 | $113.91 | $4,495.00
+Level Three Director or Level Three Staff | $3,653.00 | $94.98 | $3,748.00
+Level Two Director or Level Two Staff | $2,921.00 | $75.95 | $2,997.00
+Level One Director or Level One Staff | $2,192.00 | $56.99 | $2,249.00

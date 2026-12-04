@@ -1,0 +1,115 @@
+Title: p4-sc-ky-city-russellville
+URL: https://web.sos.ky.gov/occupationaltaxes/150-423.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 37330d6c86173ede4c15c258d3622f0bb5a21ca469aa38e1560b4d215336e01f
+Publication date modified: 2012-12-11
+PDF pages: all 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+
+
+--- PDF page 2 of 4 ---
+
+
+
+--- PDF page 3 of 4 ---
+
+
+
+--- PDF page 4 of 4 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+CITY OF RUSSELLVILLE
+OCCUPATIONAL TAX and LICENSING DEPT.
+P.O. BOX 434
+RUSSELLVILLE, KENTUCKY 42276
+(270) 726-5002
+PHONE
+(270) 726-5064 FAX
+BUSINESS LICENSE REGISTRATION
+REGISTRATION FEE OF $25.00 IS REQUIRED
+BUSINESS NAME
+NAME OF BUSINESS OWNER
+MAILING ADDRESS
+TELEPHONE #
+E-MAIL ADDRESS
+DESCRIPTION OF BUSINESS
+LOCATION WHERE WORK WILL BE PERFORMED_
+other work in the city), when will job end?
+ENTITY TYPE: ( ) INDIVIDUAL ( ) PARTNERSHIP ( ) CORPORATION
+CITY NET PROFIT TAXES WILL BE FILED (same time as your federal tax
+return): ( )April 15th ( ) fiscal year basis, which ends
+If you have contract laborers, or subcontractors, you must intorm them
+that each must apply for his/her own business license.
+PAYROLL TAXES FOR EMPLOYEES WILL BE PAID TO THE CITY OF
+RUSSELLVILLE:
+( )MONTHLY
+or
+( )QUARTERLY
+continued on reverse
+EVERY LICENSEE MUST RENEW THE BUSINESS LICENSE ANNUALLY, ON OR BEFORE THE ANNIVERSARY DATE
+OF THE LICENSE. The license will not be renewed until all outstanding payroll and net profits have been
+paid. Late renewals incur a penalty of 5% of the fee. If the license is not renewed within 30 days of its
+renewal date, the license will be revoked, and the penalty incurred will be 10% of the registration fee
+for each month or portion of a month that the renewal is late.
+BE AWARE THAT EVERY LICENSEE WITH AT LEAST ONE EMPLOYEE MUST PAY TO THE CITY OF RUSSELLVILLE
+2% OF ALL GROSS SALARIES, WAGES, COMMISSIONS AND OTHER COMPENSATIONS THAT YOU PAID TO
+ANY AND ALL OF YOUR EMPLOYEES FOR WORK PERFORMED IN THE CITY OF RUSSELLVILLE. These taxes
+must be paid to the City on a monthly or quarterly basis. The payroll form must be completed and
+returned even if you had no applicable payroll for the period. FAILURE TO REMIT THESE FUNDS IS DEFINED AS
+FELONY THEFT UNDER KENTUCKY REVISED STATUTE 514.070,
+WITH A PENALTY NOT TO EXCEED FIVE (5) YEARS IN A STATE PENITENTIARY.
+EVERY LICENSEE MUST PAY TO THE CITY OF RUSSELLVILLE, ON AN ANNUAL BASIS, 2% OF YOUR NET
+PROFITS. THERE IS A MINIMUM NET PROFIT RETURN FEE OF $25.00 WHICH MUST BE PAID EVEN IF YOUR
+BUSINESS HAD A LOSS FOR THE YEAR. FAILURE TO FILE A RETURN IS A CRIMINAL OFFENSE, PUNISHABLE BY A FINE
+OF NOT MORE THAN $100.00 PER DAY AND JAIL TIME NOT TO EXCEED THIRTY (30) DAYS. THIS IS IN ADDITION TO
+INTEREST AND PENALTY THAT WILL ACCRUE FROM THE DUE DATE OF THE RETURN.
+All taxes and fees which remain unpaid, beginning the day after their due date, shall bear interest at
+the rate of 1.0%, and a penalty of 5% (up to 25%) of the unpaid balance for every month or portion of
+a month that payment is late. MINIMUM PENALTY WILL BE $25.00. Continued non-payment will result in
+the account's assignation to the City Attorney for further collection procedures.
+NOTICE TO GENERAL CONTRACTORS ONLY: General contractors that do not have a
+permanent location in the City of Russellville and that do not do business in the City on a
+continuous basis are required to post with the City at the time of license registration a cash
+deposit equal to 2% of the contract's net profits and 2% of the contract's estimated gross
+This deposit will be held until all Net Profit returns and employee withholding
+requirements have been deemed met by the City.
+I HAVE READ AND UNDERSTAND ALL OF THE ABOVE:
+Signature / Title in business
+Date
+1. Total Number of Employees _
+Taxable Employees
+2. Total Salaries, Wages, Commissions, and Cther Compensation Paid $
+3. Less Compensation Paid for Services Outside of Russelvite
+4. Taxable Eamings (Line 2 Meus Line 3)
+5. Actual Tax Due in Penod at 2%
+6. Adjustments for Prior Penods
+7. Penalty (5% of tax due per caleedar month or tracton there of or $25. why:
+8. Interest (1% per monite)
+is greater)
+9. Total Due (Inclucing Adustments, Penalty and Interest)
+IF NO WAGES WERE PAID THIS PERIOD, MARK "HONE* AND RETURN THIS FORM WITH EXPLANATION.
+WEARY SEAT
+SIGNED
+OFFICIAL TITLE.
+DATE
+City of Russellville, Kentucky
+ACCOUNT NO
+FOR PERIOD ENDING
+DUE ON /OR BEFORE
+NANE
+ADORESS
+OF
+EMFLOYER
+Mail To CITY OF RUSSELLVILLE
+FINANCE DEPARTMENT
+PO. BOX 434
+RUSSELLVILLE, KY 42276-0434
+RETURN OF PAYROLL TAX WITHHELD
+INDIVIDUAL, SELF EMPLOYED OR EMPLOYER'S WTHHOLDING LICENSE FEE RETURN
+NOTICE: THIS FORM MUST BE RETURNED WHETHER OR NOT YOU HAD EMPLOYEES DURING THIS PERIOD.

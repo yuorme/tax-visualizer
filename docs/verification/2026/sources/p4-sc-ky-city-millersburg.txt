@@ -1,0 +1,139 @@
+Title: p4-sc-ky-city-millersburg
+URL: https://web.sos.ky.gov/occupationaltaxes/118-335.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: a1219813fa315433ebfc568ad61efe9e43a0f226a7d8cde6ba9629878fd82985
+Publication date modified: 2012-12-10
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+
+
+--- PDF page 2 of 2 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+CMPT - Form 01
+City of Millersburg, Kentucky
+Employers Monthly And Quarterly Return Of License Fee Withheld
+*If No Wages Were Paid This Period, Mark None And Return This Form
+1. Total Earnings Paid All Employees
+5. Penalty is 1.5% per month
+plus 12% per annum
+2.
+Earnings for Services
+Outside City of Millersburg
+6. Balance Due (Items 4 & 5)
+3. Earnings Subject to
+license Fee
+I hereby certify that the information, statements, schedules and
+exhibits filed herewith are true and accurate.
+4. Actual Fee Withheld
+@ 1% (.01)
+Signed._
+Date
+Official Title
+Licensee
+Account Number
+For • Quarter • Month Ending • Year
+Mo.
+Day
+Year
+Make Payment to:
+City of Millersburg
+Monthly Return Due By 15th Of Following Month
+Quarterly Return Due On Or Before:
+April 30
+July 31
+October 31
+January 31
+Please correct any error in ownership, name and address
+Return top copy with payment & retain duplicate for your records
+Mail Payment To:
+City of Millersburg
+Treasurer
+P.O. Box 265 2
+Millersburg, KY 40248
+(606) 484-3901
+859
+CMPT - FORM 02
+CITY OF MILLERSBURG ANNUAL LICENSE FEE RETURN
+This return is due on or before April 15, for the Calendar Year or within 105 days of the end of your Fiscal Year.
+Please correct any error in ownership, name or address.
+Name and address of Business or License
+Account No.
+Make payments to:
+City of Millersburg
+Mo.
+Calendar or
+Fiscal Year Ended
+Day
+Year
+Payer's Phone #
+Important
+Employer 1.0. or Social Security Number
+QUESTIONS (ANSWER FULLY)
+1. Nature of Business _
+2. Date Business started in City of Millersburg
+3. If Organization was Discontinued, state when _
+Dissolution • or Sale • If by Sale, Give Name and Address of Successor
+4. Did you have employees in City of Millersburg? • Yes • No
+5. If you answered yes to #4, then you must also file CMPT FORM 01.
+"Employers Monthly and Quarterly Retum of License Fee Withheld".
+6. Basis on which this return is prepared - • Cash • Accrual
+Mail white copy to:
+City of Millersburg
+Treasurer
+P.O. Box 265
+Millersburg, KY 40348
+Phone: (606) 484-3901
+Salaries, wages, and other
+compensation received by
+you from which your employer
+withheld taxes is not to be reported
+on this form. Your employer will
+report these earnings.
+7. Check which:
+• Corporation
+• Partnership
+• Sub-Chapter S
+• Individual Owner • Fiduciary
+• Other (state)
+8. Have State Authorities Changed the Net Income Originally Reported for Any
+Prior Year? • Yes • No
+If Answer is "Yes", Attach Schedule of Changes for Each Year.
+9. Were you engaged in Agriculture Business within the City of Millersburg
+during the taxable period? L Yes • No
+SCHEDULE A
+1. Net Business Income per Kentucky Return ....
+2. For companies or individuals that do business both in and out of
+City of Millersburg, complete Schedule B and enter average percentage.
+3. Net PROFITS subject to License Fee..
+4. Tax due at 1 % (line 3 x .01) ...
+5. 1.5 % Penalty and 12 % per annum interest for late filing -
+6. Total Due ..
+SCHEDULE B
+Business Allocation Percentage - Divide (Col. A) by (Cal. B) to obtain decimal. Carry out at least 6 places.
+ALLOCATION FACTORS
+Column A
+City of Millersburg Factor
+Column B
+TOTAL FACTOR
+Column C
+PERCENTAGE
+1. Total Gross Business Receipts (See Instructions)
+2. Total Wages, Salaries and Other Personal Service Compensation
+Paid to Employees
+3. TOTAL PERCENTS ......
+4. AVERAGE PERCENTAGE (Line 3 divided by number of percents)
+Enter on Line 2 of Schedule A.
+Items subject to License Fee Tax: State and Local Taxes based on income. Net profit or gain received from rent, a lease or a contract for real estate is taxable,
+Items not subject to License Fee Tax: Interest (unless one is engaged in the business of money-lending). Dividends, Royalties on Patents, copyrights (unless the payment
+constitutes a payment or salary). Payments received from social security, pensions.
+I hereby certify that the information, statements, schedules, and exhibits filed herewith are true and correct.
+Signed
+Official Title
+Date

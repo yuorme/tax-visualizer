@@ -1,0 +1,135 @@
+Title: p4-sc-ky-city-burkesville
+URL: https://web.sos.ky.gov/occupationaltaxes/176-565.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 48b232b28b24bf351e5be9e9bcfc1982669b7e009354818c0d1e56f073158433
+Publication date modified: 2015-08-04
+PDF pages: 1-5 of 15
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 15 ---
+
+
+
+--- PDF page 2 of 15 ---
+
+
+
+--- PDF page 3 of 15 ---
+
+
+
+--- PDF page 4 of 15 ---
+
+
+
+--- PDF page 5 of 15 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+Land of the Free
+CITY OF BURKESVILLE
+214 Upper River Street
+P.O. Box 250
+Burkesville, KY 42717
+Phone: (270)864-5391 Fax: (270)864-1795
+Email: cityofburkesville@yahoo.com
+First Reading./ 2//½/14
+Second Reading_ 12/22/14
+CITY ORDINANCE
+NUMBER 2014-5
+AN ORDINANCE AMENDING CITY ORDINANCE NUMBER
+2012-3 ENTITILED OCCUPATIONAL LICENSE TAX (NET PROFITS).
+BE IT ORDINANCED BY THE CITY OF BURKESVILLE
+COMMONWEALTH OF KENTUCKY, THAT;
+follows:
+SECTION 3. Occupational License Tax Payment Required.
+to 67.790 and deems it necessary and desirable that certain changes be made to existing
+ordinances imposing occupational license taxes on persons and businesses entities conducting
+businesses, occupations, and professions with the City of Burkesville, so that the assessment
+Now, therefore, be it ordained by the city council of the City of Burkesville, Kentucky as
+Follows:
+Sections:
+2
+Definitions
+License Application Required
+Occupational License Tax Payment Required
+Apportionment
+Employers to Withhold
+Returns Required
+Extensions
+Federal Audit Provisions
+Administrative Provisions
+Information to Remain Confidential
+Penalties
+Use of Occupational License Tax
+Severability
+Repeal of City Ordinance 1984-4 and 1986-7
+Repeal of City Ordinance 1984-5 and 1986-8
+Effective date of Ordinance
+§1-Definitions
+As used in this ordinance, the following terms and their derivatives shall have the following meanings
+(2) ¿Business means any enterprise, activity, trade, occupation, profession or undertaking of any
+foundations, corporations, or associations organized and operated for the exclusive and sole
+to the benefit of any private shareholder or other person.
+(3) "City" means the city of Burkesville, Kentucky.
+(4) "Compensation" means wages, salaries, commissions, or any form of remuneration paid or
+reported for federal income tax purposes and adjusted as follows:
+402(e), 403(a), 403(b), 408, 414(h), or 457 of the Internal Revenue Code; and
+Sections 125 and 132 of the Internal Revenue Code;
+(5) "Conclusion of the federal audit" means the date that the adjustments made by the Internal
+Revenue Service to net income as reported on the business entity's federal income tax return
+become final and unappeasable;
+documents reflecting the final and unappeasable adjustments made by the Internal Revenue
+Service.
+(7) "Fiscal year" means an accounting period of 12 months ending on the last day of any month
+other than December;
+(8) "Employee" means any person who renders services to another person or any business entity
+whatever nature, as the employee of such person, except, except:
+(a) if the person for whom the individual performs or performed the services does not
+(11) "Net profit" means gross income as defined in Section 61 of the Internal Revenue Code minus
+all the deductions from gross income allowed by Chapter 1 of the Internal Revenue Code, and
+adjusted as follows:
+(a)
+(b)
+(c)
+allowed under Section 172 of the Internal Revenue Code;
+is a pass-through entity for federal tax purposes; and
+(e)
+Kentucky Constitution, or the Constitution and statutory laws of the
+United States;
+corporations, shall mean the officers and directors thereof;
+(13) "Return" or "Report" means any properly completed and, if required, signed form, statement,
+Certification, declaration, or any other document permitted or required to be submitted or
+Required to be submitted or filed with the city;
+(15) "Tax district" means any city of the first to fifth class, country, urban county, charter county,
+taxes;
+(16) "Taxable net profit" in case of a business entity having payroll or sales revenue only within the
+(17) "Taxable net profit" in case of a business entity having payroll or sales revenue both within
+and without a the city means net profit as defined in subsection (11) of this section, and as
+(18) "Taxable year" means the calendar year or fiscal year ending during the calendar year, upon
+the basis of which net income is computed ;
+§ 2-Occupational License Application Required
+(1) Every person and business entity engaged in any business in the city of Burkesville shall be
+required to apply for and obtain a occupational license from the city of Burkesville before
+the commencement of business or in the event of a change of business status. Licensees are
+required to notify the city of any changes in address, the cessation of business, or any other
+inaccurate.
+§ 3-Occupational License Tax Payment Required
+(1) Except as provided in subsection (2) of this section, every person or business entity engaged
+In any business for profit and any person or business entity that makes a filing with the
+Internal Revenue Service or the Kentucky Revenue Cabinet shall be required to file and pay
+within the city. The occupational license tax shall be measured by-one percent (1%) two
+percent (2%) of.
+(a) all wages and compensation paid or payable in the city for work done or services
+employee;
+business entity.
+the end of the year.
+(b) Each person or business entity shall pay a minimum license fee of one hundred
+(4) The occupational license tax imposed in this section shall not apply to the following
+persons or business entities.
+© Any compensation received by precinct workers for election training or work at
+to the city;
+(e) Persons whose sole business activity is the manufacture of and/or sale of alcoholic
+beverages;

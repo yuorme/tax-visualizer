@@ -1,0 +1,258 @@
+Title: City of Brandenburg
+URL: https://web.sos.ky.gov/occupationaltaxes/244-1328.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 06074f86d12a5ed6c52e836b98c44de9be49d817a76123586b127e1c896cbe67
+Publication date modified: 2026-03-09
+PDF pages: all 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+City of Brandenburg
+737 High Street, Post Office Box 305 Brandenburg, KY 40108 Phone (270) 422-4981
+EMPLOYER’S QUARTERLY RETURN OF LICENSE FEE WITHHELD
+NAME: ______________________________ Name of Brandenburg Loc. (if different):________________________
+ADDRESS:____________________________________
+CITY, STATE, ZIP: _______________________________
+FEIN#:________________________________________
+1. Total BRANDENBURG Taxable Employees _______
+2. Total BRANDENBURG Gross Wages paid $__________________
+3. Total *BRANDENBURG Gross Wages excluding any amount over $50,000/employee/quarter and any
+amount under $5000/employee/quarter $__________________
+4. Taxable Earnings X .333% $__________________
+5. Interest $__________________
+6. Penalty $__________________
+7. Total Due Inc. Interest & Penalty $__________________
+I hereby certify that the information and statements contained herein and any schedules or exhibits attached are
+true and correct.
+SIGN: _____________________________ DATE: ________________ TITLE:______________________
+QTR. ENDING: 03-31-_________ DUE BY: 04-30-___________
+PAYABLE TO: CITY OF BRANDENBURG MAIL TO: PO BOX 305, BRANDENBURG, KY 40108
+For any questions please contact: ahaynes@brandenburgcity.com
+*Employees who earn less than $20,000 annually are exempt from the fee.
+You should exclude these wages from reporting.
+*Income for each employee over $200,000.00 annually is also excluded. Once an employee has earned more than
+$200,000.00 in a fiscal year, you should exclude any additional income from this reporting.
+
+--- PDF page 2 of 4 ---
+
+City of Brandenburg
+737 High Street, Post Office Box 305 Brandenburg, KY 40108 Phone (270) 422-4981
+EMPLOYER’S QUARTERLY RETURN OF LICENSE FEE WITHHELD
+NAME: _____________________________ Name of Brandenburg Loc. (if different):_________________________
+ADDRESS:____________________________________
+CITY, STATE, ZIP: _______________________________
+FEIN#________________________________________
+8. Total BRANDENBURG Taxable Employees _______
+9. Total BRANDENBURG Gross Wages paid $__________________
+10. Total BRANDENBURG Gross Wages excluding any amount over $50,000/employee/quarter and any
+amount under $5000/employee/quarter $__________________
+11. Taxable Earnings X .333% $__________________
+12. Interest $__________________
+13. Penalty $__________________
+14. Total Due Inc. Interest & Penalty $__________________
+I hereby certify that the information and statements contained herein and any schedules or exhibits attached are
+true and correct.
+SIGN: _____________________________ DATE: ________________ TITLE:______________________
+QTR. ENDING: 06-30-_________ DUE BY: 07-31-___________
+PAYABLE TO: CITY OF BRANDENBURG MAIL TO: PO BOX 305, BRANDENBURG, KY 40108
+For any questions please contact: ahaynes@brandenburgcity.com
+
+--- PDF page 3 of 4 ---
+
+City of Brandenburg
+737 High Street, Post Office Box 305 Brandenburg, KY 40108 Phone (270) 422-4981
+EMPLOYER’S QUARTERLY RETURN OF LICENSE FEE WITHHELD
+NAME: ______________________________ Name of Brandenburg Loc. (if different): ________________________
+ADDRESS:____________________________________
+CITY, STATE, ZIP: _______________________________
+FEIN #: _______________________________________
+15. Total BRANDENBURG Taxable Employees _______
+16. Total BRANDENBURG Gross Wages paid $__________________
+17. Total BRANDENBURG Gross Wages excluding any amount over $50,000/employee/quarter and any
+amount under $5000/employee/quarter $__________________
+18. Taxable Earnings X .333% $__________________
+19. Interest $__________________
+20. Penalty $__________________
+21. Total Due Inc. Interest & Penalty $__________________
+I hereby certify that the information and statements contained herein and any schedules or exhibits attached are
+true and correct.
+SIGN: _____________________________ DATE: ________________ TITLE:______________________
+QTR. ENDING: 09-30-_________ DUE BY: 10-31-___________
+PAYABLE TO: CITY OF BRANDENBURG MAIL TO: PO BOX 305, BRANDENBURG, KY 40108
+For any questions please contact: ahaynes@brandenburgcity.com
+
+--- PDF page 4 of 4 ---
+
+City of Brandenburg
+737 High Street, Post Office Box 305 Brandenburg, KY 40108 Phone (270)422-4981
+EMPLOYER’S QUARTERLY RETURN OF LICENSE FEE WITHHELD
+NAME: ______________________________ Name of Brandenburg Loc.(if different): ________________________
+ADDRESS:____________________________________
+CITY, STATE, ZIP: _______________________________
+FEIN #:_______________________________________
+22. Total BRANDENBURG Taxable Employees _______
+23. Total BRANDENBURG Gross Wages paid $__________________
+24. Total BRANDENBURG Gross Wages excluding any amount over $50,000/employee/quarter and any
+amount under $5000/employee/quarter $__________________
+25. Taxable Earnings X .333% $__________________
+26. Interest $__________________
+27. Penalty $__________________
+28. Total Due Inc. Interest & Penalty $__________________
+I hereby certify that the information and statements contained herein and any schedules or exhibits attached are
+true and correct.
+SIGN: _____________________________ DATE: ________________ TITLE:______________________
+QTR. ENDING: 12-31-_________ DUE BY: 01-31-___________
+PAYABLE TO: CITY OF BRANDENBURG MAIL TO: PO BOX 305, BRANDENBURG, KY 40108
+For any questions please contact: ahaynes@brandenburgcity.com
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+
+
+City of Brandenburg
+737 High Street, Post Office Box 305   Brandenburg, KY 40108   Phone (270) 422-4981
+
+EMPLOYER’S QUARTERLY RETURN OF LICENSE FEE WITHHELD
+NAME: ______________________________  Name of Brandenburg Loc. (if different):________________________
+
+ADDRESS:____________________________________
+
+CITY, STATE, ZIP: _______________________________
+
+FEIN#:________________________________________
+
+1. Total BRANDENBURG Taxable Employees              _______
+
+2. Total BRANDENBURG Gross Wages paid   $__________________
+3. Total *BRANDENBURG Gross Wages excluding any amount over $50,000/employee/quarter and any
+amount under $5000/employee/quarter  $__________________
+4. Taxable Earnings X .333%                              $__________________
+5. Interest                                                             $__________________
+6. Penalty                                                             $__________________
+7. Total Due Inc. Interest & Penalty                 $__________________
+I hereby certify that the information and statements contained herein and any schedules or exhibits attached are
+true and correct.
+SIGN: _____________________________ DATE: ________________ TITLE:______________________
+QTR. ENDING: 03-31-_________   DUE BY: 04-30-___________
+PAYABLE TO:  CITY OF BRANDENBURG   MAIL TO:  PO BOX 305, BRANDENBURG, KY 40108
+For any questions please contact:  ahaynes@brandenburgcity.com
+*Employees who earn less than $20,000 annually are exempt from the fee.
+ You should exclude these wages from reporting.
+
+*Income for each employee over $200,000.00 annually is also excluded.  Once an employee has earned more than
+$200,000.00 in a fiscal year, you should exclude any additional income from this reporting.
+
+
+
+
+
+
+
+
+
+City of Brandenburg
+737 High Street, Post Office Box 305   Brandenburg, KY 40108   Phone (270) 422-4981
+
+
+EMPLOYER’S QUARTERLY RETURN OF LICENSE FEE WITHHELD
+NAME: _____________________________ Name of Brandenburg Loc. (if different):_________________________
+
+ADDRESS:____________________________________
+
+CITY, STATE, ZIP: _______________________________
+
+FEIN#________________________________________
+
+8. Total BRANDENBURG Taxable Employees              _______
+9. Total BRANDENBURG Gross Wages paid   $__________________
+10. Total BRANDENBURG Gross Wages excluding any amount over $50,000/employee/quarter and any
+amount under $5000/employee/quarter $__________________
+11. Taxable Earnings X .333%                             $__________________
+12. Interest                                                            $__________________
+13. Penalty                                                             $__________________
+14. Total Due Inc. Interest & Penalty                 $__________________
+I hereby certify that the information and statements contained herein and any schedules or exhibits attached are
+true and correct.
+SIGN: _____________________________ DATE: ________________ TITLE:______________________
+QTR. ENDING: 06-30-_________   DUE BY: 07-31-___________
+PAYABLE TO:  CITY OF BRANDENBURG   MAIL TO:  PO BOX 305, BRANDENBURG, KY 40108
+For any questions please contact:  ahaynes@brandenburgcity.com
+
+
+
+
+
+
+
+
+
+
+
+
+City of Brandenburg
+    737 High Street, Post Office Box 305   Brandenburg, KY 40108   Phone (270) 422-4981
+
+
+EMPLOYER’S QUARTERLY RETURN OF LICENSE FEE WITHHELD
+NAME: ______________________________ Name of Brandenburg Loc. (if different): ________________________
+
+ADDRESS:____________________________________
+
+CITY, STATE, ZIP: _______________________________
+
+FEIN #: _______________________________________
+
+15. Total BRANDENBURG Taxable Employees              _______
+16. Total BRANDENBURG Gross Wages paid   $__________________
+17. Total BRANDENBURG Gross Wages excluding any amount over $50,000/employee/quarter and any
+amount under $5000/employee/quarter $__________________
+18. Taxable Earnings X .333%                             $__________________
+19. Interest                                                            $__________________
+20. Penalty                                                            $__________________
+21. Total Due Inc. Interest & Penalty                $__________________
+I hereby certify that the information and statements contained herein and any schedules or exhibits attached are
+true and correct.
+SIGN: _____________________________ DATE: ________________ TITLE:______________________
+QTR. ENDING: 09-30-_________   DUE BY: 10-31-___________
+PAYABLE TO:  CITY OF BRANDENBURG   MAIL TO:  PO BOX 305, BRANDENBURG, KY 40108
+For any questions please contact:  ahaynes@brandenburgcity.com
+
+
+
+
+
+
+
+
+
+
+
+
+
+City of Brandenburg
+737 High Street, Post Office Box 305   Brandenburg, KY 40108   Phone (270)422-4981
+
+EMPLOYER’S QUARTERLY RETURN OF LICENSE FEE WITHHELD
+NAME: ______________________________ Name of Brandenburg Loc.(if different): ________________________
+
+ADDRESS:____________________________________
+
+CITY, STATE, ZIP: _______________________________
+
+FEIN #:_______________________________________
+
+22. Total BRANDENBURG Taxable Employees              _______
+23. Total BRANDENBURG Gross Wages paid   $__________________
+24. Total BRANDENBURG Gross Wages excluding any amount over $50,000/employee/quarter and any
+amount under $5000/employee/quarter $__________________
+25. Taxable Earnings X .333%                             $__________________
+26. Interest                                                            $__________________
+27. Penalty                                                            $__________________
+28. Total Due Inc. Interest & Penalty                $__________________
+I hereby certify that the information and statements contained herein and any schedules or exhibits attached are
+true and correct.
+SIGN: _____________________________ DATE: ________________ TITLE:______________________
+QTR. ENDING: 12-31-_________   DUE BY: 01-31-___________
+PAYABLE TO:  CITY OF BRANDENBURG   MAIL TO:  PO BOX 305, BRANDENBURG, KY 40108
+For any questions please contact:  ahaynes@brandenburgcity.com

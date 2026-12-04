@@ -1,0 +1,221 @@
+Title: p4-sc-ky-city-bellevue
+URL: https://web.sos.ky.gov/occupationaltaxes/12-27.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: d07d973ea2ef338aecc78a795a80f03389b40a06c760b957476213fd99b57a0f
+Publication date modified: 2016-06-01
+PDF pages: 1-5 of 7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 7 ---
+
+
+
+--- PDF page 2 of 7 ---
+
+
+
+--- PDF page 3 of 7 ---
+
+
+
+--- PDF page 4 of 7 ---
+
+
+
+--- PDF page 5 of 7 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+CITY OF BELLEVUE, KENTUCKY
+www.bellevueky.org
+OFFICE OF CLERK-TREASURER
+Phone: 859-431-8888 - Fax: 859-261-8387
+Employer's Quarterly Withholding Return
+Under City of Bellevue Ordinance 2007-12-01
+CHECK QUARTER FILING
+- Mar 31 due Apr 30
+• Jun 30 due Jul 31
+• Sep 30 due Oct 31
+• Dec 31 due Jan 31
+• Check if new address and make corrections
+Business name:
+Address:
+Address:
+City/State/Zip:
+I had no employee earnings this quarter.
+Check box, sign form and return to address below.
+FINAL RETURN (Check ONLY to CLOSE ACCOUNT)
+LAST DATE EMPLOYEES PAID:
+I will have no employees in the future. Check box, sign
+form and retur with any attachments to address below.
+EARNINGS PAID TO
+EMPLOYEES
+EXCLUDED
+EARNINGS
+TRUE, CORRECT AND COMPLETE RETURN.
+SIGNATURE
+DATE
+PHONE NO.
+SUBJECT
+EARNINGS
+WITHHOLDING
+RATE
+2.50%
+TOTAL TAX DUE
+PENALTY
+5% per month or fraction not to exceed 25%
+Minimum penalty $25.00
+INTEREST
+1% per month or portion thereof
+TOTAL AMOUNT DUE
+TAX DUE
+PRINTED NAME/TITLE
+DID YOU REMEMBER?
+ATTACH EMPLOYEE LIST*
+SIGN THE FORM
+ENCLOSE CHECK OR MONEY ORDER MADE
+PAYABLE TO "CITY OF BELLEVUE"
+*ATTACHED EMPLOYEE List: A list of all employees from whom Cities taxes were withheld. INCLUDE EACH EMPLOYEE'S NAME,
+SOCIAL SECURITY NUMBER, TOTAL QUARTERLY GROSS EARNINGS, AND ANY EXCLUDED EMPLOYEE EARNINGS. A
+COMPUTER GENERATED REPORT CONTAINING THIS INFORMATION MAY BE USED.
+MAIL WITH REMITTANCE AND EMPLOYEE LIST TO*: City of Bellevue Lockbox @ City of
+Payocc form - 3
+CITY OF BELLEVUE, KENTUCKY
+www.bellevueky.org
+OFFICE OF CLERK-TREASURER
+Phone: 859 431-8888 • Fax: 859 261-8387
+Employer's Withholding Annual Return
+Under City of Bellevue Ordinance 2007-12-01
+TAX YEAR ENDING:
+Print Date
+FEDERAL TAX ID#
+OR SOCIAL SECURITY No.
+Print
+Business name:
+Address:
+Address:
+City/State/Zip:
+Quarter
+Ending
+March 31
+June 30
+September 30
+December 31
+Earnings
+Reported
+Withholding
+Rate
+2.50%
+2.50%
+2.50%
+2.50%
+TOTALS
+Tax Paid
+Additional Earnings
+not previously
+reported
+AdditonalWithholding
+Tax Due
+Additional
+Amount Paid
+TOTAL
+ADDITIONAL TAX
+PENALTY
+5% per month or fraction not to exceed 25%
+MINIMUM PENALTY $25.00
+INTEREST
+1% per month or portion thereof
+TOTAL AMOUNT DUE
+PLEASE NOTE:
+INCLUDE COPIES OF FEDERAL
+FORMS W-2 AND W-3, TRANSMITTAL
+OF WAGE AND TAX STATEMENTS,
+OR A DETAILED EMPLOYEE LISTING
+WITH EMPLOYEES NAME, SOCIAL
+SECURITY NUMBER, And TOTAL
+EMPLOYEE GROSS EARNINGS.
+knowledge and belief it is true, correct and complete form.
+SIGNATURE
+PRINTED NAME/TITLE
+DATE
+PHONE NO.
+Poplar Street, Bellevue, Kentucky 41073. Thank you
+Pavocc form - 4
+The City of
+BELLEVUE, KENTUCKY
+www.bellevuekv.org
+616 Poplar Street
+Bellevue, Kentucky 41073
+Phone: 859-431-8888
+Fax: 859-261-8387
+WARNING: Statements in this application shall be made under oath, or by affirmation or by any other legally authorized manner of attesting to
+the truth of such statement. Any false statements made herein shall be punishable according to law; and may be cause for denial of the application
+Complete Name of Business_
+Address:
+City, State and Zip + 4:
+Telephone:
+Fax:
+Emergency or Night no.
+E-Mail Address:
+Street address of where business will be conducted:
+Mailing Address for Tax Forms (if different from above):
+City, State and Zip + 4:
+Name:
+Title
+Telephone
+CHECK ONE ONLY AND COMPLETE:
+Sole Proprietor:
+S.S. No.
+Date of Birth
+Month
+Corporation: (Date Organized)
+State
+Accounting Period:
+Calendar Year Fiscal Year Ending
+Process Agent Name
+Address
+City. State. Zip
+Officers' Names
+And Addresses
+Month Day
+/ PARTNERSHIP:
+Partners' Names
+And Addresses
+NON-PROFIT (Attach IRS Determination of Status)
+OTHER:
+Please Describe
+FEDERAL TAX IDENIFICATION NUMBER:
+List All Hazardous Materials, Pets or Guard Animals, Used or Located
+on Property
+Will any part of business activity be performed from your home?
+_ Yes
+No
+Date Business to Begin
+Month
+Day
+Year
+Do you or will you have employees?
+Est. No. of employees
+Yes
+No
+Do you or will you use Independent Contractors?
+(if yes include names & addresses)
+Yes
+_No
+Do you or will you use "Leased" or "Temporary Help" employees?
+Yes
+No _
+Est. No. of employees
+(if yes, include name(s) and addresses) of leasing or temporary
+agency(s).
+Nature of Business (Please describe your business and its operation.
+including where and how sales, services or other activities take place)
+I HEREBY CERTIFY THAT ALL INFORMATION AND STATEMENTS HEREIN ARE TRUE AND CORRECT. (Application and
+payment will be returned if any part incomplete). Occupational License will be issued upon processing of completed application.
+(SIGNATURE)
+(DATE)
+(PRINT NAME)
+(PHONE NO.)
+Payocc form - 1

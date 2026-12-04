@@ -1,0 +1,107 @@
+Title: p4-sc-ky-city-irvington
+URL: https://web.sos.ky.gov/occupationaltaxes/242-1334.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: a43251d43f27bab3491276217d77259d053a20a5b0b307d360964387a17ed2f2
+Publication date modified: 2026-06-09
+PDF pages: all 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 3 ---
+
+
+
+--- PDF page 2 of 3 ---
+
+
+
+--- PDF page 3 of 3 ---
+
+
+
+Visually checked manual transcription, Ordinance2026-01-01 page1: employee occupational tax one-quarter of one percent (0.25%), capped at one-half of one percent (0.50%); business1.50%/3% rates are separate. At ordinary wages use0.25%; 0.50% is a rate ceiling, not an additional tax.
+
+Supplementary Vision OCR of official registered pages; original binary hash retained:
+Page - 1 - of 3
+ORDINANCE 2026-01-01
+(Amendment to Business and Occupational License Tax Ordinance 2025-06)
+OCCUPATIONAL LICENSE TAX FOR THE CITY OF IRVINGTON, KENTUCKY
+of the City of Irvington, Kentucky to support municipal services and infrastructures;
+THE CITY OF IRVINGTON, KENTUCKY.
+NOW, THEREFORE, BE IT ORDAINED BY THE CITY OF IRVINGTON,
+KENTUCKY AS FOLLOWS:
+Purpose:
+This ordinance shall be known as the "Business and Occupational License Tax Ordinance of the
+THREE (3%), and an occupational tax for all persons working inside the City limits of the City of
+expenses.
+SECTION 6: FILING REQUIREMENTS
+the fifteenth (15) day of the fourth (4) month after the close of the fiscal year;
+following month after the close of the quarter. Quarterly Occupational Tax payments
+and returns are due on the fifteenth (15) day of April, July, October, and January. If
+on the next business day.
+thereunder.
+(a)
+Page - 2 - of 3
+SECTION 10: PENALTIES
+as follows:
+BUSINESS TAX PENALTIES AND INTEREST
+2% Discount if paid
+On or before 4/15/20XX
+Actual amount due if paid
+On or before 7/15/20XX
+MINIMUM PENALTY
+$50
+Minimum penalty plus (+) 10%
+After 7/15/20XX but before 10/15/20XX
+calculated from unpaid tax
+Additional 25% penalty, calculated from
+After 10/15/XX but before1/15/20XX
+unpaid tax and penalty above
+Additional 25% penalty, calculated from
+After 1/15/20XX
+unpaid tax and penalties above (+) 5%
+monthly if paid
+10% interest will be applied monthly to
+After 1 year of unpaid taxes
+total balance until paid in full
+Minimum Penalty
+Actual amount due if paid on or by
+Minimum penalty plus (+) 10%
+calculated from unpaid tax
+Additional 25% penalty, calculated from
+unpaid tax and penalty above
+Additional 25% penalty, calculated from
+unpaid tax and penalties above
+10% interest will be applied monthly to
+total balance until paid in full
+$50
+Due Date
+ONE (1) to FIFTEEN (15) days late
+SIXTEEN (16) to THIRTY (30) days
+late
+THIRTY-ONE (31) days or more
+Day FORTY-FIVE (45)
+any part thereof, shall be guilty of a Class A misdemeanor.
+guilty of a Class A misdemeanor.
+imprisoned for not longer than six months, or both.
+Page - 3 - of 3
+one year, or both.
+Kentucky Revised Statute 67.783 states, the tax district [City of Irvington] shall have a lien
+upon all the property of any employer who fails to withhold or pay over to the tax district
+[City of Irvington] sums required to be withheld under KRS 67.780. [also, section five (5) of
+Irvington], the lien shall commence as of the date of the amounts withheld were required to
+be paid to the tax district [City of Irvington]. If the employer fails to withhold, the lien shall
+the delinquent taxpayer employer ample opportunity to pay the delinquent tax owed to the
+THIRTY (30) DAYS, the City Clerk, Mayor, or City Attorney and/or their designee(s) shall
+record the real and personal property lien with the County Clerk's office, and release the lien
+once payment has been received in full.
+Irvington, Kentucky, in accordance with this ordinance.
+SECTION 13: SEVERABILITY
+allowable will remain in effect and in force.
+and publication as provided by law.
+CITY OF IRVINGTON, KENTUCKY
+Наловиса : May)
+Charles Douglas Lucas, Mayor
+ATTEST:
+Fuser
+Sherrie Lawson, City Clerk

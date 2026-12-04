@@ -1,0 +1,95 @@
+Title: Quarterly Payroll Return.xls
+URL: https://web.sos.ky.gov/occupationaltaxes/73-1217.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 7bc6d24d0849d69edeba70ec0a5d75dd106b3bb4fa4c9071754aa6a2d6cb1743
+Publication date modified: 2024-07-17
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+$
+3. LESS: NON-TAXABLE ITMES (COMPENSATION PAID FOR SERVICES OUTSIDE THE CITY OF HARRODSBURG
+5. ACTUAL TAX DUE IN QUARTER AT 1.5%
+6. PENALTY
+7. INTEREST
+8. TOTAL (INCLUDE INTEREST AND PENALTY IF DUE)
+(OFFICIAL TITLE)
+RETURN THIS COPY WITH PAYMENT
+MAKE CHECK OR MONEY ORDER PAYABLE TO: LICENSE FEE ADMINISTRATOR
+I HEREBY CERTIFY THAT THE INFORMATION CONTAINED HEREIN ARE TRUE AND CORRECT
+(SIGNATURE) (DATE)
+IF NO WAGES PAID, MARK A ZERO AND RETURN THIS FORM WITH EXPLANATION WITHIN 30 DAYS OF END
+OF QUARTER OR THE PENALTY WILL APPLY.
+IMPORTANT INFORMATION
+TO INSURE ACCURACY, THIS FORM MUST BE COMPLETED AND RETURNED.
+BEFORE 30 DAYS AFTER CLOSE OF QUARTER
+If you are working in the City of Harrodsburg and have not purchased your Business License or if you owe delinquent payroll taxes,
+please contact this office as soon as possible. You may be issued a citation.
+1. NUMBER OF TAXABLE EMPLOYEES #
+$
+Simple interest of 12.00% per annum on tax due. A fraction of a month is counted as a whole month.
+$
+CITY OF HARRODSBURG
+License Fee Administration
+Employers Quarterly Return of License Fee Withheld
+Account Number: _________
+Account Name and Address:
+$4. TAXABLE EARNINGS (ITEM 2 MINUS ITEM 3)
+$
+$
+Penalty 5.00% per month, not to exceed 25.00% however, not less than $25.00. A fraction of a month is counted as a whole month.
+If penalty is not added on late payments, the payment and form will be returned.
+208 South Main Street
+Harrodsburg, KY 40330
+Phone: (859) 734-2225 Fax: (859) 734-2876
+2. TOTAL SALARIES, WAGES, COMMISSION, AND OTHER COMPENSATION PAID ALL EMPLOYEES
+$
+FOR QUARTER _________ YEAR _________
+DUE ON OR BEFORE 30 DAYS AFTER CLOSE OF QUARTER
+A $25.00 PENALTY WILL APPLY IF THIS FORM IS NOT RECEIVED
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+$
+3. LESS: NON-TAXABLE ITMES (COMPENSATION PAID FOR SERVICES OUTSIDE THE CITY OF HARRODSBURG
+5. ACTUAL TAX DUE IN QUARTER AT 1.5%
+6. PENALTY
+7. INTEREST
+8. TOTAL (INCLUDE INTEREST AND PENALTY IF DUE)
+(OFFICIAL TITLE)
+RETURN THIS COPY WITH PAYMENT
+MAKE CHECK OR MONEY ORDER PAYABLE TO: LICENSE FEE ADMINISTRATOR
+I HEREBY CERTIFY THAT THE INFORMATION CONTAINED HEREIN ARE TRUE AND CORRECT
+(SIGNATURE)
+(DATE)
+IF NO WAGES PAID, MARK A ZERO AND RETURN THIS FORM WITH EXPLANATION WITHIN 30 DAYS OF END
+OF QUARTER OR THE PENALTY WILL APPLY.
+IMPORTANT INFORMATION
+TO INSURE ACCURACY, THIS FORM MUST BE COMPLETED AND RETURNED.
+BEFORE 30 DAYS AFTER CLOSE OF QUARTER
+If you are working in the City of Harrodsburg and have not purchased your Business License or if you owe delinquent payroll taxes,
+please contact this office as soon as possible. You may be issued a citation.
+1. NUMBER OF TAXABLE EMPLOYEES #
+$
+Simple interest of 12.00% per annum on tax due. A fraction of a month is counted as a whole month.
+$
+CITY OF HARRODSBURG
+License Fee Administration
+Employers Quarterly Return of License Fee Withheld
+Account Number: _________
+Account Name and Address:
+$
+4. TAXABLE EARNINGS (ITEM 2 MINUS ITEM 3)
+$
+$
+Penalty 5.00% per month, not to exceed 25.00% however, not less than $25.00. A fraction of a month is counted as a whole month.
+If penalty is not added on late payments, the payment and form will be returned.
+208 South Main Street
+Harrodsburg, KY 40330
+Phone: (859) 734-2225 Fax: (859) 734-2876
+2. TOTAL SALARIES, WAGES, COMMISSION, AND OTHER COMPENSATION PAID ALL EMPLOYEES
+$
+FOR QUARTER  _________  YEAR  _________
+DUE ON OR BEFORE 30 DAYS AFTER CLOSE OF QUARTER
+A $25.00 PENALTY WILL APPLY IF THIS FORM IS NOT RECEIVED

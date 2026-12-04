@@ -1,0 +1,188 @@
+Title: p4-sc-ky-city-mckee
+URL: https://web.sos.ky.gov/occupationaltaxes/112-320.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: ef6832b8e235585ff518ce8935e17f17015e392e746f8a08daa70500254bfd32
+Publication date modified: 2012-12-10
+PDF pages: all 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 3 ---
+
+
+
+--- PDF page 2 of 3 ---
+
+
+
+--- PDF page 3 of 3 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+11/26/2012
+1:07
+20515 P. 012/014
+CITY OF MCKEE TAX ADMINISTRATOR
+RECONCILIATION OF LICENSE FEE WITHHELD
+DURING YEAR ENDED
+TOTA
+• PAYROLL
+SUBJECT PAYROLL
+TOTAL PAYROLI
+1st Quarter ended Mar. 31......
+2nd Quarter ended June 30....
+3rd Quarter ended Sept. 30.....
+4th Quarter ended Dec. 31...
+TOTAL ALL QUARTERS
+$
+Actual withholding payments made quarterly on Occupational Tax Form.
+Difference between lines 5 and 6 (if any, check applicable block below)..
+Number of employees
+X 1%=
+× 1%=
+× 1%=
+X 1%=
+.icensee
+Signature
+Account Number
+Federal ID No
+Phone Number
+Title
+Date
+Any balance due is to be paid and shown on
+Occupational Yax Fom as an adjustment.
+Any overpayment is to be:
+credited to next quarter
+refunded
+PAYS
+To Be Filed With The 4th Quarter's Return By January 31
+"PLEASE MAKE A COPY OF THIS FORM FOR YOUR RECORDS"
+CCOZA
+Received Time Nov. 26. 12:01PM
+..........
+#0515 P. 013/014
+CITY OF MCKEE TAX ADMINISTRATOR
+NET PROFITS LICENSE FEE RETURN
+me and Address of Business
+ACCOUNT NO
+CALENDAR/FISCAL YEAR ENDED
+MONTH
+DAY
+YEAR
+12
+31
+2010
+OFFICE HOURS:
+8:00-4:30
+DUE DATE
+MON - FRI
+04
+15
+2018
+TELEPHONE
+Attach a copy of Federal Tax Retur used as
+(606) 287-8305
+a basis of License Fee (Schedule A-Line 1)
+hone Number
+(606)
+Federal ID No.
+VOICATE ANY NAME OR ADDRESS CHANGE ABOVE
+JESTIONS (ANSWER IN FULL)
+4. Did you have employees in CITY OF MCKEE?
+• NO
+5. Basis upon which tax return is prepared
+Cash • Accrual
+Nature of Business
+Date Business Started in CITY OF MCKEE
+. Business Type: _C-CorpS-Corp Partnership _ Sole-Prop
+•duciary Other (Specity,
+If Business was Discontinued, State When
+7. Has the IRS changed the Net Income as originally reported for any
+prior year?
+• No Yes (Attach Schedule of Changes for each year)
+issolution or Sale If by sale, give Name and Addre:
+s of successor
+SCHEDULE A
+FOR OFFICIAL USE ONLY
+1. NET Business income per Federal Tax Return
+2. ADD Items not Deductible (Line F, Schedule B Below)
+Rec'd
+Ck. No.
+3. TOTAL (Line 1 Plus Line 2)
+4. DEDUCT Items not subject (Line J, Schedule B)
+5. ADJUSTED NET BUSINESS INCOME (Line 3 less Line 4)
+Amount
+6. If Sch. C (line4) is used enter here AVERAGE PERCENTAGE
+Posted
+By
+7. NET PROFITS subject to License Fee (Line 5 x Line 6
+8. Prior year adjustments
+9. ADJUSTED NET PROFITS (Line 7 less Line 8) If less than "O" enter "NONE
+10. License Fee - 1.0000% of line 9
+Make checks payable and mail to:
+CITY OF MCKEE TAX ADMINISTRATOR
+11. Interest - 12.00% per month or protion of month.
+12. Penalty - 5.00 %
+per month or protion of month.
+13. Total (Lines 10+11+12)
+PO BOX 455
+MCKEE KY 40447
+Phone Number (606) 287-8305
+14. Less Credits - () ESTIMATE () OTHER
+15. BALANCE DUE (Line 13 less Line 14) pay this amount
+16. If estimate overpaid Indicate () Refund or () Credit
+SCHEDULE B
+MOSE HENS HE AMÉ INCIDED IN LAUGH ANG I HUGE PER
+ITEMS NOT DEDUCTIBLE - ADO
+State or Local taxes based on income
+B. Capital Gain (50) subject
+C. Net operating Loss Deduction
+D. TOTAL ADDITIONS (enter on line 4)
+E. TOTAL ADDITIONS (enter on line 4)
+F. TOTAL ADDITIONS (enter on line 4)
+ITEMS NOT SUBJECT - DEDUCT
+G. Interest
+H. Royalties on Patents, Copyrights
+I. Dividends
+J. Capital Loss (50% deductible)
+K. Other (attach schedule)
+L. TOTAL DEDUCTIONS (enter on line 6)
+SCHEDULE C
+Dividé (COI B) to (ttam dech
+ALLOCATON FACTORS
+1. Total Gross Business Receipts (see reverse side)
+2. Total Wages, Salaries and Other Personal Service
+3. TOTAL PERCENT on Paid to Employee
+4. AVERAGE PERCENTAGE (Line 3 divided by number of percents)..
+I hereby certify that the information, schedules, statements and exhibits filed herewith are true and correct.
+Signed
+Enter of line 8
+Date
+THIS RETURN ECeIVED TIBEFORE APRIL 15, FOR THE CALENDAR YEAR OR WITHIN 105 DAYS OF THE END OF YOUR FISKERY AR
+Time Nov. 26.
+12:01PM
+Title
+11/26/2012 11:07
+EMPLOYEE/EMPLOYER QUARTERLY RETURN OF LICENSE FEE WITHHELD
+1. Total eamings paid all employees (*)
+2. Less earnings for outside services rendered
+3. Taxable earnings (Line 1 minus Line 2)
+4. Actual lax withheld in quarter at 1%
+5. Penalty (5% of Line 4)
+6. Total (include penalty if due)
+* If no wages were paid this quarter, mark "NONE", sign and return with explanation.
+Remit To: City of McKee
+FOR QUARTER ENDING:
+P.O. Box 455
+Payment due within one month from the above
+Mc Kee KY 40447
+date (If receipt desired, enclose self-addressed,
+stamped envelope.)
+I hereby certfy that the information and statements
+contained herein or attached are correct.
+Date
+#0515 P. 014/014
+Signature
+Title-Owner, Partner, President, Etc.
+Received Time Now. 26. 12:01PM

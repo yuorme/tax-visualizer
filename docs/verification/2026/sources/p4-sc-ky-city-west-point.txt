@@ -1,0 +1,27 @@
+Title: p4-sc-ky-city-west-point
+URL: https://web.sos.ky.gov/occupationaltaxes/185-986.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 5f964dd2f1f967b25a6aacf720bff727891bbfa1f98a29475ba6e1d629df9154
+Publication date modified: 2019-06-20
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+Ordinance Summary 2012-07A
+City of West Point, Kentucky
+BE 11 ORDAINED BY 1HE CIIY OF WES I POINT, KENTUCKY, that the following ordinance is enacted and
+summarized as amended, pertaining to occupationel license fees equal to one percent (1%) of gross carings
+By KRS 83 A 060 (9), interested pasties are directed to the permanent records of City of West Point, Kentucky, for a
+full text of the Amended Ordinance
+There is hereby levied and imposed an annual license fee upon all persons in any manner in or from the City for the
+privilege of engaging in such occupation, trade, profession, or otier activity whether in person, by mail, telephonic or
+electronic communication Such license fee shall be measured and equal to one percent (1%) of the gross salaries,
+wages, commissions, and/or other compensation earned by individuals for the time period of all work that was done or
+services performed or rendered in or for the City of West Point Ihe maximum fee levied will be $500 00 per person
+Iliam C Ash, Mayo
+Attest:
