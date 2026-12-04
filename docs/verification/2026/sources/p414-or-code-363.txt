@@ -1,0 +1,100 @@
+Title: Oregon Publication OR-17, code 363 procedure
+URL: https://www.oregon.gov/dor/forms/FormsPubs/publication-or-17_101-431_2021.pdf
+Fetched: 2026-12-03
+SHA-256 of the original: 9cc2239a68a1d9c30b613db1fd6e631ab604d1930774bdb64740802b1ec43a24
+Publication date modified: 2026-08-13
+PDF pages: 70 of 142
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 70 of 142 ---
+
+150-101-431 (Rev. 04-21-22) 70
+Capital Construction Fund (CCF)
+contributions (ORS 316.048)
+[Subtraction code 339]
+If you subtracted your contributions to your qualify-
+ing CCF account on your federal return, you may also
+subtract that amount on your Oregon return. See IRS
+Publication 595, Capital Construction Fund for Commer-
+cial Fishermen, for more information.
+The subtraction for Oregon is the same as the amount
+you identified as “CCF” and subtracted on your fed-
+eral return.
+Part-year residents and nonresidents. Enter the full
+subtraction amount on the federal line on Schedule
+OR-ASC-NP, section C. The amount allowed on the
+Oregon line is the Oregon percentage of your fishing
+trade or business that qualifies you for a CCF account.
+Example: Greg moved out of Oregon in May and con-
+tinued his fishing business in California. His Oregon
+net fishing income is $10,000 and his California net
+fishing income is $30,000. He put $15,000 into his CCF
+account during the past year. On Schedule OR-ASC-
+NP, Greg will enter $40,000 for his fishing income
+on the federal line and $10,000 on the Oregon line.
+Greg’s CCF subtraction on the federal line is the full
+$15,000. Since 25 percent of his eligible income was
+Oregon source, he is allowed a CCF subtraction of
+$3,750 ($15,000 x 25%) on the Oregon line.
+Charitable contribution
+non-itemized deduction
+[Subtraction code 363] [Modification code 653]
+This federal deduction is for taxpayers who made cash
+charitable contributions of up to $300 ($600 if married
+filing jointly) and are not claiming federal itemized
+deductions for tax year 2021. Note: If you’re itemizing
+deductions for Oregon, you can’t claim this subtrac-
+tion. Simply include this deduction with any other
+charitable contributions you claim on Schedule OR-A.
+Part-year residents and nonresidents. Enter the
+deduction amount as a modification on Schedule OR-
+ASC-NP, Section D.
+Construction worker and logger
+commuting expenses
+(ORS 316.812, 316.824, 316.832)
+[Subtraction code 303]
+If you are a qualified construction worker or logger,
+you may deduct certain commuting expenses from
+your Oregon taxable income. To claim these expenses,
+you must have worked at one or more construction
+projects or logging operation sites more than 50 miles
+from your home.
+A construction project is construction, alteration,
+repair, improvement, moving, or demolition of a
+structure. A logging operation is the commercial
+harvesting of forest products. People in other occupa-
+tions aren’t eligible for this subtraction. Management
+personnel aren’t eligible for this subtraction either.
+Qualifying workers. Loggers must be fallers or buck-
+ers who maintain their own equipment and are paid
+on a per-unit-cut basis. Construction workers must
+be members of a recognized trade, craft, or union.
+Qualifying expenses. You may claim only the actual
+cost of gas, oil, repairs, and maintenance for your
+vehicle for getting to and from work sites that are
+more than 50 miles from your home. You can’t use a
+standard mileage rate to figure expenses.
+If you use your vehicle both for business and personal
+purposes, you must determine your portion of busi-
+ness use. Keep a mileage log book during the year to
+track your business use and record all business trip
+miles. You should also record your starting and ending
+odometer reading for your vehicle each year. You may
+claim only the business portion of your repairs and
+maintenance as commuting expenses. You can’t claim
+depreciation. To claim the actual business expenses for
+your qualified commute miles, you will need to keep
+your vehicle records during the year. Keep receipts for
+all your fuel (such as gas, diesel), oil change, repair, and
+maintenance costs in your permanent tax records.
+Example: Ewan is a construction worker. He uses his
+truck for both personal and business purposes. He
+worked on three construction jobs during the year.
+Two of the jobs were located more than 50 miles away
+from his home. Ewan kept a log book in his truck and
+recorded each trip to and from the construction sites.
+He also kept a record of all his truck expenses—his
+receipts for diesel fuel, oil changes, repairs, and main-
+tenance for the year. These receipts totaled $4,215.
+Subtractions

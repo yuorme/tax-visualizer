@@ -1,0 +1,44 @@
+Title: Eugene employee payroll calculation guide
+URL: https://www.eugene-or.gov/DocumentCenter/View/77194/Guide-to-calculating-Employee-Payroll-Tax
+Fetched: 2026-12-02
+Extraction: official publisher web text after fetch-source HTTP403; no original-response hash asserted.
+
+ (https://www.eugene-or.gov/DocumentCenter/View/77194/Guide-to-calculating-Employee-Payroll-Tax)
+citeturn117view0 [wordlim: 200] Crawled: yesterday; Content type: application/pdf; Number of pages: 1; Source: open({"ref_id":"https://www.eugene-or.gov/DocumentCenter/View/77194/Guide-to-calculating-Employee-Payroll-Tax","lineno":null}); Total lines: 36
+L0@P0: Updated: January 2022 Guide to calculating Employee Payroll Tax
+L1@P0: City of Eugene
+L2@P0: Guide for Calculating the
+L3@P0: Employee Payroll Tax
+L4@P0: Introduction. This guide provides information for calculating the Employee Payroll Tax, which applies to
+L5@P0: pay periods starting on or after January 1, 2021. Please note that the calculation of the Employee Payroll
+L6@P0: Tax is performed on an employing unit’s payroll per pay period for each employee. The calculation is done
+L7@P0: in three (3) parts:
+L8@P0: (1) Determine the Subject Wages. “Subject wages” are those wages subject to Oregon Revised
+L9@P0: Statute (ORS) Chapter 316 withholding, or gross wages after pretax deductions.
+L10@P0: a. Gross wages. To calculate the subject wages for each employee, start with gross wages for the
+L11@P0: pay period for services performed by an employee for an employer located within the Eugene
+L12@P0: city limits. Gross wages includes the cash value of all remuneration paid in any medium other
+L13@P0: than cash. This means that gross wages includes, but is not limited to: salaries, vacation pay,
+L14@P0: PTO, sick pay, overtime, fees, tips, bonuses, or commission on sales.
+L15@P0: b. Subtract pre-tax deductions. Pretax deductions are taken from an employee’s paycheck before
+L16@P0: any taxes are withheld. The most common forms of pretax deduction are health insurance and
+L17@P0: retirement plan contributions.
+L18@P0: (2) Determine the Applicable Tax Rate. Follow these steps to calculate the Employee Payroll Tax for
+L19@P0: each employee. Important – If the employer has multiple business locations, the hours spent at
+L20@P0: business locations outside the City limits are not subject to the tax.
+L21@P0: a. Gross wages. To calculate the tax for each employee, start with gross wages for the pay period
+L22@P0: paid for services performed by an employee for an employer located in the Eugene city limits,
+L23@P0: including the cash value of all remuneration paid in any medium other than cash. This includes,
+L24@P0: but is not limited to salaries, overtime, fees, tips, bonuses, or commission on sales.
+L25@P0: b. Subtract any overtime wages. Overtime wages, both the base and premium portion, are not
+L26@P0: considered when determining the tax rate. Overtime wages should be calculated consistent
+L27@P0: with the Fair Labor Standards Act (FLSA) and applicable Oregon state law. If the employee did
+L28@P0: not have any overtime pay, then use gross wages.
+L29@P0: Get the applicable tax rate using the tax rate charts (available in Document Library). Use the
+L30@P0: total subject wages, omitting overtime wages (ex: Part a – Part b) and apply the amount to the
+L31@P0: tax rate chart that is applicable based on the payroll frequency (i.e. use the Monthly Payroll
+L32@P0: Period tax rate chart for monthly payroll frequency). This is the tax rate for the employee for the
+L33@P0: payroll period.
+L34@P0: (3) Multiply the (1) Subject Wages by the (2) Applicable Tax Rate to calculate the Employee Payroll
+L35@P0: Tax.
+

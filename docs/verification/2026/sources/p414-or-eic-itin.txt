@@ -1,0 +1,192 @@
+Title: Oregon 2025 Schedule OR-EIC-ITIN instructions
+URL: https://www.oregon.gov/dor/forms/FormsPubs/sch-or-eic-itin-instructions-101-500-1_2025.pdf
+Fetched: 2026-12-03
+SHA-256 of the original: 4a33e85cbe01b309740c914255c6eb14acca96a25abb04c758e2db465906d03a
+Publication date modified: 2026-02-19
+PDF pages: 1,9 of 10
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 10 ---
+
+150-101-500-1 (Rev. 09-09-25) 2025 Schedule OR-EIC-ITIN Instructions1
+Schedule OR-EIC-ITIN Instructions
+Oregon earned income credit 2025
+For filers using Individual Taxpayer Identification Numbers
+Purpose of this form yes, STOP. You can’t claim the Oregon EIC. If no, continue
+to Step 2.
+Use Schedule OR-EIC-ITIN if you are claiming the Oregon
+earned income credit (EIC) but you don’t qualify for the
+full federal earned income tax credit (EITC) because you,
+your spouse, or your child(ren) don’t have a Social Security
+number (SSN) that is valid for work and you are using an
+individual taxpayer identification number (ITIN) or an
+SSN issued for a reason other than work. If you can’t claim
+the federal EITC for a different reason, don’t complete this
+schedule; you can’t claim the Oregon EIC.
+What is the Oregon EIC?
+The Oregon EIC is a tax credit for certain people who work.
+The credit may give you a refund even if you don’t owe any
+tax or didn’t have any tax withheld. It is based on the federal
+EITC and is a percentage of the federal credit.
+If you qualify for the full federal EITC, do not complete
+Schedule OR-EIC-ITIN. Follow the return instructions for
+claiming your Oregon credit on your return.
+Eligibility
+Follow these steps before you complete the schedule.
+Step 1: Do you meet the income
+limitations?
+Adjusted gross income (AGI) limit
+The Oregon EIC is limited to filers whose income is under a
+certain limit. Use Table 1 to make sure your AGI on federal
+Form 1040 or 1040-SR isn’t more than the allowable limit.
+If the AGI for your filing status and number of children is
+more than the limit, STOP. You can’t claim the Oregon EIC.
+Table 1. AGI limitation for Oregon EIC
+Number of
+children who lived
+with you in 2025
+Amount on federal Form 1040
+or 1040-SR, line 11a
+Married filing
+jointly All others
+0 $26,135 $19,025
+1 $57,516 $50,396
+2 $64,402 $57,282
+3 or more $68,647 $61,527
+Foreign income exclusion. Are you filing federal Form
+2555 to exclude foreign income on your federal return? If
+Step 2: Is your investment income
+$11,950 or less?
+If you had more than $11,950 of investment income in 2025,
+you can’t claim the credit. Income from most investments
+isn’t earned income. If you or your child have these types
+of income and the total may be more than $11,950, complete
+the Investment income worksheet on page 9 to see if you
+can still claim the Oregon EIC.
+• Interest (both taxable and tax-exempt).
+• Ordinary dividends.
+• Capital gain.
+• Royalty income that isn’t from a trade or business.
+• Rental income from personal property that isn’t used in a
+trade or business.
+• Passive income.
+If you don’t have these types of income, don’t complete the
+worksheet on page 9. Continue to Step 3.
+Step 3: Do you have a qualifying child?
+To qualify for the Oregon EIC, you must have at least one
+qualifying child unless you meet the requirements for a filer
+without a qualifying child. *See definitions below.
+A qualifying child is one who:
+1. Is your son, daughter, stepchild, foster child*, brother,
+sister, stepbrother, stepsister, half-brother, half-sister, or a
+descendant of any of them (for example, your grandchild,
+niece, or nephew), including adopted children;
+2. Lived with you in the United States for more than half of
+2025 (see exception, below);
+3. If married*, isn’t filing a joint return for 2025 (or is filing
+a joint return for 2025 only to claim a refund of withheld
+income tax or estimated tax paid); and
+4. Was either:
+a. Under age 19 at the end of 2025 and younger than you
+(or your spouse, if filing jointly), or
+b. Under age 24 at the end of 2025, a student*, and
+younger than you (or your spouse, if filing jointly), or
+c. Any age and have a permanent and total disability.*
+
+--- PDF page 9 of 10 ---
+
+150-101-500-1 (Rev. 09-09-25) 2025 Schedule OR-EIC-ITIN Instructions9
+Section 4: Oregon credit
+Line 8. Your Oregon EIC percentage depends on the age of
+your youngest qualifying child at the end of the tax year.
+See Table 5. Enter the percentage as a whole number on
+Schedule OR-EIC-ITIN, but use the decimal number when
+you multiply.
+Example 4: Use the same facts from Example 1. Alicia’s
+youngest child was five years old at the end of 2025. Her
+Oregon EIC percentage is 9 percent. She enters “09” on
+Schedule OR-EIC-ITIN, line 8. When she multiplies her
+initial amount of $7,152 by her EIC percentage, she uses the
+decimal number 0.09. The amount she enters on Schedule
+OR-EIC-ITIN, line 9, is $644 ($7,152 x 0.09 = $643.68, which
+she rounds to the nearest $1).
+Table 5. Oregon EIC percentage
+Age of youngest qualifying child
+at end of tax year
+Percentage
+At least 3 years old, or no qualifying children 9 percent (0.09)
+Younger than 3 years old 12 percent (0.12)
+Line 10. If you are filing a part-year or nonresident Oregon
+return, enter your Oregon percentage from Form OR-40-P
+or OR-40-N, line 35. Full-year residents enter 100.0 percent.
+Claim the credit. Enter the amount from Schedule OR-EIC-
+ITIN, line 11 on Schedule OR-ASC, Section F or Schedule
+OR-ASC-NP, Section I. Use credit code 898. Include Schedule
+OR-EIC-ITIN and Schedule OR-ASC or OR-ASC-NP when
+you file your Oregon return.
+Additional worksheets
+Earned income worksheets for certain members of
+the clergy and church employees
+If you were a member of the clergy or a church employee
+during 2025, a portion of the income you reported on fed-
+eral Form 1040 or 1040-SR, line 1z, may have been reported
+on federal Schedule SE. The amount entered on Schedule
+SE must be subtracted from the amount you enter as wage
+income on line 1 of the Earned income worksheet, but only
+under certain circumstances.
+Clergy worksheet. Use this worksheet only if you filed
+federal Schedule SE and were a minister, a member of a
+religious order that has not taken a vow of poverty, or a
+Christian Science practitioner.
+1. Enter the amount from Form 1040 or
+1040-SR, line 1z. 1.__________
+2. Enter the amount from Schedule SE,
+line 2. 2.__________
+3. Line 1 minus line 2. Enter this amount
+on the Earned income worksheet, line 1. 3.__________
+Church employee worksheet. Complete this worksheet if
+you reported any amount from Form 1040 or 1040-SR, line
+1, on federal Schedule SE, line 5a and you were an employee
+(other than a minister or member of a religious order) of a
+church or qualified church-controlled organization that is
+exempt from employer Social Security and Medicare taxes.
+1. Enter the amount from Form 1040 or
+1040-SR, line 1z. 1.__________
+2. Enter the amount from Schedule SE,
+line 5a. 2.__________
+3. Line 1 minus line 2. Enter this amount on
+the Earned income worksheet, line 1. 3.__________
+Investment income worksheet
+Complete this worksheet only if you have one or more
+types of investment income listed on page 1. You may need
+the following federal forms and schedules to complete this
+worksheet:
+• Form 1040 (or 1040-SR).
+• Schedule 1 (Form 1040).
+• Schedule E (Form 1040).
+• Form 4797.
+• Form 8814.
+Enter the amounts, if any, from the indicated federal form
+or schedule.
+1. Interest (Form 1040, line 2a plus line 2b). 1.__________
+2. Your child’s tax-exempt interest
+(Form 8814, line 1b). 2.__________
+3. Your child’s interest and dividends
+reported on your return (Form 8814,
+line 12). 3.__________
+4. Ordinary dividends (Form 1040, line 3b) 4. __________
+5. Capital gain (Form 1040, line 7a). If a loss,
+enter 0. 5. __________
+6. Gain from sale of business property: If
+Form 4797, line 8 is zero, enter the amount
+from Form 4797, line 7; otherwise, enter
+the amount from Form 4797, line 9. If less
+than zero, enter 0. 6. __________
+7. Line 5 minus line 6. 7. __________
+8. Royalties (Schedule E, line 23b). 8. __________
+9. Rental income from personal property
+(Schedule 1, line 8l). 9. __________
+10. Line 8 plus line 9. 10. _________
+11. Expenses related to royalties (Schedule
+E, line 20). 11. _________

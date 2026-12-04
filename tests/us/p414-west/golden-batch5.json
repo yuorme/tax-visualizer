@@ -1,0 +1,110 @@
+{
+  "OR": {
+    "ny-owner": {
+      "elections": { "federal": "itemized-income-tax", "state": "itemized" },
+      "payment": 7039.580645200541,
+      "federalTaxable": 71763.79485414908,
+      "stateTaxable": 70024,
+      "federalTaxSubtraction": 8750,
+      "score": 16077.580645200542,
+      "netYearlyTax": 27841.892400928285,
+      "lines": {
+        "sales": 0,
+        "county-income": 0,
+        "city-income": 28.580645200541184,
+        "property": 3196.6245006503786,
+        "federal-gasoline": 62.58115373373605,
+        "state-gasoline": 136.38610134363128,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "or-paid-family-medical-leave": 600,
+        "or-statewide-transit": 100,
+        "or-workers-benefit-fund": 18.72,
+        "federal-income": 10503,
+        "state-income": 5546
+      }
+    },
+    "tx-renting-family": {
+      "elections": { "federal": "standard", "state": "standard" },
+      "payment": 6405.429575256003,
+      "federalTaxable": 62800,
+      "stateTaxable": 84337,
+      "federalTaxSubtraction": 4843,
+      "score": 10824.429575256003,
+      "netYearlyTax": 19206.869575256,
+      "lines": {
+        "sales": 0,
+        "county-income": 0,
+        "city-income": 29.429575256002803,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "or-paid-family-medical-leave": 600,
+        "or-statewide-transit": 95,
+        "or-workers-benefit-fund": 37.44,
+        "federal-income": 4843,
+        "state-income": 5952
+      }
+    }
+  },
+  "creditBoundaries": [
+    { "wages": 27274, "kids": 1050, "eic": 753, "stateIncome": -1326, "yearly": -5156.901 },
+    { "wages": 27275, "kids": 1040, "eic": 753, "stateIncome": -1316, "yearly": -5146.8175 },
+    { "wages": 32224, "kids": 11, "eic": 724, "stateIncome": 148, "yearly": -3099.576 },
+    { "wages": 32225, "kids": 0, "eic": 724, "stateIncome": 159, "yearly": -3088.4925 }
+  ],
+  "charityElection": [
+    {
+      "interest": 3966,
+      "election": "standard",
+      "subtractions": 2000,
+      "stateTaxable": 21455,
+      "kids": 1040,
+      "yearly": -4979.8175
+    },
+    {
+      "interest": 5000,
+      "election": "itemized",
+      "subtractions": 0,
+      "stateTaxable": 22421,
+      "kids": 620,
+      "yearly": -4494.8175
+    },
+    {
+      "interest": 5966,
+      "election": "itemized",
+      "subtractions": 0,
+      "stateTaxable": 21455,
+      "kids": 620,
+      "yearly": -4559.8175
+    },
+    {
+      "interest": 5967,
+      "election": "itemized",
+      "subtractions": 0,
+      "stateTaxable": 21454,
+      "kids": 620,
+      "yearly": -4559.8175
+    }
+  ],
+  "portland": {
+    "countyTax": 845,
+    "cityTax": 50,
+    "deduction": 40895,
+    "stateTaxable": 160000,
+    "stateIncome": 14084,
+    "paidLeave": 1107,
+    "transit": 200.895,
+    "payment": 16286.895,
+    "federalTaxable": 144608.105,
+    "federalIncome": 27303.9452,
+    "yearly": 62969.5927
+  },
+  "ageThree": { "eic": 620, "kids": 1050, "yearly": -6108.28 },
+  "itinNewborn": { "eic": 753, "kids": 1050, "yearly": -634.28 },
+  "custodialRelease": { "exemption": 526, "eic": 620, "kids": 1050, "yearly": -4159.28 }
+}

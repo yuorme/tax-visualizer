@@ -1,0 +1,225 @@
+Title: Oregon 2025 Schedule OR-A, taxes and interest
+URL: https://www.oregon.gov/dor/forms/FormsPubs/schedule-or-a-inst_101-007-1_2025.pdf
+Fetched: 2026-12-03
+SHA-256 of the original: c4958f22af09353c4714ae16f8b40e3f84f8414328ecdd8e4c67fe9489503ad4
+Publication date modified: 2026-02-19
+PDF pages: 2-3 of 5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 5 ---
+
+2150-101-007-1 (Rev. 10-07-25) 2025 Schedule OR-A Instructions
+Don’t include:
+• Payments that your insurance company paid directly to
+the provider.
+• Amounts that were paid through an employer-sponsored
+(cafeteria) plan, unless those amounts were included in
+box 1 of Form W-2.
+• Expenses that you’re using for the WFHDC credit unless
+you also report any required add back.
+Line 2. AGI. Enter the amount from Form OR-40, line 7, or
+Form OR-40-N or OR-40-P, line 29F.
+Line 3. AGI threshold. Multiply line 2 by 7.5% (0.075).
+Line 4. Medical and dental expense deduction. Subtract
+line 3 from line 1. If line 3 is more than line 1, enter 0.
+Coordination with the special Oregon
+medical subtraction
+If you or your spouse turned age 66 by the end of the tax
+year, and your federal AGI wasn’t more than $200,000
+($100,000 if your filing status is single or married filing
+separately), you may qualify for the special Oregon medi-
+cal subtraction. You’ll need the information from Sched-
+ule OR-A, lines 1 and 3, when you figure your subtraction
+amount. See “Special Oregon medical subtraction” in Pub-
+lication OR-17 for more information.
+Taxes you paid
+In general
+You may deduct certain state or local income taxes or foreign
+income taxes you paid during the tax year, such as income
+taxes paid to a state other than Oregon, mandatory contri-
+butions to certain employment-related programs in other
+states, and taxes on real or personal property located in the
+United States that are based on the property’s value (known
+as ad valorem tax). Income-based taxes paid to a local gov-
+ernment within Oregon, such as Portland’s Arts Tax, may
+be deducted because they’re not paid to the State of Oregon.
+Limitation on income and property tax
+The total amount of income and property taxes you can
+deduct can’t be more than $40,000 ($20,000 if married fil-
+ing separately). The same limit that applies to your federal
+deduction also applies to your Oregon deduction.
+Examples of taxes you can’t deduct
+• Oregon income tax.
+• Contributions to, or benefits from, Paid Leave Oregon.
+• Charitable contributions claimed as payments of Oregon
+income tax.
+• Income taxes paid to another state on which you’re bas-
+ing an Oregon credit.
+• Oregon statewide transit tax.
+• Federal income tax.
+• Sales tax.
+• Tax on real property paid to a foreign country.
+• Social Security, Medicare, unemployment, or railroad
+retirement tax.
+• Gift tax.
+• Estate tax, other than federal estate tax on income in
+respect of a decedent (see below).
+• Customs duties.
+• Gasoline tax.
+• License fees.
+• Assessments for property improvements.
+• Taxes you paid for someone else.
+Paid Leave Oregon contributions and benefits. Contribu-
+tions to Paid Leave Oregon are considered to be a state
+income tax. You can’t deduct contributions you made
+through payroll deductions as an employee or payments
+you made if you’re self-employed. If you received benefits
+from Paid Leave Oregon, you can’t include any portion in
+your itemized deductions.
+Charitable contributions claimed as Oregon tax payments.
+You can’t deduct a charitable contribution for which you
+received an Oregon tax credit as a payment of Oregon
+income tax. See Gifts to charity below and the “Credits”
+section of Publication OR-17 for more information.
+Federal income tax. You can’t claim an itemized deduction
+for federal income tax paid during the tax year. However,
+see “Federal income tax liability” in Publication OR-17 for
+more information.
+Income taxes paid to another state on mutually-taxed
+income. If you’re claiming a credit on your Oregon return
+for income taxes paid to another state, you must reduce
+your deduction by the amount of tax paid to the other state.
+Credit and deduction—same year. If you claimed a credit
+on an Oregon return for taxes you paid during this tax year,
+you must reduce your deduction by the amount of the other
+state’s tax liability or the amount you’re deducting, which-
+ever is less.
+Example 1: Inga, an Oregon resident, paid $11,000 in
+income tax to Maine and $12,000 in income tax to Arizona
+this year. She’s claiming a credit for the taxes paid to Maine
+on this year’s Oregon return. She had $13,000 in Maine
+tax and $15,000 in Arizona tax withheld from her income
+during the year, for total income taxes paid to a state other
+than Oregon of $28,000 ($13,000 + $15,000). On Inga’s Maine
+return, her net tax liability is $12,000. She reduces her
+Oregon deduction for taxes paid to Maine by $12,000. She’ll
+report $16,000 ($28,000 – $12,000) on Schedule OR-A, line 5.
+Credit and deduction—different years. You must reduce
+this year’s deduction for taxes you paid to another state if:
+• You claimed a credit for taxes paid to the other state on
+an Oregon return for a prior year,
+• The credit was based on tax you owed the other state for
+the year you claimed the credit, and
+• This year, you paid the tax that you owed the other state
+for the prior year.
+Reduce your deduction by the smaller of:
+• The other state’s tax for the year you claimed the credit, or
+
+--- PDF page 3 of 5 ---
+
+3150-101-007-1 (Rev. 10-07-25) 2025 Schedule OR-A Instructions
+• The amount of the other state’s tax for that year which
+you paid this year.
+The total amount of your reduction will equal the total
+amount of tax on which your credit was based.
+Example 2: Peggy is an Oregon resident. She owes $3,000 to
+Iowa for 2025 tax on income that is also taxed by Oregon.
+She’s claiming a credit on her Oregon return that is based on
+her $3,000 Iowa tax liability. Peggy had $1,250 in tax with-
+held from her Iowa income in 2025. She’s paying the remain-
+ing $1,750 in April 2026 when she files her 2025 returns.
+Peggy’s deduction for tax paid to Iowa for 2025 is the $1,250
+in withholding, and if she itemizes for 2026, her deduction
+will be the remaining $1,750. For 2025, her Oregon itemized
+deduction for taxes paid to Iowa is reduced by $1,250, the
+tax she’s deducting on which her credit is based. If she item-
+izes for 2026, she’ll reduce her deduction for taxes paid to
+Iowa by $1,750, the remaining portion of the tax on which
+her 2025 credit is based.
+Note: Similar rules apply if you’re claiming a credit for
+taxes imposed by another jurisdiction on mutually-taxed
+gain from the sale of your personal residence.
+See “Income taxes paid to another state on mutually-taxed
+income” and “Taxes imposed by other jurisdiction on
+mutually-taxed gain from sale of residence” in Publication
+OR-17 for details about these credits.
+Sales tax. Oregon doesn’t allow a deduction for sales tax
+paid. Important: If you made the election on your federal
+Schedule A to deduct sales tax paid instead of income tax
+paid, you can’t deduct income tax paid on your Schedule
+OR-A. (ORS 316.821)
+Lines 5 through 11
+Line 5. State and local income taxes. Enter the total of the
+state and local income taxes you paid to a local govern-
+ment or to a state other than Oregon, reduced as explained
+above for any credits you’re claiming for income taxes paid
+to another state.
+Note: If you deducted sales tax paid instead of income
+tax paid on your federal Schedule A, you must enter 0 on
+line 5.
+Line 6. Real estate taxes. Enter the state or local taxes you
+paid on real estate you own that wasn’t used for business,
+but only if the taxes are assessed uniformly at a like rate
+on all real property throughout the community, and the
+proceeds are used for general community or governmental
+purposes. See IRS Publication 530, Tax Information for Home-
+owners, for more information.
+Don’t include the following:
+• Taxes on real property located outside the United States
+or its possessions.
+• Itemized charges for services to specific property or per-
+sons (for example, a flat fee charged by the county for
+mowing a lawn that has grown beyond the permitted
+height).
+• Charges for improvements that tend to increase the
+value of your property, such as sidewalk assessments.
+Line 7. Personal property taxes. Enter the state or local per-
+sonal property taxes you paid that were:
+• Based only on the property’s value (ad valorem) and
+• Imposed on a yearly basis.
+Line 8. Reserved.
+Line 9. Total income and property taxes. Enter the total of
+lines 5, 6, and 7. Don’t enter more than $40,000 ($20,000 if
+married filing separately).
+Line 10. Other taxes. List the type and amount of other
+deductible taxes that aren’t already included on lines 5, 6,
+or 7.
+Interest you paid
+You may deduct the following interest on Schedule OR-A:
+• Home mortgage interest. Interest paid on a home
+mortgage that is secured by your main home or sec-
+ond home, including first and second mortgages and
+refinanced mortgages, including mortgage points.
+Don’t include interest paid on home equity loans. See
+IRS Publication 936, Home Mortgage Interest Deduc-
+tion, for debt and income limits and other information.
+Note: If you had to reduce your deduction on your fed-
+eral return because you claimed the mortgage inter-
+est credit, you may subtract the reduction amount on
+Schedule OR-ASC or OR-ASC-NP. See “Federal tax
+credits” in Publication OR-17 for more information.
+• Mortgage insurance premiums. Mortgage insurance
+premiums are not deductible for tax year 2025.
+• Investment interest. This is interest paid on money
+you borrowed to buy property held for investment.
+Your investment interest deduction is generally limited
+to the income, after other expenses, from the invest-
+ments. Investment interest expense that exceeds the
+investment income may be carried forward to next year.
+Note: If the interest is allocable to income that is exempt
+from Oregon tax, you may have to modify the income
+on Schedule OR-ASC or OR-ASC-NP. Unless an excep-
+tion applies, if you are deducting investment interest,
+you must complete federal Form 4952, Investment Interest
+Expense Deduction. Keep a copy of this form with your
+tax records; don’t include it with your Oregon return. For
+more information, limitations, and additional require-
+ments, see IRS Publication 550, Investment Income and
+Expenses, and the instructions for Form 4952. For more
+information about income with related interest expense,
+see Publication OR-17.
+Lines 12 through 17
+Line 12. Mortgage interest and points reported on Form
+1098. Enter the home mortgage interest and points reported
+to you on federal Form 1098, Mortgage Interest Statement.
