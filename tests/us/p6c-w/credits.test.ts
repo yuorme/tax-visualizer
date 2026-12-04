@@ -481,17 +481,58 @@ test("Montana elderly renter with zero rent needs no month count", () => {
   assert.equal(complete(calculate(value)).returnLines["credit:mt-elderly-homeowner-renter-credit:applied"], 0);
 });
 
-test("King uses the federal AGI line and rounds joint payroll after adding both workers", () => {
-  const fixture = cases.find(c => c.id === "WA-county-payroll-50-cents");
+test("King uses federal AGI after both workers' payroll reductions", () => {
+  const fixture = cases.find(c => c.id === "WA-county-payroll-over-limit");
   assert.ok(fixture);
   const joint: WestFixture = {
     ...fixture,
     status: "married-filing-jointly",
-    wages: [42030.29, 42000.25],
-    traditionalDeferrals: [20.02, 0],
-    healthPremiums: [10.02, 0],
+    wages: [42031, 42000],
+    traditionalDeferrals: [20, 0],
+    healthPremiums: [10, 0],
   };
   assert.equal(complete(calculate(input(joint))).refundableCredits[0].amount, 0);
   const differentAgi = input({ ...joint, agiFromPayroll: false, income: 84000 });
   assert.equal(complete(calculate(differentAgi)).refundableCredits[0].amount, 100);
 });
+
+// Pinned 2025 ACS aggregate taxes / aggregate owner value (West collector bcc261f7).
+const utOwnerRate = 2477550600 / 533131889400;
+const utScheduleABill = 645665 * utOwnerRate;
+const utIncomeTaxPaid = 29996 * 0.01;
+const utSalt = utScheduleABill + utIncomeTaxPaid;
+const utSalesElectionBill = 645661 * utOwnerRate;
+for (const [id, household] of [
+  ["NM-county-line-18a-cents", { homeValue: 55900, ownerTax: 55900 * (1231812600 / 205853532800) }],
+  [
+    "UT-tc40-schedule-a-lines",
+    {
+      wages: [29996],
+      healthPremiums: [1996],
+      agiFromPayroll: true,
+      homeValue: 645665,
+      ownerTax: utScheduleABill,
+      allowedSalt: utSalt,
+      federalDeduction: 17008 + utSalt,
+    },
+  ],
+  [
+    "UT-tc40-line10-cents",
+    {
+      homeValue: 645661,
+      ownerTax: utSalesElectionBill,
+      allowedSalt: utSalesElectionBill,
+      federalDeduction: 17008 + utSalesElectionBill,
+    },
+  ],
+] satisfies [string, Partial<WestFixture>][]) {
+  test(`whole-dollar home and payments: ${id}`, () => {
+    const fixture = cases.find(c => c.id === id);
+    assert.ok(fixture);
+    const result = complete(calculate(input({ ...fixture, ...household })));
+    near(result.netIncomeTax, fixture.net);
+    for (const [program, expected] of Object.entries(fixture.expected)) {
+      near(result.returnLines[`credit:${program}:applied`], expected, program);
+    }
+  });
+}

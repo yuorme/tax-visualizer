@@ -472,8 +472,9 @@ taxable compensation and retains traditional deferrals. Its credit percentage ca
 The five `p6c-ne/payroll-eitc-golden.json` cases also assert federal AGI, federal earned income and the state
 earned-income handoff. A fractional expected W-2 total requires a fractional wage or accepted reduction.
 The two new last-dollar cases retain the ME and NJ credit expectations and check the independently calculated
-whole-dollar payroll lines. At age 18, the federal credit is zero. In the last eligible rows, Maine pays 50%
-of $2 = $1, and NJ pays 40% of $664 = $265.60 → $266. Eligibility ends at $19,540 single and $26,820 joint.
+whole-dollar payroll lines. At age 18, the federal credit is zero. Maine's last single IRS reference credit is
+$2 × 50% = $1. Its last joint reference credit is $1 × 50% = $0.50 → $1. NJ pays 40% of $664 = $265.60 → $266.
+Eligibility ends at $19,540 single and $26,820 joint.
 [IRS rows and payroll derivation](p6c-ne.md#round-five-verification-against-9b7f62f4).
 
 | Original ID | Original gross wages and premium | Disposition and whole-dollar control |
@@ -512,6 +513,165 @@ The direct PA payroll-cent test in `p6c-ne/credits.test.ts` accompanies the Sche
 Then come `p6c-sa` (14), `p6c-sc` (6), `p6c-w` (12), `p6d` (5) and `p7` (3), making 49 named cases.
 P8a then covers CA spending, Alaska spending, CA subtracted income, component cases, direct wage cutoffs,
 Alaska rounded gross, and weighted IRS accepted deductions. [Files, IDs and group names][inventory].
+
+## Part 5 — credit worksheets, federal subtractions and New York payroll
+
+The last 49 named cases through P7 cover 18 removals, 26 conversions and five retained fixtures. Comparing each
+surviving expected block with `0bdf0653` gives zero differences. Seven additional goldens exercise results from
+whole-dollar inputs. Across the six directories, 36 numeric expectations were removed and 16 added.
+
+### Northeast credits
+
+In these wage-only returns, gross wages, accepted Section 125 premiums and accepted traditional deferrals are
+integers. Each acceptance takes the lesser of integer amounts, including remaining pay and the annual payroll
+limits. Sums across spouses stay integral. PA includes traditional deferrals in compensation and adds Section 125
+premiums back on Schedule SP. On a split return each spouse's column is rounded before addition. With integer
+wages and premiums, summing the columns gives the same eligibility income as the joint column. The award is
+still calculated and rounded on each return's tax. The EITC extensions use earned income and AGI before itemized
+deductions. Property bills, SALT shares and percentage floors cannot feed cents back into either wage line.
+[Payroll calculation][payroll] · [Northeast forms and IRS table rows](p6c-ne.md).
+
+| File in `tests/us/p6c-ne` | Original ID | Original cent input | Disposition and surviving control |
+| --- | --- | --- | --- |
+| `round2-golden.json` | `pa-sp-lines-1-and-10-round-separately` | $6,500.49 gross less $1,000.50 = $5,499.99 | Converted to `pa-sp-premium-crosses-first-band`. $6,501 less $1,001 gives $5,500 compensation. Adding back $1,001 takes eligibility to $6,501, paying 90% of $169 → $152. |
+| `round2-golden.json` | `pa-sp-joint-eligibility-columns` | $6,500.49 per spouse | Converted in place. $6,500 + $6,501 selects the first partial joint band and pays $90. |
+| `round2-golden.json` | `pa-sp-split-eligibility-columns` | $6,500.49 per spouse | Converted in place. Two $6,500 columns total $13,000, paying $100 on the second spouse's return. `pa-sp-line-16-exact-half` keeps the split-return award tie ($460.50 → $461). |
+| `credits.test.ts` | `PA Schedule SP retains exact payroll cents until each entry is rounded` | $6,500.57 less $2,405.07 = $4,095.50 | Removed this companion assertion. `pa-sp-premium-crosses-first-band` still requires the separate compensation and premium entries to select 90%. |
+| `round3-golden.json` | `nj-age-only-below-first-eic-row` | $0.75 wages | Removed. `r1-nj-age18-no-earnings` and `nj-age-only-first-eligible-dollar` check $0 and $1. |
+| `round3-golden.json` | `nj-age-only-within-final-eic-row` | $19,539.75 wages | Removed. `payroll-eitc-golden.json` checks $19,539 / $19,540 in `single-last-dollar` / `single-cutoff`, paying $266 / $0. |
+| `round3-golden.json` | `me-age-extension-below-first-eic-row` | $0.75 wages | Converted in place to $0. The age extension still pays $0 before the first eligible dollar. |
+| `round3-golden.json` | `me-itin-extension-within-first-eic-row` | $49.75 wages | Converted in place to $49, the last integer in the first IRS band. The ITIN extension pays 50% of $2 = $1. |
+| `round3-golden.json` | `me-age-extension-within-final-eic-row` | $19,539.75 wages | Removed. `single-last-dollar` / `single-cutoff` in the payroll golden pay $1 / $0 on the Maine age extension. |
+| `round4-golden.json` | `nj-age-only-joint-last-cent-before-childless-income-limit` | $26,819.99 wages | Removed. `joint-last-dollar` / `joint-cutoff` in the payroll golden pay $266 / $0 on $26,819 / $26,820. |
+
+### South Atlantic credits
+
+GA low-income and MD child credit bands use federal wage AGI. MD housing uses the sum of gross wages before
+reductions. Its owner credit requires an entered bill, since the default home-value estimate already includes
+relief. It multiplies the bill by the eligible assessment share, up to $300,000 divided by home value. Rent
+is monthly rent times qualifying months. The credit uses 15% of that product. Both credits subtract the exact
+income-based contribution, compare the result to $1, then round the payable excess. In the renter bands below,
+whole-dollar rents and wages yield excesses in multiples of $0.005. [Housing worksheets](p6c-sa.md) ·
+[Assessment, contribution and minimum calculations][md].
+
+| File in `tests/us/p6c-sa` | Original ID | Original cent input | Disposition and surviving control |
+| --- | --- | --- | --- |
+| `golden.json` | `ga-rounded-band` | $5,999.50 wages | Removed. `ga-band-5999` and `ga-band-6000` retain both AGI bands. |
+| `golden.json` | `md-child-15000.49`, `md-child-15000.5` | $15,000.49 / $15,000.50 wages | Removed. `md-child-15000` and `md-child-15001` pay $1,000 / $900 at the start of the phaseout. |
+| `round1-golden.json` | `md-owner-minimum-exact` | $421.45 bill on $16,005 income | Converted in place. The entire $421 bill qualifies at $16,000 income. $421 − $420 = $1. |
+| `round2-golden.json` | `md-owner-prorated-subminimum` | $841.99 bill at ½ share | Converted in place. $332 × ½ − ($160 + $77 × 6.5%) = $0.995 at $12,077 income. The exact excess still falls below $1. |
+| `round2-golden.json` | `md-renter-fractional-rent` | $1,776.72 annual rent, $0.958 excess | Converted to `md-renter-fractional-deemed-tax`. $148 × 12 × 15% − $265.44 on $11,008 income = $0.96, paying $0. |
+| `round2-golden.json` | `md-renter-just-below-minimum` | $1,776.99 annual rent, $0.9985 excess | Converted in place. $153 × 12 × 15% − $274.405 on $11,171 income = $0.995, paying $0. |
+| `round2-golden.json` | `md-renter-just-above-minimum` | $1,777.01 annual rent, $1.0015 excess | Converted in place. $156 × 12 × 15% − $279.795 on $11,269 income = $1.005, paying $1. |
+| `round3-golden.json` | `md-owner-three-sevenths-minimum` | $68.60 bill | Converted in place. $14 × 3/7 − $5 on $8,125 income = $1 exactly. |
+| `round3-golden.json` | `md-owner-three-sevenths-fractional-wages` | $4,300.11 + $4,409.90 wages, $68.60 bill | Converted to `md-owner-three-sevenths-joint-subminimum`. Gross wages of $6,205 + $6,206 give $12,411. $438 × 3/7 − ($160 + $411 × 6.5%) = $1,399/1,400, paying $0. |
+| `round3-golden.json` | `md-owner-three-sevenths-half-dollar` | $8,708.75 wages, $69.65 bill | Converted in place. $392 × 3/7 − $166.50 on $12,100 income = $1.50 → $2. All three rows use the $300,000 / $700,000 assessment share. |
+| `round3-golden.json` | `md-owner-one-cent-over-income-cap` | $60,000.01 wages | Removed. `md-owner-income-cap` and `md-owner-over-cap` bracket the inclusive $60,000 ceiling with $60,000 / $60,001. |
+| `round3-golden.json` | `md-renter-fractional-wages-below-minimum` | $11,010.49 wages, $1,777.01 annual rent | Converted to `md-renter-next-wage-below-minimum`. At $11,270 wages the same $156 × 12 rent as the just-above case leaves $280.80 − $279.85 = $0.95. |
+| `round3-golden.json` | `md-renter-just-under-chart-two-limit` | $21,149.99 wages | Removed. `md-renter-under-income-cap` pays $977 with $21,149 wages, a child and $1,000 monthly rent. `md-renter-at-income-cap` rejects $21,150. |
+
+Three new controls in `round3-golden.json` catch early rounding or loss of precision at an exact minimum or tie.
+On a $625,000 home, a $4 bill × 48% − $0.92 on $8,023 income gives exactly $1. Monthly rents of $116 and $101
+over 12 months give $208.80 − $207.80 = $1 on $9,960 and $181.80 − $180.30 = $1.50 → $2 on $9,460.
+
+### South Central credits
+
+KY compares the greater of federal and state AGI to rounded multiples of the family poverty threshold.
+The whole-dollar wage AGIs precede the spouse allocation of deductions. OK compares federal wage AGI to the
+child-credit limit before applying the state AGI share. Its sales-relief income adds gross wages less accepted
+traditional deferrals (including Section 125 wages) to the rounded federal EITC and the applied state EITC.
+The two sales fixtures claim neither EITC. [KY and OK form derivations](p6c-sc.md).
+
+| File in `tests/us/p6c-sc` | Original ID | Original cent input | Disposition and surviving control |
+| --- | --- | --- | --- |
+| `golden.json` | `KY-round-before-band`, `KY-round-up-before-band` | $15,960.49 / $15,960.50 wages | Removed. `KY-single-15960` and `KY-single-15961` pay $500 / $450. `KY-single-17237` still requires rounding a computed tier endpoint. |
+| `golden.json` | `OK-child-threshold-round-down`, `OK-child-threshold-round-up` | $100,000.49 / $100,000.50 wages | Converted to `OK-child-threshold-at` / `OK-child-threshold-over`. $100,000 admits 5% of $2,200 = $110. $100,001 excludes it. |
+| `golden.json` | `OK-sales-gross-round-down`, `OK-sales-gross-round-up` | $20,000.49 / $20,000.50 wages | Removed. `OK-sales-limit20000` pays $40 at $20,000. `OK-sales-over20000` rejects $20,001. |
+
+### West credits
+
+AZ and CO use federal wage AGI, NM uses gross wages, WA uses the federal AGI line and WY uses taxable W-2
+wages after accepted Section 125 and traditional reductions. Housing payments can change awards on eligible
+returns. They do not enter these income limits. In MT the form enters annual qualifying rent before applying
+15%. In NM and UT, a whole-dollar home value times the [pinned effective property tax rate][west-rates] can
+put the computed bill on either side of a rounding boundary. [West form lines and county limits](p6c-w.md).
+
+| File in `tests/us/p6c-w` | Original ID | Original cent input | Disposition and surviving control |
+| --- | --- | --- | --- |
+| `golden.json` | `AZ-rounded-over` | $12,500.50 wages | Converted to `AZ-excise-over-limit`, $12,501. `AZ-inclusive-limit` retains $12,500. |
+| `golden.json` | `CO-child-band-27000.49`, `CO-child-band-27000.5` | $27,000.49 / $27,000.50 wages | Removed the lower case alongside `CO-child-band-27000` ($1,200). Converted the upper case to `CO-child-band-27001` ($600). |
+| `golden.json` | `NM-lictr-36000.5` | $36,000.50 gross wages | Converted to `NM-lictr-36001`, which pays $0 above the last gross-income band. `NM-lictr-36000` retains the endpoint. |
+| `round3-golden.json` | `MT-schedule-2ec-rent-line` | $6,003.48 over six months ($1,000.58/month) | Converted in place. $667 × 9 = $6,003. The 15% rent equivalent is $900.45 → $900 with zero income reduction. |
+| `round3-golden.json` | `NM-county-line-18a-cents` | $334.51 bill | Kept. A $55,900 home produces a bill of $334.50154… → $335. The rebate rounds $335 × 70% = $234.50 → $235 before county weighting by 1,073,006 / 2,125,498. |
+| `round3-golden.json` | `UT-tc40-line10-cents` | $20,008.49 Schedule A deduction | Kept. On the sales-tax election, a $645,661 home's bill of $3,000.49168… plus $17,008 interest rounds down to $20,008. The 6% credit rounds to $1,200. |
+| `round3-golden.json` | `UT-tc40-schedule-a-lines` | $8,000.49 SALT and $3,000.51 property | Kept. On the income-tax election, a $645,665 home's bill is $3,000.51027… → $3,001. Adding a $299.96 income-tax payment gives SALT of $3,300.47027… → $3,300. The difference of the entered lines is $299. |
+| `round4-golden.json` | `WA-county-payroll-49-cents`, `WA-county-payroll-50-cents` | $84,030.53 / $84,030.54 gross, $20.02 deferred, $10.02 premium | Converted to `WA-county-payroll-at-limit` / `WA-county-payroll-over-limit`. $84,030 / $84,031 less $20 and $10 give $84,000 / $84,001 federal AGI. King's $100 bill caps the first award, and the second is zero. |
+| `round4-golden.json` | `WY-county-payroll-49-cents`, `WY-county-payroll-50-cents` | $114,073.53 / $114,073.54 gross, $20.02 deferred, $10.02 premium | Converted to `WY-county-payroll-at-limit` / `WY-county-payroll-over-limit`. $114,073 / $114,074 less $20 and $10 yield $114,043 / $114,044 taxable wages. Albany's reduced benefit is min($1,000 × 75%, $815.91) × 65% = $487.50 at the ceiling, then $0. |
+| `credits.test.ts` | `King uses the federal AGI line and rounds joint payroll after adding both workers` | $42,030.29 + $42,000.25 gross less $20.02 and $10.02 | Converted the two-worker assertion. $42,031 + $42,000 − $20 − $10 gives $84,001, paying $0. Supplying $84,000 independently on the federal AGI line still pays $100. |
+
+The two additional MT goldens use the same $667 monthly rent. Ten months × 15% gives $1,000.50 → $1,001.
+Seven months × 15% gives $700.35 → $700. Rounding $4,669 annual rent to tens first would pay $701.
+
+Three companion assertions in `credits.test.ts` calculate the NM and UT bills using the pinned ACS aggregate tax
+and home value pairs. They check the original golden awards and net tax on the credit worksheet. The UT
+income-tax case supplies 1% of $29,996 gross and a $1,996 premium, leaving $28,000 AGI.
+The $17,008 interest plus SALT gives a $20,308 federal deduction. Subtracting $299 leaves $20,009, whose 6%
+credit rounds to $1,201. Both UT cases subtract round(($28,000 − $18,696) × 1.3%) = $121, giving $1,080 on
+the income-tax election and $1,079 on the sales-tax election. [TC-40 entry convention](p6c-w.md).
+
+### Federal subtractions and payroll
+
+| File in `tests/us` | Original ID | Original cent input | Disposition and surviving control |
+| --- | --- | --- | --- |
+| `p6d/golden.json` | `mo-agi-round-down`, `mo-agi-round-up` | $25,000.49 / $25,000.50 federal AGI | Removed. MO subtracts separately rounded premium adjustments from integral federal wages before selecting a band. `mo-band-25000` / `mo-band-25001` retain the $3,500 / $2,500 results. |
+| `p6d/golden.json` | `or-agi-round-down`, `or-agi-round-up` | $124,999.49 / $124,999.50 federal AGI | Removed. Federal wage AGI precedes deductions and liability rounding. `or-single-before-125000` / `or-single-at-125000` retain $8,750 / $7,000. `or-final-round-up` keeps the $1,234.50 final liability tie. |
+| `p6d/review-round3.json` | `mo-line6-spouse-premiums-round-before-sum` | $500.50 per spouse, $500.50 federal medical deduction | Converted to `mo-line17-equal-spouse-shares`. Whole-dollar accepted after-tax premiums cannot end in 50 cents. The computed medical floor and both spouse allocations can, as shown below. |
+| `p7/golden.json` | `ny-pfl-below-cap` | $95,349.53 wages | Kept the exact $411.9099696 expectation. New `ny-pfl-last-whole-wage-below-cap` checks $95,349 × 0.432% = $411.90768. |
+| `p7/golden.json` | `ny-pfl-above-cap` | $95,349.54 wages | Converted in place. $95,350 × 0.432% = $411.912, capped at the original $411.91. |
+| `p7/golden.json` | `ny-joint-straddles-cap` | $95,349.53 / $95,349.54 wages | Kept the exact $823.8199696 expectation. New `ny-joint-whole-wages-straddle-cap` checks $411.90768 + $411.91 = $823.81768. |
+
+On MO Form 5695, two $50,250 wages give $100,500 AGI. Two $501 premiums plus $13,923 medical expenses yield
+$14,925. The 7.5% federal floor is $7,537.50. The supplied Schedule A line therefore rounds $7,387.50 to $7,388.
+Dividing by $14,925 and rounding gives 50%. Of $1,002 in premiums, $501 remain. Each spouse gets $250.50 → $251.
+Missouri AGI falls to $99,998. The subtraction remains 15% of the fixture's $10,000 federal liability = $1,500.
+The direct exported-adjustments test checks both $251 entries. The unequal-share golden still checks $32 and
+$59 on its two half-dollar ties. [Form 5695 and federal subtraction calculations](p6d.md).
+
+NY's PFL cap applies to each worker's gross pay before payroll reductions. Dividing $411.91 by 0.432% puts
+the cutoff between $95,349 and $95,350. Each retained total includes an uncapped amount requiring a fractional
+wage. The new whole-dollar cases exercise the same cap and retain fractional contributions. Disability remains
+52 weeks × $0.60 per worker at these wages. The published $519 and $1,000 weekly examples remain. [P7 sources][ny].
+
+### Mutation checks
+
+Each of the 61 single-rule mutations below failed an assertion in a surviving test in an isolated checkout.
+
+| Rule | Mutations | Failing controls |
+| --- | ---: | --- |
+| PA Schedule SP | 6 | Rounding entries to tens and omitting the premium addback both failed `pa-sp-premium-crosses-first-band`. Dropping the joint spouse or flooring phaseout steps failed `pa-sp-joint-eligibility-columns`. Dropping the split spouse or flooring the award failed `pa-sp-line-16-exact-half`. |
+| NJ and ME EITC | 6 | Changing NJ's first or last eligible dollar failed `r1-nj-age18-no-earnings` or `single-last-dollar`. ME's zero-wage guard, first-band lookup, truncated last IRS band and half-up award failed the age extension, ITIN extension or joint last-dollar controls. |
+| GA and MD child income bands | 4 | An exclusive GA band start or AGI rounded to tens failed the $6,000 or $5,999 case. Flooring the MD child phaseout step or rounding AGI to tens failed `md-child-15001`. |
+| MD housing | 11 | Removing the assessment share, rounding excess to cents or rounding the contribution failed `md-owner-prorated-subminimum`. An exclusive minimum failed `md-owner-minimum-exact`. Floating subtraction and floating multiplication failed the new owner and renter exact minima. Truncating the award failed the three-sevenths half-dollar. Rounding deemed rent or dropping a spouse failed the next-wage renter or joint owner. Changing either income-cap endpoint failed the corresponding at-cap case. |
+| KY and OK | 7 | Coarsening KY AGI, excluding the endpoint or flooring the poverty multiple failed the $15,961, $15,960 and $17,237 cases. Coarsening income or reversing inclusivity on the OK child and sales limits failed their above-limit or at-limit cases. |
+| AZ, CO, NM and MT | 9 | Coarsening federal AGI, excluding the AZ limit or excluding the CO band endpoint failed the adjacent wage controls. Coarsening NM gross wages failed `NM-lictr-36001`. Flooring the NM owner bill or rebate failed the $55,900 home. Rounding MT annual rent to tens, flooring the 15% result or taking its ceiling failed the seven-, ten- or nine-month rent controls respectively. |
+| UT, WA and WY | 9 | Rounding deduction or SALT upward, or the owner bill downward, failed the UT home cases. Ignoring the independent federal line failed the King joint test. Exclusive WA/WY ceilings failed the at-limit cases. Coarsening W-2 income or omitting either accepted reduction failed the WY payroll cases. |
+| MO and OR | 6 | Coarsening MO or OR AGI failed the $25,001 or $124,999 band. Coarsening MO premium entries or flooring the federal medical line, medical percentage or spouse share failed the exported Form 5695 amounts. |
+| NY payroll | 3 | Removing the worker cap failed `ny-pfl-above-cap`. Rounding contributions to cents failed the last whole wage below the cap. Capping the household sum failed the new whole-wage joint case. |
+
+### Remaining inventory for part 6
+
+Seven groups in `tests/us/p8a/golden.json` account for 73 inventory entries. They exceed the remaining room
+in part 5. The table follows the [inventory order][inventory].
+
+| P8a group | Entries to audit |
+| --- | ---: |
+| `caSpendingBoundaries` ($19,999.99 row) | 1 |
+| `round2.alaskaSpendingBoundaries` (fractional rows) | 2 |
+| `round3.caSubtractedIncomeBoundaries` | 4 |
+| `round5.componentCases` | 10 |
+| `round5.directWageCutoffs` | 54 |
+| `round5.alaskaRoundedGross` | 1 |
+| `round5.weightedIrsAcceptedDeductions` | 1 |
 
 [inventory]: https://github.com/yuorme/tax-visualizer/pull/536
 [form3514]: p6c.md#round-3-form-3514-registry-isolation-and-prior-credit-evidence
