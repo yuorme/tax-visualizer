@@ -10,6 +10,7 @@ import {
   calculateWageBases,
 } from "../../../src/us/engine/federal/index.ts";
 import type { StateBaseOptions } from "../../../src/us/engine/state/base/index.ts";
+import { addCollectorAlabamaCharityFloor } from "./collector-alabama.ts";
 
 export const data = loadYear(2026, path.join(import.meta.dirname, "inputs"));
 export function complete<T>(result: Covered<T>): T {
@@ -98,19 +99,7 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
   const jurisdiction = data.jurisdictions.find(j => j.jurisdiction === c.jurisdiction);
   assert.ok(jurisdiction);
   const column = structuredClone(jurisdiction);
-  if (column.jurisdiction === "US-AL") {
-    const base = column.incomeTax.base;
-    assert.equal(base.status, "available");
-    const program = base.programs.find(p => p.id === "al-base");
-    assert.ok(program);
-    // The pinned collector cases supply gifts already adjusted for Alabama's limits.
-    program.params["charitable-agi-floor"] = {
-      status: "available",
-      value: 0,
-      unit: "percent",
-      evidence: program.evidence,
-    };
-  }
+  if (column.jurisdiction === "US-AL") addCollectorAlabamaCharityFloor(column);
   const elections = {
     federal: c.federalElection ?? "standard",
     state: c.stateElection ?? (c.jurisdiction === "US-TN" ? "no-deduction" : "standard"),
