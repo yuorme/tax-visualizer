@@ -11,7 +11,7 @@ import { decimalSum, totalIncomeWages } from "../../wage-arithmetic.ts";
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
 import { stateCreditJurisdictions, stateCreditRegistry } from "./registry.ts";
 import { bindSelectedUnits, type SelectedUnitInput } from "./selected-units.ts";
-import { CoverageError, dataRefundability, federalLines } from "./shared.ts";
+import { CoverageError, dataRefundability, federalLines, unmodelled } from "./shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment, CreditRegistry } from "./types.ts";
 
 export { combineCreditRegistries, stateCreditRegistry } from "./registry.ts";
@@ -39,11 +39,6 @@ export const stateCreditCoverage = {
   excluded:
     "Dependent-care and narrow-population credits are not computed at launch; explicitly disabled program entries remain inventory only.",
 } as const;
-
-function unmodelled(program: Program): boolean {
-  const p = program.params;
-  return p["model-enabled"] === false || p["modelled-at-launch"] === false || p["not-yet-modelled"] === true;
-}
 
 /** Bill relief is determined by household facts before SALT. Keep the gross bill for pricing the credits. */
 export function propertyTaxForDeductions(input: Omit<StateContext, "elections">) {

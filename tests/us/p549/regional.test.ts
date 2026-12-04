@@ -51,6 +51,21 @@ const cases = [
     benefit: 100,
   },
   {
+    program: "wa-senior-property-exemption (partial bill)",
+    input: west({
+      ...common,
+      jurisdiction: "US-WA",
+      programs: ["wa-senior-property-exemption"],
+      county: "county-033",
+      adultAge: 62,
+      income: 50000,
+      homeValue: 100000,
+      ownerTax: 2000,
+    }),
+    netBill: 1316.089634,
+    benefit: 683.910366,
+  },
+  {
     program: "nj-anchor-prior-year-proxy",
     input: northeast({
       ...common,

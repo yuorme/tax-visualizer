@@ -1,4 +1,5 @@
 import { program as federalProgram } from "../../../../federal/parameters.ts";
+import { montanaPropertyExpenseAddback } from "../../../credits/regions/w/housing.ts";
 import { amount, byStatus, conformWages, excess, federalLines, group, makeBase, number } from "../../shared.ts";
 import type { StateBaseFormula } from "../../types.ts";
 import {
@@ -15,7 +16,9 @@ export const montana: StateBaseFormula = context => {
   matchElection(context);
   const { input } = context;
   const income = conformWages(input, conforming, "federal-taxable");
-  const addback = Math.round(incomeTaxAddback(context));
+  const stateIncomeTaxAddback = Math.round(incomeTaxAddback(context));
+  const propertyExpenseAddback = montanaPropertyExpenseAddback(input);
+  const addback = stateIncomeTaxAddback + propertyExpenseAddback;
   return [
     makeBase(
       input,
@@ -26,7 +29,7 @@ export const montana: StateBaseFormula = context => {
         deduction: 0,
         exemptions: 0,
       },
-      { stateIncomeTaxAddback: addback },
+      { stateIncomeTaxAddback, propertyExpenseAddback },
     ),
   ];
 };

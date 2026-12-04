@@ -1,4 +1,5 @@
 import type { Evidence, ResolvedInput, StateFilingStatus } from "../../../contracts/values.ts";
+import type { ProgramSet } from "../../../data/schema.ts";
 import type { Program } from "../../federal/parameters.ts";
 import { amount, CoverageError, type Fields, group, number, positive, rows } from "../../federal/parameters.ts";
 import { totalIncomeWages } from "../../wage-arithmetic.ts";
@@ -12,6 +13,18 @@ import type {
 
 export { amount, CoverageError, group, number, positive, rows };
 
+export function unmodelled(program: Program): boolean {
+  const p = program.params;
+  return p["model-enabled"] === false || p["modelled-at-launch"] === false || p["not-yet-modelled"] === true;
+}
+
+/** Find the modeled credit used by a state itemized worksheet. The credit stage validates coverage. */
+export function itemizationCredit(set: ProgramSet, formula: string, status: StateFilingStatus) {
+  return set.status === "available"
+    ? set.programs.find(p => p.program === formula && p.filingStatuses.includes(status) && !unmodelled(p))
+    : undefined;
+}
+
 export function dataRefundability(program: Program): boolean {
   if (typeof program.params.refundable !== "boolean")
     throw new CoverageError(program.id, "Expected jurisdiction refundability metadata");
@@ -21,7 +34,7 @@ export function dataRefundability(program: Program): boolean {
 export function byStatus(params: Fields, key: string, status: StateFilingStatus): number {
   return number(group(params[key], key), status, "USD/year");
 }
-export function federalLines(input: CreditInput) {
+export function federalLines(input: Pick<CreditInput, "federal">) {
   return input.federal.pass === "final" ? input.federal.lines : input.federal.linesBeforeIncomeTaxSalt;
 }
 /** Use the same award in the state credit ledger and in Schedule A's net real estate tax. */

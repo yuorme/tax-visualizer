@@ -2,16 +2,7 @@ import type { Fields } from "../../../../federal/parameters.ts";
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { earnedIncomeCredit } from "../../../../federal/tables.ts";
 import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
-import {
-  amount,
-  CoverageError,
-  earnedIncome,
-  federalEitcMatch,
-  federalLines,
-  number,
-  resolvedEvidence,
-  rows,
-} from "../../shared.ts";
+import { amount, CoverageError, earnedIncome, federalLines, number, resolvedEvidence, rows } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment, CreditInput, CreditResult } from "../../types.ts";
 
 export function datumArray(p: Fields, key: string, length?: number) {
@@ -95,18 +86,17 @@ export function alreadyRelieved(input: Pick<CreditInput, "jurisdictionInputs">):
   );
 }
 
-/** Adapt the collector's fraction field to the shared match shape, retaining its datum evidence. */
+export function stateEitcMatch(federalCredit: number, params: Fields): number {
+  return Math.round(federalCredit * number(params, "fraction-of-federal-eitc", "fraction"));
+}
+
 export const ordinaryMatch: CreditComponentDefinition = {
   order: 100,
   scope: "filing-unit",
-  calculate: (environment, program) => {
-    const match = federalEitcMatch as CreditComponentDefinition;
-    const result = match.calculate(environment, {
-      ...program,
-      params: { rate: program.params["fraction-of-federal-eitc"] },
-    });
-    return { amount: Math.round(result.amount), evidence: payrollEvidence(environment.input) };
-  },
+  calculate: ({ input }, program) => ({
+    amount: stateEitcMatch(federalLines(input).earnedIncomeCredit, program.params),
+    evidence: payrollEvidence(input),
+  }),
 };
 
 /** State exceptions reuse the national EITC table rather than approximating a denied federal award. */

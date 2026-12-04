@@ -1,6 +1,17 @@
+import type { StateBaseInput } from "../../../../../contracts/stages.ts";
+import type { Fields } from "../../../../federal/parameters.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
-import { amount, CoverageError, federalLines, number, propertyBillCredit, requiredCredit, rows } from "../../shared.ts";
-import type { CreditRegistry } from "../../types.ts";
+import {
+  amount,
+  CoverageError,
+  federalLines,
+  itemizationCredit,
+  number,
+  propertyBillCredit,
+  requiredCredit,
+  rows,
+} from "../../shared.ts";
+import type { CreditInput, CreditRegistry } from "../../types.ts";
 import {
   alreadyRelieved,
   arrayNumber,
@@ -9,10 +20,70 @@ import {
   ownerBill,
   payrollEvidence,
   roundedFederalAgi,
+  stateEitcMatch,
   taxableWages,
   zeroPropertyBase,
 } from "./common.ts";
 import { ptapBenefit } from "./ptap.ts";
+
+type HousingInput = Pick<CreditInput, "filingUnit" | "workers" | "federal" | "quantities" | "jurisdictionInputs">;
+
+function montanaElderlyCredit(input: HousingInput, p: Fields, earnedCredit: () => number, netOwnerBill: () => number) {
+  if (!input.filingUnit.adults.some(a => a.age >= number(p, "minimum-age", "years"))) return { amount: 0 };
+  const f = federalLines(input);
+  const income =
+    Math.round(taxableWages(input)) +
+    f.earnedIncomeCredit +
+    f.additionalChildTaxCredit +
+    f.otherRefundableCredits +
+    earnedCredit();
+  const evidence = payrollEvidence(input);
+  if (income >= number(p, "gross-household-income-limit-exclusive", "USD/year")) return { amount: 0, evidence };
+  const net = Math.max(0, Math.round(income) - number(p, "income-exclusion", "USD/year"));
+  const reduction = roundProduct(
+    net,
+    bandRate(p, "income-reduction-bands", net, number(p, "income-reduction-top-rate", "fraction")),
+  );
+  let tax: number;
+  if (input.quantities.tenure === "renter") {
+    const rent = input.jurisdictionInputs.annualQualifyingRent;
+    if (rent.status === "available" && rent.value === 0) return { amount: 0, evidence };
+    if (
+      amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths") <
+      number(p, "minimum-housing-months", "months")
+    )
+      return { amount: 0, evidence };
+    tax = roundProduct(
+      Math.round(amount(rent, "jurisdictionInputs.annualQualifyingRent")),
+      number(p, "rent-equivalent-fraction", "fraction"),
+    );
+  } else tax = Math.round(Math.max(0, netOwnerBill()));
+  return {
+    amount: roundProduct(
+      Math.min(number(p, "maximum-credit", "USD/year"), Math.max(0, tax - reduction)),
+      bandRate(p, "credit-multiplier-bands", Math.round(income)),
+    ),
+    evidence,
+  };
+}
+
+/** Schedule I line 5 uses the property expense underlying a positive 2EC award, limited to federal SALT. */
+export function montanaPropertyExpenseAddback(input: StateBaseInput): number {
+  if (input.quantities.tenure !== "owner" || input.elections.federal === "standard") return 0;
+  const federal = federalLines(input);
+  if (!federal.allowedSalt) return 0;
+  const status = input.filingUnit.filingStatus;
+  const credit = itemizationCredit(input.data.housingCredits, "mt-elderly-homeowner-renter-credit", status);
+  if (!credit) return 0;
+  const earnedCredit = () => {
+    const eitc = itemizationCredit(input.data.incomeTax.credits, "mt-earned-income-credit", status);
+    if (!eitc) throw new CoverageError("mt-earned-income-credit", "Missing Schedule 2EC household income");
+    return stateEitcMatch(federal.earnedIncomeCredit, eitc.params);
+  };
+  // The state deduction pass already receives the bill after PTAP.
+  const award = montanaElderlyCredit(input, credit.params, earnedCredit, () => ownerBill(input));
+  return award.amount > 0 ? Math.round(Math.min(ownerBill(input), federal.allowedSalt)) : 0;
+}
 
 export const housingCredits: CreditRegistry = {
   "hi-low-income-renter-credit": {
@@ -49,44 +120,13 @@ export const housingCredits: CreditRegistry = {
   "mt-elderly-homeowner-renter-credit": {
     order: 120,
     scope: "filing-unit",
-    calculate: ({ input, applied }, { params: p }) => {
-      if (!input.filingUnit.adults.some(a => a.age >= number(p, "minimum-age", "years"))) return { amount: 0 };
-      const f = federalLines(input);
-      const income =
-        Math.round(taxableWages(input)) +
-        f.earnedIncomeCredit +
-        f.additionalChildTaxCredit +
-        f.otherRefundableCredits +
-        requiredCredit(applied, "mt-earned-income-credit");
-      const evidence = payrollEvidence(input);
-      if (income >= number(p, "gross-household-income-limit-exclusive", "USD/year")) return { amount: 0, evidence };
-      const net = Math.max(0, Math.round(income) - number(p, "income-exclusion", "USD/year"));
-      const reduction = roundProduct(
-        net,
-        bandRate(p, "income-reduction-bands", net, number(p, "income-reduction-top-rate", "fraction")),
-      );
-      let tax: number;
-      if (input.quantities.tenure === "renter") {
-        const rent = input.jurisdictionInputs.annualQualifyingRent;
-        if (rent.status === "available" && rent.value === 0) return { amount: 0, evidence };
-        if (
-          amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths") <
-          number(p, "minimum-housing-months", "months")
-        )
-          return { amount: 0, evidence };
-        tax = roundProduct(
-          Math.round(amount(rent, "jurisdictionInputs.annualQualifyingRent")),
-          number(p, "rent-equivalent-fraction", "fraction"),
-        );
-      } else tax = Math.round(Math.max(0, ownerBill(input) - requiredCredit(applied, "mt-property-tax-assistance")));
-      return {
-        amount: roundProduct(
-          Math.min(number(p, "maximum-credit", "USD/year"), Math.max(0, tax - reduction)),
-          bandRate(p, "credit-multiplier-bands", Math.round(income)),
-        ),
-        evidence,
-      };
-    },
+    calculate: ({ input, applied }, { params: p }) =>
+      montanaElderlyCredit(
+        input,
+        p,
+        () => requiredCredit(applied, "mt-earned-income-credit"),
+        () => ownerBill(input) - requiredCredit(applied, "mt-property-tax-assistance"),
+      ),
   },
   "nm-county-low-income-property-rebate": propertyBillCredit(120, (input, { params: p }) => {
     if (input.quantities.tenure !== "owner" || alreadyRelieved(input)) return { amount: 0 };

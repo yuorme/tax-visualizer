@@ -5,11 +5,31 @@ import { complete, scenario } from "../p5/helpers.ts";
 import { near, year } from "../p414-west/production.ts";
 import golden from "./golden.json" with { type: "json" };
 
-function owner(code: "MT" | "WY", wages: number, homeValue: number, interest: number, bill: number, net = false) {
+function owner(
+  code: "MT" | "WY" | "NY",
+  wages: number,
+  homeValue: number,
+  interest: number,
+  bill: number,
+  { net = false, age = 40, medical }: { net?: boolean; age?: number; medical?: number } = {},
+) {
   const s = scenario([wages]);
   s.home = `US-${code}`;
-  s.household = { homeValue, annualMortgageInterest: interest, annualMiles: 0, annualTaxableSpending: 0 };
-  s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: bill, propertyReliefAlreadyIncluded: net };
+  s.filingUnit.adults[0].age = age;
+  s.household = {
+    homeValue,
+    annualUnreimbursedMedical: medical,
+    annualMortgageInterest: interest,
+    annualMiles: 0,
+    annualTaxableSpending: 0,
+  };
+  s.homeOverrides = {
+    home: s.home,
+    year: s.year,
+    annualPropertyBill: bill,
+    propertyReliefAlreadyIncluded: net,
+    ...(code === "NY" && { countyEffectivePercentOfGross: 0, cityEffectivePercentOfGross: 0 }),
+  };
   const jurisdictions = year.jurisdictions.filter(j => j.jurisdiction === s.home);
   assert.equal(jurisdictions.length, 1);
   return calculateHousehold(s, { ...year, jurisdictions }).results[0];
@@ -21,7 +41,7 @@ for (const code of ["MT", "WY"] as const) {
   for (const net of [false, true]) {
     test(`${code} owner entering the ${net ? "net" : "gross"} property bill`, () => {
       const bill = net ? c.netBill : c.bill;
-      const bar = owner(code, c.wages, c.homeValue, c.interest, bill, net);
+      const bar = owner(code, c.wages, c.homeValue, c.interest, bill, { net });
       const best = complete(bar.incomeTax);
       near(bar.tax.netYearlyTax, c.yearlyTax, "yearly tax");
       assert.equal(best.elections.federal, "itemized-income-tax");
@@ -68,5 +88,66 @@ test("Wyoming net property deduction preserves the one-dollar federal table boun
     const best = complete(owner("WY", wages, 300000, 17024, 304).incomeTax);
     assert.equal(best.federal.taxableIncome, wages - 17024 - 76);
     assert.equal(best.federal.netIncomeTax, tax);
+  }
+});
+
+test("Montana Schedule I restores the deducted expense used on Schedule 2EC", () => {
+  const bar = owner("MT", 28000, 300000, 15000, 3800, { age: 64 });
+  const best = complete(bar.incomeTax);
+  assert.equal(best.federal.allowedSalt, 2650);
+  assert.equal(best.stateTaxes[0].returnLines["credit:mt-elderly-homeowner-renter-credit:applied"], 1150);
+  assert.equal(best.stateReturn.bases[0].returnLines.propertyExpenseAddback, 2650);
+  assert.equal(best.stateReturn.bases[0].taxableIncome, 13000);
+  assert.equal(best.stateTaxes[0].taxBeforeCredits, 611);
+  near(bar.tax.netYearlyTax, 5291, "yearly tax");
+});
+
+test("Montana Schedule I restores only property taxes included in capped federal SALT", () => {
+  const best = complete(owner("MT", 33000, 300000, 0, 50000, { age: 64 }).incomeTax);
+  assert.equal(best.federal.allowedSalt, 40400);
+  assert.equal(best.stateReturn.bases[0].returnLines.propertyExpenseAddback, 40400);
+  assert.equal(best.stateTaxes[0].returnLines["credit:mt-elderly-homeowner-renter-credit:applied"], 1150);
+});
+
+test("Montana preliminary Schedule A uses the bill after PTAP", () => {
+  const bar = owner("MT", 28000, 300000, 13190, 3800);
+  const best = complete(bar.incomeTax);
+  near(best.estimatedStateLocalIncomeTaxPaid.value, 571.52, "Schedule A line 5a");
+  assert.equal(best.stateReturn.bases[0].returnLines.stateIncomeTaxAddback, 312);
+  near(bar.tax.netYearlyTax, 6509.3, "yearly tax");
+});
+
+test("Montana preliminary credits calculate PTAP and 2EC from the original bill", () => {
+  const bar = owner("MT", 28000, 300000, 15000, 1500, { age: 64 });
+  const best = complete(bar.incomeTax);
+  near(best.estimatedStateLocalIncomeTaxPaid.value, 283.3, "payment after the $276 credit");
+  assert.equal(best.elections.federal, "standard");
+  assert.equal(best.stateReturn.bases[0].returnLines.propertyExpenseAddback, 0);
+  assert.equal(best.stateTaxes[0].returnLines["credit:mt-elderly-homeowner-renter-credit:applied"], 276);
+  near(bar.tax.netYearlyTax, 4664.352631578948, "yearly tax");
+});
+
+test("New York IT-196 line 6 subtracts IT-214 and federal Schedule A keeps the full bill", () => {
+  const bar = owner("NY", 18000, 85000, 6250, 2500, { medical: 9000 });
+  const best = complete(bar.incomeTax);
+  const base = best.stateReturn.bases[0];
+  assert.equal(base.returnLines.realEstateTaxDeduction, 2450);
+  assert.equal(base.deduction, 15900);
+  assert.equal(base.taxableIncome, 2100);
+  assert.equal(best.stateTaxes[0].returnLines.incomeTaxAfterCredits, -13);
+  near(best.estimatedStateLocalIncomeTaxPaid.value, 108.96, "line 5a");
+  near(best.federal.allowedSalt, 2608.96, "federal SALT");
+  near(bar.tax.netYearlyTax, 4005.96, "yearly tax");
+});
+
+test("New York applies the IT-214 home-value ceiling when itemizing with federal standard", () => {
+  for (const [value, property] of [
+    [85000, 2450],
+    [85001, 2500],
+  ]) {
+    const best = complete(owner("NY", 18000, value, 5250, 2500, { medical: 9000 }).incomeTax);
+    assert.deepEqual(best.elections, { federal: "standard", state: "itemized" });
+    assert.equal(best.stateReturn.bases[0].returnLines.realEstateTaxDeduction, property);
+    assert.equal(best.stateReturn.bases[0].deduction, 7200 + 5250 + property);
   }
 });
