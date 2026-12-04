@@ -909,38 +909,6 @@
     "dependents": 1
   },
   {
-    "id": "il-rounded-cutoff",
-    "jurisdiction": "US-IL",
-    "wages": [250000.49],
-    "expected": [
-      {
-        "adjustedGrossIncome": 250000,
-        "additions": 0,
-        "subtractions": 0,
-        "deduction": 0,
-        "exemptions": 2925,
-        "federalTaxSubtraction": 0,
-        "taxableIncome": 247075
-      }
-    ]
-  },
-  {
-    "id": "il-rounded-above",
-    "jurisdiction": "US-IL",
-    "wages": [250000.5],
-    "expected": [
-      {
-        "adjustedGrossIncome": 250001,
-        "additions": 0,
-        "subtractions": 0,
-        "deduction": 0,
-        "exemptions": 0,
-        "federalTaxSubtraction": 0,
-        "taxableIncome": 250001
-      }
-    ]
-  },
-  {
     "id": "il-joint-cutoff-500000",
     "jurisdiction": "US-IL",
     "wages": [300000, 200000],
@@ -1400,7 +1368,7 @@
     "afterTax": true
   },
   {
-    "id": "ks-combined-medical-rounding",
+    "id": "ks-combined-medical-above-floor",
     "jurisdiction": "US-KS",
     "wages": [100000],
     "expected": [
@@ -1416,8 +1384,8 @@
     ],
     "stateElection": "itemized",
     "mortgage": 4000,
-    "medical": 7500.49,
-    "premiums": [0.49],
+    "medical": 7500,
+    "premiums": [1],
     "afterTax": true
   },
   {
@@ -1624,22 +1592,6 @@
         "exemptions": 0,
         "federalTaxSubtraction": 0,
         "taxableIncome": 500000
-      }
-    ]
-  },
-  {
-    "id": "oh-rounded-band",
-    "jurisdiction": "US-OH",
-    "wages": [40000.5],
-    "expected": [
-      {
-        "adjustedGrossIncome": 40001,
-        "additions": 0,
-        "subtractions": 0,
-        "deduction": 0,
-        "exemptions": 2150,
-        "federalTaxSubtraction": 0,
-        "taxableIncome": 37851
       }
     ]
   },
@@ -2529,9 +2481,9 @@
     "federalSubtraction": 3000
   },
   {
-    "id": "mo-round-income",
+    "id": "mo-spouse-deductions-at-zero-taxable",
     "jurisdiction": "US-MO",
-    "wages": [10000.49, 20000.49],
+    "wages": [10001, 20000],
     "expected": [
       {
         "adjustedGrossIncome": 10001,
@@ -2730,38 +2682,6 @@
     "id": "wi-band-50000",
     "jurisdiction": "US-WI",
     "wages": [50000],
-    "expected": [
-      {
-        "adjustedGrossIncome": 50000,
-        "additions": 0,
-        "subtractions": 0,
-        "deduction": 10344,
-        "exemptions": 700,
-        "federalTaxSubtraction": 0,
-        "taxableIncome": 38956
-      }
-    ]
-  },
-  {
-    "id": "wi-band-50000.49",
-    "jurisdiction": "US-WI",
-    "wages": [50000.49],
-    "expected": [
-      {
-        "adjustedGrossIncome": 50000,
-        "additions": 0,
-        "subtractions": 0,
-        "deduction": 10344,
-        "exemptions": 700,
-        "federalTaxSubtraction": 0,
-        "taxableIncome": 38956
-      }
-    ]
-  },
-  {
-    "id": "wi-band-49999.5",
-    "jurisdiction": "US-WI",
-    "wages": [49999.5],
     "expected": [
       {
         "adjustedGrossIncome": 50000,

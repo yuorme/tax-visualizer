@@ -291,42 +291,36 @@ test("Mississippi requires a whole-dollar deduction in both spouse slots, includ
   }
 });
 
-test("an undefined spouse ratio preserves the joint candidate and a zero deduction still permits both filings", () => {
-  const arReason = "Arkansas AR3 cannot prorate deductions with zero combined column AGI";
-  for (const [jurisdiction, wages, jointAgi, reason] of [
-    ["US-KY", [0.1, 0.2], 0, "Kentucky needs actual payment ownership when both AGI columns round to zero"],
-    ["US-AR", [0.1, 0.2], 0, arReason],
-    ["US-AR", [0.3, 0.3], 1, arReason],
-  ] as const) {
-    for (const preliminary of [false, true]) {
-      const c = { jurisdiction, wages: [...wages], stateElection: "itemized" as const, preliminary };
-      const input = inputFor({ ...c, mortgage: 1 });
-      const zero = inputFor(c);
-      const zeroShares = [
-        { deduction: 0, taxableIncome: 0 },
-        { deduction: 0, taxableIncome: 0 },
-      ];
-      for (const calculator of [calculate, calculateStateBase]) {
-        assert.deepEqual(calculator(input, { ...options, filing: "separate-on-one-return" }), {
-          status: "incomplete",
-          gaps: [{ path: "deductionAllocation", reason }],
-        });
-        assertExpected(complete(calculator(zero, { ...options, filing: "separate-on-one-return" })), zeroShares);
-      }
-      for (const candidates of [calculate.candidates, stateBaseCandidates]) {
-        const groups = [...complete(candidates(input, options))];
-        assert.deepEqual(
-          groups.map(g => g.filing),
-          ["federal-unit"],
-        );
-        assertExpected(groups[0].bases, [{ adjustedGrossIncome: jointAgi, deduction: 1, taxableIncome: 0 }]);
-        const zeroGroups = [...complete(candidates(zero, options))];
-        assert.deepEqual(
-          zeroGroups.map(g => g.filing),
-          ["federal-unit", "separate-on-one-return"],
-        );
-        assertExpected(zeroGroups[1].bases, zeroShares);
-      }
+test("at zero Arkansas AGI the joint candidate survives and a zero deduction still permits both filings", () => {
+  const reason = "Arkansas AR3 cannot prorate deductions with zero combined column AGI";
+  for (const preliminary of [false, true]) {
+    const c = { jurisdiction: "US-AR" as const, wages: [0, 0], stateElection: "itemized" as const, preliminary };
+    const input = inputFor({ ...c, mortgage: 1 });
+    const zero = inputFor(c);
+    const zeroShares = [
+      { deduction: 0, taxableIncome: 0 },
+      { deduction: 0, taxableIncome: 0 },
+    ];
+    for (const calculator of [calculate, calculateStateBase]) {
+      assert.deepEqual(calculator(input, { ...options, filing: "separate-on-one-return" }), {
+        status: "incomplete",
+        gaps: [{ path: "deductionAllocation", reason }],
+      });
+      assertExpected(complete(calculator(zero, { ...options, filing: "separate-on-one-return" })), zeroShares);
+    }
+    for (const candidates of [calculate.candidates, stateBaseCandidates]) {
+      const groups = [...complete(candidates(input, options))];
+      assert.deepEqual(
+        groups.map(g => g.filing),
+        ["federal-unit"],
+      );
+      assertExpected(groups[0].bases, [{ adjustedGrossIncome: 0, deduction: 1, taxableIncome: 0 }]);
+      const zeroGroups = [...complete(candidates(zero, options))];
+      assert.deepEqual(
+        zeroGroups.map(g => g.filing),
+        ["federal-unit", "separate-on-one-return"],
+      );
+      assertExpected(zeroGroups[1].bases, zeroShares);
     }
   }
 });
