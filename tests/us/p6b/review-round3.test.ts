@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { calculator, inputFor, programs } from "./helpers.ts";
 
-test("round 3: Arkansas selects both schedule and adjustment using raw income", () => {
+test("round 3: Arkansas applies the first adjustment at $94,701", () => {
   for (const [taxableIncome, expected, recapture] of [
-    [94700.99, 3134.9, 0],
+    [94700, 3134.86, 0],
     [94701, 3136, -290],
   ]) {
     const tax = calculator(

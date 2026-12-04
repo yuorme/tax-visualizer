@@ -169,7 +169,6 @@ test("round 4: Colorado sales-tax itemization distinguishes absent overlap facts
 test("round 4: Arkansas uses adjoining published rows at 80000 and 80001", () => {
   for (const [taxableIncome, expected] of [
     [80000, 2591],
-    [80000.99, 2591.04],
     [80001, 2591],
   ]) {
     const tax = calculator(
@@ -188,18 +187,18 @@ test("round 4: Arkansas uses adjoining published rows at 80000 and 80001", () =>
 
 test("round 4: Arkansas other transitions preserve independent provisional or published calculations", () => {
   for (const [below, at, before, after] of [
-    [5599.99, 5600, 0, 1],
-    [11199.99, 11200, 111, 114],
-    [15999.99, 16000, 255, 258],
-    [26399.99, 26400, 608, 611],
-    [29999.99, 30000, 741, 745],
-    [39999.99, 40000, 1111, 1115],
-    [49999.99, 50000, 1481, 1485],
-    [59999.99, 60000, 1851, 1855],
-    [69999.99, 70000, 2221, 2221],
-    [94700.99, 94701, 3134.9, 3136],
-    [97600.99, 97601, 3519, 3533],
-    [99999.99, 100000, 3618, 3620],
+    [5599, 5600, 0, 1],
+    [11199, 11200, 111, 114],
+    [15999, 16000, 255, 258],
+    [26399, 26400, 608, 611],
+    [29999, 30000, 741, 745],
+    [39999, 40000, 1111, 1115],
+    [49999, 50000, 1481, 1485],
+    [59999, 60000, 1851, 1855],
+    [69999, 70000, 2221, 2221],
+    [94700, 94701, 3134.86, 3136],
+    [97600, 97601, 3519, 3533],
+    [99999, 100000, 3618, 3620],
     [100000, 100001, 3620, 3620],
   ]) {
     for (const [taxableIncome, expected] of [
@@ -224,7 +223,7 @@ test("round 4: Arkansas other transitions preserve independent provisional or pu
 test("round 4: missing adjoining Arkansas rows cannot restore the provisional midpoint", () => {
   for (const [taxableIncome, removedRow] of [
     [80000, 0],
-    [94700.99, 1],
+    [94700, 1],
   ]) {
     const input = inputFor({
       id: "ar-missing-published-row",

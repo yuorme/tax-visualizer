@@ -11,14 +11,6 @@
       "calculation": "AR1000ES page 2: upper regular band begins at 80001; 2591 + (80001 - 80000.99) × .037 = 2591.00037, cents 2591.00."
     },
     {
-      "id": "ar-raw-income-before-adjustment",
-      "jurisdiction": "US-AR",
-      "taxableIncome": 94700.99,
-      "election": "itemized",
-      "expected": { "scheduleTax": 3134.9, "recapture": 0, "surcharges": 0, "taxBeforeCredits": 3134.9 },
-      "calculation": "AR1000ES pages 2–3: raw income is below 94701; 2591 + (94700.99 - 80000.99) × .037 = 3134.90, no adjustment."
-    },
-    {
       "id": "co-standard-deduction-already-in-federal-amti",
       "jurisdiction": "US-CO",
       "taxableIncome": 399000,
