@@ -20,6 +20,7 @@ incomeTax:
           sources:
             - p4-sc-al-full-return
             - p4-sc-al-withholding
+            - p4-fed-irs-p15
           vintage: 2025; 2026
           basis: derived
           estimated: true
@@ -218,7 +219,19 @@ incomeTax:
             value: 4
             unit: percent
             evidence: *a2
-          itemized: AL Schedule A; mortgage interest, real estate tax, charity, unreimbursed medical above 4% state AGI;
+          charitable-agi-floor:
+            status: available
+            value: 0.5
+            unit: percent
+            evidence:
+              sources:
+                - p581-al-obbba
+                - p581-al-charity-rule
+              vintage: "2026"
+              basis: published
+              estimated: false
+          itemized: AL Schedule A; mortgage interest, real estate tax, qualifying charity above 0.5% of Alabama AGI,
+            unreimbursed medical above 4% state AGI;
             employee FICA (Social Security plus Medicare withheld, excluding refunded excess), W-2
             city/county/occupational taxes; state income tax and sales tax excluded; real/personal-property
             taxes subject to IRC164 limitations using Alabama AGI
@@ -1057,13 +1070,15 @@ employeePayroll:
         - married-filing-separately
       evidence: &a13
         sources:
-          - p4-sc-ui-inventory
+          - p581-al-claimant-handbook
+          - p581-dol-ui-inventory
           - p4-sc-leave-inventory
-        vintage: 2023; 2026
+        vintage: "2026"
         basis: derived
         estimated: true
-        derivation: DOL 2023 identifies employee UI contributions only in AK NJ PA, carried forward; CRS September
-          2026 identifies no mandatory SDI/PFML program in Alabama. Ordinary private-sector employment has no
+        derivation: The Alabama claimant handbook p. 4 confirms employers fund UI without employee contributions.
+          The January 2026 DOL inventory lists Alabama employer rates on p. 1 (footnotes 3 and 4 on p. 6).
+          CRS September 2026 identifies no mandatory SDI/PFML program in Alabama. Ordinary private-sector employment has no
           identified employee transit/long-term-care levy; employer contributions and voluntary insurance
           excluded.
       params:

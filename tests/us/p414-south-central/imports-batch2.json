@@ -5,7 +5,9 @@
   "files": [
     {
       "path": "data/us/2026/south-central/AL.yaml",
-      "sha256": "ce0896b16e0f56c1508d3dd354ca91f34b4a4dd485c5d28b2b13f8032a1edcbe"
+      "collectorSha256": "ce0896b16e0f56c1508d3dd354ca91f34b4a4dd485c5d28b2b13f8032a1edcbe",
+      "sha256": "91b3bd62d6293b7d3f943629c8435b71ea596ff9b1af4016a4bc67296ba9c355",
+      "change": "Issue #581 review: Schedule A FICA evidence and charitable floor, and current unemployment tax evidence"
     },
     {
       "path": "tests/us/p4-sc/packets/AL-driving.json",

@@ -1,0 +1,33 @@
+Title: Alabama Administrative Code, Rule 810-3-15-.17, charitable contributions
+URL: https://admincode.legislature.state.al.us/api/rule/810-3-15-.17
+Fetched: 2026-12-04
+SHA-256 of the original: d27bb0b168cb7e039b445932844f1ccb1cb540c5dd96cdc3e984746f80b8157e
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+ALABAMA DEPARTMENT OF REVENUE
+ADMINISTRATIVE CODE
+CHAPTER 810-3-15
+DEDUCTIONS FOR INDIVIDUALS GENERALLY
+810-3-15-.17 Charitable Contributions.
+A deduction for charitable contributions is allowable to the
+extent allowed for federal income tax purposes under 26 U.S.C.
+§170; provided, however, that the contributions base shall be the
+adjusted gross income as defined in Code of Ala. 1975,
+§40-18-14.2, except for any net operating loss carryback deduction
+allowable by §40-18-15.2. For interpretation of federal statutes
+adopted by the Alabama Legislature, see Rule 810-3-1.1-.01,
+Operating Rules.
+Author: Roger Frost, Sharon Norman, Hugh Kirkland, James Lucy,
+Lee Johnson, Betty Knowles
+Statutory Authority: Code of Ala. 1975, §§40-2A-7(a)(5),
+40-18-15.
+History: Adopted September 30, 1982. Amended: Filed July 27,
+1988; May 15, 1992. Amended: Filed September 18, 1996; effective
+October 23, 1996. Repealed and New Rule: Filed December 14,
+1999; effective January 18, 2000.
+Revenue Rule 810-3-15-.17
+15-.17-1
