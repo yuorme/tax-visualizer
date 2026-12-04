@@ -1,0 +1,12 @@
+{
+  "students": [
+    { "supported": false, "azDependent": 0, "azYearly": -2406, "idFood": 155, "idYearly": -2649, "orExemption": 263 },
+    { "supported": true, "azDependent": 25, "azYearly": -2824, "idFood": 310, "idYearly": -3197, "orExemption": 526 }
+  ],
+  "azJoint": [
+    { "wages": 20000, "supported": false, "dependent": 125, "family": 120, "excise": 75 },
+    { "wages": 20001, "supported": false, "dependent": 125, "family": 0, "excise": 75 },
+    { "wages": 23600, "supported": true, "dependent": 150, "family": 160, "excise": 100 },
+    { "wages": 23601, "supported": true, "dependent": 150, "family": 0, "excise": 100 }
+  ]
+}

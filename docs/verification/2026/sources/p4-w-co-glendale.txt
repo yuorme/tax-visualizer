@@ -1,0 +1,69 @@
+Title: Official Colorado publication co-glendale
+URL: https://www.glendale.co.us/355/Occupational-Privilege-Tax
+Fetched: 2026-12-02
+Extraction: official publisher text via web tool; direct fetch-source Colorado domain requests returned HTTP 403. Exact tool response below; no original-response hash asserted. Packet hashes pin these extract bytes.
+
+Occupational Privilege Tax | Glendale, CO - Official Website (https://www.glendale.co.us/355/Occupational-Privilege-Tax)
+citeturn28view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.glendale.co.us/355/Occupational-Privilege-Tax","lineno":null}); Total lines: 62
+L0: ###
+L1: 
+L2: 【0†Skip to Main Content】
+L3: 
+L4: [Input] [Input] [Input] [Input] [Input] [Input] [Input] [Input] [Input]
+L5: 
+L6: 【1†Create a Website Account】 - Manage notification subscriptions, save form progress and more.
+L7: 
+L8:   * 【2†Website Sign In】
+L9: 
+L10: [Input: Search…] Search
+L11: 
+L12:   1. 【3†Home】
+L13:   2. 【4†City】
+L14:   3. 【5†Departments】
+L15:   4. 【6†Tax & Licensing】
+L16:   5. Occupational Privilege Tax
+L17: 
+L18: [Input] [Input] [Input] [Input] [Input] [Input] [Input]
+L19: # Occupational Privilege Tax
+L20: 
+L21: Occupational Privilege Tax, sometimes called "head tax," is to be paid monthly by all employees who work within the City of Glendale and earn more than $750 during a calendar month. The $5 monthly fee for these employees is matched by the employer, for a total tax of $10. Self-employed individuals, owners, partners, and officers, who are not paid a salary or commission, are subject to only the employer portion of the tax.
+L22: 【7†Occupational Privilege Tax Ordinance†codepublishing.com】
+L23: 
+L24: 【8†Monthly Occupational Privilege Tax Return (PDF)】
+L25: 
+L26: 【9†Quarterly Occupational Privilege Tax Return (PDF)】
+L27: 
+L28: 【10†Annual Occupational Privilege Tax Return (PDF)】
+L29: 
+L30:   * 【11†Agendas & Minutes】
+L31: 
+L32:   * 【12†Notify Me®】
+L33: 
+L34:   * 【13†Report A Concern】
+L35: 
+L36:   * 【14†Employment†jobs.glendale.co.us】
+L37: 
+L38:   * 【15†Online Payments】
+L39: 
+L40:   * 【16†Records Request†records.govquest.com】
+L41: 
+L42:   1.   1. Glendale Municipal Offices
+L43: 
+L44:   1. 950 S Birch Street
+L45: 
+L46:   1. Glendale, CO 80246
+L47:   1. Phone: 303-759-1513
+L48: 
+L49:   1. 【3†Contact Us】
+L50: 
+L51:   1. 【3†Home】
+L52: 
+L53:   1. 【17†Contact Us】
+L54: 
+L55:   1. 【18†Accessibility】
+L56: 
+L57:   1. 【19†Site Map】
+L58: 
+L59:   1. 【20†Copyright Notices】
+L60: 
+L61: Government Websites by 【21†CivicPlus®†connect.civicplus.com】

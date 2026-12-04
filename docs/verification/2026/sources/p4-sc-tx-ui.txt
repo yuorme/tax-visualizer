@@ -1,0 +1,741 @@
+Title: Unemployment Benefits Handbook
+URL: https://www.twc.texas.gov/files/jobseekers/unemployment-benefits-handbook-twc.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: dcd846b00cde0c4c29297562d9a0960a936ef923b50638e5f1f5306f98861cd9
+Publication date modified: 2024-10-07
+PDF pages: all 18
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 18 ---
+
+Texas Workforce Commission
+Unemployment Benefits
+Handbook
+www.twc.texas.gov
+Register for work at WorkInTexas.com
+BI-99E/S 09/24
+
+--- PDF page 2 of 18 ---
+
+WELCOME TO
+UNEMPLOYMENT BENEFITS
+Welcome to the Unemployment Insurance (UI) Benefits Handbook. Our handbook
+explains your benefits, lists your rights and responsibilities, and offers career resources.
+You are responsible for knowing the information TWC sends you, and you must follow
+all UI laws and regulations to receive benefits. Respond to TWC promptly by phone or
+in person as requested. Learn more about TWC at twc.texas.gov
+Helpful Info
+Unemployment Benefits Services: Apply for benefits online, check your claim status,
+request payment, sign up for and view electronic correspondence, and other options.
+Available 24/7. See: www.twc.texas.gov/services/apply-benefits
+Tele-Serv: Automated Phone Claim Service. Check the status of your claim, request
+payment, and other options. Call: 800-558-8321.
+Larry – TWC Virtual Assistant: Get immediate answers to many UI questions from
+TWC’s online Virtual Assistant. Select “Chat with us” on any TWC webpage.
+Contact Request: Ask us to contact you:
+https://apps.twc.texas.gov/EXTCBK/ecrs/claimant?language=en
+Benefits Customer Service: Speak with a customer service representative.
+Call 800-939-6631.
+Report Unemployment Fraud or Identity Fraud
+Fraud: www.twc.texas.gov/services/report-fraud
+Identity theft: www.twc.texas.gov/programs/unemployment-benefits/fraud
+Veterans Services: Help with employment and transitioning after the military.
+See: www.twc.texas.gov/services/veterans
+TWC Civil Rights & Employment Discrimination Complaints:
+See: http://www.twc.texas.gov/programs/civil-rights/employment-discrimination
+or call their main number at: 800-628-5115.
+Texas Payday Law: For information on Texas Payday Law, Texas Child Labor Law, and
+the Texas Minimum Wage Act, see www.twc.texas.gov/programs/wage-and-hour
+Wage Claim Investigations: If you worked for an employer but did not get paid, you can
+ask us to investigate your wage claim under the Texas Payday Law. See:
+www.twc.texas.gov/programs/wage-and-hour/texas-payday-law or call 800-832-9243.
+211: For additional services, including help with utilities, food, rent, and more, visit
+www.211texas.org or call 2-1-1.
+2 – Unemployment Benefits Handbook (09/24)
+
+--- PDF page 3 of 18 ---
+
+AN INTRODUCTION TO
+TEXAS WORKFORCE COMMISSION (TWC)
+We help grow and support the workforce in Texas by administering the unemployment
+benefits program, job search resources, and workforce development services for
+employers and claimants. We are part of Texas Workforce Solutions, a statewide
+network providing free job seeker services at local offices statewide. Learn more at:
+www.twc.texas.gov/agency/about and www.twc.texas.gov/agency/workforce-
+development-boards
+Unemployment Benefits Definition
+We pay unemployment benefits to eligible workers who file for benefits (claimants) who
+lose their jobs through no fault of their own. Eligible claimants may receive benefits for
+up to 26 weeks. The 26 weeks do not have be consecutive but must be paid during the
+52-week year that begins when the claim is filed. Employers subject to the Texas
+Unemployment Compensation Act (TUCA) support unemployment benefit payments
+by paying taxes that cannot be deducted from employees’ paychecks. Learn more at:
+www.twc.texas.gov/programs/unemployment-benefits/basics-of-applying
+Protecting Your Privacy
+Your claim is confidential. However, we share some information with government
+agencies that administer and enforce laws. We send a notice of your claim to your last
+employer and may communicate with other former employers. If we pay you by debit
+card, we share information with our debit card provider. Government agencies and our
+debit card provider must agree to comply with confidentiality laws. The information also
+may be used for statistical analysis, research, and evaluation.
+Texas Unemployment Compensation Act (TUCA)
+TUCA, Title 4, Subtitle A of the Texas Labor Code, governs how TWC administers
+unemployment benefits. Learn more about TUCA and other laws:
+www.twc.texas.gov/agency/laws-rules-policy/primary-enabling-state-statutes
+Vocational Rehabilitation (VR) Program
+Do you have a physical or mental disability, or a visual or hearing impairment that
+affects your ability to obtain, maintain, or advance in employment? Contact
+www.twc.texas.gov/programs/vocational-rehabilitation to help you find and retain
+meaningful employment.
+Equal Opportunity Employer/Program
+Auxiliary aids and services are available upon request to individuals with disabilities.
+Call 711 for Relay Texas or visit: https://relaytexas.com/
+Unemployment Benefits Handbook (09/24) – 3
+
+--- PDF page 4 of 18 ---
+
+LIFE OF YOUR
+UNEMPLOYMENT BENEFITS CLAIM
+ID Protection &
+Fraud Warning
+Page 5
+TWC is committed to helping protect your identity and
+preventing unemployment fraud.
+See: www.twc.texas.gov/programs/unemployment-
+benefits/fraud
+Apply for
+Benefits
+Page 6
+After you lose your job, apply for benefits either online
+using Unemployment Benefits Services (UBS) at
+www.twc.texas.gov/services/apply-benefits or by
+calling Benefits Customer Services at 800-939-6631.
+Search
+for Work
+Page 7
+You must register and search for work on
+WorkInTexas.com within three days of applying for
+benefits.
+Request
+Payment
+Page 8
+Request payment every two weeks while you wait for a
+decision or appeal, or you might not get paid.
+See: www.twc.texas.gov/programs/unemployment-
+benefits/request-benefit-payments
+Determining
+Eligibility
+Page 10
+It can take a minimum of four weeks to determine
+whether you qualify for benefits.
+See: www.twc.texas.gov/programs/unemployment-
+benefits/application-results
+Ongoing
+Eligibility
+Requirements
+Page 14
+To remain eligible, you must be able, available, and
+actively seeking full-time work.
+See: www.twc.texas.gov/programs/unemployment-
+benefits/ongoing-eligibility-requirement
+Appeal a
+Decision
+Page 16
+If you are denied benefits and you disagree, you can
+appeal the decision.
+See: www.twc.texas.gov/services/file-unemployment-
+appeal
+Overpayments
+& Repayment
+Page 17
+If TWC pays you benefits you are not eligible for, it
+creates an overpayment that you must repay.
+See: www.twc.texas.gov/programs/unemployment-
+benefits/overpayments
+End of
+Your Claim
+Page 18
+Your claim ends when you return to full-time work,
+exhaust your benefits, or it expires. Request your
+waiting week payment online or on Tele-Serv.
+See: www.twc.texas.gov/programs/unemployment-
+benefits/stop-your-claim
+4 – Unemployment Benefits Handbook (09/24)
+
+--- PDF page 5 of 18 ---
+
+ID PROTECTION AND
+FRAUD WARNING
+TWC Protects Your Personal Information
+To protect your personal information and prevent fraud, we may ask you to verify your
+identity. This ensures you are the only one who can access your unemployment claim.
+See: www.twc.texas.gov/programs/unemployment-benefits/fraud
+What is Fraud?
+You commit fraud if you give false or misleading information or
+answer questions for anyone else. Unemployment fraud is a serious
+crime that TWC works hard to prevent and does prosecute.
+Fraud Includes:
+• Not reporting all the hours you worked and your gross earnings for all your jobs
+• Giving TWC false information or leaving out information on purpose
+• Using another person’s identity to apply for or receive benefits
+• Having another person use your identity to apply for benefits or request
+payment
+• Using wages in your base period that do not belong to you to qualify for a
+higher benefit payment amount
+If you commit fraud, you will lose all your remaining benefits. You will also have to pay
+back the benefits you were not eligible to receive, plus a 15 percent penalty. You could
+face fines and criminal prosecution.
+Once you return to full-time work, you are no longer eligible for unemployment benefits
+even if your new job pays less. If you keep requesting benefit payments after you return
+to full-time work and fail to report all your work hours and earnings, you will also face
+fraud charges and possible jail time. Stop requesting payment after your first week of
+full-time work and report your work hours and earnings for that week.
+Truth in Filing
+All information you give must be true and complete to the best of
+your knowledge. You may be penalized for withholding or giving
+incorrect information, including penalties for perjury regarding
+citizenship or immigration status. If the information you provide is
+incorrect, you may not be able to receive benefits and you may be
+prosecuted.
+Unemployment Benefits Handbook (09/24) – 5
+
+--- PDF page 6 of 18 ---
+
+APPLY AND
+QUALIFY FOR BENEFITS
+How to Apply
+Apply for benefits online 24/7 using Unemployment Benefits Services at
+www.twc.texas.gov/services/apply-benefits or by calling: 800-939-6631.
+Your claim year begins on the Sunday of the week you apply for benefits and lasts for 52
+weeks. You might not be paid benefits right away. Your benefit payments may last up to
+26 weeks, so you may run out of benefits before your benefit year ends.
+Qualify for Benefits
+After you apply for unemployment benefits, you must qualify in all these areas.
+See: www.twc.texas.gov/services/apply-benefits
+1. Base Period Wages
+You must have earned enough wages from employers subject to TUCA during your
+base period, which is the first four of the last five completed calendar quarters
+before your claim start date. See page 10
+2. Qualifying Job Separation
+You must be unemployed or working reduced hours through no fault of your own.
+This means you lost your job because of a qualifying job separation. See page 11
+3. Searching for Work
+You must register and search for work within three business days from the day you
+applied for unemployment in Texas. Register either online at WorkInTexas.com or at a
+local Texas Workforce Solutions office and keep your registration active. See page 7
+4. Ongoing Eligibility Requirements
+To remain eligible, you must be able, available, and actively seeking full-time work each
+week you request payment. See page 14
+Not a U.S. Citizen?
+We can only pay benefits to U.S. citizens and noncitizens working legally in
+the United States. If you are not a citizen, we must verify your Alien
+Registration number with U.S. Citizenship and Immigration Services (USCIS).
+If you worked here illegally, we cannot use your wages to calculate benefits.
+6 – Unemployment Benefits Handbook (09/24)
+
+--- PDF page 7 of 18 ---
+
+REGISTER AND
+SEARCH FOR WORK
+Register for Work
+You must register and search for work within three business days after you apply for
+benefits in Texas. If you live in Texas or a bordering state, but commute to work in
+Texas, register on WorkInTexas.com. If you live in another state, register at a local state
+job bank. To find one, see: https://www.careeronestop.org/JobSearch/FindJobs/state-
+job-banks.aspx
+Work Search Requirements
+Unless TWC tells you that you are exempt, you must make at least the minimum
+number of work search activities each week. Document your work searches on a work
+search log. Download TWC’s work search log from the link below. You can use your own,
+but it must contain the same information. If you work part time, you must continue to
+search for full-time work.
+Be prepared to submit your work search log when we ask for it. If you do not, TWC may
+deny or delay your benefits. We verify your work search activities. Keep your logs after
+you find work. We may ask to see your logs any time for up to two years from your claim
+start date. See: www.twc.texas.gov/programs/unemployment-benefits/work-search-
+requirements
+Need Job Search Assistance?
+Take advantage of the free services available in person and virtually at your nearest
+Workforce Solutions office, including access to job postings, job search resources,
+training programs, exploring career options, and preparing resumés and applications.
+See: www.twc.texas.gov/find-locations
+• Get help finding your next job at one of our virtual and in-person job fairs. See:
+www.twc.texas.gov/events
+• Find more job-search tips at: www.twc.texas.gov/services/job-search
+• Add to your job skills through our Digital Skills Building initiative at:
+www.twc.texas.gov/services/job-training/digital-skills
+Commission-Approved Training Opportunities
+If you are in Commission-approved training, TWC may exempt you
+from work search and other requirements. Contact Workforce
+Solutions staff to find out if your training meets the criteria.
+Unemployment Benefits Handbook (09/24) – 7
+
+--- PDF page 8 of 18 ---
+
+REPORT INCOME AND
+REQUEST PAYMENT
+Request Payment Every Two Weeks
+Do not wait for TWC to notify you of your eligibility. Request payment on your first
+scheduled filing date and every two weeks after that or your payments may be delayed.
+See the instructions we sent you listing your filing day and your first filing date.
+Request payment online 24/7 on Unemployment Benefits Services, plus view a tutorial
+or get more information at: www.twc.texas.gov/services/apply-benefits. You can also
+request payment by calling Tele-Serv at 800-558-8321.
+Payment Options
+TWC pays benefits on our debit card or by direct deposit. Important: If you were paid
+benefits before but your bank account has changed, update it IMMEDIATELY or you may
+not receive your payments. To review or change your payment method, log on to UBS or
+call Tele-Serv.
+Debit Card: If you do not change to direct deposit, TWC pays you on
+our TWC debit card, which will arrive by mail. IMPORTANT! Activate
+your card immediately! You have one year to activate your card, or
+your payments revert to the state and cannot be reissued. See:
+www.twc.texas.gov/programs/unemployment-benefits/receiving-
+benefit-payments-debit-card
+Direct Deposit: TWC deposits your payments into your personal
+checking or savings account at most United States banks or credit
+unions. If you sign up, it takes up to eight days to verify your bank
+account. If you request payment during the eight days, we pay you by
+check. If we cannot verify your account, we pay you by debit card.
+See: www.twc.texas.gov/programs/unemployment-
+benefits/receiving-benefit-payments-direct-deposit
+Report All Income
+You must report all the hours you worked and earnings before deductions from all your
+job(s) for each week you request payment. No exceptions. If you do not, it may cause
+overpayments you must repay, and we may consider this fraud.
+Report your total gross earnings, not “take-home” pay, for each week in which you
+worked, not when you got paid. If you have not yet been paid, calculate your gross
+earnings by multiplying the number of work hours by your hourly pay. Report your
+hours for each week from Sunday through Saturday.
+8 – Unemployment Benefits Handbook (09/24)
+
+--- PDF page 9 of 18 ---
+
+Work is any kind of service for pay, including, but not limited to working full time; part
+time; reduced hours; temporary, contract, casual or day labor; side jobs; commission-
+only; tips; paid training/orientation; and self-employment. You must report any
+additional pay such as severance pay, or wages paid instead of a notice of layoff. If you
+are on a temporary layoff with a definite return-to-work date and receive vacation, sick
+leave or holiday pay, you must report that, too. For more information, see:
+www.twc.texas.gov/programs/unemployment-benefits/report-your-work-earnings
+Working and Receiving Benefits While Unemployed
+Once you return to work full time, you are no longer eligible for benefits, even if you will
+not get paid right away or get paid less. If you work part time or more than one job, you
+may remain eligible as long as you report all your work and earnings from all your jobs
+for each week, meet our requirements, and look for full time work.
+If you work part time, you can earn up to 25 percent of your weekly benefit amount
+(WBA) before TWC reduces your payment. If you earn more than 125 percent of your
+WBA, we cannot pay you benefits for that week. If you are working the customary full-
+time hours for your occupation, we cannot pay you benefits, even if your earnings are
+below your allowed amount. If you lose any job while filing for benefits, we will
+investigate why you lost your job to determine if you are still eligible.
+TWC compares your reported income with state and federal wage databases and
+investigates when the numbers do not match. If you do not report all your work and
+earnings, TWC will find out and it will cause an overpayment you must repay. You may
+be also charged with fraud.
+Paying Taxes on Your Benefits
+Your benefits are taxable income that you must report to the Internal Revenue Service
+(IRS). At your request, we withhold 10 percent of your gross benefit payment for taxes
+and pay them to the IRS. To request withholding, log on to UBS at
+www.twc.texas.gov/services/apply-benefits or call Tele-Serv at 800-558-8321.
+See: www.twc.texas.gov/programs/unemployment-benefits/federal-income-taxes
+IRS Form 1099-G
+We send you an IRS Form 1099-G, Certain Government Payments, each January showing
+the total benefits paid in the previous calendar year. You can find the amount we
+withheld on Tele-Serv or online on UBS. You do not need Form 1099-G to file your taxes,
+you only need the total amount of benefits paid, the total amount of taxes withheld
+(if any), and TWC’s tax account number: 74-2764775.
+Unemployment Benefits Handbook (09/24) – 9
+
+--- PDF page 10 of 18 ---
+
+DETERMINING YOUR
+ELIGIBILITY FOR BENEFITS
+Benefit Eligibility – Base Period Wages
+You need to have earned enough wages from an employer subject to TUCA during your
+base period, which is the first four of the last five completed calendar quarters before
+the start of your claim. See: www.twc.texas.gov/programs/unemployment-
+benefits/eligibility-benefit-amounts
+Base Period Wages & Chart
+Find the month you filed your claim in the white boxes. The quarters in the blue boxes
+on the same line make up your base period. A new quarter begins on the first Sunday in
+January, April, July, and October.
+OCT
+NOV
+DEC
+JAN
+FEB
+MAR
+APR
+MAY
+JUN
+JUL
+AUG
+SEP
+JAN
+FEB
+MAR
+JAN
+FEB
+MAR
+APR
+MAY
+JUN
+JUL
+AUG
+SEP
+OCT
+NOV
+DEC
+APR
+MAY
+JUN
+APR
+MAY
+JUN
+JUL
+AUG
+SEP
+OCT
+NOV
+DEC
+JAN
+FEB
+MAR
+JUL
+AUG
+SEP
+JUL
+AUG
+SEP
+OCT
+NOV
+DEC
+JAN
+FEB
+MAR
+APR
+MAY
+JUN
+OCT
+NOV
+DEC
+Benefit Statement
+We send a Statement of Wages and Potential Benefit Amounts that shows whether you
+earned enough wages in your base period. This statement includes your potential
+weekly benefit amount (WBA), the maximum benefit amount (MBA) you could receive
+during your benefit year, and how TWC calculated your benefits. Call TWC immediately
+at 800-939-6631 if your benefit statement has the wrong Social Security number or if
+wages are missing, incorrect, or do not belong to you and ask us to investigate.
+If you worked for the federal government, the military, or in other states, your first
+benefit statement will not include your base period wages. We send a new statement
+once we receive additional wage information.
+Note: Your benefit statement only shows if you earned enough wages to start a claim
+and does not guarantee benefits. If you did not earn enough, you are not eligible.
+10 – Unemployment Benefits Handbook (09/24)
+
+--- PDF page 11 of 18 ---
+
+Alternate Base Period
+If you were out of work for at least seven weeks in one of your base period quarters
+because of a medically verifiable illness, injury, disability, or pregnancy that began
+within 24 months from your claim start date, call customer service at 800-939-6631 and
+ask if you can use an alternate base period.
+How TWC Calculates Your Benefit Amounts
+Your benefit amounts depend on the amount of qualifying wages you were paid during
+your base period. To qualify monetarily:
+• Your total base-period wages must equal 37 times your WBA
+• You must have wages in at least two of the four base period quarters
+• If you qualified on a prior claim, you must have earned six times your new WBA
+since your last claim
+We calculate your weekly benefit amount (WBA) by using your base-period quarter with
+the highest total wages. We divide that number by 25 and round to the nearest dollar.
+Your maximum benefit amount (MBA) is 26 times your WBA or 27 percent of the total of
+all your base period wages, whichever is less. Your benefit amounts cannot be less or
+more than the minimum or maximum WBAs in Texas at the time you apply.
+See: www.twc.texas.gov/programs/unemployment-benefits/eligibility-benefit-amounts
+You can estimate your potential benefit amount using TWC’s Benefits Estimator at:
+https://apps.twc.texas.gov/UBS/benefitsEstimator.do
+Investigating Your Claim
+If you earned enough wages, TWC must investigate why you lost your job, which can
+take a minimum of four weeks. We must notify your last employer, who has 14 days to
+respond, and then investigate your job loss and any other issues that affect your
+eligibility. We will then send you determinations telling you if you are eligible.
+To be eligible, you must be either unemployed or working reduced hours through no
+fault of your own, which means you lost your job because of a qualifying job separation.
+Examples include layoff, reduction in hours or wages not related to misconduct, being
+fired for reasons other than misconduct, or quitting for a reason covered under the law.
+If you quit for a qualifying reason under the law, such as not being paid or dealing with a
+hostile work environment, you must have proof of the reason and that you tried to
+correct the problem with your employer before quitting. If you quit for a personal
+reason, such as staying home with your children or starting your own business, we
+cannot pay you benefits.
+Unemployment Benefits Handbook (09/24) – 11
+
+--- PDF page 12 of 18 ---
+
+TWC sends a Determination Notice on each eligibility issue with a decision on whether
+we can pay you benefits. All decisions must say you are eligible. If even one decision
+says you are not eligible, TWC cannot pay you benefits. If you disagree with any
+decision, you can appeal it. You must appeal each decision you disagree with separately.
+See: www.twc.texas.gov/programs/unemployment-benefits/application-results
+Note: Remember to request payment every two weeks while you are waiting for a
+determination or an appeal.
+Requalifying after a Disqualification
+If TWC disqualifies you because of your job separation or other reasons, you can end the
+disqualification if you return to work, either become unemployed through no fault of
+your own or continue working a part-time job, and:
+• Worked at least 30 hours each week (consecutive seven-day period) for six
+weeks or earned wages equal to six times your weekly benefit amount.
+• Provide TWC with proof of your work or earnings, such as a document from
+your employer, or pay stubs or bank statements showing direct deposit.
+Temporary Help Agency
+If you last worked for a temporary help agency, that agency has
+three business days after your last assignment ends to offer a new
+assignment. If you apply without seeking immediate reassignment
+or before three business days have passed, we cannot pay benefits.
+Professional Employer Organization
+If you last worked for a Professional Employer Organization
+(staff leasing firm), you must contact that company
+immediately for a new assignment before you apply.
+ISSUES AFFECTING YOUR
+ELIGIBILITY
+For more information about all these issues, see:
+www.twc.texas.gov/programs/unemployment-benefits/eligibility-
+benefit-amounts
+Working in Other States – Combined Wage Claims
+If you worked in more than one state, you can apply for benefits in any
+one of the states where you earned base period wages. You can apply
+in only one state, but you can ask that state to combine all your wages
+into a single claim. You must register for work in the state you live in.
+See “If You Earned Wages in More than One State.”
+12 – Unemployment Benefits Handbook (09/24)
+
+--- PDF page 13 of 18 ---
+
+Other Payments
+If you receive any additional pay from your last employer, you must
+report it, including severance pay or wages instead of notice of layoff.
+This also includes other types of additional pay, such as vacation pay or
+wages from partial employment. You may still be eligible for benefits,
+but you might not get paid benefits for any weeks you received
+additional pay. See: www.twc.texas.gov/programs/unemployment-
+benefits/how-money-other-sources-can-affect-your-benefits
+Pensions, retirement pay, annuities, or other payments you receive
+from an employer who paid you wages in your base period can reduce
+your weekly benefit amount. Report any changes in the amounts you
+are receiving. Railroad Retirement Income and Social Security do not
+reduce your benefit amount. You must also report any workers’
+compensation or disability insurance payments when you apply for
+benefits. These can affect your eligibility. TWC will decide based on the
+type of payment and your ability to work.
+School Employees
+We cannot use your school wages to calculate your benefits if you have
+reasonable assurance of going back to work after a break in the
+academic year or if you are between academic years. See “If You
+Worked for a School.”
+Federal Employees
+If you worked for the federal government, you need to provide proof
+of your federal employment or wages after you apply. See “If You
+Worked for the Federal Government.”
+Former Military Servicemembers
+Your military wages qualify you for benefits if you separated under
+honorable conditions and completed your first full term of service. If
+you did not complete your first full term, you must have separated due
+to an exception specified by Congress. Reservists and National Guard
+members are eligible if they served at least 180 days of continuous
+active service and received a DD Form 214 when separated. See “If You
+Served in the Military.”
+Unemployment Benefits Handbook (09/24) – 13
+
+--- PDF page 14 of 18 ---
+
+Labor Disputes (Strikes)
+If you stopped working because of a labor dispute, you cannot receive
+benefits during the dispute. This does not apply to a “lock-out.” You will
+be disqualified until you no longer have any part in the labor dispute. It
+does not matter if you are a union member. You will also be
+disqualified if you do not cross a picket line or refuse to perform your
+customary work during the strike. See “If You are Involved in a Labor
+Dispute or Strike.”
+Disaster Aid – Disaster Unemployment Assistance (DUA)
+If you lost your job or business as a direct result of a major disaster
+declared by the President of the United States, you may be eligible for
+DUA. If you are also eligible for regular unemployment benefits, TWC
+will pay those first. See: www.twc.texas.gov/programs/unemployment-
+benefits/disaster-unemployment-assistance
+Foreign Trade
+If you lost your job due to foreign competition, you may be eligible
+for Trade Adjustment Assistance (TAA). TAA includes retraining, job
+search and relocation aid, and weekly Trade Readjustment Allowance
+(TRA) benefits. Trade-affected workers aged 50 or older may be eligible
+for a wage-subsidy program. See “If You Lost Your Job Due to
+Foreign Trade.”
+Note: The TAA program expired on June 30, 2022. The U.S. Department
+of Labor will no longer certify new petitions after that date. Existing
+petitions are still active and trade-affected workers under the existing
+petitions are still eligible for TAA services.
+STAYING ELIGIBLE FOR
+UNEMPLOYMENT BENEFITS
+Ongoing Weekly Eligibility Requirements
+If you do not meet all ongoing weekly eligibility requirements, TWC cannot pay you
+benefits. See: www.twc.texas.gov/programs/unemployment-benefits/ongoing-
+eligibility-requirement. To remain eligible, you must:
+• Be totally or partially unemployed (hours reduced to part time by your employer)
+• Request payment every two weeks as scheduled
+• Respond when contacted
+• Be able, available, and actively seeking full-time work
+• Complete your work search requirements and record your work search activities
+• Apply for and accept suitable work
+14 – Unemployment Benefits Handbook (09/24)
+
+--- PDF page 15 of 18 ---
+
+Able & Available
+To be considered able and available, you must:
+• Be physically and mentally able to work the days and hours required for the job
+you are seeking
+• Be available for and accept suitable work, if offered
+• Not be in jail
+• Have adequate transportation and childcare
+• Accept the usual rate of pay for your qualifications and experience
+• Lower your new employment wage request to 75 percent of your normal wage
+after the eighth week of unemployment
+Apply for and Accept Suitable Work
+You must apply for and accept suitable work. Suitable work is any job that:
+• Meets your experience, qualifications, and training
+• Meets the working conditions and pay for similar jobs in your area
+• Does not risk your health, safety, or morals
+• Is within an acceptable distance from your home
+TWC also decides whether a job is suitable based on how long you have been
+unemployed. For the first eight weeks, you must be willing to accept a suitable job that
+pays at least 90 percent of your normal wage. After eight weeks, you must be willing to
+accept a suitable job that pays at least 75 percent of your normal wage.
+Special Reemployment Activities
+If TWC selects you to receive reemployment services, you must participate. Your local
+Workforce Solutions office will contact you if you are selected. You must respond by the
+date requested and participate, or you might not get paid.
+TWC Correspondence: Respond when Contacted
+You must respond to all TWC and Workforce Solutions contact requests, either by
+phone or in person. If you do not, this could impact your benefits, and could result in an
+overpayment. You will receive all TWC correspondence by U.S. mail unless you sign up
+for Electronic Correspondence (EC) on UBS at: www.twc.texas.gov/services/apply-
+benefits. With EC, you will receive most, but not all, of your notices in a secure, online
+mailbox.
+You are responsible for checking your mail or EC regularly and for keeping your mailing
+address, phone number, and email address current with TWC and WorkInTexas. To
+update your information, log on to UBS and WorkInTexas or call 800-939-6631.
+Unemployment Benefits Handbook (09/24) – 15
+
+--- PDF page 16 of 18 ---
+
+UNDERSTANDING YOUR
+APPEAL RIGHTS
+What is an Appeal?
+If you receive a Determination Notice stating we cannot pay you benefits, you can
+appeal within 14 days of the date we mailed it. An appeal is your written notice that you
+disagree with a decision and want your case decided through the appeal process. See:
+www.twc.texas.gov/services/file-unemployment-appeal
+To protect your rights, TUCA provides for three levels of appeal. The first level is a
+telephone hearing with the Appeal Tribunal (AT). If you disagree with the AT decision,
+the second level is to submit a Commission Appeal (CA). Finally, you may appeal the CA
+decision by submitting a Motion for Rehearing or suing TWC in a civil court.
+How to Appeal
+You must appeal in writing to TWC, which includes appealing online. You must explain
+why you disagree with the decision and provide evidence in support of your position.
+Your appeal should include:
+• Your name, address, and Social Security number (SSN)
+• The Date Mailed, shown at the top of the determination you want to appeal
+• A copy of the determination you are appealing, if possible
+• Why you are appealing the determination, along with supporting evidence
+• Any dates you are not able to participate in a hearing
+Submit your appeal:
+• For the fastest service, appeal online at:
+https://apps.twc.texas.gov/UBS/security/logon.do
+• If you need Internet access, go to any Workforce Solutions office.
+See: www.twc.texas.gov/find-locations
+• If you cannot appeal online, you can appeal by fax or mail
+Appeal Deadline
+You must appeal within 14 days from the mail date on the decision or your appeal may
+not be heard. The deadline is on the Determination notice. Your employer can also
+appeal any claim decision by the 14-day deadline. We use the date and time of your
+online or fax appeal or the postmark date (if mailed) to determine if it is on time.
+Mailing or faxing could delay processing. We do not accept appeals by phone or email.
+Important! If you appeal late, your appeal must explain why. If TWC decides not to hear
+your case because you appealed late, we mail you a decision that you can appeal.
+16 – Unemployment Benefits Handbook (09/24)
+
+--- PDF page 17 of 18 ---
+
+Next Steps
+We mail you a hearing packet with the date and time of your hearing and instructions
+on submitting additional documents. Take part in the hearing. The hearing officer
+decides based on evidence from the hearing. If you cannot participate, call the hearing
+officer at the number on the notice. You can ask for an interpreter or special services for
+you or your witnesses. The hearing officer will mail you the decision after the hearing.
+Reminder
+Request payment every two weeks while an appeal is
+pending unless you return to full-time work. If the appeal is in
+your favor, we can pay you only for the weeks you requested
+payment and met all other eligibility requirements.
+REPAYING
+OVERPAYMENTS
+What are Overpayments?
+Overpayment occurs when TWC pays unemployment benefits that you were not eligible
+to receive. You must repay all overpayments before we can pay you benefits. If the
+overpayment happened due to fraud, you also have to pay a 15 percent fraud penalty.
+See: www.twc.texas.gov/programs/unemployment-benefits/overpayments
+Overpayments are often caused if you:
+• Do not report earnings correctly
+• Provide false or incorrect information
+• Do not participate in reemployment activities when required
+• Commit fraud
+• Become ineligible after TWC paid you benefits, such as when an appeals
+decision reverses your eligibility
+There is no statute of limitations for overpayments. TWC cannot forgive or dismiss the
+overpayment and there is no exception for hardship. Overpayments stay on your record
+until repaid. You must repay even if the overpayment was not your fault.
+TWC will send you a Statement of Overpaid Benefits Account explaining the
+overpayment and how to repay it. You can appeal the decision that caused the
+overpayment. If you are requesting benefit payments and are eligible, we apply each
+weekly payment toward reducing your overpayment. If you have an overpayment in
+another state, we send your weekly benefits to the other state.
+Unemployment Benefits Handbook (09/24) – 17
+
+--- PDF page 18 of 18 ---
+
+How to Pay an Overpayment Directly
+You can pay online by debit card or e-check, or by mail. We cannot accept payment by
+phone, credit card, or PayPal.
+Need Assistance?
+If you are not receiving benefits and cannot repay the entire amount at once, we include
+a repayment schedule on the Overpaid Benefits notice. To use, submit the Minimum
+Payment Due amount shown on the notice by the due date.
+Past Due Overpayment
+If you owe TWC for an overpayment due to fraud or corrected earnings, your Internal
+Revenue Service (IRS) tax refund(s) may be reduced by the amount you owe under the
+Treasury Offset Program (TOP).
+FULL-TIME JOB OR EXHAUST YOUR BENEFITS:
+END OF YOUR CLAIM
+How Your Claim Ends
+Your claim ends when you exhaust your benefits, your claim year expires, or you return
+to full-time work or with the customary full-time hours for your occupation. Contact
+TWC to stop your unemployment claim and receive your waiting week payment. See:
+www.twc.texas.gov/programs/unemployment-benefits/stop-your-claim
+Waiting Week
+Texas law requires TWC to hold the benefits for the first payable week as the “waiting
+week” for all claimants. We pay your waiting week after you have received two times
+your weekly benefit amount and returned to full-time work or exhausted your benefits.
+See: www.twc.texas.gov/programs/unemployment-benefits/request-benefit-payments
+Exhaust Your Benefits
+Your benefits are exhausted when you have received all the regular benefits you were
+eligible for and your claim balance is zero ($0). This means TWC has paid you your
+maximum benefit amount and there are no more benefits. You cannot appeal this.
+Tell Us You Are Hired
+When you return to full-time work, you are no longer eligible even if your new job pays
+less or you have a remaining claim balance. If you keep requesting payment after you
+start your new full-time job and fail to report all your work hours and earnings, you may
+also face fraud charges and possible jail time. Stop requesting payment after your first
+week of full-time work and report your work hours and earnings for that first week.
+18 – Unemployment Benefits Handbook (09/24)

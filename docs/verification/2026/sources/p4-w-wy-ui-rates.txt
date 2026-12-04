@@ -1,0 +1,64 @@
+Title: Unemployment Insurance
+URL: https://dws.wyo.gov/dws-division/unemployment-insurance/employers/unemployment-tax-rates/
+Fetched: 2026-12-02
+SHA-256 of the original: 66e1b5fc48b0336abc216ed527bdf424c95105511b90a38d03ca29a39e5e2ff3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Unemployment Insurance
+
+[image: Man talking on his phone and using a laptop at his desk]
+
+# Unemployment Tax Rates
+
+The Unemployment Tax Rates in Wyoming are assigned per W.S. 27-3 Article 5.
+
+Employers with at least three years of “experience” on their account will be assigned a base rate calculated on their specific benefit ratio. They will also be assigned four additional rate factors. The base rate and these four factors when added together will result in their total tax rate for the calendar year. Annual rate notices will be mailed to these employers no later than December 31 of the prior year.
+
+New employers (with less than three years of “experience”) will be assigned a base rate calculated on their specific industry. They will also be assigned four additional rate factors. The base rate and these four factors when added together will result in their total tax rate for the calendar year.
+
+Upon completion of a Joint Business Registration (and Out of State Questionnaire for businesses not residing in Wyoming), a new employer will receive a notice of their rate. If an employer fails to complete their registration prior to submitting their report, they will be assigned the highest base rate possible which is 8.5%.
+
+If you have questions about UI Tax Rates, please call the Unemployment Tax Helpline at 307-235-3217.
+
+- Unemployment Insurance
+- Disclosure and Release of Information
+- Protect Against Fraud and Identity Theft
+- Wyoming Unemployment Insurance User Portal (WYUI)
+
+- North American Industry Classification System Grouping
+- Unemployment Taxable Wage Base
+
+- Certificate of Good Standing
+- Employers
+
+- Refund of Unemployment Credit
+- Reporting Due Dates
+- Employer Account Charging
+- Short Time Compensation (STC)
+- State Information Data Exchange System (SIDES) E-Response
+- Third Party And Payroll Provider FAQ
+- Unemployment Tax Rates
+- Wyoming New Hire Reporting
+
+- Claimants
+
+- Identity Verification
+
+- Verify Your Identity with ID.me
+- Verify Your Identity with Login.gov
+
+- Filing for UI
+
+- Reporting Earnings, Tips, and Self-Employment
+
+- RESEA Program
+- FAQ
+
+- Appeals
+
+- Benefit Accuracy Measurement Program
+- What to Expect if You Have an Overpayment
+
+- Contact
+- Report Fraud

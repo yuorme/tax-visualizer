@@ -456,7 +456,7 @@ test("P6d Missouri itemization without after-tax premiums does not require unrel
 
 test("P6d exported Form 5695 adjustments match the per-worker amounts used by existing goldens", () => {
   for (const [id, expected] of [
-    ["mo-line6-spouse-premiums-round-before-sum", [251, 251]],
+    ["mo-line17-equal-spouse-shares", [251, 251]],
     ["mo-line17-unequal-shares-exact-half-dollars", [32, 59]],
   ] as const) {
     const f = round3Golden.cases.find(f => f.id === id);

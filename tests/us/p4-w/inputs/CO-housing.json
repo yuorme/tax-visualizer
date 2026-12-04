@@ -1,0 +1,30 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-CO",
+  "sources": {
+    "p4-w-acs-co": {
+      "label": "ACS 2025 one-year Colorado housing; four-table pinned packet",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-w-acs-co",
+      "path": "../../../../docs/verification/2026/sources/p4-w-acs-co.txt",
+      "sha256": "45f869469aab129ab1ccf390b65bcdb17590797aba37bfd8d2e9bfc8b2c696bc"
+    }
+  ],
+  "acs": {
+    "source": "p4-w-acs-co",
+    "series": "acs1",
+    "ownerUniverse": "Owner-occupied housing units",
+    "B25077_001E": 567600,
+    "B25090_001E": 5961991100,
+    "B25082_001E": 1132171268000,
+    "B25064_001E": 1839
+  }
+}

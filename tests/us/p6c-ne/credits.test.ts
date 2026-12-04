@@ -276,18 +276,6 @@ test("CT and NJ still require the missing owner bill on the last eligible income
   }
 });
 
-test("PA Schedule SP retains exact payroll cents until each entry is rounded", () => {
-  // 6500.57 - 2405.07 = 4095.50. Lines 1 and 10 enter 4096 and 2405, selecting 90%.
-  const value = input({
-    ...fixture("US-PA", ["pa-tax-forgiveness"]),
-    income: 4095.5,
-    earned: 6500.57,
-    section125: 2405.07,
-    tax: 100,
-  });
-  assert.equal(complete(calculate(value)).nonrefundableCredits[0].amount, 90);
-});
-
 test("PA allocates one working credit by taxable compensation independent of worker order", () => {
   // Section 125 premiums reduce PA compensation. Traditional deferrals remain taxable.
   for (const [wages, section125, traditional401k, claimant] of [

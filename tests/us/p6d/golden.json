@@ -455,30 +455,6 @@
       "alternativeMinimumTax": 3000
     },
     {
-      "id": "mo-agi-round-down",
-      "jurisdiction": "US-MO",
-      "federal": {
-        "adjustedGrossIncome": 25000.49,
-        "taxBeforeCredits": 10000,
-        "nonrefundableCredits": 0,
-        "earnedIncomeCredit": 0,
-        "additionalChildTaxCredit": 0
-      },
-      "expected": 3500
-    },
-    {
-      "id": "mo-agi-round-up",
-      "jurisdiction": "US-MO",
-      "federal": {
-        "adjustedGrossIncome": 25000.5,
-        "taxBeforeCredits": 10000,
-        "nonrefundableCredits": 0,
-        "earnedIncomeCredit": 0,
-        "additionalChildTaxCredit": 0
-      },
-      "expected": 2500
-    },
-    {
       "id": "mo-line11-round-down-before-percentage",
       "jurisdiction": "US-MO",
       "federal": {
@@ -1027,30 +1003,6 @@
         "additionalChildTaxCredit": 0
       },
       "expected": 1235
-    },
-    {
-      "id": "or-agi-round-down",
-      "jurisdiction": "US-OR",
-      "federal": {
-        "adjustedGrossIncome": 124999.49,
-        "taxBeforeCredits": 20000,
-        "nonrefundableCredits": 0,
-        "earnedIncomeCredit": 0,
-        "additionalChildTaxCredit": 0
-      },
-      "expected": 8750
-    },
-    {
-      "id": "or-agi-round-up",
-      "jurisdiction": "US-OR",
-      "federal": {
-        "adjustedGrossIncome": 124999.5,
-        "taxBeforeCredits": 20000,
-        "nonrefundableCredits": 0,
-        "earnedIncomeCredit": 0,
-        "additionalChildTaxCredit": 0
-      },
-      "expected": 7000
     }
   ],
   "integrations": [

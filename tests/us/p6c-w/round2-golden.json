@@ -43,6 +43,7 @@
     },
     {
       "id": "WA-two-child-phaseout-tie",
+      "waTaxablePurchase": true,
       "jurisdiction": "US-WA",
       "programs": ["wa-working-families-credit"],
       "income": 54254,

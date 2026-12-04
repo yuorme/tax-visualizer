@@ -1,0 +1,3290 @@
+# Tax year 2026 only. Estimated values explain their derivation in evidence.
+jurisdiction: US-NM
+name: New Mexico
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: nm-resident-base
+        program: nm-resident-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a2
+          sources:
+            - p4-w-nm-2025
+            - p4-w-nm-bill-status
+            - p4-w-nm-tax-package
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Carry nonindexed 2025 resident wage procedure to2026. Official2026 HB93 deduction doubling, HB264
+            replacement EITC, HB296 50%match died; enacted Chapter31 reviewed and does not alter ordinary wage
+            schedule or these credits.
+        params:
+          starting-base: Federal AGI after Section125/traditional401(k) wage exclusions; federal standard/itemized
+            election and supported categories.
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 16100
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-w-nm-2025
+                    - p4-w-irs-2026-deductions
+                    - p4-w-nm-bill-status
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: Use statutory federal standard deduction for2026:16100/24150/32200; HB93 proposed205%deduction did
+                    not pass. Derived state amounts pending final2026PIT1.
+              head-of-household:
+                status: available
+                value: 24150
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 32200
+                unit: USD/year
+                evidence: *a1
+          state-income-tax-addback-rule: "For federal income-tax itemization: ratio=state/local income tax divided by
+            total ScheduleA taxes before SALT cap, rounded4decimals. Add back min(total allowed SALT×ratio,
+            max(0,federal itemized deduction minus federal standard)). No general-sales-tax addback when
+            income-tax amount is zero."
+          dependent-deduction:
+            status: available
+            value: 4000
+            unit: USD/year
+            evidence: *a2
+          dependent-deduction-rule: HOH/joint only, 4000×max(0,number of dependents minus1) while IRC151 exemption is
+            zero; not the first dependent. No ordinary personal exemption.
+          low-middle-exemption-per-person:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a2
+          low-middle-full-exemption-through:
+            fields:
+              single:
+                status: available
+                value: 20000
+                unit: USD/year
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 30000
+                unit: USD/year
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 30000
+                unit: USD/year
+                evidence: *a2
+          low-middle-reduction-rate:
+            fields:
+              single:
+                status: available
+                value: 0.15
+                unit: fraction
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 0.1
+                unit: fraction
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 0.1
+                unit: fraction
+                evidence: *a2
+          low-middle-maximum-agi:
+            fields:
+              single:
+                status: available
+                value: 36667
+                unit: USD/year
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 55000
+                unit: USD/year
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 55000
+                unit: USD/year
+                evidence: *a2
+          low-middle-rule: Per-person exemption=max(0,2500-rate×max(0,AGI-full-through)), times taxpayer/spouse and
+            qualifying dependents, only within maximum AGI; floor taxable base at zero.
+  schedule:
+    status: available
+    programs:
+      - id: nm-schedule-single
+        program: nm-schedule-single
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+        evidence: &a3
+          sources:
+            - p4-w-nm-rate-law
+          vintage: "2024"
+          basis: published
+          estimated: false
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a3
+                rate:
+                  status: available
+                  value: 0.015
+                  unit: fraction
+                  evidence: *a3
+            - fields:
+                from:
+                  status: available
+                  value: 5500
+                  unit: USD/year
+                  evidence: *a3
+                rate:
+                  status: available
+                  value: 0.032
+                  unit: fraction
+                  evidence: *a3
+            - fields:
+                from:
+                  status: available
+                  value: 16500
+                  unit: USD/year
+                  evidence: *a3
+                rate:
+                  status: available
+                  value: 0.043
+                  unit: fraction
+                  evidence: *a3
+            - fields:
+                from:
+                  status: available
+                  value: 33500
+                  unit: USD/year
+                  evidence: *a3
+                rate:
+                  status: available
+                  value: 0.047
+                  unit: fraction
+                  evidence: *a3
+            - fields:
+                from:
+                  status: available
+                  value: 66500
+                  unit: USD/year
+                  evidence: *a3
+                rate:
+                  status: available
+                  value: 0.049
+                  unit: fraction
+                  evidence: *a3
+            - fields:
+                from:
+                  status: available
+                  value: 210000
+                  unit: USD/year
+                  evidence: *a3
+                rate:
+                  status: available
+                  value: 0.059
+                  unit: fraction
+                  evidence: *a3
+          published-top-wage-rate:
+            status: available
+            value: 5.9
+            unit: percent
+            evidence: *a3
+          calculation: Enacted HB2522024 schedule effective2025 onward, six marginal brackets; HOH shares joint
+            schedule. Use final annual return tax-table rounding where published.
+      - id: nm-schedule-head-of-household
+        program: nm-schedule-head-of-household
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - head-of-household
+        evidence: *a3
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a3
+                rate:
+                  status: available
+                  value: 0.015
+                  unit: fraction
+                  evidence: *a3
+            - fields:
+                from:
+                  status: available
+                  value: 8000
+                  unit: USD/year
+                  evidence: *a3
+                rate:
+                  status: available
+                  value: 0.032
+                  unit: fraction
+                  evidence: *a3
+            - fields:
+                from:
+                  status: available
+                  value: 25000
+                  unit: USD/year
+                  evidence: *a3
+                rate:
+                  status: available
+                  value: 0.043
+                  unit: fraction
+                  evidence: &a4
+                    sources:
+                      - p4-w-nm-rate-law
+                    vintage: "2024"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 50000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 0.047
+                  unit: fraction
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 100000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 0.049
+                  unit: fraction
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 315000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 0.059
+                  unit: fraction
+                  evidence: *a4
+          published-top-wage-rate:
+            status: available
+            value: 5.9
+            unit: percent
+            evidence: *a4
+          calculation: Enacted HB2522024 schedule effective2025 onward, six marginal brackets; HOH shares joint
+            schedule. Use final annual return tax-table rounding where published.
+      - id: nm-schedule-married-filing-jointly
+        program: nm-schedule-married-filing-jointly
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - married-filing-jointly
+        evidence: *a4
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 0.015
+                  unit: fraction
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 8000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 0.032
+                  unit: fraction
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 25000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 0.043
+                  unit: fraction
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 50000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 0.047
+                  unit: fraction
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 100000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 0.049
+                  unit: fraction
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 315000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 0.059
+                  unit: fraction
+                  evidence: &a5
+                    sources:
+                      - p4-w-nm-rate-law
+                    vintage: "2024"
+                    basis: published
+                    estimated: false
+          published-top-wage-rate:
+            status: available
+            value: 5.9
+            unit: percent
+            evidence: *a5
+          calculation: Enacted HB2522024 schedule effective2025 onward, six marginal brackets; HOH shares joint
+            schedule. Use final annual return tax-table rounding where published.
+  credits:
+    status: available
+    programs:
+      - id: nm-working-families-credit
+        program: nm-working-families-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a2
+        params:
+          fraction-of-federal-eitc:
+            status: available
+            value: 0.25
+            unit: fraction
+            evidence: *a2
+          refundable: true
+          minimum-childless-age:
+            status: available
+            value: 18
+            unit: years
+            evidence: *a2
+          eligibility: Use notional federal EITC even if federal denial is identification-number or childless age18-24
+            requirement; other federal rules apply. Round nearest dollar.
+      - id: nm-child-income-credit
+        program: nm-child-income-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a6
+          sources:
+            - p4-w-nm-statutes
+            - p4-w-nm-child
+            - p4-w-bls-cpi-sept
+            - p4-w-bls-cpi-base
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Project2026 under7-2-18.34: statutory base[600,400,200,100,75,50,25] × September2025CPI324.800 /
+            September2022CPI296.808, floor each to whole USD and never below
+            published2025[637,424,212,106,79,53,26]. This carries2025 indexed benefits forward without
+            compounding prior rounding. Final2026 card not yet published; estimated. Income bands are not
+            indexed."
+        params:
+          refundable: true
+          qualifying-child: IRC152(c) qualifying child, not restricted to federal CTC under17; include state
+            public-assistance support exception when known. Common ordinary one-tax-unit facts apply.
+          bands:
+            - fields:
+                agi-through:
+                  status: available
+                  value: 25000
+                  unit: USD/year
+                  evidence: *a6
+                per-child:
+                  status: available
+                  value: 656
+                  unit: USD/year
+                  evidence: *a6
+            - fields:
+                agi-through:
+                  status: available
+                  value: 50000
+                  unit: USD/year
+                  evidence: *a6
+                per-child:
+                  status: available
+                  value: 437
+                  unit: USD/year
+                  evidence: *a6
+            - fields:
+                agi-through:
+                  status: available
+                  value: 75000
+                  unit: USD/year
+                  evidence: *a6
+                per-child:
+                  status: available
+                  value: 218
+                  unit: USD/year
+                  evidence: *a6
+            - fields:
+                agi-through:
+                  status: available
+                  value: 100000
+                  unit: USD/year
+                  evidence: *a6
+                per-child:
+                  status: available
+                  value: 109
+                  unit: USD/year
+                  evidence: *a6
+            - fields:
+                agi-through:
+                  status: available
+                  value: 200000
+                  unit: USD/year
+                  evidence: *a6
+                per-child:
+                  status: available
+                  value: 82
+                  unit: USD/year
+                  evidence: *a6
+            - fields:
+                agi-through:
+                  status: available
+                  value: 350000
+                  unit: USD/year
+                  evidence: *a6
+                per-child:
+                  status: available
+                  value: 54
+                  unit: USD/year
+                  evidence: *a6
+          above-last-band:
+            status: available
+            value: 27
+            unit: USD/year
+            evidence: *a6
+          negative-agi: First band applies.
+      - id: nm-low-income-comprehensive-rebate
+        program: nm-low-income-comprehensive-rebate
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a7
+          sources:
+            - p4-w-nm-rebate-law
+            - p4-w-nm-rc
+            - p4-w-bls-cpi-sept
+            - p4-w-bls-cpi-base
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+            whole USD; preserve nonindexed income ranges and household-exemption columns. Published2025 cells
+            verify indexing shape; final2026 table pending. MGI conservatively uses gross cash wages before
+            retirement/health deductions, no outside income or gifts/assistance; contract does not carry all
+            statutory MGI facts.
+        params:
+          refundable: true
+          modified-gross-income-limit:
+            status: available
+            value: 36000
+            unit: USD/year
+            evidence: *a7
+          modified-gross-income-proxy: Gross cash household wages before elective retirement/health deductions; no other
+            household cash or taxable/nontaxable income assumed. Medical benefits, SNAP and past
+            low-income/property rebate payments excluded.
+          exemption-count: One per adult/dependent, cap table column at6; assume no blindness, age65 or unentered
+            household member.
+          rows:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a7
+                through:
+                  status: available
+                  value: 1000
+                  unit: USD/year
+                  evidence: *a7
+                amounts:
+                  - status: available
+                    value: 230
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 307
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 384
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 461
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 538
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 615
+                    unit: USD/year
+                    evidence: *a7
+            - fields:
+                from:
+                  status: available
+                  value: 1001
+                  unit: USD/year
+                  evidence: *a7
+                through:
+                  status: available
+                  value: 1500
+                  unit: USD/year
+                  evidence: *a7
+                amounts:
+                  - status: available
+                    value: 260
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 372
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 479
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 597
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 674
+                    unit: USD/year
+                    evidence: *a7
+                  - status: available
+                    value: 799
+                    unit: USD/year
+                    evidence: *a7
+            - fields:
+                from:
+                  status: available
+                  value: 1501
+                  unit: USD/year
+                  evidence: *a7
+                through:
+                  status: available
+                  value: 2500
+                  unit: USD/year
+                  evidence: *a7
+                amounts:
+                  - status: available
+                    value: 260
+                    unit: USD/year
+                    evidence: &a8
+                      sources:
+                        - p4-w-nm-rebate-law
+                        - p4-w-nm-rc
+                        - p4-w-bls-cpi-sept
+                        - p4-w-bls-cpi-base
+                      vintage: "2026"
+                      basis: derived
+                      estimated: true
+                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+                        whole USD; preserve nonindexed income ranges and household-exemption columns.
+                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
+                        uses gross cash wages before retirement/health deductions, no outside income or
+                        gifts/assistance; contract does not carry all statutory MGI facts.
+                  - status: available
+                    value: 372
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 479
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 597
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 674
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 834
+                    unit: USD/year
+                    evidence: *a8
+            - fields:
+                from:
+                  status: available
+                  value: 2501
+                  unit: USD/year
+                  evidence: *a8
+                through:
+                  status: available
+                  value: 7500
+                  unit: USD/year
+                  evidence: *a8
+                amounts:
+                  - status: available
+                    value: 260
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 372
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 479
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 597
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 674
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 864
+                    unit: USD/year
+                    evidence: *a8
+            - fields:
+                from:
+                  status: available
+                  value: 7501
+                  unit: USD/year
+                  evidence: *a8
+                through:
+                  status: available
+                  value: 8000
+                  unit: USD/year
+                  evidence: *a8
+                amounts:
+                  - status: available
+                    value: 242
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 367
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 461
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 586
+                    unit: USD/year
+                    evidence: *a8
+                  - status: available
+                    value: 680
+                    unit: USD/year
+                    evidence: &a9
+                      sources:
+                        - p4-w-nm-rebate-law
+                        - p4-w-nm-rc
+                        - p4-w-bls-cpi-sept
+                        - p4-w-bls-cpi-base
+                      vintage: "2026"
+                      basis: derived
+                      estimated: true
+                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+                        whole USD; preserve nonindexed income ranges and household-exemption columns.
+                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
+                        uses gross cash wages before retirement/health deductions, no outside income or
+                        gifts/assistance; contract does not carry all statutory MGI facts.
+                  - status: available
+                    value: 864
+                    unit: USD/year
+                    evidence: *a9
+            - fields:
+                from:
+                  status: available
+                  value: 8001
+                  unit: USD/year
+                  evidence: *a9
+                through:
+                  status: available
+                  value: 9000
+                  unit: USD/year
+                  evidence: *a9
+                amounts:
+                  - status: available
+                    value: 219
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 337
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 444
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 568
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 680
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 828
+                    unit: USD/year
+                    evidence: *a9
+            - fields:
+                from:
+                  status: available
+                  value: 9001
+                  unit: USD/year
+                  evidence: *a9
+                through:
+                  status: available
+                  value: 10000
+                  unit: USD/year
+                  evidence: *a9
+                amounts:
+                  - status: available
+                    value: 201
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 296
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 402
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 503
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 603
+                    unit: USD/year
+                    evidence: *a9
+                  - status: available
+                    value: 787
+                    unit: USD/year
+                    evidence: *a9
+            - fields:
+                from:
+                  status: available
+                  value: 10001
+                  unit: USD/year
+                  evidence: *a9
+                through:
+                  status: available
+                  value: 11500
+                  unit: USD/year
+                  evidence: *a9
+                amounts:
+                  - status: available
+                    value: 171
+                    unit: USD/year
+                    evidence: &a10
+                      sources:
+                        - p4-w-nm-rebate-law
+                        - p4-w-nm-rc
+                        - p4-w-bls-cpi-sept
+                        - p4-w-bls-cpi-base
+                      vintage: "2026"
+                      basis: derived
+                      estimated: true
+                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+                        whole USD; preserve nonindexed income ranges and household-exemption columns.
+                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
+                        uses gross cash wages before retirement/health deductions, no outside income or
+                        gifts/assistance; contract does not carry all statutory MGI facts.
+                  - status: available
+                    value: 248
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 325
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 426
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 526
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 710
+                    unit: USD/year
+                    evidence: *a10
+            - fields:
+                from:
+                  status: available
+                  value: 11501
+                  unit: USD/year
+                  evidence: *a10
+                through:
+                  status: available
+                  value: 13000
+                  unit: USD/year
+                  evidence: *a10
+                amounts:
+                  - status: available
+                    value: 153
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 219
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 278
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 349
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 432
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 568
+                    unit: USD/year
+                    evidence: *a10
+            - fields:
+                from:
+                  status: available
+                  value: 13001
+                  unit: USD/year
+                  evidence: *a10
+                through:
+                  status: available
+                  value: 14500
+                  unit: USD/year
+                  evidence: *a10
+                amounts:
+                  - status: available
+                    value: 136
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 201
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 260
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 325
+                    unit: USD/year
+                    evidence: *a10
+                  - status: available
+                    value: 372
+                    unit: USD/year
+                    evidence: &a11
+                      sources:
+                        - p4-w-nm-rebate-law
+                        - p4-w-nm-rc
+                        - p4-w-bls-cpi-sept
+                        - p4-w-bls-cpi-base
+                      vintage: "2026"
+                      basis: derived
+                      estimated: true
+                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+                        whole USD; preserve nonindexed income ranges and household-exemption columns.
+                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
+                        uses gross cash wages before retirement/health deductions, no outside income or
+                        gifts/assistance; contract does not carry all statutory MGI facts.
+                  - status: available
+                    value: 461
+                    unit: USD/year
+                    evidence: *a11
+            - fields:
+                from:
+                  status: available
+                  value: 14501
+                  unit: USD/year
+                  evidence: *a11
+                through:
+                  status: available
+                  value: 16500
+                  unit: USD/year
+                  evidence: *a11
+                amounts:
+                  - status: available
+                    value: 124
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 183
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 219
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 278
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 337
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 396
+                    unit: USD/year
+                    evidence: *a11
+            - fields:
+                from:
+                  status: available
+                  value: 16501
+                  unit: USD/year
+                  evidence: *a11
+                through:
+                  status: available
+                  value: 18000
+                  unit: USD/year
+                  evidence: *a11
+                amounts:
+                  - status: available
+                    value: 118
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 153
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 195
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 248
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 296
+                    unit: USD/year
+                    evidence: *a11
+                  - status: available
+                    value: 355
+                    unit: USD/year
+                    evidence: *a11
+            - fields:
+                from:
+                  status: available
+                  value: 18001
+                  unit: USD/year
+                  evidence: *a11
+                through:
+                  status: available
+                  value: 19500
+                  unit: USD/year
+                  evidence: *a11
+                amounts:
+                  - status: available
+                    value: 106
+                    unit: USD/year
+                    evidence: &a12
+                      sources:
+                        - p4-w-nm-rebate-law
+                        - p4-w-nm-rc
+                        - p4-w-bls-cpi-sept
+                        - p4-w-bls-cpi-base
+                      vintage: "2026"
+                      basis: derived
+                      estimated: true
+                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+                        whole USD; preserve nonindexed income ranges and household-exemption columns.
+                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
+                        uses gross cash wages before retirement/health deductions, no outside income or
+                        gifts/assistance; contract does not carry all statutory MGI facts.
+                  - status: available
+                    value: 136
+                    unit: USD/year
+                    evidence: *a12
+                  - status: available
+                    value: 171
+                    unit: USD/year
+                    evidence: *a12
+                  - status: available
+                    value: 213
+                    unit: USD/year
+                    evidence: *a12
+                  - status: available
+                    value: 260
+                    unit: USD/year
+                    evidence: *a12
+                  - status: available
+                    value: 307
+                    unit: USD/year
+                    evidence: *a12
+            - fields:
+                from:
+                  status: available
+                  value: 19501
+                  unit: USD/year
+                  evidence: *a12
+                through:
+                  status: available
+                  value: 21000
+                  unit: USD/year
+                  evidence: *a12
+                amounts:
+                  - status: available
+                    value: 94
+                    unit: USD/year
+                    evidence: *a12
+                  - status: available
+                    value: 124
+                    unit: USD/year
+                    evidence: *a12
+                  - status: available
+                    value: 165
+                    unit: USD/year
+                    evidence: *a12
+                  - status: available
+                    value: 195
+                    unit: USD/year
+                    evidence: *a12
+                  - status: available
+                    value: 219
+                    unit: USD/year
+                    evidence: *a12
+                  - status: available
+                    value: 272
+                    unit: USD/year
+                    evidence: *a12
+            - fields:
+                from:
+                  status: available
+                  value: 21001
+                  unit: USD/year
+                  evidence: *a12
+                through:
+                  status: available
+                  value: 23000
+                  unit: USD/year
+                  evidence: *a12
+                amounts:
+                  - status: available
+                    value: 94
+                    unit: USD/year
+                    evidence: *a12
+                  - status: available
+                    value: 124
+                    unit: USD/year
+                    evidence: *a12
+                  - status: available
+                    value: 165
+                    unit: USD/year
+                    evidence: *a12
+                  - status: available
+                    value: 195
+                    unit: USD/year
+                    evidence: *a12
+                  - status: available
+                    value: 219
+                    unit: USD/year
+                    evidence: &a13
+                      sources:
+                        - p4-w-nm-rebate-law
+                        - p4-w-nm-rc
+                        - p4-w-bls-cpi-sept
+                        - p4-w-bls-cpi-base
+                      vintage: "2026"
+                      basis: derived
+                      estimated: true
+                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+                        whole USD; preserve nonindexed income ranges and household-exemption columns.
+                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
+                        uses gross cash wages before retirement/health deductions, no outside income or
+                        gifts/assistance; contract does not carry all statutory MGI facts.
+                  - status: available
+                    value: 272
+                    unit: USD/year
+                    evidence: *a13
+            - fields:
+                from:
+                  status: available
+                  value: 23001
+                  unit: USD/year
+                  evidence: *a13
+                through:
+                  status: available
+                  value: 24500
+                  unit: USD/year
+                  evidence: *a13
+                amounts:
+                  - status: available
+                    value: 88
+                    unit: USD/year
+                    evidence: *a13
+                  - status: available
+                    value: 118
+                    unit: USD/year
+                    evidence: *a13
+                  - status: available
+                    value: 142
+                    unit: USD/year
+                    evidence: *a13
+                  - status: available
+                    value: 171
+                    unit: USD/year
+                    evidence: *a13
+                  - status: available
+                    value: 201
+                    unit: USD/year
+                    evidence: *a13
+                  - status: available
+                    value: 230
+                    unit: USD/year
+                    evidence: *a13
+            - fields:
+                from:
+                  status: available
+                  value: 24501
+                  unit: USD/year
+                  evidence: *a13
+                through:
+                  status: available
+                  value: 26000
+                  unit: USD/year
+                  evidence: *a13
+                amounts:
+                  - status: available
+                    value: 76
+                    unit: USD/year
+                    evidence: *a13
+                  - status: available
+                    value: 106
+                    unit: USD/year
+                    evidence: *a13
+                  - status: available
+                    value: 136
+                    unit: USD/year
+                    evidence: *a13
+                  - status: available
+                    value: 165
+                    unit: USD/year
+                    evidence: *a13
+                  - status: available
+                    value: 183
+                    unit: USD/year
+                    evidence: *a13
+                  - status: available
+                    value: 213
+                    unit: USD/year
+                    evidence: *a13
+            - fields:
+                from:
+                  status: available
+                  value: 26001
+                  unit: USD/year
+                  evidence: *a13
+                through:
+                  status: available
+                  value: 27500
+                  unit: USD/year
+                  evidence: *a13
+                amounts:
+                  - status: available
+                    value: 65
+                    unit: USD/year
+                    evidence: &a14
+                      sources:
+                        - p4-w-nm-rebate-law
+                        - p4-w-nm-rc
+                        - p4-w-bls-cpi-sept
+                        - p4-w-bls-cpi-base
+                      vintage: "2026"
+                      basis: derived
+                      estimated: true
+                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+                        whole USD; preserve nonindexed income ranges and household-exemption columns.
+                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
+                        uses gross cash wages before retirement/health deductions, no outside income or
+                        gifts/assistance; contract does not carry all statutory MGI facts.
+                  - status: available
+                    value: 94
+                    unit: USD/year
+                    evidence: *a14
+                  - status: available
+                    value: 124
+                    unit: USD/year
+                    evidence: *a14
+                  - status: available
+                    value: 153
+                    unit: USD/year
+                    evidence: *a14
+                  - status: available
+                    value: 165
+                    unit: USD/year
+                    evidence: *a14
+                  - status: available
+                    value: 201
+                    unit: USD/year
+                    evidence: *a14
+            - fields:
+                from:
+                  status: available
+                  value: 27501
+                  unit: USD/year
+                  evidence: *a14
+                through:
+                  status: available
+                  value: 29500
+                  unit: USD/year
+                  evidence: *a14
+                amounts:
+                  - status: available
+                    value: 59
+                    unit: USD/year
+                    evidence: *a14
+                  - status: available
+                    value: 88
+                    unit: USD/year
+                    evidence: *a14
+                  - status: available
+                    value: 118
+                    unit: USD/year
+                    evidence: *a14
+                  - status: available
+                    value: 136
+                    unit: USD/year
+                    evidence: *a14
+                  - status: available
+                    value: 153
+                    unit: USD/year
+                    evidence: *a14
+                  - status: available
+                    value: 183
+                    unit: USD/year
+                    evidence: *a14
+            - fields:
+                from:
+                  status: available
+                  value: 29501
+                  unit: USD/year
+                  evidence: *a14
+                through:
+                  status: available
+                  value: 31000
+                  unit: USD/year
+                  evidence: *a14
+                amounts:
+                  - status: available
+                    value: 47
+                    unit: USD/year
+                    evidence: *a14
+                  - status: available
+                    value: 65
+                    unit: USD/year
+                    evidence: *a14
+                  - status: available
+                    value: 94
+                    unit: USD/year
+                    evidence: *a14
+                  - status: available
+                    value: 118
+                    unit: USD/year
+                    evidence: *a14
+                  - status: available
+                    value: 136
+                    unit: USD/year
+                    evidence: &a15
+                      sources:
+                        - p4-w-nm-rebate-law
+                        - p4-w-nm-rc
+                        - p4-w-bls-cpi-sept
+                        - p4-w-bls-cpi-base
+                      vintage: "2026"
+                      basis: derived
+                      estimated: true
+                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+                        whole USD; preserve nonindexed income ranges and household-exemption columns.
+                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
+                        uses gross cash wages before retirement/health deductions, no outside income or
+                        gifts/assistance; contract does not carry all statutory MGI facts.
+                  - status: available
+                    value: 153
+                    unit: USD/year
+                    evidence: *a15
+            - fields:
+                from:
+                  status: available
+                  value: 31001
+                  unit: USD/year
+                  evidence: *a15
+                through:
+                  status: available
+                  value: 32500
+                  unit: USD/year
+                  evidence: *a15
+                amounts:
+                  - status: available
+                    value: 41
+                    unit: USD/year
+                    evidence: *a15
+                  - status: available
+                    value: 59
+                    unit: USD/year
+                    evidence: *a15
+                  - status: available
+                    value: 76
+                    unit: USD/year
+                    evidence: *a15
+                  - status: available
+                    value: 94
+                    unit: USD/year
+                    evidence: *a15
+                  - status: available
+                    value: 118
+                    unit: USD/year
+                    evidence: *a15
+                  - status: available
+                    value: 124
+                    unit: USD/year
+                    evidence: *a15
+            - fields:
+                from:
+                  status: available
+                  value: 32501
+                  unit: USD/year
+                  evidence: *a15
+                through:
+                  status: available
+                  value: 34000
+                  unit: USD/year
+                  evidence: *a15
+                amounts:
+                  - status: available
+                    value: 29
+                    unit: USD/year
+                    evidence: *a15
+                  - status: available
+                    value: 47
+                    unit: USD/year
+                    evidence: *a15
+                  - status: available
+                    value: 59
+                    unit: USD/year
+                    evidence: *a15
+                  - status: available
+                    value: 76
+                    unit: USD/year
+                    evidence: *a15
+                  - status: available
+                    value: 94
+                    unit: USD/year
+                    evidence: *a15
+                  - status: available
+                    value: 106
+                    unit: USD/year
+                    evidence: *a15
+            - fields:
+                from:
+                  status: available
+                  value: 34001
+                  unit: USD/year
+                  evidence: *a15
+                through:
+                  status: available
+                  value: 36000
+                  unit: USD/year
+                  evidence: *a15
+                amounts:
+                  - status: available
+                    value: 17
+                    unit: USD/year
+                    evidence: &a16
+                      sources:
+                        - p4-w-nm-rebate-law
+                        - p4-w-nm-rc
+                        - p4-w-bls-cpi-sept
+                        - p4-w-bls-cpi-base
+                      vintage: "2026"
+                      basis: derived
+                      estimated: true
+                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
+                        whole USD; preserve nonindexed income ranges and household-exemption columns.
+                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
+                        uses gross cash wages before retirement/health deductions, no outside income or
+                        gifts/assistance; contract does not carry all statutory MGI facts.
+                  - status: available
+                    value: 41
+                    unit: USD/year
+                    evidence: *a16
+                  - status: available
+                    value: 47
+                    unit: USD/year
+                    evidence: *a16
+                  - status: available
+                    value: 65
+                    unit: USD/year
+                    evidence: *a16
+                  - status: available
+                    value: 76
+                    unit: USD/year
+                    evidence: *a16
+                  - status: available
+                    value: 88
+                    unit: USD/year
+                    evidence: *a16
+      - id: ordinary-wage-coverage-assumptions
+        program: ordinary-wage-coverage-assumptions
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence:
+          sources:
+            - p4-w-nm-rc
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Common-case scope per orchestrator #425: No paid child care, blindness, age65 medical/property
+            credits, special-needs adoption, foster-parent certification, designated
+            investment/contribution/business credits, organ donation, teacher or tribal military exceptions."
+        params:
+          model-enabled: false
+          assumptions: No paid child care, blindness, age65 medical/property credits, special-needs adoption,
+            foster-parent certification, designated investment/contribution/business credits, organ donation,
+            teacher or tribal military exceptions.
+          inventory-note: "Dependent-care and narrow-population parameters are retained in separately flagged
+            not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
+            assumption does not erase the inventory."
+      - id: nm-child-day-care-credit-unmodelled
+        program: nm-child-day-care-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r1
+          sources:
+            - p4-w-nm-rc
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
+            statutory change identified. This is an explicit continuity estimate, not published2026
+            parameters.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          modified-gross-income-maximum:
+            status: available
+            value: 30160
+            unit: USD/year
+            evidence: *r1
+          child-age-exclusive:
+            status: available
+            value: 15
+            unit: years
+            evidence: *r1
+          expense-rate:
+            status: available
+            value: 0.4
+            unit: fraction
+            evidence: *r1
+          daily-expense-cap:
+            status: available
+            value: 8
+            unit: USD
+            evidence: *r1
+          per-child-maximum:
+            status: available
+            value: 480
+            unit: USD/year
+            evidence: *r1
+          return-maximum:
+            status: available
+            value: 1200
+            unit: USD/year
+            evidence: *r1
+          refundable: true
+          subtract-federal-credit-claimed: true
+          joint-filers-both-gainfully-employed: true
+          joint-filer-disabled-spouse-exception: true
+          employment-period: Part of the tax year for which the care credit is claimed.
+          rule: Joint filers must both be gainfully employed during the claimed care period unless one spouse
+            was disabled during that period. Resident employed taxpayer maintains>halfhousehold;
+            noTANF/reimbursement; qualifyingNMcareprovider
+            age18+notdependent. Perchildmin(.4×sum(days×min(actualdailycost,8)),480);
+            sumcapped1200,subtractfederalcarecreditactuallyclaimed,floor0. Notanindexed30160limit;
+            carrynonindexed2025amountpending2026instructions.
+      - id: nm-special-needs-adoption-credit-unmodelled
+        program: nm-special-needs-adoption-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r1
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          per-child:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *r1
+          refundable: true
+          rule: "PIT-RC: adoptedchildcertifieddifficult-to-place byCYFDorlicensedagency,claimedasfederaldependent;
+            creditannualwhiledependent,includingadultwithqualifyingdisability;
+            taxpayernotanotherpersondependent."
+      - id: nm-senior-medical-credit-unmodelled
+        program: nm-senior-medical-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r1
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          minimum-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *r1
+          unreimbursed-expense-minimum:
+            status: available
+            value: 28000
+            unit: USD/year
+            evidence: *r1
+          credit:
+            status: available
+            value: 2800
+            unit: USD/year
+            evidence: *r1
+          refundable: true
+          rule: Atleastoneclaimant65+; unreimbursed/uncompensatedmedicalcareexpenses>=28000; notdependentelsewhere.
+            Ageoutside launch; distinctqualifyingexpenseexemptiononPITADJnotduplicated.
+  federalSubtraction:
+    status: available
+    programs:
+      - id: nm-no-federal-subtraction
+        program: verified-zero
+        stage: state-federal-subtraction
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a2
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          reason: No federal-income-tax subtraction on ordinary wage return.
+employeePayroll:
+  status: available
+  programs:
+    - id: nm-workers-compensation-assessment
+      program: nm-workers-compensation-assessment
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence: &a17
+        sources:
+          - p4-w-nm-payroll
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Employee workers-compensation administration fee2.25/quarter effectiveJuly2025 throughJune2028.
+          One ordinary covered job, assume active on last working day of all4quarters if positive wages;
+          annual maximum4×2.25=9. No taxable-wage percentage/base cap. Employer2.55/quarter excluded.
+      params:
+        quarterly-employee-fee:
+          status: available
+          value: 2.25
+          unit: USD
+          evidence:
+            sources:
+              - p4-w-nm-payroll
+            vintage: "2026"
+            basis: published
+            estimated: false
+        qualifying-quarters-assumed:
+          status: available
+          value: 4
+          unit: count
+          evidence: *a17
+        annual-employee-maximum:
+          status: available
+          value: 9
+          unit: USD/year
+          evidence: *a17
+        condition: Per earner with positive annual covered wages, assume employed last working day of each quarter.
+          Fixed fee; pretax payroll deductions do not reduce amount.
+housingCredits:
+  status: available
+  programs:
+    - id: nm-county-low-income-property-rebate
+      program: nm-county-low-income-property-rebate
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence: &a18
+        sources:
+          - p4-w-nm-rc
+          - p4-w-nm-rc-form
+          - p4-w-population-west
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: "Carry2025 four-county low-income owner rebate into2026. County is absent from household contract:
+          use population-weighted eligibility share (Bernalillo County:667601+Doña Ana County:229091+Los
+          Alamos County:19407+Santa Fe County:156907)/2125498=0.5048256926141544. Assume ordinary primary
+          owned residence, timely filing and no institutional stay; current gross wages proxy MGI. Multiply
+          individual rebate by share; estimated statewide default, not exact address eligibility."
+      params:
+        income-bands:
+          - fields:
+              through:
+                status: available
+                value: 8000
+                unit: USD/year
+                evidence: *a18
+              rate:
+                status: available
+                value: 0.75
+                unit: fraction
+                evidence: *a18
+          - fields:
+              through:
+                status: available
+                value: 10000
+                unit: USD/year
+                evidence: *a18
+              rate:
+                status: available
+                value: 0.7
+                unit: fraction
+                evidence: *a18
+          - fields:
+              through:
+                status: available
+                value: 12000
+                unit: USD/year
+                evidence: *a18
+              rate:
+                status: available
+                value: 0.65
+                unit: fraction
+                evidence: *a18
+          - fields:
+              through:
+                status: available
+                value: 14000
+                unit: USD/year
+                evidence: *a18
+              rate:
+                status: available
+                value: 0.6
+                unit: fraction
+                evidence: *a18
+          - fields:
+              through:
+                status: available
+                value: 16000
+                unit: USD/year
+                evidence: *a18
+              rate:
+                status: available
+                value: 0.55
+                unit: fraction
+                evidence: *a18
+          - fields:
+              through:
+                status: available
+                value: 18000
+                unit: USD/year
+                evidence: *a18
+              rate:
+                status: available
+                value: 0.5
+                unit: fraction
+                evidence: *a18
+          - fields:
+              through:
+                status: available
+                value: 20000
+                unit: USD/year
+                evidence: *a18
+              rate:
+                status: available
+                value: 0.45
+                unit: fraction
+                evidence: *a18
+          - fields:
+              through:
+                status: available
+                value: 22000
+                unit: USD/year
+                evidence: *a18
+              rate:
+                status: available
+                value: 0.4
+                unit: fraction
+                evidence: *a18
+          - fields:
+              through:
+                status: available
+                value: 24000
+                unit: USD/year
+                evidence: *a18
+              rate:
+                status: available
+                value: 0.35
+                unit: fraction
+                evidence: *a18
+        maximum-rebate:
+          status: available
+          value: 350
+          unit: USD/year
+          evidence: *a18
+        population-weighted-eligibility:
+          status: available
+          value: 0.5048256926141544
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-nm-rc
+              - p4-w-nm-rc-form
+              - p4-w-population-west
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: "Carry2025 four-county low-income owner rebate into2026. County is absent from household contract:
+              use population-weighted eligibility share (Bernalillo County:667601+Doña Ana County:229091+Los
+              Alamos County:19407+Santa Fe County:156907)/2125498=0.5048256926141544. Assume ordinary primary
+              owned residence, timely filing and no institutional stay; current gross wages proxy MGI.
+              Multiply individual rebate by share; estimated statewide default, not exact address
+              eligibility."
+        calculation: "Owner only: min(350,property tax on principal residence × income-band rate) × county eligibility
+          share. No credit above24000MGI; renters zero. Apply once with property-relief-already-included
+          flag."
+localIncome:
+  basicEffectivePercentOfGross:
+    evidence: &a19
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 2125498. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum. Local-option publisher inventory describes gross-receipts rather than
+        employee income levies; infer common-case zero employee local income tax. No exhaustive2026 zero-rate
+        certification located.
+      estimated: true
+      sources:
+        - p4-w-nm-local
+        - p4-w-population-west
+      vintage: 2025; 2026
+    status: available
+    unit: percent
+    value: 0
+  benchmark:
+    dependents: 0
+    filingStatus: single
+    grossAnnualWages:
+      evidence:
+        basis: derived
+        derivation: Selected single-worker benchmark; no dependents; same residence and workplace.
+        estimated: true
+        sources:
+          - p4-w-nm-local
+        vintage: "2026"
+      status: available
+      unit: USD/year
+      value: 75000
+    residenceAndWork: same-locality
+  cityEffectivePercentOfGross:
+    evidence: *a19
+    status: available
+    unit: percent
+    value: 0
+  countyEffectivePercentOfGross:
+    evidence: *a19
+    status: available
+    unit: percent
+    value: 0
+  population:
+    areas:
+      - cityAnnualTaxAtBenchmark:
+          evidence: &a20
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              2125498. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-w-nm-local
+              - p4-w-population-west
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-001
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 667601
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-003
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 3827
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-005
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 63364
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-006
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 26807
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-007
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 12184
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-009
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 46655
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-011
+        levies: []
+        residents:
+          evidence: &a21
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              2125498. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-w-nm-local
+              - p4-w-population-west
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 1647
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-013
+        levies: []
+        residents:
+          evidence: *a21
+          status: available
+          unit: count
+          value: 229091
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-015
+        levies: []
+        residents:
+          evidence: *a21
+          status: available
+          unit: count
+          value: 62509
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-017
+        levies: []
+        residents:
+          evidence: *a21
+          status: available
+          unit: count
+          value: 27252
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-019
+        levies: []
+        residents:
+          evidence: *a21
+          status: available
+          unit: count
+          value: 4343
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-021
+        levies: []
+        residents:
+          evidence: *a21
+          status: available
+          unit: count
+          value: 617
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-023
+        levies: []
+        residents:
+          evidence: *a21
+          status: available
+          unit: count
+          value: 3929
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: &a22
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              2125498. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-w-nm-local
+              - p4-w-population-west
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-025
+        levies: []
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 74749
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-027
+        levies: []
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 19844
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-028
+        levies: []
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 19407
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-029
+        levies: []
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 25407
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-031
+        levies: []
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 68119
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-033
+        levies: []
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 4051
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-035
+        levies: []
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 70368
+      - cityAnnualTaxAtBenchmark:
+          evidence: &a23
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              2125498. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-w-nm-local
+              - p4-w-population-west
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-037
+        levies: []
+        residents:
+          evidence: *a23
+          status: available
+          unit: count
+          value: 8454
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-039
+        levies: []
+        residents:
+          evidence: *a23
+          status: available
+          unit: count
+          value: 39832
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-041
+        levies: []
+        residents:
+          evidence: *a23
+          status: available
+          unit: count
+          value: 18615
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-043
+        levies: []
+        residents:
+          evidence: *a23
+          status: available
+          unit: count
+          value: 159565
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-045
+        levies: []
+        residents:
+          evidence: *a23
+          status: available
+          unit: count
+          value: 120340
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-047
+        levies: []
+        residents:
+          evidence: *a23
+          status: available
+          unit: count
+          value: 26260
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-049
+        levies: []
+        residents:
+          evidence: &a24
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              2125498. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-w-nm-local
+              - p4-w-population-west
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 156907
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-051
+        levies: []
+        residents:
+          evidence: *a24
+          status: available
+          unit: count
+          value: 11395
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-053
+        levies: []
+        residents:
+          evidence: *a24
+          status: available
+          unit: count
+          value: 15838
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-055
+        levies: []
+        residents:
+          evidence: *a24
+          status: available
+          unit: count
+          value: 34564
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-057
+        levies: []
+        residents:
+          evidence: *a24
+          status: available
+          unit: count
+          value: 16100
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-059
+        levies: []
+        residents:
+          evidence: *a24
+          status: available
+          unit: count
+          value: 3844
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a24
+          status: available
+          unit: USD/year
+          value: 0
+        id: untaxed-061
+        levies: []
+        residents:
+          evidence: *a24
+          status: available
+          unit: count
+          value: 82013
+    stateTotal:
+      evidence:
+        basis: survey-proxy
+        derivation: Census county/state resident estimates retained as the 2026 allocation denominators.
+        estimated: true
+        sources:
+          - p4-w-population-west
+        vintage: "2025"
+      status: available
+      unit: count
+      value: 2125498
+  status: available
+sales:
+  stateRate:
+    status: available
+    value: 4.875
+    unit: percent
+    evidence:
+      sources:
+        - p4-w-nm-local
+      vintage: "2026"
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 2.79
+    unit: percent
+    evidence:
+      sources:
+        - p4-w-sales
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation population-weighted local component, January 1 2026; rounded published percent.
+  combinedRate:
+    status: available
+    value: 7.67
+    unit: percent
+    evidence:
+      sources:
+        - p4-w-sales
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation published population-weighted combined default, January 1 2026; retain publisher
+        rounding rather than summing rounded components.
+  spending:
+    evidence: &a25
+      basis: carry-forward
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.048799999999999996. No current combined-rate substitution.
+      estimated: true
+      sources:
+        - p4-w-irs-2025
+      vintage: "2025"
+    familySizeUnit: count
+    headingRate:
+      evidence: *a25
+      status: available
+      unit: fraction
+      value: 0.048799999999999996
+    incomeUnit: USD/year
+    method: irs-state-cell
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 366
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 413
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 444
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 467
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 486
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 513
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 509
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 575
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 617
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 650
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 676
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 714
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 580
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 655
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 704
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 740
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 771
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 812
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 639
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 721
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 775
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 817
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 849
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 896
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 691
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 780
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 838
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 883
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 918
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 968
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 737
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 832
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 894
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 940
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 979
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1033
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 779
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 878
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 944
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 994
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1035
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1091
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 817
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 922
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 990
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1043
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1086
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1145
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 852
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 962
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1034
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1088
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1132
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1194
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 899
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1015
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1090
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1148
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1194
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1259
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 959
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1083
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1163
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1224
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1274
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1344
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1015
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1145
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1229
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1294
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1347
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1420
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1064
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1200
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1290
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1358
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1414
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1490
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1111
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1253
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1347
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1418
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1476
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1555
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1159
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1307
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1405
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1479
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1539
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1623
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1210
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1365
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1466
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1544
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1607
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1694
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1257
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1419
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1524
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1605
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1670
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1760
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1302
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1470
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1578
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1661
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1730
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1823
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1561
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1761
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1892
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1992
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2073
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2186
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence: &a26
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-w-acs-nm
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 1231812600
+  aggregateOwnerValue:
+    evidence: *a26
+    status: available
+    unit: USD
+    value: 205853532800
+  medianOwnerValue:
+    evidence: *a26
+    status: available
+    unit: USD
+    value: 293400
+  monthlyGrossRent:
+    evidence: *a26
+    status: available
+    unit: USD/month
+    value: 1145
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 1231812600 / 205853532800; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-w-acs-nm
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.005983927422789414
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-w-fhwa-drivers
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 1576345
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 23973156500 miles/year."
+      estimated: true
+      sources:
+        - p4-w-fhwa-drivers
+        - p4-w-fhwa-vm2
+        - p4-w-fhwa-vm4
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 23973156500
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 23973156500 miles/year. Divide 23973156500 by 1576345
+        licensed drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-w-fhwa-drivers
+        - p4-w-fhwa-vm2
+        - p4-w-fhwa-vm4
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 15208.064541708827
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        rate:
+          status: available
+          value: 0.18875
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-w-nm-fuel
+              - p4-w-eia-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Gasoline excise .17 plus petroleum loading150/8000=.01875 USD/gallon, total.18875 all2026;
+              upstream charge passed through. No general gross-receipts/sales component added.

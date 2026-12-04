@@ -1,0 +1,61 @@
+Title: population-irs
+URL: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Fetched: 2026-12-02
+SHA-256 of the original: 4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Selection: All state/DC July 1 2025 resident totals; used to weight all positive-heading IRS sales-table donor jurisdictions.
+
+SUMLEV|STATE|STNAME|POPESTIMATE2025
+040|01|Alabama|5193088
+040|02|Alaska|737270
+040|04|Arizona|7623818
+040|05|Arkansas|3114791
+040|06|California|39355309
+040|08|Colorado|6012561
+040|09|Connecticut|3688496
+040|10|Delaware|1059952
+040|11|District of Columbia|693645
+040|12|Florida|23462518
+040|13|Georgia|11302748
+040|15|Hawaii|1432820
+040|16|Idaho|2029733
+040|17|Illinois|12719141
+040|18|Indiana|6973333
+040|19|Iowa|3238387
+040|20|Kansas|2977220
+040|21|Kentucky|4606864
+040|22|Louisiana|4618189
+040|23|Maine|1414874
+040|24|Maryland|6265347
+040|25|Massachusetts|7154084
+040|26|Michigan|10127884
+040|27|Minnesota|5830405
+040|28|Mississippi|2954160
+040|29|Missouri|6270541
+040|30|Montana|1144694
+040|31|Nebraska|2018006
+040|32|Nevada|3282188
+040|33|New Hampshire|1415342
+040|34|New Jersey|9548215
+040|35|New Mexico|2125498
+040|36|New York|20002427
+040|37|North Carolina|11197968
+040|38|North Dakota|799358
+040|39|Ohio|11900510
+040|40|Oklahoma|4123288
+040|41|Oregon|4273586
+040|42|Pennsylvania|13059432
+040|44|Rhode Island|1114521
+040|45|South Carolina|5570274
+040|46|South Dakota|935094
+040|47|Tennessee|7315076
+040|48|Texas|31709821
+040|49|Utah|3538904
+040|50|Vermont|644663
+040|51|Virginia|8880107
+040|53|Washington|8001020
+040|54|West Virginia|1766147
+040|55|Wisconsin|5972787
+040|56|Wyoming|588753

@@ -62,7 +62,7 @@
   {
     "id": "de-spouse-owned-accepted-wages",
     "jurisdiction": "US-DE",
-    "wages": [70000.4, 30000.4],
+    "wages": [70001, 30000],
     "premiums": [10000, 0],
     "traditional": [0, 5000],
     "expectedGroups": [
@@ -127,9 +127,9 @@
     ]
   },
   {
-    "id": "de-itemized-rounding-reconciliation",
+    "id": "de-itemized-rounded-spouse-share",
     "jurisdiction": "US-DE",
-    "wages": [70000.4, 30000.4],
+    "wages": [70001, 30000],
     "premiums": [10000, 0],
     "traditional": [0, 5000],
     "stateElection": "itemized",

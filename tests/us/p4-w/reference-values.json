@@ -1,0 +1,211 @@
+{
+  "AZ": {
+    "topWageRatePercent": 2.5,
+    "topRateSources": ["p4-w-az-rate"],
+    "workedCases": [
+      {
+        "label": "ADOR published withholding example, not annual liability",
+        "source": "p4-w-az-rate",
+        "taxablePaycheck": 2000,
+        "rateFraction": 0.025,
+        "withholdingBeforeExtra": 50,
+        "additionalWithholding": 4.55
+      }
+    ],
+    "estimates": [
+      "Arizona standard deduction derived from statutory federal indexing; HOH charity cap conservatively 1000.",
+      "Narrow special-credit/SSI/parent exceptions assumed absent; nonindexed 2025 procedures carried.",
+      "Common ACS/IRS/FHWA/sales/fuel defaults.",
+      "Ordinary income-tax itemization allowed inside10000SALTcap. Unmodelled2026 care/adoption subtractions and certified-gift credit parameters retained."
+    ]
+  },
+  "ID": {
+    "topWageRatePercent": 5.3,
+    "topRateSources": ["p4-w-id-tax-law", "p4-w-id-rate"],
+    "workedCases": [],
+    "estimates": [
+      "2026 zero-tax band 4938/9876 projected using statutory official annual CPI ratio; 2026 federal standard adopted.",
+      "Standard food-credit election; no SNAP/incarceration; special credits absent.",
+      "Zero local default inferred; no exhaustive official inventory located.",
+      "Form39R after-tax-health deduction and allocation carried from2025, estimated. Unmodelled12000care deduction, adoption/care/organ/parental-choice/donation parameters retained."
+    ],
+    "unsourced": [
+      "No official worked annual-liability example located; keep published formula and withholding schedule distinct."
+    ]
+  },
+  "NV": {
+    "topWageRatePercent": 0,
+    "topRateSources": ["p4-w-nv-income", "p4-w-nv-constitution"],
+    "workedCases": [],
+    "estimates": [
+      "Employee other-program absence; ordinary special housing relief absent; statewide sales minimum continuation.",
+      "Common ACS/IRS/FHWA/population/TaxFoundation defaults; aggregate state fuel components."
+    ],
+    "unsourced": ["No annual wage-income worked case applicable: verified zero and no personal return."]
+  },
+  "UT": {
+    "topWageRatePercent": 4.45,
+    "topRateSources": ["p4-w-ut-rate-law"],
+    "workedCases": [
+      {
+        "source": "p4-w-ut-taxpayer-review",
+        "description": "Legislative taxpayer-credit worked cases use2026 Utah amounts but a stale31500 federal deduction. Joint90000, no dependents: initial1890; phaseout683.904; credit1206; tax4005; liability2799. Retain as publisher scenario, not corrected2026 default.",
+        "income": 90000,
+        "deduction": 31500,
+        "credit": 1206,
+        "tax": 2799
+      }
+    ],
+    "estimates": [
+      "Draft2026 instruction procedures; at-home fulltime-care/age0 assumption; special-credit/housing eligibility; employee other-program absence; inferred local zero; minimum sales composition; dated fuel aggregates; shared survey/defaults.",
+      "Final newborn statute double-counts qualifying birth-year dependents; age0birth-year mapping estimated. Draft2026 adoption procedures flagged; other unmodelled credit parameters retained."
+    ],
+    "unsourced": ["Final2026 TC40 instructions remain draft; exhaustive local income zero certificate unavailable."]
+  },
+  "MT": {
+    "topWageRatePercent": 5.65,
+    "topRateSources": ["p4-w-mt-rate", "p4-w-mt-guide"],
+    "workedCases": [
+      {
+        "label": "Publication1 installment illustration; estimates include unspecified credits, not a schedule-liability case",
+        "source": "p4-w-mt-guide",
+        "revisedAnnualEstimate": 2700,
+        "quarterlyInstallment": 675,
+        "catchup": 175,
+        "secondQuarterPayment": 850
+      }
+    ],
+    "estimates": [
+      "Nonindexed2EC formula carried; prior receipt/co-resident and qualifying rental assumptions.",
+      "PTAP uses 2024AGI proxy current wages and first418000 value share; retained2026 publisher edition pending original archive.",
+      "2025 IRS all46 donor fallback; local statutory continuation; usual common defaults."
+    ]
+  },
+  "WY": {
+    "topWageRatePercent": 0,
+    "topRateSources": ["p4-w-wy-income"],
+    "workedCases": [],
+    "estimates": [
+      "County-weighted property refund with prior-year bills/income/caps, gross-wage income proxy, ordinary residency/assets/filing assumptions; local zero continuation; employee other-program absence; common IRS/ACS/FHWA/TF defaults and fuel aggregation.",
+      "Resolved actualpropertybill takesprecedence overACS and cannotreceive duplicate relief. All2025statement/parameter carryforwards explicitly estimated."
+    ],
+    "unsourced": [
+      "No annual wage-income worked case applicable; no final2026 bill refund tables; county supplemental housing refunds assumed absent."
+    ]
+  },
+  "CO": {
+    "topWageRatePercent": 4.4,
+    "topRateSources": ["p4-w-co-bluebook"],
+    "workedCases": [
+      {
+        "label": "2026 Blue Book current-law tax, not proposed 2027 schedule",
+        "source": "p4-w-co-bluebook",
+        "taxableIncome": 125000,
+        "tax": 5500
+      },
+      {
+        "label": "2026 charity publication, credited gifts excluded",
+        "source": "p4-w-co-charity",
+        "agi": 500000,
+        "netGifts": 12500,
+        "subtraction": 9500
+      }
+    ],
+    "estimates": [
+      "FAMLI full employee share and uniform months; local inventory continuation after Aurora repeal.",
+      "HOH high-income cap uses single; narrow credits absent; TABOR zero pending final accounts.",
+      "Unmodelled enacted2026 dependentcare70%federaleligiblecredit/60000AGI and careworker1200 retained; HOHcareworker75000 threshold is conservative nonjoint estimate."
+    ]
+  },
+  "HI": {
+    "topWageRatePercent": 11,
+    "topRateSources": ["p4-w-hi-act46", "p4-w-hi-rates"],
+    "workedCases": [
+      {
+        "source": "p4-w-hi-2025-tables",
+        "description": "Brown joint taxable23275, mandatory tax-table band23250–23300",
+        "taxableIncome": 23275,
+        "tax": 399
+      },
+      {
+        "source": "p4-w-hi-tdi-wages",
+        "description": "Official TDI example weeklywage300, planpremium2.40: halfpremium1.20 below.5%wage1.50",
+        "weeklyWages": 300,
+        "weeklyPremium": 2.4,
+        "employeeWeekly": 1.2
+      }
+    ],
+    "estimates": [
+      "2025 nonindexed credit/itemization carryforward; Act35-derived2026 charity implementation; localzero inference; TDI statutorymaximum/52weeks; PHChours/monthlyassumption; taxable rental/commoncase; shared defaults.",
+      "PHC employee-only cap excludesincrementaldependentcoverage. Unsplitfamilyoverride usesfederalsingleworkerdefault forcomponentallocation, estimated.2025creditprocedures/amounts explicitlycarriedestimated; unmodelledcare/disabilityparametersretained."
+    ],
+    "unsourced": ["Final2026N11 not located; actual employer TDIpremium unknown; localzero not exhaustive."]
+  },
+  "NM": {
+    "topWageRatePercent": 5.9,
+    "topRateSources": ["p4-w-nm-rate-law"],
+    "workedCases": [
+      {
+        "label": "2025PITRC published LosAlamos owner rebate; 2026 nonindexed formula continuation",
+        "source": "p4-w-nm-rc",
+        "propertyTax": 800,
+        "modifiedGrossIncome": 19000,
+        "rateFraction": 0.45,
+        "uncappedRebate": 360,
+        "cappedRebate": 350
+      }
+    ],
+    "estimates": [
+      "Child2026 amounts 656/437/218/109/82/54/27 using statutory CPI floor; LICTR2026 full table indexed similarly.",
+      "Federal standard adoption; nonindexed2025 procedures and county rebate continuation; MGI and county eligibility proxy.",
+      "Four quarters workers-comp assessment; zero local income inference."
+    ]
+  },
+  "WA": {
+    "topWageRatePercent": 0,
+    "topRateSources": ["p4-w-wa-income"],
+    "workedCases": [
+      {
+        "source": "p4-w-wa-wftc-rule",
+        "name": "John and Mary, WAC example3; historical2022 parameters, methodology reference only",
+        "earnedIncome": 44700,
+        "reducedThreshold": 44622,
+        "maximum": 600,
+        "reductionRate": 0.12,
+        "unroundedRefund": 590.64,
+        "refund": 591
+      },
+      {
+        "source": "p4-w-wa-wc-rates",
+        "name": "Published2026 risk4904 employee withholding per exposure hour",
+        "employeeHourly": 0.1007
+      }
+    ],
+    "estimates": [
+      "WFTC indexed projection using last complete Seattle CPI-W window; full-year/common eligibility assumptions; clerical workerscomp2080hours; county-weighted age61+ housing with Mason state levy component proxy and local relief conservatively omitted; UIzero inference; all common IRS/ACS/FHWA/TF defaults; barrel aggregation and unobserved wholesale PPT omitted.",
+      "Age is precedingDec31 (year-end age minus1). All39county2025 localregular/excesslevies carried as2026estimates; .003×official3.13priceforecast adds.00939/gallon estimated throughout2026."
+    ],
+    "unsourced": [
+      "Final taxyear2026 WFTC indexed card; occupation/actual hours/employer experience; exact homeowner county/local levy composition/historical frozen value; wholesale gasoline value for .3% PPT."
+    ]
+  },
+  "AK": {
+    "topWageRatePercent": 0,
+    "topRateSources": ["p4-w-ak-income"],
+    "workedCases": [
+      {
+        "source": "p4-w-ak-ui-wages",
+        "name": "Published2026 maximum employee unemployment tax",
+        "wageBase": 54200,
+        "employeeRate": 0.005,
+        "annualMaximum": 271
+      }
+    ],
+    "estimates": [
+      "BLS2024 national CE nominal carryforward with289 selected UCCs,25 unpooled cells, survey-specific denominators; uniform2024 TF/Census population-weighted included-tax removal including exempt food; municipal taxability/caps proxy; UI handbook health125 wage continuation; local/otheremployee/housing absence assumptions; common ACS/FHWA/TF defaults and fuel sum."
+    ],
+    "unsourced": [
+      "2025 CE ZIP downloads inaccessible (HTTP403; official mirror2025 absent); no annual wage-income liability case applicable; actual municipal tax base/caps and narrow optional housing relief not modeled."
+    ]
+  }
+}

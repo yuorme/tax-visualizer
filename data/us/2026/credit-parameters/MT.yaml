@@ -1,0 +1,36 @@
+mt-elderly-homeowner-renter-credit:
+  minimum-housing-months:
+    status: available
+    value: 6
+    unit: months
+    evidence:
+      sources: [p4-w-mt-2025, p4-w-mt-2ec, p4-w-mt-elder-credit]
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Carry the six-month housing requirement from final 2025 Schedule 2EC into 2026.
+mt-property-tax-assistance:
+  # PTAP reduces the property bill independently of income-tax liability, per p4-w-mt-ptap-2026.
+  refundable: true
+  effective-rate-rounding-increment:
+    status: available
+    value: 0.0001
+    unit: fraction
+    evidence: &ptap
+      sources: [p6cw-mt-etr-2026, p6cw-mt-homestead-2026]
+      vintage: "2026"
+      basis: published
+      estimated: false
+  taxable-value-tiers:
+    - fields:
+        from: { status: available, value: 0, unit: USD, evidence: *ptap }
+        rate: { status: available, value: 0.0076, unit: fraction, evidence: *ptap }
+    - fields:
+        from: { status: available, value: 378000, unit: USD, evidence: *ptap }
+        rate: { status: available, value: 0.009, unit: fraction, evidence: *ptap }
+    - fields:
+        from: { status: available, value: 756000, unit: USD, evidence: *ptap }
+        rate: { status: available, value: 0.011, unit: fraction, evidence: *ptap }
+    - fields:
+        from: { status: available, value: 1512000, unit: USD, evidence: *ptap }
+        rate: { status: available, value: 0.019, unit: fraction, evidence: *ptap }

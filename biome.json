@@ -1,7 +1,17 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
-  "files": { "includes": ["src/**", "tests/**", "scripts/**", "biome.json", "!src/ui/flags", "!tests/golden/*.json"] },
+  "files": {
+    "includes": [
+      "src/**",
+      "tests/**",
+      "scripts/**",
+      "biome.json",
+      "!src/ui/flags",
+      "!tests/golden/*.json",
+      "!tests/us/p4-w/inputs/AK-alaska-spending.json"
+    ]
+  },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },
   "javascript": { "formatter": { "quoteStyle": "double", "semicolons": "always", "arrowParentheses": "asNeeded" } },
   "html": { "formatter": { "enabled": false } },

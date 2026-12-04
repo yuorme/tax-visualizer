@@ -1,0 +1,341 @@
+Title: CE2024 source-selected normalized microdata manifest
+URL: https://blsmon1.bls.gov/cex/pumd/data/csv/intrvw24.zip
+Fetched: 2026-12-02
+Extraction: Python standard-library ZIP/CSV/XML, official BLS mirror; fetch-source does not decode ZIP/XLSX.
+Original: https://blsmon1.bls.gov/cex/pumd/data/csv/intrvw24.zip
+SHA-256: 421ec90c2b8469c10f91eac27988f65f5d09fcfa9944e5069bb00b5460677f26
+Original: https://blsmon1.bls.gov/cex/pumd/data/csv/diary24.zip
+SHA-256: 99c63fa8eb1e228719b979d267a1745331716caad8981bf5cda700355adda9d1
+Original: https://blsmon1.bls.gov/cex/ce_source_integrate.xlsx
+SHA-256: 9c7faa21400358dc6941355db028f35ef6837ded862abca4613bea2058037d83
+
+Source selection column y24, Interview I / Diary D. Selected UCCs appear exactly once.
+Keep signed COST rows, including imputed PUBFLAG rows and refunds; sum selected source UCCs per NEWID.
+Interview: FMLI FINCBTXM/FAM_SIZE/FINLWT21; MTBI REF_YR2024 COST; all five collection quarters.
+MO_SCOPE in2024 Jan0/Feb1/Mar2/Apr-Dec3;2025 Jan3/Feb2/Mar1. CalendarWeight=FINLWT21*MO_SCOPE/3, annualization=12/MO_SCOPE.
+Diary: FMLD FINCBEFM/FAM_SIZE/FINLWT21; all EXPD COST in four2024 cohort quarters, including imputed rows with blank expense dates; calendarWeight=FINLWT21, annualization52.
+Do not join Interview and Diary households or combine their denominators. Explicit zero expenditure for nonpurchasers.
+Conservative taxability proxy: groceries/local meals/alcohol, household goods, apparel/services, passenger vehicles/repairs, recreation goods/local fees, personal care, tobacco, books/supplies/computer goods.
+Exclude rent/utilities, health/insurance, tuition, finance/cash transfers, mortgage/property bills, gasoline, registration/tolls and out-of-town trips. Municipal bases/caps differ and are not entered.
+CE2024 nominal values are carried forward to2026, estimated; no claim to use unavailable2025 PUMD. No2025 shutdown adjustment applies to complete2024 reference year.
+Record counts: {'interview': 21558, 'diary': 12507}; signed negative selected COST rows retained: {}; selected imputed Diary COST rows with blank dates retained: 5120.
+Normalized records SHA-256, pipe rows id|income|familySize|calendarWeight|annualizationFactor|signedCost: 90d0c00ab6dfcef5221c7b503b5339aab89f58a3f148aafe6c77cebbd89cfa1a
+Complete normalized records are committed in tests/us/p4-w/inputs/AK-alaska-spending.json.
+
+UCC|Source|Description
+010119|D|Flour and prepared flour mixes (new UCC Q20231)
+010210|D|Cereal, breakfast, and granola bars
+010310|D|Rice
+010320|D|Pasta, cornmeal, and other cereal products
+020219|D|Bread (new UCC Q20231)
+020310|D|Biscuits and rolls
+020410|D|Cakes and cupcakes
+020510|D|Cookies
+020610|D|Crackers
+020620|D|Bread and cracker products
+020710|D|Sweetrolls, coffee cakes, and doughnuts
+020810|D|Frozen and refrigerated bakery products
+020820|D|Pies, tarts, and turnovers
+030110|D|Ground beef
+030219|D|Roasts (new UCC Q20231)
+030519|D|Steak (new UCC Q20231)
+030810|D|Other beef
+040119|D|Bacon, breakfast sausage, and related products (new UCC 20231)
+040210|D|Pork chops
+040319|D|Ham (new UCC Q20231)
+040410|D|Other pork
+050110|D|Frankfurters
+050319|D|Lunchmeats (new UCC Q20231)
+050419|D|Lamb, organ meat, and game (new UCC Q20231)
+060119|D|Chicken (new UCC Q20231)
+060310|D|Other poultry
+070119|D|Processed fish and seafood (new UCC Q20231)
+070230|D|Fresh fish and shellfish
+080110|D|Eggs
+090110|D|Fresh milk, all types
+100119|D|Butter and margarine (new UCC Q20231)
+100210|D|Cheese
+100410|D|Ice cream and related products
+100519|D|Other dairy and related products (new UCC Q20231)
+110110|D|Apples
+110210|D|Bananas
+110319|D|Citrus fruits (new UCC Q20231)
+110410|D|Other fresh fruits
+120110|D|Potatoes
+120210|D|Lettuce
+120310|D|Tomatoes
+120410|D|Other fresh vegetables
+130119|D|Frozen and noncarbonated juices and drinks(new UCC Q20231)
+130129|D|Frozen fruits and vegetables (new UCC Q20231)
+140219|D|Canned fruits and vegetables (new UCC Q20231)
+140349|D|Dried fruits and vegetables (new UCC Q20231)
+150110|D|Candy and chewing gum
+150219|D|Sugar and artificial sweeteners (new UCC Q20231)
+150310|D|Jams, preserves, other sweets
+160211|D|Fats and oils
+160212|D|Salad dressings
+160320|D|Peanut butter
+170110|D|Cola
+170210|D|Other carbonated drinks
+170319|D|Coffee (new UCC Q20231)
+170520|D|Tea
+170531|D|Other noncarbonated beverages and ice (new UCC Q20061)
+170539|D|Nonfrozen noncarbonated juices and drinks (new UCC Q20231)
+180110|D|Canned and packaged soups
+180210|D|Frozen meals
+180220|D|Other frozen prepared foods
+180310|D|Potato chips and other snacks
+180320|D|Nuts
+180410|D|Salt, spices, other seasonings
+180420|D|Olives, pickles, relishes
+180510|D|Sauces and gravies
+180520|D|Baking needs and miscellaneous products
+180611|D|Prepared salads
+180612|D|Prepared desserts
+180620|D|Baby food
+180710|D|Miscellaneous prepared foods
+190400|D|Food and nonalcoholic beverages at fast food (new UCC Q20221)
+190500|D|Food and nonalcoholic beverages at full service restaurants (new UCC Q20221)
+190600|D|Food and nonalcoholic beverages at vending machines and mobile vendors (new UCC Q20221)
+190700|D|Food and nonalcoholic beverages at employer (new UCC Q20221)
+190902|I|Catered affairs
+200119|D|Beer, ale, and other malt beverage (new UCC Q20231)
+200219|D|Distilled spirits (new UCC Q20231)
+200310|D|Wine
+230117|I|Dishwashers (built-in), garbage disposals, range hoods, (renter)
+230118|I|Dishwashers (built-in), garbage disposals, range hoods, (owned home)
+280110|D|Bathroom linens
+280120|D|Bedroom linens
+280140|D|Kitchen , dining room, other linens (new UCC Q20131)
+280210|I|Curtains and draperies
+280220|I|Slipcovers, decorative pillows
+290110|I|Mattress and springs
+290120|I|Other bedroom furniture
+290210|I|Sofas
+290310|I|Living room chairs
+290320|I|Living room tables
+290410|I|Kitchen, dining room furniture
+290420|I|Infants'' furniture
+290430|I|Outdoor furniture
+290440|I|Wall units, cabinets and other occasional furniture
+300111|I|Refrigerators, freezers (renter)
+300112|I|Refrigerators, freezers (owned home)
+300216|I|Clothes washer or dryer (renter) (new UCC Q20132)
+300217|I|Clothes washer or dryer (owned home) (new UCC Q20132)
+300311|I|Cooking stoves, ovens (renter)
+300312|I|Cooking stoves, ovens (owned home)
+300321|I|Microwave ovens (renter)
+300322|I|Microwave ovens (owned home)
+300331|I|Portable dishwasher (renter)
+300332|I|Portable dishwasher (owned home)
+300411|I|Window air conditioners (renter)
+300412|I|Window air conditioners (owned home)
+300900|D|Miscellaneous household appliances
+310140|I|Televisions (new UCC Q20052)
+310210|I|VCR''s and video disc players
+310220|D|Video cassettes, tapes, and discs
+310231|I|Video game software (new UCC Q20111)
+310232|I|Video game hardware and accessories (new UCC Q20111)
+310312|D|Phonographs
+310314|I|Personal digital audio players (new UCC Q20052)
+310315|D|Digital video players and recorders (new UCC Q20071)
+310316|I|Stereos, radios, speakers, and sound components including those in vehicles (new UCC Q20132)
+310331|D|Miscellaneous sound equipment
+310332|D|Sound equipment accessories
+310334|I|Satellite dishes
+310335|D|Miscellaneous video equipment (new UCC Q20081)
+310340|I|CDs, records, audio tapes (new UCC Q20052)
+310350|I|Streaming, downloading audio (new UCC Q20052)
+310400|I|Applications, games, ringtones for handheld devices (new UCC Q20112)
+320111|I|Floor coverings, nonpermanent (new UCC Q19992)
+320120|I|Window coverings
+320130|D|Infants'' equipment
+320140|D|Laundry and cleaning equipment
+320150|D|Outdoor equipment
+320221|D|Lamps, lighting fixtures, ceiling fans (new UCC Q20131)
+320232|I|Telephones and accessories
+320233|D|Clocks and other household decorative items (new UCC Q20071)
+320330|D|Flatware
+320345|D|Dinnerware, glassware, serving pieces (new UCC Q20131)
+320370|D|Nonelectric cookware
+320380|D|Tableware, nonelectric kitchenware
+320410|D|Lawn and garden equipment
+320420|I|Power tools
+320430|D|Other hardware
+320511|I|Electric floor cleaning equipment
+320512|I|Sewing machines
+320521|I|Small electric kitchen appliances
+320522|I|Portable heating and cooling equipment
+320611|I|Material for insulation, other maintenance and repair
+320612|I|Material for insulation, other maintenance and repair
+320613|I|Material for insulation, other maintenance and repair
+320624|I|Flooring installation, repair, replacement (new UCC Q20132)
+320625|I|Flooring installation, repair, replacement (new UCC Q20132)
+320626|I|Flooring installation, repair, replacement (new UCC Q20132)
+320631|I|Material for landscape maintenance
+320632|I|Materials for landscaping maintenance
+320633|I|Materials for landscaping maintenance
+320901|I|Office furniture for home use
+320902|D|Hand tools
+320903|I|Indoor plants, fresh flowers
+320904|D|Closet and storage items
+320905|D|Miscellaneous household equipment and parts
+330119|D|Laundry and cleaning products (new UCC Q20231)
+330310|D|Paper towels, napkins, and toilet tissue
+330410|D|Stationery, stationery supplies, giftwrap
+330510|D|Miscellaneous household products
+330511|I|Termite/pest control products
+330610|D|Lawn and garden supplies
+360110|I|Men's suits
+360120|D|Men's sportcoats, tailored jackets
+360210|D|Men's coats and jackets
+360319|D|Men's underwear, hoisery, nightwear, and swimwear (new UCC Q20231)
+360330|D|Men's accessories
+360420|D|Men's shirts, sweaters, and vests (new UCC Q20131)
+360513|D|Men's pants and shorts (new UCC Q20071)
+360901|D|Men's uniforms
+360902|D|Men's costumes
+370110|D|Boys' coats and jackets
+370125|D|Boy's shirts and sweaters (new UCC Q20131)
+370219|D|Boy's underwear, hoisery, nightwear, and swimwear (new UCC Q20231)
+370220|D|Boys' accessories
+370319|D|Boy's suits, sportcoats, pants, and shorts (new UCC Q20231)
+370902|D|Boys' costumes
+370903|D|Boys' uniforms
+380110|D|Women's coats and jackets
+380210|D|Women's dresses
+380319|D|Women's tops (new UCC Q20231)
+380339|D|Women's skirts, pants, and shorts (new UCC Q20231)
+380429|D|Women's undergarments, nightwear, and swimwear (new UCC Q20231)
+380430|D|Women's hosiery
+380510|D|Women's suits
+380901|D|Women's accessories
+380909|D|Women's costumes and uniforms (new UCC Q20231)
+390110|D|Girls' coats and jackets
+390120|D|Girls' dresses and suits
+390210|D|Girls' shirts, blouses, sweaters
+390223|D|Girls' skirts, pants, and shorts (new UCC Q20072)
+390319|D|Girl's underwear, nightwear, hoisery, and swimwear (new UCC Q20231)
+390322|D|Girls' accessories
+390901|D|Girls' uniforms
+390902|D|Girls' costumes
+400110|D|Men''s footwear
+400210|D|Boys'' footwear
+400220|D|Girls'' footwear
+400310|D|Women''s footwear
+410119|D|Infant's and toddler's outerwear, dresses, nightwear, and accessories (new UCC Q20231)
+410130|D|Infant underwear
+420115|D|Material and supplies for sewing, needlework, quilting (includes household items) (new UCC Q20131)
+430110|I|Watches
+430120|I|Jewelry
+430130|D|Luggage
+440110|I|Shoe repair and other shoe service
+440120|I|Coin-operated apparel laundry and dry cleaning
+440130|I|Alteration, repair and tailoring of apparel and accessories
+440140|I|Clothing rental
+440150|I|Watch and jewelry repair
+440210|I|Apparel laundry and dry cleaning not coin-operated
+440900|I|Clothing storage
+450110|I|New cars
+450210|I|New trucks
+450220|I|New motorcycles
+460110|I|Used cars
+460901|I|Used trucks
+460902|I|Used motorcycles
+480100|I|Vehicle parts, accessories, fluid excluding tires (new UCC Q20232)
+480110|I|Tires - purchased, replaced, installed
+490100|I|Vehicle maintenance/repair excluding tire purchase (new UCC Q20232)
+490900|I|Auto repair service policy
+590110|D|Newspapers (new source 2015)
+590210|D|Magazines (new source 2015)
+590220|D|Books thru book clubs
+590230|I|Books, digital books, or book subscriptions
+590900|D|Newsletters
+600110|I|Outboard motors
+600133|I|Purchase of boats and trailers (new Q20242)
+600142|I|Purchase of other vehicle
+600151|I|Purchase of motor homes and campers (new Q20242)
+600210|I|Athletic gear, game tables, and exercise equipment
+600310|I|Bicycles
+600311|I|Bike and E-scooter sharing or rental (new UCC Q20192)
+600315|D|Scooters, and other single rider transportation (new UCC Q20191)
+600410|D|Camping equipment
+600420|D|Hunting and fishing equipment
+600430|I|Winter sports equipment
+600901|I|Water sports equipment
+600902|I|Other sports equipment
+600903|D|Global positioning system devices (new UCC Q20051)
+610110|D|Toys, games, arts and crafts, and tricycles
+610120|I|Playground equipment
+610130|I|Musical instruments and accessories
+610140|I|Stamp and coin collecting (new UCC Q20042)
+610210|I|Film
+610220|D|Other photographic supplies
+610230|I|Photographic equipment
+610310|D|Pet food
+610320|I|Pet purchase, supplies, medicine
+610901|D|Fireworks
+610902|D|Souvenirs
+610903|D|Visual goods
+620111|I|Social, recreation, health club membership
+620114|I|Automobile service clubs and GPS services (new UCC Q20132)
+620115|I|Shopping club membership fees (new UCC Q20012)
+620121|D|Fees for participant sports
+620213|I|Play, theater, opera, concert (new UCC Q20132)
+620221|I|Admission to sporting events
+620310|I|Fees for recreational lessons
+620320|I|Photographer fees
+620330|I|Photo processing
+630110|I|Cigarettes
+630210|I|Other tobacco products
+630220|D|Smoking accessories
+630900|D|Marijuana
+640119|D|Products for the hair (new UCC Q20231)
+640130|I|Wigs and hairpieces
+640219|D|Nonelectric dental and shaving products (new UCC Q20231)
+640310|D|Cosmetics, perfume, bath preparations
+640410|D|Deodorants, feminine hygiene, miscellaneous personal care
+640420|I|Electric personal care appliances
+650310|I|Personal care services (new UCC Q19992)
+650900|D|Repair of personal care appliances
+660000|D|School supplies, etc. - unspecified
+660001|I|Educational books, supplies, and other expenditures (new UCC Q20232)
+660310|D|Encyclopedia and other sets of reference books
+690111|I|Computers and computer hardware for nonbusiness use
+690117|I|Portable memory (new UCC Q20092)
+690118|I|Digital book readers (new UCC Q20112)
+690119|D|Computer software (new UCC Q20112)
+690120|D|Computer accessories (new UCC Q20112)
+690230|I|Business equipment for home use
+690244|I|Other household appliances (renter)
+690245|I|Other household appliances (owned home)
+690310|I|Installation of computer (new UCC Q20072)
+690320|I|Installation of televisions (new UCC Q20072)
+790420|D|Alcoholic beverages at restaurants, taverns
+
+Cell incomeFrom|incomeThrough|familySizeFrom (5=open)|Interview observations|Diary observations
+0|24999|1|2432|1239
+0|24999|2|608|324
+0|24999|3|213|88
+0|24999|4|85|50
+0|24999|5|65|33
+25000|49999|1|1978|1172
+25000|49999|2|1528|916
+25000|49999|3|353|185
+25000|49999|4|201|113
+25000|49999|5|166|66
+50000|74999|1|1040|709
+50000|74999|2|1332|820
+50000|74999|3|377|268
+50000|74999|4|238|145
+50000|74999|5|207|140
+75000|99999|1|588|360
+75000|99999|2|963|617
+75000|99999|3|433|243
+75000|99999|4|265|162
+75000|99999|5|216|140
+100000|None|1|886|511
+100000|None|2|3113|1902
+100000|None|3|1675|921
+100000|None|4|1595|804
+100000|None|5|1001|579

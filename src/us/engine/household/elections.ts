@@ -22,7 +22,8 @@ import {
   type StateBaseOptions,
   stateBaseCandidates,
 } from "../state/base/index.ts";
-import { createStateCreditCalculator } from "../state/credits/index.ts";
+import { coloradoDeductibleLocalTax as apportionLocalIncomeTax } from "../state/base/regions/w/taxable.ts";
+import { createStateCreditCalculator, propertyTaxForDeductions } from "../state/credits/index.ts";
 import { calculateFederalSubtraction } from "../state/federal-deduction/index.ts";
 import { calculateStateSchedule } from "../state/schedules/index.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
@@ -34,6 +35,11 @@ interface Inputs extends Omit<StateContext, "elections" | "filingUnit"> {
   eligibleGeneralSalesTax: ResolvedInput<"USD/year">;
   localIncomeTax: number;
   paymentEvidence: readonly Evidence[];
+}
+
+interface ElectionInputs extends Inputs {
+  deductibleLocalTax: number;
+  deductibleRealPropertyTax: DeductionCandidate["deductibleRealPropertyTax"];
 }
 
 type EstimatedPayment = Extract<DeductionCandidate["estimatedStateLocalIncomeTaxPaid"], { status: "complete" }>;
@@ -123,7 +129,7 @@ function splitPriceWindow(data: FederalData, status: FilingStatus, low: number, 
 /** DC household refunds and MS's verified-zero credits are invariant across spouse allocations.
  * DC's nonrefundable credits currently default to zero. Revisit this shortcut when dependent care can offset unit 0. */
 function* preliminaryRoutes(
-  inputs: Inputs,
+  inputs: ElectionInputs,
   first: FirstPass,
   candidates: Iterable<StateBaseCandidate>,
 ): Generator<Covered<PreliminaryRoute>> {
@@ -233,26 +239,55 @@ function finalRoute(
   return { status: "complete", value: undefined };
 }
 
-// Mandatory contributions to the pilot state plans qualify for Schedule A line 5a (Rev. Rul. 2025-4).
-const pilotStatePlans: Partial<Record<StateContext["data"]["jurisdiction"], readonly string[]>> = {
+// Schedule A line 5a names the disability, unemployment and WA supplemental funds.
+// Rev. Rul. 2025-4 covers employee payments to state PFML plans. See docs/verification/2026/us/p545.md.
+// Minnesota also needs its fund ID because its capped-wage formula can serve other purposes.
+const deductibleStatePlans: Partial<Record<StateContext["data"]["jurisdiction"], readonly string[]>> = {
+  "US-AK": ["ak-unemployment-employee"],
   "US-CA": ["ca-state-disability"],
+  "US-CO": ["co-famli"],
+  "US-CT": ["ct-paid-leave"],
+  "US-DE": ["de-full-coverage-state-plan-v1"],
+  "US-MA": ["ma-pfml-family", "ma-pfml-medical"],
+  "US-ME": ["me-pfml"],
+  "US-MN": ["mn-paid-leave"],
+  "US-NJ": ["nj-family-leave", "nj-temporary-disability", "nj-unemployment"],
   "US-NY": ["ny-paid-family-leave", "ny-disability"],
+  "US-OR": ["or-paid-family-medical-leave", "or-statewide-transit"],
+  "US-PA": ["pa-employee-unemployment"],
+  "US-RI": ["ri-tdi-tci"],
+  "US-WA": ["wa-paid-family-medical-leave", "wa-workers-compensation-employee"],
 };
 
-function estimatedPayment(inputs: Inputs, first: FirstPass, stateTax: number): Covered<EstimatedPayment["value"]> {
+function estimatedPayment(
+  inputs: ElectionInputs,
+  first: FirstPass,
+  stateTax: number,
+): Covered<EstimatedPayment["value"]> {
   return covered(() => {
-    let value = decimalSum(Math.max(0, stateTax), inputs.localIncomeTax);
+    let value = decimalSum(Math.max(0, stateTax), inputs.deductibleLocalTax);
     let evidence = inputs.paymentEvidence;
-    const required = pilotStatePlans[first.data.jurisdiction];
+    const required = deductibleStatePlans[first.data.jurisdiction];
     if (first.elections.federal === "itemized-income-tax" && required) {
       const set = first.data.employeePayroll;
       if (set.status === "missing") throw new CoverageError("employeePayroll", set.reason);
       if (set.status === "inapplicable") evidence = [...evidence, set.evidence];
       if (set.status === "available") {
-        const programs = set.programs.filter(p => required.includes(p.program));
-        for (const name of required) {
-          if (!programs.some(p => p.program === name)) throw new CoverageError(name, "Missing state-plan contribution");
-        }
+        const programs = required.flatMap(name => {
+          const periods = set.programs.filter(p =>
+            name === "mn-paid-leave"
+              ? p.id === name && p.program === "capped-worker-wage-contribution"
+              : p.program === name,
+          );
+          if (!periods.length) throw new CoverageError(name, "Missing state-plan contribution");
+          if (name !== "wa-workers-compensation-employee") return periods;
+          // Price just the supplemental fund with payroll's normal hours, active-worker and coverage rules.
+          return periods.map(p => {
+            const key = "supplemental-pension-hourly-rate";
+            number(p.params, key, "USD");
+            return { ...p, params: { ...p.params, "employee-hourly-amount": p.params[key] } };
+          });
+        });
         const lines = calculateEmployeePayroll({
           filingUnit: first.filingUnit,
           workers: first.workers,
@@ -277,7 +312,7 @@ function estimatedPayment(inputs: Inputs, first: FirstPass, stateTax: number): C
 }
 
 function priceRoute(
-  inputs: Inputs,
+  inputs: ElectionInputs,
   { first, candidate, units }: PreliminaryRoute,
 ): Covered<{
   federal: FederalReturnLines;
@@ -285,13 +320,14 @@ function priceRoute(
   preliminaryStateTax: number;
 }> {
   const { federalData, scenario, eligibleGeneralSalesTax } = inputs;
-  const preliminary = stateTaxes(first, units, federalData);
+  const preliminary = stateTaxes({ ...first, jurisdictionInputs: inputs.jurisdictionInputs }, units, federalData);
   if (preliminary.status === "incomplete") return preliminary;
   const preliminaryStateTax = preliminary.value.reduce((sum, unit) => sum + unit.netIncomeTax, 0);
-  const statePayment =
-    candidate.filing === "independent-returns"
-      ? preliminary.value.reduce((sum, unit) => sum + Math.max(0, unit.netIncomeTax), 0)
-      : preliminaryStateTax;
+  // The ledger also carries standalone property benefits. Only income-tax credits reduce the payment on line 5a.
+  const statePayment = preliminary.value.reduce((sum, unit) => {
+    const incomeTax = unit.returnLines.incomeTaxAfterCredits;
+    return sum + (candidate.filing === "independent-returns" ? Math.max(0, incomeTax) : incomeTax);
+  }, 0);
   const payment = estimatedPayment(inputs, first, statePayment);
   if (payment.status === "incomplete") return payment;
   const federal = calculateFederal({
@@ -302,7 +338,7 @@ function priceRoute(
     candidate: {
       elections: first.elections,
       eligibleGeneralSalesTax,
-      deductibleRealPropertyTax: first.jurisdictionInputs.annualOwnerTax,
+      deductibleRealPropertyTax: inputs.deductibleRealPropertyTax,
       estimatedStateLocalIncomeTaxPaid: payment,
     },
   });
@@ -312,9 +348,10 @@ function priceRoute(
 }
 
 function* finishRoute(
-  inputs: Inputs,
+  inputs: ElectionInputs,
   preliminary: PreliminaryRoute,
   deferred: readonly StateElection[],
+  stateUsesSalesTax: boolean,
 ): Generator<Covered<ScoredElection>> {
   const { federalData, eligibleGeneralSalesTax, localIncomeTax } = inputs;
   const { first, candidate } = preliminary;
@@ -325,7 +362,7 @@ function* finishRoute(
   }
   const { federal, payment } = priced.value;
   const itemizedIncomeOrSalesTax =
-    first.elections.federal === "itemized-sales-tax" && eligibleGeneralSalesTax.status === "available"
+    stateUsesSalesTax && eligibleGeneralSalesTax.status === "available"
       ? eligibleGeneralSalesTax.value
       : payment.value.value;
   for (const state of [first.elections.state, ...deferred]) {
@@ -344,7 +381,7 @@ function* finishRoute(
     };
     const route = finalRoute(
       final,
-      { federalData, itemizedIncomeOrSalesTax, localIncomeTaxPaid: localIncomeTax },
+      { federalData, itemizedIncomeOrSalesTax, localIncomeTaxPaid: inputs.deductibleLocalTax },
       candidate,
     );
     if (route.status === "incomplete") {
@@ -357,7 +394,7 @@ function* finishRoute(
       yield selected;
       continue;
     }
-    const taxes = stateTaxes(final, selected.value, federalData);
+    const taxes = stateTaxes({ ...final, jurisdictionInputs: inputs.jurisdictionInputs }, selected.value, federalData);
     if (taxes.status === "incomplete") {
       yield taxes;
       continue;
@@ -377,16 +414,24 @@ function* finishRoute(
   }
 }
 
-function* scoreFederal(inputs: Inputs, federal: ElectionPair["federal"]): Generator<Covered<ScoredElection>> {
+function* scorePair(
+  inputs: ElectionInputs,
+  federal: ElectionPair["federal"],
+  stateUsesSalesTax: boolean,
+): Generator<Covered<ScoredElection>> {
   const { scenario, workers, data, quantities, jurisdictionInputs, federalData, eligibleGeneralSalesTax } = inputs;
   const filingUnit = scenario.filingUnit;
-  const context = { filingUnit, workers, data, quantities, jurisdictionInputs };
+  const context = {
+    filingUnit,
+    workers,
+    data,
+    quantities,
+    jurisdictionInputs: { ...jurisdictionInputs, annualOwnerTax: inputs.deductibleRealPropertyTax },
+  };
   const groups: { first: FirstPass; candidates: Iterable<StateBaseCandidate> }[] = [];
   const deferred: StateElection[] = [];
   const itemizedIncomeOrSalesTax =
-    federal === "itemized-sales-tax" && eligibleGeneralSalesTax.status === "available"
-      ? eligibleGeneralSalesTax.value
-      : 0;
+    stateUsesSalesTax && eligibleGeneralSalesTax.status === "available" ? eligibleGeneralSalesTax.value : 0;
   for (const state of ["standard", "itemized", "no-deduction"] as const) {
     const elections = { federal, state };
     const provisional = calculateFederalProvisional({
@@ -397,7 +442,7 @@ function* scoreFederal(inputs: Inputs, federal: ElectionPair["federal"]): Genera
       candidate: {
         elections,
         eligibleGeneralSalesTax,
-        deductibleRealPropertyTax: jurisdictionInputs.annualOwnerTax,
+        deductibleRealPropertyTax: inputs.deductibleRealPropertyTax,
       },
     });
     if (provisional.status === "incomplete") {
@@ -419,7 +464,7 @@ function* scoreFederal(inputs: Inputs, federal: ElectionPair["federal"]): Genera
     const result = stateBaseCandidates(first, {
       federalData,
       itemizedIncomeOrSalesTax,
-      localIncomeTaxPaid: inputs.localIncomeTax,
+      localIncomeTaxPaid: inputs.deductibleLocalTax,
     });
     if (result.status === "complete") groups.push({ first, candidates: result.value });
     else if (result.gaps.every(gap => gap.path === "elections.state")) deferred.push(state);
@@ -434,16 +479,37 @@ function* scoreFederal(inputs: Inputs, federal: ElectionPair["federal"]): Genera
   for (const { first, candidates } of groups) {
     for (const route of preliminaryRoutes(inputs, first, candidates)) {
       if (route.status === "incomplete") yield route;
-      else yield* finishRoute(inputs, route.value, deferred);
+      else yield* finishRoute(inputs, route.value, deferred, stateUsesSalesTax);
     }
   }
 }
 
+function* scoreFederal(inputs: ElectionInputs, federal: ElectionPair["federal"]) {
+  const federalUsesSalesTax = federal === "itemized-sales-tax";
+  yield* scorePair(inputs, federal, federalUsesSalesTax);
+  // N-11 Worksheet A-2 has its own income/sales box. Each choice keeps its preliminary payment in the final pass.
+  if (inputs.data.jurisdiction === "US-HI") yield* scorePair(inputs, federal, !federalUsesSalesTax);
+}
+
 export function selectElection(inputs: Inputs): Covered<ScoredElection> {
+  const property = propertyTaxForDeductions({ ...inputs, filingUnit: inputs.scenario.filingUnit });
+  if (property.status === "incomplete") return property;
+  const local = inputs.data.localIncome;
+  const hasFlatLevy =
+    inputs.localIncomeTax > 0 &&
+    local.status === "available" &&
+    local.population?.areas.some(area => area.levies.some(levy => levy.statutoryBase.kind === "per-worker"));
+  const deductibleLocalTax = covered(() => (hasFlatLevy ? apportionLocalIncomeTax(inputs) : inputs.localIncomeTax));
+  if (deductibleLocalTax.status === "incomplete") return deductibleLocalTax;
+  const electionInputs = {
+    ...inputs,
+    deductibleLocalTax: deductibleLocalTax.value,
+    deductibleRealPropertyTax: property.value,
+  };
   let winner: ScoredElection | undefined;
   const gaps = new Map<string, CoverageGap>();
   for (const federal of ["standard", "itemized-income-tax", "itemized-sales-tax"] as const) {
-    for (const result of scoreFederal(inputs, federal)) {
+    for (const result of scoreFederal(electionInputs, federal)) {
       if (result.status === "incomplete") {
         for (const gap of result.gaps) if (gap.path !== "elections.state") gaps.set(JSON.stringify(gap), gap);
       } else if (!winner || result.value.score < winner.score) winner = result.value;

@@ -754,26 +754,6 @@
     ]
   },
   {
-    "id": "ky-spouse-rounding-up",
-    "jurisdiction": "US-KY",
-    "wages": [10000.49, 20000.49],
-    "options": { "filing": "separate-on-one-return" },
-    "expected": [
-      { "adjustedGrossIncome": 10001, "deduction": 3360, "taxableIncome": 6641 },
-      { "adjustedGrossIncome": 20000, "deduction": 3360, "taxableIncome": 16640 }
-    ]
-  },
-  {
-    "id": "ky-spouse-rounding-down",
-    "jurisdiction": "US-KY",
-    "wages": [10000.51, 20000.51],
-    "options": { "filing": "separate-on-one-return" },
-    "expected": [
-      { "adjustedGrossIncome": 10000, "deduction": 3360, "taxableIncome": 6640 },
-      { "adjustedGrossIncome": 20001, "deduction": 3360, "taxableIncome": 16641 }
-    ]
-  },
-  {
     "id": "tn-zero",
     "jurisdiction": "US-TN",
     "wages": [100000],
@@ -2094,7 +2074,7 @@
   {
     "id": "ar-independent-column-proration",
     "jurisdiction": "US-AR",
-    "wages": [28500.51, 71500.51],
+    "wages": [28501, 71501],
     "stateElection": "itemized",
     "mortgage": 30000,
     "options": { "filing": "separate-on-one-return" },
@@ -2111,9 +2091,9 @@
   {
     "id": "ar-medical-floor-from-split-columns",
     "jurisdiction": "US-AR",
-    "wages": [28500.51, 71503.51],
+    "wages": [28501, 71504],
     "stateElection": "itemized",
-    "medical": 15000.5,
+    "medical": 15001,
     "options": { "filing": "separate-on-one-return" },
     "expected": [
       {
@@ -2129,7 +2109,7 @@
     "jurisdiction": "US-AL",
     "wages": [100015],
     "stateElection": "itemized",
-    "medical": 20000.36,
+    "medical": 20000,
     "expected": [
       {
         "deduction": 23650,
@@ -2143,7 +2123,7 @@
     "jurisdiction": "US-AR",
     "wages": [83427],
     "stateElection": "itemized",
-    "medical": 15200.4,
+    "medical": 15200,
     "expected": [{ "deduction": 6857, "taxableIncome": 76570, "returnLines": { "medicalDeduction": 6857 } }]
   },
   {
@@ -2151,7 +2131,7 @@
     "jurisdiction": "US-MS",
     "wages": [100024],
     "stateElection": "itemized",
-    "medical": 20000.4,
+    "medical": 20000,
     "expected": [{ "deduction": 12498, "exemptions": 6000, "taxableIncome": 81526 }]
   },
   {
@@ -2680,9 +2660,9 @@
     }
   },
   {
-    "id": "ky-joint-zero-split-denominator",
+    "id": "ky-joint-zero-wages",
     "jurisdiction": "US-KY",
-    "wages": [0.1, 0.2],
+    "wages": [0, 0],
     "stateElection": "itemized",
     "mortgage": 1,
     "expected": [
@@ -2697,7 +2677,7 @@
   {
     "id": "ar-joint-zero-split-denominator",
     "jurisdiction": "US-AR",
-    "wages": [0.1, 0.2],
+    "wages": [0, 0],
     "stateElection": "itemized",
     "mortgage": 1,
     "expected": [
@@ -2985,21 +2965,6 @@
       "path": "filingUnit.arkansasQualifyingPerson",
       "reason": "Arkansas needs the dependent's relationship and, for a parent living elsewhere, whether the taxpayer maintained that home"
     }
-  },
-  {
-    "id": "ar-positive-joint-agi-zero-ar3-denominator",
-    "jurisdiction": "US-AR",
-    "wages": [0.3, 0.3],
-    "stateElection": "itemized",
-    "mortgage": 1,
-    "expected": [
-      {
-        "filingStatus": "married-filing-jointly",
-        "adjustedGrossIncome": 1,
-        "deduction": 1,
-        "taxableIncome": 0
-      }
-    ]
   },
   {
     "id": "ms-parent-and-autumn-adoption",

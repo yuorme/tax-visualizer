@@ -1,0 +1,61 @@
+Title: L-1029; Oil Spill Prevention and Administraition Fee: Rate Increase Effective July 1, 2016
+URL: https://www.cdtfa.ca.gov/formspubs/L1029.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 4b67d2b1d17efdab11e6d45dda74aa8a75052193c78b9fc616f71f2d98567348
+Publication date modified: 2026-05-19
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Oil Spill Prevention and Administration Fee:
+Rate Increase Effective July 1, 2026
+Effective July 1, 2026, the Oil Spill Prevention and Administration (OSPA) fee will increase
+from $0.096 per barrel to $0.099 per barrel of crude oil, petroleum products, and
+renewable fuel.
+Fee rate calculation
+The Department of Fish and Wildlife1 is responsible for determining the OSPA fee rate
+each fiscal year based on the percentage change in the California Consumer Price Index.2
+The rate is effective July 1 through June 30 each year.
+For current and historical fee rates, see our Tax Rates—Special Taxes and Fees page on
+our website at www.cdtfa.ca.gov/taxes-and-fees/special-taxes-and-fees-tax-rates, under
+the Oil Spill Response, Prevention, and Administration Fees section.
+How the fee applies
+Owners of crude oil, petroleum products, and renewable fuel must pay the OSPA fee.
+Marine terminal operators, refinery operators, renewable fuel receiving facility operators,
+and renewable fuel production facility operators are responsible for collecting the OSPA
+fee from the owner.
+For more information
+We invite you to read our online Oil Spill Prevention and Administration Fee & Oil Spill
+Response Fee Guide at www.cdtfa.ca.gov/taxes-and-fees/fuel-tax-and-fee-guides/oil-
+spill-prevention-and-administration-and-response-fee for more information.
+You may also call our Customer Service Center at 1-800-400-7115 (TTY:711), then select
+the option for Special Taxes and Fees. Customer service representatives are available
+Monday through Friday from 7:30 a.m. to 5:00 p.m. (Pacific time), except state holidays.
+SPECIAL NOTICE
+CALIFORNIA DEPARTMENT
+OF TAX AND FEE
+ADMINISTRATION
+651 Bannon Street, Suite 100
+Sacramento, CA 95811
+GAVIN NEWSOM
+Governor
+NICOLAS MADUROS
+Secretary
+Government Operations Agency
+TRISTA GONZALEZ
+Director
+CDTFA WEBSITE
+www.cdtfa.ca.gov
+CUSTOMER SERVICE CENTER
+1-800-400-7115
+TTY
+711
+MAY 2026
+L-1029
+ONLINE VERSION
+ADDITIONAL
+INFORMATION
+1 www.wildlife.ca.gov
+2 Government Code section 8670.40

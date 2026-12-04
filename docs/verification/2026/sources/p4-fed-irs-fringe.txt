@@ -1,0 +1,923 @@
+Title: 2026 Publication 15-B
+URL: https://www.irs.gov/pub/irs-prior/p15b--2026.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: a0af8513d6f45e65620bfd3eaa564cde7a6912781b9cb1c5b03dcd77b639ec46
+Publication date modified: 2025-12-23
+PDF pages: 1-9 of 36
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 36 ---
+
+Publication 15-B
+Employer’s Tax
+Guide to
+Fringe
+Benefits
+For use in 2026
+Get forms and other information faster and easier at:
+• IRS.gov (English)
+• IRS.gov/Spanish (Español)
+• IRS.gov/Chinese (中文)
+• IRS.gov/Korean (한국어)
+• IRS.gov/Russian (Pусский)
+• IRS.gov/Vietnamese (Tiếng Việt)
+Contents
+What’s New . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+Reminders . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1. Fringe Benefit Overview . . . . . . . . . . . . . . . . . . . 3
+2. Fringe Benefit Exclusion Rules . . . . . . . . . . . . . . 5
+Accident and Health Benefits . . . . . . . . . . . . . . . . 7
+Achievement Awards . . . . . . . . . . . . . . . . . . . . . 8
+Adoption Assistance . . . . . . . . . . . . . . . . . . . . . . 9
+Athletic Facilities . . . . . . . . . . . . . . . . . . . . . . . . . 9
+De Minimis (Minimal) Benefits . . . . . . . . . . . . . . 10
+Dependent Care Assistance . . . . . . . . . . . . . . . 10
+Educational Assistance . . . . . . . . . . . . . . . . . . . 11
+Employee Discounts . . . . . . . . . . . . . . . . . . . . . 12
+Employee Stock Options . . . . . . . . . . . . . . . . . . 13
+Employer-Provided Cell Phones . . . . . . . . . . . . . 14
+Group-Term Life Insurance Coverage . . . . . . . . . 14
+Health Savings Accounts (HSAs) . . . . . . . . . . . . 17
+Lodging on Your Business Premises . . . . . . . . . . 18
+Meals . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+No-Additional-Cost Services . . . . . . . . . . . . . . . 20
+Retirement Planning Services . . . . . . . . . . . . . . 21
+Transportation (Commuting) Benefits . . . . . . . . . 21
+Tuition Reduction . . . . . . . . . . . . . . . . . . . . . . . 23
+Working Condition Benefits . . . . . . . . . . . . . . . . 23
+3. Fringe Benefit Valuation Rules . . . . . . . . . . . . . 26
+General Valuation Rule . . . . . . . . . . . . . . . . . . . 26
+Cents-per-Mile Rule . . . . . . . . . . . . . . . . . . . . . 26
+Commuting Rule . . . . . . . . . . . . . . . . . . . . . . . . 27
+Lease Value Rule . . . . . . . . . . . . . . . . . . . . . . . 28
+Unsafe Conditions Commuting Rule . . . . . . . . . . 30
+4. Rules for Withholding, Depositing, and
+Reporting . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+How To Get Tax Help . . . . . . . . . . . . . . . . . . . . . . . 33
+Index . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+Future Developments
+For the latest information about developments related to
+Pub. 15-B, such as legislation enacted after it was
+published, go to IRS.gov/Pub15B.
+What’s New
+Cents-per-mile rule. The business mileage rate for 2026
+hasn’t yet published at the time this publication was pub-
+lished. Go to IRS.gov/Pub15B for the updated mileage
+rate for 2026. You may use this rate to reimburse an em-
+ployee for business use of a personal vehicle, and under
+Publication 15-B (2026) Catalog Number 29744N
+Dec 23, 2025 Department of the Treasury Internal Revenue Service www.irs.gov
+
+--- PDF page 2 of 36 ---
+
+certain conditions, you may use the rate under the
+cents-per-mile rule to value the personal use of a vehicle
+you provide to an employee. See Cents-per-Mile Rule in
+section 3.
+Qualified parking exclusion and commuter transpor-
+tation benefit. For 2026, the monthly exclusion for quali-
+fied parking is $340 and the monthly exclusion for com-
+muter highway vehicle transportation and transit passes is
+$340. See Qualified Transportation Benefits in section 2.
+Contribution limit on a health flexible spending ar-
+rangement (FSA). For plan years beginning in 2026, a
+cafeteria plan may not allow an employee to request sal-
+ary reduction contributions for a health FSA in excess of
+$3,400.
+Moving expense reimbursement. P.L. 119-21, com-
+monly known as the One Big Beautiful Bill Act, perma-
+nently eliminates the exclusion for qualified moving ex-
+pense reimbursements from your employee's income.
+However, the exclusion is available in the case of a mem-
+ber of the U.S. Armed Forces on active duty who moves
+because of a permanent change of station due to a mili-
+tary order. The exclusion applies only to reimbursement of
+moving expenses that the member could deduct if they
+had paid or incurred them without reimbursement. See
+Moving Expenses in Pub. 3, Armed Forces’ Tax Guide, for
+the definition of what constitutes a permanent change of
+station and to learn which moving expenses are deducti-
+ble.
+P.L. 119-21 also makes the exclusion available to an
+employee or new appointee of the intelligence community
+(as defined in section 3 of the National Security Act of
+1947 (50 U.S.C. 3003)) (other than a member of the
+Armed Forces of the United States) who moves pursuant
+to a change in assignment which requires relocation. The
+exclusion applies only to reimbursement of moving expen-
+ses that an intelligence community employee or appointee
+could deduct if they had paid or incurred them without re-
+imbursement.
+Bicycle commuting reimbursements. P.L. 119-21 per-
+manently eliminates the exclusion of qualified bicycle
+commuting reimbursements from your employee’s income
+for tax years beginning after 2025. See Qualified bicycle
+commuting reimbursement eliminated, later.
+Withholding on supplemental wages. The withholding
+rate on supplemental wages remains 22% (37% if supple-
+mental wages paid to an employee during the calendar
+year exceed $1 million) because P.L. 119-21 permanently
+extended the individual tax rates enacted in P.L. 115-97,
+Tax Cuts and Jobs Act. See section 7 in Pub. 15 for more
+information about supplemental wages.
+Artificial intelligence (AI) literacy and AI development
+programs. Executive Order (EO) 14179, “Removing Bar-
+riers to American Leadership in Artificial Intelligence”
+(January 2025), and the subsequently published Winning
+the Race: America’s AI Action Plan (July 2025), were is-
+sued to promote AI literacy and development. Em-
+ployer-provided AI literacy and skill development pro-
+grams may be tax-free as working condition fringe
+benefits if they maintain or improve employee job skills at
+their current job. See Working Condition Benefits, later.
+Direct deposit of employment tax refunds now availa-
+ble. EO 14247, Modernizing Payments To and From
+America’s Bank Account, issued on March 25, 2025, pro-
+motes operational efficiency by mandating the transition to
+electronic payments for all federal disbursements. Accord-
+ingly, the IRS will now issue employment tax return re-
+funds by direct deposit. Direct deposit is a fast, simple,
+safe, and secure way to have your refund deposited auto-
+matically to your checking or savings account. Instead of a
+direct deposit refund, you can still choose to have your
+overpayment applied to your next return by checking the
+appropriate box on your employment tax return. For more
+information, see the instructions for your employment tax
+return.
+Make balance due payments electronically. EO 14247
+also promotes operational efficiency by mandating the
+transition to electronic payments for all payments made to
+the federal government. Therefore, pay your balance due
+on your employment tax return electronically. There are
+several easy, safe, and secure ways to pay your balance
+due electronically. For more information, see the instruc-
+tions for your employment tax return.
+Employment tax return transcripts are now available
+electronically. You can now access Form 940, Form 941,
+Form 943, Form 944, and Form 945 return transcripts for
+tax years 2023 and later using your IRS business tax ac-
+count. For more information, go to IRS.gov/
+BusinessesTranscript. To access your IRS business tax
+account, go to IRS.gov/BusinessAccount.
+Dependent care assistance exclusion from wages.
+For the 2026 tax year, the annual dependent care FSA
+limit was raised from $5,000 to $7,500 ($2,500 to $3,750
+for married filing separately). See Exclusion from wages,
+later.
+Employer’s meal deduction. For amounts incurred or
+paid after 2025, the employer can no longer deduct ex-
+penses associated with providing food and beverages to
+employees through an eating facility that meets the re-
+quirements for de minimis fringe benefits or for the con-
+venience of the employer. The 50% deduction that applied
+through 2025 has been eliminated as part of a scheduled
+change in the 2017 Tax Cuts and Jobs Act. See De Mini-
+mis Meals, later.
+Employer payments of student loans. P.L. 119-21 per-
+manently extends the $5,250 exclusion from income for
+employer-provided educational assistance for payments
+made after 2025. See Exclusion for employer payments of
+student loans, later.
+Reminders
+Form 1099-NEC, Nonemployee Compensation. Use
+Form 1099-NEC to report nonemployee compensation
+paid in 2025. The 2025 Form 1099-NEC is due February
+2, 2026.
+Additional permitted election changes for health cov-
+erage under a cafeteria plan. Notice 2014-55, 2014-41
+I.R.B. 672, available at IRS.gov/irb/
+2014-41_IRB#NOT-2014-55, expands the application of
+2 Publication 15-B (2026)
+
+--- PDF page 3 of 36 ---
+
+the permitted change rules for health coverage under a
+cafeteria plan and discusses two specific situations in
+which a cafeteria plan participant is permitted to revoke
+their election under a cafeteria plan during a period of cov-
+erage.
+Definition of marriage. A marriage of two individuals is
+recognized for federal tax purposes if the marriage is rec-
+ognized by the state or territory of the United States in
+which the marriage is entered into, regardless of legal resi-
+dence. Two individuals who enter into a relationship that is
+denominated as a marriage under the laws of a foreign ju-
+risdiction are recognized as married for federal tax purpo-
+ses if the relationship would be recognized as a marriage
+under the laws of at least one state or territory of the Uni-
+ted States, regardless of legal residence. Individuals who
+have entered into a registered domestic partnership, civil
+union, or other similar relationship that isn’t denominated
+as a marriage under the law of the state or territory of the
+United States where such relationship was entered into
+aren’t lawfully married for federal tax purposes, regardless
+of legal residence.
+Notice 2014-1 discusses how certain rules for cafeteria
+plans, including health and dependent care FSAs, and
+health savings accounts (HSAs) apply to same-sex spou-
+ses participating in employee benefit plans. Notice
+2014-1, 2014-2 I.R.B. 270, is available at IRS.gov/irb/
+2014-02_IRB#NOT-2014-1.
+Getting tax forms, instructions, and publications. Go
+to IRS.gov/Forms to download current and prior-year
+forms, instructions, and publications.
+Ordering tax forms, instructions, and publications.
+Go to IRS.gov/OrderForms to order current forms, instruc-
+tions, and publications; call 800-829-3676 to order
+prior-year forms and instructions. The IRS will process
+your order as soon as possible. Don’t resubmit requests
+you’ve already sent us. You can get forms, instructions,
+and publications faster online.
+Getting answers to your tax questions. If you have a
+tax question not answered by this publication, check
+IRS.gov and How To Get Tax Help at the end of this publi-
+cation.
+Photographs of missing children. The IRS is a proud
+partner with the National Center for Missing & Exploited
+Children® (NCMEC). Photographs of missing children se-
+lected by the Center may appear in this publication on pa-
+ges that would otherwise be blank. You can help bring
+these children home by looking at the photographs and
+calling 1-800-THE-LOST (1-800-843-5678) if you recog-
+nize a child.
+Introduction
+This publication supplements Pub. 15, Employer’s Tax
+Guide; and Pub. 15-A, Employer’s Supplemental Tax
+Guide. It contains information for employers on the em-
+ployment tax treatment of fringe benefits.
+Comments and suggestions. We welcome your com-
+ments about this publication and your suggestions for fu-
+ture editions.
+You can send us comments through IRS.gov/
+FormComments.
+Or you can write to:
+Internal Revenue Service
+Tax Forms and Publications
+1111 Constitution Ave. NW, IR-6526
+Washington, DC 20224
+Although we can’t respond individually to each com-
+ment received, we do appreciate your feedback and will
+consider your comments and suggestions as we revise
+our tax forms, instructions, and publications. Don’t send
+tax questions, tax returns, or payments to this address.
+1. Fringe Benefit Overview
+A fringe benefit is a form of pay for the performance of
+services. For example, you provide an employee with a
+fringe benefit when you allow the employee to use a busi-
+ness vehicle to commute to and from work.
+Performance of services. A person who performs serv-
+ices for you doesn’t have to be your employee. A person
+may perform services for you as an independent contrac-
+tor, partner, or director. Also, for fringe benefit purposes,
+treat a person who agrees not to perform services (such
+as under a covenant not to compete) as performing serv-
+ices.
+Provider of benefit. You’re the provider of a fringe bene-
+fit if it is provided for services performed for you. You’re
+considered the provider of a fringe benefit even if a third
+party, such as your client or customer, provides the benefit
+to your employee for services the employee performs for
+you. For example, if, in exchange for goods or services,
+your customer provides daycare services as a fringe ben-
+efit to your employees for services they provide for you as
+their employer, then you’re the provider of this fringe bene-
+fit even though the customer is actually providing the day-
+care.
+Recipient of benefit. The person who performs services
+for you is considered the recipient of a fringe benefit provi-
+ded for those services. That person may be considered
+the recipient even if the benefit is provided to someone
+who didn’t perform services for you. For example, your
+employee may be the recipient of a fringe benefit you pro-
+vide to a member of the employee’s family.
+Are Fringe Benefits Taxable?
+Any fringe benefit you provide is taxable and must be in-
+cluded in the recipient’s pay unless the law specifically ex-
+cludes it. Section 2 discusses the exclusions that apply to
+certain fringe benefits. Any benefit not excluded under the
+rules discussed in section 2 is taxable.
+Publication 15-B (2026) 3
+
+--- PDF page 4 of 36 ---
+
+Including taxable benefits in pay. You must include in
+a recipient’s pay the amount by which the value of a fringe
+benefit is more than the sum of the following amounts.
+• Any amount the law excludes from pay.
+• Any amount the recipient paid for the benefit.
+The rules used to determine the value of a fringe benefit
+are discussed in section 3.
+If the recipient of a taxable fringe benefit is your em-
+ployee, the benefit is generally subject to employment
+taxes and must be reported on Form W-2, Wage and Tax
+Statement. However, you can use special rules to with-
+hold, deposit, and report the employment taxes. These
+rules are discussed in section 4.
+If the recipient of a taxable fringe benefit isn’t your em-
+ployee, the benefit isn’t subject to employment taxes.
+However, you may have to report the benefit on one of the
+following information returns.
+IF the recipient
+receives the benefit
+as... THEN use...
+an independent
+contractor
+Form 1099-NEC.
+a partner Schedule K-1 (Form 1065), Partner’s
+Share of Income, Deductions, Credits,
+etc.
+For more information, see the instructions for the forms lis-
+ted above.
+Cafeteria Plans
+A cafeteria plan, including an FSA, provides participants
+an opportunity to receive qualified benefits on a pre-tax
+basis. It is a written plan that allows your employees to
+choose between receiving cash or taxable benefits, in-
+stead of certain qualified benefits for which the law pro-
+vides an exclusion from wages. If an employee chooses to
+receive a qualified benefit under the plan, the fact that the
+employee could have received cash or a taxable benefit
+instead won’t make the qualified benefit taxable.
+Generally, a cafeteria plan doesn’t include any plan that
+offers a benefit that defers pay. However, a cafeteria plan
+can include a qualified 401(k) plan as a benefit. Also, cer-
+tain life insurance plans maintained by educational institu-
+tions can be offered as a benefit even though they defer
+pay.
+Qualified benefits. A cafeteria plan can include the fol-
+lowing benefits discussed in section 2.
+• Accident and health benefits (but not Archer medical
+savings accounts (Archer MSAs) or long-term care in-
+surance).
+• Adoption assistance.
+• Dependent care assistance.
+• Group-term life insurance coverage (including costs
+that can’t be excluded from wages).
+• HSAs. Distributions from an HSA may be used to pay
+eligible long-term care insurance premiums or to pay
+for qualified long-term care services.
+Benefits not allowed. A cafeteria plan can’t include the
+following benefits discussed in section 2.
+• Archer MSAs. See Accident and Health Benefits in
+section 2.
+• Athletic facilities.
+• De minimis (minimal) benefits.
+• Educational assistance.
+• Employee discounts.
+• Employer-provided cell phones.
+• Lodging on your business premises.
+• Meals.
+• No-additional-cost services.
+• Retirement planning services.
+• Transportation (commuting) benefits.
+• Tuition reduction.
+• Working condition benefits.
+It also can’t include scholarships or fellowships (dis-
+cussed in Pub. 970).
+Contribution limit on a health FSA. For plan years be-
+ginning in 2026, a cafeteria plan may not allow an em-
+ployee to request salary reduction contributions for a
+health FSA in excess of $3,400.
+A cafeteria plan that doesn’t limit health FSA contribu-
+tions to the dollar limit isn’t a cafeteria plan and all benefits
+offered under the plan are includible in the employee’s
+gross income.
+For more information, see Notice 2012-40, 2012-26
+I.R.B. 1046, available at IRS.gov/irb/
+2012-26_IRB#NOT-2012-40.
+“Use-or-lose” rule for health FSAs. Instead of a grace
+period, you may, at your option, amend your cafeteria plan
+to allow an employee’s unused contributions to carry over
+to the immediately following plan year. For more informa-
+tion, see Notice 2013-71, 2013-47 I.R.B. 532, available at
+IRS.gov/irb/2013-47_IRB#NOT-2013-71; and Notice
+2020-33, 2020-22 I.R.B. 868, available at IRS.gov/irb/
+2020-22_IRB#NOT-2020-33.
+Employee. For these plans, treat the following individu-
+als as employees.
+• A current common-law employee. See section 2 in
+Pub. 15.
+• A full-time life insurance agent who is a current statu-
+tory employee.
+• A leased employee who has provided services to you
+on a substantially full-time basis for at least a year if
+the services are performed under your primary direc-
+tion or control.
+4 Publication 15-B (2026)
+
+--- PDF page 5 of 36 ---
+
+Exception for S corporation shareholders. Don’t
+treat a 2% shareholder of an S corporation as an em-
+ployee of the corporation for this purpose. A 2% share-
+holder for this purpose is someone who directly or indi-
+rectly owns (for any day during the tax year) more than 2%
+of the corporation’s stock or stock with more than 2% of
+the voting power. Treat a 2% shareholder as you would a
+partner in a partnership for fringe benefit purposes, but
+don’t treat the benefit as a reduction in distributions to the
+2% shareholder. For more information, see Revenue Rul-
+ing 91-26, 1991-1 C.B. 184.
+Plans that favor highly compensated employees. If
+your plan favors highly compensated employees as to eli-
+gibility to participate, contributions, or benefits, you must
+include in their wages the value of taxable benefits they
+could have selected. A plan you maintain under a collec-
+tive bargaining agreement doesn’t favor highly compensa-
+ted employees.
+A highly compensated employee for this purpose is any
+of the following employees.
+1. An officer.
+2. A shareholder who owns more than 5% of the voting
+power or value of all classes of the employer’s stock.
+3. An employee who is highly compensated based on
+the facts and circumstances.
+4. A spouse or dependent of a person described in (1),
+(2), or (3).
+Plans that favor key employees. If your plan favors key
+employees, you must include in their wages the value of
+taxable benefits they could have selected. A plan favors
+key employees if more than 25% of the total of the nontax-
+able benefits you provide for all employees under the plan
+go to key employees. However, a plan you maintain under
+a collective bargaining agreement doesn’t favor key em-
+ployees.
+A key employee during 2026 is generally an employee
+who is either of the following.
+1. An officer having annual pay of more than $235,000.
+2. An employee who for 2026 is either of the following.
+a. A 5% owner of your business.
+b. A 1% owner of your business whose annual pay is
+more than $150,000.
+Simple Cafeteria Plans for Small
+Businesses
+Eligible employers meeting contribution requirements and
+eligibility and participation requirements can establish a
+simple cafeteria plan. Simple cafeteria plans are treated
+as meeting the nondiscrimination requirements of a cafe-
+teria plan and certain benefits under a cafeteria plan.
+Eligible employer. You’re an eligible employer if you
+employed an average of 100 or fewer employees during
+either of the 2 preceding years. If your business wasn’t in
+existence throughout the preceding year, you’re eligible if
+you reasonably expect to employ an average of 100 or
+fewer employees in the current year. If you establish a sim-
+ple cafeteria plan in a year that you employ an average of
+100 or fewer employees, you’re considered an eligible em-
+ployer for any subsequent year until the year after you em-
+ploy an average of 200 or more employees.
+Eligibility and participation requirements. These re-
+quirements are met if all employees who had at least
+1,000 hours of service for the preceding plan year are eli-
+gible to participate and each employee eligible to partici-
+pate in the plan may elect any benefit available under the
+plan. You may elect to exclude from the plan employees
+who:
+1. Are under age 21 before the close of the plan year,
+2. Have less than 1 year of service with you as of any
+day during the plan year,
+3. Are covered under a collective bargaining agreement
+if there is evidence that the benefits covered under the
+cafeteria plan were the subject of good-faith bargain-
+ing, or
+4. Are nonresident aliens working outside the United
+States whose income didn’t come from a U.S. source.
+Contribution requirements. You must make a contribu-
+tion to provide qualified benefits on behalf of each quali-
+fied employee in an amount equal to:
+1. A uniform percentage (not less than 2%) of the em-
+ployee’s compensation for the plan year; or
+2. An amount that is at least 6% of the employee’s com-
+pensation for the plan year or twice the amount of the
+salary reduction contributions of each qualified em-
+ployee, whichever is less.
+If the contribution requirements are met using option (2),
+the rate of contribution to any salary reduction contribution
+of a highly compensated or key employee can’t be greater
+than the rate of contribution to any other employee.
+More information. For more information about cafeteria
+plans, see section 125 of the Internal Revenue Code and
+its regulations.
+2. Fringe Benefit Exclusion
+Rules
+This section discusses the exclusion rules that apply to
+fringe benefits. These rules exclude all or part of the value
+of certain benefits from the recipient’s pay.
+In most cases, the excluded benefits aren’t subject to
+federal income tax withholding, social security tax, Medi-
+care tax, federal unemployment tax under the Federal Un-
+employment Tax Act (FUTA), or Railroad Retirement Tax
+Act (RRTA) taxes and aren’t reported on Form W-2.
+Publication 15-B (2026) 5
+
+--- PDF page 6 of 36 ---
+
+This section discusses the exclusion rules for the fol-
+lowing fringe benefits.
+• Accident and health benefits.
+• Achievement awards.
+• Adoption assistance.
+• Athletic facilities.
+• De minimis (minimal) benefits.
+• Dependent care assistance.
+• Educational assistance.
+• Employee discounts.
+• Employee stock options.
+• Employer-provided cell phones.
+• Group-term life insurance coverage.
+• HSAs.
+• Lodging on your business premises.
+• Meals.
+• No-additional-cost services.
+• Retirement planning services.
+• Transportation (commuting) benefits.
+• Tuition reduction.
+• Working condition benefits.
+See Table 2-1 for an overview of the employment tax
+treatment of these benefits.
+Table 2-1. Special Rules for Various Types of Fringe Benefits
+(For more information, see the full discussion in this section.)
+Treatment Under Employment Taxes
+Type of fringe benefit Income tax withholding Social Security and Medicare
+(including Additional Medicare
+Tax when wages are paid in
+excess of $200,000)1
+Federal unemployment (FUTA)
+Accident and health benefits Exempt (except 2%
+shareholder-employees of S
+corporations).
+Exempt Exempt
+Achievement awards Exempt2 up to $1,600 for qualified plan awards ($400 for nonqualified awards).
+Adoption assistance Exempt2 3 Taxable Taxable
+Athletic facilities Exempt if substantially all use during the calendar year is by employees, their spouses, and their dependent
+children, and the facility is operated by the employer on premises owned or leased by the employer.
+De minimis (minimal) benefits Exempt Exempt Exempt
+Dependent care assistance Exempt3 up to certain limits, $7,500 ($3,750 for married employee filing separate return).
+Educational assistance Exempt up to $5,250 of benefits each year. (See Educational Assistance, later in this section.)
+Employee discounts Exempt3 up to certain limits. (See Employee Discounts, later in this section.)
+Employee stock options See Employee Stock Options, later in this section.
+Employer-provided cell phones Exempt if provided primarily for noncompensatory business purposes.
+Group-term life insurance coverage Exempt Exempt2 4 6 up to cost of $50,000 of
+coverage. (Special rules apply to
+former employees.)
+Exempt
+Health savings accounts (HSAs) Exempt for qualified individuals up to the HSA contribution limits. (See Health Savings Accounts, later in this
+section.)
+Lodging on your business premises Exempt2 if furnished on your business premises, for your convenience, and as a condition of employment.
+Meals Exempt2 if furnished on your business premises for your convenience.
+Exempt if de minimis.
+No-additional-cost services Exempt3 Exempt3 Exempt3
+Retirement planning services Exempt5 Exempt5 Exempt5
+Transportation (commuting) benefits
+Exempt2 up to certain limits if for rides in a commuter highway vehicle and/or transit passes ($340) or qualified
+parking ($340). (See Transportation (Commuting) Benefits, later in this section.)
+Exempt if de minimis.
+Tuition reduction Exempt3 if for undergraduate education (or graduate education if the employee performs teaching or research
+activities).
+Working condition benefits Exempt Exempt Exempt
+1 Or other railroad retirement taxes, if applicable.
+2 Exemption doesn’t apply to S corporation employees who are 2% shareholders.
+3 Exemption doesn’t apply to certain highly compensated employees under a program that favors those employees.
+4 Exemption doesn’t apply to certain key employees under a plan that favors those employees.
+5 Exemption doesn’t apply to services for tax preparation, accounting, legal, or brokerage services.
+6 You must include in your employee’s wages the cost of group-term life insurance beyond $50,000 worth of coverage, reduced by the amount the employee paid
+toward the insurance. Report it as wages in boxes 1, 3, and 5 of the employee’s Form W-2. Also, show it in box 12 with code C. The amount is subject to social
+security and Medicare taxes, and you may, at your option, withhold federal income tax.
+6 Publication 15-B (2026)
+
+--- PDF page 7 of 36 ---
+
+Accident and Health Benefits
+This exclusion applies to contributions you make to an ac-
+cident or health plan for an employee, including the follow-
+ing.
+• Contributions to the cost of accident or health insur-
+ance including qualified long-term care insurance.
+• Contributions to a separate trust or fund that directly or
+through insurance provides accident or health bene-
+fits.
+• Contributions to Archer MSAs or HSAs (discussed in
+Pub. 969).
+This exclusion also applies to payments you directly or
+indirectly make to an employee under an accident or
+health plan for employees that are either of the following.
+• Payments or reimbursements of medical expenses.
+• Payments for specific permanent injuries (such as the
+loss of the use of an arm or leg). The payments must
+be figured without regard to the period the employee is
+absent from work.
+Accident or health plan. This is an arrangement that
+provides benefits for your employees, their spouses, their
+dependents, and their children (under age 27 at the end of
+the tax year) in the event of personal injury or sickness.
+The plan may be insured or noninsured and doesn’t need
+to be in writing.
+Employee. For this exclusion, treat the following individ-
+uals as employees.
+• A current common-law employee.
+• A full-time life insurance agent who is a current statu-
+tory employee.
+• A retired employee.
+• A former employee you maintain coverage for based
+on the employment relationship.
+• A surviving spouse of an individual who died while an
+employee.
+• A surviving spouse of a retired employee.
+• For the exclusion of contributions to an accident or
+health plan, a leased employee who has provided
+services to you on a substantially full-time basis for at
+least a year if the services are performed under your
+primary direction or control.
+Special rule for certain government plans. For cer-
+tain government accident and health plans, payments to a
+deceased employee’s beneficiary may qualify for the ex-
+clusion from gross income if the other requirements for ex-
+clusion are met. See section 105(j) for details.
+Exception for S corporation shareholders. Don’t
+treat a 2% shareholder of an S corporation as an em-
+ployee of the corporation for this purpose. A 2% share-
+holder is someone who directly or indirectly owns (for any
+day during the tax year) more than 2% of the corporation’s
+stock or stock with more than 2% of the voting power.
+Treat a 2% shareholder as you would a partner in a part-
+nership for fringe benefit purposes, but don’t treat the ben-
+efit as a reduction in distributions to the 2% shareholder.
+For more information, see Revenue Ruling 91-26, 1991-1
+C.B. 184.
+Exclusion from wages. You can generally exclude the
+value of accident or health benefits you provide to an em-
+ployee from the employee’s wages.
+Exception for certain long-term care benefits. You
+can’t exclude contributions to the cost of long-term care
+insurance from an employee’s wages subject to federal in-
+come tax withholding if the coverage is provided through a
+flexible spending or similar arrangement. This is a benefit
+program that reimburses specified expenses up to a maxi-
+mum amount that is reasonably available to the employee
+and is less than five times the total cost of the insurance.
+However, you can exclude these contributions from the
+employee’s wages subject to social security, Medicare,
+and FUTA taxes.
+S corporation shareholders. Because you can’t
+treat a 2% shareholder of an S corporation as an em-
+ployee for this exclusion, you must include the value of ac-
+cident or health benefits you provide to the employee in
+the employee’s wages subject to federal income tax with-
+holding. However, you can exclude the value of these ben-
+efits (other than payments for specific injuries or illnesses
+not made under a plan set up to benefit all employees or
+certain groups of employees) from the employee’s wages
+subject to social security, Medicare, and FUTA taxes. See
+Announcement 92-16 for more information. You can find
+Announcement 92-16 on page 53 of Internal Revenue Bul-
+letin 1992-5.
+Exception for highly compensated employees. If
+your plan is a self-insured medical reimbursement plan
+that favors highly compensated employees, you must in-
+clude all or part of the amounts you pay to these employ-
+ees in box 1 of Form W-2. However, you can exclude
+these amounts (other than payments for specific injuries
+or illnesses not made under a plan set up to benefit all em-
+ployees or certain groups of employees) from the employ-
+ee’s wages subject to federal income tax withholding and
+social security, Medicare, and FUTA taxes.
+A self-insured plan is a plan that reimburses your em-
+ployees for medical expenses not covered by an accident
+or health insurance policy.
+A highly compensated employee for this exception is
+any of the following individuals.
+• One of the five highest paid officers.
+• An employee who owns (directly or indirectly) more
+than 10% in value of the employer’s stock.
+• An employee who is among the highest paid 25% of
+all employees (other than those who can be excluded
+from the plan).
+For more information on this exception, see section
+105(h) of the Internal Revenue Code and its regulations.
+COBRA premiums. The exclusion for accident and
+health benefits applies to amounts you pay to maintain
+Publication 15-B (2026) 7
+
+--- PDF page 8 of 36 ---
+
+medical coverage for a current or former employee under
+the Combined Omnibus Budget Reconciliation Act of
+1986 (COBRA). The exclusion applies regardless of the
+length of employment, whether you directly pay the premi-
+ums or reimburse the former employee for premiums paid,
+and whether the employee’s separation is permanent or
+temporary.
+Qualified small employer health reimbursement ar-
+rangements (QSEHRAs). QSEHRAs allow eligible small
+employers to pay or reimburse medical care expenses, in-
+cluding health insurance premiums, of eligible employees
+and their family members. A QSEHRA isn’t a group health
+plan, and, therefore, isn’t subject to group health plan re-
+quirements. Generally, payments from a QSEHRA to reim-
+burse an eligible employee’s medical expenses aren’t in-
+cludible in the employee’s gross income if the employee
+has coverage that provides minimum essential coverage,
+as defined in section 5000A(f) of the Internal Revenue
+Code.
+A QSEHRA is an arrangement that meets all the follow-
+ing requirements.
+1. The arrangement is funded solely by you, and no sal-
+ary reduction contributions may be made under the
+arrangement.
+2. The arrangement provides, after the eligible employee
+provides proof of coverage, for the payment or reim-
+bursement of the medical expenses incurred by the
+employee or the employee’s family members.
+3. The amount of payments and reimbursements
+doesn’t exceed $6,450 ($13,100 for family coverage)
+for 2026.
+4. The arrangement is generally provided on the same
+terms to all your eligible employees. However, your
+QSEHRA may exclude employees who haven’t com-
+pleted 90 days of service, employees who haven’t
+reached age 25 before the beginning of the plan year,
+part-time or seasonal employees, employees covered
+by a collective bargaining agreement if health benefits
+were the subject of good-faith bargaining, and em-
+ployees who are nonresident aliens with no earned in-
+come from sources within the United States.
+Eligible employer. To be an eligible employer, you
+must not be an applicable large employer, which is de-
+fined as an employer that generally employed at least 50
+full-time employees, including full-time equivalent employ-
+ees, in the prior calendar year. You must also not offer a
+group health plan (including a health reimbursement ar-
+rangement (HRA) or a health FSA) to any of your employ-
+ees. For more information about the Affordable Care Act
+and group health plan requirements, go to IRS.gov/ACA.
+For more information about QSEHRAs, including informa-
+tion about the requirement to give a written notice to each
+eligible employee, see Notice 2017-67, 2017-47 I.R.B.
+517, available at IRS.gov/irb/2017-47_IRB#NOT-2017-67.
+Reporting requirements. You must report in box 12
+of Form W-2 using code FF the amount of payments and
+reimbursements that your employee is entitled to receive
+from the QSEHRA for the calendar year without regard to
+the amount of payments or reimbursements actually re-
+ceived. For example, if your QSEHRA provides a permit-
+ted benefit of $3,000 and your employee receives reim-
+bursements of $2,000, on Form W-2, you would report a
+permitted benefit of $3,000 in box 12 using code FF.
+Achievement Awards
+This exclusion applies to the value of any tangible per-
+sonal property you give to an employee as an award for ei-
+ther length of service or safety achievement. The exclu-
+sion doesn’t apply to awards of cash, cash equivalents,
+gift cards, gift coupons, or gift certificates (other than ar-
+rangements granting only the right to select and receive
+tangible personal property from a limited assortment of
+items preselected or preapproved by you). The exclusion
+also doesn’t apply to vacations, meals, lodging, tickets to
+theater or sporting events, stocks, bonds, other securities,
+and other similar items. An achievement award must meet
+all the following requirements.
+• It is given to an employee for length of service or
+safety achievement.
+• It is awarded as part of a meaningful presentation.
+• It is awarded under conditions and circumstances that
+don’t create a significant likelihood of disguised pay.
+Employee. For this exclusion, treat the following individ-
+uals as employees.
+• A current employee.
+• A former common-law employee you maintain cover-
+age for in consideration of or based on an agreement
+relating to prior service as an employee.
+• A leased employee who has provided services to you
+on a substantially full-time basis for at least a year if
+the services are performed under your primary direc-
+tion or control.
+Exception for S corporation shareholders. Don’t
+treat a 2% shareholder of an S corporation as an em-
+ployee of the corporation for this purpose. A 2% share-
+holder is someone who directly or indirectly owns (for any
+day during the tax year) more than 2% of the corporation’s
+stock or stock with more than 2% of the voting power.
+Treat a 2% shareholder as you would a partner in a part-
+nership for fringe benefit purposes, but don’t treat the ben-
+efit as a reduction in distributions to the 2% shareholder.
+For more information, see Revenue Ruling 91-26, 1991-1
+C.B. 184.
+Exclusion from wages. You can generally exclude the
+value of achievement awards you give to an employee
+from the employee’s wages if their cost isn’t more than the
+amount you can deduct as a business expense for the
+year. The excludable annual amount is $1,600 ($400 for
+awards that aren’t “qualified plan awards”).
+8 Publication 15-B (2026)
+
+--- PDF page 9 of 36 ---
+
+Deduction limit. Your deduction for the cost of em-
+ployee achievement awards given to any one employee
+during the tax year is limited to the following.
+• $400 for awards that aren’t qualified plan awards.
+• $1,600 for all awards, whether or not qualified plan
+awards.
+A qualified plan award is an achievement award given
+as part of an established written plan or program that
+doesn’t favor highly compensated employees as to eligi-
+bility or benefits.
+A highly compensated employee is an employee who
+meets either of the following tests.
+1. The employee was a 5% owner at any time during the
+year or the preceding year.
+2. The employee received more than $160,000 in pay for
+the preceding year.
+You can choose to ignore test (2) if the employee
+wasn’t also in the top 20% of employees when ranked by
+pay for the preceding year.
+An award isn’t a qualified plan award if the average cost
+of all the employee achievement awards given during the
+tax year (that would be qualified plan awards except for
+this limit) is more than $400. To figure this average cost,
+ignore awards of nominal value.
+Deduct achievement awards, up to the maximum
+amounts listed earlier, as a nonwage business expense on
+your return or business schedule.
+Caution: To determine for 2026 whether an achieve-
+ment award is a “qualified plan award” under the deduc-
+tion rules described under Deduction limit above, treat any
+employee who received more than $160,000 in pay for
+2025 as a highly compensated employee.
+If the cost of awards given to an employee is more than
+your allowable deduction, include in the employee’s wa-
+ges the larger of the following amounts.
+• The part of the cost that is more than your allowable
+deduction (up to the value of the awards).
+• The amount by which the value of the awards exceeds
+your allowable deduction.
+Exclude the remaining value of the awards from the em-
+ployee’s wages.
+Adoption Assistance
+An adoption assistance program is a separate written plan
+of an employer that meets all of the following require-
+ments.
+1. It benefits employees who qualify under rules set up
+by you, which don’t favor highly compensated em-
+ployees or their dependents. To determine whether
+your plan meets this test, don’t consider employees
+excluded from your plan who are covered by a collec-
+tive bargaining agreement if there is evidence that
+adoption assistance was a subject of good-faith bar-
+gaining.
+2. It doesn’t pay more than 5% of its payments during
+the year for shareholders or owners (or their spouses
+or dependents). A shareholder or owner is someone
+who owns (on any day of the tax year) more than 5%
+of the stock or of the capital or profits interest of your
+business.
+3. You give reasonable notice of the plan to eligible em-
+ployees.
+4. Employees provide reasonable substantiation that
+payments or reimbursements are for qualifying expen-
+ses.
+For this exclusion, a highly compensated employee for
+2026 is an employee who meets either of the following
+tests.
+1. The employee was a 5% owner at any time during the
+year or the preceding year.
+2. The employee received more than $160,000 in pay for
+the preceding year.
+You can choose to ignore test (2) if the employee wasn’t
+also in the top 20% of employees when ranked by pay for
+the preceding year.
+You must exclude all payments or reimbursements you
+make under an adoption assistance program for an em-
+ployee’s qualified adoption expenses from the employee’s
+wages subject to federal income tax withholding. How-
+ever, you can’t exclude these payments from wages sub-
+ject to social security, Medicare, and FUTA taxes.
+You must report all qualifying adoption expenses you
+paid or reimbursed under your adoption assistance pro-
+gram for each employee for the year in box 12 of the em-
+ployee’s Form W-2. Report all amounts including those in
+excess of the $17,670 exclusion for 2026. Use code T to
+identify this amount.
+Exception for S corporation shareholders. For this
+exclusion, don’t treat a 2% shareholder of an S corpora-
+tion as an employee of the corporation. A 2% shareholder
+is someone who directly or indirectly owns (for any day
+during the tax year) more than 2% of the corporation’s
+stock or stock with more than 2% of the voting power.
+Treat a 2% shareholder as you would a partner in a part-
+nership for fringe benefit purposes, but don’t treat the ben-
+efit as a reduction in distributions to the 2% shareholder.
+For more information, see Revenue Ruling 91-26, 1991-1
+C.B. 184.
+More information. For more information on adoption
+benefits, see Notice 97-9, which is on page 35 of Internal
+Revenue Bulletin 1997-2 at IRS.gov/pub/irs-irbs/
+irb97-02.pdf. Advise your employees to see the Instruc-
+tions for Form 8839.
+Athletic Facilities
+You can exclude the value of an employee’s use of an
+on-premises gym or other athletic facility you operate from
+an employee’s wages if substantially all use of the facility
+Publication 15-B (2026) 9

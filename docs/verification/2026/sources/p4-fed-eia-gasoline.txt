@@ -1,0 +1,278 @@
+Title: U.S. Energy Information Administration - EIA - Independent Statistics and Analysis
+URL: https://www.eia.gov/tools/faqs/faq.php?id=10&t=11
+Fetched: 2026-12-02
+SHA-256 of the original: 062ac120e159e3d25a3b93b8123fed29561ac862e14ec78f9f457ef8a6fa0ba2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: U.S. Energy Information Administration logo]
+Skip to sub-navigation
+
+# Frequently Asked Questions (FAQs)
+
+This page has no sub-navigation. Skip to page content.
+
+# How much tax do we pay on a gallon of gasoline and on a gallon of diesel fuel?
+
+The taxes and other fees on retail gasoline and diesel fuel, in cents per gallon, as of January 2026 are:
+
+| Gasoline | Diesel
+Federal | 18.40 | 24.40
+Average of total state taxes | 33.27 | 35.50
+
+Federal taxes include excise taxes of 18.3 cents per gallon on gasoline and 24.3 cents per gallon on diesel fuel, and a Leaking Underground Storage Tank fee of 0.1 cents per gallon on both fuels. State taxes include rates of general application including, but not limited to, excise taxes, environmental taxes, special taxes, and inspection fees, but they exclude state taxes based on gross or net receipts. State taxes do not include county and local taxes. This information is for general informational purposes only.
+
+Learn more:
+State-by-state fuel taxes—includes federal and state-level taxes on motor gasoline, diesel fuel, aviation gasoline, and jet fuel
+Historical federal and state taxes are available in the Federal Highway Administration’s Highway Statistics Series. In the 2024 edition, see tables:
+
+- 8.2.1. Federal excise tax rates on motor fuels and lubricating oil
+- 8.2.3. State tax rates on motor fuel (2005 through 2024)
+- 8.4.6. State tax rates on motor fuel
+
+Articles on taxes
+
+## Other FAQs about Environment
+
+- How do I convert between short tons and metric tons?
+- Is ozone a greenhouse gas?
+- How much of U.S. carbon dioxide emissions are associated with electricity generation?
+- What are the energy-related carbon dioxide emissions from fossil fuels for the United States and the world?
+- What are greenhouse gases and how do they affect the climate?
+- Why do carbon dioxide emissions weigh more than the fuel they originated from?
+- Does EIA project energy production, consumption, or prices for individual states?
+- How much carbon dioxide is produced when different fuels are burned?
+- How much carbon dioxide is produced per kilowatthour of U.S. electricity generation?
+- What are the greenhouse gas and air pollutant emissions factors for fuels and electricity?
+- What are U.S. energy-related carbon dioxide emissions by source and sector?
+- How much carbon dioxide is produced from U.S. gasoline and diesel fuel consumption?
+- Does EIA have information on unplanned outages of U.S. infrastructures?
+- How many electric vehicles (EV) and EV charging stations are in the United States?
+
+## FAQ Topics:
+
+- Coal
+- Conversion & Equivalents
+- Diesel
+- Electricity
+- Environment
+- Gasoline
+- General Energy
+- Natural Gas
+- Nuclear
+- Oil/Petroleum
+- Prices
+- Renewables
+
+- Full list of upcoming reports
+- Sign up for email notifications
+- Get the What's New RSS feed
+
+## Didn't find the answer to your question?
+
+- Ask an energy expert
+
+- About EIA
+- Open Data
+- Legacy
+- Contact Us
+
+U.S. Energy Information Administration
+1000 Independence Ave., SW
+Washington, DC 20585
+Policies
+Privacy/Security
+Copyright & Reuse
+Accessibility
+Information Quality
+Freedom of Information Act (FOIA)
+Related Sites
+usa.gov
+U.S. Department of Energy
+Stay Connected
+Facebook
+X
+Youtube
+LinkedIn
+Email Updates
+RSS Feeds
+
+Statistics
+Analysis
+Tools
+Education
+News
+
+### Petroleum & Other Liquids
+
+Crude oil, gasoline, heating oil, diesel, propane, and other liquids including biofuels and natural gas liquids.
+
+### Natural Gas
+
+Exploration and reserves, storage, imports and exports, production, prices, sales.
+
+### Electricity
+
+Sales, revenue and prices, power plants, fuel use, stocks, generation, trade, demand & emissions.
+
+### Coal
+
+Reserves, production, prices, employment and productivity, distribution, stocks, imports and exports.
+
+### Nuclear & Uranium
+
+Uranium fuel, nuclear reactors, generation, spent fuel.
+
+### Renewable & Alternative Fuels
+
+Includes hydropower, solar, wind, geothermal, biomass and ethanol.
+
+### EIA Survey Forms
+
+Forms EIA uses to collect energy data including descriptions, links to survey instructions, and additional information.
+
+### Total Energy
+
+Comprehensive data summaries, comparisons, analysis, and projections integrated across all energy sources.
+
+- Monthly Energy Review
+
+### Consumption & Efficiency
+
+Energy use in homes, commercial buildings, manufacturing, and transportation.
+
+- Residential Energy Consumption Survey (RECS)
+- Commercial Buildings Energy Consumption Survey (CBECS)
+- Manufacturing Energy Consumption Survey (MECS)
+
+### U.S. States
+
+State energy information, including overviews, rankings, data, and analyses.
+
+### International
+
+International energy information, including overviews, rankings, data, and analyses.
+
+### Environment
+
+Greenhouse gas data, voluntary reporting, electric power plant emissions.
+
+- U.S. Energy-Related Carbon Dioxide Emissions
+- Energy-Related Carbon Dioxide Emissions at the State Level
+
+### Analysis and Projections
+
+Monthly and yearly energy forecasts, analysis of energy topics, financial analysis, congressional reports.
+
+- Short-Term Energy Outlook
+- Annual Energy Outlook
+
+### Special Reports
+
+Special market analysis and/or data requests.
+
+- EIA-112 Residential Utility Disconnections
+- SHIP Act
+- Energy & Financial Markets: What Drives Crude Oil Prices?
+
+### International
+
+International energy analyses.
+
+- Regional Analysis Briefs
+- Country Analysis Briefs
+- World Oil Transit Chokepoints
+- OPEC Revenue
+- Global Energy Security Data
+
+### Data Tools, Apps, & Maps
+
+Tools to customize searches, view specific data sets, study detailed documentation, and access time-series data.
+
+### Open Data
+
+EIA's free and open data available as API, Excel add-in, bulk files, and widgets
+
+### EIA Beta
+
+Come test out some of the products still in development and let us know what you think!
+
+### Open Source Code
+
+EIA's open source code, available on GitHub.
+
+### All Reports & Products
+
+### Email Updates
+
+Sign up for email subscriptions to receive messages about specific EIA products
+
+### RSS Feeds
+
+Subscribe to feeds for updates on EIA products including Today in Energy and What's New.
+
+### Follow us. . .
+
+### A-Z Index
+
+A | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P | Q | R | S | T | U | V | W | XYZ
+
+### Energy Explained
+
+- What is Energy?
+- Units & Calculators
+- U.S. Energy Facts
+- Use of Energy
+- Energy & Environment
+- Petroleum
+- Hydrocarbon Gas Liquids
+- Natural Gas
+
+- Coal
+- Nuclear
+- Electricity
+- Hydrogen
+- Hydropower
+- Biofuels
+- Biomass
+- Wind
+- Geothermal
+- Solar
+
+### For Teachers
+
+Lesson plans, science fair experiments, field trips, teacher guide, and career corner.
+
+### Glossary
+
+### FAQs
+
+- Coal
+- Conversion & Equivalents
+- Oil/Petroleum
+- Diesel
+- Electricity
+- Environment
+
+- Gasoline
+- General Energy
+- Natural Gas
+- Nuclear
+- Prices
+- Renewables
+
+### What's New?
+
+- Petroleum Marketing Monthly
+- Dec 01, 2026
+- West Coast Transportation Fuels Markets
+- Nov 30, 2026
+- Natural Gas Annual
+- Nov 30, 2026
+
+### Press Room
+
+- Press Releases
+- Congressional Testimony
+- Presentations
+- Events

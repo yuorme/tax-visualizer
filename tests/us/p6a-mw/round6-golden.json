@@ -69,32 +69,9 @@
     ]
   },
   {
-    "id": "mo-worksheet-magi-rounds-to-threshold",
+    "id": "mo-worksheet-first-dollar-above-threshold",
     "jurisdiction": "US-MO",
-    "wages": [505000.49],
-    "stateElection": "itemized",
-    "federalElection": "itemized-income-tax",
-    "ownerTax": 10000,
-    "mortgage": 30000,
-    "options": {
-      "itemizedIncomeOrSalesTax": 10040
-    },
-    "expected": [
-      {
-        "adjustedGrossIncome": 505000,
-        "additions": 0,
-        "subtractions": 0,
-        "deduction": 61507,
-        "exemptions": 0,
-        "federalTaxSubtraction": 0,
-        "taxableIncome": 443493
-      }
-    ]
-  },
-  {
-    "id": "mo-worksheet-magi-rounds-above-threshold",
-    "jurisdiction": "US-MO",
-    "wages": [505000.5],
+    "wages": [505001],
     "stateElection": "itemized",
     "federalElection": "itemized-income-tax",
     "ownerTax": 10000,

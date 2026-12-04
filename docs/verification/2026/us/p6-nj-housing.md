@@ -59,6 +59,9 @@ property election, adding the child credit in the band-crossing case. [2026 esti
 
 ## Golden coverage
 
+For the current rent cases and the estimated owner bills on either side of the cap, see the
+[whole-dollar Worksheet H coverage](cent-input-cleanup.md#new-jersey-property-tax-deduction-or-credit).
+
 The separate 2026 NJ fixture adds 18 households, 32 candidate outcomes and 153 numeric expectations.
 Each runs in both passes. All goldens predating this PR retain their original values.
 

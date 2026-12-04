@@ -9,7 +9,7 @@ function amount(fixture: Fixture, lines: Record<string, number> = {}) {
 }
 
 test("round 2: Arkansas adjustment bands include exact upper hundreds", () => {
-  for (const taxableIncome of [94701, 94800, 94800.99]) {
+  for (const taxableIncome of [94701, 94800]) {
     const { result } = amount({
       id: "ar-published-band",
       jurisdiction: "US-AR",

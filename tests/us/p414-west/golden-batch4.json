@@ -1,0 +1,56 @@
+{
+  "AK": {
+    "ny-owner": {
+      "elections": {
+        "federal": "itemized-sales-tax",
+        "state": "no-deduction"
+      },
+      "payment": 0,
+      "federalTaxable": 78129.71860536902,
+      "stateTaxable": 0,
+      "score": 11900.0,
+      "netYearlyTax": 23784.302837816715,
+      "lines": {
+        "sales": 364.0,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 3506.281394630971,
+        "federal-gasoline": 62.58115373373604,
+        "state-gasoline": 30.440289452007477,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "ak-unemployment-employee": 271.0,
+        "ak-other-employee-programs-zero": 0,
+        "federal-income": 11900.0,
+        "state-income": 0
+      }
+    },
+    "tx-renting-family": {
+      "elections": {
+        "federal": "standard",
+        "state": "no-deduction"
+      },
+      "payment": 0,
+      "federalTaxable": 62800,
+      "stateTaxable": 0,
+      "score": 4843,
+      "netYearlyTax": 13182.4,
+      "lines": {
+        "sales": 218.4,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 0.0,
+        "federal-gasoline": 0.0,
+        "state-gasoline": 0.0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "ak-unemployment-employee": 471.0,
+        "ak-other-employee-programs-zero": 0,
+        "federal-income": 4843,
+        "state-income": 0
+      }
+    }
+  }
+}

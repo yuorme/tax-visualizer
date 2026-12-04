@@ -1,0 +1,106 @@
+Title: Official Colorado publication co-greenwood
+URL: https://www.greenwoodvillage.com/1220/Occupational-Privilege-Tax-OPT
+Fetched: 2026-12-02
+Extraction: official publisher text via web tool; direct fetch-source Colorado domain requests returned HTTP 403. Exact tool response below; no original-response hash asserted. Packet hashes pin these extract bytes.
+
+Occupational Privilege Tax | Greenwood Village Official Website (https://www.greenwoodvillage.com/1220/Occupational-Privilege-Tax-OPT)
+citeturn29view0 [wordlim: 200] Crawled: yesterday; Content type: text/html; Source: open({"ref_id":"https://www.greenwoodvillage.com/1220/Occupational-Privilege-Tax-OPT","lineno":null}); Total lines: 99
+L0: ###
+L1: 
+L2: 【0†Skip to Main Content】
+L3: 
+L4: [Input] [Input] [Input] [Input] [Input] [Input] [Input] [Input] [Input]
+L5: 
+L6: [Input: Search...] Search
+L7: 
+L8:   1. 【1†Home】
+L9:   2. 【2†Business & Taxes】
+L10:   3. 【3†Taxes & Fees】
+L11:   4. Occupational Privilege Tax (OPT)
+L12: 
+L13: [Input] [Input] [Input] [Input] [Input] [Input] [Input]
+L14: # Occupational Privilege Tax
+L15: The Occupational Privilege Tax (OPT) was instituted in Greenwood Village on January 1, 1980. The revenue from this tax is used exclusively for capital projects such as street improvements. An OPT license must be obtained by all businesses located within the Village. Businesses that have employees working in the Village long term for construction projects or temporary placement agencies may also need an OPT license.
+L16: A one-time application fee of $10 is required at the time of licensing and annual renewal is not necessary.
+L17: ## Tax Portions
+L18: 
+L19: This tax consists of two portions; the employee portion and the employer portion. Both portions are $2 per month for a total of $4 per month, and both apply when $250 or more is earned in a calendar month. Owners, partners, and officers who do not earn a minimum of $250 a month are only subject to the employer portion.
+L20: 
+L21: ## Application
+L22: 
+L23: 【4†Apply online for an Occupational Privilege Tax License】
+L24: ## How to Remit
+L25: 
+L26: The employer is responsible for reporting and remitting both portions of the tax online via the 【5†Tax Payment Portal - Xpress Bill Pay†www.xpressbillpay.com】
+L27: ## Employees with Multiple Employers
+L28: 
+L29: When an employee subject to the Occupational Privilege Tax works in more than one city that levies the Occupational Privilege Tax, the tax shall be payable to the city in which the employee worked the most. Employees with more than one employer or working in more than one city with an Occupational Privilege Tax during the same time period should only have their primary employer withhold and remit the tax.
+L30: ## Employees Paid Through a Professional Employment Organization (PEO)
+L31: 
+L32: All businesses located within the Village must obtain an Occupational Privilege Tax License and file returns. At the time of licensing, please notify Taxpayer Services that your company uses a Professional Employment Organization. That information can be provided on the application or you may email the Tax Department (taxdepartment@greenwoodvillage.com) or call 303-486-8299.
+L33: ## Not For Profit Organizations and the OPT
+L34: 
+L35: Religious and charitable organizations may be exempt from paying the employer portion of the Occupational Privilege Tax. Please email us (taxdepartment@greenwoodvillage.com) or call 303-486-8299 to obtain a tax-exempt certificate from the City of Greenwood Village.
+L36: 
+L37:   * 【6†A-Z Services】
+L38: 
+L39:   * 【7†Contact Us】
+L40: 
+L41:   * 【8†Subscribe】
+L42: ### Connect With Us
+L43: 
+L44:   * 【9†Facebook†www.facebook.com】
+L45: 
+L46:   * 【10†X】
+L47: 
+L48:   * 【11†Instagram】
+L49: 
+L50:   * 【12†YouTube】
+L51: 
+L52:   * 【13†LinkedIn†www.linkedin.com】
+L53: 
+L54:   * 【14†Flickr】
+L55: ### Digital Accessibility
+L56: 
+L57:   1. The City of Greenwood Village is committed to making our content accessible to all users.  If you need assistance or require accommodation to access this website, please contact us b y phone at 303-486-5745, 【15†online†greenwoodvillage.com】, b y email (thevillage@greenwoodvillage.com), b y mail or in person at 6060 S Quebec Street, Greenwood Village, CO 80111
+L58: ### City Hall
+L59: 
+L60:   1. 6060 S. Quebec Street
+L61: 
+L62:   2. Greenwood Village, CO 80111
+L63: 
+L64:   3. Phone: 303-773-0252
+L65: 
+L66:   4. Email Greenwood Village (thevillage@greenwoodvillage.com)
+L67: 
+L68:   5. Monday - Friday
+L69: 8 a.m. to 5 p.m.
+L70: 
+L71: ### Maintenance Facility
+L72: 
+L73:   1. 10001 E. Costilla Avenue
+L74: 
+L75:   2. Greenwood Village, CO 80112
+L76: 
+L77:   3. PTR: 303-486-5773
+L78: 
+L79:   4. Public Works: 303-708-6100
+L80: 
+L81:   5. Monday - Friday
+L82: 
+L83: 8 a.m. to 5 p.m.
+L84: ### Curtis Center for the Arts
+L85: 
+L86:   1. 2349 E. Orchard Road
+L87: 
+L88:   2. Greenwood Village, CO  80121
+L89: 
+L90:   3. Phone: 303-797-1779
+L91: 
+L92:   4. Monday - Friday
+L93: 8:30 a.m. to 4:30 p.m.
+L94: 
+L95: Saturday
+L96: 10 a.m. to 4 p.m.
+L97: 
+L98: Government Websites by 【16†CivicPlus®†connect.civicplus.com】

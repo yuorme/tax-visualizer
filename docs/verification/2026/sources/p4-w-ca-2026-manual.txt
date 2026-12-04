@@ -1,0 +1,151 @@
+Title: 5130, Volunteer Income Tax Assistance (VITA)/Tax Counseling for the Elderly (TCE) California Volunteer Reference Manual
+URL: https://www.ftb.ca.gov/help/free-tax-help/5130.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: ee1e91731dff2e4571c63cc0fb7efb21b856cb29c3a5357770d006a584daaf1a
+Publication date modified: 2026-11-02
+PDF pages: 36-39 of 45
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 36 of 45 ---
+
+5130 – California Volunteer Reference Manual (REV 09.10.2026) 36 | P a g e
+California Earned Income Tax Credit (CalEITC)
+Working families making up to $34,050 may qualify for the earned income tax credit, regardless of
+whether the household has a qualifying child.
+For 2026, the maximum investment income to qualify for CalEITC is $4,978.
+For tax years 2018 and after, anyone age 18 or older at the end of the year is eligible to receive the
+CalEITC if all other qualifications are met. Every taxpayer who qualifies for CalEITC will need to fill out
+Form 3514 and submit with their tax return.
+Beginning on or after January 1, 2021, if certain requirements are met, a valid ITIN (not expired or
+revoked) can be used to claim the EITC.
+You qualify for CalEITC for the 2026 tax year if:
+• You have earned income (wages, self-employment income, etc.) and adjusted gross income
+within certain limits
+• You do not use the “married/RDP filing separately” filing status
+• You lived in California for more than half the tax year
+Number of Qualifying Children Maximum Income CalEITC (up to)
+None $34,050 $313
+1 $34,050 $2,088
+2 $34,050 $3,447
+3 or more $34,050 $3,878
+FTB may need to verify the income and/or losses used to claim CalEITC before FTB can issue any refund.
+FTB may reach out to a taxpayer by letter requesting additional information. The request will come on
+FTB 4502, Additional Documentation Required – Refund Pending.
+Beginning January 1, 2024, the refund is not used to offset delinquent accounts except for the
+nonpayment of child or family support.
+Young Child Tax Credit (YCTC)
+The maximum credit for the Young Child Tax Credit is $1,229 for a qualifying taxpayer who qualifies for
+CalEITC or would otherwise have been allowed the CalEITC, but has no earned income, and has a
+qualifying child under six years old on the last day of the year. The credit amount phases out as AGI
+exceeds the threshold amount of $28,357. It completely phases out when earned income reaches
+$34,051.
+For taxable year 2026, the cap for net losses or wages, salaries, tips, and other employee compensation
+is $36,852.
+Beginning January 1, 2024, the refund is not used to offset delinquent accounts except for the
+nonpayment of child or family support.
+
+--- PDF page 37 of 45 ---
+
+5130 – California Volunteer Reference Manual (REV 09.10.2026) 37 | P a g e
+Foster Youth Tax Credit (FYTC)
+The maximum credit for the Foster Youth Tax Credit is $1,229 for qualifying taxpayers. The credit
+amount phases out as AGI exceeds the threshold amount of $28,357 and completely phases out when
+AGI reaches $34,051.
+You qualify for FYTC for the 2026 tax year if:
+• You were in foster care placement while 13 years of age or older
+• You are between the ages of 18 to 25
+• You are eligible to claim CalEITC in the taxable year of the credit
+Beginning January 1, 2024, the refund is not used to offset delinquent accounts except for the
+nonpayment of child or family support.
+Renter’s Credit
+California residents or part-year residents who paid rent for at least six months on their principal
+residence located in California and who meet certain income requirements may claim a non-refundable
+renter’s credit against their tax.
+Renter’s credit is available for single filers with an AGI of $55,830 or less and joint filers (including Head
+of Household and Qualifying Surviving Spouse/RDP) with an adjusted gross income of $111,660 or less.
+Some requirements for the credit are:
+• The taxpayer was a California resident in the tax year being filed
+• Their California AGI does not exceed the credit limits
+• They paid rent for at least 6 months of the tax year for property in California that was their
+principal residence
+• The property cannot be exempt from property taxes
+For a full list of requirements go www.ftb.ca.gov and search for renter’s credit. If taxpayers meet the
+requirements, the credit is:
+• $60 for Single or Married/RDP Filing Separately
+• $120 for Married/RDP Filing Jointly, Head of Household or Qualifying Surviving Spouse/RDP
+• $60 if only one spouse is a resident of California
+Part-Year Residents:
+For taxpayers with part-year California residency, the Renter’s Credit amount differs as indicated in the
+following tables.
+Single or married/RDP Filing Separately
+6 months 7 months 8 months 9 months 10 months 11 months 12 months
+$30 $35 $40 $45 $50 $55 $60
+Married Filing Jointly, Head of Household, or Qualifying Surviving Spouse
+6 months 7 months 8 months 9 months 10 months 11 months 12 months
+$60 $70 $80 $90 $100 $110 $120
+
+--- PDF page 38 of 45 ---
+
+5130 – California Volunteer Reference Manual (REV 09.10.2026) 38 | P a g e
+Dependent Exemption Credit: Identifying Information
+Beginning on and after January 2018, a taxpayer can provide alternative identifying information for a
+dependent who is included on a tax return if the dependent is ineligible for the federal tax
+identification number.
+To claim the dependent exemption credit, taxpayers will need to search for and complete FTB 3568,
+Alternative Identifying Information for the Dependent Exemption Credit and attach required
+documentation to their tax return. The taxpayer will need to write “No ID” in the SSN field on the
+dependents line.
+Child and Dependent Care Expenses Credit with Percentage chart
+California allows a non-refundable credit for child and dependent care expenses and is reported on FTB
+Form 3506, Child and Dependent Care Expenses Credit. Taxpayers may be eligible to claim this credit if
+they paid someone to care for their child or other qualifying person so they (and their spouse/RDP, if
+married) can work or look for work. If you are a nonresident of California, their earned income must be
+from California sources. A qualifying person is one of the following:
+• A child under the age of 13 who meets the requirements to be your dependent is a qualifying
+child. A child who turned 13 during the year qualified only for the part of the year when the
+child was 12 years old
+• Any person (including their spouse/RDP) who was physically or mentally incapable of self-care
+and either:
+o Was their dependent
+o Would have been their dependent except that:
+▪ They received gross income exceeding the limitation
+▪ They filed a joint tax return
+▪ The taxpayer or their spouse/RDP, if filing a joint tax return, could be claimed as a
+dependent on someone else’s return
+Credit for Joint Custody Head of Household (JCHH) – Code 170
+Taxpayers claim this credit if they meet the following criteria:
+• Taxpayer was not married at the end of 2026 (or lived apart from spouse for all of 2026 and
+used Married/RDP Filing Separately filing status).
+• Taxpayer furnished more than one-half the household expenses for their home, which also
+served as the home of their child, stepchild, or grandchild for at least 146 days but not more
+than 219 days.
+• If the child is married, the child must be taxpayer’s dependent. In addition, the custody
+arrangement for the child must be part of the decree of dissolution or legal separation or if
+must be part of a written agreement between the parents that covers the period between the
+filing of the petition and issuance of the decree.
+• Taxpayer can claim EITHER the JCHH credit or the Dependent Parent Credit but not both.
+• Taxpayer cannot claim this credit if they claim Head of Household, Married/RDP Filing Jointly or
+the Qualifying Surviving Spouse/RDP filing status. Use the JCHH credit worksheet to compute
+the credit.
+The maximum credit for 2026 tax year is $631 or 30 percent of net tax, whichever is less.
+
+--- PDF page 39 of 45 ---
+
+5130 – California Volunteer Reference Manual (REV 09.10.2026) 39 | P a g e
+Credit for Senior Head of Household – Code 163
+Taxpayers claim this credit if they meet the following criteria:
+• Taxpayer is 65 or older on December 31st of the tax year
+• Taxpayer claimed Head of Household for at least 1 of the past 2 years
+• Taxpayer’s qualifying person died in the past 2 years
+• Taxpayer’s income is less than $102,006
+The maximum credit for the 2026 tax year is $1,923.
+Credit for Dependent Parent – Code 173
+Taxpayer can claim this credit only if:
+• Taxpayer was married at the end of 2026 and is filing Married/RDP Filing Separately (cannot use
+Single, Head of Household, Qualifying Surviving Spouse/RDP, or Married/RDP Filing Joint status).
+• Taxpayer furnished over one-half the household expenses for their dependent mother’s/father’s
+home (whether or not it was the taxpayer's home).
+• The spouse/RDP was not a member of the household during the last six months of the tax year.
+The taxpayer does not qualify as Head of Household or Qualifying Surviving Spouse/RDP.
+Note: Use the same worksheet you used for the JCHH credit to calculate the Dependent Parent credit.

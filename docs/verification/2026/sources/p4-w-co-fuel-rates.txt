@@ -1,0 +1,113 @@
+Title: Official Colorado publication co-fuel-rates
+URL: https://tax.colorado.gov/fuel-tax-and-fee-rates
+Fetched: 2026-12-02
+Extraction: official publisher text via web tool; direct fetch-source Colorado domain requests returned HTTP 403. Exact tool response below; no original-response hash asserted. Packet hashes pin these extract bytes.
+
+Fuel Tax & Fee Rates | Department of Revenue - Taxation (https://tax.colorado.gov/fuel-tax-and-fee-rates)
+citeturn24view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://tax.colorado.gov/fuel-tax-and-fee-rates","lineno":null}); Total lines: 106
+L0: 【0†Skip to main content】 【1†iframe†www.googletagmanager.com】
+L1: 
+L2: 【2†Image】 【3†Image】
+L3: 
+L4: Search [Input] 【2†Image: Search】
+L5: 
+L6: [Button: Menu]
+L7: 
+L8: Languages
+L9: 
+L10:   * 【4†English】
+L11:   * 【4†Español (Spanish)】
+L12:   * 【4†አማርኛ (Amharic)】
+L13:   * 【4†العربية (Arabic)】
+L14:   * 【4†简体中文 (Chinese, Simplified)】
+L15:   * 【4†Français (French)】
+L16:   * 【4†Deutsch (German)】
+L17:   * 【4†한국어 (Korean)】
+L18:   * 【4†Русский (Russian)】
+L19:   * 【4†Tagalog (Tagalog)】
+L20:   * 【4†Tiếng Việt (Vietnamese)】
+L21: 
+L22: 【5†Image: Close main menu】
+L23:   * Individuals
+L24:     * 【6†All resources for individuals】
+L25:     * 【7†Where's my refund?】
+L26:     * 【8†TABOR】
+L27:     * 【9†File income taxes】
+L28:     * 【10†Payments】
+L29:     * 【11†I got a letter in the mail】
+L30:     * 【12†Credits & Rebates】
+L31:     * 【13†Estates & Trusts】
+L32:     * 【14†Severance Tax】
+L33:     * 【15†Consumer Use Tax】
+L34:     * 【16†Charities & Nonprofits】
+L35:     * 【17†Tax Fraud Prevention】
+L36:   * Businesses
+L37:     * 【18†Businesses】
+L38:     * 【19†Start a business in Colorado】
+L39:     * 【20†Sales & Use Tax】
+L40:     * 【21†Business Income Tax】
+L41:     * 【22†Withholding Tax】
+L42:     * 【23†Excise Taxes】
+L43:     * 【16†Charities & Nonprofits】
+L44:     * 【24†SALT Parity】
+L45:     * 【11†I got a letter in the mail】
+L46:     * 【19†New Business】
+L47:   * Learning & Guidance
+L48:     * 【25†All Training Materials】
+L49:     * 【26†Individual income tax help】
+L50:     * 【27†Online services assistance】
+L51:     * 【28†Sales & Use tax questions】
+L52:     * 【29†Employee wage withholding guidance】
+L53:     * 【30†Special event sales tax information】
+L54:     * 【31†Resources for tax professionals】
+L55:     * 【32†Tax Guidance Publications】
+L56:     * 【33†Tax Help Videos】
+L57:     * 【34†Tax Tips】
+L58:     * 【35†Webinars】
+L59:   * 【36†Forms】
+L60:   * 【37†Tax Newsroom】
+L61:   * 【38†Contact Us】
+L62: # Fuel Tax & Fee Rates
+L63: ## 【39†Fuel Tax and Fee Rates†docs.google.com】
+L64: Fuel Tax Rates  |
+L65: Aviation Gas  |
+L66: Aviation Jet Fuel  |
+L67: Compressed Natural Gas (CNG)  |
+L68: Gasoline  | Liquefied Natural Gas (LNG)  |
+L69: Liquefied Petroleum Gas (LPG)  |
+L70: Special Fuel
+L71: --- | --- | --- | --- | --- | --- | --- | ---
+L72: Jan 2019 and subsequent periods  |
+L73: $0.06  |
+L74: $0.04  |
+L75: $0.183¹  |
+L76: $0.22  |
+L77: 0.12¹  |
+L78: $0.135¹  |
+L79: $0.205
+L80: Fuel Fees and Surcharge Rates  |
+L81: Bridge and Tunnel Impact (BTI) Fee³  |
+L82: Environmental Response Surcharge (ERS)²,⁴,⁵,⁹  | Fuel Impact Reduction Fee (FIRF)²,⁷  |
+L83: Liquefied Petroleum Gas and Natural Gas (LPG/NG) Inspection Fee²,⁶  | Perfluoroalkyl and Polyfluoroalkyl Substances Fee (PFAS)²,⁷,¹⁰
+L84:    |
+L85: Road Usage Fee (RUF)⁸
+L86: --- | --- | --- | --- | --- | --- | ---
+L87: July 2023 through August 2023  | $0.03¹  | $0.00625⁹  | N/A  | $0.001250  | $0.003125¹⁰  | $0.03¹
+L88: Sept 2023 through June 2024  | $0.03  | $0.00625⁹  | $0.006125  | $0.001250  | $0.003125¹⁰  | $0.03
+L89: July 2024 through June 2025  | $0.04¹  | $0.0125¹,⁹  | $0.006125  | $0.001250  | $0.003125¹⁰  | $0.04¹
+L90: July 2025 through June 2026  | $0.07¹  | $0.0125⁹  | $0.006125  | $0.001250  | $0.003125¹⁰  | $0.05¹
+L91: July 2026 through Sept 2026  | $0.07  | $0.0125⁹  | $0.006125  | $0.001250  | $0.003125¹⁰  | $0.06¹
+L92: Oct 2026 through June 2027  | $0.07  | $0.009375¹,⁹  | $0.006125  | $0.001250  | $0.003125¹⁰  | $0.06
+L93: July 2027 through June 2028  | $0.08¹  | $0.009375⁹  | $0.006125  | $0.001250  | $0.003125¹⁰  | $0.07¹
+L94: July 2028 through June 2032  | $0.08  | $0.009375⁹  | $0.006125  | $0.001250  | $0.003125¹⁰  | $0.08¹
+L95: Notes:
+L96: ¹ Indicates rate change.
+L97: ² Government sales are not exempt from these fees.
+L98: ³ The BTI is charged on special fuel only. Dyed special fuel is excluded.
+L99: ⁴ ERS is charged on gasoline and special fuel including dyed special fuel, but is not charged on CNG, LNG or LPG.
+L100: ⁵ Dyed special fuel is sold to a railroad for rail use is exempt from the ERS fee but not exempt from the PFAS fee.
+L101: ⁶ The LPG/NG inspection fee is charged on CNG, LNG and LPG.
+L102: ⁷ The PFAS & FIRF fees are charged on gasoline and special fuel including dyed special fuel, but is not charged on aviation jet fuel, aviation gasoline, CNG, LNG or LPG.
+L103: ⁸ The RUF is charged on the gasoline and special fuel, but is not charged on aviation jet fuel, aviation gasoline, CNG, LNG and LPG.
+L104: ⁹ ERS is subject to change based upon the Colorado Petroleum Storage Tank Fund balance.
+L105: ^{10} PFAS fee is subject to change based upon the Perfluoroalkyl and Polyfluoroalkyl Substances Fund balance.

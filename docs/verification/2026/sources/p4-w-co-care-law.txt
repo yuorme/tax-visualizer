@@ -1,0 +1,540 @@
+Title: Title 39 - Taxation - Colorado Revised Statutes 2026
+URL: https://olls.info/crs/crs2026-title-39.htm
+Fetched: 2026-12-02
+SHA-256 of the original: 50036ea3c7581c7455e59eedede23cca5fe67eb4f7b8694528d6d646a2de8166
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Selection: Enacted 2026 Title39 selected operative sections39-22-119,121,122,566 (not table of contents); overlapping surrounding text retained.
+
+39-22-119. Expenses related to child and dependent care - refundable credit against state tax - tax preference performance statement - legislative declaration - definition - repeal.
+
+(1) Repealed.
+
+(1.3) (a) The general assembly finds and declares that, pursuant to section 39-21-304 (1), the income tax credit created in this section is intended to provide tax relief for certain individuals. Specifically, the credit is intended to assist low- and moderate-income Coloradans in meeting the high cost of child and dependent care by providing additional support beyond what may be available through federal tax law.
+
+(b) The general assembly and the state auditor shall measure the effectiveness of the credit in achieving the purpose specified in subsection (1.3)(a) of this section based on the number of resident individuals who have claimed the credit and the total amount of credits claimed.
+
+(1.5) Repealed.
+
+(1.7) (a) (I) For income tax years beginning on and after January 1, 2019, but before January 1, 2026, if a resident individual's federal adjusted gross income is less than or equal to sixty thousand dollars and the individual claims a credit for child and dependent care expenses on the individual's federal tax return as allowed pursuant to section 21 of the internal revenue code, then the individual is allowed a child and dependent care expenses credit against the income taxes imposed by this article 22. The credit is an amount equal to fifty percent of the credit for child and dependent care expenses claimed on the individual's federal tax return for the same income tax year.
+
+(II) This subsection (1.7)(a) is repealed, effective December 31, 2030.
+
+(b) For income tax years beginning on and after January 1, 2026, except as provided in subsection (1.7)(c) of this section, if a resident individual's federal adjusted gross income is less than or equal to sixty thousand dollars, then the individual is allowed a child and dependent care expenses credit against the income taxes imposed by this article 22. The credit is an amount equal to seventy percent of the federal credit allowed pursuant to section 21 of the internal revenue code and calculated without regard to the limitation imposed by section 26 of the internal revenue code.
+
+(c) (I) For income tax years commencing on or after January 1, 2027, the executive director shall adjust the federal adjusted gross income limit set forth in subsection (1.7)(b) of this section for inflation for each income tax year in which the credit is allowed if cumulative inflation since the last adjustment, when applied to the current limitation, results in an increase of at least one thousand dollars when the adjusted limits are rounded to the nearest one thousand dollars.
+
+(II) As used in this subsection (1.7)(c), "inflation" means the annual percentage change in the United States department of labor bureau of labor statistics consumer price index, or a successor index, for Denver-Aurora-Lakewood for all items paid by urban consumers.
+
+(2) If the credit allowed pursuant to this section exceeds the income taxes due on the resident individual's income, the amount of the credit not used to offset income taxes is not carried forward and must be refunded to the individual.
+
+(3) The child and dependent care expenses credit allowed pursuant to this section is not allowed to a resident individual who is receiving child care assistance from the department of early childhood except to the extent of the taxpayer's unreimbursed out-of-pocket expenses that result in a federal credit for child and dependent care expenses.
+
+(4) In the case of a resident for part of a tax year, the credit allowed by this section is apportioned in the ratio determined under section 39-22-110 (1).
+
+(5) to (9) Repealed.
+
+(10) Notwithstanding section 39-21-304 (4), the credit allowed pursuant to this section continues indefinitely.
+
+Source: L. 96: Entire section added, p. 1096, § 1, effective May 30. L. 98: (1.5) added and (2) to (4) amended, p. 1373, § 1, effective June 2. L. 2000: (2) and (3) amended and (5), (6), (7), (8), and (9) added, p. 675, § 1, effective May 23. L. 2010: (1.5), (5), (6), (7), (8), and (9) repealed and (2) and (3) amended, (SB 10-212), ch. 412, pp. 2032, 2035, §§ 1, 8, effective July 1. L. 2018: IP(1)(a), (2), and (3) amended and (1.7) added, (HB 18-1208), ch. 227, p. 1437, § 1, effective August 8. L. 2022: (3) amended, (HB 22-1295), ch. 123, p. 868, § 128, effective July 1. L. 2024: (1) repealed, (1.3) and (10) added, and (1.7), (2), (3), and (4) amended, (HB 24-1134), ch. 172, p. 926, § 1, effective August 7.
+
+39-22-119.5. Child care expenses tax credit - legislative declaration - definitions - repeal.
+
+(1) (a) The general assembly hereby finds and declares that:
+
+(I) Colorado families and the state economy thrive when parents are able to work;
+
+(II) While research shows that high-quality child care contributes to economic mobility, child care can be cost prohibitive for low-income working parents;
+
+(III) The general assembly created the child care expenses tax credit in section 39-22-119 in 1996 to make child care more affordable for working families;
+
+(IV) The credit in section 39-22-119 is currently based on the amount claimed for a similar federal credit;
+
+(V) As a result, some low-income families are not receiving the state child care expenses tax credit because they fail to file a federal return or, based on their income taxes owed, are ineligible for a federal credit; and
+
+(VI) As a result, the state tax credit is unintentionally unfair and regressive.
+
+(b) Now, therefore, the general assembly declares that the intended purpose for creating and extending the term of the tax credit in this section is to fix the Colorado child care expenses income tax credit so that all low-income working families are able to claim the credit regardless of the amount of their federal child care expenses credit.
+
+(2) As used in this section, unless the context otherwise requires:
+
+(a) "Credit" means the child care expenses tax credit created in this section.
+
+(b) "Dependent" has the same meaning as in section 152 (a)(1) of the internal revenue code, or any successor section.
+
+(3) (a) For income tax years beginning on and after January 1, 2014, but before January 1, 2017, and for income tax years beginning on and after January 1, 2018, but before January 1, 2026, a resident individual is allowed a credit against the taxes due under this article 22 for child care expenses that the individual incurred during the taxable year if:
+
+(I) The individual has an adjusted gross income of twenty-five thousand dollars or less;
+
+(II) The individual has insufficient tax liability to claim any credit under section 39-22-119;
+
+(III) The expenses are for the care of a dependent of the taxpayer who is less than thirteen years old; and
+
+(IV) The individual would be allowed a credit for the expenses under section 21 of the internal revenue code, or any successor section, if he or she had sufficient tax liability to claim the credit.
+
+(a.5) Repealed.
+
+(b) The credit is equal to twenty-five percent of the resident individual's child care expenses; except that the maximum amount of a credit that a resident individual is allowed under this section is:
+
+(I) Five hundred dollars for a single dependent; or
+
+(II) One thousand dollars for two or more dependents.
+
+(c) The amount of the credit that exceeds the resident individual's income taxes due is refunded to the individual.
+
+(4) The amount of an individual's child care expenses incurred during a taxable year that may be the basis of the credit shall not exceed:
+
+(a) In the case of an individual who files a single return, the individual's earned income for the year; or
+
+(b) In the case of two individuals who file a joint return, the lesser of either individual's earned income for the year.
+
+(5) (a) Except as set forth in paragraph (b) of this subsection (5), a resident individual is not allowed a credit for any amount paid to any person who provides child care unless:
+
+(I) The name, address, and taxpayer identification number of the person are included on the resident individual's return; or
+
+(II) If the person is an organization described in section 501 (c)(3) of the internal revenue code, or any successor section, and exempt from tax under section 501 (a) of the internal revenue code, or any successor section, the name and address of the person are included on the resident individual's return.
+
+(b) If the resident individual does not provide the taxpayer identification number but is able to show that he or she exercised due diligence in attempting to provide the required information, the individual may claim the credit.
+
+(c) A resident individual may not claim a credit with respect to a dependent unless the resident individual includes the dependent's name and taxpayer identification number on the individual's return.
+
+(6) In the case of a part-year resident, the credit is apportioned in the ratio determined under section 39-22-110 (1).
+
+(7) Repealed.
+
+(8) This section is repealed, effective December 31, 2030.
+
+Source: L. 2014: Entire section added, (HB 14-1072), ch. 258, p. 1026, § 1, effective August 6. L. 2017: (1)(b), IP(3)(a), and (7) amended and (3)(a.5) added, (HB 17-1002), ch. 315, p. 1693, § 1, effective August 9. L. 2019: IP(3)(a) amended and (3)(a.5) and (7) repealed, (HB 19-1013), ch. 177, p. 2026, § 1, effective August 2. L. 2024: IP(3)(a) amended and (8) added, (HB 24-1134), ch. 172, p. 928, § 2, effective August 7.
+
+39-22-120. Legislative declaration - state sales tax refund - offset against state income tax. (Repealed)
+
+Source: L. 97, 1st Ex. Sess.: Entire section added, p. 1, § 1, effective October 22. L. 98, 2nd Ex. Sess.: (1)(b), (1)(e), (1)(f), (1)(e), and (2) to (7) amended and (8) to (11) added, p. 1, § 1, effective September 16. L. 99: (5.5) added, p. 1364, § 1, effective June 3. L. 2002: (10) amended, p. 1557, § 350, effective October 1. L. 2004: (10) amended, p. 1209, § 89, effective August 4. L. 2007: (5.5)(c) amended, p. 2049, § 95, effective June 1. L. 2024: Entire section repealed, (SB 24-228), ch. 170, p. 899, § 6, effective May 14; (5)(c)(I) amended, (HB 24-1268), ch. 475, p. 3335, § 6, effective August 7.
+
+Editor's note: Subsection (5)(c)(I) was amended in HB 24-1268, effective August 7, 2024. Those amendments were superseded by the repeal of this section by SB 24-228, effective May 14, 2024.
+
+39-22-120.5. Unrefunded excess revenues. (Repealed)
+
+Source: L. 99: Entire section added, p. 1365, § 2, effective June 3. L. 2005: Entire section repealed, p. 133, § 4, effective April 5.
+
+39-22-121. Credit for child care facilities - legislative declaration - definitions - repeal.
+
+(1) Repealed.
+
+(1.5) For income tax years commencing prior to January 1, 2038, any taxpayer who makes a monetary contribution to promote child care in the state is allowed a credit against the income tax imposed by this article 22 in an amount equal to fifty percent of the total value of the contribution, except as otherwise provided in subsections (5) and (6.7) of this section.
+
+(1.7) As used in this section, unless the context otherwise requires, "child care" means care provided to a child twelve years of age or younger.
+
+(2) Monetary contributions to promote child care in the state include the following types of contributions:
+
+(a) Donating money for the establishment or operation of a child care facility that uses the donation to provide child care, a child care program that is not a child care facility but provides child care services similar to those provided by a child care center, as defined in sections 26-6-903 and 26.5-5-303, or any other program that received donations for which a credit was allowed to the donor pursuant to this section for any income tax year that ended before January 1, 2004, in the state;
+
+(b) Donating money to establish a grant or loan program for a parent or parents in the state requiring financial assistance for child care;
+
+(c) Pooling money of several businesses and donating the money for the establishment of a child care facility in the state;
+
+(d) Donating money for the training of child care providers in the state; and
+
+(e) Donating money for the establishment of an information dissemination program in the state to provide information and referral services to assist a parent or parents in obtaining child care.
+
+(3) In no event shall credits be allowed pursuant to this section for contributions that are not directly related to promoting child care in the state or for contributions that a taxpayer makes to a child care facility in which the taxpayer or a person related to the taxpayer has a financial interest.
+
+(4) When a contribution for which a credit is claimed pursuant to this section is made to a for-profit business, such contribution shall be directly invested by the business for the acquisition or improvement of facilities, equipment, or services, including the improvement of staff salaries, staff training, or the quality of child care.
+
+(5) The credit allowed by this section shall not exceed one hundred thousand dollars or the taxpayer's actual income tax liability for the tax year for which the credit is claimed, whichever is less.
+
+(6) If the amount of the credit allowed pursuant to the provisions of this section exceeds the amount of income taxes otherwise due on the taxpayer's income in the income tax year for which the credit is being claimed, the amount of the credit not used as an offset against income taxes in said income tax year may be carried forward and used as a credit against subsequent years' income tax liability for a period not to exceed five years and shall be applied first to the earliest income tax years possible. Any credit remaining after said period shall not be refunded or credited to the taxpayer.
+
+(6.5) As used in this section, "child care facility" means:
+
+(a) Any facility required to be licensed pursuant to part 9 of article 6 of title 26 or part 3 of article 5 of title 26.5 and must include, but is not limited to:
+
+(I) Child care centers;
+
+(II) Child placement agencies;
+
+(III) Family child care homes;
+
+(IV) Foster care homes;
+
+(V) Homeless youth shelters;
+
+(VI) Residential child care facilities; and
+
+(VII) Secure residential treatment centers; and
+
+(b) For income tax years commencing on and after January 1, 2013, any approved facility school as such term is defined in section 22-2-402 (1), C.R.S., that is also affiliated with a licensed or certified hospital in the state and is also a nonprofit organization; except that, subject to the limitations specified in subsections (5) and (6) of this section and paragraph (d) of subsection (6.7) of this section, any credit for a monetary contribution made to an approved facility school in the income tax year commencing on or after January 1, 2013, but before January 1, 2014, shall not be claimed until the income tax year commencing on or after January 1, 2014.
+
+(6.7) (a) If the revenue estimate prepared by the staff of the legislative council in December 2010 and December 2011 indicates that the amount of the total general fund revenues for that particular fiscal year will not be sufficient to grow the total state general fund appropriations by six percent over such appropriations for the previous fiscal year, then the credit authorized in this section shall not be allowed for any income tax year commencing during the calendar year following the year in which the estimate is prepared; except that any taxpayer who would have been eligible to claim a credit pursuant to this section in the income tax year in which the credit is not allowed shall be allowed to claim the credit earned in such income tax year in the next income tax year in which the estimate indicates that the amount of the total general fund revenues will be sufficient to grow the total state general fund appropriations by six percent over such appropriations for the previous fiscal yea
+
+39-22-121. Credit for child care facilities - legislative declaration - definitions - repeal.
+
+(1) Repealed.
+
+(1.5) For income tax years commencing prior to January 1, 2038, any taxpayer who makes a monetary contribution to promote child care in the state is allowed a credit against the income tax imposed by this article 22 in an amount equal to fifty percent of the total value of the contribution, except as otherwise provided in subsections (5) and (6.7) of this section.
+
+(1.7) As used in this section, unless the context otherwise requires, "child care" means care provided to a child twelve years of age or younger.
+
+(2) Monetary contributions to promote child care in the state include the following types of contributions:
+
+(a) Donating money for the establishment or operation of a child care facility that uses the donation to provide child care, a child care program that is not a child care facility but provides child care services similar to those provided by a child care center, as defined in sections 26-6-903 and 26.5-5-303, or any other program that received donations for which a credit was allowed to the donor pursuant to this section for any income tax year that ended before January 1, 2004, in the state;
+
+(b) Donating money to establish a grant or loan program for a parent or parents in the state requiring financial assistance for child care;
+
+(c) Pooling money of several businesses and donating the money for the establishment of a child care facility in the state;
+
+(d) Donating money for the training of child care providers in the state; and
+
+(e) Donating money for the establishment of an information dissemination program in the state to provide information and referral services to assist a parent or parents in obtaining child care.
+
+(3) In no event shall credits be allowed pursuant to this section for contributions that are not directly related to promoting child care in the state or for contributions that a taxpayer makes to a child care facility in which the taxpayer or a person related to the taxpayer has a financial interest.
+
+(4) When a contribution for which a credit is claimed pursuant to this section is made to a for-profit business, such contribution shall be directly invested by the business for the acquisition or improvement of facilities, equipment, or services, including the improvement of staff salaries, staff training, or the quality of child care.
+
+(5) The credit allowed by this section shall not exceed one hundred thousand dollars or the taxpayer's actual income tax liability for the tax year for which the credit is claimed, whichever is less.
+
+(6) If the amount of the credit allowed pursuant to the provisions of this section exceeds the amount of income taxes otherwise due on the taxpayer's income in the income tax year for which the credit is being claimed, the amount of the credit not used as an offset against income taxes in said income tax year may be carried forward and used as a credit against subsequent years' income tax liability for a period not to exceed five years and shall be applied first to the earliest income tax years possible. Any credit remaining after said period shall not be refunded or credited to the taxpayer.
+
+(6.5) As used in this section, "child care facility" means:
+
+(a) Any facility required to be licensed pursuant to part 9 of article 6 of title 26 or part 3 of article 5 of title 26.5 and must include, but is not limited to:
+
+(I) Child care centers;
+
+(II) Child placement agencies;
+
+(III) Family child care homes;
+
+(IV) Foster care homes;
+
+(V) Homeless youth shelters;
+
+(VI) Residential child care facilities; and
+
+(VII) Secure residential treatment centers; and
+
+(b) For income tax years commencing on and after January 1, 2013, any approved facility school as such term is defined in section 22-2-402 (1), C.R.S., that is also affiliated with a licensed or certified hospital in the state and is also a nonprofit organization; except that, subject to the limitations specified in subsections (5) and (6) of this section and paragraph (d) of subsection (6.7) of this section, any credit for a monetary contribution made to an approved facility school in the income tax year commencing on or after January 1, 2013, but before January 1, 2014, shall not be claimed until the income tax year commencing on or after January 1, 2014.
+
+(6.7) (a) If the revenue estimate prepared by the staff of the legislative council in December 2010 and December 2011 indicates that the amount of the total general fund revenues for that particular fiscal year will not be sufficient to grow the total state general fund appropriations by six percent over such appropriations for the previous fiscal year, then the credit authorized in this section shall not be allowed for any income tax year commencing during the calendar year following the year in which the estimate is prepared; except that any taxpayer who would have been eligible to claim a credit pursuant to this section in the income tax year in which the credit is not allowed shall be allowed to claim the credit earned in such income tax year in the next income tax year in which the estimate indicates that the amount of the total general fund revenues will be sufficient to grow the total state general fund appropriations by six percent over such appropriations for the previous fiscal year.
+
+(b) The department of revenue shall, through its website, specify on or before January 1, 2011, and January 1, 2012, whether the credit authorized in this section shall be allowed for a given income tax year pursuant to paragraph (a) of this subsection (6.7).
+
+(c) Notwithstanding any other provision, and subject to the limitations in subsections (5) and (6) of this section, in the income tax year commencing on January 1, 2013, a taxpayer may claim no more than fifty percent of any credit allowed pursuant to subsection (1.5) of this section and paragraph (a) of this subsection (6.7) and any credit carried forward pursuant to subsection (6) of this section. The remainder of all credits allowed as described in this paragraph (c) shall be carried forward to the income tax year commencing January 1, 2014.
+
+(d) Notwithstanding any other provision, and subject to the limitations in subsections (5) and (6) of this section, in the income tax year commencing on January 1, 2014, a taxpayer may claim no more than seventy-five percent of any credit allowed pursuant to subsection (1.5) of this section and any credit carried forward pursuant to subsection (6) of this section and paragraph (c) of this subsection (6.7). The remainder of all credits allowed as described in this paragraph (d) shall be carried forward to the income tax year commencing January 1, 2015.
+
+(6.8) (a) In accordance with section 39-21-304 (1), which requires each bill that extends a tax expenditure to amend the tax preference performance statement that is part of the statutory legislative declaration of the tax expenditure, the general assembly finds and declares that the general purpose of this tax expenditure is to induce certain designated behavior by taxpayers and that this tax expenditure is specifically intended to encourage taxpayers to make donations that promote child care in the state.
+
+(b) The general assembly and the state auditor shall measure the effectiveness of the tax credit in achieving the purposes specified in subsection (6.8)(a) of this section based on the number and value of credits that are claimed. For income tax years commencing on or after January 1, 2024, in order to allow the general assembly and the state auditor to measure the effectiveness of the credit, the department of revenue, when administering the credit, shall collect, at a minimum, the following information about the taxpayer's contribution to promote child care:
+
+(I) The contribution amount;
+
+(II) The person to whom the taxpayer made the contribution;
+
+(III) The type of contribution made pursuant to subsection (2) of this section;
+
+(IV) The type of child care facility and programs to which the taxpayer made the contribution; and
+
+(V) The county in which the person receiving the donation is located.
+
+(c) Repealed.
+
+(d) In the income tax year commencing January 1, 2026, the state auditor shall prepare a tax expenditure evaluation report pursuant to section 39-21-305 for the tax credit specified in this section. In accordance with section 39-21-305 (1)(e), the state auditor shall post the report on the general assembly's website and deliver the report to the joint budget committee and the finance committees of the senate and the house of representatives no later than September 15, 2026.
+
+(7) This section is repealed, effective January 1, 2045.
+
+Source: L. 98: Entire section added, p. 1370, § 1, effective August 5. L. 2000: (1) amended and (1.5) added, p. 678, § 2, effective May 23. L. 2004: (1.7) added and (2)(a) and (7) amended, p. 84, § 1, effective March 9. L. 2008: (2)(a) and (7) amended and (6.5) and (6.7) added, p. 2269, § 1, effective August 5. L. 2009: (6.7)(a) amended, (SB 09-228), ch. 410, p. 2265, § 18, effective July 1. L. 2011: (1.5) and (6.7) amended, (HB 11-1014), ch. 247, p. 1080, § 1, effective August 10. L. 2012: (6.5) amended, (HB 12-1273), ch. 270, p. 1424, § 2, effective August 8. L. 2016: (2)(a) amended, (SB 16-189), ch. 210, p. 794, § 109, effective June 6. L. 2018: (1.5) and (7) amended, (HB 18-1004), ch. 327, p. 1965, § 1, effective August 8. L. 2021: (1) repealed and IP(2), (2)(a), (2)(c), (2)(e), and (5) amended, (HB 21-1154), ch. 54, p. 226, § 1, effective September 7. L. 2022: IP(2), (2)(a), IP(6.5), and IP(6.5)(a) amended, (HB 22-1295), ch. 123, p. 868, § 129, effective July 1. L. 2023: (1.5), (2), and (7) amended and (6.8) added, (HB 23-1091), ch. 241, p. 1294, § 1, effective August 7. L. 2026: (1.5), (6.8)(a), and (7) amended and (6.8)(c) repealed, (HB 26-1004), ch. 184, p. 1079, § 2, effective August 12.
+
+Cross references: (1) For the legislative declaration in the 2012 act amending subsection (6.5), see section 1 of chapter 270, Session Laws of Colorado 2012.
+
+(2) For the legislative declaration in HB 26-1004, see section 1 of chapter 184, Session Laws of Colorado 2026.
+
+39-22-122. Long-term care insurance credit.
+
+(1) Any resident individual who incurs an expense in purchasing or making a payment upon a policy of long-term care insurance for the individual or the individual's spouse shall be allowed a credit against the income taxes due on the individual's income under this article. The credit shall be an amount equal to twenty-five percent of the amount expended for such insurance during the taxable year for which the credit is claimed. For the purposes of this section, "long-term care insurance" shall have the same meaning as in section 10-19-103 (5), C.R.S.
+
+(2) Notwithstanding any other provision of this section to the contrary, a credit shall only be allowed to:
+
+(a) An individual filing a single return with a federal taxable income of less than fifty thousand dollars for the tax year for which the credit is claimed;
+
+(b) Two individuals filing a joint return with a federal taxable income of less than fifty thousand dollars for the tax year for which the credit is claimed if claiming the credit for one policy; or
+
+(c) Two individuals filing a joint return with a federal taxable income of less than one hundred thousand dollars for the tax year for which the credit is claimed if claiming the credit for two policies or for a joint policy that covers each individual separately.
+
+(3) Notwithstanding any other provision of this section to the contrary, the amount of credit claimed pursuant to this section shall not exceed one hundred fifty dollars for each policy for which a credit is claimed pursuant to this section.
+
+(4) If the credit allowed under subsection (1) of this section exceeds the income taxes due on the resident individual's income, the amount of the credit not used to offset income taxes shall not be carried forward as tax credits against the resident individual's subsequent years' income tax liability and shall not be refunded to the individual.
+
+(5) Any credit allowed pursuant to the provisions of this section shall be published in rules promulgated by the executive director of the department of revenue in accordance with article 4 of title 24, C.R.S., and shall be included in income tax forms for that taxable year.
+
+Source: L. 99: Entire section added, p. 1362, § 1, effective August 4. L. 2001: (2)(c) amended, p. 393, § 3, effective August 8.
+
+Cross references: For the legislative declaration contained in the 2001 act amending subsection (2)(c), see section 1 of chapter 133, Session Laws of Colorado 2001.
+
+39-22-123. Earned income tax credit - refund of state excess revenues for fiscal years commencing on or after July 1, 1998.
+
+(1) (a) Repealed.
+
+(b) Subject to the provisions of subsection (4) of this section, for any income tax year commencing on or after January 1, 2000, if, based on the financial report prepared by the controller in accordance with section 24-77-106.5, C.R.S., the controller certifies that the amount of state revenues for the state fiscal year ending in that income tax year exceeds the limitation on state fiscal year spending imposed by section 20 (7)(a) of article X of the state constitution and the voters statewide either have not authorized the state to retain and spend all of the excess state revenues or have authorized the state to retain and spend only a portion of the excess state revenues for that fiscal year, a resident individual or part-year resident individual who claims an earned income tax credit on the individual's federal tax return shall be allowed an earned income tax credit against the taxes due on the individual's income under this article. The amount of the credit shall be an amount equal to ten percent of the amount of the federal credit claimed on the resident individual's federal tax return or, in the case of a part-year resident individual, such amount as shall reflect ten percent of the federal earned income credit earned while a resident of Colorado.
+
+(2) If the credit allowed under subsection (1) of this section exceeds the income taxes due on the resident individual's income, the amount of the credit not used to offset income taxes shall not be carried forward as tax credits against the resident individual's subsequent years' income tax liability and shall be refunded to the individual.
+
+(3) Any earned income tax credit allowed for any given taxable year pursuant to this section shall be published in rules promulgated by the executive director of the department of revenue in accordance with article 4 of title 24, C.R.S., and shall be included in income tax forms for that taxable year.
+
+(3.5) Any earned income tax credit allowed to any person pursuant to subsection (1) of this section shall not be considered as income or resources for the purpose of determining eligibility or for the payment of public assistance benefits and medical assistance benefits authorized under state law or for payments made under any other publicly funded programs.
+
+(4) (a) If, based on the financial report prepared by the controller in accordance with section 24-77-106.5, C.R.S., the controller certifies that the amount of state revenues for the state fiscal year commencing on July 1, 1998, exceeds the limitation on state fiscal year spending imposed by section 20 (7)(a) of article X of the state constitution for that fiscal year by less than fifty million dollars, then the credit authorized by subsection (1) of this section shall not be allowed for the income tax year commencing on January 1, 1999.
+
+(b) If, based on the financial report prepared by the controller in accordance with section 24-77-106.5, C.R.S., the controller certifies that the amount of state revenues for any state fiscal year commencing on or after July 1, 1999, exceeds the limitation on state fiscal year spending imposed by section 20 (7)(a) of arti
+
+39-22-122. Long-term care insurance credit.
+
+(1) Any resident individual who incurs an expense in purchasing or making a payment upon a policy of long-term care insurance for the individual or the individual's spouse shall be allowed a credit against the income taxes due on the individual's income under this article. The credit shall be an amount equal to twenty-five percent of the amount expended for such insurance during the taxable year for which the credit is claimed. For the purposes of this section, "long-term care insurance" shall have the same meaning as in section 10-19-103 (5), C.R.S.
+
+(2) Notwithstanding any other provision of this section to the contrary, a credit shall only be allowed to:
+
+(a) An individual filing a single return with a federal taxable income of less than fifty thousand dollars for the tax year for which the credit is claimed;
+
+(b) Two individuals filing a joint return with a federal taxable income of less than fifty thousand dollars for the tax year for which the credit is claimed if claiming the credit for one policy; or
+
+(c) Two individuals filing a joint return with a federal taxable income of less than one hundred thousand dollars for the tax year for which the credit is claimed if claiming the credit for two policies or for a joint policy that covers each individual separately.
+
+(3) Notwithstanding any other provision of this section to the contrary, the amount of credit claimed pursuant to this section shall not exceed one hundred fifty dollars for each policy for which a credit is claimed pursuant to this section.
+
+(4) If the credit allowed under subsection (1) of this section exceeds the income taxes due on the resident individual's income, the amount of the credit not used to offset income taxes shall not be carried forward as tax credits against the resident individual's subsequent years' income tax liability and shall not be refunded to the individual.
+
+(5) Any credit allowed pursuant to the provisions of this section shall be published in rules promulgated by the executive director of the department of revenue in accordance with article 4 of title 24, C.R.S., and shall be included in income tax forms for that taxable year.
+
+Source: L. 99: Entire section added, p. 1362, § 1, effective August 4. L. 2001: (2)(c) amended, p. 393, § 3, effective August 8.
+
+Cross references: For the legislative declaration contained in the 2001 act amending subsection (2)(c), see section 1 of chapter 133, Session Laws of Colorado 2001.
+
+39-22-123. Earned income tax credit - refund of state excess revenues for fiscal years commencing on or after July 1, 1998.
+
+(1) (a) Repealed.
+
+(b) Subject to the provisions of subsection (4) of this section, for any income tax year commencing on or after January 1, 2000, if, based on the financial report prepared by the controller in accordance with section 24-77-106.5, C.R.S., the controller certifies that the amount of state revenues for the state fiscal year ending in that income tax year exceeds the limitation on state fiscal year spending imposed by section 20 (7)(a) of article X of the state constitution and the voters statewide either have not authorized the state to retain and spend all of the excess state revenues or have authorized the state to retain and spend only a portion of the excess state revenues for that fiscal year, a resident individual or part-year resident individual who claims an earned income tax credit on the individual's federal tax return shall be allowed an earned income tax credit against the taxes due on the individual's income under this article. The amount of the credit shall be an amount equal to ten percent of the amount of the federal credit claimed on the resident individual's federal tax return or, in the case of a part-year resident individual, such amount as shall reflect ten percent of the federal earned income credit earned while a resident of Colorado.
+
+(2) If the credit allowed under subsection (1) of this section exceeds the income taxes due on the resident individual's income, the amount of the credit not used to offset income taxes shall not be carried forward as tax credits against the resident individual's subsequent years' income tax liability and shall be refunded to the individual.
+
+(3) Any earned income tax credit allowed for any given taxable year pursuant to this section shall be published in rules promulgated by the executive director of the department of revenue in accordance with article 4 of title 24, C.R.S., and shall be included in income tax forms for that taxable year.
+
+(3.5) Any earned income tax credit allowed to any person pursuant to subsection (1) of this section shall not be considered as income or resources for the purpose of determining eligibility or for the payment of public assistance benefits and medical assistance benefits authorized under state law or for payments made under any other publicly funded programs.
+
+(4) (a) If, based on the financial report prepared by the controller in accordance with section 24-77-106.5, C.R.S., the controller certifies that the amount of state revenues for the state fiscal year commencing on July 1, 1998, exceeds the limitation on state fiscal year spending imposed by section 20 (7)(a) of article X of the state constitution for that fiscal year by less than fifty million dollars, then the credit authorized by subsection (1) of this section shall not be allowed for the income tax year commencing on January 1, 1999.
+
+(b) If, based on the financial report prepared by the controller in accordance with section 24-77-106.5, C.R.S., the controller certifies that the amount of state revenues for any state fiscal year commencing on or after July 1, 1999, exceeds the limitation on state fiscal year spending imposed by section 20 (7)(a) of article X of the state constitution for that fiscal year by less than fifty million dollars, as adjusted pursuant to paragraph (c) of this subsection (4), then the credit authorized by subsection (1) of this section shall not be allowed for the income tax year in which said state fiscal year ended.
+
+(c) (I) No later than October 1 of any given calendar year commencing on or after January 1, 2000, the executive director of the department of revenue shall annually adjust the dollar amount specified in paragraph (b) of this subsection (4) to reflect the rate of growth of Colorado personal income for the calendar year immediately preceding the calendar year in which such adjustment is made. For purposes of this subparagraph (I), "the rate of growth of Colorado personal income" means the percentage change between the most recent published annual estimate of total personal income for Colorado, as defined and officially reported by the bureau of economic analysis in the United States department of commerce for the calendar year immediately preceding the calendar year in which the adjustment is made and the most recent published annual estimate of total personal income for Colorado, as defined and officially reported by the bureau of economic analysis in the United States department of commerce for the calendar year prior to the calendar year immediately preceding the calendar year in which the adjustment is made.
+
+(II) Upon calculating the adjustment of said dollar amount in accordance with subparagraph (I) of this paragraph (c), the executive director shall notify in writing the executive committee of the legislative council created pursuant to section 2-3-301 (1), C.R.S., of the adjusted dollar amount and the basis for the adjustment. Such written notification shall be given within five working days after such calculation is completed, but such written notification shall be given no later than October 1 of the calendar year.
+
+(III) It is the function of the executive committee to review and approve or disapprove such adjustment of said dollar amount within twenty days after receipt of such written notification from the executive director. Any adjustment that is not approved or disapproved by the executive committee within said twenty days shall be automatically approved; except that, if within said twenty days the executive committee schedules a hearing on such adjustment, such automatic approval shall not occur unless the executive committee does not approve or disapprove such adjustment after the conclusion of such hearing. Any hearing conducted by the executive committee pursuant to this subparagraph (III) shall be concluded no later than twenty-five days after receipt of such written notification from the executive director.
+
+(IV) (A) If the executive committee disapproves any adjustment of said dollar amount calculated by the executive director pursuant to this paragraph (c), the executive committee shall specify such adjusted dollar amount to be utilized by the executive director. Any adjusted dollar amount specified by the executive committee pursuant to this sub-subparagraph (A) shall be calculated in accordance with the provisions of this paragraph (c).
+
+(B) For the purpose of determining whether the credit authorized by subsection (1) of this section is to be allowed for any given income tax year, the executive director shall not utilize any adjusted dollar amount that has not been approved pursuant to subparagraph (III) of this paragraph (c) or otherwise specified pursuant to sub-subparagraph (A) of this subparagraph (IV).
+
+(V) If one or more ballot questions are submitted to the voters at a statewide election to be held in November of any calendar year commencing on or after January 1, 1999, that seek authorization for the state to retain and spend all or any portion of the amount of excess state revenues for the state fiscal year ending during said calendar year, the executive director shall not determine whether the credit authorized by subsection (1) of this section shall be allowed and shall not promulgate rules containing said credit until the impact of the results of said election on the amount of the excess state revenues to be refunded is ascertained.
+
+(5) The general assembly finds and declares that an earned income tax credit is a reasonable method of refunding a portion of the state excess revenues required to be refunded in accordance with section 20 (7)(d) of article X of the state constitution.
+
+(6) No credit is allowed under this section for an income tax year for which a credit is allowed under section 39-22-123.5.
+
+Source: L. 99: Entire section added, p. 1327, § 1, effective June 3. L. 2000: (1) amended and (3.5) added, p. 1407, § 1, effective August 2. L. 2013: (6) added, (SB 13-001), ch. 381, p. 2227, § 2, effective August 7.
+
+Editor's note: Subsection (1)(a)(II) provided for the repeal of subsection (1)(a), effective January 1, 2005. (See L. 2000, p. 1407.)
+
+Cross references: In 2013, subsection (6) was added by the "Colorado Working Families Economic Opportunity Act of 2013". For the short title, see section 1 of chapter 381, Session Laws of Colorado 2013.
+
+39-22-123.5. Earned income tax credit - legislative declaration - repeal.
+
+(1) The general assembly hereby finds and declares that:
+
+(a) The federal earned income tax credit is a refundable tax credit for low- and middle-income working individuals and families whose earnings are below an income threshold;
+
+(b) The amount of the credit increases with income until the credit reaches a maximum level and then phases out, and this structure creates an incentive for people to work and earn more income;
+
+(c) Since its establishment in 1975, the credit has increased family income, reduced child poverty, and promoted employment by supplementing the earnings of low-wage workers, including military families;
+
+(d) The credit has a positive impact on the education and health of children living in poverty;
+
+(e) The credit has a positive economic impact on local economies and businesses because it puts more money in the hands of low- and middle-income working people who spend the money on immediate needs, such as groceries, school supplies, car repairs, rent, and health care;
+
+(f) The Colorado earned income tax credit created in section 39-22-123 is ten percent of the federal earned income tax credit, but it is a mechanism to refund excess state revenues as required by section 20 of article X of the state constitution;
+
+(g) This existing credit has not been in effect since 2001 because the refund has not been triggered; and
+
+(h) Now, therefore, it is the intent of the general assembly to establish a permanent and refundable state earned income tax credit for eligible Colorado taxpayers. The intended purpose of this credit is to help individuals and families achieve greater financial security and to help Colorado's economy.
+
+(2) (a) (I) For an income tax year commencing prior to January 1, 2022, a resident individual who claims an earned income tax credit on the individual's federal tax return is allowed an earned income tax credit against the taxes due under this article 22 that is equal to ten percent of the federal credit that the resident individual claimed on his or her federal tax return for the same tax year.
+
+(II) This subsection (2)(a) is repealed, effective December 31, 2032.
+
+(b) (I) For income tax years commencing on or after January 1, 2022, but before January 1, 2023, a resident individual who claims an earned income tax credit on the individual's federal tax return is allowed an earned income tax credit against the taxes due under this article 22 that is equal to twenty percent of the federal credit that the resident individual claimed on his or her federal tax return for the same tax year.
+
+(II) This subsection (2)(b) is repealed, effective December 31, 2033.
+
+(c) (I) For income tax years commencing on or after January 1, 2023, but before January 1, 2024, a resident individual who claims an earned income tax credit on the individual's federal tax return is allowed an earned income tax credit against the taxes due under this article 22 that is equal to twenty-five percent of the federal credit that the resident individual claimed on his or her federal tax return for the same tax year.
+
+(II) This subsection (2)(c) is repealed, effective December 31, 2034.
+
+(d) (I) A resident individual who claims an earned income tax credit on the individual's federal tax return is allowed an earned income tax credit against the taxes due under this article 22 that is equal to the applicable amount set forth in subsection (2)(d)(II) of this section.
+
+(II) Except as otherwise provided in subsection (3.5) of this section, the credit amount that can be claimed pursuant to subsection (2)(d)(I) of this section is:
+
+(A) For the income tax year commencing on January 1, 2024, fifty percent of the federal credit that the resident individual claimed on the resident individual's federal tax return for the same tax year;
+
+(B) For the income tax year commencing on January 1, 2025, thirty-five percent of the federal credit that the resident individual claimed on the resident individual's federal tax return for the same tax year; and
+
+(C) For income tax years commencing on or after January 1, 2026, twenty-five percent of the federal credit that the resident individual claimed on the resident individual's federal tax return for the same tax year.
+
+(2.5) (a) (I) For income tax years commencing on or after January 1, 2020, but before January 1, 2022, a resident individual is allowed an earned income tax credit against the taxes due under this article 22 that is equal to ten percent of the federal credit that the resident individual would have been allowed, but for the fact that the resident individual, the resident individual's spouse, or one or more of the resident individual's dependents do not have a social security number that is valid for employment.
+
+(II) This subsection (2.5)(a) is repealed, effective December 31, 2032.
+
+(b) (I) For income tax years commencing on or after January 1, 2022, but before January 1, 2023, a resident individual is allowed an earn
+
+39-22-566. Qualified care worker tax credit - tax preference performance statement - legislative declaration - definitions - repeal.
+
+(1) (a) In accordance with section 39-21-304 (1), which requires each bill that creates a new tax expenditure to include a tax preference performance statement as part of a statutory legislative declaration, the general assembly declares that the general legislative purpose of the tax credit allowed by this section is to provide tax relief for certain businesses or individuals and that the specific legislative purpose of the tax credit allowed by this section is to provide tax relief to individuals working in the care workforce providing direct care.
+
+(b) The general assembly and the state auditor shall measure the effectiveness of the credit in achieving the purpose specified in subsection (1)(a) of this section based on the number and value of credits that are claimed.
+
+(2) As used in this section, unless the context otherwise requires:
+
+(a) "Certified home care agency" has the same meaning as set forth in section 25-27.5-102 (1).
+
+(b) "Certified nurse aide" means a person certified by the state board of nursing pursuant to part 2 of article 255 of title 12.
+
+(c) "Child care worker" means a resident individual who is registered with the department of early childhood's Colorado shines professional development information system, or a successor system, and who provides care for at least seven hundred twenty hours during the income tax year as:
+
+(I) A licensee and operator of an eligible program in this state;
+
+(II) An employee of an eligible program in this state; or
+
+(III) An informal family friend or neighbor child care worker in this state.
+
+(d) "Consumer-directed care employer" means a person receiving care pursuant to parts 11 and 19 of article 6 of title 25.5 who employs a direct care worker.
+
+(e) "Direct care worker" means a resident individual with the appropriate knowledge, skills, and training who provides hands-on care and services, including personal care, to participants receiving long-term care in this state. "Direct care worker" does not include a certified nurse aide.
+
+(f) "Eligible program" means a licensed early childhood education program or a licensed family child care home. "Eligible program" includes only those licensed early childhood education programs and licensed family child care homes with at least a level one quality rating pursuant to the Colorado shines quality rating and improvement system created in section 26.5-5-101 for the entire income tax year, or that portion of the income tax year for which the licensed early childhood education program or licensed family child care home was licensed.
+
+(g) "Employee" has the same meaning as set forth in section 39-22-604 (2)(a).
+
+(h) "Employer" has the same meaning as set forth in section 39-22-604 (2)(b).
+
+(i) "Home- and community-based services" means any services provided in this state pursuant to parts 3 to 13 or part 19 of article 6 of title 25.5.
+
+(j) "Informal family friend or neighbor child care worker" means an individual described in section 26.5-5-304 (1)(f) who provides care for children other than their own who are five years of age or younger; except that an informal family friend or neighbor child care worker is not required to provide care in the individual's permanent place of residence.
+
+(k) "Licensed early childhood education program" means an early childhood education program, as defined in section 26.5-2-202 (3), that held a valid license issued pursuant to part 3 of article 5 of title 26.5, during the income tax year.
+
+(l) "Licensed family child care home" means a family child care home, as defined in section 26.5-5-303 (7), that held a valid license issued pursuant to part 3 of article 5 of title 26.5, during the income tax year.
+
+(m) "Long-term care" means:
+
+(I) Home- and community-based services;
+
+(II) Care provided at a nursing facility; and
+
+(III) Care provided by a certified home care agency.
+
+(n) "Long-term care employer" means an employer who employs one or more direct care workers to provide long-term care in this state. "Long-term care employer" includes a consumer-directed care employer.
+
+(o) "Nursing facility" has the same meaning as set forth in section 25.5-4-103 (14).
+
+(p) "Qualified direct care worker" means a direct care worker who is an employee of one or more long-term care employers for at least seven hundred twenty hours in total during the tax year.
+
+(3) (a) Subject to the requirements set forth in subsection (3)(b) of this section, for income tax years commencing on or after January 1, 2025, but before January 1, 2029, each child care worker and qualified direct care worker is allowed a credit against the income taxes imposed by this article 22 in the amount of one thousand two hundred dollars. In the case of a child care worker or qualified direct care worker who files a joint return with another resident individual who is also a child care worker or a qualified direct care worker, the credit allowed by this subsection (3)(a) is two thousand four hundred dollars.
+
+(b) (I) The credit allowed by this section is not allowed to a resident individual whose adjusted gross income exceeds:
+
+(A) In the case of a resident individual who files a single return, seventy-five thousand dollars; and
+
+(B) In the case of two resident individuals who file a joint return, one hundred thousand dollars.
+
+(II) The limit set forth in subsection (3)(b)(I)(B) of this section applies to a joint return regardless of whether one or both resident individuals are child care workers or qualified direct care workers.
+
+(III) A resident individual who is both a child care worker and a qualified direct care worker is not allowed an additional credit pursuant to this section on account of such dual qualification.
+
+(IV) In the case of a part-year resident, the credit allowed by this section is apportioned in the ratio determined in section 39-22-110 (1).
+
+(4) (a) On or before September 30, 2025, and each September 30 thereafter, the department of health care policy and financing shall provide the department of revenue an electronic report of the name and federal employer identification number of every long-term care employer providing services in this state during the calendar year.
+
+(b) On or before January 31, 2026, and each January 31 thereafter, the department of early childhood shall provide the department of revenue with an electronic report of child care workers eligible for the credit allowed by this section for the preceding calendar year.
+
+(5) (a) On or before January 31, 2026, and each January 31 thereafter, every long-term care employer that employed one or more direct care workers shall make an information return to the executive director for the preceding calendar year. The return must include each direct care worker's social security number or individual taxpayer identification number, the total hours the direct care worker worked as such during the calendar year, and any other information the executive director may require. The long-term care employer shall report only those employees who are direct care workers as defined in this section.
+
+(b) The return required by this subsection (5) must be filed electronically on or before January 31 in addition to the return required by section 39-22-604 (6). The executive director shall impose a penalty of five hundred dollars if the long-term care employer fails to file the return required by this subsection (5) on or before January 31, unless shown to have been due to reasonable cause, or willfully files a false or fraudulent return, which penalty is in addition to any criminal penalty otherwise provided for failure to file a return or for filing a false or fraudulent return. The executive director shall assess and collect the penalty imposed by this subsection (5)(b) in the same manner as an underpayment of the tax imposed by this article 22.
+
+(c) In the case of a consumer-directed care employer, the department of health care policy and financing, or the department's fiscal agent, shall file the return required by this subsection (5).
+
+(6) If the credit allowed by this section exceeds the income tax imposed by this article 22, the excess credit may not be carried forward and is refunded to the taxpayer.
+
+(7) This section is repealed, effective December 31, 2034.
+
+Source: L. 2024: Entire section added, (HB 24-1312), ch. 294, p. 2002, § 1, effective August 7. L. 2025: (2)(j), (2)(k), and (2)(l) amended, (HB 25-1296), ch. 202, p. 914, § 12, effective May 16; (2)(i) amended, (HB 25-1003), ch. 50, p. 223, § 5, effective July 1.
+
+Editor's note: Subsections (2)(a), (2)(b), (2)(c), and (2)(d) were numbered as subsections (2)(c), (2)(d), (2)(a), and (2)(b), respectively, in HB 24-1312 but were renumbered on revision to conform to statutory format.
+
+Cross references: For the legislative declaration in HB 25-1296, see section 1 of chapter 202, Session Laws of Colorado 2025.
+
+39-22-567. Tax credit for investments in fixed capital assets for a shared quantum facility - tax preference performance statement - legislative declaration - definitions - report - repeal.
+
+(1) Tax preference performance statement. In accordance with section 39-21-304 (1), which requires each bill that creates a new tax expenditure to include a tax preference performance statement as part of a statutory legislative declaration, the general assembly finds and declares that:
+
+(a) The general legislative purposes of the tax credit allowed by this section are:
+
+(I) To induce certain designated behavior by taxpayers; and
+
+(II) To improve industry competitiveness;
+
+(b) The specific legislative purpose of the tax credit allowed by this section is to induce a qualified applicant to invest in fixed capital assets to create a hub that is a shared quantum facility that accomplishes translational research and incubation, low-volume manufacturing and fabrication and rapid prototyping in a laboratory environment and to provide related services and workforce development to support the development of quantum businesses and the quantum ecosystem in the state; and
+
+(c) The general assembly and the state auditor shall measure the effectiveness of the credit in achieving the purposes specified in subsections (1)(a) and (1)(b) of this section based on the information reported by the office pursuant to subsection (11) of this section.
+
+(2) Definitions. As used in this section, unless the context otherwise requires:
+
+(a) "Consortium" means a group of nonprofit or for-profit entities, or both, that are jointly making qualifying investments in an eligible project to create and operate a shared quantum facility. A consortium may include one or more members exempt from tax pursuant to section 39-22-112.
+
+(b) "Department" means the department of revenue.
+
+(c) "Eligible project" means a capital project undertaken in the state to create a shared quantum facility for which a qualified applicant makes qualifying investments and that is approved by the office in accordance with the policies, procedures, and guidelines for the implementation and administration of the tax credit allowed by this section adopted by the office pursuant to subsection (12) of this section.
+
+(d) "Office" means the Colorado office of economic development created in section 24-48.5-101.
+
+(e) (I) "Qualified applicant" means a nonprofit or for-profit entity that submits an application for the reservation and issuance of tax credits to the office pursuant to this section. An applicant may be a consortium as set forth in subsection (4) of this section.
+
+(II) A "qualified applicant" includes a person that is exempt from taxation pursuant to section 39-22-112.
+
+(f) (I) "Qualifying fixed capital assets" means:
+
+(A) Land in this state;
+
+(B) Buildings, fixtures, and other structural components of buildings in this state for which the qualified applicant is allowed a deduction for depreciation pursuant to section 167 of the internal revenue code, including purchasing or constructing a facility, renovating a facility, making tenant improvements, funding a capital lease, capitalized labor, construction, and installation costs;
+
+(C) Tangible personal property acquired for use exclusively in this state for which the qualified applicant is allowed a deduction for depreciation pursuant to section 167 of the internal revenue code, including furniture, fixtures and equipment such as outfitting an office, laboratory machines, refrigeration, HVAC systems, piping, measuring, monitoring and instrumentation equipment, fabrication machines, tools and equipment, and any hardware and software developed by third parties necessary for quantum technology applications; and
+
+(D) Computer software acquired for use exclusively in this state for which the qualified applicant is allowed a deduction for depreciation pursuant to section 167 of the internal revenue code.
+
+(II) "Qualifying fixed capital assets" is limited to property acquired, constructed, reconstructed, or erected as part of a coordinated plan to create a shared quantum facility.
+
+(III) For purposes of this subsection (2)(f), if a qualified applicant is not subject to federal income tax, the qualified applicant is deemed to be allowed a deduction for depreciation if such a deduction would have been allowed were the qualified applicant subject to federal income tax.
+
+(IV) "Qualifying fixed capital assets" shall be acquired, constructed, reconstructed, or erected where possible by a certified contractor on a certified contractor list that is obtained from the Colorado department of labor and employment and that contains the information specified in section 40-3.2-105.6 (3)(a).
+
+(g) "Qualifying investment" means the amount paid by a qualified applicant to acquire, construct, reconstruct, or erect qualifying fixed capital assets to the extent such amount is required to be capitalized pursuant to the internal revenue code or such amount is allowed to be deducted under section 179 of the internal revenue code. "Qualifying investment" includes an amount capitalized by a lessee of qualifying fixed capital assets for a lease that is treated as a sale for federal income tax purposes.
+
+(h) "Quantum business" means a private for-profit trade or business or nonprofit organization that has quantum technology as a key part of its business model or organizational purpose, including but not limited to manufacturing, testing, production, research and development, or enhancement of hardware or software to perform or use quantum technology as a key input or output of its business model, and companies that produce goods or services that are key inputs for other quantum business.
+
+(i) "Shared quantum facility" means a primary place in the state where an applicant performs activities and provides economic benefits related to supporting quantum businesses and the quantum ecosystem.
+
+(3) Credit allowed.
+
+(a) Subject to the provisions of subsection (3)(c) of this section, for income tax years commencing on or after January 1, 2025, but prior to January 1, 2033, a qualified applicant is allowed a credit against the income taxes imposed by this article 22 for placing an eligible project in service in an amount specified on the credit certificate issued by the office pursuant to subsection (7) of this section.
+
+(b) To claim the credit allowed pursuant to this section, the qualified applicant must submit an application for a tax credit reservation as specified in subsection (5) of this section, place the eligible project in service prior to January 1, 2031, obtain a tax credit certificate from the office as specified in subsection (7) of this section, and, once issued by the office, file the tax credit certificate with the qualified applicant's income tax return as specified in subsection (8) of this section.
+
+(c) The tax credit created in this section is not allowed to any qualified applicant unless a Colorado-based e

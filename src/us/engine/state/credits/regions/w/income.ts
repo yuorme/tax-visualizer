@@ -1,5 +1,7 @@
+import { product } from "../../../../defaults/resolve.ts";
 import { roundPercent, roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
 import {
+  amount,
   byStatus,
   CoverageError,
   federalLines,
@@ -7,6 +9,7 @@ import {
   number,
   positive,
   qualifyingChildren,
+  resolvedEvidence,
   rows,
 } from "../../shared.ts";
 import type { CreditInput, CreditRegistry } from "../../types.ts";
@@ -20,14 +23,17 @@ import {
   ordinaryMatch,
   ownerBill,
   payrollEvidence,
-  people,
   roundedSteppedCredit,
   taxableWages,
   wageCents,
 } from "./common.ts";
 
-function section24Dependent(d: CreditInput["filingUnit"]["dependents"][number]): boolean {
+export function section24Dependent(d: CreditInput["filingUnit"]["dependents"][number]): boolean {
   return d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible;
+}
+
+function exemptionCount(input: CreditInput): number {
+  return input.filingUnit.adults.length + input.filingUnit.dependents.filter(section24Dependent).length;
 }
 
 export const incomeCredits: CreditRegistry = {
@@ -35,16 +41,18 @@ export const incomeCredits: CreditRegistry = {
     order: 10,
     scope: "filing-unit",
     calculate: ({ input }, { params: p }) => {
-      const full = input.filingUnit.dependents.reduce(
-        (sum, d) =>
-          sum +
-          number(
-            p,
-            d.age < number(p, "child-age-under", "years") ? "per-young-dependent" : "per-other-dependent",
-            "USD/year",
-          ),
-        0,
-      );
+      const full = input.filingUnit.dependents
+        .filter(section24Dependent)
+        .reduce(
+          (sum, d) =>
+            sum +
+            number(
+              p,
+              d.age < number(p, "child-age-under", "years") ? "per-young-dependent" : "per-other-dependent",
+              "USD/year",
+            ),
+          0,
+        );
       const steps = Math.ceil(
         Math.max(0, federalAgi(input) - byStatus(p, "phaseout-start", input.base.filingStatus)) /
           positive(p, "phaseout-step", "USD/year"),
@@ -61,11 +69,12 @@ export const incomeCredits: CreditRegistry = {
     calculate: ({ input }, { params: p }) => {
       const limits = group(p["income-limits"], "income-limits");
       const status = input.base.filingStatus;
+      const dependents = input.filingUnit.dependents.filter(section24Dependent).length;
       let limit: number;
       if (status === "single") limit = number(limits, status, "USD/year");
       else {
         const cap = number(group(p["dependent-count-cap"], "dependent-count-cap"), status, "count");
-        limit = arrayNumber(limits, status, Math.min(input.filingUnit.dependents.length, cap), "USD/year", cap + 1);
+        limit = arrayNumber(limits, status, Math.min(dependents, cap), "USD/year", cap + 1);
       }
       return {
         evidence: payrollEvidence(input),
@@ -74,7 +83,7 @@ export const incomeCredits: CreditRegistry = {
             ? 0
             : Math.min(
                 number(p, status === "single" ? "cap-single" : "cap-joint-hoh", "USD/year"),
-                people(input) * number(p, "per-household-person", "USD/year"),
+                (input.filingUnit.adults.length + dependents) * number(p, "per-household-person", "USD/year"),
               ),
       };
     },
@@ -88,7 +97,10 @@ export const incomeCredits: CreditRegistry = {
         amount:
           federalAgi(input) > byStatus(p, "income-limit", input.base.filingStatus)
             ? 0
-            : Math.min(number(p, "household-cap", "USD/year"), people(input) * number(p, "per-person", "USD/year")),
+            : Math.min(
+                number(p, "household-cap", "USD/year"),
+                exemptionCount(input) * number(p, "per-person", "USD/year"),
+              ),
         evidence: payrollEvidence(input),
       };
     },
@@ -140,8 +152,9 @@ export const incomeCredits: CreditRegistry = {
         input.filingUnit.adults.length +
         input.filingUnit.dependents.filter(
           d =>
-            d.age === number(p, "birth-year-age", "years") ||
-            d.monthsInHome > number(p, "presence-months-over", "months"),
+            section24Dependent(d) &&
+            (d.age === number(p, "birth-year-age", "years") ||
+              d.monthsInHome > number(p, "presence-months-over", "months")),
         ).length;
       return {
         evidence: payrollEvidence(input),
@@ -152,7 +165,7 @@ export const incomeCredits: CreditRegistry = {
   "id-food-credit": {
     order: 110,
     scope: "filing-unit",
-    calculate: ({ input }, { params: p }) => ({ amount: people(input) * number(p, "per-person", "USD/year") }),
+    calculate: ({ input }, { params: p }) => ({ amount: exemptionCount(input) * number(p, "per-person", "USD/year") }),
   },
   "mt-earned-income-credit": ordinaryMatch,
   "nm-working-families-credit": {
@@ -170,7 +183,15 @@ export const incomeCredits: CreditRegistry = {
     order: 110,
     scope: "filing-unit",
     calculate: ({ input }, { params: p }) => ({
-      amount: childBand(input, p, "bands", qualifyingChildren(input).length),
+      // PIT-RC line 25 uses §152(c). An older qualifying child also has to meet the dependent support test.
+      amount: childBand(
+        input,
+        p,
+        "bands",
+        input.filingUnit.dependents.filter(
+          d => d.childTaxCreditQualifyingChild || (d.eitcQualifyingChild && d.otherDependentCreditEligible),
+        ).length,
+      ),
       evidence: payrollEvidence(input),
     }),
   },
@@ -185,7 +206,7 @@ export const incomeCredits: CreditRegistry = {
       );
       if (!row) throw new CoverageError("rows", "Missing modified gross income band within the rebate limit");
       const cap = number(p, "exemption-count-cap", "count");
-      return { amount: arrayNumber(row, "amounts", Math.min(people(input), cap) - 1, "USD/year", cap) };
+      return { amount: arrayNumber(row, "amounts", Math.min(exemptionCount(input), cap) - 1, "USD/year", cap) };
     },
   },
   "or-personal-exemption-credit": {
@@ -195,7 +216,7 @@ export const incomeCredits: CreditRegistry = {
       amount:
         federalAgi(input) > byStatus(p, "agi-maximum", input.base.filingStatus)
           ? 0
-          : people(input) * number(p, "per-person", "USD/year"),
+          : exemptionCount(input) * number(p, "per-person", "USD/year"),
       evidence: payrollEvidence(input),
     }),
   },
@@ -331,6 +352,15 @@ export const incomeCredits: CreditRegistry = {
       const ceiling = arrayNumber(p, ceilingKey, children, "USD/year", cap + 1);
       const earned = Math.round(taxableWages(input));
       if (Math.max(earned, federalAgi(input)) >= ceiling) return { amount: 0, evidence: eitc.evidence };
+      // WAC 458-20-285(1)(e), (6). Either spouse's purchase can satisfy the payment condition.
+      const salesTax = product(
+        [input.quantities.annualTaxableSpending, input.jurisdictionInputs.combinedSalesPercent],
+        "USD/year",
+        1 / 100,
+        "Washington sales or use tax on household taxable purchases.",
+      );
+      const evidence = [...(eitc.evidence ?? []), ...resolvedEvidence(salesTax)];
+      if (amount(salesTax, "wa-working-families-credit.salesTaxPaid") === 0) return { amount: 0, evidence };
       const maximum = arrayNumber(p, "maximum-by-eitc-children", children, "USD/year", cap + 1);
       const reduction = roundProduct(
         Math.max(0, earned - ceiling + arrayNumber(p, "phaseout-width-by-children", children, "USD/year", cap + 1)),
@@ -338,7 +368,7 @@ export const incomeCredits: CreditRegistry = {
       );
       return {
         amount: Math.max(number(p, "minimum-positive-refund", "USD/year"), maximum - reduction),
-        evidence: eitc.evidence,
+        evidence,
       };
     },
   },

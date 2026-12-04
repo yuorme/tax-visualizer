@@ -1,0 +1,127 @@
+Title: RCW 82.38.030
+URL: https://app.leg.wa.gov/RCW/default.aspx?cite=82.38.030
+Fetched: 2026-12-02
+SHA-256 of the original: a77eac880997d8aff1388bc21937e13a344a967f05e0290a908fcfc855a2424e
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: Washington State Legistlature logo of a ring surrounding the capital building dome and oculus]
+Website Search Term
+
+Home / State laws and rules / RCWs / Title 82 / Chapter 82.38 / Section 82.38.030
+Print
+82.38.020 << 82.38.030 >> 82.38.031
+PDF
+
+# RCW 82.38.030
+
+## Tax imposed—Rate—Incidence—Allocation of proceeds—Expiration of subsection.
+
+(1) There is levied and imposed upon fuel licensees a tax at the rate of 23 cents per gallon of fuel.
+(2) Beginning July 1, 2003, an additional and cumulative tax rate of five cents per gallon of fuel is imposed on fuel licensees. This subsection (2) expires when the bonds issued for transportation 2003 projects are retired.
+(3) Beginning July 1, 2005, an additional and cumulative tax rate of three cents per gallon of fuel is imposed on fuel licensees.
+(4) Beginning July 1, 2006, an additional and cumulative tax rate of three cents per gallon of fuel is imposed on fuel licensees.
+(5) Beginning July 1, 2007, an additional and cumulative tax rate of two cents per gallon of fuel is imposed on fuel licensees.
+(6) Beginning July 1, 2008, an additional and cumulative tax rate of one and one-half cents per gallon of fuel is imposed on fuel licensees.
+(7) Beginning August 1, 2015, an additional and cumulative tax rate of seven cents per gallon of fuel is imposed on fuel licensees.
+(8) Beginning July 1, 2016, an additional and cumulative tax rate of four and nine-tenths cents per gallon of fuel is imposed on fuel licensees.
+(9) Beginning July 1, 2025, an additional and cumulative tax rate of six cents per gallon of fuel is imposed on fuel licensees.
+(10) Beginning July 1, 2025, an additional and cumulative tax rate of three cents per gallon of special fuel is imposed on fuel licensees.
+(11) Beginning July 1, 2027, an additional and cumulative tax rate of three cents per gallon of special fuel is imposed on fuel licensees.
+(12) Beginning July 1, 2026, an additional and cumulative tax rate per gallon of fuel is imposed on fuel licensees. The tax rate imposed under this subsection is calculated each July 1st by:
+(a) Increasing by two percent the sum of:
+(i) The fuel tax rates imposed under subsections (1) through (9) of this section as of the current July 1st; and
+(ii) The fuel tax rate imposed under this subsection (12) for the prior 12 months;
+(b) Subtracting the sum of the fuel tax rates imposed under subsections (1) through (9) of this section as of the current July 1st; and
+(c) Rounding the result to the nearest one-thousandth of $1.
+(13) Beginning July 1, 2028, an additional and cumulative tax rate per gallon of special fuel is imposed on fuel licensees. The tax rate imposed under this subsection is calculated each July 1st by:
+(a) Increasing by two percent the sum of:
+(i) The fuel tax rates imposed under subsections (1) through (11) of this section as of the current July 1st; and
+(ii) The fuel tax rates imposed, for the prior 12 months, under both subsection (12) of this section and this subsection (13);
+(b) Subtracting the sum of the fuel tax rates imposed under subsections (1) through (12) of this section as of the current July 1st; and
+(c) Rounding the result to the nearest one-thousandth of $1.
+(14) Taxes are imposed when:
+(a) Fuel is removed in this state from a terminal if the fuel is removed at the rack unless the removal is by a licensed supplier or distributor for direct delivery to a destination outside of the state, or the removal is by a fuel supplier for direct delivery to an international fuel tax agreement licensee under RCW 82.38.320;
+(b) Fuel is removed in this state from a refinery if either of the following applies:
+(i) The removal is by bulk transfer and the refiner or the owner of the fuel immediately before the removal is not a licensed supplier; or
+(ii) The removal is at the refinery rack unless the removal is to a licensed supplier or distributor for direct delivery to a destination outside of the state, or the removal is to a licensed supplier for direct delivery to an international fuel tax agreement licensee under RCW 82.38.320;
+(c) Fuel enters into this state for sale, consumption, use, or storage, unless the fuel enters this state for direct delivery to an international fuel tax agreement licensee under RCW 82.38.320, if either of the following applies:
+(i) The entry is by bulk transfer and the importer is not a licensed supplier; or
+(ii) The entry is not by bulk transfer;
+(d) Fuel enters this state by means outside the bulk transfer-terminal system and is delivered directly to a licensed terminal unless the owner is a licensed distributor or supplier;
+(e) Fuel is sold or removed in this state to an unlicensed entity unless there was a prior taxable removal, entry, or sale of the fuel;
+(f) Blended fuel is removed or sold in this state by the blender of the fuel. The number of gallons of blended fuel subject to tax is the difference between the total number of gallons of blended fuel removed or sold and the number of gallons of previously taxed fuel used to produce the blended fuel;
+(g) Dyed special fuel is used on a highway, as authorized by the internal revenue code, unless the use is exempt from the fuel tax;
+(h) Dyed special fuel is held for sale, sold, used, or is intended to be used in violation of this chapter;
+(i) Special fuel purchased by an international fuel tax agreement licensee under RCW 82.38.320 is used on a highway; and
+(j) Fuel is sold by a licensed fuel supplier to a fuel distributor or fuel blender and the fuel is not removed from the bulk transfer-terminal system.
+[ 2026 c 255 s 301; 2025 c 417 s 101; 2015 3rd sp.s. c 44 s 103; (2015 3rd sp.s. c 44 s 102 expired July 1, 2016); 2014 c 216 s 201; 2013 c 225 s 103; 2007 c 515 s 21; 2005 c 314 s 102; 2003 c 361 s 402; 2002 c 183 s 2; 2001 c 270 s 6; 1998 c 176 s 51; 1996 c 104 s 7; 1989 c 193 s 3; 1983 1st ex.s. c 49 s 30; 1979 c 40 s 3; 1977 ex.s. c 317 s 5; 1975 1st ex.s. c 62 s 1; 1973 1st ex.s. c 156 s 1; 1972 ex.s. c 135 s 2; 1971 ex.s. c 175 s 4.]
+
+### Notes:
+
+Effective date—2026 c 255 ss 101, 102, 201, 202, 203, 301, and 302: See note following RCW 82.08.020.
+Intent—2026 c 255: See note following RCW 82.08.020.
+Effective date—2025 c 417 ss 101-103, 406, 701-709, 808-814, 1102, 1103, and 1305: "Sections 101 through 103, 406, 701 through 709, 808 through 814, 1102, 1103, and 1305 of this act are necessary for the immediate preservation of the public peace, health, or safety, or support of the state government and its existing public institutions, and take effect July 1, 2025." [ 2025 c 417 s 1402.]
+Findings—Intent—2025 c 417: "The legislature finds that the purpose of the transportation system is to support the mobility needs of Washington residents, as well as to sustain and foster the economic activity and growth of the state. The legislature recognizes that the transportation system has pressing near, mid, and long-term needs that necessitate reliance on reliable funding resources, as well as the efficient use of those resources. The legislature further recognizes that the production, maintenance, and utilization of transportation resources across the state is inherently a complex, multifaceted issue. The legislature therefore intends to address these resources needs in a comprehensive manner. As such, the legislature's purpose in enacting this legislation is to address the complex production, maintenance, and utilization of transportation resources in Washington to achieve both short-term investment needs and provide a long-range vision for transportation system development." [ 2025 c 417 s 1.]
+Effective date—2015 3rd sp.s. c 44 ss 103, 105, and 110: "Sections 103, 105, and 110 of this act take effect July 1, 2016." [ 2015 3rd sp.s. c 44 s 427.]
+Contingent expiration date—2015 3rd sp.s. c 44 ss 101, 102, 104, and 109: "Sections 101, 102, 104, and 109 of this act expire July 1, 2016, if sections 103, 105, and 110 of this act take effect July 1, 2016." [ 2015 3rd sp.s. c 44 s 428.]
+Effective date—2015 c 228; 2014 c 216: "Sections 101, 202, and 207 through 501, chapter 216, Laws of 2014 take effect July 1, 2015. Sections 201 and 203 through 206, chapter 216, Laws of 2014 take effect July 1, 2016." [ 2015 c 228 s 41; 2014 c 216 s 601.]
+Findings—Tax preference performance statement—2014 c 216: "(1) The legislature finds that current law taxes natural gas as a traditional home heating or electric generation fuel while not taking into account the benefits of natural gas use as a transportation fuel. The legislature further finds that the construction and operation of a natural gas liquefaction plant and compressed natural gas refueling stations as well as the ongoing use of compressed and liquefied natural gas will lead to positive job creation, economic development, environmental benefits, and lower fuel costs. The legislature further finds that it is sound tax policy to provide uniform tax treatment of natural gas used as a transportation fuel, regardless of whether the taxpayer providing the natural gas is a gas distribution business or not, so as to prevent any particular entity from receiving a competitive advantage solely through a structural inefficiency in the tax code.
+(2)(a) This subsection is the tax performance statement for this act. The performance statement is only intended to be used for subsequent evaluation of the tax changes made in this act. It is not intended to create a private right of action by any party or be used to determine eligibility for preferential tax treatment.
+(b) The legislature categorizes the tax changes in this act as changes intended to accomplish the general purposes indicated in RCW 82.32.808(2) (c) and (d).
+(c) It is the legislature's specific public policy objectives to promote job creation and positive economic development; lower carbon dioxide, sulfur dioxide, nitrogen dioxide, and particulate emissions; and secure optimal liquefied natural gas pricing for the state of Washington and other public entities.
+(d) To measure the effectiveness of the exemption provided in this act in achieving the specific public policy objective described in (c) of this subsection, the joint legislative audit and review committee must evaluate the following:
+(i) The number of employment positions and wages at a natural gas liquefaction facility located in Washington and operated by a gas distribution business where some or all of the liquefied natural gas is sold for use as a transportation fuel. If the average number of employment positions at the liquefaction facility once it is operationally complete equals or exceeds eighteen and average annual wages for employment positions at the facility exceed thirty-five thousand dollars, it is presumed that the public policy objective of job creation has been achieved.
+(ii) The estimated total cost of construction of a liquefaction plant by a gas distribution company, including costs for machinery and equipment. If the total cost equals or exceeds two hundred fifty million dollars, it is presumed that the public policy objective of positive economic development has been achieved.
+(iii) The estimated fuel savings by the Washington state ferry system and other public entities through the use of liquefied natural gas purchased from a gas distribution business.
+(iv) The estimated reduction in carbon dioxide, sulfur dioxide, nitrogen dioxide, and particulate emissions, resulting from the use of liquefied natural gas and compressed natural gas as a transportation fuel where the natural gas is sold by a gas distribution business. The emissions of liquefied and compressed natural gas must be specifically compared with an equivalent amount of diesel fuel. If the estimated annual reduction in emissions exceeds the following benchmarks, it is presumed that the public policy objective of reducing emissions has been achieved:
+(A) Three hundred million pounds of carbon dioxide;
+(B) Two hundred thousand pounds of particulates;
+(C) Four hundred thousand pounds of sulfur dioxide; and
+(D) Four hundred fifty thousand pounds of nitrogen dioxide.
+(e)(i) The following data sources are intended to provide the informational basis for the evaluation under (d) of this subsection:
+(A) Employment data provided by the state employment security department;
+(B) Ferry fuel purchasing data provided by the state department of transportation;
+(C) Diesel and other energy pricing data found on the United States energy information administration's website; and
+(D) Information provided by a gas distribution business on the annual report required under RCW 82.32.534.
+(ii) In addition to the data source described under (e)(i) of this subsection, the joint legislative audit and review committee may use any other data it deems necessary in performing the evaluation under (d) of this subsection.
+(3) A gas distribution business claiming the exemption under RCW 82.08.02565 or 82.12.02565 must file the annual report under RCW 82.32.534 or any successor document. In addition to the information contained in the report, the report must also include the amount of liquefied natural gas and compressed natural gas sold by the gas distribution business as a transportation fuel. A gas distribution business is not required to file the annual survey under *RCW 82.32.585, as would otherwise be required under RCW 82.32.808(5).
+(4) The joint legislative audit and review committee must perform the review required in this section in a manner consistent with its tax preference review process under chapter 43.136 RCW. The committee must perform the review in calendar year 2025." [ 2014 c 216 s 101.]
+*Reviser's note: RCW 82.32.585 was repealed by 2017 c 135 s 2, effective January 1, 2018.
+Effective date—2013 c 225: See note following RCW 82.38.010.
+Effective date—2007 c 515: "This act is necessary for the immediate preservation of the public peace, health, or safety, or support of the state government and its existing public institutions, and takes effect immediately [May 15, 2007]." [ 2007 c 515 s 36.]
+Effective date—2005 c 314 ss 101-107, 109, 303-309, and 401: See note following RCW 46.68.290.
+Part headings not law—2005 c 314: See note following RCW 46.68.035.
+Findings—2003 c 361: "The legislature finds that the state's transportation system is in critical need of repair, restoration, and enhancement. The state's economy, the ability to move goods to market, and the overall mobility and safety of the citizens of the state rely on the state's transportation system. The revenues generated by this act are dedicated to funds, accounts, and activities that are necessary to improve the delivery of state transportation projects and services." [ 2003 c 361 s 101.]
+Effective dates—2003 c 361: See note following RCW 82.08.020.
+Effective date—1983 1st ex.s. c 49: See RCW 36.79.901.
+Effective dates—1977 ex.s. c 317: "This 1977 amendatory act is necessary for the immediate preservation of the public peace, health, and safety, the support of the state government and its existing public institutions, and shall take effect on July 1, 1977, except for section 9, which shall take effect on September 1, 1977." [ 1977 ex.s. c 317 s 24.]
+
+## Legislative questions or comments
+
+Call the Legislative Hotline
+1-800-562-6000
+TTY for deaf/hard of hearing: 1-800-833-6388
+
+Learn more about the Legislative Hotline
+
+- Studies, audits, and reports
+
+- Performance audits
+- Actuarial reporting
+- Transportation studies and reports
+- Reports from outside organizations
+- Investigation reports
+
+- Accessibility
+- Jobs
+- Public records requests
+- Site help
+- Contact us
+- Email updates (GovDelivery)
+
+- [image: Washington State Legistlature logo of a ring surrounding the capital building dome and oculus]
+- Disclaimer
+- Privacy Notice
+
+Copyright 2025. All Rights Reserved.

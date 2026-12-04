@@ -25,8 +25,8 @@
       "id": "md-owner-three-sevenths-minimum",
       "jurisdiction": "US-MD",
       "programs": ["md-homeowners-credit-v1"],
-      "income": 8710,
-      "ownerTax": 68.6,
+      "income": 8125,
+      "ownerTax": 14,
       "homeValue": 700000,
       "reliefIncluded": false,
       "tax": 0,
@@ -36,13 +36,13 @@
       "net": -1
     },
     {
-      "id": "md-owner-three-sevenths-fractional-wages",
+      "id": "md-owner-three-sevenths-joint-subminimum",
       "jurisdiction": "US-MD",
       "programs": ["md-homeowners-credit-v1"],
-      "income": 8710.01,
+      "income": 12411,
       "status": "married-filing-jointly",
-      "wages": [4300.11, 4409.9],
-      "ownerTax": 68.6,
+      "wages": [6205, 6206],
+      "ownerTax": 438,
       "homeValue": 700000,
       "reliefIncluded": false,
       "tax": 0,
@@ -55,8 +55,8 @@
       "id": "md-owner-three-sevenths-half-dollar",
       "jurisdiction": "US-MD",
       "programs": ["md-homeowners-credit-v1"],
-      "income": 8708.75,
-      "ownerTax": 69.65,
+      "income": 12100,
+      "ownerTax": 392,
       "homeValue": 700000,
       "reliefIncluded": false,
       "tax": 0,
@@ -66,46 +66,54 @@
       "net": -2
     },
     {
-      "id": "md-owner-one-cent-over-income-cap",
+      "id": "md-owner-fractional-share-exact-minimum",
       "jurisdiction": "US-MD",
       "programs": ["md-homeowners-credit-v1"],
-      "income": 60000.01,
-      "ownerTax": 10000,
-      "homeValue": 200000,
+      "income": 8023,
+      "ownerTax": 4,
+      "homeValue": 625000,
       "reliefIncluded": false,
       "tax": 0,
-      "expected": {
-        "md-homeowners-credit": 0
-      },
-      "net": 0
+      "expected": { "md-homeowners-credit": 1 },
+      "net": -1
     },
     {
-      "id": "md-renter-fractional-wages-below-minimum",
+      "id": "md-renter-monthly-rent-exact-minimum",
       "jurisdiction": "US-MD",
       "programs": ["md-renters-credit-v1"],
       "tenure": "renter",
-      "income": 11010.49,
       "adultAge": 61,
-      "annualRent": 1777.01,
+      "income": 9960,
+      "annualRent": 1392,
+      "tax": 0,
+      "expected": { "md-renters-credit": 1 },
+      "net": -1
+    },
+    {
+      "id": "md-renter-monthly-rent-half-dollar",
+      "jurisdiction": "US-MD",
+      "programs": ["md-renters-credit-v1"],
+      "tenure": "renter",
+      "adultAge": 61,
+      "income": 9460,
+      "annualRent": 1212,
+      "tax": 0,
+      "expected": { "md-renters-credit": 2 },
+      "net": -2
+    },
+    {
+      "id": "md-renter-next-wage-below-minimum",
+      "jurisdiction": "US-MD",
+      "programs": ["md-renters-credit-v1"],
+      "tenure": "renter",
+      "income": 11270,
+      "adultAge": 61,
+      "annualRent": 1872,
       "tax": 0,
       "expected": {
         "md-renters-credit": 0
       },
       "net": 0
-    },
-    {
-      "id": "md-renter-just-under-chart-two-limit",
-      "jurisdiction": "US-MD",
-      "programs": ["md-renters-credit-v1"],
-      "tenure": "renter",
-      "income": 21149.99,
-      "childAges": [7],
-      "annualRent": 12000,
-      "tax": 0,
-      "expected": {
-        "md-renters-credit": 977
-      },
-      "net": -977
     }
   ]
 }

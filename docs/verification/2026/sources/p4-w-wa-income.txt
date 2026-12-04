@@ -1,0 +1,49 @@
+Title: Income tax
+URL: https://dor.wa.gov/taxes-rates/income-tax
+Fetched: 2026-12-02
+SHA-256 of the original: 47c8ff592568c14b97b4fb5c68ac77ad468c1ece17ddac9b40d1910da0ba1b88
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- Taxes & Rates
+- Income Tax
+
+# Income tax
+
+Washington does not currently have an individual income tax.
+
+Beginning Jan. 1, 2028, a new 9.9% income tax will apply to individuals and married couples filing jointly with annual adjusted gross income exceeding $1 million. The first return will be due in 2029.
+
+The 2026 Washington State Legislature established this tax through Senate Bill 6346.
+
+## Important dates
+
+- The new income tax takes effect Jan. 1, 2028.
+- The first returns for the new tax will be due in April 2029.
+
+## Who may be affected
+
+The new tax applies to individuals and married couples filing jointly with annual adjusted gross income exceeding $1 million.
+
+## Frequently asked questions
+
+View our frequently asked questions page for information about the legislation, implementation, administration, and other common questions.
+
+## Stay informed
+
+We will continue to update this page as more information becomes available, including guidance about filing requirements, forms, and administration of the new tax. Sign up for alerts.
+
+More Information
+
+## More information
+
+Frequently asked questions
+
+Income tax advisory workgroup
+
+Sign up for alerts
+
+### Federal income tax
+
+Visit IRS.gov for federal income tax information.

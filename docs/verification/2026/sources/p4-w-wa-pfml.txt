@@ -1,0 +1,53 @@
+Title: Estimate your Paid Leave payments
+URL: https://paidleave.wa.gov/estimate-your-paid-leave-payments/
+Fetched: 2026-12-02
+SHA-256 of the original: 6458e51253aa1f22f2b140b39db80529565de4114165ac6e8512556af4c75be1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Estimate your Paid Leave payments
+
+## Premiums Estimator
+
+Note: The amount you remit may be a different total than this estimate. See the Employer Toolkit for details about rounding.
+
+All employers are required to do one of the following:
+
+- Withhold employees’ Paid Leave and WA Cares premiums from their paychecks, OR
+- Pay some or all of the employee share of the Paid Leave and WA Cares premiums on their employees’ behalf
+
+### For Paid Leave reporting:
+
+Learn more about 2027 premiums >
+
+Premiums
+
+As of Jan. 1, 2026, the premium rate is 1.13% of each employee’s gross wages, not including tips, up to the 2026 Social Security cap ($184,500).
+
+- Of this, employers with 50+ employees will pay up to 28.57% and employees will pay 71.43%.
+- Employers cannot collect missed premiums in later pay periods
+- Important: On August 1, 2026, Paid Leave will begin applying penalties to past due reports and interest to overdue premium balances. Learn more.
+
+Small businesses
+
+Businesses with fewer than 50 employees are not required to pay the employer portion of the premium, but they still must:
+
+- Collect employee premiums, OR
+- Pay employee premiums on their behalf
+
+Elective Coverage
+
+If you have elected coverage, you’re responsible for paying the employee share of premiums but are not responsible for the employer’s portion of premiums.
+
+Voluntary Plans
+
+If you are using a voluntary plan for family or medical leave, your calculations may be different.
+
+### For WA Cares reporting:
+
+- The WA Cares premium rate is 0.58 percent of each employee’s gross wages— there is no Social Security cap. The WA Cares premium is paid by the employee. Employers won’t pay any share of premiums for their employees unless they choose to.
+- Learn more about WA Cares reporting.
+
+You can find historical premium rates in our Employer Reporting & Premiums Toolkit.
+
+Employer Reporting & Premiums Toolkit

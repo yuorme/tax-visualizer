@@ -1,0 +1,2060 @@
+# Federal source index only; regional source registries will be joined during later assembly.
+p4-fed-usc-21:
+  label: 26 USC 21, child and dependent care credit rates, AGI steps and expense limits
+  publisher: U.S. House of Representatives, Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s21/
+  vintage: "2026"
+  retrievedOn: "2026-12-02"
+  publicationStatus: final
+p4-fed-irs-2441-draft-instructions:
+  label: Draft 2026 Instructions for Form 2441, line 8 rate schedule and dependent-care benefits
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-dft/i2441--dft.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-02"
+  publicationStatus: draft
+p4-fed-usc-129:
+  label: 26 USC 129, dependent-care assistance exclusion and earned-income limits
+  publisher: U.S. House of Representatives, Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s129/
+  vintage: "2026"
+  retrievedOn: "2026-12-02"
+  publicationStatus: final
+p4-fed-irs-8812-instructions:
+  label: Instructions for Schedule 8812 (Form 1040), taxpayer and dependent identification rules
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/i1040s8--2025.pdf
+  vintage: "2025"
+  retrievedOn: "2026-12-02"
+  publicationStatus: final
+p4-fed-irs-8812-draft-instructions:
+  label: Draft 2026 Instructions for Schedule 8812 (Form 1040), identification rules
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-02"
+  publicationStatus: draft
+p4-fed-irs-eitc-eligibility:
+  label: Who qualifies for the Earned Income Tax Credit (EITC), valid Social Security number
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc
+  vintage: "2026"
+  retrievedOn: "2026-12-02"
+  publicationStatus: final
+p4-fed-irs-schedule3a-draft:
+  label: Draft 2026 Schedule 3-A (Form 1040), Federal Public Benefit
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-02"
+  publicationStatus: draft
+p4-fed-eia-gasoline:
+  label: U.S. Energy Information Administration - EIA - Independent Statistics and Analysis
+  publisher: U.S. Energy Information Administration
+  url: https://www.eia.gov/tools/faqs/faq.php?id=10&t=11
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-401k-treatment:
+  label: Topic no. 424, 401(k) plans
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/taxtopics/tc424
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-catchup:
+  label: Retirement topics - Catch-up contributions
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-catch-up-contributions
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-ctc:
+  label: 2026 Schedule 8812 (Form 1040)
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/f1040s8--2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-draft-tables:
+  label: 2026 Instruction 1040
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-fed-irs-estimated-tax:
+  label: 2026 Form 1040-ES
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/f1040es--2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-fringe:
+  label: 2026 Publication 15-B
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/p15b--2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-inflation:
+  label: "26 CFR 601.602:  Tax forms and instructions."
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-medicare:
+  label: Questions and answers for the Additional Medicare Tax
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/businesses/small-businesses-self-employed/questions-and-answers-for-the-additional-medicare-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-p15:
+  label: 2026 Publication 15
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/p15--2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-p505-worksheets:
+  label: 2026 Publication 505
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/p505--2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-p505:
+  label: 2026 Publication 505
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/p505--2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-retirement:
+  label: "IRS Notice 2025-67: 2026 Amounts Relating to Retirement Plans and IRAs, as Adjusted for Changes in Cost-of-Living"
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-drop/n-25-67.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-salt-correction:
+  label: Correction to state and local income tax deduction amount in the 2026 Form 1040-ES
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/forms-pubs/correction-to-state-and-local-income-tax-deduction-amount-in-the-2026-form-1040-es
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-irs-savers:
+  label: 2026 Form 8880
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/f8880--2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-kff:
+  label: 2026 Employer Health Benefits Survey - Summary of Findings
+  publisher: KFF
+  url: https://files.kff.org/attachment/Employer-Health-Benefits-Survey-2026-Annual-Survey-Summary-of-Findings.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-model-defaults:
+  label: p4-fed-model-defaults
+  publisher: "Provincial Tax Compare: approved US launch assumptions"
+  url: https://raw.githubusercontent.com/yuorme/tax-visualizer/main/docs/us-scoping.md
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-nist-units:
+  label: 2023 NIST Handbook 44 Appendix C
+  publisher: National Institute of Standards and Technology
+  url: https://www.nist.gov/system/files/documents/2023/01/30/appc-23-HB44.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-163:
+  label: "26 U.S.C. § 163: Interest"
+  publisher: U.S. House Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s163/
+  vintage: 2026 law through Public Law 119-134
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-164:
+  label: "26 U.S.C. § 164: Taxes"
+  publisher: U.S. House Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s164/
+  vintage: 2026 law through Public Law 119-134
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-170:
+  label: "26 U.S.C. § 170: Charitable, etc., contributions and gifts"
+  publisher: U.S. House Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s170/
+  vintage: 2026 law through Public Law 119-134
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-213:
+  label: "26 U.S.C. § 213: Medical, dental, etc., expenses"
+  publisher: U.S. House Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s213/
+  vintage: 2026 law through Public Law 119-134
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-24:
+  label: "26 U.S.C. § 24: Child tax credit"
+  publisher: U.S. House Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s24/
+  vintage: 2026 law through Public Law 119-134
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-32:
+  label: "26 U.S.C. § 32: Earned income"
+  publisher: U.S. House Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s32/
+  vintage: 2026 law through Public Law 119-134
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-55:
+  label: "26 U.S.C. § 55: Alternative minimum tax imposed"
+  publisher: U.S. House Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s55/
+  vintage: 2026 law through Public Law 119-134
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-56:
+  label: "26 U.S.C. § 56: Adjustments in computing alternative minimum taxable income"
+  publisher: U.S. House Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s56/
+  vintage: 2026 law through Public Law 119-134
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-usc-68:
+  label: "26 U.S.C. § 68: Overall limitation on itemized deductions"
+  publisher: U.S. House Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s68/
+  vintage: 2026 law through Public Law 119-134
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-fed-nrcan:
+  label: "Energy Use Data Handbook: Passenger Transportation Explanatory Variables, 2023 column"
+  publisher: Natural Resources Canada
+  url: https://oee.nrcan.gc.ca/corporate/statistics/neud/dpa/showTable.cfm?type=HB&sector=tran&juris=00&rn=7&page=0
+  vintage: "2023"
+  retrievedOn: 2026-11-01
+  publicationStatus: final
+p4-w-acs-ca:
+  label: ACS 2025 one-year California housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-2026-manual:
+  label: 2026 California Volunteer Reference Manual, pages 36–39
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/help/free-tax-help/5130.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-3514-form:
+  label: 2025 Form 3514 California Earned Income Tax Credit
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2025/2025-3514.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-amt:
+  label: 2025 Schedule P (540) Alternative Minimum Tax and Credit Limitations -
+    Residents
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2025/2025-540-p.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-care-instructions:
+  label: 2025 Instructions for Form FTB 3506 Child and Dependent Care Expenses Credit
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2025/2025-3506-instructions.html
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-dependent-care:
+  label: 2025 Form 3506 Child and Dependent Care Expenses Credit
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2025/2025-3506.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-eitc:
+  label: "2025 Instructions for Form FTB 3514 California Earned Income Tax Credit
+    Booklet Revised: 02/2023 -->"
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-fuel:
+  label: L-1025, Tax Rates for Motor Vehicle and Diesel Fuels
+  publisher: California CDTFA
+  url: https://www.cdtfa.ca.gov/formspubs/L1025.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-fuel-fees:
+  label: Tax Rates — Special Taxes and Fees Espa&ntilde;ol
+  publisher: California CDTFA
+  url: https://www.cdtfa.ca.gov/taxes-and-fees/tax-rates-stfd.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-indexing:
+  label: Tax News October 2026
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-itemized:
+  label: "2025 Instructions for Schedule CA (540) California Adjustments –
+    Residents Revised: 04/2026"
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-local-irs:
+  label: DL-125743-06_WLI01
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-wd/0634001.pdf
+  vintage: "2006"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-narrow-credits:
+  label: "2025 Instructions for Form 540 California Resident Income Tax Return
+    Revised: 06/2023 -->"
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2025/2025-540-instructions.html
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-payroll:
+  label: Contribution Rates, Withholding Schedules, and Meals and Lodging Values
+  publisher: California EDD
+  url: https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-payroll-overview:
+  label: Payroll Taxes Resources
+  publisher: California EDD
+  url: https://edd.ca.gov/payroll_taxes
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-return:
+  label: "2025 Instructions for Form 540 Personal Income Tax Booklet Revised:
+    06/2023 -->"
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-sales:
+  label: California City & County Sales & Use Tax Rate Information Español
+  publisher: California CDTFA
+  url: https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-schedules:
+  label: 2026 California Tax Rate Schedules
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-spill:
+  label: "L-1029; Oil Spill Prevention and Administraition Fee: Rate Increase
+    Effective July 1, 2016"
+  publisher: California CDTFA
+  url: https://www.cdtfa.ca.gov/formspubs/L1029.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-taxtable:
+  label: 2026 FTB 540 Booklet California Tax Table
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2026/2026-540-taxtable.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-top-rate:
+  label: Summary of Federal Income Tax Changes
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/about-ftb/data-reports-plans/Summary-of-Federal-Income-Tax-Changes/index.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-wages:
+  label: "Info Sheet: Taxbility of Employee Benefits (DE 231EB) Rev. 12 (6-17)"
+  publisher: California EDD
+  url: https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de231eb.pdf
+  vintage: "2017"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-eia-2026:
+  label: EIA federal and state motor fuel taxes; revised January and July 2026
+    worksheets
+  publisher: US Energy Information Administration
+  url: https://www.eia.gov/petroleum/marketing/monthly/xls/fueltaxes.xlsx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-fhwa-drivers:
+  label: Highway Statistics Series
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/dl201.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-fhwa-vm2:
+  label: Highway Statistics Series
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm2.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-fhwa-vm4:
+  label: Highway Statistics Series
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm4.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-irs-2025:
+  label: 2025 Instructions for Schedule A (Form 1040)
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-population-west:
+  label: population-west
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-sales:
+  label: State and Local Sales Tax Rates, 2026
+  publisher: Tax Foundation
+  url: https://taxfoundation.org/data/all/state/sales-tax-rates/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-acs-housing:
+  label: ACS 2025 one-year B25064, B25077, B25090, B25082 state totals
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-eia-fuel-2026:
+  label: January and July 2026 motor fuel taxes and fees
+  publisher: US Energy Information Administration
+  url: https://www.eia.gov/petroleum/marketing/monthly/xls/fueltaxes.xlsx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-fhwa-drivers:
+  label: FHWA Highway Statistics 2024 drivers
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/dl201.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-fhwa-vm2:
+  label: FHWA Highway Statistics 2024 vm2
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm2.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-fhwa-vm4:
+  label: FHWA Highway Statistics 2024 vm4
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm4.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-irs-2025:
+  label: 2025 Schedule A optional state sales tax tables
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/instructions/i1040sca
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-sales-2026:
+  label: State and local sales tax rates as of January 1, 2026
+  publisher: Tax Foundation
+  url: https://taxfoundation.org/data/all/state/sales-tax-rates/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tx-gasoline:
+  label: Gasoline tax rate
+  publisher: Texas Comptroller of Public Accounts
+  url: https://comptroller.texas.gov/taxes/fuels/gasoline.php
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tx-guide:
+  label: "A Field Guide to the Taxes of Texas: no state or local income taxes"
+  publisher: Texas Comptroller of Public Accounts
+  url: https://comptroller.texas.gov/transparency/revenue/docs/96-1774.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tx-homestead-2026:
+  label: January2026 residence homestead exemptions
+  publisher: Texas Comptroller
+  url: https://comptroller.texas.gov/taxes/property-tax/docs/residence-homestead-exemptions.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tx-leave:
+  label: "Vacation and Sick Leave: no mandated private-sector paid leave"
+  publisher: Texas Workforce Commission
+  url: https://efte.twc.texas.gov/vacation_and_sick_leave.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tx-sales:
+  label: State and local sales and use tax rates
+  publisher: Texas Comptroller of Public Accounts
+  url: https://comptroller.texas.gov/taxes/sales/faq/local.php
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tx-taxes:
+  label: "Texas.gov: no personal state income tax"
+  publisher: State of Texas
+  url: https://www.texas.gov/business-taxes/taxes
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tx-ui:
+  label: "Unemployment Benefits Handbook: employers pay; employees do not contribute"
+  publisher: Texas Workforce Commission
+  url: https://www.twc.texas.gov/files/jobseekers/unemployment-benefits-handbook-twc.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fhwa-drivers-2024:
+  label: 2024 DL-201 licensed drivers
+  publisher: Federal Highway Administration
+  vintage: "2024"
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/dl201.cfm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fhwa-vm2-2024:
+  label: 2024 VM-2 functional-system travel
+  publisher: Federal Highway Administration
+  vintage: "2024"
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm2.cfm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fhwa-vm4-2024:
+  label: 2024 VM-4 vehicle shares
+  publisher: Federal Highway Administration
+  vintage: "2024"
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm4.cfm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-budget-2026:
+  label: AB
+  publisher: New York State Legislature
+  vintage: 2026 enacted A10009C
+  url: https://www.assembly.state.ny.us/2026budget/2026_bills/enacted/A10009c.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-care-form:
+  label: Instructions for Form IT-216 Claim for Child and Dependent Care Credit
+    Tax Year 2025
+  publisher: New York Department of Taxation and Finance
+  vintage: "2025"
+  url: https://www.tax.ny.gov/pdf/2025/inc/it216i_2025.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-cbd-toll:
+  label: Central Business District toll tax credit
+  publisher: New York Department of Taxation and Finance
+  vintage: Current law, reviewed2025-11-19
+  url: https://www.tax.ny.gov/pit/credits/central-business-district-toll-credit.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-child-instructions:
+  label: Instructions for Form IT-213 Claim for Empire State Child Credit Tax Year
+    2025
+  publisher: New York Department of Taxation and Finance
+  vintage: 2025-2026
+  url: https://www.tax.ny.gov/pdf/current_forms/it/it213i.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-clean-heating:
+  label: Clean heating fuel credit
+  publisher: New York Department of Taxation and Finance
+  vintage: Current law through2028
+  url: https://www.tax.ny.gov/pit/credits/clean_heating_fuel_credit.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-college:
+  label: College tuition credit or itemized deduction
+  publisher: New York Department of Taxation and Finance
+  vintage: 2026 law/guidance in force
+  url: https://www.tax.ny.gov/pit/credits/college_tuition_credit.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-college-form272:
+  label: IT272 college tuition credit and itemized deduction form
+  publisher: New York Department of Taxation and Finance
+  vintage: "2025"
+  url: https://www.tax.ny.gov/pdf/current_forms/it/it272_fill_in.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-credit-expenditures-2026:
+  label: "Personal income tax: Tax expenditure estimates"
+  publisher: New York Department of Taxation and Finance
+  vintage: FY2027 report published2026, tax-year2026 parameters
+  url: https://www.tax.ny.gov/data/stats/ter/fiscal-year27/personal-income-tax.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-cross-credits-2026:
+  label: Cross-article tax credits
+  publisher: New York Department of Taxation and Finance
+  vintage: FY2027 report published2026, current law
+  url: https://www.tax.ny.gov/data/stats/ter/fiscal-year27/cross-article-tax-credits.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-itemized-form:
+  label: Form IT-196 New York Resident, Nonresident, and Part-Year Resident
+    Itemized Deductions Tax Year 2025
+  publisher: New York Department of Taxation and Finance
+  vintage: "2025"
+  url: https://www.tax.ny.gov/pdf/2025/inc/it196_2025_fill_in.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-ltc:
+  label: Long-term care insurance credit
+  publisher: New York Department of Taxation and Finance
+  vintage: 2026 law/guidance in force
+  url: https://www.tax.ny.gov/pit/credits/longterm_care_insurance_credit.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-noncustodial:
+  label: Noncustodial parent earned income credit
+  publisher: New York Department of Taxation and Finance
+  vintage: 2026 law/guidance in force
+  url: https://www.tax.ny.gov/pit/credits/nceic.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-nursing:
+  label: Nursing home assessment credit
+  publisher: New York Department of Taxation and Finance
+  vintage: 2026 law/guidance in force
+  url: https://www.tax.ny.gov/pit/credits/nursing_home_assessment_credit.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-nyc-credits:
+  label: New York City credits
+  publisher: New York Department of Taxation and Finance
+  vintage: 2026 law/guidance in force
+  url: https://www.tax.ny.gov/pit/credits/new_york_city_credits.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-organ:
+  label: Organ donation credit
+  publisher: New York Department of Taxation and Finance
+  vintage: Current law beginning2025
+  url: https://www.tax.ny.gov/pit/credits/organ-donation-credit.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-volunteer:
+  label: Volunteer firefighters' and ambulance workers' credit
+  publisher: New York Department of Taxation and Finance
+  vintage: 2026 law/guidance in force
+  url: https://www.tax.ny.gov/pit/credits/volunteerfirefighters.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-irs-2025:
+  label: 2025 Schedule A optional state sales tax tables
+  publisher: Internal Revenue Service
+  vintage: "2025"
+  url: https://www.irs.gov/instructions/i1040sca
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-kff-2026:
+  label: Shared national premium source; only local benchmark worksheet uses its
+    single premium here
+  publisher: KFF
+  vintage: "2026"
+  url: https://files.kff.org/attachment/Employer-Health-Benefits-Survey-2026-Annual-Survey-Summary-of-Findings.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-acs-2025:
+  label: ACS1 2025 NY housing, E001 in B25077 B25090 B25082 B25064
+  publisher: US Census Bureau
+  vintage: "2025"
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-child-2026:
+  label: p4-ne-ny-child-2026
+  publisher: New York Department of Taxation and Finance
+  vintage: "2026"
+  url: https://www.tax.ny.gov/pit/credits/empire_state_child_credit.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-disability:
+  label: p4-ne-ny-disability
+  publisher: New York Workers Compensation Board
+  vintage: "2026"
+  url: https://www.wcb.ny.gov/content/main/DisabilityBenefits/employee-disability-benefits.jsp
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-eitc:
+  label: p4-ne-ny-eitc
+  publisher: New York Department of Taxation and Finance
+  vintage: "2026"
+  url: https://www.tax.ny.gov/pit/credits/earned_income_credit.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-estimated-2026:
+  label: p4-ne-ny-estimated-2026
+  publisher: New York Department of Taxation and Finance
+  vintage: "2026"
+  url: https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-fuel-2026:
+  label: p4-ne-ny-fuel-2026
+  publisher: New York Department of Taxation and Finance
+  vintage: "2026"
+  url: https://www.tax.ny.gov/pdf/2026/petrol/pt101_126.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-it214-2025:
+  label: p4-ne-ny-it214-2025
+  publisher: New York Department of Taxation and Finance
+  vintage: "2025"
+  url: https://www.tax.ny.gov/pdf/2025/inc/it214i_2025.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-it214-form-2025:
+  label: p4-ne-ny-it214-form-2025
+  publisher: New York Department of Taxation and Finance
+  vintage: "2025"
+  url: https://www.tax.ny.gov/pdf/current_forms/it/it214_fill_in.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-itemized-2025:
+  label: p4-ne-ny-itemized-2025
+  publisher: New York Department of Taxation and Finance
+  vintage: "2025"
+  url: https://www.tax.ny.gov/forms/current-forms/it/it196i.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-pfl-2026:
+  label: p4-ne-ny-pfl-2026
+  publisher: New York Workers Compensation Board
+  vintage: "2026"
+  url: https://www.wcb.ny.gov/content/main/forms/PFLDocs/pfl-pay-deduction-notice-2026.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-pfl-examples-2026:
+  label: Paid Family Leave
+  publisher: New York Paid Family Leave
+  vintage: "2026"
+  url: https://paidfamilyleave.ny.gov/2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-population-2025:
+  label: p4-ne-ny-population-2025
+  publisher: US Census Bureau
+  vintage: "2025"
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_36.csv
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-resident-2025:
+  label: p4-ne-ny-resident-2025
+  publisher: New York Department of Taxation and Finance
+  vintage: "2025"
+  url: https://www.tax.ny.gov/forms/current-forms/it/it201i.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-sales:
+  label: Find sales tax rates
+  publisher: New York DTF
+  vintage: current statutory general rate
+  url: https://www.tax.ny.gov/bus/st/rates.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-spill:
+  label: p4-ne-ny-spill
+  publisher: New York Office of the State Comptroller
+  vintage: "2025"
+  url: https://www.osc.ny.gov/files/about/pdf/oil-spill-annual-report-2025.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-star:
+  label: Types of STAR
+  publisher: New York Department of Taxation and Finance
+  vintage: 2026-27 school year
+  url: https://www.tax.ny.gov/pit/property/star/types.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-r2-ny-historic-instructions:
+  label: Instructions for Form IT-237 Claim for Historic Homeownership
+    Rehabilitation Credit
+  publisher: New York Department of Taxation and Finance
+  vintage: 2025 IT237 instructions, updated2025-12-12
+  url: https://www.tax.ny.gov/forms/current-forms/it/it237i.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-sales-2026:
+  label: January 1, 2026 population-weighted sales rates
+  publisher: Tax Foundation
+  vintage: 2026-01-01
+  url: https://taxfoundation.org/data/all/state/sales-tax-rates/
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-return:
+  label: 2025 Resident Personal Income Tax Return - Arizona Form 140 Instructions
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140i.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-law:
+  label: Chapter 0140 - 572R - H Ver of HB4168
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/legtext/57leg/2R/laws/0140.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-local:
+  label: 43-201 - Preemption by state of income taxation
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/00201.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-rate:
+  label: Withholding Calculations
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/individuals/withholding-calculations
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-fuel:
+  label: 28-5606 - Imposition of motor fuel taxes
+  publisher: Arizona Legislature
+  url: https://azleg.gov/ars/28/05606.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-ust:
+  label: 49-1031 - Imposition of tax
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/49/01031.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-standard:
+  label: 43-1041 - Optional standard deduction
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01041.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-family:
+  label: 43-1073 - Family income tax credit
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01073.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-excise-credit:
+  label: 43-1072.01 - Credit for increased excise taxes paid
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01072-01.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-payroll:
+  label: 23-735 - Requiring or accepting payments from wages to finance employer's contribution; waiver of
+    rights of employee; violation; classification
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/23/00735.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-sales:
+  label: Understanding Use Tax
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/individuals/income-tax-filing-assistance/understanding-use-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-irs-2026-deductions:
+  label: "26 CFR 601.602:  Tax forms and instructions."
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-dol-tdi:
+  label: 8-1
+  publisher: US Department of Labor
+  url: https://oui.doleta.gov/unemploy/pdf/uilawcompar/2023/disability.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-az:
+  label: ACS 2025 one-year Arizona housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-ui:
+  label: Program overview
+  publisher: Idaho Department of Labor
+  url: https://www.labor.idaho.gov/unemployment-benefits/program-overview/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-fuel:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch24/sect63-2402/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-standard:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3022/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-rate:
+  label: A n n u a l P a y r o l l P e r i o d
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/wp-content/uploads/pubs/EPB00744/EPB00744_07-23-2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-child-sunset:
+  label: Withholding tables updated for 2026
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/pressrelease/withholding-tables-updated-for-2026/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-sales:
+  label: "Sales and Use Taxes: Basics Guide"
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/taxes/sales-use/online-guide/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-return:
+  label: Great people Helping you Serving Idaho
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-food:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3024A/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-tax-law:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3024/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-bls-cpi:
+  label: BLS 2025 annual average CPI-U
+  publisher: Bureau of Labor Statistics
+  url: https://www.bls.gov/news.release/archives/cesan_10292026.htm
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-building-law:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3082/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-local-powers:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title50/T50CH3/SECT50-301/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-id:
+  label: ACS 2025 one-year Idaho housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nv-income:
+  label: Income Tax in Nevada
+  publisher: Nevada Department of Taxation
+  url: https://tax.nv.gov/about-nevada-department-of-taxation/income-tax-in-nevada/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nv-fuel:
+  label: Fuel Dealers & Licensees
+  publisher: Nevada Department of Motor Vehicles
+  url: https://dmv.nv.gov/fuel.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nv-ui:
+  label: Nevada DETR employer UI financing 2026
+  publisher: Nevada DETR
+  url: https://detr.nv.gov/Page/UI_Information_for_Employers
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nv-constitution:
+  label: THE CONSTITUTION OF THE STATE OF NEVADA
+  publisher: Nevada Legislature
+  url: https://www.leg.state.nv.us/division/legal/lawlibrary/Const/NvConst.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nv-sales-components:
+  label: ANNUAL REPORT
+  publisher: Nevada Department of Taxation
+  url: https://tax.nv.gov/wp-content/uploads/2026/01/FY25_AnnualReport_FINAL.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-nv:
+  label: ACS 2025 one-year Nevada housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-2026-instructions:
+  label: 2026 Utah TC-40 Instructions draft
+  publisher: Utah State Tax Commission
+  url: https://files.tax.utah.gov/tax/forms/drafts/tc-40inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-w-ut-rate-law:
+  label: Enrolled Copy S.B. 60
+  publisher: Utah Legislature
+  url: https://le.utah.gov/~2026/bills/sbillenr/SB0060.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-child-law:
+  label: Enrolled Copy H.B. 290
+  publisher: Utah Legislature
+  url: https://le.utah.gov/~2026/bills/hbillenr/HB0290.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-fuel:
+  label: Tax Commission
+  publisher: Utah State Tax Commission
+  url: https://tax.utah.gov/tax-bulletins/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-sales:
+  label: Tax Commission
+  publisher: Utah State Tax Commission
+  url: https://tax.utah.gov/sales/rates
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-taxpayer-review:
+  label: 2026 Tax Credit Review
+  publisher: Utah Legislature
+  url: https://le.utah.gov/interim/2026/pdf/00003360.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-property:
+  label: Tax Commission
+  publisher: Utah State Tax Commission
+  url: https://tax.utah.gov/forms-pubs/pub-36/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-ui:
+  label: UTAH DEPARTMENT OF WORKFORCE SERVICES
+  publisher: Utah Department of Workforce Services
+  url: https://jobs.utah.gov/ui/employer/public/UINoticePosterEnglish.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-ut:
+  label: ACS 2025 one-year Utah housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-itemized-law:
+  label: 43-1042 - Itemized deductions
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01042.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-health-deduction:
+  label: Great people Helping you Serving Idaho
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-school-choice:
+  label: About the Program
+  publisher: Idaho State Tax Commission
+  url: https://myschoolchoice.idaho.gov/about-the-program/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-charitable-credits:
+  label: Credits for Contributions to QCOs and QFCOs
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/tax-credits/credits-contributions-qcos-and-qfcos
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-credits-law:
+  label: Utah Code
+  publisher: Utah Legislature
+  url: https://le.utah.gov/xcode/Title59/Chapter10/C59-10_1800010118000101.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-care-credits:
+  label: Great people Helping you Serving Idaho
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-subtractions-law:
+  label: 43-1022 - Subtractions from Arizona gross income
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01022.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-public-school-credit:
+  label: 43-1089.01 - Tax credit; public school fees and contributions; definitions
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01089-01.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-school-credits:
+  label: Credits for Contributions to Certified School Tuition Organizations
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/tax-credits/credits-contributions-certified-school-tuition-organizations
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-taxpayer-law:
+  label: Utah Code
+  publisher: Utah Legislature
+  url: https://le.utah.gov/xcode/Title59/Chapter10/C59-10_1800010118000101.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-blind-law:
+  label: 43-1023 - Exemptions for blind persons and persons sixty-five years of age or older
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01023.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-education-law:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3029A/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-youth-law:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3029C/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-care-law:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3022D/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-credit-carryforwards:
+  label: "2025 Individual Income Tax Credits Booklet, Form 301 pages 6–7"
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/sites/default/files/document/FORMS_CREDIT_2025_IndividualCreditsBooklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p414-id-who-must-file:
+  label: Idaho 2025 individual income tax instructions, Who Must File
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p4-w-mt-rate:
+  label: "HB337: 2026–2027 Montana Individual Income Tax Changes"
+  publisher: Montana Department of Revenue
+  url: https://revenue.mt.gov/news/recent-news/HB-337
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-guide:
+  label: 2026 Montana Publication 1 - A Guide to Montana Tax Withholding and Estimated Payments with Worksheets
+    ESW, ESA, and ESW-TMSI
+  publisher: Montana Department of Revenue
+  url: https://revenuefiles.mt.gov/files/Forms/Publication-1/Publication-1-2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-2025:
+  label: 2025 Montana Form 2 Individual Income Tax Instructions
+  publisher: Montana Department of Revenue
+  url: https://revenue.mt.gov/files/forms/Montana-Individual-Income-Tax-Return-Form-2-Instructions/2025_Montana_Individual_Income_Tax_Return_Form_2_Instructions.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-elder-credit:
+  label: Montana Elderly Homeowner/Renter Credit
+  publisher: Montana Department of Revenue
+  url: https://revenue.mt.gov/property/property-tax-help/montana-elderly-homeowner-renter-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-ui:
+  label: Employer Handbook
+  publisher: Montana Department of Labor and Industry
+  url: https://uid.dli.mt.gov/_docs/contributions-bureau/employer-handbook.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-fuel:
+  label: Motor Fuel Tax Rates
+  publisher: Montana Department of Transportation
+  url: https://www.mdt.mt.gov/business/fueltax/rates.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-population-irs:
+  label: population-irs
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-local:
+  label: It’s Easy to File and Pay
+  publisher: Montana Department of Revenue
+  url: https://revenue.mt.gov/files/forms/Montana-Individual-Income-Tax-Return-Form-2-Instructions/2022_Montana_Individual_Income_Tax_Return_Form_2_Instructions.pdf
+  vintage: "2022"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-sales:
+  label: Sales Tax Guidance for Montana Business and Residents
+  publisher: Montana Department of Revenue
+  url: https://revenue.mt.gov/taxes/general-sales-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-2ec:
+  label: 2025 Montana Individual Income Tax Return - Schedule 2EC
+  publisher: Montana Department of Revenue
+  url: https://revenue.mt.gov/files/Forms/Montana-Individual-Income-Tax-Return-Form-2/Form_2_2025_Schedule_2EC.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-ptap-2026:
+  label: Montana PTAP tax year 2026 retained publisher edition
+  publisher: Montana Department of Revenue
+  url: https://revenue.mt.gov/files/Forms/Property_Tax_Assistance_Program_PTAP_Application_Form_PTAP.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-mt:
+  label: ACS 2025 one-year Montana housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-ptap-cap:
+  label: Retained 2026 Montana PTAP value cap
+  publisher: Montana Department of Revenue
+  url: https://revenue.mt.gov/files/Forms/Property_Tax_Assistance_Program_PTAP_Application_Form_PTAP.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-income:
+  label: 0-2025 ACFR State of Wyoming
+  publisher: Wyoming State Auditor
+  url: https://sao.wyo.gov/wp-content/uploads/2026/01/2025-ACFR-12.22.25.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-refund:
+  label: Wyo DOR - Admin FAQs
+  publisher: Wyoming Department of Revenue
+  url: https://revenue.wyo.gov/admin-faqs
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-refund-form:
+  label: WYOMING PROPERTY TAX REFUND PROGRAM
+  publisher: Wyoming Department of Revenue
+  url: https://drive.google.com/uc?export=download&id=1IxtADyKNUYWOPmFh7rh_dtQBkeMScgYm
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-sales-law:
+  label: SESSION
+  publisher: Wyoming Legislature
+  url: https://wyoleg.gov/2026/SessionLaws.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-fuel:
+  label: Tax Rates
+  publisher: Wyoming Department of Transportation
+  url: https://dot.state.wy.us/home/business_with_wydot/fuel_tax/tax_rates.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-median-income:
+  label: p4-w-wy-median-income
+  publisher: Wyoming Department of Revenue
+  url: https://docs.google.com/spreadsheets/d/1FCL_b_L-b1GpCWam-MYbv9UivzfH_SG6/export?format=csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-median-tax:
+  label: p4-w-wy-median-tax
+  publisher: Wyoming Department of Revenue
+  url: https://docs.google.com/spreadsheets/d/1KAC6v387jYnAzeAqCEH70zxL8vpo0DUw/export?format=csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-ui-rates:
+  label: Unemployment Insurance
+  publisher: Wyoming Department of Workforce Services
+  url: https://dws.wyo.gov/dws-division/unemployment-insurance/employers/unemployment-tax-rates/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-wy:
+  label: ACS 2025 one-year Wyoming housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-adoption:
+  label: Montana Code Annotated 2025
+  publisher: Montana Legislature
+  url: https://mca.legmt.gov/bills/mca/title_0150/chapter_0300/part_0230/section_0210/0150-0300-0230-0210.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p6cw-mt-etr-2026:
+  label: Montana ARM 42.19.206 effective tax rates and PTAP rounding
+  publisher: Montana Department of Revenue
+  url: https://revenuefiles.mt.gov/files/Posts/rules-hearings/MAR%20Notice%20No.%202025-430.2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p6cw-mt-homestead-2026:
+  label: Montana 2026 homestead taxable-value rates
+  publisher: Montana Department of Revenue
+  url: https://revenue.mt.gov/property/property-tax-changes/homesteads-and-long-term-rentals
+  vintage: "2026"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p4-w-co-sheridan:
+  label: Occupational Privilege Tax
+  publisher: City of Sheridan
+  url: https://ci.sheridan.co.us/288/Occupational-Privilege-Tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-bluebook:
+  label: 2026 Colorado State Ballot Information Booklet
+  publisher: Colorado Legislative Council
+  url: https://content.leg.colorado.gov/sites/default/files/2026-bluebook-english-accessible_1.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-tabor:
+  label: Schedule of TABOR Revenue Fiscal Year 2026
+  publisher: Colorado Office of the State Auditor
+  url: https://content.leg.colorado.gov/sites/default/files/documents/audits/2657p-schedule-of-tabor-revenue-fy26-accessible.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-denver-2026:
+  label: City and County of Denver Mayor’s 2026 Budget
+  publisher: City and County of Denver
+  url: https://denvergov.org/files/assets/public/v/4/finance/documents/budget/2026/final-2026-budget-book.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-places:
+  label: co-places
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_8.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-guide:
+  label: Colorado Department of Revenue co-guide
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/individual-income-tax-guide
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-child:
+  label: Colorado Department of Revenue co-child
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/income-tax-topics-child-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-eitc:
+  label: Colorado Department of Revenue co-eitc
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/income-tax-topics-earned-income-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-family:
+  label: Colorado Department of Revenue co-family
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/income-tax-topics-family-affordability-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-sales:
+  label: Official Colorado publication co-sales
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/sales-tax-guide
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-fuel-rates:
+  label: Official Colorado publication co-fuel-rates
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/fuel-tax-and-fee-rates
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-charity:
+  label: Colorado qualifying charitable contribution subtraction
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/income-tax-topics-charitable-contributions
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-famli-rate:
+  label: Official Colorado publication co-famli-rate
+  publisher: Colorado Department of Labor and Employment
+  url: https://content.govdelivery.com/accounts/CODLE/bulletins/42ffc1a
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-famli-wages:
+  label: Official Colorado publication co-famli-wages
+  publisher: Colorado Department of Labor and Employment
+  url: https://content.govdelivery.com/accounts/CODLE/bulletins/3705eb4
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-famli-share:
+  label: Colorado State University -->
+  publisher: Colorado State University
+  url: https://hr.colostate.edu/csu-famli-sunlife/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-glendale:
+  label: Official Colorado publication co-glendale
+  publisher: City of Glendale
+  url: https://www.glendale.co.us/355/Occupational-Privilege-Tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-greenwood:
+  label: Official Colorado publication co-greenwood
+  publisher: City of Greenwood Village
+  url: https://www.greenwoodvillage.com/1220/Occupational-Privilege-Tax-OPT
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-local-boulder:
+  label: Boulder 2015 occupational privilege tax inventory
+  publisher: City of Boulder
+  url: https://documents.bouldercolorado.gov/WebLink/edoc/129158/2B%20%20Occupational%20Privilege%20Tax%20%28OPT%29%20aka%20Head%20Tax.pdf?dbid=0&repo=LF8PROD2
+  vintage: "2015"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-aurora-repeal:
+  label: Official publisher selection co-aurora-repeal
+  publisher: City of Aurora
+  url: https://www.auroragov.org/cms/One.aspx?pageId=16562746&portalId=16242704
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ssa-wage-base:
+  label: Official publisher selection ssa-wage-base
+  publisher: Social Security Administration
+  url: https://www.ssa.gov/oact/cola/cbb.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-co:
+  label: ACS 2025 one-year Colorado housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-2025:
+  label: CONTACTING THE DEPARTMENT
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-rc:
+  label: INSTRUCTIONS FOR 2025 PIT-RC
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://realfile.tax.newmexico.gov/2025pit-rc-ins.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-rc-form:
+  label: "*250380200*"
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://realfile.tax.newmexico.gov/2025pit-rc.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-child:
+  label: New Mexico Child Tax Credit
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://www.tax.newmexico.gov/new-mexico-child-tax-credit/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-payroll:
+  label: Withholding Tax and Workers Compensation
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://www.tax.newmexico.gov/businesses/withholding-tax-and-workers-compensation/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-tax-package:
+  label: HB0291
+  publisher: New Mexico Legislature
+  url: https://www.nmlegis.gov/Sessions/26%20Regular/final/HB0291.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-local:
+  label: Local Option Taxes
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://www.tax.newmexico.gov/governments/municipal-county-governments/local-option-taxes/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-statutes:
+  label: 03 NMAC 03  PIT [PUB]
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/856ebf4b-3814-49dd-8631-ebe579d6a42b/Personal%20Income%20Tax.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-rebate-law:
+  label: 03 NMAC 03  PIT [PUB]
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/856ebf4b-3814-49dd-8631-ebe579d6a42b/Personal%20Income%20Tax.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-fuel:
+  label: Gasoline Tax
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://www.tax.newmexico.gov/businesses/2020/10/23/gasoline-tax/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-rate-law:
+  label: HB0252TRS
+  publisher: New Mexico Legislature
+  url: https://www.nmlegis.gov/Sessions/24%20Regular/final/HB0252.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-bill-status:
+  label: New Mexico2026 proposed wage-tax changes, official dispositions
+  publisher: New Mexico Legislature
+  url: https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legno=93&legtype=B&year=26
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-bls-cpi-sept:
+  label: BLS September2025 CPI-U all items
+  publisher: Bureau of Labor Statistics
+  url: https://www.bls.gov/news.release/archives/cpi_10242025.htm
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-bls-cpi-base:
+  label: BLS September2022 CPI-U, New Mexico statutory child-credit base
+  publisher: Bureau of Labor Statistics
+  url: https://www.bls.gov/news.release/archives/cpi_10132022.htm
+  vintage: 2021; 2022
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-nm:
+  label: ACS 2025 one-year New Mexico housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-act46:
+  label: Department of Taxation Announcement No. 2024-03
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/news/announce/ann24-03.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-2026:
+  label: Outline of the Hawaii Tax System as of July 1, 2026
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/news/pubs/26outline.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-tdi:
+  label: 2026 Maximum Weekly Wage Base and Maximum Weekly Benefit Amount
+  publisher: Hawaii Department of Labor and Industrial Relations
+  url: https://labor.hawaii.gov/dcd/files/2025/12/2026-Maximum-Weekly-Wage-Base.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-tdi-wages:
+  label: Frequently asked questions about Temporary Disability Insurance
+  publisher: Hawaii Department of Labor and Industrial Relations
+  url: https://labor.hawaii.gov/dcd/frequently-asked-questions/tdi/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-rates:
+  label: Tax Rate Schedules For Taxable Years Beginning After December 31, 2024
+  publisher: Hawaii Department of Taxation
+  url: https://tax.hawaii.gov/forms/d_25table-on/d_25table-on_p13/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-2025:
+  label: Instructions for Form N-11 Rev 2025
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/forms/current/n11ins.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-2025-tables:
+  label: Instructions for Form N-11 Rev 2025
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/forms/current/n11ins.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-food:
+  label: Form N-311, Rev. 2025, Refundable Food/Excise Tax Credit
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/forms/current/n311_i.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-eitc:
+  label: N-356, Rev. 2025, Earned Income Tax Credit
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/forms/current/n356_i.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-fuel:
+  label: Tax Facts 99-1, Hawaii's Fuel Tax
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/legal/taxfacts/tf99-1.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-conform:
+  label: JOSH GREEN, M.D.
+  publisher: Hawaii Legislature
+  url: https://data.capitol.hawaii.gov/sessions/session2026/bills/GM1135_.PDF
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-hi:
+  label: ACS 2025 one-year Hawaii housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-income:
+  label: Income tax
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/taxes-rates/income-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-local-law:
+  label: RCW 1.90.100
+  publisher: Washington Legislature
+  url: https://app.leg.wa.gov/RCW/default.aspx?cite=1.90.100
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-pfml:
+  label: Estimate your Paid Leave payments
+  publisher: Washington Employment Security Department
+  url: https://paidleave.wa.gov/estimate-your-paid-leave-payments/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-cares:
+  label: How the Fund Works
+  publisher: Washington DSHS
+  url: https://wacaresfund.wa.gov/how-it-works
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wftc-law:
+  label: RCW 82.08.0206
+  publisher: Washington Legislature
+  url: https://app.leg.wa.gov/rcw/default.aspx?cite=82.08.0206
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-fuel:
+  label: Motor Vehicle Fuel Tax
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/about/statistics-reports/tax-manuals/tax-reference-manual/motor-vehicle-fuel-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-hazsub:
+  label: Hazardous substance tax
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/taxes-rates/other-taxes/hazardous-substance-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-sales:
+  label: Retail sales tax
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/taxes-rates/retail-sales-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-property:
+  label: Property tax exemptions and deferrals
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/taxes-rates/property-tax/property-tax-exemptions-and-deferrals
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wc-rates:
+  label: Page 1
+  publisher: Washington Labor and Industries
+  url: https://lni.wa.gov/insurance/_docs/2026RatesByClassCodeFund.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wc-share:
+  label: Final Rates
+  publisher: Washington Labor and Industries
+  url: https://lni.wa.gov/insurance/rates-risk-classes/rates-for-workers-compensation/rates-notice
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-property-thresholds:
+  label: Income Thresholds Tax Years 2024-2026
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/sites/default/files/2023-08/Income_ThreshTY24-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-property-law:
+  label: RCW 84.36.381
+  publisher: Washington Legislature
+  url: https://app.leg.wa.gov/RCW/default.aspx?cite=84.36.381
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wftc-cpi:
+  label: p4-w-wa-wftc-cpi
+  publisher: Bureau of Labor Statistics
+  url: https://api.bls.gov/publicAPI/v2/timeseries/data/CWURS49DSA0?startyear=2023&endyear=2025
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-fuel-law:
+  label: RCW 82.38.030
+  publisher: Washington Legislature
+  url: https://app.leg.wa.gov/RCW/default.aspx?cite=82.38.030
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wftc-eta:
+  label: Excise Tax Advisory
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/sites/default/files/2026-07/ETA3240.2026.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-property-2026:
+  label: Changes to property tax relief programs and state school levy
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/forms-publications/publications-subject/special-notices/changes-property-tax-relief-programs-and-state-school-levy
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wftc-rule:
+  label: WAC 458-20-285
+  publisher: Washington Legislature
+  url: https://app.leg.wa.gov/wac/default.aspx?cite=458-20-285
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-property-levy:
+  label: The 2026 Mason County Levy Book is available at
+    https://www.masoncountywa.gov/forms/assessor/2026-levy-book.pdf
+  publisher: Mason County Assessor
+  url: https://cms2.revize.com/revize/masonwa/Documents/Departments/Assessor/Levies/2026-levy-report.pdf?t=202602091407570
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-wa:
+  label: ACS 2025 one-year Washington housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wholesale-price:
+  label: 1 Contents 27 Transportation CPI
+  publisher: King County Economic and Revenue Forecast Council
+  url: https://cdn.kingcounty.gov/-/media/king-county/independent/governance-and-leadership/government-oversight/forecasting/documents/march2026_pdfadopted.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-petroleum-tax:
+  label: Petroleum products tax
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/taxes-rates/other-taxes/petroleum-products-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-phc-dependent:
+  label: Frequently asked questions about Prepaid Health Care
+  publisher: Hawaii Department of Labor and Industrial Relations
+  url: https://labor.hawaii.gov/dcd/frequently-asked-questions/phc/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-local-levies-all:
+  label: 2022 Tit
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/sites/default/files/2025-10/PropTx2025_2.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-schedule-x:
+  label: Schedule X, Rev 2025, Tax Credits for Hawaii Residents
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/forms/current/schx_i.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-care-law:
+  label: Title 39 - Taxation - Colorado Revised Statutes 2026
+  publisher: Colorado General Assembly
+  url: https://olls.info/crs/crs2026-title-39.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-targeted-law:
+  label: Title 39 - Taxation - Colorado Revised Statutes 2026
+  publisher: Colorado General Assembly
+  url: https://olls.info/crs/crs2026-title-39.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-denver-inflation:
+  label: CPI History and Forecast September 2026
+  publisher: Colorado Legislative Council Staff (BLS historical series)
+  url: https://content.leg.colorado.gov/sites/default/files/2026-09/cpi-history-and-forecast-september-2026-accessible.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-king-parks-ballot:
+  label: "2025 Proposition 1: Parks levy beginning in 2026 and senior exemption"
+  publisher: King County Elections
+  url: https://info.kingcounty.gov/kcelections/Vote/contests/ballotmeasures.aspx?cid=101698&groupname=County&lang=en-US
+  vintage: "2025; 2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-king-2026-levies:
+  label: "2026 property tax highlights: King County parks levy"
+  publisher: King County Assessor
+  url: https://cdn.kingcounty.gov/en/dept/assessor/buildings-and-property/property-taxes/property-tax-overview/2026-taxes
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-phc-plan-types:
+  label: "About Prepaid Health Care: 7(b) dependent premium sharing"
+  publisher: Hawaii Department of Labor and Industrial Relations
+  url: https://labor.hawaii.gov/dcd/home/about-phc/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p545-wa-supplemental-pension:
+  label: WAC 296-17-920, Assessment for supplemental pension fund
+  publisher: Washington State Legislature
+  url: https://app.leg.wa.gov/WAC/default.aspx?cite=296-17-920
+  vintage: "2026"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p4-w-ak-ui:
+  label: 2026 Unemployment Insurance Tax Rates
+  publisher: Alaska Department of Labor
+  url: https://labor.alaska.gov/estax/2026-experience-rates.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-ui-wages:
+  label: ES Tax FAQs
+  publisher: Alaska Department of Labor
+  url: https://labor.alaska.gov/estax/faq/WagesDeductions.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-fuel:
+  label: Chapter 43.40. MOTOR FUEL TAX
+  publisher: Alaska Department of Revenue
+  url: https://dor.alaska.gov/docs/taxdivisionlibraries/tax-type-docs/motor-fuel-tax/statutes/as-43.40.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-bls-ce-guide:
+  label: Consumer Expenditure Surveys Public Use Microdata Getting Started Guide
+  publisher: Bureau of Labor Statistics
+  url: https://blsmon1.bls.gov/cex/pumd-getting-started-guide.htm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-ui-handbook:
+  label: Employment Security Tax
+  publisher: Alaska Department of Labor
+  url: https://labor.alaska.gov/estax/documents/taxbook.pdf
+  vintage: "2022"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-income:
+  label: Alaska DCRA official Tax Facts (revised November 4, 2026)
+  publisher: Alaska Department of Commerce
+  url: https://www.commerce.alaska.gov/web/dcra/officeofthestateassessor/alaskataxfacts
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-sales:
+  label: Alaska DCRA official municipal sales tax authority
+  publisher: Alaska Department of Commerce
+  url: https://www.commerce.alaska.gov/web/dcra/LocalGovernmentResourceDesk/TaxationAssessment/SalesTax.aspx
+  vintage: "2013"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-population-2024-national:
+  label: population-2024-national
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-sales-2024-midyear:
+  label: State and Local Sales Tax Rates, Midyear 2024
+  publisher: Tax Foundation
+  url: https://taxfoundation.org/data/all/state/2024-sales-tax-rates-midyear/
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-bls-manifest:
+  label: CE2024 source-selected normalized microdata manifest
+  publisher: Bureau of Labor Statistics
+  url: https://blsmon1.bls.gov/cex/pumd/data/csv/intrvw24.zip
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-source-sales-rates:
+  label: Tax Foundation July2024 combined rates with Census2024 state populations
+  publisher: Tax Foundation
+  url: https://taxfoundation.org/wp-content/uploads/2024/07/LOST_July_2024_Rate_Table.xlsx
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-ak:
+  label: ACS 2025 one-year Alaska housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

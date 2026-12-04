@@ -1,6 +1,8 @@
 import type { StateTaxBase } from "../../../contracts/stages.ts";
 import type { StateFilingStatus } from "../../../contracts/values.ts";
 import { program as federalProgram } from "../../federal/parameters.ts";
+import { newYorkPropertyCredit } from "../credits/ny.ts";
+import { itemizationCredit } from "../credits/shared.ts";
 import {
   amount,
   byStatus,
@@ -121,12 +123,15 @@ function newYork({ input, program, programs, options }: BaseRuleContext): readon
   }
   const charity = Math.round(allowedGifts);
   const tax = Math.round(finiteAmount(options.itemizedIncomeOrSalesTax ?? 0, "itemizedIncomeOrSalesTax"));
+  const ownerCredit =
+    input.quantities.tenure === "owner" &&
+    itemizationCredit(input.data.housingCredits, "ny-real-property-credit", input.filingUnit.filingStatus);
+  const property = excess(
+    Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "annualOwnerTax")),
+    ownerCredit ? newYorkPropertyCredit(input, ownerCredit.params).amount : 0,
+  );
   const total =
-    medical +
-    charity +
-    tax +
-    Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "annualOwnerTax")) +
-    Math.round(amount(input.quantities.annualMortgageInterest, "mortgage"));
+    medical + charity + tax + property + Math.round(amount(input.quantities.annualMortgageInterest, "mortgage"));
   const line40 = limitedItemized(
     total,
     medical,
@@ -192,6 +197,7 @@ function newYork({ input, program, programs, options }: BaseRuleContext): readon
       {
         medicalDeduction: medical,
         charityDeduction: charity,
+        realEstateTaxDeduction: property,
         itemizedBeforeLimitation: total,
         itemizedLine40Reduction: line40.reduction,
         itemizedLine40: line40.deduction,

@@ -1,0 +1,11 @@
+Title: p4-w-wa-wftc-cpi
+URL: https://api.bls.gov/publicAPI/v2/timeseries/data/CWURS49DSA0?startyear=2023&endyear=2025
+Fetched: 2026-12-02
+SHA-256 of the original: 067e5a518e6420bdc50dac6a2631134de4a59dfc3e2fa78c203724644a935065
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+{"status":"REQUEST_SUCCEEDED","responseTime":15,"message":[],"Results":{
+"series":
+[{"seriesID":"CWURS49DSA0","data":[{"year":"2025","period":"M12","periodName":"December","value":"359.292","footnotes":[{}]},{"year":"2025","period":"M10","periodName":"October","value":"-","footnotes":[{"code":"X","text":"Data unavailable due to the 2025 lapse in appropriations"}]},{"year":"2025","period":"M08","periodName":"August","value":"360.227","footnotes":[{}]},{"year":"2025","period":"M06","periodName":"June","value":"357.780","footnotes":[{}]},{"year":"2025","period":"M04","periodName":"April","value":"352.704","footnotes":[{}]},{"year":"2025","period":"M02","periodName":"February","value":"351.165","footnotes":[{}]},{"year":"2024","period":"M12","periodName":"December","value":"348.575","footnotes":[{}]},{"year":"2024","period":"M10","periodName":"October","value":"349.417","footnotes":[{}]},{"year":"2024","period":"M08","periodName":"August","value":"349.156","footnotes":[{}]},{"year":"2024","period":"M06","periodName":"June","value":"348.323","footnotes":[{}]},{"year":"2024","period":"M04","periodName":"April","value":"347.039","footnotes":[{}]},{"year":"2024","period":"M02","periodName":"February","value":"342.387","footnotes":[{}]},{"year":"2023","period":"M12","periodName":"December","value":"338.852","footnotes":[{}]},{"year":"2023","period":"M10","periodName":"October","value":"340.263","footnotes":[{}]},{"year":"2023","period":"M08","periodName":"August","value":"339.034","footnotes":[{}]},{"year":"2023","period":"M06","periodName":"June","value":"336.135","footnotes":[{}]},{"year":"2023","period":"M04","periodName":"April","value":"332.082","footnotes":[{}]},{"year":"2023","period":"M02","periodName":"February","value":"328.615","footnotes":[{}]}]}]
+}}

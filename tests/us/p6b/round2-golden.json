@@ -29,22 +29,9 @@
       "election": "itemized"
     },
     {
-      "id": "ar-first-published-band-94800.99",
-      "jurisdiction": "US-AR",
-      "taxableIncome": 94800.99,
-      "expected": {
-        "scheduleTax": 3426,
-        "recapture": -290,
-        "surcharges": 0,
-        "taxBeforeCredits": 3136
-      },
-      "calculation": "2026 AR1000ES page3:94701.00–94800.99 fixed3136; retained bracket adjustment290",
-      "election": "itemized"
-    },
-    {
       "id": "ar-last-published-band",
       "jurisdiction": "US-AR",
-      "taxableIncome": 97600.99,
+      "taxableIncome": 97600,
       "expected": {
         "scheduleTax": 3529,
         "recapture": -10,

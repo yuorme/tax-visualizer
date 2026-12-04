@@ -21,6 +21,9 @@ export const californiaCredits: CreditRegistry = {
     scope: "state-unit",
     calculate: ({ input }, { params }) => {
       const personal = byStatus(params, "personal", input.base.filingStatus);
+      const dependents = input.filingUnit.dependents.filter(
+        d => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible,
+      ).length;
       const reduction =
         Math.ceil(
           Math.max(
@@ -32,7 +35,7 @@ export const californiaCredits: CreditRegistry = {
       return {
         amount:
           Math.max(0, personal - reduction * input.base.adultIds.length) +
-          input.filingUnit.dependents.length * Math.max(0, number(params, "per-dependent", "USD/year") - reduction),
+          dependents * Math.max(0, number(params, "per-dependent", "USD/year") - reduction),
         liabilityLimit: regularLiability(input),
       };
     },

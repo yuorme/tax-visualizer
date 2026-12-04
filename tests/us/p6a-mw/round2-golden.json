@@ -219,26 +219,7 @@
     "preliminary": true
   },
   {
-    "id": "oh-separate-medical-lines-5000.49-32500.49",
-    "jurisdiction": "US-OH",
-    "wages": [500000],
-    "expected": [
-      {
-        "adjustedGrossIncome": 500000,
-        "additions": 0,
-        "subtractions": 0,
-        "deduction": 0,
-        "exemptions": 0,
-        "federalTaxSubtraction": 0,
-        "taxableIncome": 500000
-      }
-    ],
-    "premiums": [5000.49],
-    "medical": 32500.49,
-    "afterTax": true
-  },
-  {
-    "id": "oh-separate-medical-lines-5000.5-32500.49",
+    "id": "oh-premium-and-expenses-cross-tier",
     "jurisdiction": "US-OH",
     "wages": [500000],
     "expected": [
@@ -252,27 +233,8 @@
         "taxableIncome": 498099
       }
     ],
-    "premiums": [5000.5],
-    "medical": 32500.49,
-    "afterTax": true
-  },
-  {
-    "id": "oh-separate-medical-lines-5000.49-32500.5",
-    "jurisdiction": "US-OH",
-    "wages": [500000],
-    "expected": [
-      {
-        "adjustedGrossIncome": 499999,
-        "additions": 0,
-        "subtractions": 1,
-        "deduction": 0,
-        "exemptions": 1900,
-        "federalTaxSubtraction": 0,
-        "taxableIncome": 498099
-      }
-    ],
-    "premiums": [5000.49],
-    "medical": 32500.5,
+    "premiums": [5001],
+    "medical": 32500,
     "afterTax": true
   },
   {

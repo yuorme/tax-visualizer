@@ -34,16 +34,6 @@
       "net": 101
     },
     {
-      "id": "nj-age-only-below-first-eic-row",
-      "jurisdiction": "US-NJ",
-      "programs": ["nj-earned-income"],
-      "income": 0.75,
-      "adultAge": 18,
-      "tax": 0,
-      "expected": { "nj-earned-income": 0 },
-      "net": 0
-    },
-    {
       "id": "nj-age-only-first-eligible-dollar",
       "jurisdiction": "US-NJ",
       "programs": ["nj-earned-income"],
@@ -54,20 +44,10 @@
       "net": -266
     },
     {
-      "id": "nj-age-only-within-final-eic-row",
-      "jurisdiction": "US-NJ",
-      "programs": ["nj-earned-income"],
-      "income": 19539.75,
-      "adultAge": 18,
-      "tax": 0,
-      "expected": { "nj-earned-income": 266 },
-      "net": -266
-    },
-    {
       "id": "me-age-extension-below-first-eic-row",
       "jurisdiction": "US-ME",
       "programs": ["me-earned-income"],
-      "income": 0.75,
+      "income": 0,
       "adultAge": 18,
       "tax": 0,
       "expected": { "me-earned-income": 0 },
@@ -77,18 +57,8 @@
       "id": "me-itin-extension-within-first-eic-row",
       "jurisdiction": "US-ME",
       "programs": ["me-earned-income"],
-      "income": 49.75,
+      "income": 49,
       "eligibleSsn": false,
-      "tax": 0,
-      "expected": { "me-earned-income": 1 },
-      "net": -1
-    },
-    {
-      "id": "me-age-extension-within-final-eic-row",
-      "jurisdiction": "US-ME",
-      "programs": ["me-earned-income"],
-      "income": 19539.75,
-      "adultAge": 18,
       "tax": 0,
       "expected": { "me-earned-income": 1 },
       "net": -1

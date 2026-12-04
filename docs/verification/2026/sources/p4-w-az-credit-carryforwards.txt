@@ -1,0 +1,167 @@
+Title: Arizona Booklet:  Individual Income Tax Credits
+URL: https://azdor.gov/sites/default/files/document/FORMS_CREDIT_2025_IndividualCreditsBooklet.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: e3bf0a15a2e323b2d4bf0dae16ae6e4225374d87cba98fbabe8a8e1fa25b7633
+Publication date modified: 2025-11-05
+PDF pages: 6-7 of 74
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 74 ---
+
+Arizona Form 301
+4
+Line 37 – Agricultural Water Conservation System
+Credit
+The amount you entered on line 37 cannot exceed the amount
+from Form 301, line 4, column (c). You may carry the unused
+portion of this tax credit forward for five succeeding taxable
+years. See Form 312 for details. Enter the amount used.
+Line 38 – Pollution Control Credit
+The amount you enter on line 38 cannot exceed the amount
+from Form 301, line 5, column (c). You may carry the unused
+portion of this tax credit forward for five succeeding taxable
+years. See Form 315 for details. Enter the amount used.
+Line 39 – Credit for Contributions to Qualifying
+Charitable Organizations
+The amount you enter on line 39 cannot exceed the amount
+from Form 301, line 6, column (c). You may carry the unused
+portion of this tax credit forward for five succeeding taxable
+years. See Form 321 for details. Enter the amount used.
+Line 40 – Credit for Contributions Made or Fees Paid
+to Public Schools
+The amount you enter on line 40 cannot exceed the amount
+from Form 301, line 7, column (c). You may carry the unused
+portion of this tax credit forward for five succeeding taxable
+years. See Form 322 for details. Enter the amount used.
+Line 41 – Credit for Contributions to Private School
+Tuition Organizations
+The amount you enter on line 41 cannot exceed the amount
+from Form 301, line 8, column (c). You may carry the unused
+portion of this tax credit forward for five succeeding taxable
+years. See Form 323 for details. Enter the amount used.
+Line 42 – Agricultural Pollution Control Equipment
+Credit
+The amount you enter on line 42 cannot exceed the amount
+from Form 301, line 9, column (c). You may carry the unused
+portion of this tax credit forward for five succeeding taxable
+years. See Form 325 for details. Enter the amount used.
+Line 43 – Credit for Donation of School Site
+The amount you enter on line 43 cannot exceed the amount
+from Form 301, line 10, column (c). You may carry the unused
+portion of this tax credit forward for five succeeding taxable
+years. See Form 331 for details. Enter the amount used.
+Line 44 – Credit for Employing National Guard Members
+The amount you enter on line 44 cannot exceed the amount
+from Form 301, line 11, column (c). You may carry the unused
+portion of this tax credit forward for five succeeding taxable
+years. See Form 333 for details. Enter the amount used.
+Line 45 – Credit for Business Contributions by an S
+Corporation to School Tuition Organizations -
+Individual
+The amount you enter on line 45 cannot exceed the amount
+from Form 301, line 12, column (c). You may carry the unused
+portion of this tax credit forward for five succeeding taxable
+years. See Form 335-I for details. Enter the amount used.
+Line 46 – Credit for Investment in Qualified Small
+Businesses
+The amount you enter on line 46 cannot exceed the amount
+from Form 301, line 13 column (c). You may carry the unused
+portion of this tax credit forward for three succeeding taxable
+years. See Form 338 for details. Enter the amount used.
+Line 47 – Credit for Donations to the Military Family
+Relief Fund
+There is no carryover for this credit. You must use this credit
+on the tax return filed for the taxable year in which you made
+your donation.
+The amount of the credit that you may use is limited to the
+amount of your tax liability. See Form 340 for details. Enter
+the smaller of the amount entered on Form 301, Part 1, line 14
+or on Form 301, Part 2, line 31.
+Line 48 – Credit for Business Contributions by an S
+Corporation to School Tuition Organizations for
+Displaced Students or Students with Disabilities -
+Individual
+The amount you enter on line 48 cannot exceed the amount
+from Form 301, line 15, column (c). You may carry the unused
+portion of this tax credit forward for five succeeding taxable
+years. See Form 341-I for details. Enter the amount used.
+Line 49 – Renewable Energy Production Tax Credit
+The amount you enter on line 49 cannot exceed the amount
+from Form 301, line 16, column (c). You may carry the unused
+portion of this tax credit forward for five succeeding taxable
+years. See Form 343 for details. Enter the amount used.
+Line 50 – Credit for New Employment
+The amount you enter on line 50 cannot exceed the amount
+from Form 301, line 17, column (c). You may carry the unused
+portion of this tax credit forward for five succeeding taxable
+years. See Form 345 for details. Enter the amount used.6
+
+--- PDF page 7 of 74 ---
+
+Arizona Form 301
+5
+Line 51 – Additional Credit for Increased Research
+Activities for Basic Research Payments
+The amount you enter on line 51 cannot exceed the amount
+from Form 301, line 18, column (c). You may carry the unused
+portion of this tax credit forward for five succeeding taxable
+years. See Form 346 for details. Enter the amount used.
+Line 52 – Credit for Contributions to Certified School
+Tuition Organizations (for contributions that exceed
+the allowable credit on Arizona Form 323)
+The amount you enter on line 52 cannot exceed the amount
+from Form 301, line 19, column (c). You may carry the unused
+portion of this tax credit forward for five succeeding taxable
+years. See Form 348 for details. Enter the amount used.
+Line 53 – Credit for Contributions to Qualifying Foster
+Care Charitable Organizations
+The amount you enter on line 53 cannot exceed the amount
+from Form 301, line 20, column (c). You may carry the unused
+portion of this tax credit forward for five succeeding taxable
+years. See Form 352 for details. Enter the amount used.
+Line 54 – Healthy Forest Production Credit
+The amount you enter on line 54 cannot exceed the amount
+from Form 301, line 21, column (c). You may carry the unused
+portion of this tax credit forward for five succeeding taxable
+years. See Form 353 for details. Enter the amount used.
+Line 55 – Affordable Housing Tax Credit
+The amount you enter on line 55 cannot exceed the amount
+from Form 301, line 22, column (c). You may carry the unused
+portion of this tax credit forward for five succeeding taxable
+years. See Form 354 for details. Enter the amount used.
+Line 56 – Credit for Entity-Level Income Tax
+The amount you enter on line 56 cannot exceed the amount
+from Form 301, line 23, column (c). You may carry the unused
+portion of this tax credit forward for five succeeding taxable
+years. See Form 355 for details. Enter the amount used.
+Line 57 – Reserved
+Do not enter any amount on line 57.
+Line 58 – Tax Credits Used
+Add lines 34 through 56 and enter the total here.
+Line 59 – Tax Credit Used from Form 301-SBI
+If you are filing Form 301-SBI, to claim credits on Form 140-SBI,
+Form 140NR-SBI, Form 140PY-SBI or Form 140X-SBI, you may
+transfer credits not used on Form 301-SBI to Form 301 to use on
+your individual income tax return (Forms 140, 140NR, 140PY or
+Form 140X). Enter the amount from Form 301-SBI, line 63. For
+more information, see Form 301-SBI,
+page 3.
+Line 60 – Total Tax Credits Used
+Add lines 58 and 59.
+This amount cannot exceed the amount entered on
+Form 301, line 33.
+Enter the amount from this line on your income tax form.
+If you file Form: Enter the amount on line:
+140 51
+140PY 61
+140NR 60
+140X 41
+Credit Carryover Worksheet
+To figure how much of a credit carryover that you will have for
+next year, complete the carryover worksheet on the next page.
+Keep the worksheet with your records and use the information
+to complete your 2026 return that you will file in2027. If you
+have more than four credit types available, use your own
+worksheet. Make sure the additional worksheet has the same
+information as this worksheet.7

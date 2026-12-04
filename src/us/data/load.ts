@@ -2,8 +2,17 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
-import type { Jurisdiction } from "../contracts/values.ts";
-import { jurisdictionDataSchema, localSupplementSchema, type UsYearData, yearDataSchema } from "./schema.ts";
+import { z } from "zod";
+import { identifierSchema, type Jurisdiction } from "../contracts/values.ts";
+import {
+  type JurisdictionData,
+  jurisdictionDataSchema,
+  localSupplementSchema,
+  type ProgramSet,
+  parameterSchema,
+  type UsYearData,
+  yearDataSchema,
+} from "./schema.ts";
 
 export const DATA_DIR = path.resolve(import.meta.dirname, "../../../data/us");
 export const regions = {
@@ -63,6 +72,31 @@ export function loadYear(year: number, root = DATA_DIR): UsYearData {
       if (!(codes as Jurisdiction[]).includes(column.jurisdiction))
         throw new Error(`${file}: jurisdiction is in the wrong region`);
       jurisdictions.push(column);
+    }
+  }
+  // Parameters collected after the regional file was hash-pinned can only fill absent keys.
+  const supplements: Record<string, (column: JurisdictionData) => ProgramSet[]> = {
+    credit: column => [column.incomeTax.credits, column.housingCredits],
+    schedule: column => [column.incomeTax.schedule],
+    payroll: column => [column.employeePayroll],
+  };
+  for (const [kind, sets] of Object.entries(supplements)) {
+    const folder = path.join(directory, `${kind}-parameters`);
+    if (!fs.existsSync(folder)) continue;
+    for (const name of fs.readdirSync(folder).filter(name => name.endsWith(".yaml"))) {
+      const file = path.join(folder, name);
+      const column = jurisdictions.find(j => name === `${j.jurisdiction.slice(3)}.yaml`);
+      if (!column) throw new Error(`${file}: no matching regional jurisdiction`);
+      const programs = sets(column).flatMap(set => (set.status === "available" ? set.programs : []));
+      const additions = z.record(identifierSchema, z.record(identifierSchema, parameterSchema)).parse(read(file));
+      for (const [id, params] of Object.entries(additions)) {
+        const targets = programs.filter(p => p.id === id);
+        if (targets.length !== 1) throw new Error(`${file}: expected one ${kind} program with ID ${id}`);
+        for (const [key, value] of Object.entries(params)) {
+          if (Object.hasOwn(targets[0].params, key)) throw new Error(`${file}: duplicate parameter ${id}.${key}`);
+          targets[0].params[key] = value;
+        }
+      }
     }
   }
   // Specialist collectors own these files; the regional file leaves localIncome explicitly missing.

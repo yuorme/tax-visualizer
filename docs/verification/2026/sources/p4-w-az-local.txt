@@ -1,0 +1,10 @@
+Title: 43-201 - Preemption by state of income taxation
+URL: https://www.azleg.gov/ars/43/00201.htm
+Fetched: 2026-12-02
+SHA-256 of the original: 2c15c51fe1d7fca5f2e6ac8a41327344791b2b66bb2030030fb94bde62f599e2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+43-201. Preemption by state of income taxation
+
+The area of income taxation is preempted by the state, and a county, city, town or other political subdivision of this state shall not levy an income tax, so long as the urban revenue sharing fund is maintained as provided in section 43-206.

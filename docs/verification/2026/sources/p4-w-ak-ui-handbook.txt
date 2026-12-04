@@ -1,0 +1,153 @@
+Title: Employment Security Tax
+URL: https://labor.alaska.gov/estax/documents/taxbook.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: fd6144257791d47f312fda41c5a20279f3d73472e1ca489887f79d48a78d5161
+Publication date modified: 2025-05-05
+PDF pages: 18-21 of 39
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 18 of 39 ---
+
+Unemployment Insurance Tax 17
+31, 2021, which would result in an overpayment for the quarter. The payment applied to
+that quarter was received on January 30, 2022. The employer will have two years, or
+until January 30, 2024, to correct the taxable wages reported for that quarter.
+Credit notices are normally mailed out once a month. If the credit amount appears
+to be in error or an employer is unsure of the correct credit balance, a call for
+clarification should be made before deducting the credit from the contributions
+due for the next quarter.
+Common reporting problems and their solutions
+ Reporting excluded (non-reportable) wages on the wage schedule
+Some examples of individuals whose wages are excluded by statute include
+executive officers of a corporation, self-employed individuals, or children under
+18 employed by a parent. For a partial list of exclusions, see “Excluded
+Employment” in this handbook. Excluded wages are frequently listed incorrectly
+on the wage schedule, included in reportable wages, and removed as nontaxable
+wages.
+Solution: Excluded wage payments should NOT be entered on the wage
+schedule or in reportable wages.
+ Reporting minus or negative amounts on wage schedules
+The UI Tax computer system cannot recognize a negative amount.
+Solution: Only wages paid during the quarter should be reported. Corrections to
+wages reported for a prior quarter must be submitted separately on a Correction
+of Wage Item(s) form.
+www.labor.alaska.gov/estax/forms/toc_forms.htm
+Adjustment information may also be submitted in letter form. The letter should
+include:
+• the year and quarter in which the reporting error was made
+• each employee’s social security number and name
+• wages originally reported
+• the correct amount of reportable wages for the quarter
+• employer name and account number
+• occupational title and geographical codes
+To expedite corrections to their accounts, submit corrections separately from their
+quarterly reports.
+
+--- PDF page 19 of 39 ---
+
+Unemployment Insurance Tax 18
+ Listing wages in wrong quarters
+Some employers have pay periods that include wages earned in different
+quarters. When they try to prorate wages to fit into each quarter, they are
+creating unnecessary work, and they are not complying with the law.
+Solution: Wages must be reported in the quarter they are paid, not earned.
+ Not taking credit for the taxable wages paid by a predecessor
+An employer who acquires a business during a year and is a successor may be
+able to save money by considering the wages paid by the seller when computing
+taxable wages for the remainder of the year.
+Solution: When an employer acquires a business, he or she should be sure to
+receive a record of the individual employee wages paid by the seller for the year
+of their acquisition.
+Retirement Plans, Section 125 Cafeteria Plans, and other
+Fringe Benefits
+The following sections address retirement plans, Section 125 Cafeteria Plans, and other
+fringe benefits and whether or not these items are reportable for UI taxes.
+ If a benefit is reportable it is also potentially taxable, and the amount of the
+benefit must be included in wages reported for UI taxes.
+ If a benefit is not reportable, the amount of the benefit should not be included in
+wages reported for each employee, or in the summary of reportable or taxable
+wage amounts on the Quarterly Contribution Reports.
+Reportable and not-reportable should not be confused with taxable and non-taxable
+wages. Reportable wages are taxed up to the annual taxable wage base. Also, always
+list the total reportable wages for each employee on the wage schedule or wage listing.
+The only place on the Alaska Quarterly Contribution Report where taxable wages are
+listed is as a total in Box 4 for calculation of taxes due.
+Retirement Plans
+Deductions from an employee’s wages to a retirement plan established by the employer
+are not reportable and should not be included in the total reportable or taxable wages.
+Likewise, amounts paid by the employer are not reportable or considered wages.
+Pensions and Retirement Plans
+A pension or retirement plan is a written plan that establishes benefits for employees
+and their beneficiaries.
+Examples of acceptable retirement plans include, but are not limited to:
+
+--- PDF page 20 of 39 ---
+
+Unemployment Insurance Tax 19
+ 401(k) – a cash or deferred arrangement including a stock option plan or a profit-
+sharing plan that permits employees to also contribute
+ 403(b) – a tax sheltered annuity (TSA) for employees of public-school systems
+and religious, charitable, educational, scientific, and literary organizations
+described in IRC Sec 501(c)(3)
+ 457(b) or (f) – Deferred Compensation
+ IRA (Individual Retirement Account) – Plan must be established by the employer.
+If plan is not established by the employer, payments to the IRA by the employee
+and employer are reportable (i.e. SIMPLE IRA versus Roth IRA)
+ PERS (Public Employees’ Retirement System)
+ Roth 401(k), 403(b), or 457(f)
+ This does not include employee or employer payments made to an
+employee’s personal Roth IRA
+ SBS (Supplemental Benefits System – the annuity portion only
+ SEP (Simplified Employee Pension)
+ SIMPLE (Savings Incentive Match Plan for Employees) 401(k) or IRA
+ TRS (Teachers’ Retirement System)
+Section 125 Cafeteria Plans
+A Cafeteria Plan allows a participant to choose from a menu of two or more options
+which may include cash and the following benefits, which the IRS allows to be excluded
+from wages:
+ Group-term life insurance
+ Accident or health insurance
+ Participation in a 401(k) retirement plan
+ Dependent care assistance program
+ Group legal services plan
+ Flexible Spending Arrangement (FSA)
+ Health Savings Account (HSA)
+Alaska law allows only the following Cafeteria Plan options to be excluded from the
+definition of wages for UI tax purposes. Payments for these benefits made by either the
+
+--- PDF page 21 of 39 ---
+
+Unemployment Insurance Tax 20
+employer or employee are excluded from the definition of wages, and they are not
+reportable for UI tax purposes.
+X Group-term life insurance
+X Accident or health insurance
+X Participation in a 401(k) retirement plan
+X Short or long-term disability
+X Flexible Spending Arrangement (FSA)
+X Health Savings Account (HSA)
+The following options in a Cafeteria Plan are considered wages and are reportable for
+UI tax purposes. Reportable wages cannot be reduced by the amount of these Cafeteria
+Plan options.
+ Cash
+ Dependent care assistance
+ Adoption assistance
+ Group legal services
+Fringe Benefits
+With the advent of so-called “cafeteria plans,” employers are asking more questions
+concerning fringe benefits and how to report or not report these various benefits. The
+two sections above on Retirement and Section 125 Cafeteria Plans go over fringe
+benefits in these particular situations. However, some employers have other fringe
+benefits for their employees and/or different methods of handling fringe benefits. It is
+important that an employer know what the Alaska statutes says about “fringe benefits.”
+The law is under AS 23.20.530(b)(1) and basically states that…
+“wages does not include the amount of any payment paid by an employer for
+insurance or annuities or into a fund to provide for the payment to or on behalf of
+an individual or the individual’s dependents under a plan or system established
+by the employer…on account of:
+(A) retirement
+(B) sickness or accident disability
+(C) medical or hospitalization expenses in connection with sickness or
+accident disability, or
+(D) death”

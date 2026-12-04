@@ -1,0 +1,107 @@
+Title: Idaho 2025 individual income tax instructions, Who Must File
+URL: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+Fetched: 2026-12-03
+SHA-256 of the original: 952263e92f7c096b10aba50555cc7c166c78efc3b6ce6e5029d4837404553005
+Publication date modified: 2026-03-05
+PDF pages: 4 of 68
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 68 ---
+
+EIN00046 03-02-2026 Page 2 of 52
+General Information 2025
+What’s New for 2025
+Conformity to Internal Revenue Code (IRC)
+Idaho conforms to the IRC as of January 1, 2026.
+Notable exceptions include bonus depreciation, Idaho
+net operating losses, and Idaho Research Credit.
+Tax Rate Reduction
+Effective January 1, 2025, the individual income tax
+rate is 5.3%.
+Food Tax Credit
+The Food Tax Credit, formerly referenced as the
+Grocery Credit.
+• The Food Tax Credit has been increased to
+$155 per person.
+• If you want to submit copies of receipts for
+sales tax paid for food (up to $250), please
+see the instructions for Form 40 or 43.
+Who Must File
+Your residency status and income determine if you
+need to file an Idaho return. See the Residency and
+Income sections below. However, in general, it’s:
+• Every Idaho resident who must file a federal
+income tax return
+• Every part-year resident with a total of more
+than $2,500 gross income from either or both of
+these:
+ All sources while a resident
+ Idaho sources while a nonresident
+• Every nonresident with more than $2,500 gross
+income from Idaho sources
+To file an Idaho return, first complete your federal
+return. You need the federal return information to
+complete your Idaho return.
+Your Idaho filing status must be the same as
+your federal filing status. For example, if you file a
+joint federal return you also must file a joint Idaho
+return. The tax year and accounting method used on
+your Idaho return must match those used on your
+federal return.
+If a taxpayer dies before filing a current year return,
+the taxpayer’s spouse or personal representative
+must file the return. A personal representative can
+be an executor, administrator, or anyone who’s in
+charge of the deceased taxpayer’s property.
+Residency
+Are you a resident, a part-year resident, or a
+nonresident?
+The following will help you decide:
+• You’re an Idaho resident, even though you live
+outside of Idaho if all of the following are true:
+ You think of Idaho as your permanent home.
+ Idaho is the center of your financial, social,
+and family life.
+ Idaho is the place you intend to return to
+when you’re away.
+• You’re also an Idaho resident if both of these are
+true:
+• You maintain a home in Idaho the entire year.
+ You spend more than 270 days in Idaho
+during the tax year.
+• You’re a part-year resident if you moved into or
+out of Idaho during the tax year. You’re still a
+resident if both of these are true:
+ You temporarily moved outside of Idaho.
+ You moved back to Idaho after a
+temporary absence.
+• You’re a nonresident if your permanent home is
+outside of Idaho all year.
+• You’re also a nonresident if all of these are true:
+ You’re an Idaho resident who lived
+outside of Idaho for at least 445 days in a
+15-month period.
+ After satisfying the 15-month period, you
+spent less than 60 days in Idaho during
+the year.
+ You didn’t have a personal residence in
+Idaho for yourself or your family during any
+part of 2025.
+ You didn’t claim Idaho as your federal
+tax home.
+ You weren’t employed on the staff of a U.S.
+senator or representative.
+ You didn’t hold an elective or appointive
+office of the U.S. government other than
+the armed forces or a career appointment
+in the U.S. Foreign Service.
+Note: The above exception to being an Idaho
+resident doesn’t apply to a qualified service
+member.
+Community property
+Idaho is a community property state. Idaho’s
+community property laws generally treat property
+and income acquired during marriage differently
+than other property. For more information visit
+tax.idaho.gov/commprop.

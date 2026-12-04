@@ -1,0 +1,92 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { deriveAlaskaSpending } from "../../../scripts/us/derive/alaska-spending.ts";
+import { deriveDriving } from "../../../scripts/us/derive/driving.ts";
+import { deriveHousing } from "../../../scripts/us/derive/housing.ts";
+import { deriveIrsSpending } from "../../../scripts/us/derive/irs-spending.ts";
+import { deriveLocalIncome } from "../../../scripts/us/derive/local-income.ts";
+import { readPinned } from "../../../scripts/us/derive/shared.ts";
+import { changeHome, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
+import { loadYear } from "../../../src/us/data/load.ts";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import households from "../p8b/households.json" with { type: "json" };
+
+export const year = loadYear(2026);
+
+interface ExpectedHousehold {
+  elections: { federal: string; state: string };
+  payment: number;
+  federalTaxable: number;
+  stateTaxable: number;
+  score: number;
+  netYearlyTax: number;
+  lines: Record<string, number | null>;
+}
+
+export function moved(id: string, home: UsScenario["home"]) {
+  const saved = households.find(household => household.id === id);
+  assert.ok(saved, id);
+  return changeHome(parseScenario(saved.scenario), home);
+}
+
+export function near(actual: number | null | undefined, expected: number, field: string) {
+  assert.ok(typeof actual === "number" && Math.abs(actual - expected) < 1e-8, `${field}: ${actual} != ${expected}`);
+}
+
+export function registerHouseholdTests(
+  batch: number,
+  home: UsScenario["home"],
+  golden: Record<string, ExpectedHousehold>,
+) {
+  const code = home.slice(3);
+  const column = year.jurisdictions.find(j => j.jurisdiction === home);
+  assert.ok(column, home);
+  for (const [id, expected] of Object.entries(golden)) {
+    test(`West batch ${batch} ${code} production household ${id}`, () => {
+      const { results } = calculateHousehold(moved(id, home), year);
+      const bar = results.find(r => r.jurisdiction === home);
+      assert.ok(bar, home);
+      if (bar.incomeTax.status === "incomplete") assert.fail(JSON.stringify(bar.incomeTax.gaps));
+      assert.deepEqual(bar.selectedElections, { status: "complete", value: expected.elections });
+      const winner = bar.incomeTax.value;
+      near(winner.estimatedStateLocalIncomeTaxPaid.value, expected.payment, "preliminary payment");
+      near(winner.federal.taxableIncome, expected.federalTaxable, "federal taxable income");
+      assert.equal(winner.stateReturn.bases.length, 1);
+      assert.equal(winner.stateReturn.bases[0].taxableIncome, expected.stateTaxable);
+      assert.equal(winner.stateReturn.bases[0].federalTaxSubtraction, 0);
+      near(winner.score, expected.score, "combined income tax");
+
+      const { lines } = expected;
+      assert.deepEqual(bar.tax.lines.map(line => line.id).sort(), Object.keys(lines).sort());
+      for (const line of bar.tax.lines) {
+        const amount = lines[line.id];
+        if (amount === null) assert.equal(line.status, "inapplicable", line.id);
+        else near(line.amount, amount, line.id);
+      }
+      assert.equal(bar.tax.status, "complete");
+      assert.equal(bar.tax.eligibleForRanking, true);
+      near(bar.tax.netYearlyTax, expected.netYearlyTax, "yearly tax");
+      near(bar.tax.knownTaxSubtotal, expected.netYearlyTax, "known subtotal");
+      assert.equal(bar.healthCost.status, "complete");
+      assert.equal(bar.healthCost.value.annualEmployeePremium, households.find(h => h.id === id)?.annualHealthPremium);
+    });
+  }
+
+  test(`West batch ${batch} ${code} publisher packets reproduce production defaults`, () => {
+    const packet = (kind: string) =>
+      readPinned(fileURLToPath(new URL(`../p4-w/inputs/${code}-${kind}.json`, import.meta.url)));
+    const { gasoline: _gasoline, ...driving } = column.driving;
+    assert.deepEqual(deriveHousing(packet("housing")).housing, column.housing);
+    assert.deepEqual(deriveDriving(packet("driving")).driving, driving);
+    const { sales } =
+      column.sales.spending.method === "bls-alaska"
+        ? deriveAlaskaSpending(packet("alaska-spending"))
+        : deriveIrsSpending(packet("irs"));
+    assert.deepEqual(sales.spending, column.sales.spending);
+    // The collector can append caveats to the derived local-income evidence.
+    const values = (value: unknown) =>
+      JSON.parse(JSON.stringify(value, (key, entry) => (key === "evidence" ? undefined : entry)));
+    assert.deepEqual(values(deriveLocalIncome(packet("local-income")).localIncome), values(column.localIncome));
+  });
+}

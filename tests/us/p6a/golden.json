@@ -643,26 +643,6 @@
     ]
   },
   {
-    "id": "dc-schedule-s-fractional-wages-round-up",
-    "jurisdiction": "US-DC",
-    "wages": [10000.49, 20000.49],
-    "options": { "filing": "separate-on-one-return", "deductionAllocation": [10000, 20000] },
-    "expected": [
-      { "adjustedGrossIncome": 10001, "taxableIncome": 1, "returnLines": { "combinedAdjustedGrossIncome": 30001 } },
-      { "adjustedGrossIncome": 20000, "taxableIncome": 0 }
-    ]
-  },
-  {
-    "id": "dc-schedule-s-fractional-wages-round-down",
-    "jurisdiction": "US-DC",
-    "wages": [10000.51, 20000.51],
-    "options": { "filing": "separate-on-one-return", "deductionAllocation": [10000, 20000] },
-    "expected": [
-      { "adjustedGrossIncome": 10000, "taxableIncome": 0, "returnLines": { "combinedAdjustedGrossIncome": 30001 } },
-      { "adjustedGrossIncome": 20001, "taxableIncome": 1 }
-    ]
-  },
-  {
     "id": "ny-standard-after-federal-itemization",
     "jurisdiction": "US-NY",
     "wages": [100000],

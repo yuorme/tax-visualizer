@@ -1,0 +1,481 @@
+Title: Withholding Tax and Workers Compensation
+URL: https://www.tax.newmexico.gov/businesses/withholding-tax-and-workers-compensation/
+Fetched: 2026-12-02
+SHA-256 of the original: 6c62421c6596a927c3099c73a45041fdef407819d9e1bec0e85dd92a934d2cc4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Translation Disclaimer
+NM Taxation & Revenue Department
+MVD New Mexico
+
+[image: Instagram Logo] [image: LinkedIn Logo] [image: X Logo] [image: Youtube Logo] [image: facebook logo] [image: NAME Logo]
+
+- Home
+- Forms & Publications
+- Tax Resources
+- News & Alerts
+- Contact Us
+- About Us
+
+Search
+Close
+
+- Businesses
+
+- Businesses
+- Online Services
+- Online Account Management
+- Who must register a business?
+- NAICS Codes
+- Business Types
+- Close My Business
+- Business Preference Certification
+- Commercial Vehicle Services
+- Commercial Vehicle Services online
+- E-Filing and E-Pay Mandates
+- Forms & Publications
+- How to Make a Payment
+- Independent Contractors vs Employees
+- Information for Non-Profits
+- Request an Extension
+- Unclaimed Property
+
+- Gross Receipts Tax
+
+- Overview
+- Who Must File?
+- Determining Nexus?
+- Gross Receipts Location Code and Tax Rate Map
+- Tax Tables
+- GIS Data Files and Tools
+- Non-Taxable Transaction Certificates (NTTC)
+- Special Events and Vendors
+
+- Other Business Taxes
+
+- Overview
+- Cannabis Excise Tax
+- Compensating Tax
+- Corporate Income & Franchise Tax
+
+- Overview
+- Filing Requirements
+- Determining Nexus
+- Register / Close a Corporation
+
+- Health Care Delivery and Access Assessment
+- Insurance Premium Tax and Self-Insured Group Tax
+- Oil, Natural Gas, and Mineral Extraction Taxes
+- Pass-Through Entity
+- Withholding Tax and Workers Compensation
+
+- Resources & Information
+
+- Audit
+- Request a Managed Audit
+- New Business Workshops
+- Statutes with Regulations
+- Tax Resources
+- Taxpayer Advocate
+
+- Property Tax
+
+- Overview
+- Appraisal Bureau
+
+- About the Bureau
+- Resources for County Assessors
+- County Evaluations
+- Sales Ratio Study
+- Useful Links
+
+- Delinquent Property Tax
+
+- Delinquent Property Tax Auctions
+- Active Property Tax Installments By County
+
+- State Assessed Properties
+
+- Overview
+- Filing Requirement
+- State Assessed E-File Portal
+- State Assessed Property Valuation Appeal Process
+- Additional Information & Resources
+- Contact Us
+
+- Geographic Information System
+
+- Geographic Information System (GIS)
+- Maps
+- GIS Data Files and Tools
+- New Mexico Property Tax Districts
+
+- County Officials
+- Oil & Gas Outreach
+
+- Online Services
+
+- Individuals
+- Online Services Overview
+- Where Is My Refund?
+- Manage My Account
+- Filing Your Tax Return Online
+- Make A Payment
+- MVD
+- Taxpayer Advocate
+- Personal Income Tax Forms
+- What’s New on TAP?
+
+- File Your Taxes
+
+- How to Make Payment
+- Filing Assistance
+- Correcting a return
+- Credits & Rebates
+- Extension of Time to File
+- Estimated Payments
+
+- Personal Income Tax Information
+
+- Overview
+- New Mexico Child Tax Credit
+- New Mexico Angel Investment Credit
+- Social Security Income Tax Exemption
+- Refunds
+- Refund Intercepts
+- Managed Audits
+- Collections
+- Taxpayer Rights & Remedies
+- Independent Contractors vs Employees
+- Estate, Trust, and Fiduciary Income Tax
+- Property Tax
+
+- Unclaimed Property
+
+- What is Unclaimed Property?
+- Search Unclaimed Property
+- Locators
+- File a Claim
+- Holders
+
+- Overview
+- Effective Reporting
+- Holder Due Diligence
+- When to File an Extension
+- Reporting Methods & Requirements
+- Unclaimed Property Holder Compliance
+
+- Learn About Unclaimed Property
+
+- Overview
+- How Property Becomes Abandoned
+- How to Prevent Unclaimed Property
+- Who Must Report Unclaimed Property
+
+- Online Services
+
+- Tax Professionals
+- Online Services Overview
+- Make a Payment
+- File a Return
+- View Your Client’s Filing History
+
+- E-filing Mandates
+
+- Overview
+- Gross Receipts Tax
+- Personal Income Tax
+- Request a Managed Audit
+- Software Developers
+
+- Taxpayer Representative
+
+- Tax Practitioner Liaison
+- Protest Office
+- Tax Authorization Procedure
+- Taxpayer Rights & Responsibilities
+- Payment Plans
+
+- Tax Updates
+
+- NM Taxation & Revenue Department Notification Service
+- Public Regulation Hearings
+
+- Tax Credits
+
+- Tax Credits Overview & Forms
+- Film Production Tax Credit
+
+- Governments
+
+- Overview
+- Local Government Liaison
+- Monthly Local Government Distribution Reports (RP-500)
+- Monthly Local Government Distribution Reports (CAN Distribution Detail by location)
+- Motor Vehicle Taxes & Fees
+- Request for Tax Reports
+- Gross Receipts Location Code and Tax Rate Map
+- Property Tax Districts Map
+
+- Types of Taxes
+
+- Compensating Tax
+- Gross Receipts Tax
+- Governmental Gross Receipts Tax
+- Non-Taxable Transaction Certificates
+- Wage Withholding Tax
+- LEDA GRT/CMP
+- Local Option Taxes
+
+- Tribal Governments
+
+- Overview
+- Cigarette Tax Credit Stamp Listing
+- Tribal Cooperative Agreements
+- Information Sharing Agreements
+- Tax Sharing Agreements
+- Reports
+
+- Municipal & County Governments
+
+- Overview
+- Forming Tax Increment Districts
+- Municipal Annexations
+- Enactment Rate Tables
+- Municipal Incorporations
+- Property Tax Rebate for Personal Income Tax
+
+- Economic & Statistical Information
+
+- Overview
+- Gross Receipts Taxes
+
+- Overview
+- Monthly Local Government Distribution Reports (RP-500)
+- Monthly RP-80 Reports: Gross Receipts by Geographic Area and NAICS Code
+- Quarterly RP-80 Reports: Gross Receipts by Geographic Area and NAICS Code
+- Fiscal Year RP-80 Reports: Gross Receipts by Geographic Area and NAICS code
+
+- Monthly Local Government Distribution Reports (CAN Distribution Detail by location)
+- Combined Fuel Tax Distribution Reports (CFT)
+- Corporate Income Tax Reports
+- Property Tax Reports
+- Oil Natural Gas & Mineral Extraction Taxes
+- Motor Vehicle Taxes & Fees
+- Other Reports
+
+- Overview
+- Monthly Alcohol Beverage Excise Tax Report
+- Monthly Cigarette Stamps Distribution Report
+- Monthly Business Tax – Historical Combined Reporting System (CRS) Distribution Matrix
+
+- Statutes & Department Directives
+
+- Overview
+- Agreements
+
+- Overview
+- U.S Government Agreement – Type 15 NTTC
+- Tribal Cooperative Agreements
+- Information Sharing Agreements
+
+- Proposed Regulations & Hearing Notices
+- Rulings
+- Statutes with Regulations
+- Decisions & Orders
+
+- All NM Taxes
+
+- Compliance
+- Other / All NM Taxes
+- Penalty Interest Rates
+- Protest Office
+- Legislative Session Summary Bulletins
+- Current Historic Tax Rates Overview
+- Current & Historic Enactment Date Tables
+- Inspection of Public Records
+
+- Businesses
+- Withholding Tax and Workers Compensation
+
+
+
+#### Explore Section & Events
+
+#### Businesses
+
+- Businesses
+
+- Businesses
+- Online Services
+- Online Account Management
+- Who must register a business?
+- NAICS Codes
+- Business Types
+- Close My Business
+- Business Preference Certification
+- Commercial Vehicle Services
+- Commercial Vehicle Services online
+- E-Filing and E-Pay Mandates
+- Forms & Publications
+- How to Make a Payment
+- Independent Contractors vs Employees
+- Information for Non-Profits
+- Request an Extension
+- Unclaimed Property
+
+- Gross Receipts Tax
+
+- Overview
+- Who Must File?
+- Determining Nexus?
+- Gross Receipts Location Code and Tax Rate Map
+- Tax Tables
+- GIS Data Files and Tools
+- Non-Taxable Transaction Certificates (NTTC)
+- Special Events and Vendors
+
+- Other Business Taxes
+
+- Overview
+- Cannabis Excise Tax
+- Compensating Tax
+- Corporate Income & Franchise Tax
+
+- Overview
+- Filing Requirements
+- Determining Nexus
+- Register / Close a Corporation
+
+- Health Care Delivery and Access Assessment
+- Insurance Premium Tax and Self-Insured Group Tax
+- Oil, Natural Gas, and Mineral Extraction Taxes
+- Pass-Through Entity
+- Withholding Tax and Workers Compensation
+
+- Resources & Information
+
+- Audit
+- Request a Managed Audit
+- New Business Workshops
+- Statutes with Regulations
+- Tax Resources
+- Taxpayer Advocate
+
+- Property Tax
+
+- Overview
+- Appraisal Bureau
+
+- About the Bureau
+- Resources for County Assessors
+- County Evaluations
+- Sales Ratio Study
+- Useful Links
+
+- Delinquent Property Tax
+
+- Delinquent Property Tax Auctions
+- Active Property Tax Installments By County
+
+- State Assessed Properties
+
+- Overview
+- Filing Requirement
+- State Assessed E-File Portal
+- State Assessed Property Valuation Appeal Process
+- Additional Information & Resources
+- Contact Us
+
+- Geographic Information System
+
+- Geographic Information System (GIS)
+- Maps
+- GIS Data Files and Tools
+- New Mexico Property Tax Districts
+
+- County Officials
+- Oil & Gas Outreach
+
+# Withholding Tax and Workers Compensation
+
+### Registration
+
+Employers must register with the Taxation and Revenue Department in order to file.
+
+For more information on registering a business see Who must register a business?
+
+### Withholding
+
+Employers must withhold a part of the employee’s wages for payment of income tax. New Mexico bases its withholding tax on an estimate of an employee’s State income tax liability. The State credits taxes withheld against the employee’s actual income tax liability on the New Mexico personal income tax return. State withholding tax is like federal withholding tax. Wage withholding is filed Form TRD-41414, Wage-withholding Tax Return located below.
+
+### Who Must Withhold
+
+An employer who withholds a portion of an employee’s wages for payment of federal income tax must withhold state income tax. This includes employers of some agricultural workers. There is a limited exception for certain non-resident employees; income earned from active-duty military service; and income wholly earned by a Native American member of a New Mexico federally recognized Indian nation, tribe or pueblo on the lands of the nation, tribe or pueblo where the individual is enrolled and lives.
+
+Definitions to be aware of:
+
+- “Employer” is defined in Section 7-3-3 NMSA 1978. In general, “employer” means a person doing business in the state or deriving income from state sources who pays wages to an employee for services performed.
+- “Employee” is defined in Section 7-3-3 NMSA 1978. In general, “employee” means a New Mexico resident who performs services either within or without the state for an employer. It also includes nonresidents who perform services within the state for an employer.
+- “Wages” is defined in Section 7-3-3 NMSA 1978. In general, “wages” means payment in cash or other form for services performed by an employee for an employer.
+
+### Amount to Withhold
+
+The amount of tax withheld may vary depending on how many allowances an employee claims on the federal W-4 form and how often wages are paid. Employers should refer to the New Mexico State Wage Withholding Tax Rates to determine the proper amount to withhold.
+
+### Reporting Tax Withheld
+
+Income and withholding information returns are generally required to be reported to the New Mexico Taxation and Revenue Department (Department) by the last day of February. For more information, see the WWT forms below or the FYI-330 Income and Withholding Information Returns and Filing Methods.
+
+### Non-Wage Withholding
+
+The non-wage withholding tax return is for individuals who withhold New Mexico withholding tax from payments for pensions and annuities, gambling winnings, or some other purpose that does not include wages paid to employees. Non-wage withholding is filed on Form TRD-41409, None-Wage-withholding Tax Return located below.
+
+### Workers’ Compensation
+
+Every employer who elects or is required to be covered by the Workers’ Compensation Act, and every employee covered by the Workers’ Compensation Act, is assessed a fee for funding the administration of the Workers’ Compensation Administration (Section 52-5-19 NMSA 1978). The Taxation and Revenue Department collects the fee paid using the Form TRD-41431, Workers’ Compensation Fee Return and Employees’ Quarterly Wage and Withholding Report.
+
+Any additional questions can be answered by the Workers’ Compensation Administration.
+
+This fee is not the same as the workers’ compensation insurance premium. Paying the fee does not mean that the employer has workers’ compensation insurance coverage. The employer must obtain a workers’ compensation insurance policy. Unemployment Insurance is filed with the New Mexico Department of Workforce Solutions.
+
+### Fee Amount
+
+Employer
+
+- prior to July 1, 2025, $2.30;
+- beginning July 1, 2025 and prior to July 1, 2028, $2.55;
+- beginning July 1, 2028 and prior to July 1, 2033, $2.68; and
+- beginning July 1, 2033, $2.80.
+
+Employee
+
+- prior to July 1, 2025, 2.00;
+- beginning July 1, 2025 and prior to July 1, 2028, $2.25;
+- beginning July 1, 2028 and prior to July 1, 2033, $2.38; and
+
+beginning July 1, 2033, $2.50.
+
+
+
+## Online Services
+
+Find an Online Service to Serve Your Needs
+
+Visit Our Online Services Page
+
+[image: new mexico taxation and revenue department logo]
+1200 South St. Francis Drive
+Santa Fe, NM 87504
+
+1-866-285-2996
+
+- Home
+- Privacy & Security
+- Accessibility
+- About Us
+- Site Map
+- Contact Information
+
+Powered by Real Time Solutions – Website Design & Document Management

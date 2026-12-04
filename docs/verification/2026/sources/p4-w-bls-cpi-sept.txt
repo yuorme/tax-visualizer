@@ -1,0 +1,307 @@
+Title: BLS September2025 CPI-U all items
+URL: https://www.bls.gov/news.release/archives/cpi_10242025.htm
+Fetched: 2026-12-02
+Extraction: official web text after fetch-source HTTP403. No original-response hash asserted; pins hash extract bytes.
+
+Consumer Price Index News Release - 2025 M09 Results (https://www.bls.gov/news.release/archives/cpi_10242025.htm)
+citeturn72view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"https://www.bls.gov/news.release/archives/cpi_10242025.htm","pattern":"324.800"}); Total lines: 1982
+L254:     beverages increased 5.3 percent over the same period and the index for other food at home rose 1.9 percent. The cereals
+L255:     and bakery products index increased 1.6 percent over the 12 months ending in September. The index for fruits and
+L256:     vegetables rose 1.3 percent and the index for dairy and related products increased 0.7 percent over the same period.
+L257: 
+L258:     The food away from home index rose 3.7 percent over the last year. The index for full service meals rose 4.2 percent and
+L259:     the index for limited service meals rose 3.2 percent over the same period.
+L260: 
+L261:     Energy
+L262: 
+L263:     The index for energy increased 1.5 percent in September, after rising 0.7 percent in August. The gasoline index
+L264:     increased 4.1 percent over the month. (Before seasonal adjustment, gasoline prices increased 1.1 percent in September.)
+L265:     The index for electricity decreased 0.5 percent over the month and the index for natural gas decreased 1.2 percent over
+L266:     the same period.
+L267:     The index for energy increased 2.8 percent over the past 12 months. The electricity index increased 5.1 percent over the
+L268:     12 months ending in September and the natural gas index rose 11.7 percent. In contrast, the index for gasoline fell 0.5
+L269:     percent over this 12-month span.
+L270: 
+L271:     All items less food and energy
+L272: 
+L273:     The index for all items less food and energy rose 0.2 percent in September, after rising 0.3 percent in each of the
+L274:     preceding 2 months. The shelter index increased 0.2 percent over the month. The index for owners' equivalent rent rose
+L275:     0.1 percent in September, the smallest 1-month increase in that index since January 2021. The rent index increased 0.2
+L276:     percent over the month. The index for lodging away from home rose 1.3 percent in September.
+L277: 
+L278:     The index for airline fares increased 2.7 percent over the month, after rising 5.9 percent in August. The recreation
+L279:     index rose 0.4 percent in September as did the household furnishings and operations index. The index for apparel rose
+L280:     0.7 percent over the month and the index for personal care increased 0.4 percent. The new vehicles index rose 0.2
+L281:     percent in September.
+L282: 
+L283:     The motor vehicle insurance index declined 0.4 percent in September, after being unchanged in August. The index for
+L284:     used cars and trucks also decreased 0.4 percent over the month and the index for communication declined 0.2 percent.
+L285: 
+L286:     The medical care index increased 0.2 percent over the month, after declining 0.2 percent in August. The index for
+L287:     hospital services increased 0.3 percent over the month, as did the index for prescription drugs. The dental services
+L288:     index decreased 0.6 percent in September and the physicians' services index declined 0.1 percent.
+L289: 
+L290:     The index for all items less food and energy rose 3.0 percent over the past 12 months. The shelter index increased 3.6
+L291:     percent over the last year. Other indexes with notable increases over the last year include medical care (+3.3 percent),
+L292:     household furnishings and operations (+4.1 percent), recreation (+3.0 percent), and used cars and trucks (+5.1 percent).
+L293: 
+L294:     Not seasonally adjusted CPI measures
+L295: 
+L296:     The Consumer Price Index for All Urban Consumers (CPI-U) increased 3.0 percent over the last 12 months to an index level
+L297:     of 324.800 (1982-84=100). For the month, the index increased 0.3 percent prior to seasonal adjustment.
+L298: 
+L299:     The Consumer Price Index for Urban Wage Earners and Clerical Workers (CPI-W) increased 2.9 percent over the last 12
+L300:     months to an index level of 318.139 (1982-84=100). For the month, the index increased 0.3 percent prior to seasonal
+L301:     adjustment.
+L302: 
+L303:     The Chained Consumer Price Index for All Urban Consumers (C-CPI-U) increased 2.9 percent over the last 12 months. For
+L304:     the month, the index increased 0.3 percent on a not seasonally adjusted basis. Please note that the indexes for the past
+L305:     10 to 12 months are subject to revision.
+L306:     _______________
+L307: 
+L308: 
+L309:     ------------------------------------------------------------------------------------------------------------
+L310:     		  	      BLS staff availability on October 24, 2025
+L311: 
+L312:     Due to the lapse in appropriations, BLS press office staff will be available to answer questions about
+L313:     September 2025 CPI data only until noon (ET) today, October 24, 2025. The press office can be reached at
+L314:     PressOffice@bls.gov.
+L315: 
+L316:     The Cost-of-Living Adjustment (COLA) for 2026 is announced by the Social Security Administration (SSA).
+L317:     Visit www.ssa.gov for more information.
+L318:     ------------------------------------------------------------------------------------------------------------
+L319:     ------------------------------------------------------------------------------------------------------------
+L320:     		  		Changes to the health insurance index
+L321: 
+L322:     With the next release of CPI data, the Bureau of Labor Statistics (BLS) will remove
+L323:     long-term care (LTC) insurance from the health insurance index. Changes in the market for LTC insurance have
+L324:     made it out of scope and ineligible for pricing in the CPI market basket.
+L325:     ------------------------------------------------------------------------------------------------------------
+L326: 
+L327:     Technical Note
+L328: 
+L329:     Brief Explanation of the CPI
+L330:     The Consumer Price Index (CPI) measures the change in prices paid by consumers for goods and services.
+L331:     The CPI reflects spending patterns for each of two population groups: all urban consumers and urban
+L332:     wage earners and clerical workers. The all urban consumer group represents over 90 percent of the total
+L333:     U.S. population. It is based on the expenditures of almost all residents of urban or metropolitan areas,
+L334:     including professionals, the self-employed, the poor, the unemployed, and retired people, as well as
+L335:     urban wage earners and clerical workers. Not included in the CPI are the spending patterns of people
+L336:     living in rural nonmetropolitan areas, farming families, people in the Armed Forces, and those in
+L337:     institutions, such as prisons and mental hospitals. Consumer inflation for all urban consumers is
+L338:     measured by two indexes, namely, the Consumer Price Index for All Urban Consumers (CPI-U) and the
+L339:     Chained Consumer Price Index for All Urban Consumers (C-CPI-U). The Consumer Price Index for Urban Wage
+L340:     Earners and Clerical Workers (CPI-W) is based on the expenditures of households included in the CPI-U
+L341:     definition that meet two requirements: more than one-half of the household's income must come from
+L342:     clerical or wage occupations, and at least one of the household's earners must have been employed for
+L343:     at least 37 weeks during the previous 12 months. The CPI-W population represents approximately 30
+L344:     percent of the total U.S. population and is a subset of the CPI-U population.
+L345: 
+L346:     The CPIs are based on prices of food, clothing, shelter, fuels, transportation, doctors' and dentists'
+L347:     services, drugs, and other goods and services that people buy for day-to-day living. Prices are
+L348:     collected each month in 75 urban areas across the country from about 6,000 housing units and
+L349:     approximately 22,000 retail establishments (department stores, supermarkets, hospitals, filling
+L350:     stations, and other types of stores and service establishments). All taxes directly associated with the
+L351:     purchase and use of items are included in the index. Prices of fuels and a few other items are obtained
+L352:     every month in all 75 locations. Prices of most other commodities and services are collected every
+L353:     month in the three largest geographic areas and every other month in other areas. Prices of most goods
+L354:     and services are obtained by personal visit, telephone call, web, or app collection by the Bureau's
+L355:     trained representatives.
+L356:     In calculating the index, price changes for the various items in each location are aggregated using
+L357:     weights, which represent their importance in the spending of the appropriate population group. Local
+L358:     data are then combined to obtain a U.S. city average. For the CPI-U and CPI-W, separate indexes are
+L359:     also published by size of city, by region of the country, for cross-classifications of regions and
+L360:     population-size classes, and for 23 selected local areas. Area indexes do not measure differences in
+L361:     the level of prices among cities; they only measure the average change in prices for each area since
+L362:     the base period. For the C-CPI-U, data are issued only at the national level. The CPI-U and CPI-W are
+L363:     considered final when released, but the C-CPI-U is issued in preliminary form and subject to three
+L364:     subsequent quarterly revisions.
+L365:     The index measures price change from a designed reference date. For most of the CPI-U and the CPI-W,
+L366:     the reference base is 1982-84 equals 100. The reference base for the C-CPI-U is December 1999 equals
+L367:     100.  An increase of 7 percent from the reference base, for example, is shown as 107.000. Alternatively,
+L368:     that relationship can also be expressed as the price of a base period market basket of goods and
+L369:     services rising from $100 to $107.
+L370: 
+L371:     Sampling Error in the CPI
+L372:     The CPI is a statistical estimate that is subject to sampling error because it is based upon a sample
+L373:     of retail prices and not the complete universe of all prices. BLS calculates and publishes estimates
+L374:     of the 1-month, 2-month, 6-month, and 12-month percent change standard errors annually for the CPI-U.
+L375:     These standard error estimates can be used to construct confidence intervals for hypothesis testing.
+L376:     For example, the estimated standard error of the 1-month percent change is 0.03 percent for the U.S.
+L377:     all items CPI. This means that if we repeatedly sample from the universe of all retail prices using
+L378:     the same methodology, and estimate a percentage change for each sample, then 95 percent of these
+L379:     estimates will be within 0.06 percent of the 1-month percentage change based on all retail prices. For
+L380:     example, for a 1-month change of 0.2 percent in the all items CPI-U, we are 95 percent confident that
+L381:     the actual percent change based on all retail prices would fall between 0.14 and 0.26 percent. For the
+L382:     latest data, including information on how to use the estimates of standard error,
+L383:     see www.bls.gov/cpi/tables/variance-estimates/home.htm.
+L384: 
+L385:     Calculating Index Changes
+L386: 
+L387:     Movements of the indexes from 1 month to another are usually expressed as percent changes rather than
+L426:     accurately represent the seasonal pattern, are then applied to the unadjusted data.
+L427: 
+L428:     For example, this procedure was used for the motor fuel series to offset the effects of the 2009 return to normal
+L431:     estimated and removed from the data prior to seasonal adjustment. Following that, seasonal factors were calculated
+L432:     based on this "prior adjusted" data. These seasonal factors represent a clearer picture of the seasonal pattern in
+L433:     the data. The last step is for motor fuel seasonal factors to be applied to the unadjusted data.
+L434: 
+L435:     For the seasonal factors introduced for January 2025, BLS adjusted 63 series using intervention analysis seasonal
+L436:     adjustment, including selected food and beverage items, motor fuels and vehicles.
+L437: 
+L438:     Revision of Seasonally Adjusted Indexes
+L439: 
+L440:     Seasonally adjusted data, including the U.S. city average all items index levels, are subject to revision for up to
+L441:     5 years after their original release. Every year, economists in the CPI calculate new seasonal factors for
+L442:     seasonally adjusted series and apply them to the last 5 years of data. Seasonally adjusted indexes beyond the last
+L443:     5 years of data are considered to be final and not subject to revision. For January 2025, revised seasonal factors
+L444:     and seasonally adjusted indexes for 2020 to 2024 were calculated and published. For series which are directly
+L445:     adjusted using the Census X-13ARIMA-SEATS seasonal adjustment software, the seasonal factors for 2024 will be
+L446:     applied to data for 2025 to produce the seasonally adjusted 2025 indexes. Series which are indirectly seasonally
+L447:     adjusted by summing seasonally adjusted component series have seasonal factors which are derived and are therefore
+L448:     not available in advance.
+L449: 
+L450:     Determining Seasonal Status
+L451: 
+L452:     Each year the seasonal status of every series is reevaluated based upon certain statistical criteria. Using these
+L453:     criteria, BLS economists determine whether a series should change its status from "not seasonally adjusted" to
+L454:     "seasonally adjusted", or vice versa. If any of the 81 components of the U.S. city average all items index change
+L455:     their seasonal adjustment status from seasonally adjusted to not seasonally adjusted, not seasonally adjusted data
+L456:     will be used in the aggregation of the dependent series for the last 5 years, but the seasonally adjusted indexes
+L457:     before that period will not be changed. For 2025, 34 of the 81 components of the U.S. city average all items index
+L458:     are not seasonally adjusted.
+L459:     Contact Information
+L460: 
+L461:     For additional information about the CPI visit www.bls.gov/cpi or contact the CPI Information and Analysis Section
+L462:     at 202-691-7000 or cpi_info@bls.gov.
+L463: 
+L464:     For additional information on seasonal adjustment in the CPI visit www.bls.gov/cpi/seasonal-adjustment/home.htm
+L465: 
+L466:     If you are deaf, hard of hearing, or have a speech disability, please dial 7-1-1 to access telecommunications relay
+L467:     services.
+L468: Table 1. Consumer Price Index for All Urban Consumers (CPI-U): U.S. city average, by expenditure category, September 2025 [1982-84=100, unless otherwise noted]
+L469: Expenditure category  | Relative
+L470: importance
+L471: Aug.
+L472: 2025  | Unadjusted indexes  | Unadjusted percent change  | Seasonally adjusted percent change
+L473: --- | --- | --- | --- | ---
+L474: Sep.
+L475: 2024  | Aug.
+L476: 2025  | Sep.
+L477: 2025  | Sep.
+L478: 2024-
+L479: Sep.
+L480: 2025  | Aug.
+L481: 2025-
+L482: Sep.
+L483: 2025  | Jun.
+L484: 2025-
+L485: Jul.
+L486: 2025  | Jul.
+L487: 2025-
+L488: Aug.
+L489: 2025  | Aug.
+L490: 2025-
+L491: Sep.
+L492: 2025
+L493: --- | --- | --- | --- | --- | --- | --- | ---
+L494: All items  | 100.000  | 315.301  | 323.976  | 324.800  | 3.0  | 0.3  | 0.2  | 0.4  | 0.3
+L495: Food  | 13.646  | 332.083  | 341.295  | 342.405  | 3.1  | 0.3  | 0.0  | 0.5  | 0.2
+L496: Food at home  | 7.993  | 307.767  | 314.608  | 316.042  | 2.7  | 0.5  | -0.1  | 0.6  | 0.3
+L497: Cereals and bakery products  | 1.091  | 356.088  | 359.740  | 361.894  | 1.6  | 0.6  | -0.2  | 0.1  | 0.7
+L498: Meats, poultry, fish, and eggs  | 1.644  | 332.525  | 347.509  | 349.716  | 5.2  | 0.6  | 0.2  | 1.0  | 0.3
+L499: Dairy and related products(【150†1】)  | 0.726  | 269.643  | 272.840  | 271.583  | 0.7  | -0.5  | 0.7  | 0.1  | -0.5
+L500: Fruits and vegetables  | 1.311  | 353.508  | 356.104  | 358.019  | 1.3  | 0.5  | 0.0  | 1.6  | 0.0
+L501: Nonalcoholic beverages and beverage materials  | 0.908  | 219.488  | 229.406  | 231.144  | 5.3  | 0.8  | -0.5  | 0.6  | 0.7
+L502: Other food at home  | 2.313  | 272.658  | 276.649  | 277.710  | 1.9  | 0.4  | -0.5  | 0.1  | 0.5
+L503: Food away from home(【150†1】)  | 5.653  | 371.604  | 384.909  | 385.451  | 3.7  | 0.1  | 0.3  | 0.3  | 0.1
+L504: Energy  | 6.400  | 275.740  | 283.247  | 283.589  | 2.8  | 0.1  | -1.1  | 0.7  | 1.5
+L505: Energy commodities  | 3.166  | 293.273  | 289.117  | 292.190  | -0.4  | 1.1  | -1.9  | 1.7  | 3.8
+L506: Fuel oil  | 0.074  | 334.792  | 347.565  | 348.399  | 4.1  | 0.2  | 1.8  | -0.3  | 0.6
+L507: Motor fuel  | 3.033  | 287.876  | 283.504  | 286.672  | -0.4  | 1.1  | -2.0  | 1.8  | 4.0
+L508: Gasoline (all types)  | 2.949  | 287.102  | 282.358  | 285.595  | -0.5  | 1.1  | -2.2  | 1.9  | 4.1
+L509: Energy services  | 3.235  | 269.593  | 289.154  | 286.838  | 6.4  | -0.8  | -0.3  | -0.2  | -0.7
+L510: Electricity  | 2.465  | 282.522  | 298.738  | 296.887  | 5.1  | -0.6  | -0.1  | 0.2  | -0.5
+L511: Utility (piped) gas service  | 0.770  | 225.366  | 255.253  | 251.728  | 11.7  | -1.4  | -0.9  | -1.6  | -1.2
+L512: All items less food and energy  | 79.954  | 321.109  | 329.970  | 330.804  | 3.0  | 0.3  | 0.3  | 0.3  | 0.2
+L513: Commodities less food and energy commodities  | 19.319  | 165.534  | 167.448  | 168.083  | 1.5  | 0.4  | 0.2  | 0.3  | 0.2
+L514: Apparel  | 2.504  | 135.537  | 131.989  | 135.424  | -0.1  | 2.6  | 0.1  | 0.5  | 0.7
+L515: New vehicles  | 4.307  | 177.435  | 178.698  | 178.770  | 0.8  | 0.0  | 0.0  | 0.3  | 0.2
+L516: Used cars and trucks  | 2.440  | 178.072  | 188.960  | 187.121  | 5.1  | -1.0  | 0.5  | 1.0  | -0.4
+L517: Medical care commodities(【150†1】)  | 1.503  | 413.708  | 416.721  | 416.471  | 0.7  | -0.1  | 0.1  | -0.3  | -0.1
+L518: Alcoholic beverages(【150†1】)  | 0.828  | 291.683  | 296.908  | 297.507  | 2.0  | 0.2  | 0.1  | 0.6  | 0.2
+L519: Tobacco and smoking products(【150†1】)  | 0.491  | 1,562.356  | 1,660.548  | 1,670.441  | 6.9  | 0.6  | 0.3  | 1.0  | 0.6
+L520: Services less energy services  | 60.635  | 420.286  | 433.930  | 434.852  | 3.5  | 0.2  | 0.4  | 0.3  | 0.2
+L521: Shelter  | 35.471  | 404.133  | 417.902  | 418.598  | 3.6  | 0.2  | 0.2  | 0.4  | 0.2
+L522: Rent of primary residence  | 7.456  | 423.821  | 436.981  | 438.212  | 3.4  | 0.3  | 0.3  | 0.3  | 0.2
+L523: Owners' equivalent rent of residences(【151†2】)  | 26.231  | 415.601  | 430.387  | 431.245  | 3.8  | 0.2  | 0.3  | 0.4  | 0.1
+L524: Medical care services  | 6.765  | 615.354  | 637.817  | 639.215  | 3.9  | 0.2  | 0.8  | -0.1  | 0.3
+L525: Physicians' services(【150†1】)  | 1.805  | 420.170  | 430.753  | 430.246  | 2.4  | -0.1  | 0.2  | 0.3  | -0.1
+L526: Hospital services(【150†1】)(【152†3】)  | 1.965  | 415.293  | 436.917  | 438.310  | 5.5  | 0.3  | 0.5  | 0.0  | 0.3
+L527: Transportation services  | 6.243  | 436.331  | 446.688  | 447.451  | 2.5  | 0.2  | 0.8  | 1.0  | 0.3
+L528: Motor vehicle maintenance and repair(【150†1】)  | 1.052  | 411.276  | 441.987  | 442.843  | 7.7  | 0.2  | 1.0  | 2.4  | 0.2
+L529: Motor vehicle insurance  | 2.804  | 863.292  | 894.075  | 890.473  | 3.1  | -0.4  | 0.1  | 0.0  | -0.4
+L530: Airline fares  | 0.855  | 250.030  | 250.982  | 258.027  | 3.2  | 2.8  | 4.0  | 5.9  | 2.7
+L531: Footnotes
+L532: (1) Not seasonally adjusted.
+L533: (2) Indexes on a December 1982=100 base.
+L534: (3) Indexes on a December 1996=100 base.
+L535: Table 2. Consumer Price Index for All Urban Consumers (CPI-U): U.S. city average, by detailed expenditure category, September 2025 [1982-84=100, unless otherwise noted]
+L536: Expenditure category  | Relative
+L537: importance
+L538: Aug.
+L539: 2025  | Unadjusted percent change  | Seasonally adjusted percent change
+L540: --- | --- | --- | ---
+L541: Sep.
+L542: 2024-
+L543: Sep.
+L544: 2025  | Aug.
+L545: 2025-
+L546: Sep.
+L547: 2025  | Jun.
+L548: 2025-
+L549: Jul.
+L550: 2025  | Jul.
+L551: 2025-
+L552: Aug.
+L553: 2025  | Aug.
+L554: 2025-
+L555: Sep.
+L556: 2025
+L557: --- | --- | --- | --- | ---
+L558: All items  | 100.000  | 3.0  | 0.3  | 0.2  | 0.4  | 0.3
+L559: Food  | 13.646  | 3.1  | 0.3  | 0.0  | 0.5  | 0.2
+L560: Food at home  | 7.993  | 2.7  | 0.5  | -0.1  | 0.6  | 0.3
+L561: Cereals and bakery products  | 1.091  | 1.6  | 0.6  | -0.2  | 0.1  | 0.7
+L562: Cereals and cereal products  | 0.326  | -0.8  | 0.4  | -0.9  | 0.3  | 0.8
+L563: Flour and prepared flour mixes  | 0.030  | 1.1  | -0.3  | -1.9  | 0.4  | 0.3
+L564: Breakfast cereal(【153†1】)  | 0.141  | 0.4  | 1.0  | -0.7  | -0.6  | 1.0
+L565: Rice, pasta, cornmeal  | 0.155  | -1.5  | -0.1  | -0.6  | 0.3  | 0.4
+L566: Rice(【153†1】)(【154†2】)(【155†3】)  |    | -1.7  | -1.1  | -1.1  | 1.5  | -1.1
+L567: Bakery products(【153†1】)  | 0.765  | 2.7  | 0.7  | 0.2  | 0.0  | 0.7
+L568: Bread(【153†1】)(【154†2】)  | 0.139  | 1.8  | 0.3  | 0.4  | -0.2  | 0.3
+L569: White bread(【153†1】)(【155†3】)  |    | 1.1  | 0.4  | -0.1  | 0.4  | 0.4
+L570: Bread other than white(【153†1】)(【155†3】)  |    | 2.5  | 0.4  | 1.2  | -0.9  | 0.4
+L571: Fresh biscuits, rolls, muffins(【154†2】)  | 0.134  | 3.9  | -0.1  | -0.2  | -0.5  | -0.1
+L572: Cakes, cupcakes, and cookies(【153†1】)  | 0.213  | 2.2  | 0.6  | 1.7  | -0.4  | 0.6
+L573: Cookies(【153†1】)(【155†3】)  |    | 1.7  | 0.2  | 4.2  | -1.0  | 0.2
+L574: Fresh cakes and cupcakes(【153†1】)(【155†3】)  |    | 3.7  | 1.8  | -0.4  | -0.1  | 1.8
+L575: Other bakery products  | 0.279  | 2.6  | 1.4  | -1.0  | 0.4  | 1.4
+L576: Fresh sweetrolls, coffeecakes, doughnuts(【153†1】)(【155†3】)  |    | 5.5  | 5.7  | -1.8  | -2.3  | 5.7
+L577: Crackers, bread, and cracker products(【155†3】)  |    | 2.1  | 1.5  | -1.2  | 1.0  | 1.6
+L578: Frozen and refrigerated bakery products, pies, tarts, turnovers(【155†3】)  |    | 0.4  | -0.1  | -1.8  | 0.4  | -0.2
+L579: Meats, poultry, fish, and eggs  | 1.644  | 5.2  | 0.6  | 0.2  | 1.0  | 0.3
+L580: Meats, poultry, and fish  | 1.490  | 6.0  | 0.9  | 0.7  | 1.1  | 0.8
+L581: Meats  | 0.961  | 8.5  | 1.6  | 1.0  | 1.8  | 1.3
+L582: Beef and veal  | 0.491  | 14.7  | 1.0  | 1.5  | 2.7  | 1.2
+L583: Uncooked ground beef(【153†1】)  | 0.220  | 12.9  | 0.5  | 2.4  | 2.3  | 0.5
+L584: Uncooked beef roasts(【154†2】)  | 0.062  | 18.4  | 3.9  | 1.4  | 4.0  | 4.8
+L585: Uncooked beef steaks(【154†2】)  | 0.144  | 16.6  | 0.5  | 2.3  | 4.1  | 0.0
+L586: Uncooked other beef and veal(【153†1】)(【154†2】)  | 0.065  | 12.4  | 1.2  | 2.2  | 2.3  | 1.2
+L587: Pork  | 0.288  | 1.6  | 1.4  | 0.5  | 0.2  | 0.5
+L588: Bacon, breakfast sausage, and related products(【154†2】)  | 0.105  | 3.5  | 0.3  | -0.5  | 1.2  | -1.6
+L589: Bacon and related products(【155†3】)  |    | 5.8  | 1.6  | 0.6  | 1.1  | -0.6
+L590: Breakfast sausage and related products(【154†2】)(【155†3】)  |    | 0.0  | -2.2  | -1.2  | 2.5  | -2.3
+L591: Ham  | 0.042  | 0.1  | 1.5  | 3.7  | -4.9  | 1.5
+
+

@@ -1887,36 +1887,6 @@
     ]
   },
   {
-    "id": "pa-rounding-10000.49",
-    "jurisdiction": "US-PA",
-    "wages": [10000.49, 20000.49],
-    "expected": [
-      {
-        "adjustedGrossIncome": 30001,
-        "additions": 0,
-        "subtractions": 0,
-        "deduction": 0,
-        "exemptions": 0,
-        "taxableIncome": 30001
-      }
-    ]
-  },
-  {
-    "id": "pa-rounding-10000.51",
-    "jurisdiction": "US-PA",
-    "wages": [10000.51, 20000.51],
-    "expected": [
-      {
-        "adjustedGrossIncome": 30001,
-        "additions": 0,
-        "subtractions": 0,
-        "deduction": 0,
-        "exemptions": 0,
-        "taxableIncome": 30001
-      }
-    ]
-  },
-  {
     "id": "me-standard-for-income-tax-only",
     "jurisdiction": "US-ME",
     "wages": [100000],
