@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
 import type { FederalElection, StateBaseInput, StateElection, StateTaxBase } from "../../../src/us/contracts/stages.ts";
-import type { Covered, FilingStatus, Jurisdiction, ResolvedInput } from "../../../src/us/contracts/values.ts";
+import type { Covered, Datum, FilingStatus, Jurisdiction, ResolvedInput } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
+import { resolveJurisdictionInputs } from "../../../src/us/engine/defaults/resolve.ts";
 import {
   calculateFederal,
   calculateFederalProvisional,
@@ -49,7 +50,10 @@ export interface GoldenCase {
   expected: (Partial<Omit<StateTaxBase, "returnLines">> & { returnLines?: Record<string, number> })[];
 }
 
-export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput {
+export function inputFor(
+  c: Omit<GoldenCase, "expected" | "id">,
+  ownerEstimate?: { homeValue: number; rate: Datum<"fraction"> },
+): StateBaseInput {
   const scenario = parseScenario({
     country: "US",
     year: 2026,
@@ -58,6 +62,7 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
     employment: "ordinary-covered-private-sector",
     tenure: c.tenure ?? "owner",
     household: {
+      homeValue: ownerEstimate?.homeValue,
       annualMortgageInterest: c.mortgage ?? 0,
       annualCharitableGifts: c.gifts ?? 0,
       annualUnreimbursedMedical: c.medical ?? 0,
@@ -98,27 +103,6 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
       c.stateElection ??
       (["US-CT", "US-MA", "US-NH", "US-NJ", "US-PA"].includes(c.jurisdiction) ? "no-deduction" : "standard"),
   };
-  const federalInput = {
-    filingUnit: scenario.filingUnit,
-    workers,
-    data: data.federal,
-    scenario,
-    candidate: {
-      elections,
-      estimatedStateLocalIncomeTaxPaid: {
-        status: "complete" as const,
-        value: {
-          value: c.options?.itemizedIncomeOrSalesTax ?? 0,
-          unit: "USD/year" as const,
-          estimated: true as const,
-          method: "preliminary-liabilities-federal-subtraction-disabled" as const,
-          evidence: [],
-        },
-      },
-      eligibleGeneralSalesTax: entry(c.options?.itemizedIncomeOrSalesTax ?? 0),
-      deductibleRealPropertyTax: entry(c.ownerTax ?? 0),
-    },
-  };
   const common = {
     filingUnit: scenario.filingUnit,
     workers,
@@ -129,7 +113,7 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
       housingSubsidyStatus: "unknown" as const,
       premiumPayer: { workerId: "adult-0", origin: "User-entered" as const },
       annualTaxableSpending: entry(0),
-      homeValue: { ...entry(0), unit: "USD" as const },
+      homeValue: { ...entry(scenario.household.homeValue ?? 0), unit: "USD" as const },
       monthlyQualifyingRent: { ...entry(0), unit: "USD/month" as const },
       qualifyingRentMonths: { ...entry(0), unit: "months" as const },
       rentBasis: "actual-qualifying-rent" as const,
@@ -148,6 +132,31 @@ export function inputFor(c: Omit<GoldenCase, "expected" | "id">): StateBaseInput
       annualOwnerTax: entry(c.ownerTax ?? 0),
       propertyReliefAlreadyIncluded: false,
       annualQualifyingRent: entry(c.rent ?? 0),
+    },
+  };
+  if (ownerEstimate) {
+    common.data.housing.ownerEffectiveRate = ownerEstimate.rate;
+    common.jurisdictionInputs.annualOwnerTax = resolveJurisdictionInputs({ scenario, ...common }).annualOwnerTax;
+  }
+  const federalInput = {
+    filingUnit: scenario.filingUnit,
+    workers,
+    data: data.federal,
+    scenario,
+    candidate: {
+      elections,
+      estimatedStateLocalIncomeTaxPaid: {
+        status: "complete" as const,
+        value: {
+          value: c.options?.itemizedIncomeOrSalesTax ?? 0,
+          unit: "USD/year" as const,
+          estimated: true as const,
+          method: "preliminary-liabilities-federal-subtraction-disabled" as const,
+          evidence: [],
+        },
+      },
+      eligibleGeneralSalesTax: entry(c.options?.itemizedIncomeOrSalesTax ?? 0),
+      deductibleRealPropertyTax: common.jurisdictionInputs.annualOwnerTax,
     },
   };
   return c.preliminary
