@@ -1,0 +1,97 @@
+Title: SESSION
+URL: https://wyoleg.gov/2026/SessionLaws.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 2b4b6c1250bb5c14d2769e6da59c1379f6fe4f83a0f83f3baa653ce0b7ab293b
+Publication date modified: 2026-06-26
+PDF pages: 48-49 of 449
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 48 of 449 ---
+
+SESSION LAWS OF WYOMING, 202638Ch. 19
+abandonment shall be subject to this subparagraph. The provisions of W.S.
+39-15-301 through 39-15-311 and W.S. 39-16-301 through 39-16-311 shall not
+apply to this subparagraph;
+(b) Basis of tax. The following shall apply:
+(i) Except as provided by W.S. 39-15-105, there is levied and shall be paid
+by the purchaser on all sales and purchases an excise tax upon all events as
+provided by subsection (a) of this section;
+(ii) For purposes of W.S. 39-15-107(b)(i), the sales price of motor vehicles,
+house trailers, trailer coaches, trailers or semitrailers as defined by W.S.
+31-1-101 shall be declared by the purchaser upon a copy of the original
+invoice from the vendor or upon an affidavit furnished by the department if
+not purchased from a vendor and the tax collected shall be based upon the
+declaration or invoice;
+(iii) Except for those vehicles specified under W.S. 39-15-107(b)(viii), the
+tax imposed by this article upon the sale of a motor vehicle, house trailer, trailer
+coach, trailer or semitrailer purchased inside or outside the state of Wyoming
+as a gift shall be collected from the donee prior to the first registration based
+upon the fair market value of the gift at the time of the gift;
+(c) Taxpayer. The following shall apply:
+(ii) Every person purchasing goods or services taxed by this article and
+every person making first use of taxable services or storing, using or consuming
+tangible personal property or specified digital products from a vendor who
+does not maintain a place of business in this state is liable for the taxes and
+shall pay any tax owed to the department unless the taxes have been paid to a
+vendor. Specified digital products are only subject to the tax imposed by this
+article as specified in subparagraph (a)(i)(P) of this section. The liability is not
+extinguished until the tax has been paid to the state except that a receipt given
+to the person by a registered vendor in accordance with paragraph (i) of this
+subsection is sufficient to relieve the purchaser from further liability;
+39-15-104. Taxation rate.
+(a) Except as provided by W.S. 39-15-105 there is levied and shall be paid
+by the purchaser on all sales and purchases an excise tax of three percent (3%)
+upon all events as provided by W.S. 39-15-103(a).
+(b) Effective July 1, 1993, in addition to the sales excise tax under subsection
+(a) of this section there is imposed an additional sales excise tax of one percent
+(1%) which shall be administered as if the sales tax rate under subsection (a) of
+this section was increased from three percent (3%) to four percent (4%). The
+revenue from these increases shall be distributed in the same manner as other
+sales excise tax revenue under those sections.
+(f) The tax rate imposed upon a transaction sale or purchase subject to this
+chapter shall be sourced as follows:
+
+--- PDF page 49 of 449 ---
+
+SESSION LAWS OF WYOMING, 202639 Ch. 19
+39-15-105. Exemptions.
+(a) The following sales, purchases or leases are exempt from the excise tax
+imposed by this article:
+(vi) For the purpose of exempting sales of services and tangible personal
+property which are essential human goods and services, the following are
+exempt:
+(F) Tangible personal property sold by any person for delivery in this
+state is deemed sold for storage, use or consumption herein and is subject to the
+tax imposed by this article unless the person selling the property has received
+from the purchaser a signed certificate stating the property was purchased for
+resale and showing his name and address;
+(vii) For the purpose of exempting sales of services provided primarily to
+businesses, the following are exempt:
+(B) A person regularly engaged in the business of making loans or a
+supervised financial institution, as defined in W.S. 40-14-140(a)(xix), that
+forecloses a lien or repossesses a motor vehicle on which it has filed a lien shall
+not be liable for payment of sales or use tax, penalties or interest due under this
+section or W.S. 39-16-108 for that vehicle.
+39-15-106. Licenses; permits.
+(a) Every vendor shall obtain from the department a sales tax license to
+conduct business in the state. The license shall be granted only upon application
+stating the name and address of the applicant, the name and address of all agents
+operating in the state, the character of the business in which the applicant
+proposes to engage, the location of the proposed business and all places of
+business together with other information as the department may require.
+Effective July 1, 1997, a license fee of sixty dollars ($60.00) shall be required
+from each new vendor, except for any remote vendor who has no requirement
+to register in this state, or who is using one (1) of the technology models
+pursuant to the streamlined sales and use tax agreement. Failure of a vendor to
+timely file any return may result in forfeiture of the license granted under this
+section. The department shall charge sixty dollars ($60.00) for reinstatement of
+any forfeited license. The department shall send any vendor who reports no
+gross sales for three (3) consecutive years a form prescribed by the department
+to show cause why the vendor’s license should not be revoked. The vendor
+shall complete and file the report with the department within thirty (30) days
+of receipt of the form. If the department finds just cause for the vendor to
+retain the license, no further action shall be taken. If the department finds just
+cause to revoke the license, the vendor shall be notified of the revocation. Any
+vendor whose license is revoked under this subsection may appeal the decision
+to the state board of equalization as provided in subsection (g) of this section.

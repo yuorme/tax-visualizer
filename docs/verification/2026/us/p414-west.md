@@ -123,14 +123,102 @@ The tested ordinary-wage households have complete ledgers through the existing e
 
 ### Handoff for later batches
 
-- Import the next four batches in order: CO/MT/WY, HI/NM/WA, AK, OR. Append the sources and reference blocks,
-  reusing shared IDs only after comparing their records. The collector's per-state packets pin the extracts.
+- Later batches cover HI/NM/WA, AK and OR, plus Colorado after #545. Append the sources and reference blocks,
+  reusing shared IDs after comparing their records. The collector's per-state packets pin the extracts.
 - Compare each collector column with the P6a base, P6b schedules, P6c credits and P7 payroll projections.
   Several parameters were collected during engine review and live only in the stage fixtures.
-- The last handoff on #442 identifies Montana's taxable-value tiers and rounded effective rates from #484,
-  plus Oregon's official confirmation of its 2026 Kids Credit amounts. Carry those sources into their batches.
+- The last handoff on #442 identifies Oregon's official confirmation of its 2026 Kids Credit amounts.
+  Carry that source into the Oregon batch. [Collector handoff][collector]
 - Use each moved P8b household for the production comparison. Use an additional reachable input for a
   supplemental parameter outside both pilot households' qualifying range. [Collector handoff][collector]
+
+## Batch 2 · Montana and Wyoming
+
+Two jurisdiction columns, eight default-input packets and 23 publisher extracts match collector commit
+`bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4` byte for byte. The source index appends the 23 new
+collector records and reuses eight matching records. The two new Montana sources for assessment tiers
+and effective-rate rounding are from the P6c handoff. The collector reference blocks retain their
+publisher values and text. The tests replay all eight packets and check the published top wage rates.
+[Collector pin][collector-note] · [West credit parameters][west-credits]
+
+Colorado is deferred until #545 resolves its mandatory FAMLI deduction. Its ordinary childless EITC age
+of 19 is sourced in the reviewed fixture for that batch.
+[Engine issue #545][famli-issue] · [Colorado fixture][co-fixture]
+
+### Housing supplements
+
+Montana's Schedule 2EC uses six qualifying housing months. The published 2025 form supplies that threshold
+for the carried 2026 procedure. Montana PTAP uses homestead rates of 0.76%, 0.90%, 1.10% and 1.90% starting
+at $0, $378,000, $756,000 and $1,512,000. ARM 42.19.206 uses separate effective rates for the eligible and excess
+value, rounded to 0.01 percentage points. The supplement carries this tiered rule in the reviewed engine
+parameters. The collector prose records the original market-value proration.
+[Schedule 2EC][mt-2ec] · [Montana administrative rule][mt-etr] · [Homestead rates][mt-tiers]
+
+Montana PTAP and Wyoming's property tax refund reduce the household's yearly tax even when there is zero
+state income-tax liability. The loader fills the refundability flags for that treatment. Wyoming uses the
+application's federal total income, which is W-2 box 1 in these wage-only cases. The county limits and caps
+continue to use the 2025 bill and income proxies. The eligibility and timing assumptions retain their estimate flags.
+[Montana PTAP][mt-ptap] · [Wyoming application][wy-application] · [West credit verification][west-credits]
+
+The initial production run reported gaps for the two refundability flags. Removing any supplemental field
+on a qualifying household also gives an explicit coverage gap and a null yearly tax total. The targeted
+Montana tests use six months at $1,000 rent and $20,000 income. Schedule 2EC applies 15% to $6,000 and
+subtracts 3.5% of $7,400 of net income, giving $641. Five qualifying months give $0.
+
+For the PTAP owner at $14,000 AGI and $618,000 market value, the rounded baseline rate of 0.81% gives
+$5,006 taxable value. At 80% reduction the first $418,000 uses rates of 0.15% and 0.18% on its two tiers,
+producing $567 and $72. The rounded eligible rate of 0.15% gives taxable value $627. The remaining
+$200,000 at 0.90% gives $1,800, so the reduced taxable value is $2,427. The entered $3,004 gross bill
+implies the millage. Relief is $3,004 × ($5,006 − $2,427) / $5,006 = **$1,547.61**.
+[ARM 42.19.206(8)(c)][mt-etr] · [Rounding verification][west-credits]
+
+### Independent household calculations
+
+The same home transition and federal inputs apply as in batch 1. The owner retains $100,000 AGI and $18,000
+interest, and the renter keeps $95,000 AGI, the $32,200 federal standard deduction and the $2,200 child
+credit. FICA is $7,650 each. The owner's travel uses 340.114966 gallons, the renter's zero. The ACS bills below
+use B25090 total taxes divided by B25082 aggregate value, times $400,000. [P8b inputs][p8b] · [ACS packets][packets]
+
+**Montana owner.** The ACS ratio gives property tax of $2,455.297495. The preliminary Form 2 taxable
+income rounds to $79,545. The published single schedule charges 4.7% on $47,500 and 5.65% on $32,045,
+totaling $4,043.0425. Including this payment on federal Schedule A gives $75,501.660005 taxable and the
+$75,500 federal table row gives $11,328. Montana Worksheet B adds $4,043 back to the rounded $75,502.
+The remaining itemized deduction still exceeds $16,100. Form 2 line 7 is $79,545, and state tax remains
+$4,043.0425. Add FICA, property, $62.581154 federal fuel and $114.788801 state fuel at $0.3375 per gallon.
+Montana has no shopper tax, and the owner is above PTAP income limits and below the Schedule 2EC age.
+The yearly total is **$25,653.71**. The joint renter's $62,800 is entirely in the 4.7% band, giving
+$2,951.60 Montana tax and **$15,444.60** yearly. [MT Form 2 instructions][mt-form] · [MT rates][mt-rates]
+
+**Wyoming owner.** The property estimate is $2,120.206688 and Schedule A elects $1,112 of sales tax
+($20,000 × 5.56%). Federal taxable income is $78,767.793312 and the table gives $12,043. The property
+refund application takes $100,000 in federal total income. For each county, multiply the lesser of
+$1,590.155016 (75% of the bill) and its published cap by the applicable tier multiplier. Albany uses the
+statewide $98,313/$114,043 thresholds and pays $815.91 × 65% = $530.3415. Campbell's full threshold of
+$116,775 gives its full $645.91 cap. Weight all 23 county amounts by Census residents divided by 588,753.
+The statewide refund is **$587.544614**, entered as a negative state income-tax line. Add FICA, sales,
+the property bill, $62.581154 federal fuel and $81.627592 state fuel at $0.24 per gallon. The yearly total
+is **$22,481.87**. The renter has no property refund and pays $667.20 sales, giving **$13,160.20** yearly.
+[Wyoming application][wy-application] · [Income thresholds][wy-income-table] · [County caps][wy-caps]
+· [Census weights][west-pop] · [IRS table][irs-table]
+
+The four [batch 2 goldens][batch2-goldens] pin both deduction elections, preliminary payments, taxable incomes,
+each ledger line, ranking and separate health cost. Changing Montana's single upper rate from 5.65% to 5.75%
+failed the owner payment check ($4,043.0425 to $4,075.0875). Changing Wyoming's reduced refund multiplier
+from 65% to 60% failed the owner combined income-tax check ($11,455.46 to $11,474.82).
+
+### Batch 1 review follow-up
+
+Idaho's printed page 2 confirms the resident filing requirement follows federal filing. Form 40 line 31 charges
+$10 per required return. The production cases pin $0 one dollar below each threshold and $10 at equality
+($16,100 single, $24,150 HOH and $32,200 joint). The joint cases split wages between the two workers.
+[Cached Who Must File page][id-filing-cache] · [Idaho instructions][id-form] · [2026 federal amounts][irs-rp]
+
+The Utah tests put an otherwise eligible family below the AGI and parent wage limits. Age zero gives a $100
+at-home-parent entitlement and age one gives $0, reflecting the conservative age-in-years mapping.
+[Utah draft instructions][ut-form] · [Batch 1 review][batch1-review]
+
+One-dollar changes to each Idaho threshold failed its boundary test. Changing Utah's infant age from zero
+to one failed both age tests.
 
 [collector]: https://github.com/yuorme/tax-visualizer/pull/442
 [collector-note]: https://github.com/yuorme/tax-visualizer/blob/bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4/docs/verification/2026/us/p4-w.md
@@ -153,3 +241,18 @@ The tested ordinary-wage households have complete ledgers through the existing e
 [irs-rp]: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
 [irs-table]: https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf
 [irs-salt]: https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf
+[famli-issue]: https://github.com/yuorme/tax-visualizer/issues/545
+[co-fixture]: ../../../../tests/us/p6c-w/inputs/2026/west/CO.yaml
+[batch2-goldens]: ../../../../tests/us/p414-west/golden-batch2.json
+[mt-form]: ../sources/p4-w-mt-2025.txt
+[mt-rates]: https://revenue.mt.gov/news/recent-news/HB-337
+[mt-2ec]: ../sources/p4-w-mt-2ec.txt
+[mt-ptap]: ../sources/p4-w-mt-ptap-2026.txt
+[mt-etr]: ../sources/p6cw-mt-etr-2026.txt
+[mt-tiers]: ../sources/p6cw-mt-homestead-2026.txt
+[wy-application]: ../sources/p4-w-wy-refund-form.txt
+[wy-income-table]: ../sources/p4-w-wy-median-income.txt
+[wy-caps]: ../sources/p4-w-wy-median-tax.txt
+[west-pop]: ../sources/p4-w-population-west.txt
+[id-filing-cache]: ../sources/p414-id-who-must-file.txt
+[batch1-review]: https://github.com/yuorme/tax-visualizer/pull/542#issuecomment-7397292746

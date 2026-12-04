@@ -343,3 +343,25 @@ test("US 2026: ADOR withholding and Utah legislative taxpayer-credit examples", 
   assert.equal(credit, utCase.credit);
   assert.equal(utCase.income * pilotAmount(schedule.params.rate) - credit, utCase.tax);
 });
+
+test("US 2026: Montana DOR published wage brackets for all supported filing statuses", () => {
+  const schedules = pilotPrograms(pilotColumn("MT").incomeTax.schedule);
+  for (const [index, status] of statuses.entries()) {
+    const schedule = schedules.find(p => p.id === `mt-schedule-${status}`);
+    assert.ok(schedule && Array.isArray(schedule.params.brackets));
+    assert.ok(westReferences.MT.topRateSources.some(source => schedule.evidence.sources.includes(source)));
+    const [lower, upper] = schedule.params.brackets.map(pilotFields);
+    assert.equal(pilotAmount(lower.rate), 0.047);
+    assert.equal(pilotAmount(upper.from), [47500, 71250, 95000][index]);
+    assert.equal(pilotAmount(upper.rate) * 100, westReferences.MT.topWageRatePercent);
+  }
+});
+
+test("US 2026: Wyoming State Auditor verifies zero wage income tax", () => {
+  const [schedule] = pilotPrograms(pilotColumn("WY").incomeTax.schedule);
+  assert.equal(schedule.id, "wy-wage-tax-zero");
+  assert.equal(schedule.program, "verified-zero");
+  assert.ok(westReferences.WY.topRateSources.some(source => schedule.evidence.sources.includes(source)));
+  for (const status of statuses) assert.ok(schedule.filingStatuses.includes(status as "single"));
+  assert.equal(pilotAmount(schedule.params.amount), westReferences.WY.topWageRatePercent);
+});

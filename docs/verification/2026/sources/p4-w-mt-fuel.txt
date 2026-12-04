@@ -1,0 +1,82 @@
+Title: Motor Fuel Tax Rates
+URL: https://www.mdt.mt.gov/business/fueltax/rates.aspx
+Fetched: 2026-12-02
+SHA-256 of the original: 476cf0e3b597a9baf23c5806a6a0074a3cad676c536ed54ca083c609cb857b26
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Business Fuel Taxes Motor Fuel Tax Rates
+
+# Motor Fuel Tax Rates
+
+### Gasoline
+
+Date | State Rate/Gallon | Federal Rate/Gallon | Combined Rate/Gallon
+July 1, 2022 to present | $0.33 | $0.184 | $0.514
+July 1, 2021 to June 30 2022 | $0.325 | $0.184 | $0.509
+July 1, 2019 to June 30, 2021 | $0.32 | $0.184 | $0.504
+
+### Special Fuel
+
+Date | State Rate/Gallon | Federal Rate/Gallon | Combined Rate/Gallon
+July 1, 2022 to present | $0.2975 | $0.244 | $0.5415
+July 1, 2021 to June 30 2022 | $0.2955 | $0.244 | $0.5395
+July 1, 2019 to June 30, 2021 | $0.2945 | $0.244 | $0.5385
+
+### Aviation Fuel
+
+Date | State Rate/Gallon
+July 01, 2019 to present | $0.05
+
+[image: Fuel Taxes text and a dollar sign with a photo inside of it of someone fueling their vehicle with diesel]
+
+Overview
+Contacts
+Motor Fuel Tax Rates
+Allocations
+Local Government Fuel Tax Allocations
+Alternative Fuel Tax
+Motor Fuel Distributors Licensing and Compliance
+Distributor Reporting
+Dyed Diesel Use
+Electric Vehicle Charging Station Tax
+Fuel Tax Laws
+FAQs
+Forms
+Manuals
+
+### IFTA
+
+IFTA Information
+
+### Report Dyed Fuel Violators
+
+To report suspected dyed fuel violators, call MDT's 24-hour tip line or email us.
+
+Toll-free: 1-888-FUEL-LAW
+Email: Report Dyed Fuel Violators
+
+### MDT Locations
+
+Helena Headquarters
+2701 Prospect Avenue
+PO Box 201001
+Helena, MT 59620-1001
+
+District Offices
+
+Terms of Use
+
+### Agency Links
+
+Current Job Openings
+TranPlanMT
+Aviation in Montana
+DBE & SBE Programs
+External ADA
+
+### State Resources
+
+Yellowstone Airport
+Visit Montana
+MDT Employee Directory

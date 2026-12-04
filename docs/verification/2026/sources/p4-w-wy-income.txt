@@ -1,0 +1,50 @@
+Title: 0-2025 ACFR State of Wyoming
+URL: https://sao.wyo.gov/wp-content/uploads/2026/01/2025-ACFR-12.22.25.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 020892c90b715ab8dcba19db0971441e75ac7cdabb7c90ec76e0b7ab5532d232
+Publication date modified: 2025-12-22
+PDF pages: 229 of 256
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 229 of 256 ---
+
+Schedule #6
+Revenue Rates
+Last Ten Fiscal Years
+2025 2024 2023 2022 2021 2020 2019 2018 2017 2016
+Corporate Tax1 0% 0% 0% 0% 0% 0% 0% 0% 0% 0%
+Corporate Income Tax and
+Personal Income Tax2 0% 0% 0% 0% 0% 0% 0% 0% 0% 0%
+Sales and Use Tax3
+State 4% 4% 4% 4% 4% 4% 4% 4% 4% 4%
+Counties 3% 3% 3% 3% 3% 3% 3% 3% 3% 3%
+Food Tax4
+State 0% 0% 0% 0% 0% 0% 0% 0% 0% 0%
+Counties 0% 0% 0% 0% 0% 0% 0% 0% 0% 0%
+Cigarette Tax5
+per package of 20 cigarettes $ 0.60 $ 0.60 $ 0.60 $ 0.60 $ 0.60 $ 0.60 $ 0.60 $ 0.60 $ 0.60 $ 0.60
+per package of 25 cigarettes 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75
+per cigarette 0.03 0.03 0.03 0.03 0.03 0.03 0.03 0.03 0.03 0.03
+Motor Fuel Excise Tax $ 0.24 $ 0.24 $ 0.24 $ 0.24 $ 0.24 $ 0.24 $ 0.24 $ 0.24 $ 0.24 $ 0.24
+(cents per gallon)
+Foundation Program Fund Levy,
+in Mills6 12.000 12.000 12.000 12.000 12.000 12.000 12.000 12.000 12.000 12.000
+Source: Department of Revenue; Annual Reports.
+Notes:
+All rates set by the Legislature.
+1 The State of Wyoming does not levy a corporate income tax.
+2 The State of Wyoming does not impose or levy income taxes, earnings taxes, or any other form of tax based on wages or other
+income.
+3 Beginning July 1, 1993, the sales and use tax rate was increased by 1%. Counties could levy up to 2% in additional sales and use tax
+upon voter approval. Beginning July 1, 2001, counties may levy up to 3% in additional sales and use tax upon voter approval.
+4 A temporary sales and use tax exemption for food for domestic home consumption commenced on July 1, 2006 and ended on June
+30, 2008. This was made a permanent exemption with House Enrolled Act 88 revised on July 14, 2008.
+5 The Legislature passed an increased tax rate for cigarettes effective July 1, 2003. A discount of 6% is given to wholesalers on
+purchases of stamps or metering machine settings.
+6 One percent of the tax equals 10 mills. Therefore, the Foundation Program Fund Mill Levy of 12.000 is equal to 1.2000% of the
+assessed real property value, which is due as tax.
+Estate taxes are set under the United States laws governing federal estate taxed and the IRS Code. Estate tax proceeds are deposited
+in the State General Fund.
+State of Wyoming
+227
