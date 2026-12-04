@@ -171,13 +171,14 @@ export function fieldsFor(
         localHelp,
       );
     }
+    const tier = workers[0]?.healthPremiumTier;
     fields.push({
       id: "premium-tier",
       label: "Health premium tier",
       entered: false,
       entry: "",
       hint: "One person uses single coverage. Adding a spouse or dependent selects family coverage.",
-      effective: adults.length + s.filingUnit.dependents.length > 1 ? "Family" : "Single",
+      effective: tier ? { single: "Single", family: "Family" }[tier] : "",
     });
     const earners: [string, string][] = adults.map((a, i) => [a.id, `Earner ${i + 1}`]);
     choice(
@@ -232,9 +233,10 @@ export function fieldsFor(
       ],
       v => {
         s.tenure = v === "renter" ? "renter" : "owner";
-        if (s.tenure === "renter" && s.homeOverrides) {
-          delete s.homeOverrides.annualPropertyBill;
-          delete s.homeOverrides.propertyReliefAlreadyIncluded;
+        if (s.tenure === "renter") {
+          delete s.household.annualMortgageInterest;
+          delete s.homeOverrides?.annualPropertyBill;
+          delete s.homeOverrides?.propertyReliefAlreadyIncluded;
         }
       },
       "Owners can enter an actual bill for their home jurisdiction. Renters can enter qualifying rent for housing credits.",
@@ -242,6 +244,7 @@ export function fieldsFor(
     );
     if (s.tenure === "owner") {
       shared("homeValue", "Home value (USD)");
+      shared("annualMortgageInterest", "Annual deductible mortgage interest (USD)");
       scoped("annualPropertyBill", "Actual annual property tax bill (USD)", inputs?.annualOwnerTax);
       if (s.homeOverrides?.annualPropertyBill !== undefined) {
         const o = s.homeOverrides;
@@ -264,23 +267,23 @@ export function fieldsFor(
     } else {
       shared("monthlyQualifyingRent", "Monthly qualifying rent (USD)");
       shared("qualifyingRentMonths", "Qualifying rental months", "months");
+      const subsidies: [NonNullable<UsScenario["housingSubsidyStatus"]>, string][] = [
+        ["unknown", "Unknown"],
+        ["subsidized", "Subsidized"],
+        ["unsubsidized", "Unsubsidized"],
+      ];
       choice(
         "subsidy",
         "Housing subsidy",
         s.housingSubsidyStatus,
-        q?.housingSubsidyStatus ?? "",
-        [
-          ["unknown", "Unknown"],
-          ["subsidized", "Subsidized"],
-          ["unsubsidized", "Unsubsidized"],
-        ],
+        subsidies.find(([value]) => value === q?.housingSubsidyStatus)?.[1] ?? "",
+        subsidies,
         v => {
           if (v === "subsidized" || v === "unsubsidized" || v === "unknown") s.housingSubsidyStatus = v;
           else delete s.housingSubsidyStatus;
         },
       );
     }
-    shared("annualMortgageInterest", "Annual deductible mortgage interest (USD)");
   } else if (topic === "Driving") {
     shared("annualMiles", metric ? "Annual distance (km)" : "Annual distance (miles)", "distance");
     shared(

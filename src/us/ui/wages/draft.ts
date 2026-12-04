@@ -66,18 +66,18 @@ export function linkedDraft(scenario: UsScenario, hash: string): WageDraft {
 export function savedDraft(): WageDraft {
   try {
     const raw = JSON.parse(localStorage.getItem("taxcmp-us") ?? "null");
-    if (raw && Array.isArray(raw.defaults) && raw.defaults.every((id: unknown) => typeof id === "string")) {
-      const view = viewSchema.safeParse(raw.view);
-      const draft = {
-        scenario: restoreUsScenario(raw.scenario),
-        defaults: raw.defaults,
-        ...(view.success && { view: view.data }),
-      };
-      wageHash(draft);
-      return draft;
-    }
-    // P9a stored the scenario directly.
-    if (raw) return { scenario: restoreUsScenario(raw), defaults: [] };
+    if (!raw) return startingDraft();
+    // P9a stored the scenario directly. Later editors also saved defaults and view.
+    const wrapped = Array.isArray(raw.defaults) && raw.defaults.every((id: unknown) => typeof id === "string");
+    const storedScenario = wrapped ? raw.scenario : raw;
+    // Older editors could save this owner-only entry even after a switch to renting.
+    if (storedScenario?.tenure === "renter") delete storedScenario.household?.annualMortgageInterest;
+    const scenario = restoreUsScenario(storedScenario);
+    if (!wrapped) return { scenario, defaults: [] };
+    const view = viewSchema.safeParse(raw.view);
+    const draft = { scenario, defaults: raw.defaults, ...(view.success && { view: view.data }) };
+    wageHash(draft);
+    return draft;
   } catch {}
   return startingDraft();
 }

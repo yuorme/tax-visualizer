@@ -123,6 +123,13 @@ export const scenarioSchema = z
         message: "renter has no direct owner bill",
       });
     }
+    if (s.tenure === "renter" && s.household.annualMortgageInterest !== undefined) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["household", "annualMortgageInterest"],
+        message: "mortgage interest requires owner tenure",
+      });
+    }
   });
 /** US views submit monetary entries in whole USD. The engine also accepts historical fractional-dollar fixtures. */
 export type UsScenario = z.infer<typeof scenarioSchema>;

@@ -1,20 +1,21 @@
 import type { UsScenario } from "../../contracts/household.ts";
-import type { ResolvedInput } from "../../contracts/values.ts";
+import type { Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
 import type { UsYearData } from "../../data/schema.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../engine/household.ts";
 
 export interface EstimateRequest {
   scenario: UsScenario;
   destination?: UsScenario["home"];
+  chartMembers?: readonly Jurisdiction[];
 }
 
 /** One P8b call resolves shared quantities from home and applies the relevant overrides to each column. */
-export function topicEstimate({ scenario, destination }: EstimateRequest, data: UsYearData) {
-  const jurisdictions = data.jurisdictions.filter(
-    j => j.jurisdiction === scenario.home || j.jurisdiction === destination,
-  );
+export function topicEstimate({ scenario, destination, chartMembers = [] }: EstimateRequest, data: UsYearData) {
+  const requested = new Set([scenario.home, destination, ...chartMembers]);
+  const jurisdictions = data.jurisdictions.filter(j => requested.has(j.jurisdiction));
   const { quantities, results } = calculateHousehold(scenario, { ...data, jurisdictions });
   const home = results.find(r => r.jurisdiction === scenario.home);
+  const away = results.find(r => r.jurisdiction === destination);
   const local = jurisdictions.find(j => j.jurisdiction === scenario.home)?.localIncome;
   const benchmark = local?.status === "available" ? local.benchmark?.grossAnnualWages : undefined;
   const basicLocalRate = local?.status === "available" ? local.basicEffectivePercentOfGross : undefined;
@@ -32,8 +33,6 @@ export function topicEstimate({ scenario, destination }: EstimateRequest, data: 
   }
   for (const input of Object.values(quantities))
     if (input && typeof input === "object" && "unit" in input) collect(input);
-  for (const result of results)
-    for (const input of Object.values(result.inputs)) if (typeof input === "object") collect(input);
 
   const assumptions: { label: string; input: ResolvedInput; sources: string[] }[] = [];
   function add(label: string, input: ResolvedInput) {
@@ -57,6 +56,7 @@ export function topicEstimate({ scenario, destination }: EstimateRequest, data: 
     }
   function column(result?: HouseholdJurisdictionResult) {
     if (!result) return { status: "missing" } as const;
+    for (const input of Object.values(result.inputs)) if (typeof input === "object") collect(input);
     return {
       status: "available",
       tax: result.tax,
@@ -67,7 +67,11 @@ export function topicEstimate({ scenario, destination }: EstimateRequest, data: 
   }
   return {
     home: column(home),
-    destination: column(results.find(r => r.jurisdiction === destination)),
+    destination: column(away),
+    chart: chartMembers.map(jurisdiction => {
+      const tax = results.find(r => r.jurisdiction === jurisdiction)?.tax;
+      return { jurisdiction, total: tax?.netYearlyTax ?? null, subtotal: tax?.knownTaxSubtotal ?? null };
+    }),
     quantities,
     sources,
     benchmark,
