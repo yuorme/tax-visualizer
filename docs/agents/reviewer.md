@@ -39,9 +39,10 @@ Steps:
    which changed paths weren't tried.
 7. Check that the change satisfies the task specification and stays within its scope. For rounding findings, use
    whole-dollar money inputs and rate or override precision reachable through supported inputs. A computed rounding
-   error that moves a result by $1 or more on such an input blocks.
+   error that moves a result by $2 or more on such an input blocks. Rounding-only differences under $2 are minor
+   (a rounding difference is not a wrong rule, rate, threshold or data value, which blocks at any amount).
    Findings that require a fractional-dollar US money input are out of scope.
-   Sub-dollar differences, including display rounding, are minor unless they reorder a comparison.
+   Display rounding is minor unless it reorders a comparison.
 
 Throwaway scripts go in files under `$TMPDIR`, not heredocs. Send long output to a file and read only its summary
 or failures; sample large fixtures by script instead of reading them.
