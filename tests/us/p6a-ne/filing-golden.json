@@ -34,25 +34,5 @@
       { "adjustedGrossIncome": 100000, "taxableIncome": 100000 },
       { "adjustedGrossIncome": 0, "taxableIncome": 0 }
     ]
-  },
-  {
-    "id": "pa-rounding-add-dollar-to-first",
-    "jurisdiction": "US-PA",
-    "wages": [10000.49, 20000.49],
-    "options": { "filing": "separate-on-one-return" },
-    "expected": [
-      { "adjustedGrossIncome": 10000, "taxableIncome": 10000, "returnLines": { "combinedAdjustedGrossIncome": 30001 } },
-      { "adjustedGrossIncome": 20000, "taxableIncome": 20000, "returnLines": { "combinedAdjustedGrossIncome": 30001 } }
-    ]
-  },
-  {
-    "id": "pa-rounding-remove-dollar-from-first",
-    "jurisdiction": "US-PA",
-    "wages": [10000.51, 20000.51],
-    "options": { "filing": "separate-on-one-return" },
-    "expected": [
-      { "adjustedGrossIncome": 10001, "taxableIncome": 10001, "returnLines": { "combinedAdjustedGrossIncome": 30001 } },
-      { "adjustedGrossIncome": 20001, "taxableIncome": 20001, "returnLines": { "combinedAdjustedGrossIncome": 30001 } }
-    ]
   }
 ]

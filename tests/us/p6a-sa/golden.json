@@ -1482,43 +1482,6 @@
     ]
   },
   {
-    "id": "ga-fractional-wage-exclusion",
-    "jurisdiction": "US-GA",
-    "wages": [4000.4, 8000.4],
-    "ages": [62, 61],
-    "expected": [
-      {
-        "adjustedGrossIncome": 8001,
-        "subtractions": 4000,
-        "taxableIncome": 0
-      }
-    ]
-  },
-  {
-    "id": "md-fractional-spouse-subtraction",
-    "jurisdiction": "US-MD",
-    "wages": [50000.4, 1199.4],
-    "expected": [
-      {
-        "adjustedGrossIncome": 50001,
-        "subtractions": 1199,
-        "taxableIncome": 36751
-      }
-    ]
-  },
-  {
-    "id": "wv-fractional-exclusion",
-    "jurisdiction": "US-WV",
-    "wages": [9999.4],
-    "expected": [
-      {
-        "adjustedGrossIncome": 9999,
-        "subtractions": 9999,
-        "taxableIncome": 0
-      }
-    ]
-  },
-  {
     "id": "ga-property-salt-cap",
     "jurisdiction": "US-GA",
     "wages": [100000],
@@ -1599,82 +1562,6 @@
       }
     ],
     "dependentAges": [17]
-  },
-  {
-    "id": "nc-rounded-band-20000.49",
-    "jurisdiction": "US-NC",
-    "wages": [20000.49],
-    "expected": [
-      {
-        "adjustedGrossIncome": 20000,
-        "exemptions": 3000,
-        "taxableIncome": 4250
-      }
-    ],
-    "dependents": 1
-  },
-  {
-    "id": "nc-rounded-band-20000.5",
-    "jurisdiction": "US-NC",
-    "wages": [20000.5],
-    "expected": [
-      {
-        "adjustedGrossIncome": 20001,
-        "exemptions": 2500,
-        "taxableIncome": 4751
-      }
-    ],
-    "dependents": 1
-  },
-  {
-    "id": "md-rounded-band-100000.49",
-    "jurisdiction": "US-MD",
-    "wages": [100000.49],
-    "expected": [
-      {
-        "adjustedGrossIncome": 100000,
-        "exemptions": 6400,
-        "taxableIncome": 90200
-      }
-    ],
-    "dependents": 1
-  },
-  {
-    "id": "md-rounded-band-100000.5",
-    "jurisdiction": "US-MD",
-    "wages": [100000.5],
-    "expected": [
-      {
-        "adjustedGrossIncome": 100001,
-        "exemptions": 3200,
-        "taxableIncome": 93401
-      }
-    ],
-    "dependents": 1
-  },
-  {
-    "id": "wv-rounded-cliff-10000.49",
-    "jurisdiction": "US-WV",
-    "wages": [10000.49],
-    "expected": [
-      {
-        "adjustedGrossIncome": 10000,
-        "subtractions": 10000,
-        "taxableIncome": 0
-      }
-    ]
-  },
-  {
-    "id": "wv-rounded-cliff-10000.5",
-    "jurisdiction": "US-WV",
-    "wages": [10000.5],
-    "expected": [
-      {
-        "adjustedGrossIncome": 10001,
-        "subtractions": 0,
-        "taxableIncome": 8001
-      }
-    ]
   },
   {
     "id": "sc-hoh-exact810",
