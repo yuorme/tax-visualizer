@@ -314,6 +314,34 @@ p414-sd-property-2027:
   vintage: "2026"
   retrievedOn: 2026-12-04
   publicationStatus: final
+p4-mw-il-schedule-2026:
+  label: Draft 2026 IL-1040 instructions, whole-dollar return rounding
+  publisher: Illinois Department of Revenue
+  url: https://tax.illinois.gov/content/dam/soi/en/web/tax/taxprofessionals/draft-forms/documents/iit-draft-forms/2026-iit-vendor-forms-and-instructions/2026-il-1040-instr-vendor.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p596-ks-svr-form:
+  label: Kansas DOR 2025 K-40SVR and instructions
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/pdf/k-40svr25.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p596-sd-sb21:
+  label: South Dakota 2026 Session Laws chapter 37 (SB 21)
+  publisher: South Dakota Legislature
+  url: https://mylrc.sdlegislature.gov/api/Documents/SessionLaw/305067.pdf?Year=2026
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
+p596-sdcl-10-45a:
+  label: South Dakota Codified Laws chapter 10-45A
+  publisher: South Dakota Legislature
+  url: https://sdlegislature.gov/api/Statutes/10-45A.html?all=true
+  vintage: "2026"
+  retrievedOn: 2026-12-04
+  publicationStatus: final
 
 p4-mw-county-2025:
   label: county-2025

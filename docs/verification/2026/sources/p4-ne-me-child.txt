@@ -1,0 +1,84 @@
+Title: Dependent Exemption Tax Credit
+URL: https://www1.maine.gov/revenue/taxes/tax-relief-credits-programs/income-tax-credits/dependent-exemption-tax-credit
+Fetched: 2026-12-02
+SHA-256 of the original: 1d9e20079e4edcff6b3a9975b8c605629e183380fc18710d8792343e7017f831
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- Skip to top navigation
+- Skip to side navigation
+- Skip to content
+- Skip to footer
+
+[image: Maine Revenue Services logo]
+
+# Dependent Exemption Tax Credit
+
+The dependent exemption tax credit, up to $300, may be claimed for each qualifying child and dependent of the taxpayer for whom the federal child tax credit under Internal Revenue Code, Section 24 was claimed for the same taxable year.
+
+For tax years beginning before 2024, the credit is nonrefundable. For tax years beginning on or after January 1, 2024, the credit is refundable for Maine residents and part-year residents.
+
+The credit for part-year residents is prorated based on the ratio of the taxpayer’s Maine income (Maine adjusted gross income during the period of Maine residency plus Maine source income during the period of nonresidency) to federal adjusted gross income. The credit for nonresidents is limited to the taxpayer’s ratio of Maine source income to federal adjusted gross income.
+
+The credit is subject to phaseout for taxpayers whose Maine adjusted gross income exceeds $400,000 for married taxpayers filing jointly and $200,000 for all other taxpayers.
+
+For tax years beginning after 2024, the credit amount will be adjusted for inflation.
+
+See the applicable Worksheet for Dependent Exemption Tax Credit for each tax year to see if you qualify:
+
+- Tax Year 2025
+- Tax Year 2024
+- Tax Year 2023
+- Tax Year 2022
+
+How does someone apply for the dependent exemption tax credit?
+
+To claim the credit, file Form 1040ME and Schedule A, and complete the Worksheet for Dependent Exemption Tax Credit – Schedule A, Lines 1 and 9.
+
+Statute: 36 M.R.S. § 5219-SS
+
+## Credit
+
+[image: InforME logo]
+
+Copyright © 2025
+All rights reserved.
+
+## Divisions
+
+- Income/Estate Tax
+- Office of Tax Policy
+- Property Tax
+- Sales/Use & Service Provider Tax
+- Compliance
+
+## Individual Tax Types
+
+- Estate Tax
+- Fiduciary Income Tax
+- Individual Income Tax
+- Real Estate Withholding
+
+## Business Tax Types
+
+- Corporate Income Tax
+- Employer Withholding
+- Pass-through Entity Withholding
+- Franchise Tax
+- Fuel Tax
+- Sales/Use & Service Provider Tax
+- Other Taxes
+
+## Support
+
+- Help
+- Accessibility
+- Policies
+- Privacy Policy
+
+### Other
+
+- Contact Us
+- MRS Privacy Policy
+- MRS on LinkedIn

@@ -4,15 +4,21 @@
   "files": [
     {
       "path": "data/us/2026/midwest/IL.yaml",
-      "sha256": "2d3e4c12b43618142a2ed03aa5988c4ab377c4b549f78a93d5da14826f4f4a41"
+      "sha256": "2d3e4c12b43618142a2ed03aa5988c4ab377c4b549f78a93d5da14826f4f4a41",
+      "productionSha256": "946add29d8d01376def292c11a0f975762e82243f0712e3e124033dcc7284b8e",
+      "change": "#596 review"
     },
     {
       "path": "data/us/2026/midwest/KS.yaml",
-      "sha256": "0d6f42a3d29347c4719b2147e5ef74bd3561778e293ab73f6989ba24207c245d"
+      "sha256": "0d6f42a3d29347c4719b2147e5ef74bd3561778e293ab73f6989ba24207c245d",
+      "productionSha256": "54238e2371e468453a0ea4c6112bea954cb6ee7397233c137e750597c00ff1c2",
+      "change": "#596 review"
     },
     {
       "path": "data/us/2026/midwest/SD.yaml",
-      "sha256": "d33504827137ee8bc6527eba4f72c93db07adc814dd91fdc413a36b9c3fc4f96"
+      "sha256": "d33504827137ee8bc6527eba4f72c93db07adc814dd91fdc413a36b9c3fc4f96",
+      "productionSha256": "0cd6f7c24a557c8eb48a37e2fee59684f1e0e9fb4ac5457902dd77258a5d0bf1",
+      "change": "#596 review"
     },
     {
       "path": "docs/verification/2026/sources/p4-mw-acs-b25064-2025.txt",

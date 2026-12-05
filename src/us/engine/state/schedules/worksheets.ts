@@ -110,25 +110,30 @@ export function dualScheduleTax(p: Program, input: ScheduleInput): Amounts & { l
   const rawIncome = input.base.taxableIncome;
   const income = round(rawIncome);
   const agi = round(input.base.adjustedGrossIncome);
-  let line28 = Math.round(rawIncome);
+  let line28 = income;
+  // Annual returns use whole dollars. A supplied estimated-payment worksheet has its own cent-inclusive rows.
+  const publishedFrom = params["regular-published-from"];
+  const tableIncome = publishedFrom === undefined ? income : rawIncome;
   const width = number(params["annual-table-band-width"]);
-  const evaluated = rawIncome < number(params["annual-table-exact-from"]) ? midpoint(rawIncome, width) : income;
-  const high = rawIncome >= number(params["high-income-table-from"]);
+  // From the first upper-inclusive hundred, DFA keeps that dollar in the preceding midpoint band.
+  const bandIncome =
+    publishedFrom === undefined && income >= number(params["annual-table-upper-inclusive-from"])
+      ? income - 1
+      : tableIncome;
+  const evaluated = tableIncome < number(params["annual-table-exact-from"]) ? midpoint(bandIncome, width) : income;
+  const high = tableIncome >= number(params["high-income-table-from"]);
   let tax = round(bracketTax(high ? params["high-income-brackets"] : params["regular-brackets"], evaluated));
   let recapture = 0;
-  const publishedRegular = rows(params["regular-published-rows"]);
-  if (!high && rawIncome >= number(params["regular-published-from"])) {
+  if (!high && publishedFrom !== undefined && rawIncome >= number(publishedFrom)) {
+    const publishedRegular = rows(params["regular-published-rows"]);
     const row = publishedRegular.find(row => rawIncome >= number(row.from) && rawIncome <= number(row.through));
     if (!row) throw new ScheduleGap("No published regular-schedule row");
     // Adjoining published rows supersede the provisional annual-table midpoint throughout their ranges.
     tax = round(number(row["base-tax"]) + (rawIncome - number(row["excess-over"])) * rate(row.rate), 2);
   }
-  if (
-    rawIncome >= number(params["high-income-table-from"]) &&
-    rawIncome <= number(params["high-income-table-through"])
-  ) {
+  if (high && tableIncome <= number(params["high-income-table-through"])) {
     const published = rows(params["high-income-tax-table"]).find(
-      row => rawIncome >= number(row.from) && rawIncome <= number(row.through),
+      row => tableIncome >= number(row.from) && tableIncome <= number(row.through),
     );
     if (!published) throw new ScheduleGap("No published adjustment-band tax row");
     const adjustment = rows(params["high-income-bracket-adjustments"]).find(
