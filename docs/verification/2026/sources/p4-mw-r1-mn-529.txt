@@ -1,0 +1,154 @@
+Title: 2026 Schedule M1529, Education Savings Account Contribution Credit or Subtraction
+URL: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1529-26.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 9b9e8f4eb8e24be1a6a9502845baab4f83eecf846526a14ef57a4a7ee1374b18
+Publication date modified: 2026-10-01
+PDF pages: all 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 3 ---
+
+Your First Name and Initial Last Name Social Security Number
+1 Enter the financial institution, account number, and the amount you contributed in 2026 to each qualified education savings account
+(commonly known as a 529 savings plan). If you contributed to more than five accounts, include a separate sheet.
+Financial Institution: Account Number: Amount:
+Financial Institution: Account Number: Amount:
+Financial Institution: Account Number: Amount:
+Financial Institution: Account Number: Amount:
+Financial Institution: Account Number: Amount:
+Total amount of contributions from separate sheet (if any):
+Enter the total amount you contributed to all qualified education savings accounts . . . . . . . . . . . . . . . . . . . . 1
+2 Enter the total amounts withdrawn or distributed in 2026 from all accounts (see instructions) . . . . . . . . . . . . 2
+3 Subtract line 2 from line 1. If the result is zero or less, STOP HERE; you do not qualify . . . . . . . . . . . . . . . . . . . . 3
+If you are claiming the subtraction
+4 Enter the lesser of the amount on line 3 or $1,500
+($3,000 if you are married and filing a joint return) here and on line 17 of Schedule M1M . . . . . . . . . . . . . . . . 4
+If you claim the subtraction, you cannot claim the credit.
+If you are claiming the credit
+5 Enter the result from step 11 of the Worksheet for Line 5 here.
+If you claim the credit, you cannot claim the subtraction.
+Full-Year Residents: Also enter this amount on line 7 of Schedule M1C . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+6 Part-Year Residents: Multiply line 5 by line 30 of Schedule M1NR. Enter the result here
+and on line 7 of Schedule M1C . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Complete lines 7-15 if a distribution from your account was not used to pay qualified expenses.
+7 Enter the amount of distributions from your accounts that were not used for Minnesota qualified expenses . 7
+8 Multiply the total amount of Education Savings Account Credits
+claimed in prior years on Schedule M1C by 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+9 Enter the total amount of contributions made to your qualified accounts in all taxable years . . . . . . . . . . . . . . 9
+10 Divide line 8 by line 9 (carry to five decimal places). If line 8 is more than line 9, enter 1 . . . . . . . . . . . . . . . . . 10
+11 Enter the total amount of subtractions claimed in prior years on Schedule M1M . . . . . . . . . . . . . . . . . . . . . . . 11
+12 Divide line 11 by line 9 (carry to five decimal places). If line 11 is more than line 9, enter 1 . . . . . . . . . . . . . . . 12
+13 Multiply line 10 by 50% (0.50), then multiply the result by line 7. Round to the nearest whole dollar. . . . . . . 13
+14 Multiply line 12 by 10% (0.10), then multiply the result by line 7. Round to the nearest whole dollar. . . . . . . 14
+15 Add lines 13 and 14. Enter here and include on line 14a of Form M1. Check the box for Schedule M1529 . . 15
+2026 Schedule M1529, Education Savings Account
+Contribution Credit or Subtraction
+Complete this form to claim either the credit or the subtraction. You cannot claim both.
+9995
+*261291*
+.
+.
+FINAL DRAFT — 10/1/26
+
+--- PDF page 2 of 3 ---
+
+Am I eligible?
+You may be eligible for the credit or subtraction if you contributed to a qualified education savings account, regardless of the owner or
+beneficiary.
+If you are a part-year resident, you will determine your credit based on your percentage of income allocated to Minnesota on Schedule
+M1NR, Nonresidents/Part-Year Residents.
+You do not qualify for the credit if you are a nonresident or are eligible to be claimed as a dependent.
+What is a qualified education savings account?
+A qualified education savings account is any state-sponsored section 529 savings plan, including prepaid tuition plans.
+What expenses do not qualify?
+Qualified expenses do not include amounts paid for K-12 education expenses and post-secondary credentialling expenses. If you had any
+of these expenses, you must include the lesser of distributions or the earnings reported on federal Form 1099-Q from the savings plan on
+line 6 of Schedule M1M, Income Additions and Subtractions.
+K-12 education expenses that do not qualify:
+• Tuition
+• Course materials
+• Books
+• Instructional materials
+• Tuition for tutoring
+• Fees for nationally standardized tests, advance placement exams
+• College admissions exams
+Post secondary credentialing expenses that do not qualify:
+• Expenses incurred in attending a postsecondary credential program that awards postsecondary employment credentials, including a
+postsecondary employment credential that is industry recognized
+• An apprenticeship that is registered and certified with the Secretary of Labor under the National Apprenticeship Act
+• Any occupational or professional license issued or recognized by a state or the federal government
+• Any recognized postsecondary credential as defined under section 3 of the Workforce Innovation and Opportunity Act.
+Can I claim both the credit and subtraction?
+No. You may claim either the credit or the subtraction. You cannot claim both.
+Is it better to take the credit or subtraction?
+It depends on your Minnesota residency, filing status, and income.
+Full and part-year residents: If your Federal Adjusted Gross Income (FAGI) is $98,410 or less, the credit will generally provide a
+greater benefit to you. If your FAGI is more than $98,410 but less than $123,410 ($202,140 if you are married and filing a joint return),
+complete the Worksheet for Line 5.
+If your filing status is Married Filing Jointly and your FAGI is more than $202,140 ($123,410 for all other filing statuses), you are not
+eligible for the credit. If you are not eligible for the credit, you may be eligible for the subtraction, but not both.
+Nonresidents or individuals eligible to be claimed as a dependent: You are not eligible for the credit. You may be eligible for the
+subtraction.
+Do I need proof of my contributions?
+Yes. Save canceled checks and keep a detailed record of your contributions (such as brokerage and account statements). We may ask you to
+show these records if we have questions.
+If you claim the credit or subtraction, maintain a record of the amounts claimed while any education savings account is open.
+Line Instructions
+Round amounts to the nearest whole dollar.
+Line 1
+Enter the financial institution, account number, and amount you contributed in 2026 for each qualified education savings account. If you
+contributed to more than five accounts, include a list of additional accounts on a separate sheet.
+2026 Schedule M1529 Instructions
+Continued
+
+--- PDF page 3 of 3 ---
+
+Line 2
+Enter the total amount of all distributions from accounts that, during the year, you either:
+• Were listed as an account owner of
+• Made a contribution to
+Generally, distributions are reported on federal Form 1099-Q. Do not include transfers or rollovers to other qualified accounts.
+Line 4
+If you are taking the subtraction instead of the credit, stop here. Enter this amount on line 17 of Schedule M1M. You may not claim both the
+credit and the subtraction.
+If you are taking the credit instead of the subtraction, skip this line and go to line 5.
+Line 5
+If you are taking the credit, enter this amount on line 7 of Schedule M1C, Nonrefundable Credits. You may not claim the credit if any of these
+apply:
+• You claim the Education Savings Account Contribution Subtraction
+• You are eligible to be claimed as a dependent
+• You are a nonresident
+Line 7
+Enter the total distributions from your accounts in 2026 that were not used for qualified expenses. Do not include distributions that are
+subject to additional tax at the federal level.
+Line 8
+Multiply the total amount of Education Savings Account Credits claimed in prior years on Schedule M1C by 2. You must include all credits
+claimed, even if an unqualified distribution came from only one account.
+Line 9
+Enter the total amount of contributions made to your qualified accounts in all taxable years. Include contributions made to all accounts, not
+just those with an unqualified withdrawal.
+Line 11
+Enter the total amount of subtractions claimed in prior years on Schedule M1M.
+Worksheet for Line 5 (529 Credit)
+1 Enter the amount from line 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2 Multiply the amount from step 1 by 50% (.50) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3 Enter the amount from line 1 of Form M1. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4 If step 3 is less than or equal to $98,410, skip steps 5-9 and enter $500 on step 10.
+If step 3 is over $98,410, use the table below to determine steps 5, 7, and 9 for your filing status.
+Married filing jointly
+If step 3 is:
+Over But Not Over Use for Step 5 Use for Step 7 Use for Step 9
+$98,410 $123,410 $98,410 0.01 $500
+$123,410 $177,140 $0 0.00 $250
+$177,140 — $177,140 0.01 $250
+All other filing statuses
+If step 3 is over $98,410: Use for Step 5 Use for Step 7 Use for Step 9
+$98,410 0.02 $500
+5 Enter the appropriate amount for this step from the table above. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6 Subtract step 5 from step 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7 Enter the appropriate amount for this step from the table above. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8 Multiply step 6 by step 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9 Enter the appropriate amount for this step from the table above. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+10 Subtract step 8 from step 9 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+11 Enter the amount from step 2 or step 10, whichever is less. Enter this amount on line 5 of Schedule M1529 . . . . . . . . .

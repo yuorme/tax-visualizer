@@ -1,0 +1,3330 @@
+# Tax year 2026 only. Program params are inputs for P6/P7, not implemented tax formulas.
+jurisdiction: US-MN
+name: Minnesota
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: mn-base
+        program: mn-agi-deductions-and-exemptions
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a2
+          sources:
+            - p4-mw-mn-book
+            - p4-mw-mn-itemized
+            - p4-mw-mn-inflation
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Published 2026 indexed amounts; rule worksheets from final-draft 11/13 and 11/4 vendor forms,
+            subject to final publication. No unsupported education or special employment facts assumed.
+        params:
+          starting-point: federal-agi
+          section125: follows-federal-w2
+          traditional401k: follows-federal-w2
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 15300
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-mw-mn-inflation
+                    - p4-mw-mn-schedule
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              head-of-household:
+                status: available
+                value: 23000
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 30600
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 15300
+                unit: USD/year
+                evidence: *a1
+          deduction-limit:
+            fields:
+              first-threshold:
+                status: available
+                value: 244400
+                unit: USD/year
+                evidence: *a1
+              second-threshold:
+                status: available
+                value: 337800
+                unit: USD/year
+                evidence: *a1
+              separate-first-threshold:
+                status: available
+                value: 122200
+                unit: USD/year
+                evidence: *a1
+              separate-second-threshold:
+                status: available
+                value: 168900
+                unit: USD/year
+                evidence: *a1
+              first-rate:
+                status: available
+                value: 0.03
+                unit: fraction
+                evidence: *a2
+              second-rate:
+                status: available
+                value: 0.1
+                unit: fraction
+                evidence: *a2
+              maximum-reduction:
+                status: available
+                value: 0.8
+                unit: fraction
+                evidence: *a2
+              mandatory-reduction-above:
+                status: available
+                value: 1107750
+                unit: USD/year
+                evidence: *a1
+          personal-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          dependent-exemption:
+            status: available
+            value: 5300
+            unit: USD/year
+            evidence: *a1
+          dependent-phaseout-start:
+            fields:
+              single:
+                status: available
+                value: 244500
+                unit: USD/year
+                evidence: *a1
+              head-of-household:
+                status: available
+                value: 305600
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 366700
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 183350
+                unit: USD/year
+                evidence: *a1
+          dependent-phaseout-step:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a2
+          separate-dependent-step:
+            status: available
+            value: 1250
+            unit: USD/year
+            evidence: *a2
+          dependent-reduction-per-step:
+            status: available
+            value: 0.02
+            unit: fraction
+            evidence: *a2
+          dependent-step-rounding: ceil excess divided by step, cap reduction at 100 percent
+          itemized:
+            fields:
+              medical-agi-floor:
+                status: available
+                value: 0.1
+                unit: fraction
+                evidence: *a2
+              property-tax-cap:
+                status: available
+                value: 10000
+                unit: USD/year
+                evidence: *a2
+              separate-property-tax-cap:
+                status: available
+                value: 5000
+                unit: USD/year
+                evidence: *a2
+              eligible: Eligible home mortgage interest, charity and capped real/personal property tax, medical above floor.
+                No income or general sales taxes. Minnesota election independent of federal; both separate
+                spouses must itemize if either does. Charitable gifts first reduced by one percent of
+                Minnesota AGI; this floor also applies when itemizing.
+              phaseout: Apply the same deduction limitation to ordinary mortgage/charity/property deductions; medical,
+                investment interest and casualty exclusions are protected. At the mandatory high-income
+                threshold reduce by 80 percent as worksheet B directs.
+              charity-agi-floor:
+                status: available
+                value: 0.01
+                unit: fraction
+                evidence:
+                  sources:
+                    - p4-mw-r1-mn-itemized
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: "2026 M1SA final-draft lines 18-21: subtract one percent of Minnesota AGI from otherwise eligible
+                    charitable gifts, floored at zero."
+          nonitemizer-charity:
+            fields:
+              agi-floor-rate:
+                status: available
+                value: 0.01
+                unit: fraction
+                evidence:
+                  sources:
+                    - p4-mw-mn-modifications
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: Final-draft 11/20/26 M1M worksheet.
+              floor:
+                status: available
+                value: 500
+                unit: USD/year
+                evidence: &a3
+                  sources:
+                    - p4-mw-mn-modifications
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: Final-draft 11/20/26 M1M rule.
+              rate:
+                status: available
+                value: 0.5
+                unit: fraction
+                evidence: *a3
+              definition: For Minnesota standard-deduction filers, subtract 50 percent of qualifying charitable
+                contributions after a 1-percent AGI reduction and then $500; no double claim with state
+                itemization.
+  schedule:
+    status: available
+    programs:
+      - id: mn-schedule-single
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0535
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 33310
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.068
+                  unit: fraction
+                  evidence: *a1
+                base-tax: {"status":"available","value":1782.09,"unit":"USD/year","evidence":{"sources":["p4-mw-mn-book"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Transcribed from the November 13 final draft M1 instructions."}}
+            - fields:
+                from:
+                  status: available
+                  value: 109430
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0785
+                  unit: fraction
+                  evidence: *a1
+                base-tax: {"status":"available","value":6958.25,"unit":"USD/year","evidence":{"sources":["p4-mw-mn-book"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Transcribed from the November 13 final draft M1 instructions."}}
+            - fields:
+                from:
+                  status: available
+                  value: 203150
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0985
+                  unit: fraction
+                  evidence: *a1
+                base-tax: {"status":"available","value":14315.27,"unit":"USD/year","evidence":{"sources":["p4-mw-mn-book"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Transcribed from the November 13 final draft M1 instructions."}}
+          tax-table-rule: Use M1 line 10 table below $90,000; use rate schedule at and above $90,000.
+            Use the inflation bulletin's $96,740 MFS floor in place of the draft's $96,470 excess label.
+      - id: mn-schedule-head-of-household
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - head-of-household
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0535
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 41010
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.068
+                  unit: fraction
+                  evidence: *a1
+                base-tax: {"status":"available","value":2194.04,"unit":"USD/year","evidence":{"sources":["p4-mw-mn-book"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Transcribed from the November 13 final draft M1 instructions."}}
+            - fields:
+                from:
+                  status: available
+                  value: 164800
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0785
+                  unit: fraction
+                  evidence: *a1
+                base-tax: {"status":"available","value":10611.76,"unit":"USD/year","evidence":{"sources":["p4-mw-mn-book"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Transcribed from the November 13 final draft M1 instructions."}}
+            - fields:
+                from:
+                  status: available
+                  value: 270060
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0985
+                  unit: fraction
+                  evidence: *a1
+                base-tax: {"status":"available","value":18874.67,"unit":"USD/year","evidence":{"sources":["p4-mw-mn-book"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Transcribed from the November 13 final draft M1 instructions."}}
+          tax-table-rule: Use M1 line 10 table below $90,000; use rate schedule at and above $90,000.
+            Use the inflation bulletin's $96,740 MFS floor in place of the draft's $96,470 excess label.
+      - id: mn-schedule-married-filing-jointly
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - married-filing-jointly
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0535
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 48700
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.068
+                  unit: fraction
+                  evidence: *a1
+                base-tax: {"status":"available","value":2605.45,"unit":"USD/year","evidence":{"sources":["p4-mw-mn-book"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Transcribed from the November 13 final draft M1 instructions."}}
+            - fields:
+                from:
+                  status: available
+                  value: 193480
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0785
+                  unit: fraction
+                  evidence: *a1
+                base-tax: {"status":"available","value":12450.49,"unit":"USD/year","evidence":{"sources":["p4-mw-mn-book"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Transcribed from the November 13 final draft M1 instructions."}}
+            - fields:
+                from:
+                  status: available
+                  value: 337930
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0985
+                  unit: fraction
+                  evidence: &a4
+                    sources:
+                      - p4-mw-mn-inflation
+                      - p4-mw-mn-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                base-tax: {"status":"available","value":23789.82,"unit":"USD/year","evidence":{"sources":["p4-mw-mn-book"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Transcribed from the November 13 final draft M1 instructions."}}
+          tax-table-rule: Use M1 line 10 table below $90,000; use rate schedule at and above $90,000.
+            Use the inflation bulletin's $96,740 MFS floor in place of the draft's $96,470 excess label.
+      - id: mn-schedule-married-filing-separately
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - married-filing-separately
+        evidence: *a4
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 0.0535
+                  unit: fraction
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 24350
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 0.068
+                  unit: fraction
+                  evidence: *a4
+                base-tax: {"status":"available","value":1302.73,"unit":"USD/year","evidence":{"sources":["p4-mw-mn-book"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Transcribed from the November 13 final draft M1 instructions."}}
+            - fields:
+                from:
+                  status: available
+                  value: 96740
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 0.0785
+                  unit: fraction
+                  evidence: *a4
+                base-tax: {"status":"available","value":6225.25,"unit":"USD/year","evidence":{"sources":["p4-mw-mn-book"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Transcribed from the November 13 final draft M1 instructions."}}
+            - fields:
+                from:
+                  status: available
+                  value: 168965
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 0.0985
+                  unit: fraction
+                  evidence: *a4
+                base-tax: {"status":"available","value":11894.91,"unit":"USD/year","evidence":{"sources":["p4-mw-mn-book"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Transcribed from the November 13 final draft M1 instructions."}}
+          tax-table-rule: Use M1 line 10 table below $90,000; use rate schedule at and above $90,000.
+            Use the inflation bulletin's $96,740 MFS floor in place of the draft's $96,470 excess label.
+  credits:
+    status: available
+    programs:
+      - id: mn-minimum-tax
+        program: mn-alternative-minimum-tax
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence:
+          sources:
+            - p4-mw-mn-amt
+            - p4-mw-mn-inflation
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Final-draft 11/13/26 AMT worksheet; final indexed exemptions.
+        params:
+          rate:
+            status: available
+            value: 0.0675
+            unit: fraction
+            evidence: *a2
+          exemption:
+            fields:
+              single:
+                status: available
+                value: 73100
+                unit: USD/year
+                evidence: *a4
+              head-of-household:
+                status: available
+                value: 73100
+                unit: USD/year
+                evidence: *a4
+              married-filing-jointly:
+                status: available
+                value: 97470
+                unit: USD/year
+                evidence: *a4
+              married-filing-separately:
+                status: available
+                value: 48740
+                unit: USD/year
+                evidence: *a4
+          phaseout-start:
+            fields:
+              single:
+                status: available
+                value: 112500
+                unit: USD/year
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 112500
+                unit: USD/year
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 150000
+                unit: USD/year
+                evidence: *a2
+              married-filing-separately:
+                status: available
+                value: 75000
+                unit: USD/year
+                evidence: *a2
+          phaseout-rate:
+            status: available
+            value: 0.25
+            unit: fraction
+            evidence: *a2
+          calculation: AMTI starts at federal AGI; subtract allowable medical, charity and other M1MT subtractions, not
+            standard deduction, property taxes, dependent exemptions or home mortgage interest. Compare
+            tentative AMT to regular tax before credits; add positive excess before nonrefundable credits.
+          assumption: No prior-year AMT carryforward.
+      - id: mn-child-working-family
+        program: mn-child-and-working-family-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a5
+          sources:
+            - p4-mw-mn-inflation
+            - p4-mw-mn-family
+            - p4-mw-mn-credit-law
+            - p4-mw-mn-working-law
+            - p4-mw-r1-mn-children
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Final inflation bulletin and enacted law with final-draft 10/1/26 worksheet. Assume no advance
+            payments or prior-year minimum-credit base, ordinary eligible identification/residence, adults not
+            another dependent. MFS spouses living together do not qualify.
+        params:
+          working-rate:
+            status: available
+            value: 0.04
+            unit: fraction
+            evidence: *a5
+          working-earnings-cap:
+            status: available
+            value: 9690
+            unit: USD/year
+            evidence: *a4
+          child-amount:
+            status: available
+            value: 1800
+            unit: USD/year
+            evidence: *a4
+          child-age-exclusive:
+            status: available
+            value: 18
+            unit: years
+            evidence: *a5
+          older-child-amounts:
+            - status: available
+              value: 0
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 1020
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 2330
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 2770
+              unit: USD/year
+              evidence: *a4
+          older-children: Age 18 qualifies regardless student status; ages 19 through 23 require supplied
+            fullTimeStudent=true; permanent total disability qualifies at any age. Apply relationship,
+            residency and joint-return tests independently of federal EITC SSN eligibility. No enrollment
+            assumption replaces the supplied field.
+          phaseout-start:
+            status: available
+            value: 32680
+            unit: USD/year
+            evidence: *a4
+          joint-phaseout-start:
+            status: available
+            value: 38770
+            unit: USD/year
+            evidence: *a4
+          phaseout-rate:
+            status: available
+            value: 0.12
+            unit: fraction
+            evidence: *a5
+          older-only-phaseout-rate:
+            status: available
+            value: 0.09
+            unit: fraction
+            evidence: *a5
+          income: Greater of federal AGI and earned income
+          refundable: true
+          qualification: Childless age 19 through 64 with US principal home over half the year; ordinary full-year
+            residents. MFS living together is ineligible; no prior-year advances assumed.
+          child-identification: SSN, ITIN or ATIN accepted for an otherwise qualifying child or older child;
+            eligibleSsn=false does not itself disqualify Minnesota credits.
+          child-identification-accepts-itin: true
+          student-status-required-from-age:
+            status: available
+            value: 19
+            unit: years
+            evidence: &a6
+              sources:
+                - p4-mw-r1-mn-children
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: "Final-draft M1DQC age test: below 19, or below 24 and student, or permanently disabled. Older
+                credit begins at age 18."
+          student-status-required-through-age:
+            status: available
+            value: 23
+            unit: years
+            evidence: *a6
+      - id: mn-marriage
+        program: mn-marriage-penalty-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - married-filing-jointly
+        evidence:
+          sources:
+            - p4-mw-mn-marriage
+            - p4-mw-mn-marriage-algorithm
+            - p4-mw-mn-inflation
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Final-draft 10/1/26 M1MA with published 2026 vendor calculation example.
+        params:
+          minimum-lesser-earnings:
+            status: available
+            value: 31000
+            unit: USD/year
+            evidence: *a2
+          minimum-joint-taxable-income:
+            status: available
+            value: 49000
+            unit: USD/year
+            evidence: *a2
+          direct-formula-lesser-earnings-from:
+            status: available
+            value: 125000
+            unit: USD/year
+            evidence: *a2
+          lesser-earnings-table-width:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a2
+          joint-income-table-width:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a2
+          joint-income-table-start:
+            status: available
+            value: 49000
+            unit: USD/year
+            evidence: *a2
+          table-last-open-column-from:
+            status: available
+            value: 339000
+            unit: USD/year
+            evidence: *a2
+          half-joint-standard:
+            status: available
+            value: 15300
+            unit: USD/year
+            evidence: *a4
+          maximum:
+            status: available
+            value: 1894
+            unit: USD/year
+            evidence: *a2
+          refundable: false
+          calculation: Below $125,000 lesser earnings, use M1MA lookup cell (midpoints of $1,000 lesser-earnings and
+            $10,000 joint-taxable bands), not the exact-input formula. At/above $125,000, subtract half joint
+            standard from lesser earned income, then compare single tax on each split taxable amount with
+            joint regular tax, floor zero and cap. Full source table retained.
+      - id: mn-dependent-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a7
+          sources:
+            - p4-mw-r1-mn-care2026
+            - p4-mw-mn-inflation
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Published 2026 vendor final-draft parameters; not enacted projections. Replace if final forms
+            change.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          expense-cap-one:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: *a7
+          expense-cap-multiple:
+            status: available
+            value: 6000
+            unit: USD/year
+            evidence: *a7
+          initial-rate:
+            status: available
+            value: 0.35
+            unit: fraction
+            evidence: *a7
+          minimum-rate:
+            status: available
+            value: 0.2
+            unit: fraction
+            evidence: *a7
+          initial-agi-boundary:
+            status: available
+            value: 15000
+            unit: USD/year
+            evidence: *a7
+          rate-step-income:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a7
+          rate-step:
+            status: available
+            value: 0.01
+            unit: fraction
+            evidence: *a7
+          phaseout-start:
+            status: available
+            value: 65610
+            unit: USD/year
+            evidence: *a7
+          phaseout-rate:
+            status: available
+            value: 0.05
+            unit: fraction
+            evidence: *a7
+          refundable: true
+          eligibility: Minnesota computation follows pre-2026 federal section 21 percentages and earned-income limits,
+            not federal tax-liability cap; state special newborn/home-care rules need additional facts. Deemed
+            expenses require state-specific election.
+      - id: mn-long-term-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a8
+          sources:
+            - p4-mw-r1-mn-deferred
+            - p4-mw-mn-inflation
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.25
+            unit: fraction
+            evidence: *a8
+          per-beneficiary-maximum:
+            status: available
+            value: 100
+            unit: USD/year
+            evidence: *a8
+          joint-maximum:
+            status: available
+            value: 200
+            unit: USD/year
+            evidence: *a8
+          minimum-policy-lifetime-benefit:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a8
+          refundable: false
+          eligibility: Qualified long-term-care insurance premiums not deducted elsewhere; both spouses must be
+            beneficiaries for joint maximum.
+      - id: mn-past-military-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a8
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 750
+            unit: USD/year
+            evidence: *a8
+          phaseout-start:
+            status: available
+            value: 30000
+            unit: USD/year
+            evidence: *a8
+          phaseout-rate:
+            status: available
+            value: 0.1
+            unit: fraction
+            evidence: *a8
+          refundable: false
+          eligibility: Qualified service duration, military pension eligibility or permanent total service disability;
+            military retirement subtraction election excludes duplicate credit.
+      - id: mn-combat-service-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a8
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          per-month:
+            status: available
+            value: 120
+            unit: USD/year
+            evidence: *a8
+          refundable: true
+          eligibility: Minnesota resident qualifying combat/hazardous service, including part of qualifying month;
+            separate certification required.
+      - id: mn-stillbirth-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a8
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a8
+          refundable: true
+          eligibility: Parent of stillborn child with certificate of birth resulting in stillbirth; claim in year of
+            stillbirth.
+      - id: mn-student-loan-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a8
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          per-person-maximum:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a8
+          agi-exclusion:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a8
+          income-reduction-rate:
+            status: available
+            value: 0.1
+            unit: fraction
+            evidence: *a8
+          original-loan-principal-rate:
+            status: available
+            value: 0.1
+            unit: fraction
+            evidence: *a8
+          refundable: false
+          calculation: Least of positive eligible principal-and-interest payments minus 10% of AGI above $10,000; earned
+            income; interest paid plus 10% original eligible principal; $500. Joint filers compute each spouse
+            using allocated AGI. Qualifying higher-education loans only.
+      - id: mn-k12-education-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a9
+          sources:
+            - p4-mw-r1-mn-education
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Published 2026 vendor final-draft parameters; not enacted projections. Replace if final forms
+            change.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.75
+            unit: fraction
+            evidence: *a9
+          per-child-maximum:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *a9
+          hardware-software-family-cap:
+            status: available
+            value: 200
+            unit: USD/year
+            evidence: *a9
+          phaseout-start:
+            status: available
+            value: 77550
+            unit: USD/year
+            evidence: *a9
+          one-child-phaseout-rate:
+            status: available
+            value: 0.25
+            unit: fraction
+            evidence: *a9
+          multiple-child-phaseout-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a9
+          refundable: true
+          eligibility: Eligible K-12 expenses, SSN qualifying child, relationship/residency tests; no MFS; no tuition;
+            no duplicate subtraction for credited expenses.
+      - id: mn-teacher-masters-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a10
+          sources:
+            - p4-mw-r1-mn-masters
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Published 2026 vendor final-draft parameters; not enacted projections. Replace if final forms
+            change.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          maximum-per-degree:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a10
+          refundable: false
+          eligibility: Qualifying licensed teacher completing accredited master degree in licensure core content,
+            expenses not reimbursed/credited/deducted; excludes pedagogy degree.
+      - id: mn-529-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a11
+          sources:
+            - p4-mw-r1-mn-529
+            - p4-mw-mn-inflation
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Published 2026 vendor final-draft parameters; not enacted projections. Replace if final forms
+            change.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a11
+          maximum:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a11
+          first-phaseout-threshold:
+            status: available
+            value: 98410
+            unit: USD/year
+            evidence: *a11
+          joint-plateau-start:
+            status: available
+            value: 123410
+            unit: USD/year
+            evidence: *a11
+          joint-plateau-end:
+            status: available
+            value: 177140
+            unit: USD/year
+            evidence: *a11
+          joint-final-threshold:
+            status: available
+            value: 202140
+            unit: USD/year
+            evidence: *a11
+          nonjoint-final-threshold:
+            status: available
+            value: 123410
+            unit: USD/year
+            evidence: *a11
+          nonjoint-phaseout-rate:
+            status: available
+            value: 0.02
+            unit: fraction
+            evidence: *a11
+          joint-phaseout-rate:
+            status: available
+            value: 0.01
+            unit: fraction
+            evidence: *a11
+          joint-plateau-maximum:
+            status: available
+            value: 250
+            unit: USD/year
+            evidence: *a11
+          refundable: false
+          eligibility: Qualified section 529 contributions less distributions; exclude same amounts claimed as
+            subtraction; final-draft worksheet phaseout, filing status and recapture rules apply.
+      - id: mn-homeowner-refund-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence:
+          sources:
+            - p414-mn-m1pr-payable-2026
+            - p414-mn-m1pr-instructions
+            - p414-mn-m1pr-special
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: The 2025 return is final. The 2026 M1PR worksheet is transcribed from the November 2 final draft.
+        params:
+          not-yet-modelled: true
+          refundable: true
+          tenure: owner
+          property-tax-payable-2026:
+            fields:
+              income-maximum-exclusive: {"status":"available","value":142490,"unit":"USD/year", "evidence": &m1pr2025 {"sources":["p414-mn-m1pr-payable-2026"],"vintage":"2025","basis":"published","estimated":false} }
+              worksheet-property-tax-from: {"status":"available","value":3500,"unit":"USD/year", "evidence": *m1pr2025 }
+              one-time-regular-increase: {"status":"available","value":0.1488,"unit":"fraction", "evidence": *m1pr2025 }
+              worksheet-rows:
+                - fields: { from: {"status":"available","value":0,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":2190,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.01,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.88,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+                - fields: { from: {"status":"available","value":2190,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":4360,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.011,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.88,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+                - fields: { from: {"status":"available","value":4360,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":6600,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.012,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.88,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+                - fields: { from: {"status":"available","value":6600,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":8810,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.013,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+                - fields: { from: {"status":"available","value":8810,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":10990,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.014,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+                - fields: { from: {"status":"available","value":10990,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":15380,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.015,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+                - fields: { from: {"status":"available","value":15380,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":17560,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.016,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+                - fields: { from: {"status":"available","value":17560,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":19780,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.017,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+                - fields: { from: {"status":"available","value":19780,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":21970,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.018,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+                - fields: { from: {"status":"available","value":21970,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":24150,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.019,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.78,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+                - fields: { from: {"status":"available","value":24150,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":30770,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.78,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+                - fields: { from: {"status":"available","value":30770,"unit":"USD/year", "evidence": *m1pr2025 }, through-exclusive: {"status":"available","value":37370,"unit":"USD/year", "evidence": *m1pr2025 }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2025 }, refund-share: {"status":"available","value":0.73,"unit":"fraction", "evidence": *m1pr2025 }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025 } }
+                - fields: { from: {"status":"available","value":37370,"unit":"USD/year", "evidence": &m1pr2025b {"sources":["p414-mn-m1pr-payable-2026"],"vintage":"2025","basis":"published","estimated":false} }, through-exclusive: {"status":"available","value":52720,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.68,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":3480,"unit":"USD/year", "evidence": *m1pr2025b } }
+                - fields: { from: {"status":"available","value":52720,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":76880,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.68,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":2820,"unit":"USD/year", "evidence": *m1pr2025b } }
+                - fields: { from: {"status":"available","value":76880,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":87860,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.63,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":2470,"unit":"USD/year", "evidence": *m1pr2025b } }
+                - fields: { from: {"status":"available","value":87860,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":98850,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.021,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.63,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":2040,"unit":"USD/year", "evidence": *m1pr2025b } }
+                - fields: { from: {"status":"available","value":98850,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":109840,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.022,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.63,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":1830,"unit":"USD/year", "evidence": *m1pr2025b } }
+                - fields: { from: {"status":"available","value":109840,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":120820,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.023,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.63,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":1600,"unit":"USD/year", "evidence": *m1pr2025b } }
+                - fields: { from: {"status":"available","value":120820,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":127420,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.024,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.58,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":1350,"unit":"USD/year", "evidence": *m1pr2025b } }
+                - fields: { from: {"status":"available","value":127420,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":131840,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.025,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.58,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":1130,"unit":"USD/year", "evidence": *m1pr2025b } }
+                - fields: { from: {"status":"available","value":131840,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":137160,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.025,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.53,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":920,"unit":"USD/year", "evidence": *m1pr2025b } }
+                - fields: { from: {"status":"available","value":137160,"unit":"USD/year", "evidence": *m1pr2025b }, through-exclusive: {"status":"available","value":142490,"unit":"USD/year", "evidence": *m1pr2025b }, threshold: {"status":"available","value":0.025,"unit":"fraction", "evidence": *m1pr2025b }, refund-share: {"status":"available","value":0.53,"unit":"fraction", "evidence": *m1pr2025b }, maximum: {"status":"available","value":680,"unit":"USD/year", "evidence": *m1pr2025b } }
+          property-tax-payable-2027:
+            fields:
+              income-maximum-exclusive: {"status":"available","value":147110,"unit":"USD/year", "evidence": &m1pr2026 {"sources":["p414-mn-m1pr-instructions"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"November 2 final-draft M1PR worksheet; confirm against the final publication."} }
+              worksheet-property-tax-from: {"status":"available","value":3500,"unit":"USD/year", "evidence": *m1pr2026 }
+              worksheet-rows:
+                - fields: { from: {"status":"available","value":0,"unit":"USD/year", "evidence": *m1pr2026 }, through-exclusive: {"status":"available","value":2260,"unit":"USD/year", "evidence": *m1pr2026 }, threshold: {"status":"available","value":0.01,"unit":"fraction", "evidence": *m1pr2026 }, refund-share: {"status":"available","value":0.88,"unit":"fraction", "evidence": *m1pr2026 }, maximum: {"status":"available","value":3600,"unit":"USD/year", "evidence": *m1pr2026 } }
+                - fields: { from: {"status":"available","value":2260,"unit":"USD/year", "evidence": *m1pr2026 }, through-exclusive: {"status":"available","value":4500,"unit":"USD/year", "evidence": *m1pr2026 }, threshold: {"status":"available","value":0.011,"unit":"fraction", "evidence": *m1pr2026 }, refund-share: {"status":"available","value":0.88,"unit":"fraction", "evidence": *m1pr2026 }, maximum: {"status":"available","value":3600,"unit":"USD/year", "evidence": *m1pr2026 } }
+                - fields: { from: {"status":"available","value":4500,"unit":"USD/year", "evidence": *m1pr2026 }, through-exclusive: {"status":"available","value":6810,"unit":"USD/year", "evidence": *m1pr2026 }, threshold: {"status":"available","value":0.012,"unit":"fraction", "evidence": *m1pr2026 }, refund-share: {"status":"available","value":0.88,"unit":"fraction", "evidence": *m1pr2026 }, maximum: {"status":"available","value":3600,"unit":"USD/year", "evidence": *m1pr2026 } }
+                - fields: { from: {"status":"available","value":6810,"unit":"USD/year", "evidence": *m1pr2026 }, through-exclusive: {"status":"available","value":9090,"unit":"USD/year", "evidence": *m1pr2026 }, threshold: {"status":"available","value":0.013,"unit":"fraction", "evidence": *m1pr2026 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2026 }, maximum: {"status":"available","value":3600,"unit":"USD/year", "evidence": *m1pr2026 } }
+                - fields: { from: {"status":"available","value":9090,"unit":"USD/year", "evidence": *m1pr2026 }, through-exclusive: {"status":"available","value":11340,"unit":"USD/year", "evidence": *m1pr2026 }, threshold: {"status":"available","value":0.014,"unit":"fraction", "evidence": *m1pr2026 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2026 }, maximum: {"status":"available","value":3600,"unit":"USD/year", "evidence": *m1pr2026 } }
+                - fields: { from: {"status":"available","value":11340,"unit":"USD/year", "evidence": *m1pr2026 }, through-exclusive: {"status":"available","value":15880,"unit":"USD/year", "evidence": *m1pr2026 }, threshold: {"status":"available","value":0.015,"unit":"fraction", "evidence": *m1pr2026 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2026 }, maximum: {"status":"available","value":3600,"unit":"USD/year", "evidence": *m1pr2026 } }
+                - fields: { from: {"status":"available","value":15880,"unit":"USD/year", "evidence": *m1pr2026 }, through-exclusive: {"status":"available","value":18130,"unit":"USD/year", "evidence": *m1pr2026 }, threshold: {"status":"available","value":0.016,"unit":"fraction", "evidence": *m1pr2026 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2026 }, maximum: {"status":"available","value":3600,"unit":"USD/year", "evidence": *m1pr2026 } }
+                - fields: { from: {"status":"available","value":18130,"unit":"USD/year", "evidence": *m1pr2026 }, through-exclusive: {"status":"available","value":20420,"unit":"USD/year", "evidence": *m1pr2026 }, threshold: {"status":"available","value":0.017,"unit":"fraction", "evidence": *m1pr2026 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2026 }, maximum: {"status":"available","value":3600,"unit":"USD/year", "evidence": *m1pr2026 } }
+                - fields: { from: {"status":"available","value":20420,"unit":"USD/year", "evidence": *m1pr2026 }, through-exclusive: {"status":"available","value":22680,"unit":"USD/year", "evidence": *m1pr2026 }, threshold: {"status":"available","value":0.018,"unit":"fraction", "evidence": *m1pr2026 }, refund-share: {"status":"available","value":0.83,"unit":"fraction", "evidence": *m1pr2026 }, maximum: {"status":"available","value":3600,"unit":"USD/year", "evidence": *m1pr2026 } }
+                - fields: { from: {"status":"available","value":22680,"unit":"USD/year", "evidence": *m1pr2026 }, through-exclusive: {"status":"available","value":24930,"unit":"USD/year", "evidence": *m1pr2026 }, threshold: {"status":"available","value":0.019,"unit":"fraction", "evidence": *m1pr2026 }, refund-share: {"status":"available","value":0.78,"unit":"fraction", "evidence": *m1pr2026 }, maximum: {"status":"available","value":3600,"unit":"USD/year", "evidence": *m1pr2026 } }
+                - fields: { from: {"status":"available","value":24930,"unit":"USD/year", "evidence": *m1pr2026 }, through-exclusive: {"status":"available","value":31770,"unit":"USD/year", "evidence": *m1pr2026 }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2026 }, refund-share: {"status":"available","value":0.78,"unit":"fraction", "evidence": *m1pr2026 }, maximum: {"status":"available","value":3600,"unit":"USD/year", "evidence": *m1pr2026 } }
+                - fields: { from: {"status":"available","value":31770,"unit":"USD/year", "evidence": *m1pr2026 }, through-exclusive: {"status":"available","value":38580,"unit":"USD/year", "evidence": *m1pr2026 }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2026 }, refund-share: {"status":"available","value":0.73,"unit":"fraction", "evidence": *m1pr2026 }, maximum: {"status":"available","value":3600,"unit":"USD/year", "evidence": *m1pr2026 } }
+                - fields: { from: {"status":"available","value":38580,"unit":"USD/year", "evidence": &m1pr2026b {"sources":["p414-mn-m1pr-instructions"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"November 2 final-draft M1PR worksheet; confirm against the final publication."} }, through-exclusive: {"status":"available","value":54430,"unit":"USD/year", "evidence": *m1pr2026b }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2026b }, refund-share: {"status":"available","value":0.68,"unit":"fraction", "evidence": *m1pr2026b }, maximum: {"status":"available","value":3600,"unit":"USD/year", "evidence": *m1pr2026b } }
+                - fields: { from: {"status":"available","value":54430,"unit":"USD/year", "evidence": *m1pr2026b }, through-exclusive: {"status":"available","value":79370,"unit":"USD/year", "evidence": *m1pr2026b }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2026b }, refund-share: {"status":"available","value":0.68,"unit":"fraction", "evidence": *m1pr2026b }, maximum: {"status":"available","value":2910,"unit":"USD/year", "evidence": *m1pr2026b } }
+                - fields: { from: {"status":"available","value":79370,"unit":"USD/year", "evidence": *m1pr2026b }, through-exclusive: {"status":"available","value":90710,"unit":"USD/year", "evidence": *m1pr2026b }, threshold: {"status":"available","value":0.02,"unit":"fraction", "evidence": *m1pr2026b }, refund-share: {"status":"available","value":0.63,"unit":"fraction", "evidence": *m1pr2026b }, maximum: {"status":"available","value":2550,"unit":"USD/year", "evidence": *m1pr2026b } }
+                - fields: { from: {"status":"available","value":90710,"unit":"USD/year", "evidence": *m1pr2026b }, through-exclusive: {"status":"available","value":102050,"unit":"USD/year", "evidence": *m1pr2026b }, threshold: {"status":"available","value":0.021,"unit":"fraction", "evidence": *m1pr2026b }, refund-share: {"status":"available","value":0.63,"unit":"fraction", "evidence": *m1pr2026b }, maximum: {"status":"available","value":2110,"unit":"USD/year", "evidence": *m1pr2026b } }
+                - fields: { from: {"status":"available","value":102050,"unit":"USD/year", "evidence": *m1pr2026b }, through-exclusive: {"status":"available","value":113400,"unit":"USD/year", "evidence": *m1pr2026b }, threshold: {"status":"available","value":0.022,"unit":"fraction", "evidence": *m1pr2026b }, refund-share: {"status":"available","value":0.63,"unit":"fraction", "evidence": *m1pr2026b }, maximum: {"status":"available","value":1890,"unit":"USD/year", "evidence": *m1pr2026b } }
+                - fields: { from: {"status":"available","value":113400,"unit":"USD/year", "evidence": *m1pr2026b }, through-exclusive: {"status":"available","value":124740,"unit":"USD/year", "evidence": *m1pr2026b }, threshold: {"status":"available","value":0.023,"unit":"fraction", "evidence": *m1pr2026b }, refund-share: {"status":"available","value":0.63,"unit":"fraction", "evidence": *m1pr2026b }, maximum: {"status":"available","value":1650,"unit":"USD/year", "evidence": *m1pr2026b } }
+                - fields: { from: {"status":"available","value":124740,"unit":"USD/year", "evidence": *m1pr2026b }, through-exclusive: {"status":"available","value":131550,"unit":"USD/year", "evidence": *m1pr2026b }, threshold: {"status":"available","value":0.024,"unit":"fraction", "evidence": *m1pr2026b }, refund-share: {"status":"available","value":0.58,"unit":"fraction", "evidence": *m1pr2026b }, maximum: {"status":"available","value":1390,"unit":"USD/year", "evidence": *m1pr2026b } }
+                - fields: { from: {"status":"available","value":131550,"unit":"USD/year", "evidence": *m1pr2026b }, through-exclusive: {"status":"available","value":136110,"unit":"USD/year", "evidence": *m1pr2026b }, threshold: {"status":"available","value":0.025,"unit":"fraction", "evidence": *m1pr2026b }, refund-share: {"status":"available","value":0.58,"unit":"fraction", "evidence": *m1pr2026b }, maximum: {"status":"available","value":1160,"unit":"USD/year", "evidence": *m1pr2026b } }
+                - fields: { from: {"status":"available","value":136110,"unit":"USD/year", "evidence": *m1pr2026b }, through-exclusive: {"status":"available","value":141610,"unit":"USD/year", "evidence": *m1pr2026b }, threshold: {"status":"available","value":0.025,"unit":"fraction", "evidence": *m1pr2026b }, refund-share: {"status":"available","value":0.53,"unit":"fraction", "evidence": *m1pr2026b }, maximum: {"status":"available","value":950,"unit":"USD/year", "evidence": *m1pr2026b } }
+                - fields: { from: {"status":"available","value":141610,"unit":"USD/year", "evidence": *m1pr2026b }, through-exclusive: {"status":"available","value":147110,"unit":"USD/year", "evidence": *m1pr2026b }, threshold: {"status":"available","value":0.025,"unit":"fraction", "evidence": *m1pr2026b }, refund-share: {"status":"available","value":0.53,"unit":"fraction", "evidence": *m1pr2026b }, maximum: {"status":"available","value":710,"unit":"USD/year", "evidence": *m1pr2026b } }
+          special-increase-rate-exclusive: {"status":"available","value":0.12,"unit":"fraction", "evidence": *m1pr2025 }
+          special-increase-minimum: {"status":"available","value":100,"unit":"USD/year", "evidence": &m1prSpecial {"sources":["p414-mn-m1pr-special"],"vintage":"2025","basis":"published","estimated":false} }
+          special-refund-share:
+            status: available
+            value: 0.6
+            unit: fraction
+            evidence: *m1prSpecial
+          special-maximum: {"status":"available","value":1000,"unit":"USD/year", "evidence": *m1pr2025 }
+          calculation: Form M1PR uses the prior year's household income for the current year's bill.
+            Use the published table below $3,500 and the income-band worksheet at and above $3,500.
+            Calculate the same-home tax increase separately on Schedule M1PR-SR. Subtract the greater
+            of $100 or 12% of the adjusted prior bill before applying the special refund share.
+            The 14.88% increase applies only to the regular refund for bills payable in 2026.
+  federalSubtraction:
+    status: available
+    programs:
+      - id: mn-federal-subtraction
+        program: verified-zero
+        stage: state-federal-subtraction
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a2
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+employeePayroll:
+  status: available
+  programs:
+    - id: mn-paid-leave
+      program: capped-worker-wage-contribution
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence:
+        sources:
+          - p4-mw-mn-leave
+          - p4-mw-mn-leave-law
+          - p4-mw-mn-payroll-wages
+          - p414-mn-paid-leave-federal
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: State plan, covered ordinary employment, maximum employee share (0.44%); applies to both standard
+          and small-employer categories. Both Section 125 cafeteria contributions and traditional 401(k)
+          elective deferrals remain reportable wages. Cap is rounded Social Security limit, $185,000, not
+          $184,500.
+      params:
+        rate:
+          status: available
+          value: 0.0044
+          unit: fraction
+          evidence: &a12
+            sources:
+              - p4-mw-mn-leave
+            vintage: "2026"
+            basis: published
+            estimated: false
+        total-program-rate:
+          status: available
+          value: 0.0088
+          unit: fraction
+          evidence: *a12
+        wage-cap:
+          status: available
+          value: 185000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-mw-mn-leave
+              - p4-mw-mn-leave-law
+            vintage: "2026"
+            basis: published
+            estimated: false
+        maximum-employee-charge:
+          status: available
+          value: 814
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-mw-mn-leave
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 0.0044 times $185,000 = $814 per worker.
+        federal-itemized-treatment: Employee premiums withheld under the state plan are Schedule A line 5a payments.
+        federal-itemized-source: p414-mn-paid-leave-federal
+        base: Gross covered wages before both cafeteria-plan employee premiums and traditional 401(k) deferrals; apply
+          cap independently per worker.
+    - id: mn-other-payroll
+      program: verified-zero
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence:
+        sources:
+          - p4-mw-ui-financing
+        vintage: undated
+        basis: derived
+        estimated: true
+        derivation: Carry official worker UI inventory to 2026; Minnesota Paid Leave separately charged.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-mw-ui-financing
+            vintage: undated
+            basis: derived
+            estimated: true
+            derivation: DOL employee unemployment-tax inventory lists only Alaska, New Jersey and Pennsylvania; infer no
+              Minnesota worker UI contribution in 2026.
+housingCredits:
+  status: available
+  programs:
+    - id: mn-renter-credit
+      program: mn-renter-income-copay-schedule
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a13
+        sources:
+          - p4-mw-mn-rent
+          - p4-mw-mn-rent-algorithm
+          - p4-mw-mn-rent-law
+          - p4-mw-mn-inflation
+          - p4-mw-r1-mn-renter-instructions
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: 2026 vendor draft credit and published algorithm. Assume ordinary taxable rental, no assistance,
+          stipends or CRP line-A adjustment. Annual qualifying rent is proxied by the household annual rent.
+          Dependent subtraction derived from published $5,300 exemption and statutory cumulative multipliers
+          1.4/1.3/1.2/1.1/1.0.
+      params:
+        tenure: renter
+        refundable: true
+        rent-tax-fraction:
+          status: available
+          value: 0.17
+          unit: fraction
+          evidence: *a13
+        dependent-subtractions:
+          - status: available
+            value: 0
+            unit: USD/year
+            evidence: *a13
+          - status: available
+            value: 7420
+            unit: USD/year
+            evidence: *a13
+          - status: available
+            value: 14310
+            unit: USD/year
+            evidence: *a13
+          - status: available
+            value: 20670
+            unit: USD/year
+            evidence: *a13
+          - status: available
+            value: 26500
+            unit: USD/year
+            evidence: *a13
+          - status: available
+            value: 31800
+            unit: USD/year
+            evidence: *a13
+        household-income: Federal AGI of both resident spouses less dependent subtraction, even if separate returns;
+          one claimant per household. No nontaxable income added to AGI. Under-65 nondisabled ordinary wage
+          household.
+        rows:
+          - fields:
+              from:
+                status: available
+                value: 0
+                unit: USD/year
+                evidence: *a13
+              through:
+                status: available
+                value: 2259
+                unit: USD/year
+                evidence: *a13
+              threshold:
+                status: available
+                value: 0.01
+                unit: fraction
+                evidence: *a13
+              copay:
+                status: available
+                value: 0.05
+                unit: fraction
+                evidence: *a13
+              maximum:
+                status: available
+                value: 2780
+                unit: USD/year
+                evidence: *a13
+              income-midpoint:
+                status: available
+                value: 1130
+                unit: USD/year
+                evidence: *a13
+          - fields:
+              from:
+                status: available
+                value: 2260
+                unit: USD/year
+                evidence: *a13
+              through:
+                status: available
+                value: 4539
+                unit: USD/year
+                evidence: *a13
+              threshold:
+                status: available
+                value: 0.01
+                unit: fraction
+                evidence: *a13
+              copay:
+                status: available
+                value: 0.05
+                unit: fraction
+                evidence: *a13
+              maximum:
+                status: available
+                value: 2780
+                unit: USD/year
+                evidence: *a13
+              income-midpoint:
+                status: available
+                value: 3400
+                unit: USD/year
+                evidence: *a13
+          - fields:
+              from:
+                status: available
+                value: 4540
+                unit: USD/year
+                evidence: *a13
+              through:
+                status: available
+                value: 6819
+                unit: USD/year
+                evidence: *a13
+              threshold:
+                status: available
+                value: 0.01
+                unit: fraction
+                evidence: *a13
+              copay:
+                status: available
+                value: 0.05
+                unit: fraction
+                evidence: *a13
+              maximum:
+                status: available
+                value: 2780
+                unit: USD/year
+                evidence: *a13
+              income-midpoint:
+                status: available
+                value: 5680
+                unit: USD/year
+                evidence: *a13
+          - fields:
+              from:
+                status: available
+                value: 6820
+                unit: USD/year
+                evidence: *a13
+              through:
+                status: available
+                value: 9059
+                unit: USD/year
+                evidence: *a13
+              threshold:
+                status: available
+                value: 0.01
+                unit: fraction
+                evidence: *a13
+              copay:
+                status: available
+                value: 0.1
+                unit: fraction
+                evidence: *a13
+              maximum:
+                status: available
+                value: 2780
+                unit: USD/year
+                evidence: *a13
+              income-midpoint:
+                status: available
+                value: 7940
+                unit: USD/year
+                evidence: *a13
+          - fields:
+              from:
+                status: available
+                value: 9060
+                unit: USD/year
+                evidence: *a13
+              through:
+                status: available
+                value: 11319
+                unit: USD/year
+                evidence: *a13
+              threshold:
+                status: available
+                value: 0.011
+                unit: fraction
+                evidence: *a13
+              copay:
+                status: available
+                value: 0.1
+                unit: fraction
+                evidence: *a13
+              maximum:
+                status: available
+                value: 2700
+                unit: USD/year
+                evidence: *a13
+              income-midpoint:
+                status: available
+                value: 10190
+                unit: USD/year
+                evidence: *a13
+          - fields:
+              from:
+                status: available
+                value: 11320
+                unit: USD/year
+                evidence: *a13
+              through:
+                status: available
+                value: 13599
+                unit: USD/year
+                evidence: *a13
+              threshold:
+                status: available
+                value: 0.012
+                unit: fraction
+                evidence: &a14
+                  sources:
+                    - p4-mw-mn-rent
+                    - p4-mw-mn-rent-algorithm
+                    - p4-mw-mn-rent-law
+                    - p4-mw-mn-inflation
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 vendor draft credit and published algorithm. Assume ordinary taxable rental, no assistance,
+                    stipends or CRP line-A adjustment. Annual qualifying rent is proxied by the household
+                    annual rent. Dependent subtraction derived from published $5,300 exemption and statutory
+                    cumulative multipliers 1.4/1.3/1.2/1.1/1.0.
+              copay:
+                status: available
+                value: 0.1
+                unit: fraction
+                evidence: *a14
+              maximum:
+                status: available
+                value: 2640
+                unit: USD/year
+                evidence: *a14
+              income-midpoint:
+                status: available
+                value: 12460
+                unit: USD/year
+                evidence: *a14
+          - fields:
+              from:
+                status: available
+                value: 13600
+                unit: USD/year
+                evidence: *a14
+              through:
+                status: available
+                value: 15879
+                unit: USD/year
+                evidence: *a14
+              threshold:
+                status: available
+                value: 0.012
+                unit: fraction
+                evidence: *a14
+              copay:
+                status: available
+                value: 0.1
+                unit: fraction
+                evidence: *a14
+              maximum:
+                status: available
+                value: 2640
+                unit: USD/year
+                evidence: *a14
+              income-midpoint:
+                status: available
+                value: 14740
+                unit: USD/year
+                evidence: *a14
+          - fields:
+              from:
+                status: available
+                value: 15880
+                unit: USD/year
+                evidence: *a14
+              through:
+                status: available
+                value: 18129
+                unit: USD/year
+                evidence: *a14
+              threshold:
+                status: available
+                value: 0.013
+                unit: fraction
+                evidence: *a14
+              copay:
+                status: available
+                value: 0.15
+                unit: fraction
+                evidence: *a14
+              maximum:
+                status: available
+                value: 2560
+                unit: USD/year
+                evidence: *a14
+              income-midpoint:
+                status: available
+                value: 17005
+                unit: USD/year
+                evidence: *a14
+          - fields:
+              from:
+                status: available
+                value: 18130
+                unit: USD/year
+                evidence: *a14
+              through:
+                status: available
+                value: 20409
+                unit: USD/year
+                evidence: *a14
+              threshold:
+                status: available
+                value: 0.013
+                unit: fraction
+                evidence: *a14
+              copay:
+                status: available
+                value: 0.15
+                unit: fraction
+                evidence: *a14
+              maximum:
+                status: available
+                value: 2560
+                unit: USD/year
+                evidence: *a14
+              income-midpoint:
+                status: available
+                value: 19270
+                unit: USD/year
+                evidence: *a14
+          - fields:
+              from:
+                status: available
+                value: 20410
+                unit: USD/year
+                evidence: *a14
+              through:
+                status: available
+                value: 22669
+                unit: USD/year
+                evidence: *a14
+              threshold:
+                status: available
+                value: 0.014
+                unit: fraction
+                evidence: *a14
+              copay:
+                status: available
+                value: 0.15
+                unit: fraction
+                evidence: *a14
+              maximum:
+                status: available
+                value: 2490
+                unit: USD/year
+                evidence: *a14
+              income-midpoint:
+                status: available
+                value: 21540
+                unit: USD/year
+                evidence: *a14
+          - fields:
+              from:
+                status: available
+                value: 22670
+                unit: USD/year
+                evidence: *a14
+              through:
+                status: available
+                value: 24919
+                unit: USD/year
+                evidence: *a14
+              threshold:
+                status: available
+                value: 0.014
+                unit: fraction
+                evidence: *a14
+              copay:
+                status: available
+                value: 0.2
+                unit: fraction
+                evidence: *a14
+              maximum:
+                status: available
+                value: 2430
+                unit: USD/year
+                evidence: *a14
+              income-midpoint:
+                status: available
+                value: 23795
+                unit: USD/year
+                evidence: *a14
+          - fields:
+              from:
+                status: available
+                value: 24920
+                unit: USD/year
+                evidence: *a14
+              through:
+                status: available
+                value: 27199
+                unit: USD/year
+                evidence: *a14
+              threshold:
+                status: available
+                value: 0.015
+                unit: fraction
+                evidence: *a14
+              copay:
+                status: available
+                value: 0.2
+                unit: fraction
+                evidence: *a14
+              maximum:
+                status: available
+                value: 2360
+                unit: USD/year
+                evidence: *a14
+              income-midpoint:
+                status: available
+                value: 26060
+                unit: USD/year
+                evidence: *a14
+          - fields:
+              from:
+                status: available
+                value: 27200
+                unit: USD/year
+                evidence: &a15
+                  sources:
+                    - p4-mw-mn-rent
+                    - p4-mw-mn-rent-algorithm
+                    - p4-mw-mn-rent-law
+                    - p4-mw-mn-inflation
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 vendor draft credit and published algorithm. Assume ordinary taxable rental, no assistance,
+                    stipends or CRP line-A adjustment. Annual qualifying rent is proxied by the household
+                    annual rent. Dependent subtraction derived from published $5,300 exemption and statutory
+                    cumulative multipliers 1.4/1.3/1.2/1.1/1.0.
+              through:
+                status: available
+                value: 29469
+                unit: USD/year
+                evidence: *a15
+              threshold:
+                status: available
+                value: 0.015
+                unit: fraction
+                evidence: *a15
+              copay:
+                status: available
+                value: 0.2
+                unit: fraction
+                evidence: *a15
+              maximum:
+                status: available
+                value: 2360
+                unit: USD/year
+                evidence: *a15
+              income-midpoint:
+                status: available
+                value: 28335
+                unit: USD/year
+                evidence: *a15
+          - fields:
+              from:
+                status: available
+                value: 29470
+                unit: USD/year
+                evidence: *a15
+              through:
+                status: available
+                value: 31739
+                unit: USD/year
+                evidence: *a15
+              threshold:
+                status: available
+                value: 0.016
+                unit: fraction
+                evidence: *a15
+              copay:
+                status: available
+                value: 0.2
+                unit: fraction
+                evidence: *a15
+              maximum:
+                status: available
+                value: 2290
+                unit: USD/year
+                evidence: *a15
+              income-midpoint:
+                status: available
+                value: 30605
+                unit: USD/year
+                evidence: *a15
+          - fields:
+              from:
+                status: available
+                value: 31740
+                unit: USD/year
+                evidence: *a15
+              through:
+                status: available
+                value: 33999
+                unit: USD/year
+                evidence: *a15
+              threshold:
+                status: available
+                value: 0.017
+                unit: fraction
+                evidence: *a15
+              copay:
+                status: available
+                value: 0.25
+                unit: fraction
+                evidence: *a15
+              maximum:
+                status: available
+                value: 2290
+                unit: USD/year
+                evidence: *a15
+              income-midpoint:
+                status: available
+                value: 32870
+                unit: USD/year
+                evidence: *a15
+          - fields:
+              from:
+                status: available
+                value: 34000
+                unit: USD/year
+                evidence: *a15
+              through:
+                status: available
+                value: 36259
+                unit: USD/year
+                evidence: *a15
+              threshold:
+                status: available
+                value: 0.018
+                unit: fraction
+                evidence: *a15
+              copay:
+                status: available
+                value: 0.25
+                unit: fraction
+                evidence: *a15
+              maximum:
+                status: available
+                value: 2290
+                unit: USD/year
+                evidence: *a15
+              income-midpoint:
+                status: available
+                value: 35130
+                unit: USD/year
+                evidence: *a15
+          - fields:
+              from:
+                status: available
+                value: 36260
+                unit: USD/year
+                evidence: *a15
+              through:
+                status: available
+                value: 38539
+                unit: USD/year
+                evidence: *a15
+              threshold:
+                status: available
+                value: 0.018
+                unit: fraction
+                evidence: *a15
+              copay:
+                status: available
+                value: 0.25
+                unit: fraction
+                evidence: *a15
+              maximum:
+                status: available
+                value: 2290
+                unit: USD/year
+                evidence: *a15
+              income-midpoint:
+                status: available
+                value: 37400
+                unit: USD/year
+                evidence: *a15
+          - fields:
+              from:
+                status: available
+                value: 38540
+                unit: USD/year
+                evidence: *a15
+              through:
+                status: available
+                value: 40799
+                unit: USD/year
+                evidence: *a15
+              threshold:
+                status: available
+                value: 0.019
+                unit: fraction
+                evidence: *a15
+              copay:
+                status: available
+                value: 0.3
+                unit: fraction
+                evidence: *a15
+              maximum:
+                status: available
+                value: 2290
+                unit: USD/year
+                evidence: *a15
+              income-midpoint:
+                status: available
+                value: 39670
+                unit: USD/year
+                evidence: *a15
+          - fields:
+              from:
+                status: available
+                value: 40800
+                unit: USD/year
+                evidence: *a15
+              through:
+                status: available
+                value: 43069
+                unit: USD/year
+                evidence: *a15
+              threshold:
+                status: available
+                value: 0.02
+                unit: fraction
+                evidence: *a15
+              copay:
+                status: available
+                value: 0.3
+                unit: fraction
+                evidence: *a15
+              maximum:
+                status: available
+                value: 2290
+                unit: USD/year
+                evidence: &a16
+                  sources:
+                    - p4-mw-mn-rent
+                    - p4-mw-mn-rent-algorithm
+                    - p4-mw-mn-rent-law
+                    - p4-mw-mn-inflation
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 vendor draft credit and published algorithm. Assume ordinary taxable rental, no assistance,
+                    stipends or CRP line-A adjustment. Annual qualifying rent is proxied by the household
+                    annual rent. Dependent subtraction derived from published $5,300 exemption and statutory
+                    cumulative multipliers 1.4/1.3/1.2/1.1/1.0.
+              income-midpoint:
+                status: available
+                value: 41935
+                unit: USD/year
+                evidence: *a16
+          - fields:
+              from:
+                status: available
+                value: 43070
+                unit: USD/year
+                evidence: *a16
+              through:
+                status: available
+                value: 45329
+                unit: USD/year
+                evidence: *a16
+              threshold:
+                status: available
+                value: 0.02
+                unit: fraction
+                evidence: *a16
+              copay:
+                status: available
+                value: 0.3
+                unit: fraction
+                evidence: *a16
+              maximum:
+                status: available
+                value: 2290
+                unit: USD/year
+                evidence: *a16
+              income-midpoint:
+                status: available
+                value: 44200
+                unit: USD/year
+                evidence: *a16
+          - fields:
+              from:
+                status: available
+                value: 45330
+                unit: USD/year
+                evidence: *a16
+              through:
+                status: available
+                value: 47589
+                unit: USD/year
+                evidence: *a16
+              threshold:
+                status: available
+                value: 0.02
+                unit: fraction
+                evidence: *a16
+              copay:
+                status: available
+                value: 0.3
+                unit: fraction
+                evidence: *a16
+              maximum:
+                status: available
+                value: 2290
+                unit: USD/year
+                evidence: *a16
+              income-midpoint:
+                status: available
+                value: 46460
+                unit: USD/year
+                evidence: *a16
+          - fields:
+              from:
+                status: available
+                value: 47590
+                unit: USD/year
+                evidence: *a16
+              through:
+                status: available
+                value: 49869
+                unit: USD/year
+                evidence: *a16
+              threshold:
+                status: available
+                value: 0.02
+                unit: fraction
+                evidence: *a16
+              copay:
+                status: available
+                value: 0.35
+                unit: fraction
+                evidence: *a16
+              maximum:
+                status: available
+                value: 2290
+                unit: USD/year
+                evidence: *a16
+              income-midpoint:
+                status: available
+                value: 48730
+                unit: USD/year
+                evidence: *a16
+          - fields:
+              from:
+                status: available
+                value: 49870
+                unit: USD/year
+                evidence: *a16
+              through:
+                status: available
+                value: 52129
+                unit: USD/year
+                evidence: *a16
+              threshold:
+                status: available
+                value: 0.02
+                unit: fraction
+                evidence: *a16
+              copay:
+                status: available
+                value: 0.35
+                unit: fraction
+                evidence: *a16
+              maximum:
+                status: available
+                value: 2290
+                unit: USD/year
+                evidence: *a16
+              income-midpoint:
+                status: available
+                value: 51000
+                unit: USD/year
+                evidence: *a16
+          - fields:
+              from:
+                status: available
+                value: 52130
+                unit: USD/year
+                evidence: *a16
+              through:
+                status: available
+                value: 54389
+                unit: USD/year
+                evidence: *a16
+              threshold:
+                status: available
+                value: 0.02
+                unit: fraction
+                evidence: *a16
+              copay:
+                status: available
+                value: 0.35
+                unit: fraction
+                evidence: *a16
+              maximum:
+                status: available
+                value: 2290
+                unit: USD/year
+                evidence: *a16
+              income-midpoint:
+                status: available
+                value: 53260
+                unit: USD/year
+                evidence: *a16
+          - fields:
+              from:
+                status: available
+                value: 54390
+                unit: USD/year
+                evidence: *a16
+              through:
+                status: available
+                value: 56659
+                unit: USD/year
+                evidence: *a16
+              threshold:
+                status: available
+                value: 0.02
+                unit: fraction
+                evidence: *a16
+              copay:
+                status: available
+                value: 0.4
+                unit: fraction
+                evidence: *a16
+              maximum:
+                status: available
+                value: 2290
+                unit: USD/year
+                evidence: *a16
+              income-midpoint:
+                status: available
+                value: 55525
+                unit: USD/year
+                evidence: *a16
+          - fields:
+              from:
+                status: available
+                value: 56660
+                unit: USD/year
+                evidence: *a16
+              through:
+                status: available
+                value: 58929
+                unit: USD/year
+                evidence: *a16
+              threshold:
+                status: available
+                value: 0.02
+                unit: fraction
+                evidence: &a17
+                  sources:
+                    - p4-mw-mn-rent
+                    - p4-mw-mn-rent-algorithm
+                    - p4-mw-mn-rent-law
+                    - p4-mw-mn-inflation
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 vendor draft credit and published algorithm. Assume ordinary taxable rental, no assistance,
+                    stipends or CRP line-A adjustment. Annual qualifying rent is proxied by the household
+                    annual rent. Dependent subtraction derived from published $5,300 exemption and statutory
+                    cumulative multipliers 1.4/1.3/1.2/1.1/1.0.
+              copay:
+                status: available
+                value: 0.4
+                unit: fraction
+                evidence: *a17
+              maximum:
+                status: available
+                value: 2290
+                unit: USD/year
+                evidence: *a17
+              income-midpoint:
+                status: available
+                value: 57795
+                unit: USD/year
+                evidence: *a17
+          - fields:
+              from:
+                status: available
+                value: 58930
+                unit: USD/year
+                evidence: *a17
+              through:
+                status: available
+                value: 61199
+                unit: USD/year
+                evidence: *a17
+              threshold:
+                status: available
+                value: 0.02
+                unit: fraction
+                evidence: *a17
+              copay:
+                status: available
+                value: 0.4
+                unit: fraction
+                evidence: *a17
+              maximum:
+                status: available
+                value: 2290
+                unit: USD/year
+                evidence: *a17
+              income-midpoint:
+                status: available
+                value: 60065
+                unit: USD/year
+                evidence: *a17
+          - fields:
+              from:
+                status: available
+                value: 61200
+                unit: USD/year
+                evidence: *a17
+              through:
+                status: available
+                value: 63469
+                unit: USD/year
+                evidence: *a17
+              threshold:
+                status: available
+                value: 0.02
+                unit: fraction
+                evidence: *a17
+              copay:
+                status: available
+                value: 0.4
+                unit: fraction
+                evidence: *a17
+              maximum:
+                status: available
+                value: 2290
+                unit: USD/year
+                evidence: *a17
+              income-midpoint:
+                status: available
+                value: 62335
+                unit: USD/year
+                evidence: *a17
+          - fields:
+              from:
+                status: available
+                value: 63470
+                unit: USD/year
+                evidence: *a17
+              through:
+                status: available
+                value: 65719
+                unit: USD/year
+                evidence: *a17
+              threshold:
+                status: available
+                value: 0.02
+                unit: fraction
+                evidence: *a17
+              copay:
+                status: available
+                value: 0.45
+                unit: fraction
+                evidence: *a17
+              maximum:
+                status: available
+                value: 2080
+                unit: USD/year
+                evidence: *a17
+              income-midpoint:
+                status: available
+                value: 64595
+                unit: USD/year
+                evidence: *a17
+          - fields:
+              from:
+                status: available
+                value: 65720
+                unit: USD/year
+                evidence: *a17
+              through:
+                status: available
+                value: 67999
+                unit: USD/year
+                evidence: *a17
+              threshold:
+                status: available
+                value: 0.02
+                unit: fraction
+                evidence: *a17
+              copay:
+                status: available
+                value: 0.45
+                unit: fraction
+                evidence: *a17
+              maximum:
+                status: available
+                value: 1870
+                unit: USD/year
+                evidence: *a17
+              income-midpoint:
+                status: available
+                value: 66860
+                unit: USD/year
+                evidence: *a17
+          - fields:
+              from:
+                status: available
+                value: 68000
+                unit: USD/year
+                evidence: *a17
+              through:
+                status: available
+                value: 70279
+                unit: USD/year
+                evidence: *a17
+              threshold:
+                status: available
+                value: 0.02
+                unit: fraction
+                evidence: *a17
+              copay:
+                status: available
+                value: 0.45
+                unit: fraction
+                evidence: *a17
+              maximum:
+                status: available
+                value: 1590
+                unit: USD/year
+                evidence: *a17
+              income-midpoint:
+                status: available
+                value: 69140
+                unit: USD/year
+                evidence: *a17
+          - fields:
+              from:
+                status: available
+                value: 70280
+                unit: USD/year
+                evidence: *a17
+              through:
+                status: available
+                value: 72529
+                unit: USD/year
+                evidence: *a17
+              threshold:
+                status: available
+                value: 0.02
+                unit: fraction
+                evidence: *a17
+              copay:
+                status: available
+                value: 0.5
+                unit: fraction
+                evidence: *a17
+              maximum:
+                status: available
+                value: 1390
+                unit: USD/year
+                evidence: *a17
+              income-midpoint:
+                status: available
+                value: 71405
+                unit: USD/year
+                evidence: *a17
+          - fields:
+              from:
+                status: available
+                value: 72530
+                unit: USD/year
+                evidence: &a18
+                  sources:
+                    - p4-mw-mn-rent
+                    - p4-mw-mn-rent-algorithm
+                    - p4-mw-mn-rent-law
+                    - p4-mw-mn-inflation
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: 2026 vendor draft credit and published algorithm. Assume ordinary taxable rental, no assistance,
+                    stipends or CRP line-A adjustment. Annual qualifying rent is proxied by the household
+                    annual rent. Dependent subtraction derived from published $5,300 exemption and statutory
+                    cumulative multipliers 1.4/1.3/1.2/1.1/1.0.
+              through:
+                status: available
+                value: 74809
+                unit: USD/year
+                evidence: *a18
+              threshold:
+                status: available
+                value: 0.02
+                unit: fraction
+                evidence: *a18
+              copay:
+                status: available
+                value: 0.5
+                unit: fraction
+                evidence: *a18
+              maximum:
+                status: available
+                value: 1250
+                unit: USD/year
+                evidence: *a18
+              income-midpoint:
+                status: available
+                value: 73670
+                unit: USD/year
+                evidence: *a18
+          - fields:
+              from:
+                status: available
+                value: 74810
+                unit: USD/year
+                evidence: *a18
+              through:
+                status: available
+                value: 77069
+                unit: USD/year
+                evidence: *a18
+              threshold:
+                status: available
+                value: 0.02
+                unit: fraction
+                evidence: *a18
+              copay:
+                status: available
+                value: 0.5
+                unit: fraction
+                evidence: *a18
+              maximum:
+                status: available
+                value: 690
+                unit: USD/year
+                evidence: *a18
+              income-midpoint:
+                status: available
+                value: 75940
+                unit: USD/year
+                evidence: *a18
+          - fields:
+              from:
+                status: available
+                value: 77070
+                unit: USD/year
+                evidence: *a18
+              through:
+                status: available
+                value: 79329
+                unit: USD/year
+                evidence: *a18
+              threshold:
+                status: available
+                value: 0.02
+                unit: fraction
+                evidence: *a18
+              copay:
+                status: available
+                value: 0.5
+                unit: fraction
+                evidence: *a18
+              maximum:
+                status: available
+                value: 270
+                unit: USD/year
+                evidence: *a18
+              income-midpoint:
+                status: available
+                value: 78200
+                unit: USD/year
+                evidence: *a18
+        exclusive-income-limit:
+          status: available
+          value: 79330
+          unit: USD/year
+          evidence: *a18
+        calculation: Below $2,500 rent constituting property tax, use published lookup cells with income-band and $25
+          rent-tax-band midpoints. At/above $2,500 use actual household income and actual rent-tax, with the
+          threshold/copay/cap row for actual income. Refund = positive (rent-tax minus threshold times income)
+          times (1-copay), capped at row maximum, rounded whole dollars.
+        worksheet-rent-tax-from:
+          status: available
+          value: 2500
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-mw-r1-mn-renter-instructions
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Final-draft renter instructions worksheet threshold.
+        worksheet-income-basis: actual-household-income
+localIncome:
+  status: available
+  countyEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: &a19
+      sources:
+        - p4-mw-mn-local
+        - p4-mw-local-inventory
+      vintage: 2026; 2025
+      basis: derived
+      estimated: true
+      derivation: Local income levy prohibition plus official inventory confirming none; carry the inventory to 2026.
+  cityEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a19
+  basicEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a19
+sales:
+  stateRate:
+    status: available
+    value: 6.875
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-mn-sales
+      vintage: "2026"
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 1.26
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-sales-2026
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January 1, 2026 population-weighted local component, as printed; precision retained.
+  combinedRate:
+    status: available
+    value: 8.14
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-sales-2026
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Published January 1, 2026 combined rate used as the annual Basic sales default; locality changes
+        during 2026 are not reweighted. Published rounding can differ from state plus printed local.
+  spending:
+    evidence: &a20
+      basis: carry-forward
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.0688. No current combined-rate substitution.
+      estimated: true
+      sources:
+        - p4-mw-irs-2025
+      vintage: "2025"
+    familySizeUnit: count
+    headingRate:
+      evidence: *a20
+      status: available
+      unit: fraction
+      value: 0.0688
+    incomeUnit: USD/year
+    method: irs-state-cell
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 366
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 414
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 447
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 471
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 492
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 520
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 513
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 582
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 628
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 662
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 691
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 730
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 586
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 665
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 717
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 757
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 790
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 836
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 648
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 735
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 792
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 837
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 873
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 923
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 702
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 796
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 858
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 907
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 945
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 1000
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 749
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 851
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 917
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 969
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1010
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1069
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 793
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 900
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 971
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1025
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1069
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1131
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 833
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 945
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1020
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1077
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1124
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1189
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 870
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 988
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1065
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1125
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1174
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1242
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 919
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1044
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1125
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1189
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1241
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1313
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 982
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1115
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1203
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1270
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1325
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1403
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1040
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1181
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1274
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1346
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1405
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1486
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1093
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1241
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1339
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1414
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1476
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1561
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1142
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1297
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1399
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1478
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1543
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1632
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1192
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1355
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1461
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1544
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1611
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1705
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1246
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1416
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1527
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1614
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1684
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1782
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1297
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1473
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1589
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1679
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1752
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1854
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1345
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1527
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1648
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1741
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1817
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1923
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1619
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1840
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1986
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2098
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2191
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2319
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence: &a21
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 6995781900
+  aggregateOwnerValue:
+    evidence: *a21
+    status: available
+    unit: USD
+    value: 692218894900
+  medianOwnerValue:
+    evidence: *a21
+    status: available
+    unit: USD
+    value: 353800
+  monthlyGrossRent:
+    evidence: *a21
+    status: available
+    unit: USD/month
+    value: 1357
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 6995781900 / 692218894900; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.01010631456543906
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 4217820
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 52919486900 miles/year."
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+        - p4-mw-fhwa-vm2-2024
+        - p4-mw-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 52919486900
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 52919486900 miles/year. Divide 52919486900 by 4217820
+        licensed drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+        - p4-mw-fhwa-vm2-2024
+        - p4-mw-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 12546.644214309761
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective:
+          from: 2026-01-01
+          through: 2026-06-30
+        rate:
+          status: available
+          value: 0.327
+          unit: USD/US-gallon
+          evidence: &a22
+            sources:
+              - p4-mw-mn-fuel-updates
+              - p4-mw-eia-2026-1
+              - p4-mw-eia-2026-2
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 2026 32.6-cent gasoline excise/debt surcharge plus EIA 0.1-cent inspection; DOR specifically
+              activates 2-cent petroleum cleanup fee July through October only. Override EIA snapshot omission
+              during those four months. Ordinary gasoline distributor timing, not special-fuel dealer lag.
+      - effective:
+          from: 2026-07-01
+          through: 2026-10-31
+        rate:
+          status: available
+          value: 0.347
+          unit: USD/US-gallon
+          evidence: *a22
+      - effective:
+          from: 2026-11-01
+          through: 2026-12-31
+        rate:
+          status: available
+          value: 0.327
+          unit: USD/US-gallon
+          evidence: *a22

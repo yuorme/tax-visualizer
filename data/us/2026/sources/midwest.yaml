@@ -1273,3 +1273,374 @@ p607-bls-all-items-base:
   vintage: "1998–1999"
   retrievedOn: 2026-12-05
   publicationStatus: final
+p4-mw-wi-instructions:
+  label: 2026 I-111 Form 1 Instructions - Wisconsin Income Tax
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-wi-estimated:
+  label: 2026 D-101a Form 1-ES Instructions - Estimated Income Tax for Individuals, Estates, and Trusts
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-ES-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-wi-local:
+  label: "Wisconsin Legislature: 66.0611"
+  publisher: Wisconsin Legislature
+  url: https://docs.legis.wisconsin.gov/statutes/statutes/66/vi/0611
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-wi-form:
+  label: 2026 I-010 Form 1-Wisconsin income tax
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-wi-homestead:
+  label: 2026 I-016 Schedule H, Wisconsin homestead credit
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleH.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-wi-homestead-instructions:
+  label: 2026 I-016a Schedule H & H-EZ Instructions - Wisconsin Homestead Credit
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleH-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p4-mw-mn-inflation:
+  label: Inflation Adjusted Amounts for 2026
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-schedule:
+  label: Minnesota income tax brackets, standard deduction and dependent exemption amounts for tax year 2026
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/mndor-pp/21641?type=html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-local:
+  label: Office of the Revisor of Statutes
+  publisher: Minnesota Revisor of Statutes
+  url: https://www.revisor.mn.gov/statutes/cite/477A.016
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-credit-law:
+  label: Office of the Revisor of Statutes
+  publisher: Minnesota Revisor of Statutes
+  url: https://www.revisor.mn.gov/statutes/cite/290.0661
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-working-law:
+  label: Office of the Revisor of Statutes
+  publisher: Minnesota Revisor of Statutes
+  url: https://www.revisor.mn.gov/statutes/cite/290.0671
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-rent-law:
+  label: Office of the Revisor of Statutes
+  publisher: Minnesota Revisor of Statutes
+  url: https://www.revisor.mn.gov/statutes/cite/290.0693
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-sales:
+  label: Taxes and Rates
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/so/node/9576
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-book:
+  label: 2026 Minnesota Individual Income Tax Return (M1) Instructions
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-family:
+  label: 2026 M1CWFC, Minnesota Child and Working Family Credits
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cwfc-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-marriage:
+  label: 2026 M1MA, Marriage Credit
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1ma-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-marriage-algorithm:
+  label: Computation of the Marriage Credit
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/marriage-credit-computation-steps-ty2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-rent:
+  label: 2026 M1RENT, Renter's Credit
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1rent-26-grid.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-rent-algorithm:
+  label: Renter Schedule for Property Tax Refunds (algorithms)
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/renter-schedule-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-rent-instructions:
+  label: 2026 Minnesota Individual Income Tax Return (M1) Instructions
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-amt:
+  label: 2026 M1MT, Alternative Minimum Tax
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1mt-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-itemized:
+  label: 2026 M1SA, Minnesota Itemized Deductions
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1sa-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-children:
+  label: 2026 M1DQC, Dependents and Qualifying Children
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1dqc-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-modifications:
+  label: 2026 M1M, Income Additions and Subtractions
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1m-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-leave:
+  label: Minnesota Paid Leave Small Employer Premium Rate Designation
+  publisher: Minnesota DEED / Revisor of Statutes
+  url: https://mn.gov/deed/assets/paid-leave-small-employer-premium-rate-designation-acc_tcm1045-716947.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-leave-law:
+  label: Office of the Revisor of Statutes
+  publisher: Minnesota DEED / Revisor of Statutes
+  url: https://www.revisor.mn.gov/statutes/cite/268B.01
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-payroll-wages:
+  label: Reportable wages and exclusions
+  publisher: Minnesota DEED / Revisor of Statutes
+  url: https://mn.gov/uimn/employers/publications/emp-hbook/reportable-wages.jsp
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-local-inventory:
+  label: Minnesota’s State & Local Tax System
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2025-07/shares-state-and-local-taxes-march-2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-fuel-updates:
+  label: What's New for Petroleum Tax
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/whats-new-petroleum-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-income-comparison-2026:
+  label: State Individual Income Tax Rates and Brackets, 2026
+  publisher: Tax Foundation
+  url: https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-wi-health:
+  label: Individual Income Tax - Medical Care Insurance Subtraction
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/Pages/FAQS/pcs-medins.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mn-itemized:
+  label: 2026 M1SA, Minnesota Itemized Deductions
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1sa-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-r1-mn-children:
+  label: 2026 M1DQC, Dependents and Qualifying Children
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1dqc-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-r1-mn-renter-instructions:
+  label: 2026 Minnesota Individual Income Tax Return (M1) Instructions
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-r1-wi-care:
+  label: 2026 I-244 Schedule WI-2441 - Additional Child and Dependent Care Credit
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleWI-2441f.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-wi-care-instructions:
+  label: 2026 I-1244 2026 Schedule WI-2441 Instructions - Additional Child and Dependent Care Credit
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleWI-2441-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-wi-more-credits:
+  label: 2026 I-111 Form 1 Instructions - Wisconsin Income Tax
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-wi-final-credits:
+  label: 2026 I-111 Form 1 Instructions - Wisconsin Income Tax
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mn-care2026:
+  label: 2025 M1CD, Child and Dependent Care Credit
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cd-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-r1-mn-deferred:
+  label: State of Minnesota Tax Expenditure Budget
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/2026-tax-expenditure-budget.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-r1-mn-education:
+  label: 2026 M1ED, K-12 Education Credit
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1ed-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-r1-mn-masters:
+  label: 2026 Schedule M1CMD, Credit for Attaining Master's Degree in Teacher's Licensure Field
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cmd-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-r1-mn-529:
+  label: 2026 Schedule M1529, Education Savings Account Contribution Credit or Subtraction
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1529-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-r1-wi-historic:
+  label: 2026 Wisconsin Instructions for Schedule HR
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleHR-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p414-mn-m1pr-instructions:
+  label: 2026 Form M1PR instructions, property taxes payable in 2027
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1pr-inst-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: draft
+p414-mn-m1pr-payable-2026:
+  label: 2025 Form M1PR instructions, property taxes payable in 2026
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-06/m1pr-inst-25.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p414-mn-paid-leave-federal:
+  label: Revenue Ruling 2025-4, employee paid-leave contributions
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/irb/2025-07_IRB
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p4-mw-r1-wi-refund-credits:
+  label: 2026 Form 1 instructions, refundable-credit lines
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p6c-mw-wi-irc2026:
+  label: Fall 2026 Wisconsin Tax Update, slides 8, 9 and 35
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/Documents/2026-Fall-Tax-Update-Practitioners.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+wi-limited-workbook:
+  label: 2017 Form 1 instructions, p. 31, worksheet for limited itemized deductions
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2017through2019/2017-Form1-Inst.pdf
+  vintage: "2017"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+wi-pease-index:
+  label: 2026 Schedule A instructions, p. 3, federal Pease thresholds
+  publisher: Virginia Department of Taxation
+  url: https://www.tax.virginia.gov/sites/default/files/taxforms/early-release/2026-individual/instructions/draft-2026-sch-a-instructions-early-release.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-03
+  publicationStatus: draft
+wi-rent-certificate:
+  label: 2026 rent certificate, line 4a and line 8
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-RentCertificate.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-03
+  publicationStatus: final
+p414-mn-m1pr-special:
+  label: 2025 M1PR-SR special refund for property taxes payable in 2026
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-03/m1prsr-25.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-05
+  publicationStatus: final

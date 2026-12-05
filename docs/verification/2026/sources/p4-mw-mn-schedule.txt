@@ -1,0 +1,69 @@
+Title: Minnesota income tax brackets, standard deduction and dependent exemption amounts for tax year 2026
+URL: https://www.revenue.state.mn.us/mndor-pp/21641?type=html
+Fetched: 2026-12-02
+SHA-256 of the original: 1b82bc0f2de155cb707f8f32e34fe74f65bed4e2d84935be9f53bc14251cf39a
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: MNDOR logo]
+
+Published on Minnesota Department of Revenue (https://www.revenue.state.mn.us)
+
+# Minnesota income tax brackets, standard deduction and dependent exemption amounts for tax year 2026
+
+ryan.brown Tue, 12/16/2025 - 10:37
+field_block:node:press_release:title
+
+# Minnesota income tax brackets, standard deduction and dependent exemption amounts for tax year 2026
+
+field_block:node:press_release:field_subtitle
+
+## Most Minnesota income taxpayers will use this information when filing their tax return in 2027
+
+field_block:node:press_release:field_date_of_release
+Date of Release
+December 16, 2025
+field_block:node:press_release:body
+
+ST. PAUL, Minn. – The Minnesota Department of Revenue announced the adjusted 2026 individual income tax brackets. For tax year 2026, the state’s individual income tax brackets will change by 2.369 percent from tax year 2025. This annual adjustment will prevent taxpayers from paying taxes at a higher rate solely because of inflationary changes in their income.
+
+Indexing for inflation of individual income tax brackets is required by law and first began in 1979. The brackets are adjusted annually by an inflation factor, rounded to the nearest $10, based on the change in the U.S. Chained Consumer Price Index for all urban consumers. The married separate brackets are half the married joint amount after adjusting for inflation. The adjustment does not change the Minnesota tax rate that applies to each income bracket.
+
+The brackets apply to tax year 2026. Most Minnesota income taxpayers will use this information when filing their individual income tax return in 2027. Taxpayers who make quarterly payments of estimated tax should use the following rate schedule to determine their payments, which are due starting in April 2026.
+
+You can view a full list of inflation-adjusted amounts for tax year 2026 on our website or by searching on our website using the keyword inflation adjustments.
+
+### 2026 Minnesota Income Tax Brackets
+
+Tax rate | 5.35% | 6.80% | 7.85% | 9.85%
+Married Joint | up to $48,700 | $48,701 - $193,480 | $193,481 - $337,930 | $337,931 and over
+Married Separate | up to $24,350 | $24,351 - $96,740 | $96,741 - $168,965 | $168,966 and over
+Single | up to $33,310 | $33,311 - $109,430 | $109,431 - $203,150 | $203,151 and over
+Head of Household | up to $41,010 | $41,011 - $164,800 | $164,801 - $270,060 | $270,061 and over
+
+### 2026 Standard Deduction and Dependent Exemption Amounts
+
+For those taking the standard deduction or the dependent exemption at the state level, Minnesota has calculated those amounts for 2026. The 2026 amounts are:
+
+Married Filing Joint standard deduction - $30,600
+
+Married Filing Separate standard deduction - $15,300
+
+Single standard deduction - $15,300
+
+Head of Household standard deduction - $23,000
+
+Dependent exemption - $5,300
+
+Find more information on standard deductions, including standard deductions for those who are blind or are 65 and over, on the department’s website.
+
+Get the latest news and updates from the Minnesota Department of Revenue by following the department on Facebook, Instagram, and on X (formerly Twitter) or by signing up for email alerts.
+
+field_block:node:press_release:field_pr_position
+Media Contact
+field_block:node:press_release:field_name
+Ryan Brown
+field_block:node:press_release:field_phone
+651-556-6397
+field_block:node:press_release:field_email
+ryan.brown@state.mn.us

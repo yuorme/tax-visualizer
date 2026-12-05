@@ -1,0 +1,93 @@
+Title: 2026 Schedule M1CMD, Credit for Attaining Master's Degree in Teacher's Licensure Field
+URL: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cmd-26.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 47d6af20bab48572fdec2ac7048d68196bc28fd58ed38d2cb24aac23f2825ba7
+Publication date modified: 2026-10-01
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Your First Name and Initial Last Name Social Security Number
+Function Description Student Grade Level You Teach File Folder Number
+Master’s Degree Program Information
+Accredited College/University Degree Program Program Start Date Program Completion Date
+Check if you had a teaching license when you began the master’s program and when you completed the program
+Check if your program did not contain a pedagogy component (See instructions)
+All Applicants
+1 Total amount paid in tuition and required fees, books, and instructional materials for the program . . . . . . . . . . . . . . . 1
+2 Total amount of scholarships received in all years for the program . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+3 Total employer reimbursement received in all years for the program . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+4 Add lines 2 and 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+5 Subtract line 4 from line 1. If zero or less, STOP HERE. You do not qualify . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+6 Enter the lesser of line 5 or $2,500 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Full-Year Residents: Also enter this amount on line 8 of Schedule M1C.
+Part-Year Residents and Nonresidents
+7 Enter the percentage from line 30 of Schedule M1NR . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+8 Multiply line 6 by line 7. Enter the result here and on line 8 of Schedule M1C. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+Include this schedule with your Form M1.
+2026 Schedule M1CMD, Credit for Attaining Master’s Degree
+in Teacher’s Licensure Field
+You may qualify for this credit if all of these are true:
+• You began a Master of Arts or Science degree program after June 30, 2017
+• Your master’s degree program did not include pedagogy or a pedagogy component
+• You held a teaching license from the Minnesota Professional Educator Licensing and Standards Board (PELSB) when you began and
+completed the program
+• You completed the program in taxable year 2026
+• You completed the master’s degree program in a core content area directly related to your licensure field. Core content areas are
+reading, English or language arts, mathematics, science, foreign languages, civics and government, economics, arts, history, and
+geography
+See the instructions for additional qualifications.
+Round amounts to the nearest whole dollar.
+*261781*
+9995
+Minnesota PELSB Licensure Information
+FINAL DRAFT — 10/1/26
+
+--- PDF page 2 of 2 ---
+
+Am I eligible?
+If you are a licensed Minnesota teacher who completed a Master of Arts or Science degree program in 2026, you may be eligible for a
+nonrefundable credit up to $2,500.
+You qualify for the credit if all of these are true:
+• You began a master’s degree program after June 30, 2017.
+• Your master’s degree program did not include pedagogy or a pedagogy component. Pedagogy is the art, occupation, or practice of
+teaching.
+• You completed the master’s degree program in 2026 in a core content area directly related to your licensure field. Core content areas include
+reading, English or language arts, mathematics, science, foreign languages, civics and government, economics, arts, history, and geography.
+• You held a Minnesota teaching license issued by the Minnesota Professional Educator Licensing and Standards Board (PELSB) when you
+began and completed the master’s degree program.
+• You paid for tuition or required fees, books, or instructional materials for your master’s degree program.
+If you are a part-year resident or nonresident, you may be eligible for this credit based on your percentage of income taxable to Minnesota.
+What if my master’s degree program contained a pedagogy component?
+Pedagogy is the art, occupation, or practice of teaching. Check the box at the top of the form if your program did not contain a pedagogy
+component. If your program focused on pedagogy or contained a pedagogy component, you are not eligible for this credit.
+Do I need proof of my expenses?
+Yes. Save transcripts and detailed records of payments (such as student account statements) for tuition and required fees, books, and
+instructional materials. We may ask for these records if we have questions.
+Who is a qualified teacher?
+A qualified teacher is any person with a teaching license issued by the PELSB. To qualify, you must have a teaching license when you began
+and completed the master’s degree program.
+What expenses qualify?
+Qualifying expenses include all tuition and required fees, books, and instructional materials purchased for your master’s degree program. You
+can include expenses for which you received scholarships or employer reimbursement, but you must include the scholarships on line 2 and
+employer reimbursement on line 3.
+Can I qualify for this credit more than once?
+You may only claim this credit once for each master’s degree program completed in a core content area.
+What is a core content area?
+Core content areas are reading, English or language arts, mathematics, science, foreign languages, civics and government, economics,
+arts, history, and geography. Generally, master’s degree programs in education, special education, literacy education, educational studies,
+curriculum, and instruction do not meet the definition of core content and inherently contain a pedagogy component.
+Line Instructions
+Round amounts to the nearest whole dollar.
+Line 1
+Enter the total amount you paid for tuition and required fees, books, and instructional materials for your master’s degree program. Include
+amounts you paid in prior years.
+Line 2
+Enter the amounts you received in scholarships for your master’s degree program. Include amounts you received in prior years.
+Line 3
+Enter the amounts you received in employer reimbursements for your master’s degree program. Include amounts you received in prior years.
+Line 6
+The maximum credit amount is $2,500 for each degree.
+2026 Schedule M1CMD Instructions

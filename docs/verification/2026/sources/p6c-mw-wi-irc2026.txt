@@ -1,0 +1,54 @@
+Title: Microsoft PowerPoint - Fall 2026 WI Tax Update - 11-3-2026
+URL: https://www.revenue.wi.gov/Documents/2026-Fall-Tax-Update-Practitioners.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: c08a6e81be2344bcb6efe1b2bee80d397ad6a707f0e6ce52d3c0b5ad26355b89
+Publication date modified: 2026-11-13
+PDF pages: 8-9,35 of 76
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 8 of 76 ---
+
+88
+IRC Differences – Charitable Contributions & Gambling Losses
+• Charitable Contribution Limitations (sec. 170, IRC):
+o Federal: Qualified cash contributions by individuals deductible up to 60% of AGI; deduction
+floors adopted for individuals and corporations
+o Wisconsin: Cash gifts by individuals capped at 50% of AGI; no deduction floors adopted
+• Gambling Losses (sec. 165(d), IRC):
+o Federal: Gambling losses limited to 90% prior to offsetting against gains/winnings; other
+allowable deductions treated as gambling losses and included in 90% limitation
+o Wisconsin: Except for professional gamblers, session gambling losses only allowed to offset
+session winnings if records kept; 90% federal limitation does not apply; other deductions from
+wagering transactions not treated as gambling losses (See Publication 600)
+Wisconsin Department of Revenue
+
+--- PDF page 9 of 76 ---
+
+99
+IRC Differences – ABLE Accounts & Itemized Deduction Limitation
+• ABLE Accounts (sec. 529A, IRC):
+o Federal: $20,000 contribution limit for 2026; special beneficiary limit now permanent
+o Wisconsin: Limit remains $19,000 and no special beneficiary limit after 2025; accounts that
+allow more contributions are disqualified
+• Itemized Deduction Limitation (sec. 68, IRC):
+o Federal: Highest marginal rate taxpayers reduce deductions to 35% marginal tax benefit
+o Wisconsin: Pre-TCJA "Pease" limitation applies - reduces deductions by lesser of 80% or 3% of
+income above threshold
+Wisconsin Department of Revenue
+
+--- PDF page 35 of 76 ---
+
+3535
+2026 Income / Franchise Tax Form Changes
+• Schedule I – adjustments due to Internal Revenue Code differences
+o Created supplemental worksheets to show recomputed federal itemized deductions for
+Wisconsin and to compute Wisconsin’s itemized deductions limitation (Pease limitation for
+Wisconsin)
+• Schedules CR and CF – certain credits and carryforwards
+o Added lines or codes for biodiesel fuel production credit, film credits, railroad credits, and
+additional employer-provided childcare credit
+o Removed obsolete credits
+• Forms 2, 3, 4, 5S, and 6 – Estate, Trust, Partnership, and Corporation Tax Returns
+o Similar modifications made for reporting new tax credits
+Wisconsin Department of Revenue
