@@ -17,6 +17,8 @@ const sha = value => typeof value === "string" && /^[a-f0-9]{40}$/.test(value);
 function pathScope(file) {
   if (/^(?:[^/]+|docs\/.+|\.claude\/agents\/[^/]+)\.md$/s.test(file)) return "docs";
   if (/^(?:src|tests|data)\/us\//.test(file)) return "us";
+  // US source captures use an issue or phase prefix such as p624-, p4-mw-, or p3a-.
+  if (/^docs\/verification\/\d{4}\/sources\/p\d[^/]*$/.test(file)) return "us";
   if (/^tests\/(?:check-scope|test-shards)\.test\.ts$/.test(file)) return "shared";
   if (
     /^(?:src\/(?:engine|canada|ui)|tests\/(?:golden|reference|e2e))\//.test(file) ||

@@ -7,6 +7,7 @@ import { type TestContext, test } from "node:test";
 import vm from "node:vm";
 import { parse } from "yaml";
 import { discoverTests, planShards } from "../scripts/test-shards.ts";
+import "./us-source-capture-guard.ts";
 
 const script = path.resolve(import.meta.dirname, "../scripts/check-scope.mjs");
 function fixture(t: TestContext) {
@@ -107,7 +108,13 @@ test("root, nested docs and agent Markdown additions, edits, deletions and renam
 });
 
 const ownedPaths = {
-  us: ["src/us/engine/federal.ts", "tests/us/sub/input.yaml", "data/us/2026/west/CA.yaml"],
+  us: [
+    "src/us/engine/federal.ts",
+    "tests/us/sub/input.yaml",
+    "data/us/2026/west/CA.yaml",
+    "docs/verification/2026/sources/p4-mw-oh-law.txt",
+    "docs/verification/2026/sources/p3a-publisher-pins.json",
+  ],
   ca: [
     "src/canada/build.ts",
     "src/engine/compute.ts",
@@ -129,6 +136,11 @@ const ownedPaths = {
     ".claude/settings.json",
     "package-lock.json",
     "docs/verification/source.txt",
+    "docs/verification/2026/sources/t4114-26.txt",
+    "docs/verification/2026/sources/pension-guide.txt",
+    "docs/verification/2026/sources/p4/nested.txt",
+    "docs/verification/2026/us/p4.txt",
+    "docs/verification/22-property-tax-relief/sources/p4.txt",
     "src/docs-looking.md",
     "docs/looks.md\ncode.ts",
     "src/data/load.ts",
@@ -149,6 +161,23 @@ for (const [scope, files] of Object.entries(ownedPaths)) {
       fs.unlinkSync(path.join(f.repo, file));
     }
     for (const file of files) f.write(file);
+    f.commit();
+    assert.equal(f.pr(), scope);
+    assert.equal(f.push(), scope);
+  });
+}
+
+const usCapture = "docs/verification/2026/sources/p4-mw-oh-law.txt";
+for (const [description, files, scope] of [
+  ["a US capture alone", [usCapture], "us"],
+  ["a US capture with US code", [usCapture, "src/us/engine/federal.ts"], "us"],
+  ["a US capture with Canadian code", [usCapture, "src/engine/compute.ts"], "shared"],
+  ["Markdown in a source directory", ["docs/verification/2026/sources/INDEX.md", `${usCapture}.md`], "docs"],
+] as const) {
+  test(`${description} selects ${scope}`, t => {
+    const f = fixture(t);
+    for (const file of files) f.write(file);
+    assert.equal(f.run([f.base, "HEAD"]), scope);
     f.commit();
     assert.equal(f.pr(), scope);
     assert.equal(f.push(), scope);
