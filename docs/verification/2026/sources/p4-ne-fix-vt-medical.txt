@@ -1,0 +1,133 @@
+Title: Vermont Medical Deduction
+URL: https://tax.vermont.gov/medical-deduction
+Fetched: 2026-12-02
+SHA-256 of the original: aaef9a9061de85a7190c4fad8bdcc3a3e6aa5a0a05db1a292f32ba5f3dc992a9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- Individuals
+
+- Forms and Instructions
+- Refund Status
+- Who Should File
+- How to File
+- Filing Season FAQs
+- Free Tax Preparation Assistance
+- File an Extension
+- Paying Tax Owed
+- Amend a Return
+- Property Tax Credit
+- Personal Income Tax
+
+- Tax Rate Schedules and Tables
+- Filing Status
+- Form 1099-G
+- Tax Credits and Adjustments
+
+- Medical Deduction
+- Social Security Exemption
+- Claiming Credits with No SSN or ITIN
+
+- Benefit Programs
+- Voluntary Charitable Contributions
+- Injured Spouse Claims
+- What is Taxable and Exempt
+
+- Renter Credit
+- Information for Landlords
+- Estimated Income Tax
+- Income Tax Withholding
+- Use Tax
+- Estate Tax
+- Fiduciary Tax
+- Determine Household Income
+- Homestead Declaration
+- Free File
+
+- Businesses
+- Property
+- Tax Professionals
+- Municipal Officials
+- Forms and Publications
+- Tax Law and Guidance
+- Data and Statistics
+- Help
+
+myVTax Upgrade December 2026
+
+myVTax will be unavailable Dec. 9, 2026, at 3 p.m. through Dec. 14, 2026, at 7:45 a.m. for a Scheduled Upgrade
+
+The Vermont Department of Taxes is upgrading myVTax, Vermont’s secure, online taxpayer portal. The upgrade includes security enhancements and a more streamlined user experience for taxpayers. Learn more: myVTax Upgrade December 2026.
+
+# Vermont Medical Deduction
+
+If you claim medical expenses on your federal individual income tax return, Vermont allows you a limited deduction for medical expenses on your Vermont income tax return. These medical deductibility limits are based on IRS Publication 502 for the 2025 tax year. The limits are published annually.
+
+The Vermont medical deduction became effective Jan. 1, 2019, beginning with tax year 2019. See 32 V.S.A. §5811(21)(C). The Vermont medical deduction is an amount equal to the itemized deduction for medical expenses on the federal return, reduced by the following:
+
+Vermont standard deduction
+
+Vermont personal exemption(s) and
+
+- Any amounts deducted federally attributed to an entrance fee or monthly payments to a continuing care retirement community that exceed the deductibility limits. The deductibility limits are shown in the table below. A continuing care retirement community (CCRC) is one regulated by 8 V.S.A. C. 151. There is currently only one such CCRC in the State of Vermont.
+
+For these fees or payments, the deductibility for Vermont is limited by an amount equal to the federal deductibility limits for qualified long-term care insurance contracts under 26 U.S.C. 213(d)(10)(A).
+
+## How to Calculate the Deduction
+
+If you claim the medical deduction on federal Schedule A (Form 1040), Itemized Deductions, you are allowed to claim the Vermont medical deduction. Please see the medical deduction worksheet in the instructions for the Vermont IN-112.
+
+[image: Medical Deduction Worksheet]
+
+1a. Begin with the amount you’ve calculated and entered for “Medical and Dental Expenses” on federal Schedule A.
+
+1b. Subtract, if any, amounts deducted federally that are attributed to payments of entrance fees or recurring monthly payments made to a continuing care retirement community that exceed the deductibility limits (see the table below) for premiums paid during the year for qualified long-term care insurance contracts. Recurring monthly fees or payments to a retirement community are not deductible. Enter those amounts on Line 1b.
+
+1c. Subtract Line 1b from 1a (1a minus 1b)
+
+2. Amount from Vermont Form IN-111, Line 6
+
+3. Subtract Line 2 from Line 1c. Enter this amount on the worksheet and on Schedule 112, Part 1, Line 11. If the amount on Line 3 is a negative number, you do not qualify for the medical deduction.
+
+### Table: Deductibility Limits
+
+For tax year 2025, Continuing Care Retirement Community fees or monthly payments deductible as a Vermont medical expense are limited to:
+
+Limitation on Premiums | Attained Age Before the Close of The Tax Year
+$480 | Age 40 or less
+$900 | Age 41 to 50
+$1,800 | Age 51 to 60
+$4,810 | Age 61 to 70
+$6,020 | Age 71 and over
+
+1c. Subtract line 1b from line 1a.
+
+2. Enter the amount from the IN-111, line 6, which is the total of your Vermont Standard Deduction and Personal Exemptions.
+
+3. Subtract line 2 from line 1c. If the amount is negative, Stop, you do not qualify for the deduction. If the amount is positive, enter it on the IN-112, Part 1, line 11.
+
+## Example 1
+
+For tax year 2025, a married couple with no children itemizes their deductions on their federal income tax return and claims $50,000 in medical expenses. Their deductible amount for medical expenses for the Vermont income tax deduction will be $24,100.
+
+Enter $24,100 on Vermont Form IN-112 on the line for the “Medical Expense Deduction.”
+
+Description | Amount
+Federal deductible medical expenses | $50,000
+Subtract $15,300 (Vermont standard deduction for Married Filing Jointly) | -$15,300
+Subtract $10,600 (two Vermont personal exemptions) | -$10,600
+Deductible Vermont medical expenses equal | $24,100
+
+## Example 2
+
+For tax year 2025, a married couple ages 75 and 76 (with no children) itemizes their deductions on their federal income tax return and claims $50,000 in medical expenses, $30,000 of which was for an entrance fee or monthly payments made to a continuing care retirement community. Their deductible amount for medical expenses for the Vermont income tax deduction will be $3,640.
+
+Enter $3,640 on Vermont Form IN-112 on the line for the “Medical Expense Deduction.”
+
+Description | Amount
+Federal deductible medical expenses | $50,000
+Subtract $17,800 (2025 Vermont standard deduction for two seniors) | -$17,800
+Subtract $10,600 (two Vermont personal exemptions) | -$10,600
+Only $6,020 x 2 = $12,040 is allowed at the Vermont level for monthly payments or entrance fees to a CCRC, so the overage needs to be subtracted. $30,000 - $12,040 = $17,960 | -$17,960
+Deductible Vermont medical expenses equal | $3,640
