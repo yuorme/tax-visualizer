@@ -1,0 +1,48 @@
+Title: 32 V.S.A. § 5828c. Child and dependent care credit
+URL: https://legislature.vermont.gov/statutes/section/32/151/05828c
+Fetched: 2026-12-02
+SHA-256 of the original: ebd3551f00733e24e40318a4c6e83d70cba11d6ee6ef2e49a6779c0ea0e0237f
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Print
+
+## The Vermont Statutes Online
+
+The Statutes below now include the actions of the 2026 session of the General Assembly.
+NOTE: The Vermont Statutes Online is an unofficial copy of the Vermont Statutes Annotated that is provided as a convenience.
+
+Statutes› Title 32› Chapter 151› § 5828c
+
+## Title 32 : Taxation and Finance
+
+### Chapter 151 : Income Taxes
+
+#### Subchapter 002 : Taxation of Individuals, Trusts, and Estates
+
+(Cite as: 32 V.S.A. § 5828c)
+
+§ 5828c. Child and dependent care credit
+
+A resident or part-year resident of this State shall be eligible for a refundable credit against the tax imposed under section 5822 of this title. The credit shall be equal to 72 percent of the federal child and dependent care credit allowed to the taxpayer for the taxable year for child or dependent care services. The amount of the credit for a part-year resident shall be multiplied by the percentage that the individual’s income that is earned or received during the period of the individual’s residency in this State bears to the individual’s total income. (Added 2001, No. 144 (Adj. Sess.), § 24, eff. June 21, 2002; amended 2003, No. 70 (Adj. Sess.), § 39, eff. March 1, 2004; 2021, No. 138 (Adj. Sess.), § 3, eff. Jan. 1, 2022; 2023, No. 72, § 14, eff. Jan. 1, 2023.)
+
+##### Statutes
+
+- Vermont Statutes Online
+- Statutes Search
+- Vermont Statutes at Lexis/Nexis
+
+##### Constitution
+
+- Constitution of the State of Vermont
+
+##### Acts
+
+- Acts & Resolves
+- Acts Affecting VSA Sections
+
+##### Rules
+
+- State Agency Rules at Lexis/Nexis
+- Court Rules at Lexis/Nexis
+- Legislative Committee on Administrative Rules (LCAR)

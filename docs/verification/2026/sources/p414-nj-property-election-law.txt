@@ -1,0 +1,61 @@
+Title: N.J.S.A. 54A:3A-20 — Property-tax credit election (P.L. 1996, c. 60, § 6)
+URL: https://pub.njleg.state.nj.us/Bills/9697/PL96/60_.PDF
+Fetched: 2026-12-04
+SHA-256 of the original: 2d48b7d549116ca2f74eea79149888ff25d94e62469a5b58535bd85b218e952e
+Publication date modified: 2001-10-26
+PDF pages: 4 of 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 4 ---
+
+P.L. 1996, CHAPTER 60
+4
+C.54A:3A-20 Credit instead of deduction; limitations; annual application.
+6. a. (1) Notwithstanding any provision of this act to the contrary, commencing with the
+taxpayer's taxable year beginning on or after January 1, 1996:
+(a) a taxpayer; or
+(b) a resident of this State who is 65 years of age or older at the close of the taxable year or
+who is allowed to claim a personal deduction as a blind or disabled taxpayer pursuant to
+subsection b. of N.J.S.54A:3-1 but who, pursuant to N.J.S.54A:2-4, is not subject to tax; and,
+who paid property taxes or rent constituting property taxes on a homestead during the
+calendar year may elect to take a credit instead of the deduction provided pursuant to section
+3, 4, or 5 in the amount of $50, subject to the provisions of paragraph (2) of this subsection.
+(2) Notwithstanding the provisions of paragraph (1) of this subsection, the amount of tax
+liability reduction or credit allowed for the taxpayer's taxable year beginning during 1996 shall
+be $25 and the amount of tax liability reduction or credit allowed for the taxpayer's taxable year
+beginning during 1997 shall be $37.50.
+b. A husband and wife who elect to file separate income tax returns pursuant to the "New
+Jersey Gross Income Tax Act," N.J.S.54A:1-1 et seq., shall each be entitled to one-half of the
+credit allowed pursuant to subsection a. of this section.
+c. The credit shall be paid to the taxpayer as a refund of overpayment pursuant to
+N.J.S.54A:9-7, provided however, that subsection (f) of that section shall not apply. The credit
+for a claimant qualified under subsection a. of this section who, pursuant to N.J.S.54A:2-4, is
+not subject to tax, shall be applied for annually on an application as shall be made available by
+the director, to be filed with the director on or before the date for filing annual gross income tax
+returns. The director shall determine the form and manner by which a qualified applicant shall
+apply for a refund of an overpayment pursuant to this section, and the time of the refund of the
+overpayment. For the purposes of this section, refunds of overpayments may be combined with
+payments of rebates pursuant to P.L.1990, c.61 (C.54:4-8.57 et seq.).
+C.54A:3A-21 Benefits not subject to garnishment, attachment, other legal process.
+7. The benefits provided for in P.L.1996, c.60 (C.54A:3A-5 et al.) shall not be subject to
+garnishment, attachment or other legal process, except as provided in section 1 of P.L.1981,
+c.239 (C.54A:9-8.1) or except for an income withholding order issued pursuant to P.L.1981,
+c.417 (C.2A:17-56.7 et seq.), and the payment of the benefits shall not be anticipated.
+C.54A:3A-22 Determination of form, manner of application for benefits; regulations.
+8. The director shall determine the form and manner of a qualified applicant's application
+for the benefits provided for in P.L.1996, c.60 (C.54A:3A-15 et al.). The director may prescribe
+such regulations as the director may deem necessary to administer and enforce the provisions of
+P.L.1996, c.60 (C.54A:3A-15 et al.), including but not limited to the method for determining an
+applicant's benefits as provided pursuant to sections 3, 4, 5 and 6 of P.L.1996, c.60 (C54A:3A-
+17, C.54A:3A-18, C.54A:3A-19 and C.54A:3A-20), due dates, and the form of payment.
+C.54A:9-26 Property Tax Relief Fund saved harmless.
+9. An amount equal to the revenue that would be available to the Property Tax Relief Fund
+but for the amount estimated to be foregone and due to be refunded during a fiscal year due to
+the "Property Tax Deduction Act," P.L.1996, c.60 (C.54A:3A-15 et al.), shall be made available
+to the Property Tax Relief Fund from State General Fund revenue sources during that fiscal year
+without a reduction in the level of State aid appropriated to municipalities, school districts and
+counties from the General Fund during that fiscal year.
+10. This act shall take effect immediately and apply to taxable years beginning on or after
+January 1, 1996.
+Approved July 4, 1996.

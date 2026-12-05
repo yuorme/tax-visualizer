@@ -1,0 +1,190 @@
+Title: 1 INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES, §422.7
+URL: https://www.legis.iowa.gov/docs/code/2026/422.7.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: c8d486b02447cb45c6ea7ebb0d1692a8776f34742c3d86a7e5737e25253f1185
+Publication date modified: 2025-12-12
+PDF pages: 5-7 of 14
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 14 ---
+
+5 INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES, §422.7
+(2) The taxpayer has held the real property used in a farming business which is sold to a
+relative of the taxpayer.
+c. For a taxpayer who is a retired farmer, subtract the net capital gain from the sale of
+cattle or horses held by the taxpayer for breeding, draft, dairy, or sporting purposes for a
+period of twenty-four months or more from the date of acquisition; but only if the taxpayer
+materially participated in the farming business for five of the eight years preceding the
+farmer’s retirement or disability and who has sold all or substantially all of the taxpayer’s
+interest in the farming business by the time the election under this paragraph is made.
+d. For a taxpayer who is a retired farmer, subtract the net capital gain from the sale of
+breeding livestock, other than cattle and horses, if the livestock is held by the taxpayer for
+a period of twelve months or more from the date of acquisition; but only if the taxpayer
+materially participated in the farming business for five of the eight years preceding the
+farmer’s retirement or disability and has sold all or substantially all of the taxpayer’s interest
+in the farming business by the time the election under this paragraph is made.
+e. A taxpayer who is a retired farmer may make, subject to the limitations described in
+paragraphs “f” and “g”, a single, lifetime election to exclude all qualifying capital gains under
+paragraphs “b”, “c”, and “d”.
+f. A taxpayer who is a retired farmer who elects to exclude capital gains under paragraph
+“b”, “c”, or “d” shall not claim the beginning farmer tax credit under section 422.11E or the
+exclusion for net income received pursuant to a farm tenancy agreement in subsection 14, in
+the tax year in which this election is made or in any subsequent year.
+g. A taxpayer who is a retired farmer who claims the beginning farmer tax credit under
+section 422.11E shall not, in the same year, make an election under this subsection. A
+taxpayer who is a retired farmer and who elects to exclude the net income received from
+a farm tenancy agreement under subsection 14, shall not, in the same tax year or in any
+subsequent tax year, make the election under this subsection.
+h. Married individuals who file separate state income tax returns shall allocate their
+combined annual net capital gain exclusion under paragraphs “b”, “c”, and “d” to each
+spouse in the proportion that each spouse’s respective net capital gain bears to the total net
+capital gain.
+i. The department shall establish criteria, by rule, relating to whether and how a surviving
+spouse may claim the income exclusion for which a deceased retired farmer would have been
+eligible under this subsection.
+14. a. Subtract, to the extent included, net income received by an eligible individual
+pursuant to a farm tenancy agreement covering real property held by the eligible individual
+for ten or more years, if the eligible individual materially participated in a farming business
+for ten or more years in the aggregate.
+b. An individual who elects to exclude income received pursuant to a farm tenancy
+agreement under this subsection shall not claim any of the following in the tax year in which
+the election is made or in any succeeding year:
+(1) The capital gain exclusion under subsection 13.
+(2) The beginning farmer tax credit under section 422.11E.
+c. Married individuals who file separate state income tax returns shall allocate their
+combined annual exclusion limit to each spouse in the proportion that each spouse’s
+respective net income from a farm tenancy agreement bears to the total net income from a
+farm tenancy agreement.
+d. The department shall establish criteria, by rule, relating to whether and how a surviving
+spouse may claim the income exclusion for which a deceased eligible individual would have
+been eligible under this subsection.
+e. Net income from a farm tenancy agreement earned, received, or reported by an entity
+taxed as a partnership for federal tax purposes, an S corporation, or a trust or estate is not
+eligible for the election and deduction in this subsection, even if such net income ultimately
+passes through to an eligible individual.
+f. For purposes of this subsection:
+(1) “Eligible individual” means an individual who is disabled or who is fifty-five years
+of age or older at the time the election is made, who no longer materially participates in a
+Fri Dec 12 20:18:42 2025 Iowa Code 2026, Section 422.7 (203, 12)
+
+--- PDF page 6 of 14 ---
+
+§422.7, INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES 6
+farming business at the time the election is made, and who, as an owner-lessor, is party to a
+farm tenancy agreement.
+(2) “Farm tenancy agreement” means a written agreement outlining the rights and
+obligations of an owner-lessor and a tenant-lessee where the tenant-lessee has a farm
+tenancy as defined in section 562.1A. A “farm tenancy agreement” includes cash leases,
+crop share leases, or livestock share leases.
+(3) “Farming business” means the production, care, growing, harvesting, preservation,
+handling, or storage of crops or forest or fruit trees; the production, care, feeding,
+management, and housing of livestock; or horticulture, all intended for profit.
+(4) “Held” shall be determined with reference to the holding period provisions of section
+1223 of the Internal Revenue Code and the federal regulations pursuant thereto.
+(5) “Livestock” means the same as defined in section 717.1.
+(6) “Materially participated” means the same as “material participation” in section 469(h)
+of the Internal Revenue Code, except that section 469(h)(3) of the Internal Revenue Code
+shall not apply.
+15. Subtract, to the extent included, the amount of federal Segal AmeriCorps education
+award payments.
+16. Subtract, to the extent included, payments received by an individual providing
+unskilled in-home health-related care services pursuant to section 249.3, subsection 2,
+paragraph “a”, subparagraph (2), to a member of the individual caregiver’s family. For
+purposes of this subsection, a member of the individual caregiver’s family includes a spouse,
+parent, stepparent, child, stepchild, brother, stepbrother, sister, stepsister, lineal ancestor, or
+lineal descendant, and such persons by marriage or adoption. A health care professional
+licensed by an examination board designated in section 147.13, subsections 1 through 10, is
+not eligible for the exemption authorized in this subsection.
+17. If the taxpayer is owner of an individual development account certified under chapter
+541A at any time during the tax year, deductions of all of the following shall be allowed:
+a. Contributions made to the account by persons and entities, other than the taxpayer, as
+authorized in chapter 541A.
+b. The amount of any state match payments authorized under section 541A.3, subsection
+1.
+c. Earnings from the account.
+18. a. For a taxpayer who is sixty-five years of age or older and whose net income is
+less than one hundred thousand dollars, subtract, to the extent not otherwise deducted in
+computing federal taxable income, the amounts paid by the taxpayer for the purchase of
+health benefits coverage or insurance for the taxpayer or taxpayer’s spouse or dependent.
+b. For purposes of this subsection, “net income” means net income as properly computed
+under this section without regard to the deduction in this subsection and with the following
+additional adjustments:
+(1) Add back any amount of pensions or other retirement income received from any
+source which is not taxable under this subchapter, including but not limited to amounts
+deductible under subsections 8, 19, 20, and 21.
+(2) Add back any amount of itemized or standard deduction, personal exemption
+deduction, or qualified business income deduction that was allowed as a deduction from
+federal adjusted gross income in computing federal taxable income under the Internal
+Revenue Code.
+19. a. Subtract, to the extent included, the total amount received from a governmental
+or other pension or retirement plan, including defined benefit or defined contribution plans,
+annuities, individual retirement accounts, plans maintained or contributed to by an employer,
+or maintained or contributed to by a self-employed person as an employer, and deferred
+compensation plans or any earnings attributable to the deferred compensation plans received
+by a person who is any of the following:
+(1) Disabled.
+(2) Fifty-five years of age or older.
+(3) The surviving spouse of an individual or a survivor having an insurable interest in an
+individual who would have qualified for the exemption under this subsection for the tax year.
+Fri Dec 12 20:18:42 2025 Iowa Code 2026, Section 422.7 (203, 12)
+
+--- PDF page 7 of 14 ---
+
+7 INDIVIDUAL INCOME, CORPORATE, AND FRANCHISE TAXES, §422.7
+b. Married taxpayers who file separate state income tax returns shall allocate their
+combined annual exclusion amount to each spouse in the proportion that each spouse’s
+respective income received from a pension or retirement plan bears to the total combined
+pension or retirement pay received.
+c. (1) A taxpayer who is not disabled or fifty-five years of age or older and who receives
+a pension amount provided pursuant to section 97B.49B or 97B.49C, or chapter 97A, 410,
+or 411 as a surviving spouse may exclude the amount received from the pension in the tax
+year as a result of the death of the decedent, regardless of whether the decedent would have
+qualified for the exemption in the tax year.
+(2) A taxpayer who is not disabled or fifty-five years of age or older and who receives
+other pension or retirement pay not specified in subparagraph (1) as a surviving spouse
+or as a survivor with an insurable interest in an individual who would have qualified for
+the exemption for the tax year may only exclude the amount received from a pension or
+retirement plan in the tax year as a result of the death of the decedent.
+20. a. Subtract, to the extent included, retirement pay received by a taxpayer from the
+federal government for military service performed in the armed forces, the armed forces
+military reserve, or national guard.
+b. The exclusion of retirement pay under this subsection is in addition to any exclusion
+provided under subsection 19.
+21. a. Subtract, to the extent included, amounts received as survivor benefits by a
+taxpayer from the federal government pursuant to 10 U.S.C. §1447, et seq.
+b. The exclusion of survivor benefits under this subsection is in addition to any exclusion
+provided under subsection 19.
+22. a. Subtract the maximum contribution that may be deducted for Iowa income tax
+purposes as a participant in the Iowa educational savings plan trust pursuant to section 12D.3,
+subsection 1. For purposes of this paragraph, a participant who makes a contribution on or
+before the date prescribed in section 422.21 for making and filing an individual income tax
+return, excludingextensions, orthedateformakingandfilinganindividualincometaxreturn
+determined by the director pursuant to an order issued under section 421.17, subsection
+30, may elect to be deemed to have made the contribution on the last day of the preceding
+calendar year. The director, after consultation with the treasurer of state, shall prescribe by
+rule the manner and method by which a participant may make an election authorized by the
+preceding sentence.
+b. Add the amount resulting from the cancellation of a participation agreement refunded
+to the taxpayer as a participant in the Iowa educational savings plan trust to the extent
+previously deducted as a contribution to the trust.
+c. (1) Add, to the extent previously deducted as a contribution to the trust, the amount
+resulting from a withdrawal or transfer made by the taxpayer from the Iowa educational
+savings plan trust for purposes other than any of the following:
+(a) The payment of qualified higher education expenses.
+(b) The payment of tuition to an elementary or secondary school if the tuition amounts
+are qualified education expenses.
+(c) A change in beneficiaries under, or transfer to another account within, the Iowa
+educational savings plan trust, or a transfer to the Iowa ABLE savings plan trust, provided
+such change or transfer is permitted under section 12D.6, subsection 5.
+(d) The payment of expenses for fees, books, supplies, and equipment required for the
+participation of a beneficiary in an apprenticeship program.
+(e) The payment of qualified education loan repayments.
+(f) (i) A recontribution of a refund of any qualified higher education expenses from an
+eligible educational institution to the extent that such refund has been recontributed to the
+Iowa educational savings plan trust described in chapter 12D and meets all of the following
+criteria:
+(A) The recontribution is made to the same account from which the original withdrawal
+was made.
+(B) The recontribution occurs within sixty days of the date of refund.
+Fri Dec 12 20:18:42 2025 Iowa Code 2026, Section 422.7 (203, 12)

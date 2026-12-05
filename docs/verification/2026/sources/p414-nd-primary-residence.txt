@@ -1,0 +1,105 @@
+Title: Primary Residence Credit
+URL: https://www.tax.nd.gov/prc
+Fetched: 2026-12-04
+SHA-256 of the original: f9dc3fc6fe4f26145585994f1be75d0222f349ddc3368bb7b1352dc32a89c4bb
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Primary Residence Credit
+
+The Primary Residence Credit (PRC) provides North Dakota homeowners with the opportunity to apply annually for a state property tax credit through the North Dakota Office of State Tax Commissioner. Homeowners who qualify through an approved application may receive up to $1,600 against their property tax obligation.
+
+To be eligible for the credit, you must own a home (house, mobile home, town home, duplex, or condo) in North Dakota and reside in it as your primary residence. Homes held in trusts also qualify. There are no age restrictions or income limitations for this credit. Only one Primary Residence Credit is available per household.
+
+The annual application window for this credit is January 1st - April 1st.
+
+To verify application status, the Primary Residence Credit Application Look-up Tool is available within NDTap.
+
+To be eligible for the credit, you must own a home (house, mobile home, town home, duplex, or condo) in North Dakota and reside in it as your primary residence. Homes held in trusts also qualify. There are no age restrictions or income limitations for this credit. Only one Primary Residence Credit is available per household.
+
+Copy Link
+
+Up to $1600 is available through the Primary Residence Credit.
+
+Copy Link
+
+Application for the primary residence credit must be submitted online at tax.nd.gov/prc during the annual application window from January 1-April 1.
+
+Copy Link
+
+Once approved, credit will be applied to the taxpayer’s property tax statement.
+
+Copy Link
+
+N.D.C.C. §57-02-08.9
+
+Copy Link
+
+Additional Property Tax Credits and Exemptions
+
+Those applying for the credit may be eligible to apply for more than one type of property tax credit, including the Homestead Property Tax Credit and the Disabled Veterans Property Tax Credit.
+
+###### Additional information on other credits and exemptions can be found here:
+Property Tax Credits & Exemptions
+
+###### Have Questions? Contact us at:
+Phone: 701-328-7988
+Toll Free: 1-877-649-0112
+Email: taxprc@nd.gov
+
+## Primary Residence Credit FAQ’s
+
+Anyone who owns and occupies a dwelling in North Dakota and uses it as their primary residence.
+
+Copy Link
+
+A dwelling occupied by an individual as their primary or principal residence.
+
+Copy Link
+
+The 2026 real property application and 2027 mobile home application period for the Primary Residence Credit is open January 1-April 1, 2026.
+
+Copy Link
+
+The Primary Residence Credit amount is up to $1,600 for an approved application and cannot exceed the amount of property tax due.
+
+Copy Link
+
+No – the application process is online only.
+
+Copy Link
+
+You can reach out to our office at 701-328-7988 or 1-877-649-0112 for assistance.
+
+Copy Link
+
+No – an individual may not have more than one primary residence.
+
+Copy Link
+
+No – only one Primary Residence Credit is available per household.
+
+(Persons who reside together, as spouses or when one or more is a dependent of another, are entitled to only one Primary Residence Credit between or among them)
+
+Copy Link
+
+###### For Applications Received January 1 - April 1, 2026
+
+Constructed or manufactured home on a lot you own: Upon approval, the credit will be shown as a deduction on your 2026 property tax statement (your 2026 statement will be mailed to you in December 2026).
+
+Mobile or manufactured home on a lot you lease, paying property taxes in advance: Upon approval, the credit will be shown as a deduction on your 2027 property tax obligation.
+
+Copy Link
+
+Your Parcel Identification Number is shown on the top left corner of your property tax statement.
+[image: Location of Parcel number on your property tax statement]
+
+Copy Link
+
+Yes - If you have been approved for the Homestead or Disabled Veteran’s Property Tax Credit and still have a balance due, you can receive an up to $1600 Primary Residence Credit for any remaining property taxes owed.
+
+Copy Link
+
+Yes. Due to the fact that mobile homeowners pay for their property taxes in advance, the applications taken during the special application window will be applied to the 2026 property tax year. Applications received during the January 1 - April 1, 2026 application period will be applied to their 2027 property tax obligation.
+
+Copy Link

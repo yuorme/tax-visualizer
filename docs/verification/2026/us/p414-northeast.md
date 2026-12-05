@@ -163,8 +163,10 @@ repealed I&D rate, property relief cap and ACS owner rate.
 
 Massachusetts, New Jersey and Rhode Island use the same collector commit
 `d6f9e0bbd0a8decc6c670a737664cc1d5de655f5`. The [batch 2 manifest][pins-2] pins all 80 imports, including
-three columns, twelve derivation packets and 65 state and shared extracts. The exact reviewed-change list
-is empty. The [reference blocks][references-2] retain the collector's reference rows and add transcribed
+three columns, twelve derivation packets and 65 state and shared extracts. The #599 review changed the
+New Jersey column's child-credit evidence. P.L. 2026, c. 26 publishes the age limit, $80,000 cap and
+all five band ceilings. The manifest records the collector and production hashes for that column.
+The [reference blocks][references-2] retain the collector's reference rows and add transcribed
 publisher brackets, credit bands and worked table entries. All four packets per state replay against
 production. The region registry reuses existing source IDs and the frozen P6 fixture source registries
 already cover their inputs.
@@ -299,15 +301,18 @@ household column, and the TDI/TCI wage cap.
   income, subsidy, assessment and water/sewer facts. Its $1,000 worked calculation is outside production.
   Draft/form carry-forwards and the estimated cash-charity interpretation remain open.
   [MA Form 1 table][ma-table] · [IRS residence definition][ma-residence] · [MA Schedule CB][ma-senior]
-- **NJ Worksheet H.** The 2025 worksheet comparison uses income tax before other credits. For a
-  $33,000 head of household with one newborn, $2,500 exemptions and $2,780 qualifying rent, the $500 rent
-  equivalent lowers taxable income from $30,500 to $30,000. The resident table gives $464 and $455,
-  so the $9 savings selects the $50 credit. Applying the 2026 $1,000 child credit leaves −$586
-  before shared EITC and ANCHOR. The engine minimizes the return after credits and picks the deduction
-  with a $1,250 child credit and $455 schedule tax, leaving −$795 on the same basis. The $209 difference
-  is pinned. Confirm line 8 in the final 2026 instructions. Production also approximates the below-$100,000
-  resident tax table with estimated brackets. The supplement retains the 2025 table cutoff and the
-  property-credit filing gates. [NJ resident Worksheet H and table][nj-worksheet] · [NJ child credit law][nj-child]
+- **NJ property-tax election.** N.J.S.A. 54A:3A-20(a) permits eligible residents to elect the credit in place
+  of the deduction. For a $33,000 head of household with a newborn, $2,500 of exemptions and $2,780 of
+  qualifying rent, the $500 rent equivalent reduces taxable income from $30,500 to $30,000. The 2025
+  Worksheet H compares $464 of table tax with $455 before other credits and points to the $50 credit.
+  That election produces −$586 after the $1,000 child credit. The 2026 child credit depends on NJ taxable
+  income, so the legal deduction raises it to $1,250 and produces −$795 on the same basis, before shared
+  EITC and ANCHOR. The engine correctly selects the deduction, which is $209 better. The test pins both
+  results. [N.J.S.A. 54A:3A-20(a)][nj-property-election] · [NJ resident Worksheet H][nj-worksheet] ·
+  [NJ child credit law][nj-child]
+- **NJ resident tax table.** Production uses estimated brackets below the $100,000 resident-table cutoff.
+  The supplement retains the 2025 table cutoff and the property-credit filing gates.
+  [NJ resident tax table][nj-worksheet]
 - **NJ program timing and eligibility.** ANCHOR uses current household facts as an estimated stand-in for
   the prior claim year, including tenure and income. For example, a wage-only owner with current $150,000
   income and prior $250,001 income receives $1,500 in production and zero under the prior-year rules.
@@ -338,6 +343,7 @@ household column, and the TDI/TCI wage cap.
 [ma-residence]: ../sources/p6c-ne-r1-irs-residence.txt
 [nj-schedules]: ../sources/p4-ne-nj-estimated-2026.txt
 [nj-worksheet]: ../sources/p4-ne-nj-resident-2025.txt
+[nj-property-election]: ../sources/p414-nj-property-election-law.txt
 [nj-wages]: ../sources/p4-ne-nj-cafeteria.txt
 [nj-payroll]: ../sources/p4-ne-nj-ui-2026.txt
 [nj-anchor]: ../sources/p4-ne-fix-nj-anchor.txt
@@ -351,3 +357,175 @@ household column, and the TDI/TCI wage cap.
 [ri-payroll]: ../sources/p4-ne-ri-payroll-2026.txt
 [ri-wages]: ../sources/p4-ne-fix-ri-wages.txt
 [ri-housing]: ../sources/p4-ne-ri-housing-2026.txt
+
+## Northeast production batch 3 — Vermont
+
+The [batch 3 manifest](../../../../tests/us/p414-northeast/imports-batch3.json) pins 44 files from collector
+commit `d6f9e0bbd0a8decc6c670a737664cc1d5de655f5`. The four derivation packets, 38 source extracts and
+dedicated renter-source test match the collector bytes. This includes three reused shared extracts. The manifest
+keeps both hashes for the Vermont column reviewed in #602. The production tests replay the four packets and retain
+the collector's corrected renter expectations. The existing renter residence parameter supplies the six-month minimum.
+
+### Moved P8b households
+
+Both cases retain $100,000 of FICA wages, with $6,200 Social Security, $1,450 Medicare and zero additional
+Medicare. Vermont's state and weighted local sales rates total 6.39%. Local income tax is zero.
+
+- **NY owner.** $101,000 gross less $1,000 Section 125 leaves $100,000 in box 1. Section 6061(5)(B) deducts
+  employment taxes on included wages, so household income is $100,000 − $7,650 = $92,350. This is within the
+  $109,100 limit and above the $90,000 higher-income threshold. The $400,000 home times
+  $1,214,236,300 ÷ $87,714,311,700 gives
+  $5,537.232301 as the ACS gross property estimate. The move drops the New York property override.
+  Vermont requires the education/municipal split, equalized housesite value and town spending adjustment
+  to compute the credit. The engine reports `vt-owner-property-credit` and a missing income-election line.
+  The known subtotal is $5,537.232301 property + $1,278 sales + $7,650 FICA + $110 of Vermont Child Care
+  Contribution (CCC) + $62.581154 federal fuel + $106.741588 Vermont fuel = **$14,744.56**.
+  The fuel calculation uses 340.114966 US gallons and the Vermont rate
+  `(181 × 0.3151 + 184 × 0.3126) ÷ 365`, reflecting the two effective periods. The owner remains unranked.
+  [§ 6061(5)(B)](../sources/p4-ne-vt-renter-definitions.txt) ·
+  [2027 limit and 2026 exemptions](../sources/p4-ne-vt-symposium-2026.txt) ·
+  [§ 6066 owner calculation](../sources/p4-ne-vt-housing-law.txt)
+- **TX renting family.** $104,000 wages less $4,000 Section 125 and $5,000 traditional deferral gives $95,000
+  federal and state AGI. Federal standard deductions give $62,800 taxable. The $62,825 federal table midpoint
+  gives $7,043 before the $2,200 federal child credit, leaving $4,843. Vermont deducts $15,700 plus three
+  $5,400 exemptions to leave $63,100. The $63,100–$63,200 resident-table row uses the $63,150 midpoint.
+  At 3.35%, $2,115.525 rounds to $2,116 for both preliminary payment and state tax, up from $2,113.85.
+  Federal and state standard deductions win. The eight-year-old is over Vermont's age-six cutoff.
+  AGI also exceeds the EITC and the highest three-person renter ceiling of $72,995. Income tax totals
+  $6,959.00, up from $6,956.85. Sales are $766.80 and CCC is $95,000 × 0.11% = $104.50. With $7,650 FICA
+  and zero direct property and fuel tax, the ranked yearly total moves from **$15,478.15 to $15,480.30**.
+  [2025 IN-111 table](../sources/p4-ne-vt-income-2025.txt) · [2026 IN-114](../sources/p4-ne-vt-estimated-2026.txt) ·
+  [CCC guide](../sources/p4-ne-vt-ccc-pdf.txt) · [IRS table instructions][irs]
+
+### Schedule A review probes
+
+Vermont IN-111 requires nearest-whole-dollar entries. For 2026 the schedule supplement carries forward the
+prior resident-table cutoff and row widths. Applying the published 2025 bracket bases and rates at $100 row
+midpoints, rounding once and keeping the zero first row reproduces all 750 rows across four filing statuses.
+The estimate below uses that method with 2026 IN-114's preliminary rates and rounded bracket bases.
+[2025 IN-111 instructions](../sources/p4-ne-vt-income-2025.txt) ·
+[2026 IN-114 preliminary schedules](../sources/p4-ne-vt-estimated-2026.txt)
+
+- **Single owner.** $120,002 wages less $7,850 and $5,400 gives $106,752 Vermont taxable income. The schedule
+  gives $1,700 + 6.6% × ($106,752 − $50,750) = $5,396.132, rounded to $5,396. After $20,106 mortgage interest,
+  a $5,000 net property bill and the state payment, federal taxable income moves from $89,499.868 to $89,500.
+  The federal table midpoints of $89,475 and $89,525 give $14,397 and $14,408. With $7,440.124 Social Security,
+  $1,740.029 Medicare, $132.0022 CCC and $5,000 property tax, yearly tax moves from **$34,105.2872 to $34,116.1552**.
+  [2025 IN-111 line 8](../sources/p4-ne-vt-income-2025.txt) · [IRS table instructions][irs]
+- **Joint owner.** $95,000 wages less $15,700 and three $5,400 exemptions gives $63,100 Vermont taxable income.
+  The same row as the moved renting family raises the state payment from $2,113.85 to $2,116. With $28,385
+  mortgage interest and a $5,000 net property bill, federal taxable income moves from $59,501.15 to $59,499.
+  The federal table midpoints of $59,525 and $59,475 give $6,647 and $6,641. The $2,200 federal child credit
+  leaves federal tax of $4,447 and $4,441. Add each Vermont payment, $5,890 Social Security, $1,377.50 Medicare,
+  $104.50 CCC and $5,000 property tax. Yearly tax moves from **$18,932.85 to $18,929.00**.
+  [2025 IN-111 table](../sources/p4-ne-vt-income-2025.txt) · [IRS table instructions][irs]
+
+### Whole-dollar Vermont probes
+
+- **Income tax.** IN-114 uses each lower bracket through its published upper endpoint and switches at the
+  next dollar. Single at $50,749, $50,750 and $50,751 yields $1,700.0915, $1,700.125 and $1,700.066,
+  respectively, before return rounding and $1,700 each afterward. The publisher's rounded base produces
+  the small discontinuity. The schedule probes cover all twelve transitions and the 8.75% top rate.
+  At $74,999 single taxable, the $74,950 midpoint gives $3,297.20, rounded to $3,297. At the $75,000
+  cutoff and one dollar above, the schedule gives $3,300.50 and $3,300.566, each rounded up to $3,301.
+  The minimum-tax comparison uses the schedule when federal AGI exceeds $150,000. With $10,000 taxable
+  and $150,000 AGI, the table midpoint of $10,050 gives $336.675, rounded to $337 (previously $335).
+  A dollar more AGI yields $4,500.03, rounded to $4,500. At $150,050 AGI, $4,501.50 rounds to $4,502.
+  At $160,000 taxable and AGI, the regular amount wins and rounds from $9,282.40 to $9,282.
+  [§ 5822](../sources/p4-ne-vt-income-law.txt) · [2025 IN-111 line 8](../sources/p4-ne-vt-income-2025.txt)
+- **Allowances and medical.** The filing statuses map to $7,850 (single/separate), $11,800 (head) and
+  $15,700 (joint). The $5,400 exemption applies separately to each filer, joint spouse and dependent.
+  Probes straddle zero taxable income using those totals. At $100,000 AGI, federal itemizers clear the
+  Vermont medical floor when unreimbursed expenses exceed $7,500 federal floor plus $13,250 Vermont
+  allowances. At $37,500 in expenses the extra deduction is $16,750.
+  [Fall Symposium](../sources/p4-ne-vt-symposium-2026.txt) ·
+  [Medical deduction](../sources/p4-ne-fix-vt-medical.txt)
+- **Family credits.** $75 federal EITC with a child yields $28.50, rounded to $29. The childless share is
+  100%, so $664 remains $664. The qualifying ITIN one-child case gives $4,427 × 38% rounded to $1,682.
+  A qualifying six-year-old gets $1,000 through $125,000 AGI, $980 at $125,001 and at the published
+  $126,000 example, $960 at $126,001, $20 through $174,000 and zero at $174,001. A seven-year-old
+  yields zero. The ordinary residence and newborn tests exercise the six-month rule and its exception.
+  [§ 5828b](../sources/p4-ne-vt-eitc-law.txt) · [§ 5830f](../sources/p4-ne-vt-child-law.txt) ·
+  [IN-112 instructions](../sources/p4-ne-vt-credit-instructions-2025.txt)
+- **Charity and payroll.** For $20,000 AGI and ordinary cash gifts, the first $100 falls below the 0.5%
+  floor. $109/$110 of gifts gives $0/$1 after rounding. The 60% federal limit gives
+  ($12,000 − $100) × 5% = $595 before the Vermont liability limit. The Vermont $20,000 gift limit and
+  $1,000 credit cap are also checked. CCC is uncapped and uses withholding wages, including across the
+  federal Social Security cap. [Charitable credit derivation](p6c-vt.md#charitable-credit-and-liability) ·
+  [CCC guide](../sources/p4-ne-vt-ccc-pdf.txt)
+- **Renter credit.** The lower limit is HUD's extremely low-income limit. The upper limit is 130% of the
+  very low-income limit. Addison's one-person award is $1,124 × 12 × 12.5% = $1,686 at and below
+  $24,200. It declines by $1,686 ÷ ($52,455 − $24,200) for each additional dollar, to zero at $52,455.
+  Chittenden's three-person FMR is $2,745 and the phaseout endpoints are $33,700 and $72,995.
+  The uncapped $4,117.50 annual award scales first, so the $3,250 cap binds through whole-dollar
+  income $41,978. At $53,348 the award is $4,117.50 × 19,647 ÷ 39,295 = $2,058.697608.
+  The statewide full one-person award is $1,206,254,345 ÷ 644,663, or $1,871.14.
+  For a one-person subsidized household with $6,000 tenant-paid rent, $56,745 still qualifies in
+  Chittenden, giving $750 × 169,115 ÷ 644,663 statewide. At $56,746 or the stale $59,090 expectation
+  the award is zero. The dedicated collector test checks the Franklin and Grand Isle averages across
+  12 HUD areas. Occupancy probes cover five, six and seven months, the nondependent half-share, and
+  tenant-paid rent versus the statewide ACS proxy for subsidized rent.
+  [HUD income](../sources/p4-ne-vt-hud-limits-2026.txt) · [HUD rents](../sources/p4-ne-vt-hud-rents-2026.txt) ·
+  [§ 6061 definitions](../sources/p4-ne-vt-renter-definitions.txt) · [§ 6066 award](../sources/p4-ne-vt-housing-law.txt)
+- **Owner relief.** HI-144 subtracts rounded FICA on included wages. At $118,138 wages, $9,038 FICA
+  gives $109,100 and the gross-bill coverage gap. One dollar more gives $109,101 and a zero award.
+  Net and zero bills give zero additional relief. A hypothetical town with a 2% education rate and
+  1.25 spending adjustment illustrates the legal value limits. At $500,000 of equalized value,
+  household income $89,999 leaves $8,000 − $2,249.975, capped at $5,600. At $90,000 the value limit
+  drops to $225,000, leaving $4,500 − $2,250 = $2,250. At $47,000 income and $50,000 of value, the
+  $15,000 low-income route gives $300. The route ends at $47,001 for the 2027 claim. For $1,000 of
+  reduced education tax, the circuit breaker pays $950.005 at $9,999 income and $850 at $10,000,
+  then $625.015 at $24,999 and $500 at $25,000. The municipal route on $1,000 gives $850.015 at
+  $9,999 and $700 at $10,000. The $5,600 education and $2,400 municipal caps remain in the data.
+  The statutory calculations exercise the data separately from the current gross-bill coverage result.
+  [§ 6066](../sources/p4-ne-vt-housing-law.txt) · [Credit caps](../sources/p4-ne-vt-property.txt) ·
+  [2027 and 2028 claim dates](../sources/p4-ne-vt-legislation-pdf-2026.txt)
+
+Each isolated mutation must fail its original probe with an assertion. The suite varies all four regular
+schedules, the minimum-tax gate, the resident table width and cutoff, allowances, the medical exemption offset,
+child age and phaseout, both EITC shares, charitable cap, renter FMR, thresholds, weights, cap and household share,
+owner eligibility and two
+homestead parameters, and CCC.
+
+### Vermont coverage and publication follow-ups
+
+- **Owner relief.** A potentially eligible owner requires prior homestead and HI-144 facts, eligible
+  equalized housesite value, town rates/spending adjustment, education and municipal bill components.
+  The ACS aggregate bill cannot supply them. As a comparison using hypothetical town data, the moved owner
+  at $92,350 household income would receive $4,500 − ($92,350 × 2% × 1.25) = $2,191.25 in education
+  relief at a 2% education rate and sufficient equalized value. The engine exposes the gap in the real case.
+  Subsidized renters likewise need actual tenant-paid rent to use their separate route.
+  [§ 6066](../sources/p4-ne-vt-housing-law.txt) · [§ 6061(5)(B)](../sources/p4-ne-vt-renter-definitions.txt)
+- **Resident tax table.** The final 2026 resident return tables and rate schedules remain open. The engine uses
+  the prior table's method with the preliminary 2026 schedules. This yields $672 at $20,000 single taxable
+  (previously $670) and $2,116 at $63,100 joint taxable (previously $2,113.85), matching those two rows in the
+  published 2025 table. Reconcile the final 2026 RCC-146 county schedules with the current HUD and Census estimate.
+  [2025 IN-111 tax tables](../sources/p4-ne-vt-income-2025.txt) ·
+  [IN-114 preliminary rates](../sources/p4-ne-vt-estimated-2026.txt)
+- **Narrow-population rules.** The collector inventories dependent care, elderly/disabled, veteran,
+  education savings and farm income averaging. These are outside the current working-household credit
+  model. The ordinary scenarios use neither the $1,300 senior/blind additional deduction nor U.S.
+  obligation interest for the minimum-tax calculation.
+  [Vermont credit inventory](../sources/p4-ne-fix-vt-credits-full.txt) ·
+  [Fall Symposium](../sources/p4-ne-vt-symposium-2026.txt)
+
+### Batch 1 follow-ups from #598
+
+The original Connecticut owner golden used the $3.00 wholesale cap. The EIA New York Harbor regular
+gasoline spot series gives $2.393/gal in November 2026, the latest complete month when verified.
+Use that regional wholesale snapshot as the first-sale price proxy. Connecticut separately states the
+8.1% gross earnings levy and includes it in first-sale gross earnings. The statutory $3.00 cap does not
+bind at this proxy. $0.25 + $2.393 × 0.081 ÷ (1 − 0.081) = $0.460917, rounded to $0.4609/gal.
+The owner's 340.114966 gallons give **$174.921127 → $156.758988** in state fuel tax.
+The yearly total falls by $18.162139, from **$30,377.474861 → $30,359.312721**. The renting family
+has zero miles. The batch 1 manifest preserves the collector hash and pins the reviewed CT hash.
+[EIA monthly wholesale price](../sources/p414-ct-ny-harbor-spot-2026.txt) ·
+[Excise snapshot](../sources/p4-ne-eia-fuel-2026.txt) · [OP-161](../sources/p4-ne-ct-petroleum-2026.txt) ·
+[OP-161 Schedule A](../sources/p4-ne-ct-petroleum-cap-2026.txt)
+
+Maine's head-of-household property fairness threshold of two qualifying children or dependents is a
+published statutory rule under § 5219-KK(1)(A-1)(3). The three Connecticut registry labels and index rows
+use the titles printed on Form CT-6251, Form CT-1040ES and Form OP-161. The cached original bytes are intact.
+[Maine property fairness statute](../sources/p4-ne-me-property-law.txt) ·
+[CT-6251](../sources/p4-ne-ct-amt-2025.txt) · [CT-1040ES](../sources/p4-ne-ct-estimated-2026.txt) ·
+[OP-161](../sources/p4-ne-ct-petroleum-2026.txt)

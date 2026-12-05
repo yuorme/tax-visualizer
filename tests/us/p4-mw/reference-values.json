@@ -1,0 +1,68 @@
+{
+  "IA": {
+    "source": "p4-mw-ia-rate",
+    "topWageRatePercent": 3.8,
+    "brackets": [[0, 0.038]],
+    "scheduleCalculation": { "taxable": 100000, "tax": 3800 },
+    "withholding": {
+      "source": "p4-mw-ia-withholding",
+      "grossBiweekly": 2100,
+      "deductionBiweekly": 500,
+      "annualAllowance": 40,
+      "periods": 26,
+      "withheld": 59.26
+    },
+    "exemptionCredit": {
+      "single": 40,
+      "head-of-household": 80,
+      "married-filing-jointly": 80,
+      "married-filing-separately": 40
+    },
+    "dependentCredit": 40,
+    "eitcShare": 0.15
+  },
+  "IN": {
+    "source": "p4-mw-in-withholding",
+    "topWageRatePercent": 2.95,
+    "brackets": [[0, 0.0295]],
+    "scheduleCalculation": { "taxable": 100000, "tax": 2950 },
+    "countySource": "p414-in-ct40",
+    "counties": 92,
+    "boone": { "january": 0.017, "october": 0.0171, "residentReturn": 0.017025 },
+    "elderly": {
+      "source": "p414-in-2026-return",
+      "age": 65,
+      "residenceMonths": 6,
+      "incarcerationDays": 180,
+      "incomeThroughExclusive": [1000, 3000, 10000],
+      "jointBoth": [140, 90, 80],
+      "one": [100, 50, 40],
+      "sc40ThroughExclusive": [2500, 3500, 5000]
+    }
+  },
+  "ND": {
+    "source": "p4-mw-nd-estimated",
+    "topWageRatePercent": 2.5,
+    "brackets": {
+      "single": [[0, 0], [49575, 0.0195], [250400, 0.025]],
+      "head-of-household": [[0, 0], [66400, 0.0195], [277600, 0.025]],
+      "married-filing-jointly": [[0, 0], [82800, 0.0195], [304850, 0.025]],
+      "married-filing-separately": [[0, 0], [41400, 0.0195], [152425, 0.025]]
+    },
+    "scheduleCalculation": { "taxable": 300000, "tax": 5156.0875, "printedBaseTax": 3916.09 },
+    "property": {
+      "primaryResidenceMaximum": 1600,
+      "minimumAge": 65,
+      "incomeThrough": 70000,
+      "fullReductionIncomeThrough": 40000,
+      "fullReductionCap": 9000,
+      "partialReductionFraction": 0.5,
+      "partialReductionCap": 4500,
+      "renterRentFraction": 0.2,
+      "renterIncomeFraction": 0.04,
+      "renterMinimum": 5,
+      "renterMaximum": 600,
+      "publishedExample": { "annualRent": 9600, "income": 35000, "refund": 520 }
+    }
+  }
+}

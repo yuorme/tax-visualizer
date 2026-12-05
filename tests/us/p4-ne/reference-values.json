@@ -362,5 +362,76 @@
       "source": "p4-ne-ri-housing-2026",
       "incomeShares": [[7105, 3, 3], [10655, 4, 4], [14205, 5, 5], [17755, 6, 5], [41425, 6, 6]]
     }
+  },
+  "VT": {
+    "topWageRate": {
+      "ratePercent": 8.75,
+      "sources": ["p4-ne-vt-income-law"]
+    },
+    "scheduleSource": "p4-ne-vt-estimated-2026",
+    "baseSource": "p4-ne-vt-symposium-2026",
+    "formSource": "p4-ne-vt-income-2025",
+    "schedules": {
+      "single": [[50750, 1700], [122850, 6459], [256300, 16601]],
+      "head-of-household": [[68000, 2278], [175500, 9373], [284150, 17630]],
+      "married-filing-jointly": [[84700, 2837], [204750, 10761], [312050, 18916]],
+      "married-filing-separately": [[42350, 1419], [102375, 5380], [156025, 9458]]
+    },
+    "marginalRatePercent": [3.35, 6.6, 7.6, 8.75],
+    "base": {
+      "personalAndDependent": 5400,
+      "standard": {
+        "single": 7850,
+        "head-of-household": 11800,
+        "married-filing-jointly": 15700,
+        "married-filing-separately": 7850
+      }
+    },
+    "childExample": {
+      "adjustedGrossIncome": 126000,
+      "creditPerChild": 980,
+      "sources": ["p4-ne-vt-credit-instructions-2025", "p4-ne-vt-child-law"]
+    },
+    "eitc": {
+      "withChildren": 38,
+      "withoutChildren": 100,
+      "source": "p4-ne-vt-eitc-law"
+    },
+    "owner": {
+      "sources": [
+        "p4-ne-vt-housing-law",
+        "p4-ne-vt-property",
+        "p4-ne-vt-symposium-2026",
+        "p4-ne-vt-legislation-pdf-2026"
+      ],
+      "incomeLimit": 109100,
+      "lowIncomeThrough": 47000,
+      "higherIncomeFrom": 90000,
+      "higherIncomeValueCap": 225000,
+      "otherValueCap": 400000,
+      "lowIncomeValueReduction": 15000,
+      "incomePercentBase": 2,
+      "educationCap": 5600,
+      "municipalCap": 2400,
+      "educationBands": [[0, 0.5], [10000, 1.5], [25000, 2]],
+      "municipalBands": [[0, 1.5], [10000, 3]]
+    },
+    "renter": {
+      "sources": [
+        "p4-ne-vt-hud-rents-2026",
+        "p4-ne-vt-hud-limits-2026",
+        "p4-ne-vt-renter-definitions",
+        "p4-ne-vt-housing-law",
+        "p4-ne-fix-vt-county-pop"
+      ],
+      "population": 644663,
+      "ratePercent": 12.5,
+      "cap": 3250,
+      "addisonOne": [1124, 24200, 52455],
+      "chittendenThree": [2745, 33700, 72995],
+      "chittendenOnePersonCeiling": 56745,
+      "chittendenPopulation": 169115,
+      "onePersonFullWeightedNumerator": 1206254345
+    }
   }
 }

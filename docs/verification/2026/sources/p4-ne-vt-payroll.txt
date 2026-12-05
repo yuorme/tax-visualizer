@@ -1,0 +1,48 @@
+Title: Child Care Contribution Tax Begins for Vermont Employers and Self-Employed Individuals on July 1, 2024
+URL: https://tax.vermont.gov/press-release/child-care-contribution-webinars
+Fetched: 2026-12-02
+SHA-256 of the original: 0906045b3828ef033c188e4a337997fae6e87b7495529acb106ec810140ebab9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- Individuals
+- Businesses
+- Property
+- Tax Professionals
+- Municipal Officials
+- Forms and Publications
+- Tax Law and Guidance
+- Data and Statistics
+- Help
+
+myVTax Upgrade December 2026
+
+myVTax will be unavailable Dec. 9, 2026, at 3 p.m. through Dec. 14, 2026, at 7:45 a.m. for a Scheduled Upgrade
+
+The Vermont Department of Taxes is upgrading myVTax, Vermont’s secure, online taxpayer portal. The upgrade includes security enhancements and a more streamlined user experience for taxpayers. Learn more: myVTax Upgrade December 2026.
+
+# Child Care Contribution Tax Begins for Vermont Employers and Self-Employed Individuals on July 1, 2024
+
+Press Release Archive
+Mon, 05/06/2024 - 12:00
+
+Beginning July 1, 2024, employers and self-employed individuals will be required to pay the Vermont Child Care Contribution tax. Per Act 76 of 2023, employers will pay a 0.44% payroll tax on wages paid, with an option to withhold up to 25% of the tax from employees. Self-employed individuals will pay a 0.11% tax on self-employment income.
+
+Employers’ first payment of the Child Care Contribution will be due October 25, 2024, calculated on wages paid from July 1, 2024, through September 30, 2024, for wages subject to Vermont withholding. Self-employed individuals will pay the self-employment Child Care Contribution when filing their 2024 Vermont personal income taxes in calendar year 2025.
+
+The Vermont Department of Taxes has published a guide on the Child Care Contribution available on our website: The Vermont Child Care Contribution.
+
+The Department is also hosting webinars to help taxpayers understand their responsibilities related to the Child Care Contribution.
+
+These webinars will be held on:
+
+May 14, 2024, at 11:00 a.m. – 12:00 p.m. EST for self-employed individuals
+
+May 21, 2024, at 1:00 p.m. – 2:00 p.m. EST for employers
+
+June 4, 2024, at 11:00 a.m. – 12:00 p.m. EST for self-employed individuals
+
+June 11, 2024, at 11:00 a.m. – 12:00 p.m. EST for employers
+
+To join a webinar and learn more about the Vermont Child Care Contribution, please visit tax.vermont.gov/child-care-contribution.
