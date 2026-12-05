@@ -1,0 +1,991 @@
+Title: Form CT-1040 Connecticut Resident Income Tax Return Instructions
+URL: https://portal.ct.gov/-/media/drs/forms/2025/income/2025-ct-1040-instructions_1225.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 0e2cabf0fd48b9fa86d926adfb9e3c6dad3cbf17badfcf11321d8e4bceb24386
+Publication date modified: 2025-12-04
+PDF pages: 1-6,14,26-28 of 28
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 28 ---
+
+Department of Revenue Services
+State of Connecticut
+(Rev. 12/25)
+2025Form CT-1040
+Connecticut Resident Income Tax Return Instructions
+For additional information on the Connecticut Income Tax, visit
+portal.ct.gov/DRS/Individuals/Resident-Income-Tax/Tax-Information.
+Before you begin, gather all your records, including all your
+federal Forms W‑2 and 1099, and your completed federal
+income tax return. You will need the information on your
+federal return to complete your Connecticut return.
+Taxpayer Information
+Filing Status - Check only one box.
+Check the appropriate box to indicate your filing status.
+Generally, your filing status on your Connecticut return
+must match your federal income tax filing status. If you
+are not certain of your filing status for 2025, consult the
+information in your federal income tax booklet or call the
+IRS at 800‑829‑1040.
+There are certain situations where you and your spouse may
+be required to file separate Connecticut returns even though
+you file jointly for federal purposes. See Special Rules for
+Married Individuals, below.
+If your filing status is qualifying surviving spouse on federal
+Form 1040, or federal Form 1040‑SR, do not enter your
+deceased spouse’s name or SSN in the spaces provided for
+spouse’s name and spouse’s SSN on Form CT‑1040.
+Special Rules for Married Individuals
+When one spouse is a Connecticut resident or a nonresident
+and the other spouse is a part‑year resident, each spouse who
+is required to file a Connecticut income tax return must file
+as married filing separately.
+When one spouse is a Connecticut resident and the other is a
+nonresident, each spouse who is required to file a Connecticut
+income tax return must file as married filing separately unless
+they:
+• File jointly for federal income tax purposes; and
+• Elect to be treated as if both were Connecticut residents
+for the entire taxable year.
+When both spouses are part-year residents of Connecticut
+but do not have the same period of residency, married filing
+separately is their Connecticut income tax filing status.
+When both spouses are part-year residents of Connecticut
+and have the same period of residency, they may choose
+married filing jointly or married filing separately as their
+Connecticut income tax filing status.
+When both spouses are nonresidents of Connecticut and
+only one has income derived from or connected with
+sources within Connecticut, only that spouse is required
+to file a Connecticut income tax return and that spouse’s
+Connecticut income tax filing status is married filing
+separately for Connecticut unless they both elect to file a joint
+Connecticut income tax return. If an election is made, married
+filing jointly is their Connecticut income tax filing status.
+When one spouse is a nonresident alien and the other is a
+citizen or resident of the United States, each spouse who is
+required to file a Connecticut income tax return must file as
+married filing separately unless:
+• An election is made by the nonresident alien and his or
+her spouse to file a joint federal income tax return;
+• A married filing joint return is filed for federal income
+tax purposes; and
+• The spouses are otherwise required or permitted to file a
+joint Connecticut income tax return.
+The election to file a joint return means the joint federal
+adjusted gross income must be used on Form CT‑1040,
+Line 1. It also means the spouse who would not otherwise be
+required to file is now jointly and severally liable for any tax
+liability associated with the filing of the income tax return.
+If you are filing a joint federal return with your spouse but
+are required to file a separate Connecticut return, each of you
+will have to recompute your federal adjusted gross income as
+if you were each filing as married filing separately for federal
+income tax purposes. Enter on Form CT‑1040, Line 1, your
+income as recalculated.
+Social Security Number, Name, and Address
+You must write your Social Security Number (SSN), name,
+and address in the space provided. If your city or town
+of residence is different from your mailing address enter
+the additional information in the space provided. Indicate
+a country code when filing your Connecticut income tax
+return. If your mailing address is in the United States,
+enter “USA.” The full list of country codes is available at
+portal.ct.gov/DRS-countrycodes. If you file a joint return,
+enter your SSN and your spouse’s SSN in the order they
+appear on your federal return. If the taxpayer is deceased,
+see Deceased Taxpayers at portal.ct.gov/drs/individuals/
+resident-income-tax/other-helpful-information#deceased .
+If you are a nonresident alien and do not have an SSN, enter
+your Individual Taxpayer Identification Number (ITIN) in
+the space provided above your name. Nonresident aliens who
+have applied for an ITIN from the Internal Revenue Service by
+filing federal Form W‑7, but have not received the ITIN, must
+wait for the ITIN to be issued before filing their Connecticut
+tax return. However, if you have not received your ITIN by
+April 15, file your return without the ITIN, enter Applied For
+or NRA in the SSN field, pay the tax due, and attach a copy of
+the federal Form W‑7. The Department of Revenue Services
+(DRS) will contact you upon receipt of your return. DRS will
+hold your return until you receive your ITIN and you forward
+the information to us. DRS cannot process your return until
+we receive the ITIN. See Special Information for Nonresident
+Aliens at portal.ct.gov/drs/individuals/nonresident-part-
+year/tax-information#nonresidentaliens.
+1
+
+--- PDF page 2 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/25) Page 2 of 28
+Authorization to Receive Health Coverage
+Information from Access Health CT
+Access Health CT is Connecticut’s official health insurance
+marketplace, where you can shop, compare and enroll in quality
+health and dental plans. It is also the only place where you can
+qualify for financial help to lower your costs, and if eligible, enroll
+in low or no‑cost coverage through HUSKY Health Programs
+(Medicaid and the Children’s Health Insurance Program (CHIP))
+or the Covered Connecticut Program. If you need health coverage
+and are interested in learning about the health coverage options
+available through Access Health CT, check the box on Form
+CT‑1040, Connecticut Resident Income Tax Return.
+By checking the box on Form CT‑1040, Connecticut Resident
+Income Tax Return, you authorize the Department of Revenue
+Services to transmit certain demographic information about
+you and your household to Access Health CT. This election
+authorizes Access Health CT to contact you with information
+about health coverage options and financial assistance that may
+be available to you.
+Calculate Your Tax
+Line 1: Federal Adjusted Gross Income
+Enter your federal adjusted gross income from your 2025
+federal income tax return. This is the amount reported on federal
+Form 1040, Line 11a, or federal Form 1040‑SR, Line 11a.
+Nonresident aliens, see Special Information for Nonresident
+Aliens at https://portal.ct.gov/drs/individuals/nonresident-part-
+year/tax-information#nonresidentaliens.
+Line 2: Additions
+Enter the amount from Form CT-1040, Schedule 1, Line 38.
+See Additions to Federal Adjusted Gross Income on Page 7.
+Line 3
+Add Line 1 and Line 2 and enter the total.
+Line 4: Subtractions
+Enter the amount from Form CT-1040, Schedule 1, Line 50.
+See Subtractions From Federal Adjusted Gross Income on
+Page 8.
+Line 5: Connecticut Adjusted Gross Income
+Subtract Line 4 from Line 3 and enter the result. This is your
+Connecticut adjusted gross income.
+Line 6: Income Tax
+For each filing status, if the amount on Line 5 is: $12,000 or
+less for married filing separately; $15,000 or less for single;
+$19,000 or less for head of household; or $24,000 or less for
+married filing jointly, or qualifying surviving spouse, enter
+“0” on Line 6. You do not owe any income tax. Otherwise,
+calculate your tax using one of the following methods.
+If your Connecticut adjusted gross income is less than or equal
+to $102,000, you may use the Tax Tables on the DRS website
+at portal.ct.gov/DRS/DRS-Forms/Current-Year-Forms/
+Calculators-and-Tables.
+If your Connecticut adjusted gross income is more than
+$102,000, you may:
+1. Calculate your tax liability instantly by visiting myconneCT
+at portal.ct.gov/DRS-myconneCT. Below the Individuals
+panel on the myconneCT homepage, select View Tax
+Calculators, then select Income Tax Calculator; or
+2. Use the Tax Calculation Schedule beginning on Page 19.
+After you have found the calculated tax, enter that amount
+on Line 6.
+Line 7: Credit for Income Taxes Paid to Qualifying
+Jurisdictions
+If all or part of the income reported on this return is subject
+to income tax in a qualifying jurisdiction and you have filed
+a return and paid income taxes to that jurisdiction, complete
+Form CT‑1040, Schedule 2, and enter the amount from
+Line 59 here. See Schedule 2 - Credit for Income Taxes Paid
+to Qualifying Jurisdictions on Page 11.
+You must attach a copy of your return filed with the
+qualifying jurisdiction(s) or the credit will be disallowed. If
+filing your return electronically, you must keep a copy of the
+return filed with the qualifying jurisdiction(s) and provide a
+copy if requested by DRS.
+Line 8
+Subtract Line 7 from Line 6 and enter the result. If Line 7 is
+greater than Line 6, enter “0.”
+Line 9: Connecticut Alternative Minimum Tax
+If you were required to pay the federal alternative minimum
+tax for 2025, you must file Form CT-6251, Connecticut
+Alternative Minimum Tax Return - Individuals. Enter the
+amount shown on Form CT‑6251, Line 23.
+Line 10
+Add Line 8 and Line 9 and enter the total.
+Line 11: Credit for Property Taxes Paid on Your
+Primary Residence, Motor Vehicle, or Both
+If Line 10 is zero, skip Line 11 and Line 12 and go to Line 13.
+Otherwise, complete and attach Schedule 3 on Page 4 of Form
+CT‑1040 to be allowed this credit. Enter the amount from
+Line 68 on Line 11. Be certain to include all of the requested
+information or your credit may be denied. See Schedule 3 -
+Property Tax Credit on Page 14.
+You may also use the online Property Tax Credit Calculator
+by visiting myconneCT at portal.ct.gov/DRS-myconneCT.
+Below the Individuals panel on the myconneCT homepage,
+select View Tax Calculators, then select Property Tax Credit
+Calculator. If you choose to use the online calculator, you
+must complete Lines 60 through 63 of Schedule 3, Property
+Tax Credit found on Form CT‑1040, Page 4 or your credit
+will be denied.
+The credit is limited to Connecticut residents who paid
+qualifying property tax on their residence and/or motor
+vehicle.
+The maximum property tax credit allowed is $300 per return
+regardless of filing status. See Property Tax Credit Table on
+Page 27. This credit can be used to offset only your 2025
+income tax. You may not carry this credit forward and it
+is not refundable.
+Line 12
+Subtract Line 11 from Line 10 and enter the result. If less
+than zero, enter “0.”
+Line 13: Allowable Credits
+Certain taxpayers who paid the real estate conveyance tax at
+the rate of 2.25% prescribed in Conn. Gen. Stat. § 12‑494(b)(2)
+2
+
+--- PDF page 3 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/25) Page 3 of 28
+(C) may claim a tax credit against their income tax liability by
+completing Schedule CT-1040 REC, Real Estate Conveyance
+Tax Credit Schedule – Used for Purposes of Completing Form
+CT-1040. Schedule CT‑1040 REC must be completed in its
+entirety and submitted with Form CT-1040, Connecticut
+Resident Income Tax Return. For more information, see
+Taxpayer Services Special Bulletin 2024‑5.
+Enter the amount from Schedule CT‑IT Credit, Income Tax
+Credit Summary, Part 1, Line 10.
+Use Schedule CT‑IT Credit to claim the Youth Development
+Organization Contribution Tax Credit, ABLE Account Tax
+Credit, the Birth of a Stillborn Child Tax Credit, Employer CHET
+Contributions Tax Credit, Angel Investor Tax Credit, Real Estate
+Conveyance Tax Credit, Accredited Theater Production Tax
+Credit, University of Connecticut Incentive Program Tax Credit,
+Workforce Housing Opportunity Development Tax Credit, or to
+claim the credit for a prior year alternative minimum tax from
+Form CT‑8801, Credit for Prior Year Connecticut Minimum Tax
+for Individuals, Trusts, and Estates.
+Do not use Schedule CT-IT Credit to report any PE Tax Credit.
+If you have any PE Tax credit, use Schedule CT-PE,
+Pass‑Through Entity Tax Credit.
+Line 14: Connecticut Income Tax
+Subtract Line 13 from Line 12 and enter the result. If less
+than zero, enter “0.”
+Line 15: Individual Use Tax
+Complete the Connecticut Individual Use Tax Worksheet on
+Page 28, then complete and attach Schedule 4 on Page 4 of Form
+CT‑1040. Enter on Line 15 the total use tax due as reported
+on Schedule 4, Line 69. You must enter “0” if no Connecticut
+use tax is due; otherwise you have not filed a use tax return.
+Failure to report use tax due on Line 15 and include that
+amount in Line 16 may subject you to a penalty of up to
+$5,000, imprisonment for up to 5 years, or both. See Page 15
+for more information on the use tax.
+Line 16 and Line 17
+Add Line 14 and Line 15. Enter the total on Line 16 and Line 17.
+Payments
+Line 18: Connecticut Tax Withheld
+For each federal Form W‑2 or 1099 where Connecticut income
+tax was withheld, enter the following on Lines 18a through 18e.
+Column A: Enter the Employer Identification Number or Payer
+Identification Number.
+Column B: Enter the amount of Connecticut wages, tips, etc.
+Column C: Enter the amount of Connecticut income tax withheld.
+You must complete all columns or your Connecticut
+withholding will be disallowed. Do not include tax withheld
+for other states or federal income tax withholding.
+If you have more than five federal Forms W‑2 or 1099 showing
+Connecticut income tax withheld, you must complete and
+attach Supplemental Schedule CT-1040WH, Connecticut
+Income Tax Withholding. Enter on Supplemental Schedule
+CT‑1040WH only Connecticut income tax withholding
+amounts not previously reported on Form CT‑1040. Enter
+the total from Supplemental Schedule CT‑1040WH, Line 3,
+on Line 18f, Column C.
+Add all entries in Column C (including the additional amount
+from Supplemental Schedule CT‑1040WH) and enter the total
+Connecticut income tax withheld on Line 18.
+Do not send copies of Forms W-2 or 1099. Keep these for
+your records. DRS may request them at a later date.
+When filing Form CT-8379, Nonobligated Spouse Claim,
+attach all Forms W‑2 and 1099, and Schedules CT K‑1 and
+CT‑1041 K‑1.
+Line 19: All 2025 Estimated Tax Payments
+Enter the total of all Connecticut estimated tax payments,
+advance tax payments, and any overpayments of Connecticut
+income tax applied from a prior year. Include any 2025 estimated
+payments made in 2026. Do not include any refunds received.
+Line 20: Payments Made With Form CT-1040 EXT
+If you filed Form CT-1040 EXT, Application for Extension
+of Time to File, enter the amount you paid with that form.
+Line 20a: Connecticut Earned Income Tax Credit
+A Connecticut resident taxpayer may claim an earned income
+tax credit (CT EITC) against the Connecticut income tax due
+for the taxable year. The amount of the CT EITC is 40% of the
+earned income credit claimed and allowed on the federal income
+tax return for the same taxable year. Any taxpayer eligible for
+CT EITC that has at least one qualifying child for federal income
+tax purposes for the same taxable year, is eligible to receive an
+additional two hundred fifty dollars ($250).
+If the CT EITC exceeds the taxpayer’s Connecticut income
+tax liability, the excess is considered an overpayment and
+will be refunded without interest.
+Complete Schedule CT-EITC, Connecticut Earned Income
+Tax Credit, to calculate your earned income tax credit. Enter
+the amount from Schedule CT‑EITC, Line 16.
+You must attach a copy of your schedule or the credit will
+be disallowed.
+Line 20b: Claim of Right Credit
+If you have claim of right income for federal tax purposes and
+are claiming the federal claim of right credit on your 2025
+federal return, you may also be entitled to a claim of right
+credit for Connecticut income tax purposes.
+If during your 2025 taxable year you had to repay income
+you included in your Connecticut adjusted gross income for
+an earlier taxable year, and the amount you repaid is more
+than $3,000, you may be able to claim a credit against your
+Connecticut income tax for your 2025 taxable year. If you are
+eligible for the Connecticut claim of right credit, complete
+3
+Copy 1 For State, City, or Local Tax Department
+Wage and Tax
+Statement
+Department of the Treasury - Internal Revenue Service
+16 State wages, tips, etc. 17 State income tax 18 Local wages, tips, etc. 19 Local income tax 20 Locality name
+f Employee’s address and ZIP code
+15 State Employer's state ID number
+D Control number
+1 Wages, tips, other compensation 2 Federal income tax withheld
+4 Social security tax withheld
+6 Medicare tax withheld
+3 Social security wages
+5 Medicare wages and tips
+7 Social security tips 8 Allocated tips
+10 Dependent care benefits9
+11 Nonqualified plans 12a
+13
+14 Other
+c Employer's name, address, and ZIP code
+e Employee's first name and initial Last name
+a Employee’s social security number
+OMB No. 1545-0008
+W-2 2025
+2025 22222
+C
+o
+d
+e
+12bC
+o
+d
+e
+12cC
+o
+d
+e
+12dC
+o
+d
+e
+Statutory
+employee
+Retirement
+plan
+Third-party
+sick pay
+Form
+Suff.
+b Employer identification number (EIN)
+XX-XXXXXXX
+Enter the number from Box b in
+Column A of Form CT -1040.
+Box 15 must show CT to
+be claimed as Connecti-
+cut withholding.
+Enter the amount from
+Box 16 in Column B
+of Form CT -1040.
+XXX.00 XXX.00CTCT
+Enter the amount from Box 17
+(in whole dollars) in Column C
+of Form CT -1040.
+
+--- PDF page 4 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/25) Page 4 of 28
+Form CT-1040 CRC, Claim of Right Credit, to claim a credit
+equal to the Connecticut income tax you would not have had
+to pay if the repaid amount had not been included in your
+Connecticut adjusted gross income in the earlier taxable year.
+You are eligible for the Connecticut claim of right credit if
+you meet all of the following conditions:
+• You were a resident, nonresident, or part‑year resident
+individual who included income in Connecticut adjusted
+gross income for an earlier taxable year(s) of receipt. A
+trust or estate is not eligible to claim relief for Connecticut
+income tax purposes;
+• You were required to repay the income during your 2025
+taxable year (year of repayment);
+• The amount of the repayment exceeds $3,000; and
+• You determined your federal income tax liability for
+the year of repayment under IRC § 1341(a)(4) (see
+Exceptions) or IRC § 1341(a)(5).
+If the claim of right credit exceeds your Connecticut income
+tax liability, the excess is considered an overpayment and
+will be refunded.
+Complete Form CT-1040 CRC, Claim of Right Credit, to
+calculate your claim of right credit. Enter the amount from
+Form CT‑1040 CRC, Line 6.
+Line 20c: Pass-Through Entity Tax Credit
+If you are a partner or a member of a PE required to pay the
+Connecticut PE Tax, or if you are a beneficiary of a trust or estate
+that is a member of such PE, and you receive a Schedule CT K‑1
+or a Schedule CT‑1041 K‑1 reporting an amount of PE Tax Credit,
+then you must complete Schedule CT-PE, Pass-Through Entity Tax
+Credit. Enter the amount from Schedule CT‑PE, Line 1.
+You must attach a copy of Schedule CT-PE or the
+credit will be disallowed.
+Do not send copies of Schedules CT K‑1 and CT‑1041 K‑1,
+but keep them for your records. DRS may request them at a
+later date.
+Line 20d: Historic Homes Rehabilitation Tax Credit
+Enter the amount received from your Historic Homes Rehabilitation
+Tax Credit Voucher and submit a copy of the voucher you received
+from the Department of Economic and Community Development
+with your Connecticut income tax return.
+All tax credit vouchers shall be issued by The Department of
+Economic and Community Development to those eligible that
+are (1) owners rehabilitating historic homes; or (2) taxpayers
+making contributions to qualified rehabilitation expenditures
+on historic homes.
+Line 21: Total Payments and Refundable Credits
+Add Lines 18, 19, 20, 20a, 20b, 20c, and 20d and enter the
+total. This is the total of your Connecticut tax payments and
+refundable credits.
+Overpayment
+Line 22: Overpayment
+If Line 21 is greater than Line 17, subtract Line 17 from
+Line 21 and enter the result. This is your overpayment.
+To properly allocate your overpayment, go to Lines 23 through 25.
+If Line 21 is less than Line 17, you have an amount due. Go
+to Line 26.
+If you were required to make estimated income tax payments,
+but you did not pay enough tax through withholding, estimated
+payments, or both, by any installment due date, or if any PE
+Tax Credit reported to you on Schedule CT K‑1, Part 4, Line 1,
+or Schedule CT‑1041 K‑1, Part 4, Line 1, is not sufficient to
+cover your tax liability, your overpayment may be reduced
+by the interest due on the underpayment of estimated tax. See
+Form CT-2210, Underpayment of Estimated Income Tax by
+Individuals, Trusts, and Estates.
+Line 23: Amount of Line 22 You Want Applied to
+Your 2026 Estimated Tax
+Enter the amount of your 2025 overpayment you want
+applied to your 2026 estimated Connecticut income tax. It
+will be treated as estimated tax paid on April 15, 2026, if
+your return is filed on time or if you filed a timely request
+for extension and your return is filed within the extension
+period. Payments received after April 15, 2026, will be
+applied as of the date of receipt. Your request to apply this
+amount to your 2026 estimated income tax is irrevocable.
+Line 24: CHET Contribution from Schedule CT-CHET
+Complete and attach Schedule CT-CHET, Connecticut
+Higher Education Trust (CHET) 529 College Savings Plan
+Contribution, to contribute all or part of your Connecticut
+individual income tax overpayment (Line 22). Enter the total
+contributions as reported on Schedule CT‑CHET, Line 4. Your
+contribution is irrevocable.
+Line 24a: Total Contributions to Designated Charities
+You may make a contribution on this return only if you are
+entitled to a refund of an overpayment. Your contribution is
+limited to your refund amount. Complete and attach Schedule 5
+on Page 4 of Form CT‑1040. Enter the total contributions
+as reported on Schedule 5, Line 70. Your contribution is
+irrevocable.
+You may also make direct contributions by following the
+instructions on Page 18.
+Line 25: Refund
+Subtract Lines 23, 24, and 24a from Line 22 and enter the
+result. This is the amount of your refund.
+There are two refund options available:
+Option 1: Direct Deposit
+Complete Lines 25a, 25b, and 25c to have your refund directly
+deposited into your checking or savings account. See Refund
+Information at portal.ct.gov/DRS/Individuals/Resident-
+Income-Tax/Tax-Information.
+This option is not available to first‑time filers.
+Enter your nine‑digit bank routing number and your bank account
+number on Lines 25b and 25c. Your bank routing number is
+generally the first nine‑digit number printed on your check or
+savings withdrawal slip. Your bank account number generally
+follows the bank routing number. Do not include the check
+number as part of your account number. Bank account numbers
+can be up to 17 characters.
+Routing Number
+Name of Depositor
+Street Address
+City, State, Zip Code
+Pay to the
+Order of
+No. 101
+Name of your Bank
+Street Address
+City, State, Zip Code
+092125789 091 025 025413 0101
+$
+Date
+Account Number
+
+
+4
+
+--- PDF page 5 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/25) Page 5 of 28
+Federal banking rules require DRS to inquire whether the
+direct deposit request is to a foreign bank account. If it is,
+DRS will issue your refund by check.
+Option 2: Paper Check
+If you do not elect or qualify for direct deposit, a refund check
+will be issued and refund processing may be delayed.
+Your overpayment will be applied in the following order:
+penalty and interest you owe DRS; other taxes you owe
+DRS; debts to other Connecticut state agencies; federal taxes
+you owe the IRS; taxes you owe to other states; amounts
+designated by you to be applied to your 2026 estimated tax;
+CHET contributions; and charitable contributions designated
+by you. Any remaining balance will be refunded to you.
+Amount You Owe
+Line 26: Tax Due
+If Line 17 is greater than Line 21, subtract Line 21 from
+Line 17 and enter the result. This is the amount of tax you owe.
+Line 27: Penalty for Late Payment or Late Filing
+Late Payment Penalty: The penalty for late payment or
+underpayment of income or use tax is 10% of the amount due.
+See Penalty for Late Payment or Late Filing at portal.ct.gov/
+DRS/Individuals/Resident-Income-Tax/Tax-Information.
+Late Filing Penalty: In the event that no tax is due, DRS
+may impose a $50 penalty for the late filing of any return or
+report required by law to be filed.
+Line 28: Interest for Late Payment or Late Filing
+If you fail to pay the tax when due, interest will be charged
+at 1% per month or fraction of a month from the due date
+until payment is made.
+Line 29: Interest on Underpayment of Estimated Tax
+If Line 14 minus Line 18 and Line 20c is $1,000 or more,
+you may owe interest on estimated tax you either underpaid
+or paid late. Form CT-2210, Underpayment of Estimated
+Income Tax by Individuals, Trusts and Estates, can help you
+determine whether you did underestimate and will help you
+calculate interest. However, this is a complex form and you
+may prefer to have DRS calculate the interest. If so, do not
+file Form CT‑2210; leave this line blank and DRS will send
+you a bill. Interest on underpayment of estimated income tax
+stops accruing on the earlier of the day you pay your tax or
+April 15, 2026.
+Line 30: Total Amount Due
+Add Lines 26 through 29 and enter the total. This is the total
+amount you owe. Pay the amount in full with your return.
+See Payment Options at portal.ct.gov/DRS/Individuals/
+Resident-Income-Tax/Tax-Information.
+Sign Your Return
+After you complete Form CT‑1040, sign your name and write
+the date you signed the return. Your spouse must also sign
+and enter the date if this is a joint return. The signature line
+is on Page 2 of Form CT‑1040.
+If you file a joint return, you must review the information with
+your spouse. When both you and your spouse sign the return,
+you become jointly and severally responsible for paying the
+full amount of tax, interest, and penalties due.
+In addition, you and your spouse will be jointly entitled to any
+refund which will be issued to both names listed on the return.
+Paid Preparer Signature
+Anyone you pay to prepare your return must sign and
+date it. Paid preparers must also enter their Preparer Tax
+Identification Number (PTIN), and their firm’s Federal
+Employer Identification Number (FEIN) in the spaces
+provided.
+Alternative Signature Methods
+DRS conforms to IRS Notice 2004‑54, which provides for
+alternative preparer signature procedures for federal income
+tax paper returns that paid practitioners prepare on behalf of
+their clients. Specifically, income tax return preparers may
+sign original returns, amended returns, or requests for filing
+extensions by rubber stamp, mechanical device, or computer
+software program. These alternative methods of signing
+must include either a facsimile of the individual preparer’s
+signature or the individual preparer’s printed name.
+Income tax return preparers who use alternative methods of
+signing must provide all of the other preparer information
+that is required on returns and extensions, such as the
+name, address, relevant employer identification number, the
+preparer’s tax preparer tax identification number (PTIN), and
+phone number.
+Paid preparers can follow the same procedure with respect
+to paper Connecticut income tax returns prepared on behalf
+of their clients. This procedure only applies to preparers’
+signatures. It does not affect other signature requirements
+for taxpayers, and does not apply to documents other than
+tax returns.
+Third Party Designee
+To authorize DRS to contact your friend, family member, or
+any other person to discuss your 2025 tax return, enter the
+designee’s name, telephone number, and any five numbers
+the designee chooses as his or her personal identification
+number (PIN). To authorize DRS to contact the paid preparer
+who signed your return, enter “Preparer” in the space for
+the designee’s name. You do not have to provide the other
+information requested.
+If you enter a designee’s name, you and your spouse, if filing
+a joint return, are authorizing DRS to call the designee to
+answer any questions that may arise during the processing of
+your return. You are also authorizing the designee to:
+• Give DRS any information missing from your return;
+• Call DRS for information about the processing of your
+return or the status of your refund or payment; and
+• Respond to certain DRS notices you have shared with
+the designee about math errors, offsets, and return
+preparation. The notices will not be sent to the designee.
+Once DRS processes the return, the authorization ends. The
+authorization cannot be revoked. However, the authorization
+will automatically end no later than the due date (without
+5
+6
+
+--- PDF page 6 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/25) Page 6 of 28
+regard to extensions) for filing your 2026 tax return. This is
+April 15, 2027, for most taxpayers.
+Selecting a designee does not replace a power of attorney and
+will not authorize the designee to receive refunds, bind you to
+anything (including additional tax liabilities), or represent you
+before DRS. To authorize another individual to represent you
+or act on your behalf, you must complete LGL-001, Power
+of Attorney.
+Order of Attachments
+If you are submitting any of the following, paper clip them
+to the front of your Connecticut income tax return in the
+following order:
+• Your check for payment of the tax due. See Pay by Mail
+at portal.ct.gov/DRS/Individuals/Resident-Income-Tax/
+Tax-Information.
+• Form CT-19IT, Title 19 Status Release;
+• Form CT-1127, Application for Extension of Time for
+Payment of Income Tax;
+• Form CT-1040 CRC, Claim of Right Credit;
+• Form CT-8379, Nonobligated Spouse Claim; and
+• Federal Form 1310, Statement of Person Claiming Refund
+Due a Deceased Taxpayer.
+If you are submitting any of the following, attach them to the
+back of your return:
+• Supplemental Schedule CT-1040WH, Connecticut
+Income Tax Withholding;
+• Schedule CT-PE, Pass-Through Entity Tax Credit;
+• Schedule CT-IT Credit, Income Tax Credit Summary;
+• Schedule CT-CHET, Connecticut Higher Education
+Trust (CHET) 529 College Savings Plan Contribution;
+• Schedule CT-EITC, Connecticut Earned Income Tax
+Credit;
+• Schedule CT-Dependent, Connecticut Resident
+Dependent Information; and
+• Form CT-6251, Connecticut Alternative Minimum Tax
+Return - Individuals.
+You do not need to attach a copy of your previously‑filed
+Form CT‑1040 EXT.
+Filing Your Return
+Keep a copy of this return and all attachments for your records.
+Attach to this return any required schedules and forms. Do
+not attach copies of your federal income tax return or federal
+schedules.
+DRS does not provide return envelopes for mailing completed
+forms. See Mailing Addresses for Form CT-1040, at portal.
+ct.gov/DRS/Individuals/Resident-Income-Tax/Tax-
+Information for the correct address to use for returns with
+payments, returns with refunds, or payments only.
+
+--- PDF page 14 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/25) Page 14 of 28
+credit reported, if applicable, on a qualifying jurisdiction’s
+return. Do not report the amount of tax withheld for that
+jurisdiction directly from your Form W‑2 or 1099. You
+must first complete a return for the qualifying jurisdiction to
+determine the amount of income tax paid.
+Line 58
+Enter the lesser of the amounts reported on Line 56 or Line 57.
+Do not enter negative amounts. If zero or less, enter “0”.
+Line 59: Total Credit for Income Taxes Paid to
+Qualifying Jurisdictions
+Add the amounts from Line 58, Column A, Line 58,
+Column B, and Line 58 of any additional worksheets. The
+amount on Line 59 cannot exceed the amount on Line 56.
+Enter the total here and on Form CT‑1040, Line 7.
+Taxpayers filing a paper Form CT‑1040 must attach a copy of
+all income tax returns filed with qualifying jurisdictions to your
+Connecticut income tax return or the credit will be disallowed.
+Taxpayers filing Form CT‑1040 electronically should
+retain copies of all income tax returns filed with qualifying
+jurisdictions for three years from the date of filing. The forms
+must be provided to DRS upon request.
+Schedule 3 – Property Tax Credit
+Connecticut residents must complete Schedule 3 to determine
+the amount of credit (if any) that may be taken against a
+Connecticut income tax liability. The credit is for property
+taxes paid during 2025 to a Connecticut political subdivision
+on a primary residence, privately owned or leased motor
+vehicle, or both. You must attach Schedule 3 to Form CT‑1040
+or your credit will be disallowed. If you entered zero on
+Form CT‑1040, Line 10, do not complete this schedule. See
+Informational Publication 2017(23), Q & A: Income Tax
+Credit for Property Taxes Paid to a Connecticut Political
+Subdivision.
+Which Property Tax Bills Qualify
+You may take credit against your 2025 Connecticut income
+tax liability for qualifying property tax payments you made
+on your primary residence, privately owned or leased motor
+vehicle, or both, to a Connecticut political subdivision.
+Generally, property tax bills due and paid during 2025 qualify
+for this credit. This includes any installment payments you
+made during 2025 that were due in 2025 and any installments
+you prepaid during 2025 due in 2026. Supplemental property
+tax bills that were due during 2025 or 2026 also qualify if paid
+during 2025. However, the late payment of any property tax
+bills or the payment of any interest, fees, or charges related
+to the property tax bill do not qualify for the credit.
+Taxpayers who file a joint Connecticut income tax return may
+include property tax bills for which each spouse is individually
+or jointly liable.
+You may take credit for a leased motor vehicle if you had
+a written lease agreement for a term of more than one year,
+and the property tax became due and was paid during 2025
+(either by the leasing company or by you). Refer to your
+January 2026 billing statement from the leasing company to
+determine the amount of property taxes that may be eligible
+for the credit. Your statement will either indicate the amount
+of property taxes paid on your leased motor vehicle or
+provide you with a toll‑free number you may call to obtain
+the necessary information. If you do not receive a billing
+statement in January 2026, contact your leasing company for
+the appropriate property tax information.
+Example 1: Lisa received a property tax bill for a motor vehicle
+listed on her town’s October 1, 2023, grand list. The bill was payable
+in two installments, July 1, 2024, and January 1, 2025. If Lisa paid
+the January 1, 2025, installment on January 1, 2025, she is eligible
+to claim it on her 2025 income tax return. If she prepaid it during
+2024, she is not eligible to take credit for it on her 2025 return, but
+she may have been eligible to take credit for it on her 2024 return.
+Example 2: Mary received a property tax bill for a motor
+vehicle listed on her town’s October 1, 2024, grand list. The bill
+was payable in two installments, July 1, 2025, and January 1,
+2026. Mary is eligible to take credit for both installments on
+her 2025 income tax return if she paid both installments during
+2025. If Mary waited until January 1, 2026, to pay her second
+installment, she is not eligible to take credit on her 2025 return
+for this installment, but she may be eligible to take credit
+for it on her 2026 return.
+Maximum Credit Allowed
+The maximum credit allowed (on your primary residence, motor
+vehicle, or both) is $300 per return regardless of filing status.
+This maximum property tax credit cannot exceed the amount of
+qualifying property taxes paid or the amount of tax entered on
+Form CT‑1040, Line 10, and is phased out depending upon your
+Connecticut adjusted gross income. To be allowed this credit, you
+must complete Schedule 3 in its entirety and attach it to your return.
+Motor Vehicle Credit Restrictions
+The number of motor vehicles eligible for this credit depends
+on your filing status as shown on the front of your Connecticut
+income tax return. Any individual whose filing status is
+single, filing separately, or head of household is limited to the
+property tax paid on one motor vehicle even if the individual
+sells a motor vehicle and purchases a replacement motor
+vehicle during the taxable year and only owns one motor
+vehicle at anytime during the taxable year. Individuals whose
+filing status is filing jointly or qualifying surviving spouse
+are limited to the property taxes paid on two motor vehicles.
+You may also use the online Property Tax Credit Calculator by
+visiting myconneCT at portal.ct.gov/DRS-myconneCT. Below
+the Individuals panel on the myconneCT homepage, select View
+Tax Calculators, then select Property Tax Credit Calculator.
+If you choose to use the online calculator, you must complete
+Lines 60 through 63 of Schedule 3, Property Tax Credit found
+on Form CT‑1040, Page 4, or your credit will be denied.
+Schedule 3 - Line Instructions Name of
+Connecticut Tax Town or District
+Enter the Connecticut town or taxing district to which the
+qualifying property tax was paid.
+Description of Property
+Enter the description of the property. If a primary residence,
+enter the street address. If a motor vehicle, enter the year,
+make, and model.
+
+--- PDF page 26 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/25) Page 26 of 28
+Schedule 2 - Worksheet
+Complete this worksheet and enter the amount from Line 20, Column 2, on Form
+CT-1040, Schedule 2, Line 53. Complete a separate worksheet for each qualifying
+jurisdiction if you paid income tax to more than one qualifying jurisdiction.
+Column 1 Column 2
+Amount Taxable in Qualifying
+Jurisdiction
+1. Wages, salaries, tips, etc. 1.
+2. Taxable interest 2.
+3. Ordinary dividends 3.
+4. Taxable refunds, credits, or offsets of state and local income taxes 4.
+5. Alimony received 5.
+6. Business income or (loss) 6.
+7. Capital gain or (loss) 7.
+8. Other gains or (losses) 8.
+9. Taxable amount of IRA distributions 9.
+10. Taxable amounts of pensions and annuities 10.
+11. Rental real estate, royalties, partnerships, S corporations, trusts, etc. 11.
+12. Farm income or (loss) 12.
+13. Unemployment compensation 13.
+14. Taxable amount of social security benefits 14.
+15. Other income (including lump‑sum distributions) 15.
+16. Add Lines 1 through 15. 16.
+17. Total federal adjustments to income 17.
+18. Federal adjusted gross income: Subtract Line 17 from Line 16. 18.
+19. Connecticut modifications: See instructions. 19.
+20. Connecticut adjusted gross income: Add Line 18 and Line 19. Enter
+the amount from Column 2 on Form CT‑1040, Schedule 2, Line 53. 20.
+
+--- PDF page 27 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/25) Page 27 of 28
+Enter the amount from Form CT-1040, Schedule 3 ‑ Property Tax Credit, Line 65, on Line 68 and Line 11, if your filing status is:
+Single and your Connecticut AGI is ...................................................................................................$49,500 or less
+Married filing jointly or qualifying surviving spouse and your Connecticut AGI is .....................$70,500 or less
+Married filing separately and your Connecticut AGI is ...................................................................$35,250 or less
+Head of household and your Connecticut AGI is..............................................................................$54,500 or less
+Otherwise, enter the decimal amount from the Property Tax Credit Table below on Form CT‑1040, Schedule 3, Line 66.
+Use your filing status on the front of your tax return and your Connecticut AGI - Form CT‑1040, Line 5.
+Single
+If you are single and your Connecticut AGI is:
+More Less Than Decimal
+Than or Equal To Amount
+$ 0 $49,500 0
+$49,500 $59,500 .15
+$59,500 $69,500 .30
+$69,500 $79,500 .45
+$79,500 $89,500 .60
+$89,500 $99,500 .75
+$99,500 $109,500 .90
+$109,500 and up 1.00
+If you are married filing jointly, or qualifying surviving spouse
+and your Connecticut AGI is:
+More Less Than Decimal
+Than or Equal To Amount
+$ 0 $70,500 0
+$70,500 $80,500 .15
+$80,500 $90,500 .30
+$90,500 $100,500 .45
+$100,500 $110,500 .60
+$110,500 $120,500 .75
+$120,500 $130,500 .90
+$130,500 and up 1.00
+Married Filing Separately
+If you are married filing separately and your Connecticut
+AGI is:
+More Less Than Decimal
+Than or Equal To Amount
+$ 0 $35,250 0
+$35,250 $40,250 .15
+$40,250 $45,250 .30
+$45,250 $50,250 .45
+$50,250 $55,250 .60
+$55,250 $60,250 .75
+$60,250 $65,250 .90
+$65,250 and up 1.00
+Head of Household
+If you are head of household and your Connecticut AGI is:
+More Less Than Decimal
+Than or Equal To Amount
+$ 0 $54,500 0
+$54,500 $64,500 .15
+$64,500 $74,500 .30
+$74,500 $84,500 .45
+$84,500 $94,500 .60
+$94,500 $104,500 .75
+$104,500 $114,500 .90
+$114,500 and up 1.00
+Property Tax Credit Table
+Married Filing Jointly or Qualifying Surviving Spouse
+
+--- PDF page 28 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/25) Page 28 of 28
+Section A - 1% Tax Rate: Computer and Data Processing Services
+Column 1 Column 2 Column 3 Column 4 Column 5 Column 6 Column 7
+Date of
+Purchase
+Description of
+Services
+Retailer or
+Service Provider
+Purchase
+Price
+CT Tax Due
+(Col. 4 X .01) Taxes Paid Balance Due
+(Col. 5 minus Col. 6)
+Add Column 7 amounts and enter total here and on Form CT-1040, Schedule 4, Line 69a.
+Section B - 6.35% General Tax Rate
+Column 1 Column 2 Column 3 Column 4 Column 5 Column 6 Column 7
+Date of
+Purchase
+Description of
+Goods or Services
+Retailer or
+Service Provider
+Purchase
+Price
+CT Tax Due
+(Col. 4 X .0635) Taxes Paid Balance Due
+(Col. 5 minus Col. 6)
+Add Column 7 amounts and enter total here and on Form CT-1040, Schedule 4, Line 69b.
+Section C - 7.75% Luxury Tax Rate
+Column 1 Column 2 Column 3 Column 4 Column 5 Column 6 Column 7
+Date of
+Purchase
+Description
+of Goods Retailer Purchase
+Price
+CT Tax Due
+(Col. 4 X .0775) Taxes Paid Balance Due
+(Col. 5 minus Col. 6)
+Add Column 7 amounts and enter total here and on Form CT-1040, Schedule 4, Line 69c.
+Section D - 2.99% Tax Rate
+Column 1 Column 2 Column 3 Column 4 Column 5 Column 6 Column 7
+Date of
+Purchase
+Description
+of Goods Retailer Purchase
+Price
+CT Tax Due
+(Col. 4 X .0299) Taxes Paid Balance Due
+(Col. 5 minus Col. 6)
+Add Column 7 amounts and enter total here and on Form CT-1040, Schedule 4, Line 69d.
+Connecticut Individual Use Tax Worksheet
+Sample Use Tax Table
+Total Purchases
+Subject
+to Use Tax
+Use Tax Due at: Total Purchases
+Subject
+to Use Tax
+Use Tax Due at: Total Purchases
+Subject
+to Use Tax
+Use Tax Due at:
+6.35% 7.75% 6.35% 7.75% 6.35% 7.75%
+$25 1.59 ─ $1,000 63.50 ─ $3,000 190.50 232.50
+50 3.18 ─ 1,100 69.85 85.25 3,100 196.85 240.25
+75 4.76 ─ 1,200 76.20 93.00 3,200 203.20 248.00
+100 6.35 ─ 1,300 82.55 100.75 3,300 209.55 255.75
+150 9.53 ─ 1,400 88.90 108.50 3,400 215.90 263.50
+200 12.70 ─ 1,500 95.25 116.25 3,500 222.25 271.25
+250 15.88 ─ 1,600 101.60 124.00 3,600 228.60 279.00
+300 19.05 ─ 1,700 107.95 131.75 3,700 234.95 286.75
+350 22.23 ─ 1,800 114.30 139.50 3,800 241.30 294.50
+400 25.40 ─ 1,900 120.65 147.25 3,900 247.65 302.25
+450 28.58 ─ 2,000 127.00 155.00 4,000 254.00 310.00
+500 31.75 ─ 2,100 133.35 162.75 4,100 260.35 317.75
+550 34.93 ─ 2,200 139.70 170.50 4,200 266.70 325.50
+600 38.10 ─ 2,300 146.05 178.25 4,300 273.05 333.25
+650 41.28 ─ 2,400 152.40 186.00 4,400 279.40 341.00
+700 44.45 ─ 2,500 158.75 193.75 4,500 285.75 348.75
+750 47.63 ─ 2,600 165.10 201.50 4,600 292.10 356.50
+800 50.80 ─ 2,700 171.45 209.25 4,700 298.45 364.25
+850 53.98 ─ 2,800 177.80 217.00 4,800 304.80 372.00
+900 57.15 ─ 2,900 184.15 224.75 4,900 311.15 379.75
+5,000 317.50 387.50

@@ -1,0 +1,51 @@
+Title: TITLE XV EDUCATION
+URL: https://gc.nh.gov/rsa/html/XV/198/198-57.htm
+Fetched: 2026-12-02
+SHA-256 of the original: ecab582a61220935b7ffa78b269c7bb5f46a9d77494f8c684cceab5c0f4ec62e
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# TITLE XV
+EDUCATION
+
+## CHAPTER 198
+SCHOOL MONEY
+
+## Low and Moderate Income Homeowners Property Tax Relief
+
+### Section 198:57
+
+198:57 Low and Moderate Income Homeowners Property Tax Relief. 
+I. Pursuant to the provisions of this subdivision, eligible claimants shall be granted tax relief following the effective date of this subdivision.
+II. Residents shall apply to the department of revenue administration for such tax relief.
+III. An eligible tax relief claimant is a person who:
+(a) Owns a homestead or interest in a homestead subject to the education tax;
+(b) Resided in such homestead on April 1 of the year for which the claim is made, except such persons as are on active duty in the United States armed forces or are temporarily away from such homestead but maintain the homestead as a primary domicile; and
+(c) Realizes total household income of:
+(1) $37,000 or less if a single person;
+(2) $47,000 or less if a married person or head of a New Hampshire household.
+IV. All or a portion of an eligible tax relief claimant's state education property taxes, RSA 76:3, shall be rebated as follows:
+(a) Multiply the total local assessed value of the claimant's property by the percentage of such property that qualifies as the claimant's homestead;
+(b) Multiply $220,000 by the most current local equalization ratio as determined by the department of revenue administration;
+(c) Multiply the lesser of the amount determined in subparagraph (a) or (b) by the education tax rate as shown on the tax bill under RSA 76:11-a;
+(d) Multiply the product of the calculation in subparagraph (c) by the following percentage as applicable to determine the amount of tax relief available to the claimant:
+(1) If a single person and total household income is:
+(A) less than $23,100, 100 percent;
+(B) $23,100 but less than $27,800, 60 percent;
+(C) $27,800 but less than $32,400, 40 percent; or
+(D) $32,400 but less than or equal to $37,000, 20 percent.
+(2) If a head of a New Hampshire household or a married person and total household income is:
+(A) less than $29,400, 100 percent;
+(B) $29,400 but less than $35,300, 60 percent;
+(C) $35,300 but less than $41,100, 40 percent; or
+(D) $41,100 but less than or equal to $47,000, 20 percent.
+(e) The amount determined by subparagraph (d) is the allowable tax relief in any year.
+V. If a homestead is owned by 2 or more persons as joint tenants or tenants in common, and one or more of such joint owners do not principally reside at such homestead, tax relief applies to the proportionate share of the homestead value that reflects the ownership percentage of the claimant. Only one claim may be filed for a single homestead.
+VI. (a) Complete applications for state tax relief shall be filed with the department of revenue administration between May 1 and June 30 following the due date of the final tax bill as defined in RSA 76:1-a for state education property taxes.
+(b) The commissioner may accept late filed, but complete, applications filed on or before November 1, under the following circumstances:
+(1) The claimant satisfies the commissioner that the claimant was prevented from timely filing the application due to accident, mistake or misfortune.
+(2) The claimant or other adult member of the household requested an extension of time to file his or her federal income tax return.
+VII. Each claimant shall provide a copy of his or her federal income tax return and a copy of the federal income tax return for each adult member of the claimant's household for the corresponding tax period. Claimants and adult household members who were not required to file a federal tax return for the immediately prior tax period may submit an affidavit to such effect in lieu of a tax return which document shall include the affiant's social security number. A claimant or any other adult member of the household, who requested an extension to file his or federal income tax return, shall attach a copy of the federal extension to the claim. A claimant who asserts ownership in a homestead because he or she holds equitable title, or the beneficial interest for life, in the homestead shall also submit a copy of the document creating such interest and a copy of the federal tax return, if any, for the immediately prior tax period, of the trust holding legal title to the homestead. Any documents submitted shall be considered confidential, and protected under RSA 21-J:14.
+VIII. The provisions of RSA 359-C shall not apply to the documents required to be submitted under this section.
+
+Source. 2001, 158:80. 2004, 238:6. 2005, 257:12, 13, eff. July 1, 2005 at 12:02 a.m. 2008, 173:15, eff. July 1, 2009. 2021, 95:1, eff. Aug. 30, 2021.
