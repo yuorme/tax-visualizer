@@ -125,21 +125,20 @@ try {
   // Leave the normal permission flow in place for unreadable input.
 }
 
-const window = claudeLimits().five_hour;
-if (window) {
-  const agent = event?.tool_name === "Agent" && window.used_percentage >= 95;
-  const codex =
-    event?.tool_name === "Bash" && window.used_percentage >= 100 && matchesCodexExec(event.tool_input?.command);
-  if (agent || codex) {
+const { five_hour: window, unknown_reasons } = claudeLimits();
+const agent = event?.tool_name === "Agent";
+const threshold = agent ? 95 : 100;
+if (
+  (!window || window.used_percentage >= threshold) &&
+  (agent || (event?.tool_name === "Bash" && matchesCodexExec(event.tool_input?.command)))
+) {
+  const hookSpecificOutput = { hookEventName: "PreToolUse" };
+  if (window) {
     const reset = new Date(window.resets_at * 1000).toISOString();
-    console.log(
-      JSON.stringify({
-        hookSpecificOutput: {
-          hookEventName: "PreToolUse",
-          permissionDecision: "deny",
-          permissionDecisionReason: `Claude five-hour usage is ${window.used_percentage}%. It resets at ${reset}.`,
-        },
-      }),
-    );
+    hookSpecificOutput.permissionDecision = "deny";
+    hookSpecificOutput.permissionDecisionReason = `Claude five-hour usage is ${window.used_percentage}%. It resets at ${reset}.`;
+  } else {
+    hookSpecificOutput.additionalContext = `Warning: Claude five-hour usage is unknown (${unknown_reasons.five_hour}). Ask the user for current Claude usage.`;
   }
+  console.log(JSON.stringify({ hookSpecificOutput }));
 }

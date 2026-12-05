@@ -1,0 +1,206 @@
+Title: IRS Publication 501, qualifying-child residence in the birth year
+URL: https://www.irs.gov/pub/irs-pdf/p501.pdf
+Fetched: 2026-12-04
+SHA-256 of the original: 288b62a4917f3bc3df0bade7a22c23a8ae648ba9eb5086df5b8b50e881148ff6
+Publication date modified: 2026-02-05
+PDF pages: 13 of 31
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 13 of 31 ---
+
+Relationship Test
+To meet this test, a child must be:
+• Your son, daughter, stepchild, or foster
+child, or a descendant (for example, your
+grandchild) of any of them; or
+• Your brother, sister, half brother, half sister,
+stepbrother, or stepsister, or a descendant
+(for example, your niece or nephew) of any
+of them.
+Adopted child. An adopted child is always
+treated as your own child. The term “adopted
+child” includes a child who was lawfully placed
+with you for legal adoption.
+Foster child. A foster child is an individual who
+is placed with you by an authorized placement
+agency or by judgment, decree, or other order
+of any court of competent jurisdiction.
+Age Test
+To meet this test, a child must be:
+• Under age 19 at the end of the year and
+younger than you (or your spouse if filing
+jointly);
+• A student under age 24 at the end of the
+year and younger than you (or your spouse
+if filing jointly); or
+• Permanently and totally disabled at any
+time during the year, regardless of age.
+Example. Your child turned 19 on Decem-
+ber 10. Unless this child was permanently and
+totally disabled or a student, this child doesn’t
+meet the age test because, at the end of the
+year, this child wasn’t under age 19.
+Child must be younger than you or your
+spouse. To be your qualifying child, a child
+who isn’t permanently and totally disabled must
+be younger than you. However, if you are mar-
+ried filing jointly, the child must be younger than
+you or your spouse but doesn’t have to be
+younger than both of you.
+Example 1—child not younger than you
+or your spouse. Your 23-year-old sibling, who
+is a student and unmarried, lives with you and
+your spouse, who provide more than half of your
+sibling’s support. Your sibling isn’t disabled.
+Both you and your spouse are 21 years old, and
+you file a joint return. Your sibling isn’t your qual-
+ifying child because your sibling isn’t younger
+than you or your spouse.
+Example 2—child younger than your
+spouse but not younger than you. The facts
+are the same as in Example 1, except your
+spouse is 25 years old. Because your sibling is
+younger than your spouse and you and your
+spouse are filing a joint return, your sibling is
+your qualifying child, even though your sibling
+isn’t younger than you.
+Student defined. To qualify as a student, your
+child must be, during some part of each of any 5
+calendar months of the year:
+1. A full-time student at a school that has a
+regular teaching staff and course of study,
+and a regularly enrolled student body at
+the school; or
+2. A student taking a full-time, on-farm train-
+ing course given by a school described in
+(1), or by a state, county, or local govern-
+ment agency.
+The 5 calendar months don’t have to be con-
+secutive.
+Full-time student. A full-time student is a
+student who is enrolled for the number of hours
+or courses the school considers to be full-time
+attendance.
+School defined. A school can be an ele-
+mentary school, a junior or senior high school, a
+college, a university, or a technical, trade, or
+mechanical school. However, an on-the-job
+training course, correspondence school, or
+school offering courses only through the Inter-
+net doesn’t count as a school.
+Vocational high school students. Stu-
+dents who work on “co-op” jobs in private indus-
+try as a part of a school’s regular course of
+classroom and practical training are considered
+full-time students.
+Permanently and totally disabled. Your child
+is permanently and totally disabled if both of the
+following apply.
+• Your child can’t engage in any substantial
+gainful activity because of a physical or
+mental condition.
+• A doctor determines the condition has las-
+ted or can be expected to last continuously
+for at least a year or can lead to death.
+Residency Test
+To meet this test, your child must have lived with
+you for more than half the year. There are ex-
+ceptions for temporary absences, children who
+were born or died during the year, adopted or
+foster children, kidnapped children, and chil-
+dren of divorced or separated parents.
+Temporary absences. Your child is consid-
+ered to have lived with you during periods of
+time when one of you, or both, is temporarily
+absent due to special circumstances, such as:
+• Illness,
+• Education,
+• Business,
+• Vacation,
+• Military service, or
+• Detention in a juvenile facility.
+Death or birth of child. A child who was born
+or died during the year is treated as having lived
+with you more than half the year if your home
+was the child’s home more than half the time
+the child was alive during the year. The same is
+true if the child lived with you more than half the
+year except for any required hospital stay follow-
+ing birth.
+Child born alive. You may be able to claim
+as a dependent a child born alive during the
+year, even if the child lived only for a moment.
+State or local law must treat the child as having
+been born alive. There must be proof of a live
+birth shown by an official document, such as a
+birth certificate. The child must be your qualify-
+ing child or qualifying relative, and all the other
+tests to claim the child as a dependent must be
+met.
+Stillborn child. You can’t claim a stillborn
+child as a dependent.
+Adopted child or foster child. You can treat
+your adopted child or foster child as meeting the
+residency test, as follows, if you adopted the
+child in 2025, the child was lawfully placed with
+you for legal adoption by you in 2025, or the
+child was an eligible foster child placed with you
+during 2025. This child is considered to have
+lived with you for more than half of 2025 if your
+main home was this child’s main home for more
+than half the time since this child was adopted
+or placed with you in 2025.
+Kidnapped child. You can treat your child as
+meeting the residency test even if the child has
+been kidnapped, but the following statements
+must be true.
+1. The child is presumed by law enforcement
+authorities to have been kidnapped by
+someone who isn’t a member of your fam-
+ily or the child’s family.
+2. In the year the kidnapping occurred, the
+child lived with you for more than half of
+the part of the year before the date of the
+kidnapping.
+3. In the year of the child’s return, the child
+lived with you for more than half the part of
+the year following the date of the child’s re-
+turn.
+This treatment applies for all years until the
+earlier of:
+1. The year there is a determination that the
+child is dead, or
+2. The year the child would have reached
+age 18.
+Children of divorced or separated parents
+(or parents who live apart). In most cases,
+because of the residency test, a child of di-
+vorced or separated parents is the qualifying
+child of the custodial parent. However, the child
+will be treated as the qualifying child of the non-
+custodial parent if all four of the following state-
+ments are true.
+1. The parents:
+a. Are divorced or legally separated un-
+der a decree of divorce or separate
+maintenance;
+b. Are separated under a written separa-
+tion agreement; or
+c. Lived apart at all times during the last
+6 months of the year, whether or not
+they are or were married.
+2. The child received over half of the child’s
+support for the year from the parents.
+3. The child is in the custody of one or both
+parents for more than half of the year.
+4. Either of the following statements is true.
+a. The custodial parent signs a written
+declaration, discussed later, that they
+won’t claim the child as a dependent
+for the year, and the noncustodial pa-
+rent attaches this written declaration
+to their return. (If the decree or agree-
+ment went into effect after 1984 and
+before 2009, see Post-1984 and
+Publication 501 (2025) 13

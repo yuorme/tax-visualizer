@@ -1,0 +1,198 @@
+Title: Kansas Tax Update
+URL: https://www.kscpa.org/kscpa-76th-annual-tax-conference-videocast?download_file=eyJpZCI6IjEwMzE4NiJ9
+Fetched: 2026-12-02
+SHA-256 of the original: 6fbad4cb5e7a64dc908fbe27ebc55efe9335abff0cbeab995e70b712d2ee7c92
+Publication date modified: 2026-11-18
+PDF pages: 1-15 of 34
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 34 ---
+
+Kansas Tax Update
+2026
+Carl York
+Kansas Department of Revenue
+785-296-1048
+Carl.York@ks.gov
+Roger Basinger
+Kansas Department of Revenue
+785-296-3089
+Roger.Basinger@ks.gov
+Edward Collazo
+Kansas Department of Revenue
+785-296-7776
+Edward.Collazo@ks.gov
+
+--- PDF page 2 of 34 ---
+
+Tax Due Dates
+Tax Return Filing Dates / Claim Dates for Tax Year 2026 (Calendar Year Filers)
+April 15, 2027 May 17, 2027
+Individual Income Tax Return (K-40) Corporation Income Tax (K-120)
+Homestead Refund Claim (K-40H, K-40PT, and K-40SVR) Liability Due Date is April 15, 2027
+Fiduciary Income Tax Return (K-41)
+Privilege Tax Return (K-130)
+Partnership or S Corporation Income Tax (K-120S)
+K.S.A. 79-3221 and K.S.A. 79-4505
+
+--- PDF page 3 of 34 ---
+
+Individual Income Tax
+Income Tax Rates
+Married Filing Joint
+5.2% (Taxable Income from $0 to $46,000)
+5.58% (Taxable Income greater than $46,000)
+Single, Head of Household, Married Filing Separately
+5.2% (Taxable Income from $0 to $23,000)
+5.58% (Taxable Income greater than $23,000)
+K.S.A. 79-32,110
+
+--- PDF page 4 of 34 ---
+
+Individual Income Tax
+Standard Deduction
+Single $3,605
+Married Filing Joint $8,240
+Head of Household $6,180
+Married Filing Separately $4,120
+Standard Deduction is increased by $850 for single taxpayers over 65 or blind.
+Standard Deduction is increased by $700 for married taxpayers over 65 or blind.
+K.S.A. 79-32,119
+
+--- PDF page 5 of 34 ---
+
+Individual Income Tax
+Kansas Exemption for an Individual
+Married Individuals Filing a Joint Return $18,320
+Other individuals (Single, Head of Household, Married Filing Separate) $ 9,160
+Dependency Exemption $ 2,320
+Disabled Veteran Exemption (Additional Exemption) $ 2,320
+Head of Household Filing Status (Additional Exemption) $ 2,320
+Tax Exemption for Qualifying Dependent Born in the Taxable Year
+(Additional Kansas Exemption for the Year of Birth) $ 2,320
+Tax Exemption for Unborn Child (Stillbirth)
+(Kansas Exemption the Year in Which the Stillbirth Occurred) $ 2,320
+K.S.A. 79-32,121 and 79-32,121b
+
+--- PDF page 6 of 34 ---
+
+Corporate Income Tax
+For Tax Year 2026
+Normal tax of 3.5% of the Kansas taxable income of such corporation, and the
+surtax of 3% of Kansas taxable income of such corporation in excess of $50,000.
+K.S.A. 79-32,110 and K.S.A. 74-50,321
+
+--- PDF page 7 of 34 ---
+
+Privilege Tax
+For Tax Year 2026
+National Banking Association and State Banks
+Normal tax of 1.94% of net income and a surtax of 2.125% of net income in excess of $25,000.
+Trust Company and Savings and Loan Associations
+Normal tax of 1.93% of net income and a surtax of 2.25% of net income in excess of $25,000.
+K.S.A. 79-1107 and 79-1108
+
+--- PDF page 8 of 34 ---
+
+Reduction of State Income and Privilege Tax Rates
+The bill provides for the reduction in state income (individual and corporate) tax and privilege tax rates
+contingent upon:
+• The balance of the Budget Stabilization Fund being equal to or exceeding 15% of the prior fiscal year’s state
+tax receipt revenues to the state general fund, and
+• the total fiscal year adjusted general fund revenue collections from the immediately preceding fiscal year are
+in excess of the inflation adjusted base year revenues.
+• No rate reduction for tax year 2026 or 2027.
+K.S.A. 79-32,110c
+
+--- PDF page 9 of 34 ---
+
+One Big Beautiful Bill
+• No Tax on Tips
+• No Tax on Overtime
+• No Tax on Car Loan Interest
+• Deduction for Seniors
+No Kansas Modifications
+All the federal deductions for these items occur between Federal
+Adjusted Gross Income (FAGI) and Taxable Income (TI).
+
+--- PDF page 10 of 34 ---
+
+Kansas Homestead
+K-40H Homestead Claim
+• Total Household Income Threshold for 2026 is $44,431.
+• Household Income Includes the Income from all the Members of the Household.
+• Valuation of Homestead is Limited to $350,000.
+• 50% of Social Security and SSI Benefits are Included in Household Income.
+• Claim amount equals 5% to 100% of Property Tax Allowed (Lessor of Property Tax Paid or $700).
+K-40PT Property Tax Relief Claim for Low Income Seniors
+• Total Household Income Threshold for 2026 is $25,968.
+• Household Income Includes the Income from all the Members of the Household.
+• Valuation of Homestead is Limited to $350,000.
+• 100% of Social Security and SSI Benefits are Included in Household Income.
+• Claim amount equals 75% of Property Tax Paid.
+
+--- PDF page 11 of 34 ---
+
+Kansas Homestead
+K-40SVR Property Tax Relief Claim for Seniors and Disabled Veterans
+• Total Household Income Threshold for 2026 is $59,436.
+• Household Income Includes the KAGI from all the Members of the Household.
+• Homestead Claim is the Difference in Property Tax Between the Claim Year and
+Base Year.
+• Valuation of Homestead is Limited to $350,000 in the Base Year.
+• Household Income is Kansas Adjusted Gross Income (KAGI From K-40)
+• 0% of Social Security and SSI Benefits are Included in Household Income.
+K.S.A. 79-4508a
+
+--- PDF page 12 of 34 ---
+
+2026 Legislative Session
+
+--- PDF page 13 of 34 ---
+
+Senate Bill 82 - Lockable Gun and Ammunition Storage Tax Credit
+• Individual Income Tax Credit (K-40) for tax years 2026 through 2028.
+• The tax credit allowed against the tax liability of a resident individual equal
+to 25% of the expenditures made by the individual during such tax year to
+purchase lockable gun and ammunition storage that is designed primarily
+for gun and ammunition storage.
+• The amount of such credit allowed each tax year shall not exceed $250 for
+any taxpayer.
+• Credit is non-refundable but may be carried forward in the succeeding tax
+year or years until the total amount of the credit has been deducted from tax
+liability.
+
+--- PDF page 14 of 34 ---
+
+Senate Bill 82 - Child Care Tax Credits
+• Income and Privilege Tax Credit for tax years beginning on or after
+January 1, 2027.
+• Credit for a taxpayer that pays expenses related to the provision of
+child care for the taxpayer’s employees.
+• Expenses qualifying for the credit include:
+• Paying for child care for employees,
+• Establishing or expanding a child care program that is primarily used by
+employees,
+• Paying for referral services that connect employees to child care
+providers, and
+• Providing of collaborative child care investment with other employers.
+• Taxpayers are allowed a credit of 75% of the total amount expended for
+child care as outlined in the paragraph above.
+
+--- PDF page 15 of 34 ---
+
+Senate Bill 82 - Child Care Tax Credits
+• Credit for a taxpayer that is an employer who financially contributes to a
+third party that expands the availability of community child care.
+• Expenses qualifying for the credit include:
+• Establishing or expanding a child care program, including support to
+establish or maintain licensing,
+• Enabling a program to purchase learning materials or play equipment,
+• Compensating professional development for child care staff,
+• Providing child care tuition assistance for families in need, and
+• Providing referral services that connect families to child care providers.
+• Tax credit is 75% of the amount expended if the recipient accepts and serves
+children and families receiving a child care subsidy, or 50% of the amount
+expended if the recipient does not accept or serve children and families
+receiving a child care subsidy.

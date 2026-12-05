@@ -1,0 +1,49 @@
+# P6c-MW qualifying-child parameters. Final 2025 rules carried to 2026.
+il-eitc:
+  child-age-before-student:
+    status: available
+    value: 19
+    unit: years
+    evidence: &eitc
+      sources: [p4-mw-il-eitc, p4-mw-il-eitc-2026]
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: Carry the final 2025 federal age and residence tests used by Illinois into tax year 2026.
+  student-age-under:
+    status: available
+    value: 24
+    unit: years
+    evidence: *eitc
+  child-residence-months-over:
+    status: available
+    value: 6
+    unit: months
+    evidence: *eitc
+  newborn-age:
+    status: available
+    value: 0
+    unit: years
+    evidence: &birth
+      sources: [p6c-mw-child-birth]
+      vintage: "2025"
+      basis: derived
+      estimated: true
+      derivation: Carry the federal birth-year residence exception. Age zero identifies a birth in 2026.
+        Assume the taxpayer's home was the child's home for more than half the time the child was alive.
+il-child-credit:
+  child-residence-months-over:
+    status: available
+    value: 6
+    unit: months
+    evidence:
+      sources: [p4-mw-il-eitc-2026, p6c-mw-il-child-credit, p6c-mw-child-birth]
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: Carry the federal qualifying-child residence test for a child who is not claimed as a dependent.
+  newborn-age:
+    status: available
+    value: 0
+    unit: years
+    evidence: *birth
