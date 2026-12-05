@@ -1,10 +1,6 @@
 {
   "commit": "d6f9e0bbd0a8decc6c670a737664cc1d5de655f5",
-  "jurisdictions": [
-    "MA",
-    "NJ",
-    "RI"
-  ],
+  "jurisdictions": ["MA", "NJ", "RI"],
   "files": [
     {
       "path": "data/us/2026/northeast/MA.yaml",

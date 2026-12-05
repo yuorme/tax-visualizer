@@ -627,6 +627,13 @@ p4-ne-nj-property-overview:
   url: https://www.nj.gov/treasury/taxation/njit35.shtml
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-ne-nj-resident-2025:
+  label: 2025 NJ-1040 instructions, Worksheet H and resident tax table
+  publisher: New Jersey Division of Taxation
+  vintage: "2025"
+  url: https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
 p4-ne-nj-sales-rate:
   label: "1"
   publisher: New Jersey Division of Taxation

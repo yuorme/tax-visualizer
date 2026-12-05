@@ -9,5 +9,5 @@ ri-uniform-schedule:
       vintage: 2026 draft
       basis: derived
       estimated: true
-      derivation: Transcribed from the November filing-season draft pending the final tax table.
+      derivation: Transcribed from the filing-season draft dated October 30 pending the final tax table.
   table-band-width: { status: available, value: 50, unit: USD/year, evidence: *table }
