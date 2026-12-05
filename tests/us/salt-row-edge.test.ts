@@ -202,6 +202,10 @@ assert.ok(year.jurisdictions.length > 0, "No production jurisdictions loaded");
 for (const column of year.jurisdictions) {
   test(`${column.jurisdiction} resident payment reaches Schedule A at the federal table edge`, () => {
     let owner = singleOwner;
+    if (column.jurisdiction === "US-IN") {
+      // $80,013 less $1,000 personal and $2,000 paid property tax. Weight the 92 filed CT-40 amounts on $77,013.
+      owner = { ...singleOwner, filedCountyPayment: 9_418_095_790 / 6_973_333 };
+    }
     if (column.jurisdiction === "US-OH" && column.localIncome.status === "missing") {
       // #420 owns the district default. Enter Arcadia's filed SDIT as an effective gross rate.
       owner = arcadiaOwner(column);

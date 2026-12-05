@@ -6,6 +6,9 @@ const workerSchema = z.strictObject({
   age: nonnegativeSchema.int().max(64),
   // Calendar age on December 31. Omitted on existing saves and ordinary UI entries.
   januaryFirstBirthday: z.boolean().optional(),
+  inElderlyClaim: z
+    .strictObject({ residentMonths: nonnegativeSchema.int().max(12), prisonDays: nonnegativeSchema.int().max(366) })
+    .optional(),
   eligibleSsn: z.boolean(),
   // Federally taxable periodic qualified-plan pension, with no early-distribution penalty.
   annualQualifyingPension: nonnegativeSchema.optional(),
@@ -54,6 +57,8 @@ export const filingUnitSchema = z
           age: nonnegativeSchema.int(),
           eligibleSsn: z.boolean(),
           monthsInHome: nonnegativeSchema.int().max(12),
+          // IN-DEP boxes E/F. A prior allowable exemption counts even when nobody claimed it.
+          inLegalGuardianship: z.enum(["first-eligible-year", "previously-eligible"]).optional(),
           relationship: z.enum(["child", "stepchild", "foster-child", "sibling", "descendant", "other"]),
           fullTimeStudent: z.boolean(),
           permanentlyDisabled: z.boolean(),
@@ -221,6 +226,13 @@ export const homeOverridesSchema = z
         stateEducationTaxPerThousand: nonnegativeSchema,
       })
       .optional(),
+    // Three-digit Census FIPS for the January 1 county of residence (both spouses on a joint return).
+    inCountyFips: z
+      .string()
+      .regex(/^\d{3}$/)
+      .optional(),
+    // Elect Schedule 5 line 7 for the actual bill paid on a qualifying Lake County principal residence.
+    inLakeResidentialCreditClaimed: z.boolean().optional(),
     marylandLocality: z
       .enum([
         "allegany",
@@ -255,6 +267,10 @@ export const homeOverridesSchema = z
     paCityIncomeTaxPercentOfGross: percentSchema.optional(),
   })
   .superRefine((o, ctx) => {
+    if ((o.inCountyFips || o.inLakeResidentialCreditClaimed !== undefined) && o.home !== "US-IN")
+      ctx.addIssue({ code: "custom", message: "Indiana county inputs require an Indiana home" });
+    if (o.inCountyFips && o.countyEffectivePercentOfGross !== undefined)
+      ctx.addIssue({ code: "custom", message: "Choose an Indiana county or enter an effective county rate" });
     if (o.home !== "US-VT" && (o.vtHomestead !== undefined || o.vtAnnualUnitNetRent !== undefined))
       ctx.addIssue({ code: "custom", message: "Vermont housing credit inputs require a Vermont home" });
     if (o.dcScheduleH && o.home !== "US-DC")
@@ -338,6 +354,8 @@ export const scenarioSchema = z
     homeOverrides: homeOverridesSchema.optional(),
   })
   .superRefine((s, ctx) => {
+    if (s.homeOverrides?.inLakeResidentialCreditClaimed && s.tenure !== "owner")
+      ctx.addIssue({ code: "custom", message: "Lake County residential credit requires owner tenure" });
     const housing = s.homeOverrides?.dcScheduleH;
     if (housing) {
       const rentalFacts =

@@ -128,10 +128,11 @@ export function calculateDefaultTaxes({
     ),
     line(
       identity("county-income", "local-income"),
-      localTax(
-        inputs.countyEffectivePercentOfGross,
-        "Household gross wages × county effective percent of gross / 100; not a statutory surtax base.",
-      ),
+      inputs.inCountyTax?.tax ??
+        localTax(
+          inputs.countyEffectivePercentOfGross,
+          "Household gross wages × county effective percent of gross / 100; not a statutory surtax base.",
+        ),
     ),
     line(
       identity("city-income", "local-income"),
