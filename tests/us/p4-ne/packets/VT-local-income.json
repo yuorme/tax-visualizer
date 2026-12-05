@@ -1,0 +1,211 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-VT",
+  "sources": {
+    "p4-ne-fix-county-pop2025": {
+      "label": "Census2025 Northeast state/county population selected columns",
+      "publisher": "US Census Bureau",
+      "vintage": "2025",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-ne-vt-local-zero": {
+      "label": "Title",
+      "publisher": "Vermont Legislative Joint Fiscal Office",
+      "vintage": "2025",
+      "url": "https://legislature.vermont.gov/Documents/2026/Workgroups/Senate%20Finance/Bills/S.104/Drafts%2C%20Amendments%20and%20Legal%20Documents/S.104~Patrick%20Titterton~Principles%20and%20Big%20Questions~4-10-2025.pdf",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-ne-fix-county-pop2025",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-fix-county-pop2025.txt",
+      "sha256": "11b93d31ec4eb53d3b8e30831453a6678cc0404ba1355b51dc194602144a4baa"
+    },
+    {
+      "source": "p4-ne-vt-local-zero",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-vt-local-zero.txt",
+      "sha256": "25c7f75b2d41cd08417c498ae779c65c48522fc884587e4f82594cca64169c4d"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-ne-vt-local-zero"
+  },
+  "populationSource": "p4-ne-fix-county-pop2025",
+  "statePopulation": 644663,
+  "counties": [
+    {
+      "id": "vt-county-001",
+      "residents": 38048,
+      "places": [],
+      "areas": [
+        {
+          "id": "vt-untaxed-001",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-vt-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "vt-county-003",
+      "residents": 36630,
+      "places": [],
+      "areas": [
+        {
+          "id": "vt-untaxed-003",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-vt-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "vt-county-005",
+      "residents": 30414,
+      "places": [],
+      "areas": [
+        {
+          "id": "vt-untaxed-005",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-vt-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "vt-county-007",
+      "residents": 169115,
+      "places": [],
+      "areas": [
+        {
+          "id": "vt-untaxed-007",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-vt-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "vt-county-009",
+      "residents": 6051,
+      "places": [],
+      "areas": [
+        {
+          "id": "vt-untaxed-009",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-vt-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "vt-county-011",
+      "residents": 51177,
+      "places": [],
+      "areas": [
+        {
+          "id": "vt-untaxed-011",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-vt-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "vt-county-013",
+      "residents": 7511,
+      "places": [],
+      "areas": [
+        {
+          "id": "vt-untaxed-013",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-vt-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "vt-county-015",
+      "residents": 26294,
+      "places": [],
+      "areas": [
+        {
+          "id": "vt-untaxed-015",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-vt-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "vt-county-017",
+      "residents": 30002,
+      "places": [],
+      "areas": [
+        {
+          "id": "vt-untaxed-017",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-vt-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "vt-county-019",
+      "residents": 27600,
+      "places": [],
+      "areas": [
+        {
+          "id": "vt-untaxed-019",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-vt-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "vt-county-021",
+      "residents": 59653,
+      "places": [],
+      "areas": [
+        {
+          "id": "vt-untaxed-021",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-vt-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "vt-county-023",
+      "residents": 59652,
+      "places": [],
+      "areas": [
+        {
+          "id": "vt-untaxed-023",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-vt-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "vt-county-025",
+      "residents": 45204,
+      "places": [],
+      "areas": [
+        {
+          "id": "vt-untaxed-025",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-vt-local-zero"
+        }
+      ]
+    },
+    {
+      "id": "vt-county-027",
+      "residents": 57312,
+      "places": [],
+      "areas": [
+        {
+          "id": "vt-untaxed-027",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-vt-local-zero"
+        }
+      ]
+    }
+  ],
+  "levies": []
+}
