@@ -166,15 +166,16 @@ Each of 27 isolated data mutations failed its targeted household or probe assert
 
 ### Known engine gaps
 
-The orchestrator tracks both gaps separately. The batch goldens avoid them.
+The batch goldens avoid these two cases.
 
 **Kentucky self-supporting student (#572).** A single parent earns $20,000 with a 22-year-old full-time student
-at home all year. The student pays over half their own support, so no federal claim flag is set.
+at home all year. The student pays over half their own support, which rules out a federal dependency claim.
 KRS 141.066 uses §152(c), whose support test excludes this student. The family is one, and $20,000 is 125.3% of $15,960.
-The credit is 30% of $582, or $175, so state tax is **$407**. The yearly total is **$2,659.13**. `residentChild` in
-`src/us/engine/state/credits/regions/sc/rules.ts` counts the student, awards $582 and returns $2,252.13. Its inputs
-can't separate this case from a custodial child released to the other parent, who does count. This needs the same
-support fact identified for Oregon's Kids Credit in `src/us/contracts/household.ts`. [Oregon follow-up][or-support]
+The credit is 30% of $582, or $175, so state tax is **$407**. Both yearly totals separately assume the student
+is outside the federal EITC calculation. With that assumption, the corrected yearly total is **$2,659.13**.
+Before #572, Kentucky counted the student, awarded $582 and returned $2,252.13.
+[#572 resolved the gap](p572.md#hand-calculations) using the same support fact as Oregon's Kids Credit.
+[Oregon follow-up][or-support]
 
 **Oklahoma frozen EITC at the sales-relief cutoff.** A head of household earns $47,630 with two children and a $231
 Section 125 premium, so federal AGI is $47,399. The 2020 table row gives a $1 Oklahoma credit. With the current-year

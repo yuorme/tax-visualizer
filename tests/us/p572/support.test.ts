@@ -75,6 +75,13 @@ for (const g of golden.kentucky) {
   });
 }
 
+test("Kentucky excludes a self-supporting 17-year-old nonstudent from family size even when they qualify for EITC", () => {
+  const ky = complete(household("US-KY", { wages: [20000], dependents: [unclaimed(17, true)] }));
+  assert.equal(ky.income.federal.earnedIncomeCredit, 4427);
+  assert.equal(ky.line("credit:ky-family-size:applied"), 175);
+  assert.equal(ky.tax("state-income"), 407);
+});
+
 test("Kentucky rounds a family-of-one credit of $175.50 up on whole-dollar wages", () => {
   const ky = complete(
     household("US-KY", {
