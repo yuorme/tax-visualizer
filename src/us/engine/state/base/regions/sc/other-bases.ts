@@ -109,7 +109,7 @@ function mississippiAmounts(context: BaseRuleContext) {
   const possibleMarriedHead = dependents.some(d => {
     if (!["child", "stepchild", "foster-child"].includes(d.relationship)) return false;
     // Only a biological or adoptive custodial parent can release a dependency claim (Pub. 501).
-    const possibleRelease = d.relationship === "child" && d.eitcQualifyingChild;
+    const possibleRelease = d.relationship === "child" && d.eitcQualifyingChild && !d.providedOverHalfOwnSupport;
     if (!(d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible || possibleRelease)) return false;
     // A birth, adoption or foster placement can qualify even with zero completed months.
     if (d.age === 0 || d.relationship === "child" || d.relationship === "foster-child") return true;
@@ -122,16 +122,33 @@ function mississippiAmounts(context: BaseRuleContext) {
       "Mississippi needs the taxpayer's marital or legal separation status and, if married, whether the spouses lived apart all year",
     );
   }
-  if (input.filingUnit.filingStatus === "single" && residentDependent) {
+  if (federalStatus === "single" && residentDependent) {
     throw new CoverageError(
       "filingUnit.headOfFamilyMaintenance",
       "Mississippi Head of Family may apply to this federal single unit; household maintenance is unknown",
     );
   }
-  const filingStatus =
-    input.filingUnit.filingStatus === "head-of-household" && !residentDependent
-      ? "single"
-      : input.filingUnit.filingStatus;
+  // Pub. 501 allows a federal head to maintain a dependent parent's separate home.
+  // "other" includes parents and nephews. Use age and qualifying-child facts to rule out a parent.
+  if (
+    federalStatus === "head-of-household" &&
+    residentDependent &&
+    dependents.some(
+      d =>
+        d.relationship === "other" &&
+        d.monthsInHome < 12 &&
+        d.otherDependentCreditEligible &&
+        d.age > input.filingUnit.adults[0].age &&
+        !d.eitcQualifyingChild &&
+        !d.childTaxCreditQualifyingChild,
+    )
+  ) {
+    throw new CoverageError(
+      "filingUnit.headOfFamilyMaintenance",
+      "Mississippi needs to know whether the taxpayer maintains the home shared with the full-year dependent",
+    );
+  }
+  const filingStatus = federalStatus === "head-of-household" && !residentDependent ? "single" : federalStatus;
   const itemized = components
     ? highIncomeItemized(context, components.medical + components.charity + components.property + components.mortgage)
     : undefined;

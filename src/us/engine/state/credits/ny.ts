@@ -95,8 +95,8 @@ export const newYorkCredits: CreditRegistry = {
     calculate: ({ input }, { params }) => {
       const children = input.filingUnit.dependents.filter(
         child =>
-          // After a Form 8332 release the custodial parent retains the EITC qualifying-child fact.
           !child.providedOverHalfOwnSupport &&
+          // After a Form 8332 release the custodial parent retains the EITC qualifying-child fact.
           (child.eitcQualifyingChild || child.childTaxCreditQualifyingChild) &&
           child.relationship !== "other" &&
           child.age < number(params, "child-age-under", "years") &&
