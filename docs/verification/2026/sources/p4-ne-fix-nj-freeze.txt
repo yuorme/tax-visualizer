@@ -1,0 +1,149 @@
+Title: Official Site of The State of New Jersey
+URL: https://www.nj.gov/treasury/taxation/ptr/eligibility.shtml
+Fetched: 2026-12-02
+SHA-256 of the original: 31e63a1c85e96df88c2c0895e3c7b17dfb493283db3ad289679ba556cc910a93
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# [image: State of New Jersey Seal] Official Site of The State of New Jersey
+
+Governor Mikie Sherrill • Lt. Governor Shirley U. Emehelu
+
+- Translate
+
+Translation Disclaimer
+
+- NJ.gov
+- Services
+- Agencies
+- Frequently Asked Questions
+- Get Updates
+- Search
+
+## [image: Taxation Department Logo] Division of Taxation
+
+### Senior Freeze Eligibility Requirements
+
+Eligibility requirements, including income limits, and benefits available for all property tax relief programs are subject to appropriation by the State Budget.
+
+Age/Disability | You (or your spouse/civil union partner) were: 65 or older on December 31, 2025; or Actually receiving federal Social Security disability benefit payments or Railroad Retirement disability benefit payments (not benefit payments received on behalf of someone else) on or before December 31, 2025.
+Home Ownership | Homeowners. You owned and lived in your home since December 31, 2022, or earlier (and you still owned and lived in that home on December 31, 2025). Mobile Home Owners. You leased a site in a mobile home park where you placed a manufactured or mobile home that you owned since December 31, 2022, or earlier (and still lived in that home/leased the site on December 31, 2025).
+Property Taxes/ Site Fees | Property must be subject to property taxes, on both land and improvements. Mobile home owners must be subject to site fees.
+Income Limit | Your total annual income (combined if you were married or in a civil union and lived in the same home) was: 2024 — $168,268 or less; and 2025 — $172,475 or less See Income Limits History for past years' income limit amounts. One-Time Exemption for Exceeding Income Limit If you received a Senior Freeze last year but exceed the income limit this year, you will not be reimbursed. As a one-time exemption, you may retain your base year when applying next year, if all eligibility requirements are met. If income exceeds the limit in future years, a new base year must be established upon re-eligibility.
+
+Age/Disability/Residency Requirement – Beginning with Tax Year 2024, the age, disability, and three years of residency requirements are applied to the application year, not the base year.
+
+You are not eligible for a reimbursement on:
+
+- A vacation home or second home;
+- Property that you rent to someone else;
+- Property that consists of more than four units; or
+- Property with four units or less that contains more than one commercial unit.
+
+You also are not eligible for a reimbursement if you:
+
+- Are completely exempt from paying property taxes on your home; or
+- Made P.I.L.O.T. (Payments-in-Lieu-of-Tax) payments to your municipality. These payments are not considered property taxes for purposes of the Senior Freeze program.
+
+Life Estate (Life Tenancy). You are considered the owner of the property if you have life estate rights or hold a lease for 99 years or more. You must include with your application a copy of an official document (e.g., deed, lease) establishing your right to occupy the property.
+
+Last Updated: Monday, 06/22/26
+
+[image: Biz Mobile Solutions]
+[image: Public Private Partnership P3]
+[image: Get Covered NJ]
+[image: NJFinLit]
+
+### Division of Taxation
+
+##### Filing and Payments
+
+- File, Pay, and Manage Your Taxes
+- New Jersey Tax Portal
+- Forms and Instructions
+
+##### I am a(n)
+
+- Individual
+- Business
+- Nonprofit
+- Estate or Executor/Administrator
+- Tax Professional
+- U.S. Military Personnel/Veteran
+
+##### I Need To
+
+- Manage My Taxes
+- Check Refund Status
+- Respond to a Notice
+- Update My Information
+- Request a Payment Plan
+- Upload Requested Documents
+- Get a Copy of My Tax Return
+- Request an Inheritance Tax Waiver
+- Get Help and Support
+- Frequently Asked Questions
+- Office of the Taxpayer Advocate
+- Tax Resources
+- Events and Community Relations
+- Schedule an Appointment
+- Publications and Guidance
+- Audits and Collections
+- Explore Tax Information
+- Latest News and Updates
+- Property Tax Relief Programs
+- Disaster Relief
+- Tax Laws and Regulations
+- NJ Tax Alert
+- Fraud Prevention
+- Public Auctions
+
+##### Tax Types
+
+- Individual Income Tax
+- Sales and Use Tax
+- Corporation Business Tax
+- Partnerships
+- Employer Withholding (Payroll) Taxes
+- Pass-Through Business Alternative Income Tax (PTE/BAIT)
+- Inheritance and Estate Tax
+- Local Property Tax Administration
+- More Tax Types
+
+##### About Us
+
+##### Contact Us
+
+### Treasury
+
+- State Treasurer - Aaron Binder
+- Treasury Home
+- Legal Notices
+- Press Releases
+- Moderation Policy
+- Job Opportunities
+- Financial Wellness Education
+- Contact Treasury
+
+### Statewide
+
+- Governor Mikie Sherrill
+- Lt. Governor Shirley U. Emehelu
+- NJ.gov
+- Services
+- Agencies
+- FAQs
+- Contact Us
+- Privacy Notice
+- Legal Statement & Disclaimers
+- Accessibility Statement
+
+[image: Digital NJ Logo (the letters N and J with the sillouette of the state of New Jersey knocked out)]
+
+[image: Open Public Records Act (OPRA)]
+[image: My New Jersey Portal]
+Copyright © State of New Jersey, 1996- Department of the Treasury
+Division of Taxation
+PO Box 281
+Trenton, NJ 08695-0281
+Site Maintained by Division of Revenue and Enterprise Services

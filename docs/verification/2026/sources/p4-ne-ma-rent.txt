@@ -1,0 +1,156 @@
+Title: Deductions on Rent Paid in Massachusetts
+URL: https://www.mass.gov/info-details/deductions-on-rent-paid-in-massachusetts
+Fetched: 2026-12-02
+SHA-256 of the original: f4952ff05c8447bf778304d3cc21b5abb1ecb2880b430d8cbe3f2c633eba889c
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- This page, Deductions on Rent Paid in Massachusetts, is offered by
+- Massachusetts Department of Revenue
+
+# Deductions on Rent Paid in Massachusetts
+
+Learn who is eligible and how to claim a rental deduction in Massachusetts.
+
+- Check Your Refund with MassTaxConnect
+- Make a Payment with MassTaxConnect
+
+Updated: May 29, 2024
+
+Skip table of contents
+You skipped the table of contents section.
+
+## Overview
+
+A deduction is allowed for rent paid by the taxpayer during the tax year to a landlord for a principal residence located in Massachusetts. This deduction is limited to 50% of the rent paid and cannot exceed a total deduction of $4,000.
+
+## Rent paid by third party on taxpayer's behalf
+
+If rent is paid by a third party who maintains a principal residence elsewhere, a rental deduction isn't allowed for either party.
+
+An example of a third party would be a parent.
+
+## Joint rent
+
+If 2 or more persons jointly rent a unit, each occupant is entitled to a deduction if each is using it as his or her principal residence. The deduction is based on the amount of rent each person paid.
+
+## Principal residences
+
+### The definition of principal residence includes:
+
+- Mobile home, mobile home site, or trailer park site rental if it’s the taxpayer's principal residence
+- Hotel, motel, or rooming house occupancy if a rental agreement exists creating a landlord-tenant relationship
+- Nursing home or retirement home for the elderly if a rental agreement exists creating a landlord-tenant relationship
+
+### A principal residence doesn't include:
+
+- Apartment or house of a student or faculty member who has a principal residence elsewhere
+- Apartment or house of a nonresident who has a legal residence in another state or country
+- Apartment for a person on a temporary assignment in Massachusetts
+- Dorm room
+- Hotel, motel, or rooming house occupancy where no rental agreement exists
+- Nursing home or a retirement home for the elderly where no rental agreement exists
+- Vacation home
+
+Only amounts paid specifically as rent can be taken as a deduction in addition to amounts paid for utilities, furnishing, and parking only if the landlord doesn't make separate charges for these items. Amounts paid for condominium fees and advance payments, such as a security deposit and last month's rent, do not constitute rent.
+
+## Married filing separate
+
+Married filing separate taxpayers are limited to a rent deduction equal to 50% of the rent each pays and cannot exceed $2,000 per return.
+
+However, a married couple filing separate may allocate the rent deduction differently provided that the amount taken by each spouse doesn't exceed 50% of the rent actually paid by that spouse and their combined rent deduction doesn't exceed $4,000.
+
+The spouse claiming a deduction more than $2,000 must attach to his or her return a statement signed by the other spouse giving consent to the allocation.
+
+The statement must list the name, address, and Social Security number of the consenting spouse, and amount of rental deduction taken by that spouse.
+
+## Nonresidents and part-year residents
+
+Nonresidents and part-year residents are allowed a deduction equal to 50% of the rent paid if their residence is:
+
+- Located in Massachusetts and
+- The taxpayer's principal residence
+
+The rental deduction cannot be more than $4,000.
+
+Nonresidents entitled to this deduction would be individuals who have no domicile, for example migrant workers, who come to Massachusetts and pay rent while they are working here.
+
+## Reporting rent on your tax return
+
+Residents and part-year residents should enter the total amount of rent on:
+
+- Massachusetts Form 1, Line 14a or
+- Massachusetts Form 1-NR/PY, Line 18a
+
+Residents and part-year residents should then divide the total amount by 2 and enter the allowable amount on:
+
+- Massachusetts Form 1, Line 14, or
+- Massachusetts Form 1-NR/PY, Line 18
+
+## Married filing separately
+
+A spouse claiming a deduction more than $2,000 must enclose a statement signed by the other spouse agreeing to allocate some or the other spouse’s entire portion of the deduction.
+
+The statement must list the name, address, and Social Security number of the consenting spouse, and the amount of rental deduction taken by that spouse.
+
+## Submitting an abatement or amended tax return
+
+If you’re filing an abatement or amended tax return, you must submit the following:
+
+- Landlord's name
+- Written consent signed by your spouse agreeing to allocate some or your spouse’s entire portion of the deduction to you if married filing separate.
+
+## Additional information
+
+- M.G.L. Chapter 62, Section 3B(a)(9) as amended by St. 1999, c. 127, ss. 70; 379
+- 830 CMR 62.3.1: Rent Deduction
+- TIR 99-19: Tax Changes in the Fiscal Year 2000 Budget, Other Than the Capital Gains and the repeal of the "Pay to Play" Provisions
+- TIR 86-5: Rental Deduction, Married Couples Filing Jointly and Separately
+- DD 86-26: Rental Deduction (Nonresidents)
+- DD 86-17: Rental Deduction (Single Filers Renting Jointly)
+- LR 85-29: Rental Deduction for Married Couples
+- LR 82-63: Legal Separation: Filing Status, Rent Deduction
+- LR 82-34: Rent Deduction, Nursing Home
+- LR 82-33: Rent Deduction, Home for The Elderly
+
+## Contact
+
+#### Online
+
+Contact the Massachusetts Department of Revenue
+Log in to MassTaxConnect
+Sign up for DOR updates
+Translation Help
+
+#### Phone
+
+Contact Center Call DOR Contact, Contact Center at (617) 887-6367
+Toll-free in Massachusetts Call DOR Contact, Toll-free in Massachusetts at (800) 392-6089
+
+9 a.m.–4 p.m., Monday through Friday
+
+## Contact
+
+### DOR Contact
+
+#### Online
+
+Contact the Massachusetts Department of Revenue
+Log in to MassTaxConnect
+Sign up for DOR updates
+Translation Help
+
+#### Phone
+
+Contact Center Call DOR Contact, Contact Center at (617) 887-6367
+Toll-free in Massachusetts Call DOR Contact, Toll-free in Massachusetts at (800) 392-6089
+
+9 a.m.–4 p.m., Monday through Friday
+
+## Help Us Improve Mass.gov with your feedback
+
+Thank you for your website feedback! We will use this information to improve this page.
+
+If you need assistance, please contact us.
+
+If you would like to continue helping us improve Mass.gov, join our user panel to test new features for the site.

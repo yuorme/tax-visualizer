@@ -1,0 +1,23 @@
+ma-low-income:
+  refundable: false
+ma-child-family:
+  child-residence-minimum-months:
+    status: available
+    value: 7
+    unit: months
+    evidence:
+      sources: [p4-ne-ma-child]
+      vintage: current statute, 2026
+      basis: derived
+      estimated: true
+      derivation: More than half a twelve-month year requires seven whole residence months in the household model.
+  birth-year-age:
+    status: available
+    value: 0
+    unit: years
+    evidence:
+      sources: [p6c-ne-r1-irs-residence]
+      vintage: current statute and instructions
+      basis: derived
+      estimated: true
+      derivation: A birth-year child is age zero at year end. Qualification flags attest to residence since birth.

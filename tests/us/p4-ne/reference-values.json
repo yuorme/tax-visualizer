@@ -1,0 +1,366 @@
+{
+  "MA": {
+    "topWageRate": {
+      "jurisdiction": "US-MA",
+      "ratePercent": 9,
+      "sources": ["p4-ne-ma-rates-2026"],
+      "estimated": true,
+      "derivation": "Published 5% wage rate plus enacted 4% surtax."
+    },
+    "publishedCases": [],
+    "operativeCases": [],
+    "scheduleSource": "p4-ne-ma-rates-2026",
+    "form1Source": "p6b-ma-form-1-table",
+    "scheduleCases": [
+      [9, 0, 0],
+      [10, 1, 0],
+      [50, 1, 0],
+      [51, 4, 0],
+      [23999, 1199, 0],
+      [24000, 1199, 0],
+      [24001, 1200, 0],
+      [1107749, 55387, 0],
+      [1107750, 55388, 0],
+      [1107751, 55388, 0],
+      [1107762, 55388, 0],
+      [1107763, 55388, 1],
+      [1108750, 55438, 40]
+    ],
+    "circuitBreaker": {
+      "source": "p4-ne-fix-ma-senior-2026",
+      "incomeLimits": [77000, 96000, 115000],
+      "maximum": 2890,
+      "assessmentLimit": 1371000
+    }
+  },
+  "NJ": {
+    "topWageRate": {
+      "jurisdiction": "US-NJ",
+      "ratePercent": 10.75,
+      "sources": ["p4-ne-nj-estimated-2026"]
+    },
+    "publishedCases": [
+      {
+        "id": "nj-child-low",
+        "jurisdiction": "US-NJ",
+        "taxableIncome": 30000,
+        "creditPerChild": 1250,
+        "sources": ["p4-ne-fix-nj-child-law-2026"],
+        "estimated": false,
+        "derivation": "Enacted 2026 table in P.L.2026,c.26: qualifying child age5 or younger, taxable income30000."
+      },
+      {
+        "id": "nj-child-first-step",
+        "jurisdiction": "US-NJ",
+        "taxableIncome": 30001,
+        "creditPerChild": 1000,
+        "sources": ["p4-ne-fix-nj-child-law-2026"],
+        "estimated": false,
+        "derivation": "Enacted 2026 table in P.L.2026,c.26: first reduced band begins at taxable income30001."
+      }
+    ],
+    "operativeCases": [
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-a",
+        "taxableIncome": 1,
+        "initialTaxCents": 1,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-a",
+        "taxableIncome": 1000,
+        "initialTaxCents": 1400,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-a",
+        "taxableIncome": 20001,
+        "initialTaxCents": 28002,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-a",
+        "taxableIncome": 21000,
+        "initialTaxCents": 29750,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-a",
+        "taxableIncome": 35001,
+        "initialTaxCents": 54254,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-a",
+        "taxableIncome": 36000,
+        "initialTaxCents": 57750,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-a",
+        "taxableIncome": 40001,
+        "initialTaxCents": 71756,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-a",
+        "taxableIncome": 41000,
+        "initialTaxCents": 77275,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-a",
+        "taxableIncome": 75001,
+        "initialTaxCents": 265131,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-a",
+        "taxableIncome": 76000,
+        "initialTaxCents": 271495,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-a",
+        "taxableIncome": 500001,
+        "initialTaxCents": 2972384,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-a",
+        "taxableIncome": 501000,
+        "initialTaxCents": 2981345,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-a",
+        "taxableIncome": 1000001,
+        "initialTaxCents": 7457386,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-a",
+        "taxableIncome": 1001000,
+        "initialTaxCents": 7468125,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-b",
+        "taxableIncome": 1,
+        "initialTaxCents": 1,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-b",
+        "taxableIncome": 1000,
+        "initialTaxCents": 1400,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-b",
+        "taxableIncome": 20001,
+        "initialTaxCents": 28002,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-b",
+        "taxableIncome": 21000,
+        "initialTaxCents": 29750,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-b",
+        "taxableIncome": 50001,
+        "initialTaxCents": 80502,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-b",
+        "taxableIncome": 51000,
+        "initialTaxCents": 82950,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-b",
+        "taxableIncome": 70001,
+        "initialTaxCents": 129554,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-b",
+        "taxableIncome": 71000,
+        "initialTaxCents": 133050,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-b",
+        "taxableIncome": 80001,
+        "initialTaxCents": 164506,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-b",
+        "taxableIncome": 81000,
+        "initialTaxCents": 170025,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-b",
+        "taxableIncome": 150001,
+        "initialTaxCents": 551256,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-b",
+        "taxableIncome": 151000,
+        "initialTaxCents": 557620,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-b",
+        "taxableIncome": 500001,
+        "initialTaxCents": 2780759,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-b",
+        "taxableIncome": 501000,
+        "initialTaxCents": 2789720,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-b",
+        "taxableIncome": 1000001,
+        "initialTaxCents": 7265761,
+        "source": "p4-ne-nj-estimated-2026"
+      },
+      {
+        "jurisdiction": "US-NJ",
+        "program": "nj-schedule-b",
+        "taxableIncome": 1001000,
+        "initialTaxCents": 7276500,
+        "source": "p4-ne-nj-estimated-2026"
+      }
+    ],
+    "scheduleSource": "p4-ne-nj-estimated-2026",
+    "scheduleA": [
+      [0, 1.4, 0],
+      [20000, 1.75, 70],
+      [35000, 3.5, 682.5],
+      [40000, 5.525, 1492.5],
+      [75000, 6.37, 2126.25],
+      [500000, 8.97, 15126.25],
+      [1000000, 10.75, 32926.25]
+    ],
+    "scheduleB": [
+      [0, 1.4, 0],
+      [20000, 1.75, 70],
+      [50000, 2.45, 420],
+      [70000, 3.5, 1154.5],
+      [80000, 5.525, 2775],
+      [150000, 6.37, 4042.5],
+      [500000, 8.97, 17042.5],
+      [1000000, 10.75, 34842.5]
+    ],
+    "childCreditBands": [[30000, 1250], [40000, 1000], [50000, 750], [60000, 500], [80000, 250]],
+    "stayNj": {
+      "source": "p4-ne-fix-nj-staynj",
+      "payment2027": [[100000, 6500], [150000, 5000], [200000, 4000]]
+    }
+  },
+  "RI": {
+    "topWageRate": {
+      "jurisdiction": "US-RI",
+      "ratePercent": 5.99,
+      "sources": ["p4-ne-ri-rates-2026"]
+    },
+    "publishedCases": [],
+    "operativeCases": [
+      {
+        "jurisdiction": "US-RI",
+        "program": "ri-uniform-schedule",
+        "taxableIncome": 1,
+        "initialTaxCents": 4,
+        "source": "p4-ne-fix-ri-es"
+      },
+      {
+        "jurisdiction": "US-RI",
+        "program": "ri-uniform-schedule",
+        "taxableIncome": 1000,
+        "initialTaxCents": 3750,
+        "source": "p4-ne-fix-ri-es"
+      },
+      {
+        "jurisdiction": "US-RI",
+        "program": "ri-uniform-schedule",
+        "taxableIncome": 82051,
+        "initialTaxCents": 307693,
+        "source": "p4-ne-fix-ri-es"
+      },
+      {
+        "jurisdiction": "US-RI",
+        "program": "ri-uniform-schedule",
+        "taxableIncome": 83050,
+        "initialTaxCents": 312438,
+        "source": "p4-ne-fix-ri-es"
+      },
+      {
+        "jurisdiction": "US-RI",
+        "program": "ri-uniform-schedule",
+        "taxableIncome": 186451,
+        "initialTaxCents": 803594,
+        "source": "p4-ne-fix-ri-es"
+      },
+      {
+        "jurisdiction": "US-RI",
+        "program": "ri-uniform-schedule",
+        "taxableIncome": 187450,
+        "initialTaxCents": 809578,
+        "source": "p4-ne-fix-ri-es"
+      }
+    ],
+    "scheduleSource": "p4-ne-ri-rates-2026",
+    "brackets": [[0, 3.75, 0], [82050, 4.75, 3076.88], [186450, 5.99, 8035.88]],
+    "tableSource": "p414-ri-tax-table-draft",
+    "draftTableCases": [
+      [25300, 950, 948.75],
+      [56850, 2133, 2131.875],
+      [83550, 3149, 3148.13],
+      [99999, 3928, 3929.4575],
+      [100000, 3930, 3929.505]
+    ],
+    "property": {
+      "source": "p4-ne-ri-housing-2026",
+      "incomeShares": [[7105, 3, 3], [10655, 4, 4], [14205, 5, 5], [17755, 6, 5], [41425, 6, 6]]
+    }
+  }
+}

@@ -1,0 +1,996 @@
+Title: Page 841 TITLE 26—INTERNAL REVENUE CODE § 170
+URL: https://www.govinfo.gov/content/pkg/USCODE-2024-title26/pdf/USCODE-2024-title26-subtitleA-chap1-subchapB-partVI-sec170.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 99f41a43106c237f68c56367e675f5718d7a07ed531b39ba45b6747812b17416
+Publication date modified: 2026-02-24
+PDF pages: 1-7 of 33
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 33 ---
+
+Page 841 TITLE 26—INTERNAL REVENUE CODE § 170
+section (a), be allowed with respect to the por-
+tion of the adjusted basis which is not the amor-
+tizable basis.
+[(h) Repealed. Pub. L. 92–178, title I, § 104(f)(2),
+Dec. 10, 1971, 85 Stat. 502]
+(i) Life tenant and remainderman
+In the case of property held by one person for
+life with remainder to another person, the de-
+duction under this section shall be computed as
+if the life tenant were the absolute owner of the
+property and shall be allowable to the life ten-
+ant.
+(j) Cross reference
+For special rule with respect to certain gain de-
+rived from the disposition of property the adjusted
+basis of which is determined with regard to this sec-
+tion, see section 1245.
+(Added Pub. L. 91–172, title VII, § 704(a), Dec. 30,
+1969, 83 Stat. 667; amended Pub. L. 92–178, title I,
+§ 104(f)(2), Dec. 10, 1971, 85 Stat. 502; Pub. L.
+93–625, § 3(a), Jan. 3, 1975, 88 Stat. 2109; Pub. L.
+94–455, title XIX, § 1906(b)(13)(A), title XXI,
+§ 2112(b), (c), Oct. 4, 1976, 90 Stat. 1834, 1906; Pub.
+L. 109–58, title XIII, § 1309(a)–(d), Aug. 8, 2005, 119
+Stat. 1007; Pub. L. 109–135, title IV, § 402(e), Dec.
+21, 2005, 119 Stat. 2611; Pub. L. 115–141, div. U,
+title IV, § 401(a)(51), Mar. 23, 2018, 132 Stat. 1186.)
+Editorial Notes
+REFERENCES IN TEXT
+The Federal Water Pollution Control Act, as amended
+(33 U.S.C. 466 et seq.), referred to in subsec. (d)(1)(B), is
+act June 30, 1948, ch. 758, as amended generally by Pub.
+L. 92–500, § 2, Oct. 18, 1972, 86 Stat. 816, which is classi-
+fied generally to chapter 26 (§ 1251 et seq.) of Title 33,
+Navigation and Navigable Waters. The subject matter
+of section 13(a) of the act, referred to in subsec. (d)(2),
+is covered by section 1362(1) of Title 33. For complete
+classification of this Act to the Code, see Short Title
+note set out under section 1251 of Title 33 and Tables.
+The Clean Air Act, referred to in subsec. (d)(1)(B), is
+act July 14, 1955, ch. 360, 69 Stat. 322, which is classified
+generally to chapter 85 (§ 7401 et seq.) of Title 42, The
+Public Health and Welfare. For complete classification
+of this Act to the Code, see Short Title note set out
+under section 7401 of Title 42 and Tables.
+Section 302(b) of the Clean Air Act, referred to in sub-
+sec. (d)(2), formerly classified to section 1857h(b) of
+Title 42, was reclassified to section 7602(b) of Title 42 on
+enactment of Pub. L. 95–95.
+PRIOR PROVISIONS
+A prior section 169, act Aug. 16, 1954, ch. 736, 68A Stat.
+55, related to amortization of grain-storage facilities,
+prior to the reorganization of part VI of subchapter B
+of chapter 1 of this title by Pub. L. 91–172.
+AMENDMENTS
+2018—Subsec. (d)(5)(B). Pub. L. 115–141 inserted ‘‘a’’
+before ‘‘facility’’.
+2005—Subsec. (d). Pub. L. 109–58, § 1309(c), inserted
+‘‘and special rules’’ after ‘‘Definitions’’ in heading.
+Subsec. (d)(3). Pub. L. 109–58, § 1309(d), substituted
+‘‘Health and Human Services’’ for ‘‘Health, Education,
+and Welfare’’.
+Subsec. (d)(4)(B). Pub. L. 109–58, § 1309(b), amended
+heading and text of subpar. (B) generally. Prior to
+amendment, text read as follows: ‘‘In the case of any
+treatment facility used in connection with any plant or
+other property not in operation before January 1, 1969,
+the preceding sentence shall be applied by substituting
+December 31, 1975, for December 31, 1968.’’
+Subsec. (d)(5). Pub. L. 109–58, § 1309(a), added par. (5).
+Subsec. (d)(5)(B). Pub. L. 109–135 inserted ‘‘in the case
+of facility placed in service in connection with a plant
+or other property placed in operation after December
+31, 1975,’’ before ‘‘this section’’.
+1976—Subsecs. (b), (c). Pub. L. 94–455, § 1906(b)(13)(A),
+struck out ‘‘or his delegate’’ after ‘‘Secretary’’.
+Subsec. (d)(1). Pub. L. 94–455, §§ 1906(b)(13)(A), 2112(b),
+substituted in provisions preceding subpar. (A) ‘‘Janu-
+ary 1, 1976,’’ for ‘‘January 1, 1969,’’ and ‘‘storing, or pre-
+venting the creation or emission of’’ for ‘‘or storing’’,
+struck out in subpar. (B) ‘‘or his delegate’’ after ‘‘Sec-
+retary’’, and added subpar. (C).
+Subsec. (d)(4). Pub. L. 94–455, § 2112(c), among other
+changes, struck out provisions relating to treatment
+facilities placed in service by taxpayer before Jan. 1,
+1976, and inserted provisions that in case of treatment
+facilities used in connection with any plan or other
+property not in operation before Jan. 1, 1969, Dec. 31,
+1975, shall be substituted for Dec. 31, 1968, as the cut-off
+date for taking into account that portion of the basis
+which is attributable to construction, reconstruction,
+or erection.
+1975—Subsec. (d)(4)(B). Pub. L. 93–625 substituted
+‘‘January 1, 1976’’ for ‘‘January 1, 1975’’.
+1971—Subsec. (h). Pub. L. 92–178 struck out provision
+that investment credit not be allowed. See section
+48(a)(8) of this title.
+Statutory Notes and Related Subsidiaries
+EFFECTIVE DATE OF 2005 AMENDMENT
+Amendment by Pub. L. 109–135 effective as if included
+in the provision of the Energy Policy Act of 2005, Pub.
+L. 109–58, to which such amendment relates, see section
+402(m)(1) of Pub. L. 109–135, set out as an Effective and
+Termination Dates of 2005 Amendments note under sec-
+tion 23 of this title.
+Pub. L. 109–58, title XIII, § 1309(e), Aug. 8, 2005, 119
+Stat. 1007, provided that: ‘‘The amendments made by
+this section [amending this section] shall apply to fa-
+cilities placed in service after April 11, 2005.’’
+EFFECTIVE DATE OF 1976 AMENDMENT
+Pub. L. 94–455, title XXI, § 2112(d)(2), Oct. 4, 1976, 90
+Stat. 1907, as amended by Pub. L. 99–514, § 2, Oct. 22,
+1986, 100 Stat. 2095, provided that: ‘‘The amendments
+made by subsection (b) [amending this section] shall
+apply to taxable years beginning after December 31,
+1975. Such amendments shall not apply in the case of
+any property with respect to which the amortization
+period under section 169 of the Internal Revenue Code
+of 1986 [formerly I.R.C. 1954] has begun before January
+1, 1976.’’
+EFFECTIVE DATE
+Pub. L. 91–172, title VII, § 704(c), Dec. 30, 1969, 83 Stat.
+670, provided that: ‘‘The amendments made by this sec-
+tion [enacting this section and amending sections 642,
+1082, 1245, and 1250 of this title] shall apply with respect
+to taxable years ending after December 31, 1968.’’
+Executive Documents
+TRANSFER OF FUNCTIONS
+Functions vested in Secretary of the Interior and
+Secretary of Health, Education, and Welfare by subsec.
+(d)(1)(B), (3) of this section transferred to Adminis-
+trator of Environmental Protection Agency by Reorg.
+Plan No. 3, of 1970, § 2(a)(9), eff. Dec. 2, 1970, 35 F.R.
+15623, 84 Stat. 2086, set out in the Appendix to Title 5,
+Government Organization and Employees.
+§ 170. Charitable, etc., contributions and gifts
+(a) Allowance of deduction
+(1) General rule
+There shall be allowed as a deduction any
+charitable contribution (as defined in sub-
+
+--- PDF page 2 of 33 ---
+
+Page 842TITLE 26—INTERNAL REVENUE CODE§ 170
+section (c)) payment of which is made within
+the taxable year. A charitable contribution
+shall be allowable as a deduction only if
+verified under regulations prescribed by the
+Secretary.
+(2) Corporations on accrual basis
+In the case of a corporation reporting its
+taxable income on the accrual basis, if—
+(A) the board of directors authorizes a
+charitable contribution during any taxable
+year, and
+(B) payment of such contribution is made
+after the close of such taxable year and on or
+before the 15th day of the fourth month fol-
+lowing the close of such taxable year,
+then the taxpayer may elect to treat such con-
+tribution as paid during such taxable year.
+The election may be made only at the time of
+the filing of the return for such taxable year,
+and shall be signified in such manner as the
+Secretary shall by regulations prescribe.
+(3) Future interests in tangible personal prop-
+erty
+For purposes of this section, payment of a
+charitable contribution which consists of a fu-
+ture interest in tangible personal property
+shall be treated as made only when all inter-
+vening interests in, and rights to the actual
+possession or enjoyment of, the property have
+expired or are held by persons other than the
+taxpayer or those standing in a relationship to
+the taxpayer described in section 267(b) or
+707(b). For purposes of the preceding sentence,
+a fixture which is intended to be severed from
+the real property shall be treated as tangible
+personal property.
+(b) Percentage limitations
+(1) Individuals
+In the case of an individual, the deduction
+provided in subsection (a) shall be limited as
+provided in the succeeding subparagraphs.
+(A) General rule
+Any charitable contribution to—
+(i) a church or a convention or associa-
+tion of churches,
+(ii) an educational organization which
+normally maintains a regular faculty and
+curriculum and normally has a regularly
+enrolled body of pupils or students in at-
+tendance at the place where its edu-
+cational activities are regularly carried
+on,
+(iii) an organization the principal pur-
+pose or functions of which are the pro-
+viding of medical or hospital care or med-
+ical education or medical research, if the
+organization is a hospital, or if the organi-
+zation is a medical research organization
+directly engaged in the continuous active
+conduct of medical research in conjunction
+with a hospital, and during the calendar
+year in which the contribution is made
+such organization is committed to spend
+such contributions for such research before
+January 1 of the fifth calendar year which
+begins after the date such contribution is
+made,
+(iv) an organization which normally re-
+ceives a substantial part of its support (ex-
+clusive of income received in the exercise
+or performance by such organization of its
+charitable, educational, or other purpose
+or function constituting the basis for its
+exemption under section 501(a)) from the
+United States or any State or political
+subdivision thereof or from direct or indi-
+rect contributions from the general public,
+and which is organized and operated exclu-
+sively to receive, hold, invest, and admin-
+ister property and to make expenditures to
+or for the benefit of a college or university
+which is an organization referred to in
+clause (ii) of this subparagraph and which
+is an agency or instrumentality of a State
+or political subdivision thereof, or which is
+owned or operated by a State or political
+subdivision thereof or by an agency or in-
+strumentality of one or more States or po-
+litical subdivisions,
+(v) a governmental unit referred to in
+subsection (c)(1),
+(vi) an organization referred to in sub-
+section (c)(2) which normally receives a
+substantial part of its support (exclusive
+of income received in the exercise or per-
+formance by such organization of its chari-
+table, educational, or other purpose or
+function constituting the basis for its ex-
+emption under section 501(a)) from a gov-
+ernmental unit referred to in subsection
+(c)(1) or from direct or indirect contribu-
+tions from the general public,
+(vii) a private foundation described in
+subparagraph (F),
+(viii) an organization described in sec-
+tion 509(a)(2) or (3),
+(ix) an agricultural research organiza-
+tion directly engaged in the continuous ac-
+tive conduct of agricultural research (as
+defined in section 1404 of the National Ag-
+ricultural Research, Extension, and Teach-
+ing Policy Act of 1977) in conjunction with
+a land-grant college or university (as de-
+fined in such section) or a non-land grant
+college of agriculture (as defined in such
+section), and during the calendar year in
+which the contribution is made such orga-
+nization is committed to spend such con-
+tribution for such research before January
+1 of the fifth calendar year which begins
+after the date such contribution is made,
+or
+(x) an organization described in section
+501(c)(19) that is a federally chartered cor-
+poration,
+shall be allowed to the extent that the ag-
+gregate of such contributions does not ex-
+ceed 50 percent of the taxpayer’s contribu-
+tion base for the taxable year.
+(B) Other contributions
+Any charitable contribution other than a
+charitable contribution to which subpara-
+graph (A) applies shall be allowed to the ex-
+tent that the aggregate of such contribu-
+tions does not exceed the lesser of—
+(i) 30 percent of the taxpayer’s contribu-
+tion base for the taxable year, or
+(ii) the excess of 50 percent of the tax-
+payer’s contribution base for the taxable
+
+--- PDF page 3 of 33 ---
+
+Page 843 TITLE 26—INTERNAL REVENUE CODE § 170
+year over the amount of charitable con-
+tributions allowable under subparagraph
+(A) (determined without regard to sub-
+paragraph (C)).
+If the aggregate of such contributions ex-
+ceeds the limitation of the preceding sen-
+tence, such excess shall be treated (in a
+manner consistent with the rules of sub-
+section (d)(1)) as a charitable contribution
+(to which subparagraph (A) does not apply)
+in each of the 5 succeeding taxable years in
+order of time.
+(C) Special limitation with respect to con-
+tributions described in subparagraph (A)
+of certain capital gain property
+(i) In the case of charitable contribu-
+tions described in subparagraph (A) of cap-
+ital gain property to which subsection
+(e)(1)(B) does not apply, the total amount
+of contributions of such property which
+may be taken into account under sub-
+section (a) for any taxable year shall not
+exceed 30 percent of the taxpayer’s con-
+tribution base for such year. For purposes
+of this subsection, contributions of capital
+gain property to which this subparagraph
+applies shall be taken into account after
+all other charitable contributions (other
+than charitable contributions to which
+subparagraph (D) applies).
+(ii) If charitable contributions described
+in subparagraph (A) of capital gain prop-
+erty to which clause (i) applies exceeds 30
+percent of the taxpayer’s contribution base
+for any taxable year, such excess shall be
+treated, in a manner consistent with the
+rules of subsection (d)(1), as a charitable
+contribution of capital gain property to
+which clause (i) applies in each of the 5
+succeeding taxable years in order of time.
+(iii) At the election of the taxpayer
+(made at such time and in such manner as
+the Secretary prescribes by regulations),
+subsection (e)(1) shall apply to all con-
+tributions of capital gain property (to
+which subsection (e)(1)(B) does not other-
+wise apply) made by the taxpayer during
+the taxable year. If such an election is
+made, clauses (i) and (ii) shall not apply to
+contributions of capital gain property
+made during the taxable year, and, in ap-
+plying subsection (d)(1) for such taxable
+year with respect to contributions of cap-
+ital gain property made in any prior con-
+tribution year for which an election was
+not made under this clause, such contribu-
+tions shall be reduced as if subsection
+(e)(1) had applied to such contributions in
+the year in which made.
+(iv) For purposes of this paragraph, the
+term ‘‘capital gain property’’ means, with
+respect to any contribution, any capital
+asset the sale of which at its fair market
+value at the time of the contribution
+would have resulted in gain which would
+have been long-term capital gain. For pur-
+poses of the preceding sentence, any prop-
+erty which is property used in the trade or
+business (as defined in section 1231(b))
+shall be treated as a capital asset.
+(D) Special limitation with respect to con-
+tributions of capital gain property to or-
+ganizations not described in subpara-
+graph (A)
+(i) In general
+In the case of charitable contributions
+(other than charitable contributions to
+which subparagraph (A) applies) of capital
+gain property, the total amount of such
+contributions of such property taken into
+account under subsection (a) for any tax-
+able year shall not exceed the lesser of—
+(I) 20 percent of the taxpayer’s con-
+tribution base for the taxable year, or
+(II) the excess of 30 percent of the tax-
+payer’s contribution base for the taxable
+year over the amount of the contribu-
+tions of capital gain property to which
+subparagraph (C) applies.
+For purposes of this subsection, contribu-
+tions of capital gain property to which this
+subparagraph applies shall be taken into
+account after all other charitable con-
+tributions.
+(ii) Carryover
+If the aggregate amount of contributions
+described in clause (i) exceeds the limita-
+tion of clause (i), such excess shall be
+treated (in a manner consistent with the
+rules of subsection (d)(1)) as a charitable
+contribution of capital gain property to
+which clause (i) applies in each of the 5
+succeeding taxable years in order of time.
+(E) Contributions of qualified conservation
+contributions
+(i) In general
+Any qualified conservation contribution
+(as defined in subsection (h)(1)) shall be al-
+lowed to the extent the aggregate of such
+contributions does not exceed the excess of
+50 percent of the taxpayer’s contribution
+base over the amount of all other chari-
+table contributions allowable under this
+paragraph.
+(ii) Carryover
+If the aggregate amount of contributions
+described in clause (i) exceeds the limita-
+tion of clause (i), such excess shall be
+treated (in a manner consistent with the
+rules of subsection (d)(1)) as a charitable
+contribution to which clause (i) applies in
+each of the 15 succeeding years in order of
+time.
+(iii) Coordination with other subpara-
+graphs
+For purposes of applying this subsection
+and subsection (d)(1), contributions de-
+scribed in clause (i) shall not be treated as
+described in subparagraph (A), (B), (C), or
+(D) and such subparagraphs shall apply
+without regard to such contributions.
+(iv) Special rule for contribution of prop-
+erty used in agriculture or livestock
+production
+(I) In general
+If the individual is a qualified farmer
+or rancher for the taxable year for which
+
+--- PDF page 4 of 33 ---
+
+Page 844TITLE 26—INTERNAL REVENUE CODE§ 170
+the contribution is made, clause (i) shall
+be applied by substituting ‘‘100 percent’’
+for ‘‘50 percent’’.
+(II) Exception
+Subclause (I) shall not apply to any
+contribution of property made after the
+date of the enactment of this subpara-
+graph which is used in agriculture or
+livestock production (or available for
+such production) unless such contribu-
+tion is subject to a restriction that such
+property remain available for such pro-
+duction. This subparagraph shall be ap-
+plied separately with respect to property
+to which subclause (I) does not apply by
+reason of the preceding sentence prior to
+its application to property to which sub-
+clause (I) does apply.
+(v) Definition
+For purposes of clause (iv), the term
+‘‘qualified farmer or rancher’’ means a tax-
+payer whose gross income from the trade
+or business of farming (within the meaning
+of section 2032A(e)(5)) is greater than 50
+percent of the taxpayer’s gross income for
+the taxable year.
+(F) Certain private foundations
+The private foundations referred to in sub-
+paragraph (A)(vii) and subsection (e)(1)(B)
+are—
+(i) a private operating foundation (as de-
+fined in section 4942(j)(3)),
+(ii) any other private foundation (as de-
+fined in section 509(a)) which, not later
+than the 15th day of the third month after
+the close of the foundation’s taxable year
+in which contributions are received, makes
+qualifying distributions (as defined in sec-
+tion 4942(g), without regard to paragraph
+(3) thereof), which are treated, after the
+application of section 4942(g)(3), as dis-
+tributions out of corpus (in accordance
+with section 4942(h)) in an amount equal to
+100 percent of such contributions, and with
+respect to which the taxpayer obtains ade-
+quate records or other sufficient evidence
+from the foundation showing that the
+foundation made such qualifying distribu-
+tions, and
+(iii) a private foundation all of the con-
+tributions to which are pooled in a com-
+mon fund and which would be described in
+section 509(a)(3) but for the right of any
+substantial contributor (hereafter in this
+clause called ‘‘donor’’) or his spouse to des-
+ignate annually the recipients, from
+among organizations described in para-
+graph (1) of section 509(a), of the income
+attributable to the donor’s contribution to
+the fund and to direct (by deed or by will)
+the payment, to an organization described
+in such paragraph (1), of the corpus in the
+common fund attributable to the donor’s
+contribution; but this clause shall apply
+only if all of the income of the common
+fund is required to be (and is) distributed
+to one or more organizations described in
+such paragraph (1) not later than the 15th
+day of the third month after the close of
+the taxable year in which the income is re-
+alized by the fund and only if all of the
+corpus attributable to any donor’s con-
+tribution to the fund is required to be (and
+is) distributed to one or more of such orga-
+nizations not later than one year after his
+death or after the death of his surviving
+spouse if she has the right to designate the
+recipients of such corpus.
+(G) Increased limitation for cash contribu-
+tions
+(i) In general
+In the case of any contribution of cash to
+an organization described in subparagraph
+(A), the total amount of such contribu-
+tions which may be taken into account
+under subsection (a) for any taxable year
+beginning after December 31, 2017, and be-
+fore January 1, 2026, shall not exceed 60
+percent of the taxpayer’s contribution base
+for such year.
+(ii) Carryover
+If the aggregate amount of contributions
+described in clause (i) exceeds the applica-
+ble limitation under clause (i) for any tax-
+able year described in such clause, such ex-
+cess shall be treated (in a manner con-
+sistent with the rules of subsection (d)(1))
+as a charitable contribution to which
+clause (i) applies in each of the 5 suc-
+ceeding years in order of time.
+(iii) Coordination with subparagraphs (A)
+and (B)
+(I) In general
+Contributions taken into account
+under this subparagraph shall not be
+taken into account under subparagraph
+(A).
+(II) Limitation reduction
+For each taxable year described in
+clause (i), and each taxable year to
+which any contribution under this sub-
+paragraph is carried over under clause
+(ii), subparagraph (A) shall be applied by
+reducing (but not below zero) the con-
+tribution limitation allowed for the tax-
+able year under such subparagraph by
+the aggregate contributions allowed
+under this subparagraph for such taxable
+year, and subparagraph (B) shall be ap-
+plied by treating any reference to sub-
+paragraph (A) as a reference to both sub-
+paragraph (A) and this subparagraph.
+(H) Contribution base defined
+For purposes of this section, the term
+‘‘contribution base’’ means adjusted gross
+income (computed without regard to any net
+operating loss carryback to the taxable year
+under section 172).
+(2) Corporations
+In the case of a corporation—
+(A) In general
+The total deductions under subsection (a)
+for any taxable year (other than for con-
+tributions to which subparagraph (B) or (C)
+applies) shall not exceed 10 percent of the
+taxpayer’s taxable income.
+
+--- PDF page 5 of 33 ---
+
+Page 845 TITLE 26—INTERNAL REVENUE CODE § 170
+1 So in original. Probably should be followed by ‘‘, and’’.
+(B) Qualified conservation contributions by
+certain corporate farmers and ranchers
+(i) In general
+Any qualified conservation contribution
+(as defined in subsection (h)(1))—
+(I) which is made by a corporation
+which, for the taxable year during which
+the contribution is made, is a qualified
+farmer or rancher (as defined in para-
+graph (1)(E)(v)) and the stock of which is
+not readily tradable on an established se-
+curities market at any time during such
+year, and
+(II) which, in the case of contributions
+made after the date of the enactment of
+this subparagraph, is a contribution of
+property which is used in agriculture or
+livestock production (or available for
+such production) and which is subject to
+a restriction that such property remain
+available for such production,
+shall be allowed to the extent the aggre-
+gate of such contributions does not exceed
+the excess of the taxpayer’s taxable in-
+come over the amount of charitable con-
+tributions allowable under subparagraph
+(A).
+(ii) Carryover
+If the aggregate amount of contributions
+described in clause (i) exceeds the limita-
+tion of clause (i), such excess shall be
+treated (in a manner consistent with the
+rules of subsection (d)(2)) as a charitable
+contribution to which clause (i) applies in
+each of the 15 succeeding taxable years in
+order of time.
+(C) Qualified conservation contributions by
+certain Native Corporations
+(i) In general
+Any qualified conservation contribution
+(as defined in subsection (h)(1)) which—
+(I) is made by a Native Corporation,
+and
+(II) is a contribution of property which
+was land conveyed under the Alaska Na-
+tive Claims Settlement Act,
+shall be allowed to the extent that the ag-
+gregate amount of such contributions does
+not exceed the excess of the taxpayer’s
+taxable income over the amount of chari-
+table contributions allowable under sub-
+paragraph (A).
+(ii) Carryover
+If the aggregate amount of contributions
+described in clause (i) exceeds the limita-
+tion of clause (i), such excess shall be
+treated (in a manner consistent with the
+rules of subsection (d)(2)) as a charitable
+contribution to which clause (i) applies in
+each of the 15 succeeding taxable years in
+order of time.
+(iii) Native Corporation
+For purposes of this subparagraph, the
+term ‘‘Native Corporation’’ has the mean-
+ing given such term by section 3(m) of the
+Alaska Native Claims Settlement Act.
+(D) Taxable income
+For purposes of this paragraph, taxable in-
+come shall be computed without regard to—
+(i) this section,
+(ii) part VIII (except section 248),
+(iii) any net operating loss carryback to
+the taxable year under section 172,
+(iv) any capital loss carryback to the
+taxable year under section 1212(a)(1) 1
+(v) section 199A(g).
+(c) Charitable contribution defined
+For purposes of this section, the term ‘‘chari-
+table contribution’’ means a contribution or gift
+to or for the use of—
+(1) A State, a possession of the United
+States, or any political subdivision of any of
+the foregoing, or the United States or the Dis-
+trict of Columbia, but only if the contribution
+or gift is made for exclusively public purposes.
+(2) A corporation, trust, or community
+chest, fund, or foundation—
+(A) created or organized in the United
+States or in any possession thereof, or under
+the law of the United States, any State, the
+District of Columbia, or any possession of
+the United States;
+(B) organized and operated exclusively for
+religious, charitable, scientific, literary, or
+educational purposes, or to foster national
+or international amateur sports competition
+(but only if no part of its activities involve
+the provision of athletic facilities or equip-
+ment), or for the prevention of cruelty to
+children or animals;
+(C) no part of the net earnings of which in-
+ures to the benefit of any private share-
+holder or individual; and
+(D) which is not disqualified for tax ex-
+emption under section 501(c)(3) by reason of
+attempting to influence legislation, and
+which does not participate in, or intervene
+in (including the publishing or distributing
+of statements), any political campaign on
+behalf of (or in opposition to) any candidate
+for public office.
+A contribution or gift by a corporation to a
+trust, chest, fund, or foundation shall be de-
+ductible by reason of this paragraph only if it
+is to be used within the United States or any
+of its possessions exclusively for purposes
+specified in subparagraph (B). Rules similar to
+the rules of section 501(j) shall apply for pur-
+poses of this paragraph.
+(3) A post or organization of war veterans, or
+an auxiliary unit or society of, or trust or
+foundation for, any such post or organiza-
+tion—
+(A) organized in the United States or any
+of its possessions, and
+(B) no part of the net earnings of which in-
+ures to the benefit of any private share-
+holder or individual.
+(4) In the case of a contribution or gift by an
+individual, a domestic fraternal society, order,
+or association, operating under the lodge sys-
+tem, but only if such contribution or gift is to
+be used exclusively for religious, charitable,
+
+--- PDF page 6 of 33 ---
+
+Page 846TITLE 26—INTERNAL REVENUE CODE§ 170
+scientific, literary, or educational purposes, or
+for the prevention of cruelty to children or
+animals.
+(5) A cemetery company owned and operated
+exclusively for the benefit of its members, or
+any corporation chartered solely for burial
+purposes as a cemetery corporation and not
+permitted by its charter to engage in any busi-
+ness not necessarily incident to that purpose,
+if such company or corporation is not operated
+for profit and no part of the net earnings of
+such company or corporation inures to the
+benefit of any private shareholder or indi-
+vidual.
+(6) An organization described in section
+501(c)(19) that is a federally chartered corpora-
+tion.
+For purposes of this section, the term ‘‘chari-
+table contribution’’ also means an amount
+treated under subsection (g) as paid for the use
+of an organization described in paragraph (2),
+(3), or (4).
+(d) Carryovers of excess contributions
+(1) Individuals
+(A) In general
+In the case of an individual, if the amount
+of charitable contributions described in sub-
+section (b)(1)(A) payment of which is made
+within a taxable year (hereinafter in this
+paragraph referred to as the ‘‘contribution
+year’’) exceeds 50 percent of the taxpayer’s
+contribution base for such year, such excess
+shall be treated as a charitable contribution
+described in subsection (b)(1)(A) paid in each
+of the 5 succeeding taxable years in order of
+time, but, with respect to any such suc-
+ceeding taxable year, only to the extent of
+the lesser of the two following amounts:
+(i) the amount by which 50 percent of the
+taxpayer’s contribution base for such suc-
+ceeding taxable year exceeds the sum of
+the charitable contributions described in
+subsection (b)(1)(A) payment of which is
+made by the taxpayer within such suc-
+ceeding taxable year (determined without
+regard to this subparagraph) and the chari-
+table contributions described in subsection
+(b)(1)(A) payment of which was made in
+taxable years before the contribution year
+which are treated under this subparagraph
+as having been paid in such succeeding
+taxable year; or
+(ii) in the case of the first succeeding
+taxable year, the amount of such excess,
+and in the case of the second, third, fourth,
+or fifth succeeding taxable year, the por-
+tion of such excess not treated under this
+subparagraph as a charitable contribution
+described in subsection (b)(1)(A) paid in
+any taxable year intervening between the
+contribution year and such succeeding tax-
+able year.
+(B) Special rule for net operating loss
+carryovers
+In applying subparagraph (A), the excess
+determined under subparagraph (A) for the
+contribution year shall be reduced to the ex-
+tent that such excess reduces taxable in-
+come (as computed for purposes of the sec-
+ond sentence of section 172(b)(2)) and in-
+creases the net operating loss deduction for
+a taxable year succeeding the contribution
+year.
+(2) Corporations
+(A) In general
+Any contribution made by a corporation in
+a taxable year (hereinafter in this paragraph
+referred to as the ‘‘contribution year’’) in ex-
+cess of the amount deductible for such year
+under subsection (b)(2)(A) shall be deductible
+for each of the 5 succeeding taxable years in
+order of time, but only to the extent of the
+lesser of the two following amounts: (i) the
+excess of the maximum amount deductible
+for such succeeding taxable year under sub-
+section (b)(2)(A) over the sum of the con-
+tributions made in such year plus the aggre-
+gate of the excess contributions which were
+made in taxable years before the contribu-
+tion year and which are deductible under
+this subparagraph for such succeeding tax-
+able year; or (ii) in the case of the first suc-
+ceeding taxable year, the amount of such ex-
+cess contribution, and in the case of the sec-
+ond, third, fourth, or fifth succeeding tax-
+able year, the portion of such excess con-
+tribution not deductible under this subpara-
+graph for any taxable year intervening be-
+tween the contribution year and such suc-
+ceeding taxable year.
+(B) Special rule for net operating loss
+carryovers
+For purposes of subparagraph (A), the ex-
+cess of—
+(i) the contributions made by a corpora-
+tion in a taxable year to which this section
+applies, over
+(ii) the amount deductible in such year
+under the limitation in subsection
+(b)(2)(A),
+shall be reduced to the extent that such ex-
+cess reduces taxable income (as computed
+for purposes of the second sentence of sec-
+tion 172(b)(2)) and increases a net operating
+loss carryover under section 172 to a suc-
+ceeding taxable year.
+(e) Certain contributions of ordinary income and
+capital gain property
+(1) General rule
+The amount of any charitable contribution
+of property otherwise taken into account
+under this section shall be reduced by the sum
+of—
+(A) the amount of gain which would not
+have been long-term capital gain (deter-
+mined without regard to section 1221(b)(3)) if
+the property contributed had been sold by
+the taxpayer at its fair market value (deter-
+mined at the time of such contribution), and
+(B) in the case of a charitable contribu-
+tion—
+(i) of tangible personal property—
+(I) if the use by the donee is unrelated
+to the purpose or function constituting
+the basis for its exemption under section
+501 (or, in the case of a governmental
+unit, to any purpose or function de-
+scribed in subsection (c)), or
+
+--- PDF page 7 of 33 ---
+
+Page 847 TITLE 26—INTERNAL REVENUE CODE § 170
+(II) which is applicable property (as de-
+fined in paragraph (7)(C), but without re-
+gard to clause (ii) thereof) which is sold,
+exchanged, or otherwise disposed of by
+the donee before the last day of the tax-
+able year in which the contribution was
+made and with respect to which the
+donee has not made a certification in ac-
+cordance with paragraph (7)(D),
+(ii) to or for the use of a private founda-
+tion (as defined in section 509(a)), other
+than a private foundation described in sub-
+section (b)(1)(F),
+(iii) of any patent, copyright (other than
+a copyright described in section 1221(a)(3)
+or 1231(b)(1)(C)), trademark, trade name,
+trade secret, know-how, software (other
+than software described in section
+197(e)(3)(A)(i)), or similar property, or ap-
+plications or registrations of such prop-
+erty, or
+(iv) of any taxidermy property which is
+contributed by the person who prepared,
+stuffed, or mounted the property or by any
+person who paid or incurred the cost of
+such preparation, stuffing, or mounting,
+the amount of gain which would have been
+long-term capital gain if the property con-
+tributed had been sold by the taxpayer at its
+fair market value (determined at the time of
+such contribution).
+For purposes of applying this paragraph (other
+than in the case of gain to which section
+617(d)(1), 1245(a), 1250(a), 1252(a), or 1254(a) ap-
+plies), property which is property used in the
+trade or business (as defined in section 1231(b))
+shall be treated as a capital asset. For pur-
+poses of applying this paragraph in the case of
+a charitable contribution of stock in an S cor-
+poration, rules similar to the rules of section
+751 shall apply in determining whether gain on
+such stock would have been long-term capital
+gain if such stock were sold by the taxpayer.
+(2) Allocation of basis
+For purposes of paragraph (1), in the case of
+a charitable contribution of less than the tax-
+payer’s entire interest in the property contrib-
+uted, the taxpayer’s adjusted basis in such
+property shall be allocated between the inter-
+est contributed and any interest not contrib-
+uted in accordance with regulations prescribed
+by the Secretary.
+(3) Special rule for certain contributions of in-
+ventory and other property
+(A) Qualified contributions
+For purposes of this paragraph, a qualified
+contribution shall mean a charitable con-
+tribution of property described in paragraph
+(1) or (2) of section 1221(a), by a corporation
+(other than a corporation which is an S cor-
+poration) to an organization which is de-
+scribed in section 501(c)(3) and is exempt
+under section 501(a) (other than a private
+foundation, as defined in section 509(a),
+which is not an operating foundation, as de-
+fined in section 4942(j)(3)), but only if—
+(i) the use of the property by the donee
+is related to the purpose or function con-
+stituting the basis for its exemption under
+section 501 and the property is to be used
+by the donee solely for the care of the ill,
+the needy, or infants;
+(ii) the property is not transferred by the
+donee in exchange for money, other prop-
+erty, or services;
+(iii) the taxpayer receives from the
+donee a written statement representing
+that its use and disposition of the property
+will be in accordance with the provisions
+of clauses (i) and (ii); and
+(iv) in the case where the property is
+subject to regulation under the Federal
+Food, Drug, and Cosmetic Act, as amend-
+ed, such property must fully satisfy the
+applicable requirements of such Act and
+regulations promulgated thereunder on
+the date of transfer and for one hundred
+and eighty days prior thereto.
+(B) Amount of reduction
+The reduction under paragraph (1)(A) for
+any qualified contribution (as defined in sub-
+paragraph (A)) shall be no greater than the
+sum of—
+(i) one-half of the amount computed
+under paragraph (1)(A) (computed without
+regard to this paragraph), and
+(ii) the amount (if any) by which the
+charitable contribution deduction under
+this section for any qualified contribution
+(computed by taking into account the
+amount determined in clause (i), but with-
+out regard to this clause) exceeds twice
+the basis of such property.
+(C) Special rule for contributions of food in-
+ventory
+(i) General rule
+In the case of a charitable contribution
+of food from any trade or business of the
+taxpayer, this paragraph shall be applied—
+(I) without regard to whether the con-
+tribution is made by a C corporation,
+and
+(II) only to food that is apparently
+wholesome food.
+(ii) Limitation
+The aggregate amount of such contribu-
+tions for any taxable year which may be
+taken into account under this section shall
+not exceed—
+(I) in the case of any taxpayer other
+than a C corporation, 15 percent of the
+taxpayer’s aggregate net income for such
+taxable year from all trades or busi-
+nesses from which such contributions
+were made for such year, computed with-
+out regard to this section, and
+(II) in the case of a C corporation, 15
+percent of taxable income (as defined in
+subsection (b)(2)(D)).
+(iii) Rules related to limitation
+(I) Carryover
+If such aggregate amount exceeds the
+limitation imposed under clause (ii),
+such excess shall be treated (in a manner
+consistent with the rules of subsection
+(d)) as a charitable contribution de-

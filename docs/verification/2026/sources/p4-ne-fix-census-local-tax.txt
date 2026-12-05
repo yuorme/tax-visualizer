@@ -1,0 +1,13 @@
+Title: Census2024 state/local individual income tax totals, MA and NJ
+URL: https://www2.census.gov/programs-surveys/gov-finances/tables/2024/2024_Individual_Unit_Files.zip
+Fetched: 2026-12-02
+SHA-256 of the original: 0967c4d30466593796acb26f2b30c1afb37b5b9a5de43766dc65e4ccc95bd89a
+Selection: 24statetypepu.txt; FIPS25 and34; itemT40 Individual Income Taxes.
+Record layout from archive technical documentation: positions1-2 state FIPS;3 level (1 state/local total,2 state total,3 local total);5-7 item;9-20 thousands of dollars. A missing local row is reconciled as state/local total minus state total, not an assumed missing value zero.
+================================================================================
+251 T40     22134838        0.00 24
+252 T40     22134838        0.00 24
+341 T40     18880484        0.00 24
+342 T40     18880484        0.00 24
+
+Derived local totals: MA22134838-22134838=0; NJ18880484-18880484=0 (thousands of dollars). Historical survey totals do not prove an enacted2026 zero; carry-forward estimated.

@@ -1,0 +1,283 @@
+{
+  "MS": {
+    "ny-owner": {
+      "elections": { "federal": "itemized-income-tax", "state": "itemized" },
+      "payment": 2556,
+      "federalTaxable": 77348.77967586744,
+      "stateTaxable": [73905],
+      "score": 14280,
+      "netYearlyTax": 25577.729737049627,
+      "lines": {
+        "sales": 1412,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 2095.2203241325624,
+        "federal-gasoline": 62.581153733736045,
+        "state-gasoline": 77.92825918332855,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "ms-employee-payroll-zero": 0,
+        "federal-income": 11724,
+        "state-income": 2556
+      }
+    },
+    "tx-renting-family": {
+      "elections": { "federal": "standard", "state": "standard" },
+      "payment": 2276,
+      "federalTaxable": 62800,
+      "stateTaxable": [55000, 21900],
+      "score": 7119,
+      "netYearlyTax": 15616.2,
+      "lines": {
+        "sales": 847.2,
+        "county-income": 0,
+        "city-income": 0,
+        "property": 0,
+        "federal-gasoline": 0,
+        "state-gasoline": 0,
+        "federal-social-security": 6200,
+        "federal-medicare": 1450,
+        "federal-additional-medicare": 0,
+        "ms-employee-payroll-zero": 0,
+        "federal-income": 4843,
+        "state-income": 2276
+      }
+    }
+  },
+  "probes": [
+    {
+      "name": "single at the top of the zero band",
+      "wages": [18300],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2300,
+          "exemptions": 6000,
+          "taxableIncome": 10000,
+          "schedule": 0
+        }
+      ],
+      "state": 0
+    },
+    {
+      "name": "single $12 into the 4% band rounds down",
+      "wages": [18312],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2300,
+          "exemptions": 6000,
+          "taxableIncome": 10012,
+          "schedule": 0
+        }
+      ],
+      "state": 0
+    },
+    {
+      "name": "single $13 into the 4% band rounds up",
+      "wages": [18313],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2300,
+          "exemptions": 6000,
+          "taxableIncome": 10013,
+          "schedule": 1
+        }
+      ],
+      "state": 1
+    },
+    {
+      "name": "single below the $8,300 filing threshold",
+      "wages": [8000],
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2300,
+          "exemptions": 6000,
+          "taxableIncome": 0,
+          "schedule": 0
+        }
+      ],
+      "state": 0
+    },
+    {
+      "name": "joint return with one earner",
+      "status": "married-filing-jointly",
+      "wages": [60000, 0],
+      "bases": [
+        {
+          "filingStatus": "married-filing-jointly",
+          "election": "standard",
+          "deduction": 4600,
+          "exemptions": 12000,
+          "taxableIncome": 43400,
+          "schedule": 1336
+        }
+      ],
+      "state": 1336
+    },
+    {
+      "name": "joint return with a child and a 20-year-old dependent",
+      "status": "married-filing-jointly",
+      "wages": [60000, 0],
+      "children": [8, 20],
+      "bases": [
+        {
+          "filingStatus": "married-filing-jointly",
+          "election": "standard",
+          "deduction": 4600,
+          "exemptions": 15000,
+          "taxableIncome": 40400,
+          "schedule": 1216
+        }
+      ],
+      "state": 1216
+    },
+    {
+      "name": "combined return with equal earners",
+      "status": "married-filing-jointly",
+      "wages": [30000, 30000],
+      "combined": { "deduction": 4600, "exemptions": 12000, "taxableIncome": 43400, "jointTax": 1336 },
+      "state": 936
+    },
+    {
+      "name": "combined return with a $5,000 second earner",
+      "status": "married-filing-jointly",
+      "wages": [50000, 5000],
+      "combined": { "deduction": 4600, "exemptions": 12000, "taxableIncome": 38400, "jointTax": 1136 },
+      "state": 936
+    },
+    {
+      "name": "combined return with a $10,000 second earner and a child",
+      "status": "married-filing-jointly",
+      "wages": [40000, 10000],
+      "children": [8],
+      "combined": { "deduction": 4600, "exemptions": 13500, "taxableIncome": 31900, "jointTax": 876 },
+      "state": 476
+    },
+    {
+      "name": "head of family with a full-year resident sibling",
+      "status": "head-of-household",
+      "wages": [40000],
+      "children": [10],
+      "relationship": "sibling",
+      "bases": [
+        {
+          "filingStatus": "head-of-household",
+          "election": "standard",
+          "deduction": 3400,
+          "exemptions": 9500,
+          "taxableIncome": 27100,
+          "schedule": 684
+        }
+      ],
+      "state": 684
+    },
+    {
+      "name": "federal head of household whose sibling lived in the home seven months files single",
+      "status": "head-of-household",
+      "wages": [40000],
+      "children": [10],
+      "relationship": "sibling",
+      "monthsInHome": 7,
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2300,
+          "exemptions": 7500,
+          "taxableIncome": 30200,
+          "schedule": 808
+        }
+      ],
+      "state": 808
+    },
+    {
+      "name": "medical above 7.5% of AGI that does not beat the standard deduction",
+      "wages": [60000],
+      "medical": 6812,
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "standard",
+          "deduction": 2300,
+          "exemptions": 6000,
+          "taxableIncome": 51700,
+          "schedule": 1668
+        }
+      ],
+      "state": 1668
+    },
+    {
+      "name": "medical above 7.5% of AGI that lowers the tax",
+      "wages": [60000],
+      "medical": 6813,
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "itemized",
+          "deduction": 2313,
+          "exemptions": 6000,
+          "taxableIncome": 51687,
+          "schedule": 1667
+        }
+      ],
+      "state": 1667
+    },
+    {
+      "name": "owner at the $505,000 start of the property-tax phase-down",
+      "wages": [505000],
+      "owner": { "annualMortgageInterest": 30000, "homeValue": 1500000, "annualPropertyBill": 15000 },
+      "federalTaxable": 442240,
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "itemized",
+          "deduction": 45000,
+          "exemptions": 6000,
+          "taxableIncome": 454000,
+          "schedule": 17760
+        }
+      ],
+      "state": 17760
+    },
+    {
+      "name": "owner whose property tax is limited to $11,900",
+      "wages": [600000],
+      "owner": { "annualMortgageInterest": 30000, "homeValue": 1500000, "annualPropertyBill": 15000 },
+      "federalTaxable": 558100,
+      "bases": [
+        {
+          "filingStatus": "single",
+          "election": "itemized",
+          "deduction": 41900,
+          "exemptions": 6000,
+          "taxableIncome": 552100,
+          "schedule": 21684
+        }
+      ],
+      "state": 21684
+    }
+  ],
+  "gaps": [
+    {
+      "name": "federal head of household with the taxpayer's own child",
+      "status": "head-of-household",
+      "wages": [40000],
+      "children": [8],
+      "path": "filingUnit.mississippiMaritalStatus"
+    },
+    {
+      "name": "federal single filer with a full-year resident child",
+      "wages": [40000],
+      "children": [8],
+      "path": "filingUnit.headOfFamilyMaintenance"
+    }
+  ]
+}
