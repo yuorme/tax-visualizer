@@ -44,5 +44,51 @@
       "federal-additional-medicare": 0,
       "pa-employee-unemployment": 72.8
     }
+  },
+  "mixed-eit-lst-owner": {
+    "elections": { "federal": "itemized-income-tax", "state": "no-deduction" },
+    "payment": 4140,
+    "allowedSalt": 9140,
+    "federalTaxable": 55050,
+    "stateTaxable": [100000],
+    "score": 10951,
+    "netYearlyTax": 23671,
+    "lines": {
+      "county-income": 0,
+      "city-income": 1052,
+      "federal-income": 6829,
+      "state-income": 3070,
+      "sales": 0,
+      "property": 5000,
+      "federal-gasoline": 0,
+      "state-gasoline": 0,
+      "federal-social-security": 6200,
+      "federal-medicare": 1450,
+      "federal-additional-medicare": 0,
+      "pa-employee-unemployment": 70
+    }
+  },
+  "bristol-fee-only-owner": {
+    "elections": { "federal": "itemized-income-tax", "state": "no-deduction" },
+    "payment": 3140,
+    "allowedSalt": 8140,
+    "federalTaxable": 55050,
+    "stateTaxable": [100000],
+    "score": 9951,
+    "netYearlyTax": 22671,
+    "lines": {
+      "county-income": 0,
+      "city-income": 52,
+      "federal-income": 6829,
+      "state-income": 3070,
+      "sales": 0,
+      "property": 5000,
+      "federal-gasoline": 0,
+      "state-gasoline": 0,
+      "federal-social-security": 6200,
+      "federal-medicare": 1450,
+      "federal-additional-medicare": 0,
+      "pa-employee-unemployment": 70
+    }
   }
 }

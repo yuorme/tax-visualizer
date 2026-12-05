@@ -132,6 +132,21 @@ $6,807. Applying the Basic EIT share to the override would reduce line 5a to $4,
 owner to the $6,818 row. [Abbott register](../sources/p4-pa-register-2026-1.txt#L9) ·
 [Schedule A](https://www.irs.gov/instructions/i1040sca)
 
+The two override goldens use $100,000 in wages and AGI, $5,000 in property tax, $3,070 in PA income tax,
+$70 in employee UC and $7,650 in FICA. They enter zero taxable spending and miles. The city bills below each
+include a $52 LST. Federal taxable income is $55,050 in each case. The federal table uses the $55,075
+midpoint, yielding $1,240 + $4,560 + $1,028.50 = $6,828.50, rounded to $6,829.
+
+| Owner's city override | City bill | Schedule A 5a | Total SALT | Interest | Yearly tax |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1.052% total, 1% EIT | $1,052 | $3,070 + $70 + $1,000 = $4,140 | $9,140 | $35,810 | $23,671 |
+| Bristol Borough, 0.052% total, 0% EIT | $52 | $3,070 + $70 = $3,140 | $8,140 | $36,810 | $22,671 |
+
+Deducting the $52 fee would move either return to $54,998 taxable and $6,807 of federal tax. Retyping
+Bristol's total passes through zero. The editor preserves the explicit zero EIT at that intermediate value,
+so the $52 remains a fee and the federal tax stays at $6,829.
+[Bristol register](../sources/p4-pa-register-2026-1.txt#L235)
+
 The override tests cover a total of $2,272.50 with $2,020 of EIT, a fee-only total with zero EIT,
 clearing a city override while retaining a county override, and moving home. The incomplete fixture
 retains the earlier known subtotals and unranked status.

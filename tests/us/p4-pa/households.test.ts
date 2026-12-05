@@ -4,7 +4,7 @@ import { changeHome, parseScenario, type UsScenario } from "../../../src/us/cont
 import type { JurisdictionData } from "../../../src/us/data/schema.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import incompleteGolden from "../p414-northeast/golden-batch4.json" with { type: "json" };
-import { moved, near, year } from "../p414-south-central/production.ts";
+import { household, moved, near, year } from "../p414-south-central/production.ts";
 import golden from "./golden-2026.json" with { type: "json" };
 
 const home = "US-PA";
@@ -27,9 +27,9 @@ function line(bar: ReturnType<typeof result>, id: string) {
 }
 
 type Household = keyof typeof golden;
-function verifyRanked(id: Household, fixture = paOnly) {
+function verifyRanked(id: Household, scenario: UsScenario, fixture = paOnly) {
   const expected = golden[id];
-  const bar = result(moved(id, home), fixture);
+  const bar = result(scenario, fixture);
   assert.equal(bar.tax.eligibleForRanking, true);
   assert.equal(bar.tax.status, "complete");
   assert.deepEqual(bar.selectedElections, { status: "complete", value: expected.elections });
@@ -51,7 +51,7 @@ function verifyRanked(id: Household, fixture = paOnly) {
 
 for (const id of ["ny-owner", "tx-renting-family"] as const) {
   test(`PA ranks the moved ${id} and excludes LST from the Schedule A payment`, () => {
-    verifyRanked(id);
+    verifyRanked(id, moved(id, home));
   });
 
   test(`PA still reports the missing-data path for ${id} in an explicitly incomplete fixture`, () => {
@@ -65,6 +65,27 @@ for (const id of ["ny-owner", "tx-renting-family"] as const) {
     for (const id of incompleteGolden.PA.missingLines) assert.equal(line(bar, id)?.status, "missing", id);
     for (const [id, amount] of Object.entries(expected.lines)) near(line(bar, id)?.amount, amount, id);
     near(bar.tax.knownTaxSubtotal, expected.knownTaxSubtotal, "known incomplete subtotal");
+  });
+}
+
+for (const [id, cityRate, eitRate, interest] of [
+  ["mixed-eit-lst-owner", 1.052, 1, 35810],
+  ["bristol-fee-only-owner", 0.052, 0, 36810],
+] as const) {
+  test(`PA ranks the ${id} using its entered EIT split on Schedule A`, () => {
+    verifyRanked(
+      id,
+      household(home, {
+        wages: [100000],
+        tenure: "owner",
+        entries: { annualMortgageInterest: interest },
+        overrides: {
+          annualPropertyBill: 5000,
+          cityEffectivePercentOfGross: cityRate,
+          paCityIncomeTaxPercentOfGross: eitRate,
+        },
+      }),
+    );
   });
 }
 
@@ -144,5 +165,5 @@ test("classifying the PA worker fee as an income levy fails the Schedule A golde
   const lst = local.population?.areas[0].levies.find(levy => levy.statutoryBase.kind === "per-worker");
   assert.ok(lst);
   lst.statutoryBase.kind = "local-taxable-income";
-  assert.throws(() => verifyRanked("ny-owner", changed), /Schedule A income tax payment/);
+  assert.throws(() => verifyRanked("ny-owner", moved("ny-owner", home), changed), /Schedule A income tax payment/);
 });

@@ -137,8 +137,14 @@ export function fieldsFor(
           delete s.homeOverrides[key];
           if (key === "annualPropertyBill") delete s.homeOverrides.propertyReliefAlreadyIncluded;
         }
-        if (key === "cityEffectivePercentOfGross" && !n && s.homeOverrides)
+        // Retyping a city rate can pass through zero. An explicit zero EIT remains valid.
+        if (
+          key === "cityEffectivePercentOfGross" &&
+          s.homeOverrides &&
+          (n === undefined || (n === 0 && s.homeOverrides.paCityIncomeTaxPercentOfGross !== 0))
+        ) {
           delete s.homeOverrides.paCityIncomeTaxPercentOfGross;
+        }
       },
       hint,
     );

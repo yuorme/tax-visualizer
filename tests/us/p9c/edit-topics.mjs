@@ -213,6 +213,31 @@ async function exercise(page) {
   assert.equal(draft().homeOverrides, undefined);
   assert.equal(await origin("cityEffectivePercentOfGross"), "Default");
 
+  const bristolOwner = {
+    ...owner,
+    home: "US-PA",
+    household: { ...owner.household, annualTaxableSpending: 0, annualMortgageInterest: 36810 },
+    homeOverrides: {
+      home: "US-PA",
+      year: 2026,
+      annualPropertyBill: 5000,
+      cityEffectivePercentOfGross: 0.052,
+      paCityIncomeTaxPercentOfGross: 0,
+    },
+  };
+  await open(link(bristolOwner));
+  await level("Advanced");
+  assert.equal(await total(), "$22,671");
+  const bristolCityRate = field("cityEffectivePercentOfGross");
+  await bristolCityRate.press("ControlOrMeta+a");
+  await bristolCityRate.pressSequentially("0.052");
+  await settled();
+  assert.equal(await total(), "$22,671");
+  assert.match(await page.locator('#us-estimate [data-line="city-income"]').textContent(), /^\$52 at /);
+  const bristolOverrides = draft().homeOverrides;
+  assert.equal(bristolOverrides.cityEffectivePercentOfGross, 0.052);
+  assert.equal(bristolOverrides.paCityIncomeTaxPercentOfGross, 0);
+
   await open(link(family));
   await away("US-CA");
   await level("Advanced");
