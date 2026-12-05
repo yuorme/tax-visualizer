@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { basename } from "node:path";
-import { claudeLimits } from "./limits.mjs";
-import { claudeWindowKeys, startClaudeRefresh } from "./refresh-limits.mjs";
+import { claudeRefreshState } from "./limits.mjs";
+import { recordClaudeAgents, startClaudeRefresh } from "./refresh-limits.mjs";
 
 // Read literal shell words only. Quoted operators stay in the word that contains them.
 function shellCommands(input) {
@@ -121,6 +121,11 @@ const flagOptions = new Set(
 
 let event;
 try {
+  recordClaudeAgents(process.argv.slice(2));
+} catch {
+  // Keep using the last recorded count if the update is invalid or unwritable.
+}
+try {
   event = JSON.parse(readFileSync(0, "utf8"));
 } catch {
   // Leave the normal permission flow in place for unreadable input.
@@ -128,10 +133,10 @@ try {
 
 const agent = event?.tool_name === "Agent";
 if (agent || (event?.tool_name === "Bash" && matchesCodexExec(event.tool_input?.command))) {
-  const limits = claudeLimits();
+  const { claude: limits, intervalMs, dueInMs } = claudeRefreshState();
   // The hook has a five-second deadline. Refresh for subsequent calls while
   // this decision uses the latest cached reading.
-  const refreshReason = claudeWindowKeys.some(key => !limits[key]) ? startClaudeRefresh() : null;
+  const refreshReason = dueInMs === 0 ? startClaudeRefresh(intervalMs) : null;
   const window = limits.five_hour;
   const hookSpecificOutput = { hookEventName: "PreToolUse" };
   if (!window) {

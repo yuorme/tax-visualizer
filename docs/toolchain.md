@@ -24,12 +24,19 @@
 - **zod 4 rejects `Infinity` in `z.number()`.** Bracket limits use `.inf` in YAML, so the schema allows
   `z.literal(Infinity)` explicitly.
 - Python is fine for verification and analysis tooling; the engine stays TypeScript.
-- **`npm run limits` refreshes unknown Claude usage windows** with a headless Haiku probe. Add `-- --refresh`
-  to force a probe when both windows are fresh. The probe needs an authenticated `claude` on PATH, times out
-  after 60 seconds, and costs about $0.004. CI and test runs skip the live probe.
-- **The usage guard starts the same probe in the background** when a window is unknown, at most once every
-  five minutes. The current guard decision uses the cached five-hour window. The next guard call can use the
-  probe result once it has been saved.
+- **`npm run limits` refreshes Claude usage with a headless Haiku probe.** When orchestrating alone, it
+  refreshes unknown readings or readings older than ten minutes. With Claude subagents active, it refreshes
+  every five minutes below 50% five-hour usage, every three minutes from 50% to below 80%, and every two minutes
+  at 80% or above or when five-hour usage is unknown. Add `-- --refresh` to force a probe. The probe needs
+  an authenticated `claude` on PATH, times out after 60 seconds, and costs about $0.004. CI and tests skip live probes.
+- **Set the active count with `npm run limits -- --claude-agents 2`.** Set it to `0` when the agents finish.
+  `CLAUDE_AGENTS_ACTIVE=2` also works with the command and the usage guard. The flag takes precedence over the
+  environment value on the same invocation. Either input records a new count in `~/.claude/rate-limits-agents.json`.
+  Commands use the latest recorded count, and it expires after 60 minutes.
+- **Run `npm run limits:watch &` to watch in the background.** It picks up recorded count changes, prints
+  one line per refresh with the time, both windows, and the next interval, and exits on SIGINT or SIGTERM.
+  The usage guard starts due probes in the background and shares the watcher's cooldown, with a two-minute
+  minimum between attempts. The guard uses the cached five-hour window for its current decision.
 - **The probe and interactive status line share `~/.claude/rate-limits.json`.** A reading needs a future reset
   and a source timestamp at most ten minutes old, along with fresh file timestamps. To keep the status line
   writing that format, replace the quoted filter in the rate-limits `jq` command in `~/.claude/statusline.sh`

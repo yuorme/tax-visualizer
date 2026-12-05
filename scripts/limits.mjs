@@ -2,11 +2,22 @@ import fs from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
-import { canProbeClaude, claudeLimitsPath, claudeWindowKeys, refreshClaudeLimits } from "./refresh-limits.mjs";
+import { setTimeout as sleep } from "node:timers/promises";
+import {
+  activeClaudeAgents,
+  canProbeClaude,
+  claudeLimitsPath,
+  claudeProbeInterval,
+  claudeWindowKeys,
+  maxClaudeAgeMs,
+  minuteMs,
+  recordClaudeAgents,
+  refreshClaudeLimits,
+  refreshReservedClaudeLimits,
+  reserveClaudeRefresh,
+} from "./refresh-limits.mjs";
 
 const home = process.env.TAX_LIMITS_HOME ?? homedir();
-const minuteMs = 60_000;
-const maxClaudeAgeMs = 10 * minuteMs;
 
 function readJson(path) {
   try {
@@ -29,7 +40,7 @@ function timestampAge(timestamp, now) {
   return age >= 0 ? age : null;
 }
 
-export function claudeLimits() {
+function readClaudeLimits() {
   const data = readJson(claudeLimitsPath);
   const now = Date.now();
   const updatedAge = timestampAge(data?.updated, now);
@@ -48,6 +59,7 @@ export function claudeLimits() {
     updated_age_minutes: updatedAge === null ? null : Math.floor(updatedAge / minuteMs),
     unknown_reasons: {},
   };
+  let oldestAgeMs = Math.max(updatedAge, sourceAge);
   for (const key of claudeWindowKeys) {
     const window = data?.[key];
     const age = timestampAge(window?.source_at, now);
@@ -61,9 +73,25 @@ export function claudeLimits() {
       else if (usage.resets_at * 1000 <= now) reason = `${key} reading is stale after reset`;
     }
     if (reason) result.unknown_reasons[key] = reason;
-    else result[key] = usage;
+    else {
+      result[key] = usage;
+      oldestAgeMs = Math.max(oldestAgeMs, age);
+    }
   }
-  return result;
+  return { claude: result, oldestAgeMs, now };
+}
+
+export function claudeLimits() {
+  return readClaudeLimits().claude;
+}
+
+export function claudeRefreshState() {
+  const { claude, oldestAgeMs, now } = readClaudeLimits();
+  const count = activeClaudeAgents(now);
+  const intervalMs = claudeProbeInterval(count, claude.five_hour?.used_percentage);
+  const remainingMs = intervalMs - oldestAgeMs + (count ? 0 : 1);
+  const resetsInMs = Math.min(...claudeWindowKeys.map(key => (claude[key]?.resets_at ?? 0) * 1000 - now));
+  return { claude, intervalMs, dueInMs: Math.max(0, Math.min(remainingMs, resetsInMs)) };
 }
 
 async function codexWeekly() {
@@ -135,9 +163,10 @@ export async function printLimits(json = false, claude = claudeLimits()) {
   );
 }
 
-if (import.meta.main) {
-  let claude = claudeLimits();
-  if (canProbeClaude() && (process.argv.includes("--refresh") || claudeWindowKeys.some(key => !claude[key]))) {
+async function showLimits(args) {
+  const state = claudeRefreshState();
+  let { claude } = state;
+  if (canProbeClaude() && (args.includes("--refresh") || state.dueInMs === 0)) {
     const reason = await refreshClaudeLimits();
     claude = claudeLimits();
     if (reason) {
@@ -148,5 +177,55 @@ if (import.meta.main) {
       }
     }
   }
-  await printLimits(process.argv.includes("--json"), claude);
+  await printLimits(args.includes("--json"), claude);
+}
+
+async function watchLimits() {
+  if (!canProbeClaude()) return;
+  const stop = new AbortController();
+  const abort = () => stop.abort();
+  process.on("SIGINT", abort);
+  process.on("SIGTERM", abort);
+  const { signal } = stop;
+  try {
+    while (!signal.aborted) {
+      const { intervalMs, dueInMs } = claudeRefreshState();
+      if (dueInMs === 0) {
+        const reservation = reserveClaudeRefresh(intervalMs);
+        if (reservation.claim) {
+          const reason = await refreshReservedClaudeLimits(reservation, signal);
+          if (signal.aborted) break;
+          const next = claudeRefreshState();
+          const percentage = window => (window ? `${window.used_percentage}%` : "unknown");
+          const status = `five-hour ${percentage(next.claude.five_hour)} | seven-day ${percentage(next.claude.seven_day)}`;
+          const error = reason ? ` (${reason})` : "";
+          console.log(
+            `${new Date(Date.now()).toISOString()} | ${status}${error} | next ${next.intervalMs / minuteMs} min`,
+          );
+          continue;
+        }
+      }
+      // Recheck the shared state so a new agent count can shorten a pending wait.
+      await sleep(Math.min(dueInMs || 5_000, 5_000), undefined, { signal });
+    }
+  } catch (error) {
+    if (!signal.aborted || error.name !== "AbortError") throw error;
+  } finally {
+    process.off("SIGINT", abort);
+    process.off("SIGTERM", abort);
+  }
+}
+
+if (import.meta.main) {
+  const args = process.argv.slice(2);
+  try {
+    recordClaudeAgents(args);
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+  if (!process.exitCode) {
+    if (args.includes("--watch")) await watchLimits();
+    else await showLimits(args);
+  }
 }
