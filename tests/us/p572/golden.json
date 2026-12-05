@@ -1,0 +1,18 @@
+{
+  "oregon": [
+    { "selfSupport": true, "kids": 0, "state": -371, "yearly": -3109.28 },
+    { "selfSupport": false, "kids": 1050, "state": -1421, "yearly": -4159.28 }
+  ],
+  "kentucky": [
+    { "selfSupport": true, "familyCredit": 175, "state": 407, "yearly": 2659.13 },
+    { "selfSupport": false, "familyCredit": 582, "state": 0, "yearly": 2252.13 }
+  ],
+  "newYork": [
+    { "selfSupport": true, "empire": 0, "state": 3931, "yearly": 21478.66 },
+    { "selfSupport": false, "empire": 500, "state": 3431, "yearly": 20978.66 }
+  ],
+  "illinois": [
+    { "selfSupport": true, "eitc": 885, "childCredit": 0, "net": -835 },
+    { "selfSupport": false, "eitc": 885, "childCredit": 354, "net": -1189 }
+  ]
+}

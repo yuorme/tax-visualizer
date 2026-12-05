@@ -68,10 +68,12 @@ try {
       }
       assert.deepEqual(draft().filingUnit, family.filingUnit);
       assert.deepEqual(draft().household, family.household);
-      await page.fill("#us-wages-1", "64999.50");
+      await page.fill("#us-wages-1", "64,99");
+      assert.match(await page.textContent("#us-form-error"), /annual wages for earner 1/);
+      await page.fill("#us-wages-1", "64,999.50");
       await page.locator("#us-wages-1").blur();
       await total("$13,674");
-      assert.equal(await page.inputValue("#us-wages-1"), "65000");
+      assert.equal(await page.inputValue("#us-wages-1"), "65,000");
       await page.fill("#us-wages-2", "40999.5");
       await total("$13,870");
       assert.equal(draft().filingUnit.adults[1].grossAnnualWages, 41000);
@@ -90,6 +92,9 @@ try {
       await page.fill("#us-count", "1");
       assert.match(await page.textContent("#us-form-error"), /age for dependent 1/);
       await page.fill("#us-dependent-age-1", "8");
+      await page.getByRole("button", { name: "About dependent credit eligibility" }).focus();
+      assert.match(await page.textContent("#tip"), /new dependents start with these boxes unchecked/);
+      await page.keyboard.press("Escape");
       await page.check("#us-childTaxCreditQualifyingChild-1");
       await total("$13,870");
       await page.fill("#us-count", "7");
@@ -193,7 +198,7 @@ try {
       await settle(page);
       assert.equal(await page.inputValue("#income"), "75,000");
       await page.click("#switch-country");
-      assert.equal(await page.inputValue("#us-wages-1"), "100000");
+      assert.equal(await page.inputValue("#us-wages-1"), "100,000");
       assert.equal(await page.inputValue("#us-home"), missing ?? "US-TX");
       assert.ok(arrivals.some(url => url.startsWith("blob:")));
       assert.deepEqual(errors, []);
