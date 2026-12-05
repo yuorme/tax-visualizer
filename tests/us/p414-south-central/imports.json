@@ -14,8 +14,8 @@
     {
       "path": "data/us/2026/south-central/OK.yaml",
       "sha256": "0d1ee975138459f9f3d55752d60d7e1d6195faa227dc552050d7755678d04473",
-      "productionSha256": "1d6aa61b29daa6db68a170dc7513ad10a2b8b8ed6989d73265da438ce42fbe6b",
-      "change": "PR #571 review: final Form 511 worksheet rows from $95,000 and the matching evidence text"
+      "productionSha256": "a33b19b1b62785913c8462b22a48044781bd7f69d77dc5c1561fdcdea3524d39",
+      "change": "PR #571 review: final Form 511 worksheet rows from $95,000 and the matching evidence text; #591 selects Form 511-EIC for EITC and sales relief"
     },
     {
       "path": "data/us/2026/south-central/TN.yaml",
