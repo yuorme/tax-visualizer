@@ -1,0 +1,14 @@
+# Arkansas credit parameters the engine reads, collected after AR.yaml was hash-pinned.
+ar-additional-credit:
+  # AR1000F additional tax credit worksheet: Filing Status 2 doubles the table credit on joint line 28.
+  joint-multiplier:
+    status: available
+    value: 2
+    unit: multiplier
+    evidence:
+      sources: [p4-sc-ar-return]
+      vintage: 2025; 2026
+      basis: derived
+      estimated: true
+      derivation: Carry the 2025 AR1000F worksheet's joint doubling into 2026 with the collector's carried $60
+        credit table; no 2026 annual instructions were published at collection.

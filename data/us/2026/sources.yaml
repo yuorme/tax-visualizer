@@ -3460,6 +3460,104 @@ p4-sc-al-sgo-law:
   vintage: "2023"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-sc-ar-act2:
+  label: "Act 2: 2026 enacted 3.7% schedules and bracket adjustment"
+  publisher: Arkansas General Assembly
+  url: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2026S1%2FPublic%2FACT2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-care-form:
+  label: AR2441 credit calculation
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR2441_Child_andDependentCareExpenses.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-care-instructions:
+  label: AR2441 care expense instructions
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR2441_Instructions.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-credit-instructions:
+  label: AR1000TC instructions and narrow credits
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000TC_Instructions.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-estimated:
+  label: 2026 estimated-tax worksheet revised May 6
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2026_Final_AR1000ES_2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-gas-october:
+  label: October 2026 motor-fuel rate notice
+  publisher: Arkansas Department of Finance and Administration
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2026MotorFuelsTaxRateAnnouncement.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-homestead:
+  label: "Act 174: homestead credit for 2026 assessments"
+  publisher: Arkansas General Assembly
+  url: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2026F%2FPublic%2FACT174.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-local-prohibition:
+  label: "Act 96: local income tax prohibition"
+  publisher: Arkansas General Assembly
+  url: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2023R%2FPublic%2FACT96.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-low-withholding:
+  label: 2026 low-income withholding tables
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/withholdTaxTablesLowIncome_2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-return:
+  label: "2025 annual return: itemization, personal and low-income credits"
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-sales:
+  label: General sales tax
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/sales-use-tax/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-withholding:
+  label: 2026 formula and published Gary example
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/Withholding-Tax-Formula.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-handbook:
+  label: 2026 Arkansas Legislative Tax Handbook, individual income tax rates and history
+  publisher: Arkansas Bureau of Legislative Research
+  url: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FAssembly%2F2027%2FSummary+Budget+Manuals%2F2026+Tax+Handbook.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-rates:
+  label: Arkansas personal income tax rates for 2026
+  publisher: Arkansas Economic Development Commission
+  url: https://www.arkansasedc.com/why-arkansas/business-climate/tax-structure/personal-income-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
 p581-al-obbba:
   label: OBBBA Executive Summary, Appendix A p. 19, individual itemized charitable floor effective 2026
   publisher: Alabama Department of Revenue
@@ -3492,6 +3590,48 @@ p581-irs-withholding:
   label: 2026 IRS Publication 15, pp. 29–30, employee FICA and Additional Medicare withholding
   publisher: Internal Revenue Service
   url: https://www.irs.gov/pub/irs-prior/p15--2026.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
+p584-ar-annual-brackets:
+  label: Arkansas indexed tax brackets and annual midpoint examples
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2025_TaxBrackets.pdf
+  vintage: "2025"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
+p584-dol-ui:
+  label: CY 2025 UI Tax Measures Report, employee contributions
+  publisher: U.S. Department of Labor
+  url: https://oui.doleta.gov/unemploy/pdf/sigmeasures/sigmeasuitaxsys25.pdf
+  vintage: "2025"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
+p584-ar-ui-handbook:
+  label: Arkansas employer handbook, financing unemployment insurance
+  publisher: Arkansas Division of Workforce Services
+  url: https://reemployment.arkansas.gov/wp-content/uploads/2026/08/Employer_Handbook_20220811.pdf
+  vintage: "2023"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
+p584-ar-sales-rates:
+  label: Arkansas state sales and use tax rates
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/sales-use-tax/sales-use-tax-rates/state-sales-use-tax-rates/
+  vintage: "2026"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
+p584-ar-act307:
+  label: Arkansas Act 307 of 2021, property tax payment year
+  publisher: Arkansas General Assembly
+  url: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2021R%2FPublic%2FACT307.pdf
+  vintage: "2021"
+  retrievedOn: "2026-12-04"
+  publicationStatus: final
+p584-ar-forms:
+  label: Arkansas individual income tax forms by tax year
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/office/taxes/income-tax-administration/individual-income-tax/forms/
   vintage: "2026"
   retrievedOn: "2026-12-04"
   publicationStatus: final

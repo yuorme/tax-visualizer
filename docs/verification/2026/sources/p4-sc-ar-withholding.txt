@@ -1,0 +1,136 @@
+Title: Microsoft Word - Withholding Booklet 2015.docx
+URL: https://www.dfa.arkansas.gov/wp-content/uploads/Withholding-Tax-Formula.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 8a2d94f074d0a0a59ed8210a43b996a102367b4113f0f9ecec996dace11cbc64
+Publication date modified: 2026-05-29
+PDF pages: all 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+State of Arkansas
+Department of Finance and
+Administration
+Withholding Tax
+Formula Method
+Effective 01/01/2026
+Department of Finance and Administration
+PO Box 9941
+Little Rock, AR 72203-9941
+(501) 682-7290
+www.dfa.arkansas.gov
+
+--- PDF page 2 of 4 ---
+
+State of Arkansas Withholding Tax
+Tax Year 2026
+FORMULA METHOD
+Employers having electronic systems are authorized to use the following formula to compute the
+amount of withholding rather than use the withholding tables.
+1. Multiply the Period Gross Pay by the number of pay periods per year to arrive at the annual gross
+pay.
+Monthly Gross Pay X 12 = Annual Gross Pay
+Semi-Monthly Gross Pay X 24 = Annual Gross Pay
+Bi-Weekly Gross Pay X 26 = Annual Gross Pay
+Weekly Gross Pay X 52 = Annual Gross Pay
+Daily Gross Pay X 260 = Annual Gross Pay
+(Daily is based on a 5-day work week)
+2. Subtract the Standard Deduction of $ 2,470 to arrive at Net Taxable Income. If Net Taxable Income
+is below $100,001, look up the income at the $50 range (midrange of $100). For $100,001 and
+over, use the exact dollar figure.
+3. Compute the Annual Gross Tax on the Net Taxable Income using the bracket below and round that
+result.
+Tax Bracket
+From Less Than or Equal
+To
+Percentage Minus Adjustment
+$0 $5,599 0.00%
+$5,600 $11,199 2.00% $111.98
+$11,200 $15,999 3.00% $223.97
+$16,000 $26,399 3.40% $287.97
+$26,400 $94,700 3.70% $367.16
+$94,701 $94,800 3.70% $369.90
+$94,801 $94,900 3.70% $359.90
+$94,901 $95,000 3.70% $349.90
+$95,001 $95,100 3.70% $339.90
+$95,101 $95,200 3.70% $329.90
+$95,201 $95,300 3.70% $319.90
+$95,301 $95,400 3.70% $309.90
+$95,401 $95,500 3.70% $299.90
+$95,501 $95,600 3.70% $289.90
+$95,601 $95,700 3.70% $279.90
+$95,701 $95,800 3.70% $269.90
+$95,801 $95,900 3.70% $259.90
+$95,901 $96,000 3.70% $249.90
+$96,001 $96,100 3.70% $239.90
+$96,101 $96,200 3.70% $229.90
+$96,201 $96,300 3.70% $219.90
+$96,301 $96,400 3.70% $209.90
+$96,401 $96,500 3.70% $199.90
+$96,501 $96,600 3.70% $189.90
+$96,601 $96,700 3.70% $179.90
+$96,701 $96,800 3.70% $169.90
+
+--- PDF page 3 of 4 ---
+
+State of Arkansas Withholding Tax
+Tax Year 2026
+From Less Than or Equal
+To
+Percentage Minus Adjustment
+$96,801 $96,900 3.70% $159.90
+$96,901 $97,000 3.70% $149.90
+$97,001 $97,100 3.70% $139.90
+$97,101 $97,200 3.70% $129.90
+$97,201 $97,300 3.70% $119.90
+$97,301 $97,400 3.70% $109.90
+$97,401 $97,500 3.70% $99.90
+$97,501 $97,600 3.70% $89.90
+$97,601 and over 3.70% $79.90
+4. Multiply the total number of Withholding Exemptions claimed on Form AR4EC by $29.00 to arrive at
+the total amount of Annual Personal Tax Credits allowed.
+5. Subtract the Annual Personal Credits from the Annual Gross Tax computed to arrive at the Annual
+Net Tax that will be owed.
+6. Divide the Annual Net Tax by the number of Pay Periods in the year to arrive at the proper state
+withholding amount.
+
+--- PDF page 4 of 4 ---
+
+State of Arkansas Withholding Tax
+Tax Year 2026
+EXAMPLE
+Computer Formula
+Gary works for a company and is paid on a monthly basis. He earns $2,127 per pay period.
+He has claimed 2 exemptions on his AR4EC.
+1. Compute the Annual Gross Pay
+Multiply the pay by the number of pay periods.
+Monthly Pay = $ 2,127.00
+Number of Monthly Pay Periods = x 12
+Annual Gross Pay = $ 25,524.00
+2. Subtract Standard Deduction
+Annual Gross Pay = $ 25,524.00
+Less Standard Deduction = – 2,470.00
+Net Taxable Income = $ 23,054.00
+3. $50 Midrange Income Lookup
+Since the Net Taxable Income is less than $97,701, we will take the income to the $50 midrange of
+$23,050.00 (midrange of $23,000.00 and $23,100.00).
+4. Compute the Annual Gross Tax
+The annual Net Taxable Income of $23,050.00 fits in the 3.4% Tax Bracket. Since it is over $16,000.00
+but less than $26,399.00, the tax computation will be $23,050.00 multiplied by 3.4% and then $287.97
+will be subtracted from that product.
+Net Taxable Income = $ 23,050.00
+Multiply by 3.4% (.034) = x 3.4%
+= $ 783.70
+Less bracket adjustment amount = – 287.97
+Annual Gross Tax = $495.73 (Rounded to $496.00)
+5. Compute the Annual Net Tax
+Figure the amount of Annual Personal Credits by multiplying the number of exemptions listed on the
+employee’s AR4EC by $29.00. This amount will be subtracted from the Annual Gross Tax.
+Annual Gross Tax = $ 496.00
+Less Personal Credit (2 X $29) = – 58.00
+Annual Net Tax = $ 438.00
+6. Compute the State Withholding per Pay Period
+Annual Net Tax = $ 438.00
+Divided by Number of Pay Periods = ÷ 12
+State Withholding Amount = $ 36.50
