@@ -5,7 +5,7 @@ dc-noncustodial-parent-eitc:
     value: 0.5
     unit: fraction
     evidence: &noncustodial
-      sources: [p4-sa-dc-credit-law]
+      sources: [p4-sa-dc-credit-law, p414-dc-schedule-n]
       vintage: "2026"
       basis: published
       estimated: false
@@ -14,29 +14,41 @@ dc-noncustodial-parent-eitc:
     value: 183
     unit: days
     evidence:
-      sources: [p4-sa-dc-credit-law]
+      sources: [p4-sa-dc-credit-law, p414-dc-schedule-n]
       vintage: "2026"
       basis: derived
       estimated: true
-      derivation: Half of 365 days is 182.5, rounded up for the probe. The cached 2025 Schedule N is font-garbled.
+      derivation: Round half of the 365-day tax year up to a whole day. The 2025 Schedule N checklist also uses 183 days.
   projected-federal-credit-percent:
     status: available
     value: 85
     unit: percent
     evidence:
-      sources: [p4-sa-dc-credit-law]
+      sources: [p4-sa-dc-credit-law, p414-dc-schedule-n]
       vintage: "2026"
       basis: derived
       estimated: true
       derivation: Apply the 2026 with-child rate under the §47-1806.04(g) cross-reference to subsection (f).
-        The cached 2025 Schedule N multiplier is unreadable and the 2026 form is pending.
+        The 2025 Schedule N line 14 used the then-current 100%. The final 2026 form is pending.
   minimum-current-support-percent-paid:
     status: available
     value: 100
     unit: percent
     evidence: *noncustodial
   government-collection-required: true
+dc-keeping-child-care-affordable-credit:
+  pre-k-minimum-age:
+    status: available
+    value: 3
+    unit: years
+    evidence:
+      sources: [p622-dc-schedule-elc, p622-dc-filing-faq, p4-sa-fix-dc-care-dates]
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: Carry Schedule ELC line 9 forward under the statutory pre-K service cutoff.
 dc-schedule-h:
+  annualize-final-dc-lease: true
   senior-minimum-age:
     status: available
     value: 70

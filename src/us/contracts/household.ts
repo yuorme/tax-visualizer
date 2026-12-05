@@ -33,6 +33,17 @@ export const filingUnitSchema = z
     nonrefundableEducationCredit: nonnegativeSchema.int().optional(),
     defaultPremiumPayerId: z.string().min(1).optional(),
     adults: z.array(workerSchema).min(1).max(2),
+    // Schedule N lists children living apart. They do not become federal dependents.
+    dcScheduleN: z
+      .strictObject({
+        claimantId: z.string().min(1),
+        minorChildrenLivingApartUnderOrder: nonnegativeSchema.int(),
+        courtOrderDays: nonnegativeSchema.int().max(366),
+        governmentCollection: z.boolean(),
+        currentSupportDue: nonnegativeSchema,
+        supportPaidByYearEnd: nonnegativeSchema,
+      })
+      .optional(),
     dependents: z.array(
       z
         .strictObject({
@@ -51,6 +62,21 @@ export const filingUnitSchema = z
           eitcQualifyingChild: z.boolean(),
           childTaxCreditQualifyingChild: z.boolean(),
           otherDependentCreditEligible: z.boolean(),
+          // ELC tests age and service dates at month end. Payments can be grouped by service month and facility.
+          dcChildCare: z
+            .strictObject({
+              birthMonth: z.number().int().min(1).max(12),
+              receivedDistrictSubsidy: z.boolean(),
+              claimedByAnotherTaxpayer: z.boolean(),
+              payments: z.array(
+                z.strictObject({
+                  qualifiedDcFacility: z.boolean(),
+                  serviceMonth: z.number().int().min(1).max(12),
+                  amountPaid: nonnegativeSchema,
+                }),
+              ),
+            })
+            .optional(),
         })
         .refine(
           d => !d.providedOverHalfOwnSupport || !(d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible),
@@ -66,6 +92,8 @@ export const filingUnitSchema = z
     if (u.adults.length !== requiredAdults)
       ctx.addIssue({ code: "custom", path: ["adults"], message: "adult count must match filing status" });
     const ids = [...u.adults, ...u.dependents].map(p => p.id);
+    if (u.dcScheduleN && !u.adults.some(a => a.id === u.dcScheduleN?.claimantId))
+      ctx.addIssue({ code: "custom", path: ["dcScheduleN", "claimantId"], message: "Claimant must be a filing adult" });
     if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", message: "person IDs must be unique" });
     if (u.defaultPremiumPayerId !== undefined && !u.adults.some(a => a.id === u.defaultPremiumPayerId)) {
       ctx.addIssue({
@@ -101,6 +129,14 @@ export const homeOverridesSchema = z
     home: jurisdictionSchema,
     year: taxYearSchema,
     annualPropertyBill: nonnegativeSchema.optional(),
+    dcScheduleH: z
+      .strictObject({
+        claimantAge: nonnegativeSchema.int().optional(),
+        priorDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
+        taxablePrivateRental: z.boolean().optional(),
+        annualRentalSupplement: nonnegativeSchema.optional(),
+      })
+      .optional(),
     propertyReliefAlreadyIncluded: z.boolean().optional(),
     // MI-1040CR-5 lines 4 and 6 after parcel/agreement allocation.
     miFarmland: z.strictObject({ agreementTax: nonnegativeSchema, otherEligibleTax: nonnegativeSchema }).optional(),
@@ -188,6 +224,8 @@ export const homeOverridesSchema = z
     paCityIncomeTaxPercentOfGross: percentSchema.optional(),
   })
   .superRefine((o, ctx) => {
+    if (o.dcScheduleH && o.home !== "US-DC")
+      ctx.addIssue({ code: "custom", path: ["dcScheduleH"], message: "Requires a District of Columbia home" });
     if (
       o.marylandLocality &&
       (o.home !== "US-MD" ||
@@ -259,6 +297,31 @@ export const scenarioSchema = z
     homeOverrides: homeOverridesSchema.optional(),
   })
   .superRefine((s, ctx) => {
+    const housing = s.homeOverrides?.dcScheduleH;
+    if (housing) {
+      const rentalFacts =
+        housing.priorDcRentalMonths !== undefined ||
+        housing.taxablePrivateRental !== undefined ||
+        housing.annualRentalSupplement !== undefined;
+      if (rentalFacts && s.tenure !== "renter")
+        ctx.addIssue({
+          code: "custom",
+          path: ["homeOverrides", "dcScheduleH"],
+          message: "Rental facts require renter tenure",
+        });
+      if ((housing.priorDcRentalMonths ?? 0) + (s.household.qualifyingRentMonths ?? 0) > 12)
+        ctx.addIssue({
+          code: "custom",
+          path: ["homeOverrides", "dcScheduleH"],
+          message: "DC rental months exceed the year",
+        });
+      if (housing.annualRentalSupplement && s.housingSubsidyStatus === "unsubsidized")
+        ctx.addIssue({
+          code: "custom",
+          path: ["homeOverrides", "dcScheduleH"],
+          message: "Unsubsidized rent cannot have a positive supplement",
+        });
+    }
     if (s.tenure === "renter" && s.homeOverrides?.miHomesteadTaxableValueExcludingFarmland !== undefined)
       ctx.addIssue({ code: "custom", message: "A Michigan homestead assessment requires owner tenure" });
     if (s.tenure === "owner" && s.homeOverrides?.miHomeHeating?.billing === "included-in-rent")

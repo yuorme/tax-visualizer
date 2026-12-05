@@ -56,12 +56,28 @@
       { "property": 3001, "stateTaxable": 61745, "federalTaxable": 58099, "federalTax": 7489 }
     ]
   },
+  "scheduleN": {
+    "oneChild": 3763,
+    "twoChildren": 5109,
+    "phaseoutAtAge30": 2386,
+    "ineligible": 0
+  },
+  "childCare": {
+    "atLimit": 1225,
+    "aboveLimit": 0,
+    "twoProvidersOneChild": 1050,
+    "twoChildren": 1525
+  },
+  "scheduleH": {
+    "age64": 0,
+    "age70": 1475,
+    "seniorIncomeCeiling": 1237,
+    "contributionHalfDollar": 148,
+    "lastLeaseAnnualized": 1475,
+    "knownSupplement": 675,
+    "ineligible": 0
+  },
   "gaps": {
-    "noncustodialParent": { "engineCredit": 0, "projectedReturnCredit": 3763 },
-    "childlessEitcJanuaryBirthday": { "engineCreditAtCalendarAge24": 0, "returnCreditAtTaxAge25": 664 },
-    "keepingChildCareAffordable": { "engineCredit": 0, "eligibleReturnCredit": 1225 },
-    "seniorScheduleH": { "engineCreditAtAge64": 0, "returnCreditAtAge70": 1475 },
-    "partialRentYear": { "path": "quantities.qualifyingRentMonths", "creditIfAnnualized": 1475 },
-    "subsidizedRent": { "path": "quantities.housingSubsidyStatus", "creditWithKnownSupplement": 675 }
+    "childlessEitcJanuaryBirthday": { "engineCreditAtCalendarAge24": 0, "returnCreditAtTaxAge25": 664 }
   }
 }
