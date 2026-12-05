@@ -5,6 +5,7 @@ import { createInterface } from "node:readline";
 
 const home = process.env.TAX_LIMITS_HOME ?? homedir();
 const minuteMs = 60_000;
+const maxClaudeAgeMs = 10 * minuteMs;
 
 function readJson(path) {
   try {
@@ -37,7 +38,8 @@ export function claudeLimits() {
   if (data === null) fileReason = "rate-limits.json is missing or unreadable";
   else if (updatedAge === null) fileReason = "updated timestamp is missing or invalid";
   else if (sourceAge === null) fileReason = "source_at timestamp is missing or invalid";
-  else if (sourceAge > 10 * minuteMs) fileReason = "source reading is stale";
+  else if (updatedAge > maxClaudeAgeMs) fileReason = "status file is stale";
+  else if (sourceAge > maxClaudeAgeMs) fileReason = "source reading is stale";
 
   const result = {
     five_hour: null,

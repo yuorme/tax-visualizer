@@ -113,25 +113,39 @@ test("fresh seven-day usage does not imply known five-hour usage", t => {
   assertGuardWarning(f.run("usage-guard", [], JSON.stringify({ tool_name: "Agent" })), /five_hour window is missing/);
 });
 
-test("a reading becomes stale after ten minutes even when a window has reset", t => {
+test("a reset applies only when both timestamps are at most ten minutes old", t => {
   const f = fixture(t);
   const preload = f.write("clock.cjs", `Date.now = () => ${f.now * 1000};`);
   const nodeArgs = ["--require", preload];
   const expiredReset = f.now - 1;
   f.claude(84, f.reset, f.now - 600);
   assert.match(f.run("limits", [], "", nodeArgs), /^Claude five-hour: 84%/);
-  f.claude(100, expiredReset, f.now - 600);
-  const fresh = f.run("limits", [], "", nodeArgs);
-  assert.match(fresh, /^Claude five-hour: 0% .*\nClaude seven-day: 90%/);
-  assert.match(fresh, /updated 10 min ago/);
-  f.claude(100, expiredReset, f.now - 601);
-  const stale = f.run("limits", [], "", nodeArgs);
-  assert.match(stale, /^Claude five-hour: unknown \(source reading is stale\)\nClaude seven-day: unknown/);
-  assert.match(stale, /updated 10 min ago/);
-  for (const resetsAt of [expiredReset, f.reset]) {
-    f.claude(100, resetsAt, f.now - 601);
-    for (const event of [{ tool_name: "Agent" }, { tool_name: "Bash", tool_input: { command: "codex exec" } }]) {
-      assertGuardWarning(f.run("usage-guard", [], JSON.stringify(event), nodeArgs), /source reading is stale/);
+  for (const [updatedAge, sourceAge] of [
+    [599, 600],
+    [600, 599],
+    [600, 600],
+  ]) {
+    f.claude(97, expiredReset, f.now - updatedAge, f.now - sourceAge);
+    const fresh = f.run("limits", [], "", nodeArgs);
+    assert.match(fresh, /^Claude five-hour: 0% .*\nClaude seven-day: 90%/);
+    assert.ok(fresh.includes(`updated ${Math.floor(updatedAge / 60)} min ago`));
+    assert.equal(f.run("usage-guard", [], JSON.stringify({ tool_name: "Agent" }), nodeArgs), "");
+  }
+  for (const [updatedAge, sourceAge, reason] of [
+    [601, 600, "status file is stale"],
+    [600, 601, "source reading is stale"],
+  ] as const) {
+    for (const resetsAt of [expiredReset, f.reset]) {
+      f.claude(97, resetsAt, f.now - updatedAge, f.now - sourceAge);
+      const stale = f.run("limits", [], "", nodeArgs);
+      assert.deepEqual(stale.split("\n").slice(0, 2), [
+        `Claude five-hour: unknown (${reason})`,
+        `Claude seven-day: unknown (${reason})`,
+      ]);
+      assert.match(stale, /updated 10 min ago/);
+      for (const event of [{ tool_name: "Agent" }, { tool_name: "Bash", tool_input: { command: "codex exec" } }]) {
+        assertGuardWarning(f.run("usage-guard", [], JSON.stringify(event), nodeArgs), new RegExp(reason));
+      }
     }
   }
   const otherBash = JSON.stringify({ tool_name: "Bash", tool_input: { command: "npm run limits" } });
