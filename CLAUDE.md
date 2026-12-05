@@ -34,12 +34,17 @@ When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash 
 ## Usage limits
 At the start of each orchestration run, run `npm run limits`. Use `CronCreate` with `recurring: false` and local
 time to schedule a session check-in one minute after Claude's five-hour `resets_at`. When Codex weekly usage
-blocks work, also schedule a one-shot for one minute after its weekly reset.
+blocks work, also schedule a one-shot for one minute after its weekly reset. Before scheduling, use `CronList`
+and reuse any pending check-in for the same window and reset time.
 
-If a reset time is unknown or stale, refresh it with `npm run limits -- --refresh` once #610 merges. Until then,
-ask the user for the reset time. When a check-in fires, run `npm run limits`, handle finished results, and resume
-dispatching within the limits below. While the run is active, re-arm the Claude one-shot for the next reset.
-Re-arm the Codex one-shot if weekly usage still blocks work.
+If Claude's reset is unknown or stale, refresh it with `npm run limits -- --refresh` once #610 merges. Until then,
+ask the user for the reset time. If the Codex weekly reset is unknown or stale, read the weekly `resets_at` from
+the most recently modified rollout file under `~/.codex/sessions`, as `npm run limits` does. If that yields no
+current reset time, ask the user.
+
+When any check-in fires, run `npm run limits` and apply Claude's usage ladder below before handling finished
+results or dispatching. While the run is active, re-arm the Claude one-shot for the next reset. Re-arm the Codex
+one-shot if weekly usage still blocks work.
 
 Use only reset-timed check-ins. Cron jobs are session-only and fire when the session is idle. Schedule them
 again at startup after a restart.
