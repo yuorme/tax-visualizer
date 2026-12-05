@@ -59,11 +59,27 @@ for (const g of golden.surtax) {
     assert.equal(unit.taxBeforeCredits - unit.nonrefundableCredits.reduce((sum, c) => sum + c.amount, 0), g.line18);
     near(result.tax("city-income"), g.city, "school surtax");
     near(result.tax("county-income"), g.county, "EMS surtax");
-    near(
-      result.income.estimatedStateLocalIncomeTaxPaid.value,
-      Math.max(0, unit.returnLines.incomeTaxAfterCredits) + g.city + g.county,
-      "Schedule A payment",
+    near(result.income.estimatedStateLocalIncomeTaxPaid.value, g.payment, "Schedule A payment");
+  });
+}
+for (const g of golden.iowaOwnerPayment) {
+  test(`IA refundable EITC offsets state and local tax for the ${g.wages} wage owner`, () => {
+    const result = complete(
+      household("US-IA", {
+        wages: [g.wages],
+        status: "head-of-household",
+        dependents: [child(17)],
+        tenure: "owner",
+        entries: { annualMortgageInterest: 19700 },
+        overrides: { annualPropertyBill: 4500 },
+      }),
+      data,
     );
+    assert.equal(result.credit("ia-eitc"), g.stateEitc);
+    near(result.income.estimatedStateLocalIncomeTaxPaid.value, g.payment, "Schedule A line 5a");
+    near(result.income.federal.taxableIncome, g.federalTaxable, "federal taxable income");
+    assert.equal(result.income.federal.regularIncomeTax, g.regularTax);
+    near(result.bar.tax.netYearlyTax, g.yearly, "yearly tax");
   });
 }
 for (const g of golden.owner) {

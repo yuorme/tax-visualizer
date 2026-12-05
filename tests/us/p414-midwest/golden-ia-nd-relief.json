@@ -12,10 +12,49 @@
     }
   ],
   "surtax": [
-    { "wages": 9000, "children": 0, "line18": 0, "city": 0, "county": 0 },
-    { "wages": 75000, "children": 0, "line18": 2198, "city": 72.361506515435, "county": 0.43017156380630234 },
-    { "wages": 20000, "children": 1, "line18": 68, "city": 2.21179093172002, "county": 0.008124723820840438 },
-    { "wages": 18468, "children": 0, "line18": 50, "city": 1.7973315110269403, "county": 0.007806664243649694 }
+    { "wages": 9000, "children": 0, "line18": 0, "city": 0, "county": 0, "payment": 0 },
+    {
+      "wages": 75000,
+      "children": 0,
+      "line18": 2198,
+      "city": 72.361506515435,
+      "county": 0.43017156380630234,
+      "payment": 2270.791678079241
+    },
+    {
+      "wages": 20000,
+      "children": 1,
+      "line18": 68,
+      "city": 2.21179093172002,
+      "county": 0.008124723820840438,
+      "payment": 0
+    },
+    {
+      "wages": 18468,
+      "children": 0,
+      "line18": 50,
+      "city": 1.7973315110269403,
+      "county": 0.007806664243649694,
+      "payment": 51.80513817527059
+    }
+  ],
+  "iowaOwnerPayment": [
+    {
+      "wages": 35500,
+      "stateEitc": 385,
+      "payment": 0,
+      "federalTaxable": 11300,
+      "regularTax": 1133,
+      "yearly": 5214.919007595448
+    },
+    {
+      "wages": 36000,
+      "stateEitc": 373,
+      "payment": 0.13362115151771545,
+      "federalTaxable": 11799.866378848483,
+      "regularTax": 1178,
+      "yearly": 5409.837839949334
+    }
   ],
   "owner": [
     {

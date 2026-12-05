@@ -28,13 +28,15 @@ export function iowaSurtax(input: Pick<StateContext, "data" | "workers" | "juris
     rate.status === "available" && rate.origin === "User-entered" ? decimalProduct(wages, rate.value, 0.01) : undefined;
   const city = override(input.jurisdictionInputs.cityEffectivePercentOfGross);
   const county = override(input.jurisdictionInputs.countyEffectivePercentOfGross);
-  return (taxes: readonly StateIncomeTax[]): IowaLocalTax => {
+  return (taxes: readonly StateIncomeTax[]) => {
     const line18 = taxes.reduce(
       (sum, tax) => sum + tax.taxBeforeCredits - tax.nonrefundableCredits.reduce((used, c) => used + c.amount, 0),
       0,
     );
+    const stateAfterCredits = taxes.reduce((sum, tax) => sum + tax.returnLines.incomeTaxAfterCredits, 0);
     let schools = 0;
     let emergencyServices = 0;
+    let payments = 0;
     for (const { school, ems, residents } of groups) {
       const schoolTax = Math.round((line18 * school) / 100);
       // The printed rate includes EMS. Allocate the rounding residual to EMS where both components apply.
@@ -42,7 +44,15 @@ export function iowaSurtax(input: Pick<StateContext, "data" | "workers" | "juris
         city === undefined ? Math.round((line18 * (school + ems)) / 100) - schoolTax : Math.round((line18 * ems) / 100);
       schools += schoolTax * residents;
       emergencyServices += emsTax * residents;
+      // The EITC offsets line 19 on the same return. Floor each area's balance before weighting it.
+      payments += Math.max(0, decimalSum(stateAfterCredits, city ?? schoolTax, county ?? emsTax)) * residents;
     }
-    return { "city-income": city ?? schools / population, "county-income": county ?? emergencyServices / population };
+    return {
+      localTax: {
+        "city-income": city ?? schools / population,
+        "county-income": county ?? emergencyServices / population,
+      },
+      payment: payments / population,
+    };
   };
 }

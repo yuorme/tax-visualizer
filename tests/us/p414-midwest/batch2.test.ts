@@ -214,7 +214,7 @@ test("IA low-income worksheets preserve the carried $9,000 and $13,500 boundarie
   }
 });
 
-test("IA married-separate exemption requires both inclusive income ceilings", () => {
+test("IA married-separate exemption requires both inclusive income ceilings (https://github.com/yuorme/tax-visualizer/issues/608)", () => {
   const params = program(column("US-IA").incomeTax.base, "ia-base").params;
   const individual = pilotAmount(pilotFields(params["low-income-threshold"])[filing.separate]);
   const combined = pilotAmount(params["separate-filers-combined-low-income-threshold"]);

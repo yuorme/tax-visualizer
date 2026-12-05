@@ -27,6 +27,29 @@ income is $74,106.25 and federal tax remains $11,020. Final Iowa line 18 is $2,7
 total $91.92407918. Yearly tax moves from $28,005.71 to $27,999.69. The joint renter uses the standard
 deduction in both passes. Its $2,266 base gives $75.00488330 local tax and $15,666.80 yearly, formerly $15,692.66.
 
+### Schedule A payment after the Iowa EITC
+
+The IA 1040 adds line 19 to line 18, then applies the refundable credits, including the Iowa EITC on line 25.
+For each rate pair, the payment is the positive balance after credits, or zero. Weight those payments by residents.
+At $20,000 of wages, the $664 credit covers the $68 base and the surtax in every district. The estimated payment
+falls from $2.22 to $0. The $75,000 worker and the two household examples above have no Iowa EITC.
+[IA 1040 lines 18–34](https://revenue.iowa.gov/media/4400/download#page=3) ·
+[Iowa instructions for lines 19 and 25](../sources/p4-mw-ia-book.txt)
+
+The head-of-household owner has one 17-year-old dependent, $19,700 mortgage interest and $4,500 property tax.
+At $35,500 wages, line 18 is round(($35,500 − $24,200) × 3.8%) − $120 = $309. The Iowa EITC is
+round($2,568 × 15%) = $385. Even the highest combined rate, 20%, adds only $62, so the payment falls from
+$10.17 to $0. Federal taxable income rises from $11,289.83 to $11,300, crossing a tax-table boundary.
+Regular federal tax rises from $1,128 to $1,133. After the $500 dependent credit and $2,568 federal EITC,
+federal tax is −$1,935. Add $2,715.75 FICA, $4,500 property tax, −$76 Iowa tax and $10.17 average surtax
+to get **$5,214.92** yearly, up from **$5,209.92**.
+
+At $36,000 wages, line 18 is round($11,800 × 3.8%) − $120 = $328. The $373 Iowa EITC
+(15% of $2,488, rounded) leaves $45 to offset surtax. Only districts with rounded surtax above $45 collect
+a payment. Summing their positive balances times residents gives $432,717 / 3,238,387 = $0.133621 per resident,
+down from $10.837840. Flooring only after averaging would give $0. Federal taxable income is $11,799.866379,
+and regular tax is $1,178. Yearly tax is $1,178 − $500 − $2,488 + $2,754 + $4,500 − $45 + $10.837840 = $5,409.84.
+
 ## Iowa retirement income and separate filing
 
 The pension entry is per recipient and represents a fully federally taxable periodic qualified-plan payment
@@ -49,7 +72,8 @@ Iowa requires the federal filing status. The filing-unit contract allows single,
 It cannot represent a separate filer and the other spouse's income. The source and rejection probe therefore pin
 the inclusive $9,000 filer and $13,500 combined ceilings and the dependent disqualification. At $9,000 + $4,500
 both ceilings pass. One additional dollar on either side can break eligibility.
-[IA 1040 line 4, filing status 3](../sources/p600-ia-taxable-income.txt)
+[IA 1040 line 4, filing status 3](../sources/p600-ia-taxable-income.txt) ·
+[Separate-filing coverage tracked in #608](https://github.com/yuorme/tax-visualizer/issues/608)
 
 ## North Dakota property relief
 

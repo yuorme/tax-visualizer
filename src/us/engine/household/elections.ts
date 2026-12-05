@@ -266,10 +266,10 @@ const deductibleStatePlans: Partial<Record<StateContext["data"]["jurisdiction"],
 function estimatedPayment(
   inputs: ElectionInputs,
   first: FirstPass,
-  stateTax: number,
+  incomeTaxPaid: number,
 ): Covered<EstimatedPayment["value"]> {
   return covered(() => {
-    let value = decimalSum(Math.max(0, stateTax), inputs.deductibleLocalTax);
+    let value = incomeTaxPaid;
     let evidence = inputs.paymentEvidence;
     const required = deductibleStatePlans[first.data.jurisdiction];
     if (first.elections.federal === "itemized-income-tax" && required) {
@@ -332,12 +332,9 @@ function priceRoute(
     const incomeTax = unit.returnLines.incomeTaxAfterCredits;
     return sum + (candidate.filing === "independent-returns" ? Math.max(0, incomeTax) : incomeTax);
   }, 0);
-  const local = inputs.iowaLocal?.(preliminary.value);
-  const payment = estimatedPayment(
-    local ? { ...inputs, deductibleLocalTax: decimalSum(local["city-income"], local["county-income"]) } : inputs,
-    first,
-    statePayment,
-  );
+  const incomeTaxPaid =
+    inputs.iowaLocal?.(preliminary.value).payment ?? decimalSum(Math.max(0, statePayment), inputs.deductibleLocalTax);
+  const payment = estimatedPayment(inputs, first, incomeTaxPaid);
   if (payment.status === "incomplete") return payment;
   const federal = calculateFederal({
     scenario,
@@ -408,7 +405,7 @@ function* finishRoute(
       yield taxes;
       continue;
     }
-    const iowaLocalTax = inputs.iowaLocal?.(taxes.value);
+    const iowaLocalTax = inputs.iowaLocal?.(taxes.value).localTax;
     const stateNet = taxes.value.reduce((sum, unit) => sum + unit.netIncomeTax, 0);
     yield {
       status: "complete",
