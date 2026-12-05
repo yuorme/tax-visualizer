@@ -290,7 +290,7 @@ test("a future-dated 97% five-hour probe masks a 16% status reading after a cloc
   assert.match(f.run("limits", [], "", nodeArgs), /^Claude five-hour: 97%/);
 });
 
-test("weekly-only refreshes retain a future five-hour observation despite its old filename", t => {
+test("weekly-only refreshes retain a future five-hour observation through cleanup read errors", t => {
   const f = fixture(t);
   const clock = f.write("clock.cjs", `Date.now = () => ${f.now * 1000};`);
   const nodeArgs = ["--require", clock];
@@ -311,9 +311,42 @@ test("weekly-only refreshes retain a future five-hour observation despite its ol
   );
   const event = rateLimitEvent({ seven_day: { utilization: 0.7, resetsAt: f.now + 1800 } });
   f.mockClaude(`console.log(${JSON.stringify(event)});`);
+  const readError = f.write(
+    "cleanup-read-error.cjs",
+    `
+    const assert = require("node:assert/strict");
+    const fs = require("node:fs");
+    const { dirname } = require("node:path");
+    const observation = ${JSON.stringify(futureProbe)};
+    const rename = fs.renameSync;
+    const read = fs.readFileSync;
+    let saved = false;
+    let injected = false;
+    fs.renameSync = (from, to) => {
+      rename(from, to);
+      if (dirname(to) === dirname(observation)) saved = true;
+    };
+    fs.readFileSync = (path, ...args) => {
+      if (path === observation && saved && !injected) {
+        injected = true;
+        throw Object.assign(new Error("simulated observation read failure"), { code: "EIO" });
+      }
+      return read(path, ...args);
+    };
+    process.on("exit", () => assert.ok(injected, "expected a read error during cleanup"));
+    require("node:module").syncBuiltinESMExports();
+    `,
+  );
 
-  for (const args of [["--json"], ["--refresh", "--json"]]) {
-    const { claude } = JSON.parse(f.run("limits", args, "", nodeArgs));
+  for (const [args, preload] of [
+    [["--json"], nodeArgs],
+    [
+      ["--refresh", "--json"],
+      [...nodeArgs, "--require", readError],
+    ],
+    [["--json"], nodeArgs],
+  ]) {
+    const { claude } = JSON.parse(f.run("limits", args, "", preload));
     assert.equal(claude.five_hour, null);
     assert.match(claude.unknown_reasons.five_hour, /reading is from the future/);
     assert.equal(claude.seven_day.used_percentage, 70);
@@ -321,6 +354,8 @@ test("weekly-only refreshes retain a future five-hour observation despite its ol
     assert.ok(!existsSync(staleProbe));
   }
   assert.equal(f.calls().length, 2);
+  const agent = JSON.stringify({ tool_name: "Agent" });
+  assertGuardWarning(f.run("usage-guard", [], agent, nodeArgs), /reading is from the future/);
 
   f.write("clock.cjs", `Date.now = () => ${(future + 600) * 1000};`);
   f.run("limits", ["--refresh"], "", nodeArgs);

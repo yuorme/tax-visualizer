@@ -147,12 +147,10 @@ function storeWindows(windows) {
     if (!stamp || Number(stamp) >= oldest) continue;
     const readingPath = join(readingsDir, name);
     const reading = readJson(readingPath);
+    // A later refresh can retry an unreadable observation.
+    if (reading === null) continue;
     // A clock step between observation and save can make the filename older than the reading.
-    const timestamps = [
-      reading?.updated,
-      reading?.source_at,
-      ...claudeWindowKeys.map(key => reading?.[key]?.source_at),
-    ];
+    const timestamps = [reading.updated, reading.source_at, ...claudeWindowKeys.map(key => reading[key]?.source_at)];
     if (timestamps.some(timestamp => Number.isFinite(timestamp) && Math.round(timestamp * 1000) >= oldest)) continue;
     rmSync(readingPath, { force: true });
   }
