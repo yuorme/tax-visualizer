@@ -9,8 +9,9 @@ Steps:
    (never a local branch, which may be stale). Flag a data pull request whose sources aren't cached.
 2. Assume the change is wrong and look for a counterexample to the relevant requirement (for numbers, a
    household or input with a wrong result). CI passed on this head: run the targeted tests (touched files and
-   directories) and your own mutation tests. CI pending: wait up to 15 minutes, then treat it as missing. CI failed
-   or missing: run `npm run check:auto -- origin/<base> HEAD` per AGENTS.md's Validation. A failure blocks.
+   directories) and your own mutation tests. CI pending: wait up to 15 minutes, then treat it as missing. CI failed:
+   block; a local pass never clears it. CI missing: run `npm run check:auto -- origin/<base> HEAD` per AGENTS.md's
+   Validation; a failure blocks.
    On re-review, diff the last reviewed head against the fix and check what it touches.
    File new test gaps elsewhere as follow-up issues unless they hide a wrong value.
 3. Check the rules in AGENTS.md:
