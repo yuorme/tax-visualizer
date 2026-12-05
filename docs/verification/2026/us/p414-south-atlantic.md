@@ -196,9 +196,8 @@ outputs and 56 publisher extracts come from the same collector commit.
 `tests/us/p414-south-atlantic/imports-batch2.json` pins all 88 SHA-256 hashes, with a production hash for each of the
 four changed columns. The columns and packets cite 68
 sources: 12 were registered by batch 1, so `data/us/2026/sources.yaml` appends the other 56 collector records in
-collector order, plus four new records for the supplement sources below. `INDEX.md` gets the 56 rows from the extract
-headers (the collector's four rows for these extracts are identical) and `fetch-source` rows for the new extracts.
-Stacked on batch 1 because only one open pull request may edit `sources.yaml`. DC comes in batch 3.
+collector order, four supplement sources and three Maryland statutes for the review findings. `INDEX.md` records
+the cached extracts. Batch 1 merged before the review fix round. DC comes in batch 3.
 
 ### Batch 2 reviewed changes
 
@@ -209,6 +208,12 @@ Stacked on batch 1 because only one open pull request may edit `sources.yaml`. D
   P6a-sa fixture added for #445. The SC1040 instructions allow the extra deduction for each dependent "who had not
   reached the age of 6 by December 31". Base programs cannot take a supplement file, so the column gains the field
   with the collector's existing SC1040 evidence. [SC1040 instructions][sc-instructions]
+- **Combined sales defaults.** South Carolina uses 6% + 1.49%, Virginia 5.30% + 0.47% and West Virginia 6% + 0.59%.
+  Virginia's 5.30% includes its mandatory 1% local levy. The local components are January 1 population-weighted
+  averages carried through the year, so the combined rates are marked derived and estimated. The rates and
+  household totals stay the same. [January rate table][sales-defaults]
+- The import test derives the four reviewed paths from actual bytes compared with the collector hashes. A mutation
+  to the South Carolina driving output fails with just a production hash and also fails with both review fields.
 
 ### Batch 2 supplements
 
@@ -317,12 +322,9 @@ the named credits and state tax, local lines as the default shares of gross, and
 
 - **Maryland.** Single $100,000 keeps the $3,200 exemption: $93,400, **$4,385**; $100,001 gets $1,600: $95,001,
   **$4,461**. $104,999 uses the last row, **$4,696**; $105,000 reaches $100,000 and the schedule, $4,697.50, **$4,698**.
-  Joint $50,000/$30,000 subtracts the capped $1,200, **$3,062**; $50,000/$900 subtracts $900, **$1,694**. A head of
-  household with a five-year-old at $15,000 owes $43, offset by the EITC (45% × $4,427 = $1,992, $1,949 refunded), the
-  $500 child credit and the $1,000 renters' credit (15% of $21,864 rent less a $485 contribution, capped): **−$3,449**.
-  At $16,000 the child credit is $450, **−$3,361**; with a six-year-old none, **−$2,911**. Single $12,000 owes $205 and
-  takes 100% of the $575 federal EITC: **−$370**. A $250,000 owner with $30,000 interest and a $10,000 bill removes
-  $17,839 of income taxes and loses $3,750: $213,750, **$10,766**.
+  Joint $50,000/$30,000 subtracts the capped $1,200, **$3,062**; $50,000/$900 subtracts $900, **$1,694**.
+  A $250,000 owner with $30,000 interest and a $10,000 bill removes $17,839 of income taxes and loses $3,750:
+  $213,750, **$10,766**. The four refund-only cases and the senior-dependent boundary are detailed below.
   At taxable income of $500,000, $500,007 and $500,008, the schedule gives $27,135, $27,135.4375 and $27,135.50,
   rounding to **$27,135**, **$27,135** and **$27,136**. At $49,999 and $50,000 taxable, the state rows give $2,321 and
   $2,324 and the published Anne Arundel single-filer rows show **$1,349** and **$1,351**. The probe checks the default
@@ -343,9 +345,9 @@ the named credits and state tax, local lines as the default shares of gross, and
   $61,900, the limitation is 3% × $259,250 = $7,778 (ratio 0.126), and the income-tax modification is $10,401:
   $555,349, **$31,675**.
   A single 24-year-old without children qualifies for the low-income credit at $15,960, clearing **$184**, and
-  owes the full **$184** at $15,961. At age 64, $50,000 of wages leaves $40,320 taxable and **$2,061** of tax.
-  The input contract rejects age 65. The Form 760 age worksheet for a single eligible filer gives $12,000 at
-  $50,000 AFAGI, $11,999 at $50,001, $1 at $61,999 and zero at $62,000. [Form 760 instructions][va-resident]
+  owes the full **$184** at $15,961. The Form 760 age worksheet for a single eligible filer gives $12,000 at
+  $50,000 AFAGI, $11,999 at $50,001, $1 at $61,999 and zero at $62,000. The January 1 birthday case is detailed below.
+  [Form 760 instructions][va-resident]
 - **West Virginia.** $10,000 single excludes all earned income: **$0**; $10,001 is $8,001 taxable, $170, cleared by the
   family tax credit. $101,999 uses the last row, **$3,781**; $102,000 the schedule, $3,782.50, **$3,783**. A $40,000
   owner owes $1,043; a $2,500 bill gives $900 of homestead credit, **$143**, and $3,000 the $1,000 cap, **$43**. At
@@ -384,24 +386,72 @@ West Virginia $78,000 rows and 5.76% in Virginia's top bracket. Four other asser
 rate of 2.5%, a South Carolina $20 SCIAD rounding increment, a Virginia one-person poverty threshold of $15,959 and
 a West Virginia $11 HEPTC refund floor. The mutations run on copies of the production columns.
 
-### Batch 2 known engine gap
+### Batch 2 known engine gaps
 
-**Virginia dependent allocation blocks the joint return.** `src/us/engine/state/base/regions/sa/virginia.ts`
-(`independent`) throws `virginia.dependentAllocation` for any couple with a dependent, and the candidate's gap makes the
-whole household incomplete, although the joint return is computable and here cheapest ($3,779 against $3,780 or
-$3,781 separately). The P6a-sa review recorded the allocation as a coverage limit (#480). The moved renting family is
-therefore unranked. Suggested 1-state issue: when a dependent cannot be allocated, drop the separate candidate (or
-evaluate every whole-dependent allocation) and keep the joint return with the spouse tax adjustment, which the
-instructions say keeps a joint return no costlier than separate ones. The test pins today's gap and the hand
-calculation. [Form 760 instructions, STA][va-resident]
+**Maryland refund-only filers.** §10-805 applies the federal filing requirement to these ordinary-wage households.
+Gross wages are below the 2026 thresholds of $16,100 single and $24,150 head of household. §10-809 exempts them from
+income tax and allows them to file for refundable credits. The Maryland base rule never signals
+`belowFilingThreshold`, so the engine runs the schedule and subtracts its tax from refundable EITC. With zero
+liability, worksheet 18A.1 gives the childless filer the full $575 federal EITC. Worksheet 21A gives each parent
+45% × $4,427, rounded to $1,992. The parents retain the $1,000 renters' credit and their $500, $450 or zero child
+credit. The rent calculation is 15% of $21,864 less the household contribution, capped at $1,000.
+[§10-805][md-filing-law] · [§10-809][md-no-liability] · [IRS filing thresholds][irs-filing] · [Form 502][md-return]
+
+| Refund-only household | Engine schedule tax | Engine refund → return refund |
+| --- | ---: | ---: |
+| Single, $12,000 | $205 | $370 → $575 |
+| Head of household, $15,000, age-five child | $43 | $3,449 → $3,492 |
+| Head of household, $16,000, age-five child | $81 | $3,361 → $3,442 |
+| Head of household, $16,000, age-six child | $81 | $2,911 → $2,992 |
+
+**Maryland local liability.** The $15,000 parent has $384.545633 county and $39.825709 city tax from the current
+$75,000 benchmark rates. Their combined **$424.37** includes rounding once at the total. The refund-only return has
+**$0** net local liability. Even applying Form 502's local formula to the engine's $1,750 taxable base, the local
+EITC clears the bill. At a representative 3.2%, the tentative local tax is $56 and worksheet 19B gives
+$4,427 × 0.32 = $1,416.64 of nonrefundable credit. A statewide rate change would affect all wages. The model needs
+the filing gate and locality-specific taxable-income methods and credits. [§10-809][md-no-liability] ·
+[Local worksheet][md-return]
+
+**Maryland senior dependent.** At $80,000 of head-of-household wages, two $3,200 exemptions and the $6,850 standard
+deduction leave $66,750. The table midpoint $66,775 gives $90 + 4.75% × $63,775 = $3,119.3125, or **$3,119**.
+§10-211(b)(2) doubles the exemption for a qualifying dependent age 65 or older, subject to the same AGI bands
+under §10-211(c). At age 65 another $3,200 leaves $63,550. Its midpoint $63,575 gives **$2,967**, down $152.
+The Maryland base rule counts the dependent once at both ages. [§10-211][md-dependent-law] · [Tax tables][md-tables]
+
+**Virginia Schedule A line 5a.** A single homeowner on $548,001 with $18,000 interest and a $4,444 property bill
+has a federal SALT cap of $40,400 − 30% × ($548,001 − $505,000) = $27,499.70. Virginia rounds line 5a to $27,500
+before summing $49,944 on worksheet line 10. The $6,218 limitation divided by that total rounds to 0.124.
+Lines 13–15 remove $27,500 − $3,410 = $24,090, leaving a $19,636 deduction and $527,435 taxable after the
+$930 exemption. The schedule rounds to **$30,070**. The engine carries $27,499.70 into the denominator,
+rounds the ratio to 0.125, deducts $19,663 and charges **$30,068** on $527,408. The engine needs to round the
+capped line 5a before both worksheet uses. [Schedule A instructions][va-schedule-a] · [Worksheet][va-a-form]
+
+**Virginia January 1 birthday.** At $50,000 of wages the age-only input at 64 gives $40,320 taxable and **$2,061**.
+A filer born January 1, 1962 has calendar age 64 on December 31, 2026 and qualifies for both the $12,000 age
+deduction and $800 age exemption. With the $8,750 standard deduction and $930 personal exemption, the taxable
+amount is $27,520 and tax is **$1,325**. The age-only input cannot distinguish that birthday from later birthdays
+in 1962. [Form 760 instructions, Exemptions and line 4][va-resident]
+
+**Virginia spouse allocation.** The two separate-return candidates surface coverage gaps that also suppress
+the joint results.
+
+- The renting family triggers `virginia.dependentAllocation`. The joint state return is **$3,779** after the
+  $259 spouse tax adjustment and the hand-calculated yearly total is **$16,964.40**. Assigning the whole dependent
+  exemption to either spouse produces arithmetic alternatives of $3,780 or $3,781. Form 760 generally requires
+  the spouse claiming a dependent to report at least half the joint federal AGI.
+- The childless owner couple with $70,000/$30,000 wages, $40,000 interest and a $3,000 property bill triggers
+  `virginia.itemizedAllocation`. The joint return deducts the full $43,000 and two $930 exemptions, leaving
+  $55,140 taxable. Tax is $2,913 less the $259 spouse adjustment, or **$2,654**. Separate returns need each
+  spouse's allowable expenses or confirmation the expenses cannot be accounted for separately, which permits
+  allocation in proportion to joint federal AGI.
+
+Both remain unranked. The engine issue needs to preserve the computable joint result when the alternative cannot be
+allocated, or implement the documented allocation rules given the required inputs. [Form 760 instructions][va-resident]
 
 ### Batch 2 open questions and limits
 
 - Maryland's $6,850 joint and head-of-household standard deduction is an indexed estimate; the 2026 MW507 prints only
   $3,400.
-- Maryland uses an effective share of gross calibrated at $75,000. It does not compute a county's tax on Maryland
-  taxable income or local EITC and poverty credits. The $15,000 head of household pays $384.55 of default county tax,
-  against about $52 on $1,750 of Maryland taxable income. [Local tax worksheet][md-return] · [County tables][md-tables]
 - Maryland's renters' credit uses the ACS gross rent default and assumes unsubsidized housing, as P6c-sa decided.
 - West Virginia's 2026 table and its municipal fees (52 weeks per worker) are collector estimates; Virginia's 2026
   Schedule A and Form 760 instructions are draft early releases.
@@ -436,6 +486,10 @@ calculation. [Form 760 instructions, STA][va-resident]
 [sales-defaults]: ../sources/p4-sa-sales-defaults.txt
 [goldens-2]: ../../../../tests/us/p414-south-atlantic/golden-batch2.json
 [md-return]: ../sources/p4-sa-md-return.txt
+[md-filing-law]: ../sources/p606-md-filing-requirement.txt
+[md-no-liability]: ../sources/p606-md-no-liability.txt
+[md-dependent-law]: ../sources/p606-md-dependent-exemption.txt
+[irs-filing]: ../sources/p4-sc-irs-filing-chart-a.txt
 [md-tables]: ../sources/p4-sa-fix-md-complete-tables.txt
 [md-allowances]: ../sources/p4-sa-md-allowances.txt
 [md-child]: ../sources/p4-sa-fix-md-child-law.txt

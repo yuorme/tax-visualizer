@@ -23271,8 +23271,10 @@ sales:
       sources:
         - p4-sa-sales-defaults
       vintage: "2026"
-      basis: published
-      estimated: false
+      basis: derived
+      estimated: true
+      derivation: 6% statewide plus the January 1 Tax Foundation population-weighted local rate of 1.49%.
+        Use the January snapshot as the full-year statewide default.
   spending:
     evidence:
       basis: carry-forward

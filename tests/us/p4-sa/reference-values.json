@@ -142,6 +142,10 @@
   "MD": {
     "sources": [
       "p4-sa-md-return",
+      "p4-sc-irs-filing-chart-a",
+      "p606-md-filing-requirement",
+      "p606-md-no-liability",
+      "p606-md-dependent-exemption",
       "p4-sa-fix-md-complete-tables",
       "p4-sa-md-allowances",
       "p4-sa-md-deduction-law",
@@ -184,6 +188,8 @@
     "tableBelow": 100000,
     "anneArundelSingleRows": [[49999, 2321, 1349], [50000, 2324, 1351]],
     "standardDeductionSingle": 3400,
+    "ordinaryWageFilingThresholds": { "single": 16100, "head-of-household": 24150 },
+    "additionalDependentExemption": { "minimumAge": 65, "maximum": 3200 },
     "exemptionBands": {
       "single-and-separate": [[0, 3200], [100000, 1600], [125000, 800], [150000, 0]],
       "joint-and-head": [[0, 3200], [150000, 1600], [175000, 800], [200000, 0]]
@@ -301,7 +307,13 @@
       "firstPersonPoverty": 15960,
       "additionalPersonPoverty": 5680
     },
-    "ageDeduction": { "minimumAge": 65, "maximum": 12000, "singlePhaseoutStart": 50000 },
+    "ageDeduction": {
+      "minimumAge": 65,
+      "latestBirthDate": "1962-01-01",
+      "maximum": 12000,
+      "singlePhaseoutStart": 50000,
+      "additionalExemption": 800
+    },
     "itemizedLimitation": {
       "ratePercent": 3,
       "maximumPercent": 80,

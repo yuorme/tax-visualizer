@@ -183,6 +183,38 @@
     }
   },
   "gaps": {
+    "MD senior dependent": {
+      "wages": 80000,
+      "age64": { "taxable": 66750, "state": 3119 },
+      "age65Engine": { "taxable": 66750, "state": 3119 },
+      "age65Return": { "taxable": 63550, "state": 2967 }
+    },
+    "VA itemizing couple": {
+      "engineGap": "virginia.itemizedAllocation",
+      "wages": [70000, 30000],
+      "interest": 40000,
+      "property": 3000,
+      "jointTaxable": 55140,
+      "jointTax": 2913,
+      "spouseTaxAdjustment": 259,
+      "jointLiability": 2654
+    },
+    "VA Schedule A line 5a": {
+      "wages": 548001,
+      "interest": 18000,
+      "property": 4444,
+      "federalSaltCap": 27499.7,
+      "worksheetLimitation": 6218,
+      "engine": { "ratio": 0.125, "deduction": 19663, "taxable": 527408, "state": 30068 },
+      "return": { "ratio": 0.124, "deduction": 19636, "taxable": 527435, "state": 30070 }
+    },
+    "VA January 1 birthday": {
+      "birthDate": "1962-01-01",
+      "ageAtYearEnd": 64,
+      "wages": 50000,
+      "engine": { "taxable": 40320, "state": 2061 },
+      "return": { "taxable": 27520, "state": 1325 }
+    },
     "VA tx-renting-family": {
       "reason": "Virginia's separate-return candidate (two Forms 760, status 3) needs each spouse's dependent claim; with a dependent the engine reports a coverage gap instead of the cheaper joint return.",
       "engineGap": "virginia.dependentAllocation",
@@ -281,7 +313,12 @@
         "md-child-credit": 500,
         "md-renters-credit": 1000
       },
-      "federalEitc": 4427
+      "federalEitc": 4427,
+      "refundOnly": {
+        "refundableEitc": 1992,
+        "netStateTax": -3492,
+        "local": { "county": 384.55, "city": 39.83, "engineTotal": 424.37, "netLiability": 0 }
+      }
     },
     {
       "home": "MD",
@@ -297,7 +334,8 @@
         "md-child-credit": 450,
         "md-renters-credit": 1000
       },
-      "federalEitc": 4427
+      "federalEitc": 4427,
+      "refundOnly": { "refundableEitc": 1992, "netStateTax": -3442 }
     },
     {
       "home": "MD",
@@ -313,7 +351,8 @@
         "md-child-credit": 0,
         "md-renters-credit": 1000
       },
-      "federalEitc": 4427
+      "federalEitc": 4427,
+      "refundOnly": { "refundableEitc": 1992, "netStateTax": -2992 }
     },
     {
       "home": "MD",
@@ -326,7 +365,8 @@
         "md-eitc-reconciliation": 575,
         "md-renters-credit": 0
       },
-      "federalEitc": 575
+      "federalEitc": 575,
+      "refundOnly": { "refundableEitc": 575, "netStateTax": -575 }
     },
     {
       "home": "MD",

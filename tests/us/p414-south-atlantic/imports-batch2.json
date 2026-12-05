@@ -7,25 +7,25 @@
       "path": "data/us/2026/south-atlantic/MD.yaml",
       "sha256": "4029aa4f8af0c1c96cfa8be8ee964a076fa33d69e3a0e90c82e2d37a912e909f",
       "productionSha256": "f74ac3f6ac9aaf4bc95fd5d119ab68e0db5fff59e8003f2a6ab09e60875061f6",
-      "change": "PR review: federal subtraction program verified-zero (engine has no md-no-federal-tax-subtraction-v1)"
+      "change": "#606 review"
     },
     {
       "path": "data/us/2026/south-atlantic/SC.yaml",
       "sha256": "637ed951532fafab9540139b2a68f94718a5ad35068eb41eae9de0055428bfc8",
-      "productionSha256": "99688da7e948b88ddfe6cf4f15e0f99125f7260efd381e7518d3c9921cd8e412",
-      "change": "PR review: federal subtraction program verified-zero; P6a-sa additional-dependent-age-exclusive (6) in the base"
+      "productionSha256": "fe1a05020141d87ccd0b4dcd02a8e5fdf7530cc8017165af4f56a6ec439a1ff3",
+      "change": "#606 review"
     },
     {
       "path": "data/us/2026/south-atlantic/VA.yaml",
       "sha256": "a3c757a60ffaecd2218b4837f10acc348b1da98e6fd0fa9143eef7aec439b990",
-      "productionSha256": "159fb066fffb1fbbf5a44b9b507e0e58d928d9c8ee6db83b40bd18a271b81523",
-      "change": "PR review: federal subtraction program verified-zero (engine has no va-no-federal-tax-subtraction-v1)"
+      "productionSha256": "38789cd9a1665051525014ce79c98a9556159a5312fbcc45cfabb11a3624d812",
+      "change": "#606 review"
     },
     {
       "path": "data/us/2026/south-atlantic/WV.yaml",
       "sha256": "ac4e29c6387a017b4a8b011779205d52e3ccae62f359b89467ef2be647666f11",
-      "productionSha256": "9f77f5cc7921864576cdaaf70db64485fdd232a16ba625182a0a7507d22a6653",
-      "change": "PR review: federal subtraction program verified-zero (engine has no wv-no-federal-tax-subtraction-v1)"
+      "productionSha256": "6e1e1f07ce0f09d4e0e443bab647eae746e0a2dd77ed2ae6ca463fc035bdcc6c",
+      "change": "#606 review"
     },
     {
       "path": "tests/us/p4-sa/inputs/derive/MD-driving.json",

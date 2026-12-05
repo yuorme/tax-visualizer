@@ -4643,3 +4643,24 @@ p414-wv-heptc-law:
   vintage: "2026"
   retrievedOn: 2026-12-04
   publicationStatus: final
+p606-md-dependent-exemption:
+  label: Maryland Tax-General §10-211 exemptions and AGI limits
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-211.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p606-md-filing-requirement:
+  label: Maryland Tax-General §10-805 resident filing requirement
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-805.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
+p606-md-no-liability:
+  label: Maryland Tax-General §10-809 no liability and refund-only returns
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-809.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-05
+  publicationStatus: final
