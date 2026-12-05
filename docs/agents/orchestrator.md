@@ -25,7 +25,12 @@ Dispatching:
 - Write each brief as a self-contained spec, pointing at the issue rather than pasting it: issue number, role file,
   owned files, tier and effort, base branch, and the evidence of done (checks, pull request, year-diff for data).
   Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch
-  directory outside the worktree. Take counts and ranges from the repo or issue ([M8](../retros/milestone-8.md)).
+  directory outside the worktree. Codex reviews reuse one persistent detached review worktree (checkout each head;
+  keep `node_modules`); Claude reviews get none, as the harness provides it.
+- Write review briefs as adversarial: give the reviewer the diff, the issue, the sources and, for a delta review, the
+  prior findings, but not the author's fix narrative. Tell it to assume the change is wrong and find a household or
+  input where the number is wrong. A Complex task gets two such reviewers (see AGENTS.md); others get one.
+  Take counts and ranges from the repo or issue ([M8](../retros/milestone-8.md)).
 - Agents commit, push, open pull requests and post verdicts themselves; if one can't, that's an access block (above).
 - Start every independent agent, then wait; don't poll, but run each so you're notified when it exits. Resume an
   agent stopped at its turn limit once if it committed or reported a finding since its last stop; else report it.
