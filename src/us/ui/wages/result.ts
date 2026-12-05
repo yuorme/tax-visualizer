@@ -1,3 +1,6 @@
+import { displayEfficiency } from "../../../ui/driving-units.ts";
+import type { ResolvedInput } from "../../contracts/values.ts";
+import { evidenceText } from "../topics/evidence.ts";
 import type { WageEstimate } from "./estimate.ts";
 
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -9,7 +12,37 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string) {
   return el;
 }
 
-export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: string) {
+function assumptionValue(input: Extract<ResolvedInput, { status: "available" }>) {
+  if (input.unit === "L/100km") return `${quantity.format(displayEfficiency(input.value, "us"))} US mpg`;
+  if (input.unit === "miles/year") return `${Math.round(input.value).toLocaleString("en-US")} miles/year`;
+  if (input.unit.startsWith("USD")) return dollars.format(input.value) + input.unit.slice(3);
+  return `${quantity.format(input.value)} ${input.unit}`;
+}
+
+function disclosure(root: HTMLElement, title: string, key: string, initiallyOpen = false) {
+  const details = element("details");
+  details.append(element("summary", title));
+  details.open = root.dataset[key] === undefined ? initiallyOpen : root.dataset[key] === "true";
+  details.ontoggle = () => {
+    if (details.isConnected) root.dataset[key] = String(details.open);
+  };
+  return details;
+}
+
+function termWithSource(label: string, input: ResolvedInput, sources: Record<string, string>) {
+  const term = element("dt", label);
+  if ("evidence" in input) {
+    const tip = element("button", "i");
+    tip.type = "button";
+    tip.className = "info";
+    tip.setAttribute("aria-label", `Source for ${label.toLowerCase()}`);
+    tip.dataset.tip = evidenceText(input.evidence, sources);
+    term.append(" ", tip);
+  }
+  return term;
+}
+
+export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: string, sources: Record<string, string>) {
   root.replaceChildren();
   if (estimate.status === "missing") {
     root.append(element("h3", "Coverage gap"), element("p", `No jurisdiction data is available for ${home}.`));
@@ -29,32 +62,47 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
     gaps.append(list);
     root.append(gaps);
   }
-  const details = element("details");
-  details.append(element("summary", "Household assumptions"));
+  const local = disclosure(root, "Jurisdiction taxes", "showLocal", true);
+  const lines = element("dl");
+  for (const [id, label, key] of [
+    ["sales", "Sales tax", "combinedSalesPercent"],
+    ["county-income", "County income tax", "countyEffectivePercentOfGross"],
+    ["city-income", "City income tax", "cityEffectivePercentOfGross"],
+    ["property", "Owner property tax", "annualOwnerTax"],
+  ] as const) {
+    const line = tax.lines.find(item => item.id === id);
+    if (!line) continue;
+    const input = estimate.inputs[key];
+    const rate = input.status === "available" && input.unit === "percent" ? ` at ${quantity.format(input.value)}%` : "";
+    const origin = input.status === "available" ? ` · ${input.origin}` : "";
+    const value = line.amount === undefined ? line.reason : `${dollars.format(line.amount)}${rate}${origin}`;
+    const amount = element("dd", value);
+    amount.dataset.line = id;
+    lines.append(termWithSource(label, input, sources), amount);
+  }
+  local.append(lines);
+  root.append(local);
+  const details = disclosure(root, "Household assumptions", "showAssumptions");
   const rows = element("dl");
-  for (const { label, input, sources } of estimate.assumptions) {
-    const term = element("dt", label);
-    rows.append(term);
+  for (const { label, input } of estimate.assumptions) {
+    rows.append(termWithSource(label, input, sources));
     if (input.status !== "available") {
       rows.append(element("dd", input.reason));
       continue;
     }
-    const value = input.unit.startsWith("USD") ? dollars.format(input.value) : quantity.format(input.value);
-    const unit = input.unit.replace("USD", "");
-    const amount = element("dd", `${value}${unit.startsWith("/") || !unit ? "" : " "}${unit} · ${input.origin}`);
-    if (input.origin === "Default") {
-      const tip = element("button", "i");
-      tip.type = "button";
-      tip.className = "info";
-      tip.setAttribute("aria-label", `Source for ${label.toLowerCase()}`);
-      const { evidence } = input;
-      tip.dataset.tip = [evidence.estimated ? "Estimated." : "", ...sources, evidence.vintage, evidence.derivation]
-        .filter(Boolean)
-        .join(" ");
-      term.append(" ", tip);
-    }
+    const amount = element("dd", `${assumptionValue(input)} · ${input.origin}`);
     rows.append(amount);
   }
+  const gallons = estimate.gallons;
+  rows.append(
+    element("dt", "Annual gasoline"),
+    element(
+      "dd",
+      gallons.status === "complete"
+        ? `${quantity.format(gallons.value)} US gallons/year`
+        : gallons.gaps.map(g => g.reason).join(" "),
+    ),
+  );
   details.append(rows);
   root.append(details);
 }

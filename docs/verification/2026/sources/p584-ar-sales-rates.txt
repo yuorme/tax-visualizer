@@ -1,0 +1,307 @@
+Title: Arkansas state sales and use tax rates
+URL: https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/sales-use-tax/sales-use-tax-rates/state-sales-use-tax-rates/
+Fetched: 2026-12-04
+SHA-256 of the original: ede034659f5872a1642fd0d0e5dfc54891aa66b56cf9447eb8a25fbf7903ce5c
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip to content
+
+Fraud Alert: Be aware of multiple fraudulent text scams requesting payment for Department of Finance and Administration (DFA) on fees, fines or tolls. The department will NEVER request payment or bank information via text or phone call. Please report it as spam and delete the message.
+
+The Official Website of the State of Arkansas
+
+[image: Department of Finance and Administration Green Seal]
+[image: Hermes 2025 Gold Winner]
+
+# State Sales & Use Tax Rates
+
+Home ❯ Taxes ❯ Excise Tax Administration ❯ Sales & Use Tax ❯ Sales & Use Tax Rates ❯ State Sales & Use Tax Rates
+
+- Taxes
+
+- Income Tax Administration
+
+- Corporation Income Tax
+
+- Forms
+
+- Corporation Forms Archive
+
+- Partnership/LLC
+
+- Partnership/LLC Forms
+- FAQs
+
+- Pass-Through Entity Tax
+- Small Business Corporate (Sub-S)
+- Withholding Pass-Through Tax
+
+- Withholding Pass-Through Tax Forms
+
+- Corporate FAQs
+
+- Individual Income Tax
+
+- Credit Card Payments
+- Deadlines & Extensions
+- Earned Income Tax Credit
+- Forms
+
+- 2025 Tax Forms
+- 2024 Tax Forms
+- 2023 Tax Forms
+- 2022 Tax Forms
+- 2021 Tax Forms
+- 2020 Tax Forms
+- 2019 Tax Forms
+- Forms Archive
+
+- Setoff Application Instructions
+- What’s New?
+
+- What’s New for 2022
+- What’s New for 2021
+- What’s New for 2018
+- What’s New for 2017
+- What’s New for 2016
+
+- FAQs
+
+- Additional FAQs
+
+- Fiduciary and Estate Income Tax Forms
+- Composite Filing
+- Arkansas eFile
+
+- FreeFile Program for Individual Income Tax
+- eFiling Rejection Information
+
+- Pass-through Entity Tax
+
+- Pass-Through Entity Tax Forms
+
+- Payment Vouchers
+- Small Business Corporate (Sub-S)
+- Withholding Tax Branch
+
+- Withholding Tax Forms & Instructions
+- Due Dates
+
+- Excise Tax Administration
+
+- Sales & Use Tax
+
+- Arkansas Taxpayer Access Point (ATAP) Contact Us
+- ATAP FAQ(s)
+- Sales & Use Tax Rates
+
+- City and County Sales & Use Tax Rates
+- State Sales & Use Tax Rates
+
+- Sales and Use Tax FAQs
+- Close or Update Account
+- Remote Sellers and Marketplace Facilitators
+- 2026 Sales Tax Holiday
+- Business Closure Orders
+- Consumer Use Tax
+- Due Dates
+- Electronic Filing and Payment Options
+- Sales and Use Tax Forms
+- Local Tax Lookup Tools
+- Permit ID Inquiry
+- Recent Changes in Sales & Use Tax
+
+- Sales & Use Tax Law Changes
+- State Sales & Use Tax Rate Changes
+- Local Sales & Use Tax Rate Changes
+
+- Return File Upload Information
+- Special Event Sales Tax Info
+- Streamlined Tax Lookup
+- Streamlined Sales Tax Project
+- Register for a Tax Account
+- Exemption Statistics
+- NAICS Code Information
+- Report Suspicious Tax Activity
+- Tax Collection Data
+
+- State Tax Collections
+- Local Tax Collections
+
+- Voluntary Disclosure Program
+- Who must pay by EFT?
+- Commercial Farmer Sales Tax Exemption​
+
+- Motor Fuel Tax
+
+- Motor Fuel Tax Forms
+- Statistics
+
+- Miscellaneous Tax
+
+- Casino Gaming and Sports Wagering
+- Miscellaneous Tax Descriptions
+- Arkansas Miscellaneous Tax Laws
+
+- Ad Valorem Assessments
+- Beer/Malt Beverage Tax
+- Liquors Tax
+- Wine Tax
+- Amusement Machines Tax
+- Beauty Pageants
+- Bingo/Raffle Tax
+- Car Wash Water Usage Fee
+- Casino Gaming & Sports Wagering Tax
+- Cigarettes Tax
+- Cigarette Paper Tax
+- Other Tobacco Products Tax
+- Construction Surcharge Tax
+- Fantasy Sports Games Tax
+- Promotion Assessments Tax
+
+- Beef
+- Bovine
+- Catfish Feed
+- Corn and Grain Sorghum
+- Pseudorabies
+- Rice
+- Soybean
+- Wheat
+
+- Real Property Transfer Tax
+- Brine Tax
+- Oil Tax
+- Natural Gas Tax
+- Timber
+- Other Severance Tax
+- Soft Drink Tax
+- Telephone Surcharge Tax
+- Vending Machine Tax
+- Waste Tire Fee
+
+- Tax Clearance or Certificate of Tax Standing
+
+- Tax Credits/Special Refunds
+
+- Tax Credits and Special Refunds Forms
+- Authorization for Release of Account Registration Numbers
+- Business Incentives and Credits
+- New Car Lemon Law
+- Sales Tax Credit For Automobile Destroyed By Catastrophic Event
+- Sales Tax Credit for Sale of a Used Vehicle
+
+- Field Audit Administration
+
+- Collections Office
+- District Offices
+- Voluntary Disclosure Program
+
+- Office of Problems Resolution
+
+- Working with Problems Resolution
+- Offers in Compromise
+- Helpful Information for Taxpayers
+- Tax Advisory Council
+
+← View All DFA Offices
+
+## State Sales & Use Tax Rates
+
+Statewide Tax Rates | Code | Effective Date | Header Label
+State Sales and Use Tax | – | 07/01/2013 | 6.500%
+State Reduced Food Tax | – | 01/01/2026 | 0.000%
+State Electricity Manufacturing Tax | – | 01/01/2015 | 1.625%
+State Manufacturing Utility Tax | – | 07/01/2015 | 0.625%
+Aviation Sales and Use Tax | – | 07/01/2013 | 6.500%
+Mixed Drink Tax | 80-21 | 01/01/1988 | 10.000%
+Additional Mixed Drink Tax | 80-04 | 07/01/1989 | 4.000%
+Liquor Excise Tax | 80-20 | 03/19/1951 | 3.000%
+Parks and Tourism Tax | 80-01 | 07/01/1989 | 2.000%
+Short Term Rental Tax | 80-03 | 07/01/1989 | 1.000%
+Residential Moving Tax | 80-05 | 07/01/1993 | 4.500%
+Wholesale Vending Tax | 80-16 | 07/01/2004 | 7.000%
+Long Term Rental Vehicle Tax | 80-07 | 07/01/2015 | 0.000%
+Short Term Rental Vehicle Tax | 80-12 | 07/01/2001 | 10.000%
+Beer Excise Tax | 80-23 | 07/31/2007 | 1.000%
+
+## Explore All of the ways DFA Can Serve You
+
+[image: tax icon]
+
+### taxes
+
+[image: Icon of a drivers license]
+
+### Drivers
+
+[image: Icon of a car]
+
+### vehicles
+
+[image: Icon of children]
+
+### child support
+
+[image: Building Icon]
+
+### business
+
+[image: icon of a hand shake]
+
+### grants
+
+## Top Services
+
+Where's my refund?
+Sales & Use Tax
+Child Support
+Motor Vehicle Forms
+Replacement Titles
+Register to Vote
+
+## About DFA
+
+Divisions of DFA
+Office Locations Near Me
+Online Services
+Secretary's Office
+News
+Events
+
+## Follow Us
+
+Facebook-square X-twitter Instagram Linkedin
+Contact Us
+[image: DFA Seal]
+[image: DFA Seal]
+
+## Top Online Services
+
+MyArkansas
+Car Tag Renewal
+Find a Job
+Assess & Pay Property Taxes
+
+## Helpful Information
+
+Arkansas Help Center
+Full Service Directory
+Find a Local Library
+State Employee Portal
+
+## Your Arkansas.gov
+
+Governor Sarah Huckabee Sanders
+Elected Officials
+Find My Representatives
+Find an Agency
+State Employee Directory
+
+- Privacy Policy
+- Alerts
+- Security Policy
+- Acceptable Use
+- Transparency
+
+©2026 Arkansas Department of Finance and Administration. All rights reserved.

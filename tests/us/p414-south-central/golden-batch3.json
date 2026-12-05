@@ -5,11 +5,11 @@
         "federal": "itemized-income-tax",
         "state": "itemized"
       },
-      "payment": 2561,
-      "federalTaxable": 77412.08854699574,
+      "payment": 2562,
+      "federalTaxable": 77411.08854699574,
       "stateTaxable": [79973],
-      "score": 14307,
-      "netYearlyTax": 26023.52134822405,
+      "score": 14308,
+      "netYearlyTax": 26024.52134822405,
       "lines": {
         "sales": 1892,
         "county-income": 0,
@@ -22,7 +22,7 @@
         "federal-additional-medicare": 0,
         "ar-employee-payroll-zero": 0,
         "federal-income": 11746,
-        "state-income": 2561
+        "state-income": 2562
       }
     },
     "tx-renting-family": {
@@ -409,7 +409,7 @@
       "state": 2192
     },
     {
-      "name": "AR1000ES first regular row at $80,000",
+      "name": "annual regular band ending at $80,000",
       "status": "single",
       "wages": [82470],
       "bases": [
@@ -426,7 +426,7 @@
       "state": 2562
     },
     {
-      "name": "AR1000ES second regular row ends at $94,700",
+      "name": "last annual regular band ends at $94,700",
       "status": "single",
       "wages": [97170],
       "bases": [
@@ -436,11 +436,11 @@
           "deduction": 2470,
           "taxableIncome": 94700,
           "line28": 94700,
-          "schedule": 3134.86
+          "schedule": 3135
         }
       ],
       "credits": [[29, 29, 0, 0]],
-      "state": 3105.86
+      "state": 3106
     },
     {
       "name": "first Act 2 adjustment band",
@@ -511,7 +511,7 @@
       "state": 3589
     },
     {
-      "name": "exact high schedule from $100,000",
+      "name": "last high midpoint dollar at $100,000",
       "status": "single",
       "wages": [102470],
       "bases": [
@@ -521,11 +521,11 @@
           "deduction": 2470,
           "taxableIncome": 100000,
           "line28": 100000,
-          "schedule": 3620
+          "schedule": 3618
         }
       ],
       "credits": [[29, 29, 0, 0]],
-      "state": 3591
+      "state": 3589
     },
     {
       "name": "medical above 10% of AGI",

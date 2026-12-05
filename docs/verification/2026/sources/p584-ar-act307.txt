@@ -1,0 +1,49 @@
+Title: Arkansas Act 307 of 2021, property tax payment year
+URL: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2021R%2FPublic%2FACT307.pdf
+Fetched: 2026-12-04
+SHA-256 of the original: e8f44639b80c0837a2020872b661d92d0cc0cf5d6f38947dd2139a431e7a5073
+Publication date modified: 2021-03-09
+PDF pages: 2 of 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 3 ---
+
+HB1345
+2 01/28/2021 3:34:22 PM JLL012
+1
+SECTION 2. Arkansas Code § 26-35-501(a)(1), concerning the time to pay2
+property tax and the timeline for making installment payments of property3
+tax, is amended to read as follows:4
+(a)(1)(A) All Except as provided in subdivision (a)(1)(B) of this5
+section, all ad valorem taxes levied on real and personal property by the6
+several county courts of the state when assembled for the purpose of levying7
+taxes, except taxes on the property of utilities and carriers and all ad8
+valorem taxes on real property held in escrow, are due and payable between9
+the first business day in March and October 15 inclusive in the year10
+succeeding the year in which the levy is made.11
+(B) A county collector may open the tax books for payment12
+of ad valorem taxes before the first business day in March if:13
+(i) The tax books have been delivered; and14
+(ii) The real and personal property taxes have been15
+certified for collection.16
+17
+SECTION 3. Arkansas Code § 26-35-501(a)(2)(A)(i), concerning the time18
+to pay property tax and the timeline for making installment payments of19
+property tax, is amended to read as follows:20
+(i) The first installment of one-fourth (¼) of the21
+amount of the taxes is payable between the first business day in March or, if22
+the county collector opens the tax books early under subdivision (a)(1)(B) of23
+this section, the date the county collector opens the tax books, and the24
+third Monday in April inclusive;25
+26
+SECTION 4. Arkansas Code § 26-36-201(a)(1), concerning the dates that27
+property taxes are due and payable, is amended to read as follows:28
+(a)(1)(A) All Except as provided in subdivision (a)(1)(B) of this29
+section, all taxes levied on real estate and personal property for the county30
+courts of this state, when assembled for the purpose of levying taxes, are31
+due and payable at the county collector's office between the first business32
+day of March and October 15 inclusive.33
+(B) A county collector may open the tax books for payment34
+of taxes before the first business day in March if:35
+(i) The tax books have been delivered; and36

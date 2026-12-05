@@ -38,11 +38,12 @@ export const familySize: CreditComponentDefinition = {
   scope: "state-unit",
   calculate: ({ input }, { params }) => {
     // KY follows section 152(c), including resident children released to the noncustodial parent.
-    // Assume ordinary support and joint-return facts for these children.
     const family = Math.min(
       number(params, "family-size-maximum", "count"),
       input.filingUnit.adults.length +
-        input.filingUnit.dependents.filter(child => residentChild(input, child, params)).length,
+        input.filingUnit.dependents.filter(
+          child => !child.providedOverHalfOwnSupport && residentChild(input, child, params),
+        ).length,
     );
     const threshold = number(
       group(params["threshold-by-family-size"], "threshold-by-family-size"),

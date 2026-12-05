@@ -1,0 +1,56 @@
+#us-topics {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+.us-topic-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1rem;
+}
+.us-topic-toolbar label,
+.us-destination {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+.us-topic-row input {
+  width: min(100%, 16rem);
+}
+#us-topics select,
+#us-topics input,
+#us-destination {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.45rem;
+  max-width: 100%;
+  min-width: 0;
+}
+.us-topic-row {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.us-topic-row .us-label {
+  margin-bottom: 0.25rem;
+}
+.us-topic-row .linkbtn {
+  margin-left: 0.5rem;
+}
+.us-topic-row [aria-invalid="true"] {
+  outline: 1px solid var(--loss);
+}
+.us-topic-row [hidden],
+.us-topic-toolbar [hidden] {
+  display: none;
+}
+.us-destination {
+  margin: 1rem 0;
+}
+#us-comparison:not(:empty) {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}

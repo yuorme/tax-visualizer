@@ -10,21 +10,38 @@ import { pilotAmount, pilotColumn, pilotFields, pilotPrograms } from "../p4-fed/
 import references from "../p4-sc/reference-values.json" with { type: "json" };
 import golden from "./golden-batch2.json" with { type: "json" };
 import imports from "./imports-batch2.json" with { type: "json" };
-import { child, complete, household, near, registerHouseholdTests, year } from "./production.ts";
+import { child, complete, household, incomplete, near, registerHouseholdTests, year } from "./production.ts";
 
 const root = path.resolve(import.meta.dirname, "../../..");
 const { probes } = golden;
 const label = "South Central batch 2";
 type Status = UsScenario["filingUnit"]["filingStatus"];
 
-test(`${label} files match collector commit 89bcccf byte for byte`, () => {
+test(`${label} files match collector commit 89bcccf byte for byte, except Alabama's reviewed change`, () => {
   assert.equal(imports.commit, "89bcccffca9837c80d18a55f3b03a8ae8230ddb5");
   assert.equal(imports.files.length, 31);
+  const changed: string[] = [];
   for (const file of imports.files) {
     const bytes = fs.readFileSync(path.join(root, file.path));
-    assert.equal(createHash("sha256").update(bytes).digest("hex"), file.sha256, file.path);
+    const actual = createHash("sha256").update(bytes).digest("hex");
+    const expected = "productionSha256" in file ? file.productionSha256 : file.sha256;
+    assert.equal(actual, expected, file.path);
+    if (actual !== file.sha256) changed.push(file.path);
   }
+  assert.deepEqual(changed, ["data/us/2026/south-central/AL.yaml"]);
   for (const code of imports.jurisdictions) assert.ok(year.jurisdictions.some(j => j.jurisdiction === `US-${code}`));
+});
+
+test(`${label} AL reports a coverage gap when the charitable floor is missing`, () => {
+  const data = structuredClone(year);
+  const base = data.jurisdictions.find(j => j.jurisdiction === "US-AL")?.incomeTax.base;
+  assert.equal(base?.status, "available");
+  const program = base.programs.find(p => p.id === "al-base");
+  assert.ok(program);
+  assert.ok(Object.hasOwn(program.params, "charitable-agi-floor"));
+  delete program.params["charitable-agi-floor"];
+  const scenario = household("US-AL", { wages: [100000], entries: { annualCharitableGifts: 500 } });
+  assert.ok(incomplete(scenario, data).some(gap => gap.path === "charitable-agi-floor"));
 });
 
 registerHouseholdTests("US-AL", golden.AL, label);

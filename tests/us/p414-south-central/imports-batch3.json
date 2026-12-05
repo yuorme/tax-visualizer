@@ -5,7 +5,9 @@
   "files": [
     {
       "path": "data/us/2026/south-central/AR.yaml",
-      "sha256": "e4dcd6fb3c6f87b88d2537b2749e24028677d67280158f579cc4a2b461c8cd60"
+      "sha256": "e4dcd6fb3c6f87b88d2537b2749e24028677d67280158f579cc4a2b461c8cd60",
+      "productionSha256": "22f6aa52d472280ee39c5631ca8bf311aaa1fa9b3fda2dc0fcc308b0c3701836",
+      "change": "#584"
     },
     {
       "path": "tests/us/p4-sc/packets/AR-driving.json",
