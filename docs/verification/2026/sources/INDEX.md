@@ -281,3 +281,20 @@ announcement returned HTTP 403 to direct requests. It is explicitly a short veri
 | [p4-ne-nj-eitc](p4-ne-nj-eitc.txt) | Official Site of The State of New Jersey | https://www.nj.gov/treasury/taxation/eitc/eitcinfo.shtml | 2026-12-02 | `b8e7066fccd3c9c4197b60d59ddd0c8a1edf29b43113c1b295d85a710457ca1e` |
 | [p4-ne-nj-exemptions](p4-ne-nj-exemptions.txt) | Official Site of The State of New Jersey | https://www.nj.gov/treasury/taxation/njit2.shtml | 2026-12-02 | `36363f7f95f7e93ee995d548458a794f76414af1da043d2dd4ff82bc6a2a546a` |
 | [p4-ne-nj-resident-2025](p4-ne-nj-resident-2025.txt) | 2025 NJ-1040 Instructions | https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf | 2026-12-02 | `fe7977419b70d0c3dcc392c328adc5f58f3b99937e0d2f79aecf6ac368872c31` |
+
+## Northeast batch 2 — RI
+
+| Source | Publication | URL | Retrieved | Original SHA-256 |
+| --- | --- | --- | --- | --- |
+| [p4-ne-fix-ri-es](p4-ne-fix-ri-es.txt) | 2026 RI-1040ES | https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-01/2026%20RI-1040ES_w.pdf | 2026-12-02 | `d643f8f49f33b171b40850146b52a89ad48fcd234af5a2a413d58998e98442ce` |
+| [p4-ne-fix-ri-lead-draft2026](p4-ne-fix-ri-lead-draft2026.txt) | 2026 RI-6238_v2_Layout 1 | https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/2026%20RI-6238_bd.pdf | 2026-12-02 | `67da6d828d648305921835cba408baa910a9dd18d5d75ccb6bc8be1a2d93c3da` |
+| [p4-ne-fix-ri-local-zero](p4-ne-fix-ri-local-zero.txt) | State Aid to Local Governments | https://www.rilegislature.gov/housefiscalreport/2020/Local%20Aid%202026%20Edition.pdf | 2026-12-02 | `fb2d373ad17d03fac4e6e75e8a197a477cbcc9a51673e44cc8fc32b6c361a4a4` |
+| [p4-ne-fix-ri-wages](p4-ne-fix-ri-wages.txt) | DLT employer tax FAQ, employee benefit contributions | https://dlt.ri.gov/employers/employer-tax-unit/frequently-asked-employer-tax-questions | 2026-12-02 | See extract for retrieval and provenance |
+| [p4-ne-ri-acs-2025](p4-ne-ri-acs-2025.txt) | ACS1 2025 Rhode Island housing E001 | https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/ | 2026-12-02 | See extract for retrieval and provenance |
+| [p4-ne-ri-housing-2026](p4-ne-ri-housing-2026.txt) | 2026 1040H_Layout 1 | https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/2026%201040H_bd.pdf | 2026-12-02 | `1d442d02af12b9174326e878120d22d237b64a404c690a4463fcdaa37f3fbcbf` |
+| [p4-ne-ri-income-law](p4-ne-ri-income-law.txt) | Title 44 Taxation | https://webserver.rilegislature.gov/Statutes/TITLE44/44-30/44-I/44-30-2.6.htm | 2026-12-02 | `a643f5372fd7edce84055a398ed97e5fb3ef153dfc711049350c724c82a0b298` |
+| [p4-ne-ri-payroll-2026](p4-ne-ri-payroll-2026.txt) | UNEMPLOYMENT TDI/TCI | https://dlt.ri.gov/sites/g/files/xkgbur571/files/2025-12/FINAL%202026%20Quick%20Reference.pdf | 2026-12-02 | `c4ab20b343f2ba5b799fb733b941a6757150f1ead669c79a876d9670cd966cf3` |
+| [p4-ne-ri-rates-2026](p4-ne-ri-rates-2026.txt) | 2025 Inflation Adjustments | https://tax.ri.gov/sites/g/files/xkgbur541/files/2025-11/ADV_2025_22_Inflation_Adjustments.pdf | 2026-12-02 | `755bc7584a6c67ba01b57da27056cd0283dcc9501d9131e7b55217decfac6eef` |
+| [p4-ne-ri-resident-2026](p4-ne-ri-resident-2026.txt) | 2026 1040R Instructions_112026_Layout 1 | https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/2026%201040R%20Instructions_112026_b.pdf | 2026-12-02 | `8b356e89b3f7f39618dd3836bb93df1eb388b191552a785cb527f4f3818382ef` |
+| [p4-ne-ri-sales-rate](p4-ne-ri-sales-rate.txt) | Title 44 Taxation | https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm | 2026-12-02 | `e948285bff7260cb90ac5221e2c25993cd3725f9a051ead60576e83a99d1dcc6` |
+| [p414-ri-tax-table-draft](p414-ri-tax-table-draft.txt) | 2026 RI Tax Tables_Multi.xls | https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-10/2026%20RI%20Tax%20Tables_Multi_d.pdf | 2026-12-04 | `d181c423e1aad45f3b3b5d4051cb0a1771eaf49982b0525a57a4ba7d608967b7` |

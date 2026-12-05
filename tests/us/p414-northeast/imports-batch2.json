@@ -2,7 +2,8 @@
   "commit": "d6f9e0bbd0a8decc6c670a737664cc1d5de655f5",
   "jurisdictions": [
     "MA",
-    "NJ"
+    "NJ",
+    "RI"
   ],
   "files": [
     {
@@ -12,6 +13,10 @@
     {
       "path": "data/us/2026/northeast/NJ.yaml",
       "sha256": "9ada489e305a4b1cc9bd9c2b6ea4bb45910e5d9e4587c876dc5a2b50f295b687"
+    },
+    {
+      "path": "data/us/2026/northeast/RI.yaml",
+      "sha256": "2bbf89c9922199fa8fc267c53f994ce862e420b3cf5acb763022fcde057b554a"
     },
     {
       "path": "docs/verification/2026/sources/p4-ne-eia-fuel-2026.txt",
@@ -84,6 +89,22 @@
     {
       "path": "docs/verification/2026/sources/p4-ne-fix-nj-staynj.txt",
       "sha256": "ac659dd1a5c7e79cb67ad6cdaab8ea7b54dc931e2915b18cd58871c4a66fe116"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ri-es.txt",
+      "sha256": "8a88c39cf61a9d89cc9f278c60705bf8a715a9150b4300c0d9b231a12d3a9eb5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ri-lead-draft2026.txt",
+      "sha256": "a4c185e891b99f3728f1fc19baf35a9662742665abd0691fe38bde089bf9d988"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ri-local-zero.txt",
+      "sha256": "43ed85b8a067d4f2bcc243140c7d57dacadfc7317f32004d439ed0f098b491f7"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-fix-ri-wages.txt",
+      "sha256": "520c340b5ed45c3a65628675e9c6e933b0ce452744d543ab4cd2d7c82c7f2a54"
     },
     {
       "path": "docs/verification/2026/sources/p4-ne-ma-acs-2025.txt",
@@ -226,6 +247,34 @@
       "sha256": "81a52595644d43debf8e99696cd60f3b541b886d7cf7105bbf12a59a160e46af"
     },
     {
+      "path": "docs/verification/2026/sources/p4-ne-ri-acs-2025.txt",
+      "sha256": "efea71630dbea0b36e943d483e2383bbac1476614682744c2ba419751fd4b013"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ri-housing-2026.txt",
+      "sha256": "f30fc754ff444ff3d1a3b2f43ab58995c407049b2d9cdd1133a60fe8efcdce60"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ri-income-law.txt",
+      "sha256": "4b3a6b8b21a4ee3bb5b3c4832378af32d9506b697fac27169e497edabbffe0e2"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ri-payroll-2026.txt",
+      "sha256": "5be6a36e5c32e8d6eb619fd1d3555b149b6f7b5c1699326abf2759199dec4ff5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ri-rates-2026.txt",
+      "sha256": "dc9b0d7b4cf953ea7b0165fc2e396c007b46d337ff0b94224de129fbca614be5"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ri-resident-2026.txt",
+      "sha256": "03337c5261a4486ce41c53d7017459cd116837462d85e56d30b9c32f2b769098"
+    },
+    {
+      "path": "docs/verification/2026/sources/p4-ne-ri-sales-rate.txt",
+      "sha256": "92233b73cccfe4d6515bd42b09077c60bda9d337192a10131a64ccf3ada37b10"
+    },
+    {
       "path": "docs/verification/2026/sources/p4-ne-sales-2026.txt",
       "sha256": "0919c47517dcd74f5237fa386d478edb41338a402855968f094a6b8a2f2b52f9"
     },
@@ -260,6 +309,22 @@
     {
       "path": "tests/us/p4-ne/packets/NJ-local-income.json",
       "sha256": "8f06bab851d04f46ab40ac6909e1a0faa6aa1ed944321bcc55fecd0465b4d603"
+    },
+    {
+      "path": "tests/us/p4-ne/packets/RI-driving.json",
+      "sha256": "4a671a9a3dbc9349ae7997cfa9ba363bda3e6a9da29ed47b42e7f52a55e1d885"
+    },
+    {
+      "path": "tests/us/p4-ne/packets/RI-housing.json",
+      "sha256": "3505311bfb8b9ac9e53a4ffe357b426e9d954dc66b7db5b70434ba3fc23c18e3"
+    },
+    {
+      "path": "tests/us/p4-ne/packets/RI-irs-spending.json",
+      "sha256": "3e8371bb6bba8cc7e13632e042ec6dac8216e6f499feb1d7f77eea1654b8bdb8"
+    },
+    {
+      "path": "tests/us/p4-ne/packets/RI-local-income.json",
+      "sha256": "d88b8b72184aef972a9e0f1a730d32e0c258f0bcc9b5a5e0f0b8c39c86ba3fbd"
     }
   ]
 }

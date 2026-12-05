@@ -1,0 +1,13 @@
+ri-uniform-schedule:
+  # Draft resident return uses the tax table below this limit. The engine still uses the continuous schedule.
+  table-below:
+    status: available
+    value: 100000
+    unit: USD/year
+    evidence: &table
+      sources: [p414-ri-tax-table-draft]
+      vintage: 2026 draft
+      basis: derived
+      estimated: true
+      derivation: Transcribed from the November filing-season draft pending the final tax table.
+  table-band-width: { status: available, value: 50, unit: USD/year, evidence: *table }

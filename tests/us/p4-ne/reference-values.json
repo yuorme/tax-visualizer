@@ -256,5 +256,59 @@
         "source": "p4-ne-nj-estimated-2026"
       }
     ]
+  },
+  "RI": {
+    "topWageRate": {
+      "jurisdiction": "US-RI",
+      "ratePercent": 5.99,
+      "sources": [
+        "p4-ne-ri-rates-2026"
+      ]
+    },
+    "publishedCases": [],
+    "operativeCases": [
+      {
+        "jurisdiction": "US-RI",
+        "program": "ri-uniform-schedule",
+        "taxableIncome": 1,
+        "initialTaxCents": 4,
+        "source": "p4-ne-fix-ri-es"
+      },
+      {
+        "jurisdiction": "US-RI",
+        "program": "ri-uniform-schedule",
+        "taxableIncome": 1000,
+        "initialTaxCents": 3750,
+        "source": "p4-ne-fix-ri-es"
+      },
+      {
+        "jurisdiction": "US-RI",
+        "program": "ri-uniform-schedule",
+        "taxableIncome": 82051,
+        "initialTaxCents": 307693,
+        "source": "p4-ne-fix-ri-es"
+      },
+      {
+        "jurisdiction": "US-RI",
+        "program": "ri-uniform-schedule",
+        "taxableIncome": 83050,
+        "initialTaxCents": 312438,
+        "source": "p4-ne-fix-ri-es"
+      },
+      {
+        "jurisdiction": "US-RI",
+        "program": "ri-uniform-schedule",
+        "taxableIncome": 186451,
+        "initialTaxCents": 803594,
+        "source": "p4-ne-fix-ri-es"
+      },
+      {
+        "jurisdiction": "US-RI",
+        "program": "ri-uniform-schedule",
+        "taxableIncome": 187450,
+        "initialTaxCents": 809578,
+        "source": "p4-ne-fix-ri-es"
+      }
+    ]
   }
 }
