@@ -1,0 +1,337 @@
+Title: 2025 PA-1000 rebate instructions
+URL: https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/ptrr/documents/2025_pa-1000_inst.pdf
+Fetched: 2026-12-05
+SHA-256 of the original: 9704f28e33e8b0746b4002b7a36e55384c053daa1f282410941d20f5ac040d9d
+Publication date modified: 2026-01-13
+PDF pages: 3,10-11 of 32
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 32 ---
+
+STATE SUPPLEMENTARY PAYMENT RECIPIENTS
+The State Supplementary Payment (SSP) is not included
+on your SSA-1099 form. The Department of Human
+Services will issue annual statements to verify your SSP
+benefit. SSP is still considered reportable income. As with
+other Social Security income, only half of the SSP income
+needs to be included on Line 4 of the Property Tax/Rent
+Rebate claim form.
+SOCIAL SECURITY RECIPIENTS WITH
+PA ADDRESSES
+If you were a Pennsylvania resident for all of 2025, you do
+not have to submit proof of your Social Security income
+including Social Security retirement and Supplemental
+Security benefits. The Social Security Administration
+provides Social Security income information to the PA
+Department of Revenue. The PA Department of Human
+Services will provide State Supplementary Payment
+information to the department.
+However, you or the person who prepares your claim will
+need these statements to correctly calculate the amount of
+your rebate. If none of these documents are available, you
+or your preparer will need to estimate the amount you
+received during the year. If the dollar amount you provide
+is not correct, the department will adjust the amount of
+your rebate based upon income amounts reported directly
+to the department by the Social Security Administration or
+the Department of Human Services.
+SOCIAL SECURITY RECIPIENTS WITHOUT
+PA ADDRESSES
+If your address in Social Security Administration records
+was not a Pennsylvania address for 2025, you must submit
+a copy of one of the following documents as proof of your
+2025 Social Security income: Form SSA-1099 reporting
+your 2025 Social Security benefits, a statement from
+Social Security that reports the monthly or yearly Social
+Security/Supplemental Security Income benefits you
+received during 2025, or a bank statement showing the
+amount of Social Security/Supplemental Security Income
+benefits deposited into your account during 2025.
+PHILADELPHIA RESIDENTS
+Please read the special filing instructions on Page 10.
+You are eligible for a Property Tax/Rent Rebate for claim
+year 2025, if you meet the requirements in each of the
+three categories below:
+a. You were 65 or older as of Dec. 31, 2025;
+b. You were not 65, but your spouse who lived with you
+was 65 or older as of Dec. 31, 2025;
+c. You were a widow or widower during all or part of
+2025 and were 50 or older as of Dec. 31, 2025; or
+d. You were permanently disabled and 18 or older
+during all or part of 2025, you were unable to work
+because of your medically determined physical or
+mental disability, and your disability is expected to
+continue indefinitely. If you received Supplemental
+Security Income (SSI) payments, you are eligible for
+a rebate if you meet all other requirements.
+NOTE: If you applied for Social Security disability benefits
+and the Social Security Administration did not rule in your
+favor, you are not eligible for a Property Tax/Rent Rebate
+as a disabled claimant.
+When calculating your total eligible annual household
+income, exclude one-half of your Social Security benefits
+as shown in Box 5 of your SSA-1099 statement, one-half
+of your Supplemental Security Income benefits, one-half of
+your State Supplementary Payment benefits, and one-half
+of any Railroad Retirement Tier 1 benefits as shown on
+Form RRB-1099.
+Your total eligible annual household income, including the
+income that your spouse earned and received while resid-
+ing with you, was $48,110 or less in 2025.
+You must report all items of income, except the nonre-
+portable types of income listed on Pages 8 and 9, whether
+or not the income is taxable for federal or PA income tax
+purposes.
+NOTE: There may be differences between eligibility
+income and PA-taxable income. Please see specific line
+instructions for each category of income.
+To file as a property owner, renter, or owner/renter, you must
+meet all requirements for one of the following categories:
+OWNER
+a. You owned and occupied your home, as evidenced
+by a contract of sale, deed, trust, or life estate held by
+a grantee;
+b. You occupied your home (rebates are for your
+primary residence only); and
+c. You or someone on your behalf paid the 2025
+property taxes on your home.
+RENTER
+a. You rented and occupied a home, apartment, nursing
+home, boarding home, or similar residence in
+Pennsylvania;
+b. Your landlord paid property taxes or agreed to make
+a payment in lieu of property taxes on your rental
+property for 2025 (see Page 11); and
+c. You or someone on your behalf paid the rent on your
+residence for 2025.
+BEFORE YOU BEGIN
+ELIGIBILITY REQUIREMENTS
+CATEGORY 1 – TYPE OF FILER
+CATEGORY 2 – ELIGIBILITY INCOME
+CATEGORY 3 – OWNER, RENTER, OR
+OWNER/RENTER
+revenue.pa.gov 3
+
+--- PDF page 10 of 32 ---
+
+on this page for the proper calculation of the amount on
+Line 14). If you paid your taxes in quarterly installments,
+a tax bill must be submitted for each period. For tax bills
+that are not marked paid by the tax collector, the depart-
+ment will accept a photocopy of both sides of the
+cancelled check along with a copy of the tax bill;
+• Your year-end mortgage statement showing the amount
+of real estate taxes paid;
+• A letter signed by the tax collector certifying that you
+paid your 2025 real estate taxes. The letter should also
+declare the total tax does not include nuisance taxes or
+penalty; OR
+• A receipted copy of your tax billing from your owner’s
+association or corporation. Resident stockholders of a
+cooperative housing corporation, such as a condominium,
+may qualify as property owners based on their pro rata
+share of the property taxes paid to the corporation for
+their residence.
+IMPORTANT: If you are a resident stockholder and you
+paid rent exceeding $5,000, and your property taxes are
+less than $1,000, please see instructions for Line 16 and
+file as a renter only. If you paid rent less than $5,000, see
+instructions for Line 19 and file as an owner/renter.
+The following types of receipted real estate tax bills
+are acceptable:
+• County
+• School district
+• City
+• Borough
+• Township
+Taxes/charges that are not acceptable (even if based
+on millage):
+• Flat rate charges
+• Footage charges
+• Personal property tax
+• Per capita tax
+• Occupational privilege tax
+• Sewer rent
+• Garbage collection charges
+• Municipal assessments such as, or including, road,
+institution, street, library, light, water, fire, debt, and
+sinking fund taxes
+• Interest or penalty payments
+If your tax bills contain any of these charges, you must
+deduct them when completing Line 14.
+ATTENTION PHILADELPHIA RESIDENTS:
+The City of Philadelphia has provided the department
+with electronic records of all receipted 2025 property
+tax bills for Philadelphia that were paid by Dec. 31,
+2025. If you live in the City of Philadelphia and paid
+your 2025 property taxes by Dec. 31, 2025, do not
+include a copy of your receipted property tax bills. If
+you live in Philadelphia and paid your 2025 property
+taxes in 2026, please submit proof of payment as
+outlined in the preceding information.
+NOTE: You or the person who prepares your claim will
+need to know the amount of tax you paid in order to
+correctly calculate your rebate. If you do not have a
+copy of your original tax bill or a copy of your tax
+payment, you or your preparer will need to estimate
+the amount of taxes you paid. If the tax amount you
+provide is not correct, the department will adjust the
+amount of your rebate based upon the paid taxes
+reported to the department by the City of Philadelphia.
+Line 15 - To determine the amount for Line 15, start with
+the amount of your total income on Line 23. In The
+Rebate Table, find the income range that includes your
+Line 23 amount and circle the corresponding maximum
+standard rebate amount. Compare your maximum stan-
+dard rebate amount to the amount on Line 14 and enter
+the lesser amount on Line 15. The maximum standard
+rebate cannot exceed $1,000.
+Line 16 - For Renters Only
+PA Rent Certificate (PA-1000 Schedule RC) - You must
+always complete this schedule before completing Line 16
+or the additional schedules noted later in the instructions
+for this line. If none of the additional schedules apply,
+report the amount from Line 8 of Schedule RC on Line 16
+of your claim form.
+You may claim a rebate only if you pay rent to a property
+owner for a dwelling that you rent for use as a home that is
+a self-contained unit.
+NOTE: A landlord-tenant relationship exists when the
+landlord (lessor) provides the claimant (lessee) with a
+lease for a self-contained unit. This usually means a
+separate kitchen, bath and bedroom.
+The landlord (lessor) must maintain a lease agreement,
+have separate utility bills, have other evidence of a self-
+contained unit, and report the rental income on federal
+and PA tax returns. If the landlord (lessor) also claims a
+Property Tax/Rent Rebate, they must submit a PA-1000
+Schedule E (enclosed in this booklet), and provide their
+federal or PA tax return. You, as the claimant for a rebate,
+are responsible to prove a landlord-tenant relationship.
+Self-contained dwellings for rent eligible for rent rebates
+can include:
+• Apartment in a house
+• Apartment building
+• Boarding home
+• Mobile home
+• Mobile home lot
+• Nursing home
+• Private home
+• Personal care home
+• Assisted living
+• Condominium
+10 PA-1000 Pennsylvania Property Tax or Rent Rebate Program
+
+--- PDF page 11 of 32 ---
+
+• Domiciliary care
+• Foster care
+Rent Payment Subsidies - For the purpose of this rebate
+claim, subtract rent payment subsidies provided by or
+through a governmental agency from the total rent you
+paid. See Line 5 of the PA Rent Certificate.
+Renters must provide one of the following
+proof documents:
+1. A fully completed PA Rent Certificate (PA-1000
+Schedule RC), filled out by the landlord, for
+each place you rented during the year. Keep
+copies for your records. Your landlord or his/her
+authorized agent should complete Lines 1 through 8
+and sign the PA Rent Certificate.
+2. A fully completed PA Rent Certificate, filled out by
+the claimant, along with a notarized Occupancy
+Affidavit or rent receipts. If you cannot get your
+landlord to sign the form, you must still complete and
+submit the PA Rent Certificate (PA-1000 Schedule
+RC) along with the notarized Occupancy Affidavit that
+is below the PA Rent Certificate. The reason the land-
+lord’s signature could not be obtained must be includ-
+ed. You may also submit the form with copies of your
+rent receipts. The rent receipts for each period in
+which you paid the rent must include the landlord or
+his/her agent’s signature, the full amount of rent paid,
+your name and the complete address of the rental
+property.
+NOTE: The department will not accept cancelled checks as
+proof of rent paid. Print your Social Security number on
+each proof document that you submit with your claim form.
+IMPORTANT: If your landlord is a tax-exempt entity and is
+not required to pay property taxes on your rental property,
+you do not qualify for a rent rebate unless your landlord
+makes payments in lieu of taxes. In this situation, landlords
+agree to make reasonable cash payments in lieu of taxes
+to a local government authority (county, municipality,
+school district, fire/police department, etc.) in order to allow
+their residents to claim rent rebates.
+Before completing Line 16 of the claim form, complete any
+schedules listed in the instructions for this line. If you must
+complete more than one schedule, you must complete
+them in alphabetical order.
+If one schedule does not apply to you, skip it, and go to the
+next schedule. You must carry forward, as the total rent
+paid, the last amount shown on the previous schedule you
+complete to the next schedule you complete.
+Report the amount shown on the last schedule that applies
+to you on Line 16 of the claim form.
+PA-1000 Schedule B - If you were a widow or widower age
+50 to 64 who remarried in 2025.
+PA-1000 Schedule D - If you were a renter who received
+cash public assistance in 2025.
+PA-1000 Schedule E - If you used part of your residence
+for a purpose other than living quarters in 2025.
+PA-1000 Schedule F - If your lease shows persons other
+than your spouse or minor children.
+If you were required to complete Schedules B, D, E, or F,
+enter the lesser amount of the total rent paid in 2025 or the
+amount shown as eligible rents paid, on the last schedule
+completed.
+Line 17 - Multiply Line 16 by 20 percent (0.20).
+Line 18 - To determine the amount for Line 18, start with
+the amount of your total income on Line 23. In The Rebate
+Table, find the income range that includes your Line 23
+amount and circle the corresponding maximum rebate
+amount. Compare your maximum rebate amount to the
+amount on Line 17 and enter the lesser amount on Line 18.
+The maximum standard rebate cannot exceed $1,000.
+Line 19 - For Owner/Renter Only
+CAUTION: As an owner/renter, only fill in Oval B
+(Owner/Renter) in Section II of the claim form. Do not fill in
+Oval P or R. Filling in other ovals may reduce your rebate
+amount. If you were both a property owner and a renter
+in 2025, you must calculate your property tax rebate
+separately from your rent rebate. Complete Lines 14 and
+15 to calculate your property tax rebate and complete
+Lines 16 through 18 to calculate your rent rebate.
+Add Lines 15 and 18 - To determine the amount for Line
+19, start with the amount of your total income in Line 23. In
+The Rebate Table, find the income range that includes
+your Line 23 amount and circle the corresponding maxi-
+mum standard rebate amount. Compare your maximum
+standard rebate amount to the sum of Lines 15 and 18 and
+enter the lesser amount on Line 19. The maximum stan-
+dard rebate cannot exceed $1,000.
+Line 20 - In order to comply with banking rules, direct
+deposits are not available for rebates going to bank
+accounts outside the U.S. If your bank account is outside
+the U.S., do not complete the direct deposit Lines 20, 21,
+and 22. The department will send you a paper check.
+If your rebate will be going to a bank account within the
+U.S., you have the option to have your rebate directly
+deposited.
+If you want the Department of Revenue to directly deposit
+your rebate into your checking or savings account at your
+bank, credit union, or other financial institution, place an X
+in the appropriate box on Line 20. Then complete Lines 21
+and 22.
+IMPORTANT: If the direct deposit request is to a represen-
+tative payee bank account or bank account for anyone
+other than the claimant or the claimant’s spouse (in the
+case of a joint claim), each claim filed requesting payment
+to that account must include a copy of the contract, agree-
+ment, or other document authorizing the payee as the
+proper receiver of the claimant’s rebate.
+CAUTION: Be sure to enter the correct routing and account
+numbers. Please check with your financial institution to
+DIRECT DEPOSIT
+revenue.pa.gov 11

@@ -1,0 +1,71 @@
+Title: Pennsylvania
+URL: https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/employer/uc_employershandbook.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: c605589c6226af75d19a06d2c594d1514dbc68516c375ca1fca4ed90c77f2106
+Publication date modified: 2026-02-13
+PDF pages: 9-10 of 36
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 9 of 36 ---
+
+EMPLOYEES WHO WORK IN TWO OR MORE STATES
+If your business has employees who work in more than one state, you may need to
+report their wages to another state. Use the questions below, in order, to help you
+determine which state wages should be reported to:
+1. Is most of the employees’ work performed in Pennsylvania with only minor or
+temporary tasks performed outside of Pennsylvania? If so, report all wages to
+our agency. If not, contact the state in which the services are performed.
+2. If employees do not perform most of their work in one state, do they perform some
+work in the state where its base of operations is located? If so, report their wages
+to the state where the base of operations is located. If they do not have a base of
+operations, consider the next question.
+3. If there is no base of operations, do employees provide services in the state from
+which their work is directed or controlled? This is the location where basic authority
+resides and general control comes from (such as a corporate office), rather than the
+place at which they are supervised. If employees provide services in the state from
+which the work is directed or controlled, report their wages to that state.
+If not, consider the next question.
+4. If the employees do not perform any services in the state from which their work is
+directed or controlled, do the employees perform some work in the state in which
+they live? If so, report their wages to that state.
+If you have any doubt as to which state wages should be reported, please review The Problem of
+Localized and Nonlocalized Employment pamphlet or contact Employer Tax Services at 866-403-6163.
+www.pa.gov/uc | page 9
+
+--- PDF page 10 of 36 ---
+
+EMPLOYEES WHO WORK INTERNATIONALLY
+If your business employs U.S. citizens who perform work outside of the United States,
+those wages must be reported to Pennsylvania if:
+• The work is not covered by any other state, Canada, or the Virgin Islands, AND
+• Your principal place of business is in Pennsylvania.
+QUARTERLY WAGE AND EMPLOYMENT REPORTING EXCEPTIONS
+Wages and credit weeks are not required for individuals who perform services under
+certain circumstances excluded by PA UC Law. Common exemption examples include:
+• Sole proprietors and partner in a general partnership. Wages for other employees
+are required to be reported.
+• You are a sole proprietor and your spouse or children (under the age of 18) work
+for the family business. Wages for other employees are required to be reported.
+Additional information can be found in the Family Employment pamphlet.
+• Real estate or insurance agents who only earn commissions.
+• Clergy members.
+• Church or employees of religious organizations operating primarily for religious
+purposes.
+• Medical students who perform services as a part of a training program.
+• Students who perform services for a school, college, or university that are
+enrolled and regularly attending classes.
+• Inmates who perform services at a custodial or penal institution.
+• Domestic workers (such as babysitter, health aide, housekeeper, gardener, etc.)
+employed by an individual homeowner, local college club, fraternity, or sorority
+paid less than $1,000 in a quarter.
+• Agricultural employer until: (1) business employs at least 10 full-time or part-time
+employees for any part of a day in 20 or more calendar weeks during the current
+or preceding calendar year, or (2) pays $20,000 in cash wages in any calendar
+quarter of the current or preceding calendar year.
+• Elected officials.
+www.pa.gov/uc | page 10
+
+Visual transcription of page9 wage chart (raster image omitted by PDF text extraction), checked against rendered original:
+Wages Include: Qualified Cafeteria or Flexible Benefit Plans financed by employee contributions.
+Wages Do Not Include: Payments by employers to qualified retirement, disability, or life insurance plans; disability payments after six months.
