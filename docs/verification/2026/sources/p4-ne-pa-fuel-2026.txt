@@ -1,0 +1,123 @@
+Title: Motor Fuel Tax Rates
+URL: https://www.pa.gov/agencies/revenue/resources/tax-rates/motor-fuel-tax-rates
+Fetched: 2026-12-02
+SHA-256 of the original: 3b1bf75b93121c0c234f6f0caec1bc6164ca68ba7a9b50aa0cab1eea0fd42630
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Tax Rates
+
+# Motor Fuel Tax Rates
+
+The year links below provide access to the Pennsylvania Bulletin detailing the tax rates and calculations for each year.
+
+In addition to the tax rates below for liquid fuels and fuels, a 1.1 cent per gallon underground storage tank fee is collected by the Insurance Department. This is a fee for the Underground Storage Tank Indemnification Fund and does not get deposited into the Motor License Fund.
+
+The following rates are effective Jan. 1, 2026, and apply to tax periods through calendar year 2026.
+
+Aviation gasoline | $0.057/gallon
+Jet fuel | $0.017/gallon
+Liquid fuels (motor gasoline and gasohol) | $0.576/gallon
+Fuels (undyed diesel and undyed kerosene) | $0.741/gallon
+
+Pennsylvania Bulletin [55 Pa.B. 8445]
+
+The following rates are effective Jan. 1, 2025, and apply to tax periods through calendar year 2025.
+
+Aviation gasoline | $0.057/gallon
+Jet fuel | $0.017/gallon
+Liquid fuels (motor gasoline and gasohol) | $0.576/gallon
+Fuels (undyed diesel and undyed kerosene) | $0.741/gallon
+
+Pennsylvania Bulletin [54 Pa.B. 8205]
+
+The following rates are effective Jan. 1, 2024, and apply to tax periods through calendar year 2024.
+
+Aviation gasoline | $0.060/gallon
+Jet fuel | $0.020/gallon
+Liquid fuels (motor gasoline and gasohol) | $0.576/gallon
+Fuels (undyed diesel and undyed kerosene) | $0.741/gallon
+
+Pennsylvania Bulletin [53 Pa.B. 7682]
+
+The following rates are effective Jan. 1, 2023, and apply to tax periods through calendar year 2023. The tax rates will be indicated on future Motor Fuel Tax Reports issued by the department.
+
+Aviation gasoline | $0.060/gallon
+Jet fuel | $0.020/gallon
+Liquid fuels (motor gasoline and gasohol) | $0.611/gallon
+Fuels (undyed diesel and undyed kerosene) | $0.785/gallon
+
+Pennsylvania Bulletin [52 Pa.B. 7569]
+
+The following rates are effective Jan. 1, 2022, and apply to tax periods through calendar year 2022. The tax rates will be indicated on future Motor Fuel Tax Reports issued by the department.
+
+Aviation gasoline | $0.060/gallon
+Jet fuel | $0.020/gallon
+Liquid fuels (motor gasoline and gasohol) | $0.576/gallon
+Fuels (undyed diesel and undyed kerosene) | $0.741/gallon
+
+Pennsylvania Bulletin [51 Pa.B. 7815]
+
+Aviation gasoline | $0.055/gallon
+Jet fuel | $0.015/gallon
+Liquid fuels (motor gasoline and gasohol) | $0.576/gallon
+Fuels (undyed diesel and undyed kerosene) | $0.741/gallon
+
+Pennsylvania Bulletin [50 Pa.B. 7114]
+
+Aviation gasoline | $0.059/gallon
+Jet fuel | $0.019/gallon
+Liquid fuels (motor gasoline and gasohol) | $0.576/gallon
+Fuels (undyed diesel and undyed kerosene) | $0.741/gallon
+
+Pennsylvania Bulletin [49 Pa.B. 7374]
+
+Aviation gasoline | $0.060/gallon
+Jet fuel | $0.020/gallon
+Liquid fuels (motor gasoline and gasohol) | $0.576/gallon
+Fuels (undyed diesel and undyed kerosene) | $0.741/gallon
+
+Pennsylvania Bulletin [48 Pa.B. 7590]
+
+Aviation gasoline | $0.057/gallon
+Jet fuel | $0.018/gallon
+Liquid fuels (motor gasoline and gasohol) | $0.576/gallon
+Fuels (undyed diesel and undyed kerosene) | $0.741/gallon
+
+Pennsylvania Bulletin [47 Pa.B. 7534]
+
+Aviation gasoline | $0.055/gallon
+Jet fuel | $0.016/gallon
+Liquid fuels (motor gasoline and gasohol) | $0.582/gallon
+Fuels (undyed diesel and undyed kerosene) | $0.747/gallon
+
+Pennsylvania Bulletin [46 Pa.B. 7773]
+
+Aviation gasoline | $0.055/gallon
+Jet fuel | $0.016/gallon
+Liquid fuels (motor gasoline and gasohol) | $0.503/gallon
+Fuels (undyed diesel and undyed kerosene) | $0.640/gallon
+
+Pennsylvania Bulletin [45 Pa.B. 7070]
+
+Aviation gasoline | $0.059/gallon
+Jet fuel | $0.020/gallon
+Liquid fuels (motor gasoline and gasohol) | $0.505/gallon
+Fuels (undyed diesel and undyed kerosene) | $0.642/gallon
+
+Pennsylvania Bulletin [44 Pa.B. 7799]
+
+Aviation gasoline | $0.059/gallon
+Jet fuel | $0.020/gallon
+Liquid fuels (motor gasoline and gasohol) | $0.407/gallon
+Fuels (undyed diesel and undyed kerosene) | $0.510/gallon
+
+Pennsylvania Bulletin [43 Pa.B. 7360]
+
+Aviation gasoline | $0.059/gallon
+Jet fuel | $0.020/gallon
+Liquid fuels (motor gasoline and gasohol) | $0.312/gallon
+Fuels (undyed diesel and undyed kerosene) | $0.381/gallon
+
+Pennsylvania Bulletin [42 Pa.B. 7617]
+Aternative Fuels Tax Rates

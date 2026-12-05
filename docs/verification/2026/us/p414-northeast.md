@@ -529,3 +529,106 @@ use the titles printed on Form CT-6251, Form CT-1040ES and Form OP-161. The cach
 [Maine property fairness statute](../sources/p4-ne-me-property-law.txt) ·
 [CT-6251](../sources/p4-ne-ct-amt-2025.txt) · [CT-1040ES](../sources/p4-ne-ct-estimated-2026.txt) ·
 [OP-161](../sources/p4-ne-ct-petroleum-2026.txt)
+
+## Northeast production batch 4 — Pennsylvania
+
+The [batch 4 manifest](../../../../tests/us/p414-northeast/imports-batch4.json) pins 24 paths from
+`d6f9e0bbd0a8decc6c670a737664cc1d5de655f5`. The three derivation packets and 20 extracts, including six reused
+extracts, match the collector bytes. The production column has both hashes because the Pennsylvania Bulletin
+published the 2026 rebate brackets. The PA-1000 instructions and Act 7 supply the unchanged eligibility rules.
+[56 Pa.B. 4456](../sources/p414-pa-ptrr-2026.txt) · [PA-1000](../sources/p414-pa-1000.txt) ·
+[Act 7](../sources/p414-pa-ptrr-law.txt)
+
+### Moved P8b households
+
+The [P8b move][p8b] keeps household entries and drops the New York bill and city override. Pennsylvania has
+no local income default in the collector column. The engine reports missing city and county lines and stops
+before the income election. Both bars show the known subtotal, with yearly tax and rank unavailable.
+[#421](https://github.com/yuorme/tax-visualizer/issues/421)
+
+Pennsylvania's eight classes of taxable income are compensation, interest, dividends, business/profession/farm profits,
+property dispositions, rents/royalties/patents/copyrights, estate or trust income, and gambling/lottery winnings.
+Losses stay in their own class. The wage comparison uses compensation. PA has no standard deduction or personal
+exemption. Both households have $100,000 of taxable compensation and PA-40 line 12 of $3,070 at 3.07%.
+Schedule SP includes the excluded health payments for eligibility. Both households exceed their eligibility limits
+and the federal EITC limit. Both have $6,200 Social Security, $1,450 Medicare and zero additional Medicare.
+[PA income classes](../sources/p414-pa-income-classes.txt) · [Gross compensation](../sources/p4-ne-pa-base.txt) ·
+[2026 rate](../sources/p4-ne-pa-estimated-2026.txt) · [Schedule SP](../sources/p4-ne-pa-forgiveness.txt)
+
+- **NY owner.** $101,000 gross less $1,000 of Section 125 premiums is $100,000 in PA and federal wages.
+  The ACS bill is $400,000 × $14,778,233,600 ÷ $1,321,387,827,500 = $4,473.549186. Sales tax is
+  $20,000 × 6.34% = $1,268. Fuel use is 10,000 × 1.609344 × 8 ÷ 100 ÷ 3.785411784 = 340.114966 gallons,
+  generating $62.581154 federal and $199.647485 PA fuel tax. PA employee UC is $101,000 × 0.07% = $70.70.
+  Adding property, sales, fuel, UC and $7,650 FICA gives **$13,724.48** in known taxes.
+- **TX renting family.** $104,000 gross less $4,000 of Section 125 premiums is $100,000 in PA wages. For federal
+  AGI the $5,000 traditional deferral also comes off. The federal standard route leaves $62,800 taxable and
+  $4,843 of federal tax after the $2,200 child credit, from $7,043 at the $62,825 midpoint. The engine leaves
+  the election pending while the local amounts are missing. Sales tax is $12,000 × 6.34% = $760.80. PA employee
+  UC is $104,000 × 0.07% = $72.80. Direct property and fuel taxes are $0. Adding sales, UC and $7,650 FICA
+  gives **$8,483.60** in known taxes.
+
+The state sales rate is 6%. Allegheny adds one percentage point and Philadelphia two. The Tax Foundation
+population-weighted locality estimate is 0.34 percentage points, giving the estimated 6.34% combined rate.
+The PA fuel rate is $0.576 plus the $0.011 underground storage tank fee, giving $0.587 per gallon.
+Employee UC applies to uncapped covered wages, including employee-financed Section 125 and traditional
+deferrals. The published $10,000 wage base is for employers.
+[PA sales](../sources/p4-ne-pa-sales.txt) · [Weighted rates](../sources/p4-ne-sales-2026.txt) ·
+[Fuel](../sources/p4-ne-pa-fuel-2026.txt) · [UC rate](../sources/p4-ne-pa-payroll-2026.txt) ·
+[UC wage chart](../sources/p4-ne-fix-pa-uc-wages.txt) · [ACS](../sources/p4-ne-pa-acs-2025.txt)
+
+### Whole-dollar return and rebate probes
+
+- **Schedule SP.** Unmarried full forgiveness starts through $6,500, married through $13,000, with $9,500
+  for each eligible child. Each next $250 or fraction removes ten percentage points until the first zero,
+  one dollar above the final partial ceiling. Probes cover one dollar below, at and above every ceiling
+  on the unmarried zero-child, unmarried two-child and married two-child rows. The two-child final partial
+  ceilings are $27,750 and $34,250. The eligibility-income probe adds $31 of Section 125 premiums back to
+  $6,500 PA wages and uses $6,531 for 90% forgiveness. At $6,531 of taxable wages the PA-40 rounds
+  $200.5017 to $201, then Schedule SP rounds 90% of $201 to $181. A married couple on separate state returns
+  combines $7,000 and $6,251 of eligibility income, giving 80% forgiveness on each person's own liability.
+  [Schedule SP tables](../sources/p4-ne-pa-forgiveness.txt) · [PA-40 instructions](../sources/p414-pa-40in.txt)
+- **Working Pennsylvanians credit.** A same-year federal EITC of $8,231 yields $823 after rounding 10%.
+  A federal credit of $4 or $5 yields $0 or $1. The state credit is refundable. The $805 shown on the
+  department's 2025-based page is specific to that year's federal maximum.
+  [Working Pennsylvanians credit](../sources/p4-ne-pa-working-credit.txt)
+- **PA-1000 inventory.** The 2026 announcement gives inclusive maxima of $8,900, $16,700, $20,030 and $50,080
+  for the $1,000, $770, $460 and $380 standard amounts. The next dollar enters the lower band or leaves
+  eligibility. At $33,389 and $33,390, an otherwise qualifying owner in the $380 band can get a $190
+  supplement. At $33,391 only the $380 standard amount remains. The probes read the production inventory
+  into a test calculation for otherwise eligible claimants. Standard payments cap at qualifying taxes paid
+  or 20% of qualifying rent. The base rebate can reach $1,000 and the supplement $500.
+  [2026 Bulletin](../sources/p414-pa-ptrr-2026.txt) · [PA-1000](../sources/p414-pa-1000.txt) ·
+  [Act 7](../sources/p414-pa-ptrr-law.txt)
+
+### Federal row edge
+
+A single homeowner earns $100,000. After $90 of qualifying premiums, both federal and PA wages are $99,910.
+PA-40 line 12 rounds $99,910 × 3.07% = $3,067.237 to $3,067. The test supplies the Montgomery Township EIT
+payment as a household override. The local return rounds $99,910 × 1% = $999.10 to $999, represented as 0.999%
+of gross in the current input. PA employee UC contributes $70 to Schedule A line 5a, so line 5a is $4,136
+and the $5,000 property bill brings allowable SALT to $9,136. Mortgage interest of $35,775 and $35,774 leaves
+federal taxable income at $54,999 and $55,000. Federal row midpoints of $54,975 and $55,025 give $6,807 and
+$6,818 of federal tax. With $7,643.115 FICA, yearly tax is **$23,586.115** and **$23,597.115**. Passing both
+unrounded income taxes through would leave $54,999.663 at the upper probe and charge $11 less federal tax.
+[PA-40 rounding](../sources/p414-pa-40in.txt) · [Township EIT](../sources/p414-pa-montgomery-eit.txt) ·
+[Local rounding](../sources/p414-pa-eit-rounding.txt) · [IRS table instructions][irs]
+
+The shared row-edge loop currently expects local coverage for every loaded column. It needs a PA
+fixture override like the one above while #421 is open.
+[Shared row-edge PR](https://github.com/yuorme/tax-visualizer/pull/623)
+
+The isolated mutations exercise the flat rate, both zero allowances, five Schedule SP parameters, the Working
+Pennsylvanians share, both rebate ceilings, the combined sales rate, the gasoline charge and the UC rate.
+
+### Coverage
+
+- **Local income taxes.** The collector has no EIT or Philadelphia default. Supplying rounded household
+  payments lets the existing engine price the row-edge test. The default P8b moves require local coverage.
+  [#421](https://github.com/yuorme/tax-visualizer/issues/421)
+- **Rebate and dependent-care inventories.** The wage-household contract caps adult age at 64 and lacks
+  widowhood or disability eligibility for PA-1000 and qualifying care expenses for Schedule DC. Those programs
+  stay flagged as deferred. PA recomputes the dependent-care credit with the 2022 Form 2441 percentages.
+  Before the federal tax-liability limit, the ceilings are $3,000 × 35% = $1,050 for one eligible person and
+  $6,000 × 35% = $2,100 for two or more.
+  [PA-1000](../sources/p414-pa-1000.txt) · [PA care conformity](../sources/p4-ne-r2-pa-care-conformity.txt) ·
+  [2022 Form 2441](../sources/p4-ne-r2-irs-care-percentages-2022.txt)

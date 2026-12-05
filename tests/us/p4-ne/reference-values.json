@@ -363,6 +363,43 @@
       "incomeShares": [[7105, 3, 3], [10655, 4, 4], [14205, 5, 5], [17755, 6, 5], [41425, 6, 6]]
     }
   },
+  "PA": {
+    "topWageRate": {
+      "jurisdiction": "US-PA",
+      "ratePercent": 3.07,
+      "sources": ["p4-ne-pa-estimated-2026"]
+    },
+    "baseSources": ["p4-ne-pa-base", "p414-pa-income-classes", "p414-pa-40in"],
+    "forgiveness": {
+      "source": "p4-ne-pa-forgiveness",
+      "singleNoChildren": [6500, 6750, 7000, 7250, 7500, 7750, 8000, 8250, 8500, 8750],
+      "unmarriedTwoChildren": [25500, 25750, 26000, 26250, 26500, 26750, 27000, 27250, 27500, 27750],
+      "marriedTwoChildren": [32000, 32250, 32500, 32750, 33000, 33250, 33500, 33750, 34000, 34250]
+    },
+    "workingCredit": { "source": "p4-ne-pa-working-credit", "federalPercent": 10 },
+    "rebate": {
+      "sources": ["p414-pa-ptrr-2026", "p414-pa-1000", "p414-pa-ptrr-law"],
+      "claimYear": 2026,
+      "bandsThrough": [[8900, 1000], [16700, 770], [20030, 460], [50080, 380]],
+      "supplementThrough": 33390,
+      "supplementPercent": 50,
+      "taxBurdenPercent": 15,
+      "rentPercent": 20,
+      "excludedSocialSecurityPercent": 50,
+      "minimumAges": [65, 50, 18]
+    },
+    "sales": {
+      "sources": ["p4-ne-pa-sales", "p4-ne-sales-2026"],
+      "statePercent": 6,
+      "alleghenyAddOnPercent": 1,
+      "philadelphiaAddOnPercent": 2,
+      "weightedLocalPercent": 0.34,
+      "combinedPercent": 6.34
+    },
+    "gasoline": { "source": "p4-ne-pa-fuel-2026", "taxPerGallon": 0.576, "feePerGallon": 0.011 },
+    "unemployment": { "sources": ["p4-ne-pa-payroll-2026", "p4-ne-fix-pa-uc-wages"], "ratePercent": 0.07 },
+    "localEdge": { "sources": ["p414-pa-montgomery-eit", "p414-pa-eit-rounding"], "ratePercent": 1 }
+  },
   "VT": {
     "topWageRate": {
       "ratePercent": 8.75,
