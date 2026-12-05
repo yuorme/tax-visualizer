@@ -1,0 +1,118 @@
+Title: Personal Income Tax
+URL: https://www.arkansasedc.com/why-arkansas/business-climate/tax-structure/personal-income-tax
+Fetched: 2026-12-02
+SHA-256 of the original: d10de59ffb328ff588cc20d4c4cce413a03449c3c9ef147d836fbd423e1b656c
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+About AEDC | Find Properties | Contact Business Development
+Get In Touch
+1.800.ARKANSAS
+
+Skip Navigation
+[image: Arkansas Inc. Logo]
+
+# Personal Income Tax
+
+Resident and non-resident individuals, estates and trusts deriving income from within the state are subject to a tax on their net income at the following rates:
+
+### Personal Income Tax Rates for Tax Year Beginning January 1, 2026
+
+Income Tax Rate for Individuals with Net Income of Less Than or Equal to $94,700
+$0-$5,599 | 0.0%
+$5,600-$11,199 | 2.0%
+$11,200-$15,999 | 3.0%
+$16,000-$26,399 | 3.4%
+$26,400-$94,700 | 3.7%
+
+Income Tax Rate for Individuals with Net Income of Greater Than $94,700
+$0-$4,700 | 2.0%
+$4,701+ | 3.7%
+
+### TAX STRUCTURE
+
+- Arkansas Freeport Law
+- Capital Gains Tax
+- Corporate Franchise Tax
+- Corporate Income Tax
+- Personal Income Tax
+- Property Tax
+- Sales and Use Tax
+- Unemployment Insurance Tax
+- Equity Investment Tax Credit (EITC) Program FAQ
+
+[image: Brand logo]
+Address
+
+1 Commerce Way, Ste. 601
+Little Rock, AR 72202
+
+Media Inquires
+
+501-682-5996
+[email protected]
+
+©Copyright 2026 Arkansas Economic Development Commission
+
+Privacy Policy | Terms of Use
+
+GET MONTHLY UPDATES FROM AEDC
+Subscribe
+Find a Site
+
+- Featured Properties
+- Search available buildings
+- Search available sites
+
+Living in Arkansas
+
+- Arts & Entertainment
+- Cost of Living
+- Education
+- Jobs
+- Location & Climate
+- Outdoors
+
+Data & Reports
+
+- Reports
+- Case Studies
+
+Incentives
+
+- Investment Incentives
+- Job Creation Incentives
+- Equity Investment Tax Credits
+- Exemptions/Reductions
+- Research & Development Incentives
+- Specialized Incentives
+- Targeted Business Incentives
+
+Divisions
+
+- Business Development
+- Business Finance and Incentives
+- Community Development
+- Community Development Block Grant (CDBG)
+- Existing Business Resources
+- Film and Motion Picture
+- International Business
+- Military Affairs
+- Arkansas NSF EPSCoR
+- Rural Services
+- Small Business & Entrepreneurship Development
+
+About AEDC
+
+- Mission, Vision, Core Values
+- Leadership
+- AEDC Council
+- Media Center
+- Contact
+- Employee Webmail Login
+
+[image: Arkansas Inc. Logo]
+We want your input!
+Answer 5 questions about our new website.
+ASK AWAY
+No thank you >
