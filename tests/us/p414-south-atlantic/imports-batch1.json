@@ -6,8 +6,8 @@
     {
       "path": "data/us/2026/south-atlantic/DE.yaml",
       "sha256": "9dcd81abfaeedb20c2fb499b81c61ed03b0404557a2350534fa467700331cafb",
-      "productionSha256": "5cbb5f53ae66a0252334722a7234274cbf4d13eef027007392cc39883227ecd3",
-      "change": "#586 review"
+      "productionSha256": "9bdfba638051701bf08edd905b18ae8f756dd77214ace64c5371431f65cd9507",
+      "change": "#586 review; #587 election wording"
     },
     {
       "path": "data/us/2026/south-atlantic/FL.yaml",

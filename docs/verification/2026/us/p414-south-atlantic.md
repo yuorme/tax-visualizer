@@ -172,8 +172,23 @@ $110 credits. Line 27b keeps the age credit with its spouse. Line 34 assigns the
 spouse with higher **line 23 taxable income**. Schedule II limits the 20% option to that spouse's line 33 balance
 and pays the 4.5% refundable option if it is at least as large. For equal taxable incomes the instructions give
 no tie-breaker. The model uses the larger remaining balance, then the primary filer on an exact tie.
-The archived collector's EITC parameter text says “higher Delaware liability”. Line 23 governs the election.
+The archived collector's EITC parameter text said “higher Delaware liability”; the production file now says line 23
+taxable income, and the archived copy under `tests/us/p6c-sa/` is left as collected.
 [Form p. 2][de-form] · [Instructions pp. 8–10][de-instructions] · [30 Del. C. §§1110, 1117][de-credits]
+
+**Statute versus instructions.** 30 Del. C. §1117(b) says that for spouses who file a joint federal return but
+determine their Delaware taxes separately, the credit “may only be used by the spouse with the greater tax otherwise
+due, computed without regard to this credit.” The explicit PIT-RES line 34 and PIT-RSS line 12 instructions assign
+the credit by line 23 taxable income, and the department's forms are what a filer follows, so they govern here.
+Where tax is read as the line 26 schedule tax, the two agree except inside one $50 table row. The model does not
+read §1117(b) as the line 33 balance.
+
+*Known limit.* The line 33 balance subtracts personal credits, so when exactly one spouse is 60 or over the two
+readings can pick different spouses. Wages $20,000 / $22,000 with one child and the higher earner aged 62: the
+instructions give the higher earner the EITC, a $462 offset, and the other spouse owes $366. Under the line 33
+reading the lower earner, whose balance is larger, claims a $476 offset and the higher earner owes $352. The rule is
+unchanged; the difference is $14 here and the instructions' reading is kept.
+[Statute text](../sources/p4-sa-fix-de-personal-credit.txt)
 
 Line 27a uses attested federal dependent status, including an eligible other dependent with an ITIN.
 EITC-child eligibility alone adds no exemption. Line 34 uses the federal award, including its SSN, age and
@@ -203,10 +218,31 @@ household inputs. [Instructions pp. 8–10][de-instructions]
   rounded to $2,100. With no Delaware tax to offset, the $94.50 refund rounds up to **$95**.
   [Instructions pp. 4, 10][de-instructions] · [Federal limits][irs-2026]
 
-Eleven scratch mutations each failed a targeted assertion. They reinstated the family exclusion, restricted the
+- **Equal line 23 and an age credit.** Two goldens pin the tie-break's use of each spouse's age credit. Wages
+  $12,000 each less the $3,250 separate standard give $8,750 taxable, and the $8,750–$8,800 table row gives $213
+  per column. The federal EITC reads AGI $24,000 in the $24,000–$24,050 row, midpoint $24,025.
+  - *No dependents, primary aged 62.* Childless joint EITC is $664 − 7.65% × ($24,025 − $18,140) = $213.8, **$214**.
+    The 20% option is $43 and the 4.5% option $10. The primary's personal credits are $110 + $110 age = $220, so
+    the primary's balance is max(0, $213 − $220) = $0 and the second spouse's is $213 − $110 = $103. The second
+    spouse claims the $43 offset. Total: $213 + $213 − $213 (applied, capped at tax) − $110 − $43 = **$60**.
+    Dropping the other spouse's age credit makes the primary's balance look like $103 when the second spouse is
+    evaluated, so that column ties and loses to the primary, while the primary column sees $0 against $103. Nobody
+    claims, and the result is $426 − $213 − $110 = $103.
+  - *One child, second spouse aged 62.* The one-child federal credit is the $4,427 plateau. Each column has $213
+    tax. With the child on the primary, both columns have $220 of personal credits, applied $213 each, so the
+    balances tie at $0 and the primary claims. The 4.5% option is $199.2, **$199** refundable, and the offset is $0.
+    Total $213 + $213 − $213 − $213 − $199 = **−$199**. Putting the child on the second spouse gives −$96, so the
+    allocation above wins. Dropping the other spouse's age credit makes the second spouse look like $103 to the
+    primary's column, which then does not claim, and the tie fails for the second spouse. Nobody claims, and the
+    result is −$96 from the second allocation.
+
+  [Tax table][de-table-587] · [Instructions p. 10][de-instructions] · [Federal limits][irs-2026]
+
+Twelve scratch mutations each failed a targeted assertion. They reinstated the family exclusion, restricted the
 dependent splits, duplicated or miscounted dependents, lost the split between passes, changed the EITC claimant
-or the equal-income tie, pooled the EITC limit, or truncated the refund. The original direct-base family rejection
-now verifies both taxable columns. [Status 4 goldens](../../../../tests/us/p587/golden.json)
+or the equal-income tie, dropped the other spouse's age credit from that tie, pooled the EITC limit, or truncated
+the refund. The original direct-base family rejection now verifies both taxable columns.
+[Status 4 goldens](../../../../tests/us/p587/golden.json)
 
 [de-form]: ../sources/p587-de-pit-res.txt
 [de-instructions]: ../sources/p587-de-pit-res-instructions.txt

@@ -50,7 +50,7 @@ it does not claim their statutory benefit is zero. Ten of fourteen collected IDs
   the PIT-RES line 13 income ratio; explicit direct-filing shares attest separately owned eligible expenses.
   Rounding reconciliation of wages belongs to the first adult; deduction shares total the one combined deduction.
   With zero combined income, the default uses equal shares, an explicit convention immaterial to the zero taxable
-  bases. DE dependent-claim allocations remain a coverage limit. VA's two independent
+  bases. DE dependent-claim allocations were a coverage limit until #587/#629 added them. VA's two independent
   returns are tracked in [#480](https://github.com/yuorme/tax-visualizer/issues/480), explicitly including the
   financially expressible childless standard case. Other independent spouse choices, federal married-separate
   households and dependent-taxpayer deductions remain outside scope. P8b must preserve these limits.
@@ -215,7 +215,8 @@ page 7, Section C line 13, direct spouses unable to identify expense ownership t
 by separate income divided by total joint income. The ratio uses full precision; unlike the Arkansas example,
 the source does not prescribe rounding the ratio to a whole percent. Whole-dollar deduction shares reconcile
 to the single combined deduction. Direct filing also accepts whole-dollar, nonnegative ownership allocations
-that total that deduction. Standard shares stay fixed per spouse. Dependent allocations remain outside coverage.
+that total that deduction. Standard shares stay fixed per spouse. Dependent allocations were outside coverage here;
+#587/#629 added them.
 
 At accepted wages $70,000/$30,000 and eligible mortgage interest $20,000, combined itemization is $20,000:
 no supported medical, charity or SALT expense is entered, and the federal limitation is inactive. The 70%/30%

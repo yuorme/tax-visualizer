@@ -7,14 +7,13 @@ const delaware = { ...year, jurisdictions: year.jurisdictions.filter(j => j.juri
 
 for (const c of golden) {
   test(`Delaware PIT-RES: ${c.name}`, () => {
-    const result = complete(
-      household("US-DE", {
-        status: "married-filing-jointly",
-        wages: c.wages,
-        dependents: c.ages.map(age => child(age)),
-      }),
-      delaware,
-    );
+    const base = household("US-DE", {
+      status: "married-filing-jointly",
+      wages: c.wages,
+      dependents: c.ages.map(age => child(age)),
+    });
+    const adults = base.filingUnit.adults.map((a, i) => ({ ...a, age: c.adultAges?.[i] ?? a.age }));
+    const result = complete({ ...base, filingUnit: { ...base.filingUnit, adults } }, delaware);
     const { federal, stateReturn, stateTaxes } = result.income;
     const column = (id: string) => stateTaxes.map(tax => tax.returnLines[id]);
     assert.deepEqual(

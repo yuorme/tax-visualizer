@@ -60,7 +60,8 @@ test(`${label} files match collector commit e5c15f6 byte for byte, except review
     const expected = "productionSha256" in file ? file.productionSha256 : file.sha256;
     assert.equal(createHash("sha256").update(bytes).digest("hex"), expected, file.path);
     if ("change" in file) {
-      assert.equal(file.change, "#586 review", file.path);
+      const reviewed = file.path.endsWith("/DE.yaml") ? "#586 review; #587 election wording" : "#586 review";
+      assert.equal(file.change, reviewed, file.path);
       changed.push(file.path);
     }
   }

@@ -84,6 +84,32 @@
     "net": 366
   },
   {
+    "name": "equal line 23 keeps the primary's age credit in the tie-break",
+    "wages": [12000, 12000],
+    "ages": [],
+    "adultAges": [62, 40],
+    "taxable": [8750, 8750],
+    "schedule": [213, 213],
+    "personal": [213, 110],
+    "federalEitc": 214,
+    "offset": [0, 43],
+    "refund": [0, 0],
+    "net": 60
+  },
+  {
+    "name": "equal line 23 keeps the second spouse's age credit in the tie-break",
+    "wages": [12000, 12000],
+    "ages": [5],
+    "adultAges": [40, 62],
+    "taxable": [8750, 8750],
+    "schedule": [213, 213],
+    "personal": [213, 213],
+    "federalEitc": 4427,
+    "offset": [0, 0],
+    "refund": [199, 0],
+    "net": -199
+  },
+  {
     "name": "exact half dollar on refundable worksheet",
     "wages": [3100, 3050],
     "ages": [5],
